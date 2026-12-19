@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ete",
-  "assembledAt": "2026-12-19T00:12:11.452Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:06:48.419Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "ete-d0e3a3f04e1e",
@@ -35,7 +35,7 @@
       "url": "https://www.ete.ch/jobs/chauffeur-poids-lourds-c-e-h-f-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:11:58.586Z",
+      "crawledAt": "2026-12-19T21:06:31.790Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T00:11:58.586Z",
+      "validThrough": "2027-02-13T21:06:31.790Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,12 +119,12 @@
       "url": "https://www.ete.ch/jobs/disponent-in-arbeits-und-hebebuehnen-100/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.585Z",
+      "crawledAt": "2026-12-19T21:06:31.788Z",
       "addressLocality": "Bassersdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -154,23 +154,23 @@
         ]
       },
       "firstSeenAt": "2026-11-12T21:50:24.478Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 83000,
+          "maxValue": 126000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8303",
       "streetAddress": "Bassersdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T00:11:58.585Z",
+      "validThrough": "2027-02-11T21:06:31.788Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -205,12 +205,12 @@
       "url": "https://www.ete.ch/jobs/mitarbeiterin-industrieumzuege-und-maschinenverschiebungen-100-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.583Z",
+      "crawledAt": "2026-12-19T21:06:31.786Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -232,23 +232,23 @@
         ]
       },
       "firstSeenAt": "2026-11-12T21:50:24.477Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 67000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 67000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T00:11:58.583Z",
+      "validThrough": "2027-02-11T21:06:31.786Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://www.ete.ch/jobs/transport-disponentin-stueckgut-100-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.582Z",
+      "crawledAt": "2026-12-19T21:06:31.785Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -334,7 +334,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:11:58.582Z",
+      "validThrough": "2027-01-18T21:06:31.785Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -369,7 +369,7 @@
       "url": "https://www.ete.ch/jobs/logisticien-ne-de-nuit-8/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:11:58.581Z",
+      "crawledAt": "2026-12-19T21:06:31.784Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -422,7 +422,7 @@
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T00:11:58.581Z",
+      "validThrough": "2027-02-10T21:06:31.784Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -457,12 +457,12 @@
       "url": "https://www.ete.ch/jobs/mechaniker-in-fuer-arbeitsbuehnen-und-stapler-80-100/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.580Z",
+      "crawledAt": "2026-12-19T21:06:31.783Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -492,23 +492,23 @@
         ]
       },
       "firstSeenAt": "2026-11-11T21:27:30.294Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 67000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 67000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T00:11:58.580Z",
+      "validThrough": "2027-02-10T21:06:31.783Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -543,7 +543,7 @@
       "url": "https://www.ete.ch/jobs/chauffeur-c-e-transports-speciaux-h-f-11/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:11:58.578Z",
+      "crawledAt": "2026-12-19T21:06:31.782Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -598,7 +598,7 @@
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:11:58.578Z",
+      "validThrough": "2027-01-18T21:06:31.782Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -633,7 +633,7 @@
       "url": "https://www.ete.ch/jobs/lehre-zum-logistikerin-efz-start-ab-sommer-2027/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.577Z",
+      "crawledAt": "2026-12-19T21:06:31.781Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -685,7 +685,7 @@
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:11:58.577Z",
+      "validThrough": "2027-01-18T21:06:31.781Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -720,7 +720,7 @@
       "url": "https://www.ete.ch/jobs/mitarbeiterin-gueterumschlag-dauerhafte-nachtschicht-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.565Z",
+      "crawledAt": "2026-12-19T21:06:31.779Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -766,7 +766,7 @@
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:11:58.565Z",
+      "validThrough": "2027-01-18T21:06:31.779Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -801,7 +801,7 @@
       "url": "https://www.ete.ch/jobs/chauffeur-chauffeuse-kat-c-e-m-w-d-abloeser-springer-vollzeit-oder-teilzeit/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.564Z",
+      "crawledAt": "2026-12-19T21:06:31.778Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -852,7 +852,7 @@
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T00:11:58.564Z",
+      "validThrough": "2027-02-05T21:06:31.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -887,12 +887,12 @@
       "url": "https://www.ete.ch/jobs/mecanicien-machines-de-chantier-agricoleh-f/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:11:58.563Z",
+      "crawledAt": "2026-12-19T21:06:31.777Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -919,23 +919,23 @@
         "mecanicien-machines-de-chantier-agricole-h-f-emil-egger-ag-avenches-7a440ff6"
       ],
       "firstSeenAt": "2026-08-23T21:34:42.477Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 71000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 71000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:11:58.563Z",
+      "validThrough": "2027-01-18T21:06:31.777Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -970,12 +970,12 @@
       "url": "https://www.ete.ch/jobs/fahrzeugschlosser-in-80-100-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.559Z",
+      "crawledAt": "2026-12-19T21:06:31.776Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1000,23 +1000,23 @@
         ]
       },
       "firstSeenAt": "2026-12-03T21:21:30.887Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 67000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 67000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T00:11:58.559Z",
+      "validThrough": "2027-03-04T21:06:31.776Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1051,7 +1051,7 @@
       "url": "https://www.ete.ch/jobs/quereinsteigerin-fuer-kat-c-5/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.557Z",
+      "crawledAt": "2026-12-19T21:06:31.774Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1106,7 +1106,7 @@
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:11:58.557Z",
+      "validThrough": "2027-01-18T21:06:31.774Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1141,7 +1141,7 @@
       "url": "https://www.ete.ch/jobs/chauffeur-schwer-spezialtransport-m-w-d-auf-einer-8x6-zugmaschine-national-international/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.556Z",
+      "crawledAt": "2026-12-19T21:06:31.771Z",
       "addressLocality": "Bassersdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1203,7 +1203,7 @@
       "postalCode": "8303",
       "streetAddress": "Bassersdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T00:11:58.556Z",
+      "validThrough": "2027-03-02T21:06:31.771Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1238,7 +1238,7 @@
       "url": "https://www.ete.ch/jobs/it-operations-specialist-80-100-a-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.555Z",
+      "crawledAt": "2026-12-19T21:06:31.770Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1304,7 +1304,7 @@
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T00:11:58.555Z",
+      "validThrough": "2027-03-02T21:06:31.770Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1339,7 +1339,7 @@
       "url": "https://www.ete.ch/jobs/accompagnateur-trice-de-transport-exceptionnelne-100/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:11:58.553Z",
+      "crawledAt": "2026-12-19T21:06:31.768Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1388,7 +1388,7 @@
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T00:11:58.553Z",
+      "validThrough": "2027-02-05T21:06:31.768Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1423,7 +1423,7 @@
       "url": "https://www.ete.ch/jobs/ausnahmetransportbegleiter-in-100-6/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.552Z",
+      "crawledAt": "2026-12-19T21:06:31.767Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1472,7 +1472,7 @@
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T00:11:58.552Z",
+      "validThrough": "2027-02-01T21:06:31.767Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1507,7 +1507,7 @@
       "url": "https://www.ete.ch/jobs/ausnahmetransportbegleiter-in-100-5/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.551Z",
+      "crawledAt": "2026-12-19T21:06:31.766Z",
       "addressLocality": "Hasle bei Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1556,7 +1556,7 @@
       "postalCode": "3415",
       "streetAddress": "Hasle bei Burgdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T00:11:58.551Z",
+      "validThrough": "2027-02-01T21:06:31.766Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1591,7 +1591,7 @@
       "url": "https://www.ete.ch/jobs/marketing-manager-m-w-d/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.550Z",
+      "crawledAt": "2026-12-19T21:06:31.765Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1626,7 +1626,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T00:11:58.550Z",
+      "validThrough": "2027-02-01T21:06:31.765Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1661,7 +1661,7 @@
       "url": "https://www.ete.ch/jobs/logistiker-in-7/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.549Z",
+      "crawledAt": "2026-12-19T21:06:31.747Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1712,7 +1712,7 @@
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T00:11:58.549Z",
+      "validThrough": "2027-01-26T21:06:31.747Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1747,12 +1747,12 @@
       "url": "https://www.ete.ch/jobs/techn-kaufmann-projektleiter-maschinen-umzuege-industriemontage-100/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.547Z",
+      "crawledAt": "2026-12-19T21:06:31.746Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1782,23 +1782,23 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:32:28.643Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMin": 105500,
+      "salaryMax": 160000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
+          "minValue": 105500,
+          "maxValue": 160000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T00:11:58.547Z",
+      "validThrough": "2027-02-20T21:06:31.746Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1833,12 +1833,12 @@
       "url": "https://www.ete.ch/jobs/allrounder-arbeits-und-hebebuehnen-100/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.546Z",
+      "crawledAt": "2026-12-19T21:06:31.741Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1868,23 +1868,23 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:32:28.643Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 67000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 67000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T00:11:58.546Z",
+      "validThrough": "2027-02-20T21:06:31.741Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1902,24 +1902,24 @@
       "companyDomain": "ete.ch",
       "title": "Disponent Transports Lourds & Levages (H/F)",
       "titleByLocale": {
-        "fr": "Disponent Transports Lourds & Levages (H/F)",
         "it": "Pianificatore di trasporti pesanti e sollevamenti (M/F)",
         "en": "Heavy Transport & Lifting Dispatcher (M/F)",
-        "de": "Disponent für Schwertransporte & Hebearbeiten (M/W)"
+        "de": "Disponent für Schwertransporte & Hebearbeiten (M/W)",
+        "fr": "Disponent Transports Lourds & Levages (H/F)"
       },
       "description": "Description du travail\nLe groupe EMIL EGGER est le leader suisse de la logistique des colis lourds. Plus de 210 collaborateurs sont employés dans les domaines des travaux de grutage, des transports spéciaux, des déménagements industriels et des plateformes élévatrices de location. Grâce à leur vaste savoir-faire spécialisé, ils élaborent chaque jour des solutions individuelles et innovantes pour les clients. Pour accompagner le développement de nos activités, nous renforçons actuellement notre département de la logistique lourde sur notre site d’Avenches.\nTâches\n- Planification, coordination et suivi des divers transports (convois exceptionnels, etc.)\n- Organisation des interventions de levage avec camions-grues et grues mobiles\n- Contacts directs avec les clients pour la planification et le suivi des opérations\n- Suivi des autorisations de transport et coordination avec les autorités compétentes\n- Gestion des chauffeurs et grutiers\n- Diverses tâches administratives liées au service transport\nVotre Profil\n- Expérience confirmée dans la planification et la disposition de transports.\n- Excellente connaissance de la géographie suisse et des réglementations liées au transport.\n- Capacité à gérer les priorités, le stress et les situations complexes avec calme et efficacité.\n- Personnalité dynamique, flexible, autonome et dotée d’un bon esprit d’équipe.\n- Bonnes connaissances de l’allemand\n- Bonne maîtrise des outils informatiques usuels.\nLes atouts\n- Un poste varié avec des missions intéressantes et diversifiées\n- L’opportunité de travailler au sein d’une entreprise dynamique et reconnue dans son domaine\n- Un environnement de travail stimulant, avec des équipements professionnels\n- Des conditions d’engagement attractives et d’excellentes prestations sociales\n- Une culture d’entreprise familiale, basée sur la proximité et l’esprit d’équipe\n- Une rémunération en adéquation avec vos compétences et vos responsabilités",
       "descriptionByLocale": {
-        "fr": "Description du travail\nLe groupe EMIL EGGER est le leader suisse de la logistique des colis lourds. Plus de 210 collaborateurs sont employés dans les domaines des travaux de grutage, des transports spéciaux, des déménagements industriels et des plateformes élévatrices de location. Grâce à leur vaste savoir-faire spécialisé, ils élaborent chaque jour des solutions individuelles et innovantes pour les clients. Pour accompagner le développement de nos activités, nous renforçons actuellement notre département de la logistique lourde sur notre site d’Avenches.\nTâches\n- Planification, coordination et suivi des divers transports (convois exceptionnels, etc.)\n- Organisation des interventions de levage avec camions-grues et grues mobiles\n- Contacts directs avec les clients pour la planification et le suivi des opérations\n- Suivi des autorisations de transport et coordination avec les autorités compétentes\n- Gestion des chauffeurs et grutiers\n- Diverses tâches administratives liées au service transport\nVotre Profil\n- Expérience confirmée dans la planification et la disposition de transports.\n- Excellente connaissance de la géographie suisse et des réglementations liées au transport.\n- Capacité à gérer les priorités, le stress et les situations complexes avec calme et efficacité.\n- Personnalité dynamique, flexible, autonome et dotée d’un bon esprit d’équipe.\n- Bonnes connaissances de l’allemand\n- Bonne maîtrise des outils informatiques usuels.\nLes atouts\n- Un poste varié avec des missions intéressantes et diversifiées\n- L’opportunité de travailler au sein d’une entreprise dynamique et reconnue dans son domaine\n- Un environnement de travail stimulant, avec des équipements professionnels\n- Des conditions d’engagement attractives et d’excellentes prestations sociales\n- Une culture d’entreprise familiale, basée sur la proximité et l’esprit d’équipe\n- Une rémunération en adéquation avec vos compétences et vos responsabilités",
         "it": "Description du travail\nLe groupe EMIL EGGER est le leader suisse de la logistique des colis lourds. Plus de 210 collaborateurs sont employés dans les domaines des travaux de grutage, des transports spéciaux, des déménagements industriels et des plateformes élévatrices de location. Grâce à leur vaste savoir-faire spécialisé, ils élaborent chaque jour des solutions individuelles et innovantes pour les clients. Pour accompagner le développement de nos activités, nous renforçons actuellement notre département de la logistique lourde sur notre site d’Avenches.\nTâches\n- Planification, coordination et suivi des divers transports (convois exceptionnels, etc.)\n- Organisation des interventions de levage avec camions-grues et grues mobiles\n- Contacts directs avec les clients pour la planification et le suivi des opérations\n- Suivi des autorisations de transport et coordination avec les autorités compétentes\n- Gestion des chauffeurs et grutiers\n- Diverses tâches administratives liées au service transport\nVotre Profil\n- Expérience confirmée dans la planification et la disposition de transports.\n- Excellente connaissance de la géographie suisse et des réglementations liées au transport.\n- Capacité à gérer les priorités, le stress et les situations complexes avec calme et efficacité.\n- Personnalité dynamique, flexible, autonome et dotée d’un bon esprit d’équipe.\n- Bonnes connaissances de l’allemand\n- Bonne maîtrise des outils informatiques usuels.\nLes atouts\n- Un poste varié avec des missions intéressantes et diversifiées\n- L’opportunité de travailler au sein d’une entreprise dynamique et reconnue dans son domaine\n- Un environnement de travail stimulant, avec des équipements professionnels\n- Des conditions d’engagement attractives et d’excellentes prestations sociales\n- Une culture d’entreprise familiale, basée sur la proximité et l’esprit d’équipe\n- Une rémunération en adéquation avec vos compétences et vos responsabilités",
         "en": "Description du travail\nLe groupe EMIL EGGER est le leader suisse de la logistique des colis lourds. Plus de 210 collaborateurs sont employés dans les domaines des travaux de grutage, des transports spéciaux, des déménagements industriels et des plateformes élévatrices de location. Grâce à leur vaste savoir-faire spécialisé, ils élaborent chaque jour des solutions individuelles et innovantes pour les clients. Pour accompagner le développement de nos activités, nous renforçons actuellement notre département de la logistique lourde sur notre site d’Avenches.\nTâches\n- Planification, coordination et suivi des divers transports (convois exceptionnels, etc.)\n- Organisation des interventions de levage avec camions-grues et grues mobiles\n- Contacts directs avec les clients pour la planification et le suivi des opérations\n- Suivi des autorisations de transport et coordination avec les autorités compétentes\n- Gestion des chauffeurs et grutiers\n- Diverses tâches administratives liées au service transport\nVotre Profil\n- Expérience confirmée dans la planification et la disposition de transports.\n- Excellente connaissance de la géographie suisse et des réglementations liées au transport.\n- Capacité à gérer les priorités, le stress et les situations complexes avec calme et efficacité.\n- Personnalité dynamique, flexible, autonome et dotée d’un bon esprit d’équipe.\n- Bonnes connaissances de l’allemand\n- Bonne maîtrise des outils informatiques usuels.\nLes atouts\n- Un poste varié avec des missions intéressantes et diversifiées\n- L’opportunité de travailler au sein d’une entreprise dynamique et reconnue dans son domaine\n- Un environnement de travail stimulant, avec des équipements professionnels\n- Des conditions d’engagement attractives et d’excellentes prestations sociales\n- Une culture d’entreprise familiale, basée sur la proximité et l’esprit d’équipe\n- Une rémunération en adéquation avec vos compétences et vos responsabilités",
-        "de": "Description du travail\nLe groupe EMIL EGGER est le leader suisse de la logistique des colis lourds. Plus de 210 collaborateurs sont employés dans les domaines des travaux de grutage, des transports spéciaux, des déménagements industriels et des plateformes élévatrices de location. Grâce à leur vaste savoir-faire spécialisé, ils élaborent chaque jour des solutions individuelles et innovantes pour les clients. Pour accompagner le développement de nos activités, nous renforçons actuellement notre département de la logistique lourde sur notre site d’Avenches.\nTâches\n- Planification, coordination et suivi des divers transports (convois exceptionnels, etc.)\n- Organisation des interventions de levage avec camions-grues et grues mobiles\n- Contacts directs avec les clients pour la planification et le suivi des opérations\n- Suivi des autorisations de transport et coordination avec les autorités compétentes\n- Gestion des chauffeurs et grutiers\n- Diverses tâches administratives liées au service transport\nVotre Profil\n- Expérience confirmée dans la planification et la disposition de transports.\n- Excellente connaissance de la géographie suisse et des réglementations liées au transport.\n- Capacité à gérer les priorités, le stress et les situations complexes avec calme et efficacité.\n- Personnalité dynamique, flexible, autonome et dotée d’un bon esprit d’équipe.\n- Bonnes connaissances de l’allemand\n- Bonne maîtrise des outils informatiques usuels.\nLes atouts\n- Un poste varié avec des missions intéressantes et diversifiées\n- L’opportunité de travailler au sein d’une entreprise dynamique et reconnue dans son domaine\n- Un environnement de travail stimulant, avec des équipements professionnels\n- Des conditions d’engagement attractives et d’excellentes prestations sociales\n- Une culture d’entreprise familiale, basée sur la proximité et l’esprit d’équipe\n- Une rémunération en adéquation avec vos compétences et vos responsabilités"
+        "de": "Description du travail\nLe groupe EMIL EGGER est le leader suisse de la logistique des colis lourds. Plus de 210 collaborateurs sont employés dans les domaines des travaux de grutage, des transports spéciaux, des déménagements industriels et des plateformes élévatrices de location. Grâce à leur vaste savoir-faire spécialisé, ils élaborent chaque jour des solutions individuelles et innovantes pour les clients. Pour accompagner le développement de nos activités, nous renforçons actuellement notre département de la logistique lourde sur notre site d’Avenches.\nTâches\n- Planification, coordination et suivi des divers transports (convois exceptionnels, etc.)\n- Organisation des interventions de levage avec camions-grues et grues mobiles\n- Contacts directs avec les clients pour la planification et le suivi des opérations\n- Suivi des autorisations de transport et coordination avec les autorités compétentes\n- Gestion des chauffeurs et grutiers\n- Diverses tâches administratives liées au service transport\nVotre Profil\n- Expérience confirmée dans la planification et la disposition de transports.\n- Excellente connaissance de la géographie suisse et des réglementations liées au transport.\n- Capacité à gérer les priorités, le stress et les situations complexes avec calme et efficacité.\n- Personnalité dynamique, flexible, autonome et dotée d’un bon esprit d’équipe.\n- Bonnes connaissances de l’allemand\n- Bonne maîtrise des outils informatiques usuels.\nLes atouts\n- Un poste varié avec des missions intéressantes et diversifiées\n- L’opportunité de travailler au sein d’une entreprise dynamique et reconnue dans son domaine\n- Un environnement de travail stimulant, avec des équipements professionnels\n- Des conditions d’engagement attractives et d’excellentes prestations sociales\n- Une culture d’entreprise familiale, basée sur la proximité et l’esprit d’équipe\n- Une rémunération en adéquation avec vos compétences et vos responsabilités",
+        "fr": "Description du travail\nLe groupe EMIL EGGER est le leader suisse de la logistique des colis lourds. Plus de 210 collaborateurs sont employés dans les domaines des travaux de grutage, des transports spéciaux, des déménagements industriels et des plateformes élévatrices de location. Grâce à leur vaste savoir-faire spécialisé, ils élaborent chaque jour des solutions individuelles et innovantes pour les clients. Pour accompagner le développement de nos activités, nous renforçons actuellement notre département de la logistique lourde sur notre site d’Avenches.\nTâches\n- Planification, coordination et suivi des divers transports (convois exceptionnels, etc.)\n- Organisation des interventions de levage avec camions-grues et grues mobiles\n- Contacts directs avec les clients pour la planification et le suivi des opérations\n- Suivi des autorisations de transport et coordination avec les autorités compétentes\n- Gestion des chauffeurs et grutiers\n- Diverses tâches administratives liées au service transport\nVotre Profil\n- Expérience confirmée dans la planification et la disposition de transports.\n- Excellente connaissance de la géographie suisse et des réglementations liées au transport.\n- Capacité à gérer les priorités, le stress et les situations complexes avec calme et efficacité.\n- Personnalité dynamique, flexible, autonome et dotée d’un bon esprit d’équipe.\n- Bonnes connaissances de l’allemand\n- Bonne maîtrise des outils informatiques usuels.\nLes atouts\n- Un poste varié avec des missions intéressantes et diversifiées\n- L’opportunité de travailler au sein d’une entreprise dynamique et reconnue dans son domaine\n- Un environnement de travail stimulant, avec des équipements professionnels\n- Des conditions d’engagement attractives et d’excellentes prestations sociales\n- Une culture d’entreprise familiale, basée sur la proximité et l’esprit d’équipe\n- Une rémunération en adéquation avec vos compétences et vos responsabilités"
       },
       "location": "Avenches",
       "canton": "VD",
       "url": "https://www.ete.ch/jobs/disponent-transports-lourds-levages-h-f-3/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:11:58.545Z",
+      "crawledAt": "2026-12-19T21:06:31.740Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1936,10 +1936,11 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://www.ete.ch/jobs/disponent-transports-lourds-levages-h-f-3/",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
-      "needsRetranslation": true,
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "disponent-transports-lourds-038-levages-h-f-emil-egger-ag-avenches-bc67578c",
+        "disponent-transports-lourds-levages-m-w-d-emil-egger-ag-avenches"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "disponent-transports-lourds-038-levages-h-f-emil-egger-ag-avenches-bc67578c",
@@ -1952,10 +1953,8 @@
           "disponent-transports-lourds-038-levages-h-f-emil-egger-ag-avenches-bc67578c"
         ]
       },
-      "previousSlugs": [
-        "disponent-transports-lourds-038-levages-h-f-emil-egger-ag-avenches-bc67578c",
-        "disponent-transports-lourds-levages-m-w-d-emil-egger-ag-avenches"
-      ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-19T00:11:58.545Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -1972,9 +1971,8 @@
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T00:11:58.545Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:11:58.545Z"
+      "validThrough": "2027-03-19T21:06:31.740Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ete-73aae500dacd",
@@ -1991,29 +1989,29 @@
       "companyDomain": "ete.ch",
       "title": "Spécialiste en déménagements industriels (h/f)",
       "titleByLocale": {
-        "fr": "Spécialiste en déménagements industriels (h/f)",
         "it": "Specialista in traslochi industriali (m/f)",
         "en": "Industrial Relocation Specialist (m/f)",
-        "de": "Spezialist für industrielle Umzüge (m/w)"
+        "de": "Spezialist für industrielle Umzüge (m/w)",
+        "fr": "Spécialiste en déménagements industriels (h/f)"
       },
       "description": "Description du travail\nLe groupe EMIL EGGER est le leader suisse de la logistique des colis lourds. Plus de 210 collaborateurs sont employés dans les domaines des travaux de grutage, des transports spéciaux, des déménagements industriels et des plateformes élévatrices de location. Grâce à leur vaste savoir-faire spécialisé, ils élaborent chaque jour des solutions individuelles et innovantes pour les clients. Pour accompagner le développement de nos activités, nous renforçons actuellement notre département de la logistique lourde sur notre site d’Avenches.\nTâches\n- Participer aux opérations de déménagement industriel, ainsi qu’au montage et au démontage de machines, d’installations et d’équipements industriels.\n- Effectuer les travaux de démontage, de manutention, de conditionnement et de transport de machines et d’installations.\n- Utiliser des équipements de manutention, des outils et du matériel technique adaptés aux différentes interventions.\n- Contribuer à la préparation et à l’exécution des opérations, dans le respect des consignes de sécurité et des exigences de qualité.\n- Collaborer étroitement avec les chefs de projet, les responsables logistiques, les planificateurs et les autres intervenants.\n- Représenter notre entreprise avec professionnalisme auprès de nos clients et contribuer à leur entière satisfaction.\nVotre Profil\n- Formation professionnelle technique de base (mécanicien, charpentier, monteur ou formation équivalente).\n- Expérience confirmée dans la manutention de charges lourdes et la manipulation d’équipements techniques.\n- Excellente habileté manuelle et bonne compréhension technique.\n- Bonne condition physique et résistance à l’effort.\n- Esprit d’équipe, sens des responsabilités et attitude positive.\n- Méthode de travail rigoureuse, réfléchie et fiable.\n- Aisance dans les relations avec la clientèle et sens du service.\n- Permis de conduire catégorie B indispensable, permis catégorie C, un atout.\nLes atouts\n- Un poste varié avec des missions intéressantes et diversifiées\n- L’opportunité de travailler au sein d’une entreprise dynamique et reconnue dans son domaine\n- Un environnement de travail stimulant, avec des équipements professionnels\n- Des conditions d’engagement attractives et d’excellentes prestations sociales\n- Une culture d’entreprise familiale, basée sur la proximité et l’esprit d’équipe\n- Une rémunération en adéquation avec vos compétences et vos responsabilités",
       "descriptionByLocale": {
-        "fr": "Description du travail\nLe groupe EMIL EGGER est le leader suisse de la logistique des colis lourds. Plus de 210 collaborateurs sont employés dans les domaines des travaux de grutage, des transports spéciaux, des déménagements industriels et des plateformes élévatrices de location. Grâce à leur vaste savoir-faire spécialisé, ils élaborent chaque jour des solutions individuelles et innovantes pour les clients. Pour accompagner le développement de nos activités, nous renforçons actuellement notre département de la logistique lourde sur notre site d’Avenches.\nTâches\n- Participer aux opérations de déménagement industriel, ainsi qu’au montage et au démontage de machines, d’installations et d’équipements industriels.\n- Effectuer les travaux de démontage, de manutention, de conditionnement et de transport de machines et d’installations.\n- Utiliser des équipements de manutention, des outils et du matériel technique adaptés aux différentes interventions.\n- Contribuer à la préparation et à l’exécution des opérations, dans le respect des consignes de sécurité et des exigences de qualité.\n- Collaborer étroitement avec les chefs de projet, les responsables logistiques, les planificateurs et les autres intervenants.\n- Représenter notre entreprise avec professionnalisme auprès de nos clients et contribuer à leur entière satisfaction.\nVotre Profil\n- Formation professionnelle technique de base (mécanicien, charpentier, monteur ou formation équivalente).\n- Expérience confirmée dans la manutention de charges lourdes et la manipulation d’équipements techniques.\n- Excellente habileté manuelle et bonne compréhension technique.\n- Bonne condition physique et résistance à l’effort.\n- Esprit d’équipe, sens des responsabilités et attitude positive.\n- Méthode de travail rigoureuse, réfléchie et fiable.\n- Aisance dans les relations avec la clientèle et sens du service.\n- Permis de conduire catégorie B indispensable, permis catégorie C, un atout.\nLes atouts\n- Un poste varié avec des missions intéressantes et diversifiées\n- L’opportunité de travailler au sein d’une entreprise dynamique et reconnue dans son domaine\n- Un environnement de travail stimulant, avec des équipements professionnels\n- Des conditions d’engagement attractives et d’excellentes prestations sociales\n- Une culture d’entreprise familiale, basée sur la proximité et l’esprit d’équipe\n- Une rémunération en adéquation avec vos compétences et vos responsabilités",
         "it": "Description du travail\nLe groupe EMIL EGGER est le leader suisse de la logistique des colis lourds. Plus de 210 collaborateurs sont employés dans les domaines des travaux de grutage, des transports spéciaux, des déménagements industriels et des plateformes élévatrices de location. Grâce à leur vaste savoir-faire spécialisé, ils élaborent chaque jour des solutions individuelles et innovantes pour les clients. Pour accompagner le développement de nos activités, nous renforçons actuellement notre département de la logistique lourde sur notre site d’Avenches.\nTâches\n- Participer aux opérations de déménagement industriel, ainsi qu’au montage et au démontage de machines, d’installations et d’équipements industriels.\n- Effectuer les travaux de démontage, de manutention, de conditionnement et de transport de machines et d’installations.\n- Utiliser des équipements de manutention, des outils et du matériel technique adaptés aux différentes interventions.\n- Contribuer à la préparation et à l’exécution des opérations, dans le respect des consignes de sécurité et des exigences de qualité.\n- Collaborer étroitement avec les chefs de projet, les responsables logistiques, les planificateurs et les autres intervenants.\n- Représenter notre entreprise avec professionnalisme auprès de nos clients et contribuer à leur entière satisfaction.\nVotre Profil\n- Formation professionnelle technique de base (mécanicien, charpentier, monteur ou formation équivalente).\n- Expérience confirmée dans la manutention de charges lourdes et la manipulation d’équipements techniques.\n- Excellente habileté manuelle et bonne compréhension technique.\n- Bonne condition physique et résistance à l’effort.\n- Esprit d’équipe, sens des responsabilités et attitude positive.\n- Méthode de travail rigoureuse, réfléchie et fiable.\n- Aisance dans les relations avec la clientèle et sens du service.\n- Permis de conduire catégorie B indispensable, permis catégorie C, un atout.\nLes atouts\n- Un poste varié avec des missions intéressantes et diversifiées\n- L’opportunité de travailler au sein d’une entreprise dynamique et reconnue dans son domaine\n- Un environnement de travail stimulant, avec des équipements professionnels\n- Des conditions d’engagement attractives et d’excellentes prestations sociales\n- Une culture d’entreprise familiale, basée sur la proximité et l’esprit d’équipe\n- Une rémunération en adéquation avec vos compétences et vos responsabilités",
         "en": "Description du travail\nLe groupe EMIL EGGER est le leader suisse de la logistique des colis lourds. Plus de 210 collaborateurs sont employés dans les domaines des travaux de grutage, des transports spéciaux, des déménagements industriels et des plateformes élévatrices de location. Grâce à leur vaste savoir-faire spécialisé, ils élaborent chaque jour des solutions individuelles et innovantes pour les clients. Pour accompagner le développement de nos activités, nous renforçons actuellement notre département de la logistique lourde sur notre site d’Avenches.\nTâches\n- Participer aux opérations de déménagement industriel, ainsi qu’au montage et au démontage de machines, d’installations et d’équipements industriels.\n- Effectuer les travaux de démontage, de manutention, de conditionnement et de transport de machines et d’installations.\n- Utiliser des équipements de manutention, des outils et du matériel technique adaptés aux différentes interventions.\n- Contribuer à la préparation et à l’exécution des opérations, dans le respect des consignes de sécurité et des exigences de qualité.\n- Collaborer étroitement avec les chefs de projet, les responsables logistiques, les planificateurs et les autres intervenants.\n- Représenter notre entreprise avec professionnalisme auprès de nos clients et contribuer à leur entière satisfaction.\nVotre Profil\n- Formation professionnelle technique de base (mécanicien, charpentier, monteur ou formation équivalente).\n- Expérience confirmée dans la manutention de charges lourdes et la manipulation d’équipements techniques.\n- Excellente habileté manuelle et bonne compréhension technique.\n- Bonne condition physique et résistance à l’effort.\n- Esprit d’équipe, sens des responsabilités et attitude positive.\n- Méthode de travail rigoureuse, réfléchie et fiable.\n- Aisance dans les relations avec la clientèle et sens du service.\n- Permis de conduire catégorie B indispensable, permis catégorie C, un atout.\nLes atouts\n- Un poste varié avec des missions intéressantes et diversifiées\n- L’opportunité de travailler au sein d’une entreprise dynamique et reconnue dans son domaine\n- Un environnement de travail stimulant, avec des équipements professionnels\n- Des conditions d’engagement attractives et d’excellentes prestations sociales\n- Une culture d’entreprise familiale, basée sur la proximité et l’esprit d’équipe\n- Une rémunération en adéquation avec vos compétences et vos responsabilités",
-        "de": "Description du travail\nLe groupe EMIL EGGER est le leader suisse de la logistique des colis lourds. Plus de 210 collaborateurs sont employés dans les domaines des travaux de grutage, des transports spéciaux, des déménagements industriels et des plateformes élévatrices de location. Grâce à leur vaste savoir-faire spécialisé, ils élaborent chaque jour des solutions individuelles et innovantes pour les clients. Pour accompagner le développement de nos activités, nous renforçons actuellement notre département de la logistique lourde sur notre site d’Avenches.\nTâches\n- Participer aux opérations de déménagement industriel, ainsi qu’au montage et au démontage de machines, d’installations et d’équipements industriels.\n- Effectuer les travaux de démontage, de manutention, de conditionnement et de transport de machines et d’installations.\n- Utiliser des équipements de manutention, des outils et du matériel technique adaptés aux différentes interventions.\n- Contribuer à la préparation et à l’exécution des opérations, dans le respect des consignes de sécurité et des exigences de qualité.\n- Collaborer étroitement avec les chefs de projet, les responsables logistiques, les planificateurs et les autres intervenants.\n- Représenter notre entreprise avec professionnalisme auprès de nos clients et contribuer à leur entière satisfaction.\nVotre Profil\n- Formation professionnelle technique de base (mécanicien, charpentier, monteur ou formation équivalente).\n- Expérience confirmée dans la manutention de charges lourdes et la manipulation d’équipements techniques.\n- Excellente habileté manuelle et bonne compréhension technique.\n- Bonne condition physique et résistance à l’effort.\n- Esprit d’équipe, sens des responsabilités et attitude positive.\n- Méthode de travail rigoureuse, réfléchie et fiable.\n- Aisance dans les relations avec la clientèle et sens du service.\n- Permis de conduire catégorie B indispensable, permis catégorie C, un atout.\nLes atouts\n- Un poste varié avec des missions intéressantes et diversifiées\n- L’opportunité de travailler au sein d’une entreprise dynamique et reconnue dans son domaine\n- Un environnement de travail stimulant, avec des équipements professionnels\n- Des conditions d’engagement attractives et d’excellentes prestations sociales\n- Une culture d’entreprise familiale, basée sur la proximité et l’esprit d’équipe\n- Une rémunération en adéquation avec vos compétences et vos responsabilités"
+        "de": "Description du travail\nLe groupe EMIL EGGER est le leader suisse de la logistique des colis lourds. Plus de 210 collaborateurs sont employés dans les domaines des travaux de grutage, des transports spéciaux, des déménagements industriels et des plateformes élévatrices de location. Grâce à leur vaste savoir-faire spécialisé, ils élaborent chaque jour des solutions individuelles et innovantes pour les clients. Pour accompagner le développement de nos activités, nous renforçons actuellement notre département de la logistique lourde sur notre site d’Avenches.\nTâches\n- Participer aux opérations de déménagement industriel, ainsi qu’au montage et au démontage de machines, d’installations et d’équipements industriels.\n- Effectuer les travaux de démontage, de manutention, de conditionnement et de transport de machines et d’installations.\n- Utiliser des équipements de manutention, des outils et du matériel technique adaptés aux différentes interventions.\n- Contribuer à la préparation et à l’exécution des opérations, dans le respect des consignes de sécurité et des exigences de qualité.\n- Collaborer étroitement avec les chefs de projet, les responsables logistiques, les planificateurs et les autres intervenants.\n- Représenter notre entreprise avec professionnalisme auprès de nos clients et contribuer à leur entière satisfaction.\nVotre Profil\n- Formation professionnelle technique de base (mécanicien, charpentier, monteur ou formation équivalente).\n- Expérience confirmée dans la manutention de charges lourdes et la manipulation d’équipements techniques.\n- Excellente habileté manuelle et bonne compréhension technique.\n- Bonne condition physique et résistance à l’effort.\n- Esprit d’équipe, sens des responsabilités et attitude positive.\n- Méthode de travail rigoureuse, réfléchie et fiable.\n- Aisance dans les relations avec la clientèle et sens du service.\n- Permis de conduire catégorie B indispensable, permis catégorie C, un atout.\nLes atouts\n- Un poste varié avec des missions intéressantes et diversifiées\n- L’opportunité de travailler au sein d’une entreprise dynamique et reconnue dans son domaine\n- Un environnement de travail stimulant, avec des équipements professionnels\n- Des conditions d’engagement attractives et d’excellentes prestations sociales\n- Une culture d’entreprise familiale, basée sur la proximité et l’esprit d’équipe\n- Une rémunération en adéquation avec vos compétences et vos responsabilités",
+        "fr": "Description du travail\nLe groupe EMIL EGGER est le leader suisse de la logistique des colis lourds. Plus de 210 collaborateurs sont employés dans les domaines des travaux de grutage, des transports spéciaux, des déménagements industriels et des plateformes élévatrices de location. Grâce à leur vaste savoir-faire spécialisé, ils élaborent chaque jour des solutions individuelles et innovantes pour les clients. Pour accompagner le développement de nos activités, nous renforçons actuellement notre département de la logistique lourde sur notre site d’Avenches.\nTâches\n- Participer aux opérations de déménagement industriel, ainsi qu’au montage et au démontage de machines, d’installations et d’équipements industriels.\n- Effectuer les travaux de démontage, de manutention, de conditionnement et de transport de machines et d’installations.\n- Utiliser des équipements de manutention, des outils et du matériel technique adaptés aux différentes interventions.\n- Contribuer à la préparation et à l’exécution des opérations, dans le respect des consignes de sécurité et des exigences de qualité.\n- Collaborer étroitement avec les chefs de projet, les responsables logistiques, les planificateurs et les autres intervenants.\n- Représenter notre entreprise avec professionnalisme auprès de nos clients et contribuer à leur entière satisfaction.\nVotre Profil\n- Formation professionnelle technique de base (mécanicien, charpentier, monteur ou formation équivalente).\n- Expérience confirmée dans la manutention de charges lourdes et la manipulation d’équipements techniques.\n- Excellente habileté manuelle et bonne compréhension technique.\n- Bonne condition physique et résistance à l’effort.\n- Esprit d’équipe, sens des responsabilités et attitude positive.\n- Méthode de travail rigoureuse, réfléchie et fiable.\n- Aisance dans les relations avec la clientèle et sens du service.\n- Permis de conduire catégorie B indispensable, permis catégorie C, un atout.\nLes atouts\n- Un poste varié avec des missions intéressantes et diversifiées\n- L’opportunité de travailler au sein d’une entreprise dynamique et reconnue dans son domaine\n- Un environnement de travail stimulant, avec des équipements professionnels\n- Des conditions d’engagement attractives et d’excellentes prestations sociales\n- Une culture d’entreprise familiale, basée sur la proximité et l’esprit d’équipe\n- Une rémunération en adéquation avec vos compétences et vos responsabilités"
       },
       "location": "Avenches",
       "canton": "VD",
       "url": "https://www.ete.ch/jobs/specialiste-en-demenagements-industriels-h-f-7/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:11:58.543Z",
+      "crawledAt": "2026-12-19T21:06:31.739Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -2025,29 +2023,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://www.ete.ch/jobs/specialiste-en-demenagements-industriels-h-f-7/",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
-      "needsRetranslation": true,
-      "salaryMin": 60500,
-      "salaryMax": 91500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1580",
-      "streetAddress": "Avenches",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T00:11:58.543Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:11:58.543Z",
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "specialiste-en-demenagements-industriels-h-f-emil-egger-ag-avenches-73aae500"
@@ -2058,7 +2034,27 @@
         "de": [
           "specialiste-en-demenagements-industriels-h-f-emil-egger-ag-avenches-73aae500"
         ]
-      }
+      },
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-19T00:11:58.543Z",
+      "salaryMin": 71000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 71000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1580",
+      "streetAddress": "Avenches",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-19T21:06:31.739Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ete-0b57b0906269",
@@ -2092,7 +2088,7 @@
       "url": "https://www.ete.ch/jobs/chauffeur-chauffeuse-fuer-kat-c-e-als-springer-mit-erfahrung-im-spezialtransport-4/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.542Z",
+      "crawledAt": "2026-12-19T21:06:31.738Z",
       "addressLocality": "Bassersdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2144,7 +2140,7 @@
       "postalCode": "8303",
       "streetAddress": "Bassersdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T00:11:58.542Z",
+      "validThrough": "2027-03-18T21:06:31.738Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2179,7 +2175,7 @@
       "url": "https://www.ete.ch/jobs/chauffeur-kat-c-e-fuer-rangier-und-umschlagtaetigkeiten-dauerhafte-nachtschicht/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.540Z",
+      "crawledAt": "2026-12-19T21:06:31.737Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2230,7 +2226,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:11:58.540Z",
+      "validThrough": "2027-01-18T21:06:31.737Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2265,12 +2261,12 @@
       "url": "https://www.ete.ch/jobs/pneukranfahrer-in-100-6/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.539Z",
+      "crawledAt": "2026-12-19T21:06:31.736Z",
       "addressLocality": "Bassersdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -2295,23 +2291,23 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:25:49.003Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 83000,
+          "maxValue": 126000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8303",
       "streetAddress": "Bassersdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T00:11:58.539Z",
+      "validThrough": "2027-02-16T21:06:31.736Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2346,12 +2342,12 @@
       "url": "https://www.ete.ch/jobs/pneukranfahrer-in-100-5/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.538Z",
+      "crawledAt": "2026-12-19T21:06:31.735Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -2376,23 +2372,23 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:25:49.002Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 67000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 67000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T00:11:58.538Z",
+      "validThrough": "2027-02-16T21:06:31.735Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2427,7 +2423,7 @@
       "url": "https://www.ete.ch/jobs/chauffeur-chauffeuse-kat-c-e-4/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.537Z",
+      "crawledAt": "2026-12-19T21:06:31.734Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2478,7 +2474,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:11:58.537Z",
+      "validThrough": "2027-01-18T21:06:31.734Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2513,7 +2509,7 @@
       "url": "https://www.ete.ch/jobs/quereinsteiger-in-fuer-kat-c-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.536Z",
+      "crawledAt": "2026-12-19T21:06:31.733Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2567,7 +2563,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:11:58.536Z",
+      "validThrough": "2027-01-18T21:06:31.733Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2602,12 +2598,12 @@
       "url": "https://www.ete.ch/jobs/disponent-in-arbeits-und-hebebuehnen-100-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.534Z",
+      "crawledAt": "2026-12-19T21:06:31.731Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -2637,23 +2633,23 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:25:49.001Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 67000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 67000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T00:11:58.534Z",
+      "validThrough": "2027-02-16T21:06:31.731Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2688,12 +2684,12 @@
       "url": "https://www.ete.ch/jobs/lkw-mechaniker-in-80-100/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.532Z",
+      "crawledAt": "2026-12-19T21:06:31.729Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -2726,23 +2722,23 @@
         "lkw-mechaniker-in-80-100-emil-egger-ag-st-gallen-a74ebdca"
       ],
       "firstSeenAt": "2026-08-23T21:34:39.144Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 67000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 67000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:11:58.532Z",
+      "validThrough": "2027-01-18T21:06:31.729Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2777,12 +2773,12 @@
       "url": "https://www.ete.ch/jobs/werkstatt-monteur-in-100-werkstatt-bereitstellung-und-unterhalt/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.531Z",
+      "crawledAt": "2026-12-19T21:06:31.728Z",
       "addressLocality": "Bassersdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -2812,23 +2808,23 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:17:32.700Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 83000,
+          "maxValue": 126000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8303",
       "streetAddress": "Bassersdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T00:11:58.531Z",
+      "validThrough": "2027-01-19T21:06:31.728Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2863,7 +2859,7 @@
       "url": "https://www.ete.ch/jobs/lehre-zum-strassentransportfachfrau-mann-efz-start-ab-sommer-2027-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.528Z",
+      "crawledAt": "2026-12-19T21:06:31.726Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -2915,7 +2911,7 @@
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:11:58.528Z",
+      "validThrough": "2027-01-18T21:06:31.726Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2950,7 +2946,7 @@
       "url": "https://www.ete.ch/jobs/lehre-zum-strassentransportfachfrau-mann-efz-start-ab-sommer-2027/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.526Z",
+      "crawledAt": "2026-12-19T21:06:31.725Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -3006,7 +3002,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:11:58.526Z",
+      "validThrough": "2027-01-18T21:06:31.725Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3041,7 +3037,7 @@
       "url": "https://www.ete.ch/jobs/verkaufsmitarbeiter-im-aussendienst-stueckgut-logistik-80-100-m-w/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.525Z",
+      "crawledAt": "2026-12-19T21:06:31.724Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -3090,7 +3086,7 @@
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:11:58.525Z",
+      "validThrough": "2027-01-18T21:06:31.724Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3125,12 +3121,12 @@
       "url": "https://www.ete.ch/jobs/lkw-mechaniker-m-w-d-100-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.523Z",
+      "crawledAt": "2026-12-19T21:06:31.722Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -3158,23 +3154,23 @@
         ]
       },
       "firstSeenAt": "2026-11-16T21:23:07.606Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T00:11:58.523Z",
+      "validThrough": "2027-02-15T21:06:31.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3209,12 +3205,12 @@
       "url": "https://www.ete.ch/jobs/automaticien-maintenance-infrastructures-h-f/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:11:58.521Z",
+      "crawledAt": "2026-12-19T21:06:31.720Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -3258,23 +3254,23 @@
         ]
       },
       "firstSeenAt": "2026-12-15T05:57:36.786Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 71000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 71000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T00:11:58.521Z",
+      "validThrough": "2027-03-15T21:06:31.720Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3309,12 +3305,12 @@
       "url": "https://www.ete.ch/jobs/chauffeur-chauffeuse-kat-c-e-100-maschinenumzuege-spezialtransporte-100/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:58.518Z",
+      "crawledAt": "2026-12-19T21:06:31.718Z",
       "addressLocality": "Bassersdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -3349,23 +3345,23 @@
         ]
       },
       "firstSeenAt": "2026-09-11T23:12:03.618Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 83000,
+          "maxValue": 126000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8303",
       "streetAddress": "Bassersdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:11:58.518Z",
+      "validThrough": "2027-01-18T21:06:31.718Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3400,12 +3396,12 @@
       "url": "https://www.ete.ch/jobs/chauffeur-camion-grue-h-f-13/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:11:58.514Z",
+      "crawledAt": "2026-12-19T21:06:31.714Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -3433,23 +3429,23 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:27:50.102Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 71000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 71000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T00:11:58.514Z",
+      "validThrough": "2027-03-09T21:06:31.714Z",
       "validThroughSource": "last-observed-window"
     }
   ]
