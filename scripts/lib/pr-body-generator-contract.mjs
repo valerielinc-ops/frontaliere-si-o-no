@@ -111,7 +111,8 @@ function labelNames(labels) {
 /**
  * Titoli delle issue che un monitor chiude da sé sulla misura, e che quindi un
  * merge non deve chiudere. Le famiglie attive sono gli esatti titoli tracking
- * e revenue, ammessi solo con le rispettive label monitor, `[crawler-health] <slug>: …`,
+ * e revenue, risolti per titolo (le label instradano l'apertura ma non sono
+ * necessarie al resolver), `[crawler-health] <slug>: …`,
  * risolta da `crawler-health-monitor.yml`; `Cloud Function error: <name>`,
  * risolta da `cloud-function-error-issue-sync.mjs` dopo una lettura completa e
  * pulita; `Crawler Failure: Run <slug>`, risolta dal reconciler dopo aver
