@@ -2911,6 +2911,62 @@ describe('portal agentic fallback: the candidate’s Swiss status and nationalit
     expect(page.goto).not.toHaveBeenCalled();
   });
 
+  it('treats the Concorsi candidatura online CTA as guarded entry navigation only', async () => {
+    const label = 'candidatura online »';
+    const button = { button: true, name: label, submits: false, leaves: false, inList: false, editable: false, tag: 'button', inputType: '' };
+    const action = act({ ref: 'e1', action: 'click', value: label });
+
+    expect(refusal(action, { ...button, inForm: false }, { allowApplicationEntry: true })).toBe('');
+    expect(refusal(action, { ...button, inForm: false })).toBe('final_submit_reserved');
+    expect(refusal(action, { ...button, inForm: true }, { allowApplicationEntry: true })).toBe('final_submit_reserved');
+    expect(refusal(action, { ...button, name: 'candidatura', inForm: false }, { allowApplicationEntry: true }))
+      .toBe('final_submit_reserved');
+    expect(refusal(action, { ...button, name: 'invia candidatura', inForm: false }, { allowApplicationEntry: true }))
+      .toBe('final_submit_reserved');
+
+    let clicks = 0;
+    let round = 0;
+    const locator = {
+      evaluate: async (operation: any) => operation.name === 'allowAgentApplicationEntryClickInPage'
+        ? true
+        : {
+          name: label, button: true, tag: 'button', inputType: '', editable: false,
+          inList: false, submits: false, leaves: false, inForm: false, formAction: '', href: '',
+        },
+      click: async () => { clicks += 1; },
+    };
+    const page: any = {
+      url: () => 'https://www.concorsi.ti.ch/',
+      title: async () => 'Concorsi pubblici',
+      content: async () => '<main></main>',
+      ariaSnapshot: async () => `- button "${label}" [ref=e1]`,
+      waitForLoadState: async () => {},
+      waitForTimeout: async () => {},
+      isClosed: () => false,
+      evaluate: async () => false,
+      locator: () => locator,
+    };
+    const result = await completeWithAgent({
+      page,
+      hint: 'application_stage_unknown',
+      candidate: null,
+      candidateLocale: 'it',
+      allowApplicationEntry: true,
+      maxRounds: 2,
+      codex: async () => {
+        round += 1;
+        if (round === 1) return turn('ACT', [action]);
+        return { ...turn('PARKED'), reason: 'test stopped after application entry' };
+      },
+    });
+
+    expect(result.status).toBe('PARKED');
+    expect(result.submitRef).toBeUndefined();
+    expect(result.enteredApplicationEntry).toBe(true);
+    expect(result.evidence.rounds[0].actions).toContainEqual(expect.objectContaining({ action: 'click', ok: true }));
+    expect(clicks).toBe(1);
+  });
+
   it('never turns a CAPTCHA verification challenge into a candidate question', async () => {
     const prompt = agentSystemPrompt('it', { navigationEnabled: true });
     expect(prompt).toMatch(/PARKED:\s*captcha/i);
