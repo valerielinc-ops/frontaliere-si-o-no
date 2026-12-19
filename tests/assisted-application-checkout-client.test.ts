@@ -3,11 +3,20 @@ import {
   ASSISTED_CHECKOUT_WARM_INTERVAL_MS,
   checkAssistedApplicationFit,
   createAssistedApplicationCheckout,
+  ensureAssistedApplicationAuth,
   getAssistedApplicationCheckoutErrorCode,
   isAssistedPaymentStartedResponse,
+  preloadAssistedApplicationAuth,
   shouldReplacePaymentWithFitVerdict,
   warmAssistedApplicationCheckout,
 } from '../services/assistedApplicationCheckout';
+
+const firebaseAuth = vi.hoisted(() => ({
+  getAuth: vi.fn(),
+  signInAnonymously: vi.fn(),
+}));
+vi.mock('firebase/auth', () => firebaseAuth);
+vi.mock('@/services/firebase', () => ({ getApp: vi.fn(async () => ({})) }));
 
 const fetchMock = vi.fn(async () => ({
   ok: true,
@@ -236,5 +245,23 @@ describe('assisted application checkout warm-up', () => {
     fetchMock.mockClear();
     expect(warmAssistedApplicationCheckout(4_100_000_000_000)).toBe(false);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('assisted application auth warm-up', () => {
+  it('restores the session without signing in anonymously or creating a checkout', async () => {
+    vi.stubGlobal('window', {});
+    const auth = { currentUser: null, authStateReady: vi.fn(async () => undefined) };
+    const anonymousUser = { uid: 'anonymous-fixture' };
+    firebaseAuth.getAuth.mockReturnValue(auth);
+    firebaseAuth.signInAnonymously.mockResolvedValue({ user: anonymousUser });
+
+    await preloadAssistedApplicationAuth();
+    expect(auth.authStateReady).toHaveBeenCalledOnce();
+    expect(firebaseAuth.signInAnonymously).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await expect(ensureAssistedApplicationAuth()).resolves.toBe(anonymousUser);
+    expect(firebaseAuth.signInAnonymously).toHaveBeenCalledExactlyOnceWith(auth);
   });
 });
