@@ -141,3 +141,8 @@ it('Ferrari, Dionea e Villa Castagnola fermano il corpo al ruolo successivo', ()
   expect(split('villa-castagnola', '<div><div><h2>Posizioni vacanti</h2></div><div><div><h3>Ruolo A</h3><div><p>desc A</p></div></div><div><h3>Ruolo B</h3><div><p>desc B</p></div></div></div></div>')
     .map((row: { title: string; body: string }) => [row.title, row.body])).toEqual([['Ruolo A', 'desc A'], ['Ruolo B', 'desc B']]);
 });
+
+it('toglie solo gli elementi style veri, non il testo `<style>` dentro uno script', () => {
+  const html = '<script>const sample = "<style>";</script><div class="_text"><h2 class="wp-block-heading">Ruolo A</h2><p>desc A</p></div><style>.x{}</style >';
+  expect(parseEmployerListings('ferrari-industria', html).map((row: { title: string }) => row.title)).toEqual(['Ruolo A']);
+});

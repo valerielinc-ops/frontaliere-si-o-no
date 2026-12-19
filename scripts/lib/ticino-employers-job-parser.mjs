@@ -14,9 +14,14 @@ import { TICINO_COMUNI_AGENT_TOKEN, TICINO_COMUNI_USER_AGENT } from './ticino-co
 const virtualConsole = new VirtualConsole();
 const spontaneous = /\b(?:auto.?candidatura|candidatur[ae] spontane[ae])\b/i;
 
+// Commenti e script passano cosi' come sono: un `<style>` citato dentro uno script non deve far cancellare il markup fino al `</style>` vero.
+function withoutStyleElements(html) {
+  return String(html).replace(/<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script\s*>|<style\b[\s\S]*?<\/style\s*>/gi, (match) => (/^<style/i.test(match) ? '' : match));
+}
+
 function withDocument(html, read) {
   // Le regole CSS inline non servono e alcuni CMS ne emettono di non analizzabili da jsdom.
-  const { window } = new JSDOM(String(html).replace(/<style\b[\s\S]*?<\/style>/gi, ''), { virtualConsole });
+  const { window } = new JSDOM(withoutStyleElements(html), { virtualConsole });
   try {
     return read(window.document);
   } finally {
