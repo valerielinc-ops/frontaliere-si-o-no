@@ -66,6 +66,7 @@ const PORTAL_STOP_DIAGNOSTIC_COUNTS = [
   'errorCount',
   'ctaCandidateCount',
   'ctaOwnedCount',
+  'ctaConflictCount',
   'ctaAmbiguousCount',
   'ctaHop',
 ];
@@ -412,7 +413,8 @@ export function stopIssue(report, runUrl = '') {
       `- **CTA selezionata:** corrisponde all’entry owned: ${yesNo(diagnostics.selectedActionMatchesOwnedEntry)}`,
       `- **Conteggi:** ${[
         ['campi', diagnostics.fieldCount], ['pulsanti', diagnostics.buttonCount], ['errori', diagnostics.errorCount],
-        ['CTA candidate', diagnostics.ctaCandidateCount], ['CTA owned', diagnostics.ctaOwnedCount], ['CTA ambigue', diagnostics.ctaAmbiguousCount],
+        ['CTA candidate', diagnostics.ctaCandidateCount], ['CTA owned', diagnostics.ctaOwnedCount],
+        ['CTA in conflitto', diagnostics.ctaConflictCount], ['CTA ambigue', diagnostics.ctaAmbiguousCount],
       ].filter(([, value]) => Number.isSafeInteger(value)).map(([label, value]) => `${label}=${value}`).join(' · ') || 'non disponibili'}`,
     ] : []),
     ...(report.receipt ? [

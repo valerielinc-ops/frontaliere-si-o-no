@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bindingDiagnosticInputs, formPostingMatch, portalCtaDiagnosticCounts, portalStopDiagnosticsFrom, retainPortalNavigationDiagnostics, stopReportFrom } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { bindingDiagnosticInputs, formPostingMatch, namesAnotherEmployer, portalCtaDiagnosticCounts, portalCtaSelectionMatchesOwnedEntry, portalStopDiagnosticsFrom, retainPortalNavigationDiagnostics, stopReportFrom } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { redactStopReport, sanitizePortalStopDiagnostics, stopIssue } from '../scripts/assisted-application/lib/portal/stop-report.mjs';
 
 // Synthetic SuccessFactors session form of a city posting (public posting data, no candidate data).
@@ -93,6 +93,41 @@ describe('public stop report', () => {
       ownedEntries: [conflictedOwned, owned],
       conflictingEntries: new Set([conflictedOwned]),
     })).toEqual({ candidateCount: 3, ownedCount: 1, conflictCount: 1, ambiguousCount: 1 });
+  });
+
+  it('keeps an exact apply-route CTA with conflicting employer context out of the owned binding', () => {
+    const selected = { href: applyUrl, vacancyContext: 'Bewerbung bei Siemens AG' };
+    const conflicts = new Set([selected]);
+    expect(namesAnotherEmployer(selected.vacancyContext, job)).toBe(true);
+
+    const counts = portalCtaDiagnosticCounts({ controls: [selected], ownedEntries: [selected], conflictingEntries: conflicts });
+    expect(counts).toEqual({ candidateCount: 1, ownedCount: 0, conflictCount: 1, ambiguousCount: 0 });
+    expect(portalCtaSelectionMatchesOwnedEntry(selected, [selected], conflicts)).toBe(false);
+
+    const diagnostics = portalStopDiagnosticsFrom({
+      url: applyUrl,
+      reason: 'application_stage_unknown',
+      snapshot: { url: applyUrl, fields: [], buttons: [], links: [], errors: [] },
+      evidence: { postingMatch: 'match' },
+      applyUrl,
+      postingUrl,
+      applicationEntryUrl: applyUrl,
+      sourceProtocol: 'successfactors',
+      postingEntryProven: true,
+      applicationEntryProven: true,
+      cta: {
+        ctaCandidateCount: counts.candidateCount,
+        ctaOwnedCount: counts.ownedCount,
+        ctaConflictCount: counts.conflictCount,
+        ctaAmbiguousCount: counts.ambiguousCount,
+        selectedActionEvaluated: true,
+        selectedActionMatchesOwnedEntry: false,
+      },
+    });
+    expect(diagnostics).toMatchObject({
+      ctaBinding: 'ambiguous', ctaCandidateCount: 1, ctaOwnedCount: 0,
+      ctaConflictCount: 1, ctaAmbiguousCount: 0, selectedActionMatchesOwnedEntry: false,
+    });
   });
 
   it('keeps stale posting matches unknown when the current application route is not source-bound', () => {
@@ -199,6 +234,7 @@ describe('public stop report', () => {
         errorCount: 0,
         ctaCandidateCount: 2,
         ctaOwnedCount: 1,
+        ctaConflictCount: 0,
         ctaAmbiguousCount: 1,
         url: 'https://secret.example/apply?candidate=private',
         title: 'Private posting title',
@@ -215,7 +251,7 @@ describe('public stop report', () => {
       applicationSurface: true, postingEntryProven: true, applicationEntryProven: true,
       finalClickAttempted: false, selectedActionMatchesOwnedEntry: true, postClickObserved: true,
       fieldCount: 30, buttonCount: 3, errorCount: 0,
-      ctaCandidateCount: 2, ctaOwnedCount: 1, ctaAmbiguousCount: 1,
+      ctaCandidateCount: 2, ctaOwnedCount: 1, ctaConflictCount: 0, ctaAmbiguousCount: 1,
     });
     expect(issue.description).toContain('Diagnostica tecnica candidate-free');
     expect(serialized).not.toMatch(/secret\.example|candidate=private|Private posting title|private-id/);
@@ -233,6 +269,7 @@ describe('public stop report', () => {
       applicationSurface: 'false',
       fieldCount: -1,
       buttonCount: '2',
+      ctaConflictCount: '1',
     })).toEqual({
       pageClass: 'unknown',
       routeClass: 'unknown',

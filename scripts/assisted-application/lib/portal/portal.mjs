@@ -1890,11 +1890,12 @@ export function portalStopDiagnosticsFrom({
   const candidateCount = Number.isSafeInteger(cta?.ctaCandidateCount) && cta.ctaCandidateCount >= 0 ? cta.ctaCandidateCount : undefined;
   const ownedCount = Number.isSafeInteger(cta?.ctaOwnedCount) && cta.ctaOwnedCount >= 0 ? cta.ctaOwnedCount : undefined;
   const ambiguousCount = Number.isSafeInteger(cta?.ctaAmbiguousCount) && cta.ctaAmbiguousCount >= 0 ? cta.ctaAmbiguousCount : undefined;
+  const conflictCount = Number.isSafeInteger(cta?.ctaConflictCount) && cta.ctaConflictCount >= 0 ? cta.ctaConflictCount : undefined;
   const ctaHop = Number.isSafeInteger(cta?.ctaHop) && cta.ctaHop >= 0 ? cta.ctaHop : undefined;
   const selectedActionMatchesOwnedEntry = cta?.selectedActionEvaluated === true
     ? cta.selectedActionMatchesOwnedEntry === true : undefined;
   const ctaBinding = cta?.selectedActionEvaluated === true
-    ? selectedActionMatchesOwnedEntry ? 'bound' : ambiguousCount > 0 ? 'ambiguous' : 'unbound'
+    ? selectedActionMatchesOwnedEntry ? 'bound' : ambiguousCount > 0 || conflictCount > 0 ? 'ambiguous' : 'unbound'
     : cta?.evaluated === true && candidateCount === 0 ? 'not_evaluated' : 'unknown';
   const postClickObserved = typeof cta?.postClickObserved === 'boolean' ? cta.postClickObserved : undefined;
   let postClickTarget = 'unknown';
@@ -1932,6 +1933,7 @@ export function portalStopDiagnosticsFrom({
     ...(candidateCount !== undefined ? { ctaCandidateCount: candidateCount } : {}),
     ...(ownedCount !== undefined ? { ctaOwnedCount: ownedCount } : {}),
     ...(ambiguousCount !== undefined ? { ctaAmbiguousCount: ambiguousCount } : {}),
+    ...(conflictCount !== undefined ? { ctaConflictCount: conflictCount } : {}),
   });
 }
 
@@ -1958,6 +1960,12 @@ export function portalCtaDiagnosticCounts({ controls = [], ownedEntries = [], co
     conflictCount,
     ambiguousCount: candidates.length - ownedCount - conflictCount,
   };
+}
+
+export function portalCtaSelectionMatchesOwnedEntry(selectedControl, ownedEntries = [], conflictingEntries = []) {
+  if (!selectedControl || !Array.isArray(ownedEntries) || !ownedEntries.includes(selectedControl)) return false;
+  if (conflictingEntries instanceof Set) return !conflictingEntries.has(selectedControl);
+  return Array.isArray(conflictingEntries) && !conflictingEntries.includes(selectedControl);
 }
 
 /**
@@ -5117,6 +5125,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
   const navigationDiagnostics = {
     candidateCount: null,
     ownedCount: null,
+    conflictCount: null,
     ambiguousCount: null,
     hop: null,
     phase: 'unknown',
@@ -5140,6 +5149,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
       stopNavigationDiagnostics: {
         ...(navigationDiagnostics.candidateCount !== null ? { ctaCandidateCount: navigationDiagnostics.candidateCount } : {}),
         ...(navigationDiagnostics.ownedCount !== null ? { ctaOwnedCount: navigationDiagnostics.ownedCount } : {}),
+        ...(navigationDiagnostics.conflictCount !== null ? { ctaConflictCount: navigationDiagnostics.conflictCount } : {}),
         ...(navigationDiagnostics.ambiguousCount !== null ? { ctaAmbiguousCount: navigationDiagnostics.ambiguousCount } : {}),
         ctaHop: navigationDiagnostics.hop,
         ctaPhase: navigationDiagnostics.phase,
@@ -5316,7 +5326,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     // These public counts describe a disjoint partition: an employer conflict
     // takes precedence over route ownership, so the same CTA is never
     // subtracted twice when computing ambiguity.
-    const { candidateCount, ownedCount, ambiguousCount } = portalCtaDiagnosticCounts({
+    const { candidateCount, ownedCount, conflictCount, ambiguousCount } = portalCtaDiagnosticCounts({
       controls, ownedEntries, conflictingEntries,
     });
     if (['cookie_check', 'entry_selection', 'direct_route'].includes(phase)) {
@@ -5329,6 +5339,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     if (phase === 'direct_route') {
       navigationDiagnostics.candidateCount = null;
       navigationDiagnostics.ownedCount = null;
+      navigationDiagnostics.conflictCount = null;
       navigationDiagnostics.ambiguousCount = null;
       navigationDiagnostics.evaluated = false;
       navigationDiagnostics.selectedActionEvaluated = false;
@@ -5337,6 +5348,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
       navigationDiagnostics.evaluated = true;
       navigationDiagnostics.candidateCount = candidateCount;
       navigationDiagnostics.ownedCount = ownedCount;
+      navigationDiagnostics.conflictCount = boundedCount(conflictCount, 30);
       navigationDiagnostics.ambiguousCount = boundedCount(ambiguousCount, 30);
       if (phase === 'cookie_check') {
         navigationDiagnostics.selectedActionEvaluated = false;
@@ -5363,6 +5375,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
         location,
         applicationControlCandidateCount: boundedCount(controls.length, 50),
         applicationEntryControlCount: boundedCount(ownedCount, 20),
+        ctaConflictCount: boundedCount(conflictCount, 30),
         ctaAmbiguousCount: boundedCount(ambiguousCount, 30),
         ...(entryResolution ? { entryResolution } : {}),
         selectedControlKind: ['none', 'button', 'manual_button', 'link'].includes(selectedControlKind) ? selectedControlKind : 'none',
@@ -5569,7 +5582,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     const selectedControlKind = manual ? 'manual_button' : apply ? 'button' : linkVisible ? 'link' : 'none';
     const selectedEntryControl = manual || apply || (linkVisible ? linkEntry : null);
     const selectedActionMatchesOwnedEntry = selectedEntryControl
-      ? ownedEntries.includes(selectedEntryControl)
+      ? portalCtaSelectionMatchesOwnedEntry(selectedEntryControl, ownedEntries, conflictingEntries)
       : undefined;
     const customSuccessFactorsEntry = isSuccessFactorsCustomPostingRoute(snapshot, stageContext)
       && Boolean(manual || apply || (linkVisible && linkEntry))

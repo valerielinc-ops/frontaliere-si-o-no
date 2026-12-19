@@ -122,6 +122,7 @@ const safePortalNavigationDiagnostic = (entry = {}) => {
     location: host && pathname ? { host, path: pathname } : null,
     applicationControlCandidateCount: count(entry.applicationControlCandidateCount, 50),
     applicationEntryControlCount: count(entry.applicationEntryControlCount, 20),
+    ctaConflictCount: count(entry.ctaConflictCount, 30),
     ...(entry.entryResolution && typeof entry.entryResolution === 'object' ? { entryResolution: {
       externalFallbackAllowed: entry.entryResolution.externalFallbackAllowed === true,
       candidateCount: count(entry.entryResolution.candidateCount, 20),
