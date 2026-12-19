@@ -13,6 +13,7 @@ import { readAttr } from './html-attr.mjs';
 import { extractJobPostingNodes } from './jobposting-jsonld.mjs';
 import { fetchWithRetry } from './transient-fetch.mjs';
 
+const CAREERS_URL = 'https://laderach.career.softgarden.de/jobs/';
 const JOB_FEED_URL = 'https://laderach.career.softgarden.de/jobs.json';
 const CAREERS_BASE = 'https://laderach.career.softgarden.de';
 const UA = 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)';
@@ -147,82 +148,49 @@ function textValue(value) {
   return '';
 }
 
-function feedJobLocations(item) {
-  const sourceLocations = item?.jobLocation == null
-    ? []
-    : Array.isArray(item.jobLocation) ? item.jobLocation : [item.jobLocation];
-  const addresses = sourceLocations.map((sourceLocation) => {
-    const address = sourceLocation?.address && typeof sourceLocation.address === 'object'
-      ? sourceLocation.address
-      : {};
-    return {
-      addressLocality: textValue(address.addressLocality) || textValue(sourceLocation?.name),
-      addressRegion: textValue(address.addressRegion),
-      addressCountry: textValue(address.addressCountry),
-      postalCode: textValue(address.postalCode),
-      streetAddress: textValue(address.streetAddress),
-    };
-  });
-
-  // Preserve an unstructured top-level location only as an unknown address.
-  // The runner requires an explicit country and source locality before it can
-  // publish a Swiss record.
-  if (addresses.length === 0 && textValue(item?.location)) {
-    addresses.push({
-      addressLocality: textValue(item.location),
-      addressRegion: '',
-      addressCountry: '',
-      postalCode: '',
-      streetAddress: '',
-    });
+function feedLocation(item) {
+  const locations = Array.isArray(item?.jobLocation) ? item.jobLocation : [item?.jobLocation];
+  let firstNonEmpty = '';
+  for (const location of locations) {
+    const address = location?.address || {};
+    const value = [address.addressLocality, address.addressRegion, address.addressCountry]
+      .map(textValue)
+      .filter(Boolean)
+      .join(', ');
+    if (!value) continue;
+    if (!firstNonEmpty) firstNonEmpty = value;
+    if (inferAnyCanton(value)) return value;
   }
-  return addresses;
+  return firstNonEmpty || textValue(item?.location);
 }
 
 /**
- * Parse Softgarden's complete structured active-job feed. Its declared item
- * count is checked before any vacancy list can reach the writer.
+ * Parse Softgarden's structured active-job feed, used when the HTML listing
+ * route is temporarily unavailable. The feed contains the same first-party
+ * detail URLs and enough location data for the normal Swiss-location gate.
  */
 export function parseLaderachJobFeed(feed) {
-  const entries = feed?.dataFeedElement;
-  const expectedCount = feed?.numberOfItems;
-  if (!Array.isArray(entries) || !Number.isSafeInteger(expectedCount) || expectedCount < 0) {
-    throw new Error('Läderach structured feed has no valid item count');
-  }
-  if (expectedCount !== entries.length) {
-    throw new Error(`Läderach structured feed count mismatch: declared=${expectedCount}, received=${entries.length}`);
-  }
+  if (!feed || !Array.isArray(feed.dataFeedElement)) return [];
   const seen = new Set();
   const result = [];
 
-  for (const entry of entries) {
+  for (const entry of feed.dataFeedElement) {
     const item = entry?.item;
     const title = textValue(item?.title);
     const url = normalizeLaderachJobUrl(item?.url);
-    if (!title || !url) throw new Error('Läderach structured feed contains an invalid job item');
-    if (seen.has(url)) throw new Error(`Läderach structured feed contains duplicate job URL: ${url}`);
+    if (!title || !url || seen.has(url)) continue;
     seen.add(url);
     const jobId = textValue(item?.identifier?.value) || url.match(/\/jobs\/(\d+)\//i)?.[1] || '';
-    const jobLocations = feedJobLocations(item);
-    // `location` remains a display field for old consumers. Geography checks
-    // use the structured jobLocations and their original country fields only.
-    const location = jobLocations
-      .map((address) => [address.addressLocality, address.addressRegion, address.addressCountry].filter(Boolean).join(', '))
-      .filter(Boolean)
-      .join(' / ');
+    const location = feedLocation(item);
     result.push({
       id: slugify(title),
       jobId,
       title,
       url,
       location,
-      jobLocations,
-      canton: '',
+      canton: inferAnyCanton(location) || '',
       department: '',
     });
-  }
-  if (result.length !== expectedCount) {
-    throw new Error(`Läderach structured feed parsed count mismatch: declared=${expectedCount}, parsed=${result.length}`);
   }
   return result;
 }
@@ -318,19 +286,8 @@ export function parseLaderachDetailHtml(html) {
 
 function terminalHttpError(error, suffix = ' (after retries)') {
   if (!Number.isFinite(error?.status)) return error;
-  const terminal = new Error(`${error.message}${suffix}`, { cause: error });
-  for (const marker of [
-    'status',
-    'retryable',
-    'retryBudgetExhausted',
-    'retryExhausted',
-    'feedEndpointUnavailable',
-    'antiBotExhausted',
-    'code',
-  ]) {
-    if (error?.[marker] !== undefined) terminal[marker] = error[marker];
-  }
-  if (error?.name) terminal.name = error.name;
+  const terminal = new Error(`${error.message}${suffix}`);
+  terminal.status = error.status;
   return terminal;
 }
 
@@ -361,38 +318,66 @@ async function fetchLaderachJobFeed(timeoutMs) {
 }
 
 export async function fetchLaderachJobUrls(timeoutMs = 15_000) {
-  // The HTML route can be a non-empty first-page subset. The Softgarden feed
-  // exposes its declared total, so it is the sole source accepted for writes.
-  return fetchLaderachJobFeed(timeoutMs);
-}
-
-export async function fetchLaderachDetailPage(url, timeoutMs = 15_000) {
-  const safeUrl = normalizeLaderachJobUrl(url);
-  if (!safeUrl) throw new Error(`Läderach detail URL is not canonical: ${String(url || '')}`);
   try {
     return await fetchWithRetry(async () => {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const res = await fetch(safeUrl, {
+        const res = await fetch(CAREERS_URL, {
           headers: { 'User-Agent': UA },
           signal: controller.signal,
         });
         if (!res.ok) {
-          const error = new Error(`HTTP ${res.status} for ${safeUrl}`);
+          const error = new Error(`HTTP ${res.status} for ${CAREERS_URL}`);
           error.status = res.status;
           error.response = res;
           throw error;
         }
         const html = await res.text();
-        const detail = parseLaderachDetailHtml(html);
-        if (!detail) throw new Error(`Läderach detail page had no recognized content: ${safeUrl}`);
-        return detail;
+        return parseLaderachListingHtml(html);
       } finally {
         clearTimeout(timeout);
       }
-    }, { label: `Läderach detail ${safeUrl}` });
+    }, { label: 'Läderach listing' });
   } catch (error) {
-    throw terminalHttpError(error);
+    if (Number.isFinite(error?.status) && error.status >= 500) {
+      const listingError = terminalHttpError(error);
+      console.warn(`⚠️ Läderach listing failed (${error.message}); trying structured job feed.`);
+      try {
+        const feedJobs = await fetchLaderachJobFeed(timeoutMs);
+        if (feedJobs.length > 0) {
+          console.warn(`✅ Läderach structured job feed recovered ${feedJobs.length} listing(s).`);
+          return feedJobs;
+        }
+        throw new Error('structured job feed returned no usable job URLs');
+      } catch (feedError) {
+        const terminal = new Error(
+          `${listingError.message}; structured feed fallback failed: ${feedError?.message || feedError}`,
+        );
+        terminal.status = Number.isFinite(feedError?.status) ? feedError.status : listingError.status;
+        throw terminal;
+      }
+    }
+    throw error;
+  }
+}
+
+export async function fetchLaderachDetailPage(url, timeoutMs = 15_000) {
+  const safeUrl = normalizeLaderachJobUrl(url);
+  if (!safeUrl) return null;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(safeUrl, {
+      headers: { 'User-Agent': UA },
+      signal: controller.signal,
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
+    return parseLaderachDetailHtml(html);
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
   }
 }

@@ -23,7 +23,6 @@ import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
  */
 
 import { stripScriptsAndStyles } from './crawler-template.mjs';
-import { isLocationExplicitlyForeign } from './dedicated-crawler-common.mjs';
 import { extractMetaDescriptionRaw } from './meta-description-extract.mjs';
 import { readMetaContent } from './html-attr.mjs';
 import {
@@ -88,54 +87,27 @@ function stripLeadingSwissPostalCode(value = '') {
  * @returns {string|null}
  */
 export function resolvePradaSwissLocation(job = {}) {
-  const decision = classifyPradaSwissLocation(job);
-  return decision.status === 'swiss' ? decision.location : null;
-}
-
-/**
- * Classify source-backed Prada geography without treating an unresolved value
- * as proof that a posting is foreign. Search results can be broader than the
- * requested country, but only recognized foreign evidence may be filtered;
- * an unknown or contradictory value must hold the snapshot.
- *
- * @param {{location?: string, url?: string}} job
- * @returns {{status: 'swiss'|'foreign'|'unknown'|'conflict', location: string|null, reason: string}}
- */
-export function classifyPradaSwissLocation(job = {}) {
   const location = normalizeSpace(job?.location || '');
   const safeUrl = normalizePradaJobUrl(job?.url || '');
-  if (!safeUrl) return { status: 'unknown', location: null, reason: 'non-canonical URL' };
+  if (!safeUrl) return null;
   try {
     const pathname = new URL(safeUrl).pathname;
-    const routeSegment = extractPradaRouteSegment(pathname);
     const routeLocation = extractPradaRouteLocation(pathname);
-    const sourceIsSwiss = location && isSwissPradaLocation(location);
-    const sourceIsForeign = location && isLocationExplicitlyForeign(location);
-    const routeForeignLocation = extractPradaForeignRouteLocation(pathname);
-    const routeIsForeign = Boolean(routeForeignLocation);
-
-    if ((sourceIsSwiss && routeIsForeign) || (sourceIsForeign && routeLocation)) {
-      return { status: 'conflict', location: null, reason: 'source and route geography conflict' };
-    }
-    if (sourceIsForeign || routeIsForeign) {
-      return { status: 'foreign', location: null, reason: 'explicit foreign source location' };
-    }
-    if (location && !sourceIsSwiss) {
-      return { status: 'unknown', location: null, reason: 'unresolved source location' };
-    }
-
     const sourceLocation = extractPradaSourceLocation(location);
+    const sourceIsSwiss = location && isSwissPradaLocation(location);
+    if (location && !sourceIsSwiss) return null;
+    if (location && !sourceLocation && !/\b(?:switzerland|schweiz|suisse|svizzera|swiss)\b/i.test(location)) {
+      return null;
+    }
+    if (extractPradaRouteSegment(pathname) && !routeLocation) return null;
+
     const sourceCanton = inferAnyCanton(sourceLocation || location);
     const routeCanton = inferAnyCanton(routeLocation);
-    if (sourceCanton && routeCanton && sourceCanton !== routeCanton) {
-      return { status: 'conflict', location: null, reason: 'source and route cantons conflict' };
-    }
+    if (sourceCanton && routeCanton && sourceCanton !== routeCanton) return null;
 
     const sourceCity = canonicalPradaCity(sourceLocation, sourceCanton);
     const routeCity = canonicalPradaCity(routeLocation, routeCanton);
-    if (sourceCity && routeCity && sourceCity !== routeCity) {
-      return { status: 'conflict', location: null, reason: 'source and route localities conflict' };
-    }
+    if (sourceCity && routeCity && sourceCity !== routeCity) return null;
 
     // Prefer the source spelling (for example Zürich rather than the
     // transliterated Zurich route token) only when it identifies the same
@@ -146,11 +118,9 @@ export function classifyPradaSwissLocation(job = {}) {
       : routeCity
         ? routeLocation
         : '';
-    return resolved && inferAnyCanton(resolved)
-      ? { status: 'swiss', location: resolved, reason: 'verified Swiss source location' }
-      : { status: 'unknown', location: null, reason: routeSegment ? 'unresolved source route' : 'missing source locality' };
+    return resolved && inferAnyCanton(resolved) ? resolved : null;
   } catch {
-    return { status: 'unknown', location: null, reason: 'malformed source geography' };
+    return null;
   }
 }
 
@@ -183,17 +153,6 @@ function extractPradaRouteLocation(pathname = '') {
     const rawCandidate = segments.slice(0, length).join(' ');
     const candidate = normalizePradaLocality(rawCandidate.replace(/_/g, ' '));
     if (candidate && isSwissPradaLocation(candidate)) return candidate;
-  }
-  return '';
-}
-
-function extractPradaForeignRouteLocation(pathname = '') {
-  const routeSegment = extractPradaRouteSegment(pathname);
-  if (!routeSegment) return '';
-  const segments = decodeURIComponent(routeSegment).split('-').filter(Boolean);
-  for (let length = 1; length <= segments.length; length += 1) {
-    const candidate = normalizePradaLocality(segments.slice(0, length).join(' ').replace(/_/g, ' '));
-    if (candidate && isLocationExplicitlyForeign(candidate)) return candidate;
   }
   return '';
 }
@@ -563,61 +522,22 @@ export async function fetchPradaJobUrls(timeoutMs = 15000) {
  */
 export async function fetchPradaDetailPage(url, timeoutMs = 15000) {
   const safeUrl = normalizePradaJobUrl(url);
-  if (!safeUrl) throw new Error(`[prada-detail-fetch] non-canonical detail URL: ${String(url || '')}`);
-  const detailPath = new URL(safeUrl).pathname;
+  if (!safeUrl) return null;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const html = await fetchWithRetry(async () => {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const res = await fetch(safeUrl, {
-          signal: controller.signal,
-          headers: { Accept: 'text/html', 'User-Agent': UA },
-          redirect: 'follow',
-        });
-        if (!res.ok) {
-          const error = new Error(`[prada-detail-fetch] HTTP ${res.status} for ${detailPath}`);
-          error.status = res.status;
-          error.retryable = RETRYABLE_STATUS.has(res.status);
-          throw error;
-        }
-        // Keep body consumption inside the retry attempt: a stream reset after
-        // headers is still a failed source read, not a publishable empty detail.
-        return await res.text();
-      } finally {
-        clearTimeout(timer);
-      }
-    }, { retries: 2, label: `Prada detail ${detailPath}` });
-    if (!html.trim()) {
-      throw new Error(`[prada-detail-fetch] empty response for ${detailPath}`);
-    }
-    const detail = parsePradaDetailHtml(html);
-    if (!detail) throw new Error(`[prada-detail-fetch] no recognized detail content for ${detailPath}`);
-    return detail;
-  } catch (error) {
-    const wrapped = new Error(
-      `[prada-detail-fetch] ${error?.message || error} for ${detailPath}`,
-      { cause: error },
-    );
-    for (const marker of [
-      'status',
-      'retryable',
-      'retryBudgetExhausted',
-      'retryExhausted',
-      'feedEndpointUnavailable',
-      'antiBotExhausted',
-      'code',
-    ]) {
-      if (error?.[marker] !== undefined) wrapped[marker] = error[marker];
-    }
-    const seen = new Set();
-    for (let cause = error; cause && typeof cause === 'object' && !seen.has(cause); cause = cause.cause) {
-      seen.add(cause);
-      if (wrapped.code === undefined && cause.code !== undefined) wrapped.code = cause.code;
-      if (wrapped.status === undefined && Number.isFinite(cause.status)) wrapped.status = cause.status;
-    }
-    if (error?.name) wrapped.name = error.name;
-    throw wrapped;
+    const res = await fetch(safeUrl, {
+      signal: controller.signal,
+      headers: { Accept: 'text/html', 'User-Agent': UA },
+      redirect: 'follow',
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
+    return parsePradaDetailHtml(html);
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
 

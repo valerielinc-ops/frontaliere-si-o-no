@@ -45,12 +45,10 @@ import {
   readExistingCrawlerJobs,
 } from './assemble-jobs-dataset.mjs';
 import { validateJobUrls } from './lib/validate-job-url.mjs';
-import { parseNonNegativeSourceCount } from './lib/source-count.mjs';
 import {
   runDedicatedBaseCrawler,
   validateDedicatedLocaleCoverage,
   mergePreserveLocaleData,
-  isLocationExplicitlyForeign,
 } from './lib/dedicated-crawler-common.mjs';
 import { dropStaleLocaleDescriptions, sourceSlotTitleAndSlug } from './lib/source-locale-slots.mjs';
 import {
@@ -59,7 +57,7 @@ import {
   sourceLocaleDescription,
 } from './lib/source-locale-description.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
-import { inferAnyCanton } from './lib/target-swiss-locations.mjs';
+import { isSwissLocationText, inferAnyCanton } from './lib/target-swiss-locations.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
@@ -76,10 +74,7 @@ import {
   isWorkdayCooldownError,
 } from './lib/crawler-fetch-outcome.mjs';
 import { resolveFnzSwissLocation } from './lib/fnz-job-parser.mjs';
-import {
-  recoverWorkdayPrimarySwissPlace,
-  workdayStructuredForeignPrimaryCountry,
-} from './lib/workday-swiss-job-parser-common.mjs';
+import { isWorkdaySwissPlaceCandidate, recoverWorkdayPrimarySwissPlace } from './lib/workday-swiss-job-parser-common.mjs';
 import { meetsSourceBodyFloor } from './lib/source-body-floor.mjs';
 import { keepStoredSourceBodies } from './lib/stored-source-body.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
@@ -106,9 +101,9 @@ const LOCALES = ['it', 'en', 'de', 'fr'];
 // (isSwissLocationText: country tokens + all-26-canton BFS municipality data),
 // NOT brittle Workday location UUIDs. Workday recycles/renames location facet
 // IDs whenever FNZ restructures sites (previous office UUIDs can vanish from
-// the facet list → 0 jobs). We fetch all FNZ postings except those whose
-// location text explicitly proves a foreign country; details classify Swiss
-// and unverified rows before publication.
+// the facet list → 0 jobs). We instead fetch all FNZ postings and keep the
+// ones whose location text resolves to Switzerland, so the crawler self-heals
+// when FNZ adds/renames CH locations.
 
 /* ── Helpers ───────────────────────────────────────────────── */
 
@@ -245,10 +240,10 @@ async function listSwissJobs(requestContext) {
       requestContext,
     });
 
-    const hasReportedTotal = data?.total !== null && data?.total !== undefined;
-    if (hasReportedTotal) {
-      const pageTotal = parseNonNegativeSourceCount(data.total);
-      if (pageTotal === null) {
+    const rawTotal = data?.total;
+    if (rawTotal !== undefined && rawTotal !== null && rawTotal !== '') {
+      const pageTotal = Number(rawTotal);
+      if (!Number.isFinite(pageTotal) || pageTotal < 0) {
         throw new Error(`FNZ Workday pagination failed at offset ${offset}: invalid declared total.`);
       }
       // Workday can echo total=0 for an unfiltered query that still contains
@@ -277,9 +272,14 @@ async function listSwissJobs(requestContext) {
 
     for (const posting of data.jobPostings) {
       const locText = posting.locationsText || '';
-      // Exclude only source rows that are explicitly foreign. A missing or
-      // unclassified listing location may still resolve to Switzerland in its detail.
-      if (!isLocationExplicitlyForeign(locText)) candidates.push(posting);
+      // Multi-location postings ("N Locations") hide individual sites — keep as
+      // candidate and let fetchFnzJobs() confirm via the detail page.
+      // A row named after a Swiss locality outside the commune gazetteer is
+      // kept for its detail, whose structured country decides.
+      if (/^\s*\d+\s+location/i.test(locText) || isSwissLocationText(locText)
+        || isWorkdaySwissPlaceCandidate(locText)) {
+        candidates.push(posting);
+      }
     }
 
     const pageSize = data.jobPostings.length;
@@ -467,7 +467,7 @@ export async function fetchFnzJobs({ browserFallback } = {}) {
 async function fetchFnzJobsWithContext(requestContext) {
   console.log(`🔍 Fetching FNZ jobs from Workday API`);
   console.log(`   API: ${FNZ_API_BASE}/jobs`);
-  console.log(`   Classifying Swiss and unverified locations across all 26 cantons\n`);
+  console.log(`   Keeping Swiss locations across all 26 cantons by location text\n`);
 
   const listings = await listSwissJobs(requestContext);
   if (!listings || listings.length === 0) {
@@ -483,7 +483,7 @@ async function fetchFnzJobsWithContext(requestContext) {
   const jobs = [];
   for (const listing of listings) {
     const externalPath = listing.externalPath;
-    if (!externalPath) throw new Error('FNZ Workday Swiss listing is missing externalPath ID.');
+    if (!externalPath) continue;
 
     console.log(`  📄 Fetching detail: ${listing.title}`);
     let detail;
@@ -499,7 +499,8 @@ async function fetchFnzJobsWithContext(requestContext) {
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');
     if (!title || title.length < 3) {
-      throw new Error(`FNZ Workday Swiss candidate ${externalPath} has no usable title.`);
+      console.log(`  ⏭️  Skipped — empty title`);
+      continue;
     }
 
     // Resolve the Swiss city. Multi-location postings ("N Locations") only
@@ -535,14 +536,8 @@ async function fetchFnzJobsWithContext(requestContext) {
       ? { raw: info.location || '', city: recovered.location, canton: recovered.canton }
       : fnzLocation;
     if (!resolvedLocation) {
-      const primaryLocation = info.location || listing.locationsText || '';
-      const foreignEvidence = workdayStructuredForeignPrimaryCountry(info)
-        || (isLocationExplicitlyForeign(primaryLocation) ? primaryLocation : '');
-      if (foreignEvidence) {
-        console.log(`  ⏭️  Skipped — explicit foreign primary location (${foreignEvidence})`);
-        continue;
-      }
-      throw new Error(`FNZ Workday candidate ${externalPath} has no verifiable Swiss or explicit foreign location: ${primaryLocation || '(empty)'}.`);
+      console.log(`  ⏭️  Skipped — Swiss location unresolved; no concrete city/address/CAP signal (${parseWorkdayLocation(info.location || listing.locationsText || '') || 'unknown'})`);
+      continue;
     }
 
     const {

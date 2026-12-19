@@ -9,7 +9,7 @@
  */
 
 import '../../extension/apply-control.js';
-const { isNonCvDocumentLabel, residenceFieldRole, mentionsResidenceFieldRole, isIdentityEmailCaption, hasResidencePurpose, hasTelephonePurpose } = globalThis.AssistedApplyControls;
+const { isNonCvDocumentLabel, residenceFieldRole, mentionsResidenceFieldRole, isIdentityEmailCaption, hasResidencePurpose, hasTelephonePurpose, isOtherPartyCaption, isPhoneSecondaryCaption, isPhoneDeviceTypeCaption } = globalThis.AssistedApplyControls;
 
 import { operationalDefaultAnswer, operationalAnswerForOption, operationalQuestionTopic, equivalentOperationalAnswers, isOperationalDefaultValue } from '../../../../functions/src/assistedApplicationOperationalAnswers.js';
 import { isDecisionAnswerDefault } from '../../../../functions/src/assistedApplicationDecisionAnswers.js';
@@ -48,7 +48,7 @@ import {
   permitStatusOf,
   isResidenceOrPermitCaption,
 } from '../../../../functions/src/lib/permitStatus.js';
-import { addressQuestionAnswer, residenceCountryCode } from './residence-address.mjs';
+import { addressQuestionAnswer, residenceCountryCode, streetNameWithoutNumber } from './residence-address.mjs';
 import { isoDateOf } from '../../../../functions/src/lib/cvPeriod.js';
 import { countryCodeOfLabel, formatInternationalPhone, phoneCountryCode, phoneCountryLabel, phoneDialCode, phoneFieldRequiresDigitsOnly } from '../../../../functions/src/lib/phoneNormalization.js';
 export { BIRTH_FIELD_RE };
@@ -833,6 +833,12 @@ const withoutPhoneInclusionHint = (text) => {
   const stripped = label.replace(PHONE_INCLUSION_HINT_RE, ' ').replace(/\s+/g, ' ').trim();
   return stripped !== label && PHONE_NUMBER_WORD_RE.test(stripped) ? stripped : label;
 };
+// The caption of the field that takes the telephone NUMBER. «Phone Extension» and «Phone Device Type» name a telephone too, but the
+// number goes in neither (Workday: 4 of the 82 real forms of the bench): the extension stays empty, the device type is a choice.
+const isPhoneNumberCaption = (text) => {
+  const label = withoutPhoneInclusionHint(text);
+  return PHONE_CODE_FIELD_RE.test(label) && !isPhoneSecondaryCaption(label);
+};
 
 function isPhoneCountryQuestion(value, context = '', metadata = {}) {
   const label = withoutPhoneInclusionHint(value);
@@ -864,6 +870,8 @@ export function addressQuestionTopic(text, context = '', metadata = {}) {
   const autocompleteToken = String(metadata?.autocomplete || '').trim().split(/\s+/).at(-1);
   const compoundPostalCityLabel = /^\W*(?:(?:zip(?:\s*code)?|post\s*code|postal\s*code|cap|code\s*postal|plz|npa)\s*\/\s*(?:city|town|citt[àa]|comune|localit[àa]|ville|stadt|ort|wohnort|lieu)|(?:city|town|citt[àa]|comune|localit[àa]|ville|stadt|ort|wohnort|lieu)\s*\/\s*(?:zip(?:\s*code)?|post\s*code|postal\s*code|cap|code\s*postal|plz|npa))\W*$/i.test(value);
   const role = residenceFieldRole(value)
+    // A bare «Nr.» / «N°» beside a street field of its own (the snapshot's `addressPair`, address-pair.mjs) is the house number.
+    || (metadata?.addressPair === 'houseNumber' ? 'houseNumber' : '')
     || (STREET_NUMBER_PAIR_RE.test(value) ? 'address' : '')
     || (CANDIDATE_CONTACT_ADDRESS_RE.test(value) ? 'street' : '')
     || (pinpointApplicantCountry ? 'country' : '')
@@ -980,7 +988,7 @@ export function questionTopic(label, context = '', metadata = {}) {
   if (DATE_OF_BIRTH_RE.test(text) || nativeBirthDate || partBirthDate) return 'birth_date';
   if (isPhoneCountryQuestion(text, context, metadata)) return 'phone_country';
   if (PHONE_COUNTRY_CODE_LABEL_RE.test(withoutPhoneInclusionHint(text))) return '';
-  if (PHONE_CODE_FIELD_RE.test(withoutPhoneInclusionHint(text))) return 'phone';
+  if (isPhoneNumberCaption(text)) return 'phone';
   const ageTopic = ageQuestionTopic(text);
   if (ageTopic) return ageTopic;
   const addressTopic = addressQuestionTopic(text, context, metadata);
@@ -1584,7 +1592,20 @@ const isPairedLastNameField = (field = {}) => {
   if (/^nom$/i.test(bare)) return auto === 'family-name' || /\bpr[ée]nom\b/i.test(context);
   return false;
 };
+// Mobile, in the four languages of the portals («Mobile», «Cell», «Mobil», «Handy», «Cellulare», «Portable», «Natel»).
+const MOBILE_PHONE_OPTION_RE = /(?<![\p{L}])(?:mobile|mobil|cell(?:ular)?|handy|cellulare|portable|natel)(?![\p{L}])/iu;
 const NON_CANDIDATE_NAME_RE = /\b(?:company|employer|organisation|organization|school|institution|university|azienda|datore|scuola|istituto|universit|entreprise|employeur|école|arbeitgeber|unternehmen|firma|reference|referee|emergency|contact person|supervisor|manager|recruiter|interviewer)\b/i;
+/**
+ * Whether the field belongs to somebody else: a referee, an employer, a school, or the person who REFERRED the candidate
+ * («Falls durch RhB Mitarbeiter/in empfohlen: Name und Vorname»). The wording list is the shared one (isOtherPartyCaption); it is read
+ * on the field's own captions and section, never on the flattened sibling context, where a neighbouring «Referral» field would
+ * otherwise take the candidate's own name away.
+ */
+function citesOtherPerson(field) {
+  const label = String(field?.label || '');
+  if (NON_CANDIDATE_NAME_RE.test(`${label} ${[field?.context, field?.section, field?.autocomplete].filter(Boolean).join(' ')}`)) return true;
+  return [label, field?.section, field?.ariaLabel, ...(Array.isArray(field?.labels) ? field.labels : [])].some((caption) => isOtherPartyCaption(caption));
+}
 const AVAILABILITY_FIELD_RE = /availability|available for work|available to start|when can you start|earliest (?:possible )?start|possible start date|date you can start|starting date|data di inizio|data di assunzione|eintrittsdatum|notice period|k(?:ü|ue)ndigungsfrist|pr[ée]avis|preavviso|d[ée]lai de pr[ée]avis|disponibilit[àa]|verf(?:ü|ue)gbarkeit|disponibilit[ée]/i;
 const SALARY_FIELD_RE = /salary expectation|expected salary|desired salary|salary desired|salary requirement|expected annual compensation|wage expectation|aspettativ\w+ salarial\w+|retribuzione desiderat\w+|salario desiderat\w+|pretese salarial|pr[ée]tentions salariales|salaire souhait[ée]|lohnvorstellung|gehaltsvorstellung|r[eé]mun[ée]ration souhait[ée]e|salario esperado|expectativa salarial/i;
 const YES_NO_LANGUAGE_QUESTION_RE = /\b(?:do you|does the candidate|are you|can you|speak|spoken|parl\w*|sprech\w*|parlez|parli|connaiss\w*|kenntnis\w*|communicat\w*)\b/i;
@@ -2111,7 +2132,7 @@ function isOptionalIdentityAnswer(field, answer) {
   if (isChoiceField(field) || isCheckboxField(field) || isFileField(field) || field?.options?.length) return false;
   const label = String(field?.label || '');
   if (isSecondNameLabel(label)) return false;
-  if (NON_CANDIDATE_NAME_RE.test(`${label} ${[field?.context, field?.section, field?.autocomplete].filter(Boolean).join(' ')}`)) return false;
+  if (citesOtherPerson(field)) return false;
   return questionTopic(label, field?.context || '', field) === 'phone'
     || FIRST_NAME_FIELD_RE.test(label) || LAST_NAME_FIELD_RE.test(label) || isPairedLastNameField(field)
     || (IDENTITY_EMAIL_RE.test(label) && expectedValueShape(field) === 'email');
@@ -2178,6 +2199,13 @@ function rawCandidateAnswerForField(candidate, field, { includeProfileWorkPermit
     const value = phoneCountryOption(candidate, field);
     return value ? { value, source: 'identity' } : null;
   }
+  // «Phone Device Type»: a choice among kinds of telephone, never the number. The profile holds a single number, offered as the
+  // candidate's mobile one, so the mobile option is chosen when the catalogue has exactly one; with no catalogue to read, or
+  // none or several mobile options, the choice stays with the model. An extension is never answered.
+  if (isPhoneDeviceTypeCaption(field?.label) && PHONE_CODE_FIELD_RE.test(String(field?.label || ''))) {
+    const mobile = optionEntries(field).filter((option) => MOBILE_PHONE_OPTION_RE.test(String(option.label || '')));
+    return mobile.length === 1 ? { value: mobile[0].label, source: 'identity' } : null;
+  }
   // The confirmation reader sees the section context; the shape check keeps
   // a name field from taking the e-mail when that context names an e-mail
   // sibling, so the field still reaches its own identity answer below.
@@ -2196,14 +2224,12 @@ function rawCandidateAnswerForField(candidate, field, { includeProfileWorkPermit
     const stated = validatedAddressAnswer(candidate, topic, current || canonical || previous, { explicit: Boolean(current) });
     if (!stated) return null;
     let value = field?.options?.length ? optionForAnswer(field, stated) : stated;
-    // Workday and similar ATSs split «Street Name» from the house number.
-    // Preserve the full CV address for a combined «Street address» field, but
-    // do not send its trailing civic number into a street-name-only control.
-    if (!field?.options?.length && topic === 'address_street' && STREET_NAME_ONLY_RE.test(String(field?.label || ''))) {
-      value = String(value || '')
-        .replace(/^\s*[0-9]{1,5}[A-Za-z]?\s*[,.-]?\s+/, '')
-        .replace(/\s+[0-9]{1,5}[A-Za-z]?\s*$/, '')
-        .trim();
+    // Workday and similar ATSs split «Street Name» from the house number, and so do the forms with a «Strasse» and a «Hausnummer» of
+    // their own (the snapshot marks the pair: `addressPair`). Preserve the full CV address for a combined «Street address» field,
+    // but never send its trailing civic number into a control whose number has a field of its own.
+    if (!field?.options?.length && topic === 'address_street'
+      && (STREET_NAME_ONLY_RE.test(String(field?.label || '')) || field?.addressPair === 'street')) {
+      value = streetNameWithoutNumber(value);
     }
     return value ? { value, source: current ? 'answers' : canonical ? 'identity' : 'answers' } : null;
   }
@@ -2232,8 +2258,7 @@ function rawCandidateAnswerForField(candidate, field, { includeProfileWorkPermit
   if (topic === 'permit' && isPermitHistoricalQuestion(field?.label)) return null;
   const label = String(field?.label || '');
   const identity = candidate?.identity || {};
-  const fieldOwnershipContext = [field?.context, field?.section, field?.autocomplete].filter(Boolean).join(' ');
-  const otherPersonField = NON_CANDIDATE_NAME_RE.test(`${label} ${fieldOwnershipContext}`);
+  const otherPersonField = citesOtherPerson(field);
   let identityValue = '';
   if ((isFirstNameLabel(label) || BARE_FIRST_NAME_FIELD_RE.test(questionFromLabel(label))) && !otherPersonField) identityValue = identity.firstName || '';
   else if ((LAST_NAME_FIELD_RE.test(label) || BARE_LAST_NAME_FIELD_RE.test(questionFromLabel(label)) || isPairedLastNameField(field)) && !otherPersonField) identityValue = identity.lastName || '';
@@ -2242,7 +2267,7 @@ function rawCandidateAnswerForField(candidate, field, { includeProfileWorkPermit
   // second field is still the applicant's email; never substitute it into a
   // field owned by a referee, emergency contact, or another person.
   else if (isTextEmailInput && IDENTITY_EMAIL_RE.test(label) && !otherPersonField) identityValue = identity.email || '';
-  else if (PHONE_CODE_FIELD_RE.test(withoutPhoneInclusionHint(label)) && !PHONE_COUNTRY_CODE_LABEL_RE.test(withoutPhoneInclusionHint(label)) && !otherPersonField) identityValue = identity.phone || '';
+  else if (isPhoneNumberCaption(label) && !PHONE_COUNTRY_CODE_LABEL_RE.test(withoutPhoneInclusionHint(label)) && !otherPersonField) identityValue = identity.phone || '';
   else if (/\blinkedin\b/i.test(label) && !otherPersonField) identityValue = identity.linkedin || '';
   else if (isTextLinkInput && !otherPersonField) {
     const caption = label.replace(/[*:]/g, ' ').replace(/\s+/g, ' ').trim();

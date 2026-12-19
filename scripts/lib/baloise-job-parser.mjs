@@ -29,7 +29,6 @@
  * never hit this fallback.
  */
 import { createProspectiveChParser } from './prospective-ch-job-parser-common.mjs';
-import { isBaloiseHelvetiaMediumListing } from './baloise-helvetia-medium.mjs';
 
 export const BALOISE_KEY = 'baloise';
 export const BALOISE_COMPANY_NAME = 'Baloise';
@@ -49,7 +48,7 @@ const parser = createProspectiveChParser({
   defaultSourceLang: 'de',
   extraTrustedHosts: ['jobs.helvetia.com', 'baloise.ch'],
   sharedMedium: true,
-  filterListing: (listing) => isBaloiseHelvetiaMediumListing(listing, 'baloise'),
+  filterListing: (listing) => /^\s*baloise/i.test(String(listing?.szas?.sza_workplace || '')),
 });
 
 export const fetchAllBaloiseJobs = parser.fetchAllJobs;
