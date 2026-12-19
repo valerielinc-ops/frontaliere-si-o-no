@@ -14,6 +14,16 @@
 # E' l'insieme completo (65 pacchetti) risolto per cp312 manylinux x86_64, con
 # ogni versione precedente al 2026-12-17 06:54Z (ctranslate2, filelock, protobuf,
 # regex, typer e torch erano usciti dopo).
+# COMPATIBILITA' RUNNER. Lo stesso insieme risolve anche per cp314 manylinux x86_64
+# (ubuntu-latest = ubuntu-26.04, python3 3.14): `pip install --dry-run
+# --only-binary=:all: --python-version 3.14 --implementation cp --abi cp314 con
+# --platform manylinux_2_28_x86_64 piu' manylinux_2_17_x86_64, manylinux2014_x86_64,
+# manylinux_2_27_x86_64 e manylinux_2_34_x86_64, vincoli di questo file e
+# argostranslate==1.11.0) trova una
+# ruota per ogni pacchetto. Le dipendenze solo-Linux di torch 2.15.0 (cuda-toolkit,
+# nvidia-*, triton) sono gia' fissate da torch stesso e non compaiono qui.
+# `langcodes` non serve a spacy 3.8.21; il vincolo e' una precauzione per spacy
+# piu' vecchi, che lo richiedono, e non installa nulla da solo.
 # PER AGGIORNARLO: crea un venv, installa senza vincoli, traduci una frase de->it
 # con `scripts/local-mt-translate.py` (deve dare `1 ok, 0 failed`) e solo allora
 # rigenera con `pip freeze`. Non spostare torch senza questa prova, e non toccare
@@ -43,6 +53,7 @@ httpx2==2.18.1
 idna==3.22
 Jinja2==3.1.6
 joblib==1.6.0
+langcodes==3.5.1
 markdown-it-py==4.4.0
 MarkupSafe==3.0.4
 mdurl==0.1.2
