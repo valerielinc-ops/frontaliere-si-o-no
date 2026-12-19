@@ -335,11 +335,38 @@ export function diffSitemapFamilyUrls(previousSnapshot, currentSnapshot, family)
   };
 }
 
+/**
+ * Missing items of the bridge receipt that belong to `family` (a removed URL of
+ * that family with no bridge file in dist). Items without a family are build
+ * failures of the receipt itself and belong to no family in particular.
+ */
+export function sitemapFamilyBridgeEvidenceMissingForFamily(bridgeEvidence, family) {
+  const missing = Array.isArray(bridgeEvidence?.missing) ? bridgeEvidence.missing : [];
+  return missing.filter((item) => item?.family === family);
+}
+
+/**
+ * The receipt is `complete` as a whole only when nothing is missing. One family
+ * can still rely on it when every missing item is attributable to ANOTHER
+ * family: that other family answers for its own removed URLs (see
+ * `sitemapFamilyBridgeEvidenceMissingForFamily` and the coverage check), and
+ * this family's entries were each read from dist on their own. An incomplete
+ * receipt that explains nothing (no `missing` item), or that carries an item
+ * with no family (the receipt could not be built), stays unusable for every
+ * family: fail closed.
+ */
+function bridgeEvidenceCompleteForFamily(bridgeEvidence, family) {
+  if (bridgeEvidence.complete === true) return true;
+  const missing = Array.isArray(bridgeEvidence.missing) ? bridgeEvidence.missing : [];
+  if (missing.length === 0) return false;
+  return missing.every((item) => typeof item?.family === 'string' && item.family !== '' && item.family !== family);
+}
+
 function bridgeEvidenceEntriesForFamily(bridgeEvidence, family) {
   if (!bridgeEvidence || bridgeEvidence.schemaVersion !== SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION
     || bridgeEvidence.kind !== 'sitemap-family-bridge-evidence'
-    || bridgeEvidence.complete !== true
-    || !Array.isArray(bridgeEvidence.entries)) {
+    || !Array.isArray(bridgeEvidence.entries)
+    || !bridgeEvidenceCompleteForFamily(bridgeEvidence, family)) {
     return { entries: [], validShape: false };
   }
   return {
@@ -604,7 +631,26 @@ export function evaluateSitemapFamilyCoverage(previous, current, declarations, b
   const retentionEvidenceErrors = [];
 
   for (const entry of families) {
-    if (entry.delta >= 0) continue;
+    if (entry.delta >= 0) {
+      // A family whose URL count did not fall can still have lost pages: a
+      // removed URL replaced by a new one (a rolling window) leaves the count
+      // alone. The receipt names such a URL as `missing` (its page is absent
+      // from dist or is neither a bridge nor retained), so it is refused here
+      // by name instead of being invisible to a count-only comparison.
+      if (SITEMAP_FAMILY_CHURN_TOLERANCE[entry.family] !== undefined) {
+        const removed = new Set(sitemapFamilyUrlDifferences(previous, current, entry.family).removedUrls);
+        const lost = sitemapFamilyBridgeEvidenceMissingForFamily(bridgeEvidence, entry.family)
+          .map((item) => String(item?.url ?? ''))
+          .filter((url) => removed.has(url))
+          .sort();
+        if (lost.length > 0) {
+          bridgeEvidenceErrors.push(
+            `${entry.family}: ${lost.length} URL(s) left the sitemap and their page is neither a noindex,follow bridge nor retained in dist (first ${Math.min(RETENTION_ERROR_SAMPLE, lost.length)}: ${lost.slice(0, RETENTION_ERROR_SAMPLE).join(' ')})`,
+          );
+        }
+      }
+      continue;
+    }
     const tolerance = SITEMAP_FAMILY_CHURN_TOLERANCE[entry.family];
     let heldBridgeErrors = [];
     let heldRetentionErrors = [];
