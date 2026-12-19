@@ -11,6 +11,7 @@ import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
  * so we rely on the sitemap for discovery and individual job pages for details.
  */
 import {
+  fetchHtml,
   stripScriptsAndStyles,
   stripHtml as stripHtmlKeepLines,
   normalizeDescriptionSpace,
@@ -398,20 +399,12 @@ export function parseHilconaDetailHtml(html) {
 export async function fetchHilconaJobUrls(timeoutMs = 15000) {
   let xml;
   try {
-    xml = await fetchWithRetry(async () => {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const res = await fetch(SITEMAP_URL, {
-          headers: { 'User-Agent': UA, Accept: 'application/xml, text/xml' },
-          signal: controller.signal,
-        });
-        if (!res.ok) throw makeHilconaHttpError(SITEMAP_URL, res.status);
-        return await res.text();
-      } finally {
-        clearTimeout(timer);
-      }
-    }, {
+    // Use the shared HTML transport: it retries the origin and rescues
+    // connection-level egress failures through the clean-IP Jina path. The
+    // sitemap body remains raw XML for the strict completeness parser below.
+    xml = await fetchHtml(SITEMAP_URL, {
+      timeoutMs,
+      headers: { Accept: 'application/xml, text/xml' },
       label: 'Hilcona job sitemap',
     });
   } catch (err) {
