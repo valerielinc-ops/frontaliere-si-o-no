@@ -41,6 +41,23 @@ describe('the switch', () => {
     expect(store.records).toEqual([]);
     expect(memory.wantedFor(1)).toEqual([]);
   });
+  it('uses the default in shadow and records the proposed alternative after the note is saved', async () => {
+    const evidence = { fieldMemoryChecks: [] };
+    const store = fakeStore({ methods: [{ fp: 'text|text', method: 'keyboard', ok: 3, fail: 1 }] });
+    const memory = createFieldMemory({ store, memoryMode: 'shadow', evidence });
+    expect((await memory.applyOptions(URL_A)).methodFor?.(cityField)).toBe('fill');
+    memory.afterApply({
+      url: URL_A, fields: [cityField],
+      actions: [{ fieldId: 'f2', action: 'fill', value: 'Lugano' }],
+      results: [{ fieldId: 'f2', ok: true, method: 'fill' }],
+    });
+    await memory.afterTransition({ snapshot: { fields: [{ ...cityField, value: 'Lugano' }] }, moved: false });
+    expect(store.records).toHaveLength(1);
+    expect(evidence.fieldMemoryChecks).toMatchObject([{
+      status: 'same', noteSaved: true,
+      choice: { proposed: 'keyboard', defaultMethod: 'fill', priorFailures: 1 },
+    }]);
+  });
   it('reports the default filling method with only the comparison enabled', async () => {
     const memory = createFieldMemory({ compareMode: 'shadow' });
     const options = await memory.applyOptions(URL_A);

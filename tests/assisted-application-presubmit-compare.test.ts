@@ -259,7 +259,7 @@ describe('the comparison before the final button', () => {
     expect(result.blocked).toBe(false);
     expect(applied).toBe(0);
     expect(evidence.presubmitCompare.blocking).toEqual([{ label: 'Telefono', reason: 'value_missing', required: true }]);
-    expect(evidence.presubmitCompare.fields).toEqual([{ fieldId: 'f0', kind: 'text', status: 'different', method: 'fill', rereadAfterTransition: false }]);
+    expect(evidence.presubmitCompare.fields).toEqual([{ fieldId: 'f0', kind: 'text', status: 'different', method: 'fill', rereadAfterTransition: false, required: true }]);
     // The evidence names the question and the reason, never the value.
     expect(JSON.stringify(evidence)).not.toContain('555');
   });

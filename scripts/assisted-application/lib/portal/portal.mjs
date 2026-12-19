@@ -15118,8 +15118,20 @@ export async function submitViaPortal(ctx) {
   const readPage = pageReader();
   const modelPageRoute = async () => {
     if (!page) return null;
-    return readPage(page.url(), {
-      text: await pageText(page).catch(() => ''), locale: ctx.language, candidate: ctx.candidate, ref: ctx.decisionRef || '',
+    const url = page.url();
+    const text = await pageText(page).catch(() => '');
+    return readPage(url, {
+      text, locale: ctx.language, candidate: ctx.candidate, ref: ctx.decisionRef || '',
+      observeRules: async () => {
+        const snapshot = await extractFields(page, NAVIGATION).catch(() => null);
+        const nextText = await pageText(page).catch(() => '');
+        if (!snapshot || !text || pageFingerprint(url, text) !== pageFingerprint(page.url(), nextText)) return {};
+        if (REFUSED_RE.test(nextText)) return { state: 'error' };
+        if (snapshot.fields?.some((field) => field.required && !field.value && isApplicationOwnedPortalField(field))) {
+          return { state: 'form' };
+        }
+        return {};
+      },
     }, ctx.decisionDeps || {});
   };
   // Pages (address and content) the model read as a form or a review step: the run plans and fills each once instead of stopping.
