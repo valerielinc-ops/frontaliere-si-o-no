@@ -37,7 +37,7 @@ jobs:
   fast-gate:
     name: Validate sitemap and shard receipts
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     outputs:
       integrity_ok: ${{ steps.publisher-fast-gate.outputs.integrity_ok }}
       failed_gates: ${{ steps.publisher-fast-gate.outputs.failed_gates }}
@@ -51,6 +51,8 @@ jobs:
         run: echo "start_ms=$(date +%s%3N)" >> "$GITHUB_OUTPUT"
 
       - name: Checkout publisher gate toolchain
+        id: checkout_publisher_gate_toolchain
+        continue-on-error: true
         uses: actions/checkout@v7
         with:
           # Pinned to the dispatch SHA shared by every job of the publisher run:
@@ -97,6 +99,34 @@ jobs:
             build-plugins/shared/cdnAssetOffloadRx.mjs
             build-plugins/shared/cdnOffloadTargets.mjs
           sparse-checkout-cone-mode: false
+
+      - name: Retry checkout publisher gate toolchain after a partial-clone fetch failure
+        if: steps.checkout_publisher_gate_toolchain.outcome == 'failure'
+        shell: bash
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+          CHECKOUT_DIR: ${{ github.workspace }}
+        run: |
+          set -uo pipefail
+          # The lazy blob fetch of `git checkout` in a blob:none partial clone is
+          # not retried by actions/checkout (runs 50419741209, 50381675712).
+          cd "$CHECKOUT_DIR" || { echo "::error::checkout directory $CHECKOUT_DIR is missing: the checkout failed before the repository was initialised"; exit 1; }
+          sparse_file="$(git rev-parse --git-path info/sparse-checkout)"
+          if [ "$(git config --get core.sparseCheckout || true)" != true ] || [ ! -s "$sparse_file" ]; then
+            echo "::error::the checkout failed before its sparse profile was set up; not retrying a full checkout"
+            exit 1
+          fi
+          for wait_s in 10 30; do
+            echo "::warning::partial-clone checkout failed; retrying in ${wait_s}s"
+            sleep "$wait_s"
+            if timeout 60 git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin "$CHECKOUT_REF" \
+              && timeout 90 git checkout --progress --force FETCH_HEAD; then
+              echo "checkout recovered"
+              exit 0
+            fi
+          done
+          echo "::error::checkout of $CHECKOUT_REF failed after 3 attempts (the action plus 2 retries)"
+          exit 1
 
       - name: Prepare deploy-ref skew guard
         shell: bash
@@ -463,7 +493,7 @@ jobs:
     needs: [fast-gate]
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: read
       actions: read
@@ -475,6 +505,8 @@ jobs:
       # matches its own `deploy_ref` (tests/post-deploy-validate-skew-guard.test.ts).
       # It judges nothing and publishes nothing; the gate that does is pinned.
       - name: Checkout source-side issue reporter
+        id: checkout_source_side_issue_reporter
+        continue-on-error: true
         uses: actions/checkout@v7
         with:
           ref: ${{ inputs.deploy_ref }}
@@ -482,6 +514,34 @@ jobs:
             package.json
             scripts/
           sparse-checkout-cone-mode: false
+
+      - name: Retry checkout source-side issue reporter after a partial-clone fetch failure
+        if: steps.checkout_source_side_issue_reporter.outcome == 'failure'
+        shell: bash
+        env:
+          CHECKOUT_REF: ${{ inputs.deploy_ref }}
+          CHECKOUT_DIR: ${{ github.workspace }}
+        run: |
+          set -uo pipefail
+          # The lazy blob fetch of `git checkout` in a blob:none partial clone is
+          # not retried by actions/checkout (runs 50419741209, 50381675712).
+          cd "$CHECKOUT_DIR" || { echo "::error::checkout directory $CHECKOUT_DIR is missing: the checkout failed before the repository was initialised"; exit 1; }
+          sparse_file="$(git rev-parse --git-path info/sparse-checkout)"
+          if [ "$(git config --get core.sparseCheckout || true)" != true ] || [ ! -s "$sparse_file" ]; then
+            echo "::error::the checkout failed before its sparse profile was set up; not retrying a full checkout"
+            exit 1
+          fi
+          for wait_s in 10 30; do
+            echo "::warning::partial-clone checkout failed; retrying in ${wait_s}s"
+            sleep "$wait_s"
+            if timeout 60 git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin "$CHECKOUT_REF" \
+              && timeout 90 git checkout --progress --force FETCH_HEAD; then
+              echo "checkout recovered"
+              exit 0
+            fi
+          done
+          echo "::error::checkout of $CHECKOUT_REF failed after 3 attempts (the action plus 2 retries)"
+          exit 1
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
