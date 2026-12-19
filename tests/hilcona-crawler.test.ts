@@ -351,6 +351,15 @@ describe('Hilcona job parser', () => {
       expect(result.addressCountry).toBe('LI');
     });
 
+    it('recognizes Austria from an encoded country in the source map route', () => {
+      const html = MINIMAL_DETAIL_HTML.replace(
+        '</body>',
+        '<a href="https://www.google.com/maps/dir//Testgasse+1,+1010,+Wien+%C3%96sterreich/@16.37,48.21">Route berechnen</a></body>',
+      );
+
+      expect(parseHilconaDetailHtml(html).addressCountry).toBe('AT');
+    });
+
     it('preserves the country and postal evidence needed to disambiguate Zell LU', () => {
       const html = MINIMAL_DETAIL_HTML
         .replace('4147 Aesch', '6144 Zell')
