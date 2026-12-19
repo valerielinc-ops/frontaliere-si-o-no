@@ -1,16 +1,16 @@
 {
   "key": "caseificio-gottardo",
   "label": "Caseificio del Gottardo",
-  "generatedAt": "2026-12-15T12:44:01.707Z",
+  "generatedAt": "2026-12-19T01:43:45.762Z",
   "total": 1,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 4138,
-  "avgDurationMs": 4138,
+  "durationMs": 15825,
+  "avgDurationMs": 15825,
   "durationHistory": [
-    4138
+    15825
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -35,7 +35,7 @@
         "canton": "TI",
         "location": "Airolo"
       },
-      "crawledAt": "2026-12-15T12:44:01.429Z",
+      "crawledAt": "2026-12-19T01:43:44.484Z",
       "slug": "apprendisti-per-la-formazione-di-tecnologo-a-del-latte-afc-caseificio-gottardo",
       "sourceLang": "it",
       "salaryMin": 46500,
@@ -53,7 +53,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T12:44:01.429Z",
+      "validThrough": "2027-01-18T01:43:44.484Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 88,
       "_qualityBreakdown": {
@@ -64,5 +64,5 @@
       }
     }
   ],
-  "codeCommit": "8926bc7f5d627982610a34223a77c143811d2dcc"
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }
