@@ -131,6 +131,10 @@ jobs:
       - name: Install functions dependencies
         run: cd functions && npm ci
 
+      - name: Deploy Firestore indexes
+        # Firestore can still be building an index while the functions deploy.
+        run: firebase deploy --only firestore:indexes --project frontaliere-ticino
+
       - name: Deploy Cloud Functions
         # Firebase CLI can receive a transient HTML error page from the Google
         # API while one update is in flight. The wrapper retries only that
@@ -152,12 +156,6 @@ jobs:
 
       - name: Reconcile Orchestrator Cloud Scheduler job
         run: timeout --kill-after=5s 300s bash scripts/ci/reconcile-cloud-scheduler-job.sh firebase-schedule-dispatchCrawlerOrchestrator-europe-west6
-
-      - name: Deploy Firestore indexes
-        # Publish indexes before recovery queries that depend on them. Firestore
-        # may still be building an index after this command succeeds; the
-        # recovery script then defers that query without failing this deploy.
-        run: firebase deploy --only firestore:indexes --project frontaliere-ticino
 
       - name: Reconcile definitely unsent assisted applications
         # The migration arrives in a dependent PR. Run only after this deploy
