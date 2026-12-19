@@ -503,3 +503,30 @@ describe('Rituals Cosmetics Switzerland crawler parser', () => {
     });
   });
 });
+
+describe('Rituals official Swiss zero', () => {
+  it.each([
+    { label: 'complete exact zero', country: 'CH', timedOut: false, failed: 0, relation: 'eq', expected: true },
+    { label: 'foreign scope', country: 'DE', timedOut: false, failed: 0, relation: 'eq', expected: false },
+    { label: 'timed out search', country: 'CH', timedOut: true, failed: 0, relation: 'eq', expected: false },
+    { label: 'failed shard', country: 'CH', timedOut: false, failed: 1, relation: 'eq', expected: false },
+    { label: 'inexact total', country: 'CH', timedOut: false, failed: 0, relation: 'gte', expected: false },
+  ])('$label', async ({ country, timedOut, failed, relation, expected }) => {
+    const props = {
+      country,
+      clientContext: { location: { pathname: '/de-CH/jobs/' } },
+      initialJobsAndFilters: {
+        initialJobs: {
+          timed_out: timedOut,
+          _shards: { total: 1, successful: 1 - failed, failed },
+          hits: { total: { value: 0, relation }, hits: [] },
+        },
+      },
+    };
+    const html = `<main><kaliber-component-container></kaliber-component-container><!--start--><!--${JSON.stringify({ props })}--></main>`;
+    const jobs = await fetchAllRitualsCosmeticsJobs({
+      _fetchHtml: async (url: string) => url === RITUALS_COSMETICS_CAREER_URL ? html : '<main></main>',
+    });
+    expect(Reflect.get(jobs, 'authoritativeEmptyState') === 'authoritative-source-zero').toBe(expected);
+  });
+});

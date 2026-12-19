@@ -33,6 +33,7 @@ import {
 } from './crawler-template.mjs';
 import { inferSwissTargetCanton, swissCityFromLocationField } from './target-swiss-locations.mjs';
 import { extractJobPostingNodesFromJson } from './jobposting-jsonld.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -259,6 +260,38 @@ export function parseRitualsListingPage(html = '', pageUrl = RITUALS_COSMETICS_C
   return rows;
 }
 
+// The unfiltered Swiss listing embeds its initial search result in a
+// Kaliber hydration comment, even when there are no rendered vacancy cards.
+function provesSwissListingEmpty(html, pageUrl) {
+  const { pathname } = new URL(pageUrl);
+  const results = [];
+  for (const [, payload] of html.matchAll(/<\/kaliber-component-container><!--start--><!--(\{[\s\S]*?\})-->/g)) {
+    if (!payload.includes('"initialJobsAndFilters"')) continue;
+    try {
+      const { props } = JSON.parse(payload);
+      if (props?.clientContext?.location?.pathname === pathname && props.country === 'CH') {
+        results.push(props.initialJobsAndFilters?.initialJobs);
+      }
+    } catch {
+      return false;
+    }
+  }
+  if (results.length !== 1) return false;
+  const [result] = results;
+  const shards = result?._shards;
+  const hits = result?.hits;
+  return result?.timed_out === false
+    && result.terminated_early !== true
+    && Number.isInteger(shards?.total)
+    && shards.total > 0
+    && shards.successful === shards.total
+    && shards.failed === 0
+    && hits?.total?.relation === 'eq'
+    && hits.total.value === 0
+    && Array.isArray(hits.hits)
+    && hits.hits.length === 0;
+}
+
 function paginationUrl(pageUrl, offset) {
   const url = new URL(pageUrl);
   url.searchParams.set('from', String(offset));
@@ -334,6 +367,10 @@ async function fetchJobListings({ fetchHtmlImpl = fetchHtml } = {}) {
 
   if (listings.length > 0) {
     return { listings, discoveredCount: listings.length, fetchOutcome: 'ok' };
+  }
+
+  if (provesSwissListingEmpty(firstHtml, firstUrl)) {
+    return { listings, discoveredCount: 0, fetchOutcome: 'ok', sourceProvesEmpty: true };
   }
 
   // These branded pages are a bounded recovery when the listing route has
@@ -648,7 +685,10 @@ export async function fetchAllRitualsCosmeticsJobs({
   console.log(`   Source: ${RITUALS_COSMETICS_CAREER_URL}\n`);
 
   const listingResult = await fetchJobListings({ fetchHtmlImpl: _fetchHtml });
-  const { listings, discoveredCount, fetchOutcome } = listingResult;
+  const { listings, discoveredCount, fetchOutcome, sourceProvesEmpty } = listingResult;
+  if (sourceProvesEmpty) {
+    return markAuthoritativeEmptySnapshot([], 'Rituals Swiss careers listing returned an exact zero from all search shards');
+  }
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No Rituals job links were observed on the official careers source.');
     return attachFetchMetadata([], { discoveredCount, fetchOutcome });
