@@ -21,6 +21,7 @@ describe('the panel row of each use', () => {
         record({ model_outcome: 'rejection' }),
         record({ model_outcome: 'rejection', confidence: 0.5 }),
         record({ model_outcome: null, confidence: null, provider: 'none', failure: 'http_500', ms: 100 }),
+        record({ mode: 'on', locale: 'fr' }),
         record({ locale: 'de', model_outcome: 'other' }),
         record({ question: 'other_question' }),
         record({ created_at: new Date(NOW - 40 * DAY) }),
@@ -46,6 +47,7 @@ describe('the panel row of each use', () => {
     const sent = (ref: string, over: Record<string, unknown> = {}) => portal({ model_outcome: 'submitted', ref, ...over });
     const records = [
       sent('ok'), sent('wrong'), sent('missing-order'),
+      sent('active', { mode: 'on' }),
       sent('too-fresh', { created_at: new Date(NOW - 2 * 60 * 60 * 1000) }),
       sent('below', { confidence: 0.6 }),
     ];

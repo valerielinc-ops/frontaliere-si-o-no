@@ -65,6 +65,27 @@ beforeEach(() => { resetDecisionModelState(); vi.spyOn(console, 'warn').mockImpl
 afterEach(() => vi.restoreAllMocks());
 
 describe('decide: answers', () => {
+  it('skips the default shadow sink under Vitest or NODE_ENV=test and warns once', async () => {
+    const net = network({ openai: () => reply(openAiOk()) });
+    const config = { ...ON, DECISION_USE_PORTAL_PAGE: 'shadow' };
+    const deps = { fetchImpl: net.fetchImpl };
+    try {
+      vi.stubEnv('VITEST', 'true');
+      vi.stubEnv('NODE_ENV', 'production');
+      expect((await run(config, deps)).state.reason).toBe('shadow');
+
+      vi.stubEnv('VITEST', undefined);
+      vi.stubEnv('NODE_ENV', 'test');
+      expect((await run(config, deps)).state.reason).toBe('shadow');
+
+      expect(loadAdminApp).not.toHaveBeenCalled();
+      expect(writeShadowRecord).not.toHaveBeenCalled();
+      expect(console.warn).toHaveBeenCalledExactlyOnceWith('decision_model: shadow records not written in tests');
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it('answers each question with confidence and provider from OpenAI', async () => {
     const net = network({ openai: () => reply(openAiOk('form', 0.97, 0.02)) });
     const out = await run(ON, { fetchImpl: net.fetchImpl });
@@ -206,27 +227,6 @@ describe('decide: switches', () => {
     expect(net.fetchImpl).not.toHaveBeenCalled();
   });
 
-  it('skips the default shadow sink under Vitest or NODE_ENV=test and warns once', async () => {
-    const net = network({ openai: () => reply(openAiOk()) });
-    const config = { ...ON, DECISION_USE_PORTAL_PAGE: 'shadow' };
-    const deps = { fetchImpl: net.fetchImpl };
-    try {
-      vi.stubEnv('VITEST', 'true');
-      vi.stubEnv('NODE_ENV', 'production');
-      expect((await run(config, deps)).state.reason).toBe('shadow');
-
-      vi.stubEnv('VITEST', undefined);
-      vi.stubEnv('NODE_ENV', 'test');
-      expect((await run(config, deps)).state.reason).toBe('shadow');
-
-      expect(loadAdminApp).not.toHaveBeenCalled();
-      expect(writeShadowRecord).not.toHaveBeenCalled();
-      expect(console.warn).toHaveBeenCalledExactlyOnceWith('decision_model: shadow records not written in tests');
-    } finally {
-      vi.unstubAllEnvs();
-    }
-  });
-
   it('shadow asks the model, records it, and does not change the outcome', async () => {
     const net = network({ openai: () => reply(openAiOk('form', 0.99, 0.01)) });
     const records: any[] = [];
@@ -236,11 +236,27 @@ describe('decide: switches', () => {
     expect(out).toEqual({ state: { answer: null, reason: 'shadow' }, sent: { answer: null, reason: 'shadow' } });
     expect(net.calls).toHaveLength(1);
     expect(records).toHaveLength(2);
-    expect(records[0]).toMatchObject({ use: 'portal_page', locale: 'it', question: 'state', rules_outcome: 'submitted', model_outcome: 'form', confidence: 0.99, provider: 'openai' });
+    expect(records[0]).toMatchObject({ use: 'portal_page', locale: 'it', mode: 'shadow', question: 'state', rules_outcome: 'submitted', model_outcome: 'form', confidence: 0.99, provider: 'openai' });
     expect(records[1]).toMatchObject({ question: 'sent', rules_outcome: 'true', model_outcome: 'false' });
     expect(records[0].expires_at.getTime() - records[0].created_at.getTime()).toBe(DECISION_SHADOW_TTL_MS);
     expect(records[0].text_hash).toMatch(/^[0-9a-f]{24}$/);
     expect(JSON.stringify(records)).not.toContain('Lettera di motivazione');
+  });
+
+  it('records on answers without changing the result and never records in off', async () => {
+    const net = network({ openai: () => reply(openAiOk()) });
+    const shadowSink = vi.fn();
+    const deps = { fetchImpl: net.fetchImpl, shadowSink };
+    const out = await run(ON, deps);
+    expect(out.state).toEqual({ answer: 'form', confidence: 0.97, provider: 'openai' });
+    expect(out.sent).toMatchObject({ answer: false });
+    expect(shadowSink).toHaveBeenCalledExactlyOnceWith([
+      expect.objectContaining({ mode: 'on', question: 'state', model_outcome: 'form' }),
+      expect.objectContaining({ mode: 'on', question: 'sent', model_outcome: 'false' }),
+    ]);
+    shadowSink.mockClear();
+    await run({ ...ON, DECISION_USE_PORTAL_PAGE: 'off' }, deps);
+    expect(shadowSink).not.toHaveBeenCalled();
   });
 
   it('shadow records a failure and survives a sink that throws', async () => {

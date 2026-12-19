@@ -136,6 +136,22 @@ describe('a run with the memory on', () => {
     expect(JSON.stringify(store.records)).not.toContain(EMAIL);
   });
 
+  it('records a failed non-default method chosen in on', async () => {
+    const store = fakeStore({ methods: [{ fp: 'text|text', method: 'keyboard', ok: 3, fail: 0 }] });
+    const evidence = { fieldMemoryChecks: [] };
+    const memory = createFieldMemory({ store, memoryMode: 'on', evidence });
+    expect((await memory.applyOptions(URL_A)).methodFor?.(cityField)).toBe('keyboard');
+    memory.afterApply({
+      url: URL_A, fields: [cityField],
+      actions: [{ fieldId: 'f2', action: 'fill', value: 'Lugano' }],
+      results: [{ fieldId: 'f2', ok: false, method: 'keyboard' }],
+    });
+    expect(evidence.fieldMemoryChecks).toMatchObject([{
+      applyFailed: true, method: 'keyboard',
+      choice: { mode: 'on', proposed: 'keyboard', defaultMethod: 'fill' },
+    }]);
+  });
+
   it('only a matching reread verifies the method', async () => {
     const store = fakeStore();
     const evidence: any = {};

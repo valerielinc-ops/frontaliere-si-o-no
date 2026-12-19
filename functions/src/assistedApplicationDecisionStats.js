@@ -2,7 +2,7 @@
  * What the owner's panel shows as «Modello di decisione»: one row per use (the page of a portal, the employer's
  * mail) with what the decision model did in the last 30 days, to decide when a use goes from `shadow` to `on`.
  *
- * Read from the records decisionModel.js writes in `decision_shadow` (shadow mode only: they carry the outcome
+ * Read from the records decisionModel.js writes in `decision_shadow` (shadow records only: they carry the outcome
  * of the rules, the outcome of the model, the confidence, the provider and the time, never the text).
  *
  *   cases      how many texts the model was asked about
@@ -50,7 +50,7 @@ function median(values) {
 export function sentRefsToCheck(records, { nowMs = Date.now() } = {}) {
   const spec = DECISION_STATS_USES.portal_page;
   return [...new Set((records || [])
-    .filter((record) => record?.use === 'portal_page' && record.question === spec.question
+    .filter((record) => (record?.mode ?? 'shadow') === 'shadow' && record?.use === 'portal_page' && record.question === spec.question
       && record.model_outcome === spec.sentValue && record.ref
       && Number(record.confidence) >= decisionThreshold('portal_page', record.locale)
       && millis(record.created_at) <= nowMs - DECISION_SETTLE_MS)
@@ -67,7 +67,7 @@ export function sentRefsToCheck(records, { nowMs = Date.now() } = {}) {
  */
 export function buildDecisionStats({ records, orderSent = new Map(), modes = {}, nowMs = Date.now(), partial = false }) {
   const since = nowMs - DECISION_STATS_WINDOW_DAYS * DAY_MS;
-  const inWindow = (records || []).filter((record) => record && millis(record.created_at) >= since);
+  const inWindow = (records || []).filter((record) => record && (record.mode ?? 'shadow') === 'shadow' && millis(record.created_at) >= since);
   const uses = Object.entries(DECISION_STATS_USES).map(([use, spec]) => {
     const cases = inWindow.filter((record) => record.use === use && record.question === spec.question);
     const threshold = (record) => decisionThreshold(use, record.locale);

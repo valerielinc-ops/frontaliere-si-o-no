@@ -60,6 +60,7 @@ function fixture(state = 'shadow') {
   };
   const report = analyze({ records: [], attempts: [], receipts: new Map() });
   const rc = {
+    createTemplateFromJSON: (json: string) => JSON.parse(json),
     validateTemplate: vi.fn(async (next) => ({ ...next, etag: '"validation-etag"' })),
     publishTemplate: vi.fn(async (next) => next),
   };
@@ -138,5 +139,35 @@ describe('readiness switch reconciliation', () => {
     expect(result.states).toEqual({ [portal]: 'shadow', [compare]: 'on', [memory]: 'shadow' });
     expect(render(report, result)).toContain(`accenderei: ${memory}`);
     expect(render(report, result)).toContain(`rimetterei in ombra: ${compare}, requiredFalse=1`);
+  });
+});
+
+describe('violations collected while on', () => {
+  it('rolls back a reviewed required false alarm and both forms of unsafe method reuse', async () => {
+    const { config, rc } = fixture('on');
+    const choice = { mode: 'on', proposed: 'keyboard', defaultMethod: 'fill', priorFailures: 0 };
+    const data = {
+      records: rows('no-quote', 'none').map((row) => ({ ...row, mode: 'on' })),
+      receipts: new Map(),
+      attempts: [{ id: 'example-on', evidence: {
+        presubmitCompare: { mode: 'on', checked: 10, fields: [
+          { status: 'different', required: true, fieldId: 'example-required' },
+        ] },
+        fieldMemoryChecks: [
+          { method: 'keyboard', choice, applyFailed: true },
+          { method: 'keyboard', choice, status: 'different', noteSaved: true, rereadAfterTransition: true },
+          { method: 'keyboard', choice, status: 'different', noteSaved: false, rereadAfterTransition: true },
+          { method: 'fill', choice, applyFailed: true },
+        ],
+      } }],
+    };
+    const initial = analyze(data);
+    expect(initial.compare).toMatchObject({ checked: 10, differences: 1, unreviewed: 1 });
+    const report = analyze({ ...data, labels: { [initial.review[0].key]: 'false_alarm' } });
+    expect(report.portal.noQuote).toBe(1);
+    expect(report.compare).toMatchObject({ requiredFalse: 1, unreviewed: 0 });
+    expect(report.memory).toMatchObject({ unsafe: 2, failed: 2, unknown: 1 });
+    const result = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(result.states).toEqual({ [portal]: 'shadow', [compare]: 'shadow', [memory]: 'shadow' });
   });
 });

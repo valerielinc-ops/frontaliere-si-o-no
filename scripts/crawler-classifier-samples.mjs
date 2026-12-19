@@ -49,7 +49,7 @@ export function pickDisagreements(records, { perUse = 50, seed = 1, sinceMs = nu
   const byTask = new Map(CLASSIFIER_TASKS.map((task) => [task, []]));
   const seen = new Set();
   for (const record of records) {
-    if (!isDisagreement(record)) continue;
+    if ((record?.mode ?? 'shadow') !== 'shadow' || !isDisagreement(record)) continue;
     const created = toMillis(record.created_at);
     if (sinceMs !== null && created !== null && created < sinceMs) continue;
     const task = QUESTION_TASK[record.question];

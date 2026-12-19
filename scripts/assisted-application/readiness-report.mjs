@@ -25,7 +25,7 @@ export function analyze({ records, attempts, receipts, labels = {}, now = Date.n
   for (const record of records) {
     const at = millis(record.created_at);
     if (record.use !== 'portal_page' || !(at >= CUTOFF)) continue;
-    const id = JSON.stringify([record.ref, at, record.text_hash]);
+    const id = JSON.stringify([record.ref, at, record.text_hash, record.mode ?? 'shadow']);
     if (!pages.has(id)) pages.set(id, {});
     pages.get(id)[record.question] = record;
   }
@@ -53,7 +53,7 @@ export function analyze({ records, attempts, receipts, labels = {}, now = Date.n
   }
   for (const { id, evidence, presubmitReviewValues = [] } of attempts) {
     const pre = evidence?.presubmitCompare;
-    if (pre?.mode === 'shadow') {
+    if (pre?.mode === 'shadow' || pre?.mode === 'on') {
       compare.checked += pre.checked || 0;
       const values = new Map(presubmitReviewValues.map((value) => [value.index, value]));
       for (const [index, field] of (pre.fields || []).entries()) {
@@ -72,13 +72,16 @@ export function analyze({ records, attempts, receipts, labels = {}, now = Date.n
     }
     for (const check of evidence?.fieldMemoryChecks || []) {
       const choice = check.choice;
-      if (!choice || choice.proposed === choice.defaultMethod || check.method !== choice.defaultMethod) continue;
+      if (!choice || choice.proposed === choice.defaultMethod) continue;
+      const active = choice.mode === 'on';
+      if (check.method !== (active ? choice.proposed : choice.defaultMethod)) continue;
       memory.decisions++;
       if (check.noteSaved && check.rereadAfterTransition && check.status === 'same') {
         memory.succeeded++;
-        if (choice.priorFailures > 0) memory.unsafe++;
+        if (!active && choice.priorFailures > 0) memory.unsafe++;
       } else if (check.applyFailed || (check.noteSaved && check.rereadAfterTransition && check.status === 'different')) {
         memory.failed++;
+        if (active) memory.unsafe++;
       } else {
         memory.unknown++;
       }
@@ -131,9 +134,9 @@ export async function reconcileSwitches(report, config, remoteConfig, { apply = 
   });
 
   if (apply && planned.length) {
-    const next = structuredClone({ ...config, etag: config.etag });
-    for (const { flag, to } of planned) switchParameter(next, flag).defaultValue.value = to;
     try {
+      const next = remoteConfig.createTemplateFromJSON(JSON.stringify(config));
+      for (const { flag, to } of planned) switchParameter(next, flag).defaultValue.value = to;
       await remoteConfig.validateTemplate(next);
       // Publish the same payload with the ETag from getTemplate().
       current = await remoteConfig.publishTemplate(next);
@@ -182,15 +185,25 @@ export function render(report, { states = {}, applied = [], preview = [], error,
 async function main() {
   const { values } = parseArgs({ options: {
     labels: { type: 'string' }, review: { type: 'string' }, 'apply-switches': { type: 'boolean' },
+    'validate-copy': { type: 'boolean' },
   } });
+  if (values['validate-copy'] && values['apply-switches']) throw new Error('Incompatible options');
   const labels = values.labels ? JSON.parse(await readFile(values.labels, 'utf8')) : {};
   const db = await getFirestoreDb();
   const { getStorage } = await import('firebase-admin/storage');
   const { getRemoteConfig } = await import('firebase-admin/remote-config');
   const remoteConfig = getRemoteConfig();
   const config = await remoteConfig.getTemplate();
+  if (values['validate-copy']) {
+    const copy = remoteConfig.createTemplateFromJSON(JSON.stringify(config));
+    const flag = FLAGS.find((name) => switchParameter(copy, name)?.defaultValue?.value === 'shadow');
+    if (!flag || copy.etag !== config.etag) throw new Error('Cannot validate a shadow switch with the original ETag');
+    switchParameter(copy, flag).defaultValue.value = 'on';
+    await remoteConfig.validateTemplate(copy);
+    console.log(`Copia Remote Config validata con ETag originale (${flag}: shadow → on).`);
+  }
   const snapshot = await db.collection(DECISION_SHADOW_COLLECTION).where('created_at', '>=', new Date(CUTOFF))
-    .select('use', 'locale', 'question', 'created_at', 'text_hash', 'ref', 'confidence', 'model_outcome', 'rules_outcome').get();
+    .select('use', 'mode', 'locale', 'question', 'created_at', 'text_hash', 'ref', 'confidence', 'model_outcome', 'rules_outcome').get();
   const records = snapshot.docs.map((doc) => doc.data()).filter((row) => row.use === 'portal_page');
   const receipts = new Map();
   const refs = new Set(records.filter((row) => row.ref && row.model_outcome === 'submitted').map((row) => row.ref));
