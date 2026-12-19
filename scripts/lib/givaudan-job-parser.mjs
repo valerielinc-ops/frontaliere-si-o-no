@@ -159,6 +159,20 @@ function normalizeCountry(value) {
   return normalizeSpace(value || '');
 }
 
+function hasGivaudanLocationEvidence(record = {}, location = '') {
+  return [
+    location,
+    record.addressCountry,
+    record.country,
+    record.addressLocality,
+    record.addressRegion,
+    record.state,
+    record.postalCode,
+    record.address,
+    record.streetAddress,
+  ].some((value) => normalizeSpace(value) !== '');
+}
+
 /**
  * Classify one source location without treating missing or unrecognized
  * geography as evidence that a listing is foreign.
@@ -208,36 +222,50 @@ function classifyGivaudanListing(raw = {}) {
     postalCode: raw.postalCode,
     streetAddress: raw.address || raw.streetAddress,
   });
-  const locations = Array.isArray(raw.multi_location_array) ? raw.multi_location_array : [];
-  const multiDecisions = locations.map((entry) => {
-    const location = normalizeSpace(entry?.location || entry?.cityStateCountry || entry?.city || '');
-    return {
-      location,
-      decision: classifyGivaudanLocation({
-        location,
-        country: entry?.addressCountry || entry?.country,
-        addressLocality: entry?.addressLocality || entry?.city,
-        addressRegion: entry?.addressRegion || entry?.state,
-        postalCode: entry?.postalCode,
-        streetAddress: entry?.address || entry?.streetAddress,
-      }),
-    };
-  });
-  const swissMulti = multiDecisions.find(({ decision }) => decision.status === 'swiss');
+  const candidates = [];
+  if (hasGivaudanLocationEvidence(raw, primaryLocation)) {
+    candidates.push({ location: primaryLocation, decision: primary });
+  }
 
-  if (primary.status === 'conflict' || multiDecisions.some(({ decision }) => decision.status === 'conflict')) {
+  const advertisedLocations = raw.multi_location_array;
+  if (advertisedLocations !== undefined && advertisedLocations !== null) {
+    if (!Array.isArray(advertisedLocations)) {
+      if (String(advertisedLocations).trim()) {
+        return { status: 'unknown', geography: null, location: '' };
+      }
+    } else {
+      for (const entry of advertisedLocations) {
+        // Keep every advertised entry in the decision set. A malformed or
+        // empty item is unknown source evidence, not a location we may drop
+        // while proving that the complete listing is foreign.
+        const record = entry && typeof entry === 'object' && !Array.isArray(entry) ? entry : {};
+        const location = normalizeSpace(record.location || record.cityStateCountry || record.city || '');
+        candidates.push({
+          location,
+          decision: classifyGivaudanLocation({
+            location,
+            country: record.addressCountry || record.country,
+            addressLocality: record.addressLocality || record.city,
+            addressRegion: record.addressRegion || record.state,
+            postalCode: record.postalCode,
+            streetAddress: record.address || record.streetAddress,
+          }),
+        });
+      }
+    }
+  }
+
+  if (candidates.some(({ decision }) => decision.status === 'conflict')) {
     return { status: 'conflict', geography: null, location: '' };
   }
-  if (primary.status === 'swiss') {
-    return { ...primary, location: primaryLocation };
-  }
-  if (swissMulti) {
-    return { ...swissMulti.decision, location: swissMulti.location };
+  const swissCandidate = candidates.find(({ decision }) => decision.status === 'swiss');
+  if (swissCandidate) {
+    return { ...swissCandidate.decision, location: swissCandidate.location };
   }
   if (classifyCountryValue(normalizeCountry(raw.country || raw.addressCountry)) === 'CH') {
     return { status: 'conflict', geography: null, location: '' };
   }
-  if (primary.status === 'foreign' || multiDecisions.some(({ decision }) => decision.status === 'foreign')) {
+  if (candidates.length > 0 && candidates.every(({ decision }) => decision.status === 'foreign')) {
     return { status: 'foreign', geography: null, location: '' };
   }
   return { status: 'unknown', geography: null, location: '' };
