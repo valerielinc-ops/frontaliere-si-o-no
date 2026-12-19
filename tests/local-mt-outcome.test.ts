@@ -254,7 +254,25 @@ describe('outcome ledger and CLI', () => {
       const source = read('scripts/local-mt-mopup.mjs');
       const catchBlock = source.slice(source.indexOf('} catch (err) {', source.indexOf('await runMopup(')), source.indexOf('} finally {', source.indexOf('await runMopup(')));
       expect(catchBlock).toContain("recordOutcome({ requests: 0, ok: 0, failed: 0, reason: 'crashed' })");
-      expect(catchBlock).not.toContain('if (!outcomeRecorded)');
+      expect(catchBlock).not.toContain('if (!outcomeAttempted)');
+    });
+
+    it('a failed append of the worker verdict is not hidden by the zero-request fallback nor closed with done', () => {
+      const source = read('scripts/local-mt-mopup.mjs');
+      const head = source.slice(0, source.indexOf('const __filename'));
+      // Any failed append flags the ledger as lost; an attempted (even failed) append blocks the fallback.
+      expect(head).toContain('outcomeAttempted = true;');
+      expect(head).toMatch(/if \(!written\) outcomeLost = true;/);
+      const start = source.indexOf('await runMopup(');
+      const tryBody = source.slice(start, source.indexOf('} catch (err) {', start));
+      expect(tryBody).toContain('if (!outcomeAttempted) recordOutcome(');
+      expect(tryBody).not.toContain('outcomeRecorded');
+      expect(tryBody).toMatch(/if \(outcomeLost\) console\.log\([^\n]*\n\s+else recordLocalMtDone\(\);/);
+    });
+
+    it('the ledger left by that failure (fallback row without done) is rejected', () => {
+      const file = ledger('lost-worker-row.jsonl', [{ requests: 0, ok: 0, failed: 0, reason: 'no-batch', proc: 'p1' }]);
+      expect(run(file).status).toBe(1);
     });
 
     it('a crash of the pass is not a legitimate skip', () => {

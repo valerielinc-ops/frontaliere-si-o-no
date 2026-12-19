@@ -108,11 +108,16 @@ import {
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { recordLocalMtDone, recordLocalMtOutcome } from './lib/local-mt-outcome.mjs';
 
-// True once this process wrote its line to the CI outcome ledger (one per process).
-let outcomeRecorded = false;
+// `outcomeAttempted`: this process already tried to write its verdict line (even if
+// the append failed, so the zero-request fallback must not stand in for it).
+// `outcomeLost`: at least one append failed, so the ledger no longer tells the
+// whole story and the closing line must NOT be written (the checker then fails).
+let outcomeAttempted = false;
+let outcomeLost = false;
 function recordOutcome(entry) {
+  outcomeAttempted = true;
   const written = recordLocalMtOutcome(entry);
-  if (written) outcomeRecorded = true;
+  if (!written) outcomeLost = true;
   return written;
 }
 
@@ -1501,10 +1506,12 @@ async function main() {
     await runMopup({ dryRun, maxJobs, rollout, candidateRecorder });
     // Every early return of the pass (nothing queued, dry run, budget exhausted)
     // still owes the CI guard its line: a missing proof is a red run.
-    if (!outcomeRecorded) recordOutcome({ requests: 0, ok: 0, failed: 0, reason: dryRun ? 'dry-run' : 'no-batch' });
+    if (!outcomeAttempted) recordOutcome({ requests: 0, ok: 0, failed: 0, reason: dryRun ? 'dry-run' : 'no-batch' });
     // The closing line comes LAST, after every slice write: without it the checker
     // rejects the pass, so a crash whose own row could not be appended still fails.
-    recordLocalMtDone();
+    // A failed append of the worker verdict leaves the pass unproven for the same reason.
+    if (outcomeLost) console.log('::error title=Argos outcome::the outcome ledger could not be written: the pass stays unproven');
+    else recordLocalMtDone();
   } catch (err) {
     // Also record the crash when the worker line is already in the ledger: a pass
     // whose translations were produced but never persisted must not leave a
