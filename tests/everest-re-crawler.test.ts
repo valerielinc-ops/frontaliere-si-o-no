@@ -57,7 +57,7 @@ describe('Everest Re current Workday board', () => {
     const jobs = await fetchAllEverestReJobs();
 
     expect(listingRequests.map((body) => body.appliedFacets)).toEqual([
-      { locationCountry: ['187134fccb084a0ea9b4b95f23890dbe'] },
+      {},
       {},
     ]);
     expect(jobs).toHaveLength(0);

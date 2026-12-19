@@ -37,7 +37,7 @@ describe('HTTP 422 crawler regressions', () => {
     expect(transientFetch).not.toMatch(/new Set\([^)]*\b422\b/);
   });
 
-  it('treats Workday 400 and literal 422 facet responses as validation, then discovers the tenant facet', () => {
+  it('recognizes Workday 400 and literal 422 facet validation and discovers undeclared facets up front', () => {
     const workday = source('scripts/lib/workday-swiss-job-parser-common.mjs');
     expect(workday).toContain('const WORKDAY_FACET_REJECTION_STATUS_CODES = new Set([400, 422])');
     expect(workday).toContain('function isWorkdayFacetValidationError(error)');
