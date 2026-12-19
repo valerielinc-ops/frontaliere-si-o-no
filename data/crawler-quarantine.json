@@ -24,6 +24,11 @@
       "reason": "La pagina ufficiale careers ora instrada a LinkedIn; il tenant SmartRecruiters del crawler non pubblica piu' annunci e non e' disponibile un feed strutturato supportato",
       "reviewAfter": "2027-01-03"
     },
+    "direct-employers": {
+      "retiredAt": "2026-12-19T07:25:25Z",
+      "issue": 22277,
+      "reason": "La PR #16776 ha rimosso la slice direct-employers e unificato la pubblicazione gratuita nel workflow publisher-jobs-sync, che alimenta publisher-submitted."
+    },
     "company": {
       "retiredAt": "2026-10-24T18:46:53Z",
       "issue": 16277,
