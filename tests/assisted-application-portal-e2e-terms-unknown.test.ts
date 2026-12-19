@@ -304,75 +304,123 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
     });
   });
 
-  it('attributes a sink increase after scenario entry to the current serialized scenario', async () => {
+  it('fails closed when another portal flow writes while an Adecco scenario token is active', async () => {
     await withFakePortal(async (portal, port) => {
       expect((await startAdeccoScenario(port)).status).toBe(200);
       expect((await observe(port, 1)).status).toBe(204);
-      expect((await request(port, '/summary')).status).toBe(200);
+      expect((await request(port, '/gravity-submit')).status).toBe(204);
+      const inventory = inspectFakeApplicationSubmissionSinks(portal);
+      expect(inventory.sinkMutationEvents?.at(-1)).toMatchObject({
+        sinkName: 'gravitySubmissions',
+        scenarioToken: null,
+      });
       expect(diffFakeApplicationSubmissionSinks(
         portal.state.adeccoTermsTitleUnknown.submissionSinkBaseline,
-        inspectFakeApplicationSubmissionSinks(portal),
-      )).toMatchObject({ valid: true, count: 1, sinkCounts: { summarySubmissions: 1 } });
+        inventory,
+      )).toMatchObject({ valid: false, count: null, sinkCounts: null });
 
       const completion = JSON.parse((await finalize(port, 1)).body);
       expect(completion.terminal).toBe(false);
-      expect(completion.fakeApplicationSubmissions).toBe(1);
+      expect(completion.fakeApplicationSubmissions).toBeNull();
       expect(completion.marker).toMatchObject({
-        proofStatus: 'failed',
-        failedPredicate: 'scenario_sink_delta',
-        actualSubmitAttempted: true,
+        proofStatus: 'unknown',
+        failedPredicate: 'sink_inventory_unknown',
+        actualSubmitAttempted: null,
       });
       expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
     });
   });
 
-  it('attributes a same-length sink-entry replacement to its scenario token', async () => {
+  it('fails closed on an unowned same-length sink-entry replacement', async () => {
     await withFakePortal(async (portal, port) => {
       portal.state.summaryCv.push({ hasCv: false });
       expect((await observe(port, 1)).status).toBe(204);
       const baseline = portal.state.adeccoTermsTitleUnknown.submissionSinkBaseline;
       portal.state.summaryCv[0] = { hasCv: true };
       const delta = diffFakeApplicationSubmissionSinks(baseline, inspectFakeApplicationSubmissionSinks(portal));
-      expect(delta).toMatchObject({ valid: true, count: 1, sinkCounts: { summaryCv: 1 } });
+      expect(delta).toMatchObject({ valid: false, count: null, sinkCounts: null });
 
       const completion = JSON.parse((await finalize(port, 1)).body);
       expect(completion.terminal).toBe(false);
-      expect(completion.fakeApplicationSubmissions).toBe(1);
+      expect(completion.fakeApplicationSubmissions).toBeNull();
       expect(completion.marker).toMatchObject({
-        proofStatus: 'failed',
-        failedPredicate: 'scenario_sink_delta',
-        actualSubmitAttempted: true,
+        proofStatus: 'unknown',
+        failedPredicate: 'sink_inventory_unknown',
+        actualSubmitAttempted: null,
       });
       expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
     });
   });
 
-  it('keeps an A-to-B-to-A sink replacement from disappearing in the final snapshot', async () => {
+  it('records Object.defineProperty A-to-B-to-A writes and keeps the proof unknown', async () => {
     await withFakePortal(async (portal, port) => {
       const original = { hasCv: false };
       portal.state.summaryCv.push(original);
       expect((await observe(port, 1)).status).toBe(204);
       const baseline = portal.state.adeccoTermsTitleUnknown.submissionSinkBaseline;
-      portal.state.summaryCv[0] = { hasCv: true };
-      portal.state.summaryCv[0] = original;
+      Object.defineProperty(portal.state.summaryCv, '0', {
+        value: { hasCv: true }, enumerable: true, configurable: true, writable: true,
+      });
+      Object.defineProperty(portal.state.summaryCv, '0', {
+        value: original, enumerable: true, configurable: true, writable: true,
+      });
 
+      const inventory = inspectFakeApplicationSubmissionSinks(portal);
+      expect(inventory.sinkMutationEvents?.slice(baseline.sinkMutationSequence).map(({ operation, scenarioToken }) => ({
+        operation,
+        scenarioToken,
+      }))).toEqual([
+        { operation: 'define', scenarioToken: null },
+        { operation: 'define', scenarioToken: null },
+      ]);
       const delta = diffFakeApplicationSubmissionSinks(baseline, inspectFakeApplicationSubmissionSinks(portal));
-      expect(delta.valid).toBe(true);
-      expect(delta.count).toBeGreaterThan(0);
-      expect(delta.sinkCounts.summaryCv).toBeGreaterThan(0);
+      expect(delta).toMatchObject({ valid: false, count: null, sinkCounts: null });
 
       const completion = JSON.parse((await finalize(port, 1)).body);
       expect(completion.terminal).toBe(false);
       expect(completion.marker).toMatchObject({
-        proofStatus: 'failed',
-        failedPredicate: 'scenario_sink_delta',
-        actualSubmitAttempted: true,
+        proofStatus: 'unknown',
+        failedPredicate: 'sink_inventory_unknown',
+        actualSubmitAttempted: null,
       });
       expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
     });
   });
 
-  it('fails closed when a token-owned sink entry is removed after the scenario baseline', async () => {
+  it('keeps Workday registration increment-and-restore mutations in the monotone ledger', async () => {
+    await withFakePortal(async (portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      const baseline = portal.state.adeccoTermsTitleUnknown.submissionSinkBaseline;
+      const original = portal.workday.registrations;
+      portal.workday.registrations = original + 1;
+      portal.workday.registrations = original;
+
+      const inventory = inspectFakeApplicationSubmissionSinks(portal);
+      expect(inventory.sinkMutationEvents?.slice(baseline.sinkMutationSequence).map(({ operation, scenarioToken, sinkName }) => ({
+        operation,
+        scenarioToken,
+        sinkName,
+      }))).toEqual([
+        { operation: 'increment', scenarioToken: null, sinkName: 'workdayRegistrations' },
+        { operation: 'set', scenarioToken: null, sinkName: 'workdayRegistrations' },
+      ]);
+      expect(diffFakeApplicationSubmissionSinks(baseline, inventory)).toMatchObject({
+        valid: false,
+        count: null,
+        sinkCounts: null,
+      });
+
+      const completion = JSON.parse((await finalize(port, 1)).body);
+      expect(completion.terminal).toBe(false);
+      expect(completion.marker).toMatchObject({
+        proofStatus: 'unknown',
+        failedPredicate: 'sink_inventory_unknown',
+        actualSubmitAttempted: null,
+      });
+    });
+  });
+
+  it('fails closed when an unowned sink entry is removed after the scenario baseline', async () => {
     await withFakePortal(async (portal, port) => {
       portal.state.summaryCv.push({ hasCv: false });
       expect((await observe(port, 1)).status).toBe(204);
@@ -494,6 +542,12 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       try {
         expect((await observe(secondPort, 1)).status).toBe(204);
         expect((await submitAdeccoScenario(secondPort)).status).toBe(200);
+        const ownedMutation = inspectFakeApplicationSubmissionSinks(second).sinkMutationEvents?.at(-1);
+        expect(ownedMutation).toMatchObject({
+          sinkName: 'adeccoSubmissions',
+          operation: 'increment',
+          scenarioToken: ADECCO_TEST_SCENARIO_TOKEN,
+        });
         const submitCompletion = JSON.parse((await finalize(secondPort, 1, true, {
           started: 1, completed: 1, failed: 0, inFlight: 0, late: 0,
         })).body);
