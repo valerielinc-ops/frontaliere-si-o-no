@@ -669,7 +669,7 @@ describe('locale-router canton-drift 301', () => {
 
     expect(res.status).toBe(301);
     expect(res.headers.get('Location')).toBe('/en/find-jobs-zurich/some-job-xyz/?utm=x#frag');
-    expect(res.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=7200');
+    expect(res.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=300');
     expect(res.headers.get('x-frontaliere-canon-cache')).toBe('miss');
   });
 
@@ -681,7 +681,7 @@ describe('locale-router canton-drift 301', () => {
     expect(res.status).toBe(404);
     expect(res.headers.get('x-frontaliere-canon-cache')).toBe('miss');
     expect(cacheMatchCount).toBe(1);
-    expect(res.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=7200');
+    expect(res.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=300');
   });
 
   it('does not label an unrelated company redirect after a job-alias cache miss', async () => {
@@ -981,7 +981,7 @@ describe('locale-router job alias edge cache', () => {
     const first = await worker.fetch(new Request(`${source}?from=first`), {}, ctx);
     expect(first.status).toBe(301);
     expect(first.headers.get('Location')).toBe(`${frTarget}/?from=first`);
-    expect(first.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=7200');
+    expect(first.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=300');
     expect(first.headers.get('x-frontaliere-canon-cache')).toBe('miss');
     await flushCacheWrites();
 
@@ -998,7 +998,7 @@ describe('locale-router job alias edge cache', () => {
     const second = await worker.fetch(new Request(`${source.replace(/\/$/, '')}?from=second`), {}, ctx);
     expect(second.status).toBe(301);
     expect(second.headers.get('Location')).toBe(`${frTarget}/?from=second`);
-    expect(second.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=7200');
+    expect(second.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=300');
     expect(second.headers.get('x-frontaliere-canon-cache')).toBe('hit');
     expect(cacheMatchCount).toBe(matchesBeforeSecond + 1);
     const secondFetches = fetchMock.mock.calls.map(([input]) => fetchUrl(input));
@@ -1080,7 +1080,7 @@ describe('locale-router job alias edge cache', () => {
     expect(fetchMock).toHaveBeenCalled();
   });
 
-  it('caches a canonical-null 404 for 10 minutes', async () => {
+  it('caches a canonical-null 404 for 5 minutes', async () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
       const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
       if (url.pathname === '/cdn-build-id.txt') return new Response('1001');
@@ -1091,11 +1091,11 @@ describe('locale-router job alias edge cache', () => {
     const first = await worker.fetch(new Request(source), {}, ctx);
     expect(first.status).toBe(404);
     expect(first.headers.get('x-frontaliere-canon-cache')).toBe('miss');
-    expect(first.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=7200');
+    expect(first.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=300');
     await flushCacheWrites();
     const [stored] = [...cacheEntries.values()];
     expect(stored).toBeDefined();
-    expect(stored.headers.get('Cache-Control')).toBe('public, max-age=600, s-maxage=600');
+    expect(stored.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=300');
     expect(await stored.clone().json()).toEqual({ kind: 'not-found' });
 
     fetchMock.mockClear();
@@ -1103,7 +1103,7 @@ describe('locale-router job alias edge cache', () => {
     const second = await worker.fetch(new Request(source), {}, ctx);
     expect(second.status).toBe(404);
     expect(second.headers.get('x-frontaliere-canon-cache')).toBe('hit');
-    expect(second.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=7200');
+    expect(second.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=300');
     expect(cacheMatchCount).toBe(matchesBeforeSecond + 1);
     expect(fetchMock).toHaveBeenCalled();
     expect(fetchMock.mock.calls.map(([input]) => fetchUrl(input))
