@@ -954,7 +954,7 @@ export async function submitApplication(ctx) {
         else if (refusedByValidation && !(event.type === 'submit_failed' && /_ambiguous$/.test(event.error || ''))) await release('portal_validation', event.accountFailure);
         else if (!clicked && !(event.type === 'submit_failed' && /_ambiguous$/.test(event.error || ''))) await release(event.error || event.reason || event.type, event.accountFailure);
       }
-      await storeEvidence({ bucket, orderId, name: `submit-portal-${event.type}`, payload: { applyUrl, event, evidence, cvSent, ...(sentRecord ? { sent: sentRecord } : {}) }, key: runKey, nowMs });
+      await storeEvidence({ bucket, orderId, name: `submit-portal-${event.type}`, payload: { applyUrl, event, evidence, presubmitReviewValues: evidence.presubmitReviewValues, cvSent, ...(sentRecord ? { sent: sentRecord } : {}) }, key: runKey, nowMs });
       // What went into the form, for the interview prep and for Valerie: agent.mjs
       // stores it with the draft, it never reaches the automation event.
       const portalAnswers = { status: event.type, at: nowMs, answers: evidence.answers || [] };

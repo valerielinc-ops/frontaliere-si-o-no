@@ -3228,7 +3228,7 @@ describe('runner final guard across three application stages', () => {
     });
 
     expect(result.evidence.presubmitCompare?.fields).toEqual([
-      { fieldId: 'application-note', kind: 'text', status: 'same', method: 'fill', rereadAfterTransition: false },
+      { fieldId: 'application-note', kind: 'text', status: 'same', method: 'fill', rereadAfterTransition: false, required: false },
     ]);
     expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'posting_mismatch' });
     expect(advance).toHaveBeenCalledOnce();

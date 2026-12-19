@@ -47,6 +47,9 @@ concurrency:
 
 jobs:
   recover:
+    permissions:
+      contents: read
+      issues: write
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     # Two npm installs, the Codex broker and one bounded pass over the
@@ -100,6 +103,32 @@ jobs:
           test -n "$FIREBASE_SERVICE_ACCOUNT_JSON"
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/firebase-sa.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >> "$GITHUB_ENV"
+      - name: Publish daily application readiness
+        continue-on-error: true
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          READINESS_LABELS: ${{ vars.CANDIDATURA_READINESS_LABELS }}
+        run: |
+          umask 077
+          title='Prontezza accensioni candidatura'
+          args=()
+          if [[ -n "$READINESS_LABELS" ]]; then
+            printf '%s' "$READINESS_LABELS" > "$RUNNER_TEMP/readiness-labels.json"
+            args+=(--labels "$RUNNER_TEMP/readiness-labels.json")
+          fi
+          GITHUB_OUTPUT="$RUNNER_TEMP/readiness-state" node scripts/assisted-application/readiness-report.mjs "${args[@]}" > "$RUNNER_TEMP/readiness.md"
+          issue=$(gh issue list --repo "$REPO" --state all --search "$title in:title" --json title,number,state --jq 'map(select(.title == "Prontezza accensioni candidatura")) | sort_by(.number) | first | [.number, .state] | @tsv')
+          read -r number state <<< "$issue" || true
+          if [[ $(cat "$RUNNER_TEMP/readiness-state") == 'all_on=true' ]]; then
+            if [[ "$state" == OPEN ]]; then gh issue close "$number" --repo "$REPO"; fi
+          elif [[ -n "$number" ]]; then
+            gh issue edit "$number" --repo "$REPO" --body-file "$RUNNER_TEMP/readiness.md"
+            if [[ "$state" == CLOSED ]]; then gh issue reopen "$number" --repo "$REPO"; fi
+          else
+            gh issue create --repo "$REPO" --title "$title" --body-file "$RUNNER_TEMP/readiness.md"
+          fi
       - name: Load RC secrets
         run: node scripts/load-rc-env.mjs
       # The draft's own lane: Codex Luna Max through the bounded broker.
