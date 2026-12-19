@@ -944,6 +944,67 @@ describe('publisher fast provenance gate', () => {
       expect(execution.result.errors.join('\n')).toContain('sitemap family coverage decreased for orphan-landings: 20 -> 18');
     });
 
+    it('does not blame a fully bridged family for a page another family lost (publish 50471103355)', () => {
+      const base = fixture();
+      addOrphanFamilyDecrease(base, [itUrl, deUrl]);
+      const lostWeek = 'https://frontaliereticino.ch/mercato-fittizio/settimana-99-2099/';
+      // rolling window: one week leaves, another enters, the count of the family does not move
+      base.previousSitemapSnapshot.perSitemap['sitemap-job-market.xml'].push(lostWeek);
+      base.currentSitemapSnapshot.perSitemap['sitemap-job-market.xml'].push('https://frontaliereticino.ch/mercato-fittizio/settimana-98-2099/');
+      fs.writeFileSync(path.join(base.sitemapDir, 'pre-deploy-sitemap-urls.json'), JSON.stringify(base.previousSitemapSnapshot));
+      fs.writeFileSync(path.join(base.sitemapDir, 'new-sitemap-urls.json'), JSON.stringify(base.currentSitemapSnapshot));
+      fs.writeFileSync(path.join(base.sitemapDir, 'sitemap-family-bridge-evidence.json'), JSON.stringify({
+        schemaVersion: 1,
+        kind: 'sitemap-family-bridge-evidence',
+        complete: false,
+        entries: [evidenceEntry(itUrl), evidenceEntry(deUrl)],
+        missing: [{ family: 'job-market', url: lostWeek, reason: 'bridge file is absent from dist' }],
+      }));
+
+      const execution = validateWithBridgeEvidenceFiles(base);
+      const errors = execution.result.errors.join('\n');
+
+      expect(execution.result.passed).toBe(false);
+      // the family that lost the page answers for it, by name...
+      expect(errors).toContain(`job-market: 1 URL(s) left the sitemap`);
+      expect(errors).toContain(lostWeek);
+      // ...and the family whose bridges are all in dist is not dragged down with it
+      expect(errors).not.toContain('orphan-landings');
+      expect(execution.result.sitemapFamilyChurn).toMatchObject([{ family: 'orphan-landings', delta: -2 }]);
+    });
+
+    it('keeps an unreadable or unexplained incomplete file fatal for every family', () => {
+      const base = fixture();
+      addOrphanFamilyDecrease(base, [itUrl, deUrl]);
+      fs.writeFileSync(path.join(base.sitemapDir, 'sitemap-family-bridge-evidence.json'), JSON.stringify({
+        schemaVersion: 1,
+        kind: 'sitemap-family-bridge-evidence',
+        complete: true,
+        entries: [evidenceEntry(itUrl), evidenceEntry(deUrl)],
+        missing: [],
+      }));
+      // a second file that is not valid JSON, and a third that is incomplete without saying why
+      fs.writeFileSync(path.join(base.sitemapDir, 'sitemap-family-bridge-evidence-en.json'), '{ not json');
+      fs.writeFileSync(path.join(base.sitemapDir, 'sitemap-family-bridge-evidence-fr.json'), JSON.stringify({
+        schemaVersion: 1,
+        kind: 'sitemap-family-bridge-evidence',
+        complete: false,
+        entries: [],
+        missing: [],
+      }));
+      vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+      const execution = validateWithBridgeEvidenceFiles(base);
+
+      expect(execution.result.passed).toBe(false);
+      expect(execution.result.errors.join('\n')).toContain('orphan-landings: bridge evidence is missing or has an unsupported schema');
+      const merged = execution.result.sitemapFamilyBridgeEvidence ?? readSitemapFamilyBridgeEvidence(base.sitemapDir).evidence;
+      expect(merged.missing.map((item: { reason: string }) => item.reason)).toEqual([
+        'evidence file sitemap-family-bridge-evidence-en.json is incomplete, unreadable or has an unsupported schema',
+        'evidence file sitemap-family-bridge-evidence-fr.json is incomplete, unreadable or has an unsupported schema',
+      ]);
+    });
+
     it('rejects a present evidence file whose complete flag is false', () => {
       const base = fixture();
       addOrphanFamilyDecrease(base, [itUrl, deUrl]);
