@@ -9,6 +9,37 @@ import {
 
 const now = 1_800_000_000_000;
 
+type CandidateProposalProfileRecord = {
+  profile?: { marker?: string };
+};
+
+type CandidateProposalJob = {
+  id: string;
+  url: string;
+  title: string;
+  company: string;
+  location: string;
+  skills?: readonly string[];
+};
+
+type CandidateProposalSelectArgs = {
+  userId: string;
+  profileRecord: CandidateProposalProfileRecord;
+  jobs: readonly CandidateProposalJob[];
+  jobsNormalized?: boolean;
+};
+
+type CandidateProposalSelectResult = {
+  proposal: {
+    jobId: string;
+    jobUrl: string;
+    title: string;
+    company: string;
+    location: string;
+  };
+  scan: { context: string; cursor: string };
+};
+
 function pathValue(record: Record<string, any> | undefined, path: string) {
   return path.split('.').reduce((value, key) => value?.[key], record as any);
 }
@@ -357,15 +388,16 @@ it('shares one immutable normalized job index across four isolated profile worke
   }));
   const fetchIndex = vi.fn(async () => sourceJobs);
   const observedIndexes: unknown[] = [];
-  const select = vi.fn(async ({ userId, profileRecord, jobs, jobsNormalized }: any) => {
+  const select = vi.fn(async ({ userId, profileRecord, jobs, jobsNormalized }: CandidateProposalSelectArgs): Promise<CandidateProposalSelectResult> => {
     expect(profileRecord.profile.marker).toBe(userId);
     expect(jobsNormalized).toBe(true);
     expect(Object.isFrozen(jobs)).toBe(true);
     expect(Object.isFrozen(jobs[0])).toBe(true);
     expect(Object.isFrozen(jobs[0].skills)).toBe(true);
     observedIndexes.push(jobs);
-    const job = jobs.find((entry: any) => entry.id === `job-${userId}`);
+    const job = jobs.find(entry => entry.id === `job-${userId}`);
     expect(job).toBeDefined();
+    if (!job) throw new Error(`Missing fixture job for ${userId}`);
     return {
       proposal: {
         jobId: job.id, jobUrl: job.url, title: job.title, company: job.company, location: job.location,
@@ -400,8 +432,9 @@ it('keeps profiles pending and releases the batch lease when the shared index fe
   const fetchIndex = vi.fn()
     .mockRejectedValueOnce(new Error('temporary index failure'))
     .mockResolvedValueOnce(sourceJobs);
-  const select = vi.fn(async ({ userId, jobs }: any) => {
-    const job = jobs.find((entry: any) => entry.id === `job-${userId}`);
+  const select = vi.fn(async ({ userId, jobs }: CandidateProposalSelectArgs): Promise<CandidateProposalSelectResult> => {
+    const job = jobs.find(entry => entry.id === `job-${userId}`);
+    if (!job) throw new Error(`Missing fixture job for ${userId}`);
     return { proposal: { jobId: job.id, jobUrl: job.url, title: job.title, company: job.company, location: job.location },
       scan: { context: userId, cursor: '' } };
   });
