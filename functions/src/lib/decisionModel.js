@@ -460,7 +460,7 @@ async function decideChecked(input, deps) {
     const textHash = createHash('sha256').update(cleaned).digest('hex').slice(0, 24);
     try {
       await (deps.shadowSink || defaultShadowSink)(
-        shadowRecords({ use, locale: normalizedLocale, questions: shadow, rules, outcome, textHash, ms, now, ref: input.ref }),
+        shadowRecords({ use, locale: normalizedLocale, questions: shadow, rules: input.observeRules ? await input.observeRules() : rules, outcome, textHash, ms, now, ref: input.ref }),
       );
     } catch {
       // The record is a measurement: losing one changes nothing for the caller.

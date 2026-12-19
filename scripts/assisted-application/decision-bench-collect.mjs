@@ -102,7 +102,7 @@ export function assertOutsideRepo(file) {
   return resolved;
 }
 
-async function runKey() {
+export async function runKey() {
   const { runKeyFrom } = await import('./lib/secure-run.mjs');
   if (process.env.ASSISTED_APPLICATION_RUN_KEY) return runKeyFrom();
   const { getRemoteConfig } = await import('firebase-admin/remote-config');
@@ -110,7 +110,7 @@ async function runKey() {
   return runKeyFrom(template.parameters?.ASSISTED_APPLICATION_RUN_KEY?.defaultValue?.value);
 }
 
-async function decryptedFile(bucket, name, key, decryptJson) {
+export async function decryptedFile(bucket, name, key, decryptJson) {
   const [file] = await bucket.file(name).download();
   return decryptJson(JSON.parse(file.toString('utf8')), key);
 }
