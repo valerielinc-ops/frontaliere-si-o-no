@@ -358,8 +358,11 @@ describe('draft mode', () => {
     expect(draft.channel).toMatchObject({ type: 'employer_site', applyUrl: formUrl });
     expect(draft.job).toMatchObject({
       postingUrl: externalUrl,
+      publishedPostingUrl: jobUrl,
       applyUrl: formUrl,
       sourceTitle: 'Pflegefachfrau Gesundheit',
+      jobRoomAdvertisementIdentityStatus: 'verified',
+      jobRoomAdvertisementId: id,
       jobRoomChannelResolved: true,
       jobRoomFormUrl: formUrl,
       jobRoomExternalUrl: externalUrl,
@@ -367,7 +370,13 @@ describe('draft mode', () => {
     expect(readPortalRequirements).toHaveBeenCalledWith(expect.objectContaining({
       applyUrl: formUrl,
       postingUrl: externalUrl,
-      job: expect.objectContaining({ sourceTitle: 'Pflegefachfrau Gesundheit', jobRoomChannelResolved: true }),
+      job: expect.objectContaining({
+        sourceTitle: 'Pflegefachfrau Gesundheit',
+        publishedPostingUrl: jobUrl,
+        jobRoomAdvertisementIdentityStatus: 'verified',
+        jobRoomAdvertisementId: id,
+        jobRoomChannelResolved: true,
+      }),
     }));
     expect(fetchImpl).toHaveBeenCalledWith(apiUrl, expect.anything());
     expect(fetchImpl).not.toHaveBeenCalledWith(externalUrl, expect.anything());
