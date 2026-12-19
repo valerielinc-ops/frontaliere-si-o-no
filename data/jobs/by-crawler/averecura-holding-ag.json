@@ -1,7 +1,7 @@
 {
   "crawlerKey": "averecura-holding-ag",
-  "assembledAt": "2026-12-19T01:42:08.839Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T23:00:11.053Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "averecura-holding-ag-5d0ad46bd7f5",
@@ -34,14 +34,14 @@
       "url": "https://app.reflinejobs.io/3034/0108/index.html",
       "source": "averecura holding ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:41:55.486Z",
+      "crawledAt": "2026-12-19T23:00:05.968Z",
       "addressLocality": "Hombrechtikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8634",
       "streetAddress": "Brunisberg 5",
-      "category": "Altro",
+      "category": "health",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -76,21 +76,21 @@
         ]
       },
       "firstSeenAt": "2026-11-13T09:27:53.017Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 91500,
+      "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 91500,
+          "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:41:55.486Z",
+      "validThrough": "2027-01-18T23:00:05.968Z",
       "validThroughSource": "last-observed-window"
     }
   ]

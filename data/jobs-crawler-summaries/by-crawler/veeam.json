@@ -1,7 +1,7 @@
 {
   "key": "veeam",
   "label": "Veeam Software",
-  "generatedAt": "2026-12-19T01:33:58.708Z",
+  "generatedAt": "2026-12-19T22:57:30.001Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -13,19 +13,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 18238,
-  "avgDurationMs": 18238,
+  "durationMs": 7456,
+  "avgDurationMs": 7456,
   "durationHistory": [
-    18238
+    7456
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "veeam-6af2e294fe2f",
-      "slug": "senior-account-executive-commercial-accounts-veeam-ch",
+      "slug": "responsabile-senior-clienti-clienti-commerciali-veeam-software-baar",
       "company": "Veeam Software",
       "companyKey": "veeam",
       "companyDomain": "veeam.com",
@@ -35,7 +36,7 @@
       "url": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5079149101",
       "source": "Veeam Software Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:33:41.349Z",
+      "crawledAt": "2026-12-19T22:57:22.736Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "streetAddress": "Lindenstrasse 16",
@@ -60,24 +61,23 @@
         "location": "Baar"
       },
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-19T01:33:41.349Z",
       "salaryMin": 110500,
       "salaryMax": 169500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T01:33:41.349Z",
+      "validThrough": "2027-03-16T22:57:22.736Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:33:41.349Z",
-      "_qualityScore": 84,
+      "_qualityScore": 89,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 16,
+        "translation": 21,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }
