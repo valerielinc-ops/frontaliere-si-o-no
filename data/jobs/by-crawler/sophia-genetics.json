@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sophia-genetics",
-  "assembledAt": "2026-12-19T01:03:02.550Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:56:39.916Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "sophia-genetics-1ebe71f30e5b",
@@ -34,7 +34,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/2D72A10E9E/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:02:53.844Z",
+      "crawledAt": "2026-12-19T22:56:30.431Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -78,7 +78,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T01:02:53.844Z",
+      "validThrough": "2027-03-14T22:56:30.431Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +112,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/1B53D0A7AB/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:02:53.512Z",
+      "crawledAt": "2026-12-19T22:56:30.132Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -159,7 +159,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T01:02:53.512Z",
+      "validThrough": "2027-02-09T22:56:30.132Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -193,7 +193,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/D2178F935F/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:02:52.569Z",
+      "crawledAt": "2026-12-19T22:56:29.213Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -229,7 +229,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T01:02:52.569Z",
+      "validThrough": "2027-02-16T22:56:29.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -263,7 +263,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/2BC999723E/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:02:52.110Z",
+      "crawledAt": "2026-12-19T22:56:28.768Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -299,7 +299,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:02:52.110Z",
+      "validThrough": "2027-01-18T22:56:28.768Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -333,14 +333,14 @@
       "url": "https://apply.workable.com/sophia-genetics/j/8FED2C584F/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:02:51.941Z",
+      "crawledAt": "2026-12-19T22:56:28.609Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
       "postalCode": "1180",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
@@ -355,21 +355,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-08-12T10:21:43.616Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 97500,
+      "salaryMax": 165500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 97500,
+          "maxValue": 165500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:02:51.941Z",
+      "validThrough": "2027-01-18T22:56:28.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -403,7 +403,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/B6153E1EB1/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:02:51.795Z",
+      "crawledAt": "2026-12-19T22:56:28.447Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -438,7 +438,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T01:02:51.795Z",
+      "validThrough": "2027-03-08T22:56:28.447Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -472,7 +472,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/86D7D17FDA/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:02:51.566Z",
+      "crawledAt": "2026-12-19T22:56:28.304Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -520,15 +520,15 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T01:02:51.566Z",
+      "validThrough": "2027-03-14T22:56:28.304Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "sophia-genetics-bf8f0ea05e14",
       "slug": "senior-director-clinical-operations-sophia-genetics-rolle",
       "slugByLocale": {
-        "en": "senior-director-clinical-operations-sophia-genetics-rolle",
         "it": "senior-director-clinical-operations-sophia-genetics-rolle",
+        "en": "senior-director-clinical-operations-sophia-genetics-rolle",
         "de": "senior-director-clinical-operations-sophia-genetics-rolle",
         "fr": "senior-director-clinical-operations-sophia-genetics-rolle"
       },
@@ -537,24 +537,24 @@
       "companyDomain": "sophiagenetics.com",
       "title": "Senior Director, Clinical Operations",
       "titleByLocale": {
-        "en": "Senior Director, Clinical Operations",
         "it": "Senior Direttore, Clinical Operations",
+        "en": "Senior Director, Clinical Operations",
         "de": "Senior Direktor, Clinical Operations",
         "fr": "Senior Directeur, Clinical Operations"
       },
       "description": "Do you bring experience leading clinical operations teams and delivering studies for regulated products? Have you managed several studies at once while working with biopharma partners and contract research organizations?\n If this sounds like you and you are driven by purpose, join the SOPHiA GENETICS Clinical Operations team as a Senior Director, Clinical and Biopharma Operations and enable us to make a positive impact on the outcomes for cancer and rare disease patients worldwide.\n Enjoy the flexibility of a hybrid work schedule allowing 2 days PW home working, collaborating closely with colleagues in our Rolle, Switzerland corporate office, with international travel.\n Our Mission\n What if the work you did every day could help change someone's life?\n 1 in 2 people may face a cancer diagnosis in their life. Every day, we work towards turning data into insights that save lives.\n Our mission is simple: leverage the power of data to radically improve outcomes and enable smarter, life-impacting decisions for patients worldwide. With our cloud-native, AI-powered SOPHiA DDM Platform, you'll have direct input into making that happen.\n Your Mission\n You’ll lead the Clinical Operations team and own delivery across a portfolio of biopharma partner studies, including studies supporting regulated diagnostic products. You’ll oversee several studies at once, set priorities across them, and plan the team’s capacity so it can meet commitments as timelines and study needs change.\n The value you add\n\n• Own operational delivery across concurrent studies, from startup through execution. Set milestones, oversee sample collection and management, and address risks before they jeopardize delivery.\n\n• Manage and develop the Clinical Operations team. Balance workloads across studies and forecast staffing needs as the portfolio changes.\n\n• Lead clinical performance study planning for in vitro and companion diagnostics. Oversee study protocols and reports, and work with Regulatory to ensure clinical evidence meets regulatory requirements.\n\n• Build relationships with biopharma partners and oversee delivery by contract research organizations (CROs). Review CRO outputs and make progress, blockers, and changes clear so partners and internal teams can make timely decisions.\n\n• Track site activation, patient recruitment, and data completeness to spot delivery risks and improve study workflows. Work with Data Science to connect data quality checks to site operations.",
       "descriptionByLocale": {
-        "en": "Do you bring experience leading clinical operations teams and delivering studies for regulated products? Have you managed several studies at once while working with biopharma partners and contract research organizations?\n If this sounds like you and you are driven by purpose, join the SOPHiA GENETICS Clinical Operations team as a Senior Director, Clinical and Biopharma Operations and enable us to make a positive impact on the outcomes for cancer and rare disease patients worldwide.\n Enjoy the flexibility of a hybrid work schedule allowing 2 days PW home working, collaborating closely with colleagues in our Rolle, Switzerland corporate office, with international travel.\n Our Mission\n What if the work you did every day could help change someone's life?\n 1 in 2 people may face a cancer diagnosis in their life. Every day, we work towards turning data into insights that save lives.\n Our mission is simple: leverage the power of data to radically improve outcomes and enable smarter, life-impacting decisions for patients worldwide. With our cloud-native, AI-powered SOPHiA DDM Platform, you'll have direct input into making that happen.\n Your Mission\n You’ll lead the Clinical Operations team and own delivery across a portfolio of biopharma partner studies, including studies supporting regulated diagnostic products. You’ll oversee several studies at once, set priorities across them, and plan the team’s capacity so it can meet commitments as timelines and study needs change.\n The value you add\n\n• Own operational delivery across concurrent studies, from startup through execution. Set milestones, oversee sample collection and management, and address risks before they jeopardize delivery.\n\n• Manage and develop the Clinical Operations team. Balance workloads across studies and forecast staffing needs as the portfolio changes.\n\n• Lead clinical performance study planning for in vitro and companion diagnostics. Oversee study protocols and reports, and work with Regulatory to ensure clinical evidence meets regulatory requirements.\n\n• Build relationships with biopharma partners and oversee delivery by contract research organizations (CROs). Review CRO outputs and make progress, blockers, and changes clear so partners and internal teams can make timely decisions.\n\n• Track site activation, patient recruitment, and data completeness to spot delivery risks and improve study workflows. Work with Data Science to connect data quality checks to site operations.",
-        "it": "Do you bring experience leading clinical operations teams and delivering studies for regulated products? Have you managed several studies at once while working with biopharma partners and contract research organizations?\n If this sounds like you and you are driven by purpose, join the SOPHiA GENETICS Clinical Operations team as a Senior Director, Clinical and Biopharma Operations and enable us to make a positive impact on the outcomes for cancer and rare disease patients worldwide.\n Enjoy the flexibility of a hybrid work schedule allowing 2 days PW home working, collaborating closely with colleagues in our Rolle, Switzerland corporate office, with international travel.\n Our Mission\n What if the work you did every day could help change someone's life?\n 1 in 2 people may face a cancer diagnosis in their life. Every day, we work towards turning data into insights that save lives.\n Our mission is simple: leverage the power of data to radically improve outcomes and enable smarter, life-impacting decisions for patients worldwide. With our cloud-native, AI-powered SOPHiA DDM Platform, you'll have direct input into making that happen.\n Your Mission\n You’ll lead the Clinical Operations team and own delivery across a portfolio of biopharma partner studies, including studies supporting regulated diagnostic products. You’ll oversee several studies at once, set priorities across them, and plan the team’s capacity so it can meet commitments as timelines and study needs change.\n The value you add\n\n• Own operational delivery across concurrent studies, from startup through execution. Set milestones, oversee sample collection and management, and address risks before they jeopardize delivery.\n\n• Manage and develop the Clinical Operations team. Balance workloads across studies and forecast staffing needs as the portfolio changes.\n\n• Lead clinical performance study planning for in vitro and companion diagnostics. Oversee study protocols and reports, and work with Regulatory to ensure clinical evidence meets regulatory requirements.\n\n• Build relationships with biopharma partners and oversee delivery by contract research organizations (CROs). Review CRO outputs and make progress, blockers, and changes clear so partners and internal teams can make timely decisions.\n\n• Track site activation, patient recruitment, and data completeness to spot delivery risks and improve study workflows. Work with Data Science to connect data quality checks to site operations.",
-        "de": "Do you bring experience leading clinical operations teams and delivering studies for regulated products? Have you managed several studies at once while working with biopharma partners and contract research organizations?\n If this sounds like you and you are driven by purpose, join the SOPHiA GENETICS Clinical Operations team as a Senior Director, Clinical and Biopharma Operations and enable us to make a positive impact on the outcomes for cancer and rare disease patients worldwide.\n Enjoy the flexibility of a hybrid work schedule allowing 2 days PW home working, collaborating closely with colleagues in our Rolle, Switzerland corporate office, with international travel.\n Our Mission\n What if the work you did every day could help change someone's life?\n 1 in 2 people may face a cancer diagnosis in their life. Every day, we work towards turning data into insights that save lives.\n Our mission is simple: leverage the power of data to radically improve outcomes and enable smarter, life-impacting decisions for patients worldwide. With our cloud-native, AI-powered SOPHiA DDM Platform, you'll have direct input into making that happen.\n Your Mission\n You’ll lead the Clinical Operations team and own delivery across a portfolio of biopharma partner studies, including studies supporting regulated diagnostic products. You’ll oversee several studies at once, set priorities across them, and plan the team’s capacity so it can meet commitments as timelines and study needs change.\n The value you add\n\n• Own operational delivery across concurrent studies, from startup through execution. Set milestones, oversee sample collection and management, and address risks before they jeopardize delivery.\n\n• Manage and develop the Clinical Operations team. Balance workloads across studies and forecast staffing needs as the portfolio changes.\n\n• Lead clinical performance study planning for in vitro and companion diagnostics. Oversee study protocols and reports, and work with Regulatory to ensure clinical evidence meets regulatory requirements.\n\n• Build relationships with biopharma partners and oversee delivery by contract research organizations (CROs). Review CRO outputs and make progress, blockers, and changes clear so partners and internal teams can make timely decisions.\n\n• Track site activation, patient recruitment, and data completeness to spot delivery risks and improve study workflows. Work with Data Science to connect data quality checks to site operations.",
-        "fr": "Do you bring experience leading clinical operations teams and delivering studies for regulated products? Have you managed several studies at once while working with biopharma partners and contract research organizations?\n If this sounds like you and you are driven by purpose, join the SOPHiA GENETICS Clinical Operations team as a Senior Director, Clinical and Biopharma Operations and enable us to make a positive impact on the outcomes for cancer and rare disease patients worldwide.\n Enjoy the flexibility of a hybrid work schedule allowing 2 days PW home working, collaborating closely with colleagues in our Rolle, Switzerland corporate office, with international travel.\n Our Mission\n What if the work you did every day could help change someone's life?\n 1 in 2 people may face a cancer diagnosis in their life. Every day, we work towards turning data into insights that save lives.\n Our mission is simple: leverage the power of data to radically improve outcomes and enable smarter, life-impacting decisions for patients worldwide. With our cloud-native, AI-powered SOPHiA DDM Platform, you'll have direct input into making that happen.\n Your Mission\n You’ll lead the Clinical Operations team and own delivery across a portfolio of biopharma partner studies, including studies supporting regulated diagnostic products. You’ll oversee several studies at once, set priorities across them, and plan the team’s capacity so it can meet commitments as timelines and study needs change.\n The value you add\n\n• Own operational delivery across concurrent studies, from startup through execution. Set milestones, oversee sample collection and management, and address risks before they jeopardize delivery.\n\n• Manage and develop the Clinical Operations team. Balance workloads across studies and forecast staffing needs as the portfolio changes.\n\n• Lead clinical performance study planning for in vitro and companion diagnostics. Oversee study protocols and reports, and work with Regulatory to ensure clinical evidence meets regulatory requirements.\n\n• Build relationships with biopharma partners and oversee delivery by contract research organizations (CROs). Review CRO outputs and make progress, blockers, and changes clear so partners and internal teams can make timely decisions.\n\n• Track site activation, patient recruitment, and data completeness to spot delivery risks and improve study workflows. Work with Data Science to connect data quality checks to site operations."
+        "it": "Do you bring experience leading clinical operations teams and delivering studies for regulated products? Have you managed several studies at once while working with biopharma partners and contract research organizations?\nIf this sounds like you and you are driven by purpose, join the SOPHiA GENETICS Clinical Operations team as a Senior Director, Clinical and Biopharma Operations and enable us to make a positive impact on the outcomes for cancer and rare disease patients worldwide.\nEnjoy the flexibility of a hybrid work schedule allowing 2 days PW home working, collaborating closely with colleagues in our Rolle, Switzerland corporate office, with international travel.\nOur Mission\nWhat if the work you did every day could help change someone's life?\n1 in 2 people may face a cancer diagnosis in their life. Every day, we work towards turning data into insights that save lives.\nOur mission is simple: leverage the power of data to radically improve outcomes and enable smarter, life-impacting decisions for patients worldwide. With our cloud-native, AI-powered SOPHiA DDM Platform, you'll have direct input into making that happen.\nYour Mission\nYou’ll lead the Clinical Operations team and own delivery across a portfolio of biopharma partner studies, including studies supporting regulated diagnostic products. You’ll oversee several studies at once, set priorities across them, and plan the team’s capacity so it can meet commitments as timelines and study needs change.\nThe value you add\n\n• Own operational delivery across concurrent studies, from startup through execution. Set milestones, oversee sample collection and management, and address risks before they jeopardize delivery.\n\n• Manage and develop the Clinical Operations team. Balance workloads across studies and forecast staffing needs as the portfolio changes.\n\n• Lead clinical performance study planning for in vitro and companion diagnostics. Oversee study protocols and reports, and work with Regulatory to ensure clinical evidence meets regulatory requirements.\n\n• Build relationships with biopharma partners and oversee delivery by contract research organizations (CROs). Review CRO outputs and make progress, blockers, and changes clear so partners and internal teams can make timely decisions.\n\n• Track site activation, patient recruitment, and data completeness to spot delivery risks and improve study workflows. Work with Data Science to connect data quality checks to site operations.",
+        "en": "Do you bring experience leading clinical operations teams and delivering studies for regulated products? Have you managed several studies at once while working with biopharma partners and contract research organizations?\nIf this sounds like you and you are driven by purpose, join the SOPHiA GENETICS Clinical Operations team as a Senior Director, Clinical and Biopharma Operations and enable us to make a positive impact on the outcomes for cancer and rare disease patients worldwide.\nEnjoy the flexibility of a hybrid work schedule allowing 2 days PW home working, collaborating closely with colleagues in our Rolle, Switzerland corporate office, with international travel.\nOur Mission\nWhat if the work you did every day could help change someone's life?\n1 in 2 people may face a cancer diagnosis in their life. Every day, we work towards turning data into insights that save lives.\nOur mission is simple: leverage the power of data to radically improve outcomes and enable smarter, life-impacting decisions for patients worldwide. With our cloud-native, AI-powered SOPHiA DDM Platform, you'll have direct input into making that happen.\nYour Mission\nYou’ll lead the Clinical Operations team and own delivery across a portfolio of biopharma partner studies, including studies supporting regulated diagnostic products. You’ll oversee several studies at once, set priorities across them, and plan the team’s capacity so it can meet commitments as timelines and study needs change.\nThe value you add\n\n• Own operational delivery across concurrent studies, from startup through execution. Set milestones, oversee sample collection and management, and address risks before they jeopardize delivery.\n\n• Manage and develop the Clinical Operations team. Balance workloads across studies and forecast staffing needs as the portfolio changes.\n\n• Lead clinical performance study planning for in vitro and companion diagnostics. Oversee study protocols and reports, and work with Regulatory to ensure clinical evidence meets regulatory requirements.\n\n• Build relationships with biopharma partners and oversee delivery by contract research organizations (CROs). Review CRO outputs and make progress, blockers, and changes clear so partners and internal teams can make timely decisions.\n\n• Track site activation, patient recruitment, and data completeness to spot delivery risks and improve study workflows. Work with Data Science to connect data quality checks to site operations.",
+        "de": "Do you bring experience leading clinical operations teams and delivering studies for regulated products? Have you managed several studies at once while working with biopharma partners and contract research organizations?\nIf this sounds like you and you are driven by purpose, join the SOPHiA GENETICS Clinical Operations team as a Senior Director, Clinical and Biopharma Operations and enable us to make a positive impact on the outcomes for cancer and rare disease patients worldwide.\nEnjoy the flexibility of a hybrid work schedule allowing 2 days PW home working, collaborating closely with colleagues in our Rolle, Switzerland corporate office, with international travel.\nOur Mission\nWhat if the work you did every day could help change someone's life?\n1 in 2 people may face a cancer diagnosis in their life. Every day, we work towards turning data into insights that save lives.\nOur mission is simple: leverage the power of data to radically improve outcomes and enable smarter, life-impacting decisions for patients worldwide. With our cloud-native, AI-powered SOPHiA DDM Platform, you'll have direct input into making that happen.\nYour Mission\nYou’ll lead the Clinical Operations team and own delivery across a portfolio of biopharma partner studies, including studies supporting regulated diagnostic products. You’ll oversee several studies at once, set priorities across them, and plan the team’s capacity so it can meet commitments as timelines and study needs change.\nThe value you add\n\n• Own operational delivery across concurrent studies, from startup through execution. Set milestones, oversee sample collection and management, and address risks before they jeopardize delivery.\n\n• Manage and develop the Clinical Operations team. Balance workloads across studies and forecast staffing needs as the portfolio changes.\n\n• Lead clinical performance study planning for in vitro and companion diagnostics. Oversee study protocols and reports, and work with Regulatory to ensure clinical evidence meets regulatory requirements.\n\n• Build relationships with biopharma partners and oversee delivery by contract research organizations (CROs). Review CRO outputs and make progress, blockers, and changes clear so partners and internal teams can make timely decisions.\n\n• Track site activation, patient recruitment, and data completeness to spot delivery risks and improve study workflows. Work with Data Science to connect data quality checks to site operations.",
+        "fr": "Do you bring experience leading clinical operations teams and delivering studies for regulated products? Have you managed several studies at once while working with biopharma partners and contract research organizations?\nIf this sounds like you and you are driven by purpose, join the SOPHiA GENETICS Clinical Operations team as a Senior Director, Clinical and Biopharma Operations and enable us to make a positive impact on the outcomes for cancer and rare disease patients worldwide.\nEnjoy the flexibility of a hybrid work schedule allowing 2 days PW home working, collaborating closely with colleagues in our Rolle, Switzerland corporate office, with international travel.\nOur Mission\nWhat if the work you did every day could help change someone's life?\n1 in 2 people may face a cancer diagnosis in their life. Every day, we work towards turning data into insights that save lives.\nOur mission is simple: leverage the power of data to radically improve outcomes and enable smarter, life-impacting decisions for patients worldwide. With our cloud-native, AI-powered SOPHiA DDM Platform, you'll have direct input into making that happen.\nYour Mission\nYou’ll lead the Clinical Operations team and own delivery across a portfolio of biopharma partner studies, including studies supporting regulated diagnostic products. You’ll oversee several studies at once, set priorities across them, and plan the team’s capacity so it can meet commitments as timelines and study needs change.\nThe value you add\n\n• Own operational delivery across concurrent studies, from startup through execution. Set milestones, oversee sample collection and management, and address risks before they jeopardize delivery.\n\n• Manage and develop the Clinical Operations team. Balance workloads across studies and forecast staffing needs as the portfolio changes.\n\n• Lead clinical performance study planning for in vitro and companion diagnostics. Oversee study protocols and reports, and work with Regulatory to ensure clinical evidence meets regulatory requirements.\n\n• Build relationships with biopharma partners and oversee delivery by contract research organizations (CROs). Review CRO outputs and make progress, blockers, and changes clear so partners and internal teams can make timely decisions.\n\n• Track site activation, patient recruitment, and data completeness to spot delivery risks and improve study workflows. Work with Data Science to connect data quality checks to site operations."
       },
       "location": "Rolle",
       "canton": "VD",
       "url": "https://apply.workable.com/sophia-genetics/j/F621F907DE/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:02:51.261Z",
+      "crawledAt": "2026-12-19T22:56:27.955Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -574,10 +574,9 @@
       "applyUrl": "https://apply.workable.com/sophia-genetics/j/F621F907DE/",
       "jobReqId": "F621F907DE",
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-19T01:02:51.261Z",
       "salaryMin": 97500,
       "salaryMax": 148000,
       "salarySource": "estimated",
@@ -592,9 +591,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T01:02:51.261Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:02:51.261Z"
+      "validThrough": "2027-03-17T22:56:27.955Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "sophia-genetics-ea40684a3641",
@@ -627,7 +625,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/58D4DE3FA1/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:02:51.107Z",
+      "crawledAt": "2026-12-19T22:56:27.811Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -700,7 +698,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T01:02:51.107Z",
+      "validThrough": "2027-03-09T22:56:27.811Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -734,7 +732,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/AC77213E76/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:02:50.947Z",
+      "crawledAt": "2026-12-19T22:56:27.654Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -783,7 +781,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:02:50.947Z",
+      "validThrough": "2027-01-18T22:56:27.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -817,7 +815,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/FC044D8835/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:02:50.309Z",
+      "crawledAt": "2026-12-19T22:56:27.018Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -867,7 +865,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T01:02:50.309Z",
+      "validThrough": "2027-03-03T22:56:27.018Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -901,7 +899,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/D9707E7F37/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:02:50.169Z",
+      "crawledAt": "2026-12-19T22:56:26.846Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -950,7 +948,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T01:02:50.169Z",
+      "validThrough": "2027-03-14T22:56:26.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -984,7 +982,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/0865763833/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:02:49.849Z",
+      "crawledAt": "2026-12-19T22:56:26.566Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -1028,7 +1026,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T01:02:49.849Z",
+      "validThrough": "2027-01-24T22:56:26.566Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1062,7 +1060,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/5282592E1F/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:02:49.394Z",
+      "crawledAt": "2026-12-19T22:56:26.101Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -1098,7 +1096,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T01:02:49.394Z",
+      "validThrough": "2027-01-26T22:56:26.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1132,7 +1130,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/C0FA32562F/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:02:49.076Z",
+      "crawledAt": "2026-12-19T22:56:25.771Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -1176,7 +1174,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T01:02:49.076Z",
+      "validThrough": "2027-03-10T22:56:25.771Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1210,7 +1208,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/0AC0C60E7E/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:02:48.586Z",
+      "crawledAt": "2026-12-19T22:56:25.419Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -1246,7 +1244,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:02:48.586Z",
+      "validThrough": "2027-01-18T22:56:25.419Z",
       "validThroughSource": "last-observed-window"
     }
   ]

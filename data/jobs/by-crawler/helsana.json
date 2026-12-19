@@ -1,92 +1,15 @@
 {
   "crawlerKey": "helsana",
-  "assembledAt": "2026-12-19T01:06:36.964Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:57:32.660Z",
+  "runId": "179771402329961900",
   "jobs": [
-    {
-      "id": "helsana-db2cbb3f3bfc",
-      "slug": "consulente-assicurativo-in-materia-a-80-100-helsana-winterthur",
-      "slugByLocale": {
-        "it": "consulente-assicurativo-in-materia-a-80-100-helsana-winterthur",
-        "en": "insurance-consultant-in-the-field-a-80-100-helsana-winterthur",
-        "de": "versicherungsberater-im-aussendienst-a-80-100-helsana-winterthur",
-        "fr": "consultant-en-assurance-sur-le-terrain-a-80-100-helsana-winterthur"
-      },
-      "company": "Helsana",
-      "companyKey": "helsana",
-      "companyDomain": "helsana.ch",
-      "title": "Versicherungsberater im Aussendienst (a) 80-100%",
-      "titleByLocale": {
-        "it": "Consulente assicurativo in materia (a) 80-100 %",
-        "en": "Insurance consultant in the field (a) 80-100 %",
-        "de": "Versicherungsberater im Aussendienst (a) 80-100%",
-        "fr": "Consultant en assurance sur le terrain (a) 80-100 %"
-      },
-      "description": "Position: Versicherungsberater im Aussendienst (a) 80-100%\n- Standort: Winterthur, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nMachen\n\nSie uns\n\nerfolgreicher!\n\nHelsana ist führend – und macht es ihren Kunden einfach. Übernehmen Sie beim Marktleader Verantwortung und prägen Sie das Gesundheitswesen mit. Ihr Engagement lohnt sich: Wir bieten Ihnen abwechslungsreiche Herausforderungen, viel Eigenverantwortung und die Möglichkeit, sich individuell und flexibel weiterzuentwickeln.\n\n-\n Wir freuen uns auf Ihre Online-Bewerbung!\n\nhelsana.ch/karriere\n\nNehmen Sie uns beim Wort. Helsana",
-      "descriptionByLocale": {
-        "it": "Posizione: Consulente assicurativo nel settore (a) 80-100 %\n- Ubicazione: Winterthur, Cantone di ZH\n- Pensum: 80-100 %\n- Datore di lavoro: Helsana\n\nCreare\n\nAndiamo.\n\nPiù successo!\n\nHelsana è un leader – e lo rende facile per i suoi clienti. Prendere la responsabilità per il leader del mercato e modellare il settore sanitario. Il vostro impegno vale la pena: Vi offriamo diverse sfide, un sacco di responsabilità personale e l'opportunità di sviluppare individualmente e flessibile.\n\n-\nNon vediamo l'ora della tua applicazione online!\n\nhelsana.ch/karriere\n\nPortaci alla nostra parola. Helsana",
-        "en": "Position: Insurance consultant in the field (a) 80-100 %\n- Location: Winterthur, Canton of ZH\n- Pensum: 80-100 %\n- Employer: Helsana\n\nMaking\n\nLet us\n\nMore successful!\n\nHelsana is a leader – and makes it easy for its customers. Take responsibility for the market leader and shape the healthcare sector. Your commitment is worthwhile: We offer you varied challenges, a lot of personal responsibility and the opportunity to develop individually and flexibly.\n\n-\nWe look forward to your online application!\n\nhelsana.ch/karriere\n\nTake us at our word. Helsana",
-        "de": "Position: Versicherungsberater im Aussendienst (a) 80-100%\n- Standort: Winterthur, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nMachen\n\nSie uns\n\nerfolgreicher!\n\nHelsana ist führend – und macht es ihren Kunden einfach. Übernehmen Sie beim Marktleader Verantwortung und prägen Sie das Gesundheitswesen mit. Ihr Engagement lohnt sich: Wir bieten Ihnen abwechslungsreiche Herausforderungen, viel Eigenverantwortung und die Möglichkeit, sich individuell und flexibel weiterzuentwickeln.\n\n-\nWir freuen uns auf Ihre Online-Bewerbung!\n\nhelsana.ch/karriere\n\nNehmen Sie uns beim Wort. Helsana",
-        "fr": "Fonction: Conseiller en assurance sur le terrain (a) 80-100 %\n- Lieu: Winterthur, Canton de ZH\n- Récipient: 80-100 %\n- Employeur: Helsana\n\nFabrication\n\nLaissez-nous\n\nPlus de succès !\n\nHelsana est un leader – et le rend facile pour ses clients. Prendre la responsabilité du leader du marché et façonner le secteur de la santé. Votre engagement vaut la peine : Nous vous offrons des défis variés, beaucoup de responsabilité personnelle et la possibilité de se développer individuellement et avec souplesse.\n\n-\nNous nous réjouissons de votre candidature en ligne!\n\nhelsana.ch/karriere\n\nPrenez-nous sur parole. Helsana"
-      },
-      "location": "Winterthur",
-      "canton": "ZH",
-      "url": "https://careers.helsana.ch/job/Winterthur-&-Homeoffice-Versicherungsberater-im-Aussendienst-%28a%29-80-100/1450142433/",
-      "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:27.356Z",
-      "addressLocality": "Winterthur",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8400",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-20",
-      "postedDate": "2026-11-20",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1450142433/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "versicherungsberater-im-aussendienst-a-80-100-helsana-winterthur"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "versicherungsberater-im-aussendienst-a-80-100-helsana-winterthur"
-        ]
-      },
-      "firstSeenAt": "2026-10-22T09:43:06.650Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Winterthur",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T01:06:27.356Z",
-      "validThroughSource": "last-observed-window"
-    },
     {
       "id": "helsana-d0f9c0180ec3",
       "slug": "consulente-a-80-100-helsana-zurigo",
       "slugByLocale": {
-        "de": "vertrauensarzt-a-80-100-helsana-zurich",
         "it": "consulente-a-80-100-helsana-zurigo",
         "en": "consultant-a-80-100-helsana-zurigo",
+        "de": "vertrauensarzt-a-80-100-helsana-zurich",
         "fr": "consultant-a-80-100-helsana-zurich"
       },
       "company": "Helsana",
@@ -94,17 +17,17 @@
       "companyDomain": "helsana.ch",
       "title": "Vertrauensarzt (a) 80-100%",
       "titleByLocale": {
-        "de": "Vertrauensarzt (a) 80-100%",
         "it": "Medico fiduciario (a) 80-100%",
         "en": "Trust physician (a) 80-100%",
+        "de": "Vertrauensarzt (a) 80-100%",
         "fr": "Médecin-conseil (a) 80-100%"
       },
       "description": "Position: Vertrauensarzt (a) 80-100%\n- Standort: Zürich, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
       "descriptionByLocale": {
-        "de": "Position: Vertrauensarzt (a) 80-100%\n- Standort: Zürich, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-        "it": "Position: Vertrauensarzt (a) 80-100%\n- Standort: Zürich, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-        "en": "Position: Vertrauensarzt (a) 80-100%\n- Standort: Zürich, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-        "fr": "Position: Vertrauensarzt (a) 80-100%\n- Standort: Zürich, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs"
+        "it": "Position: Vertrauensarzt (a) 80-100%\n- Standort: Zürich, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+        "en": "Position: Vertrauensarzt (a) 80-100%\n- Standort: Zürich, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+        "de": "Position: Vertrauensarzt (a) 80-100%\n- Standort: Zürich, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+        "fr": "Position: Vertrauensarzt (a) 80-100%\n- Standort: Zürich, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs"
       },
       "needsRetranslation": true,
       "location": "Zürich",
@@ -112,7 +35,7 @@
       "url": "https://careers.helsana.ch/job/Z%C3%BCrich-&-Homeoffice-Vertrauensarzt-%28a%29-80-100/1440839033/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:27.017Z",
+      "crawledAt": "2026-12-19T22:57:24.393Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -130,17 +53,16 @@
       "postingDateSource": "reported",
       "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1440839033/?locale=de_DE",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "vertrauensarzt-a-80-100-helsana-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "vertrauensarzt-a-80-100-helsana-zurich"
         ]
       },
-      "previousSlugs": [
-        "vertrauensarzt-a-80-100-helsana-zurich"
-      ],
+      "firstSeenAt": "2026-09-24T14:24:15.389Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -156,9 +78,8 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T01:06:27.017Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-24T14:24:15.389Z"
+      "validThrough": "2027-02-19T22:57:24.393Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "helsana-44db64611759",
@@ -191,7 +112,7 @@
       "url": "https://careers.helsana.ch/job/Chur-&-Homeoffice-Case-Manager-Leistungen-Unternehmensgesch%C3%A4ft-Kanton-Graub%C3%BCnden-%28a%29-80-100/1441541633/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:26.671Z",
+      "crawledAt": "2026-12-19T22:57:24.046Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -239,91 +160,7 @@
       },
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:06:26.671Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "helsana-52df2c4b8724",
-      "slug": "servizio-clienti-e-mercato-de-it-a-80-100-helsana-dubendorf-stettbach",
-      "slugByLocale": {
-        "it": "servizio-clienti-e-mercato-de-it-a-80-100-helsana-dubendorf-stettbach",
-        "en": "customer-service-provider-market-de-it-a-80-100-helsana-dubendorf-stettbach",
-        "de": "kundenbetreuer-kunde-markt-de-it-a-80-100-helsana-dubendorf-stettbach",
-        "fr": "fournisseur-de-services-a-la-clientele-et-marche-de-it-a-80-100-helsana-dubendorf-stettbach"
-      },
-      "company": "Helsana",
-      "companyKey": "helsana",
-      "companyDomain": "helsana.ch",
-      "title": "Kundenbetreuer Kunde & Markt DE/IT (a) 80-100%",
-      "titleByLocale": {
-        "it": "Servizio clienti e mercato DE/IT (a) 80-100 %",
-        "en": "Customer service provider & market DE/IT (a) 80-100 %",
-        "de": "Kundenbetreuer Kunde & Markt DE/IT (a) 80-100%",
-        "fr": "Fournisseur de services à la clientèle et marché DE/IT (a) 80-100 %"
-      },
-      "description": "Position: Kundenbetreuer Kunde & Markt DE/IT (a) 80-100%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-      "descriptionByLocale": {
-        "it": "Posizione: Servizio clienti e mercato DE/IT (a) 80-100 %\n- Ubicazione: Dübendorf-Stettbach, Cantone di ZH\n- Pensum: 80-100 %\n- Datore di lavoro: Helsana\n\nBella,\n\nche vuoi plasmare il tuo futuro ad Helsana!\n\nSe vuoi spostare il settore sanitario e progredire professionalmente, troverai molte opportunità per plasmare attivamente il tuo percorso di carriera.\n\nCi assumiamo la responsabilità di più di due milioni di clienti, per la società e per i nostri dipendenti. Noi attribuiamo grande importanza a un ambiente di lavoro caratterizzato da fiducia, cooperazione e sviluppo.\n\n-\nAttendiamo con ansia la vostra applicazione!\n\nhelsana.ch/jobs",
-        "en": "Position: Customer service customer & market DE/IT (a) 80-100 %\n- Location: Dübendorf-Stettbach, Canton of ZH\n- Pensum: 80-100 %\n- Employer: Helsana\n\nBeautiful,\n\nthat you want to shape your future at Helsana!\n\nIf you want to move the healthcare sector and progress professionally, you will find many opportunities to actively shape your career path.\n\nWe take responsibility for more than two million customers, for society and for our employees. We attach great importance to a working environment characterized by trust, cooperation and development.\n\n-\nWe look forward to your application!\n\nhelsana.ch/jobs",
-        "de": "Position: Kundenbetreuer Kunde & Markt DE/IT (a) 80-100%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-        "fr": "Position: Service clientèle & marché DE/IT (a) 80-100 %\n- Lieu: Dübendorf-Stettbach, Canton de ZH\n- Récipient: 80-100 %\n- Employeur: Helsana\n\nMagnifique,\n\nque tu veux façonner ton avenir à Helsana !\n\nSi vous voulez déplacer le secteur des soins de santé et progresser professionnellement, vous trouverez de nombreuses opportunités pour façonner activement votre cheminement de carrière.\n\nNous prenons la responsabilité de plus de deux millions de clients, de la société et de nos employés. Nous attachons une grande importance à un environnement de travail caractérisé par la confiance, la coopération et le développement.\n\n-\nNous attendons avec impatience votre candidature!\n\nhelsana.ch/emplois"
-      },
-      "needsRetranslation": false,
-      "location": "Dübendorf-Stettbach",
-      "canton": "ZH",
-      "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-Kundenbetreuer-Kunde-&-Markt-DEIT-%28a%29-80-100/1461035133/",
-      "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:26.332Z",
-      "addressLocality": "Dübendorf-Stettbach",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8600",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-26T00:00:00Z",
-      "postedDate": "2026-11-26T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1461035133/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "kundenbetreuer-kunde-markt-de-it-a-80-100-helsana-dubendorf-stettbach"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "kundenbetreuer-kunde-markt-de-it-a-80-100-helsana-dubendorf-stettbach"
-        ],
-        "en": [
-          "kundenbetreuer-kunde-markt-de-it-a-80-100-helsana-dubendorf-stettbach"
-        ],
-        "fr": [
-          "kundenbetreuer-kunde-markt-de-it-a-80-100-helsana-dubendorf-stettbach"
-        ]
-      },
-      "firstSeenAt": "2026-11-26T21:34:20.068Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Dübendorf-Stettbach",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T01:06:26.332Z",
+      "validThrough": "2027-01-18T22:57:24.046Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -358,7 +195,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-Kundenbetreuer-Kunde-&-Markt-DEFR-%28a%29-80-100/1461054033/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:25.992Z",
+      "crawledAt": "2026-12-19T22:57:23.699Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -407,7 +244,91 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T01:06:25.992Z",
+      "validThrough": "2027-02-24T22:57:23.699Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "helsana-52df2c4b8724",
+      "slug": "servizio-clienti-e-mercato-de-it-a-80-100-helsana-dubendorf-stettbach",
+      "slugByLocale": {
+        "it": "servizio-clienti-e-mercato-de-it-a-80-100-helsana-dubendorf-stettbach",
+        "en": "customer-service-provider-market-de-it-a-80-100-helsana-dubendorf-stettbach",
+        "de": "kundenbetreuer-kunde-markt-de-it-a-80-100-helsana-dubendorf-stettbach",
+        "fr": "fournisseur-de-services-a-la-clientele-et-marche-de-it-a-80-100-helsana-dubendorf-stettbach"
+      },
+      "company": "Helsana",
+      "companyKey": "helsana",
+      "companyDomain": "helsana.ch",
+      "title": "Kundenbetreuer Kunde & Markt DE/IT (a) 80-100%",
+      "titleByLocale": {
+        "it": "Servizio clienti e mercato DE/IT (a) 80-100 %",
+        "en": "Customer service provider & market DE/IT (a) 80-100 %",
+        "de": "Kundenbetreuer Kunde & Markt DE/IT (a) 80-100%",
+        "fr": "Fournisseur de services à la clientèle et marché DE/IT (a) 80-100 %"
+      },
+      "description": "Position: Kundenbetreuer Kunde & Markt DE/IT (a) 80-100%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+      "descriptionByLocale": {
+        "it": "Posizione: Servizio clienti e mercato DE/IT (a) 80-100 %\n- Ubicazione: Dübendorf-Stettbach, Cantone di ZH\n- Pensum: 80-100 %\n- Datore di lavoro: Helsana\n\nBella,\n\nche vuoi plasmare il tuo futuro ad Helsana!\n\nSe vuoi spostare il settore sanitario e progredire professionalmente, troverai molte opportunità per plasmare attivamente il tuo percorso di carriera.\n\nCi assumiamo la responsabilità di più di due milioni di clienti, per la società e per i nostri dipendenti. Noi attribuiamo grande importanza a un ambiente di lavoro caratterizzato da fiducia, cooperazione e sviluppo.\n\n-\nAttendiamo con ansia la vostra applicazione!\n\nhelsana.ch/jobs",
+        "en": "Position: Customer service customer & market DE/IT (a) 80-100 %\n- Location: Dübendorf-Stettbach, Canton of ZH\n- Pensum: 80-100 %\n- Employer: Helsana\n\nBeautiful,\n\nthat you want to shape your future at Helsana!\n\nIf you want to move the healthcare sector and progress professionally, you will find many opportunities to actively shape your career path.\n\nWe take responsibility for more than two million customers, for society and for our employees. We attach great importance to a working environment characterized by trust, cooperation and development.\n\n-\nWe look forward to your application!\n\nhelsana.ch/jobs",
+        "de": "Position: Kundenbetreuer Kunde & Markt DE/IT (a) 80-100%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+        "fr": "Position: Service clientèle & marché DE/IT (a) 80-100 %\n- Lieu: Dübendorf-Stettbach, Canton de ZH\n- Récipient: 80-100 %\n- Employeur: Helsana\n\nMagnifique,\n\nque tu veux façonner ton avenir à Helsana !\n\nSi vous voulez déplacer le secteur des soins de santé et progresser professionnellement, vous trouverez de nombreuses opportunités pour façonner activement votre cheminement de carrière.\n\nNous prenons la responsabilité de plus de deux millions de clients, de la société et de nos employés. Nous attachons une grande importance à un environnement de travail caractérisé par la confiance, la coopération et le développement.\n\n-\nNous attendons avec impatience votre candidature!\n\nhelsana.ch/emplois"
+      },
+      "needsRetranslation": false,
+      "location": "Dübendorf-Stettbach",
+      "canton": "ZH",
+      "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-Kundenbetreuer-Kunde-&-Markt-DEIT-%28a%29-80-100/1461035133/",
+      "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:57:23.336Z",
+      "addressLocality": "Dübendorf-Stettbach",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8600",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-26T00:00:00Z",
+      "postedDate": "2026-11-26T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1461035133/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "kundenbetreuer-kunde-markt-de-it-a-80-100-helsana-dubendorf-stettbach"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenbetreuer-kunde-markt-de-it-a-80-100-helsana-dubendorf-stettbach"
+        ],
+        "en": [
+          "kundenbetreuer-kunde-markt-de-it-a-80-100-helsana-dubendorf-stettbach"
+        ],
+        "fr": [
+          "kundenbetreuer-kunde-markt-de-it-a-80-100-helsana-dubendorf-stettbach"
+        ]
+      },
+      "firstSeenAt": "2026-11-26T21:34:20.068Z",
+      "salaryMin": 79000,
+      "salaryMax": 134500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 79000,
+          "maxValue": 134500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Dübendorf-Stettbach",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-24T22:57:23.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -442,7 +363,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-Fachspezialistin-Anzeigepflichtverletzung-%28a%29-80/1450342433/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:25.668Z",
+      "crawledAt": "2026-12-19T22:57:22.985Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -488,90 +409,7 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T01:06:25.668Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "helsana-6f991296b10e",
-      "slug": "assistente-di-pratica-medica-nella-piscina-medica-a-incarichi-flessibili-nel-salario-orario-helsana-zurich",
-      "slugByLocale": {
-        "it": "assistente-di-pratica-medica-nella-piscina-medica-a-incarichi-flessibili-nel-salario-orario-helsana-zurich",
-        "en": "medical-practice-assistant-in-the-medical-pool-a-flexible-assignments-in-the-hourly-wage-helsana-zurich",
-        "de": "medizinische-praxisassistentin-im-medical-pool-a-flexible-einsatze-im-stundenlohn-helsana",
-        "fr": "assistant-de-pratique-medicale-dans-le-bassin-medical-a-affectations-flexibles-dans-le-salaire-horaire-helsana-zurich"
-      },
-      "company": "Helsana",
-      "companyKey": "helsana",
-      "companyDomain": "helsana.ch",
-      "title": "Medizinische Praxisassistentin im Medical Pool (a) - flexible Einsätze im Stundenlohn",
-      "titleByLocale": {
-        "it": "Assistente di pratica medica nella piscina medica (a) - incarichi flessibili nel salario orario",
-        "en": "Medical practice assistant in the Medical Pool (a) - flexible assignments in the hourly wage",
-        "de": "Medizinische Praxisassistentin im Medical Pool (a) - flexible Einsätze im Stundenlohn",
-        "fr": "Assistant de pratique médicale dans le bassin médical a) - affectations flexibles dans le salaire horaire"
-      },
-      "description": "Position: Medizinische Praxisassistentin im Medical Pool (a) - flexible Einsätze im Stundenlohn\n- Standort: Zürich, Kanton ZH\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-      "descriptionByLocale": {
-        "it": "Posizione: Assistente di pratica medica nella piscina medica (a) - assegnazioni flessibili nel salario orario\n- Posizione: Zurigo, Cantone di ZH\n- Datore di lavoro: Helsana\n\nBella,\n\nche vuoi plasmare il tuo futuro a Helsana!\n\nSe vuoi spostare il settore sanitario e progredire professionalmente, troverai molte opportunità per plasmare attivamente il tuo percorso di carriera.\n\nCi assumiamo la responsabilità di più di due milioni di clienti, per la società e per i nostri dipendenti. Noi attribuiamo grande importanza a un ambiente di lavoro caratterizzato da fiducia, cooperazione e sviluppo.\n\n.\nAttendiamo con ansia la vostra applicazione!\n\nhelsana.ch/jobs",
-        "en": "Position: Medical practice assistant in the Medical Pool (a) - flexible assignments in the hourly wage\n- Location: Zurich, Canton of ZH\n- Employer: Helsana\n\nBeautiful,\n\nthat you want to shape your future at Helsana!\n\nIf you want to move the healthcare sector and progress professionally, you will find many opportunities to actively shape your career path.\n\nWe take responsibility for more than two million customers, for society and for our employees. We attach great importance to a working environment characterized by trust, cooperation and development.\n\n.\nWe look forward to your application!\n\nhelsana.ch/jobs",
-        "de": "Position: Medizinische Praxisassistentin im Medical Pool (a) - flexible Einsätze im Stundenlohn\n- Standort: Zürich, Kanton ZH\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-        "fr": "Fonction: Assistant à la pratique médicale dans le bassin médical (a) - affectations flexibles dans le salaire horaire\n- Lieu: Zurich, Canton de ZH\n- Employeur: Helsana\n\nMagnifique,\n\nque vous voulez façonner votre avenir à Helsana!\n\nSi vous voulez déplacer le secteur des soins de santé et progresser professionnellement, vous trouverez de nombreuses occasions de façonner activement votre cheminement de carrière.\n\nNous assumons la responsabilité de plus de deux millions de clients, de la société et de nos employés. Nous attachons une grande importance à un environnement de travail caractérisé par la confiance, la coopération et le développement.\n\n.\nNous nous réjouissons de votre candidature!\n\nhelsana.ch/emplois"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://careers.helsana.ch/job/Z%C3%BCrich-&-Homeoffice-Medizinische-Praxisassistentin-im-Medical-Pool-%28a%29-flexible-Eins%C3%A4tze-im-Stundenlohn/1452044733/",
-      "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:25.317Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "junior",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-28T00:00:00Z",
-      "postedDate": "2026-10-28T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1452044733/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "medizinische-praxisassistentin-im-medical-pool-a-flexible-einsatze-im-stundenlohn-helsana"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "medizinische-praxisassistentin-im-medical-pool-a-flexible-einsatze-im-stundenlohn-helsana"
-        ],
-        "en": [
-          "medizinische-praxisassistentin-im-medical-pool-a-flexible-einsatze-im-stundenlohn-helsana"
-        ],
-        "fr": [
-          "medizinische-praxisassistentin-im-medical-pool-a-flexible-einsatze-im-stundenlohn-helsana"
-        ]
-      },
-      "firstSeenAt": "2026-10-28T09:49:35.902Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T01:06:25.317Z",
+      "validThrough": "2027-01-20T22:57:22.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -605,7 +443,7 @@
       "url": "https://careers.helsana.ch/job/Zug-&-Homeoffice-Versicherungberater-im-Aussendienst-%28a%29-Zug-80-100/1452185533/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:24.977Z",
+      "crawledAt": "2026-12-19T22:57:22.633Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -654,7 +492,90 @@
       },
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T01:06:24.977Z",
+      "validThrough": "2027-01-26T22:57:22.633Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "helsana-6f991296b10e",
+      "slug": "assistente-di-pratica-medica-nella-piscina-medica-a-incarichi-flessibili-nel-salario-orario-helsana-zurich",
+      "slugByLocale": {
+        "it": "assistente-di-pratica-medica-nella-piscina-medica-a-incarichi-flessibili-nel-salario-orario-helsana-zurich",
+        "en": "medical-practice-assistant-in-the-medical-pool-a-flexible-assignments-in-the-hourly-wage-helsana-zurich",
+        "de": "medizinische-praxisassistentin-im-medical-pool-a-flexible-einsatze-im-stundenlohn-helsana",
+        "fr": "assistant-de-pratique-medicale-dans-le-bassin-medical-a-affectations-flexibles-dans-le-salaire-horaire-helsana-zurich"
+      },
+      "company": "Helsana",
+      "companyKey": "helsana",
+      "companyDomain": "helsana.ch",
+      "title": "Medizinische Praxisassistentin im Medical Pool (a) - flexible Einsätze im Stundenlohn",
+      "titleByLocale": {
+        "it": "Assistente di pratica medica nella piscina medica (a) - incarichi flessibili nel salario orario",
+        "en": "Medical practice assistant in the Medical Pool (a) - flexible assignments in the hourly wage",
+        "de": "Medizinische Praxisassistentin im Medical Pool (a) - flexible Einsätze im Stundenlohn",
+        "fr": "Assistant de pratique médicale dans le bassin médical a) - affectations flexibles dans le salaire horaire"
+      },
+      "description": "Position: Medizinische Praxisassistentin im Medical Pool (a) - flexible Einsätze im Stundenlohn\n- Standort: Zürich, Kanton ZH\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+      "descriptionByLocale": {
+        "it": "Posizione: Assistente di pratica medica nella piscina medica (a) - assegnazioni flessibili nel salario orario\n- Posizione: Zurigo, Cantone di ZH\n- Datore di lavoro: Helsana\n\nBella,\n\nche vuoi plasmare il tuo futuro a Helsana!\n\nSe vuoi spostare il settore sanitario e progredire professionalmente, troverai molte opportunità per plasmare attivamente il tuo percorso di carriera.\n\nCi assumiamo la responsabilità di più di due milioni di clienti, per la società e per i nostri dipendenti. Noi attribuiamo grande importanza a un ambiente di lavoro caratterizzato da fiducia, cooperazione e sviluppo.\n\n.\nAttendiamo con ansia la vostra applicazione!\n\nhelsana.ch/jobs",
+        "en": "Position: Medical practice assistant in the Medical Pool (a) - flexible assignments in the hourly wage\n- Location: Zurich, Canton of ZH\n- Employer: Helsana\n\nBeautiful,\n\nthat you want to shape your future at Helsana!\n\nIf you want to move the healthcare sector and progress professionally, you will find many opportunities to actively shape your career path.\n\nWe take responsibility for more than two million customers, for society and for our employees. We attach great importance to a working environment characterized by trust, cooperation and development.\n\n.\nWe look forward to your application!\n\nhelsana.ch/jobs",
+        "de": "Position: Medizinische Praxisassistentin im Medical Pool (a) - flexible Einsätze im Stundenlohn\n- Standort: Zürich, Kanton ZH\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+        "fr": "Fonction: Assistant à la pratique médicale dans le bassin médical (a) - affectations flexibles dans le salaire horaire\n- Lieu: Zurich, Canton de ZH\n- Employeur: Helsana\n\nMagnifique,\n\nque vous voulez façonner votre avenir à Helsana!\n\nSi vous voulez déplacer le secteur des soins de santé et progresser professionnellement, vous trouverez de nombreuses occasions de façonner activement votre cheminement de carrière.\n\nNous assumons la responsabilité de plus de deux millions de clients, de la société et de nos employés. Nous attachons une grande importance à un environnement de travail caractérisé par la confiance, la coopération et le développement.\n\n.\nNous nous réjouissons de votre candidature!\n\nhelsana.ch/emplois"
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://careers.helsana.ch/job/Z%C3%BCrich-&-Homeoffice-Medizinische-Praxisassistentin-im-Medical-Pool-%28a%29-flexible-Eins%C3%A4tze-im-Stundenlohn/1452044733/",
+      "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:57:22.278Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "junior",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-28T00:00:00Z",
+      "postedDate": "2026-10-28T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1452044733/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "medizinische-praxisassistentin-im-medical-pool-a-flexible-einsatze-im-stundenlohn-helsana"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-praxisassistentin-im-medical-pool-a-flexible-einsatze-im-stundenlohn-helsana"
+        ],
+        "en": [
+          "medizinische-praxisassistentin-im-medical-pool-a-flexible-einsatze-im-stundenlohn-helsana"
+        ],
+        "fr": [
+          "medizinische-praxisassistentin-im-medical-pool-a-flexible-einsatze-im-stundenlohn-helsana"
+        ]
+      },
+      "firstSeenAt": "2026-10-28T09:49:35.902Z",
+      "salaryMin": 91500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-26T22:57:22.278Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -689,7 +610,7 @@
       "url": "https://careers.helsana.ch/job/Worblaufen-&-Homeoffice-Kundenbetreuerin-Leistungen-Ambulant-%28a%29-80-100/1452786533/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:24.623Z",
+      "crawledAt": "2026-12-19T22:57:21.928Z",
       "addressLocality": "Worblaufen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -732,7 +653,7 @@
       },
       "streetAddress": "Worblaufen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T01:06:24.623Z",
+      "validThrough": "2027-03-01T22:57:21.928Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -767,7 +688,7 @@
       "url": "https://careers.helsana.ch/job/Z%C3%BCrich-&-Homeoffice-Fach%C3%A4rztin-Medical-Pool-%28a%29-flexible-Eins%C3%A4tze-im-Stundenlohn/1434282433/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:24.293Z",
+      "crawledAt": "2026-12-19T22:57:21.580Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -818,7 +739,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:06:24.293Z",
+      "validThrough": "2027-01-18T22:57:21.580Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -853,7 +774,7 @@
       "url": "https://careers.helsana.ch/job/St_-Gallen-&-Homeoffice-Kundenbetreuerin-Leistungen-Support-KTG-&-UVG-%28a%29-80-100/1434019633/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:23.584Z",
+      "crawledAt": "2026-12-19T22:57:21.229Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -899,7 +820,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:06:23.584Z",
+      "validThrough": "2027-01-18T22:57:21.229Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -933,7 +854,7 @@
       "url": "https://careers.helsana.ch/job/Worblaufen-&-Homeoffice-Sachbearbeiter-Fachstelle-Unternehmensgesch%C3%A4ft-%28a%29-80-100/1455295033/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:22.795Z",
+      "crawledAt": "2026-12-19T22:57:20.474Z",
       "addressLocality": "Worblaufen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -982,90 +903,7 @@
       },
       "streetAddress": "Worblaufen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T01:06:22.795Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "helsana-e2fc0e35dfc5",
-      "slug": "consulente-assicurativo-ga-exclusive-a-80-100-helsana-dubendorf-stettbach",
-      "slugByLocale": {
-        "it": "consulente-assicurativo-ga-exclusive-a-80-100-helsana-dubendorf-stettbach",
-        "en": "insurance-consultant-ga-exclusive-a-80-100-helsana-dubendorf-stettbach",
-        "de": "versicherungsberater-ga-exklusiv-a-80-100-helsana-dubendorf-stettbach",
-        "fr": "consultant-en-assurance-ga-exclusive-a-80-100-helsana-dubendorf-stettbach"
-      },
-      "company": "Helsana",
-      "companyKey": "helsana",
-      "companyDomain": "helsana.ch",
-      "title": "Versicherungsberater GA Exklusiv (a) 80-100%",
-      "titleByLocale": {
-        "it": "Consulente assicurativo GA Exclusive (a) 80-100 %",
-        "en": "Insurance Consultant GA Exclusive (a) 80-100 %",
-        "de": "Versicherungsberater GA Exklusiv (a) 80-100%",
-        "fr": "Consultant en assurance GA Exclusive (a) 80-100 %"
-      },
-      "description": "Position: Versicherungsberater GA Exklusiv (a) 80-100%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nMachen\n\nSie uns\n\nerfolgreicher!\n\nHelsana ist führend – und macht es ihren Kunden einfach. Übernehmen Sie beim Marktleader Verantwortung und prägen Sie das Gesundheitswesen mit. Ihr Engagement lohnt sich:\n• Wir bieten Ihnen abwechslungsreiche Herausforderungen, viel Eigenverantwortung und die Möglichkeit, sich individuell und flexibel weiterzuentwickeln.\n\n.\n\nWir freuen uns auf Ihre Online-Bewerbung!\n\nhelsana.ch/karriere\n\nNehmen Sie uns beim Wort. Helsana",
-      "descriptionByLocale": {
-        "it": "Posizione: Consulente assicurativo GA Exclusive (a) 80-100 %\n- Ubicazione: Dübendorf-Stettbach, Cantone di ZH\n- Pensum: 80-100 %\n- Datore di lavoro: Helsana\n\nCreare\n\nAndiamo.\n\nPiù successo!\n\nHelsana è un leader – e lo rende facile per i suoi clienti. Prendere la responsabilità per il leader del mercato e modellare il settore sanitario. Il vostro impegno vale la pena:\n• Vi offriamo diverse sfide, un sacco di responsabilità personale e l'opportunità di sviluppare individualmente e flessibile.\n\n.\n\nNon vediamo l'ora della tua applicazione online!\n\nhelsana.ch/karriere\n\nPortaci alla nostra parola. Helsana",
-        "en": "Position: Insurance Advisor GA Exclusive (a) 80-100 %\n- Location: Dübendorf-Stettbach, Canton of ZH\n- Pensum: 80-100 %\n- Employer: Helsana\n\nMaking\n\nLet us\n\nMore successful!\n\nHelsana is a leader – and makes it easy for its customers. Take responsibility for the market leader and shape the healthcare sector. Your commitment is worthwhile:\n• We offer you varied challenges, a lot of personal responsibility and the opportunity to develop individually and flexibly.\n\n.\n\nWe look forward to your online application!\n\nhelsana.ch/karriere\n\nTake us at our word. Helsana",
-        "de": "Position: Versicherungsberater GA Exklusiv (a) 80-100%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nMachen\n\nSie uns\n\nerfolgreicher!\n\nHelsana ist führend – und macht es ihren Kunden einfach. Übernehmen Sie beim Marktleader Verantwortung und prägen Sie das Gesundheitswesen mit. Ihr Engagement lohnt sich:\n• Wir bieten Ihnen abwechslungsreiche Herausforderungen, viel Eigenverantwortung und die Möglichkeit, sich individuell und flexibel weiterzuentwickeln.\n\n.\n\nWir freuen uns auf Ihre Online-Bewerbung!\n\nhelsana.ch/karriere\n\nNehmen Sie uns beim Wort. Helsana",
-        "fr": "Fonction: Conseiller en assurance GA Exclusive (a) 80-100 %\n- Lieu: Dübendorf-Stettbach, Canton de ZH\n- Récipient: 80-100 %\n- Employeur: Helsana\n\nFabrication\n\nLaissez-nous\n\nPlus de succès !\n\nHelsana est un leader – et le rend facile pour ses clients. Prendre la responsabilité du leader du marché et façonner le secteur de la santé. Votre engagement vaut la peine :\n• Nous vous offrons des défis variés, beaucoup de responsabilité personnelle et la possibilité de se développer individuellement et avec souplesse.\n\n.\n\nNous nous réjouissons de votre candidature en ligne!\n\nhelsana.ch/karriere\n\nPrenez-nous sur parole. Helsana"
-      },
-      "location": "Dübendorf-Stettbach",
-      "canton": "ZH",
-      "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-Versicherungsberater-GA-Exklusiv-%28a%29-80-100/1463959033/",
-      "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:22.478Z",
-      "addressLocality": "Dübendorf-Stettbach",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8600",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-07T00:00:00Z",
-      "postedDate": "2026-12-07T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1463959033/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "versicherungsberater-ga-exklusiv-a-80-100-helsana-dubendorf-stettbach"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "versicherungsberater-ga-exklusiv-a-80-100-helsana-dubendorf-stettbach"
-        ],
-        "en": [
-          "versicherungsberater-ga-exklusiv-a-80-100-helsana-dubendorf-stettbach"
-        ],
-        "fr": [
-          "versicherungsberater-ga-exklusiv-a-80-100-helsana-dubendorf-stettbach"
-        ]
-      },
-      "firstSeenAt": "2026-12-07T21:58:37.511Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Dübendorf-Stettbach",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T01:06:22.478Z",
+      "validThrough": "2027-02-04T22:57:20.474Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1100,7 +938,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-Mitarbeiter-Verkaufssupport-%28a%29-80-100/1463957933/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:22.148Z",
+      "crawledAt": "2026-12-19T22:57:20.118Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1149,7 +987,7 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T01:06:22.148Z",
+      "validThrough": "2027-03-07T22:57:20.118Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1184,7 +1022,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-IT-Test-Engineer-%28a%29-80/1463812233/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:21.811Z",
+      "crawledAt": "2026-12-19T22:57:19.763Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1230,7 +1068,90 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T01:06:21.811Z",
+      "validThrough": "2027-03-07T22:57:19.763Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "helsana-e2fc0e35dfc5",
+      "slug": "consulente-assicurativo-ga-exclusive-a-80-100-helsana-dubendorf-stettbach",
+      "slugByLocale": {
+        "it": "consulente-assicurativo-ga-exclusive-a-80-100-helsana-dubendorf-stettbach",
+        "en": "insurance-consultant-ga-exclusive-a-80-100-helsana-dubendorf-stettbach",
+        "de": "versicherungsberater-ga-exklusiv-a-80-100-helsana-dubendorf-stettbach",
+        "fr": "consultant-en-assurance-ga-exclusive-a-80-100-helsana-dubendorf-stettbach"
+      },
+      "company": "Helsana",
+      "companyKey": "helsana",
+      "companyDomain": "helsana.ch",
+      "title": "Versicherungsberater GA Exklusiv (a) 80-100%",
+      "titleByLocale": {
+        "it": "Consulente assicurativo GA Exclusive (a) 80-100 %",
+        "en": "Insurance Consultant GA Exclusive (a) 80-100 %",
+        "de": "Versicherungsberater GA Exklusiv (a) 80-100%",
+        "fr": "Consultant en assurance GA Exclusive (a) 80-100 %"
+      },
+      "description": "Position: Versicherungsberater GA Exklusiv (a) 80-100%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nMachen\n\nSie uns\n\nerfolgreicher!\n\nHelsana ist führend – und macht es ihren Kunden einfach. Übernehmen Sie beim Marktleader Verantwortung und prägen Sie das Gesundheitswesen mit. Ihr Engagement lohnt sich:\n• Wir bieten Ihnen abwechslungsreiche Herausforderungen, viel Eigenverantwortung und die Möglichkeit, sich individuell und flexibel weiterzuentwickeln.\n\n.\n\nWir freuen uns auf Ihre Online-Bewerbung!\n\nhelsana.ch/karriere\n\nNehmen Sie uns beim Wort. Helsana",
+      "descriptionByLocale": {
+        "it": "Posizione: Consulente assicurativo GA Exclusive (a) 80-100 %\n- Ubicazione: Dübendorf-Stettbach, Cantone di ZH\n- Pensum: 80-100 %\n- Datore di lavoro: Helsana\n\nCreare\n\nAndiamo.\n\nPiù successo!\n\nHelsana è un leader – e lo rende facile per i suoi clienti. Prendere la responsabilità per il leader del mercato e modellare il settore sanitario. Il vostro impegno vale la pena:\n• Vi offriamo diverse sfide, un sacco di responsabilità personale e l'opportunità di sviluppare individualmente e flessibile.\n\n.\n\nNon vediamo l'ora della tua applicazione online!\n\nhelsana.ch/karriere\n\nPortaci alla nostra parola. Helsana",
+        "en": "Position: Insurance Advisor GA Exclusive (a) 80-100 %\n- Location: Dübendorf-Stettbach, Canton of ZH\n- Pensum: 80-100 %\n- Employer: Helsana\n\nMaking\n\nLet us\n\nMore successful!\n\nHelsana is a leader – and makes it easy for its customers. Take responsibility for the market leader and shape the healthcare sector. Your commitment is worthwhile:\n• We offer you varied challenges, a lot of personal responsibility and the opportunity to develop individually and flexibly.\n\n.\n\nWe look forward to your online application!\n\nhelsana.ch/karriere\n\nTake us at our word. Helsana",
+        "de": "Position: Versicherungsberater GA Exklusiv (a) 80-100%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nMachen\n\nSie uns\n\nerfolgreicher!\n\nHelsana ist führend – und macht es ihren Kunden einfach. Übernehmen Sie beim Marktleader Verantwortung und prägen Sie das Gesundheitswesen mit. Ihr Engagement lohnt sich:\n• Wir bieten Ihnen abwechslungsreiche Herausforderungen, viel Eigenverantwortung und die Möglichkeit, sich individuell und flexibel weiterzuentwickeln.\n\n.\n\nWir freuen uns auf Ihre Online-Bewerbung!\n\nhelsana.ch/karriere\n\nNehmen Sie uns beim Wort. Helsana",
+        "fr": "Fonction: Conseiller en assurance GA Exclusive (a) 80-100 %\n- Lieu: Dübendorf-Stettbach, Canton de ZH\n- Récipient: 80-100 %\n- Employeur: Helsana\n\nFabrication\n\nLaissez-nous\n\nPlus de succès !\n\nHelsana est un leader – et le rend facile pour ses clients. Prendre la responsabilité du leader du marché et façonner le secteur de la santé. Votre engagement vaut la peine :\n• Nous vous offrons des défis variés, beaucoup de responsabilité personnelle et la possibilité de se développer individuellement et avec souplesse.\n\n.\n\nNous nous réjouissons de votre candidature en ligne!\n\nhelsana.ch/karriere\n\nPrenez-nous sur parole. Helsana"
+      },
+      "location": "Dübendorf-Stettbach",
+      "canton": "ZH",
+      "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-Versicherungsberater-GA-Exklusiv-%28a%29-80-100/1463959033/",
+      "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:57:19.415Z",
+      "addressLocality": "Dübendorf-Stettbach",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8600",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-07T00:00:00Z",
+      "postedDate": "2026-12-07T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1463959033/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "versicherungsberater-ga-exklusiv-a-80-100-helsana-dubendorf-stettbach"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "versicherungsberater-ga-exklusiv-a-80-100-helsana-dubendorf-stettbach"
+        ],
+        "en": [
+          "versicherungsberater-ga-exklusiv-a-80-100-helsana-dubendorf-stettbach"
+        ],
+        "fr": [
+          "versicherungsberater-ga-exklusiv-a-80-100-helsana-dubendorf-stettbach"
+        ]
+      },
+      "firstSeenAt": "2026-12-07T21:58:37.511Z",
+      "salaryMin": 73500,
+      "salaryMax": 111500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 111500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Dübendorf-Stettbach",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-07T22:57:19.415Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1265,7 +1186,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-Kundenberaterin-Contact-Center-mw-%2840-60%29/730311601/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:21.291Z",
+      "crawledAt": "2026-12-19T22:57:18.978Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1308,7 +1229,7 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:06:21.291Z",
+      "validThrough": "2027-01-18T22:57:18.978Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1342,7 +1263,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-Kundenbetreuer-Inkasso-DE-&-IT-wm-%2880-100%29/655242701/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:20.962Z",
+      "crawledAt": "2026-12-19T22:57:18.643Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1385,7 +1306,7 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:06:20.962Z",
+      "validThrough": "2027-01-18T22:57:18.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1420,7 +1341,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-Marketing-Stratege-%28mw%29-%2880-100%29/637016301/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:20.617Z",
+      "crawledAt": "2026-12-19T22:57:18.305Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1463,7 +1384,7 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:06:20.617Z",
+      "validThrough": "2027-01-18T22:57:18.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1497,7 +1418,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-Senior-Case-Manager-Unternehmensgesch%C3%A4ft-Region-Z%C3%BCrich-&-Zentralschweiz-%28a%29-80-100/1464657133/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:20.282Z",
+      "crawledAt": "2026-12-19T22:57:17.959Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1565,7 +1486,7 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T01:06:20.282Z",
+      "validThrough": "2027-03-09T22:57:17.959Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1600,7 +1521,7 @@
       "url": "https://careers.helsana.ch/job/Worblaufen-Praktikant-Ausbildung-wm/657978401/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:19.167Z",
+      "crawledAt": "2026-12-19T22:57:17.604Z",
       "addressLocality": "Worblaufen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1643,7 +1564,7 @@
       },
       "streetAddress": "Worblaufen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:06:19.167Z",
+      "validThrough": "2027-01-18T22:57:17.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1678,7 +1599,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-Verkaufsleiterin-%28a%29-80-100/1465540533/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:18.835Z",
+      "crawledAt": "2026-12-19T22:57:16.915Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1721,7 +1642,7 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T01:06:18.835Z",
+      "validThrough": "2027-03-11T22:57:16.915Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1756,7 +1677,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-Spezialistin-Fachstelle-Unternehmensgesch%C3%A4ft-%28a%29-80-100/861656201/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:18.483Z",
+      "crawledAt": "2026-12-19T22:57:16.574Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1827,7 +1748,7 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:06:18.483Z",
+      "validThrough": "2027-01-18T22:57:16.574Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1862,7 +1783,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-Fachspezialistin-Partnerschaften-Gesundheitsberatung-wm-%2880-100%29/652014801/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:18.063Z",
+      "crawledAt": "2026-12-19T22:57:16.230Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1905,7 +1826,7 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:06:18.063Z",
+      "validThrough": "2027-01-18T22:57:16.230Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1940,7 +1861,7 @@
       "url": "https://careers.helsana.ch/job/Worblaufen-&-Homeoffice-Kundenbetreuerin-Antragsverarbeitung-%28a%29-80-100/1377417133/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:17.736Z",
+      "crawledAt": "2026-12-19T22:57:15.888Z",
       "addressLocality": "Worblaufen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1986,7 +1907,90 @@
       },
       "streetAddress": "Worblaufen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T01:06:17.736Z",
+      "validThrough": "2027-02-11T22:57:15.888Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "helsana-d4440f5b4e20",
+      "slug": "consulente-assicurativo-in-materia-a-80-100-helsana-luzern",
+      "slugByLocale": {
+        "it": "consulente-assicurativo-in-materia-a-80-100-helsana-luzern",
+        "en": "insurance-consultant-in-the-field-a-80-100-helsana-luzern",
+        "de": "versicherungsberater-im-aussendienst-a-80-100-helsana-luzern",
+        "fr": "consultant-en-assurance-sur-le-terrain-a-80-100-helsana-luzern"
+      },
+      "company": "Helsana",
+      "companyKey": "helsana",
+      "companyDomain": "helsana.ch",
+      "title": "Versicherungsberater im Aussendienst (a) 80-100%",
+      "titleByLocale": {
+        "it": "Consulente assicurativo in materia (a) 80-100 %",
+        "en": "Insurance consultant in the field (a) 80-100 %",
+        "de": "Versicherungsberater im Aussendienst (a) 80-100%",
+        "fr": "Consultant en assurance sur le terrain (a) 80-100 %"
+      },
+      "description": "Position: Versicherungsberater im Aussendienst (a) 80-100%\n- Standort: Luzern, Kanton LU\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nMachen\n\nSie uns\n\nerfolgreicher!\n\nHelsana ist führend – und macht es ihren Kunden einfach. Übernehmen Sie beim Marktleader Verantwortung und prägen Sie das Gesundheitswesen mit. Ihr Engagement lohnt sich: Wir bieten Ihnen abwechslungsreiche Herausforderungen, viel Eigenverantwortung und die Möglichkeit, sich individuell und flexibel weiterzuentwickeln.\n\n-\n\nWir freuen uns auf Ihre Online-Bewerbung!\n\nhelsana.ch/karriere\n\nNehmen Sie uns beim Wort. Helsana",
+      "descriptionByLocale": {
+        "it": "Posizione: Consulente assicurativo sul campo (a) 80-100 %\n- Ubicazione: Lucerna, Canton LU\n- Penso: 80-100 %\n- Datore di lavoro: Helsana\n\nCreare\n\nAndiamo.\n\nPiù successo!\n\nHelsana è un leader – e lo rende facile per i suoi clienti. Prendere la responsabilità per il leader del mercato e modellare il settore sanitario. Il vostro impegno vale la pena: Vi offriamo diverse sfide, un sacco di responsabilità personale e l'opportunità di sviluppare individualmente e flessibile.\n\n-\n\nNon vediamo l'ora della tua applicazione online!\n\nhelsana.ch/karriere\n\nPortaci alla nostra parola. Helsana",
+        "en": "Position: Insurance consultant in the field (a) 80-100 %\n- Location: Lucerne, Canton of LU\n- Pensum: 80-100 %\n- Employer: Helsana\n\nMaking\n\nLet us\n\nMore successful!\n\nHelsana is a leader – and makes it easy for its customers. Take responsibility for the market leader and shape the healthcare sector. Your commitment is worthwhile: We offer you varied challenges, a lot of personal responsibility and the opportunity to develop individually and flexibly.\n\n-\n\nWe look forward to your online application!\n\nhelsana.ch/karriere\n\nTake us at our word. Helsana",
+        "de": "Position: Versicherungsberater im Aussendienst (a) 80-100%\n- Standort: Luzern, Kanton LU\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nMachen\n\nSie uns\n\nerfolgreicher!\n\nHelsana ist führend – und macht es ihren Kunden einfach. Übernehmen Sie beim Marktleader Verantwortung und prägen Sie das Gesundheitswesen mit. Ihr Engagement lohnt sich: Wir bieten Ihnen abwechslungsreiche Herausforderungen, viel Eigenverantwortung und die Möglichkeit, sich individuell und flexibel weiterzuentwickeln.\n\n-\n\nWir freuen uns auf Ihre Online-Bewerbung!\n\nhelsana.ch/karriere\n\nNehmen Sie uns beim Wort. Helsana",
+        "fr": "Poste: Conseiller en assurance sur le terrain (a) 80-100 %\n- Lieu: Lucerne, Canton de LU\n- Pensum: 80-100 %\n- Employeur: Helsana\n\nFabrication\n\nLaissez-nous\n\nPlus de succès !\n\nHelsana est un leader – et le rend facile pour ses clients. Prendre la responsabilité du leader du marché et façonner le secteur de la santé. Votre engagement vaut la peine : Nous vous offrons des défis variés, beaucoup de responsabilité personnelle et la possibilité de se développer individuellement et avec souplesse.\n\n-\n\nNous nous réjouissons de votre candidature en ligne!\n\nhelsana.ch/karriere\n\nPrends-nous sur parole. Helsana"
+      },
+      "location": "Luzern",
+      "canton": "LU",
+      "url": "https://careers.helsana.ch/job/Luzern-&-Homeoffice-Versicherungsberater-im-Aussendienst-%28a%29-80-100/1457120633/",
+      "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:57:15.549Z",
+      "addressLocality": "Luzern",
+      "addressRegion": "LU",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6003",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-13T00:00:00Z",
+      "postedDate": "2026-11-13T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1457120633/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "versicherungsberater-im-aussendienst-a-80-100-helsana-luzern"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "versicherungsberater-im-aussendienst-a-80-100-helsana-luzern"
+        ],
+        "en": [
+          "versicherungsberater-im-aussendienst-a-80-100-helsana-luzern"
+        ],
+        "fr": [
+          "versicherungsberater-im-aussendienst-a-80-100-helsana-luzern"
+        ]
+      },
+      "firstSeenAt": "2026-11-13T09:29:21.955Z",
+      "salaryMin": 69500,
+      "salaryMax": 106000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69500,
+          "maxValue": 106000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Luzern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-11T22:57:15.549Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2021,7 +2025,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-Beratender-Arzt-f%C3%BCr-die-Risikopr%C3%BCfung-VVG-%28a%29-80-100/1457097633/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:17.399Z",
+      "crawledAt": "2026-12-19T22:57:15.203Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2072,90 +2076,7 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T01:06:17.399Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "helsana-d4440f5b4e20",
-      "slug": "consulente-assicurativo-in-materia-a-80-100-helsana-luzern",
-      "slugByLocale": {
-        "it": "consulente-assicurativo-in-materia-a-80-100-helsana-luzern",
-        "en": "insurance-consultant-in-the-field-a-80-100-helsana-luzern",
-        "de": "versicherungsberater-im-aussendienst-a-80-100-helsana-luzern",
-        "fr": "consultant-en-assurance-sur-le-terrain-a-80-100-helsana-luzern"
-      },
-      "company": "Helsana",
-      "companyKey": "helsana",
-      "companyDomain": "helsana.ch",
-      "title": "Versicherungsberater im Aussendienst (a) 80-100%",
-      "titleByLocale": {
-        "it": "Consulente assicurativo in materia (a) 80-100 %",
-        "en": "Insurance consultant in the field (a) 80-100 %",
-        "de": "Versicherungsberater im Aussendienst (a) 80-100%",
-        "fr": "Consultant en assurance sur le terrain (a) 80-100 %"
-      },
-      "description": "Position: Versicherungsberater im Aussendienst (a) 80-100%\n- Standort: Luzern, Kanton LU\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nMachen\n\nSie uns\n\nerfolgreicher!\n\nHelsana ist führend – und macht es ihren Kunden einfach. Übernehmen Sie beim Marktleader Verantwortung und prägen Sie das Gesundheitswesen mit. Ihr Engagement lohnt sich: Wir bieten Ihnen abwechslungsreiche Herausforderungen, viel Eigenverantwortung und die Möglichkeit, sich individuell und flexibel weiterzuentwickeln.\n\n-\n\nWir freuen uns auf Ihre Online-Bewerbung!\n\nhelsana.ch/karriere\n\nNehmen Sie uns beim Wort. Helsana",
-      "descriptionByLocale": {
-        "it": "Posizione: Consulente assicurativo sul campo (a) 80-100 %\n- Ubicazione: Lucerna, Canton LU\n- Penso: 80-100 %\n- Datore di lavoro: Helsana\n\nCreare\n\nAndiamo.\n\nPiù successo!\n\nHelsana è un leader – e lo rende facile per i suoi clienti. Prendere la responsabilità per il leader del mercato e modellare il settore sanitario. Il vostro impegno vale la pena: Vi offriamo diverse sfide, un sacco di responsabilità personale e l'opportunità di sviluppare individualmente e flessibile.\n\n-\n\nNon vediamo l'ora della tua applicazione online!\n\nhelsana.ch/karriere\n\nPortaci alla nostra parola. Helsana",
-        "en": "Position: Insurance consultant in the field (a) 80-100 %\n- Location: Lucerne, Canton of LU\n- Pensum: 80-100 %\n- Employer: Helsana\n\nMaking\n\nLet us\n\nMore successful!\n\nHelsana is a leader – and makes it easy for its customers. Take responsibility for the market leader and shape the healthcare sector. Your commitment is worthwhile: We offer you varied challenges, a lot of personal responsibility and the opportunity to develop individually and flexibly.\n\n-\n\nWe look forward to your online application!\n\nhelsana.ch/karriere\n\nTake us at our word. Helsana",
-        "de": "Position: Versicherungsberater im Aussendienst (a) 80-100%\n- Standort: Luzern, Kanton LU\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nMachen\n\nSie uns\n\nerfolgreicher!\n\nHelsana ist führend – und macht es ihren Kunden einfach. Übernehmen Sie beim Marktleader Verantwortung und prägen Sie das Gesundheitswesen mit. Ihr Engagement lohnt sich: Wir bieten Ihnen abwechslungsreiche Herausforderungen, viel Eigenverantwortung und die Möglichkeit, sich individuell und flexibel weiterzuentwickeln.\n\n-\n\nWir freuen uns auf Ihre Online-Bewerbung!\n\nhelsana.ch/karriere\n\nNehmen Sie uns beim Wort. Helsana",
-        "fr": "Poste: Conseiller en assurance sur le terrain (a) 80-100 %\n- Lieu: Lucerne, Canton de LU\n- Pensum: 80-100 %\n- Employeur: Helsana\n\nFabrication\n\nLaissez-nous\n\nPlus de succès !\n\nHelsana est un leader – et le rend facile pour ses clients. Prendre la responsabilité du leader du marché et façonner le secteur de la santé. Votre engagement vaut la peine : Nous vous offrons des défis variés, beaucoup de responsabilité personnelle et la possibilité de se développer individuellement et avec souplesse.\n\n-\n\nNous nous réjouissons de votre candidature en ligne!\n\nhelsana.ch/karriere\n\nPrends-nous sur parole. Helsana"
-      },
-      "location": "Luzern",
-      "canton": "LU",
-      "url": "https://careers.helsana.ch/job/Luzern-&-Homeoffice-Versicherungsberater-im-Aussendienst-%28a%29-80-100/1457120633/",
-      "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:17.078Z",
-      "addressLocality": "Luzern",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6003",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-13T00:00:00Z",
-      "postedDate": "2026-11-13T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1457120633/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "versicherungsberater-im-aussendienst-a-80-100-helsana-luzern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "versicherungsberater-im-aussendienst-a-80-100-helsana-luzern"
-        ],
-        "en": [
-          "versicherungsberater-im-aussendienst-a-80-100-helsana-luzern"
-        ],
-        "fr": [
-          "versicherungsberater-im-aussendienst-a-80-100-helsana-luzern"
-        ]
-      },
-      "firstSeenAt": "2026-11-13T09:29:21.955Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Luzern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T01:06:17.078Z",
+      "validThrough": "2027-02-11T22:57:15.203Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2190,7 +2111,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-Lernende-%28a%29-Informatikerin-EFZ-Plattformentwicklung-per-August-2023/840037501/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:16.761Z",
+      "crawledAt": "2026-12-19T22:57:14.864Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2233,7 +2154,7 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:06:16.761Z",
+      "validThrough": "2027-01-18T22:57:14.864Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2268,7 +2189,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-Senior-Linux-Cloud-Engineer-%28a%29-80-100/791705601/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:16.424Z",
+      "crawledAt": "2026-12-19T22:57:14.499Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2319,7 +2240,7 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:06:16.424Z",
+      "validThrough": "2027-01-18T22:57:14.499Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2354,7 +2275,7 @@
       "url": "https://careers.helsana.ch/job/Z%C3%BCrich-Mitarbeiterin-Impfzentrum-wm-%2880-100%29/668203501/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:15.885Z",
+      "crawledAt": "2026-12-19T22:57:13.987Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2399,7 +2320,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:06:15.885Z",
+      "validThrough": "2027-01-18T22:57:13.987Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2434,7 +2355,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-IT-Test-Manager-%28a%29-80/1466342133/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:15.483Z",
+      "crawledAt": "2026-12-19T22:57:13.599Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2453,6 +2374,9 @@
       "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1466342133/?locale=de_DE",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "it-test-manager-a-80-helsana-dubendorf-stettbach"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "it-test-manager-a-80-helsana-dubendorf-stettbach"
@@ -2461,9 +2385,6 @@
           "it-test-manager-a-80-helsana-dubendorf-stettbach"
         ]
       },
-      "previousSlugs": [
-        "it-test-manager-a-80-helsana-dubendorf-stettbach"
-      ],
       "firstSeenAt": "2026-12-18T01:24:43.890Z",
       "salaryMin": 97200,
       "salaryMax": 165200,
@@ -2480,7 +2401,7 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T01:06:15.483Z",
+      "validThrough": "2027-03-15T22:57:13.599Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2515,7 +2436,7 @@
       "url": "https://careers.helsana.ch/job/Z%C3%BCrich-&-Homeoffice-Juristin-%28a%29-60-80/1466166333/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:15.155Z",
+      "crawledAt": "2026-12-19T22:57:13.259Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2558,7 +2479,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T01:06:15.155Z",
+      "validThrough": "2027-03-15T22:57:13.259Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2593,7 +2514,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-Werkstudentin-Legal-Tech-%28a%29-40-50/1455151933/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:14.791Z",
+      "crawledAt": "2026-12-19T22:57:12.908Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2639,99 +2560,16 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T01:06:14.791Z",
+      "validThrough": "2027-03-16T22:57:12.908Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "helsana-20e5d7f8bd20",
-      "slug": "addetta-al-supporto-vendite-back-office-a-80-100-helsana-st-gallen",
-      "slugByLocale": {
-        "de": "mitarbeiterin-verkaufssupport-backoffice-a-80-100-helsana-st-gallen",
-        "it": "addetta-al-supporto-vendite-back-office-a-80-100-helsana-st-gallen",
-        "en": "back-office-sales-support-associate-a-80-100-helsana-st-gallen",
-        "fr": "collaboratrice-du-support-des-ventes-en-back-office-a-80-100-helsana-st-gallen"
-      },
-      "company": "Helsana",
-      "companyKey": "helsana",
-      "companyDomain": "helsana.ch",
-      "title": "Mitarbeiterin Verkaufssupport Backoffice (a) 80-100%",
-      "titleByLocale": {
-        "de": "Mitarbeiterin Verkaufssupport Backoffice (a) 80-100%",
-        "it": "Addetta al supporto vendite back office (a) 80-100%",
-        "en": "Back Office Sales Support Associate (a) 80-100%",
-        "fr": "Collaboratrice du support des ventes en back-office (a) 80-100%"
-      },
-      "description": "Position: Mitarbeiterin Verkaufssupport Backoffice (a) 80-100%\n- Standort: St. Gallen, Kanton SG\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-      "descriptionByLocale": {
-        "de": "Position: Mitarbeiterin Verkaufssupport Backoffice (a) 80-100%\n- Standort: St. Gallen, Kanton SG\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-        "it": "Position: Mitarbeiterin Verkaufssupport Backoffice (a) 80-100%\n- Standort: St. Gallen, Kanton SG\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-        "en": "Position: Mitarbeiterin Verkaufssupport Backoffice (a) 80-100%\n- Standort: St. Gallen, Kanton SG\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-        "fr": "Position: Mitarbeiterin Verkaufssupport Backoffice (a) 80-100%\n- Standort: St. Gallen, Kanton SG\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs"
-      },
-      "needsRetranslation": true,
-      "location": "St. Gallen",
-      "canton": "SG",
-      "url": "https://careers.helsana.ch/job/St_-Gallen-&-Homeoffice-Mitarbeiterin-Verkaufssupport-Backoffice-%28a%29-80-100/1467833233/",
-      "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:14.125Z",
-      "addressLocality": "St. Gallen",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "9000",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18T00:00:00Z",
-      "postedDate": "2026-12-18T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1467833233/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "salaryMin": 57500,
-      "salaryMax": 87000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "St. Gallen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T01:06:14.125Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:06:14.125Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiterin-verkaufssupport-backoffice-a-80-100-helsana-st-gallen"
-        ],
-        "en": [
-          "mitarbeiterin-verkaufssupport-backoffice-a-80-100-helsana-st-gallen"
-        ],
-        "fr": [
-          "mitarbeiterin-verkaufssupport-backoffice-a-80-100-helsana-st-gallen"
-        ]
-      }
     },
     {
       "id": "helsana-bf2c24bb8659",
       "slug": "senior-controller-projekte-esg-a-60-80-helsana-dubendorf-stettbach",
       "slugByLocale": {
-        "de": "senior-controller-projekte-esg-a-60-80-helsana-dubendorf-stettbach",
         "it": "senior-controller-projekte-esg-a-60-80-helsana-dubendorf-stettbach",
         "en": "senior-controller-projekte-esg-a-60-80-helsana-dubendorf-stettbach",
+        "de": "senior-controller-projekte-esg-a-60-80-helsana-dubendorf-stettbach",
         "fr": "controleur-de-gestion-senior-projets-et-esg-a-60-80-helsana-dubendorf-stettbach"
       },
       "company": "Helsana",
@@ -2739,17 +2577,17 @@
       "companyDomain": "helsana.ch",
       "title": "Senior Controller Projekte & ESG (a) 60-80%",
       "titleByLocale": {
-        "de": "Senior Controller Projekte & ESG (a) 60-80%",
         "it": "Controller senior progetti & ESG (a) 60-80%",
         "en": "Senior Project & ESG Controller (a) 60-80%",
+        "de": "Senior Controller Projekte & ESG (a) 60-80%",
         "fr": "Contrôleur de gestion senior, projets et ESG (a) 60-80%"
       },
       "description": "Position: Senior Controller Projekte & ESG (a) 60-80%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60-80%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
       "descriptionByLocale": {
-        "de": "Position: Senior Controller Projekte & ESG (a) 60-80%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60-80%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-        "it": "Position: Senior Controller Projekte & ESG (a) 60-80%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60-80%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-        "en": "Position: Senior Controller Projekte & ESG (a) 60-80%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60-80%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-        "fr": "Position: Senior Controller Projekte & ESG (a) 60-80%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60-80%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs"
+        "it": "Position: Senior Controller Projekte & ESG (a) 60-80%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60-80%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+        "en": "Position: Senior Controller Projekte & ESG (a) 60-80%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60-80%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+        "de": "Position: Senior Controller Projekte & ESG (a) 60-80%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60-80%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+        "fr": "Position: Senior Controller Projekte & ESG (a) 60-80%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60-80%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs"
       },
       "needsRetranslation": true,
       "location": "Dübendorf-Stettbach",
@@ -2757,7 +2595,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-Senior-Controller-Projekte-&-ESG-%28a%29-60-80/1467878833/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:13.773Z",
+      "crawledAt": "2026-12-19T22:57:12.222Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2775,9 +2613,16 @@
       "postingDateSource": "reported",
       "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1467878833/?locale=de_DE",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "fr": [
+          "senior-controller-projekte-esg-a-60-80-helsana-dubendorf-stettbach"
+        ]
       },
+      "previousSlugs": [
+        "senior-controller-projekte-esg-a-60-80-helsana-dubendorf-stettbach"
+      ],
+      "firstSeenAt": "2026-12-19T01:06:13.773Z",
       "salaryMin": 81200,
       "salaryMax": 123200,
       "salarySource": "estimated",
@@ -2793,22 +2638,16 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T01:06:13.773Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:06:13.773Z",
-      "previousSlugsByLocale": {
-        "fr": [
-          "senior-controller-projekte-esg-a-60-80-helsana-dubendorf-stettbach"
-        ]
-      }
+      "validThrough": "2027-03-18T22:57:12.222Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "helsana-d854a4e143a3",
       "slug": "studente-lavoratore-in-architettura-it-a-60-a-tempo-determinato-per-6-mesi-helsana-dubendorf-stettbach",
       "slugByLocale": {
-        "de": "werkstudent-it-architektur-a-60-befristet-auf-6-monate-helsana-dubendorf-stettbach",
         "it": "studente-lavoratore-in-architettura-it-a-60-a-tempo-determinato-per-6-mesi-helsana-dubendorf-stettbach",
         "en": "working-student-it-architecture-a-60-limited-to-6-months-helsana-dubendorf-stettbach",
+        "de": "werkstudent-it-architektur-a-60-befristet-auf-6-monate-helsana-dubendorf-stettbach",
         "fr": "etudiant-salarie-en-architecture-informatique-a-60-contrat-a-duree-determinee-de-6-mois-helsana-dubendorf-stettbach"
       },
       "company": "Helsana",
@@ -2816,17 +2655,17 @@
       "companyDomain": "helsana.ch",
       "title": "Werkstudent IT-Architektur (a) 60% - befristet auf 6 Monate",
       "titleByLocale": {
-        "de": "Werkstudent IT-Architektur (a) 60% - befristet auf 6 Monate",
         "it": "Studente lavoratore in architettura IT (a) 60% - a tempo determinato per 6 mesi",
         "en": "Working Student IT Architecture (a) 60% - limited to 6 months",
+        "de": "Werkstudent IT-Architektur (a) 60% - befristet auf 6 Monate",
         "fr": "Étudiant salarié en architecture informatique (a) 60% - contrat à durée déterminée de 6 mois"
       },
       "description": "Position: Werkstudent IT-Architektur (a) 60% - befristet auf 6 Monate\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
       "descriptionByLocale": {
-        "de": "Position: Werkstudent IT-Architektur (a) 60% - befristet auf 6 Monate\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-        "it": "Position: Werkstudent IT-Architektur (a) 60% - befristet auf 6 Monate\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-        "en": "Position: Werkstudent IT-Architektur (a) 60% - befristet auf 6 Monate\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-        "fr": "Position: Werkstudent IT-Architektur (a) 60% - befristet auf 6 Monate\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs"
+        "it": "Position: Werkstudent IT-Architektur (a) 60% - befristet auf 6 Monate\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+        "en": "Position: Werkstudent IT-Architektur (a) 60% - befristet auf 6 Monate\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+        "de": "Position: Werkstudent IT-Architektur (a) 60% - befristet auf 6 Monate\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+        "fr": "Position: Werkstudent IT-Architektur (a) 60% - befristet auf 6 Monate\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 60%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs"
       },
       "needsRetranslation": true,
       "location": "Dübendorf-Stettbach",
@@ -2834,7 +2673,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-Werkstudent-IT-Architektur-%28a%29-60-befristet-auf-6-Monate/1467676633/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:13.391Z",
+      "crawledAt": "2026-12-19T22:57:11.882Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2852,9 +2691,22 @@
       "postingDateSource": "reported",
       "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1467676633/?locale=de_DE",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "werkstudent-it-architektur-a-60-befristet-auf-6-monate-helsana-dubendorf-stettbach"
+        ],
+        "en": [
+          "werkstudent-it-architektur-a-60-befristet-auf-6-monate-helsana-dubendorf-stettbach"
+        ],
+        "fr": [
+          "werkstudent-it-architektur-a-60-befristet-auf-6-monate-helsana-dubendorf-stettbach"
+        ]
       },
+      "previousSlugs": [
+        "werkstudent-it-architektur-a-60-befristet-auf-6-monate-helsana-dubendorf-stettbach"
+      ],
+      "firstSeenAt": "2026-12-19T01:06:13.391Z",
       "salaryMin": 47400,
       "salaryMax": 80700,
       "salarySource": "estimated",
@@ -2870,20 +2722,92 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T01:06:13.391Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:06:13.391Z",
+      "validThrough": "2027-03-18T22:57:11.882Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "helsana-20e5d7f8bd20",
+      "slug": "addetta-al-supporto-vendite-back-office-a-80-100-helsana-st-gallen",
+      "slugByLocale": {
+        "it": "addetta-al-supporto-vendite-back-office-a-80-100-helsana-st-gallen",
+        "en": "back-office-sales-support-associate-a-80-100-helsana-st-gallen",
+        "de": "mitarbeiterin-verkaufssupport-backoffice-a-80-100-helsana-st-gallen",
+        "fr": "collaboratrice-du-support-des-ventes-en-back-office-a-80-100-helsana-st-gallen"
+      },
+      "company": "Helsana",
+      "companyKey": "helsana",
+      "companyDomain": "helsana.ch",
+      "title": "Mitarbeiterin Verkaufssupport Backoffice (a) 80-100%",
+      "titleByLocale": {
+        "it": "Addetta al supporto vendite back office (a) 80-100%",
+        "en": "Back Office Sales Support Associate (a) 80-100%",
+        "de": "Mitarbeiterin Verkaufssupport Backoffice (a) 80-100%",
+        "fr": "Collaboratrice du support des ventes en back-office (a) 80-100%"
+      },
+      "description": "Position: Mitarbeiterin Verkaufssupport Backoffice (a) 80-100%\n- Standort: St. Gallen, Kanton SG\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+      "descriptionByLocale": {
+        "it": "Position: Mitarbeiterin Verkaufssupport Backoffice (a) 80-100%\n- Standort: St. Gallen, Kanton SG\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+        "en": "Position: Mitarbeiterin Verkaufssupport Backoffice (a) 80-100%\n- Standort: St. Gallen, Kanton SG\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+        "de": "Position: Mitarbeiterin Verkaufssupport Backoffice (a) 80-100%\n- Standort: St. Gallen, Kanton SG\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
+        "fr": "Position: Mitarbeiterin Verkaufssupport Backoffice (a) 80-100%\n- Standort: St. Gallen, Kanton SG\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs"
+      },
+      "needsRetranslation": true,
+      "location": "St. Gallen",
+      "canton": "SG",
+      "url": "https://careers.helsana.ch/job/St_-Gallen-&-Homeoffice-Mitarbeiterin-Verkaufssupport-Backoffice-%28a%29-80-100/1467833233/",
+      "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:57:11.531Z",
+      "addressLocality": "St. Gallen",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "9000",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18T00:00:00Z",
+      "postedDate": "2026-12-18T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1467833233/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "werkstudent-it-architektur-a-60-befristet-auf-6-monate-helsana-dubendorf-stettbach"
+          "mitarbeiterin-verkaufssupport-backoffice-a-80-100-helsana-st-gallen"
         ],
         "en": [
-          "werkstudent-it-architektur-a-60-befristet-auf-6-monate-helsana-dubendorf-stettbach"
+          "mitarbeiterin-verkaufssupport-backoffice-a-80-100-helsana-st-gallen"
         ],
         "fr": [
-          "werkstudent-it-architektur-a-60-befristet-auf-6-monate-helsana-dubendorf-stettbach"
+          "mitarbeiterin-verkaufssupport-backoffice-a-80-100-helsana-st-gallen"
         ]
-      }
+      },
+      "previousSlugs": [
+        "mitarbeiterin-verkaufssupport-backoffice-a-80-100-helsana-st-gallen"
+      ],
+      "firstSeenAt": "2026-12-19T01:06:14.125Z",
+      "salaryMin": 57500,
+      "salaryMax": 87000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 57500,
+          "maxValue": 87000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "St. Gallen",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T22:57:11.531Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "helsana-3aa3407f31fc",
@@ -2917,7 +2841,7 @@
       "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-Security-Engineer-%28a%29-80-100/1458830133/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:06:13.010Z",
+      "crawledAt": "2026-12-19T22:57:11.146Z",
       "addressLocality": "Dübendorf-Stettbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2952,133 +2876,46 @@
       },
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T01:06:13.010Z",
+      "validThrough": "2027-02-17T22:57:11.146Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "helsana-b90499082a3c",
-      "slug": "addetta-all-assistenza-clienti-variazioni-e-gestione-delle-richieste-a-80-100-helsana-st-gallen",
+      "id": "helsana-db2cbb3f3bfc",
+      "slug": "consulente-assicurativo-in-materia-a-80-100-helsana-winterthur",
       "slugByLocale": {
-        "it": "addetta-all-assistenza-clienti-variazioni-e-gestione-delle-richieste-a-80-100-helsana-st-gallen",
-        "en": "customer-service-representative-changes-application-processing-a-80-100-helsana-st-gallen",
-        "de": "kundenbetreuerin-mutationen-antragsverarbeitung-a-80-100-helsana-st-gallen",
-        "fr": "conseillere-clientele-mutations-et-traitement-des-demandes-a-80-100-helsana-st-gallen"
+        "it": "consulente-assicurativo-in-materia-a-80-100-helsana-winterthur",
+        "en": "insurance-consultant-in-the-field-a-80-100-helsana-winterthur",
+        "de": "versicherungsberater-im-aussendienst-a-80-100-helsana-winterthur",
+        "fr": "consultant-en-assurance-sur-le-terrain-a-80-100-helsana-winterthur"
       },
       "company": "Helsana",
       "companyKey": "helsana",
       "companyDomain": "helsana.ch",
-      "title": "Kundenbetreuerin Mutationen & Antragsverarbeitung (a) 80-100%",
+      "title": "Versicherungsberater im Aussendienst (a) 80-100%",
       "titleByLocale": {
-        "it": "Addetta all’assistenza clienti – variazioni e gestione delle richieste (a) 80-100%",
-        "en": "Customer Service Representative Changes & Application Processing (a) 80-100%",
-        "de": "Kundenbetreuerin Mutationen & Antragsverarbeitung (a) 80-100%",
-        "fr": "Conseillère clientèle, mutations et traitement des demandes (a) 80-100%"
+        "it": "Consulente assicurativo in materia (a) 80-100 %",
+        "en": "Insurance consultant in the field (a) 80-100 %",
+        "de": "Versicherungsberater im Aussendienst (a) 80-100%",
+        "fr": "Consultant en assurance sur le terrain (a) 80-100 %"
       },
-      "description": "Position: Kundenbetreuerin Mutationen & Antragsverarbeitung (a) 80-100%\n- Standort: St. Gallen, Kanton SG\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nMachen\n\nSie uns\n\nerfolgreicher!\n\nHelsana ist führend – und macht es ihren Kunden einfach. Übernehmen Sie beim Marktleader Verantwortung und prägen Sie das Gesundheitswesen mit. Ihr Engagement lohnt sich: Wir bieten Ihnen abwechslungsreiche Herausforderungen, viel Eigenverantwortung und die Möglichkeit, sich individuell und flexibel weiterzuentwickeln.\n\n-\n\nWir freuen uns auf Ihre Online-Bewerbung!\n\nhelsana.ch/karriere\n\nNehmen Sie uns beim Wort. Helsana",
+      "description": "Position: Versicherungsberater im Aussendienst (a) 80-100%\n- Standort: Winterthur, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nMachen\n\nSie uns\n\nerfolgreicher!\n\nHelsana ist führend – und macht es ihren Kunden einfach. Übernehmen Sie beim Marktleader Verantwortung und prägen Sie das Gesundheitswesen mit. Ihr Engagement lohnt sich: Wir bieten Ihnen abwechslungsreiche Herausforderungen, viel Eigenverantwortung und die Möglichkeit, sich individuell und flexibel weiterzuentwickeln.\n\n-\n Wir freuen uns auf Ihre Online-Bewerbung!\n\nhelsana.ch/karriere\n\nNehmen Sie uns beim Wort. Helsana",
       "descriptionByLocale": {
-        "it": "Posizione: Customer Manager Mutazioni e lavorazione delle applicazioni (a) 80-100 %\n- Posizione: St. Gallen, Canton SG\n- Penso: 80-100 %\n- Datore di lavoro: Helsana\n\nCreare\n\nAndiamo.\n\nPiù successo!\n\nHelsana è un leader – e lo rende facile per i suoi clienti. Prendere la responsabilità per il leader del mercato e modellare il settore sanitario. Il vostro impegno vale la pena: Vi offriamo diverse sfide, un sacco di responsabilità personale e l'opportunità di sviluppare individualmente e flessibile.\n\n-\n\nNon vediamo l'ora della tua applicazione online!\n\nhelsana.ch/karriere\n\nPortaci alla nostra parola. Helsana",
-        "en": "Position: Customer Manager Mutations & Application Processing (a) 80-100 %\n- Location: St. Gallen, Canton of SG\n- Pensum: 80-100 %\n- Employer: Helsana\n\nMaking\n\nLet us\n\nMore successful!\n\nHelsana is a leader – and makes it easy for its customers. Take responsibility for the market leader and shape the healthcare sector. Your commitment is worthwhile: We offer you varied challenges, a lot of personal responsibility and the opportunity to develop individually and flexibly.\n\n-\n\nWe look forward to your online application!\n\nhelsana.ch/karriere\n\nTake us at our word. Helsana",
-        "de": "Position: Kundenbetreuerin Mutationen & Antragsverarbeitung (a) 80-100%\n- Standort: St. Gallen, Kanton SG\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nMachen\n\nSie uns\n\nerfolgreicher!\n\nHelsana ist führend – und macht es ihren Kunden einfach. Übernehmen Sie beim Marktleader Verantwortung und prägen Sie das Gesundheitswesen mit. Ihr Engagement lohnt sich: Wir bieten Ihnen abwechslungsreiche Herausforderungen, viel Eigenverantwortung und die Möglichkeit, sich individuell und flexibel weiterzuentwickeln.\n\n-\n\nWir freuen uns auf Ihre Online-Bewerbung!\n\nhelsana.ch/karriere\n\nNehmen Sie uns beim Wort. Helsana",
-        "fr": "Poste : Mutations du gestionnaire client et traitement des demandes (a) 80-100 %\n- Lieu: St. Gallen, Canton de SG\n- Pensum: 80-100 %\n- Employeur: Helsana\n\nFabrication\n\nLaissez-nous\n\nPlus de succès !\n\nHelsana est un leader – et le rend facile pour ses clients. Prendre la responsabilité du leader du marché et façonner le secteur de la santé. Votre engagement vaut la peine : Nous vous offrons des défis variés, beaucoup de responsabilité personnelle et la possibilité de se développer individuellement et avec souplesse.\n\n-\n\nNous nous réjouissons de votre candidature en ligne!\n\nhelsana.ch/karriere\n\nPrends-nous sur parole. Helsana"
+        "it": "Posizione: Consulente assicurativo nel settore (a) 80-100 %\n- Ubicazione: Winterthur, Cantone di ZH\n- Pensum: 80-100 %\n- Datore di lavoro: Helsana\n\nCreare\n\nAndiamo.\n\nPiù successo!\n\nHelsana è un leader – e lo rende facile per i suoi clienti. Prendere la responsabilità per il leader del mercato e modellare il settore sanitario. Il vostro impegno vale la pena: Vi offriamo diverse sfide, un sacco di responsabilità personale e l'opportunità di sviluppare individualmente e flessibile.\n\n-\nNon vediamo l'ora della tua applicazione online!\n\nhelsana.ch/karriere\n\nPortaci alla nostra parola. Helsana",
+        "en": "Position: Insurance consultant in the field (a) 80-100 %\n- Location: Winterthur, Canton of ZH\n- Pensum: 80-100 %\n- Employer: Helsana\n\nMaking\n\nLet us\n\nMore successful!\n\nHelsana is a leader – and makes it easy for its customers. Take responsibility for the market leader and shape the healthcare sector. Your commitment is worthwhile: We offer you varied challenges, a lot of personal responsibility and the opportunity to develop individually and flexibly.\n\n-\nWe look forward to your online application!\n\nhelsana.ch/karriere\n\nTake us at our word. Helsana",
+        "de": "Position: Versicherungsberater im Aussendienst (a) 80-100%\n- Standort: Winterthur, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nMachen\n\nSie uns\n\nerfolgreicher!\n\nHelsana ist führend – und macht es ihren Kunden einfach. Übernehmen Sie beim Marktleader Verantwortung und prägen Sie das Gesundheitswesen mit. Ihr Engagement lohnt sich: Wir bieten Ihnen abwechslungsreiche Herausforderungen, viel Eigenverantwortung und die Möglichkeit, sich individuell und flexibel weiterzuentwickeln.\n\n-\nWir freuen uns auf Ihre Online-Bewerbung!\n\nhelsana.ch/karriere\n\nNehmen Sie uns beim Wort. Helsana",
+        "fr": "Fonction: Conseiller en assurance sur le terrain (a) 80-100 %\n- Lieu: Winterthur, Canton de ZH\n- Récipient: 80-100 %\n- Employeur: Helsana\n\nFabrication\n\nLaissez-nous\n\nPlus de succès !\n\nHelsana est un leader – et le rend facile pour ses clients. Prendre la responsabilité du leader du marché et façonner le secteur de la santé. Votre engagement vaut la peine : Nous vous offrons des défis variés, beaucoup de responsabilité personnelle et la possibilité de se développer individuellement et avec souplesse.\n\n-\nNous nous réjouissons de votre candidature en ligne!\n\nhelsana.ch/karriere\n\nPrenez-nous sur parole. Helsana"
       },
-      "needsRetranslation": false,
-      "location": "St. Gallen",
-      "canton": "SG",
-      "url": "https://careers.helsana.ch/job/St_-Gallen-&-Homeoffice-Kundenbetreuerin-Mutationen-&-Antragsverarbeitung-%28a%29-80-100/1462635333/",
-      "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-18T01:24:53.877Z",
-      "addressLocality": "St. Gallen",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "9000",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-02T00:00:00Z",
-      "postedDate": "2026-12-02T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1462635333/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "kundenbetreuerin-mutationen-antragsverarbeitung-a-80-100-helsana-st-gallen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "kundenbetreuerin-mutationen-antragsverarbeitung-a-80-100-helsana-st-gallen"
-        ],
-        "en": [
-          "kundenbetreuerin-mutationen-antragsverarbeitung-a-80-100-helsana-st-gallen"
-        ],
-        "fr": [
-          "kundenbetreuerin-mutationen-antragsverarbeitung-a-80-100-helsana-st-gallen"
-        ]
-      },
-      "firstSeenAt": "2026-09-04T13:39:14.937Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "St. Gallen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T01:24:53.877Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T01:06:27.624Z"
-    },
-    {
-      "id": "helsana-a756e3137692",
-      "slug": "dwh-engineer-a-80-100-helsana-dubendorf-stettbach",
-      "slugByLocale": {
-        "it": "dwh-engineer-a-80-100-helsana-dubendorf-stettbach",
-        "en": "dwh-engineer-a-80-100-helsana-dubendorf-stettbach",
-        "de": "dwh-engineer-a-80-100-helsana-dubendorf-stettbach",
-        "fr": "dwh-engineer-a-80-100-helsana-dubendorf-stettbach"
-      },
-      "company": "Helsana",
-      "companyKey": "helsana",
-      "companyDomain": "helsana.ch",
-      "title": "DWH Engineer (a) 80-100%",
-      "titleByLocale": {
-        "it": "DWH Ingegnere (a) 80-100%",
-        "en": "DWW Engineer (a) 80-100%",
-        "de": "DWH Engineer (a) 80-100%",
-        "fr": "DWH Ingénieur (a) 80-100%"
-      },
-      "description": "Position: DWH Engineer (a) 80-100%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-      "descriptionByLocale": {
-        "it": "Posizione: Ingegnere DWH (a) 80-100 %\n- Ubicazione: Dübendorf-Stettbach, Cantone di ZH\n- Pensum: 80-100 %\n- Datore di lavoro: Helsana\n\nBella,\n\nche vuoi plasmare il tuo futuro ad Helsana!\n\nSe vuoi spostare il settore sanitario e progredire professionalmente, troverai molte opportunità per plasmare attivamente il tuo percorso di carriera.\n\nCi assumiamo la responsabilità di più di due milioni di clienti, per la società e per i nostri dipendenti. Noi attribuiamo grande importanza a un ambiente di lavoro caratterizzato da fiducia, cooperazione e sviluppo.\n\n-\nAttendiamo con ansia la vostra applicazione!\n\nhelsana.ch/jobs",
-        "en": "Position: DWH Engineer (a) 80-100 %\n- Location: Dübendorf-Stettbach, Canton of ZH\n- Pensum: 80-100 %\n- Employer: Helsana\n\nBeautiful,\n\nthat you want to shape your future at Helsana!\n\nIf you want to move the healthcare sector and progress professionally, you will find many opportunities to actively shape your career path.\n\nWe take responsibility for more than two million customers, for society and for our employees. We attach great importance to a working environment characterized by trust, cooperation and development.\n\n-\nWe look forward to your application!\n\nhelsana.ch/jobs",
-        "de": "Position: DWH Engineer (a) 80-100%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 80-100%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n-\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-        "fr": "Fonction: Ingénieur DWH (a) 80-100 %\n- Lieu: Dübendorf-Stettbach, Canton de ZH\n- Récipient: 80-100 %\n- Employeur: Helsana\n\nMagnifique,\n\nque tu veux façonner ton avenir à Helsana !\n\nSi vous voulez déplacer le secteur des soins de santé et progresser professionnellement, vous trouverez de nombreuses opportunités pour façonner activement votre cheminement de carrière.\n\nNous assumons la responsabilité de plus de deux millions de clients, de la société et de nos employés. Nous attachons une grande importance à un environnement de travail caractérisé par la confiance, la coopération et le développement.\n\n-\nNous attendons avec impatience votre candidature!\n\nhelsana.ch/emplois"
-      },
-      "needsRetranslation": false,
-      "location": "Dübendorf-Stettbach",
+      "location": "Winterthur",
       "canton": "ZH",
-      "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-DWH-Engineer-%28a%29-80-100/1454124733/",
+      "url": "https://careers.helsana.ch/job/Winterthur-&-Homeoffice-Versicherungsberater-im-Aussendienst-%28a%29-80-100/1450142433/",
       "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T01:24:53.160Z",
-      "addressLocality": "Dübendorf-Stettbach",
+      "crawledAt": "2026-12-19T22:57:10.765Z",
+      "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "8600",
+      "postalCode": "8400",
       "category": "Amministrazione",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -3086,13 +2923,21 @@
       "sector": "Assicurazioni",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-11-04T00:00:00Z",
-      "postedDate": "2026-11-04T00:00:00Z",
+      "datePosted": "2026-11-20",
+      "postedDate": "2026-11-20",
       "postingDateSource": "reported",
-      "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1454124733/?locale=de_DE",
+      "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1450142433/?locale=de_DE",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-11-04T09:20:23.485Z",
+      "previousSlugs": [
+        "versicherungsberater-im-aussendienst-a-80-100-helsana-winterthur"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "versicherungsberater-im-aussendienst-a-80-100-helsana-winterthur"
+        ]
+      },
+      "firstSeenAt": "2026-10-22T09:43:06.650Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -3106,110 +2951,10 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddress": "Dübendorf-Stettbach",
+      "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T01:24:53.160Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T01:06:27.624Z"
-    },
-    {
-      "id": "helsana-072038ce8dcf",
-      "slug": "studentessa-compliance-e-protezione-dei-dati-a-40-60-helsana-dubendorf-stettbach",
-      "slugByLocale": {
-        "it": "studentessa-compliance-e-protezione-dei-dati-a-40-60-helsana-dubendorf-stettbach",
-        "en": "working-student-compliance-data-protection-a-40-60-helsana-dubendorf-stettbach",
-        "de": "werkstudentin-compliance-datenschutz-a-40-60-helsana-dubendorf-stettbach",
-        "fr": "etudiant-e-compliance-et-protection-des-donnees-a-40-60-helsana-dubendorf-stettbach"
-      },
-      "company": "Helsana",
-      "companyKey": "helsana",
-      "companyDomain": "helsana.ch",
-      "title": "Werkstudentin Compliance & Datenschutz (a) 40-60%",
-      "titleByLocale": {
-        "it": "Studentessa Compliance e Protezione dei dati (a) 40-60%",
-        "en": "Working Student Compliance & Data Protection (a) 40-60%",
-        "de": "Werkstudentin Compliance & Datenschutz (a) 40-60%",
-        "fr": "Étudiant(e) Compliance et Protection des données (a) 40-60%"
-      },
-      "description": "Position: Werkstudentin Compliance & Datenschutz (a) 40-60%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 40-60%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\n Wir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-      "descriptionByLocale": {
-        "it": "Posizione: Studente Operativo Conformità e Protezione dei Dati (a) 40-60%\n\n- Ubicazione: Dübendorf-Stettbach, Cantone di ZH\n- Curriculum: 40-60%\n- Datore di lavoro: Helsana\n\nDescrizione\n\nÈ fantastico che tu voglia plasmare il tuo futuro a Helsana!\n\nSe vuoi fare la differenza nella sanità e progredire professionalmente, troverai molte opportunità con noi per plasmare attivamente il tuo percorso professionale.\n\nCi assumiamo la responsabilità di oltre due milioni di clienti, della società e dei nostri dipendenti. Così facendo, attribuiamo grande valore a un ambiente di lavoro caratterizzato da fiducia, collaborazione e sviluppo.\n\nAttendiamo con interesse la tua candidatura!\n\nContatto\n\n- helsana.ch/lavori",
-        "en": "Position: Working Student Compliance & Data Protection (a) 40-60%\n\n- Location: Dübendorf-Stettbach, Canton of ZH\n- Curriculum: 40-60%\n- Employer: Helsana\n\nDescription\n\nIt's great that you want to shape your future at Helsana!\n\nIf you want to make a difference in healthcare and advance professionally, you will find many opportunities with us to actively shape your career path.\n\nWe take responsibility for over two million customers, for society, and for our employees. In doing so, we place great value on a work environment characterized by trust, collaboration, and development.\n\nWe look forward to your application!\n\nContact\n\n- helsana.ch/jobs",
-        "de": "Position: Werkstudentin Compliance & Datenschutz (a) 40-60%\n- Standort: Dübendorf-Stettbach, Kanton ZH\n- Pensum: 40-60%\n- Arbeitgeber: Helsana\n\nSchön,\n\ndass du deine Zukunft bei Helsana gestalten möchtest!\n\nWenn du das Gesundheitswesen bewegen und beruflich weiterkommen möchtest, findest du bei uns viele Möglichkeiten, deinen Karriereweg aktiv zu gestalten.\n\nWir übernehmen Verantwortung für über zwei Millionen Kundinnen und Kunden, für die Gesellschaft und für unsere Mitarbeitenden. Dabei legen wir grossen Wert auf ein Arbeitsumfeld, das von Vertrauen, Zusammenarbeit und Entwicklung geprägt ist.\n\n.\nWir freuen uns auf deine Bewerbung!\n\nhelsana.ch/jobs",
-        "fr": "Poste : Étudiant en activité Conformité et Protection des données (a) 40-60 %\n\n- Localisation : Dübendorf-Stettbach, canton de ZH\n- Programme scolaire : 40-60 %\n- Employeur : Helsana\n\nDescription\n\nC'est génial que tu veuilles façonner ton avenir chez Helsana !\n\nSi vous souhaitez faire une différence dans le secteur de la santé et progresser professionnellement, vous trouverez avec nous de nombreuses opportunités pour façonner activement votre parcours professionnel.\n\nNous assumons la responsabilité de plus de deux millions de clients, de la société et de nos employés. Ce faisant, nous accordons une grande valeur à un environnement de travail caractérisé par la confiance, la collaboration et le développement.\n\nNous attendons votre candidature avec impatience !\n\nContact\n\n- helsana.ch/jobs"
-      },
-      "location": "Dübendorf-Stettbach",
-      "canton": "ZH",
-      "url": "https://careers.helsana.ch/job/D%C3%BCbendorf-Stettbach-&-Homeoff-Werkstudentin-Compliance-&-Datenschutz-%28a%29-40-60/1464644933/",
-      "source": "Helsana Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-18T01:24:48.639Z",
-      "addressLocality": "Dübendorf-Stettbach",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8600",
-      "category": "Amministrazione",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "intern",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-09T00:00:00Z",
-      "postedDate": "2026-12-09T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.helsana.ch/talentcommunity/apply/1464644933/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Sede: Dübendorf-Stettbach, Cantone ZH",
-          "Percentuale di lavoro: 40-60%",
-          "Datore di lavoro: Helsana",
-          "Attività nel ambito Compliance e Protezione dei dati"
-        ],
-        "en": [
-          "Location: Dübendorf-Stettbach, Canton of Zurich",
-          "Workload: 40-60%",
-          "Employer: Helsana",
-          "Tasks in the field of Compliance and Data Protection"
-        ],
-        "fr": [
-          "Lieu : Dübendorf-Stettbach, canton de Zurich",
-          "Taux d'activité : 40-60%",
-          "Employeur : Helsana",
-          "Activités dans les domaines Compliance et Protection des données"
-        ]
-      },
-      "previousSlugs": [
-        "werkstudentin-compliance-datenschutz-a-40-60-helsana-dubendorf-stettbach"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "werkstudentin-compliance-datenschutz-a-40-60-helsana-dubendorf-stettbach"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T09:11:52.404Z",
-      "salaryMin": 44100,
-      "salaryMax": 66900,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 44100,
-          "maxValue": 66900,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Dübendorf-Stettbach",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T01:24:48.639Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T01:06:27.624Z"
+      "validThrough": "2027-02-18T22:57:10.765Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

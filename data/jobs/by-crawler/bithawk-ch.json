@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bithawk-ch",
-  "assembledAt": "2026-12-19T01:12:21.804Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T23:02:20.056Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "bithawk-ch-be7c2540acf7",
@@ -34,7 +34,7 @@
       "url": "https://www.bithawk.ch/unternehmen/jobs/job/accountant60",
       "source": "BitHawk AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:10:44.520Z",
+      "crawledAt": "2026-12-19T23:01:22.096Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -54,20 +54,20 @@
       "applyUrl": "https://www.bithawk.ch/unternehmen/jobs/job/accountant60",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "accountant-60-wenn-zahlen-deine-sprache-sind-sursee-luzern-bithawk-ch-ch"
+      ],
       "previousSlugsByLocale": {
-        "en": [
+        "it": [
           "accountant-60-wenn-zahlen-deine-sprache-sind-sursee-luzern-bithawk-ch-ch"
         ],
-        "it": [
+        "en": [
           "accountant-60-wenn-zahlen-deine-sprache-sind-sursee-luzern-bithawk-ch-ch"
         ],
         "fr": [
           "accountant-60-wenn-zahlen-deine-sprache-sind-sursee-luzern-bithawk-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "accountant-60-wenn-zahlen-deine-sprache-sind-sursee-luzern-bithawk-ch-ch"
-      ],
       "firstSeenAt": "2026-12-16T23:32:51.860Z",
       "salaryMin": 41700,
       "salaryMax": 63600,
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:10:44.520Z",
+      "validThrough": "2027-01-18T23:01:22.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://www.bithawk.ch/unternehmen/jobs/job/senior-workplace-engineer-80-100",
       "source": "BitHawk AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:10:44.517Z",
+      "crawledAt": "2026-12-19T23:01:22.095Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -137,8 +137,9 @@
       "applyUrl": "https://www.bithawk.ch/unternehmen/jobs/job/senior-workplace-engineer-80-100",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-16T23:32:51.859Z",
+      "previousSlugs": [
+        "senior-workplace-engineer-80-100-sursee-luzern-bithawk-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "senior-workplace-engineer-80-100-sursee-luzern-bithawk-ch-ch"
@@ -147,9 +148,8 @@
           "senior-workplace-engineer-80-100-sursee-luzern-bithawk-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "senior-workplace-engineer-80-100-sursee-luzern-bithawk-ch-ch"
-      ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-16T23:32:51.859Z",
       "salaryMin": 107000,
       "salaryMax": 162500,
       "salarySource": "estimated",
@@ -164,7 +164,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T01:10:44.517Z",
+      "validThrough": "2027-02-28T23:01:22.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -198,7 +198,7 @@
       "url": "https://www.bithawk.ch/unternehmen/jobs/job/seniorsystemengineeroperation",
       "source": "BitHawk AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:10:44.515Z",
+      "crawledAt": "2026-12-19T23:01:22.093Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -218,6 +218,9 @@
       "applyUrl": "https://www.bithawk.ch/unternehmen/jobs/job/seniorsystemengineeroperation",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-system-engineer-im-bereich-operation-80-100-sursee-luzern-bithawk-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "senior-system-engineer-im-bereich-operation-80-100-sursee-luzern-bithawk-ch-ch"
@@ -226,9 +229,6 @@
           "senior-system-engineer-im-bereich-operation-80-100-sursee-luzern-bithawk-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "senior-system-engineer-im-bereich-operation-80-100-sursee-luzern-bithawk-ch-ch"
-      ],
       "firstSeenAt": "2026-12-16T23:32:51.858Z",
       "salaryMin": 107000,
       "salaryMax": 162500,
@@ -244,7 +244,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:10:44.515Z",
+      "validThrough": "2027-01-18T23:01:22.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -278,14 +278,14 @@
       "url": "https://www.bithawk.ch/unternehmen/jobs/job/teamleader-workplace-und-enduser-support-80-100",
       "source": "BitHawk AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:10:44.513Z",
+      "crawledAt": "2026-12-19T23:01:22.092Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6210",
       "streetAddress": "Allee 1A",
-      "category": "Altro",
+      "category": "tech",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -298,6 +298,9 @@
       "applyUrl": "https://www.bithawk.ch/unternehmen/jobs/job/teamleader-workplace-und-enduser-support-80-100",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "teamleader-workplace-enduser-support-80-100-sursee-luzern-bithawk-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "teamleader-workplace-enduser-support-80-100-sursee-luzern-bithawk-ch-ch"
@@ -309,25 +312,22 @@
           "teamleader-workplace-enduser-support-80-100-sursee-luzern-bithawk-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "teamleader-workplace-enduser-support-80-100-sursee-luzern-bithawk-ch-ch"
-      ],
       "firstSeenAt": "2026-12-16T23:32:51.856Z",
-      "salaryMin": 96000,
-      "salaryMax": 146000,
+      "salaryMin": 114500,
+      "salaryMax": 195000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 146000,
+          "minValue": 114500,
+          "maxValue": 195000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T01:10:44.513Z",
+      "validThrough": "2027-03-11T23:01:22.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -361,7 +361,7 @@
       "url": "https://www.bithawk.ch/unternehmen/jobs/job/senior-system-engineer-compute-und-storage-virtualisierung-und-backup",
       "source": "BitHawk AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:10:44.511Z",
+      "crawledAt": "2026-12-19T23:01:22.090Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -409,7 +409,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T01:10:44.511Z",
+      "validThrough": "2027-01-28T23:01:22.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -443,7 +443,7 @@
       "url": "https://www.bithawk.ch/unternehmen/jobs/job/122",
       "source": "BitHawk AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:10:44.508Z",
+      "crawledAt": "2026-12-19T23:01:22.088Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -463,6 +463,9 @@
       "applyUrl": "https://www.bithawk.ch/unternehmen/jobs/job/122",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "security-operations-manager-80-100-sursee-luzern-bithawk-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "security-operations-manager-80-100-sursee-luzern-bithawk-ch-ch"
@@ -471,9 +474,6 @@
           "security-operations-manager-80-100-sursee-luzern-bithawk-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "security-operations-manager-80-100-sursee-luzern-bithawk-ch-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-16T23:32:51.852Z",
       "salaryMin": 127000,
@@ -490,96 +490,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T01:10:44.508Z",
+      "validThrough": "2027-03-08T23:01:22.088Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bithawk-ch-0d8fa53e97e2",
-      "slug": "ict-supporter-100-befristet-per-12-monate-bithawk-ag-sursee",
-      "slugByLocale": {
-        "de": "ict-supporter-100-befristet-fur-12-monate-sursee-luzern-bithawk-ch-ch",
-        "it": "ict-supporter-100-befristet-per-12-monate-bithawk-ag-sursee",
-        "en": "ict-supporter-100-limited-for-12-months-bithawk-ag-sursee-luzern",
-        "fr": "soutien-tic-100-limite-pour-12-mois-bithawk-ag-sursee-luzern"
-      },
-      "company": "BitHawk AG",
-      "companyKey": "bithawk-ch",
-      "companyDomain": "bithawk.ch",
-      "title": "ICT Supporter 100% (befristet für 12 Monate)",
-      "titleByLocale": {
-        "de": "ICT Supporter 100% (befristet für 12 Monate)",
-        "it": "ICT Supporter 100% (befristet per 12 Monate)",
-        "en": "ICT Supporter 100% (limited for 12 months)",
-        "fr": "Soutien TIC 100% (limité pour 12 mois)"
-      },
-      "description": "Für einen Kundeneinsatz in Luzern suchen wir per sofort einen ICT-Supporter . Du packst an, denkst mit und bist gerne direkt vor Ort bei den Anwenderinnen und Anwendern im Einsatz? Dann werde Teil unseres Teams und sorge bei unserem Kunden für einen reibungslosen IT-Alltag!\nICT Supporter 100% (befristet für 12 Monate)\n📍 Einsatzort: 100% vor Ort bei unserem Kunden in Luzern\n📅 Start: per sofort | Dauer: befristet für 12 Monate\n🤝 Anstellung: direkt bei BitHawk AG\nDeine Rolle\n- Sicherstellung des reibungslosen IT- Betriebs sowie Installation, Wartung und Betreuung von Arbeitsplatzsystemen, Peripheriegeräten und Software\n- Entgegennahme, Erfassung und Klassifikation von Anfragen, Störungsmeldungen und Änderungswünschen im First-Level-Support\n- Analyse, Bearbeitung und Behebung von Hardware-, Software- Netzwerk- und Kommunikationsstörungen sowie Unterstützung der Anwenderinnen und Anwender\n- Ticket-, Incident- und Problemmanagement gemäss ITIL inklusive Dokumentation, Nachverfolgung und Eskalation bei Bedarf\n- Betreuung der IT-Arbeitsplätze, Arbeitsplatzumzügen, PC-/Notebook-Wagen und Pick-it-up-Automaten\nBeratung, Instruktion und Unterstützung der Anwenderinnen und Anwender sowie Pflege der internen Wissensdatenbank\n- Koordination und Zusammenarbeit mit internen Stellen, externen Partnern und Lieferanten\nDas bringst du mit\n- Abgeschlossene Ausbildung im IT-Bereich oder vergleichbare Ausbildung mit MCDST- bzw. PC-/LAN-Support-Weiterbildung oder Quereinstieg mit sehr guten IT-Kenntnissen\n- Langjährige Berufserfahrung in ähnlicher Funktion von Vorteil\n- Schnelle Auffassungsgabe und strukturierte, lösungsorientierte Arbeitsweise\n- Hohe Kommunikationsfähigkeit und Freude am direkten Kundenkontakt vor Ort\n- ITIL-Zertifizierung von Vorteil\n- Sehr gute Deutschkenntnisse\n- Führerausweis Kategorie B\nWas wir dir bieten\n💡 Abwechslung und Verantwortung: Als Teil des BitHawk-Teams bist du die erste Ansprechperson für die IT-Anwenderinnen und -Anwender unseres Kunden in Luzern. Du arbeitest mit modernen Technologien und baust in einem Jahr wertvolle Praxiserfahrung im Kundenumfeld auf.\n🏆 Wir gehören zu den Besten! Unsere Mitarbeitenden machen den Unterschied: Seit 6 Jahren zählen wir beim Swiss Arbeitgeber Award zu den Top 3 Firmen mit 100 bis 250 Mitarbeitenden – dank starkem Teamgeist, wahrem Commitment und echter Wertschätzung!\n🎉 Spannende Benefits und Culture Events: Freue dich auf attraktive Zusatzleistungen und regelmässige Team- und Firmenevents, die unsere starke Unternehmenskultur fördern.\nNeugierig geworden?\nDann freuen wir uns auf deine Bewerbung! Sende uns deine vollständigen Unterlagen im PDF-Format an bewerbungen@bithawk.ch\n>>> Für diese Stelle werden aktuell keine Dossiers von Personalvermittlern berücksichtigt. <<<",
-      "descriptionByLocale": {
-        "de": "Für einen Kundeneinsatz in Luzern suchen wir per sofort einen ICT-Supporter . Du packst an, denkst mit und bist gerne direkt vor Ort bei den Anwenderinnen und Anwendern im Einsatz? Dann werde Teil unseres Teams und sorge bei unserem Kunden für einen reibungslosen IT-Alltag!\nICT Supporter 100% (befristet für 12 Monate)\n📍 Einsatzort: 100% vor Ort bei unserem Kunden in Luzern\n📅 Start: per sofort | Dauer: befristet für 12 Monate\n🤝 Anstellung: direkt bei BitHawk AG\nDeine Rolle\n- Sicherstellung des reibungslosen IT- Betriebs sowie Installation, Wartung und Betreuung von Arbeitsplatzsystemen, Peripheriegeräten und Software\n- Entgegennahme, Erfassung und Klassifikation von Anfragen, Störungsmeldungen und Änderungswünschen im First-Level-Support\n- Analyse, Bearbeitung und Behebung von Hardware-, Software- Netzwerk- und Kommunikationsstörungen sowie Unterstützung der Anwenderinnen und Anwender\n- Ticket-, Incident- und Problemmanagement gemäss ITIL inklusive Dokumentation, Nachverfolgung und Eskalation bei Bedarf\n- Betreuung der IT-Arbeitsplätze, Arbeitsplatzumzügen, PC-/Notebook-Wagen und Pick-it-up-Automaten\nBeratung, Instruktion und Unterstützung der Anwenderinnen und Anwender sowie Pflege der internen Wissensdatenbank\n- Koordination und Zusammenarbeit mit internen Stellen, externen Partnern und Lieferanten\nDas bringst du mit\n- Abgeschlossene Ausbildung im IT-Bereich oder vergleichbare Ausbildung mit MCDST- bzw. PC-/LAN-Support-Weiterbildung oder Quereinstieg mit sehr guten IT-Kenntnissen\n- Langjährige Berufserfahrung in ähnlicher Funktion von Vorteil\n- Schnelle Auffassungsgabe und strukturierte, lösungsorientierte Arbeitsweise\n- Hohe Kommunikationsfähigkeit und Freude am direkten Kundenkontakt vor Ort\n- ITIL-Zertifizierung von Vorteil\n- Sehr gute Deutschkenntnisse\n- Führerausweis Kategorie B\nWas wir dir bieten\n💡 Abwechslung und Verantwortung: Als Teil des BitHawk-Teams bist du die erste Ansprechperson für die IT-Anwenderinnen und -Anwender unseres Kunden in Luzern. Du arbeitest mit modernen Technologien und baust in einem Jahr wertvolle Praxiserfahrung im Kundenumfeld auf.\n🏆 Wir gehören zu den Besten! Unsere Mitarbeitenden machen den Unterschied: Seit 6 Jahren zählen wir beim Swiss Arbeitgeber Award zu den Top 3 Firmen mit 100 bis 250 Mitarbeitenden – dank starkem Teamgeist, wahrem Commitment und echter Wertschätzung!\n🎉 Spannende Benefits und Culture Events: Freue dich auf attraktive Zusatzleistungen und regelmässige Team- und Firmenevents, die unsere starke Unternehmenskultur fördern.\nNeugierig geworden?\nDann freuen wir uns auf deine Bewerbung! Sende uns deine vollständigen Unterlagen im PDF-Format an bewerbungen@bithawk.ch\n>>> Für diese Stelle werden aktuell keine Dossiers von Personalvermittlern berücksichtigt. <<<",
-        "it": "Per un incarico al cliente a Lucerna, cerchiamo subito un supporto ICT. Sei coinvolto, pensare insieme e piace essere direttamente sul posto con gli utenti? Quindi diventare parte del nostro team e prendersi cura del nostro cliente per una vita quotidiana IT liscia!\nSupporto ICT 100% (limitato per 12 mesi)\n📍 Posizione: 100% in loco con il nostro cliente a Lucerna\n| Inizio: da ora | Durata: temporanea per 12 mesi\n🤝 Occupazione: direttamente a BitHawk AG\nIl tuo ruolo\n- Garantire operazioni IT fluide e installazione, manutenzione e supporto di sistemi di workstation, periferiche e software\n- Ricezione, registrazione e classificazione delle richieste, dei messaggi di errore e delle richieste di cambiamento nel supporto di primo livello\n- Analisi, elaborazione e correzione di disordini hardware, software, rete e comunicazione, nonché supporto per gli utenti\n- Gestione dei biglietti, degli incidenti e dei problemi secondo ITIL, inclusa la documentazione, il tracciamento e l'escalation secondo le necessità\n- Supporto per le postazioni di lavoro IT, le mosse di lavoro, le autovetture PC/notebook e le macchine pick-it-up\nConsulenza, istruzione e supporto degli utenti e manutenzione del database delle conoscenze interne\n- Coordinamento e cooperazione con organismi interni, partner esterni e fornitori\nLo porti con te.\n- Allenamento IT completo o formazione comparabile con MCDST- PC/LAN supporto formazione o ingresso laterale con una buona conoscenza IT\n- Esperienza professionale a lungo termine in una funzione simile benefica\n- Rapida comprensione e metodo di lavoro strutturato e orientato alla soluzione\n- Alta capacità di comunicazione e godimento del contatto diretto del cliente sul sito\n- La certificazione ITIL è un vantaggio\n- Molto buona conoscenza del tedesco\n- Titolo di guida della categoria B\nCosa ti offriamo\nVarietà e responsabilità: Come parte del team BitHawk, sei il primo punto di contatto per gli utenti IT del nostro cliente a Lucerna. Si lavora con le moderne tecnologie e costruire preziosa esperienza pratica nell'ambiente del cliente in un anno.\nSiamo tra i migliori! I nostri dipendenti fanno la differenza: da 6 anni siamo stati tra le prime 3 aziende con 100 a 250 dipendenti al Swiss Employers Award – grazie al forte spirito di squadra, al vero impegno e al vero apprezzamento!\nVantaggi emozionanti ed eventi culturali: non esitate ad attirare servizi aggiuntivi e regolari eventi di team e aziendali che promuovono la nostra forte cultura aziendale.\nSei diventato curioso?\nAttendiamo con ansia la vostra applicazione! Inviaci i tuoi documenti completi in formato PDF a bewerbungen@bithawk.ch\n> > Per questa posizione, non sono attualmente considerati dossier da reclutatori. Traduzione:",
-        "en": "For a customer assignment in Lucerne, we are looking for an ICT supporter immediately. You get involved, think along and like to be directly on site with the users? Then become part of our team and take care of our customer for a smooth IT everyday life!\nICT Supporter 100% (limited for 12 months)\n📍 Location: 100% on site with our customer in Lucerne\n📅 Start: as of now | Duration: temporary for 12 months\n🤝 Employment: directly at BitHawk AG\nYour role\n- Ensuring smooth IT operations as well as installation, maintenance and support of workstation systems, peripherals and software\n- Receiving, recording and classifying requests, fault messages and change requests in first-level support\n- Analysis, processing and correction of hardware, software, network and communication disorders as well as support for users\n- Ticket, incident and problem management according to ITIL including documentation, tracking and escalation as needed\n- Support for IT workplaces, workplace moves, PC/notebook cars and pick-it-up machines\nConsulting, instruction and support of users as well as maintenance of the internal knowledge database\n- Coordination and cooperation with internal bodies, external partners and suppliers\nYou bring that with you\n- Completed IT training or comparable training with MCDST- PC/LAN support training or lateral entry with very good IT knowledge\n- Long-term professional experience in a similar function beneficial\n- Quick comprehension and structured, solution-oriented working method\n- High communication capability and enjoyment of direct customer contact on site\n- ITIL certification is an advantage\n- Very good knowledge of German\n- Category B driving licence\nWhat we offer you\nVariety and responsibility: As part of the BitHawk team, you are the first point of contact for our customer’s IT users in Lucerne. You work with modern technologies and build up valuable practical experience in the customer environment in one year.\n🏆 We are among the best! Our employees make the difference: For 6 years, we have been among the top 3 companies with 100 to 250 employees at the Swiss Employers Award – thanks to strong team spirit, true commitment and real appreciation!\nExciting benefits and culture events: Look forward to attractive additional services and regular team and company events that promote our strong corporate culture.\nHave you become curious?\nWe look forward to your application! Send us your complete documents in PDF format to bewerbungen@bithawk.ch\n>>> For this position, no dossiers from recruiters are currently considered. <<<",
-        "fr": "Pour une mission cliente à Lucerne, nous recherchons immédiatement un supporteur TIC. Vous vous impliquez, pensez et aimez être directement sur le site avec les utilisateurs? Faites ensuite partie de notre équipe et prenez soin de notre client pour une vie quotidienne en douceur !\nSoutien TIC 100% (limité pour 12 mois)\nLieu: 100% sur place avec notre client à Lucerne\nDébut: dès maintenant Durée: temporaire pour 12 mois\nEmploi: directement chez BitHawk AG\nVotre rôle\n- Assurer des opérations informatiques sans heurts ainsi que l'installation, la maintenance et le support des systèmes de poste de travail, des périphériques et des logiciels\n- Réception, enregistrement et classification des demandes, des messages d'erreurs et des demandes de changement dans le support de premier niveau\n- Analyse, traitement et correction des troubles du matériel, des logiciels, des réseaux et des communications ainsi que du soutien aux utilisateurs\n- Gestion des billets, des incidents et des problèmes selon ITIL, y compris documentation, suivi et escalade au besoin\n- Soutien aux postes de travail en TI, aux déplacements sur le lieu de travail, aux voitures PC/notebook et aux pick-it-up\nConsultation, formation et soutien des utilisateurs ainsi que mise à jour de la base de données de connaissances interne\n- Coordination et coopération avec les organismes internes, les partenaires extérieurs et les fournisseurs\nApporte ça avec toi.\n- Formation informatique terminée ou formation comparable avec MCDST- PC/LAN formation de soutien ou entrée latérale avec de très bonnes connaissances en TI\n- Expérience professionnelle de longue durée dans une fonction similaire bénéfique\n- Compréhension rapide et méthode de travail structurée et orientée vers la solution\n- Haute capacité de communication et plaisir de contact direct avec le client sur place\n- La certification ITIL est un avantage\n- Très bonne connaissance de l'allemand\n- Permis de conduire de catégorie B\nCe que nous vous offrons\nVariété et responsabilité: Dans le cadre de l'équipe BitHawk, vous êtes le premier point de contact pour nos utilisateurs informatiques à Lucerne. Vous travaillez avec des technologies modernes et développez une expérience pratique précieuse dans l'environnement client en un an.\nNous sommes parmi les meilleurs ! Nos collaborateurs font la différence : depuis 6 ans, nous sommes parmi les 3 premières entreprises avec 100 à 250 employés au Swiss Employers Award – grâce à un esprit d'équipe fort, un véritable engagement et une réelle appréciation !\nDes avantages passionnants et des événements culturels : Soyez impatients de bénéficier de services supplémentaires attrayants et d'événements réguliers d'équipe et d'entreprise qui favorisent notre culture d'entreprise forte.\nTu es devenu curieux ?\nNous attendons avec impatience votre candidature! Envoyez-nous vos documents complets en format PDF à bewerbungen@bithawk.ch\n>>> Pour ce poste, aucun dossier des recruteurs n'est actuellement examiné. <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<"
-      },
-      "location": "Sursee, Luzern",
-      "canton": "LU",
-      "url": "https://www.bithawk.ch/unternehmen/jobs/job/ict-supporter-100",
-      "source": "BitHawk AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:32:51.850Z",
-      "addressLocality": "Sursee",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6210",
-      "streetAddress": "Allee 1A",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-11",
-      "postedDate": "2026-12-11",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.bithawk.ch/unternehmen/jobs/job/ict-supporter-100",
-      "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "needsRetranslation": true,
-      "previousSlugsByLocale": {
-        "it": [
-          "ict-supporter-100-befristet-fur-12-monate-sursee-luzern-bithawk-ch-ch"
-        ],
-        "en": [
-          "ict-supporter-100-befristet-fur-12-monate-sursee-luzern-bithawk-ch-ch"
-        ],
-        "fr": [
-          "ict-supporter-100-befristet-fur-12-monate-sursee-luzern-bithawk-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "ict-supporter-100-befristet-fur-12-monate-sursee-luzern-bithawk-ch-ch"
-      ],
-      "salaryMin": 69500,
-      "salaryMax": 106000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T23:32:51.850Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:51.850Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T01:10:44.529Z"
     }
   ]
 }
