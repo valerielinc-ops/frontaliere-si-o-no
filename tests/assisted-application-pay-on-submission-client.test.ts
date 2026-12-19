@@ -2,6 +2,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/services/firebase', () => ({ getPublicConfigValue: vi.fn() }));
 
+// The retry has its own tests (assisted-application-transient-retry.test.ts): here every call is a single attempt.
+vi.mock('../services/assistedApplicationTransientRetry', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../services/assistedApplicationTransientRetry')>()),
+  retryTransientPaymentCall: <T,>(run: (attempt: number) => Promise<T>) => run(0),
+}));
+
 import {
   createAssistedApplicationCardSetup,
 } from '../services/assistedApplicationPayOnSubmission';
