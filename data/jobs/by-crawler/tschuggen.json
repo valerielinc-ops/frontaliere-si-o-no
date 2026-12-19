@@ -1,7 +1,7 @@
 {
   "crawlerKey": "tschuggen",
-  "assembledAt": "2026-12-19T01:58:52.910Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:05:05.226Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "tschuggen-56a9c7f49cb6",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1109/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:44.426Z",
+      "crawledAt": "2026-12-19T22:04:52.054Z",
       "addressLocality": "Arosa",
       "postalCode": "7050",
       "addressCountry": "CH",
@@ -101,7 +101,7 @@
       },
       "streetAddress": "Tschuggentorweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T01:58:44.426Z",
+      "validThrough": "2027-02-04T22:04:52.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -135,7 +135,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1409/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:43.764Z",
+      "crawledAt": "2026-12-19T22:04:51.374Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -190,7 +190,7 @@
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T01:58:43.764Z",
+      "validThrough": "2027-02-16T22:04:51.374Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -224,7 +224,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1406/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:43.076Z",
+      "crawledAt": "2026-12-19T22:04:50.894Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -274,7 +274,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T01:58:43.076Z",
+      "validThrough": "2027-02-17T22:04:50.894Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "slugByLocale": {
         "it": "assistente-di-pulizia-m-f-d-tschuggen-collection-ascona",
         "en": "housekeeping-attendant-m-f-d-tschuggen-collection-ascona",
-        "de": "housekeeping-attendant-m-w-d-tschuggen-collection-ascona",
+        "de": "housekeeping-attendant-m-w-d-tschuggen-ch",
         "fr": "agent-de-menage-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -308,7 +308,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1407/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:42.435Z",
+      "crawledAt": "2026-12-19T22:04:50.171Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -330,7 +330,7 @@
       "hotelName": "Hotel Eden Roc",
       "previousSlugsByLocale": {
         "de": [
-          "housekeeping-attendant-m-w-d-tschuggen-ch"
+          "housekeeping-attendant-m-w-d-tschuggen-collection-ascona"
         ],
         "it": [
           "housekeeping-attendant-m-w-d-tschuggen-ch"
@@ -343,7 +343,8 @@
         ]
       },
       "previousSlugs": [
-        "housekeeping-attendant-m-w-d-tschuggen-ch"
+        "housekeeping-attendant-m-w-d-tschuggen-ch",
+        "housekeeping-attendant-m-w-d-tschuggen-collection-ascona"
       ],
       "firstSeenAt": "2026-11-19T21:40:49.739Z",
       "salaryMin": 53500,
@@ -362,7 +363,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T01:58:42.435Z",
+      "validThrough": "2027-02-17T22:04:50.171Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -396,7 +397,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1405/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:41.767Z",
+      "crawledAt": "2026-12-19T22:04:49.449Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -448,7 +449,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T01:58:41.767Z",
+      "validThrough": "2027-02-21T22:04:49.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -482,7 +483,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1410/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:41.120Z",
+      "crawledAt": "2026-12-19T22:04:48.729Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -538,7 +539,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T01:58:41.120Z",
+      "validThrough": "2027-02-21T22:04:48.729Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -572,7 +573,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1408/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:40.425Z",
+      "crawledAt": "2026-12-19T22:04:48.029Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -623,7 +624,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T01:58:40.425Z",
+      "validThrough": "2027-02-21T22:04:48.029Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -657,7 +658,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1413/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:39.741Z",
+      "crawledAt": "2026-12-19T22:04:47.556Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -708,7 +709,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T01:58:39.741Z",
+      "validThrough": "2027-02-23T22:04:47.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -742,7 +743,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1414/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:39.064Z",
+      "crawledAt": "2026-12-19T22:04:46.845Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -793,7 +794,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T01:58:39.064Z",
+      "validThrough": "2027-02-23T22:04:46.845Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -827,12 +828,12 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1415/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:38.389Z",
+      "crawledAt": "2026-12-19T22:04:46.168Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "hospitality",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -862,23 +863,23 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:19:37.827Z",
-      "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMin": 53500,
+      "salaryMax": 67000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 75000,
+          "minValue": 53500,
+          "maxValue": 67000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T01:58:38.389Z",
+      "validThrough": "2027-02-23T22:04:46.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -887,7 +888,7 @@
       "slugByLocale": {
         "it": "fiorista-all-80-con-impiego-stagionale-m-f-d-tschuggen-collection-ascona",
         "en": "florist-80-in-seasonal-employment-m-f-d-tschuggen-collection-ascona",
-        "de": "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
+        "de": "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch",
         "fr": "fleuriste-a-80-en-emploi-saisonnier-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -912,7 +913,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1404/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:37.726Z",
+      "crawledAt": "2026-12-19T22:04:45.466Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -936,7 +937,7 @@
       "pensum": "80%",
       "previousSlugsByLocale": {
         "de": [
-          "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch"
+          "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
         ],
         "it": [
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch",
@@ -970,7 +971,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T01:58:37.726Z",
+      "validThrough": "2027-02-25T22:04:45.466Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -979,7 +980,7 @@
       "slugByLocale": {
         "it": "tecnico-nella-stagione-m-f-d-tschuggen-collection-ascona",
         "en": "technician-in-season-m-f-d-tschuggen-collection-ascona",
-        "de": "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
+        "de": "techniker-in-saisonanstellung-m-w-d-tschuggen-ch",
         "fr": "technicien-en-saison-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -1004,7 +1005,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1418/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:37.057Z",
+      "crawledAt": "2026-12-19T22:04:44.753Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1025,7 +1026,7 @@
       "hotelName": "Hotel Eden Roc",
       "previousSlugsByLocale": {
         "de": [
-          "techniker-in-saisonanstellung-m-w-d-tschuggen-ch"
+          "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
         ],
         "it": [
           "techniker-in-saisonanstellung-m-w-d-tschuggen-ch",
@@ -1059,7 +1060,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T01:58:37.057Z",
+      "validThrough": "2027-03-02T22:04:44.753Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1093,7 +1094,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1419/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:36.357Z",
+      "crawledAt": "2026-12-19T22:04:44.075Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1144,7 +1145,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T01:58:36.357Z",
+      "validThrough": "2027-03-02T22:04:44.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1153,7 +1154,7 @@
       "slugByLocale": {
         "it": "responsabile-ristorante-m-f-d-tschuggen-collection-ascona",
         "en": "restaurant-manager-m-f-d-tschuggen-collection-ascona",
-        "de": "restaurant-manager-m-w-d-tschuggen-collection-ascona",
+        "de": "restaurant-manager-m-w-d-tschuggen-ch",
         "fr": "gestionnaire-de-restaurant-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -1178,7 +1179,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1420/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:35.714Z",
+      "crawledAt": "2026-12-19T22:04:43.386Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1200,7 +1201,7 @@
       "hotelName": "Hotel Eden Roc",
       "previousSlugsByLocale": {
         "de": [
-          "restaurant-manager-m-w-d-tschuggen-ch"
+          "restaurant-manager-m-w-d-tschuggen-collection-ascona"
         ],
         "it": [
           "restaurant-manager-m-w-d-tschuggen-ch"
@@ -1213,7 +1214,8 @@
         ]
       },
       "previousSlugs": [
-        "restaurant-manager-m-w-d-tschuggen-ch"
+        "restaurant-manager-m-w-d-tschuggen-ch",
+        "restaurant-manager-m-w-d-tschuggen-collection-ascona"
       ],
       "firstSeenAt": "2026-12-07T21:31:58.349Z",
       "salaryMin": 72000,
@@ -1232,7 +1234,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T01:58:35.714Z",
+      "validThrough": "2027-03-07T22:04:43.386Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1266,7 +1268,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1423/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:35.019Z",
+      "crawledAt": "2026-12-19T22:04:42.695Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1317,7 +1319,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T01:58:35.019Z",
+      "validThrough": "2027-03-08T22:04:42.695Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1351,7 +1353,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1425/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:34.357Z",
+      "crawledAt": "2026-12-19T22:04:42.017Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1423,7 +1425,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T01:58:34.357Z",
+      "validThrough": "2027-03-15T22:04:42.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1457,7 +1459,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1402/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:33.447Z",
+      "crawledAt": "2026-12-19T22:04:41.054Z",
       "addressLocality": "Arosa",
       "postalCode": "7050",
       "addressCountry": "CH",
@@ -1516,7 +1518,7 @@
       },
       "streetAddress": "Tschuggentorweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T01:58:33.447Z",
+      "validThrough": "2027-02-09T22:04:41.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1550,7 +1552,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1427/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:32.805Z",
+      "crawledAt": "2026-12-19T22:04:40.352Z",
       "addressLocality": "Arosa",
       "postalCode": "7050",
       "addressCountry": "CH",
@@ -1640,7 +1642,7 @@
       },
       "streetAddress": "Tschuggentorweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T01:58:32.805Z",
+      "validThrough": "2027-03-15T22:04:40.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1674,7 +1676,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1428/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:32.137Z",
+      "crawledAt": "2026-12-19T22:04:39.662Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1746,7 +1748,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T01:58:32.137Z",
+      "validThrough": "2027-03-15T22:04:39.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1755,7 +1757,7 @@
       "slugByLocale": {
         "it": "cacciatore-in-impiego-stagionale-m-f-d-tschuggen-collection-ascona",
         "en": "chasseur-in-seasonal-employment-m-f-d-tschuggen-collection-ascona",
-        "de": "chasseur-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
+        "de": "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch",
         "fr": "chasseur-en-emploi-saisonnier-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -1780,7 +1782,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1431/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:31.464Z",
+      "crawledAt": "2026-12-19T22:04:38.965Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1802,14 +1804,15 @@
       "hotelName": "Hotel Eden Roc",
       "previousSlugsByLocale": {
         "de": [
-          "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
+          "chasseur-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
         ],
         "it": [
           "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
         ]
       },
       "previousSlugs": [
-        "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
+        "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch",
+        "chasseur-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
       ],
       "firstSeenAt": "2026-12-15T09:12:48.837Z",
       "salaryMin": 53500,
@@ -1828,7 +1831,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T01:58:31.464Z",
+      "validThrough": "2027-03-15T22:04:38.965Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1862,7 +1865,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1430/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:58:30.758Z",
+      "crawledAt": "2026-12-19T22:04:38.450Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1939,109 +1942,8 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T01:58:30.758Z",
+      "validThrough": "2027-03-15T22:04:38.450Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "tschuggen-7139651b2ab0",
-      "slug": "restaurant-supervisore-grand-restaurant-m-w-d-wintersaison-2026-27-tschuggen-collection-arosa",
-      "slugByLocale": {
-        "it": "restaurant-supervisore-grand-restaurant-m-w-d-wintersaison-2026-27-tschuggen-collection-arosa",
-        "en": "restaurant-supervisor-grand-restaurant-m-f-d-winter-season-2026-27-tschuggen-collection-arosa",
-        "de": "restaurant-supervisor-grand-restaurant-m-w-d-wintersaison-2026-27-tschuggen-ch",
-        "fr": "restaurant-superviseur-grand-restaurant-m-w-d-wintersaison-2026-27-tschuggen-collection-arosa"
-      },
-      "company": "Tschuggen Collection",
-      "companyKey": "tschuggen",
-      "companyDomain": "tschuggencollection.ch",
-      "title": "Restaurant Supervisor Grand Restaurant (m/w/d) Wintersaison 2026/27",
-      "titleByLocale": {
-        "it": "Restaurant Supervisore Grand Restaurant (m/w/d) Wintersaison 2026/27",
-        "en": "Restaurant Supervisor Grand Restaurant (m/f/d) winter season 2026/27",
-        "de": "Restaurant Supervisor Grand Restaurant (m/w/d) Wintersaison 2026/27",
-        "fr": "Restaurant Superviseur Grand Restaurant (m/w/d) Wintersaison 2026/27"
-      },
-      "description": "Das Tschuggen Grand Hotel in Arosa ist ein auf 1'800m Höhe gelegenes 5‑Sterne‑Superior‑Luxushotel in den Bündner Bergen. Als eines der vier Häuser der \"The Tschuggen Collection\", bietet das Haus 128 individuell gestaltete Zimmer, Suiten und Mountainlofts, dazu vier stilvolle Restaurants – darunter das Gourmet‑Highlight La Brezza mit 19 Punkten Gault Millau & zwei Michelin‑Sternen – sowie eine beeindruckende 5 000 m² grosse Spa‑Bergoase, designed by Mario Botta.\nUNSERE VISION - Wir geben der Zeit Ihren Wert zurück.\nSie sind ein leidenschaftlicher und empathischer Gastgeber, wertschätzend & respektvoll?\nDann sind Sie bei uns richtig.\nEintritt per sofort oder nach Vereinbarung\nArbeitsverhältnis befristet bis Ende März 2027\n\nIHR PROFIL\nAbgeschlossene Berufslehre als Hotelfachfrau/-mann, Restaurantfachfrau/-mann oder mehrjährige Berufserfahrung\nErfahrung in der gehobenen Gastronomie\nFliessende Deutsch- und Englischkenntnisse sind Voraussetzung, jede weitere Sprache von Vorteil\nTeamfähig , verantwortungsbewusst und flexibel\nGepflegtes Erscheinungsbild und professionelle Umgangsformen\nEmpathische und diskrete Persönlichkeit sowie serviceorientiertes Auftreten\n\nIHRE AUFGABEN\nErstellung der Gästeabrechnungen\nFührung voneinem Team bis zu 12 Mitarbeitenden bei Abwesenheit des Restaurant Managers und Assistant Restaurant Manager\nDurchführen von Schulungen und Einführen von neuen Mitarbeitenden\nBegrüssen und Platzieren von Gästen\nVerantwortlich für die Gewährleistung eines gästeorientierten Services\n\nUNSERE BENEFITS - Das dürfen Sie von uns erwarten:\n• Attraktive Mitarbeiterunterkünfte in der Nähe des Hotel\n• Ausgewogenes Menü-Angebot in unserer Mitarbeitertrattoria mit vegetarischen & veganen Optionen\n• 24/7 Nutzung unseres Fitnesscenters\n• Einheimische Vorteile wie Spezialpreise bei Sportgeschäften, Skipässen und vielem mehr\n• Spezialpreise für Übernachtungen in unseren Häusern der \"The Tschuggen Collection\" sowie den Swiss Deluxe Hotels\n\nFühlen Sie sich angesprochen - Bewerben Sie sich jetzt!\nWir freuen uns über Ihr Bewerbungsdossier - gerne digital:\nBewerbungsschreiben\nVollständiger Lebenslauf inkl. Foto\nZeugnisse & Diplome",
-      "descriptionByLocale": {
-        "it": "Il Tschuggen Grand Hotel di Arosa è un hotel di lusso a 5 stelle superior situato a 1.800m. Come una delle quattro case della \"Collezione Tschuggen\", la casa offre 128 camere, suite e soppalchi di montagna, oltre a quattro eleganti ristoranti - tra cui il palazzetto gastronomico La Brezza con 19 punti Gault Millau & due stelle Michelin - oltre ad un'impressionante oasi di montagna di 5 000 m2, progettata da Mario Botta.\nVISIONE - Ritorniamo il vostro valore in tempo.\nSei un ospite appassionato ed empatico, apprezzato e rispettoso?\nAllora hai ragione con noi.\nEntrata immediata o di accordo\nOccupazione limitata alla fine del marzo 2027\n\nIl tuo progetto\nApprendistato completo come specialista di hotel, specialista di ristoranti o diversi anni di esperienza professionale\nEsperienza nella gastronomia di lusso\nLe competenze tedesche e inglesi fluide sono un prerequisito, ogni altra lingua è un vantaggio\nTeam-ready, responsabile e flessibile\naspetto attento e modi professionali\npersonalità empatetica e discreta e aspetto orientato al servizio\n\nITS TASK\nPreparazione dei conti degli ospiti\nLeadership di un team fino a 12 dipendenti in assenza di Restaurant Manager e Assistant Restaurant Manager\nFornire formazione e introdurre nuovi dipendenti\nBenvenuto e posto ospiti\nResponsabile per garantire un servizio orientato agli ospiti\n\nOUR BENEFITS - Cosa puoi aspettarti da noi:\n• Attraente alloggio personale vicino all'hotel\n• Offerta menu bilanciata nella nostra stafftrattoria con opzioni vegetariane e vegane\n• uso 24/7 del nostro centro fitness\n• Vantaggi locali come prezzi speciali presso negozi di sport, skipass e molto altro\n• Tariffe speciali per soggiorni di notte nei nostri hotel di \"The Tschuggen Collection\" e negli hotel di lusso svizzeri\n\nSentirsi indirizzato - Applicare ora!\nAttendiamo con ansia il vostro dossier di applicazione - volentieri digitale:\nLettera di applicazione\nCV completo incl. Foto\nCertificati e Diploma",
-        "en": "The Tschuggen Grand Hotel in Arosa is a 5-star superior luxury hotel in the Bündner Bergen located at 1'800m. As one of the four houses of the \"The Tschuggen Collection\", the house offers 128 individually designed rooms, suites and mountain lofts, plus four stylish restaurants - including the gourmet highlight La Brezza with 19 points Gault Millau & two Michelin stars - as well as an impressive 5 000 m2 spa mountain oasis, designed by Mario Botta.\nOUR VISION - We return your value to time.\nYou are a passionate and empathetic host, appreciative & respectful?\nThen you are right with us.\nEntry by immediate or by agreement\nEmployment limited to the end of March 2027\n\nYOUR PROFILE\nCompleted apprenticeship as hotel specialist, restaurant specialist or several years of professional experience\nExperience in upscale gastronomy\nFluent German and English skills are a prerequisite, every other language is an advantage\nTeam-ready, responsible and flexible\nCareful appearance and professional manners\nEmpathetic and discreet personality and service-oriented appearance\n\nITS TASKS\nPreparation of guest accounts\nLeadership of a team up to 12 employees in the absence of the Restaurant Manager and Assistant Restaurant Manager\nProviding training and introducing new employees\nWelcome and place guests\nResponsible for ensuring a guest-oriented service\n\nOUR BENEFITS - What you can expect from us:\n• Attractive staff accommodation near the hotel\n• Balanced menu offer in our stafftrattoria with vegetarian & vegan options\n• 24/7 use of our fitness center\n• Local benefits such as special prices at sports shops, ski passes and much more\n• Special rates for overnight stays in our hotels of \"The Tschuggen Collection\" and the Swiss Deluxe Hotels\n\nFeel addressed - Apply now!\nWe look forward to your application dossier - gladly digitally:\nLetter of application\nFull CV incl. Photo\nCertificates & Diplomas",
-        "de": "Das Tschuggen Grand Hotel in Arosa ist ein auf 1'800m Höhe gelegenes 5‑Sterne‑Superior‑Luxushotel in den Bündner Bergen. Als eines der vier Häuser der \"The Tschuggen Collection\", bietet das Haus 128 individuell gestaltete Zimmer, Suiten und Mountainlofts, dazu vier stilvolle Restaurants – darunter das Gourmet‑Highlight La Brezza mit 19 Punkten Gault Millau & zwei Michelin‑Sternen – sowie eine beeindruckende 5 000 m² grosse Spa‑Bergoase, designed by Mario Botta.\nUNSERE VISION - Wir geben der Zeit Ihren Wert zurück.\nSie sind ein leidenschaftlicher und empathischer Gastgeber, wertschätzend & respektvoll?\nDann sind Sie bei uns richtig.\nEintritt per sofort oder nach Vereinbarung\nArbeitsverhältnis befristet bis Ende März 2027\n\nIHR PROFIL\nAbgeschlossene Berufslehre als Hotelfachfrau/-mann, Restaurantfachfrau/-mann oder mehrjährige Berufserfahrung\nErfahrung in der gehobenen Gastronomie\nFliessende Deutsch- und Englischkenntnisse sind Voraussetzung, jede weitere Sprache von Vorteil\nTeamfähig , verantwortungsbewusst und flexibel\nGepflegtes Erscheinungsbild und professionelle Umgangsformen\nEmpathische und diskrete Persönlichkeit sowie serviceorientiertes Auftreten\n\nIHRE AUFGABEN\nErstellung der Gästeabrechnungen\nFührung voneinem Team bis zu 12 Mitarbeitenden bei Abwesenheit des Restaurant Managers und Assistant Restaurant Manager\nDurchführen von Schulungen und Einführen von neuen Mitarbeitenden\nBegrüssen und Platzieren von Gästen\nVerantwortlich für die Gewährleistung eines gästeorientierten Services\n\nUNSERE BENEFITS - Das dürfen Sie von uns erwarten:\n• Attraktive Mitarbeiterunterkünfte in der Nähe des Hotel\n• Ausgewogenes Menü-Angebot in unserer Mitarbeitertrattoria mit vegetarischen & veganen Optionen\n• 24/7 Nutzung unseres Fitnesscenters\n• Einheimische Vorteile wie Spezialpreise bei Sportgeschäften, Skipässen und vielem mehr\n• Spezialpreise für Übernachtungen in unseren Häusern der \"The Tschuggen Collection\" sowie den Swiss Deluxe Hotels\n\nFühlen Sie sich angesprochen - Bewerben Sie sich jetzt!\nWir freuen uns über Ihr Bewerbungsdossier - gerne digital:\nBewerbungsschreiben\nVollständiger Lebenslauf inkl. Foto\nZeugnisse & Diplome",
-        "fr": "Le Tschuggen Grand Hôtel à Arosa est un hôtel de luxe 5 étoiles supérieur situé dans le Bündner Bergen à 1800m. Comme l'une des quatre maisons de la « Collection Tschuggen », la maison offre 128 chambres, suites et lofts de montagne conçus individuellement, ainsi que quatre restaurants élégants - dont le point culminant gastronomique La Brezza avec 19 points Gault Millau & deux étoiles Michelin - ainsi qu'une impressionnante oasis de montagne spa de 5 000 m2, conçue par Mario Botta.\nNOTRE VISION - Nous retournons votre valeur au temps.\nVous êtes un hôte passionné et empathique, reconnaissant et respectueux?\nAlors vous avez raison avec nous.\nEntrée immédiate ou par accord\nEmploi limité à la fin de mars 2027\n\nVOTRE PROFIL\nApprentissage complété en tant que spécialiste de l'hôtellerie, spécialiste des restaurants ou plusieurs années d'expérience professionnelle\nExpérience dans la gastronomie haut de gamme\nLa maîtrise de l'allemand et de l'anglais est une condition préalable, toute autre langue est un avantage\nPrêt pour l'équipe, responsable et flexible\nL'apparence soignée et les manières professionnelles\nPersonnalité empathique et discrète et apparence orientée service\n\nSES TÂCHES\nPréparation des comptes clients\nLeadership d'une équipe jusqu'à 12 employés en l'absence du gestionnaire du restaurant et du gestionnaire adjoint du restaurant\nFormation et introduction de nouveaux employés\nBienvenue et place des invités\nResponsable de la prestation d'un service axé sur les clients\n\nNOTRE AVANTAGES - Ce que vous pouvez attendre de nous:\n• Hébergement attrayant du personnel près de l'hôtel\n• Offre de menu équilibré dans notre stafftrattoria avec des options végétariennes et végétaliennes\n• Utilisation 24/7 de notre centre de fitness\n• Avantages locaux tels que les prix spéciaux dans les magasins de sport, les forfaits de ski et beaucoup plus\n• Tarifs spéciaux pour les nuitées dans nos hôtels de \"La Collection Tschuggen\" et les Swiss Deluxe Hotels\n\nSe sentir adressé - Postuler maintenant!\nNous attendons avec impatience votre dossier d'application - avec plaisir numérique:\nLettre de demande\nCV complet incl. Photo\nCertificats et diplômes"
-      },
-      "location": "Arosa",
-      "canton": "GR",
-      "url": "https://recruitingapp-2904.umantis.com/Vacancies/1422/Description/1",
-      "source": "Tschuggen Collection Dedicated Parser (Umantis)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:38:53.856Z",
-      "addressLocality": "Arosa",
-      "postalCode": "7050",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Gastronomia",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Ospitalità / Hotellerie",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2904.umantis.com/Vacancies/1422/Description/1",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Service",
-      "hotelName": "Tschuggen Grand Hotel",
-      "previousSlugs": [
-        "restaurant-supervisor-grand-restaurant-m-w-d-wintersaison-2026-27-tschuggen-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "restaurant-supervisor-grand-restaurant-m-w-d-wintersaison-2026-27-tschuggen-ch"
-        ],
-        "en": [
-          "restaurant-supervisor-grand-restaurant-m-w-d-wintersaison-2026-27-tschuggen-ch"
-        ],
-        "fr": [
-          "restaurant-supervisor-grand-restaurant-m-w-d-wintersaison-2026-27-tschuggen-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-07T21:31:56.640Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Tschuggen Collection",
-        "streetAddress": "Tschuggentorweg 1",
-        "postalCode": "7050",
-        "registeredName": "Tschuggen Collection AG",
-        "matchType": "exact",
-        "streetAddressSource": "zefix-registry",
-        "jobPostalCode": "7050",
-        "addressLocality": "Arosa",
-        "addressRegion": "GR",
-        "checkedAt": "2026-11-09T15:43:47.942Z"
-      },
-      "streetAddress": "Tschuggentorweg 1",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T02:38:53.856Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T01:58:45.359Z"
     }
   ]
 }

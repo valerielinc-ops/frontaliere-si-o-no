@@ -1,7 +1,7 @@
 {
   "crawlerKey": "medacta-international",
-  "assembledAt": "2026-12-19T01:59:48.879Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:06:18.595Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "medacta-105719",
@@ -90,7 +90,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-26T09:49:09.755Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://joblink.allibo.com/ats3/job-offer.aspx?dm=1818&id=105719&ln=it&ft=465&sg=2"
+      "sourceIdentity": "url:https://joblink.allibo.com/ats3/job-offer.aspx?dm=1818&id=105719&ln=it&ft=465&sg=2",
+      "experienceLevel": "mid"
     },
     {
       "id": "medacta-105591",
@@ -173,7 +174,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-26T09:49:07.675Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://joblink.allibo.com/ats3/job-offer.aspx?dm=1818&id=105591&ln=it&ft=458&sg=2"
+      "sourceIdentity": "url:https://joblink.allibo.com/ats3/job-offer.aspx?dm=1818&id=105591&ln=it&ft=458&sg=2",
+      "experienceLevel": "mid"
     },
     {
       "id": "medacta-104622",
@@ -266,7 +268,8 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2026-12-26T09:49:04.747Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://joblink.allibo.com/ats3/job-offer.aspx?dm=1818&id=104622&ln=it&ft=455&sg=2"
+      "sourceIdentity": "url:https://joblink.allibo.com/ats3/job-offer.aspx?dm=1818&id=104622&ln=it&ft=455&sg=2",
+      "experienceLevel": "junior"
     },
     {
       "id": "medacta-96190",
@@ -376,7 +379,8 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2026-12-26T09:49:03.574Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://joblink.allibo.com/ats3/job-offer.aspx?dm=1818&id=111165&ln=it&ft=455&sg=2"
+      "sourceIdentity": "url:https://joblink.allibo.com/ats3/job-offer.aspx?dm=1818&id=111165&ln=it&ft=455&sg=2",
+      "experienceLevel": "junior"
     }
   ]
 }
