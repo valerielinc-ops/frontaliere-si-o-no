@@ -11,6 +11,10 @@
  * (2026-10-02/03: #10945, #10947, #10948, #11089). `closingRefFor` emette quindi
  * `Addresses #N` per quel prefisso.
  *
+ * Anche il titolo fisso `Tracking GA4: ...` è monitor-owned: il workflow
+ * `tracking-health-monitor.yml` lo apre su alarm e lo risolve solo su
+ * `recovered`, dopo aver misurato ore complete.
+ *
  * `Addresses` è sicuro SOLO finché il closer esiste e seleziona la stessa
  * famiglia: senza, la issue resterebbe aperta per sempre. I test legano le
  * regex del generatore ai filtri/titoli dei closer e alle loro prove di recupero.
@@ -31,8 +35,10 @@ import {
   CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE,
   MONITOR_OWNED_CLOSE_TITLE_RE,
   PORTAL_STOP_MONITOR_CLOSE_TITLE_RE,
+  TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE,
   closingRefFor,
 } from '../scripts/lib/pr-body-generator-contract.mjs';
+import { ISSUE_FAMILY_LABEL as TRACKING_HEALTH_ISSUE_FAMILY_LABEL, ISSUE_TITLE as TRACKING_HEALTH_ISSUE_TITLE } from '../scripts/lib/tracking-health.mjs';
 import {
   API_ISSUE_TITLE,
   JOB_ALERT_API_ISSUE_TITLE,
@@ -57,12 +63,13 @@ const { closeRecoveredPortalStops } = await import('../scripts/assisted-applicat
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MONITOR_WORKFLOW = '.github/workflows/crawler-health-monitor.yml';
+const TRACKING_HEALTH_WORKFLOW = '.github/workflows/tracking-health-monitor.yml';
 const CRAWLER_FAILURE_CLOSER_WORKFLOW = '.github/workflows/close-recovered-failure-issues.yml';
 const PORTAL_STOP_WORKFLOW = '.github/workflows/assisted-application-agent.yml';
 const ORCHESTRATOR_HEARTBEAT_SOURCE = 'scripts/ci/orchestrator-heartbeat.mjs';
 const ORCHESTRATOR_HEARTBEAT_WORKFLOW = '.github/workflows/orchestrator-heartbeat.yml';
 
-type Step = { name?: string; run?: string; with?: Record<string, unknown> };
+type Step = { name?: string; run?: string; if?: string; with?: Record<string, unknown> };
 type Workflow = { on?: Record<string, unknown>; jobs?: Record<string, { steps?: Step[] }> };
 
 async function monitorWorkflow(): Promise<Workflow> {
@@ -113,6 +120,40 @@ function closerTitleRegexSource(run: string): string | null {
 
 describe('closingRefFor sulle issue di un monitor', () => {
   const crawlerHealth = [{ name: 'crawler-health' }];
+
+  it('usa Addresses solo per il titolo tracking esatto risolto dopo recovered', async () => {
+    expect(TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.test(TRACKING_HEALTH_ISSUE_TITLE)).toBe(true);
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(TRACKING_HEALTH_ISSUE_TITLE)).toBe(true);
+    expect(closingRefFor({
+      number: 21585,
+      title: TRACKING_HEALTH_ISSUE_TITLE,
+      body: '',
+      labels: [{ name: TRACKING_HEALTH_ISSUE_FAMILY_LABEL }],
+    })).toMatchObject({ line: 'Addresses #21585', keyword: 'Addresses', aggregate: false });
+    expect(TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.test(`${TRACKING_HEALTH_ISSUE_TITLE} (duplicate)`)).toBe(false);
+    expect(closingRefFor({
+      number: 21585,
+      title: `${TRACKING_HEALTH_ISSUE_TITLE} (duplicate)`,
+      body: '',
+      labels: [{ name: TRACKING_HEALTH_ISSUE_FAMILY_LABEL }],
+    })?.keyword).toBe('Closes');
+    expect(closingRefFor({
+      number: 21585,
+      title: TRACKING_HEALTH_ISSUE_TITLE,
+      body: '',
+      labels: [],
+    })?.keyword).toBe('Closes');
+
+    const workflow = YAML.parse(
+      await fs.readFile(path.join(REPO, TRACKING_HEALTH_WORKFLOW), 'utf8'),
+    ) as Workflow;
+    const steps = Object.values(workflow.jobs ?? {}).flatMap((job) => job.steps ?? []);
+    const titleArg = `--title "${TRACKING_HEALTH_ISSUE_TITLE}"`;
+    const opener = steps.find((step) => step.run?.includes(titleArg) && step.run.includes(`--label ${TRACKING_HEALTH_ISSUE_FAMILY_LABEL}`));
+    const closer = steps.find((step) => step.run?.includes('--resolve') && step.run.includes(titleArg));
+    expect(opener?.if).toContain("steps.monitor.outputs.status == 'alarm'");
+    expect(closer?.if).toContain("steps.monitor.outputs.status == 'recovered'");
+  });
 
   it('usa Addresses solo per i titoli esatti che il watchdog apre e risolve', async () => {
     expect(ORCHESTRATOR_HEARTBEAT_ISSUE_TITLES).toEqual([

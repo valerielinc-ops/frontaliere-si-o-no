@@ -175,7 +175,6 @@ export function trackingDecision({ ga4Hours, cfHours, currentHour, config = DEFA
   // source data breaks the clean streak; it is never interpreted as zero.
   let activeAlarmHour = null;
   let cleanMeasuredHours = 0;
-  let recoveredAlarmInReplay = false;
   for (const past of history) {
     if (past.alarms.length > 0) {
       activeAlarmHour = past.targetHour;
@@ -194,7 +193,6 @@ export function trackingDecision({ ga4Hours, cfHours, currentHour, config = DEFA
       cleanMeasuredHours++;
       if (cleanMeasuredHours >= config.recoveryRuns) {
         activeAlarmHour = null;
-        recoveredAlarmInReplay = true;
         cleanMeasuredHours = 0;
       }
     }
@@ -204,7 +202,6 @@ export function trackingDecision({ ga4Hours, cfHours, currentHour, config = DEFA
 
   const recoveryWindow = history.slice(-config.recoveryRuns);
   if (recoveryWindow.some(pending)) return { status: 'pending', evaluation };
-  if (recoveredAlarmInReplay) return { status: 'recovered', evaluation };
 
   // If a prior alarm has just fallen outside retained source history, do not
   // resolve from a single clean target. Require the same complete streak that

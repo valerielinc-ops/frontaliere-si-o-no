@@ -159,6 +159,21 @@ describe('tracking decision', () => {
     expect(trackingDecision({ ...t, currentHour: '2026101518' }).status).toBe('recovered');
   });
 
+  it('does not reuse an earlier clean streak when later targets lack baselines', () => {
+    const t = days();
+    t.ga4Hours['2026101506'] = { sessions: 20, events: 100 };
+    for (const target of ['2026101513', '2026101514']) {
+      for (const daysBack of [1, 2]) {
+        const baseline = shiftDateHour(target, -24 * daysBack);
+        delete t.ga4Hours[baseline];
+        delete t.cfHours[baseline];
+      }
+    }
+
+    // Targets 07–09 clear the alarm, but the final targets are not comparable.
+    expect(trackingDecision({ ...t, currentHour: '2026101516' }).status).toBe('watching');
+  });
+
   it('detects at the first hourly run whose target is the broken hour', () => {
     const t = days();
     t.ga4Hours['2026101512'] = { sessions: 20, events: 100 };
