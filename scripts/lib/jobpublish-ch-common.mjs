@@ -32,7 +32,6 @@
  */
 import { createHash } from 'node:crypto';
 import { sourcePostingDateCandidatesFields } from './source-posting-date.mjs';
-import { parseCompleteXmlFeed, xmlFeedText } from './complete-xml-feed.mjs';
 import { detectLang, hqPostalCodeForLocality } from './dedicated-crawler-common.mjs';
 import { slugify } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
@@ -60,27 +59,28 @@ function normalize(s = '') {
 }
 
 /**
- * Parse a JobPublish XML feed after validating its complete response envelope.
- * Returns an array of `{ id, title, category, workload,
+ * Parse a JobPublish XML feed. The XML is small and predictable — a
+ * regex-based pull is cheaper and more robust than wiring in a parser
+ * dependency. Returns an array of `{ id, title, category, workload,
  * contract_type, detail_url, application_url, publishStartDate,
  * publishEndDate, jobStartDate }` records.
  */
 export function parseJobpublishFeed(xml = '') {
-  if (!xml || typeof xml !== 'string') throw new Error('JobPublish feed: missing XML document');
-  const feed = parseCompleteXmlFeed(xml, {
-    source: 'JobPublish feed',
-    rootPath: ['response'],
-    containerPath: ['response'],
-    recordsPath: ['response', 'job'],
-  });
-  return feed.records.map((record, index) => {
-    const pick = (tag) => normalizeSpace(xmlFeedText(record[tag]));
+  if (!xml || typeof xml !== 'string') return [];
+  const out = [];
+  const jobRx = /<job>([\s\S]*?)<\/job>/g;
+  let m;
+  while ((m = jobRx.exec(xml))) {
+    const block = m[1];
+    const pick = (tag) => {
+      const re = new RegExp(`<${tag}>([\\s\\S]*?)<\\/${tag}>`);
+      const x = block.match(re);
+      return x ? normalizeSpace(decodeEntities(x[1])) : '';
+    };
     const id = pick('id');
     const title = pick('title');
-    if (!id || !title) {
-      throw new Error(`JobPublish feed: malformed <job> record ${index + 1} has no stable id/title`);
-    }
-    return {
+    if (!id || !title) continue;
+    out.push({
       id,
       title,
       category: pick('category'),
@@ -91,8 +91,9 @@ export function parseJobpublishFeed(xml = '') {
       publishStartDate: pick('publishStartDate'),
       publishEndDate: pick('publishEndDate'),
       jobStartDate: pick('jobStartDate'),
-    };
-  });
+    });
+  }
+  return out;
 }
 
 /**

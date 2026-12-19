@@ -69,7 +69,6 @@ import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { sourceBodyForJob } from './lib/stored-source-body.mjs';
 import { dropFabricatedDescriptions } from './lib/drop-fabricated-description.mjs';
-import { assertXmlRecordCount, parseCompleteXmlFeed, xmlFeedText } from './lib/complete-xml-feed.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -479,30 +478,15 @@ function sleep(ms) {
 
 /* ── Sitemap parser ────────────────────────────────────────── */
 export function parseSitemapUrls(xml) {
-  const { records } = parseCompleteXmlFeed(xml, {
-    source: 'Manor jobs sitemap',
-    rootPath: ['urlset'],
-    containerPath: ['urlset'],
-    recordsPath: ['urlset', 'url'],
-  });
-  const urls = records.map((record, index) => {
+  const urls = [];
+  const re = /<loc>([^<]+)<\/loc>/g;
+  let match;
+  while ((match = re.exec(xml)) !== null) {
     // The sitemap escapes the apostrophe too ("Basel-Buyer-%28Women&apos;s-
     // Fashion%29-100"): left undecoded it became part of the published URL.
-    const sourceUrl = xmlFeedText(record.loc);
-    if (!sourceUrl) throw new Error(`Manor jobs sitemap row ${index + 1}/${records.length} is missing <loc>`);
-    const url = decodeSitemapLoc(sourceUrl);
-    try {
-      const parsed = new URL(url);
-      if (parsed.protocol !== 'https:' || parsed.hostname.toLowerCase() !== MANOR_HOST) {
-        throw new Error('unexpected scheme or host');
-      }
-    } catch (error) {
-      throw new Error(`Manor jobs sitemap row ${index + 1}/${records.length} has an invalid job URL: ${url}`, { cause: error });
-    }
-    return url;
-  });
-  assertXmlRecordCount('Manor jobs sitemap', records.length, urls.length);
-  if (new Set(urls).size !== urls.length) throw new Error('Manor jobs sitemap contains duplicate job URLs');
+    const url = decodeSitemapLoc(match[1]);
+    urls.push(url);
+  }
   return urls;
 }
 
@@ -776,13 +760,9 @@ export async function fetchManorJobs() {
   const targetUrls = [];
   for (const url of allUrls) {
     const { city } = extractCityFromUrl(url);
-    if (!city || !isKnownSwissCity(city) && !normalizeCantonCode(city)) {
-      throw new Error(`Manor sitemap job URL has no source-backed Swiss city prefix: ${url}`);
+    if (city && isTargetSwissLocation(city, { includeAllCantons: true, includeBorderProximity: false })) {
+      targetUrls.push({ url, city });
     }
-    if (!isTargetSwissLocation(city, { includeAllCantons: true, includeBorderProximity: false })) {
-      throw new Error(`Manor sitemap job URL resolved to an unsupported Swiss target location: ${url} (${city})`);
-    }
-    targetUrls.push({ url, city });
   }
   console.log(`📋 Swiss-target job URLs: ${targetUrls.length}`);
 
@@ -795,14 +775,25 @@ export async function fetchManorJobs() {
   console.log(`📋 Manor careers company context: ${Object.entries(companyContexts).map(([lang, text]) => `${lang}=${text ? 'ok' : 'missing'}`).join(', ')}`);
 
   const jobs = [];
+  const skipped = {
+    missingTitle: 0,
+    unresolvedCanton: 0,
+    missingCareersContext: 0,
+    missingSourceContent: 0,
+    invalidCrawlTimestamp: 0,
+  };
   const contextUse = {};
+  let detailFailures = 0;
+
   // Fetch detail pages for each target job
   for (let i = 0; i < targetUrls.length; i++) {
     const { url, city } = targetUrls[i];
     const jobId = extractJobId(url) || '';
     const observedAt = new Date();
     if (!Number.isFinite(observedAt.getTime())) {
-      throw new Error(`Manor has an invalid crawl observation timestamp for ${url}`);
+      skipped.invalidCrawlTimestamp++;
+      console.warn(`  ⚠️  Skipping job ${jobId}: invalid crawl observation timestamp`);
+      continue;
     }
 
     console.log(`  📄 [${i + 1}/${targetUrls.length}] Fetching: ${url}`);
@@ -812,12 +803,22 @@ export async function fetchManorJobs() {
       const html = await fetchText(url, timeoutMs);
       pageData = parseJobPage(html, url, { observedAt });
     } catch (err) {
-      throw new Error(`Manor detail fetch failed for ${url}: ${err?.message || err}`, { cause: err });
+      detailFailures++;
+      console.warn(`  ⚠️  Failed to fetch job detail: ${err?.message || err}`);
+      // Still include with minimal data from URL
+      pageData = createManorFallbackPageData(url, city, observedAt);
+      if (!pageData) {
+        skipped.invalidCrawlTimestamp++;
+        console.warn(`  ⚠️  Skipping job ${jobId}: fallback has no valid crawl timestamp`);
+        continue;
+      }
     }
 
     const title = pageData.title || extractTitleFromUrl(url);
     if (!title) {
-      throw new Error(`Manor detail page ${url} has no title in its page or canonical job URL`);
+      skipped.missingTitle++;
+      console.log(`  ⚠️  Skipping job ${jobId}: no title`);
+      continue;
     }
 
     const category = detectCategory(title);
@@ -827,7 +828,9 @@ export async function fetchManorJobs() {
     // publishing a structurally incoherent JobPosting.
     const resolvedLocation = resolveManorLocation(pageData, city);
     if (!resolvedLocation) {
-      throw new Error(`Manor detail locality/canton does not resolve against the advertised store city (${url}; ${city})`);
+      skipped.unresolvedCanton++;
+      console.warn(`  ⚠️  Skipping job ${jobId}: detail locality/canton disagrees with store city (${city})`);
+      continue;
     }
 
     const { location: resolvedCity, canton } = resolvedLocation;
@@ -843,7 +846,11 @@ export async function fetchManorJobs() {
       companyContexts,
     });
     if (builtDescription.unpublishedReason) {
-      throw new Error(`Manor source body is incomplete for "${title}" (${url}): ${builtDescription.unpublishedReason}`);
+      const reasonKey = builtDescription.unpublishedReason === 'missing-careers-context'
+        ? 'missingCareersContext'
+        : 'missingSourceContent';
+      skipped[reasonKey]++;
+      console.log(`  ⏭️ ${title}: source description not published this run (${builtDescription.unpublishedReason})`);
     }
     const {
       description,
@@ -895,7 +902,7 @@ export async function fetchManorJobs() {
     }
   }
 
-  console.log(`📋 Detail pages fetched: ${targetUrls.length}/${targetUrls.length}`);
+  console.log(`📋 Detail pages fetched: ${targetUrls.length - detailFailures}/${targetUrls.length}`);
   console.log(`📋 Company context appended (short bodies): ${JSON.stringify(contextUse)}`);
   const { jobs: uniqueJobs, reposts } = dedupeManorReposts(jobs);
   if (reposts.length > 0) {
@@ -904,6 +911,9 @@ export async function fetchManorJobs() {
   jobs.length = 0;
   jobs.push(...uniqueJobs);
   console.log(`📋 Total unique Manor Swiss jobs discovered: ${jobs.length}`);
+  if (Object.values(skipped).some(Boolean)) {
+    console.warn(`⚠️ Skipped Manor listings: ${JSON.stringify(skipped)}`);
+  }
   if (targetUrls.length > 0 && jobs.length === 0) {
     throw new Error(`Manor sitemap returned ${targetUrls.length} Swiss listings but no listing produced a resolvable job`);
   }

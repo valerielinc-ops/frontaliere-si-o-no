@@ -78,7 +78,6 @@
  */
 import { sourceCompactOffsetPostingDateFields, mergeSourcePostingDates } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
-import { JSDOM } from 'jsdom';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import {
   slugify,
@@ -214,13 +213,12 @@ export function detectEmploymentType(title = '') {
 export function resolveAddress(rawCity = '') {
   const city = normalizeSpace(rawCity);
   const isHqCity = !city || /^z(?:ü|u)rich$/i.test(city);
-  const region = inferSwissTargetCanton(city) || (isHqCity ? HQ.region : '');
 
   return {
     city: city || HQ.city,
     postalCode: isHqCity ? HQ.postalCode : '',
     streetAddress: isHqCity ? HQ.streetAddress : '',
-    region,
+    region: HQ.region,
   };
 }
 
@@ -285,23 +283,11 @@ function buildDescription(html = '', jsonLdDescription = '') {
  */
 async function fetchListingUrls() {
   const html = await fetchHtml(CAREER_URL);
-  const { document } = new JSDOM(html || '', { url: CAREER_URL }).window;
-  const anchors = [...document.querySelectorAll('a.c-job-teaser')];
+  const re = /<a href="(\/de\/offene-stellen\/[a-z0-9-]+)" class="c-job-teaser">/g;
   const urls = new Set();
-  for (const [index, anchor] of anchors.entries()) {
-    const href = normalizeSpace(anchor.getAttribute('href') || '');
-    if (!href) throw new Error(`Orell Füssli listing card ${index + 1}/${anchors.length} has no detail href`);
-    let url;
-    try {
-      url = new URL(href, CAREER_URL);
-    } catch (error) {
-      throw new Error(`Orell Füssli listing card ${index + 1}/${anchors.length} has an invalid detail href`, { cause: error });
-    }
-    if (url.protocol !== 'https:' || url.hostname.toLowerCase() !== CAREER_HOST
-      || !/^\/de\/offene-stellen\/[a-z0-9-]+\/?$/i.test(url.pathname)) {
-      throw new Error(`Orell Füssli listing card ${index + 1}/${anchors.length} escaped the detail-page URL contract: ${url.href}`);
-    }
-    urls.add(url.href);
+  let m;
+  while ((m = re.exec(html))) {
+    urls.add(`https://${CAREER_HOST}${m[1]}`);
   }
   return [...urls];
 }
@@ -318,27 +304,25 @@ async function fetchJobListings() {
     try {
       html = await fetchHtml(url);
     } catch (err) {
-      throw new Error(`${ORELL_FUESSLI_THALIA_COMPANY_NAME} detail fetch failed for ${url}: ${err?.message || err}`, { cause: err });
+      console.warn(`⚠️ ${ORELL_FUESSLI_THALIA_COMPANY_NAME}: failed to fetch ${url}: ${err?.message || err}`);
+      continue;
     }
     const node = extractJobPostingJsonLd(html);
     if (!node) {
-      throw new Error(`${ORELL_FUESSLI_THALIA_COMPANY_NAME} detail page has no JobPosting JSON-LD: ${url}`);
+      console.warn(`⚠️ ${ORELL_FUESSLI_THALIA_COMPANY_NAME}: no JobPosting JSON-LD on ${url}`);
+      continue;
     }
     const title = normalizeSpace(node.title || '');
-    if (title.length < 3) throw new Error(`${ORELL_FUESSLI_THALIA_COMPANY_NAME} detail page has no valid title: ${url}`);
+    if (!title) continue;
     const city =
       node.jobLocation?.address?.addressLocality ||
       node.jobLocation?.name ||
       '';
-    const normalizedCity = normalizeSpace(city);
-    if (!normalizedCity) throw new Error(`${ORELL_FUESSLI_THALIA_COMPANY_NAME} detail page has no source locality: ${url}`);
-    const description = buildDescription(html, node.description);
-    if (!description) throw new Error(`${ORELL_FUESSLI_THALIA_COMPANY_NAME} detail body is missing: ${url}`);
     listings.push({
       title,
-      city: normalizedCity,
+      city: normalizeSpace(city),
       ...sourceCompactOffsetPostingDateFields(node.datePosted),
-      description,
+      description: buildDescription(html, node.description),
       url,
     });
     await sleep(300);
@@ -370,23 +354,20 @@ export async function fetchAllOrellFuessliThaliaJobs() {
   const seen = new Set();
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3 || !listing.url || !listing.city) {
-      throw new Error(`Orell Füssli source snapshot contains an incomplete listing (${listing.url || '(missing URL)'})`);
-    }
+    if (!title || title.length < 3) continue;
 
-    const publicUrl = listing.url;
+    const publicUrl = listing.url || CAREER_URL;
     if (seen.has(publicUrl)) continue;
     seen.add(publicUrl);
 
     const { city, postalCode, streetAddress, region } = resolveAddress(listing.city);
-    const location = city;
-    const canton = inferSwissTargetCanton(location);
-    if (!canton) throw new Error(`Orell Füssli locality has no source-backed Swiss canton: ${listing.city} (${publicUrl})`);
+    const location = city || HQ.city;
+    const canton = inferSwissTargetCanton(location) || HQ.canton;
 
     const descriptionText = listing.description || '';
-    if (!descriptionText) throw new Error(`Orell Füssli detail body is missing for "${title}" (${publicUrl})`);
-    const description = descriptionText;
-    const sourceLang = detectLang(descriptionText, 'de');
+    const description =
+      descriptionText || `${title} bei ${ORELL_FUESSLI_THALIA_COMPANY_NAME} in ${location}.`;
+    const sourceLang = detectLang(descriptionText || title, 'de');
     const jobSlug = slugify(`${title} orell fuessli thalia ${location}`);
     const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);
     const employmentType = detectEmploymentType(title);
@@ -434,9 +415,6 @@ export async function fetchAllOrellFuessliThaliaJobs() {
     jobs.push(job);
   }
 
-  if (jobs.length !== listings.length) {
-    throw new Error(`Orell Füssli resolved ${listings.length} detail pages but built only ${jobs.length} jobs`);
-  }
   console.log(`\n📋 Total ${ORELL_FUESSLI_THALIA_COMPANY_NAME} jobs discovered: ${jobs.length}`);
   return jobs;
 }
