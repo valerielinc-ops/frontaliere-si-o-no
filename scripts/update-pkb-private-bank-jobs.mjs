@@ -156,6 +156,14 @@ async function fetchAndParsePkbJobs(summaryCounts = null) {
       continue;
     }
     parsedDetailCount += 1;
+    if (!listingJob.id || detail.sourceId !== listingJob.id) {
+      detailFailures.push(listingJob.url);
+      console.warn(
+        `  ⚠️ PKB detail identity mismatch `
+        + `(requested=${listingJob.id || 'missing'}, attested=${detail.sourceId || 'missing'}): ${listingJob.url}`,
+      );
+      continue;
+    }
     const job = buildPkbJob(listingJob.url, detail);
     const jobId = job ? extractPkbJobId(job.url) : '';
     if (!job || jobId !== listingJob.id || builtIds.has(jobId)) {

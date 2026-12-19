@@ -1064,17 +1064,25 @@ export async function crawlArca24Direct(summaryCounts = null) {
     });
     if (detail) {
       parsedDetailCount += 1;
-      // The detail response is the source observation for this job. Keep the
-      // clock capture in the runner, never inside buildLisJob's pure builder.
-      const job = buildLisJob(listing.url, detail, new Date());
-      const builtId = job ? extractLisJobId(job.url) : '';
-      if (job && listing.id && builtId === listing.id && !builtIds.has(builtId)) {
-        console.log(`  ✅ ${detail.title} → ${detail.location || 'unknown'} [${(detail.description || '').length} chars]`);
-        parsedJobs.push(job);
-        builtIds.add(builtId);
-      } else {
-        console.log(`  ⏭️  ${listing.title} → could not build a unique job with its Arca24 ID`);
+      if (!listing.id || detail.sourceId !== listing.id) {
+        console.log(
+          `  ⏭️  ${listing.title} → detail identity mismatch `
+          + `(requested=${listing.id || 'missing'}, attested=${detail.sourceId || 'missing'})`,
+        );
         detailFailedUrls.add(listing.url);
+      } else {
+        // The detail response is the source observation for this job. Keep the
+        // clock capture in the runner, never inside buildLisJob's pure builder.
+        const job = buildLisJob(listing.url, detail, new Date());
+        const builtId = job ? extractLisJobId(job.url) : '';
+        if (job && listing.id && builtId === listing.id && !builtIds.has(builtId)) {
+          console.log(`  ✅ ${detail.title} → ${detail.location || 'unknown'} [${(detail.description || '').length} chars]`);
+          parsedJobs.push(job);
+          builtIds.add(builtId);
+        } else {
+          console.log(`  ⏭️  ${listing.title} → could not build a unique job with its Arca24 ID`);
+          detailFailedUrls.add(listing.url);
+        }
       }
     } else {
       console.log(`  ⚠️  ${listing.url} → detail page parse failed`);

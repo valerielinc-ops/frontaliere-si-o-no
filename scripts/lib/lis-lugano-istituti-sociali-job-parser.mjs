@@ -41,6 +41,7 @@ import { crawledAtFromObservation } from './source-crawl-observation.mjs';
 import { locateTagByAttribute, extractBalancedTagBlock, stripInlineJsCode } from './hospital-custom-html-helpers.mjs';
 import { normalizeDescriptionBullets, stripScriptsAndStyles } from './crawler-template.mjs';
 import { readMetaContent } from './html-attr.mjs';
+import { extractArca24DetailId } from './arca24-detail-identity.mjs';
 import { sourcePostingDateFields, mergeSourcePostingDates } from './source-posting-date.mjs';
 
 const HQ = getCompanyDefaults('lis');
@@ -334,6 +335,7 @@ export function parseArca24DetailPage(html, pageUrl = '') {
   const company = orgMatch ? normalizeSpace(orgMatch[1]) : COMPANY_NAME;
 
   return {
+    sourceId: extractArca24DetailId(html, LIS_HOST),
     title,
     company,
     location,

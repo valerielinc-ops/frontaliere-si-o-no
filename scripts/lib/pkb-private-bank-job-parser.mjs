@@ -41,6 +41,7 @@ import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 import { locateTagByAttribute, extractBalancedTagBlock } from './hospital-custom-html-helpers.mjs';
 import { stripScriptsAndStyles } from './crawler-template.mjs';
 import { readMetaContent } from './html-attr.mjs';
+import { extractArca24DetailId } from './arca24-detail-identity.mjs';
 import { sourceLocaleDescription } from './source-locale-description.mjs';
 import { dropFabricatedDescription } from './drop-fabricated-description.mjs';
 
@@ -283,6 +284,7 @@ export function parsePkbDetailPage(html, pageUrl = '') {
   }
 
   return {
+    sourceId: extractArca24DetailId(html, PKB_HOST),
     title,
     location,
     streetAddress,
@@ -506,6 +508,11 @@ export async function fetchPkbJobs({ userAgent = DEFAULT_UA, timeoutMs = 15000 }
   for (const listingJob of listingJobs) {
     const detail = await fetchPkbDetailPage(listingJob.url, { userAgent, timeoutMs });
     if (!detail) throw new Error(`PKB Arca24 detail page failed to parse: ${listingJob.url}`);
+    if (!listingJob.id || detail.sourceId !== listingJob.id) {
+      throw new Error(
+        `PKB Arca24 detail did not attest requested source ID ${listingJob.id || '(missing)'}: ${listingJob.url}`,
+      );
+    }
     const job = buildPkbJob(listingJob.url, detail);
     if (!job || extractPkbJobId(job.url) !== listingJob.id) {
       throw new Error(`PKB Arca24 detail page did not produce a job with its source ID: ${listingJob.url}`);
