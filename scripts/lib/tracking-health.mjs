@@ -27,6 +27,12 @@ import { dateHourInZone, latestAvailableHour, parseDateHour, shiftDateHour } fro
 
 /** @typedef {{ sessions?: number, events?: number }} Ga4Hour */
 
+// Keep the replay horizon tied to the exact Cloudflare query windows used by
+// monitor-tracking-health.mjs. The oldest query bucket can be partial because
+// the windows end at the current minute, so replay excludes that one bucket.
+export const TRACKING_CF_WINDOW_HOURS = 23;
+export const TRACKING_CF_WINDOW_COUNT = 3;
+
 export const TRACKING_SIGNALS = Object.freeze({
   sessions: { label: 'Sessioni GA4 per ora', ga4: (h) => h.sessions || 0 },
   events: { label: 'Eventi GA4 per ora', ga4: (h) => h.events || 0 },
@@ -47,7 +53,7 @@ export const DEFAULT_CONFIG = Object.freeze({
   maxGa4Ratio: 0.6,
   // Cloudflare at or above this fraction of its own baseline = traffic stable.
   minCfRatio: 0.8,
-  // Past targets that must be clean before the issue is resolved.
+  // Complete, consecutive target hours after an alarm before it is resolved.
   recoveryRuns: 3,
   // A report whose latest row is older than this is stale, not a tracking verdict.
   maxGa4AgeHours: 6,
@@ -148,25 +154,70 @@ export function evaluateTracking({ ga4Hours, cfHours, currentHour, config = DEFA
  * Past targets are re-evaluated on the same data, so a skipped cron is no gap.
  */
 export function trackingDecision({ ga4Hours, cfHours, currentHour, config = DEFAULT_CONFIG }) {
-  const evaluation = evaluateTracking({ ga4Hours, cfHours, currentHour, config });
+  const replayHours = trackingTargetHistoryHours(config);
+  const history = [];
+  for (let back = replayHours - 1; back >= 0; back--) {
+    history.push(evaluateTracking({
+      ga4Hours,
+      cfHours,
+      currentHour: shiftDateHour(currentHour, -back),
+      config,
+    }));
+  }
+  const evaluation = history.at(-1);
   if (evaluation.alarms.length > 0) return { status: 'alarm', evaluation };
+
   const measured = (e) => e.checks.some((c) => c.status === 'ok');
   const pending = (e) => e.checks.some((c) => c.status === 'pending');
-  let anyMeasured = measured(evaluation);
-  let anyPending = pending(evaluation);
-  for (let back = 1; back < config.recoveryRuns; back++) {
-    const past = evaluateTracking({ ga4Hours, cfHours, currentHour: shiftDateHour(currentHour, -back), config });
-    if (past.alarms.length > 0) return { status: 'watching', evaluation, lastAlarmHour: past.targetHour };
-    anyMeasured ||= measured(past);
-    anyPending ||= pending(past);
+
+  // Replay retained target hours in order. A skipped scheduled run must not
+  // erase an alarm that is still inside its ordinary recovery window. Pending
+  // source data breaks the clean streak; it is never interpreted as zero.
+  let activeAlarmHour = null;
+  let cleanMeasuredHours = 0;
+  for (const past of history) {
+    if (past.alarms.length > 0) {
+      activeAlarmHour = past.targetHour;
+      cleanMeasuredHours = 0;
+      continue;
+    }
+    if (pending(past)) {
+      cleanMeasuredHours = 0;
+      continue;
+    }
+    if (!measured(past)) {
+      cleanMeasuredHours = 0;
+      continue;
+    }
+    if (activeAlarmHour !== null) {
+      cleanMeasuredHours++;
+      if (cleanMeasuredHours >= config.recoveryRuns) {
+        activeAlarmHour = null;
+        cleanMeasuredHours = 0;
+      }
+    }
   }
-  if (anyPending) return { status: 'pending', evaluation };
-  return { status: anyMeasured ? 'recovered' : 'quiet', evaluation };
+
+  if (activeAlarmHour !== null) return { status: 'watching', evaluation, lastAlarmHour: activeAlarmHour };
+
+  const recoveryWindow = history.slice(-config.recoveryRuns);
+  if (recoveryWindow.some(pending)) return { status: 'pending', evaluation };
+  return { status: recoveryWindow.some(measured) ? 'recovered' : 'quiet', evaluation };
 }
 
-/** Oldest hour any evaluation reads: widest baseline behind the oldest recovery target. */
+/** Number of retained target hours whose full same-hour baselines fit the CF query range. */
+export function trackingTargetHistoryHours(config = DEFAULT_CONFIG) {
+  const baselineHours = 24 * Math.max(...config.baselineDays);
+  const cfWindowHours = TRACKING_CF_WINDOW_HOURS * TRACKING_CF_WINDOW_COUNT;
+  // Subtract one for the potentially partial oldest hour, then include the
+  // target hour itself after accounting for its lag and full baseline span.
+  return Math.max(1, cfWindowHours - 1 - config.targetLag - baselineHours + 1);
+}
+
+/** Oldest hour needed for the earliest replay target's widest baseline. */
 export function earliestHourNeeded(currentHour, config = DEFAULT_CONFIG) {
-  return shiftDateHour(currentHour, -(config.targetLag + config.recoveryRuns - 1 + 24 * Math.max(...config.baselineDays)));
+  const oldestReplayBack = trackingTargetHistoryHours(config) - 1;
+  return shiftDateHour(currentHour, -(config.targetLag + oldestReplayBack + 24 * Math.max(...config.baselineDays)));
 }
 
 /** Issue body in the bl-planner card shape. Public repo: measurements stay private. */

@@ -23,6 +23,7 @@ import {
   earliestHourNeeded,
   evaluateTracking,
   trackingDecision,
+  trackingTargetHistoryHours,
 } from '../scripts/lib/tracking-health.mjs';
 import { fetchCfHours, runMonitor } from '../scripts/monitor-tracking-health.mjs';
 
@@ -91,6 +92,7 @@ describe('tracking decision', () => {
     t.ga4Hours['2026101512'] = { sessions: 10, events: 50 };
     delete t.cfHours['2026101512'];
     expect(evaluateTracking({ ...t, currentHour: CURRENT }).checks[0]).toMatchObject({ status: 'pending', reason: 'cloudflare_incomplete' });
+    expect(trackingDecision({ ...t, currentHour: CURRENT }).status).toBe('pending');
   });
 
   it('skips night-volume slots and missing baselines', () => {
@@ -114,14 +116,30 @@ describe('tracking decision', () => {
     expect(trackingDecision({ ...t, currentHour: '2026101519' }).status).toBe('recovered');
   });
 
+  it('replays an alarm beyond the old lookback across a pending hour, then recovers after three complete clean targets', () => {
+    const t = days();
+    for (let k = '2026101515'; k <= '2026101516'; k = shiftDateHour(k, 1)) {
+      t.ga4Hours[k] = { sessions: 200, events: 1500 };
+      t.cfHours[k] = 900;
+    }
+    // This target was outside current + 2 previous targets. A missing edge row
+    // is pending, so the replay cannot count across it as a clean zero.
+    t.ga4Hours['2026101509'] = { sessions: 20, events: 100 };
+    delete t.cfHours['2026101511'];
+
+    expect(trackingDecision({ ...t, currentHour: '2026101514' }).status).toBe('watching');
+    expect(trackingDecision({ ...t, currentHour: '2026101516' }).status).toBe('recovered');
+  });
+
   it('detects at the first hourly run whose target is the broken hour', () => {
     const t = days();
     t.ga4Hours['2026101512'] = { sessions: 20, events: 100 };
     expect(trackingDecision({ ...t, currentHour: '2026101514' }).status).toBe('alarm');
   });
 
-  it('reads back far enough for the widest baseline', () => {
-    expect(earliestHourNeeded('2026101514') <= shiftDateHour('2026101514', -2 - 2 - 48)).toBe(true);
+  it('replays every full target hour comparable inside the Cloudflare retention window', () => {
+    expect(trackingTargetHistoryHours()).toBe(19);
+    expect(earliestHourNeeded('2026101514')).toBe(shiftDateHour('2026101514', -2 - 18 - 48));
   });
 });
 
