@@ -292,6 +292,7 @@ function isSwissJob(rawJob) {
  */
 async function fetchAllRawJobs() {
   const collected = [];
+  const seenIds = new Set();
   let totalHits = null;
   let page = 0;
   let complete = false;
@@ -336,6 +337,15 @@ async function fetchAllRawJobs() {
           + `expected ${Math.max(0, expectedPageSize)} to cover totalHits=${totalHits}.`,
         );
       }
+    }
+    for (const job of block.jobs) {
+      if (!job || typeof job !== 'object') {
+        throw new Error(`MSC Phenom page ${page} contains a malformed job record.`);
+      }
+      const id = String(job.jobSeqNo ?? job.jobId ?? '').trim();
+      if (!id) throw new Error(`MSC Phenom page ${page} contains a job without a stable jobSeqNo/jobId.`);
+      if (seenIds.has(id)) throw new Error(`MSC Phenom repeated job ${id} while paginating.`);
+      seenIds.add(id);
     }
 
     if (totalHits === null) {

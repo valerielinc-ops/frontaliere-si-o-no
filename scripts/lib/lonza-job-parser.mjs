@@ -138,6 +138,7 @@ async function fetchJson(url, options = {}) {
 
 async function listSwissJobs(requestContext) {
   const allPostings = [];
+  const seenExternalPaths = new Set();
   let offset = 0;
   let pages = 0;
   const limit = 20;
@@ -165,6 +166,14 @@ async function listSwissJobs(requestContext) {
     }
 
     const pagePostings = data.jobPostings;
+    for (const posting of pagePostings) {
+      const externalPath = String(posting?.externalPath || '').trim();
+      if (!externalPath) throw new Error(`Lonza Workday listing at offset=${offset} has no externalPath ID.`);
+      if (seenExternalPaths.has(externalPath)) {
+        throw new Error(`Lonza Workday repeated externalPath ${externalPath} while paginating.`);
+      }
+      seenExternalPaths.add(externalPath);
+    }
     const reportedTotal = data.total == null || data.total === '' ? null : Number(data.total);
     if (reportedTotal !== null && (!Number.isSafeInteger(reportedTotal) || reportedTotal < 0)) {
       throw new Error(`Lonza Workday returned an invalid total at offset=${offset}.`);
@@ -359,11 +368,12 @@ export async function fetchAllLonzaJobs() {
 
   const jobs = [];
   let withoutBody = 0;
+  const seenJobReqIds = new Set();
   // Workday attributes that tell two postings apart, kept out of the record.
   const advertisementKeys = new Map();
   for (const listing of listings) {
-    const externalPath = listing.externalPath;
-    if (!externalPath) continue;
+    const externalPath = String(listing.externalPath || '').trim();
+    if (!externalPath) throw new Error('Lonza Workday listing lost its validated externalPath ID.');
 
     console.log(`  📄 Fetching detail: ${listing.title}`);
     const detail = await fetchJobDetail(externalPath, requestContext);
@@ -371,9 +381,15 @@ export async function fetchAllLonzaJobs() {
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');
     if (!title || title.length < 3) {
-      console.log(`  ⏭️  Skipped — empty title`);
-      await new Promise((r) => setTimeout(r, 300));
-      continue;
+      throw new Error(`Lonza Workday listing ${externalPath} has no usable title.`);
+    }
+    const jobReqId = info.jobReqId || (listing.bulletFields || [])[0] || '';
+    if (jobReqId) {
+      const normalizedJobReqId = String(jobReqId).trim();
+      if (seenJobReqIds.has(normalizedJobReqId)) {
+        throw new Error(`Lonza Workday repeated requisition ID ${normalizedJobReqId} across listing records.`);
+      }
+      seenJobReqIds.add(normalizedJobReqId);
     }
 
  // listSwissJobs() already scoped this listing to Switzerland via a
@@ -435,7 +451,6 @@ export async function fetchAllLonzaJobs() {
     const jobSlug = slugify(title, 'lonza-ch');
     const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);
     const employmentType = detectEmploymentType(info.timeType || '');
-    const jobReqId = info.jobReqId || (listing.bulletFields || [])[0] || '';
 
     // ParsedJob contract: only set source-locale fields.
     // Other locales are filled by mergePreserveLocaleData (preserves previous runs)

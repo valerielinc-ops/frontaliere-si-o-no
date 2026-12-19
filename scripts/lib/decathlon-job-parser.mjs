@@ -152,6 +152,7 @@ async function fetchJobListings() {
   let page = 1;
   let total = null;
   let complete = false;
+  const seenSlugs = new Set();
 
   // Hard cap on pages as a safety net (count is ~72; PAGE_LIMIT=200 fits in 1).
   while (page <= MAX_PAGES) {
@@ -179,6 +180,12 @@ async function fetchJobListings() {
     }
     if (items.length > PAGE_LIMIT) {
       throw new Error(`Decathlon returned ${items.length} listings for a ${PAGE_LIMIT}-item page.`);
+    }
+    for (const item of items) {
+      const slug = String(item?.url || '').trim();
+      if (!slug) throw new Error(`Decathlon listing page ${page} contains a row without a stable URL slug.`);
+      if (seenSlugs.has(slug)) throw new Error(`Decathlon repeated listing slug ${slug} while paginating.`);
+      seenSlugs.add(slug);
     }
 
     collected.push(...items);
@@ -279,11 +286,12 @@ export async function fetchAllDecathlonJobs() {
   const seen = new Set();
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) throw new Error('Decathlon listing is missing a usable title.');
 
     // url slug is the stable per-ad identifier; build the public detail URL.
     const slug = String(listing.url || '').trim();
-    if (!slug || seen.has(slug)) continue;
+    if (!slug) throw new Error('Decathlon listing is missing its stable URL slug.');
+    if (seen.has(slug)) throw new Error(`Decathlon repeated listing slug ${slug} before mapping.`);
     seen.add(slug);
     const publicUrl = `${DETAIL_URL_PREFIX}${slug}`;
 

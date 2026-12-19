@@ -162,8 +162,9 @@ async function fetchJobListings() {
       throw new Error(`Sika returned ${items.length} listings for a ${PAGE_STEP}-item page.`);
     }
     for (const item of items) {
-      const jobUrl = item?.url || '';
-      if (!jobUrl || seen.has(jobUrl) || !isTrustedDomain(jobUrl)) continue;
+      const jobUrl = String(item?.url || '').trim();
+      if (!jobUrl || !isTrustedDomain(jobUrl)) continue;
+      if (seen.has(jobUrl)) throw new Error(`Sika repeated listing URL ${jobUrl} while paginating.`);
       seen.add(jobUrl);
       listings.push({
         title: item.title || '',

@@ -449,8 +449,13 @@ async function enrichAlpiqJobDescription(job, timeoutMs) {
  * Fetch all pages of Alpiq job listings.
  */
 export async function fetchAlpiqListingPages(maxPages = 10, timeoutMs = 15000) {
+  if (!Number.isSafeInteger(maxPages) || maxPages <= 0) {
+    throw new Error('Alpiq pagination requires a positive integer maxPages value.');
+  }
   const allJobs = [];
   const seen = new Set();
+  let previousPageSignature = null;
+  let complete = false;
   for (let page = 1; page <= maxPages; page++) {
     const url = alpiqListingPageUrl(page);
     const controller = new AbortController();
@@ -461,31 +466,54 @@ export async function fetchAlpiqListingPages(maxPages = 10, timeoutMs = 15000) {
         headers: { Accept: 'text/html', 'User-Agent': UA },
         redirect: 'follow',
       });
-      if (!res.ok) break;
+      if (!res.ok) {
+        throw new Error(`Alpiq listing page ${page} failed with HTTP ${res.status}.`);
+      }
       const html = await res.text();
       if (looksLikeAntiBotChallenge(html)) {
-        // 200 status but a challenge page — parses to 0 jobs and is
-        // otherwise indistinguishable from genuine end-of-pagination. Skip
-        // this page rather than stopping the whole crawl on it.
-        console.warn(`   ⚠️ Alpiq page ${page}: anti-bot challenge page detected — skipping, continuing pagination.`);
-        continue;
+        throw new Error(`Alpiq listing page ${page} returned an anti-bot challenge.`);
       }
       // Parse the FULL page (all locations), not the Swiss-filtered subset, to
       // drive pagination: Alpiq interleaves non-Swiss postings, so a page with
       // zero Swiss jobs (e.g. page 1 = Praha/Madrid/Milano) must NOT stop the
       // crawl before later pages that do carry Swiss jobs.
       const pageJobs = parseAlpiqListingHtml(html, { swissOnly: false });
-      if (pageJobs.length === 0) break;
-      // Out-of-range page numbers are clamped to the last page and re-served, so
-      // a page that adds no new job ids means we've reached the end.
-      const fresh = pageJobs.filter((j) => !seen.has(j.jobId));
-      if (fresh.length === 0) break;
-      for (const j of fresh) {
+      const sourceIds = [...new Set(
+        [...html.matchAll(/<a\s+[^>]*href="\/career\/open-jobs\/your-application\/(\d+)/gi)]
+          .map((match) => match[1]),
+      )];
+      const parsedIds = new Set(pageJobs.map((job) => String(job.jobId)));
+      if (sourceIds.length !== parsedIds.size || sourceIds.some((id) => !parsedIds.has(id))) {
+        throw new Error(`Alpiq listing page ${page} has ${sourceIds.length} source IDs but ${pageJobs.length} parsed job records.`);
+      }
+      if (pageJobs.length === 0) {
+        const emptyState = /\b(?:no\s+(?:open\s+)?(?:jobs?|positions?|vacancies?)|keine\s+(?:offenen\s+)?(?:stellen|jobs)|aucun\s+(?:poste|emploi)|aucune\s+(?:offre|vacance))\b/i
+          .test(normalizeListingWhitespace(html));
+        if (!emptyState) throw new Error(`Alpiq listing page ${page} has no jobs and no explicit empty-state evidence.`);
+        complete = true;
+        break;
+      }
+
+      // The Sitecore route clamps out-of-range page numbers to the last page.
+      // An exact repeat of the preceding page is therefore the source's EOF
+      // signal; partial overlap or a repeated earlier page is ambiguous.
+      const pageSignature = sourceIds.join(',');
+      if (pageSignature === previousPageSignature) {
+        complete = true;
+        break;
+      }
+      const duplicateId = sourceIds.find((id) => seen.has(id));
+      if (duplicateId) {
+        throw new Error(`Alpiq listing page ${page} repeats job ${duplicateId} without being an exact final-page repeat.`);
+      }
+      for (const j of pageJobs) {
         seen.add(j.jobId);
         if (isSwissLocation(j.location)) {
           allJobs.push(await enrichAlpiqJobDescription(j, timeoutMs));
         }
       }
+      previousPageSignature = pageSignature;
+      if (page === maxPages) break;
     } catch (err) {
       console.warn(`\u26a0\ufe0f Failed to fetch Alpiq page ${page}: ${err.message}`);
       // A fetch failure is not the end of the listing: let the crawler pipeline
@@ -495,6 +523,10 @@ export async function fetchAlpiqListingPages(maxPages = 10, timeoutMs = 15000) {
     } finally {
       clearTimeout(timer);
     }
+  }
+
+  if (!complete) {
+    throw new Error(`Alpiq listing pagination reached the ${maxPages}-page safety cap without a complete-page signal.`);
   }
 
   return allJobs;

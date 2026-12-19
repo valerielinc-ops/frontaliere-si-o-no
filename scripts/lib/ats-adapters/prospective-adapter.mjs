@@ -33,6 +33,7 @@ export class ProspectiveAdapter {
       throw new Error('Prospective pagination requires positive integer `limit` and `maxPages` values.');
     }
     const jobs = [];
+    const seenIds = new Set();
     let offset = 0;
     let observedCount = 0;
     let total = null;
@@ -66,8 +67,16 @@ export class ProspectiveAdapter {
       observedCount += rawJobs.length;
 
       for (const raw of rawJobs) {
+        if (!raw || typeof raw !== 'object') {
+          throw new Error(`Prospective returned a malformed job row at offset=${offset}.`);
+        }
+        const id = String(raw.viewkey || raw.id || '').trim();
+        if (!id) throw new Error(`Prospective job row at offset=${offset} has no stable ID.`);
+        if (seenIds.has(id)) throw new Error(`Prospective repeated job ${id} while paginating.`);
+        seenIds.add(id);
         const mapped = this.mapJob(raw);
-        if (mapped) jobs.push(mapped);
+        if (!mapped) throw new Error(`Prospective job ${id} could not be mapped to a publishable record.`);
+        jobs.push(mapped);
       }
 
       offset += limit;

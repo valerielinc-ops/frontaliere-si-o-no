@@ -164,6 +164,7 @@ async function fetchJson(url, requestContext, options = {}) {
  */
 async function listSwissJobs(requestContext) {
   const allPostings = [];
+  const seenExternalPaths = new Set();
   let offset = 0;
   let pages = 0;
   const limit = 20;
@@ -190,6 +191,14 @@ async function listSwissJobs(requestContext) {
     }
 
     const pagePostings = data.jobPostings;
+    for (const posting of pagePostings) {
+      const externalPath = String(posting?.externalPath || '').trim();
+      if (!externalPath) throw new Error(`Siegfried Workday listing at offset=${offset} has no externalPath ID.`);
+      if (seenExternalPaths.has(externalPath)) {
+        throw new Error(`Siegfried Workday repeated externalPath ${externalPath} while paginating.`);
+      }
+      seenExternalPaths.add(externalPath);
+    }
     const reportedTotal = data.total == null || data.total === '' ? null : Number(data.total);
     if (reportedTotal !== null && (!Number.isSafeInteger(reportedTotal) || reportedTotal < 0)) {
       throw new Error(`Siegfried Workday returned an invalid total at offset=${offset}.`);
@@ -320,9 +329,10 @@ async function fetchAllSiegfriedJobsWithContext(requestContext) {
   console.log(`  📋 Swiss job listings found: ${listings.length}`);
 
   const jobs = [];
+  const seenJobReqIds = new Set();
   for (const listing of listings) {
-    const externalPath = listing.externalPath;
-    if (!externalPath) continue;
+    const externalPath = String(listing.externalPath || '').trim();
+    if (!externalPath) throw new Error('Siegfried Workday listing lost its validated externalPath ID.');
 
     console.log(`  📄 Fetching detail: ${listing.title}`);
     const detail = await fetchJobDetail(externalPath, requestContext);
@@ -330,9 +340,15 @@ async function fetchAllSiegfriedJobsWithContext(requestContext) {
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');
     if (!title || title.length < 3) {
-      console.log(`  ⏭️  Skipped — empty title`);
-      await new Promise((r) => setTimeout(r, 300));
-      continue;
+      throw new Error(`Siegfried Workday listing ${externalPath} has no usable title.`);
+    }
+    const jobReqId = info.jobReqId || (listing.bulletFields || [])[0] || '';
+    if (jobReqId) {
+      const normalizedJobReqId = String(jobReqId).trim();
+      if (seenJobReqIds.has(normalizedJobReqId)) {
+        throw new Error(`Siegfried Workday repeated requisition ID ${normalizedJobReqId} across listing records.`);
+      }
+      seenJobReqIds.add(normalizedJobReqId);
     }
 
     // The country facet accepts a req when ANY cross-posted location is Swiss.
@@ -370,7 +386,6 @@ async function fetchAllSiegfriedJobsWithContext(requestContext) {
     const jobSlug = slugify(`${title} siegfried ch`);
     const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);
     const employmentType = detectEmploymentType(info.timeType || '');
-    const jobReqId = info.jobReqId || (listing.bulletFields || [])[0] || '';
     const hiringOrg = detail?.hiringOrganization?.name || SIEGFRIED_COMPANY_NAME;
 
     const job = {
