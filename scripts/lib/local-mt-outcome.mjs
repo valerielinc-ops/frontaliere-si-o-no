@@ -8,11 +8,14 @@
  * `local-mt-mopup.mjs` con zero riuscite esce 0 per non toccare le slice. Nessun
  * allarme e coda di traduzione in crescita per due giorni.
  *
- * CONTRATTO. `local-mt-mopup.mjs` aggiunge una riga JSONL per ogni passata a
- * `LOCAL_MT_OUTCOME_PATH` (se la variabile e' impostata); un passo finale del job,
- * eseguito DOPO il commit del lavoro degli altri fornitori, legge il file con
- * `scripts/ci/check-local-mt-outcome.mjs` e fallisce se `evaluateLocalMtOutcome`
- * dice `fail`. Senza file (passo saltato, Argos spento) non c'e' nulla da giudicare.
+ * CONTRATTO. Ogni processo `local-mt-mopup.mjs` aggiunge UNA riga JSONL a
+ * `LOCAL_MT_OUTCOME_PATH` quando finisce (anche con zero richieste, a secco o
+ * dopo un'eccezione). Un passo finale del job, eseguito DOPO il commit del lavoro
+ * degli altri fornitori, legge il file con `scripts/ci/check-local-mt-outcome.mjs`.
+ * La prova e' obbligatoria: file mancante, illeggibile, con righe malformate o con
+ * meno righe dei passi mop-up eseguiti = giudizio impossibile = rosso. Un Argos
+ * legittimamente saltato (tutti i passi mop-up `skipped`) e' l'unico caso senza
+ * prova richiesta, e lo decide il workflow, non il file.
  */
 import fs from 'node:fs';
 
@@ -20,6 +23,15 @@ import fs from 'node:fs';
 export const MIN_JUDGED_REQUESTS = 20;
 /** Quota di richieste fallite oltre la quale la run e' rossa (0-1). */
 export const MAX_FAILED_SHARE = 0.5;
+
+/** Passate chiuse senza lavoro da giudicare: niente in coda, a secco, budget esaurito. */
+export const SKIP_REASONS = Object.freeze(['dry-run', 'no-batch']);
+
+/** Il worker non e' partito, e' uscito con errore o il processo e' andato in eccezione. */
+export function isWorkerErrorReason(reason) {
+  const text = String(reason || '');
+  return text === 'spawn-error' || text === 'crashed' || text.startsWith('worker-exit');
+}
 
 export function recordLocalMtOutcome({ requests, ok, failed, reason = 'completed' }, env = process.env) {
   const target = String(env?.LOCAL_MT_OUTCOME_PATH || '').trim();
@@ -33,23 +45,32 @@ export function recordLocalMtOutcome({ requests, ok, failed, reason = 'completed
       reason,
     })}\n`);
     return true;
-  } catch {
-    // The ledger is a convenience for the CI guard; it must never break a mop-up.
+  } catch (err) {
+    // Never break a mop-up for the ledger, but never hide it either: the final
+    // CI step fails when the proof of the pass is missing.
+    console.error(`::warning::[local-mt-outcome] impossibile scrivere ${target}: ${err?.message || err}`);
     return false;
   }
 }
 
+/**
+ * @returns {{entries: object[], malformed: number}} righe valide e numero di righe scartate
+ */
 export function parseLocalMtOutcome(text) {
   const entries = [];
+  let malformed = 0;
   for (const line of String(text || '').split('\n')) {
     const trimmed = line.trim();
     if (!trimmed) continue;
     try {
       const row = JSON.parse(trimmed);
-      if (row && typeof row === 'object') entries.push(row);
-    } catch { /* riga illeggibile: ignorata */ }
+      const valid = row && typeof row === 'object' && !Array.isArray(row)
+        && ['requests', 'ok', 'failed'].every((key) => Number.isFinite(Number(row[key])));
+      if (valid) entries.push(row);
+      else malformed++;
+    } catch { malformed++; }
   }
-  return entries;
+  return { entries, malformed };
 }
 
 /**
@@ -63,29 +84,64 @@ export function evaluateLocalMtOutcome(entries, {
   let requests = 0;
   let ok = 0;
   let failed = 0;
+  let workerError = null;
   for (const entry of entries || []) {
-    requests += Math.max(0, Number(entry?.requests) || 0);
-    ok += Math.max(0, Number(entry?.ok) || 0);
-    failed += Math.max(0, Number(entry?.failed) || 0);
+    const entryRequests = Math.max(0, Number(entry?.requests) || 0);
+    const entryOk = Math.max(0, Number(entry?.ok) || 0);
+    let entryFailed = Math.max(0, Number(entry?.failed) || 0);
+    if (isWorkerErrorReason(entry?.reason)) {
+      // A worker that did not start or died answered nothing: every request of the
+      // pass failed, whatever the ledger line says. Counting it as zero failures
+      // let a healthy pass 2a hide a broken pass 2c of thousands of requests.
+      entryFailed = Math.max(entryFailed, entryRequests - entryOk);
+      if (!workerError || entryRequests > workerError.requests) workerError = { reason: entry.reason, requests: entryRequests };
+    }
+    requests += entryRequests;
+    ok += entryOk;
+    failed += entryFailed;
   }
   // Le richieste senza risposta (worker fermato dal budget di tempo) NON contano
   // come fallite: un mop-up lungo viene interrotto di proposito e consegna i
-  // risultati parziali. La quota si misura sulle richieste con una risposta; un
-  // worker che non ne ha data nessuna (ok === 0) e' coperto dalla regola sotto.
+  // risultati parziali. La quota si misura sulle richieste con una risposta.
   const answered = ok + failed;
   const failedShare = answered > 0 ? failed / answered : 0;
   const summary = `${ok} ok, ${failed} failed su ${requests} richieste`;
-  if (requests === 0) {
-    return { verdict: 'skip', requests, ok, failed, failedShare, message: 'Argos: nessuna richiesta in coda, niente da giudicare.' };
+  const result = (verdict, message) => ({ verdict, requests, ok, failed, failedShare, message });
+  if (workerError && (workerError.reason === 'crashed' || workerError.requests >= minRequests)) {
+    return result('fail', `Il worker Argos non ha concluso la passata (${workerError.reason}, ${workerError.requests} richieste; ${summary}).`);
   }
-  if (requests < minRequests) {
-    return { verdict: 'skip', requests, ok, failed, failedShare, message: `Argos: ${summary}, sotto la soglia di ${minRequests} richieste per un giudizio.` };
-  }
-  if (ok === 0) {
-    return { verdict: 'fail', requests, ok, failed, failedShare, message: `Argos non ha tradotto nulla (${summary}).` };
-  }
+  if (requests === 0) return result('skip', 'Argos: nessuna richiesta in coda, niente da giudicare.');
+  if (requests < minRequests) return result('skip', `Argos: ${summary}, sotto la soglia di ${minRequests} richieste per un giudizio.`);
+  if (ok === 0) return result('fail', `Argos non ha tradotto nulla (${summary}).`);
   if (failedShare > maxFailedShare) {
-    return { verdict: 'fail', requests, ok, failed, failedShare, message: `Argos ha fallito il ${Math.round(failedShare * 100)}% delle richieste con risposta (${summary}), oltre il ${Math.round(maxFailedShare * 100)}%.` };
+    return result('fail', `Argos ha fallito il ${Math.round(failedShare * 100)}% delle richieste con risposta (${summary}), oltre il ${Math.round(maxFailedShare * 100)}%.`);
   }
-  return { verdict: 'pass', requests, ok, failed, failedShare, message: `Argos: ${summary}.` };
+  return result('pass', `Argos: ${summary}.`);
+}
+
+/**
+ * Giudizio completo del passo finale: prova obbligatoria, poi verdetto.
+ *
+ * @param {{text: string|null, expectedPasses: number}} input
+ *   `text` = contenuto del registro (null se mancante o illeggibile);
+ *   `expectedPasses` = quanti passi mop-up sono girati (0 = Argos saltato).
+ * @returns {{exitCode:0|1, status:'skipped'|'invalid-proof'|'pass'|'fail', message:string}}
+ */
+export function judgeLocalMtOutcome({ text, expectedPasses }) {
+  if (expectedPasses <= 0 && text == null) {
+    return { exitCode: 0, status: 'skipped', message: 'Argos non e\' girato (tutti i passi mop-up saltati): niente da giudicare.' };
+  }
+  if (text == null) {
+    return { exitCode: 1, status: 'invalid-proof', message: `Prova dell'esito Argos non disponibile: registro mancante o illeggibile con ${expectedPasses || 1} passo/i mop-up eseguito/i.` };
+  }
+  const { entries, malformed } = parseLocalMtOutcome(text);
+  if (malformed > 0) {
+    return { exitCode: 1, status: 'invalid-proof', message: `Prova dell'esito Argos non valida: ${malformed} riga/he malformata/e nel registro (${entries.length} valida/e).` };
+  }
+  const needed = Math.max(1, expectedPasses);
+  if (entries.length < needed) {
+    return { exitCode: 1, status: 'invalid-proof', message: `Prova dell'esito Argos incompleta: ${entries.length} riga/he per ${needed} passo/i mop-up eseguito/i.` };
+  }
+  const verdict = evaluateLocalMtOutcome(entries);
+  return { exitCode: verdict.verdict === 'fail' ? 1 : 0, status: verdict.verdict === 'fail' ? 'fail' : 'pass', message: verdict.message };
 }

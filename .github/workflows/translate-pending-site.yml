@@ -634,6 +634,7 @@ jobs:
         if: inputs.skip_translate != true
         run: node scripts/log-translation-stats.mjs before
       - name: "Phase 2a: Local MT bulk translate (Argos)"
+        id: local_mt_bulk
         if: inputs.skip_translate != true && vars.LOCAL_MT_DISABLE != '1' && vars.TRANSLATE_ARGOS_FIRST_DISABLE != '1'
         continue-on-error: true
         env:
@@ -769,6 +770,7 @@ jobs:
         if: always() && steps.checkout.outcome == 'success' && inputs.skip_translate != true && (github.run_attempt == 1 || steps.recovery_guard.outcome == 'success')
         run: node scripts/scatter-jobs-to-slices.mjs
       - name: "Phase 2c mop-up: local MT (Argos Translate, in-process)"
+        id: local_mt_mopup
         if: always() && steps.checkout.outcome == 'success' && inputs.skip_translate != true && vars.LOCAL_MT_DISABLE != '1' && (github.run_attempt == 1 || steps.recovery_guard.outcome == 'success')
         continue-on-error: true
         env:
@@ -1073,10 +1075,14 @@ jobs:
         # published, so the red run only raises the existing failed-workflow alarm
         # (the next step files the issue). The mop-up steps are continue-on-error and
         # exit 0 with zero successes, which left 0 ok / 8638 failed (2026-12-18) and
-        # 0 ok / 12080 failed (2026-12-19) green.
+        # 0 ok / 12080 failed (2026-12-19) green. The proof is mandatory: a missing,
+        # unreadable, malformed or incomplete ledger fails the run too.
         if: always() && !cancelled() && steps.checkout.outcome == 'success' && inputs.skip_translate != true && vars.LOCAL_MT_DISABLE != '1' && (github.run_attempt == 1 || steps.recovery_guard.outcome == 'success')
         env:
           LOCAL_MT_OUTCOME_PATH: ${{ runner.temp }}/local-mt-outcome.jsonl
+          # `skipped` = that mop-up pass did not run, so it owes no line to the ledger.
+          LOCAL_MT_BULK_OUTCOME: ${{ steps.local_mt_bulk.outcome }}
+          LOCAL_MT_MOPUP_OUTCOME: ${{ steps.local_mt_mopup.outcome }}
         run: node scripts/ci/check-local-mt-outcome.mjs
       - name: Report failure to GitHub Issues
         if: always() && (failure() || steps.repair_stale_descriptions.outcome == 'failure') && (steps.site_checkout_primary.outcome == 'success' || steps.site_checkout_retry.outcome == 'success') && (github.run_attempt == 1 || steps.recovery_guard.outcome == 'success')

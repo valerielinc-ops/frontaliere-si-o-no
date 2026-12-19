@@ -108,6 +108,13 @@ import {
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { recordLocalMtOutcome } from './lib/local-mt-outcome.mjs';
 
+// True once this process wrote its line to the CI outcome ledger (one per process).
+let outcomeRecorded = false;
+function recordOutcome(entry) {
+  outcomeRecorded = true;
+  return recordLocalMtOutcome(entry);
+}
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
@@ -1491,6 +1498,12 @@ async function main() {
   const candidateRecorder = createSemanticCandidateRecorder();
   try {
     await runMopup({ dryRun, maxJobs, rollout, candidateRecorder });
+    // Every early return of the pass (nothing queued, dry run, budget exhausted)
+    // still owes the CI guard its line: a missing proof is a red run.
+    if (!outcomeRecorded) recordOutcome({ requests: 0, ok: 0, failed: 0, reason: dryRun ? 'dry-run' : 'no-batch' });
+  } catch (err) {
+    if (!outcomeRecorded) recordOutcome({ requests: 0, ok: 0, failed: 0, reason: 'crashed' });
+    throw err;
   } finally {
     reportSemanticTelemetry(rollout.snapshot());
     reportSemanticCandidates(candidateRecorder.snapshot());
@@ -1768,7 +1781,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
   const bufOverflow = proc.error?.code === 'ENOBUFS';
   if (proc.error && !timedOut && !bufOverflow) {
     console.error(`❌ [local-mt] Failed to spawn Python worker: ${proc.error.message}`);
-    recordLocalMtOutcome({ requests: requests.length, ok: 0, failed: 0, reason: 'spawn-error' });
+    recordOutcome({ requests: requests.length, ok: 0, failed: requests.length, reason: 'spawn-error' });
     process.exitCode = 1;
     return;
   }
@@ -1781,7 +1794,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
     console.warn(`⚠️  [local-mt] Python worker stdout exceeded 256 MB maxBuffer — parsing captured partial results. Consider reducing --max-jobs or LOCAL_MT_MAX_JOBS.`);
   } else if (proc.status !== 0) {
     console.error(`❌ [local-mt] Python worker exited with status ${proc.status}.`);
-    recordLocalMtOutcome({ requests: requests.length, ok: 0, failed: 0, reason: `worker-exit-${proc.status}` });
+    recordOutcome({ requests: requests.length, ok: 0, failed: requests.length, reason: `worker-exit-${proc.status}` });
     process.exitCode = 1;
     return;
   }
@@ -1806,7 +1819,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
   // CI guard (scripts/ci/check-local-mt-outcome.mjs): with zero or mostly failed
   // translations this step still exits 0 and leaves the slices untouched, so the
   // run would stay green. Record the verdict inputs for the job's final step.
-  recordLocalMtOutcome({ requests: requests.length, ok: okCount, failed: errCount, reason: timedOut ? 'timeout' : 'completed' });
+  recordOutcome({ requests: requests.length, ok: okCount, failed: errCount, reason: timedOut ? 'timeout' : 'completed' });
 
   if (okCount === 0) {
     console.log('⚠️  [local-mt] Zero successful translations — leaving slices untouched.');

@@ -8,6 +8,7 @@ import {
   MAX_FAILED_SHARE,
   MIN_JUDGED_REQUESTS,
   evaluateLocalMtOutcome,
+  judgeLocalMtOutcome,
   parseLocalMtOutcome,
   recordLocalMtOutcome,
 } from '../scripts/lib/local-mt-outcome.mjs';
@@ -50,6 +51,35 @@ describe('evaluateLocalMtOutcome', () => {
     expect(evaluateLocalMtOutcome([{ requests: 400, ok: 0, failed: 0, reason: 'worker-exit-1' }]).verdict).toBe('fail');
   });
 
+  it('does not let a healthy pass hide a broken one (reviewer acceptance case)', () => {
+    const spawn = evaluateLocalMtOutcome([
+      { requests: 1, ok: 1, failed: 0 },
+      { requests: 1000, ok: 0, failed: 0, reason: 'spawn-error' },
+    ]);
+    expect(spawn.verdict).toBe('fail');
+    expect(spawn.failed).toBe(1000);
+    expect(evaluateLocalMtOutcome([
+      { requests: 5000, ok: 4990, failed: 10 },
+      { requests: 300, ok: 0, failed: 0, reason: 'worker-exit-1' },
+    ]).verdict).toBe('fail');
+  });
+
+  it('fails any crash of the pass, and a worker error counts as failures even on a small batch', () => {
+    expect(evaluateLocalMtOutcome([{ requests: 0, ok: 0, failed: 0, reason: 'crashed' }]).verdict).toBe('fail');
+    const small = evaluateLocalMtOutcome([
+      { requests: 9, ok: 0, failed: 0, reason: 'spawn-error' },
+      { requests: 2, ok: 2, failed: 0 },
+    ]);
+    expect(small.failed).toBe(9);
+    expect(small.verdict).toBe('skip');
+  });
+
+  it('keeps the legitimate no-work reasons verde', () => {
+    expect(evaluateLocalMtOutcome([{ requests: 0, ok: 0, failed: 0, reason: 'no-batch' }]).verdict).toBe('skip');
+    expect(evaluateLocalMtOutcome([{ requests: 0, ok: 0, failed: 0, reason: 'dry-run' }]).verdict).toBe('skip');
+    expect(evaluateLocalMtOutcome([{ requests: 6000, ok: 2500, failed: 20, reason: 'timeout' }]).verdict).toBe('pass');
+  });
+
   it('skips when there is nothing, or too little, to judge', () => {
     expect(evaluateLocalMtOutcome([]).verdict).toBe('skip');
     expect(evaluateLocalMtOutcome([{ requests: 0, ok: 0, failed: 0 }]).verdict).toBe('skip');
@@ -66,37 +96,99 @@ describe('outcome ledger and CLI', () => {
     const file = path.join(tmp, 'ledger.jsonl');
     expect(recordLocalMtOutcome({ requests: 40, ok: 0, failed: 40 }, { LOCAL_MT_OUTCOME_PATH: file })).toBe(true);
     expect(recordLocalMtOutcome({ requests: 10, ok: 9, failed: 1, reason: 'timeout' }, { LOCAL_MT_OUTCOME_PATH: file })).toBe(true);
-    const entries = parseLocalMtOutcome(fs.readFileSync(file, 'utf-8'));
+    const { entries, malformed } = parseLocalMtOutcome(fs.readFileSync(file, 'utf-8'));
+    expect(malformed).toBe(0);
     expect(entries).toHaveLength(2);
     expect(entries[1]).toMatchObject({ requests: 10, ok: 9, failed: 1, reason: 'timeout' });
   });
 
-  it('ignores unreadable lines', () => {
-    expect(parseLocalMtOutcome('not json\n{"requests":5,"ok":5,"failed":0}\n\n[1]\n')).toHaveLength(2);
+  it('counts malformed lines instead of silently dropping them', () => {
+    const parsed = parseLocalMtOutcome('not json\n{"requests":5,"ok":5,"failed":0}\n\n[1]\n{"requests":"x"}\n');
+    expect(parsed.entries).toHaveLength(1);
+    expect(parsed.malformed).toBe(3);
   });
 
-  const run = (arg?: string) => spawnSync(process.execPath, [path.join(ROOT, 'scripts/ci/check-local-mt-outcome.mjs'), ...(arg ? [arg] : [])], {
+  const run = (arg?: string, env: Record<string, string> = {}) => spawnSync(process.execPath, [path.join(ROOT, 'scripts/ci/check-local-mt-outcome.mjs'), ...(arg ? [arg] : [])], {
     encoding: 'utf-8',
-    env: { ...process.env, LOCAL_MT_OUTCOME_PATH: '', GITHUB_STEP_SUMMARY: '' },
+    env: { PATH: process.env.PATH ?? '', ...env },
+  });
+  const ledger = (name: string, lines: unknown[]) => {
+    const file = path.join(tmp, name);
+    fs.writeFileSync(file, lines.map((line) => (typeof line === 'string' ? line : JSON.stringify(line))).join('\n') + '\n');
+    return file;
+  };
+  const zero20 = { requests: 20, ok: 0, failed: 20, reason: 'completed' };
+
+  it('exits 1 when the ledger is missing and a pass ran (unwritable path, reviewer acceptance case)', () => {
+    const unwritable = path.join(tmp, 'no-such-dir', 'ledger.jsonl');
+    expect(recordLocalMtOutcome(zero20, { LOCAL_MT_OUTCOME_PATH: unwritable })).toBe(false);
+    const result = run(unwritable);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('::error title=Argos non traduce::');
+    expect(run(undefined, { LOCAL_MT_OUTCOME_PATH: unwritable }).status).toBe(1);
+    expect(run('', {}).status).toBe(1);
   });
 
-  it('exits 0 without a ledger (Argos did not run)', () => {
-    expect(run(path.join(tmp, 'missing.jsonl')).status).toBe(0);
-    expect(run().status).toBe(0);
+  it('exits 1 on a ledger of only malformed lines, or an empty one (reviewer acceptance case)', () => {
+    expect(run(ledger('garbage.jsonl', ['not json', '{broken', '[1,2]'])).status).toBe(1);
+    expect(run(ledger('empty.jsonl', [])).status).toBe(1);
+  });
+
+  it('exits 1 when any line is malformed even if a valid one is healthy', () => {
+    expect(run(ledger('mixed.jsonl', [{ requests: 9828, ok: 9814, failed: 14 }, 'half a line'])).status).toBe(1);
+  });
+
+  it('exits 1 when fewer lines than mop-up passes were recorded', () => {
+    const file = ledger('one-of-two.jsonl', [{ requests: 9828, ok: 9814, failed: 14 }]);
+    expect(run(file, { LOCAL_MT_BULK_OUTCOME: 'success', LOCAL_MT_MOPUP_OUTCOME: 'success' }).status).toBe(1);
+    expect(run(file, { LOCAL_MT_BULK_OUTCOME: 'success', LOCAL_MT_MOPUP_OUTCOME: 'skipped' }).status).toBe(0);
   });
 
   it('exits 1 with an error annotation when Argos translated nothing', () => {
-    const file = path.join(tmp, 'zero.jsonl');
-    fs.writeFileSync(file, `${JSON.stringify({ requests: 8638, ok: 0, failed: 8638, reason: 'completed' })}\n`);
-    const result = run(file);
+    const result = run(ledger('zero.jsonl', [{ requests: 8638, ok: 0, failed: 8638, reason: 'completed' }]));
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('::error title=Argos non traduce::');
   });
 
+  it('exits 1 on the reviewer case: a healthy pass 2a hiding a spawn failure of 1000 requests', () => {
+    const file = ledger('hidden.jsonl', [
+      { requests: 1, ok: 1, failed: 0, reason: 'completed' },
+      { requests: 1000, ok: 0, failed: 0, reason: 'spawn-error' },
+    ]);
+    expect(run(file, { LOCAL_MT_BULK_OUTCOME: 'success', LOCAL_MT_MOPUP_OUTCOME: 'success' }).status).toBe(1);
+  });
+
   it('exits 0 on a healthy ledger', () => {
-    const file = path.join(tmp, 'ok.jsonl');
-    fs.writeFileSync(file, `${JSON.stringify({ requests: 9828, ok: 9814, failed: 14, reason: 'completed' })}\n`);
+    const file = ledger('ok.jsonl', [{ requests: 9828, ok: 9814, failed: 14, reason: 'completed' }]);
     expect(run(file).status).toBe(0);
+  });
+
+  describe('Argos legitimately not running stays verde and distinguishable', () => {
+    it('every mop-up pass skipped (skip_translate, LOCAL_MT_DISABLE) needs no ledger', () => {
+      const missing = path.join(tmp, 'never-written.jsonl');
+      const result = run(missing, { LOCAL_MT_BULK_OUTCOME: 'skipped', LOCAL_MT_MOPUP_OUTCOME: 'skipped' });
+      expect(result.status).toBe(0);
+      expect(result.stdout).toContain('skipped');
+      expect(judgeLocalMtOutcome({ text: null, expectedPasses: 0 }).status).toBe('skipped');
+    });
+
+    it('only the Argos-first pass disabled (TRANSLATE_ARGOS_FIRST_DISABLE): one line is enough', () => {
+      const file = ledger('second-only.jsonl', [{ requests: 40, ok: 38, failed: 2, reason: 'completed' }]);
+      expect(run(file, { LOCAL_MT_BULK_OUTCOME: 'skipped', LOCAL_MT_MOPUP_OUTCOME: 'success' }).status).toBe(0);
+    });
+
+    it('nothing queued, dry run and exhausted budget write a skip line and stay verde', () => {
+      for (const reason of ['no-batch', 'dry-run']) {
+        const file = ledger(`empty-${reason}.jsonl`, [{ requests: 0, ok: 0, failed: 0, reason }]);
+        const result = run(file, { LOCAL_MT_BULK_OUTCOME: 'success', LOCAL_MT_MOPUP_OUTCOME: 'skipped' });
+        expect(result.status, reason).toBe(0);
+      }
+    });
+
+    it('a crash of the pass is not a legitimate skip', () => {
+      const file = ledger('crash.jsonl', [{ requests: 0, ok: 0, failed: 0, reason: 'crashed' }]);
+      expect(run(file).status).toBe(1);
+    });
   });
 });
 
@@ -139,6 +231,13 @@ describe('workflow and dependency contract', () => {
     expect(guard).toBeLessThan(text.indexOf('- name: Report failure to GitHub Issues'));
     const block = text.slice(guard, text.indexOf('- name: Report failure to GitHub Issues'));
     expect(block).toContain('node scripts/ci/check-local-mt-outcome.mjs');
+    // The mop-up outcomes tell the guard which passes owed a ledger line; the
+    // workflow-level `if` on the step carries skip_translate and LOCAL_MT_DISABLE.
+    expect(block).toContain('LOCAL_MT_BULK_OUTCOME: ${{ steps.local_mt_bulk.outcome }}');
+    expect(block).toContain('LOCAL_MT_MOPUP_OUTCOME: ${{ steps.local_mt_mopup.outcome }}');
+    expect(block).toContain("inputs.skip_translate != true && vars.LOCAL_MT_DISABLE != '1'");
+    expect(text).toMatch(/- name: "Phase 2a: Local MT bulk translate \(Argos\)"\n\s+id: local_mt_bulk\n/);
+    expect(text).toMatch(/- name: "Phase 2c mop-up: local MT \(Argos Translate, in-process\)"\n\s+id: local_mt_mopup\n/);
     expect(block).not.toMatch(/^\s*continue-on-error:/m);
     expect(block).toContain('if: always() && !cancelled()');
   });
