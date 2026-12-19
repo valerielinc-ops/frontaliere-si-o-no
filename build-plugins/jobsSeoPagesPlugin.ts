@@ -4449,16 +4449,20 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    claimedActiveJobPaths.add(key);
    const localeUrl = `${BASE_URL}${buildCanonicalJobDetailPath(locale, job, slug, jobCanton)}`;
    const effectiveLocaleUrl = resolveCanonicalUrl(slug, localeUrl);
-   const decision = {
-    canonicalUrl: localeUrl,
-    effectiveCanonicalUrl: effectiveLocaleUrl,
-    ...resolveSourceBackedLocaleIndexabilitySignals(job, locale),
-   };
+   const indexabilitySignals = resolveSourceBackedLocaleIndexabilitySignals(job, locale);
    if (job.needsRetranslation === true && isNewJobLocaleSitemapEligible(job, locale)
-       && isActiveJobLocaleIndexable(job, locale, decision) && !pendingNewJobLocOwner.has(localeUrl)) {
+       && isActiveJobLocaleIndexable(job, locale, {
+        canonicalUrl: localeUrl,
+        effectiveCanonicalUrl: effectiveLocaleUrl,
+        ...indexabilitySignals,
+       }) && !pendingNewJobLocOwner.has(localeUrl)) {
     pendingNewJobLocOwner.set(localeUrl, job);
    }
-   if (!isActiveJobLocaleSitemapEligible(job, locale, decision)) continue;
+   if (!isActiveJobLocaleSitemapEligible(job, locale, {
+    canonicalUrl: localeUrl,
+    effectiveCanonicalUrl: effectiveLocaleUrl,
+    ...indexabilitySignals,
+   })) continue;
    // The sitemap lists every locale (the IT build writes it for all four;
    // the EN/DE/FR pages live on their own locale shard). Internal links stay
    // limited to the locales this build renders (#14380).

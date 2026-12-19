@@ -82,7 +82,7 @@ export function isPendingJobLocaleContentEligible(
     detect: detectJobTitleLocaleDetails,
   })) return false;
 
-  const sourceValue = job.descriptionByLocale?.[source] || job.description;
+  const sourceValue = String(job.descriptionByLocale?.[source] || job.description || '');
   const substantial = description.length >= 120 && normalizeLocalizedValue(description) !== normalizeLocalizedValue(sourceValue);
   return !shouldDropLocalizedValue({
     value: description,
