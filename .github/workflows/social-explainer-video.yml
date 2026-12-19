@@ -321,9 +321,11 @@ jobs:
       # ANYWHERE ELSE (kit or ffmpeg install, the jobs dataset, a crash of the build
       # before its alarm, the queue commit and push) never reaches that code, or
       # reaches it and then loses the queue entries: same stable title, so one
-      # issue, deduplicated.
+      # issue, deduplicated. `steps.build.outcome == 'failure'` on its own too:
+      # under continue-on-error a failed build leaves the job green until the
+      # "Fail the run" step, and this condition must not depend on that order.
       - name: Raise the alarm when the run failed outside the build
-        if: failure() && env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_LIVE == 'true' && steps.build.outputs.alarm != 'raised'
+        if: (failure() || steps.build.outcome == 'failure') && env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_LIVE == 'true' && steps.build.outputs.alarm != 'raised'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

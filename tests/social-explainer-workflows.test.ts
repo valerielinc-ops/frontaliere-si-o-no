@@ -297,6 +297,8 @@ describe('social-explainer-video.yml', () => {
   it('raises the same alarm when a live run fails outside the build step', () => {
     const alarm = step('social-explainer-video.yml', /Raise the alarm when the run failed outside the build/);
     expect(alarm.if).toContain('failure()');
+    // a build that failed under continue-on-error leaves the job green: its outcome is enough on its own
+    expect(alarm.if).toContain("(failure() || steps.build.outcome == 'failure')");
     expect(alarm.if).toContain("env.SOCIAL_EXPLAINER_LIVE == 'true'");
     // the build step already raised it, with the failed checks, when it says so: never twice for one run
     expect(alarm.if).toContain("steps.build.outputs.alarm != 'raised'");

@@ -363,6 +363,8 @@ describe('QA: calcoli', () => {
       + 'numeri 8/8 (1 alla seconda trascrizione), loudness -14.5 LUFS (-14 ±1), picco -1.7/-1 dBTP, uniformi 0/0.3 s, lampeggi 0/6, durata 48.47 s (25-59)');
     // a failed number is counted as missing; a check that is absent is simply not listed
     expect(qa.qaMargins([{ name: 'numeri parlati = copione (trascrizione)', ok: false, expected: 8, recovered: 0, failed: [{}, {}] }])).toBe('numeri 6/8');
+    // a measure that is not a number is left out, never printed as NaN
+    expect(qa.qaMargins([{ name: 'loudness', ok: false, integratedLufs: -14.2, truePeakDb: Number.NaN }])).toBe('loudness -14.2 LUFS (-14 ±1)');
   });
 });
 

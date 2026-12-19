@@ -314,7 +314,8 @@ export function qaMargins(checks) {
     parts.push(`numeri ${numbers.expected - missed}/${numbers.expected}${numbers.recovered ? ` (${numbers.recovered} alla seconda trascrizione)` : ''}`);
   }
   const loud = by.get('loudness');
-  if (loud && Number.isFinite(loud.integratedLufs)) parts.push(`loudness ${round(loud.integratedLufs, 1)} LUFS (${LIMITS.lufs.target} ±${LIMITS.lufs.tolerance}), picco ${round(loud.truePeakDb, 1)}/${LIMITS.truePeakMaxDb} dBTP`);
+  if (loud && Number.isFinite(loud.integratedLufs)) parts.push(`loudness ${round(loud.integratedLufs, 1)} LUFS (${LIMITS.lufs.target} ±${LIMITS.lufs.tolerance})`);
+  if (loud && Number.isFinite(loud.truePeakDb)) parts.push(`picco ${round(loud.truePeakDb, 1)}/${LIMITS.truePeakMaxDb} dBTP`);
   const uniform = by.get('fotogrammi neri/uniformi');
   if (uniform && Number.isFinite(uniform.worstSec)) parts.push(`uniformi ${round(uniform.worstSec, 2)}/${LIMITS.uniformFrameMaxSec} s`);
   const flashes = by.get('lampeggi');
