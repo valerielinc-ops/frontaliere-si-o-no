@@ -95,7 +95,14 @@ function isEmptyPfisterBoard(html) {
   if (!form || !/<option\s+value=["']pfister["']/i.test(form)
     || !/<option\s+value=["']service["']/i.test(form)
     || /(?:href\s*=\s*["']?[^"'\s>]*\/pub\/|<td\b[^>]*\bclass=["']position["'])/i.test(body)) return false;
-  return completeElement(form, 'id=["\']resultLenght["\']')?.trim() === '';
+  const result = completeElement(form, 'id=["\']resultLenght["\']');
+  if (result === null) return false;
+
+  // Refline now renders an explicit zero message in this field instead of
+  // leaving it empty. Keep the evidence exact and tenant-scoped; a missing or
+  // changed count remains ambiguous and cannot authorize retiring jobs.
+  const resultText = htmlToText(result).replace(/\s+/g, ' ').trim();
+  return resultText === '' || /^Zurzeit sind keine Vakanzen verfügbar\.?$/i.test(resultText);
 }
 
 async function fetchSnapshotEvidence(url, accept, timeoutMs) {
