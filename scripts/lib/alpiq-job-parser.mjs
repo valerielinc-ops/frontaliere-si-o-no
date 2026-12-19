@@ -458,9 +458,9 @@ function collectAlpiqPageJobIds(html, page) {
     if (/^<\//.test(token[0])) {
       const listItem = listStack.pop();
       if (!listItem) throw new Error(`Alpiq listing page ${page} has an unmatched </li> tag.`);
-      if (listItem.isRecord && listItem.ids.size > 0) {
+      if (listItem.isRecord) {
         if (listItem.ids.size !== 1) {
-          throw new Error(`Alpiq listing page ${page} has multiple requisitions inside one job card.`);
+          throw new Error(`Alpiq listing page ${page} job card has ${listItem.ids.size} distinct requisition IDs; expected exactly one.`);
         }
         recordIds.push([...listItem.ids][0]);
       }
