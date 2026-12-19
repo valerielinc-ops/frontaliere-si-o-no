@@ -150,6 +150,28 @@ describe('SpontaneousChannelsSection', () => {
     }
   });
 
+  it('keeps the hub handoff through the auth-keyed board remount', async () => {
+    const id = file.channels[1].id;
+    const path = '/cerca-lavoro-ticino/';
+    const onApply = vi.fn();
+    storeSpontaneousBoardDraft(id, { desiredRole: 'Infermiere' });
+    window.history.replaceState(null, '', `${path}?spontanea=${id}`);
+
+    const { rerender } = render(
+      <SpontaneousChannelsSection key="anonymous" mode="search" offerAvailable offerReady={false} onApply={onApply} />,
+    );
+    await screen.findByRole('button', { name: 'jobBoard.spontaneous.filter' });
+    expect(window.location.search).toBe(`?spontanea=${id}`);
+    expect(onApply).not.toHaveBeenCalled();
+
+    rerender(<SpontaneousChannelsSection key="signed-in" mode="search" offerAvailable onApply={onApply} />);
+    expect((await screen.findByRole('textbox', { name: 'jobBoard.spontaneous.roleLabel' })).getAttribute('value')).toBe('Infermiere');
+    expect(screen.getByRole('button', { name: 'jobBoard.spontaneous.filter' }).getAttribute('aria-pressed')).toBe('true');
+    expect(onApply).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ id, desiredRole: 'Infermiere' }));
+    expect(window.location.pathname).toBe(path);
+    expect(window.location.search).toBe('');
+  });
+
   it.each(['expired', 'different'])('search: ignores a %s draft', async (scenario) => {
     const id = file.channels[1].id;
     const clock = vi.spyOn(Date, 'now').mockReturnValue(Date.now() - (scenario === 'expired' ? 11 * 60_000 : 0));
@@ -166,7 +188,7 @@ describe('SpontaneousChannelsSection', () => {
   it('JobBoard gates the lazy search section on the flag or the initial channel parameter', () => {
     const board = readFileSync('components/community/JobBoard.tsx', 'utf8');
     expect(board).toMatch(/const \[hasSpontaneousEntry\] = useState\(\(\) =>[\s\S]*?URLSearchParams\(window.location.search\).has\('spontanea'\)/);
-    expect(board).toMatch(/\{\(spontaneousApplicationsEnabled \|\| hasSpontaneousEntry\) && !companySlugFilter && \(\s*<Suspense[^>]*>\s*<SpontaneousChannelsSection mode="search"/);
+    expect(board).toMatch(/\{\(spontaneousApplicationsEnabled \|\| hasSpontaneousEntry\) && !companySlugFilter && \(\s*<Suspense[^>]*>\s*<SpontaneousChannelsSection\s+mode="search"/);
   });
 
   it.each(['unknown', 'expired', 'off'])('search: removes the query for an %s channel without opening anything', async (scenario) => {
@@ -200,6 +222,7 @@ describe('SpontaneousChannelsSection', () => {
     fireEvent.change(screen.getByLabelText(/jobBoard.spontaneous.roleLabel/), { target: { value: 'Infermiere' } });
     fireEvent.click(screen.getByRole('button', { name: 'jobBoard.spontaneous.cta' }));
     expect(onApply).toHaveBeenCalledTimes(1);
+    expect(window.location.pathname).toBe('/');
     expect(onApply.mock.calls[0][0]).toMatchObject({ applicationKind: 'spontaneous', desiredRole: 'Infermiere', company: 'Demo AG' });
   });
 
