@@ -360,7 +360,7 @@ describe('Capri Workday location resolution', () => {
     expect(offset20Attempts).toBe(1);
   });
 
-  it('fails closed on an identity-less row: the Swiss subset of the board would be unknowable', async () => {
+  it('skips an identity-less row while preserving the Workday pagination bound', async () => {
     const firstPage = {
       total: 21,
       jobPostings: Array.from({ length: 20 }, (_, index) => ({
@@ -384,9 +384,10 @@ describe('Capri Workday location resolution', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
 
-    await expect(listSwissJobs('Michael_Kors', 'Michael Kors'))
-      .rejects.toThrow(/no externalPath identity/);
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const jobs = await listSwissJobs('Michael_Kors', 'Michael Kors');
+
+    expect(jobs).toHaveLength(20);
+    expect(fetchMock).toHaveBeenCalledTimes(6);
   });
 });
 
