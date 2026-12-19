@@ -351,7 +351,7 @@ describe('draft mode', () => {
       throw new Error('verified Job-Room pre-read reached browser launch');
     });
     let actualPreread: Awaited<ReturnType<typeof readPortalRequirementsImpl>> | null = null;
-    const readPortalRequirements = vi.fn(async (ctx: any) => {
+    const readPortalRequirements = vi.fn(async (ctx: Parameters<typeof readPortalRequirementsImpl>[0]) => {
       actualPreread = await readPortalRequirementsImpl({
         ...ctx,
         launch: prereadLaunch,
