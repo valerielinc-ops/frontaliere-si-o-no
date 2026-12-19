@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { JSDOM, VirtualConsole } from 'jsdom';
+import { parse as parseHtml, serialize as serializeHtml } from 'parse5';
 import { buildJobSlug, normalizeSpace, stripHtml } from './crawler-template.mjs';
 import { buildLeverApiUrl, normalizeLeverJob } from './ats-clients/lever-client.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -14,9 +15,16 @@ import { TICINO_COMUNI_AGENT_TOKEN, TICINO_COMUNI_USER_AGENT } from './ticino-co
 const virtualConsole = new VirtualConsole();
 const spontaneous = /\b(?:auto.?candidatura|candidatur[ae] spontane[ae])\b/i;
 
-// Commenti e script passano cosi' come sono: un `<style>` citato dentro uno script non deve far cancellare il markup fino al `</style>` vero.
+// Toglie gli elementi style con il parser HTML (parse5): un `<style>` citato in uno script, in un commento o in una textarea e' testo, non un elemento.
 function withoutStyleElements(html) {
-  return String(html).replace(/<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script\s*>|<style\b[\s\S]*?<\/style\s*>/gi, (match) => (/^<style/i.test(match) ? '' : match));
+  const document = parseHtml(String(html));
+  const strip = (node) => {
+    if (node.childNodes) node.childNodes = node.childNodes.filter((child) => child.nodeName !== 'style');
+    for (const child of node.childNodes ?? []) strip(child);
+    if (node.content) strip(node.content);
+  };
+  strip(document);
+  return serializeHtml(document);
 }
 
 function withDocument(html, read) {

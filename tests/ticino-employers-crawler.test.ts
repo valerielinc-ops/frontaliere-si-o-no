@@ -146,3 +146,8 @@ it('toglie solo gli elementi style veri, non il testo `<style>` dentro uno scrip
   const html = '<script>const sample = "<style>";</script><div class="_text"><h2 class="wp-block-heading">Ruolo A</h2><p>desc A</p></div><style>.x{}</style >';
   expect(parseEmployerListings('ferrari-industria', html).map((row: { title: string }) => row.title)).toEqual(['Ruolo A']);
 });
+
+it('non perde il markup quando `<style>` compare come testo in una textarea o in un commento', () => {
+  const html = '<!-- <style> --><textarea><style></textarea><div class="_text"><h2 class="wp-block-heading">Ruolo A</h2><p>desc A</p></div><style>.x{}</style>';
+  expect(parseEmployerListings('ferrari-industria', html).map((row: { title: string }) => row.title)).toEqual(['Ruolo A']);
+});
