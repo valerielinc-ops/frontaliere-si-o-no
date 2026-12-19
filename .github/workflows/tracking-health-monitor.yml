@@ -120,6 +120,7 @@ jobs:
           set -euo pipefail
           node scripts/lib/github-issue-creator.mjs \
             --title "Tracking GA4: calo di sessioni o eventi con traffico edge stabile" \
+            --exact-title \
             --description-file tracking-health-issue.md \
             --priority 1 \
             --label Bug \
@@ -131,6 +132,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs --resolve \
             --title "Tracking GA4: calo di sessioni o eventi con traffico edge stabile" \
+            --exact-title \
             --workflow "${{ github.workflow }}" \
             --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 

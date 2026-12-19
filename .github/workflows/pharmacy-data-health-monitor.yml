@@ -160,11 +160,11 @@ jobs:
           EOF
           )
 
-          # Titolo stabile (nessun contatore dentro i primi 60 char): il dedup di
-          # github-issue-creator.mjs commenta sulla issue canonica invece di
-          # aprirne una nuova a ogni settimana in cui il numero si muove.
+          # Titolo stabile e identità completa: il monitor deduplica solo la sua
+          # issue esatta, senza associare titoli che ne condividono il prefisso.
           node scripts/lib/github-issue-creator.mjs \
             --title "[pharmacy-data-health] dato farmacie degradato (copertura/freschezza/fetch/conflitti)" \
+            --exact-title \
             --description "$body" \
             --priority 4 \
             --label content-quality \
@@ -188,6 +188,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs --resolve \
             --title "[pharmacy-data-health] dato farmacie degradato (copertura/freschezza/fetch/conflitti)" \
+            --exact-title \
             --workflow "${{ github.workflow }}" \
             --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           node scripts/lib/github-issue-creator.mjs --resolve \

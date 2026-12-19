@@ -23,6 +23,7 @@ import {
   earliestHourNeeded,
   evaluateTracking,
   trackingDecision,
+  trackingTargetHistoryHours,
 } from '../scripts/lib/tracking-health.mjs';
 import { fetchCfHours, runMonitor } from '../scripts/monitor-tracking-health.mjs';
 
@@ -40,6 +41,16 @@ function days(): { ga4Hours: Ga4; cfHours: Record<string, number> } {
     cfHours[k] = 900;
   }
   return { ga4Hours, cfHours };
+}
+
+function makeLowVolumeTarget(t: ReturnType<typeof days>, target: string) {
+  for (const daysBack of [1, 2]) {
+    const baseline = shiftDateHour(target, -24 * daysBack);
+    t.ga4Hours[baseline] = { sessions: 5, events: 20 };
+    t.cfHours[baseline] = 10;
+  }
+  t.ga4Hours[target] = { sessions: 200, events: 1500 };
+  t.cfHours[target] = 900;
 }
 
 describe('tracking decision', () => {
@@ -91,6 +102,7 @@ describe('tracking decision', () => {
     t.ga4Hours['2026101512'] = { sessions: 10, events: 50 };
     delete t.cfHours['2026101512'];
     expect(evaluateTracking({ ...t, currentHour: CURRENT }).checks[0]).toMatchObject({ status: 'pending', reason: 'cloudflare_incomplete' });
+    expect(trackingDecision({ ...t, currentHour: CURRENT }).status).toBe('pending');
   });
 
   it('skips night-volume slots and missing baselines', () => {
@@ -114,14 +126,65 @@ describe('tracking decision', () => {
     expect(trackingDecision({ ...t, currentHour: '2026101519' }).status).toBe('recovered');
   });
 
+  it('replays an alarm beyond the old lookback across a pending hour, then recovers after three complete clean targets', () => {
+    const t = days();
+    for (let k = '2026101515'; k <= '2026101516'; k = shiftDateHour(k, 1)) {
+      t.ga4Hours[k] = { sessions: 200, events: 1500 };
+      t.cfHours[k] = 900;
+    }
+    // This target was outside current + 2 previous targets. A missing edge row
+    // is pending, so the replay cannot count across it as a clean zero.
+    t.ga4Hours['2026101509'] = { sessions: 20, events: 100 };
+    delete t.cfHours['2026101511'];
+
+    expect(trackingDecision({ ...t, currentHour: '2026101514' }).status).toBe('watching');
+    expect(trackingDecision({ ...t, currentHour: '2026101516' }).status).toBe('recovered');
+  });
+
+  it('does not resolve from one clean target after the oldest retained alarm expires', () => {
+    const t = days();
+    t.ga4Hours['2026101419'] = { sessions: 20, events: 100 };
+    for (let k = '2026101515'; k <= '2026101518'; k = shiftDateHour(k, 1)) {
+      t.ga4Hours[k] = { sessions: 200, events: 1500 };
+      t.cfHours[k] = 900;
+    }
+    // Keep the alarm's successors incomplete until it falls outside the replay
+    // range; the latest three then contain only one comparable clean target.
+    for (let k = '2026101420'; k < '2026101512'; k = shiftDateHour(k, 1)) delete t.cfHours[k];
+    makeLowVolumeTarget(t, '2026101512');
+    makeLowVolumeTarget(t, '2026101513');
+
+    expect(trackingDecision({ ...t, currentHour: '2026101515' }).status).toBe('watching');
+    expect(trackingDecision({ ...t, currentHour: '2026101516' }).status).toBe('watching');
+    expect(trackingDecision({ ...t, currentHour: '2026101518' }).status).toBe('recovered');
+  });
+
+  it('does not reuse an earlier clean streak when later targets lack baselines', () => {
+    const t = days();
+    t.ga4Hours['2026101506'] = { sessions: 20, events: 100 };
+    t.ga4Hours['2026101515'] = { sessions: 200, events: 1500 };
+    t.ga4Hours['2026101516'] = { sessions: 200, events: 1500 };
+    for (const target of ['2026101513', '2026101514']) {
+      for (const daysBack of [1, 2]) {
+        const baseline = shiftDateHour(target, -24 * daysBack);
+        delete t.ga4Hours[baseline];
+        delete t.cfHours[baseline];
+      }
+    }
+
+    // Targets 07–09 clear the alarm, but the final targets are not comparable.
+    expect(trackingDecision({ ...t, currentHour: '2026101516' }).status).toBe('watching');
+  });
+
   it('detects at the first hourly run whose target is the broken hour', () => {
     const t = days();
     t.ga4Hours['2026101512'] = { sessions: 20, events: 100 };
     expect(trackingDecision({ ...t, currentHour: '2026101514' }).status).toBe('alarm');
   });
 
-  it('reads back far enough for the widest baseline', () => {
-    expect(earliestHourNeeded('2026101514') <= shiftDateHour('2026101514', -2 - 2 - 48)).toBe(true);
+  it('replays every full target hour comparable inside the Cloudflare retention window', () => {
+    expect(trackingTargetHistoryHours()).toBe(19);
+    expect(earliestHourNeeded('2026101514')).toBe(shiftDateHour('2026101514', -2 - 18 - 48));
   });
 });
 
@@ -151,6 +214,10 @@ describe('issue body and workflow', () => {
     expect(workflow).toContain("steps.monitor.outputs.status == 'recovered'");
     expect(workflow).toContain('--priority 1');
     expect(workflow).toContain('--label tracking-health-monitor');
+    const openStep = workflow.slice(workflow.indexOf('Open or update the tracking issue'), workflow.indexOf('Resolve the tracking issue after recovery'));
+    const resolveStep = workflow.slice(workflow.indexOf('Resolve the tracking issue after recovery'), workflow.indexOf('Cleanup credentials'));
+    expect(openStep).toContain('--exact-title');
+    expect(resolveStep).toContain('--exact-title');
     expect(workflow).toContain('Workflow Failure: ${{ github.workflow }}');
   });
 });

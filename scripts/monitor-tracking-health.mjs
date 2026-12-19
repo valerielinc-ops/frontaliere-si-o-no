@@ -21,7 +21,15 @@ import { pathToFileURL } from 'node:url';
 import { fetchHourlyPageRequests, resolveZoneId } from './lib/cf-analytics.mjs';
 import { GA4_READONLY_SCOPE, PRODUCTION_HOST_REGEXP, getServiceAccountToken, runGa4Report } from './lib/ga4-service-account.mjs';
 import { dateHourInZone, formatDateHour, parseDateHour } from './lib/revenue-signals.mjs';
-import { buildIssueBody, cfRowsToHours, DEFAULT_CONFIG, earliestHourNeeded, trackingDecision } from './lib/tracking-health.mjs';
+import {
+  buildIssueBody,
+  cfRowsToHours,
+  DEFAULT_CONFIG,
+  earliestHourNeeded,
+  TRACKING_CF_WINDOW_COUNT,
+  TRACKING_CF_WINDOW_HOURS,
+  trackingDecision,
+} from './lib/tracking-health.mjs';
 
 const ROW_LIMIT = 10_000;
 const isoDate = (key) => `${key.slice(0, 4)}-${key.slice(4, 6)}-${key.slice(6, 8)}`;
@@ -62,9 +70,16 @@ export async function fetchGa4Hours({ token, currentHour, config = DEFAULT_CONFI
 
 /** Cloudflare hourly human HTML requests for the windows that cover every hour the evaluation reads. */
 export async function fetchCfHours({ token, zoneId, now, fetchImpl = fetch }) {
-  // Three consecutive sub-day windows: the free plan keeps ~3 days of hourly rows.
-  const windows = [0, 1, 2].map((i) => new Date(now.getTime() - i * 23 * 3_600_000));
-  const results = await Promise.all(windows.map((until) => fetchHourlyPageRequests(token, zoneId, { hours: 23, until, fetchImpl })));
+  // These windows also bound the replay horizon in tracking-health.mjs.
+  const windows = Array.from(
+    { length: TRACKING_CF_WINDOW_COUNT },
+    (_, i) => new Date(now.getTime() - i * TRACKING_CF_WINDOW_HOURS * 3_600_000),
+  );
+  const results = await Promise.all(windows.map((until) => fetchHourlyPageRequests(
+    token,
+    zoneId,
+    { hours: TRACKING_CF_WINDOW_HOURS, until, fetchImpl },
+  )));
   const rows = results.flat();
   if (rows.length === 0) throw new Error('Cloudflare returned no hourly rows');
   return cfRowsToHours(rows);

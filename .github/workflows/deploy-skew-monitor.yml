@@ -136,6 +136,7 @@ jobs:
           set -euo pipefail
           node scripts/lib/github-issue-creator.mjs \
             --title "Deploy skew IT+CH: moduli JS incoerenti visti da utenti reali" \
+            --exact-title \
             --description "$(cat deploy-skew-issue.md)" \
             --priority 1 \
             --label Bug \
@@ -151,6 +152,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs --resolve \
             --title "Deploy skew IT+CH: moduli JS incoerenti visti da utenti reali" \
+            --exact-title \
             --workflow "${{ github.workflow }}" \
             --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 

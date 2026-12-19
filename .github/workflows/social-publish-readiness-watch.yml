@@ -217,6 +217,7 @@ jobs:
             ')"
             node scripts/lib/github-issue-creator.mjs \
               --title "$CH publishing setup requires owner action — Meta identity or credentials" \
+              --exact-title \
               --description "$(printf '%s\n' \
                 "## ⚠️ ${CH}: readiness needs owner verification" \
                 "" \
@@ -245,6 +246,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs --resolve \
             --title "instagram publishing setup requires owner action — Meta identity or credentials" \
+            --exact-title \
             --reason completed \
             --workflow "Social Publish Readiness Watch" \
             --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
@@ -261,6 +263,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs \
             --title "Social readiness monitor crashed: social-publish-readiness-watch failing" \
+            --exact-title \
             --description "The daily social readiness probe failed before producing a verdict, so a channel becoming publishable would no longer be detected." \
             --priority 3 \
             --workflow "Social Publish Readiness Watch" \
@@ -275,5 +278,6 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs --resolve \
             --title "Social readiness monitor crashed: social-publish-readiness-watch failing" \
+            --exact-title \
             --workflow "Social Publish Readiness Watch" \
             --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
