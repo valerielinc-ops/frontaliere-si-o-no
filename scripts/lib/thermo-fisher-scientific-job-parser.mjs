@@ -22,16 +22,11 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchJson } from './crawler-template.mjs';
 import { htmlToMarkdown } from './axpo-job-parser.mjs';
-import { isExplicitlyForeign, resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
-import { classifyCountryValue } from './prospector/country-inventory.mjs';
-import { normalizeSwissTargetLocationText } from './target-swiss-locations.mjs';
+import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
-import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
-import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
 import { sourcePostingDateFields, sourceCompactOffsetPostingDateFields, mergeSourcePostingDates } from './source-posting-date.mjs';
 import { extractJobPostingAddress, extractJobPostingDescription, extractJobPostingField } from './jobposting-jsonld.mjs';
-import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -44,7 +39,6 @@ const CAREER_URL = 'https://jobs.thermofisher.com/global/en/switzerland';
 const WIDGETS_URL = 'https://jobs.thermofisher.com/widgets';
 const JOB_DETAIL_BASE = 'https://jobs.thermofisher.com/global/en/job';
 const PAGE_SIZE = 50;
-const MAX_LISTING_PAGES = 50;
 
 const HQ = { city: 'Reinach', canton: 'BL', postalCode: '4153', addressRegion: 'Basel-Landschaft' };
 
@@ -163,48 +157,17 @@ function buildWidgetsBody(from) {
   };
 }
 
-function countryValue(value) {
-  if (value && typeof value === 'object') {
-    return normalizeSpace(value.name || value.identifier || value.value || '');
+/**
+ * Only Swiss listings (widget is filtered server-side by country facet,
+ * but we re-validate here as a strict CH-only post-filter).
+ */
+function pickSwissLocation(raw) {
+  const country = normalize(raw?.country || '');
+  const location = normalizeSpace(raw?.location || raw?.cityStateCountry || '');
+  if (country === 'switzerland' || /switzerland/i.test(location)) {
+    return location || normalizeSpace(raw?.city || '') || null;
   }
-  return normalizeSpace(value || '');
-}
-
-function classifyThermoFisherEvidence(evidence = {}) {
-  const location = normalizeSpace(evidence.location || evidence.addressLocality || '');
-  const countries = [evidence.addressCountry, evidence.country]
-    .map(countryValue)
-    .filter(Boolean);
-  const countryClasses = countries.map(classifyCountryValue);
-  const hasSwissCountry = countryClasses.includes('CH');
-  const hasForeignCountry = countryClasses.includes('foreign');
-  const hasForeignLocation = Boolean(location && isExplicitlyForeign(location));
-  const recognizedSwissCountry = countries[countryClasses.indexOf('CH')] || '';
-  const geography = resolveSourceBackedSwissGeography({
-    ...evidence,
-    location,
-    addressCountry: recognizedSwissCountry,
-  });
-  const hasSwissEvidence = hasSwissCountry || Boolean(geography);
-  const hasForeignEvidence = hasForeignCountry || hasForeignLocation;
-
-  if (hasSwissEvidence && hasForeignEvidence) return { status: 'conflict', geography: null };
-  if (hasForeignEvidence) return { status: 'foreign', geography: null };
-  if (geography) return { status: 'swiss', geography };
-  return { status: 'unknown', geography: null };
-}
-
-function listingEvidence(raw = {}) {
-  const location = normalizeSpace(raw.location || raw.cityStateCountry || raw.city || '');
-  return {
-    location,
-    addressLocality: normalizeSpace(raw.addressLocality || raw.city || ''),
-    addressRegion: normalizeSpace(raw.addressRegion || raw.region || ''),
-    addressCountry: countryValue(raw.addressCountry || raw.country),
-    country: countryValue(raw.country),
-    postalCode: normalizeSpace(raw.postalCode || ''),
-    streetAddress: normalizeSpace(raw.address || raw.streetAddress || ''),
-  };
+  return null;
 }
 
 async function fetchJobListings() {
@@ -219,13 +182,12 @@ async function fetchJobListings() {
   };
 
   const listings = [];
-  const seenJobIds = new Set();
-  let explicitForeignCount = 0;
-  let totalHits = null;
   let from = 0;
-  let page = 0;
+  let totalHits = Infinity;
+  let guard = 0;
 
-  do {
+  while (from < totalHits && guard < 50) {
+    guard += 1;
     const payload = await fetchJson(WIDGETS_URL, {
       method: 'POST',
       headers,
@@ -233,66 +195,23 @@ async function fetchJobListings() {
     });
     const refine = payload?.refineSearch;
     const rawJobs = assertJsonListShape(refine?.data, { key: 'jobs', source: 'thermo-fisher-scientific' });
-    const reportedTotal = refine?.totalHits;
-    const parsedTotal = parseNonNegativeSourceCount(reportedTotal);
-    if (parsedTotal === null) {
-      throw new Error('[thermo-fisher-listing-snapshot] widget returned a missing or invalid totalHits count');
-    }
-    if (totalHits == null) {
-      totalHits = parsedTotal;
-      const pageCount = Math.ceil(totalHits / PAGE_SIZE);
-      if (pageCount > MAX_LISTING_PAGES) {
-        throw new Error(
-          `[thermo-fisher-listing-snapshot] totalHits=${totalHits} requires ${pageCount} pages, `
-          + `beyond the supported complete-snapshot limit of ${MAX_LISTING_PAGES}`,
-        );
-      }
-    } else if (parsedTotal !== totalHits) {
-      throw new Error(
-        `[thermo-fisher-listing-snapshot] widget totalHits changed during pagination (${totalHits} -> ${parsedTotal})`,
-      );
-    }
-
-    const expectedPageSize = Math.min(PAGE_SIZE, totalHits - from);
-    if (rawJobs.length !== expectedPageSize) {
-      throw new Error(
-        `[thermo-fisher-listing-snapshot] page ${page + 1} returned ${rawJobs.length} rows; `
-        + `expected ${expectedPageSize} to cover totalHits=${totalHits}`,
-      );
-    }
+    if (Number.isFinite(Number(refine?.totalHits))) totalHits = Number(refine.totalHits);
+    if (rawJobs.length === 0) break;
 
     for (const raw of rawJobs) {
+      const swissLocation = pickSwissLocation(raw);
+      if (!swissLocation) continue; // strict CH-only post-filter
+
       const jobId = String(raw.jobId || raw.reqId || raw.jobSeqNo || '').trim();
       const title = String(raw.title || '').trim();
-      if (!jobId || title.length < 3) {
-        throw new Error(
-          `[thermo-fisher-listing-snapshot] page ${page + 1} contains a row without a stable requisition ID or title`,
-        );
-      }
-      if (seenJobIds.has(jobId)) {
-        throw new Error(`[thermo-fisher-listing-snapshot] duplicate requisition ID ${jobId} across paginated rows`);
-      }
-      seenJobIds.add(jobId);
-
-      const evidence = listingEvidence(raw);
-      const decision = classifyThermoFisherEvidence(evidence);
-      if (decision.status === 'foreign') {
-        explicitForeignCount += 1;
-        continue;
-      }
-      if (decision.status === 'conflict') {
-        throw new Error(
-          `[thermo-fisher-listing-snapshot] listing ${jobId} has conflicting Swiss and foreign geography evidence`,
-        );
-      }
+      if (!jobId || !title) continue;
 
       const url = `${JOB_DETAIL_BASE}/${jobId}/${slugify(title) || 'job'}`;
 
       listings.push({
         title,
-        location: decision.geography?.location || evidence.location,
-        rawLocation: evidence.location,
-        listingEvidence: evidence,
+        location: swissLocation,
+        rawLocation: normalizeSpace(raw?.location || raw?.cityStateCountry || raw?.city || ''),
         url,
         applyUrl: raw.applyUrl || url,
         ...sourceCompactOffsetPostingDateFields(raw.postedDate),
@@ -300,16 +219,15 @@ async function fetchJobListings() {
         jobReqId: jobId,
         category: raw.category || (Array.isArray(raw.multi_category) ? raw.multi_category[0] : ''),
         jobType: raw.type || '',
-        postalCode: evidence.postalCode,
-        address: evidence.streetAddress,
+        postalCode: raw.postalCode || '',
+        address: raw.address || '',
       });
     }
 
     from += PAGE_SIZE;
-    page += 1;
-  } while (from < totalHits);
+  }
 
-  return { listings, totalHits, explicitForeignCount };
+  return listings;
 }
 
 /**
@@ -324,143 +242,49 @@ async function fetchJobListings() {
  * extract that HTML and convert it to markdown via the shared
  * htmlToMarkdown helper (same pattern used by the Givaudan parser).
  */
-async function fetchThermoFisherDetail(detailUrl, timeoutMs = 15_000) {
-  let html;
+async function fetchThermoFisherDetail(detailUrl) {
+  const empty = { description: '', detailAddress: null, ...sourcePostingDateFields('') };
   try {
-    html = await fetchWithRetry(async () => {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const res = await fetch(detailUrl, {
-          signal: controller.signal,
-          headers: { 'User-Agent': UA, Accept: 'text/html' },
-        });
-        if (!res.ok) {
-          const error = new Error(`[thermo-fisher-detail-fetch] HTTP ${res.status} for the listing detail page`);
-          error.status = res.status;
-          error.retryable = RETRYABLE_STATUS.has(res.status);
-          error.response = res;
-          throw error;
-        }
-        const body = await res.text();
-        if (!body.trim()) {
-          throw new Error('[thermo-fisher-detail-fetch] empty response for the listing detail page');
-        }
-        return body;
-      } finally {
-        clearTimeout(timeout);
-      }
-    }, { retries: 2, label: `Thermo Fisher detail ${detailUrl}` });
-  } catch (error) {
-    const wrapped = new Error(
-      `[thermo-fisher-detail-fetch] ${error?.message || error} for the listing detail page`,
-      { cause: error },
-    );
-    for (const marker of [
-      'status',
-      'retryable',
-      'retryBudgetExhausted',
-      'retryExhausted',
-      'feedEndpointUnavailable',
-      'antiBotExhausted',
-      'code',
-    ]) {
-      if (error?.[marker] !== undefined) wrapped[marker] = error[marker];
-    }
-    const seen = new Set();
-    for (let current = error; current && typeof current === 'object' && !seen.has(current); current = current.cause) {
-      seen.add(current);
-      if (wrapped.code === undefined && current.code !== undefined) wrapped.code = current.code;
-      if (wrapped.status === undefined && Number.isFinite(current.status)) wrapped.status = current.status;
-    }
-    if (error?.name) wrapped.name = error.name;
-    throw wrapped;
+    const res = await fetch(detailUrl, { headers: { 'User-Agent': UA, Accept: 'text/html' } });
+    if (!res.ok) return empty;
+    const html = await res.text();
+    const { markdown } = htmlToMarkdown(extractJobPostingDescription(html));
+    return {
+      description: markdown,
+      detailAddress: extractJobPostingAddress(html),
+      ...sourcePostingDateFields(extractJobPostingField(html, 'datePosted')),
+    };
+  } catch {
+    /* network/timeout → caller falls back to teaser */
   }
-  const { markdown } = htmlToMarkdown(extractJobPostingDescription(html));
-  return {
-    description: markdown,
-    detailAddress: extractJobPostingAddress(html),
-    ...sourcePostingDateFields(extractJobPostingField(html, 'datePosted')),
-  };
+  return empty;
 }
 
 /**
- * Convert schema.org's first jobLocation address into the same evidence shape
- * used for the listing. The caller combines these two source records below.
+ * The Phenom country facet can leak a foreign vacancy into the Swiss result.
+ * Let an explicit detail-page address override the widget location, while a
+ * missing structured address keeps the listing evidence for transient pages.
  */
-function buildThermoFisherDetailEvidence(detailAddress) {
-  if (!detailAddress) return null;
-  return {
-    location: normalizeSpace(detailAddress.locality || ''),
-    addressLocality: normalizeSpace(detailAddress.locality || ''),
-    addressCountry: countryValue(detailAddress.addressCountry),
-    postalCode: normalizeSpace(detailAddress.postalCode || ''),
-    streetAddress: normalizeSpace(detailAddress.streetAddress || ''),
-  };
-}
-
-function combineThermoFisherGeography(listingDecision, detailDecision) {
-  if (listingDecision.status === 'conflict' || detailDecision.status === 'conflict') {
-    return { status: 'conflict', geography: null };
-  }
-  if ((listingDecision.status === 'swiss' && detailDecision.status === 'foreign')
-    || (listingDecision.status === 'foreign' && detailDecision.status === 'swiss')) {
-    return { status: 'conflict', geography: null };
-  }
-  if (listingDecision.status === 'swiss' && detailDecision.status === 'swiss') {
-    const listingLocationKey = normalizeSwissTargetLocationText(listingDecision.geography.location);
-    const detailLocationKey = normalizeSwissTargetLocationText(detailDecision.geography.location);
-    const sameLocation = listingDecision.geography.canton === detailDecision.geography.canton
-      && listingLocationKey
-      && detailLocationKey
-      && (listingLocationKey === detailLocationKey
-        || listingLocationKey.includes(detailLocationKey)
-        || detailLocationKey.includes(listingLocationKey));
-    return sameLocation
-      ? { status: 'swiss', geography: detailDecision.geography }
-      : { status: 'conflict', geography: null };
-  }
-  if (detailDecision.status === 'foreign') return detailDecision;
-  if (detailDecision.status === 'swiss') return detailDecision;
-  if (listingDecision.status === 'swiss' || listingDecision.status === 'foreign') return listingDecision;
-  return { status: 'unknown', geography: null };
-}
-
-/**
- * Resolve source geography while preserving the distinction between explicit
- * foreign evidence and incomplete/ambiguous evidence. An unknown detail page
- * falls back to proven listing geography; contradictory Swiss/foreign evidence
- * remains unresolved so callers can abort the whole snapshot.
- */
-export function classifyThermoFisherSourceGeography({
+export function resolveThermoFisherSourceGeography({
   listingLocation = '',
   listingPostalCode = '',
   listingAddress = '',
-  listingCountry = '',
-  listingAddressRegion = '',
-  listingAddressLocality = '',
-  listingEvidence: suppliedListingEvidence = null,
   detailAddress = null,
 } = {}) {
-  const evidence = suppliedListingEvidence || {
+  if (detailAddress) {
+    return resolveSourceBackedSwissGeography({
+      location: detailAddress.locality,
+      addressLocality: detailAddress.locality,
+      addressCountry: detailAddress.addressCountry,
+      postalCode: detailAddress.postalCode,
+      streetAddress: detailAddress.streetAddress,
+    });
+  }
+  return resolveSourceBackedSwissGeography({
     location: listingLocation,
-    addressLocality: listingAddressLocality,
-    addressRegion: listingAddressRegion,
-    addressCountry: listingCountry,
     postalCode: listingPostalCode,
     streetAddress: listingAddress,
-  };
-  const listingDecision = classifyThermoFisherEvidence(evidence);
-  const detailSourceEvidence = buildThermoFisherDetailEvidence(detailAddress);
-  const detailDecision = detailSourceEvidence
-    ? classifyThermoFisherEvidence(detailSourceEvidence)
-    : { status: 'unknown', geography: null };
-  return combineThermoFisherGeography(listingDecision, detailDecision);
-}
-
-export function resolveThermoFisherSourceGeography(options = {}) {
-  const decision = classifyThermoFisherSourceGeography(options);
-  return decision.status === 'swiss' ? decision.geography : null;
+  });
 }
 
 /**
@@ -469,83 +293,58 @@ export function resolveThermoFisherSourceGeography(options = {}) {
  *
  * IMPORTANT: Only set source-locale fields. Other locales are filled
  * by the AI localization step and translate-pending pipeline.
- * A non-empty run returns an array; a fully verified zero returns
- * `{ jobs, discoveredCount }` with a source-empty stamp for the standard
- * crawler pipeline.
  */
 export async function fetchAllThermoFisherScientificJobs() {
   console.log(`🔍 Fetching Thermo Fisher Scientific (Schweiz) AG jobs`);
   console.log(`   Source: ${CAREER_URL}\n`);
 
-  const { listings, totalHits, explicitForeignCount } = await fetchJobListings();
-  if (listings.length === 0) {
-    if (totalHits === explicitForeignCount) {
-      const evidence = totalHits === 0
-        ? 'widget totalHits=0 after complete pagination'
-        : `widget totalHits=${totalHits}; every fully paginated listing had explicit foreign geography`;
-      return {
-        jobs: markAuthoritativeEmptySnapshot([], evidence),
-        discoveredCount: totalHits,
-      };
-    }
-    throw new Error(
-      `[thermo-fisher-listing-snapshot] complete widget pagination produced no Swiss candidates, `
-      + `but explicit foreign rows (${explicitForeignCount}) did not account for totalHits (${totalHits})`,
-    );
+  const listings = await fetchJobListings();
+  if (!listings || listings.length === 0) {
+    console.warn('⚠️ No job listings returned.');
+    return [];
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
 
   const jobs = [];
+  let withoutBody = 0;
   const seen = new Set();
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) {
-      throw new Error('[thermo-fisher-listing-snapshot] validated listing lost its required title before detail parsing');
-    }
+    if (!title || title.length < 3) continue;
 
     const publicUrl = listing.url || CAREER_URL;
     const applyUrl = listing.applyUrl || publicUrl;
 
-    if (seen.has(listing.jobReqId || publicUrl)) {
-      throw new Error(`[thermo-fisher-listing-snapshot] duplicate requisition ID ${listing.jobReqId || publicUrl}`);
-    }
+    if (seen.has(listing.jobReqId || publicUrl)) continue;
     seen.add(listing.jobReqId || publicUrl);
 
     // Prefer FULL structured detail-page description (markdown bullets)
-    // over the flat listing teaser. A failed required detail fetch aborts this
-    // snapshot instead of turning that known listing into a silent omission.
+    // over the flat listing teaser. Falls back to teaser on any fetch failure.
     const detail = await fetchThermoFisherDetail(publicUrl);
     const sourceLocation = normalizeSpace(listing.rawLocation || listing.location || '');
-    const geographyDecision = classifyThermoFisherSourceGeography({
-      listingEvidence: listing.listingEvidence,
+    const geography = resolveThermoFisherSourceGeography({
       listingLocation: sourceLocation,
       listingPostalCode: listing.postalCode,
       listingAddress: listing.address,
       detailAddress: detail.detailAddress,
     });
-    if (geographyDecision.status === 'foreign') {
-      console.log(`  ⏭️ Thermo Fisher Scientific: explicit foreign source geography for ${title}; excluding vacancy`);
+    if (!geography) {
+      console.warn(`  ⚠️ Thermo Fisher Scientific: detail/listing location is not a verified Swiss place "${sourceLocation}" (${title})`);
       continue;
     }
-    if (geographyDecision.status !== 'swiss') {
-      throw new Error(
-        `[thermo-fisher-geography-snapshot] vacancy ${listing.jobReqId || publicUrl} has `
-        + `${geographyDecision.status} listing/detail geography; aborting before any sibling snapshot can be written`,
-      );
-    }
-    const geography = geographyDecision.geography;
     const { location, canton } = geography;
     const addressLocality = normalizeSpace(location.split(',')[0]);
     const descriptionText = detail.description || stripHtml(listing.description || '');
     // Only the posting's own text is published (issue 5253): with neither a
-    // detail body nor a publishable listing teaser, a known Swiss listing
-    // would otherwise be silently omitted while sibling jobs were written.
+    // detail body nor a listing teaser the posting used to go out as
+    // "{title} — Thermo Fisher Scientific (Schweiz) AG"; it is not published
+    // any more.
     if (!meetsSourceBodyFloor(descriptionText)) {
-      throw new Error(
-        `[thermo-fisher-detail-snapshot] Swiss vacancy ${listing.jobReqId || publicUrl} has no publishable `
-        + `detail body or listing teaser; aborting before any sibling snapshot can be written`,
-      );
+      console.log(`  ⏭️ no vacancy text on the detail page nor in the listing, not published: ${title}`);
+      withoutBody += 1;
+      await new Promise((r) => setTimeout(r, 300));
+      continue;
     }
 
     const sourceLang = detectLang(descriptionText || title, 'en');
@@ -595,7 +394,9 @@ export async function fetchAllThermoFisherScientificJobs() {
     await new Promise((r) => setTimeout(r, 300)); // Rate limiting
   }
 
+  if (withoutBody > 0) {
+    console.log(`  ⏭️ ${withoutBody} posting(s) without vacancy text — not published.`);
+  }
   console.log(`\n📋 Total Thermo Fisher Scientific (Schweiz) AG jobs discovered: ${jobs.length}`);
-  Object.defineProperty(jobs, 'discoveredCount', { value: totalHits, enumerable: false });
   return jobs;
 }

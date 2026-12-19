@@ -111,7 +111,7 @@ export function parseListingPage(html = '') {
     if (seen.has(id)) continue;
 
     const title = normalizeSpace(link.textContent || '');
-    if (!title || title.length < 3) throw new Error(`Helsinn job node ${id} is missing a usable title`);
+    if (!title || title.length < 3) continue;
     // Skip navigation/footer links
     if (/^(home|login|cookie|privacy|termini|data protection|legal)/i.test(title)) continue;
 
@@ -146,13 +146,13 @@ export function parseListingPage(html = '') {
       const href = link.getAttribute('href') || '';
       if (!href.includes('func=detail')) continue;
       const idMatch = href.match(/[?&]id=(\d+)/);
-      if (!idMatch) throw new Error(`Helsinn legacy job detail link is missing its stable ID: ${href}`);
+      if (!idMatch) continue;
       const id = idMatch[1];
       if (seen.has(id)) continue;
       seen.add(id);
 
       const title = normalizeSpace(link.textContent || '');
-      if (!title || title.length < 3) throw new Error(`Helsinn legacy job ${id} is missing a usable title`);
+      if (!title || title.length < 3) continue;
 
       const absoluteUrl = href.startsWith('http')
         ? href

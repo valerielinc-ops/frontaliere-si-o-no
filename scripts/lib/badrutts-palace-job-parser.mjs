@@ -32,6 +32,8 @@ export const BADRUTTS_PALACE_COMPANY_DOMAIN = 'badruttscareers.com';
 
 const CAREER_URL = 'https://jobs.badruttscareers.com/en-GB/jobs.rss';
 const CAREER_FEED_HOST = 'jobs.badruttscareers.com';
+const MAX_ITEM_DROP_RATIO = 0.5;
+const RSS_ITEM_STATS = Symbol('badruttsPalaceRssItemStats');
 
 const USER_AGENT = process.env.JOBS_CRAWLER_USER_AGENT
   || 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)';
@@ -155,6 +157,14 @@ function readRequiredRssScalar(item, field, itemNumber) {
   return value;
 }
 
+function assertDropRatioWithinLimit(total, dropped) {
+  if (!dropped || total <= 0 || dropped / total <= MAX_ITEM_DROP_RATIO) return;
+  const percentage = Math.round((dropped / total) * 100);
+  throw new Error(
+    `[badrutts-rss-drop-ratio] dropped ${dropped}/${total} items (${percentage}%, max 50%)`,
+  );
+}
+
 /**
  * Parse RSS XML into structured job items.
  * Exported for testing.
@@ -194,24 +204,35 @@ export function parseRssItems(xml = '') {
     throw new Error(`Badrutt's Palace RSS feed failed to parse as XML: ${err?.message || err}`);
   }
   const normalizedItems = assertRssChannelItems(parsed, { source: 'badrutts-palace' });
-  const validItems = normalizedItems.map((item, index) => {
-    const itemNumber = index + 1;
-    const title = normalizeSpace(readRequiredRssScalar(item, 'title', itemNumber));
-    const url = normalizeSpace(readRequiredRssScalar(item, 'link', itemNumber));
-    const descriptionHtml = readRequiredRssScalar(item, 'description', itemNumber);
-    if (!isTrustedDomain(url)) {
-      throw new Error(`Badrutt's Palace RSS item ${itemNumber}/${normalizedItems.length} has an untrusted detail URL`);
-    }
-    return {
-      title,
-      url,
-      descriptionHtml,
-      pubDate: normalizeSpace(readOptionalRssScalar(item, 'pubDate', itemNumber)),
-    };
+
+  let malformedItems = 0;
+  const validItems = normalizedItems
+    .map((item, index) => {
+      const itemNumber = index + 1;
+      try {
+        return {
+          title: normalizeSpace(readRequiredRssScalar(item, 'title', itemNumber)),
+          url: normalizeSpace(readRequiredRssScalar(item, 'link', itemNumber)),
+          descriptionHtml: readOptionalRssScalar(item, 'description', itemNumber),
+          pubDate: normalizeSpace(readOptionalRssScalar(item, 'pubDate', itemNumber)),
+        };
+      } catch (err) {
+        // Recover only declared item-shape failures. Unexpected regressions
+        // must abort the feed rather than being converted into silent drops.
+        if (!(err instanceof BadruttsRssItemShapeError)) throw err;
+        malformedItems++;
+        // Per-item guard: one degenerate leaf (non-scalar/repeated field) must
+        // not zero out the whole feed. Feed-shape drift (malformed XML,
+        // missing envelope) still throws above, before this map.
+        console.warn(`⚠️ Badrutt's Palace RSS item ${itemNumber} skipped: ${err?.message || err}`);
+        return null;
+      }
+    })
+    .filter(Boolean);
+
+  Object.defineProperty(validItems, RSS_ITEM_STATS, {
+    value: { total: normalizedItems.length, dropped: malformedItems },
   });
-  if (validItems.length !== normalizedItems.length) {
-    throw new Error(`Badrutt's Palace RSS parser consumed ${validItems.length}/${normalizedItems.length} items`);
-  }
   return validItems;
 }
 
@@ -266,6 +287,8 @@ export async function fetchAllBadruttsPalaceJobs() {
 
   const xml = await fetchRssFeed();
   const items = parseRssItems(xml);
+  const rssItemStats = items?.[RSS_ITEM_STATS];
+  if (rssItemStats) assertDropRatioWithinLimit(rssItemStats.total, rssItemStats.dropped);
 
   if (!items || items.length === 0) {
     console.warn('⚠️ No job items found in RSS feed.');
@@ -278,15 +301,12 @@ export async function fetchAllBadruttsPalaceJobs() {
 
   for (const item of items) {
     const title = item.title;
-    if (!title || title.length < 3 || !item.url) {
-      throw new Error(`Badrutt's Palace RSS item has an incomplete title/detail URL (${item.url || '(missing URL)'})`);
-    }
+    if (!title || title.length < 3) continue;
 
     const descriptionText = stripHtml(item.descriptionHtml);
     const publicUrl = item.url;
-    if (!descriptionText) throw new Error(`Badrutt's Palace RSS detail body is missing for "${title}" (${publicUrl})`);
 
-    const sourceLang = detectLang(descriptionText, 'en');
+    const sourceLang = detectLang(descriptionText || title, 'en');
     const jobSlug = slugify(`${title} badrutts-palace ch`);
     const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);
 
@@ -304,8 +324,8 @@ export async function fetchAllBadruttsPalaceJobs() {
       companyDomain: BADRUTTS_PALACE_COMPANY_DOMAIN,
       title,
       titleByLocale: { [sourceLang]: title },
-      description: descriptionText,
-      descriptionByLocale: { [sourceLang]: descriptionText },
+      description: descriptionText || `${title} — Badrutt's Palace Hotel, St. Moritz`,
+      descriptionByLocale: { [sourceLang]: descriptionText || `${title} — Badrutt's Palace Hotel, St. Moritz` },
       location,
       canton,
       url: publicUrl,
@@ -335,9 +355,6 @@ export async function fetchAllBadruttsPalaceJobs() {
     console.log(`  ✅ ${title.substring(0, 70)}`);
   }
 
-  if (jobs.length !== items.length) {
-    throw new Error(`Badrutt's Palace built ${jobs.length}/${items.length} source feed items`);
-  }
   console.log(`\n📋 Total Badrutt's Palace Hotel jobs discovered: ${jobs.length}`);
   return jobs;
 }

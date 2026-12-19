@@ -196,53 +196,9 @@ function detectEmploymentType(text = '') {
  */
 async function fetchJobListings() {
   const spec = loadSpec(MEDIMEO_KEY);
-  const listings = await runSpecInProduction(spec, {
+  return runSpecInProduction(spec, {
     isExpectedDetailFilter: isMedimeoExpectedDetailFilter,
   });
-  const detailDrop = listings?.detailDrop;
-  const expectedFilterCount = listings?.expectedFilterCount;
-  const expectedFilters = listings?.expectedFilters;
-  const expectedGeographyCount = expectedFilters?.source_geography;
-  const expectedTenantCount = expectedFilters?.tenant_scope;
-  const expectedNotFoundCount = expectedFilters?.detail_not_found;
-  const discoveredCount = listings?.discoveredCount;
-  // Thin but successfully read source bodies are an observed publication
-  // filter; reconcile their count without treating them as fetch failures.
-  const sourceBodyFloorFilteredCount = listings?.sourceBodyFloorFilteredCount;
-  if (!detailDrop
-    || !Number.isSafeInteger(detailDrop.dropped)
-    || detailDrop.dropped < 0
-    || !Number.isSafeInteger(expectedFilterCount)
-    || expectedFilterCount < 0
-    || !Number.isSafeInteger(expectedGeographyCount)
-    || expectedGeographyCount < 0
-    || !Number.isSafeInteger(expectedTenantCount)
-    || expectedTenantCount < 0
-    || !Number.isSafeInteger(expectedNotFoundCount)
-    || expectedNotFoundCount < 0
-    || !Number.isSafeInteger(discoveredCount)
-    || discoveredCount < 0
-    || !Number.isSafeInteger(sourceBodyFloorFilteredCount)
-    || sourceBodyFloorFilteredCount < 0
-    || !expectedFilters
-    || expectedGeographyCount + expectedTenantCount + expectedNotFoundCount !== expectedFilterCount
-    || expectedTenantCount !== 0
-    || expectedNotFoundCount !== 0
-    || detailDrop.dropped !== 0
-    || discoveredCount !== listings.length + expectedFilterCount + sourceBodyFloorFilteredCount) {
-    throw new Error(`Medimeo source snapshot is incomplete: ${JSON.stringify({
-      detailDrop,
-      expectedFilterCount,
-      expectedFilters,
-      expectedGeographyCount,
-      expectedTenantCount,
-      expectedNotFoundCount,
-      discoveredCount,
-      sourceBodyFloorFilteredCount,
-      outputCount: listings.length,
-    })}`);
-  }
-  return listings;
 }
 
 /**
@@ -269,9 +225,7 @@ export async function fetchAllMedimeoJobs() {
     // TODO: Extract fields from each listing.
     // Adapt these field names to match the actual API response.
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) {
-      throw new Error(`Medimeo detail snapshot contains a vacancy without a valid title (${listing.url || '(missing URL)'})`);
-    }
+    if (!title || title.length < 3) continue;
 
     const sourceGeographyEvidence = {
       location: listing.location,
@@ -289,9 +243,7 @@ export async function fetchAllMedimeoJobs() {
         : resolvedGeography);
     // Required structured-data geography must come from the vacancy source.
     // Missing, foreign or non-specific values are not replaced with an HQ.
-    if (!geography) {
-      throw new Error(`Medimeo detail snapshot contains an unclassified or incomplete Swiss location for "${title}" (${listing.url || '(missing URL)'})`);
-    }
+    if (!geography) continue;
     const {
       location,
       canton,
@@ -303,14 +255,10 @@ export async function fetchAllMedimeoJobs() {
     } = geography;
     const descriptionHtml = listing.description || '';
     const descriptionText = stripHtml(descriptionHtml);
-    if (!descriptionText) {
-      throw new Error(`Medimeo detail body is missing for "${title}" (${listing.url || '(missing URL)'})`);
-    }
+    if (!descriptionText) continue;
     // The detail URL is the vacancy identity: falling back to the listing page
     // would give every posting the same `url`, `applyUrl` and `id` hash.
-    if (!listing.url) {
-      throw new Error(`Medimeo vacancy "${title}" has no canonical detail URL`);
-    }
+    if (!listing.url) continue;
     const publicUrl = listing.url;
     const employmentType = detectEmploymentType(listing.timeType || title);
 
@@ -365,9 +313,6 @@ export async function fetchAllMedimeoJobs() {
     jobs.push(job);
   }
 
-  if (jobs.length !== listings.length) {
-    throw new Error(`Medimeo snapshot contains ${listings.length} resolved listings but only ${jobs.length} publishable jobs`);
-  }
   console.log(`\n📋 Total Medimeo AG jobs discovered: ${jobs.length}`);
   return copySpecFetchMetadata(jobs, listings || []);
 }

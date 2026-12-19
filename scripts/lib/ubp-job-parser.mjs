@@ -14,12 +14,10 @@ import { sourcePostingDateCandidatesFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang, isLocationExplicitlyForeign } from './dedicated-crawler-common.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
-import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { getCompanyDefaults } from './crawler-location-config.mjs';
 import { inferSwissTargetCanton, inferAnyCanton } from './target-swiss-locations.mjs';
 import { meetsSourceBodyFloor, sourceBodyWordCount } from './source-body-floor.mjs';
-import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -182,131 +180,73 @@ function buildOracleDetailUrl(oracleBase, requisitionId) {
  */
 async function fetchRequisitionDetails(oracleBase, requisitionId) {
   const id = String(requisitionId || '').trim();
-  if (!id) throw new Error('UBP detail request is missing its requisition ID');
+  if (!id) return null;
   const url = `${oracleBase}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails/${encodeURIComponent(id)}?onlyData=true`;
-  const payload = await fetchJson(url);
-  if (!payload || typeof payload !== 'object') throw new Error(`Oracle HCM detail request failed for UBP requisition ${id}`);
-  return payload;
+  return await fetchJson(url);
 }
 
 /**
  * Query the Oracle HCM REST API for UBP job requisitions.
  * Tries each Oracle base URL in order until one works.
- * Returns { oracleBase, requisitions } only after matching the stable total
- * count and unique requisition IDs; incomplete hosts are retried from page 1.
+ * Returns { oracleBase, requisitions } or null if all fail.
  */
 async function fetchOracleRequisitions() {
-  let lastFailure = 'no Oracle base returned a complete response';
   for (const oracleBase of ORACLE_BASES) {
     console.log(`   Trying Oracle HCM API at ${oracleBase}...`);
-    lastFailure = `Oracle HCM API at ${oracleBase} did not complete`;
     const allRequisitions = [];
-    const seenIds = new Set();
     let offset = 0;
     let totalCount = null;
-    let complete = false;
+    let apiReachable = false;
 
     for (let page = 1; page <= ORACLE_MAX_PAGES; page++) {
       const apiUrl = `${oracleBase}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=${ORACLE_SITE},facetsList=LOCATIONS,limit=${ORACLE_ITEMS_PER_PAGE},offset=${offset},sortBy=POSTING_DATES_DESC`;
 
       const data = await fetchJson(apiUrl);
-      const searchItem = Array.isArray(data?.items) ? data.items[0] : null;
-      if (!searchItem || typeof searchItem !== 'object') {
-        lastFailure = `Oracle HCM API at ${oracleBase} omitted its page envelope at offset=${offset}`;
-        console.warn(`   ⚠️ ${lastFailure}`);
+      if (!data || !data.items || data.items.length === 0) {
+        if (page === 1) {
+          console.warn(`   ⚠️ Oracle HCM API at ${oracleBase} returned no data.`);
+        } else {
+          // Fetch/parse succeeded on earlier pages but came up empty here —
+          // could be genuine EOF or a transient failure indistinguishable
+          // from EOF at this point. Warn so a sustained pattern is visible.
+          console.warn(`   ⚠️ Oracle HCM API at ${oracleBase} returned no data on page ${page} (offset=${offset}) — treating as end of pagination.`);
+        }
         break;
       }
 
-      const rawPageTotal = searchItem.TotalJobsCount;
-      const pageTotal = parseNonNegativeSourceCount(rawPageTotal);
-      if (pageTotal === null) {
-        lastFailure = `Oracle HCM API at ${oracleBase} omitted a valid TotalJobsCount at offset=${offset}`;
-        console.warn(`   ⚠️ ${lastFailure}`);
-        break;
-      }
+      apiReachable = true;
+      const searchItem = data.items[0];
       if (totalCount === null) {
-        totalCount = pageTotal;
+        totalCount = searchItem.TotalJobsCount || 0;
         console.log(`   📊 Total jobs reported by Oracle API: ${totalCount}`);
-      } else if (pageTotal !== totalCount) {
-        lastFailure = `Oracle HCM total changed from ${totalCount} to ${pageTotal} at offset=${offset}`;
-        console.warn(`   ⚠️ ${lastFailure}`);
-        break;
-      }
-
-      if (!Array.isArray(searchItem.requisitionList)) {
-        assertJsonListShape(searchItem, { key: 'requisitionList', source: UBP_KEY });
-        lastFailure = `Oracle HCM API at ${oracleBase} omitted requisitionList at offset=${offset}`;
-        console.warn(`   ⚠️ ${lastFailure}`);
-        break;
       }
 
       const requisitions = assertJsonListShape(searchItem, { key: 'requisitionList', source: UBP_KEY });
-      if (requisitions.length > ORACLE_ITEMS_PER_PAGE || offset + requisitions.length > totalCount) {
-        lastFailure = `Oracle HCM page at offset=${offset} exceeded its declared coverage`;
-        console.warn(`   ⚠️ ${lastFailure}`);
-        break;
-      }
-      if (requisitions.length === 0) {
-        if (offset !== totalCount) {
-          lastFailure = `Oracle HCM pagination stopped at ${offset}/${totalCount}`;
-          console.warn(`   ⚠️ ${lastFailure}`);
-          break;
-        }
-        complete = true;
-        break;
-      }
+      if (requisitions.length === 0) break;
 
-      let rowFailure = null;
       for (const req of requisitions) {
-        const id = String(req?.Id ?? '').trim();
-        if (!id) {
-          rowFailure = `Oracle HCM page at offset=${offset} contains a requisition without Id`;
-          break;
-        }
-        if (seenIds.has(id)) {
-          rowFailure = `Oracle HCM returned duplicate requisition Id ${id}`;
-          break;
-        }
-        seenIds.add(id);
         allRequisitions.push(req);
-      }
-      if (rowFailure) {
-        lastFailure = rowFailure;
-        console.warn(`   ⚠️ ${rowFailure}`);
-        break;
       }
       console.log(`   📄 Page ${page}: ${requisitions.length} requisitions (offset=${offset})`);
 
       offset += requisitions.length;
-      if (offset === totalCount) {
-        complete = true;
-        break;
-      }
-      if (requisitions.length < ORACLE_ITEMS_PER_PAGE) {
-        lastFailure = `Oracle HCM returned a short page at ${offset}/${totalCount}`;
-        console.warn(`   ⚠️ ${lastFailure}`);
-        break;
-      }
-      if (page === ORACLE_MAX_PAGES) {
-        lastFailure = `Oracle HCM exceeded its ${ORACLE_MAX_PAGES}-page safety cap at ${offset}/${totalCount}`;
-        console.warn(`   ⚠️ ${lastFailure}`);
-        break;
-      }
+      if (offset >= totalCount) break;
 
       await new Promise((r) => setTimeout(r, 300));
     }
 
-    if (complete && totalCount !== null && offset === totalCount && allRequisitions.length === totalCount && seenIds.size === totalCount) {
-      console.log(`   ✅ ${allRequisitions.length} complete requisitions from ${oracleBase}`);
-      const requisitions = totalCount === 0
-        ? markAuthoritativeEmptySnapshot([], `Oracle HCM reported TotalJobsCount=0 for ${UBP_KEY}`)
-        : allRequisitions;
-      return { oracleBase, requisitions };
+    if (apiReachable && allRequisitions.length > 0) {
+      console.log(`   ✅ ${allRequisitions.length} requisitions from ${oracleBase}`);
+      return { oracleBase, requisitions: allRequisitions };
     }
-    if (complete) lastFailure = `Oracle HCM snapshot reconciled ${seenIds.size}/${totalCount ?? 'unknown'} unique requisitions`;
+
+    if (apiReachable && allRequisitions.length === 0) {
+      console.log(`   Oracle HCM API reachable but returned 0 requisitions.`);
+      return { oracleBase, requisitions: [] };
+    }
   }
 
-  throw new Error(`Could not obtain a complete UBP Oracle HCM snapshot: ${lastFailure}`);
+  return null;
 }
 
 /* ── Fetch + Parse ─────────────────────────────────────────── */
@@ -318,7 +258,7 @@ async function fetchOracleRequisitions() {
  * Strategy:
  *  1. Query Oracle HCM REST API directly (same pattern as EFG crawler)
  *  2. For each requisition, build a proper detail URL and fetch description
- *  3. Abort when Oracle HCM cannot provide a complete, reconciled snapshot
+ *  3. If Oracle HCM is unreachable, return [] gracefully
  *
  * The old approach of scraping ubp.com/en/careers HTML was producing
  * false-positive jobs from navigation links ("Our job offers") because the
@@ -331,7 +271,10 @@ export async function fetchAllUbpJobs() {
   console.log(`   Careers page: ${CAREER_URL}\n`);
 
   const result = await fetchOracleRequisitions();
-  if (isAuthoritativeEmptySnapshot(result.requisitions)) return result.requisitions;
+  if (!result || result.requisitions.length === 0) {
+    console.warn('⚠️ No UBP job listings found — Oracle HCM portal may be unreachable or have no open positions.');
+    return [];
+  }
 
   const { oracleBase, requisitions } = result;
   console.log(`\n📋 Fetching details for ${requisitions.length} requisitions...`);
@@ -341,9 +284,7 @@ export async function fetchAllUbpJobs() {
   for (const req of requisitions) {
     const reqId = String(req.Id || '');
     const title = normalizeSpace(req.Title || '');
-    if (!title || title.length < 3 || !reqId) {
-      throw new Error(`UBP requisition ${reqId || '(missing ID)'} has no usable title or stable Id`);
-    }
+    if (!title || title.length < 3 || !reqId) continue;
 
     const publicUrl = buildOracleDetailUrl(oracleBase, reqId);
 

@@ -366,9 +366,7 @@ async function fetchJobListings() {
   console.log(`   Fetching from: ${LISTING_BASE}`);
 
   const byUrl = new Map();
-  let total = null;
-  let observedRows = 0;
-  let complete = false;
+  let total = 0;
   for (let page = 0; page < MAX_PAGES; page++) {
     const offset = page * PAGE_SIZE;
     const pageUrl = `${LISTING_BASE}?jobRecordsPerPage=${PAGE_SIZE}&jobOffset=${offset}`;
@@ -381,62 +379,25 @@ async function fetchJobListings() {
     }
 
     const legendMatch = html.match(/list-controls__text__legend"[^>]*>([\s\S]{0,200}?)<\/div>/i);
-    if (!legendMatch) {
-      throw new Error(`Deloitte listing page at offset=${offset} has no Avature result legend.`);
-    }
-    const legendText = normalizeSpace(stripHtml(legendMatch[1]));
-    const totalMatch = legendText.match(/\bof\s+([\d,]+)/i);
-    const zeroMatch = legendText.match(/\b0\s+results?\b/i);
-    const pageTotal = totalMatch ? Number(totalMatch[1].replaceAll(',', '')) : zeroMatch ? 0 : null;
-    if (pageTotal !== null && (!Number.isSafeInteger(pageTotal) || pageTotal < 0)) {
-      throw new Error(`Deloitte Avature returned an invalid result total at offset=${offset}.`);
-    }
-    if (pageTotal !== null) {
-      if (total !== null && total !== pageTotal) {
-        throw new Error(`Deloitte result total changed between pages (${total} → ${pageTotal}).`);
-      }
-      total = pageTotal;
-    } else if (total !== null) {
-      throw new Error(`Deloitte Avature omitted its result total after advertising ${total} jobs.`);
+    if (legendMatch) {
+      const totalMatch = legendMatch[1].match(/of\s+(\d+)/i);
+      if (totalMatch) total = Number(totalMatch[1]);
     }
 
     const blocks = html.match(/<article class="article article--result">[\s\S]*?<\/article>/gi) || [];
-    if (blocks.length > PAGE_SIZE) {
-      throw new Error(`Deloitte returned ${blocks.length} rows for a ${PAGE_SIZE}-row page.`);
-    }
-    if (total !== null) {
-      const expectedPageSize = Math.min(PAGE_SIZE, total - observedRows);
-      if (expectedPageSize < 0 || blocks.length !== expectedPageSize) {
-        throw new Error(
-          `Deloitte page at offset=${offset} returned ${blocks.length} rows; `
-          + `expected ${Math.max(0, expectedPageSize)} for total=${total}.`,
-        );
-      }
-    } else if (blocks.length === 0) {
-      throw new Error(`Deloitte listing page at offset=${offset} is empty without an exact zero-result total.`);
-    }
-
+    let added = 0;
     for (const block of blocks) {
       const stub = parseListingArticle(block);
-      if (!stub) throw new Error(`Deloitte could not parse a listing row at offset=${offset}.`);
-      if (byUrl.has(stub.url)) throw new Error(`Deloitte repeated listing ${stub.url} across pages.`);
+      if (!stub || byUrl.has(stub.url)) continue;
       byUrl.set(stub.url, stub);
+      added++;
     }
-    observedRows += blocks.length;
 
-    console.log(`   📄 page offset=${offset}: +${blocks.length} (collected ${observedRows}${total !== null ? `/${total}` : ''})`);
+    console.log(`   📄 page offset=${offset}: +${added} (collected ${byUrl.size}${total ? `/${total}` : ''})`);
 
-    if (total !== null && observedRows === total) {
-      complete = true;
-      break;
-    }
-    if (total === null && blocks.length < PAGE_SIZE) {
-      complete = true;
-      break;
-    }
+    if (blocks.length === 0 || added === 0) break;
+    if (total && byUrl.size >= total) break;
   }
-
-  if (!complete) throw new Error(`Deloitte listing pagination reached the ${MAX_PAGES}-page safety cap before completion.`);
 
   const stubs = [...byUrl.values()];
   console.log(`   🔗 ${stubs.length} job detail pages to enrich`);

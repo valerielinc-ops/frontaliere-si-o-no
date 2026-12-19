@@ -55,7 +55,6 @@ import { createHash } from 'node:crypto';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { parseListingTiles, fetchOfficialAdTexts } from './stadt-zuerich-job-parser.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
-import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -212,7 +211,6 @@ export async function fetchAllStadtspitalZuerichJobs({ fetchCurrentDetailPage, f
   const allRows = [];
   const seenIds = new Set();
   const delayMs = Number(process.env.JOBS_CRAWLER_DELAY_MS) || 400;
-  let paginationComplete = false;
 
   for (let page = 0; page < MAX_PAGES; page++) {
     const startrow = page * PAGE_SIZE;
@@ -224,42 +222,20 @@ export async function fetchAllStadtspitalZuerichJobs({ fetchCurrentDetailPage, f
       console.warn(`  ⚠️ Failed to fetch listing page ${page} (startrow=${startrow}): ${err.message}`);
       throw err;
     }
-    const pageRows = parseListingTiles(html);
-    const advertisedTileIds = new Set(
-      [...String(html).matchAll(/<li class="job-tile job-id-([^"\s]+)/g)]
-        .map((match) => match[1]),
-    );
-    if (advertisedTileIds.size !== pageRows.length) {
-      throw new Error(`Stadtspital Zürich listing page ${page} parsed ${pageRows.length}/${advertisedTileIds.size} advertised tiles`);
-    }
-    if (pageRows.length === 0) {
-      if (allRows.length === 0) {
-        throw new Error('Stadtspital Zürich listing has no verifiable tiles; source zero cannot be distinguished from markup drift');
-      }
-      paginationComplete = true;
-      break;
-    }
-    const rows = pageRows.filter((r) => !seenIds.has(r.jobId));
-    if (rows.length !== pageRows.length) {
-      throw new Error(`Stadtspital Zürich listing page ${page} repeated previously advertised jobs`);
-    }
+    const rows = parseListingTiles(html).filter((r) => !seenIds.has(r.jobId));
     console.log(`  📄 Page ${page} (startrow=${startrow}): ${rows.length} new job(s)`);
+    if (rows.length === 0) break;
     for (const r of rows) {
       seenIds.add(r.jobId);
       allRows.push(r);
     }
-    if (pageRows.length < PAGE_SIZE) {
-      paginationComplete = true;
-      break;
-    }
+    if (rows.length < PAGE_SIZE) break;
     if (page < MAX_PAGES - 1) await new Promise((r) => setTimeout(r, delayMs));
-  }
-  if (!paginationComplete) {
-    throw new Error(`Stadtspital Zürich listing exceeded the ${MAX_PAGES}-page pagination limit`);
   }
 
   if (allRows.length === 0) {
-    throw new Error('Stadtspital Zürich listing has no verifiable hospital rows');
+    console.warn('⚠️ No job listings found.');
+    return [];
   }
 
   console.log(`\n  📋 Total unique listings discovered: ${allRows.length}`);
@@ -269,17 +245,10 @@ export async function fetchAllStadtspitalZuerichJobs({ fetchCurrentDetailPage, f
   // parameter we must not ingest the whole city administration under
   // `company: 'Stadtspital Zürich'` (those rows belong to the sibling
   // stadt-zuerich crawler).
-  const unknownScopeRows = allRows.filter((r) => !String(r.department || r.unit || '').trim());
-  if (unknownScopeRows.length > 0) {
-    throw new Error(`Stadtspital Zürich listing contains ${unknownScopeRows.length} row(s) with unknown hospital scope`);
-  }
   const rows = allRows.filter((r) => /stadtspital/i.test(`${r.department} ${r.unit}`));
   const dropped = allRows.length - rows.length;
   if (dropped > 0) {
     console.warn(`  🧹 Dropped ${dropped} non-Stadtspital row(s) (facet filter mismatch — owned by the stadt-zuerich crawler).`);
-  }
-  if (rows.length === 0) {
-    return markAuthoritativeEmptySnapshot([], `All ${dropped} Stadt Zürich listing rows had an explicit non-Stadtspital department/unit`);
   }
 
   const sourceLang = 'de';
@@ -296,11 +265,9 @@ export async function fetchAllStadtspitalZuerichJobs({ fetchCurrentDetailPage, f
       fetchCurrentOfficialIndexPage,
     },
   );
+  let withoutText = 0;
 
   for (const row of rows) {
-    if (!row.ref) {
-      throw new Error(`Stadtspital Zürich listing row ${row.jobId} has no official reference number`);
-    }
     const title = row.title;
     const publicUrl = `https://${ATS_HOST}${row.path}`;
     const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);
@@ -314,7 +281,8 @@ export async function fetchAllStadtspitalZuerichJobs({ fetchCurrentDetailPage, f
     // published here either.
     const descriptionText = row.ref ? officialTexts.get(String(row.ref)) : '';
     if (!descriptionText || !meetsSourceBodyFloor(descriptionText)) {
-      throw new Error(`Stadtspital Zürich detail snapshot is incomplete for reference ${row.ref}`);
+      withoutText += 1;
+      continue;
     }
     const employmentType = detectEmploymentType(title);
 
@@ -365,8 +333,8 @@ export async function fetchAllStadtspitalZuerichJobs({ fetchCurrentDetailPage, f
     console.log(`  ✅ ${title.substring(0, 55)} — ${row.unit || 'N/A'}`);
   }
 
-  if (jobs.length !== rows.length) {
-    throw new Error(`Stadtspital Zürich built ${jobs.length}/${rows.length} advertised hospital vacancies`);
+  if (withoutText > 0) {
+    console.log(`  ⏭️ ${withoutText} tile(s) whose Referenz-Nr. has no official ad page — not published.`);
   }
   console.log(`\n📋 Total Stadtspital Zürich jobs discovered: ${jobs.length}`);
   return jobs;

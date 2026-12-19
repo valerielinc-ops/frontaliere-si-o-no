@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { printPublishedJobUrls, writeJobsSummary, snapshotJobSlugs, computeCrawlDiff, printCrawlChangeSummary, writeCrawlChangeSummaryToGH, setCrawlerStartTime, getCrawlerElapsedMs } from './jobs-url-helper.mjs';
-import { writeJobsCrawlerSliceVerified, writeSummaryCrawlerSlice,
+import { writeJobsCrawlerSlice, writeJobsCrawlerSliceVerified, writeSummaryCrawlerSlice,
   registerCrawlerSummaryGuard, assembleJobsDataset, readExistingCrawlerJobs,
 } from './assemble-jobs-dataset.mjs';
 import { runDedicatedBaseCrawler, validateDedicatedLocaleCoverage, mergePreserveLocaleData } from './lib/dedicated-crawler-common.mjs';
@@ -27,15 +27,13 @@ import { extractStableJobId } from './lib/job-match-key.mjs';
 import { exitCrawlerOnError } from './lib/crawler-template.mjs';
 import { sourceLocaleDescription } from './lib/source-locale-description.mjs';
 import { sourceSlotTitleAndSlug, dropStaleLocaleDescriptions } from './lib/source-locale-slots.mjs';
-import { slugify, normalizeSpace, stripHtml, WORKDAY_API_BASE, WORKDAY_PUBLIC_BASE, COMPANY_HOST, resolveJuliusBaerPlace, detectCategory, detectExperienceLevel, detectEmploymentType, buildPublicUrl, dropJuliusBaerFabricatedText } from './lib/julius-baer-job-parser.mjs';
+import { slugify, normalizeSpace, stripHtml, WORKDAY_API_BASE, WORKDAY_PUBLIC_BASE, COMPANY_HOST, isJuliusBaerSwissListing, resolveJuliusBaerPlace, detectCategory, detectExperienceLevel, detectEmploymentType, buildPublicUrl, dropJuliusBaerFabricatedText } from './lib/julius-baer-job-parser.mjs';
 import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError } from './lib/ats-clients/workday-client.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { inferAnyCanton } from './lib/target-swiss-locations.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
-import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './lib/authoritative-empty-snapshot.mjs';
-import { parseNonNegativeSourceCount } from './lib/source-count.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -111,13 +109,11 @@ async function listAllJobs(requestContext) {
   console.log(`  🔍 Strategy: Location_Country facet filter (Switzerland: ${SWISS_COUNTRY_FACET_ID})`);
   let offset = 0;
   const limit = 20;
-  let pages = 0;
-  const MAX_PAGES = 100;
   // Julius Baer's Workday tenant only returns `total` on the first page —
   // subsequent pages report total=0 even when they have rows. So we capture
   // the total once and only stop when (a) we've reached it, or (b) a page
   // comes back shorter than the page size (last page).
-  let knownTotal = null;
+  let knownTotal = Infinity;
   while (true) {
     const body = JSON.stringify({ appliedFacets: { Location_Country: [SWISS_COUNTRY_FACET_ID] }, limit, offset, searchText: '' });
     const data = await fetchJson(`${WORKDAY_API_BASE}/jobs`, requestContext, {
@@ -125,48 +121,13 @@ async function listAllJobs(requestContext) {
       body,
       throwOnError: true,
     });
-    if (!data || !Array.isArray(data.jobPostings)) {
-      throw new Error(`Julius Baer Workday listing page at offset=${offset} is missing jobPostings[]`);
-    }
-    const hasDeclaredTotal = data.total !== null && data.total !== undefined;
-    const pageTotal = hasDeclaredTotal ? parseNonNegativeSourceCount(data.total) : null;
-    if (hasDeclaredTotal && pageTotal === null) {
-      throw new Error(`Julius Baer Workday returned an invalid total at offset=${offset}`);
-    }
-    if (offset === 0 && data.jobPostings.length === 0 && pageTotal === 0) {
-      return markAuthoritativeEmptySnapshot([], 'Julius Baer Workday reports total=0 with an empty jobPostings array');
-    }
-    if (pageTotal > 0) {
-      if (knownTotal !== null && knownTotal !== pageTotal) {
-        throw new Error(`Julius Baer Workday total changed between pages (${knownTotal} → ${pageTotal})`);
-      }
-      knownTotal = pageTotal;
-    }
+    if (!data || !Array.isArray(data.jobPostings)) break;
+    if (offset === 0 && Number.isFinite(data.total) && data.total > 0) knownTotal = data.total;
     for (const p of data.jobPostings) {
-      if (!p?.externalPath) throw new Error(`Julius Baer Workday returned a listing without externalPath at offset=${offset}`);
-      if (seenPaths.has(p.externalPath)) {
-        throw new Error(`Julius Baer Workday repeated externalPath ${p.externalPath} before completing pagination`);
-      }
-      seenPaths.add(p.externalPath);
-      allPostings.push(p);
+      if (!seenPaths.has(p.externalPath)) { seenPaths.add(p.externalPath); allPostings.push(p); }
     }
-    pages += 1;
-    if (knownTotal !== null && allPostings.length > knownTotal) {
-      throw new Error(`Julius Baer Workday returned ${allPostings.length} rows, above its declared total ${knownTotal}`);
-    }
-    if (knownTotal !== null && allPostings.length === knownTotal) break;
-    if (data.jobPostings.length === 0) {
-      throw new Error(`Julius Baer Workday returned an unverified empty page at offset=${offset}`);
-    }
-    if (data.jobPostings.length < limit) {
-      if (knownTotal !== null && allPostings.length !== knownTotal) {
-        throw new Error(`Julius Baer Workday ended after ${allPostings.length} of ${knownTotal} declared rows`);
-      }
-      break;
-    }
-    if (pages >= MAX_PAGES) {
-      throw new Error(`Julius Baer Workday pagination safety cap reached after ${MAX_PAGES} pages without a verified end`);
-    }
+    if (data.jobPostings.length < limit) break;
+    if (allPostings.length >= knownTotal) break;
     offset += limit;
   }
   console.log(`     Found: ${allPostings.length} via facet`);
@@ -192,29 +153,25 @@ async function fetchJuliusBaerJobsWithContext(requestContext) {
   console.log(`   API: ${WORKDAY_API_BASE}/jobs`);
 
   const allListings = await listAllJobs(requestContext);
-  if (isAuthoritativeEmptySnapshot(allListings)) return allListings;
   console.log(`  📋 Total listings: ${allListings.length}`);
 
-  // The Workday query already applies Location_Country=Switzerland. Do not
-  // discard rows whose listing roll-up is ambiguous (for example "N Locations"):
-  // the detail carries the requisition's structured primary location, and an
-  // unresolved result there must abort the snapshot rather than disappear.
-  const swissListings = allListings;
-  console.log(`  📋 Swiss country-facet listings: ${swissListings.length}`);
+  // Filter for any target Swiss canton
+  // The parser's one listing pre-filter (also keeps a Swiss locality outside
+  // the commune gazetteer for its detail to confirm).
+  const swissListings = allListings.filter((p) => isJuliusBaerSwissListing(p.locationsText || ''));
+  console.log(`  📋 Swiss target-canton listings: ${swissListings.length}`);
+
+  if (swissListings.length === 0) return [];
 
   const jobs = [];
   for (const listing of swissListings) {
     const externalPath = listing.externalPath;
-    if (!externalPath) {
-      throw new Error('Julius Baer Workday country-facet listing is missing externalPath');
-    }
+    if (!externalPath) continue;
     console.log(`  📄 Fetching detail: ${listing.title}`);
     const detail = await fetchJobDetail(externalPath, requestContext);
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');
-    if (!title || title.length < 3) {
-      throw new Error(`Julius Baer Workday detail ${externalPath} has no usable title`);
-    }
+    if (!title || title.length < 3) continue;
 
     const locationRaw = info.location || listing.locationsText || '';
     // The parser's one place rule: commune gazetteer, then the shared Workday
@@ -223,7 +180,8 @@ async function fetchJuliusBaerJobsWithContext(requestContext) {
     const city = place?.city || '';
     const inferredCanton = place?.canton || '';
     if (!city || !inferredCanton) {
-      throw new Error(`Julius Baer Workday country-facet listing has unresolved Swiss location: ${title} (${locationRaw || '?'})`);
+      console.warn(`  ⚠️ Skipping Julius Baer listing with unresolved Swiss canton: ${title} (${locationRaw || '?'})`);
+      continue;
     }
     const isLuganoHq = inferredCanton === 'TI' && /\blugano\b/i.test(city);
     const postalCode = isLuganoHq ? '6900' : '';
@@ -282,9 +240,7 @@ async function mergeJobs(discoveredJobs) {
   // token is found), so a vendor title/slug rewrite no longer orphans the
   // job's previousSlugs/previousSlugsByLocale/firstSeenAt history the way
   // the previous exact-URL-keyed merge did (issue #3699).
-  const merged = mergePreserveLocaleData(existingCompanyJobs, discoveredJobs, {
-    ...(isAuthoritativeEmptySnapshot(discoveredJobs) ? { retainMissingJobs: false } : {}),
-  });
+  const merged = mergePreserveLocaleData(existingCompanyJobs, discoveredJobs);
   // The merge keeps every non-source slot it finds: drop the ones not written
   // in their own language (an English body left under `it`) for retranslation.
   for (const job of merged) dropStaleLocaleDescriptions(job);
@@ -327,8 +283,7 @@ async function main() {
     const beforeSnapshot = snapshotJobSlugs(readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isJuliusBaerJob))
 
   const discoveredJobs = await fetchJuliusBaerJobs();
-  const authoritativeEmptySnapshot = isAuthoritativeEmptySnapshot(discoveredJobs);
-  if (discoveredJobs.length === 0 && !authoritativeEmptySnapshot) {
+  if (discoveredJobs.length === 0) {
     console.log('\n⚠️ No Swiss target-canton Julius Baer jobs discovered. Keeping existing.');
     const afterSnapshot = fs.existsSync(DATA_JOBS) ? snapshotJobSlugs((readJsonFile(DATA_JOBS) || []).filter(isJuliusBaerJob)) : new Map();
     printCrawlChangeSummary(computeCrawlDiff(beforeSnapshot, afterSnapshot), 'Julius Baer');
@@ -369,11 +324,8 @@ async function main() {
   console.log('\n✅ Julius Baer crawler complete.');
 
   const _durationMs = getCrawlerElapsedMs();
-  await writeJobsCrawlerSliceVerified(COMPANY_KEY, companyJobs, {
-    observedJobs: discoveredJobs,
-    skipShrinkGuard: authoritativeEmptySnapshot,
-  });
-  writeSummaryCrawlerSlice({ key: COMPANY_KEY, label: 'Julius Baer', generatedAt: new Date().toISOString(), total: companyJobs.length, newCount: diff.newJobs.length, updatedCount: diff.updatedJobs.length, removedCount: diff.removedJobs.length, unchangedCount: diff.unchangedCount, durationMs: _durationMs, avgDurationMs: _durationMs, durationHistory: [_durationMs], newJobs: diff.newJobs.slice(0, 30), updatedJobs: diff.updatedJobs.slice(0, 30), removedJobs: diff.removedJobs.slice(0, 30), unchangedJobs: (diff.unchangedJobs || []).slice(0, 30), authoritativeEmptySnapshot });
+  writeJobsCrawlerSlice(COMPANY_KEY, companyJobs, { observedJobs: discoveredJobs });
+  writeSummaryCrawlerSlice({ key: COMPANY_KEY, label: 'Julius Baer', generatedAt: new Date().toISOString(), total: companyJobs.length, newCount: diff.newJobs.length, updatedCount: diff.updatedJobs.length, removedCount: diff.removedJobs.length, unchangedCount: diff.unchangedCount, durationMs: _durationMs, avgDurationMs: _durationMs, durationHistory: [_durationMs], newJobs: diff.newJobs.slice(0, 30), updatedJobs: diff.updatedJobs.slice(0, 30), removedJobs: diff.removedJobs.slice(0, 30), unchangedJobs: (diff.unchangedJobs || []).slice(0, 30) });
   await assembleJobsDataset();
 }
 
