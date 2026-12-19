@@ -20,6 +20,7 @@ import { classifyCountryValue } from './prospector/country-inventory.mjs';
 import { coerceCountryField } from './ch-country-guard.mjs';
 import { isExplicitlyForeign } from './prospector/location-evidence.mjs';
 import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -226,8 +227,8 @@ async function fetchJobListings() {
     if (payload?.error) throw new Error(`Apple search API error: ${payload.error}`);
 
     const pageResults = payload?.res?.searchResults;
-    const pageTotal = Number(payload?.res?.totalRecords);
-    if (!Array.isArray(pageResults) || !Number.isSafeInteger(pageTotal) || pageTotal < 0) {
+    const pageTotal = parseNonNegativeSourceCount(payload?.res?.totalRecords);
+    if (!Array.isArray(pageResults) || pageTotal === null) {
       throw new Error(`Apple search page ${page} has malformed result/count metadata`);
     }
     if (totalRecords !== null && totalRecords !== pageTotal) {

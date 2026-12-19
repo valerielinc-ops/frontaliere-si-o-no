@@ -30,12 +30,13 @@
  */
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
-import { detectLang } from './dedicated-crawler-common.mjs';
+import { detectLang, isLocationExplicitlyForeign } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, normalizeSpace, normalizeDescriptionSpace } from './crawler-template.mjs';
 import { inferAnyCanton, rescueSwissCityFromText } from './target-swiss-locations.mjs';
 import { markLocationDerivedFromVacancyText } from './crawler-location-config.mjs';
 import { assertJsonListShapeMultiKey } from './assert-json-list-shape.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -56,11 +57,8 @@ function requireTaleoJobList(data, endpoint) {
 }
 
 function parseTaleoTotalCount(rawCount, endpoint) {
-  if (rawCount == null || (typeof rawCount === 'string' && !rawCount.trim())) {
-    throw new Error(`Taleo ${endpoint} response omitted a valid JobsCount`);
-  }
-  const totalCount = Number(rawCount);
-  if (!Number.isSafeInteger(totalCount) || totalCount < 0) {
+  const totalCount = parseNonNegativeSourceCount(rawCount);
+  if (totalCount === null) {
     throw new Error(`Taleo ${endpoint} response omitted a valid JobsCount`);
   }
   return totalCount;
@@ -516,9 +514,10 @@ async function searchMoreJobs(cookies, rft, pageNumber, siteId) {
     const data = await res.json();
     requireTaleoJobList(data, 'ProcessSortAndShowMoreJobs');
     const jobList = assertJsonListShapeMultiKey(data, { keys: ['Jobs.Job'], source: 'ubs' });
-    const totalCount = data?.JobsCount == null || (typeof data.JobsCount === 'string' && !data.JobsCount.trim())
+    const rawTotalCount = data?.JobsCount;
+    const totalCount = rawTotalCount == null
       ? null
-      : parseTaleoTotalCount(data.JobsCount, 'ProcessSortAndShowMoreJobs');
+      : parseTaleoTotalCount(rawTotalCount, 'ProcessSortAndShowMoreJobs');
 
     return { jobs: jobList, totalCount };
   } finally {
@@ -623,14 +622,17 @@ function buildJobFromTaleo(taleoJob, siteId = SITE_IDS[0]) {
   // Never rescue a region that explicitly doesn't look Swiss (e.g. "United
   // States - New York") — that's the legit regionLooksForeign guard inside
   // resolveSwissLocation(), not a lack-of-signal case.
-  const regionExplicitlyForeign = Boolean(region) && !isSwissRegion(region);
+  const regionExplicitlyForeign = Boolean(region) && isLocationExplicitlyForeign(region);
  const resolvedLocation = resolveSwissLocation(cityStr, region) || (regionExplicitlyForeign ? null : (() => {
     const cityFromText = rescueSwissCityFromText(descriptionText);
     return cityFromText
       ? { city: cityFromText, canton: inferAnyCanton(cityFromText), fromVacancyText: true }
       : null;
   })());
-  if (!resolvedLocation) return null;
+  if (!resolvedLocation) {
+    if (regionExplicitlyForeign) return null;
+    throw new Error(`UBS Taleo requisition ${reqId} has unresolved Swiss location: ${cityStr || region || '(empty)'}`);
+  }
   const { city, canton, fromVacancyText } = resolvedLocation;
 
   // Detect source language: use Taleo's language code, fallback to content detection
@@ -828,7 +830,6 @@ export async function fetchAllUbsJobs() {
   // (audit run 36528331656) and templated programmes collapsed onto the same
   // teaser (duplicate descriptions).
   const jobs = [];
-  let withoutBody = 0;
   for (const { taleoJob, siteId } of allEntries) {
     const job = buildJobFromTaleo(taleoJob, siteId);
     if (!job) continue;
@@ -844,11 +845,7 @@ export async function fetchAllUbsJobs() {
     // posting whose job-details text cannot be read is not published — the
     // teaser alone would be an incomplete vacancy.
     if (!meetsSourceBodyFloor(full)) {
-      console.log(`  ⏭️ no job-details text, not published (the search-row teaser alone is incomplete): ${job.title}`);
-      withoutBody += 1;
-      // eslint-disable-next-line no-await-in-loop
-      await new Promise((r) => setTimeout(r, 250));
-      continue;
+      throw new Error(`UBS Taleo detail snapshot is incomplete: requisition ${job._ubsMeta.reqId} has no publishable job-details text`);
     }
     job.description = full;
     job.descriptionByLocale = { [job.sourceLang]: full };
@@ -856,9 +853,6 @@ export async function fetchAllUbsJobs() {
     // Polite delay between detail requests.
     // eslint-disable-next-line no-await-in-loop
     await new Promise((r) => setTimeout(r, 250));
-  }
-  if (withoutBody > 0) {
-    console.log(`  ⏭️ ${withoutBody} posting(s) without job-details text — not published.`);
   }
   console.log(`\n📋 Total UBS Swiss jobs: ${jobs.length}`);
   return jobs;

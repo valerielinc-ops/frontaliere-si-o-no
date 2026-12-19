@@ -28,8 +28,8 @@
  *   listing as the source of truth (stable IDs/URLs) and join the Prospective
  *   feed on that key to enrich descriptions. Listings without a Prospective
  *   match (mostly one-day "Berufswahlpraktikum" taster events) keep their
- *   listing teaser only when it is a body (≥ 50 words); a title-only record
- *   is not published (thin content, Non-Negotiable #4).
+ *   listing teaser only when it is a body (≥ 50 words); if any live row has
+ *   no source body, the complete snapshot aborts (Non-Negotiable #4).
  *
  * Exports the 4 required functions for the crawler template:
  *   - fetchAllKsaJobs()  — Fetch and parse all jobs across pages
@@ -48,6 +48,7 @@ import {
 } from './crawler-template.mjs';
 import { meetsSourceBodyFloor, MIN_SOURCE_BODY_WORDS } from './source-body-floor.mjs';
 import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -66,9 +67,9 @@ const PUBLIC_CAREER_URL = 'https://www.ksa.ch/de/kantonsspital-aarau/karriere-bi
 
 /**
  * The publishable body of one Umantis vacancy: its careercenter text when it
- * is a body (≥ 50 words), else a listing teaser that is one, else '' (not
- * published). The careercenter text passes the same floor as the teaser: a
- * short or malformed join is thin content too.
+ * is a body (≥ 50 words), else a listing teaser that is one, else '' so the
+ * caller can abort the complete snapshot. The careercenter text passes the
+ * same floor as the teaser: a short or malformed join is thin content too.
  *
  * A vacancy missing from the careercenter has no public body anywhere: its
  * Umantis Description page redirects to a 404 and CheckLogin is an
@@ -350,9 +351,10 @@ export function buildProspectiveDescriptionMap(prospectiveJobs = []) {
 
 /**
  * Fetch every KSA job from the Prospective careercenter API (paginated).
- * Graceful degradation: any HTTP/network/JSON error returns whatever was
- * collected so far (possibly []) — the crawler then falls back to the
- * listing snippet exactly as before the enrichment existed.
+ * Any HTTP/network/JSON/count or pagination error rejects the complete
+ * sidecar. The caller discards it and may use Umantis listing snippets only
+ * when every live listing independently has a source body above the shared
+ * floor; otherwise the full snapshot fails closed.
  *
  * @returns {Promise<Array<object>>}
  */
@@ -371,8 +373,8 @@ async function fetchProspectiveJobs() {
     if (!Array.isArray(data?.jobs)) {
       throw new Error(`Prospective enrichment returned no jobs array at offset=${offset}`);
     }
-    const pageTotal = Number(data?.total);
-    if (!Number.isSafeInteger(pageTotal) || pageTotal < 0) {
+    const pageTotal = parseNonNegativeSourceCount(data?.total);
+    if (pageTotal === null) {
       throw new Error(`Prospective enrichment returned no finite total at offset=${offset}`);
     }
     if (total !== null && pageTotal !== total) {
@@ -620,7 +622,6 @@ export async function fetchAllKsaJobs() {
 
   const jobs = [];
   let enriched = 0;
-  const withoutBody = [];
   for (const listing of allListings) {
     const title = listing.title;
     const location = 'Aarau';
@@ -629,8 +630,9 @@ export async function fetchAllKsaJobs() {
     const richDesc = descriptionByVacancyId.get(listing.vacancyId) || '';
     const descriptionText = resolveKsaVacancyBody(listing, richDesc);
     if (!descriptionText) {
-      withoutBody.push(listing.vacancyId);
-      continue;
+      throw new Error(
+        `KSA live vacancy ${listing.vacancyId} has no source-backed description meeting the ${MIN_SOURCE_BODY_WORDS}-word floor; refusing a partial snapshot`,
+      );
     }
     if (richDesc && descriptionText === richDesc) enriched += 1;
 
@@ -687,17 +689,6 @@ export async function fetchAllKsaJobs() {
   }
 
   console.log(`  ✓ Rich descriptions joined: ${enriched}/${jobs.length}`);
-  if (withoutBody.length) {
-    console.log(`  ⏭️  Skipped ${withoutBody.length} vacancies with no public body (careercenter text and teaser both < ${MIN_SOURCE_BODY_WORDS} words): ${withoutBody.join(', ')}`);
-  }
-  // A failed or drifted careercenter join is not "these vacancies have no
-  // body": refuse to publish a gutted slice instead of dropping the batch.
-  if (allListings.length > 0 && withoutBody.length > allListings.length * 0.5) {
-    throw new Error(
-      `KSA careercenter join covered ${allListings.length - withoutBody.length}/${allListings.length} vacancies; `
-      + 'refusing to publish a slice without bodies (Prospective medium unreachable or reshaped?)',
-    );
-  }
   console.log(`\n📋 Total ${KSA_COMPANY_NAME} jobs discovered: ${jobs.length}`);
   return jobs;
 }

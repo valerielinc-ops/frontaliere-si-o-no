@@ -22,6 +22,7 @@ import { normalizeSwissTargetLocationText } from './target-swiss-locations.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -335,9 +336,8 @@ async function fetchJobListings() {
       throw new Error('[givaudan-listing-snapshot] widget did not return a jobs array');
     }
     const reportedTotal = refine?.totalHits;
-    const parsedTotal = Number(reportedTotal);
-    if (reportedTotal == null || String(reportedTotal).trim() === ''
-      || !Number.isSafeInteger(parsedTotal) || parsedTotal < 0) {
+    const parsedTotal = parseNonNegativeSourceCount(reportedTotal);
+    if (parsedTotal === null) {
       throw new Error('[givaudan-listing-snapshot] widget returned a missing or invalid totalHits count');
     }
     if (totalHits == null) {

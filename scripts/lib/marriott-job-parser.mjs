@@ -28,6 +28,7 @@ import { slugify, stripHtml, normalizeSpace, normalizeDescriptionBullets } from 
 import {  inferSwissTargetCanton, inferAnyCanton, normalizeSwissCantonCode  } from './target-swiss-locations.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -304,9 +305,8 @@ async function fetchJobListings() {
     if (!data || typeof data !== 'object' || Array.isArray(data) || !Array.isArray(data.jobs)) {
       throw new Error(`Marriott Paradox page ${pageNumber} is missing its jobs[] response envelope`);
     }
-    const hasDeclaredTotal = data.totalJob !== null && data.totalJob !== undefined && data.totalJob !== '';
-    const pageTotal = hasDeclaredTotal ? Number(data.totalJob) : null;
-    if (!hasDeclaredTotal || !Number.isSafeInteger(pageTotal) || pageTotal < 0) {
+    const pageTotal = parseNonNegativeSourceCount(data.totalJob);
+    if (pageTotal === null) {
       throw new Error(`Marriott Paradox page ${pageNumber} has no valid totalJob`);
     }
     const jobs = assertJsonListShape(data, { key: 'jobs', source: MARRIOTT_KEY });

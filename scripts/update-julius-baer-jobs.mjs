@@ -27,7 +27,7 @@ import { extractStableJobId } from './lib/job-match-key.mjs';
 import { exitCrawlerOnError } from './lib/crawler-template.mjs';
 import { sourceLocaleDescription } from './lib/source-locale-description.mjs';
 import { sourceSlotTitleAndSlug, dropStaleLocaleDescriptions } from './lib/source-locale-slots.mjs';
-import { slugify, normalizeSpace, stripHtml, WORKDAY_API_BASE, WORKDAY_PUBLIC_BASE, COMPANY_HOST, isJuliusBaerSwissListing, resolveJuliusBaerPlace, detectCategory, detectExperienceLevel, detectEmploymentType, buildPublicUrl, dropJuliusBaerFabricatedText } from './lib/julius-baer-job-parser.mjs';
+import { slugify, normalizeSpace, stripHtml, WORKDAY_API_BASE, WORKDAY_PUBLIC_BASE, COMPANY_HOST, resolveJuliusBaerPlace, detectCategory, detectExperienceLevel, detectEmploymentType, buildPublicUrl, dropJuliusBaerFabricatedText } from './lib/julius-baer-job-parser.mjs';
 import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError } from './lib/ats-clients/workday-client.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { inferAnyCanton } from './lib/target-swiss-locations.mjs';
@@ -35,6 +35,7 @@ import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
 import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './lib/authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './lib/source-count.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -127,9 +128,9 @@ async function listAllJobs(requestContext) {
     if (!data || !Array.isArray(data.jobPostings)) {
       throw new Error(`Julius Baer Workday listing page at offset=${offset} is missing jobPostings[]`);
     }
-    const hasDeclaredTotal = data.total !== null && data.total !== undefined && data.total !== '';
-    const pageTotal = hasDeclaredTotal ? Number(data.total) : null;
-    if (hasDeclaredTotal && (!Number.isSafeInteger(pageTotal) || pageTotal < 0)) {
+    const hasDeclaredTotal = data.total !== null && data.total !== undefined;
+    const pageTotal = hasDeclaredTotal ? parseNonNegativeSourceCount(data.total) : null;
+    if (hasDeclaredTotal && pageTotal === null) {
       throw new Error(`Julius Baer Workday returned an invalid total at offset=${offset}`);
     }
     if (offset === 0 && data.jobPostings.length === 0 && pageTotal === 0) {
@@ -194,23 +195,26 @@ async function fetchJuliusBaerJobsWithContext(requestContext) {
   if (isAuthoritativeEmptySnapshot(allListings)) return allListings;
   console.log(`  📋 Total listings: ${allListings.length}`);
 
-  // Filter for any target Swiss canton
-  // The parser's one listing pre-filter (also keeps a Swiss locality outside
-  // the commune gazetteer for its detail to confirm).
-  const swissListings = allListings.filter((p) => isJuliusBaerSwissListing(p.locationsText || ''));
-  console.log(`  📋 Swiss target-canton listings: ${swissListings.length}`);
-
-  if (swissListings.length === 0) return [];
+  // The Workday query already applies Location_Country=Switzerland. Do not
+  // discard rows whose listing roll-up is ambiguous (for example "N Locations"):
+  // the detail carries the requisition's structured primary location, and an
+  // unresolved result there must abort the snapshot rather than disappear.
+  const swissListings = allListings;
+  console.log(`  📋 Swiss country-facet listings: ${swissListings.length}`);
 
   const jobs = [];
   for (const listing of swissListings) {
     const externalPath = listing.externalPath;
-    if (!externalPath) continue;
+    if (!externalPath) {
+      throw new Error('Julius Baer Workday country-facet listing is missing externalPath');
+    }
     console.log(`  📄 Fetching detail: ${listing.title}`);
     const detail = await fetchJobDetail(externalPath, requestContext);
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) {
+      throw new Error(`Julius Baer Workday detail ${externalPath} has no usable title`);
+    }
 
     const locationRaw = info.location || listing.locationsText || '';
     // The parser's one place rule: commune gazetteer, then the shared Workday
@@ -219,8 +223,7 @@ async function fetchJuliusBaerJobsWithContext(requestContext) {
     const city = place?.city || '';
     const inferredCanton = place?.canton || '';
     if (!city || !inferredCanton) {
-      console.warn(`  ⚠️ Skipping Julius Baer listing with unresolved Swiss canton: ${title} (${locationRaw || '?'})`);
-      continue;
+      throw new Error(`Julius Baer Workday country-facet listing has unresolved Swiss location: ${title} (${locationRaw || '?'})`);
     }
     const isLuganoHq = inferredCanton === 'TI' && /\blugano\b/i.test(city);
     const postalCode = isLuganoHq ? '6900' : '';

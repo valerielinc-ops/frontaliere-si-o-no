@@ -18,6 +18,7 @@ import { slugify, stripHtml } from './crawler-template.mjs';
 import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
 import { recoverWorkdayPrimarySwissPlace } from './workday-swiss-job-parser-common.mjs';
 import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -177,9 +178,9 @@ async function listSwissJobs(requestContext) {
       throw new Error(`Huntsman Workday listing page at offset=${offset} is missing jobPostings[]`);
     }
 
-    const hasDeclaredTotal = data.total !== null && data.total !== undefined && data.total !== '';
-    const pageTotal = hasDeclaredTotal ? Number(data.total) : null;
-    if (hasDeclaredTotal && (!Number.isSafeInteger(pageTotal) || pageTotal < 0)) {
+    const hasDeclaredTotal = data.total !== null && data.total !== undefined;
+    const pageTotal = hasDeclaredTotal ? parseNonNegativeSourceCount(data.total) : null;
+    if (hasDeclaredTotal && pageTotal === null) {
       throw new Error(`Huntsman Workday returned an invalid total at offset=${offset}`);
     }
     if (offset === 0 && data.jobPostings.length === 0 && pageTotal === 0) {

@@ -36,6 +36,7 @@ import { createHash } from 'node:crypto';
 import { detectLang, isLocationExplicitlyForeign } from './dedicated-crawler-common.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { getCompanyDefaults } from './crawler-location-config.mjs';
 import { inferAnyCanton } from './target-swiss-locations.mjs';
@@ -268,9 +269,8 @@ async function fetchOracleRequisitions() {
       }
 
       const rawPageTotal = searchItem.TotalJobsCount;
-      const pageTotal = Number(rawPageTotal);
-      if (rawPageTotal == null || (typeof rawPageTotal === 'string' && !rawPageTotal.trim())
-        || !Number.isSafeInteger(pageTotal) || pageTotal < 0) {
+      const pageTotal = parseNonNegativeSourceCount(rawPageTotal);
+      if (pageTotal === null) {
         lastFailure = `Oracle HCM API at ${oracleBase} omitted a valid TotalJobsCount at offset=${offset}`;
         console.warn(`   ⚠️ ${lastFailure}`);
         break;

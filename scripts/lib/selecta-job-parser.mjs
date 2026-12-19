@@ -73,6 +73,7 @@ import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { classifyCountryValue } from './prospector/country-inventory.mjs';
 import { isExplicitlyForeign } from './prospector/location-evidence.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -306,8 +307,8 @@ async function fetchJobListings() {
   if (!payload || !Array.isArray(payload.Jobs)) {
     throw new Error('Selecta listing feed is missing its Jobs array');
   }
-  const totalJobs = Number(payload.TotalJobsCount);
-  if (!Number.isSafeInteger(totalJobs) || totalJobs < 0 || totalJobs !== payload.Jobs.length) {
+  const totalJobs = parseNonNegativeSourceCount(payload.TotalJobsCount);
+  if (totalJobs === null || totalJobs !== payload.Jobs.length) {
     throw new Error(`Selecta listing count does not reconcile: source=${payload.TotalJobsCount}, rows=${payload.Jobs.length}`);
   }
   if (payload.DisplayPagination !== false) {

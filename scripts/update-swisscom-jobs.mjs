@@ -52,6 +52,7 @@ import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
 import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './lib/authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './lib/source-count.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -206,9 +207,9 @@ async function listSwissJobs(requestContext) {
       throw new Error(`Swisscom Workday listing page at offset=${offset} is missing jobPostings[]`);
     }
 
-    const hasDeclaredTotal = data.total !== null && data.total !== undefined && data.total !== '';
-    const pageTotal = hasDeclaredTotal ? Number(data.total) : null;
-    if (hasDeclaredTotal && (!Number.isSafeInteger(pageTotal) || pageTotal < 0)) {
+    const hasDeclaredTotal = data.total !== null && data.total !== undefined;
+    const pageTotal = hasDeclaredTotal ? parseNonNegativeSourceCount(data.total) : null;
+    if (hasDeclaredTotal && pageTotal === null) {
       throw new Error(`Swisscom Workday returned an invalid total at offset=${offset}`);
     }
     if (offset === 0 && data.jobPostings.length === 0 && pageTotal === 0) {

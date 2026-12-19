@@ -26,6 +26,7 @@ import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { dropRepostedListings, enrichProspectiveJobsFromDetailPages } from './prospective-ch-job-parser-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -161,9 +162,8 @@ async function fetchJobListings() {
     if (!Array.isArray(data?.jobs)) throw new Error('Unispital Basel Prospective page omitted the jobs array');
     const items = assertJsonListShape(data, { key: 'jobs', source: 'unispital-basel' });
     const rawPageTotal = data?.total;
-    const pageTotal = Number(rawPageTotal);
-    if (rawPageTotal == null || (typeof rawPageTotal === 'string' && !rawPageTotal.trim())
-      || !Number.isSafeInteger(pageTotal) || pageTotal < 0) {
+    const pageTotal = parseNonNegativeSourceCount(rawPageTotal);
+    if (pageTotal === null) {
       throw new Error('Unispital Basel Prospective page omitted a valid total count');
     }
     if (total === null) total = pageTotal;

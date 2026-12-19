@@ -82,6 +82,7 @@ import { fetchHtml, decodeEntities, normalizeSpace as normalizeSpaceRaw } from '
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { isExplicitlyForeign } from './prospector/location-evidence.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 export const BREITLING_KEY = 'breitling';
 export const BREITLING_COMPANY_NAME = 'Breitling';
@@ -313,8 +314,8 @@ async function fetchJobListings() {
       pageNumber,
       sortBy: 'recent',
     });
-    const pageTotal = Number(payload?.totalJobs);
-    if (!Number.isSafeInteger(pageTotal) || pageTotal < 0 || !Array.isArray(payload?.jobSearchResult)) {
+    const pageTotal = parseNonNegativeSourceCount(payload?.totalJobs);
+    if (pageTotal === null || !Array.isArray(payload?.jobSearchResult)) {
       throw new Error(`Breitling search page ${pageNumber} has malformed count or result metadata`);
     }
     if (totalJobs !== null && pageTotal !== totalJobs) {

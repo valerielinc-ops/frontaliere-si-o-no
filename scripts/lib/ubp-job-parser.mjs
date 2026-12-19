@@ -19,6 +19,7 @@ import { slugify, stripHtml } from './crawler-template.mjs';
 import { getCompanyDefaults } from './crawler-location-config.mjs';
 import { inferSwissTargetCanton, inferAnyCanton } from './target-swiss-locations.mjs';
 import { meetsSourceBodyFloor, sourceBodyWordCount } from './source-body-floor.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -217,9 +218,8 @@ async function fetchOracleRequisitions() {
       }
 
       const rawPageTotal = searchItem.TotalJobsCount;
-      const pageTotal = Number(rawPageTotal);
-      if (rawPageTotal == null || (typeof rawPageTotal === 'string' && !rawPageTotal.trim())
-        || !Number.isSafeInteger(pageTotal) || pageTotal < 0) {
+      const pageTotal = parseNonNegativeSourceCount(rawPageTotal);
+      if (pageTotal === null) {
         lastFailure = `Oracle HCM API at ${oracleBase} omitted a valid TotalJobsCount at offset=${offset}`;
         console.warn(`   ⚠️ ${lastFailure}`);
         break;

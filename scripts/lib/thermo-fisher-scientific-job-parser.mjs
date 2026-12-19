@@ -31,6 +31,7 @@ import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.m
 import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
 import { sourcePostingDateFields, sourceCompactOffsetPostingDateFields, mergeSourcePostingDates } from './source-posting-date.mjs';
 import { extractJobPostingAddress, extractJobPostingDescription, extractJobPostingField } from './jobposting-jsonld.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -233,9 +234,8 @@ async function fetchJobListings() {
     const refine = payload?.refineSearch;
     const rawJobs = assertJsonListShape(refine?.data, { key: 'jobs', source: 'thermo-fisher-scientific' });
     const reportedTotal = refine?.totalHits;
-    const parsedTotal = Number(reportedTotal);
-    if (reportedTotal == null || String(reportedTotal).trim() === ''
-      || !Number.isSafeInteger(parsedTotal) || parsedTotal < 0) {
+    const parsedTotal = parseNonNegativeSourceCount(reportedTotal);
+    if (parsedTotal === null) {
       throw new Error('[thermo-fisher-listing-snapshot] widget returned a missing or invalid totalHits count');
     }
     if (totalHits == null) {
