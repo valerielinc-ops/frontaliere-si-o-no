@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cedes",
-  "assembledAt": "2026-12-19T01:41:32.808Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:48:19.315Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "cedes-5263e50a0062",
@@ -48,7 +48,7 @@
       "url": "https://www.cedes.com/en/career/jobs/mitarbeiter-in-shipping-lagerlogistik-100/",
       "source": "CEDES Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:41:14.878Z",
+      "crawledAt": "2026-12-19T22:46:37.067Z",
       "previousSlugs": [
         "mitarbeiter-in-shipping-lagerlogistik-100-cedes-landquart",
         "collaboratore-trice-in-shipping-lagerlogistik-100-cedes-ag-landquart"
@@ -93,25 +93,25 @@
       },
       "streetAddress": "Kantonsstrasse 14",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-12T01:41:14.878Z",
+      "validThrough": "2027-02-11T22:46:37.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "cedes-72b795707363",
       "slug": "it-system-ingegnere-cedes-ag-landquart",
       "slugByLocale": {
-        "en": "it-system-engineer-cedes-landquart",
         "it": "it-system-ingegnere-cedes-ag-landquart",
+        "en": "it-system-engineer-cedes-landquart",
         "de": "it-system-ingenieur-cedes-ag-landquart",
-        "fr": "it-system-engineer-cedes-landquart"
+        "fr": "it-system-ingenieur-cedes-ag-landquart"
       },
       "company": "CEDES AG",
       "companyKey": "cedes-ag",
       "companyDomain": "cedes.com",
       "title": "IT System Engineer",
       "titleByLocale": {
-        "en": "IT System Engineer",
         "it": "IT System Ingegnere",
+        "en": "IT System Engineer",
         "de": "IT System Ingenieur",
         "fr": "IT System Ingénieur"
       },
@@ -123,9 +123,7 @@
         "fr": "IT System Engineer The CEDES Group offers innovative solutions for elevators, escalators, industrial doors, and warehouse management systems in more than 60 countries. We develop and produce intelligent and safe sensing, control and communication systems that provide actionable data streams for higher operational and maintenance efficiency. Our product portfolio ranges from simple optical sensors to highly complex 3D camera systems and smart IoT-enabling devices. Exploration, collaboration, and reliability are our core values. We are a team of passionate people who love collaborative problem-solving and the open exchange of ideas. We nurture trusting relationships with our partners and customers. Together, we act to anticipate and address future challenges. Explore the future with us. Join our team. Your area of responsibility\n• Independently handle standardized IT operations, administration and support tasks\n• Manage user accounts, groups, access rights, end-user devices and designated IT systems\n• Install, configure, maintain and replace client devices, peripherals and standard software packages\n• Support the operation, maintenance and monitoring of server, virtualization, cloud and network infrastructure\n• Monitor system, network and backup alerts, resolving or escalating issues in accordance with established operational and incident management processes\n• Perform approved updates and patches and support hardware and software lifecycle management\n• Handle 2nd-level support requests, assist with 3rd-level support issues and support the Service Desk in resolving incidents, service requests and recurring problems\n• Create and maintain system, operational, project and support documentation\n• Contribute to the continuous improvement of the existing IT systems and application landscape\n• Participate in IT projects Our requirements\n• Completed vocational training in IT (Swiss Federal VET Diploma), preferably specialising in platform development or IT operations, or an equivalent qualification\n• Initial practical experience in system administration, IT support or IT infrastructure operations\n• Basic knowledge of Microsoft Windows Client/Server environments, user and access management, and Active Directory or Microsoft Entra ID\n• Basic understanding of networking, IT security, backup and restore processes, monitoring and patch management\n• Initial experience with Microsoft 365, Azure, endpoint management, virtualisation, PowerShell or Linux is an advantage\n• Structured, thorough and reliable approach to work, combined with strong analytical thinking skills\n• Strong service orientation, a collaborative mindset and clear communication skills tailored to different audiences\n• Good written and spoken German and English\n• Willingness to carry out scheduled maintenance work outside regular working hours Our offer\n• An international working environment and technologically advanced, future-oriented products\n• A well-established and motivated team\n• Exciting projects and challenging responsibilities\n• Opportunities to contribute to innovative topics and projects\n• Support for your personal and professional development, including further training\n• Five weeks of annual leave, three additional bridge days, and flexible working hours and models\n• Modern facilities, including an on-site restaurant and Starbucks Corner\n• A wide range of employee benefits and discounts (fitness, retail, vehicles and much more) We look forward to receiving your complete application online (-> Apply Now). For data protection reasons, we only accept online applications. CEDES AG, Science Park, CH – 7302 Landquart | +41 81 307 26 43 Apply now"
       },
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "location": "Landquart",
       "canton": "GR",
       "addressLocality": "Landquart",
@@ -143,8 +141,23 @@
       "url": "https://www.cedes.com/en/career/jobs/it-system-engineer/",
       "source": "CEDES Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:41:14.598Z",
+      "crawledAt": "2026-12-19T22:46:36.771Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-system-engineer-cedes-landquart"
+        ],
+        "de": [
+          "it-system-engineer-cedes-landquart"
+        ],
+        "fr": [
+          "it-system-engineer-cedes-landquart"
+        ]
+      },
+      "previousSlugs": [
+        "it-system-engineer-cedes-landquart"
+      ],
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-19T01:41:14.598Z",
       "salaryMin": 60000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -172,17 +185,8 @@
       },
       "streetAddress": "Kantonsstrasse 14",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T01:41:14.598Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:41:14.598Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "it-system-engineer-cedes-landquart"
-        ],
-        "de": [
-          "it-system-engineer-cedes-landquart"
-        ]
-      }
+      "validThrough": "2027-03-19T22:46:36.771Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

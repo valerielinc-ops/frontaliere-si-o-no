@@ -1,7 +1,7 @@
 {
   "crawlerKey": "neoproconseils",
-  "assembledAt": "2026-12-19T01:44:15.246Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:48:26.656Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "neoproconseils-14fdde329346",
@@ -34,13 +34,13 @@
       "url": "https://neoproconseils.ch/emplois/macon-genie-civil-h-f-ref-75114/",
       "source": "NEO Pro conseils SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:44:01.091Z",
+      "crawledAt": "2026-12-19T22:48:19.110Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1201",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -66,22 +66,22 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:35:57.253Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 71000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 71000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:01.091Z",
+      "validThrough": "2027-01-18T22:48:19.110Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -115,13 +115,13 @@
       "url": "https://neoproconseils.ch/emplois/macon-coffreur-h-f-ref-75128/",
       "source": "NEO Pro conseils SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:44:01.075Z",
+      "crawledAt": "2026-12-19T22:48:19.107Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1201",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -153,22 +153,22 @@
         ]
       },
       "firstSeenAt": "2026-10-12T21:12:59.220Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 71000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 71000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:01.075Z",
+      "validThrough": "2027-01-18T22:48:19.107Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,13 +202,13 @@
       "url": "https://neoproconseils.ch/emplois/electricien-du-batiment-h-f-ref-75131/",
       "source": "NEO Pro conseils SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:44:01.065Z",
+      "crawledAt": "2026-12-19T22:48:19.104Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1201",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -240,22 +240,22 @@
         ]
       },
       "firstSeenAt": "2026-10-20T09:15:12.831Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 71000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 71000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T01:44:01.065Z",
+      "validThrough": "2027-01-18T22:48:19.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -265,7 +265,7 @@
         "it": "dipendente-di-affari-neo-pro-conseils-sa-geneve-ge",
         "en": "business-employee-neo-pro-conseils-sa-geneve-ge",
         "de": "geschaftsreisender-neo-pro-conseils-sa-geneve-ge",
-        "fr": "employe-e-de-commerce-neo-pro-conseils-sa-geneve"
+        "fr": "employe-e-de-commerce-geneve-ge-neoproconseils-ch"
       },
       "company": "NEO Pro conseils SA",
       "companyKey": "neoproconseils",
@@ -289,7 +289,7 @@
       "url": "https://neoproconseils.ch/emplois/employe-e-de-commerce-ref-75139/",
       "source": "NEO Pro conseils SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:44:01.056Z",
+      "crawledAt": "2026-12-19T22:48:19.101Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -310,7 +310,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "employe-e-de-commerce-geneve-ge-neoproconseils-ch"
+          "employe-e-de-commerce-neo-pro-conseils-sa-geneve"
         ],
         "it": [
           "employe-e-de-commerce-geneve-ge-neoproconseils-ch"
@@ -323,7 +323,8 @@
         ]
       },
       "previousSlugs": [
-        "employe-e-de-commerce-geneve-ge-neoproconseils-ch"
+        "employe-e-de-commerce-geneve-ge-neoproconseils-ch",
+        "employe-e-de-commerce-neo-pro-conseils-sa-geneve"
       ],
       "firstSeenAt": "2026-11-18T21:19:15.188Z",
       "salaryMin": 72000,
@@ -341,7 +342,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T01:44:01.056Z",
+      "validThrough": "2027-02-16T22:48:19.101Z",
       "validThroughSource": "last-observed-window"
     }
   ]

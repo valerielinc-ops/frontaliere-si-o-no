@@ -1,7 +1,7 @@
 {
   "crawlerKey": "valora",
-  "assembledAt": "2026-12-19T01:40:19.942Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:44:51.756Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "valora-8f50a504dbf4",
@@ -34,7 +34,7 @@
       "url": "https://career.valora.com/en/job/12939/agenturpartnerin-agenturpartner-kanton-graubunden",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.405Z",
+      "crawledAt": "2026-12-19T22:43:13.354Z",
       "addressLocality": "Graubünden",
       "addressRegion": "Graubünden",
       "streetAddress": "Graubünden",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:36:48.405Z",
+      "validThrough": "2027-01-18T22:43:13.354Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://career.valora.com/en/job/20001/agenturpartnerin-agenturpartner-prattigau",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.398Z",
+      "crawledAt": "2026-12-19T22:43:13.348Z",
       "addressLocality": "Graubünden",
       "addressRegion": "Graubünden",
       "streetAddress": "Graubünden",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:36:48.398Z",
+      "validThrough": "2027-01-18T22:43:13.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,14 +202,14 @@
       "url": "https://career.valora.com/en/job/21161/mitarbeiter-instandhaltung-w-m-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.392Z",
+      "crawledAt": "2026-12-19T22:43:13.343Z",
       "addressLocality": "Emmenbrücke",
       "addressRegion": "Luzern",
       "streetAddress": "Neuenkirchstrasse 91",
       "postalCode": "6020",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -232,21 +232,21 @@
         ]
       },
       "firstSeenAt": "2026-07-22T22:06:00.739Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 78500,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 78500,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:36:48.392Z",
+      "validThrough": "2027-01-18T22:43:13.343Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -280,7 +280,7 @@
       "url": "https://career.valora.com/en/job/12937/agenturpartnerin-agenturpartner-kanton-bern",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.362Z",
+      "crawledAt": "2026-12-19T22:43:13.330Z",
       "addressLocality": "Bern",
       "addressRegion": "Bern",
       "streetAddress": "Bahnhof",
@@ -330,7 +330,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:36:48.362Z",
+      "validThrough": "2027-01-18T22:43:13.330Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -364,7 +364,7 @@
       "url": "https://career.valora.com/en/job/12938/agenturpartnerin-agenturpartner-kanton-solothurn",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.354Z",
+      "crawledAt": "2026-12-19T22:43:13.325Z",
       "addressLocality": "Solothurn",
       "addressRegion": "Solothurn",
       "streetAddress": "Bahnhof",
@@ -416,7 +416,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:36:48.354Z",
+      "validThrough": "2027-01-18T22:43:13.325Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -450,7 +450,7 @@
       "url": "https://career.valora.com/en/job/21864/lead-expansion-lease-switzerland",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.346Z",
+      "crawledAt": "2026-12-19T22:43:13.320Z",
       "addressLocality": "Muttenz",
       "addressRegion": "Baselland",
       "streetAddress": "Hofackerstr. 40",
@@ -497,7 +497,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:36:48.346Z",
+      "validThrough": "2027-01-18T22:43:13.320Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -531,7 +531,7 @@
       "url": "https://career.valora.com/en/job/21148/verkauferin-verkaufer-k-kiosk-8-6-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.341Z",
+      "crawledAt": "2026-12-19T22:43:13.318Z",
       "addressLocality": "Bern",
       "addressRegion": "Bern",
       "streetAddress": "Murtenstrasse 1",
@@ -581,7 +581,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:36:48.341Z",
+      "validThrough": "2027-01-18T22:43:13.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -615,7 +615,7 @@
       "url": "https://career.valora.com/en/job/17836/agenturpartnerin-agenturpartner-region-berner-oberland",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.333Z",
+      "crawledAt": "2026-12-19T22:43:13.316Z",
       "addressLocality": "Bern",
       "addressRegion": "Bern",
       "streetAddress": "Bern",
@@ -665,7 +665,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:36:48.333Z",
+      "validThrough": "2027-01-18T22:43:13.316Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -699,7 +699,7 @@
       "url": "https://career.valora.com/en/job/18331/agenturpartnerin-agenturpartner-region-oberwallis",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.326Z",
+      "crawledAt": "2026-12-19T22:43:13.314Z",
       "addressLocality": "Wallis",
       "addressRegion": "Wallis",
       "streetAddress": "Wallis",
@@ -749,7 +749,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:36:48.326Z",
+      "validThrough": "2027-01-18T22:43:13.314Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -783,7 +783,7 @@
       "url": "https://career.valora.com/en/job/20004/agenturpartnerin-agenturpartner-imboden",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.323Z",
+      "crawledAt": "2026-12-19T22:43:13.308Z",
       "addressLocality": "Graubünden",
       "addressRegion": "Graubünden",
       "streetAddress": "Graubünden",
@@ -833,7 +833,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:36:48.323Z",
+      "validThrough": "2027-01-18T22:43:13.308Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -867,7 +867,7 @@
       "url": "https://career.valora.com/en/job/20005/agenturpartnerin-agenturpartner-sarganserland",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.317Z",
+      "crawledAt": "2026-12-19T22:43:13.303Z",
       "addressLocality": "St.Gallen",
       "addressRegion": "St.Gallen",
       "streetAddress": "St.Gallen",
@@ -917,7 +917,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:36:48.317Z",
+      "validThrough": "2027-01-18T22:43:13.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -951,7 +951,7 @@
       "url": "https://career.valora.com/en/job/20569/agenturpartnerin-agenturpartner-kanton-st-gallen",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.315Z",
+      "crawledAt": "2026-12-19T22:43:13.298Z",
       "addressLocality": "St.Gallen",
       "addressRegion": "St.Gallen",
       "streetAddress": "St.Gallen",
@@ -1001,7 +1001,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:36:48.315Z",
+      "validThrough": "2027-01-18T22:43:13.298Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1035,7 +1035,7 @@
       "url": "https://career.valora.com/en/job/21083/agenturpartnerin-agenturpartner-kanton-basel-stadt-baselland",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.309Z",
+      "crawledAt": "2026-12-19T22:43:13.292Z",
       "addressLocality": "Basel",
       "addressRegion": "Basel-Stadt",
       "streetAddress": "Bahnhof",
@@ -1087,7 +1087,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:36:48.309Z",
+      "validThrough": "2027-01-18T22:43:13.292Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1121,7 +1121,7 @@
       "url": "https://career.valora.com/en/job/21039/verkauferin-verkaufer-k-kiosk-10-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.306Z",
+      "crawledAt": "2026-12-19T22:43:13.290Z",
       "addressLocality": "Uetendorf",
       "addressRegion": "Bern",
       "streetAddress": "Dorfstrasse 21",
@@ -1183,7 +1183,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:36:48.306Z",
+      "validThrough": "2027-01-18T22:43:13.290Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1217,7 +1217,7 @@
       "url": "https://career.valora.com/en/job/22043/verkauferin-verkaufer-k-kiosk-10-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.300Z",
+      "crawledAt": "2026-12-19T22:43:13.284Z",
       "addressLocality": "Thun",
       "addressRegion": "Bern",
       "streetAddress": "Bälliz 15",
@@ -1267,7 +1267,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T01:36:48.300Z",
+      "validThrough": "2027-01-19T22:43:13.284Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1301,7 +1301,7 @@
       "url": "https://career.valora.com/en/job/21040/verkauferin-verkaufer-k-kiosk-10-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.298Z",
+      "crawledAt": "2026-12-19T22:43:13.280Z",
       "addressLocality": "Uetendorf",
       "addressRegion": "Bern",
       "streetAddress": "Dorfstrasse 21",
@@ -1367,7 +1367,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T01:36:48.298Z",
+      "validThrough": "2027-01-24T22:43:13.280Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1401,7 +1401,7 @@
       "url": "https://career.valora.com/en/job/21220/verkauferin-verkaufer-press-books-21-5-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.282Z",
+      "crawledAt": "2026-12-19T22:43:13.263Z",
       "addressLocality": "Bern",
       "addressRegion": "Bern",
       "streetAddress": "Bahnhofplatz 10",
@@ -1451,7 +1451,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T01:36:48.282Z",
+      "validThrough": "2027-01-24T22:43:13.263Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1485,7 +1485,7 @@
       "url": "https://career.valora.com/en/job/21622/verkauferin-verkaufer-k-kiosk-10-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.277Z",
+      "crawledAt": "2026-12-19T22:43:13.261Z",
       "addressLocality": "Bern",
       "addressRegion": "Bern",
       "streetAddress": "Bubenbergplatz 11",
@@ -1535,7 +1535,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T01:36:48.277Z",
+      "validThrough": "2027-01-24T22:43:13.261Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1569,7 +1569,7 @@
       "url": "https://career.valora.com/en/job/21701/verkauferin-verkaufer-backwerk-24-6-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.271Z",
+      "crawledAt": "2026-12-19T22:43:13.256Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Sihlquai C5",
@@ -1619,7 +1619,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T01:36:48.271Z",
+      "validThrough": "2027-01-24T22:43:13.256Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1653,7 +1653,7 @@
       "url": "https://career.valora.com/en/job/21847/verkauferin-verkaufer-press-books-22-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.263Z",
+      "crawledAt": "2026-12-19T22:43:13.248Z",
       "addressLocality": "Bern",
       "addressRegion": "Bern",
       "streetAddress": "Bahnhofplatz 10",
@@ -1703,7 +1703,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T01:36:48.263Z",
+      "validThrough": "2027-01-24T22:43:13.248Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1737,7 +1737,7 @@
       "url": "https://career.valora.com/en/job/22004/consumer-finance-specialist-w-m-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.260Z",
+      "crawledAt": "2026-12-19T22:43:13.243Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Hardturmstrasse 161",
@@ -1784,7 +1784,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T01:36:48.260Z",
+      "validThrough": "2027-02-02T22:43:13.243Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1818,7 +1818,7 @@
       "url": "https://career.valora.com/en/job/22005/specialist-collections-payments-w-m-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.255Z",
+      "crawledAt": "2026-12-19T22:43:13.237Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Hardturmstrasse 161",
@@ -1865,7 +1865,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T01:36:48.255Z",
+      "validThrough": "2027-02-02T22:43:13.237Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1899,7 +1899,7 @@
       "url": "https://career.valora.com/en/job/22064/compliance-officer-legal-counsel-w-m-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.248Z",
+      "crawledAt": "2026-12-19T22:43:13.231Z",
       "addressLocality": "Muttenz",
       "addressRegion": "Baselland",
       "streetAddress": "Hofackerstrasse 40",
@@ -1947,7 +1947,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T01:36:48.248Z",
+      "validThrough": "2027-02-02T22:43:13.231Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1981,7 +1981,7 @@
       "url": "https://career.valora.com/en/job/22203/it-manager-finance-hr-applications-w-m-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.241Z",
+      "crawledAt": "2026-12-19T22:43:13.223Z",
       "addressLocality": "Muttenz",
       "addressRegion": "Baselland",
       "streetAddress": "Hofackerstrasse 40",
@@ -2025,7 +2025,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T01:36:48.241Z",
+      "validThrough": "2027-02-07T22:43:13.223Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2059,7 +2059,7 @@
       "url": "https://career.valora.com/en/job/21711/verkauferin-verkaufer-k-kiosk-20-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.235Z",
+      "crawledAt": "2026-12-19T22:43:13.218Z",
       "addressLocality": "Kandersteg",
       "addressRegion": "Bern",
       "streetAddress": "Bahnhofstrasse 7",
@@ -2111,7 +2111,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T01:36:48.235Z",
+      "validThrough": "2027-02-15T22:43:13.218Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2145,7 +2145,7 @@
       "url": "https://career.valora.com/en/job/21377/hr-specialist-m-w-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.228Z",
+      "crawledAt": "2026-12-19T22:43:13.202Z",
       "addressLocality": "Muttenz",
       "addressRegion": "Baselland",
       "streetAddress": "Hofackerstrasse 40",
@@ -2189,7 +2189,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T01:36:48.228Z",
+      "validThrough": "2027-03-01T22:43:13.202Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2223,7 +2223,7 @@
       "url": "https://career.valora.com/en/job/22288/verkauferin-verkaufer-k-kiosk-8-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.219Z",
+      "crawledAt": "2026-12-19T22:43:13.199Z",
       "addressLocality": "Bern",
       "addressRegion": "Bern",
       "streetAddress": "Seftigenstrasse 368",
@@ -2271,7 +2271,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T01:36:48.219Z",
+      "validThrough": "2027-03-03T22:43:13.199Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2305,7 +2305,7 @@
       "url": "https://career.valora.com/en/job/22304/verkauferin-verkaufer-avec-10-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.211Z",
+      "crawledAt": "2026-12-19T22:43:13.193Z",
       "addressLocality": "Bern",
       "addressRegion": "Bern",
       "streetAddress": "Kleiner Muristalden 36",
@@ -2355,7 +2355,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T01:36:48.211Z",
+      "validThrough": "2027-03-03T22:43:13.193Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2389,7 +2389,7 @@
       "url": "https://career.valora.com/en/job/22239/lageristin-lagerist-100",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.199Z",
+      "crawledAt": "2026-12-19T22:43:13.185Z",
       "addressLocality": "Basel",
       "addressRegion": "Basel-Stadt",
       "streetAddress": "Güterstr. 115",
@@ -2455,7 +2455,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T01:36:48.199Z",
+      "validThrough": "2027-03-08T22:43:13.185Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2489,7 +2489,7 @@
       "url": "https://career.valora.com/en/job/22301/verkauferin-verkaufer-k-kiosk-8-6-std-woche",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.194Z",
+      "crawledAt": "2026-12-19T22:43:13.181Z",
       "addressLocality": "Oberhofen",
       "addressRegion": "Bern",
       "streetAddress": "Staatsstrasse 4",
@@ -2563,7 +2563,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T01:36:48.194Z",
+      "validThrough": "2027-03-08T22:43:13.181Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2597,7 +2597,7 @@
       "url": "https://career.valora.com/en/job/22305/verkauferin-verkaufer-k-kiosk-10-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.131Z",
+      "crawledAt": "2026-12-19T22:43:13.113Z",
       "addressLocality": "Langendorf",
       "addressRegion": "Solothurn",
       "streetAddress": "Schulhausstrasse 2",
@@ -2641,7 +2641,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T01:36:48.131Z",
+      "validThrough": "2027-03-08T22:43:13.113Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2675,7 +2675,7 @@
       "url": "https://career.valora.com/en/job/22319/payroll-specialist-w-m-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.053Z",
+      "crawledAt": "2026-12-19T22:43:13.048Z",
       "addressLocality": "Muttenz",
       "addressRegion": "Baselland",
       "streetAddress": "Hofackerstr. 40",
@@ -2746,7 +2746,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-13T01:36:48.053Z",
+      "validThrough": "2027-03-13T22:43:13.048Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2780,14 +2780,14 @@
       "url": "https://career.valora.com/en/job/22174/aussendienstmitarbeiter-inventuren-region-zurich-m-w-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.046Z",
+      "crawledAt": "2026-12-19T22:43:13.045Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Bahnhof",
       "postalCode": "8001",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "sales",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "junior",
@@ -2835,21 +2835,21 @@
         ]
       },
       "firstSeenAt": "2026-12-15T12:38:21.115Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 83000,
+      "salaryMax": 127500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 83000,
+          "maxValue": 127500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T01:36:48.046Z",
+      "validThrough": "2027-03-14T22:43:13.045Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2883,7 +2883,7 @@
       "url": "https://career.valora.com/en/job/22336/sachbearbeiter-debitoren-80-100-w-m-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.040Z",
+      "crawledAt": "2026-12-19T22:43:13.042Z",
       "addressLocality": "Muttenz",
       "addressRegion": "Baselland",
       "streetAddress": "Hofackerstrasse 40",
@@ -2953,7 +2953,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T01:36:48.040Z",
+      "validThrough": "2027-03-14T22:43:13.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2987,7 +2987,7 @@
       "url": "https://career.valora.com/en/job/20907/sap-employee-central-payroll-consultant-w-m-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.031Z",
+      "crawledAt": "2026-12-19T22:43:13.037Z",
       "addressLocality": "Muttenz",
       "addressRegion": "Baselland",
       "streetAddress": "Hofackerstrasse 40",
@@ -3008,15 +3008,15 @@
       "jobReqId": "20907",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
+      "previousSlugs": [
+        "sap-employee-central-payroll-consultant-w-m-d-valora-muttenz"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sap-employee-central-payroll-consultant-w-m-d-valora-muttenz"
         ]
       },
-      "previousSlugs": [
-        "sap-employee-central-payroll-consultant-w-m-d-valora-muttenz"
-      ],
+      "needsRetranslation": true,
       "salaryMin": 64500,
       "salaryMax": 110000,
       "salarySource": "estimated",
@@ -3031,7 +3031,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T01:36:48.031Z",
+      "validThrough": "2027-03-15T22:43:13.037Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3065,7 +3065,7 @@
       "url": "https://career.valora.com/en/job/22306/verkauferin-verkaufer-k-kiosk-20-5-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.014Z",
+      "crawledAt": "2026-12-19T22:43:13.031Z",
       "addressLocality": "Solothurn",
       "addressRegion": "Solothurn",
       "streetAddress": "Bielstrasse 109",
@@ -3115,7 +3115,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T01:36:48.014Z",
+      "validThrough": "2027-03-03T22:43:13.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3149,7 +3149,7 @@
       "url": "https://career.valora.com/en/job/20433/verkauferin-verkaufer-k-kiosk-10-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:48.009Z",
+      "crawledAt": "2026-12-19T22:43:13.028Z",
       "addressLocality": "Hinterkappelen",
       "addressRegion": "Bern",
       "streetAddress": "Kappelenring 2",
@@ -3170,6 +3170,9 @@
       "jobReqId": "20433",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "verkauferin-verkaufer-k-kiosk-10-std-valora-hinterkappelen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "verkauferin-verkaufer-k-kiosk-10-std-valora-hinterkappelen"
@@ -3181,9 +3184,6 @@
           "verkauferin-verkaufer-k-kiosk-10-std-valora-hinterkappelen"
         ]
       },
-      "previousSlugs": [
-        "verkauferin-verkaufer-k-kiosk-10-std-valora-hinterkappelen"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:26:13.644Z",
       "salaryMin": 77500,
@@ -3200,7 +3200,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T01:36:48.009Z",
+      "validThrough": "2027-03-17T22:43:13.028Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3234,7 +3234,7 @@
       "url": "https://career.valora.com/en/job/21146/product-manager-product-development-transformation",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:36:47.808Z",
+      "crawledAt": "2026-12-19T22:43:12.904Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Hardturmstrasse 161",
@@ -3255,6 +3255,9 @@
       "jobReqId": "21146",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "product-manager-product-development-transformation-valora-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "product-manager-product-development-transformation-valora-zurich"
@@ -3263,9 +3266,6 @@
           "product-manager-product-development-transformation-valora-zurich"
         ]
       },
-      "previousSlugs": [
-        "product-manager-product-development-transformation-valora-zurich"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:26:13.185Z",
       "salaryMin": 121500,
@@ -3282,7 +3282,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T01:36:47.808Z",
+      "validThrough": "2027-03-17T22:43:12.904Z",
       "validThroughSource": "last-observed-window"
     }
   ]

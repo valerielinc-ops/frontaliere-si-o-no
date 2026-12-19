@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fmi",
-  "assembledAt": "2026-12-19T01:46:52.610Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:50:19.889Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "fmi-0ac06fbabc27",
@@ -35,7 +35,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/praktikant-in-langzeitpflege/90ce8148-065f-4daf-95de-74bcdd06ed04",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:50.012Z",
+      "crawledAt": "2026-12-19T22:48:57.646Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -103,7 +103,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:50.012Z",
+      "validThrough": "2027-01-18T22:48:57.646Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -138,7 +138,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/pflegeberuf-bei-uns-findest-du-flexible-arbeitsmodelle-fuer-jede-lebenslage/ef8d65b4-c50a-49e4-b981-93c840035a5e",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:49.506Z",
+      "crawledAt": "2026-12-19T22:48:57.149Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -181,7 +181,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:49.506Z",
+      "validThrough": "2027-01-18T22:48:57.149Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -216,7 +216,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/pflegefachperson-psychiatrie-stationaer/cc3657be-a4d0-4367-ba22-674570a9d744",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:49.004Z",
+      "crawledAt": "2026-12-19T22:48:56.662Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -282,7 +282,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:49.004Z",
+      "validThrough": "2027-01-18T22:48:56.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -317,7 +317,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/elektroinstallateur-in/445a97be-e8b9-4774-830b-ba7a0dfa28a1",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:48.530Z",
+      "crawledAt": "2026-12-19T22:48:56.158Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -413,7 +413,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:48.530Z",
+      "validThrough": "2027-01-18T22:48:56.158Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -447,7 +447,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/individuelle-einsaetze-pflegepool-pflegefachfrau-pflegefachmann-hf-fachfrau-fachmann-gesundheit-efz-oder-assistent-in-gesundheit-und-soziales/c63d0192-89b3-48c4-bbd0-c427e3ff058e",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:47.988Z",
+      "crawledAt": "2026-12-19T22:48:55.654Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -512,7 +512,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:47.988Z",
+      "validThrough": "2027-01-18T22:48:55.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -547,7 +547,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/zivildienst-pflege-und-betreuung/a068f18b-1040-48e1-b11b-2b2ee5bd41bb",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:47.510Z",
+      "crawledAt": "2026-12-19T22:48:55.161Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -591,6 +591,9 @@
         ]
       },
       "firstSeenAt": "2026-05-19T15:32:56.337Z",
+      "classifierHints": {
+        "crossBorder": "unfit"
+      },
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -606,7 +609,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:47.510Z",
+      "validThrough": "2027-01-18T22:48:55.161Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -641,7 +644,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/pflegefachperson-hf-psychiatrie/6eacc015-9bcb-412b-a2e3-7d085fd7153d",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:46.954Z",
+      "crawledAt": "2026-12-19T22:48:54.670Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -697,7 +700,7 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:46.954Z",
+      "validThrough": "2027-01-18T22:48:54.670Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -732,7 +735,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/fachfrau-fachmann-operationstechnik-hf/aff489f8-5b07-4860-8567-83167d830719",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:46.584Z",
+      "crawledAt": "2026-12-19T22:48:54.144Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -779,7 +782,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:46.584Z",
+      "validThrough": "2027-01-18T22:48:54.144Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -814,7 +817,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/experte-expertin-notfallpflege/daec2cf0-3bef-45c6-b4e8-3208b5aae34b",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:46.144Z",
+      "crawledAt": "2026-12-19T22:48:53.645Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -864,7 +867,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:46.144Z",
+      "validThrough": "2027-01-18T22:48:53.645Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -898,7 +901,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/oberaerztin-oberarzt-psychiatrie/a50b8252-267c-427d-8396-168297695861",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:45.740Z",
+      "crawledAt": "2026-12-19T22:48:53.186Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -984,7 +987,7 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:45.740Z",
+      "validThrough": "2027-01-18T22:48:53.186Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1019,7 +1022,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/pflegepersonal/9c227446-7612-4b79-b0fc-6a28403139e2",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:45.266Z",
+      "crawledAt": "2026-12-19T22:48:52.664Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1127,7 +1130,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:45.266Z",
+      "validThrough": "2027-01-18T22:48:52.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1161,7 +1164,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/fachperson-gesundheit-efz/f315d841-ffae-4aed-8a37-0ea65fdc93d0",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:44.883Z",
+      "crawledAt": "2026-12-19T22:48:52.148Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1227,7 +1230,7 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:44.883Z",
+      "validThrough": "2027-01-18T22:48:52.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1261,7 +1264,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/lernende-fachperson-gesundheit-fage-efz-seniorenpark-frutigen-2027/c45ec92b-a03c-41a2-96b7-e0fdb0bc6462",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:44.499Z",
+      "crawledAt": "2026-12-19T22:48:51.678Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1323,7 +1326,7 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:44.499Z",
+      "validThrough": "2027-01-18T22:48:51.678Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1357,7 +1360,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/lernende-fachperson-gesundheit-fage-efz-seniorenpark-weissenau-2027/a30626f2-2c18-430f-aee3-45601b11149c",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:44.124Z",
+      "crawledAt": "2026-12-19T22:48:51.156Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1400,7 +1403,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:44.124Z",
+      "validThrough": "2027-01-18T22:48:51.156Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1434,7 +1437,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/lernende-r-assistent-in-gesundheit-und-soziales-eba-seniorenpark-frutigen-2027/236c98b5-290e-49d0-853c-87be82a07f46",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:43.695Z",
+      "crawledAt": "2026-12-19T22:48:50.658Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1496,7 +1499,7 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:43.695Z",
+      "validThrough": "2027-01-18T22:48:50.658Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1530,7 +1533,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/lernende-r-assistent-in-gesundheit-und-soziales-eba-seniorenpark-weissenau-2027/2baa4758-741f-402e-baaa-0b448d2c10c9",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:43.292Z",
+      "crawledAt": "2026-12-19T22:48:50.148Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1592,7 +1595,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:43.292Z",
+      "validThrough": "2027-01-18T22:48:50.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1626,7 +1629,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/lernende-fachperson-gesundheit-fage-efz-spital-interlaken-2027/9603ba2d-4b72-431c-8374-3c3d4dfaf493",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:42.871Z",
+      "crawledAt": "2026-12-19T22:48:49.653Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1686,7 +1689,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:42.871Z",
+      "validThrough": "2027-01-18T22:48:49.653Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1720,7 +1723,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/lernende-fachperson-gesundheit-fage-efz-spital-frutigen-2027/8225ef49-9e67-43f0-80b3-bf8ee8ae8951",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:42.416Z",
+      "crawledAt": "2026-12-19T22:48:49.182Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1785,7 +1788,7 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:42.416Z",
+      "validThrough": "2027-01-18T22:48:49.182Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1820,7 +1823,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/pflegefachfrau-pflegefachmann-hf-fh-station-medizin/6062bcbc-38c1-4dc3-a814-538ae85be262",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:41.991Z",
+      "crawledAt": "2026-12-19T22:48:48.819Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1870,7 +1873,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:41.991Z",
+      "validThrough": "2027-01-18T22:48:48.819Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1904,7 +1907,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/assistenzaerztin-assistenzarzt/4cb91fc1-ca49-4791-b8e3-df610fbcd5ae",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:41.611Z",
+      "crawledAt": "2026-12-19T22:48:48.453Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2004,7 +2007,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:41.611Z",
+      "validThrough": "2027-01-18T22:48:48.453Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2038,7 +2041,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/assistenzaerztin-assistenzarzt/3c68714d-5929-4a32-8bcc-1261b38bd3a0",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:41.218Z",
+      "crawledAt": "2026-12-19T22:48:48.044Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2081,7 +2084,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:41.218Z",
+      "validThrough": "2027-01-18T22:48:48.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2115,7 +2118,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/pflegefachfrau-pflegefachmann-hf-fh-chirurgie-orthopaedie/912ba1dd-8303-49b3-87b8-62dba9beceee",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:40.833Z",
+      "crawledAt": "2026-12-19T22:48:47.704Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2183,7 +2186,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:40.833Z",
+      "validThrough": "2027-01-18T22:48:47.704Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2217,7 +2220,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/fachfrau-fachmann-gesundheit-efz-mit-spannenden-zusatzaufgaben/8acf3d4c-798c-4510-bde3-57af39a33a49",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:40.231Z",
+      "crawledAt": "2026-12-19T22:48:47.341Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2260,7 +2263,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:40.231Z",
+      "validThrough": "2027-01-18T22:48:47.341Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2295,7 +2298,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/praktikant-in/3d689cbc-b87d-4b32-b872-bb511137902e",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:39.863Z",
+      "crawledAt": "2026-12-19T22:48:46.970Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2344,7 +2347,7 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:39.863Z",
+      "validThrough": "2027-01-18T22:48:46.970Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2379,7 +2382,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/pflegefachperson-hf/473dcc71-145d-4530-9be9-b83e8c36904b",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:39.495Z",
+      "crawledAt": "2026-12-19T22:48:46.629Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2430,7 +2433,7 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:39.495Z",
+      "validThrough": "2027-01-18T22:48:46.629Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2464,7 +2467,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/fachfrau-fachmann-gesundheit-efz/85ced034-128c-4aa8-ba64-5c81a4eaa220",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:39.142Z",
+      "crawledAt": "2026-12-19T22:48:46.287Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2507,7 +2510,7 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:39.142Z",
+      "validThrough": "2027-01-18T22:48:46.287Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2542,7 +2545,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/pflegefachperson-hf/476409a8-cda5-4e04-ac79-6bfc0dde1dcb",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:38.763Z",
+      "crawledAt": "2026-12-19T22:48:45.917Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2606,7 +2609,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:38.763Z",
+      "validThrough": "2027-01-18T22:48:45.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2640,7 +2643,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/fachfrau-fachmann-gesundheit-efz/bb78f6e2-e974-4c3a-ac2b-07cae42f1ea7",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:38.373Z",
+      "crawledAt": "2026-12-19T22:48:45.550Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2683,7 +2686,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:38.373Z",
+      "validThrough": "2027-01-18T22:48:45.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2718,7 +2721,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/pflegefachfrau-pflegefachmann-hf-fh/eb38263b-bb56-445c-948f-e6914357813d",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:37.972Z",
+      "crawledAt": "2026-12-19T22:48:45.176Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2784,7 +2787,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:37.972Z",
+      "validThrough": "2027-01-18T22:48:45.176Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2819,7 +2822,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/expert-in-intensivpflege/efdeb34b-9424-4f00-b03f-661737c71c2b",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:37.579Z",
+      "crawledAt": "2026-12-19T22:48:44.800Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2868,7 +2871,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:37.579Z",
+      "validThrough": "2027-01-18T22:48:44.800Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2902,7 +2905,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/assistent-in-gesundheit-und-soziales-oder-pflegehelfer-in-srk/cc3f4360-ceb8-4c92-a0ba-c83f392fdac8",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:37.194Z",
+      "crawledAt": "2026-12-19T22:48:44.432Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2951,7 +2954,7 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:37.194Z",
+      "validThrough": "2027-01-18T22:48:44.432Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2986,7 +2989,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/leitender-arzt-leitende-aerztin-innere-medizin/a7fbda1e-5885-4878-84e9-d47181b41815",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:36.816Z",
+      "crawledAt": "2026-12-19T22:48:44.084Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3035,7 +3038,7 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:36.816Z",
+      "validThrough": "2027-01-18T22:48:44.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3069,7 +3072,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/assistent-in-gesundheit-und-soziales-oder-pflegehilfe/01a01453-fa3c-434d-ba13-b0f4baa193a9",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:36.380Z",
+      "crawledAt": "2026-12-19T22:48:43.712Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3118,7 +3121,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:36.380Z",
+      "validThrough": "2027-01-18T22:48:43.712Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3153,7 +3156,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/studierende-r-rettungssanitaeter-in-hf/11d40920-6d9d-4cad-8a58-77fd73ea095c",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:35.994Z",
+      "crawledAt": "2026-12-19T22:48:43.363Z",
       "addressLocality": "Wilderswil",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3207,7 +3210,7 @@
       },
       "streetAddress": "Wilderswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:35.994Z",
+      "validThrough": "2027-01-18T22:48:43.363Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3242,7 +3245,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/pflegefachperson-hf-fachperson-efz-assistenzperson-gesundheit-und-soziales-im-pflegepool/baa9310e-8e8f-4ee3-817c-70dd9d26b098",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:35.553Z",
+      "crawledAt": "2026-12-19T22:48:42.982Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3293,7 +3296,7 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:35.553Z",
+      "validThrough": "2027-01-18T22:48:42.982Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3302,7 +3305,7 @@
       "slugByLocale": {
         "it": "professionista-hf-fh-90-spitaler-fmi-ag-unterseen",
         "en": "care-professional-hf-fh-90-spitaler-fmi-ag-unterseen",
-        "de": "pflegefachperson-hf-fh-90-spitaler-fmi-ag-unterseen",
+        "de": "pflegefachperson-hf-fh-90-fmi-unterseen",
         "fr": "professionnel-de-soins-hf-fh-90-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
@@ -3328,7 +3331,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/pflegefachperson-hf-fh/a3b75b26-996b-471d-954f-2e52be77d968",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:35.156Z",
+      "crawledAt": "2026-12-19T22:48:42.631Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3349,7 +3352,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "pflegefachperson-hf-fh-90-fmi-unterseen"
+          "pflegefachperson-hf-fh-90-spitaler-fmi-ag-unterseen"
         ],
         "it": [
           "pflegefachperson-hf-fh-90-fmi-unterseen",
@@ -3382,7 +3385,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:35.156Z",
+      "validThrough": "2027-01-18T22:48:42.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3417,7 +3420,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/pflegefachfrau-pflegefachmann-hf-fh-mit-vertiefung-in-palliative-care-fuer-die-interdisziplinaere-privatstation/c5f1305f-9bfd-448e-b988-67c597a2509d",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:34.776Z",
+      "crawledAt": "2026-12-19T22:48:42.282Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3468,7 +3471,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:34.776Z",
+      "validThrough": "2027-01-18T22:48:42.282Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3502,7 +3505,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/oberarzt-oberaerztin/196f99df-cade-4506-a9fb-9a9cd2ec79dd",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:34.389Z",
+      "crawledAt": "2026-12-19T22:48:41.941Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3551,7 +3554,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:34.389Z",
+      "validThrough": "2027-01-18T22:48:41.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3585,7 +3588,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/apotheker-in/fe2ad6c5-6f1e-4985-ab91-0950454ee4a2",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:33.959Z",
+      "crawledAt": "2026-12-19T22:48:41.580Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3638,7 +3641,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:44:33.959Z",
+      "validThrough": "2027-01-18T22:48:41.580Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3673,7 +3676,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/wohngruppenleitung/7f94e54b-a604-4f11-8629-62efc3dbc3a2",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:33.424Z",
+      "crawledAt": "2026-12-19T22:48:41.223Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3721,7 +3724,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T01:44:33.424Z",
+      "validThrough": "2027-01-21T22:48:41.223Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3755,7 +3758,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/leitende-aerztin-leitender-arzt-nephrologie/1900ef27-d1c5-4962-bf42-5d48d5f536f5",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:32.883Z",
+      "crawledAt": "2026-12-19T22:48:40.872Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3804,7 +3807,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T01:44:32.883Z",
+      "validThrough": "2027-01-26T22:48:40.872Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3839,7 +3842,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/oberaerztin-oberarzt-oder-fachaerztin-facharzt-radiologie/5b44c9c0-98c7-4ef2-b507-e47a588504f9",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:32.516Z",
+      "crawledAt": "2026-12-19T22:48:40.500Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3890,7 +3893,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T01:44:32.516Z",
+      "validThrough": "2027-01-28T22:48:40.500Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3924,7 +3927,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/koechin-koch-efz/c9ee26a0-a251-4d05-ac76-ea8d632847d9",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:32.141Z",
+      "crawledAt": "2026-12-19T22:48:40.132Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3973,7 +3976,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T01:44:32.141Z",
+      "validThrough": "2027-02-07T22:48:40.132Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4007,7 +4010,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/mitarbeiter-in-facility-services/1c042877-af9d-45c4-a47e-233348bef720",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:31.748Z",
+      "crawledAt": "2026-12-19T22:48:39.744Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4067,7 +4070,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T01:44:31.748Z",
+      "validThrough": "2027-02-09T22:48:39.744Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4101,7 +4104,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/assistent-in-gesundheit-und-soziales-oder-pflegehilfe/6e1c5062-8550-47ff-8714-6aef6ef8d985",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:31.353Z",
+      "crawledAt": "2026-12-19T22:48:39.358Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4152,7 +4155,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T01:44:31.353Z",
+      "validThrough": "2027-02-15T22:48:39.358Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4186,7 +4189,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/leiter-in-controlling-stellvertretung-cfo/958dba81-4785-4940-aba6-065fae07ad3a",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:30.963Z",
+      "crawledAt": "2026-12-19T22:48:38.983Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4235,7 +4238,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T01:44:30.963Z",
+      "validThrough": "2027-02-21T22:48:38.983Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4270,7 +4273,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/radiologiefachfrau-radiologiefachmann-hf/f3fa084e-e392-4a76-af2e-42afc81456e3",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:30.588Z",
+      "crawledAt": "2026-12-19T22:48:38.611Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4319,7 +4322,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T01:44:30.588Z",
+      "validThrough": "2027-02-22T22:48:38.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4354,7 +4357,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/pflegefachfrau-pflegefachmann-hf-fh-und-praxisausbildner-in-station-chirurgie-orthopaedie/ff754e83-07e6-4bd1-9a50-876152e3d296",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:30.199Z",
+      "crawledAt": "2026-12-19T22:48:38.246Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4405,7 +4408,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T01:44:30.199Z",
+      "validThrough": "2027-03-07T22:48:38.246Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4414,7 +4417,7 @@
       "slugByLocale": {
         "it": "professionista-hf-30-50-spitaler-fmi-ag-frutigen",
         "en": "care-professional-hf-30-50-spitaler-fmi-ag-frutigen",
-        "de": "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen",
+        "de": "pflegefachperson-hf-30-50-fmi-frutigen",
         "fr": "professionnel-de-soins-hf-30-50-spitaler-fmi-ag-frutigen"
       },
       "company": "Spitäler fmi AG",
@@ -4440,7 +4443,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/pflegefachperson-hf/f532cd0f-9937-4b7b-8491-9e5a6e5a2c80",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:29.826Z",
+      "crawledAt": "2026-12-19T22:48:37.879Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4461,7 +4464,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "pflegefachperson-hf-30-50-fmi-frutigen"
+          "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen"
         ],
         "it": [
           "pflegefachperson-hf-30-50-fmi-frutigen",
@@ -4494,7 +4497,7 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T01:44:29.826Z",
+      "validThrough": "2027-03-07T22:48:37.879Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4528,7 +4531,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/ergotherapeut-in-60/7f37c235-1b26-4d23-b715-647d33a74bd1",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:29.464Z",
+      "crawledAt": "2026-12-19T22:48:37.475Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4580,7 +4583,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T01:44:29.464Z",
+      "validThrough": "2027-03-08T22:48:37.475Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4614,7 +4617,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/assistenzaerztin-assistenzarzt-radiologie/4dda8c34-c79a-4f12-9a9d-e840418cd0a6",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:29.078Z",
+      "crawledAt": "2026-12-19T22:48:37.056Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4663,7 +4666,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T01:44:29.078Z",
+      "validThrough": "2027-03-09T22:48:37.056Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4697,7 +4700,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/individuelle-einsaetze-pflegeassistent-in-im-pflegepool/46d2469d-a24d-4d02-9d47-b8d7877555b2",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:28.712Z",
+      "crawledAt": "2026-12-19T22:48:36.643Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4746,7 +4749,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T01:44:28.712Z",
+      "validThrough": "2027-03-09T22:48:36.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4781,7 +4784,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/wohngruppenleitung/49a2f3de-7e9e-4ff9-a284-03f95def52b8",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:28.330Z",
+      "crawledAt": "2026-12-19T22:48:36.258Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4824,7 +4827,7 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T01:44:28.330Z",
+      "validThrough": "2027-03-11T22:48:36.258Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4859,7 +4862,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik/5e31e381-f726-4f9f-88e9-d72358e070f4",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:27.946Z",
+      "crawledAt": "2026-12-19T22:48:35.850Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4908,7 +4911,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T01:44:27.946Z",
+      "validThrough": "2027-03-11T22:48:35.850Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4943,7 +4946,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen/fcdd43f1-8358-48ab-8232-f5ab988b6bf2",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:27.550Z",
+      "crawledAt": "2026-12-19T22:48:35.446Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4994,7 +4997,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T01:44:27.550Z",
+      "validThrough": "2027-03-11T22:48:35.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5029,7 +5032,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat/4f361800-e13d-4fef-a50c-92f1005cafa3",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:27.163Z",
+      "crawledAt": "2026-12-19T22:48:35.040Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5080,7 +5083,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T01:44:27.163Z",
+      "validThrough": "2027-03-11T22:48:35.040Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5115,7 +5118,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/expert-in-notfallpflege-dipl-pflegefachperson-mit-imc-ausbildung/a4715f37-d24e-421d-9dd1-96b5a303e803",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:26.772Z",
+      "crawledAt": "2026-12-19T22:48:34.632Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5160,7 +5163,7 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T01:44:26.772Z",
+      "validThrough": "2027-03-15T22:48:34.632Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5195,7 +5198,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/stv-stationsleiter-in-alpines-notfallzentrum-interlaken/4a07245e-090c-4a5b-ab2d-f0312ef91e52",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:26.387Z",
+      "crawledAt": "2026-12-19T22:48:33.991Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5244,7 +5247,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T01:44:26.387Z",
+      "validThrough": "2027-03-15T22:48:33.991Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5279,7 +5282,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/dipl-physiotherapeut-in/122c17f6-653f-4fd1-ac25-dea6d72345ab",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:25.965Z",
+      "crawledAt": "2026-12-19T22:48:33.591Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5328,7 +5331,7 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T01:44:25.965Z",
+      "validThrough": "2027-03-16T22:48:33.591Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5363,7 +5366,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/system-spezialist-in-ict-cloud-infrastruktur-ki-80/4cb8cd7a-e9f8-40ac-b42e-39fea7e604a9",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:25.566Z",
+      "crawledAt": "2026-12-19T22:48:33.164Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5382,6 +5385,9 @@
       "applyUrl": "https://jobs.spitalfmi.ch/offene-stellen/system-spezialist-in-ict-cloud-infrastruktur-ki-80/4cb8cd7a-e9f8-40ac-b42e-39fea7e604a9",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "system-spezialist-in-ict-cloud-infrastruktur-amp-ki-80-100-fmi-unterseen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "system-spezialist-in-ict-cloud-infrastruktur-amp-ki-80-100-fmi-unterseen"
@@ -5393,9 +5399,6 @@
           "system-spezialist-in-ict-cloud-infrastruktur-amp-ki-80-100-fmi-unterseen"
         ]
       },
-      "previousSlugs": [
-        "system-spezialist-in-ict-cloud-infrastruktur-amp-ki-80-100-fmi-unterseen"
-      ],
       "firstSeenAt": "2026-12-18T01:30:24.193Z",
       "salaryMin": 73000,
       "salaryMax": 124500,
@@ -5412,7 +5415,7 @@
       },
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T01:44:25.566Z",
+      "validThrough": "2027-03-17T22:48:33.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5447,7 +5450,7 @@
       "url": "https://jobs.spitalfmi.ch/offene-stellen/fachperson-op-technik/0cdcefd6-fcc8-4891-a6f4-cbac74abf2db",
       "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:44:24.944Z",
+      "crawledAt": "2026-12-19T22:48:32.754Z",
       "addressLocality": "Frutigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5466,6 +5469,9 @@
       "applyUrl": "https://jobs.spitalfmi.ch/offene-stellen/fachperson-op-technik/0cdcefd6-fcc8-4891-a6f4-cbac74abf2db",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachperson-op-technik-fmi-frutigen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "fachperson-op-technik-fmi-frutigen"
@@ -5477,9 +5483,6 @@
           "fachperson-op-technik-fmi-frutigen"
         ]
       },
-      "previousSlugs": [
-        "fachperson-op-technik-fmi-frutigen"
-      ],
       "firstSeenAt": "2026-12-18T01:30:23.799Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -5496,93 +5499,8 @@
       },
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T01:44:24.944Z",
+      "validThrough": "2027-03-17T22:48:32.754Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "fmi-66843d4188f8",
-      "slug": "fabe-operatrice-socioassistenziale-afc-operatore-socioassistenziale-afc-50-100-spitaler-fmi-ag-frutigen",
-      "slugByLocale": {
-        "it": "fabe-operatrice-socioassistenziale-afc-operatore-socioassistenziale-afc-50-100-spitaler-fmi-ag-frutigen",
-        "en": "fabe-specialist-supervision-efz-professional-supervision-efz-50-100-spitaler-fmi-ag-frutigen",
-        "de": "fabe-fachfrau-betreuung-efz-fachmann-betreuung-efz-50-100-fmi-frutigen",
-        "fr": "fabe-surveillance-specialisee-efz-supervision-professionnelle-efz-50-100-spitaler-fmi-ag-frutigen"
-      },
-      "company": "Spitäler fmi AG",
-      "companyKey": "fmi",
-      "companyDomain": "spitalfmi.ch",
-      "title": "FaBe (Fachfrau Betreuung EFZ / Fachmann Betreuung EFZ) 50 - 100%",
-      "titleByLocale": {
-        "it": "FaBe (Operatrice socioassistenziale AFC / Operatore socioassistenziale AFC) 50 - 100%",
-        "en": "FaBe (specialist supervision EFZ / professional supervision EFZ) 50 - 100%",
-        "de": "FaBe (Fachfrau Betreuung EFZ / Fachmann Betreuung EFZ) 50 - 100%",
-        "fr": "FaBe (surveillance spécialisée EFZ / supervision professionnelle EFZ) 50 - 100%"
-      },
-      "description": "Dein Aufgabengebiet\n\n• Liebevolle Betreuung und Begleitung von Babys und Kleinkindern im Alltag\n\n• Bedürfnisorientierte Pflege: Du übernimmst die tägliche Pflege, das Füttern (Schoppen/Brei) und begleitest die individuellen Schlaf- und Ruhephasen der Säuglinge.\n\n• Altersgerechte Förderung: Du gestaltest eine anregende Umgebung und förderst die Babys spielerisch in ihrer motorischen, sprachlichen und sensorischen Entwicklung.\n\n• Beobachten der Kinder und Eingehen auf ihre individuellen Bedürfnisse\n\n• Unterstützung des Teams bei alltäglichen Aufgaben rund um die Kinderbetreuung\n\nDeine Kompetenzen\n\n• Qualifikation: Abgeschlossene Ausbildung als Fachperson Betreuung (FaBe) EFZ, Fachrichtung Kinder (oder eine gleichwertige, in der Schweiz anerkannte Ausbildung).\n\n• Erfahrung: Idealerweise konntest du bereits Erfahrung in der spezifischen Betreuung von Säuglingen und Kleinkindern sammeln.\n\n• Persönlichkeit: Du bist eine herzliche, geduldige und empathische Persönlichkeit mit einer hohen Beobachtungsgabe und Belastbarkeit.\n\n• Kommunikation: Du sprichst fliessend Deutsch und hast Freude an der engen Zusammenarbeit im Team und mit den Eltern.\n\n• Tolle Zusammenarbeit aller Berufsgruppen: Alle reden von interdisziplinärer und berufsgruppenübergreifender Zusammenarbeit - wir tun es auch! Projekte und Arbeitsgruppen werden bewusst interdisziplinär und -professionell zusammengestellt. Und auch den informellen Austausch zwischen Berufsgruppen fördern wir bewusst durch verschiedene Aktivitäten.\n\n• Familie, Freizeit und Beruf (Du): Wir bieten dir attraktive Arbeits(zeit-)modelle, den Bezug von unbezahltem Urlaub oder die Möglichkeit zur Teilzeitarbeit in allen Bereichen, auch im Kader. Auf individuelle Bedürfnisse gehen wir gerne ein.\n\n• Arbeiten mit Lebensqualität (Du): Arbeiten mit Blick auf eine einmalige Bergwelt? Ein Bad im See am Feierabend? Unbegrenzte Outdoor-Aktivitäten an freien Tagen? Ist es dein Wunsch, in einer grossartigen Tourismus- und Erholungsregion zu leben und zu arbeiten? Wir erfüllen ihn dir!\n\n• Freundliches Arbeitsklima (Du): Neue Mitarbeitende spüren es schon am ersten Arbeitstag: Bei uns wirst du willkommen geheissen und unterstützt. Auch im Alltag geht man offen aufeinander zu, grüsst einander und hilft gerne. Wir sind stolz auf diesen Umgang der Mitarbeitenden untereinander und tragen Sorge dazu.\n\nFür Fragen zur Stelle wende dich gerne an M. Sc. Naëmi Huber, Leitende Psychologin / Psychiatrie Station Frutigen.\n\nÜber uns\n\nZur Spitäler fmi AG mit über 1'600 Mitarbeitenden gehören die beiden Akutspitäler Interlaken und Frutigen, die Psychiatrie der Spitäler fmi AG, das Gesundheitszentrum in Meiringen, die Seniorenzentren in Frutigen und Interlaken, der Rettungsdienst mit 5 Standorten, die Walk-in-Clinic in Interlaken sowie verschiedene Praxen. Als moderne Spitalgruppe gewährleisten wir die ambulante und stationäre, multidisziplinäre medizinische und psychiatrische Versorgung im östlichen und zentralen Berner Oberland.\n\nStandort: Spital Frutigen\n\nZur Spitäler fmi AG gehören die Akutspitäler Interlaken und Frutigen, das Gesundheitszentrum Meiringen, die Seniorenparks Frutigen und Weissenau, der Rettungsdienst und die Walk-in-Clinic im Berner Oberland.",
-      "descriptionByLocale": {
-        "it": "Le tue responsabilità\n\n• Amare la cura e l'accompagnamento di bambini e bambini nella vita quotidiana\n\n• Cura orientata al bisogno: si prende il controllo della cura quotidiana, l'alimentazione (Schoppen / brodo) e accompagnare le singole fasi di sonno e riposo dei neonati.\n\n• Supporto appropriato all'età: crei un ambiente stimolante e promuovi con gioco i bambini nel loro motore, linguaggio e sviluppo sensoriale.\n\n• Osservare i bambini e rispondere alle loro esigenze individuali\n\n• Sostenere il team nelle attività di assistenza all'infanzia quotidiane\n\nLe tue competenze\n\n• Qualifica: Formazione completa come specialista (FaBe) EFZ, specializzazione bambini (o un'istruzione equivalente riconosciuta in Svizzera).\n\n• Esperienza: Idealmente, si potrebbe già acquisire esperienza nella cura specifica di neonati e bambini piccoli.\n\n• Personalità: Lei è una personalità sentita, paziente ed empatica con un alto grado di osservazione e resilienza.\n\n• Comunicazione: Si parla fluente tedesco e godere di lavorare strettamente insieme nella squadra e con i vostri genitori.\n\n• Grande cooperazione di tutti i gruppi professionali: tutti parlano di cooperazione interdisciplinare e cross-professionale - lo facciamo anche noi! Progetti e gruppi di lavoro sono deliberatamente messi insieme in modo interdisciplinare e professionale. E promuoviamo anche consapevolmente lo scambio informale tra gruppi professionali attraverso varie attività.\n\n• Famiglia, tempo libero e lavoro (tu): Vi offriamo interessanti modelli di lavoro (tempo), l'acquisto di congedo non pagato o l'opportunità di lavorare part-time in tutte le aree, incluso nella squadra. Siamo felici di rispondere alle esigenze individuali.\n\n• Lavorare con qualità della vita (tu): Lavorare per un mondo di montagna unico? Un bagno nel lago al lavoro? Attività all'aperto illimitate nei giorni liberi? È il vostro desiderio di vivere e lavorare in una grande regione turistica e ricreativa? Te lo compiamo!\n\n• Ambiente di lavoro amichevole (tu): I nuovi dipendenti lo sentono già il primo giorno lavorativo: Con noi sarete accolti e supportati. Anche nella vita di tutti i giorni vi avvicinate apertamente, salutatevi e vi piace aiutare. Siamo orgogliosi del modo in cui i dipendenti si trattano e si prendono cura di esso.\n\nPer qualsiasi domanda, si prega di contattare M. Sc. Naëmi Huber, Senior Psychologist / Psychiatry Station Frutigen.\n\nInformazioni su di noi\n\nL'ospedale fmi AG con oltre 1.600 dipendenti comprende i due ospedali acuti Interlaken e Frutigen, la psichiatria dell'ospedale fmi AG, il centro sanitario di Meiringen, i centri senior di Frutigen e Interlaken, il servizio di emergenza con 5 sedi, la clinica walk-in di Interlaken e varie pratiche. Come moderno gruppo ospedaliero, forniamo cure mediche e psichiatriche ambulatoriale e ambulatorio, multidisciplinari nell'Oberland Bernese orientale e centrale.\n\nUbicazione: Hospital Frutigen\n\nGli ospedali fmi AG includono gli ospedali acuti Interlaken e Frutigen, il centro sanitario Meiringen, i parchi senior Frutigen e Weissenau, il servizio di ambulanza e la clinica di walk-in nell'Oberland Bernese.",
-        "en": "Your responsibilities\n\n• Loving care and accompaniment of babies and toddlers in everyday life\n\n• Need-oriented care: You take over the daily care, the feeding (Schoppen / broth) and accompany the individual sleep and rest phases of the infants.\n\n• Age-appropriate support: You create a stimulating environment and playfully promote the babies in their motor, language and sensory development.\n\n• Observing children and responding to their individual needs\n\n• Supporting the team in day-to-day childcare tasks\n\nYour skills\n\n• Qualification: Completed training as a specialist (FaBe) EFZ, specialisation children (or an equivalent education recognised in Switzerland).\n\n• Experience: Ideally, you could already gain experience in the specific care of infants and young children.\n\n• Personality: You are a heartfelt, patient and empathetic personality with a high degree of observation and resilience.\n\n• Communication: You speak fluent German and enjoy working closely together in the team and with your parents.\n\n• Great cooperation of all professional groups: Everyone talks about interdisciplinary and cross-professional cooperation - we do it too! Projects and working groups are deliberately put together in an interdisciplinary and professional manner. And we also consciously promote the informal exchange between professional groups through various activities.\n\n• Family, leisure and work (you): We offer you attractive working (time) models, the purchase of unpaid leave or the opportunity to work part-time in all areas, including in the squad. We are happy to respond to individual needs.\n\n• Working with quality of life (you): Working with a view to a unique mountain world? A bath in the lake at work? Unlimited outdoor activities on days off? Is it your desire to live and work in a great tourism and recreational region? We fulfill it to you!\n\n• Friendly working atmosphere (you): New employees already feel it on the first working day: With us you will be welcomed and supported. Even in everyday life you openly approach each other, greet each other and like to help. We are proud of the way employees treat each other and take care of it.\n\nFor any questions, please contact M. Sc. Naëmi Huber, Senior Psychologist / Psychiatry Station Frutigen.\n\nAbout us\n\nThe hospital fmi AG with over 1,600 employees includes the two acute hospitals Interlaken and Frutigen, the psychiatry of hospital fmi AG, the health center in Meiringen, the senior centers in Frutigen and Interlaken, the emergency service with 5 locations, the walk-in clinic in Interlaken and various practices. As a modern hospital group, we provide outpatient and inpatient, multidisciplinary medical and psychiatric care in the eastern and central Bernese Oberland.\n\nLocation: Hospital Frutigen\n\nThe hospitals fmi AG include the acute hospitals Interlaken and Frutigen, the health center Meiringen, the senior parks Frutigen and Weissenau, the ambulance service and the walk-in clinic in the Bernese Oberland.",
-        "de": "Dein Aufgabengebiet\n\n• Liebevolle Betreuung und Begleitung von Babys und Kleinkindern im Alltag\n\n• Bedürfnisorientierte Pflege: Du übernimmst die tägliche Pflege, das Füttern (Schoppen/Brei) und begleitest die individuellen Schlaf- und Ruhephasen der Säuglinge.\n\n• Altersgerechte Förderung: Du gestaltest eine anregende Umgebung und förderst die Babys spielerisch in ihrer motorischen, sprachlichen und sensorischen Entwicklung.\n\n• Beobachten der Kinder und Eingehen auf ihre individuellen Bedürfnisse\n\n• Unterstützung des Teams bei alltäglichen Aufgaben rund um die Kinderbetreuung\n\nDeine Kompetenzen\n\n• Qualifikation: Abgeschlossene Ausbildung als Fachperson Betreuung (FaBe) EFZ, Fachrichtung Kinder (oder eine gleichwertige, in der Schweiz anerkannte Ausbildung).\n\n• Erfahrung: Idealerweise konntest du bereits Erfahrung in der spezifischen Betreuung von Säuglingen und Kleinkindern sammeln.\n\n• Persönlichkeit: Du bist eine herzliche, geduldige und empathische Persönlichkeit mit einer hohen Beobachtungsgabe und Belastbarkeit.\n\n• Kommunikation: Du sprichst fliessend Deutsch und hast Freude an der engen Zusammenarbeit im Team und mit den Eltern.\n\n• Tolle Zusammenarbeit aller Berufsgruppen: Alle reden von interdisziplinärer und berufsgruppenübergreifender Zusammenarbeit - wir tun es auch! Projekte und Arbeitsgruppen werden bewusst interdisziplinär und -professionell zusammengestellt. Und auch den informellen Austausch zwischen Berufsgruppen fördern wir bewusst durch verschiedene Aktivitäten.\n\n• Familie, Freizeit und Beruf (Du): Wir bieten dir attraktive Arbeits(zeit-)modelle, den Bezug von unbezahltem Urlaub oder die Möglichkeit zur Teilzeitarbeit in allen Bereichen, auch im Kader. Auf individuelle Bedürfnisse gehen wir gerne ein.\n\n• Arbeiten mit Lebensqualität (Du): Arbeiten mit Blick auf eine einmalige Bergwelt? Ein Bad im See am Feierabend? Unbegrenzte Outdoor-Aktivitäten an freien Tagen? Ist es dein Wunsch, in einer grossartigen Tourismus- und Erholungsregion zu leben und zu arbeiten? Wir erfüllen ihn dir!\n\n• Freundliches Arbeitsklima (Du): Neue Mitarbeitende spüren es schon am ersten Arbeitstag: Bei uns wirst du willkommen geheissen und unterstützt. Auch im Alltag geht man offen aufeinander zu, grüsst einander und hilft gerne. Wir sind stolz auf diesen Umgang der Mitarbeitenden untereinander und tragen Sorge dazu.\n\nFür Fragen zur Stelle wende dich gerne an M. Sc. Naëmi Huber, Leitende Psychologin / Psychiatrie Station Frutigen.\n\nÜber uns\n\nZur Spitäler fmi AG mit über 1'600 Mitarbeitenden gehören die beiden Akutspitäler Interlaken und Frutigen, die Psychiatrie der Spitäler fmi AG, das Gesundheitszentrum in Meiringen, die Seniorenzentren in Frutigen und Interlaken, der Rettungsdienst mit 5 Standorten, die Walk-in-Clinic in Interlaken sowie verschiedene Praxen. Als moderne Spitalgruppe gewährleisten wir die ambulante und stationäre, multidisziplinäre medizinische und psychiatrische Versorgung im östlichen und zentralen Berner Oberland.\n\nStandort: Spital Frutigen\n\nZur Spitäler fmi AG gehören die Akutspitäler Interlaken und Frutigen, das Gesundheitszentrum Meiringen, die Seniorenparks Frutigen und Weissenau, der Rettungsdienst und die Walk-in-Clinic im Berner Oberland.",
-        "fr": "Vos responsabilités\n\n• L'amour et l'accompagnement des bébés et des tout-petits dans la vie quotidienne\n\n• Soins axés sur le besoin: Vous prenez en charge les soins quotidiens, l'alimentation (Schoppen / bouillon) et accompagner les phases de sommeil et de repos individuelles des nourrissons.\n\n• Soutien adapté à l'âge : Vous créez un environnement stimulant et jouez à promouvoir les bébés dans leur moteur, leur langage et leur développement sensoriel.\n\n• Observer les enfants et répondre à leurs besoins individuels\n\n• Soutenir l'équipe dans les tâches quotidiennes de garde d'enfants\n\nVos compétences\n\n• Qualification: Formation complète en tant que spécialiste (FaBe) EFZ, enfants spécialisés (ou un enseignement équivalent reconnu en Suisse).\n\n• Expérience: Idéalement, vous pourriez déjà acquérir de l'expérience dans les soins spécifiques aux nourrissons et aux jeunes enfants.\n\n• Personnalité : Vous êtes une personnalité sincère, patiente et empathique avec un haut degré d'observation et de résilience.\n\n• Communication: Vous parlez couramment allemand et aimez travailler en étroite collaboration dans l'équipe et avec vos parents.\n\n• Grande coopération de tous les groupes professionnels: Tout le monde parle de coopération interdisciplinaire et interprofessionnelle - nous le faisons aussi! Les projets et les groupes de travail sont délibérément regroupés de manière interdisciplinaire et professionnelle. Et nous promouvons consciemment l'échange informel entre les groupes professionnels par le biais de diverses activités.\n\n• Famille, loisirs et travail (vous): Nous vous proposons des modèles attrayants de travail (temps), l'achat de congés non payés ou la possibilité de travailler à temps partiel dans tous les domaines, y compris dans l'équipe. Nous sommes heureux de répondre aux besoins individuels.\n\n• Travailler avec la qualité de vie (vous): Travailler en vue d'un monde montagneux unique? Un bain dans le lac au travail ? Activités extérieures illimitées en jours de congé? Est-ce votre désir de vivre et de travailler dans une grande région touristique et récréative? Nous vous l'accomplissons !\n\n• Ambiance de travail amicale (vous): Les nouveaux employés le ressentent déjà le premier jour de travail : avec nous vous serez accueillis et soutenus. Même dans la vie quotidienne, vous vous approchez ouvertement les uns des autres, vous vous saluez et vous aimez aider. Nous sommes fiers de la façon dont les employés se traitent et s'en occupent.\n\nPour toute question, veuillez contacter M. Sc. Naëmi Huber, psychologue principal / psychiatrie Station Frutigen.\n\nÀ propos de nous\n\nL'hôpital fmi AG avec plus de 1600 employés comprend les deux hôpitaux actifs Interlaken et Frutigen, la psychiatrie de l'hôpital fmi AG, le centre de santé à Meiringen, les centres seniors à Frutigen et Interlaken, le service d'urgence avec 5 emplacements, la clinique de marche à Interlaken et diverses pratiques. En tant que groupe hospitalier moderne, nous fournissons des soins ambulatoires et hospitaliers, médicaux multidisciplinaires et psychiatriques dans l'Oberland bernois de l'est et du centre.\n\nLieu: Hôpital Frutigen\n\nLes hôpitaux fmi AG comprennent les hôpitaux actifs Interlaken et Frutigen, le centre de santé Meiringen, les parcs seniors Frutigen et Weissenau, le service d'ambulance et la clinique ambulatoire dans l'Oberland bernois."
-      },
-      "location": "Frutigen",
-      "canton": "BE",
-      "url": "https://jobs.spitalfmi.ch/offene-stellen/fabe-fachfrau-betreuung-efz-fachmann-betreuung-efz/bb86d476-144b-43fe-9dc3-5fdedb540471",
-      "source": "Spitäler fmi Dedicated Parser (Prospective careercenter + JSON-LD)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-18T01:30:31.573Z",
-      "addressLocality": "Frutigen",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3714",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-03",
-      "postedDate": "2026-11-03",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.spitalfmi.ch/offene-stellen/fabe-fachfrau-betreuung-efz-fachmann-betreuung-efz/bb86d476-144b-43fe-9dc3-5fdedb540471",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "fabe-fachfrau-betreuung-efz-fachmann-betreuung-efz-50-100-fmi-frutigen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fabe-fachfrau-betreuung-efz-fachmann-betreuung-efz-50-100-fmi-frutigen"
-        ],
-        "en": [
-          "fabe-fachfrau-betreuung-efz-fachmann-betreuung-efz-50-100-fmi-frutigen"
-        ],
-        "fr": [
-          "fabe-fachfrau-betreuung-efz-fachmann-betreuung-efz-50-100-fmi-frutigen"
-        ]
-      },
-      "firstSeenAt": "2026-11-04T09:18:41.954Z",
-      "salaryMin": 85000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Frutigen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T01:30:31.573Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T01:44:50.123Z"
     }
   ]
 }

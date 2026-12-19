@@ -1,7 +1,7 @@
 {
   "crawlerKey": "berner-klinik-montana",
-  "assembledAt": "2026-12-19T01:43:04.084Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:47:29.660Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "berner-klinik-montana-948e968fed3d",
@@ -35,7 +35,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/stagiaire-mpe-3014/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:42:41.492Z",
+      "crawledAt": "2026-12-19T22:47:19.959Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T01:42:41.492Z",
+      "validThrough": "2027-02-09T22:47:19.959Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/un-e-charge-e-de-communication-a-40-50-2917/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:42:40.086Z",
+      "crawledAt": "2026-12-19T22:47:18.744Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -168,7 +168,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T01:42:40.086Z",
+      "validThrough": "2027-01-26T22:47:18.744Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/comptable-junior-2338/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:42:39.000Z",
+      "crawledAt": "2026-12-19T22:47:17.365Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -248,7 +248,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T01:42:39.000Z",
+      "validThrough": "2027-02-09T22:47:17.365Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/receptionniste-a-50-en-cdd-3144/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:42:37.481Z",
+      "crawledAt": "2026-12-19T22:47:16.008Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -329,34 +329,34 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T01:42:37.481Z",
+      "validThrough": "2027-03-02T22:47:16.008Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "berner-klinik-montana-a9386bae1530",
       "slug": "personale-di-pool-assc-e-o-infermiere-a-30-60-berner-klinik-montana-crans-montana",
       "slugByLocale": {
-        "fr": "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana",
         "it": "personale-di-pool-assc-e-o-infermiere-a-30-60-berner-klinik-montana-crans-montana",
         "en": "assc-pool-worker-and-or-nurse-30-60-berner-klinik-montana-crans-montana",
-        "de": "poolmitarbeiter-in-assc-und-oder-krankenpfleger-in-30-60-berner-klinik-montana-crans-montana"
+        "de": "poolmitarbeiter-in-assc-und-oder-krankenpfleger-in-30-60-berner-klinik-montana-crans-montana",
+        "fr": "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana"
       },
       "company": "Berner Klinik Montana",
       "companyKey": "berner-klinik-montana",
       "companyDomain": "bernerklinik.ch",
       "title": "Pooliste ASSC et/ou infirmier.ère 30-60%",
       "titleByLocale": {
-        "fr": "Pooliste ASSC et/ou infirmier.ère 30-60%",
         "it": "Personale di pool ASSC e/o infermiere/a 30-60%",
         "en": "ASSC pool worker and/or nurse 30–60%",
-        "de": "Poolmitarbeiter/in ASSC und/oder Krankenpfleger/in 30–60 %"
+        "de": "Poolmitarbeiter/in ASSC und/oder Krankenpfleger/in 30–60 %",
+        "fr": "Pooliste ASSC et/ou infirmier.ère 30-60%"
       },
       "description": "La Clinique Bernoise Montana, clinique de réadaptation de pointe en Suisse, est une fondation dont l'activité se déroule à Crans-Montana, dans les Alpes valaisannes. Elle y accueille des patients en réadaptation neurologique, psychosomatique, musculo-squelettique, médecine interne et oncologique.\n\nPour rejoindre notre équipe, nous recherchons un/une Pooliste ASSC et/ou Infirmier/ère\n30-60%\nVos missions\n• Accompagner et/ou suppléer les patients/es dans les activités de la vie quotidienne, en favorisant leur autonomie et leur participation active à leur projet de soins.\n• Dispenser des soins adaptés aux besoins des patients/es dans les domaines préventifs, curatifs et éducatifs, en tenant compte des spécificités de la réadaptation.\n• Identifier, planifier, exécuter et évaluer les prestations de soins relevant de votre champ de compétences.\n• Collaborer à la réalisation des soins médico-techniques et exécuter les actes médicaux délégués selon votre fonction et vos compétences.\n• Assurer une prise en charge de qualité, dans le respect des procédures et des valeurs institutionnelles.\n• Collaborer étroitement avec les équipes soignantes et les différents intervenants de l’équipe interdisciplinaire, dans une approche orientée vers la recherche de solutions.\n• Faire preuve de polyvalence et assurer des remplacements dans les différents secteurs de soins, selon les besoins du service.\n• Participer, selon votre fonction, à l’encadrement des étudiants/es, des stagiaires et à l’intégration des nouveaux collaborateurs/trices.\nVotre profil\n• CFC d’assistant/e en soins et santé communautaire (ASSC) et/ou diplôme en soins infirmiers ES ou HES. Pour les diplômes étrangers, reconnaissance de la Croix-Rouge suisse exigée.\n• Intérêt marqué pour le travail en équipe interdisciplinaire.\n• Langue maternelle française ou allemande, avec de bonnes connaissances de l’autre langue (minimum niveau B2).\n• Très bonnes aptitudes de communication et sens de la collaboration.\n• Sens des responsabilités, autonomie, rigueur et capacité d’organisation.\n• Flexibilité, polyvalence et bonne résistance au stress.\n• Capacité d’adaptation aux changements et aux différents environnements de travail.\n• Maîtrise des outils informatiques usuels.\n• Motivation à développer ses compétences et à s’investir dans une dynamique d’amélioration continue.\nNous offrons\n• Une expérience unique de travail interdisciplinaire, au sein d’une équipe de réadaptation motivée, engagée et dynamique, alliant plusieurs disciplines (psychothérapie, physiothérapie, thérapies du sport, ergothérapie, logopédie, piscine et balnéothérapie, art-thérapie, musicothérapie, hippothérapie, etc.)\n• Un encadrement médical de proximité\n• Un lieu de travail paradisiaque, bénéficiant d’une infrastructure de réadaptation de premier plan\n• Des opportunités de formations internes et externes\n• Des possibilités de logement et de restauration sur place\nCe poste vous intéresse ? Pour tout renseignement, appelez\nMme Caroline Beeckmans, Directrice des Soins, Tél. : +41 (0)27 485 52 40\nLes dossiers de candidatures complets (lettre de motivation, CV, diplômes, certificats de travail et attestation de reconnaissance ou pré-check positif délivré par la Croix-Rouge pour toutes personnes ressortissantes UE et hors UE) sont à envoyer par e-mail à candidature@bernerklinik.ch\nLa clinique se réserve le droit de ne pas répondre aux dossiers incomplets",
       "descriptionByLocale": {
-        "fr": "La Clinique Bernoise Montana, clinique de réadaptation de pointe en Suisse, est une fondation dont l'activité se déroule à Crans-Montana, dans les Alpes valaisannes. Elle y accueille des patients en réadaptation neurologique, psychosomatique, musculo-squelettique, médecine interne et oncologique.\n\nPour rejoindre notre équipe, nous recherchons un/une Pooliste ASSC et/ou Infirmier/ère\n30-60%\nVos missions\n• Accompagner et/ou suppléer les patients/es dans les activités de la vie quotidienne, en favorisant leur autonomie et leur participation active à leur projet de soins.\n• Dispenser des soins adaptés aux besoins des patients/es dans les domaines préventifs, curatifs et éducatifs, en tenant compte des spécificités de la réadaptation.\n• Identifier, planifier, exécuter et évaluer les prestations de soins relevant de votre champ de compétences.\n• Collaborer à la réalisation des soins médico-techniques et exécuter les actes médicaux délégués selon votre fonction et vos compétences.\n• Assurer une prise en charge de qualité, dans le respect des procédures et des valeurs institutionnelles.\n• Collaborer étroitement avec les équipes soignantes et les différents intervenants de l’équipe interdisciplinaire, dans une approche orientée vers la recherche de solutions.\n• Faire preuve de polyvalence et assurer des remplacements dans les différents secteurs de soins, selon les besoins du service.\n• Participer, selon votre fonction, à l’encadrement des étudiants/es, des stagiaires et à l’intégration des nouveaux collaborateurs/trices.\nVotre profil\n• CFC d’assistant/e en soins et santé communautaire (ASSC) et/ou diplôme en soins infirmiers ES ou HES. Pour les diplômes étrangers, reconnaissance de la Croix-Rouge suisse exigée.\n• Intérêt marqué pour le travail en équipe interdisciplinaire.\n• Langue maternelle française ou allemande, avec de bonnes connaissances de l’autre langue (minimum niveau B2).\n• Très bonnes aptitudes de communication et sens de la collaboration.\n• Sens des responsabilités, autonomie, rigueur et capacité d’organisation.\n• Flexibilité, polyvalence et bonne résistance au stress.\n• Capacité d’adaptation aux changements et aux différents environnements de travail.\n• Maîtrise des outils informatiques usuels.\n• Motivation à développer ses compétences et à s’investir dans une dynamique d’amélioration continue.\nNous offrons\n• Une expérience unique de travail interdisciplinaire, au sein d’une équipe de réadaptation motivée, engagée et dynamique, alliant plusieurs disciplines (psychothérapie, physiothérapie, thérapies du sport, ergothérapie, logopédie, piscine et balnéothérapie, art-thérapie, musicothérapie, hippothérapie, etc.)\n• Un encadrement médical de proximité\n• Un lieu de travail paradisiaque, bénéficiant d’une infrastructure de réadaptation de premier plan\n• Des opportunités de formations internes et externes\n• Des possibilités de logement et de restauration sur place\nCe poste vous intéresse ? Pour tout renseignement, appelez\nMme Caroline Beeckmans, Directrice des Soins, Tél. : +41 (0)27 485 52 40\nLes dossiers de candidatures complets (lettre de motivation, CV, diplômes, certificats de travail et attestation de reconnaissance ou pré-check positif délivré par la Croix-Rouge pour toutes personnes ressortissantes UE et hors UE) sont à envoyer par e-mail à candidature@bernerklinik.ch\nLa clinique se réserve le droit de ne pas répondre aux dossiers incomplets",
         "it": "La Clinique Bernoise Montana, clinique de réadaptation de pointe en Suisse, est une fondation dont l'activité se déroule à Crans-Montana, dans les Alpes valaisannes. Elle y accueille des patients en réadaptation neurologique, psychosomatique, musculo-squelettique, médecine interne et oncologique.\n\nPour rejoindre notre équipe, nous recherchons un/une Pooliste ASSC et/ou Infirmier/ère\n30-60%\nVos missions\n• Accompagner et/ou suppléer les patients/es dans les activités de la vie quotidienne, en favorisant leur autonomie et leur participation active à leur projet de soins.\n• Dispenser des soins adaptés aux besoins des patients/es dans les domaines préventifs, curatifs et éducatifs, en tenant compte des spécificités de la réadaptation.\n• Identifier, planifier, exécuter et évaluer les prestations de soins relevant de votre champ de compétences.\n• Collaborer à la réalisation des soins médico-techniques et exécuter les actes médicaux délégués selon votre fonction et vos compétences.\n• Assurer une prise en charge de qualité, dans le respect des procédures et des valeurs institutionnelles.\n• Collaborer étroitement avec les équipes soignantes et les différents intervenants de l’équipe interdisciplinaire, dans une approche orientée vers la recherche de solutions.\n• Faire preuve de polyvalence et assurer des remplacements dans les différents secteurs de soins, selon les besoins du service.\n• Participer, selon votre fonction, à l’encadrement des étudiants/es, des stagiaires et à l’intégration des nouveaux collaborateurs/trices.\nVotre profil\n• CFC d’assistant/e en soins et santé communautaire (ASSC) et/ou diplôme en soins infirmiers ES ou HES. Pour les diplômes étrangers, reconnaissance de la Croix-Rouge suisse exigée.\n• Intérêt marqué pour le travail en équipe interdisciplinaire.\n• Langue maternelle française ou allemande, avec de bonnes connaissances de l’autre langue (minimum niveau B2).\n• Très bonnes aptitudes de communication et sens de la collaboration.\n• Sens des responsabilités, autonomie, rigueur et capacité d’organisation.\n• Flexibilité, polyvalence et bonne résistance au stress.\n• Capacité d’adaptation aux changements et aux différents environnements de travail.\n• Maîtrise des outils informatiques usuels.\n• Motivation à développer ses compétences et à s’investir dans une dynamique d’amélioration continue.\nNous offrons\n• Une expérience unique de travail interdisciplinaire, au sein d’une équipe de réadaptation motivée, engagée et dynamique, alliant plusieurs disciplines (psychothérapie, physiothérapie, thérapies du sport, ergothérapie, logopédie, piscine et balnéothérapie, art-thérapie, musicothérapie, hippothérapie, etc.)\n• Un encadrement médical de proximité\n• Un lieu de travail paradisiaque, bénéficiant d’une infrastructure de réadaptation de premier plan\n• Des opportunités de formations internes et externes\n• Des possibilités de logement et de restauration sur place\nCe poste vous intéresse ? Pour tout renseignement, appelez\nMme Caroline Beeckmans, Directrice des Soins, Tél. : +41 (0)27 485 52 40\nLes dossiers de candidatures complets (lettre de motivation, CV, diplômes, certificats de travail et attestation de reconnaissance ou pré-check positif délivré par la Croix-Rouge pour toutes personnes ressortissantes UE et hors UE) sont à envoyer par e-mail à candidature@bernerklinik.ch\nLa clinique se réserve le droit de ne pas répondre aux dossiers incomplets",
         "en": "La Clinique Bernoise Montana, clinique de réadaptation de pointe en Suisse, est une fondation dont l'activité se déroule à Crans-Montana, dans les Alpes valaisannes. Elle y accueille des patients en réadaptation neurologique, psychosomatique, musculo-squelettique, médecine interne et oncologique.\n\nPour rejoindre notre équipe, nous recherchons un/une Pooliste ASSC et/ou Infirmier/ère\n30-60%\nVos missions\n• Accompagner et/ou suppléer les patients/es dans les activités de la vie quotidienne, en favorisant leur autonomie et leur participation active à leur projet de soins.\n• Dispenser des soins adaptés aux besoins des patients/es dans les domaines préventifs, curatifs et éducatifs, en tenant compte des spécificités de la réadaptation.\n• Identifier, planifier, exécuter et évaluer les prestations de soins relevant de votre champ de compétences.\n• Collaborer à la réalisation des soins médico-techniques et exécuter les actes médicaux délégués selon votre fonction et vos compétences.\n• Assurer une prise en charge de qualité, dans le respect des procédures et des valeurs institutionnelles.\n• Collaborer étroitement avec les équipes soignantes et les différents intervenants de l’équipe interdisciplinaire, dans une approche orientée vers la recherche de solutions.\n• Faire preuve de polyvalence et assurer des remplacements dans les différents secteurs de soins, selon les besoins du service.\n• Participer, selon votre fonction, à l’encadrement des étudiants/es, des stagiaires et à l’intégration des nouveaux collaborateurs/trices.\nVotre profil\n• CFC d’assistant/e en soins et santé communautaire (ASSC) et/ou diplôme en soins infirmiers ES ou HES. Pour les diplômes étrangers, reconnaissance de la Croix-Rouge suisse exigée.\n• Intérêt marqué pour le travail en équipe interdisciplinaire.\n• Langue maternelle française ou allemande, avec de bonnes connaissances de l’autre langue (minimum niveau B2).\n• Très bonnes aptitudes de communication et sens de la collaboration.\n• Sens des responsabilités, autonomie, rigueur et capacité d’organisation.\n• Flexibilité, polyvalence et bonne résistance au stress.\n• Capacité d’adaptation aux changements et aux différents environnements de travail.\n• Maîtrise des outils informatiques usuels.\n• Motivation à développer ses compétences et à s’investir dans une dynamique d’amélioration continue.\nNous offrons\n• Une expérience unique de travail interdisciplinaire, au sein d’une équipe de réadaptation motivée, engagée et dynamique, alliant plusieurs disciplines (psychothérapie, physiothérapie, thérapies du sport, ergothérapie, logopédie, piscine et balnéothérapie, art-thérapie, musicothérapie, hippothérapie, etc.)\n• Un encadrement médical de proximité\n• Un lieu de travail paradisiaque, bénéficiant d’une infrastructure de réadaptation de premier plan\n• Des opportunités de formations internes et externes\n• Des possibilités de logement et de restauration sur place\nCe poste vous intéresse ? Pour tout renseignement, appelez\nMme Caroline Beeckmans, Directrice des Soins, Tél. : +41 (0)27 485 52 40\nLes dossiers de candidatures complets (lettre de motivation, CV, diplômes, certificats de travail et attestation de reconnaissance ou pré-check positif délivré par la Croix-Rouge pour toutes personnes ressortissantes UE et hors UE) sont à envoyer par e-mail à candidature@bernerklinik.ch\nLa clinique se réserve le droit de ne pas répondre aux dossiers incomplets",
-        "de": "La Clinique Bernoise Montana, clinique de réadaptation de pointe en Suisse, est une fondation dont l'activité se déroule à Crans-Montana, dans les Alpes valaisannes. Elle y accueille des patients en réadaptation neurologique, psychosomatique, musculo-squelettique, médecine interne et oncologique.\n\nPour rejoindre notre équipe, nous recherchons un/une Pooliste ASSC et/ou Infirmier/ère\n30-60%\nVos missions\n• Accompagner et/ou suppléer les patients/es dans les activités de la vie quotidienne, en favorisant leur autonomie et leur participation active à leur projet de soins.\n• Dispenser des soins adaptés aux besoins des patients/es dans les domaines préventifs, curatifs et éducatifs, en tenant compte des spécificités de la réadaptation.\n• Identifier, planifier, exécuter et évaluer les prestations de soins relevant de votre champ de compétences.\n• Collaborer à la réalisation des soins médico-techniques et exécuter les actes médicaux délégués selon votre fonction et vos compétences.\n• Assurer une prise en charge de qualité, dans le respect des procédures et des valeurs institutionnelles.\n• Collaborer étroitement avec les équipes soignantes et les différents intervenants de l’équipe interdisciplinaire, dans une approche orientée vers la recherche de solutions.\n• Faire preuve de polyvalence et assurer des remplacements dans les différents secteurs de soins, selon les besoins du service.\n• Participer, selon votre fonction, à l’encadrement des étudiants/es, des stagiaires et à l’intégration des nouveaux collaborateurs/trices.\nVotre profil\n• CFC d’assistant/e en soins et santé communautaire (ASSC) et/ou diplôme en soins infirmiers ES ou HES. Pour les diplômes étrangers, reconnaissance de la Croix-Rouge suisse exigée.\n• Intérêt marqué pour le travail en équipe interdisciplinaire.\n• Langue maternelle française ou allemande, avec de bonnes connaissances de l’autre langue (minimum niveau B2).\n• Très bonnes aptitudes de communication et sens de la collaboration.\n• Sens des responsabilités, autonomie, rigueur et capacité d’organisation.\n• Flexibilité, polyvalence et bonne résistance au stress.\n• Capacité d’adaptation aux changements et aux différents environnements de travail.\n• Maîtrise des outils informatiques usuels.\n• Motivation à développer ses compétences et à s’investir dans une dynamique d’amélioration continue.\nNous offrons\n• Une expérience unique de travail interdisciplinaire, au sein d’une équipe de réadaptation motivée, engagée et dynamique, alliant plusieurs disciplines (psychothérapie, physiothérapie, thérapies du sport, ergothérapie, logopédie, piscine et balnéothérapie, art-thérapie, musicothérapie, hippothérapie, etc.)\n• Un encadrement médical de proximité\n• Un lieu de travail paradisiaque, bénéficiant d’une infrastructure de réadaptation de premier plan\n• Des opportunités de formations internes et externes\n• Des possibilités de logement et de restauration sur place\nCe poste vous intéresse ? Pour tout renseignement, appelez\nMme Caroline Beeckmans, Directrice des Soins, Tél. : +41 (0)27 485 52 40\nLes dossiers de candidatures complets (lettre de motivation, CV, diplômes, certificats de travail et attestation de reconnaissance ou pré-check positif délivré par la Croix-Rouge pour toutes personnes ressortissantes UE et hors UE) sont à envoyer par e-mail à candidature@bernerklinik.ch\nLa clinique se réserve le droit de ne pas répondre aux dossiers incomplets"
+        "de": "La Clinique Bernoise Montana, clinique de réadaptation de pointe en Suisse, est une fondation dont l'activité se déroule à Crans-Montana, dans les Alpes valaisannes. Elle y accueille des patients en réadaptation neurologique, psychosomatique, musculo-squelettique, médecine interne et oncologique.\n\nPour rejoindre notre équipe, nous recherchons un/une Pooliste ASSC et/ou Infirmier/ère\n30-60%\nVos missions\n• Accompagner et/ou suppléer les patients/es dans les activités de la vie quotidienne, en favorisant leur autonomie et leur participation active à leur projet de soins.\n• Dispenser des soins adaptés aux besoins des patients/es dans les domaines préventifs, curatifs et éducatifs, en tenant compte des spécificités de la réadaptation.\n• Identifier, planifier, exécuter et évaluer les prestations de soins relevant de votre champ de compétences.\n• Collaborer à la réalisation des soins médico-techniques et exécuter les actes médicaux délégués selon votre fonction et vos compétences.\n• Assurer une prise en charge de qualité, dans le respect des procédures et des valeurs institutionnelles.\n• Collaborer étroitement avec les équipes soignantes et les différents intervenants de l’équipe interdisciplinaire, dans une approche orientée vers la recherche de solutions.\n• Faire preuve de polyvalence et assurer des remplacements dans les différents secteurs de soins, selon les besoins du service.\n• Participer, selon votre fonction, à l’encadrement des étudiants/es, des stagiaires et à l’intégration des nouveaux collaborateurs/trices.\nVotre profil\n• CFC d’assistant/e en soins et santé communautaire (ASSC) et/ou diplôme en soins infirmiers ES ou HES. Pour les diplômes étrangers, reconnaissance de la Croix-Rouge suisse exigée.\n• Intérêt marqué pour le travail en équipe interdisciplinaire.\n• Langue maternelle française ou allemande, avec de bonnes connaissances de l’autre langue (minimum niveau B2).\n• Très bonnes aptitudes de communication et sens de la collaboration.\n• Sens des responsabilités, autonomie, rigueur et capacité d’organisation.\n• Flexibilité, polyvalence et bonne résistance au stress.\n• Capacité d’adaptation aux changements et aux différents environnements de travail.\n• Maîtrise des outils informatiques usuels.\n• Motivation à développer ses compétences et à s’investir dans une dynamique d’amélioration continue.\nNous offrons\n• Une expérience unique de travail interdisciplinaire, au sein d’une équipe de réadaptation motivée, engagée et dynamique, alliant plusieurs disciplines (psychothérapie, physiothérapie, thérapies du sport, ergothérapie, logopédie, piscine et balnéothérapie, art-thérapie, musicothérapie, hippothérapie, etc.)\n• Un encadrement médical de proximité\n• Un lieu de travail paradisiaque, bénéficiant d’une infrastructure de réadaptation de premier plan\n• Des opportunités de formations internes et externes\n• Des possibilités de logement et de restauration sur place\nCe poste vous intéresse ? Pour tout renseignement, appelez\nMme Caroline Beeckmans, Directrice des Soins, Tél. : +41 (0)27 485 52 40\nLes dossiers de candidatures complets (lettre de motivation, CV, diplômes, certificats de travail et attestation de reconnaissance ou pré-check positif délivré par la Croix-Rouge pour toutes personnes ressortissantes UE et hors UE) sont à envoyer par e-mail à candidature@bernerklinik.ch\nLa clinique se réserve le droit de ne pas répondre aux dossiers incomplets",
+        "fr": "La Clinique Bernoise Montana, clinique de réadaptation de pointe en Suisse, est une fondation dont l'activité se déroule à Crans-Montana, dans les Alpes valaisannes. Elle y accueille des patients en réadaptation neurologique, psychosomatique, musculo-squelettique, médecine interne et oncologique.\n\nPour rejoindre notre équipe, nous recherchons un/une Pooliste ASSC et/ou Infirmier/ère\n30-60%\nVos missions\n• Accompagner et/ou suppléer les patients/es dans les activités de la vie quotidienne, en favorisant leur autonomie et leur participation active à leur projet de soins.\n• Dispenser des soins adaptés aux besoins des patients/es dans les domaines préventifs, curatifs et éducatifs, en tenant compte des spécificités de la réadaptation.\n• Identifier, planifier, exécuter et évaluer les prestations de soins relevant de votre champ de compétences.\n• Collaborer à la réalisation des soins médico-techniques et exécuter les actes médicaux délégués selon votre fonction et vos compétences.\n• Assurer une prise en charge de qualité, dans le respect des procédures et des valeurs institutionnelles.\n• Collaborer étroitement avec les équipes soignantes et les différents intervenants de l’équipe interdisciplinaire, dans une approche orientée vers la recherche de solutions.\n• Faire preuve de polyvalence et assurer des remplacements dans les différents secteurs de soins, selon les besoins du service.\n• Participer, selon votre fonction, à l’encadrement des étudiants/es, des stagiaires et à l’intégration des nouveaux collaborateurs/trices.\nVotre profil\n• CFC d’assistant/e en soins et santé communautaire (ASSC) et/ou diplôme en soins infirmiers ES ou HES. Pour les diplômes étrangers, reconnaissance de la Croix-Rouge suisse exigée.\n• Intérêt marqué pour le travail en équipe interdisciplinaire.\n• Langue maternelle française ou allemande, avec de bonnes connaissances de l’autre langue (minimum niveau B2).\n• Très bonnes aptitudes de communication et sens de la collaboration.\n• Sens des responsabilités, autonomie, rigueur et capacité d’organisation.\n• Flexibilité, polyvalence et bonne résistance au stress.\n• Capacité d’adaptation aux changements et aux différents environnements de travail.\n• Maîtrise des outils informatiques usuels.\n• Motivation à développer ses compétences et à s’investir dans une dynamique d’amélioration continue.\nNous offrons\n• Une expérience unique de travail interdisciplinaire, au sein d’une équipe de réadaptation motivée, engagée et dynamique, alliant plusieurs disciplines (psychothérapie, physiothérapie, thérapies du sport, ergothérapie, logopédie, piscine et balnéothérapie, art-thérapie, musicothérapie, hippothérapie, etc.)\n• Un encadrement médical de proximité\n• Un lieu de travail paradisiaque, bénéficiant d’une infrastructure de réadaptation de premier plan\n• Des opportunités de formations internes et externes\n• Des possibilités de logement et de restauration sur place\nCe poste vous intéresse ? Pour tout renseignement, appelez\nMme Caroline Beeckmans, Directrice des Soins, Tél. : +41 (0)27 485 52 40\nLes dossiers de candidatures complets (lettre de motivation, CV, diplômes, certificats de travail et attestation de reconnaissance ou pré-check positif délivré par la Croix-Rouge pour toutes personnes ressortissantes UE et hors UE) sont à envoyer par e-mail à candidature@bernerklinik.ch\nLa clinique se réserve le droit de ne pas répondre aux dossiers incomplets"
       },
       "needsRetranslation": true,
       "location": "Crans-Montana",
@@ -364,7 +364,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/pooliste-assc-et-ou-infirmier-ere-30-60-3183/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:42:36.227Z",
+      "crawledAt": "2026-12-19T22:47:14.546Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -382,9 +382,22 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/pooliste-assc-et-ou-infirmier-ere-30-60-3183/",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana"
+        ],
+        "en": [
+          "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana"
+        ],
+        "de": [
+          "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana"
+        ]
       },
+      "previousSlugs": [
+        "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana"
+      ],
+      "firstSeenAt": "2026-12-19T01:42:36.227Z",
       "salaryMin": 51900,
       "salaryMax": 72300,
       "salarySource": "estimated",
@@ -400,20 +413,8 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T01:42:36.227Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:42:36.227Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana"
-        ],
-        "en": [
-          "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana"
-        ],
-        "de": [
-          "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana"
-        ]
-      }
+      "validThrough": "2027-03-19T22:47:14.546Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "berner-klinik-montana-872f2d025151",
@@ -446,7 +447,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/assistant-e-en-soins-et-sante-communautaire-80-100-2095/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:42:34.868Z",
+      "crawledAt": "2026-12-19T22:47:13.696Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -520,7 +521,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:42:34.868Z",
+      "validThrough": "2027-01-18T22:47:13.696Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -549,12 +550,13 @@
         "de": "Die Berner Montana Klinik, eine führende Rehabilitationsklinik in der Schweiz, ist eine Stiftung, deren Tätigkeit in Crans-Montana in den Wallalpen stattfindet. Sie empfängt Patienten in neurologischer, psychosomatischer, muskuloskelettaler, innerer Medizin und onkologischer Rehabilitation.\n\nUm unserem Team beizutreten, suchen wir eine Nachtschwester zu 80-100 %\n\nDeine Missionen\n\n- Identifizieren, planen, durchführen und bewerten Sie Pflegedienste in den präventiven, heilenden und pädagogischen Bereichen speziell für die Rehabilitation\n- Fördern Sie die Einbeziehung der Patienten in ihren Pflegeplan und bei der Wiedererlangung ihrer Autonomie\n- Führen Sie delegierte ärztliche Handlungen durch, delegieren Sie rollenabhängige Handlungen und stellen Sie die Verantwortung dafür sicher\n- Tragen Sie zur lösungsorientierten Zusammenarbeit im interdisziplinären Team bei\n- Beteiligen Sie sich an der Betreuung und Beurteilung von Studierenden und Praktikanten sowie an der Integration neuer Mitarbeiter\n\nIhr Profil\n\n- ES- oder HES-Pflegediplom (im Ausland mit Anerkennung durch das Schweizerische Rote Kreuz)\n- Interesse daran, in einem interdisziplinären Team zu arbeiten\n- Muttersprachliches Französisch oder Deutsch, mit guten Kenntnissen der anderen Sprache (Mindestniveau B2)\n- Sehr gute Kommunikationsfähigkeiten\n- Verantwortungsbewusstsein, Autonomie, Strenge, Wachsamkeit und Technik\n- Beherrschung gängiger IT-Tools\n- Flexibilität, Stressresistenz\n- Fähigkeit zur Anpassung an Veränderungen und Einbindung in Abteilungsprojekte\n- Wunsch nach Kompetenzentwicklung und beruflicher Weiterentwicklung\n\nWir bieten\n\n- Ein einzigartiges Erlebnis interdisziplinärer Arbeit innerhalb eines motivierten, engagierten und dynamischen Rehabilitationsteams, das mehrere Disziplinen vereint (Psychotherapie, Physiotherapie, Sporttherapie, Ergotherapie, Logopädie, Schwimmbad- und Balneotherapie, Kunsttherapie, Musiktherapie, Hippotherapie usw.)\n- Eine örtliche medizinische Aufsicht\n- Ein Paradies-Arbeitsplatz, der von erstklassiger Rehabilitationsinfrastruktur profitiert\n- Möglichkeiten für interne und externe Schulungen\n- Unterkunft und Speisemöglichkeiten vor Ort\n\nKontakt\n\n- Interessieren Sie sich für diese Stelle? Für weitere Informationen rufen Sie Frau Caroline Beeckmans, Pflegedirektorin, Tel. an. : +41 (0)27 485 52 40\n- Vollständige Bewerbungsunterlagen (Anschreiben, Lebenslauf, Diplome, Arbeitszeugnisse und Anerkennungsurkunde bzw. positiver Vorcheck des Roten Kreuzes für alle EU- und Nicht-EU-Staatsangehörigen) sind per E-Mail an candidature@bernerklinik.ch zu senden\n- Die Klinik behält sich das Recht vor, auf unvollständige Unterlagen nicht zu antworten.",
         "fr": "La Clinique Bernoise Montana, clinique de réadaptation de pointe en Suisse, est une fondation dont l'activité se déroule à Crans-Montana, dans les Alpes valaisannes. Elle y accueille des patients en réadaptation neurologique, psychosomatique, musculo-squelettique, médecine interne et oncologique.\n\nPour rejoindre notre équipe, nous recherchons un/e Infirmier/ère de nuit 80-100%\nVos missions\n• Identifier, planifier, exécuter et évaluer les prestations de soins infirmiers dans les domaines préventifs, curatifs et éducationnels spécifiques à la réadaptation\n• Promouvoir l’implication des patients/tes dans leur projet de soins et dans le recouvrement de leur autonomie\n• Exécuter des actes médicaux délégués, déléguer des actes dépendants de votre rôle propre et en assurer la responsabilité\n• Contribuer à une collaboration axée sur la recherche de solutions au sein de l’équipe interdisciplinaire\n• Participer à l’encadrement et à l’évaluation des étudiants et des stagiaires, ainsi qu’à l’intégration des nouveaux collaborateurs\nVotre profil\n• Diplôme en soins infirmiers ES ou HES (avec reconnaissance Croix-Rouge Suisse si étranger)\n• Intérêt à travailler en équipe interdisciplinaire\n• Langue maternelle française ou allemande, avec de bonnes connaissances de l’autre langue (min. niveau B2)\n• Très bonnes aptitudes de communication\n• Sens des responsabilités, autonomie, rigueur, vigilance et technicité\n• Maîtrise des outils informatiques usuels\n• Flexibilité, résistance au stress\n• Capacité d’adaptation au changement et implication dans les projets du service\n• Volonté de développement de compétences, de perfectionnement professionnel\nNous offrons\n• Une expérience unique de travail interdisciplinaire, au sein d’une équipe de réadaptation motivée, engagée et dynamique, alliant plusieurs disciplines (psychothérapie, physiothérapie, thérapies du sport, ergothérapie, logopédie, piscine et balnéothérapie, art-thérapie, musicothérapie, hippothérapie, etc.)\n• Un encadrement médical de proximité\n• Un lieu de travail paradisiaque, bénéficiant d’une infrastructure de réadaptation de premier plan\n• Des opportunités de formations internes et externes\n• Des possibilités de logement et de restauration sur place\nCe poste vous intéresse ? Pour tout renseignement, appelez\nMme Caroline Beeckmans, Directrice des Soins, Tél. : +41 (0)27 485 52 40\nLes dossiers de candidatures complets (lettre de motivation, CV, diplômes, certificats de travail et attestation de reconnaissance ou pré-check positif délivré par la Croix-Rouge pour toutes personnes ressortissantes UE et hors UE) sont à envoyer par e-mail à candidature@bernerklinik.ch\nLa clinique se réserve le droit de ne pas répondre aux dossiers incomplets"
       },
+      "needsRetranslation": false,
       "location": "Crans-Montana",
       "canton": "VS",
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/infirmier-ere-de-nuit-a-80-100-3164/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:42:33.756Z",
+      "crawledAt": "2026-12-19T22:47:12.452Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -628,7 +630,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T01:42:33.756Z",
+      "validThrough": "2027-03-15T22:47:12.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -662,7 +664,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/infirmier-ere-100-2074/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:42:32.564Z",
+      "crawledAt": "2026-12-19T22:47:11.276Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -741,7 +743,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:42:32.564Z",
+      "validThrough": "2027-01-18T22:47:11.276Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -776,7 +778,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/un-e-medecin-chef-de-clinique-ou-chef-de-clinique-adjoint-e-2475/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:42:31.106Z",
+      "crawledAt": "2026-12-19T22:47:10.238Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -825,7 +827,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:42:31.106Z",
+      "validThrough": "2027-01-18T22:47:10.238Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -859,7 +861,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/medecin-chef-fe-adjoint-e-en-readaptation-neurologique-2852/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:42:29.554Z",
+      "crawledAt": "2026-12-19T22:47:09.195Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -908,7 +910,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:42:29.554Z",
+      "validThrough": "2027-01-18T22:47:09.195Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,21 +1,22 @@
 {
   "key": "cedes",
   "label": "CEDES",
-  "generatedAt": "2026-12-19T01:41:33.305Z",
+  "generatedAt": "2026-12-19T22:48:19.669Z",
   "total": 2,
-  "newCount": 1,
-  "updatedCount": 0,
-  "removedCount": 1,
+  "newCount": 0,
+  "updatedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 21012,
-  "avgDurationMs": 21012,
+  "durationMs": 103398,
+  "avgDurationMs": 103398,
   "durationHistory": [
-    21012
+    103398
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "cedes-72b795707363",
-      "slug": "it-system-engineer-cedes-landquart",
+      "slug": "it-system-ingegnere-cedes-ag-landquart",
       "company": "CEDES AG",
       "companyKey": "cedes-ag",
       "companyDomain": "cedes.com",
@@ -37,8 +38,9 @@
       "url": "https://www.cedes.com/en/career/jobs/it-system-engineer/",
       "source": "CEDES Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:41:14.598Z",
+      "crawledAt": "2026-12-19T22:46:36.771Z",
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-19T01:41:14.598Z",
       "salaryMin": 60000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -56,9 +58,8 @@
       },
       "streetAddress": "Kantonsstrasse 14",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T01:41:14.598Z",
+      "validThrough": "2027-03-19T22:46:36.771Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:41:14.598Z",
       "_qualityScore": 89,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -68,62 +69,7 @@
       }
     }
   ],
-  "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "cedes-3fa516c3ca31",
-      "slug": "candidature-non-richiesta-cedes-ag-landquart",
-      "company": "CEDES AG",
-      "companyKey": "cedes-ag",
-      "companyDomain": "cedes.com",
-      "title": "Unsolicited applications",
-      "location": "Landquart",
-      "canton": "GR",
-      "addressLocality": "Landquart",
-      "addressRegion": "GR",
-      "postalCode": "7302",
-      "addressCountry": "CH",
-      "category": "technology",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://www.cedes.com/en/career/jobs/unsolicited-applications/",
-      "source": "CEDES Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-15T12:46:44.153Z",
-      "firstSeenAt": "2026-04-13T10:12:14.899Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
-      "salarySource": "estimated",
-      "applyUrl": "https://www.cedes.com/en/career/jobs/unsolicited-applications/",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "CEDES AG",
-        "streetAddress": "Kantonsstrasse 14",
-        "postalCode": "7302",
-        "addressLocality": "Landquart",
-        "addressRegion": "GR",
-        "checkedAt": "2026-10-31T20:48:02.284Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Kantonsstrasse 14",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-14T12:46:44.153Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 89,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 16,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "cedes-5263e50a0062",
@@ -149,7 +95,7 @@
       "url": "https://www.cedes.com/en/career/jobs/mitarbeiter-in-shipping-lagerlogistik-100/",
       "source": "CEDES Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:41:14.878Z",
+      "crawledAt": "2026-12-19T22:46:37.067Z",
       "firstSeenAt": "2026-11-13T21:16:37.124Z",
       "salaryMin": 60000,
       "salaryMax": 102000,
@@ -168,7 +114,7 @@
       },
       "streetAddress": "Kantonsstrasse 14",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-12T01:41:14.878Z",
+      "validThrough": "2027-02-11T22:46:37.067Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -179,5 +125,5 @@
       }
     }
   ],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }
