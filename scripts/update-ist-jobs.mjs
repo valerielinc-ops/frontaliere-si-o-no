@@ -714,7 +714,7 @@ async function discoverIstJobUrls() {
 
 /**
  * The school links to this exact Inspired Education keyword search.
- * Only its native empty notice counts, with no contradictory Ticino job link.
+ * Only its native empty notice counts, with no contradictory job link.
  */
 export function markIstSearchEmptySnapshot(html, url, status) {
   if (status !== 200 || url !== IST_SEARCH_URL) return null;
@@ -722,15 +722,14 @@ export function markIstSearchEmptySnapshot(html, url, status) {
   try {
     const { document } = dom.window;
     const notice = document.querySelectorAll('#noresults #attention > label');
-    const linkedJobs = [...document.querySelectorAll('a[href]')]
-      .map((link) => link.href)
-      .filter((href) => href.startsWith(`https://${IST_COMPANY_HOST}/job/`));
+    const hasJobLink = [...document.querySelectorAll('a[href]')]
+      .some((link) => /^\/job(?:\/|$)/i.test(link.pathname));
     if (
       normalizeSpace(document.title) !== 'Ticino - Inspired Education Jobs'
       || document.querySelector('link[rel="canonical"]')?.getAttribute('href') !== 'https://jobs.inspirededu.com/search/'
       || notice.length !== 1
       || normalizeSpace(notice[0].textContent) !== IST_SEARCH_EMPTY_MESSAGE
-      || hasIstSitemapPositiveHint(linkedJobs)
+      || hasJobLink
     ) return null;
     return markAuthoritativeEmptySnapshot([], `${IST_SEARCH_URL} (HTTP 200): ${IST_SEARCH_EMPTY_MESSAGE}`);
   } finally {
@@ -783,7 +782,8 @@ async function discoverIstFacilityEmptySnapshot(jobUrls = []) {
     if (parsed.complete) return markIstFacilityFacetEmptySnapshot(payload);
     console.warn('⚠️ IST School Name facet response was incomplete; checking the official search.');
   } catch (error) {
-    console.warn(`⚠️ IST School Name facet unavailable; checking the official search (${error?.message || error}).`);
+    console.warn(`⚠️ IST School Name facet unavailable; falling back to detail walk (${error?.message || error}).`);
+    return null;
   }
   return discoverIstSearchEmptySnapshot();
 }

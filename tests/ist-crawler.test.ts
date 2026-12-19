@@ -919,6 +919,11 @@ describe('IST official search empty proof', () => {
     }
   });
 
+  it('rejects the empty notice when an opaque job URL is present', () => {
+    const contradictory = html.replace('</body>', '<a href="/job/123/">Teacher — Lugano</a></body>');
+    expect(markIstSearchEmptySnapshot(contradictory, url, 200)).toBeNull();
+  });
+
   it('rejects failures, other sources and queries, and unrecognized or contradictory HTML', () => {
     expect(markIstSearchEmptySnapshot(html, url, 206)).toBeNull();
     expect(markIstSearchEmptySnapshot(html, url.replace('inspirededu.com', 'example.com'), 200)).toBeNull();
