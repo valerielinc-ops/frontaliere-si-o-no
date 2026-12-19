@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T15:41:21.666Z",
+  "generatedAt": "2026-12-19T16:51:33.389Z",
   "totalEvents": 21277,
   "events": [
     {
@@ -642434,7 +642434,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il mercato Helvétique fa da cornice a un evento con attività e musica. L’iniziativa è annunciata a Ginevra.",
+      "descriptionByLocale": {
+        "it": "Il mercato Helvétique fa da cornice a un evento con attività e musica. L’iniziativa è annunciata a Ginevra.",
+        "en": "The Helvétique market is the setting for an event featuring music and activities. The event is listed in Geneva.",
+        "de": "Der Markt Helvétique bildet den Rahmen einer Veranstaltung mit Musik und Animationen. Sie ist in Genf angesiedelt.",
+        "fr": "Le marché Helvétique sert de cadre à un rendez-vous comprenant des animations et de la musique. Il est annoncé à Genève."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "tio-agenda:65460",
