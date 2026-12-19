@@ -112,7 +112,7 @@ function villaCastagnolaListings(doc) {
   while (scope && !scope.querySelector('h3')) scope = scope.parentElement;
   return [...scope?.querySelectorAll('h3') ?? []].map((node) => ({
     title: titleOf(node),
-    body: followingText(node.nextElementSibling),
+    body: followingText(node.nextElementSibling, (next) => next.matches('h3') || next.querySelector('h3')),
   }));
 }
 
@@ -126,26 +126,34 @@ function fornoniListings(doc) {
   }));
 }
 
+// Titolo di ruolo di Dionea: paragrafo in grassetto con grado di occupazione o genere, non un'intestazione di sezione.
+const dioneaBoldOnly = (node) => node.matches('p') && node.children.length > 0 && [...node.children].every((child) => child.matches('strong'));
+const dioneaRoleTitle = (node) => dioneaBoldOnly(node) && /\d\s*%|\([fmwd]\/[fmwd]/i.test(titleOf(node));
+
 function dioneaListings(doc) {
   const intro = [...doc.querySelectorAll('p')].find((node) => /per rinforzare il nostro team .* cerchiamo:?$/i.test(titleOf(node)));
-  const title = intro?.nextElementSibling;
-  if (!title?.querySelector('strong')) return [];
-  return [{ title: titleOf(title), body: followingText(title.nextElementSibling) }];
+  const rows = [];
+  for (let title = intro?.nextElementSibling; title; title = title.nextElementSibling) {
+    // Il primo grassetto dopo l'introduzione e' sempre un ruolo; i successivi solo con percentuale o genere.
+    if (rows.length ? !dioneaRoleTitle(title) : !dioneaBoldOnly(title)) continue;
+    rows.push({ title: titleOf(title), body: followingText(title.nextElementSibling, dioneaRoleTitle) });
+  }
+  return rows;
 }
 
 function ferrariListings(doc) {
   return [...doc.querySelectorAll('div._text > h2.wp-block-heading')].map((node) => ({
     title: titleOf(node),
-    body: followingText(node.nextElementSibling),
+    body: followingText(node.nextElementSibling, (next) => next.matches('h2')),
   }));
 }
 
 function spinelliListings(doc) {
   const open = [...doc.querySelectorAll('.accordion')].find((node) => /^posizioni aperte$/i.test(titleOf(node.querySelector('.accordion__header h2'))));
-  return [...open?.querySelectorAll('.accordion__content h2') ?? []].map((node) => ({
-    title: titleOf(node).replace(/^n\.\s*\d+\s+/i, ''),
-    body: stripHtml(open.querySelector('.accordion__footer')?.innerHTML || ''),
-  }));
+  const titles = [...open?.querySelectorAll('.accordion__content h2') ?? []];
+  // Il corpo e' un solo blocco in fondo all'accordion: vale solo con un ruolo, altrimenti non si sa a quale appartiene.
+  const body = titles.length === 1 ? stripHtml(open.querySelector('.accordion__footer')?.innerHTML || '') : '';
+  return titles.map((node) => ({ title: titleOf(node).replace(/^n\.\s*\d+\s+/i, ''), body }));
 }
 
 function alvadListings(doc) {

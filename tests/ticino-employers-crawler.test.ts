@@ -129,3 +129,15 @@ it('ignora le regole CSS inline che jsdom non sa leggere', () => {
     + '<h2 class="section-main-title">Posizioni aperte</h2><div class="vc_row"><h2 class="section-main-title">Ruolo tecnico</h2><div class="wpb_text_column"><p>' + body + '</p></div></div>';
   expect(parseEmployerListings('fornoni', html)).toHaveLength(1);
 });
+
+it('Ferrari, Dionea e Villa Castagnola fermano il corpo al ruolo successivo', () => {
+  const split = (key: string, html: string) => parseEmployerListings(key, html);
+  expect(split('ferrari-industria', '<div class="_text"><h2 class="wp-block-heading">Ruolo A</h2><p>desc A</p><h2 class="wp-block-heading">Ruolo B</h2><p>desc B</p></div>')
+    .map((row: { title: string; body: string }) => [row.title, row.body])).toEqual([['Ruolo A', 'desc A'], ['Ruolo B', 'desc B']]);
+  expect(split('dionea', '<main><p>Per rinforzare il nostro team nella sede di Lugano cerchiamo:</p><p><strong>Ruolo A</strong><strong> 80% (f/m)</strong></p><p>desc A</p><p><strong>Il tuo profilo:</strong></p><p>profilo A</p><p><strong>Ruolo B 100% (f/m)</strong></p><p>desc B</p></main>')
+    .map((row: { title: string; body: string }) => [row.title, row.body])).toEqual([
+    ['Ruolo A 80% (f/m)', 'desc A\nIl tuo profilo:\nprofilo A'], ['Ruolo B 100% (f/m)', 'desc B'],
+  ]);
+  expect(split('villa-castagnola', '<div><div><h2>Posizioni vacanti</h2></div><div><div><h3>Ruolo A</h3><div><p>desc A</p></div></div><div><h3>Ruolo B</h3><div><p>desc B</p></div></div></div></div>')
+    .map((row: { title: string; body: string }) => [row.title, row.body])).toEqual([['Ruolo A', 'desc A'], ['Ruolo B', 'desc B']]);
+});
