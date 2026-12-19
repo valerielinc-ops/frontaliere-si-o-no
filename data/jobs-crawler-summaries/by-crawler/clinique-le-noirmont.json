@@ -1,7 +1,7 @@
 {
   "key": "clinique-le-noirmont",
   "label": "Clinique Le Noirmont",
-  "generatedAt": "2026-12-19T00:03:35.165Z",
+  "generatedAt": "2026-12-19T21:21:07.843Z",
   "total": 7,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
@@ -9,10 +9,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 7,
-  "durationMs": 3015,
-  "avgDurationMs": 3015,
+  "durationMs": 2902,
+  "avgDurationMs": 2902,
   "durationHistory": [
-    3015
+    2902
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,7 +42,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-16T00:03:33.975Z",
+      "validThrough": "2027-03-15T21:21:06.887Z",
       "_meta": {
         "sourceIdentifier": "dl:1073"
       },
@@ -52,7 +52,7 @@
       "salaryMax": 129600,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-19T00:03:33.975Z",
+      "crawledAt": "2026-12-19T21:21:06.887Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
@@ -89,7 +89,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-02-11T00:03:33.975Z",
+      "validThrough": "2027-02-11T21:21:06.887Z",
       "_meta": {
         "sourceIdentifier": "dl:1060"
       },
@@ -99,7 +99,7 @@
       "salaryMax": 72000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-19T00:03:33.975Z",
+      "crawledAt": "2026-12-19T21:21:06.887Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
@@ -136,7 +136,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-02-09T00:03:33.975Z",
+      "validThrough": "2027-02-09T21:21:06.887Z",
       "_meta": {
         "sourceIdentifier": "dl:1059"
       },
@@ -146,7 +146,7 @@
       "salaryMax": 84000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-19T00:03:33.975Z",
+      "crawledAt": "2026-12-19T21:21:06.887Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
@@ -183,7 +183,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-02-04T00:03:33.975Z",
+      "validThrough": "2027-02-04T21:21:06.887Z",
       "_meta": {
         "sourceIdentifier": "dl:1054"
       },
@@ -193,7 +193,7 @@
       "salaryMax": 108000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-19T00:03:33.975Z",
+      "crawledAt": "2026-12-19T21:21:06.887Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
@@ -230,7 +230,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-29T00:03:33.975Z",
+      "validThrough": "2027-01-29T21:21:06.887Z",
       "_meta": {
         "sourceIdentifier": "dl:1053"
       },
@@ -240,7 +240,7 @@
       "salaryMax": 120000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-19T00:03:33.975Z",
+      "crawledAt": "2026-12-19T21:21:06.887Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
@@ -277,7 +277,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-18T00:03:33.975Z",
+      "validThrough": "2027-01-18T21:21:06.887Z",
       "_meta": {
         "sourceIdentifier": "dl:1046"
       },
@@ -287,7 +287,7 @@
       "salaryMax": 162000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-19T00:03:33.975Z",
+      "crawledAt": "2026-12-19T21:21:06.887Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
@@ -324,7 +324,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-18T00:03:33.975Z",
+      "validThrough": "2027-01-18T21:21:06.887Z",
       "_meta": {
         "sourceIdentifier": "dl:1061"
       },
@@ -334,7 +334,7 @@
       "salaryMax": 120000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-19T00:03:33.975Z",
+      "crawledAt": "2026-12-19T21:21:06.887Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
@@ -348,5 +348,5 @@
       }
     }
   ],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }

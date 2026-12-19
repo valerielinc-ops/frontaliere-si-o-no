@@ -2452,8 +2452,6 @@
       "assistenzarztin-assistenzarzt-ambulatorium-aarau-pdag-aarau-a45877b4",
       "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-b83133a1",
       "arztsekretarin-arztsekretar-pdag-aarau-deb394ea",
-      "secretaire-medical-secretaire-medical-psychiatrische-dienste-aargau-pdag-aarau",
-      "medical-secretary-medical-secretary-psychiatrische-dienste-aargau-pdag-aarau",
       "assistente-medico-ambulatorium-aarau-psychiatrische-dienste-aargau-pdag-aarau-13099296",
       "assistente-psicologo-assistente-psicologo-ambulatorium-aarau-psychiatrische-dienste-aargau-pdag-aarau-7c8e303b",
       "segretario-medico-segretario-medico-psychiatrische-dienste-aargau-pdag-aarau-b1307a9c",
@@ -2461,7 +2459,9 @@
       "assistente-psicologo-assistente-psicologo-ambulatorium-aarau-psychiatrische-dienste-aargau-pdag-aarau",
       "segretario-medico-segretario-medico-psychiatrische-dienste-aargau-pdag-aarau",
       "medical-secretary-medical-secretary-psychiatrische-dienste-aargau-pdag-aarau-246cff2b",
-      "secretaire-medical-secretaire-medical-psychiatrische-dienste-aargau-pdag-aarau-a1f0407f"
+      "secretaire-medical-secretaire-medical-psychiatrische-dienste-aargau-pdag-aarau-a1f0407f",
+      "secretaire-medical-secretaire-medical-psychiatrische-dienste-aargau-pdag-aarau",
+      "medical-secretary-medical-secretary-psychiatrische-dienste-aargau-pdag-aarau"
     ],
     "sourceIdentityHistory": [
       {
@@ -3936,11 +3936,11 @@
       "occupational-therapist-psychiatrische-dienste-aargau-pdag-windisch",
       "ergotherapeutin-ergotherapeut-pdag-windisch-2-2sk7oa",
       "praktikantin-praktikant-psychologie-pdag-windisch-4b7a428c",
-      "intern-internship-psychology-psychiatrische-dienste-aargau-pdag-windisch",
-      "psychologie-interne-interne-psychiatrische-dienste-aargau-pdag-windisch",
       "praktikantin-praktikant-psychologie-pdag-windisch",
       "intern-internship-psychology-psychiatrische-dienste-aargau-pdag-windisch-572ae274",
-      "psychologie-interne-interne-psychiatrische-dienste-aargau-pdag-windisch-4991d5b6"
+      "psychologie-interne-interne-psychiatrische-dienste-aargau-pdag-windisch-4991d5b6",
+      "intern-internship-psychology-psychiatrische-dienste-aargau-pdag-windisch",
+      "psychologie-interne-interne-psychiatrische-dienste-aargau-pdag-windisch"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -6033,7 +6033,6 @@
       "arztsekretarin-arztsekretar-psychiatrische-dienste-aargau-pdag-baden-1c046ff0",
       "secretaire-medical-secretaire-medical-psychiatrische-dienste-aargau-pdag-aarau-36e54864",
       "segretario-medico-segretario-medico-psychiatrische-dienste-aargau-pdag-baden-de54588d",
-      "segretario-medico-segretario-medico-psychiatrische-dienste-aargau-pdag-aarau",
       "segretario-medico-segretario-medico-psychiatrische-dienste-aargau-pdag-aarau-00176c24",
       "assistant-physician-ambulatorium-aarau-psychiatrische-dienste-aargau-pdag-aarau",
       "medecin-adjoint-ambulatorium-aarau-psychiatrische-dienste-aargau-pdag-aarau",
@@ -6045,7 +6044,8 @@
       "secretaire-medical-secretaire-medical-psychiatrische-dienste-aargau-pdag-baden",
       "assistant-psychologist-assistant-psychologist-ambulatorium-aarau-psychiatrische-dienste-aargau-pdag-aarau",
       "arztsekretarin-arztsekretar-psychiatrische-dienste-aargau-pdag-aarau",
-      "medical-secretary-medical-secretary-psychiatrische-dienste-aargau-pdag-baden"
+      "medical-secretary-medical-secretary-psychiatrische-dienste-aargau-pdag-baden",
+      "segretario-medico-segretario-medico-psychiatrische-dienste-aargau-pdag-aarau"
     ],
     "previousSlugsByLocale": {
       "it": [

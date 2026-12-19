@@ -1,16 +1,16 @@
 {
   "key": "cambiavalute",
   "label": "Cambiavalute",
-  "generatedAt": "2026-12-19T00:06:34.917Z",
+  "generatedAt": "2026-12-19T21:22:47.846Z",
   "total": 2,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 391035,
-  "avgDurationMs": 391035,
+  "durationMs": 228719,
+  "avgDurationMs": 228719,
   "durationHistory": [
-    391035
+    228719
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -57,6 +57,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:04:54.992Z",
       "validThroughSource": "last-observed-window",
+      "experienceLevel": "junior",
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -106,6 +107,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T16:15:13.059Z",
       "validThroughSource": "last-observed-window",
+      "experienceLevel": "junior",
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -115,5 +117,5 @@
       }
     }
   ],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }

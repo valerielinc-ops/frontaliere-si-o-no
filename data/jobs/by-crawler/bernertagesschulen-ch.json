@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bernertagesschulen-ch",
-  "assembledAt": "2026-12-19T00:08:22.287Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:22:26.264Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "bernertagesschulen-ch-77bd5396bbc8",
@@ -34,14 +34,14 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/fachfrau-betreuung-kind-efz-w-m-d-1150",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:06:46.484Z",
+      "crawledAt": "2026-12-19T21:22:17.571Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3004",
       "streetAddress": "Bern",
-      "category": "Altro",
+      "category": "health",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -69,21 +69,21 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:46:54.873Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 85000,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 85000,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T00:06:46.484Z",
+      "validThrough": "2027-03-08T21:22:17.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/leiterin-leiter-staedtische-kitas-boezingen-soleil-1151",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:06:46.483Z",
+      "crawledAt": "2026-12-19T21:22:17.570Z",
       "addressLocality": "Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -191,7 +191,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T00:06:46.483Z",
+      "validThrough": "2027-03-08T21:22:17.570Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "slugByLocale": {
         "it": "assunzione-come-professionista-dell-assistenza-all-infanzia-fabek-verein-berner-tagesschulen-spiez",
         "en": "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez",
-        "de": "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez",
+        "de": "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch",
         "fr": "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez"
       },
       "company": "Verein Berner Tagesschulen",
@@ -225,14 +225,14 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/fachperson-betreuung-kind-fabek-1152",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:06:46.480Z",
+      "crawledAt": "2026-12-19T21:22:17.568Z",
       "addressLocality": "Spiez",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3700",
       "streetAddress": "Spiez",
-      "category": "Altro",
+      "category": "health",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -247,7 +247,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch"
+          "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez"
         ],
         "it": [
           "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch",
@@ -256,24 +256,25 @@
       },
       "previousSlugs": [
         "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch",
-        "anstellung-come-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez"
+        "anstellung-come-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez",
+        "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez"
       ],
       "firstSeenAt": "2026-12-07T21:46:54.871Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 85000,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 85000,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T00:06:46.480Z",
+      "validThrough": "2027-03-08T21:22:17.568Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -307,7 +308,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/lerncoach-1154",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:06:46.478Z",
+      "crawledAt": "2026-12-19T21:22:17.565Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -372,7 +373,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T00:06:46.478Z",
+      "validThrough": "2027-03-15T21:22:17.565Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -406,7 +407,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/eine-einen-mitarbeiterin-mitarbeiter-mit-paedagogischer-ausbildung-1155",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:06:46.475Z",
+      "crawledAt": "2026-12-19T21:22:17.563Z",
       "addressLocality": "Grossaffoltern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -449,7 +450,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T00:06:46.475Z",
+      "validThrough": "2027-03-15T21:22:17.563Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -483,7 +484,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/fachperson-fruehe-kindheit-m-f-d-1156",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:06:46.472Z",
+      "crawledAt": "2026-12-19T21:22:17.560Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -536,16 +537,16 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T00:06:46.472Z",
+      "validThrough": "2027-03-15T21:22:17.560Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "bernertagesschulen-ch-4c94e5e4f25f",
       "slug": "impiego-come-vice-responsabile-di-sede-verein-berner-tagesschulen-koniz",
       "slugByLocale": {
-        "de": "anstellung-als-stellvertretende-standortleitung-koniz-bernertagesschulen-ch-ch",
         "it": "impiego-come-vice-responsabile-di-sede-verein-berner-tagesschulen-koniz",
         "en": "employment-as-deputy-site-manager-verein-berner-tagesschulen-koniz",
+        "de": "anstellung-als-stellvertretende-standortleitung-koniz-bernertagesschulen-ch-ch",
         "fr": "poste-de-responsable-adjoint-e-de-site-verein-berner-tagesschulen-koniz"
       },
       "company": "Verein Berner Tagesschulen",
@@ -553,16 +554,16 @@
       "companyDomain": "oda-soziales-bern.ch",
       "title": "Anstellung als Stellvertretende Standortleitung",
       "titleByLocale": {
-        "de": "Anstellung als Stellvertretende Standortleitung",
         "it": "Impiego come vice responsabile di sede",
         "en": "Employment as Deputy Site Manager",
+        "de": "Anstellung als Stellvertretende Standortleitung",
         "fr": "Poste de responsable adjoint(e) de site"
       },
       "description": "Zurück zur Übersicht\nAnstellung als Stellvertretende Standortleitung\nFunktion:\nQualifikation: Ausbildung als Fachfrau/Fachmann Betreuung Kind oder Kleinkinderzieher/-in // Führungsausbildung von Vorteil\nBeschäftigungsgrad: 80 - 100%\nArbeitgeber: jojo Kindertagesstätten\nStelle ab: 1. Juni 2027 oder nach Vereinbarung\nArbeitsort: Köniz\nWer wir sind:\nDie jojo Kindertagesstätten umfassen drei Kindertagesstätten in der Gemeinde Köniz. Eine davon ist die private KiTa stärntaler, die Kinder im Alter von 14 Wochen bis und mit Eintritt in die Basisstufe betreut. Sie verfügt über schöne, helle Räumlichkeiten, einen eigenen Garten und liegt in unmittelbarer Nähe zum Könizbergwald.\nFür die KiTa stärntaler suchen wir ab August oder nach Vereinbarung eine stellvertretende Standortleitung.\nWir bieten:\nKinder in ihrer Entwicklung begleiten, Mitarbeitende stärken und gemeinsam einen Ort gestalten, an dem sich Kinder, Eltern und das Team wohlfühlen – genau darum geht es bei uns.\nWir suchen eine Persönlichkeit, die gerne Verantwortung übernimmt, mit einer klaren und wertschätzenden Haltung führt und Freude daran hat, die pädagogische Qualität sowie die Zusammenarbeit im Team aktiv weiterzuentwickeln.\nIhre Aufgaben:\n- Pädagogische Qualität sichern: Sie begleiten die Umsetzung unserer pädagogischen Grundhaltung und entwickeln die Qualität gemeinsam mit dem Team weiter.\n- Menschen führen: Sie übernehmen Führungsverantwortung, wirken bei der Personalrekrutierung mit und fördern Mitarbeitende in ihrer fachlichen und persönlichen Entwicklung.\n- Lernende ausbilden: Als Berufsbildner/-in sind Sie für die Ausbildung und Begleitung unserer Lernenden verantwortlich.\n- Organisieren und koordinieren: Sie übernehmen administrative und organisatorische Aufgaben und werden dabei von der Standortleitung sowie der Geschäftsstelle unterstützt.\nAuskünfte:\nSie möchten pädagogische Arbeit aktiv mitprägen, Mitarbeitende stärken und gemeinsam etwas bewegen? Dann freuen wir uns auf Ihre Bewerbung und darauf, Sie kennenzulernen!\nFür weitere Auskünfte steht Ihnen Livia Guillebeau, stv. Geschäftsführerin, gerne zur Verfügung.\nTelefon: 076 388 57 27\nE-Mail: livia.guillebeau kita-jojo ch\nWir erwarten:\n- Abgeschlossene Ausbildung als Fachfrau/Fachmann Betreuung Kind oder Kleinkinderzieher/-in\n- Berufs- und idealerweise Führungserfahrung im KiTa-Bereich\n- Führungsausbildung von Vorteil\n- Freude daran, Verantwortung zu übernehmen, Entscheidungen zu treffen und Mitarbeitende zu begleiten\n- Organisationstalent und Sicherheit im Umgang mit administrativen Aufgaben\n- Eine ausgeglichene, reflektierte Persönlichkeit, die auch in anspruchsvollen Situationen den Überblick behält.\n- Eine wertschätzende und klare Kommunikation sowie ein Gespür für Menschen und unterschiedliche Bedürfnisse.",
       "descriptionByLocale": {
-        "de": "Zurück zur Übersicht\nAnstellung als Stellvertretende Standortleitung\nFunktion:\nQualifikation: Ausbildung als Fachfrau/Fachmann Betreuung Kind oder Kleinkinderzieher/-in // Führungsausbildung von Vorteil\nBeschäftigungsgrad: 80 - 100%\nArbeitgeber: jojo Kindertagesstätten\nStelle ab: 1. Juni 2027 oder nach Vereinbarung\nArbeitsort: Köniz\nWer wir sind:\nDie jojo Kindertagesstätten umfassen drei Kindertagesstätten in der Gemeinde Köniz. Eine davon ist die private KiTa stärntaler, die Kinder im Alter von 14 Wochen bis und mit Eintritt in die Basisstufe betreut. Sie verfügt über schöne, helle Räumlichkeiten, einen eigenen Garten und liegt in unmittelbarer Nähe zum Könizbergwald.\nFür die KiTa stärntaler suchen wir ab August oder nach Vereinbarung eine stellvertretende Standortleitung.\nWir bieten:\nKinder in ihrer Entwicklung begleiten, Mitarbeitende stärken und gemeinsam einen Ort gestalten, an dem sich Kinder, Eltern und das Team wohlfühlen – genau darum geht es bei uns.\nWir suchen eine Persönlichkeit, die gerne Verantwortung übernimmt, mit einer klaren und wertschätzenden Haltung führt und Freude daran hat, die pädagogische Qualität sowie die Zusammenarbeit im Team aktiv weiterzuentwickeln.\nIhre Aufgaben:\n- Pädagogische Qualität sichern: Sie begleiten die Umsetzung unserer pädagogischen Grundhaltung und entwickeln die Qualität gemeinsam mit dem Team weiter.\n- Menschen führen: Sie übernehmen Führungsverantwortung, wirken bei der Personalrekrutierung mit und fördern Mitarbeitende in ihrer fachlichen und persönlichen Entwicklung.\n- Lernende ausbilden: Als Berufsbildner/-in sind Sie für die Ausbildung und Begleitung unserer Lernenden verantwortlich.\n- Organisieren und koordinieren: Sie übernehmen administrative und organisatorische Aufgaben und werden dabei von der Standortleitung sowie der Geschäftsstelle unterstützt.\nAuskünfte:\nSie möchten pädagogische Arbeit aktiv mitprägen, Mitarbeitende stärken und gemeinsam etwas bewegen? Dann freuen wir uns auf Ihre Bewerbung und darauf, Sie kennenzulernen!\nFür weitere Auskünfte steht Ihnen Livia Guillebeau, stv. Geschäftsführerin, gerne zur Verfügung.\nTelefon: 076 388 57 27\nE-Mail: livia.guillebeau kita-jojo ch\nWir erwarten:\n- Abgeschlossene Ausbildung als Fachfrau/Fachmann Betreuung Kind oder Kleinkinderzieher/-in\n- Berufs- und idealerweise Führungserfahrung im KiTa-Bereich\n- Führungsausbildung von Vorteil\n- Freude daran, Verantwortung zu übernehmen, Entscheidungen zu treffen und Mitarbeitende zu begleiten\n- Organisationstalent und Sicherheit im Umgang mit administrativen Aufgaben\n- Eine ausgeglichene, reflektierte Persönlichkeit, die auch in anspruchsvollen Situationen den Überblick behält.\n- Eine wertschätzende und klare Kommunikation sowie ein Gespür für Menschen und unterschiedliche Bedürfnisse.",
         "it": "Zurück zur Übersicht\nAnstellung als Stellvertretende Standortleitung\nFunktion:\nQualifikation: Ausbildung als Fachfrau/Fachmann Betreuung Kind oder Kleinkinderzieher/-in // Führungsausbildung von Vorteil\nBeschäftigungsgrad: 80 - 100%\nArbeitgeber: jojo Kindertagesstätten\nStelle ab: 1. Juni 2027 oder nach Vereinbarung\nArbeitsort: Köniz\nWer wir sind:\nDie jojo Kindertagesstätten umfassen drei Kindertagesstätten in der Gemeinde Köniz. Eine davon ist die private KiTa stärntaler, die Kinder im Alter von 14 Wochen bis und mit Eintritt in die Basisstufe betreut. Sie verfügt über schöne, helle Räumlichkeiten, einen eigenen Garten und liegt in unmittelbarer Nähe zum Könizbergwald.\nFür die KiTa stärntaler suchen wir ab August oder nach Vereinbarung eine stellvertretende Standortleitung.\nWir bieten:\nKinder in ihrer Entwicklung begleiten, Mitarbeitende stärken und gemeinsam einen Ort gestalten, an dem sich Kinder, Eltern und das Team wohlfühlen – genau darum geht es bei uns.\nWir suchen eine Persönlichkeit, die gerne Verantwortung übernimmt, mit einer klaren und wertschätzenden Haltung führt und Freude daran hat, die pädagogische Qualität sowie die Zusammenarbeit im Team aktiv weiterzuentwickeln.\nIhre Aufgaben:\n- Pädagogische Qualität sichern: Sie begleiten die Umsetzung unserer pädagogischen Grundhaltung und entwickeln die Qualität gemeinsam mit dem Team weiter.\n- Menschen führen: Sie übernehmen Führungsverantwortung, wirken bei der Personalrekrutierung mit und fördern Mitarbeitende in ihrer fachlichen und persönlichen Entwicklung.\n- Lernende ausbilden: Als Berufsbildner/-in sind Sie für die Ausbildung und Begleitung unserer Lernenden verantwortlich.\n- Organisieren und koordinieren: Sie übernehmen administrative und organisatorische Aufgaben und werden dabei von der Standortleitung sowie der Geschäftsstelle unterstützt.\nAuskünfte:\nSie möchten pädagogische Arbeit aktiv mitprägen, Mitarbeitende stärken und gemeinsam etwas bewegen? Dann freuen wir uns auf Ihre Bewerbung und darauf, Sie kennenzulernen!\nFür weitere Auskünfte steht Ihnen Livia Guillebeau, stv. Geschäftsführerin, gerne zur Verfügung.\nTelefon: 076 388 57 27\nE-Mail: livia.guillebeau kita-jojo ch\nWir erwarten:\n- Abgeschlossene Ausbildung als Fachfrau/Fachmann Betreuung Kind oder Kleinkinderzieher/-in\n- Berufs- und idealerweise Führungserfahrung im KiTa-Bereich\n- Führungsausbildung von Vorteil\n- Freude daran, Verantwortung zu übernehmen, Entscheidungen zu treffen und Mitarbeitende zu begleiten\n- Organisationstalent und Sicherheit im Umgang mit administrativen Aufgaben\n- Eine ausgeglichene, reflektierte Persönlichkeit, die auch in anspruchsvollen Situationen den Überblick behält.\n- Eine wertschätzende und klare Kommunikation sowie ein Gespür für Menschen und unterschiedliche Bedürfnisse.",
         "en": "Zurück zur Übersicht\nAnstellung als Stellvertretende Standortleitung\nFunktion:\nQualifikation: Ausbildung als Fachfrau/Fachmann Betreuung Kind oder Kleinkinderzieher/-in // Führungsausbildung von Vorteil\nBeschäftigungsgrad: 80 - 100%\nArbeitgeber: jojo Kindertagesstätten\nStelle ab: 1. Juni 2027 oder nach Vereinbarung\nArbeitsort: Köniz\nWer wir sind:\nDie jojo Kindertagesstätten umfassen drei Kindertagesstätten in der Gemeinde Köniz. Eine davon ist die private KiTa stärntaler, die Kinder im Alter von 14 Wochen bis und mit Eintritt in die Basisstufe betreut. Sie verfügt über schöne, helle Räumlichkeiten, einen eigenen Garten und liegt in unmittelbarer Nähe zum Könizbergwald.\nFür die KiTa stärntaler suchen wir ab August oder nach Vereinbarung eine stellvertretende Standortleitung.\nWir bieten:\nKinder in ihrer Entwicklung begleiten, Mitarbeitende stärken und gemeinsam einen Ort gestalten, an dem sich Kinder, Eltern und das Team wohlfühlen – genau darum geht es bei uns.\nWir suchen eine Persönlichkeit, die gerne Verantwortung übernimmt, mit einer klaren und wertschätzenden Haltung führt und Freude daran hat, die pädagogische Qualität sowie die Zusammenarbeit im Team aktiv weiterzuentwickeln.\nIhre Aufgaben:\n- Pädagogische Qualität sichern: Sie begleiten die Umsetzung unserer pädagogischen Grundhaltung und entwickeln die Qualität gemeinsam mit dem Team weiter.\n- Menschen führen: Sie übernehmen Führungsverantwortung, wirken bei der Personalrekrutierung mit und fördern Mitarbeitende in ihrer fachlichen und persönlichen Entwicklung.\n- Lernende ausbilden: Als Berufsbildner/-in sind Sie für die Ausbildung und Begleitung unserer Lernenden verantwortlich.\n- Organisieren und koordinieren: Sie übernehmen administrative und organisatorische Aufgaben und werden dabei von der Standortleitung sowie der Geschäftsstelle unterstützt.\nAuskünfte:\nSie möchten pädagogische Arbeit aktiv mitprägen, Mitarbeitende stärken und gemeinsam etwas bewegen? Dann freuen wir uns auf Ihre Bewerbung und darauf, Sie kennenzulernen!\nFür weitere Auskünfte steht Ihnen Livia Guillebeau, stv. Geschäftsführerin, gerne zur Verfügung.\nTelefon: 076 388 57 27\nE-Mail: livia.guillebeau kita-jojo ch\nWir erwarten:\n- Abgeschlossene Ausbildung als Fachfrau/Fachmann Betreuung Kind oder Kleinkinderzieher/-in\n- Berufs- und idealerweise Führungserfahrung im KiTa-Bereich\n- Führungsausbildung von Vorteil\n- Freude daran, Verantwortung zu übernehmen, Entscheidungen zu treffen und Mitarbeitende zu begleiten\n- Organisationstalent und Sicherheit im Umgang mit administrativen Aufgaben\n- Eine ausgeglichene, reflektierte Persönlichkeit, die auch in anspruchsvollen Situationen den Überblick behält.\n- Eine wertschätzende und klare Kommunikation sowie ein Gespür für Menschen und unterschiedliche Bedürfnisse.",
+        "de": "Zurück zur Übersicht\nAnstellung als Stellvertretende Standortleitung\nFunktion:\nQualifikation: Ausbildung als Fachfrau/Fachmann Betreuung Kind oder Kleinkinderzieher/-in // Führungsausbildung von Vorteil\nBeschäftigungsgrad: 80 - 100%\nArbeitgeber: jojo Kindertagesstätten\nStelle ab: 1. Juni 2027 oder nach Vereinbarung\nArbeitsort: Köniz\nWer wir sind:\nDie jojo Kindertagesstätten umfassen drei Kindertagesstätten in der Gemeinde Köniz. Eine davon ist die private KiTa stärntaler, die Kinder im Alter von 14 Wochen bis und mit Eintritt in die Basisstufe betreut. Sie verfügt über schöne, helle Räumlichkeiten, einen eigenen Garten und liegt in unmittelbarer Nähe zum Könizbergwald.\nFür die KiTa stärntaler suchen wir ab August oder nach Vereinbarung eine stellvertretende Standortleitung.\nWir bieten:\nKinder in ihrer Entwicklung begleiten, Mitarbeitende stärken und gemeinsam einen Ort gestalten, an dem sich Kinder, Eltern und das Team wohlfühlen – genau darum geht es bei uns.\nWir suchen eine Persönlichkeit, die gerne Verantwortung übernimmt, mit einer klaren und wertschätzenden Haltung führt und Freude daran hat, die pädagogische Qualität sowie die Zusammenarbeit im Team aktiv weiterzuentwickeln.\nIhre Aufgaben:\n- Pädagogische Qualität sichern: Sie begleiten die Umsetzung unserer pädagogischen Grundhaltung und entwickeln die Qualität gemeinsam mit dem Team weiter.\n- Menschen führen: Sie übernehmen Führungsverantwortung, wirken bei der Personalrekrutierung mit und fördern Mitarbeitende in ihrer fachlichen und persönlichen Entwicklung.\n- Lernende ausbilden: Als Berufsbildner/-in sind Sie für die Ausbildung und Begleitung unserer Lernenden verantwortlich.\n- Organisieren und koordinieren: Sie übernehmen administrative und organisatorische Aufgaben und werden dabei von der Standortleitung sowie der Geschäftsstelle unterstützt.\nAuskünfte:\nSie möchten pädagogische Arbeit aktiv mitprägen, Mitarbeitende stärken und gemeinsam etwas bewegen? Dann freuen wir uns auf Ihre Bewerbung und darauf, Sie kennenzulernen!\nFür weitere Auskünfte steht Ihnen Livia Guillebeau, stv. Geschäftsführerin, gerne zur Verfügung.\nTelefon: 076 388 57 27\nE-Mail: livia.guillebeau kita-jojo ch\nWir erwarten:\n- Abgeschlossene Ausbildung als Fachfrau/Fachmann Betreuung Kind oder Kleinkinderzieher/-in\n- Berufs- und idealerweise Führungserfahrung im KiTa-Bereich\n- Führungsausbildung von Vorteil\n- Freude daran, Verantwortung zu übernehmen, Entscheidungen zu treffen und Mitarbeitende zu begleiten\n- Organisationstalent und Sicherheit im Umgang mit administrativen Aufgaben\n- Eine ausgeglichene, reflektierte Persönlichkeit, die auch in anspruchsvollen Situationen den Überblick behält.\n- Eine wertschätzende und klare Kommunikation sowie ein Gespür für Menschen und unterschiedliche Bedürfnisse.",
         "fr": "Zurück zur Übersicht\nAnstellung als Stellvertretende Standortleitung\nFunktion:\nQualifikation: Ausbildung als Fachfrau/Fachmann Betreuung Kind oder Kleinkinderzieher/-in // Führungsausbildung von Vorteil\nBeschäftigungsgrad: 80 - 100%\nArbeitgeber: jojo Kindertagesstätten\nStelle ab: 1. Juni 2027 oder nach Vereinbarung\nArbeitsort: Köniz\nWer wir sind:\nDie jojo Kindertagesstätten umfassen drei Kindertagesstätten in der Gemeinde Köniz. Eine davon ist die private KiTa stärntaler, die Kinder im Alter von 14 Wochen bis und mit Eintritt in die Basisstufe betreut. Sie verfügt über schöne, helle Räumlichkeiten, einen eigenen Garten und liegt in unmittelbarer Nähe zum Könizbergwald.\nFür die KiTa stärntaler suchen wir ab August oder nach Vereinbarung eine stellvertretende Standortleitung.\nWir bieten:\nKinder in ihrer Entwicklung begleiten, Mitarbeitende stärken und gemeinsam einen Ort gestalten, an dem sich Kinder, Eltern und das Team wohlfühlen – genau darum geht es bei uns.\nWir suchen eine Persönlichkeit, die gerne Verantwortung übernimmt, mit einer klaren und wertschätzenden Haltung führt und Freude daran hat, die pädagogische Qualität sowie die Zusammenarbeit im Team aktiv weiterzuentwickeln.\nIhre Aufgaben:\n- Pädagogische Qualität sichern: Sie begleiten die Umsetzung unserer pädagogischen Grundhaltung und entwickeln die Qualität gemeinsam mit dem Team weiter.\n- Menschen führen: Sie übernehmen Führungsverantwortung, wirken bei der Personalrekrutierung mit und fördern Mitarbeitende in ihrer fachlichen und persönlichen Entwicklung.\n- Lernende ausbilden: Als Berufsbildner/-in sind Sie für die Ausbildung und Begleitung unserer Lernenden verantwortlich.\n- Organisieren und koordinieren: Sie übernehmen administrative und organisatorische Aufgaben und werden dabei von der Standortleitung sowie der Geschäftsstelle unterstützt.\nAuskünfte:\nSie möchten pädagogische Arbeit aktiv mitprägen, Mitarbeitende stärken und gemeinsam etwas bewegen? Dann freuen wir uns auf Ihre Bewerbung und darauf, Sie kennenzulernen!\nFür weitere Auskünfte steht Ihnen Livia Guillebeau, stv. Geschäftsführerin, gerne zur Verfügung.\nTelefon: 076 388 57 27\nE-Mail: livia.guillebeau kita-jojo ch\nWir erwarten:\n- Abgeschlossene Ausbildung als Fachfrau/Fachmann Betreuung Kind oder Kleinkinderzieher/-in\n- Berufs- und idealerweise Führungserfahrung im KiTa-Bereich\n- Führungsausbildung von Vorteil\n- Freude daran, Verantwortung zu übernehmen, Entscheidungen zu treffen und Mitarbeitende zu begleiten\n- Organisationstalent und Sicherheit im Umgang mit administrativen Aufgaben\n- Eine ausgeglichene, reflektierte Persönlichkeit, die auch in anspruchsvollen Situationen den Überblick behält.\n- Eine wertschätzende und klare Kommunikation sowie ein Gespür für Menschen und unterschiedliche Bedürfnisse."
       },
       "location": "Köniz",
@@ -570,14 +571,14 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/stellvertretende-standortleitung-1157",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:06:46.467Z",
+      "crawledAt": "2026-12-19T21:22:17.555Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3098",
       "streetAddress": "Köniz",
-      "category": "Altro",
+      "category": "health",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -589,10 +590,12 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://oda-soziales-bern.ch/stellenportal/detail/stellvertretende-standortleitung-1157",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "needsRetranslation": true,
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "anstellung-als-stellvertretende-standortleitung-koniz-bernertagesschulen-ch-ch",
+        "anstellung-come-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz",
+        "anstellung-als-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "anstellung-als-stellvertretende-standortleitung-koniz-bernertagesschulen-ch-ch",
@@ -605,28 +608,24 @@
           "anstellung-als-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz"
         ]
       },
-      "previousSlugs": [
-        "anstellung-als-stellvertretende-standortleitung-koniz-bernertagesschulen-ch-ch",
-        "anstellung-come-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz",
-        "anstellung-als-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz"
-      ],
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-19T00:06:46.467Z",
+      "salaryMin": 115000,
+      "salaryMax": 160000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 115000,
+          "maxValue": 160000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T00:06:46.467Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:06:46.467Z"
+      "validThrough": "2027-03-19T21:22:17.555Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
