@@ -727,6 +727,29 @@ describe('Capri Swiss zero proof', () => {
     }))).toBe(true);
   });
 
+  it('proves a board that states zero postings with an explicit empty country facet', () => {
+    const emptyFacet = [{ facetParameter: 'locationHierarchy1', values: [] }];
+    expect(provesCapriBoardHasNoSwissPosting({ declaredTotal: 0, fetched: 0, identifiable: 0, facets: emptyFacet })).toBe(true);
+    expect(provesCapriBoardHasNoSwissPosting({
+      declaredTotal: 0, fetched: 0, identifiable: 0, rows: [], facets: [{ facetParameter: 'locationMainGroup', values: emptyFacet }],
+    })).toBe(true);
+  });
+
+  it.each([
+    ['no facet', { facets: [] }],
+    ['a facet that still lists a country', { facets: countries([['Michael Kors Germany', 0]]) }],
+    ['a row on a zero board', { rows: [row('Berlin')], facets: [{ facetParameter: 'locationHierarchy1', values: [] }] }],
+    ['rows read on a zero board', { fetched: 1, facets: [{ facetParameter: 'locationHierarchy1', values: [] }] }],
+  ])('does not prove a zero board with %s', (_label, over) => {
+    expect(provesCapriBoardHasNoSwissPosting({ declaredTotal: 0, fetched: 0, identifiable: 0, ...over } as never)).toBe(false);
+  });
+
+  it('stamps the crawler when every query returns a zero total with the explicit empty country facet', async () => {
+    const facets = [{ facetParameter: 'locationHierarchy1', values: [] }];
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ total: 0, jobPostings: [], facets }), { status: 200 })));
+    expect(isAuthoritativeEmptySnapshot(await fetchCapriHoldingsJobs())).toBe(true);
+  });
+
   it('accepts an empty facets array on later pages and a roll-up that explains the overrun', () => {
     expect(provesCapriBoardHasNoSwissPosting(board({ laterFacets: [[], []] }))).toBe(true);
     expect(provesCapriBoardHasNoSwissPosting(board({

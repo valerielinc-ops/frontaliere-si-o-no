@@ -694,6 +694,33 @@ function multiLocationExtra(signal) {
   return Number.isSafeInteger(n) && n > 1 ? n - 1 : 0;
 }
 
+/** The country facet node itself (its `values` may be empty), or null. */
+function capriCountryFacetNode(facets) {
+  let found = null;
+  const walk = (nodes) => {
+    for (const node of Array.isArray(nodes) ? nodes : []) {
+      if (found || !node || typeof node !== 'object') continue;
+      if (node.facetParameter === CAPRI_COUNTRY_FACET && Array.isArray(node.values)) found = node;
+      else if (Array.isArray(node.values)) walk(node.values);
+    }
+  };
+  walk(facets);
+  return found;
+}
+
+/**
+ * A board that states zero postings: declared total, rows read and rows with
+ * identity are all 0, and the country facet is present and explicitly empty.
+ * A missing facet, a facet that still lists countries, or any row contradicts
+ * it and leaves the zero unproven.
+ */
+function provesCapriBoardIsEmpty(board) {
+  if (board.fetched !== 0 || board.identifiable !== 0) return false;
+  if (board.rows !== undefined && (!Array.isArray(board.rows) || board.rows.length !== 0)) return false;
+  const facet = capriCountryFacetNode(board.facets);
+  return Boolean(facet) && facet.values.length === 0;
+}
+
 /**
  * True only when the whole unfiltered board was enumerated and the employer's
  * own country facet states that no posting is in Switzerland. Every condition
@@ -713,6 +740,7 @@ function multiLocationExtra(signal) {
  */
 export function provesCapriBoardHasNoSwissPosting(board) {
   const total = board?.declaredTotal;
+  if (total === 0) return provesCapriBoardIsEmpty(board);
   if (!Number.isSafeInteger(total) || total <= 0) return false;
   if (board.fetched !== total || board.identifiable !== total) return false;
   const rows = board.rows;
