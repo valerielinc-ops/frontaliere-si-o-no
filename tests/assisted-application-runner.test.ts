@@ -1371,6 +1371,8 @@ describe('submit mode', () => {
       event: { type: 'submit_handoff', reason: 'captcha' }, evidence: { steps: [] },
     }));
     const sendCascade = vi.fn();
+    const bucket = fakeBucket();
+    await bucket.file(baseDraft.coverLetterPdfKey).save(Buffer.from('%PDF-1.4 letter'));
 
     const result = await submitApplicationImpl({
       order: { ...order, jobId: `seco-jobroom-${id}`, jobUrl: route },
@@ -1381,7 +1383,7 @@ describe('submit mode', () => {
         channel: { type: 'employer_site', applyUrl: route, host: 'www.work.swiss', requiresAccount: false },
         job: {},
       },
-      cvBuffer: cvPdf(), cvType: 'pdf', bucket: fakeBucket(), runKey: KEY,
+      cvBuffer: cvPdf(), cvType: 'pdf', bucket, runKey: KEY,
       sendCascade, fetchImpl, resolve: publicDns, log: quiet, codex: vi.fn(), portalRunner, dryRun: true,
     });
 
