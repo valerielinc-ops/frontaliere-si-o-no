@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hornbach",
-  "assembledAt": "2026-12-19T01:39:14.030Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T17:45:25.187Z",
+  "runId": "179770206929961701",
   "jobs": [
     {
       "id": "hornbach-155569",
@@ -34,7 +34,7 @@
       "url": "https://jobs.hornbach.ch/offer/stv-teamleiterin-kasse/74e3ca43-e707-4487-8e8c-643de546f7ce?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:53.003Z",
+      "crawledAt": "2026-12-19T17:45:18.247Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "streetAddress": "Obfelderstrasse 37",
@@ -91,7 +91,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:53.003Z",
+      "validThrough": "2027-01-18T17:45:18.247Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -125,7 +125,7 @@
       "url": "https://jobs.hornbach.ch/offer/verkauferin-elektro/36c4a6e5-c84b-4163-9dc0-1288a8ea5e37?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:53.001Z",
+      "crawledAt": "2026-12-19T17:45:18.246Z",
       "addressLocality": "Luzern",
       "addressRegion": "Luzern",
       "streetAddress": "Thorenbergstrasse 49",
@@ -195,6 +195,7 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:58:56.900Z",
+      "experienceLevel": "junior",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -209,7 +210,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:53.001Z",
+      "validThrough": "2027-01-18T17:45:18.246Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -243,7 +244,7 @@
       "url": "https://jobs.hornbach.ch/offer/verkauferin-pflanzen/2f4b73d1-386c-414e-b5db-2ffe02aab887?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:53.000Z",
+      "crawledAt": "2026-12-19T17:45:18.245Z",
       "addressLocality": "Luzern",
       "addressRegion": "Luzern",
       "streetAddress": "Thorenbergstrasse 49",
@@ -294,6 +295,7 @@
         ]
       },
       "firstSeenAt": "2026-09-03T13:39:49.152Z",
+      "experienceLevel": "junior",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -308,7 +310,94 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:53.000Z",
+      "validThrough": "2027-01-18T17:45:18.245Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hornbach-154279",
+      "slug": "addetto-a-alla-vendita-di-materiali-da-costruzione-hornbach-galgenen",
+      "slugByLocale": {
+        "it": "addetto-a-alla-vendita-di-materiali-da-costruzione-hornbach-galgenen",
+        "en": "building-materials-salesperson-hornbach-galgenen",
+        "de": "verkaufer-in-baustoffe-hornbach-galgenen",
+        "fr": "vendeur-dans-les-materiaux-de-construction-hornbach-galgenen"
+      },
+      "company": "Hornbach",
+      "companyKey": "hornbach",
+      "companyDomain": "hornbach.ch",
+      "title": "Verkäufer:in Baustoffe",
+      "titleByLocale": {
+        "it": "Addetto/a alla vendita di materiali da costruzione",
+        "en": "Building Materials Salesperson",
+        "de": "Verkäufer:in Baustoffe",
+        "fr": "Vendeur :dans les matériaux de construction"
+      },
+      "description": "Darauf kannst Du Dich freuen\n• 39-Stunden-Woche mit flexiblen Pausen\n• BVG-Anteil (Pensionskasse) von 65 % bezahlt\n• Fairer Mindestlohn ab CHF 4'400\n• Mindestens 5 Wochen Ferien pro Jahr\n• Grosszügiger Mutter- und Vaterschaftsurlaub Es gibt immer was zu tun\n• Du berätst und begeisterst unsere Kundschaft bei der Verwirklichung ihrer Projekte.\n• Dank Dir sind die Regale gefüllt und die Produkte ansprechend präsentiert.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Den Onlineshop nutzt Du aktiv als Verkaufswerkzeug. Dein Fundament\n• Du bringst Herzblut für die Kundenberatung mit und stellst die Kundenzufriedenheit an erster Stelle.\n• Du hast ein hohes Verantwortungsbewusstsein und auf Deine Flexibilität im Rahmen unserer Öffnungszeiten können wir uns verlassen.\n• Deine guten Kenntnisse im Bereich Baustoffe sowie Deine Kollegialität zeichnen Dich aus.\n• Du besitzt idealerweise einen Staplerführerausweis und behältst in stressigen Situationen den Überblick.\n• Du hast eine Ausbildung als Detailhandelsfachfrau:mann, Strassenbauer:in, Trockenbauer:in, Maurer:in oder ähnliches abgeschlossen.\n\nBereich: Verkauf / Detailhandel",
+      "descriptionByLocale": {
+        "it": "Non vedo l'ora.\n• Settimana di 39 ore con pause flessibili\n• Quota BVG (Fondo di sospensione) del 65 %\n• Equo salario minimo da CHF 4'400\n• Almeno 5 settimane di vacanza all'anno\n• Generoso congedo di maternità e di paternità C'è sempre qualcosa da fare\n• Si consiglia e ispira i nostri clienti nella realizzazione dei loro progetti.\n• Grazie a voi, gli scaffali sono riempiti e i prodotti sono presentati in modo attraente.\n• Sostieni la tua squadra ovunque ci sia qualcosa da fare.\n• Si utilizza attivamente il negozio online come strumento di vendita. La tua fondazione\n• Porti la passione per i consigli dei clienti e metti prima la soddisfazione del cliente.\n• Avete un elevato senso di responsabilità e possiamo contare sulla vostra flessibilità entro i nostri orari di apertura.\n• La vostra buona conoscenza dei materiali da costruzione e la vostra collegialità vi distinguono.\n• Idealmente, hai una patente di guida per carrelli elevatori e tieni traccia di situazioni stressanti.\n• Hai completato un apprendistato come specialista al dettaglio:mann, Strassenbauer:in, Trockenbauer:in, Maurer:in o simili.\n\nArea: Vendita / Commercio al dettaglio",
+        "en": "You can look forward to that.\n• 39-hour week with flexible breaks\n• BVG share (pension fund) of 65 % paid\n• Fair minimum wage from CHF 4'400\n• At least 5 weeks of vacation per year\n• Generous maternity and paternity leave There is always something to do\n• You advise and inspire our customers in the realization of their projects.\n• Thanks to you, the shelves are filled and the products are presented attractively.\n• You support your team wherever there is something to do.\n• You actively use the online shop as a sales tool. Your foundation\n• You bring passion for customer advice and put customer satisfaction first.\n• You have a high sense of responsibility and we can rely on your flexibility within our opening hours.\n• Your good knowledge of building materials and your collegiality distinguish you.\n• Ideally, you have a forklift driver’s license and keep track of stressful situations.\n• You have completed an apprenticeship as a retail specialist:mann, Strassenbauer:in, Trockenbauer:in, Maurer:in or similar.\n\nArea: Sales / Retail Trade",
+        "de": "Darauf kannst Du Dich freuen\n• 39-Stunden-Woche mit flexiblen Pausen\n• BVG-Anteil (Pensionskasse) von 65 % bezahlt\n• Fairer Mindestlohn ab CHF 4'400\n• Mindestens 5 Wochen Ferien pro Jahr\n• Grosszügiger Mutter- und Vaterschaftsurlaub Es gibt immer was zu tun\n• Du berätst und begeisterst unsere Kundschaft bei der Verwirklichung ihrer Projekte.\n• Dank Dir sind die Regale gefüllt und die Produkte ansprechend präsentiert.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Den Onlineshop nutzt Du aktiv als Verkaufswerkzeug. Dein Fundament\n• Du bringst Herzblut für die Kundenberatung mit und stellst die Kundenzufriedenheit an erster Stelle.\n• Du hast ein hohes Verantwortungsbewusstsein und auf Deine Flexibilität im Rahmen unserer Öffnungszeiten können wir uns verlassen.\n• Deine guten Kenntnisse im Bereich Baustoffe sowie Deine Kollegialität zeichnen Dich aus.\n• Du besitzt idealerweise einen Staplerführerausweis und behältst in stressigen Situationen den Überblick.\n• Du hast eine Ausbildung als Detailhandelsfachfrau:mann, Strassenbauer:in, Trockenbauer:in, Maurer:in oder ähnliches abgeschlossen.\n\nBereich: Verkauf / Detailhandel",
+        "fr": "Vous pouvez attendre avec impatience.\n• Semaine de 39 heures avec pauses flexibles\n• Part BVG (fonds de pension) de 65 % versée\n• Salaire minimum équitable à partir de CHF 4'400\n• Au moins 5 semaines de vacances par an\n• Congé de maternité et de paternité généreux Il y a toujours quelque chose à faire\n• Vous conseillez et inspirez nos clients dans la réalisation de leurs projets.\n• Grâce à vous, les étagères sont remplies et les produits sont présentés de manière attrayante.\n• Vous soutenez votre équipe partout où il y a quelque chose à faire.\n• Vous utilisez activement la boutique en ligne comme outil de vente. Votre fondation\n• Vous apportez la passion pour les conseils des clients et mettre la satisfaction des clients en premier.\n• Vous avez un haut sens des responsabilités et nous pouvons compter sur votre flexibilité dans nos heures d'ouverture.\n• Votre bonne connaissance des matériaux de construction et votre collégialité vous distinguent.\n• Idéalement, vous avez un permis de conducteur de chariot élévateur et de garder une trace des situations stressantes.\n• Vous avez suivi un apprentissage en tant que spécialiste du commerce de détail:mann, Strassenbauer:in, Trockenbauer:in, Maurer:in ou similaire.\n\nDomaine: Vente / Commerce de détail"
+      },
+      "location": "Galgenen",
+      "canton": "SZ",
+      "url": "https://jobs.hornbach.ch/offer/verkauferin-baustoffe/455b9249-2e60-46aa-a2fd-8877f1df3f83?showApplicationForm=false",
+      "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T17:45:18.244Z",
+      "addressLocality": "Galgenen",
+      "addressRegion": "SZ",
+      "streetAddress": "Kantonsstrasse 61",
+      "postalCode": "8854",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "admin",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "sector": "Retail / Bricolage e Giardinaggio",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-07-03T00:00:00+02:00",
+      "postedDate": "2026-07-03T00:00:00+02:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://career5.successfactors.eu/sfcareer/jobreqcareer?jobId=154279&company=Hornbach&username=",
+      "jobReqId": "154279",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "vendeur-dans-les-materiaux-de-construction-hornbach-galgenen",
+        "seller-in-building-materials-hornbach-galgenen",
+        "venditore-in-materiali-da-costruzione-hornbach-galgenen",
+        "verkaufer-in-baustoffe-hornbach-galgenen"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "vendeur-dans-les-materiaux-de-construction-hornbach-galgenen",
+          "seller-in-building-materials-hornbach-galgenen",
+          "venditore-in-materiali-da-costruzione-hornbach-galgenen",
+          "verkaufer-in-baustoffe-hornbach-galgenen"
+        ],
+        "en": [
+          "seller-in-building-materials-hornbach-galgenen"
+        ]
+      },
+      "firstSeenAt": "2026-07-07T12:07:30.397Z",
+      "experienceLevel": "junior",
+      "salaryMin": 69500,
+      "salaryMax": 106000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69500,
+          "maxValue": 106000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-18T17:45:18.244Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -342,7 +431,7 @@
       "url": "https://jobs.hornbach.ch/offer/verkauferin-farben-tapeten-teppiche/32a6ff6c-0bce-41b1-895f-12056c71413e?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.999Z",
+      "crawledAt": "2026-12-19T17:45:18.244Z",
       "addressLocality": "Sirnach",
       "addressRegion": "TG",
       "streetAddress": "Ebnetstrasse 5",
@@ -383,6 +472,7 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:58:56.903Z",
+      "experienceLevel": "junior",
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -397,93 +487,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:52.999Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hornbach-154279",
-      "slug": "addetto-a-alla-vendita-di-materiali-da-costruzione-hornbach-galgenen",
-      "slugByLocale": {
-        "it": "addetto-a-alla-vendita-di-materiali-da-costruzione-hornbach-galgenen",
-        "en": "building-materials-salesperson-hornbach-galgenen",
-        "de": "verkaufer-in-baustoffe-hornbach-galgenen",
-        "fr": "vendeur-dans-les-materiaux-de-construction-hornbach-galgenen"
-      },
-      "company": "Hornbach",
-      "companyKey": "hornbach",
-      "companyDomain": "hornbach.ch",
-      "title": "Verkäufer:in Baustoffe",
-      "titleByLocale": {
-        "it": "Addetto/a alla vendita di materiali da costruzione",
-        "en": "Building Materials Salesperson",
-        "de": "Verkäufer:in Baustoffe",
-        "fr": "Vendeur :dans les matériaux de construction"
-      },
-      "description": "Darauf kannst Du Dich freuen\n• 39-Stunden-Woche mit flexiblen Pausen\n• BVG-Anteil (Pensionskasse) von 65 % bezahlt\n• Fairer Mindestlohn ab CHF 4'400\n• Mindestens 5 Wochen Ferien pro Jahr\n• Grosszügiger Mutter- und Vaterschaftsurlaub Es gibt immer was zu tun\n• Du berätst und begeisterst unsere Kundschaft bei der Verwirklichung ihrer Projekte.\n• Dank Dir sind die Regale gefüllt und die Produkte ansprechend präsentiert.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Den Onlineshop nutzt Du aktiv als Verkaufswerkzeug. Dein Fundament\n• Du bringst Herzblut für die Kundenberatung mit und stellst die Kundenzufriedenheit an erster Stelle.\n• Du hast ein hohes Verantwortungsbewusstsein und auf Deine Flexibilität im Rahmen unserer Öffnungszeiten können wir uns verlassen.\n• Deine guten Kenntnisse im Bereich Baustoffe sowie Deine Kollegialität zeichnen Dich aus.\n• Du besitzt idealerweise einen Staplerführerausweis und behältst in stressigen Situationen den Überblick.\n• Du hast eine Ausbildung als Detailhandelsfachfrau:mann, Strassenbauer:in, Trockenbauer:in, Maurer:in oder ähnliches abgeschlossen.\n\nBereich: Verkauf / Detailhandel",
-      "descriptionByLocale": {
-        "it": "Non vedo l'ora.\n• Settimana di 39 ore con pause flessibili\n• Quota BVG (Fondo di sospensione) del 65 %\n• Equo salario minimo da CHF 4'400\n• Almeno 5 settimane di vacanza all'anno\n• Generoso congedo di maternità e di paternità C'è sempre qualcosa da fare\n• Si consiglia e ispira i nostri clienti nella realizzazione dei loro progetti.\n• Grazie a voi, gli scaffali sono riempiti e i prodotti sono presentati in modo attraente.\n• Sostieni la tua squadra ovunque ci sia qualcosa da fare.\n• Si utilizza attivamente il negozio online come strumento di vendita. La tua fondazione\n• Porti la passione per i consigli dei clienti e metti prima la soddisfazione del cliente.\n• Avete un elevato senso di responsabilità e possiamo contare sulla vostra flessibilità entro i nostri orari di apertura.\n• La vostra buona conoscenza dei materiali da costruzione e la vostra collegialità vi distinguono.\n• Idealmente, hai una patente di guida per carrelli elevatori e tieni traccia di situazioni stressanti.\n• Hai completato un apprendistato come specialista al dettaglio:mann, Strassenbauer:in, Trockenbauer:in, Maurer:in o simili.\n\nArea: Vendita / Commercio al dettaglio",
-        "en": "You can look forward to that.\n• 39-hour week with flexible breaks\n• BVG share (pension fund) of 65 % paid\n• Fair minimum wage from CHF 4'400\n• At least 5 weeks of vacation per year\n• Generous maternity and paternity leave There is always something to do\n• You advise and inspire our customers in the realization of their projects.\n• Thanks to you, the shelves are filled and the products are presented attractively.\n• You support your team wherever there is something to do.\n• You actively use the online shop as a sales tool. Your foundation\n• You bring passion for customer advice and put customer satisfaction first.\n• You have a high sense of responsibility and we can rely on your flexibility within our opening hours.\n• Your good knowledge of building materials and your collegiality distinguish you.\n• Ideally, you have a forklift driver’s license and keep track of stressful situations.\n• You have completed an apprenticeship as a retail specialist:mann, Strassenbauer:in, Trockenbauer:in, Maurer:in or similar.\n\nArea: Sales / Retail Trade",
-        "de": "Darauf kannst Du Dich freuen\n• 39-Stunden-Woche mit flexiblen Pausen\n• BVG-Anteil (Pensionskasse) von 65 % bezahlt\n• Fairer Mindestlohn ab CHF 4'400\n• Mindestens 5 Wochen Ferien pro Jahr\n• Grosszügiger Mutter- und Vaterschaftsurlaub Es gibt immer was zu tun\n• Du berätst und begeisterst unsere Kundschaft bei der Verwirklichung ihrer Projekte.\n• Dank Dir sind die Regale gefüllt und die Produkte ansprechend präsentiert.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Den Onlineshop nutzt Du aktiv als Verkaufswerkzeug. Dein Fundament\n• Du bringst Herzblut für die Kundenberatung mit und stellst die Kundenzufriedenheit an erster Stelle.\n• Du hast ein hohes Verantwortungsbewusstsein und auf Deine Flexibilität im Rahmen unserer Öffnungszeiten können wir uns verlassen.\n• Deine guten Kenntnisse im Bereich Baustoffe sowie Deine Kollegialität zeichnen Dich aus.\n• Du besitzt idealerweise einen Staplerführerausweis und behältst in stressigen Situationen den Überblick.\n• Du hast eine Ausbildung als Detailhandelsfachfrau:mann, Strassenbauer:in, Trockenbauer:in, Maurer:in oder ähnliches abgeschlossen.\n\nBereich: Verkauf / Detailhandel",
-        "fr": "Vous pouvez attendre avec impatience.\n• Semaine de 39 heures avec pauses flexibles\n• Part BVG (fonds de pension) de 65 % versée\n• Salaire minimum équitable à partir de CHF 4'400\n• Au moins 5 semaines de vacances par an\n• Congé de maternité et de paternité généreux Il y a toujours quelque chose à faire\n• Vous conseillez et inspirez nos clients dans la réalisation de leurs projets.\n• Grâce à vous, les étagères sont remplies et les produits sont présentés de manière attrayante.\n• Vous soutenez votre équipe partout où il y a quelque chose à faire.\n• Vous utilisez activement la boutique en ligne comme outil de vente. Votre fondation\n• Vous apportez la passion pour les conseils des clients et mettre la satisfaction des clients en premier.\n• Vous avez un haut sens des responsabilités et nous pouvons compter sur votre flexibilité dans nos heures d'ouverture.\n• Votre bonne connaissance des matériaux de construction et votre collégialité vous distinguent.\n• Idéalement, vous avez un permis de conducteur de chariot élévateur et de garder une trace des situations stressantes.\n• Vous avez suivi un apprentissage en tant que spécialiste du commerce de détail:mann, Strassenbauer:in, Trockenbauer:in, Maurer:in ou similaire.\n\nDomaine: Vente / Commerce de détail"
-      },
-      "location": "Galgenen",
-      "canton": "SZ",
-      "url": "https://jobs.hornbach.ch/offer/verkauferin-baustoffe/455b9249-2e60-46aa-a2fd-8877f1df3f83?showApplicationForm=false",
-      "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.995Z",
-      "addressLocality": "Galgenen",
-      "addressRegion": "SZ",
-      "streetAddress": "Kantonsstrasse 61",
-      "postalCode": "8854",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "admin",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "sector": "Retail / Bricolage e Giardinaggio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-07-03T00:00:00+02:00",
-      "postedDate": "2026-07-03T00:00:00+02:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://career5.successfactors.eu/sfcareer/jobreqcareer?jobId=154279&company=Hornbach&username=",
-      "jobReqId": "154279",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "vendeur-dans-les-materiaux-de-construction-hornbach-galgenen",
-        "seller-in-building-materials-hornbach-galgenen",
-        "venditore-in-materiali-da-costruzione-hornbach-galgenen",
-        "verkaufer-in-baustoffe-hornbach-galgenen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "vendeur-dans-les-materiaux-de-construction-hornbach-galgenen",
-          "seller-in-building-materials-hornbach-galgenen",
-          "venditore-in-materiali-da-costruzione-hornbach-galgenen",
-          "verkaufer-in-baustoffe-hornbach-galgenen"
-        ],
-        "en": [
-          "seller-in-building-materials-hornbach-galgenen"
-        ]
-      },
-      "firstSeenAt": "2026-07-07T12:07:30.397Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:52.995Z",
+      "validThrough": "2027-01-18T17:45:18.244Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -517,7 +521,7 @@
       "url": "https://jobs.hornbach.ch/offer/verkauferin-elektro/36ca56e5-5064-49e2-8d43-d7bc6d71c1d0?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.994Z",
+      "crawledAt": "2026-12-19T17:45:18.243Z",
       "addressLocality": "Galgenen",
       "addressRegion": "SZ",
       "streetAddress": "Kantonsstrasse 61",
@@ -560,6 +564,7 @@
         ]
       },
       "firstSeenAt": "2026-08-26T10:02:23.729Z",
+      "experienceLevel": "junior",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -574,7 +579,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:52.994Z",
+      "validThrough": "2027-01-18T17:45:18.243Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -608,7 +613,7 @@
       "url": "https://jobs.hornbach.ch/offer/verkauferin-fliesen/05d286b0-0e0c-4ffe-b9b8-2a813d9531c9?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.990Z",
+      "crawledAt": "2026-12-19T17:45:18.242Z",
       "addressLocality": "Sirnach",
       "addressRegion": "TG",
       "streetAddress": "Ebnetstrasse 5",
@@ -649,6 +654,7 @@
         ]
       },
       "firstSeenAt": "2026-09-02T13:37:35.527Z",
+      "experienceLevel": "junior",
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -663,7 +669,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:52.990Z",
+      "validThrough": "2027-01-18T17:45:18.242Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -697,7 +703,7 @@
       "url": "https://jobs.hornbach.ch/offer/kassiererin-60/58426ca8-0c53-4bc1-a16d-3fbaa99def82?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.989Z",
+      "crawledAt": "2026-12-19T17:45:18.241Z",
       "addressLocality": "Sirnach",
       "addressRegion": "TG",
       "streetAddress": "Ebnetstrasse 5",
@@ -732,6 +738,7 @@
         ]
       },
       "firstSeenAt": "2026-10-19T09:28:06.813Z",
+      "experienceLevel": "junior",
       "salaryMin": 34500,
       "salaryMax": 52200,
       "salarySource": "estimated",
@@ -746,90 +753,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:52.989Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hornbach-155735",
-      "slug": "addetto-a-alle-vendite-di-prodotti-sanitari-hornbach-galgenen",
-      "slugByLocale": {
-        "it": "addetto-a-alle-vendite-di-prodotti-sanitari-hornbach-galgenen",
-        "en": "sanitary-sales-associate-hornbach-galgenen",
-        "de": "verkaufer-in-sanitar-hornbach-galgenen",
-        "fr": "vendeur-euse-sanitaire-hornbach-galgenen"
-      },
-      "company": "Hornbach",
-      "companyKey": "hornbach",
-      "companyDomain": "hornbach.ch",
-      "title": "Verkäufer:in Sanitär",
-      "titleByLocale": {
-        "it": "Addetto/a alle vendite di prodotti sanitari",
-        "en": "Sanitary Sales Associate",
-        "de": "Verkäufer:in Sanitär",
-        "fr": "Vendeur·euse sanitaire"
-      },
-      "description": "Darauf kannst Du Dich freuen\n• 39-Stunden-Woche mit flexiblen Pausen\n• Vollzeit oder Teilzeit wählbar zwischen 60 % und 100 %\n• BVG-Anteil (Pensionskasse) von 65 % bezahlt Es gibt immer was zu tun\n• Du berätst und begeisterst unsere Kundschaft bei der Verwirklichung ihrer Projekte.\n• Dank Dir sind die Regale gefüllt und die Produkte ansprechend präsentiert.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Den Onlineshop nutzt Du aktiv als Verkaufswerkzeug. Dein Fundament\n• Du bringst Herzblut für die Kundenberatung mit und stellst die Kundenzufriedenheit an erster Stelle.\n• Du hast ein hohes Verantwortungsbewusstsein und bleibst in stressigen Situationen positiv.\n• Dein praktisches Wissen im Bereich Sanitär - sei es aufgrund deiner Ausbildung oder privater Projekte - oder Deine hohe Motivation, Dir dieses Wissen anzueignen, sowie Deine ausgeprägte Kollegialität zeichnen Dich besonders aus.\n• Auf Deine Flexibilität im Rahmen unserer Öffnungszeiten können wir uns verlassen.\n\nBereich: Verkauf / Detailhandel",
-      "descriptionByLocale": {
-        "it": "Non vedo l'ora.\n• Settimana di 39 ore con pause flessibili\n• Selezione a tempo pieno o part-time tra il 60% e il 100%\n• Quota BVG (Fondo di sospensione) del 65 %\n• Equo salario minimo da CHF 4'400 C'è sempre qualcosa da fare\n• Si consiglia e ispira i nostri clienti nella realizzazione dei loro progetti.\n• Grazie a voi, gli scaffali sono riempiti e i prodotti sono presentati in modo attraente.\n• Sostieni la tua squadra ovunque ci sia qualcosa da fare.\n• Si utilizza attivamente il negozio online come strumento di vendita. La tua fondazione\n• Porti la passione per i consigli dei clienti e metti prima la soddisfazione del cliente.\n• Hai un alto senso di responsabilità e rimani positivo in situazioni stressanti.\n• La vostra conoscenza pratica nel campo della sanificazione - sia a causa della vostra formazione o progetti privati - così come la vostra collegialità vi distinguono.\n• Possiamo contare sulla vostra flessibilità entro i nostri orari di apertura.\n\nArea: Vendita / Commercio al dettaglio",
-        "en": "You can look forward to that.\n• 39-hour week with flexible breaks\n• Full-time or part-time selection between 60% and 100%\n• BVG share (pension fund) of 65 % paid\n• Fair minimum wage from CHF 4'400 There is always something to do\n• You advise and inspire our customers in the realization of their projects.\n• Thanks to you, the shelves are filled and the products are presented attractively.\n• You support your team wherever there is something to do.\n• You actively use the online shop as a sales tool. Your foundation\n• You bring passion for customer advice and put customer satisfaction first.\n• You have a high sense of responsibility and stay positive in stressful situations.\n• Your practical knowledge in the field of sanitation - whether due to your education or private projects - as well as your collegiality distinguish you.\n• We can rely on your flexibility within our opening hours.\n\nArea: Sales / Retail Trade",
-        "de": "Darauf kannst Du Dich freuen\n• 39-Stunden-Woche mit flexiblen Pausen\n• Vollzeit oder Teilzeit wählbar zwischen 60 % und 100 %\n• BVG-Anteil (Pensionskasse) von 65 % bezahlt Es gibt immer was zu tun\n• Du berätst und begeisterst unsere Kundschaft bei der Verwirklichung ihrer Projekte.\n• Dank Dir sind die Regale gefüllt und die Produkte ansprechend präsentiert.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Den Onlineshop nutzt Du aktiv als Verkaufswerkzeug. Dein Fundament\n• Du bringst Herzblut für die Kundenberatung mit und stellst die Kundenzufriedenheit an erster Stelle.\n• Du hast ein hohes Verantwortungsbewusstsein und bleibst in stressigen Situationen positiv.\n• Dein praktisches Wissen im Bereich Sanitär - sei es aufgrund deiner Ausbildung oder privater Projekte - oder Deine hohe Motivation, Dir dieses Wissen anzueignen, sowie Deine ausgeprägte Kollegialität zeichnen Dich besonders aus.\n• Auf Deine Flexibilität im Rahmen unserer Öffnungszeiten können wir uns verlassen.\n\nBereich: Verkauf / Detailhandel",
-        "fr": "Vous pouvez attendre avec impatience.\n• Semaine de 39 heures avec pauses flexibles\n• Sélection à temps plein ou à temps partiel entre 60% et 100%\n• Part BVG (fonds de pension) de 65 % versée\n• Salaire minimum équitable à partir de CHF 4'400 Il y a toujours quelque chose à faire\n• Vous conseillez et inspirez nos clients dans la réalisation de leurs projets.\n• Grâce à vous, les étagères sont remplies et les produits sont présentés de manière attrayante.\n• Vous soutenez votre équipe partout où il y a quelque chose à faire.\n• Vous utilisez activement la boutique en ligne comme outil de vente. Votre fondation\n• Vous apportez la passion pour les conseils des clients et mettre la satisfaction des clients en premier.\n• Vous avez un haut sens des responsabilités et restez positif dans des situations stressantes.\n• Vos connaissances pratiques dans le domaine de l'assainissement - que ce soit grâce à votre éducation ou à des projets privés - ainsi que votre collégialité vous distinguent.\n• Nous pouvons compter sur votre flexibilité dans les heures d'ouverture.\n\nDomaine: Vente / Commerce de détail"
-      },
-      "location": "Galgenen",
-      "canton": "SZ",
-      "url": "https://jobs.hornbach.ch/offer/verkauferin-sanitar/fd651a7e-6198-47c8-a2a2-9143731437e1?showApplicationForm=false",
-      "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.988Z",
-      "addressLocality": "Galgenen",
-      "addressRegion": "SZ",
-      "streetAddress": "Kantonsstrasse 61",
-      "postalCode": "8854",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "admin",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "sector": "Retail / Bricolage e Giardinaggio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-20T00:00:00+02:00",
-      "postedDate": "2026-10-20T00:00:00+02:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://career5.successfactors.eu/sfcareer/jobreqcareer?jobId=155735&company=Hornbach&username=",
-      "jobReqId": "155735",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "verkaufer-in-sanitar-hornbach-galgenen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "verkaufer-in-sanitar-hornbach-galgenen"
-        ],
-        "en": [
-          "verkaufer-in-sanitar-hornbach-galgenen"
-        ],
-        "fr": [
-          "verkaufer-in-sanitar-hornbach-galgenen"
-        ]
-      },
-      "firstSeenAt": "2026-10-20T09:25:35.104Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:52.988Z",
+      "validThrough": "2027-01-18T17:45:18.241Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -863,7 +787,7 @@
       "url": "https://jobs.hornbach.ch/offer/mitarbeiterin-holzzuschnitt/c3e1ac17-f757-4542-a9a1-5a63279c17f5?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.983Z",
+      "crawledAt": "2026-12-19T17:45:18.240Z",
       "addressLocality": "Sirnach",
       "addressRegion": "TG",
       "streetAddress": "Ebnetstrasse 5",
@@ -900,6 +824,7 @@
         ]
       },
       "firstSeenAt": "2026-11-02T21:54:09.432Z",
+      "experienceLevel": "junior",
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -914,7 +839,91 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T01:38:52.983Z",
+      "validThrough": "2027-01-31T17:45:18.240Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hornbach-155735",
+      "slug": "addetto-a-alle-vendite-di-prodotti-sanitari-hornbach-galgenen",
+      "slugByLocale": {
+        "it": "addetto-a-alle-vendite-di-prodotti-sanitari-hornbach-galgenen",
+        "en": "sanitary-sales-associate-hornbach-galgenen",
+        "de": "verkaufer-in-sanitar-hornbach-galgenen",
+        "fr": "vendeur-euse-sanitaire-hornbach-galgenen"
+      },
+      "company": "Hornbach",
+      "companyKey": "hornbach",
+      "companyDomain": "hornbach.ch",
+      "title": "Verkäufer:in Sanitär",
+      "titleByLocale": {
+        "it": "Addetto/a alle vendite di prodotti sanitari",
+        "en": "Sanitary Sales Associate",
+        "de": "Verkäufer:in Sanitär",
+        "fr": "Vendeur·euse sanitaire"
+      },
+      "description": "Darauf kannst Du Dich freuen\n• 39-Stunden-Woche mit flexiblen Pausen\n• Vollzeit oder Teilzeit wählbar zwischen 60 % und 100 %\n• BVG-Anteil (Pensionskasse) von 65 % bezahlt Es gibt immer was zu tun\n• Du berätst und begeisterst unsere Kundschaft bei der Verwirklichung ihrer Projekte.\n• Dank Dir sind die Regale gefüllt und die Produkte ansprechend präsentiert.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Den Onlineshop nutzt Du aktiv als Verkaufswerkzeug. Dein Fundament\n• Du bringst Herzblut für die Kundenberatung mit und stellst die Kundenzufriedenheit an erster Stelle.\n• Du hast ein hohes Verantwortungsbewusstsein und bleibst in stressigen Situationen positiv.\n• Dein praktisches Wissen im Bereich Sanitär - sei es aufgrund deiner Ausbildung oder privater Projekte - oder Deine hohe Motivation, Dir dieses Wissen anzueignen, sowie Deine ausgeprägte Kollegialität zeichnen Dich besonders aus.\n• Auf Deine Flexibilität im Rahmen unserer Öffnungszeiten können wir uns verlassen.\n\nBereich: Verkauf / Detailhandel",
+      "descriptionByLocale": {
+        "it": "Non vedo l'ora.\n• Settimana di 39 ore con pause flessibili\n• Selezione a tempo pieno o part-time tra il 60% e il 100%\n• Quota BVG (Fondo di sospensione) del 65 %\n• Equo salario minimo da CHF 4'400 C'è sempre qualcosa da fare\n• Si consiglia e ispira i nostri clienti nella realizzazione dei loro progetti.\n• Grazie a voi, gli scaffali sono riempiti e i prodotti sono presentati in modo attraente.\n• Sostieni la tua squadra ovunque ci sia qualcosa da fare.\n• Si utilizza attivamente il negozio online come strumento di vendita. La tua fondazione\n• Porti la passione per i consigli dei clienti e metti prima la soddisfazione del cliente.\n• Hai un alto senso di responsabilità e rimani positivo in situazioni stressanti.\n• La vostra conoscenza pratica nel campo della sanificazione - sia a causa della vostra formazione o progetti privati - così come la vostra collegialità vi distinguono.\n• Possiamo contare sulla vostra flessibilità entro i nostri orari di apertura.\n\nArea: Vendita / Commercio al dettaglio",
+        "en": "You can look forward to that.\n• 39-hour week with flexible breaks\n• Full-time or part-time selection between 60% and 100%\n• BVG share (pension fund) of 65 % paid\n• Fair minimum wage from CHF 4'400 There is always something to do\n• You advise and inspire our customers in the realization of their projects.\n• Thanks to you, the shelves are filled and the products are presented attractively.\n• You support your team wherever there is something to do.\n• You actively use the online shop as a sales tool. Your foundation\n• You bring passion for customer advice and put customer satisfaction first.\n• You have a high sense of responsibility and stay positive in stressful situations.\n• Your practical knowledge in the field of sanitation - whether due to your education or private projects - as well as your collegiality distinguish you.\n• We can rely on your flexibility within our opening hours.\n\nArea: Sales / Retail Trade",
+        "de": "Darauf kannst Du Dich freuen\n• 39-Stunden-Woche mit flexiblen Pausen\n• Vollzeit oder Teilzeit wählbar zwischen 60 % und 100 %\n• BVG-Anteil (Pensionskasse) von 65 % bezahlt Es gibt immer was zu tun\n• Du berätst und begeisterst unsere Kundschaft bei der Verwirklichung ihrer Projekte.\n• Dank Dir sind die Regale gefüllt und die Produkte ansprechend präsentiert.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Den Onlineshop nutzt Du aktiv als Verkaufswerkzeug. Dein Fundament\n• Du bringst Herzblut für die Kundenberatung mit und stellst die Kundenzufriedenheit an erster Stelle.\n• Du hast ein hohes Verantwortungsbewusstsein und bleibst in stressigen Situationen positiv.\n• Dein praktisches Wissen im Bereich Sanitär - sei es aufgrund deiner Ausbildung oder privater Projekte - oder Deine hohe Motivation, Dir dieses Wissen anzueignen, sowie Deine ausgeprägte Kollegialität zeichnen Dich besonders aus.\n• Auf Deine Flexibilität im Rahmen unserer Öffnungszeiten können wir uns verlassen.\n\nBereich: Verkauf / Detailhandel",
+        "fr": "Vous pouvez attendre avec impatience.\n• Semaine de 39 heures avec pauses flexibles\n• Sélection à temps plein ou à temps partiel entre 60% et 100%\n• Part BVG (fonds de pension) de 65 % versée\n• Salaire minimum équitable à partir de CHF 4'400 Il y a toujours quelque chose à faire\n• Vous conseillez et inspirez nos clients dans la réalisation de leurs projets.\n• Grâce à vous, les étagères sont remplies et les produits sont présentés de manière attrayante.\n• Vous soutenez votre équipe partout où il y a quelque chose à faire.\n• Vous utilisez activement la boutique en ligne comme outil de vente. Votre fondation\n• Vous apportez la passion pour les conseils des clients et mettre la satisfaction des clients en premier.\n• Vous avez un haut sens des responsabilités et restez positif dans des situations stressantes.\n• Vos connaissances pratiques dans le domaine de l'assainissement - que ce soit grâce à votre éducation ou à des projets privés - ainsi que votre collégialité vous distinguent.\n• Nous pouvons compter sur votre flexibilité dans les heures d'ouverture.\n\nDomaine: Vente / Commerce de détail"
+      },
+      "location": "Galgenen",
+      "canton": "SZ",
+      "url": "https://jobs.hornbach.ch/offer/verkauferin-sanitar/fd651a7e-6198-47c8-a2a2-9143731437e1?showApplicationForm=false",
+      "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T17:45:18.240Z",
+      "addressLocality": "Galgenen",
+      "addressRegion": "SZ",
+      "streetAddress": "Kantonsstrasse 61",
+      "postalCode": "8854",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "admin",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "sector": "Retail / Bricolage e Giardinaggio",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-20T00:00:00+02:00",
+      "postedDate": "2026-10-20T00:00:00+02:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://career5.successfactors.eu/sfcareer/jobreqcareer?jobId=155735&company=Hornbach&username=",
+      "jobReqId": "155735",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "verkaufer-in-sanitar-hornbach-galgenen"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-sanitar-hornbach-galgenen"
+        ],
+        "en": [
+          "verkaufer-in-sanitar-hornbach-galgenen"
+        ],
+        "fr": [
+          "verkaufer-in-sanitar-hornbach-galgenen"
+        ]
+      },
+      "firstSeenAt": "2026-10-20T09:25:35.104Z",
+      "experienceLevel": "junior",
+      "salaryMin": 69500,
+      "salaryMax": 106000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69500,
+          "maxValue": 106000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-18T17:45:18.240Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -948,7 +957,7 @@
       "url": "https://jobs.hornbach.ch/offer/mitarbeiterin-holzzuschnitt/96a15403-925a-42d3-84f5-610e85a28d34?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.982Z",
+      "crawledAt": "2026-12-19T17:45:18.239Z",
       "addressLocality": "Luzern",
       "addressRegion": "Luzern",
       "streetAddress": "Thorenbergstrasse 49",
@@ -985,6 +994,7 @@
         ]
       },
       "firstSeenAt": "2026-11-24T21:26:04.892Z",
+      "experienceLevel": "junior",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -999,7 +1009,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T01:38:52.982Z",
+      "validThrough": "2027-02-22T17:45:18.239Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1033,7 +1043,7 @@
       "url": "https://jobs.hornbach.ch/offer/verkauferin-pflanzen/0c723bf8-a3c0-4e05-a32a-4809fa5b9051?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.981Z",
+      "crawledAt": "2026-12-19T17:45:18.238Z",
       "addressLocality": "Sirnach",
       "addressRegion": "TG",
       "streetAddress": "Ebnetstrasse 5",
@@ -1074,6 +1084,7 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:54:52.080Z",
+      "experienceLevel": "junior",
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -1088,7 +1099,91 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:52.981Z",
+      "validThrough": "2027-01-18T17:45:18.238Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hornbach-156177",
+      "slug": "assistenza-logistica-dei-trasporti-hornbach-luzern",
+      "slugByLocale": {
+        "it": "assistenza-logistica-dei-trasporti-hornbach-luzern",
+        "en": "transport-logistics-assistance-hornbach-luzern",
+        "de": "aushilfe-versandlogistik-hornbach-luzern",
+        "fr": "aide-logistique-aux-transports-hornbach-luzern"
+      },
+      "company": "Hornbach",
+      "companyKey": "hornbach",
+      "companyDomain": "hornbach.ch",
+      "title": "Aushilfe Versandlogistik",
+      "titleByLocale": {
+        "it": "Assistenza logistica dei trasporti",
+        "en": "Transport logistics assistance",
+        "de": "Aushilfe Versandlogistik",
+        "fr": "Aide logistique aux transports"
+      },
+      "description": "Zeitraum 01.02.2027 - 31.07.2027 Pensum: 60% - 100% Es gibt immer was zu tun\n• Du bearbeitest die Onlinebestellungen von der Kommissionierung bis hin zur transportsicheren Verpackung.\n• Mit der Prüfung der Ware auf Vollständigkeit sowie Qualität trägst Du zum optimalen Kundenservice bei.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Du hilfst beim Wareneingang und verräumst die Ware im entsprechenden Warenbereich. Dein Fundament\n• Du bringst Kenntnisse und Erfahrung in der Kommissionierung sowie Verpackung von Ware mit.\n• Auf Deine Flexibilität im Rahmen unserer Öffnungszeiten sowie auf Deine kundenorientierte Arbeitsweise können wir uns verlassen.\n• Du besitzt einen Führerausweis (mindestens Kategorie F) und idealerweise einen Staplerführerausweis.\n\nBereich: Logistik / Supply Chain",
+      "descriptionByLocale": {
+        "it": "Periodo 01.02.2027 - 31.07.2027 Penso: 60% - 100% C'è sempre qualcosa da fare\n• Elabori gli ordini online dalla raccolta all'imballaggio sicuro del trasporto.\n• Controllando la merce per completezza e qualità, si contribuisce al servizio clienti ottimale.\n• Sostieni la tua squadra ovunque ci sia qualcosa da fare.\n• Si aiuta con la ricevuta di merci e cancellare le merci nell'area merce corrispondente. La tua fondazione\n• Porti la conoscenza e l'esperienza nella raccolta e nell'imballaggio delle merci.\n• Possiamo contare sulla vostra flessibilità nel quadro dei nostri orari di apertura e sul vostro modo di lavorare orientato al cliente.\n• Hai una patente di guida (almeno categoria F) e idealmente una patente di guida di camion.\n\nArea: Logistica / Supply Chain",
+        "en": "Period 01.02.2027 - 31.07.2027 Pensum: 60% - 100% There is always something to do\n• You process online orders from picking to transport-safe packaging.\n• By checking the goods for completeness and quality, you contribute to the optimal customer service.\n• You support your team wherever there is something to do.\n• You help with the receipt of goods and clear the goods in the corresponding goods area. Your foundation\n• You bring knowledge and experience in the picking and packaging of goods.\n• We can rely on your flexibility within the framework of our opening hours and on your customer-oriented way of working.\n• You have a driver’s license (at least category F) and ideally a truck driver’s license.\n\nArea: Logistics / Supply Chain",
+        "de": "Zeitraum 01.02.2027 - 31.07.2027 Pensum: 60% - 100% Es gibt immer was zu tun\n• Du bearbeitest die Onlinebestellungen von der Kommissionierung bis hin zur transportsicheren Verpackung.\n• Mit der Prüfung der Ware auf Vollständigkeit sowie Qualität trägst Du zum optimalen Kundenservice bei.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Du hilfst beim Wareneingang und verräumst die Ware im entsprechenden Warenbereich. Dein Fundament\n• Du bringst Kenntnisse und Erfahrung in der Kommissionierung sowie Verpackung von Ware mit.\n• Auf Deine Flexibilität im Rahmen unserer Öffnungszeiten sowie auf Deine kundenorientierte Arbeitsweise können wir uns verlassen.\n• Du besitzt einen Führerausweis (mindestens Kategorie F) und idealerweise einen Staplerführerausweis.\n\nBereich: Logistik / Supply Chain",
+        "fr": "Période 01.02.2027 - 31.07.2027 Pensum: 60% - 100% Il y a toujours quelque chose à faire.\n• Vous traitez les commandes en ligne de la cueillette aux emballages sûrs du transport.\n• En vérifiant l'exhaustivité et la qualité des produits, vous contribuez au service client optimal.\n• Vous soutenez votre équipe partout où il y a quelque chose à faire.\n• Vous aidez à la réception des marchandises et au nettoyage des marchandises dans la zone de marchandises correspondante. Votre fondation\n• Vous apportez des connaissances et de l'expérience dans la cueillette et l'emballage des marchandises.\n• Nous pouvons compter sur votre flexibilité dans le cadre de nos heures d'ouverture et sur votre façon de travailler orientée vers le client.\n• Vous avez un permis de conduire (au moins catégorie F) et idéalement un permis de conducteur de camion.\n\nDomaine: Logistique / Chaîne d'approvisionnement"
+      },
+      "location": "Luzern",
+      "canton": "LU",
+      "url": "https://jobs.hornbach.ch/offer/aushilfe-versandlogistik/3623050b-6d01-48d7-9f18-6af0c99f4d6b?showApplicationForm=false",
+      "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T17:45:18.237Z",
+      "addressLocality": "Luzern",
+      "addressRegion": "Luzern",
+      "streetAddress": "Thorenbergstrasse 49",
+      "postalCode": "6003",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "admin",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "sector": "Retail / Bricolage e Giardinaggio",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-01T00:00:00+01:00",
+      "postedDate": "2026-12-01T00:00:00+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://career5.successfactors.eu/sfcareer/jobreqcareer?jobId=156177&company=Hornbach&username=",
+      "jobReqId": "156177",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "aushilfe-versandlogistik-hornbach-luzern"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "aushilfe-versandlogistik-hornbach-luzern"
+        ],
+        "en": [
+          "aushilfe-versandlogistik-hornbach-luzern"
+        ],
+        "fr": [
+          "aushilfe-versandlogistik-hornbach-luzern"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T15:00:29.604Z",
+      "experienceLevel": "junior",
+      "salaryMin": 69500,
+      "salaryMax": 106000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69500,
+          "maxValue": 106000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-01T17:45:18.237Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1122,7 +1217,7 @@
       "url": "https://jobs.hornbach.ch/offer/verkauferin-sanitar/24680816-db2b-4453-96e8-1e5667edeb6b?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.976Z",
+      "crawledAt": "2026-12-19T17:45:18.237Z",
       "addressLocality": "Luzern",
       "addressRegion": "Luzern",
       "streetAddress": "Thorenbergstrasse 49",
@@ -1171,90 +1266,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T01:38:52.976Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hornbach-156177",
-      "slug": "assistenza-logistica-dei-trasporti-hornbach-luzern",
-      "slugByLocale": {
-        "it": "assistenza-logistica-dei-trasporti-hornbach-luzern",
-        "en": "transport-logistics-assistance-hornbach-luzern",
-        "de": "aushilfe-versandlogistik-hornbach-luzern",
-        "fr": "aide-logistique-aux-transports-hornbach-luzern"
-      },
-      "company": "Hornbach",
-      "companyKey": "hornbach",
-      "companyDomain": "hornbach.ch",
-      "title": "Aushilfe Versandlogistik",
-      "titleByLocale": {
-        "it": "Assistenza logistica dei trasporti",
-        "en": "Transport logistics assistance",
-        "de": "Aushilfe Versandlogistik",
-        "fr": "Aide logistique aux transports"
-      },
-      "description": "Zeitraum 01.02.2027 - 31.07.2027 Pensum: 60% - 100% Es gibt immer was zu tun\n• Du bearbeitest die Onlinebestellungen von der Kommissionierung bis hin zur transportsicheren Verpackung.\n• Mit der Prüfung der Ware auf Vollständigkeit sowie Qualität trägst Du zum optimalen Kundenservice bei.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Du hilfst beim Wareneingang und verräumst die Ware im entsprechenden Warenbereich. Dein Fundament\n• Du bringst Kenntnisse und Erfahrung in der Kommissionierung sowie Verpackung von Ware mit.\n• Auf Deine Flexibilität im Rahmen unserer Öffnungszeiten sowie auf Deine kundenorientierte Arbeitsweise können wir uns verlassen.\n• Du besitzt einen Führerausweis (mindestens Kategorie F) und idealerweise einen Staplerführerausweis.\n\nBereich: Logistik / Supply Chain",
-      "descriptionByLocale": {
-        "it": "Periodo 01.02.2027 - 31.07.2027 Penso: 60% - 100% C'è sempre qualcosa da fare\n• Elabori gli ordini online dalla raccolta all'imballaggio sicuro del trasporto.\n• Controllando la merce per completezza e qualità, si contribuisce al servizio clienti ottimale.\n• Sostieni la tua squadra ovunque ci sia qualcosa da fare.\n• Si aiuta con la ricevuta di merci e cancellare le merci nell'area merce corrispondente. La tua fondazione\n• Porti la conoscenza e l'esperienza nella raccolta e nell'imballaggio delle merci.\n• Possiamo contare sulla vostra flessibilità nel quadro dei nostri orari di apertura e sul vostro modo di lavorare orientato al cliente.\n• Hai una patente di guida (almeno categoria F) e idealmente una patente di guida di camion.\n\nArea: Logistica / Supply Chain",
-        "en": "Period 01.02.2027 - 31.07.2027 Pensum: 60% - 100% There is always something to do\n• You process online orders from picking to transport-safe packaging.\n• By checking the goods for completeness and quality, you contribute to the optimal customer service.\n• You support your team wherever there is something to do.\n• You help with the receipt of goods and clear the goods in the corresponding goods area. Your foundation\n• You bring knowledge and experience in the picking and packaging of goods.\n• We can rely on your flexibility within the framework of our opening hours and on your customer-oriented way of working.\n• You have a driver’s license (at least category F) and ideally a truck driver’s license.\n\nArea: Logistics / Supply Chain",
-        "de": "Zeitraum 01.02.2027 - 31.07.2027 Pensum: 60% - 100% Es gibt immer was zu tun\n• Du bearbeitest die Onlinebestellungen von der Kommissionierung bis hin zur transportsicheren Verpackung.\n• Mit der Prüfung der Ware auf Vollständigkeit sowie Qualität trägst Du zum optimalen Kundenservice bei.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Du hilfst beim Wareneingang und verräumst die Ware im entsprechenden Warenbereich. Dein Fundament\n• Du bringst Kenntnisse und Erfahrung in der Kommissionierung sowie Verpackung von Ware mit.\n• Auf Deine Flexibilität im Rahmen unserer Öffnungszeiten sowie auf Deine kundenorientierte Arbeitsweise können wir uns verlassen.\n• Du besitzt einen Führerausweis (mindestens Kategorie F) und idealerweise einen Staplerführerausweis.\n\nBereich: Logistik / Supply Chain",
-        "fr": "Période 01.02.2027 - 31.07.2027 Pensum: 60% - 100% Il y a toujours quelque chose à faire.\n• Vous traitez les commandes en ligne de la cueillette aux emballages sûrs du transport.\n• En vérifiant l'exhaustivité et la qualité des produits, vous contribuez au service client optimal.\n• Vous soutenez votre équipe partout où il y a quelque chose à faire.\n• Vous aidez à la réception des marchandises et au nettoyage des marchandises dans la zone de marchandises correspondante. Votre fondation\n• Vous apportez des connaissances et de l'expérience dans la cueillette et l'emballage des marchandises.\n• Nous pouvons compter sur votre flexibilité dans le cadre de nos heures d'ouverture et sur votre façon de travailler orientée vers le client.\n• Vous avez un permis de conduire (au moins catégorie F) et idéalement un permis de conducteur de camion.\n\nDomaine: Logistique / Chaîne d'approvisionnement"
-      },
-      "location": "Luzern",
-      "canton": "LU",
-      "url": "https://jobs.hornbach.ch/offer/aushilfe-versandlogistik/3623050b-6d01-48d7-9f18-6af0c99f4d6b?showApplicationForm=false",
-      "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.972Z",
-      "addressLocality": "Luzern",
-      "addressRegion": "Luzern",
-      "streetAddress": "Thorenbergstrasse 49",
-      "postalCode": "6003",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "admin",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "sector": "Retail / Bricolage e Giardinaggio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-01T00:00:00+01:00",
-      "postedDate": "2026-12-01T00:00:00+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://career5.successfactors.eu/sfcareer/jobreqcareer?jobId=156177&company=Hornbach&username=",
-      "jobReqId": "156177",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "aushilfe-versandlogistik-hornbach-luzern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "aushilfe-versandlogistik-hornbach-luzern"
-        ],
-        "en": [
-          "aushilfe-versandlogistik-hornbach-luzern"
-        ],
-        "fr": [
-          "aushilfe-versandlogistik-hornbach-luzern"
-        ]
-      },
-      "firstSeenAt": "2026-12-02T15:00:29.604Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T01:38:52.972Z",
+      "validThrough": "2027-02-28T17:45:18.237Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1288,7 +1300,7 @@
       "url": "https://jobs.hornbach.ch/offer/verkauferin-eisenwaren-und-werkzeug/0e8e9154-4906-49d0-8a50-5d74fbad01f6?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.971Z",
+      "crawledAt": "2026-12-19T17:45:18.236Z",
       "addressLocality": "Luzern",
       "addressRegion": "Luzern",
       "streetAddress": "Thorenbergstrasse 49",
@@ -1342,6 +1354,7 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:58:56.906Z",
+      "experienceLevel": "junior",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -1356,7 +1369,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:52.971Z",
+      "validThrough": "2027-01-18T17:45:18.236Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1390,7 +1403,7 @@
       "url": "https://jobs.hornbach.ch/offer/verkauferin-farben/0510110e-1a40-4623-a136-7c2cf43ba7d3?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.970Z",
+      "crawledAt": "2026-12-19T17:45:18.235Z",
       "addressLocality": "Luzern",
       "addressRegion": "Luzern",
       "streetAddress": "Thorenbergstrasse 49",
@@ -1436,6 +1449,7 @@
         ]
       },
       "firstSeenAt": "2026-09-10T23:09:35.497Z",
+      "experienceLevel": "junior",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -1450,7 +1464,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:52.970Z",
+      "validThrough": "2027-01-18T17:45:18.235Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1484,7 +1498,7 @@
       "url": "https://jobs.hornbach.ch/offer/verkauferin-pflanzen/0d57b591-94ca-4076-83bf-d171e1b7b90d?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.965Z",
+      "crawledAt": "2026-12-19T17:45:18.234Z",
       "addressLocality": "Galgenen",
       "addressRegion": "SZ",
       "streetAddress": "Kantonsstrasse 61",
@@ -1535,6 +1549,7 @@
         ]
       },
       "firstSeenAt": "2026-12-15T11:24:33.716Z",
+      "experienceLevel": "junior",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -1549,7 +1564,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T01:38:52.965Z",
+      "validThrough": "2027-03-14T17:45:18.234Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1583,7 +1598,7 @@
       "url": "https://jobs.hornbach.ch/offer/verkauferin-kuchen/1b6115b9-ca32-40c7-a5a0-bb0a699e7ea3?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.963Z",
+      "crawledAt": "2026-12-19T17:45:18.233Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "streetAddress": "Obfelderstrasse 37",
@@ -1603,6 +1618,9 @@
       "jobReqId": "156367",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "verkaufer-in-kuchen-hornbach-affoltern-am-albis"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-kuchen-hornbach-affoltern-am-albis"
@@ -1614,11 +1632,9 @@
           "verkaufer-in-kuchen-hornbach-affoltern-am-albis"
         ]
       },
-      "previousSlugs": [
-        "verkaufer-in-kuchen-hornbach-affoltern-am-albis"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:41:27.811Z",
+      "experienceLevel": "mid",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -1633,16 +1649,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T01:38:52.963Z",
+      "validThrough": "2027-03-16T17:45:18.233Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "hornbach-156349",
       "slug": "addetto-a-alle-vendite-reparto-giardinaggio-e-ferramenta-hornbach-galgenen",
       "slugByLocale": {
-        "de": "verkaufer-in-garten-hartwaren-hornbach-galgenen",
         "it": "addetto-a-alle-vendite-reparto-giardinaggio-e-ferramenta-hornbach-galgenen",
         "en": "garden-hardware-sales-associate-hornbach-galgenen",
+        "de": "verkaufer-in-garten-hartwaren-hornbach-galgenen",
         "fr": "vendeur-euse-d-articles-de-quincaillerie-pour-le-jardin-hornbach-galgenen"
       },
       "company": "Hornbach",
@@ -1650,16 +1666,16 @@
       "companyDomain": "hornbach.ch",
       "title": "Verkäufer:in Garten Hartwaren",
       "titleByLocale": {
-        "de": "Verkäufer:in Garten Hartwaren",
         "it": "Addetto/a alle vendite, reparto giardinaggio e ferramenta",
         "en": "Garden Hardware Sales Associate",
+        "de": "Verkäufer:in Garten Hartwaren",
         "fr": "Vendeur·euse d’articles de quincaillerie pour le jardin"
       },
       "description": "Darauf kannst Du Dich freuen\n• 39-Stunden-Woche mit flexiblen Pausen\n• Vollzeit oder Teilzeit wählbar zwischen 80 % und 100 %\n• BVG-Anteil (Pensionskasse) von 65 % bezahlt\n• Fairer Mindestlohn ab CHF 4'400 Es gibt immer was zu tun\n• Du berätst und begeisterst unsere Kundschaft bei der Verwirklichung ihrer Projekte.\n• Dank Dir sind die Regale gefüllt und die Produkte ansprechend präsentiert.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Den Onlineshop nutzt Du aktiv als Verkaufswerkzeug. Dein Fundament\n• Du bringst Herzblut für die Kundenberatung mit und stellst die Kundenzufriedenheit an erster Stelle.\n• Du hast ein hohes Verantwortungsbewusstsein und bleibst in stressigen Situationen positiv.\n• Deine guten Kenntnisse im Bereich Garten Hartwaren sowie Deine Kollegialität zeichnen Dich aus.\n• Auf Deine Flexibilität im Rahmen unserer Öffnungszeiten können wir uns verlassen.\n• Du hast eine Ausbildung als Detailhandelsfachfrau:mann, Gärtner:in, Landschaftsgärtner:in oder ähnliches abgeschlossen.\n\nBereich: Verkauf / Detailhandel",
       "descriptionByLocale": {
-        "de": "Darauf kannst Du Dich freuen\n• 39-Stunden-Woche mit flexiblen Pausen\n• Vollzeit oder Teilzeit wählbar zwischen 80 % und 100 %\n• BVG-Anteil (Pensionskasse) von 65 % bezahlt\n• Fairer Mindestlohn ab CHF 4'400 Es gibt immer was zu tun\n• Du berätst und begeisterst unsere Kundschaft bei der Verwirklichung ihrer Projekte.\n• Dank Dir sind die Regale gefüllt und die Produkte ansprechend präsentiert.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Den Onlineshop nutzt Du aktiv als Verkaufswerkzeug. Dein Fundament\n• Du bringst Herzblut für die Kundenberatung mit und stellst die Kundenzufriedenheit an erster Stelle.\n• Du hast ein hohes Verantwortungsbewusstsein und bleibst in stressigen Situationen positiv.\n• Deine guten Kenntnisse im Bereich Garten Hartwaren sowie Deine Kollegialität zeichnen Dich aus.\n• Auf Deine Flexibilität im Rahmen unserer Öffnungszeiten können wir uns verlassen.\n• Du hast eine Ausbildung als Detailhandelsfachfrau:mann, Gärtner:in, Landschaftsgärtner:in oder ähnliches abgeschlossen.\n\nBereich: Verkauf / Detailhandel",
         "it": "Darauf kannst Du Dich freuen\n• 39-Stunden-Woche mit flexiblen Pausen\n• Vollzeit oder Teilzeit wählbar zwischen 80 % und 100 %\n• BVG-Anteil (Pensionskasse) von 65 % bezahlt\n• Fairer Mindestlohn ab CHF 4'400 Es gibt immer was zu tun\n• Du berätst und begeisterst unsere Kundschaft bei der Verwirklichung ihrer Projekte.\n• Dank Dir sind die Regale gefüllt und die Produkte ansprechend präsentiert.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Den Onlineshop nutzt Du aktiv als Verkaufswerkzeug. Dein Fundament\n• Du bringst Herzblut für die Kundenberatung mit und stellst die Kundenzufriedenheit an erster Stelle.\n• Du hast ein hohes Verantwortungsbewusstsein und bleibst in stressigen Situationen positiv.\n• Deine guten Kenntnisse im Bereich Garten Hartwaren sowie Deine Kollegialität zeichnen Dich aus.\n• Auf Deine Flexibilität im Rahmen unserer Öffnungszeiten können wir uns verlassen.\n• Du hast eine Ausbildung als Detailhandelsfachfrau:mann, Gärtner:in, Landschaftsgärtner:in oder ähnliches abgeschlossen.\n\nBereich: Verkauf / Detailhandel",
         "en": "Darauf kannst Du Dich freuen\n• 39-Stunden-Woche mit flexiblen Pausen\n• Vollzeit oder Teilzeit wählbar zwischen 80 % und 100 %\n• BVG-Anteil (Pensionskasse) von 65 % bezahlt\n• Fairer Mindestlohn ab CHF 4'400 Es gibt immer was zu tun\n• Du berätst und begeisterst unsere Kundschaft bei der Verwirklichung ihrer Projekte.\n• Dank Dir sind die Regale gefüllt und die Produkte ansprechend präsentiert.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Den Onlineshop nutzt Du aktiv als Verkaufswerkzeug. Dein Fundament\n• Du bringst Herzblut für die Kundenberatung mit und stellst die Kundenzufriedenheit an erster Stelle.\n• Du hast ein hohes Verantwortungsbewusstsein und bleibst in stressigen Situationen positiv.\n• Deine guten Kenntnisse im Bereich Garten Hartwaren sowie Deine Kollegialität zeichnen Dich aus.\n• Auf Deine Flexibilität im Rahmen unserer Öffnungszeiten können wir uns verlassen.\n• Du hast eine Ausbildung als Detailhandelsfachfrau:mann, Gärtner:in, Landschaftsgärtner:in oder ähnliches abgeschlossen.\n\nBereich: Verkauf / Detailhandel",
+        "de": "Darauf kannst Du Dich freuen\n• 39-Stunden-Woche mit flexiblen Pausen\n• Vollzeit oder Teilzeit wählbar zwischen 80 % und 100 %\n• BVG-Anteil (Pensionskasse) von 65 % bezahlt\n• Fairer Mindestlohn ab CHF 4'400 Es gibt immer was zu tun\n• Du berätst und begeisterst unsere Kundschaft bei der Verwirklichung ihrer Projekte.\n• Dank Dir sind die Regale gefüllt und die Produkte ansprechend präsentiert.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Den Onlineshop nutzt Du aktiv als Verkaufswerkzeug. Dein Fundament\n• Du bringst Herzblut für die Kundenberatung mit und stellst die Kundenzufriedenheit an erster Stelle.\n• Du hast ein hohes Verantwortungsbewusstsein und bleibst in stressigen Situationen positiv.\n• Deine guten Kenntnisse im Bereich Garten Hartwaren sowie Deine Kollegialität zeichnen Dich aus.\n• Auf Deine Flexibilität im Rahmen unserer Öffnungszeiten können wir uns verlassen.\n• Du hast eine Ausbildung als Detailhandelsfachfrau:mann, Gärtner:in, Landschaftsgärtner:in oder ähnliches abgeschlossen.\n\nBereich: Verkauf / Detailhandel",
         "fr": "Darauf kannst Du Dich freuen\n• 39-Stunden-Woche mit flexiblen Pausen\n• Vollzeit oder Teilzeit wählbar zwischen 80 % und 100 %\n• BVG-Anteil (Pensionskasse) von 65 % bezahlt\n• Fairer Mindestlohn ab CHF 4'400 Es gibt immer was zu tun\n• Du berätst und begeisterst unsere Kundschaft bei der Verwirklichung ihrer Projekte.\n• Dank Dir sind die Regale gefüllt und die Produkte ansprechend präsentiert.\n• Du unterstützt Dein Team, wo immer es was zu tun gibt.\n• Den Onlineshop nutzt Du aktiv als Verkaufswerkzeug. Dein Fundament\n• Du bringst Herzblut für die Kundenberatung mit und stellst die Kundenzufriedenheit an erster Stelle.\n• Du hast ein hohes Verantwortungsbewusstsein und bleibst in stressigen Situationen positiv.\n• Deine guten Kenntnisse im Bereich Garten Hartwaren sowie Deine Kollegialität zeichnen Dich aus.\n• Auf Deine Flexibilität im Rahmen unserer Öffnungszeiten können wir uns verlassen.\n• Du hast eine Ausbildung als Detailhandelsfachfrau:mann, Gärtner:in, Landschaftsgärtner:in oder ähnliches abgeschlossen.\n\nBereich: Verkauf / Detailhandel"
       },
       "location": "Galgenen",
@@ -1667,7 +1683,7 @@
       "url": "https://jobs.hornbach.ch/offer/verkauferin-garten-hartwaren/ca73b78f-b02f-472a-a5fb-47f9b5cf7fb8?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.958Z",
+      "crawledAt": "2026-12-19T17:45:18.232Z",
       "addressLocality": "Galgenen",
       "addressRegion": "SZ",
       "streetAddress": "Kantonsstrasse 61",
@@ -1686,10 +1702,24 @@
       "applyUrl": "https://career5.successfactors.eu/sfcareer/jobreqcareer?jobId=156349&company=Hornbach&username=",
       "jobReqId": "156349",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-garten-hartwaren-hornbach-galgenen"
+        ],
+        "en": [
+          "verkaufer-in-garten-hartwaren-hornbach-galgenen"
+        ],
+        "fr": [
+          "verkaufer-in-garten-hartwaren-hornbach-galgenen"
+        ]
       },
+      "previousSlugs": [
+        "verkaufer-in-garten-hartwaren-hornbach-galgenen"
+      ],
       "needsRetranslation": true,
+      "firstSeenAt": "2026-08-26T10:02:23.728Z",
+      "experienceLevel": "junior",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -1704,20 +1734,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T01:38:52.958Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-26T10:02:23.728Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "verkaufer-in-garten-hartwaren-hornbach-galgenen"
-        ],
-        "en": [
-          "verkaufer-in-garten-hartwaren-hornbach-galgenen"
-        ],
-        "fr": [
-          "verkaufer-in-garten-hartwaren-hornbach-galgenen"
-        ]
-      }
+      "validThrough": "2027-03-18T17:45:18.232Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hornbach-154501",
@@ -1750,7 +1768,7 @@
       "url": "https://jobs.hornbach.ch/offer/lehrstelle-detailhandel-efz-farben/1eb8c806-9503-47a5-9f5e-226054a45f23?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.953Z",
+      "crawledAt": "2026-12-19T17:45:18.231Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "streetAddress": "Obfelderstrasse 37",
@@ -1791,6 +1809,7 @@
         ]
       },
       "firstSeenAt": "2026-08-03T12:38:45.442Z",
+      "experienceLevel": "intern",
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -1805,7 +1824,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:52.953Z",
+      "validThrough": "2027-01-18T17:45:18.231Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1839,7 +1858,7 @@
       "url": "https://jobs.hornbach.ch/offer/lehrstelle-logistikerin-efz/f56080f7-e7f5-4160-ad0c-533518f150a1?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.951Z",
+      "crawledAt": "2026-12-19T17:45:18.230Z",
       "addressLocality": "Galgenen",
       "addressRegion": "SZ",
       "streetAddress": "Kantonsstrasse 61",
@@ -1880,6 +1899,7 @@
         ]
       },
       "firstSeenAt": "2026-08-03T12:38:45.432Z",
+      "experienceLevel": "intern",
       "salaryMin": 58500,
       "salaryMax": 89000,
       "salarySource": "estimated",
@@ -1894,7 +1914,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:52.951Z",
+      "validThrough": "2027-01-18T17:45:18.230Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1928,7 +1948,7 @@
       "url": "https://jobs.hornbach.ch/offer/lehrstelle-detailhandel-efz-do-it/a0a42d0c-7d58-4e0a-b4b5-e5cdfe67a869?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.947Z",
+      "crawledAt": "2026-12-19T17:45:18.229Z",
       "addressLocality": "Galgenen",
       "addressRegion": "SZ",
       "streetAddress": "Kantonsstrasse 61",
@@ -1966,6 +1986,7 @@
         ]
       },
       "firstSeenAt": "2026-08-03T12:38:45.436Z",
+      "experienceLevel": "intern",
       "salaryMin": 58500,
       "salaryMax": 89000,
       "salarySource": "estimated",
@@ -1980,7 +2001,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:52.947Z",
+      "validThrough": "2027-01-18T17:45:18.229Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2014,7 +2035,7 @@
       "url": "https://jobs.hornbach.ch/offer/lehrstelle-detailhandel-efz-do-it/f94e19f2-c180-452e-8dfd-a055f5c621f0?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.945Z",
+      "crawledAt": "2026-12-19T17:45:18.228Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "streetAddress": "Obfelderstrasse 37",
@@ -2052,6 +2073,7 @@
         ]
       },
       "firstSeenAt": "2026-08-03T12:38:45.441Z",
+      "experienceLevel": "intern",
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -2066,7 +2088,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:52.945Z",
+      "validThrough": "2027-01-18T17:45:18.228Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2100,7 +2122,7 @@
       "url": "https://jobs.hornbach.ch/offer/lehrstelle-detailhandel-efz-do-it/a4dddffd-26ad-4b3a-9a68-913a2d2863c2?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.941Z",
+      "crawledAt": "2026-12-19T17:45:18.227Z",
       "addressLocality": "Sirnach",
       "addressRegion": "TG",
       "streetAddress": "Ebnetstrasse 5",
@@ -2138,6 +2160,7 @@
         ]
       },
       "firstSeenAt": "2026-08-03T12:38:45.437Z",
+      "experienceLevel": "intern",
       "salaryMin": 48000,
       "salaryMax": 73000,
       "salarySource": "estimated",
@@ -2152,7 +2175,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:52.941Z",
+      "validThrough": "2027-01-18T17:45:18.227Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2186,7 +2209,7 @@
       "url": "https://jobs.hornbach.ch/offer/lehrstelle-detailhandel-efz-eisenwa/0a88e472-b413-4ba0-88fb-afafdd102edd?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.939Z",
+      "crawledAt": "2026-12-19T17:45:18.226Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "streetAddress": "Obfelderstrasse 37",
@@ -2227,6 +2250,7 @@
         ]
       },
       "firstSeenAt": "2026-08-03T12:38:45.443Z",
+      "experienceLevel": "intern",
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -2241,7 +2265,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:52.939Z",
+      "validThrough": "2027-01-18T17:45:18.226Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2275,7 +2299,7 @@
       "url": "https://jobs.hornbach.ch/offer/duales-studium-bwl-handel-bachelor-/06eb84c8-516a-4cc0-a55e-ab3b039ff997?showApplicationForm=false",
       "source": "Hornbach Dedicated Parser (job-shop/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:38:52.933Z",
+      "crawledAt": "2026-12-19T17:45:18.225Z",
       "addressLocality": "Sursee",
       "addressRegion": "Luzern",
       "streetAddress": "Schellenrain 9",
@@ -2308,6 +2332,7 @@
         ]
       },
       "firstSeenAt": "2026-08-04T22:18:55.947Z",
+      "experienceLevel": "intern",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -2322,7 +2347,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:38:52.933Z",
+      "validThrough": "2027-01-18T17:45:18.225Z",
       "validThroughSource": "last-observed-window"
     }
   ]
