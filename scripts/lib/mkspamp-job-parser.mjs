@@ -20,6 +20,7 @@ import { detectLanguage } from './detect-language.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { extractJobPostingNodesFromJson } from './jobposting-jsonld.mjs';
 import { assertXmlRecordCount, parseCompleteXmlFeed } from './complete-xml-feed.mjs';
+import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
 
 const RSS_URL = 'https://careers.mkspamp.com/jobs.rss';
 
@@ -160,18 +161,31 @@ export async function fetchMksPampRss(timeoutMs = 20000) {
  */
 export async function fetchMksPampDetailLocation(url, timeoutMs = 15000) {
   if (!url || typeof url !== 'string') throw new TypeError('MKS PAMP detail URL must be a non-empty string');
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: {
-        Accept: 'text/html',
-        'User-Agent': 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)',
-      },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
-    const html = await res.text();
+    const html = await fetchWithRetry(async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, {
+          signal: controller.signal,
+          headers: {
+            Accept: 'text/html',
+            'User-Agent': 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)',
+          },
+        });
+        if (!res.ok) {
+          const error = new Error(`HTTP ${res.status} ${res.statusText}`);
+          error.status = res.status;
+          error.retryable = RETRYABLE_STATUS.has(res.status);
+          throw error;
+        }
+        // Keep body consumption inside the retry attempt. A stream reset after
+        // headers is still an incomplete source read, not a successful detail.
+        return await res.text();
+      } finally {
+        clearTimeout(timer);
+      }
+    }, { retries: 2, label: `MKS PAMP detail ${new URL(url).pathname}` });
 
     let result = { city: '', country: '', postalCode: '', street: '', description: '' };
 
@@ -225,9 +239,16 @@ export async function fetchMksPampDetailLocation(url, timeoutMs = 15000) {
 
     return result;
   } catch (error) {
-    throw new Error(`MKS PAMP detail location failed for ${url}: ${error?.message || error}`, { cause: error });
-  } finally {
-    clearTimeout(timer);
+    const wrapped = new Error(`MKS PAMP detail location failed for ${url}: ${error?.message || error}`, { cause: error });
+    const seen = new Set();
+    for (let cause = error; cause && typeof cause === 'object' && !seen.has(cause); cause = cause.cause) {
+      seen.add(cause);
+      for (const marker of ['status', 'retryable', 'retryExhausted', 'retryBudgetExhausted', 'code']) {
+        if (wrapped[marker] === undefined && cause[marker] !== undefined) wrapped[marker] = cause[marker];
+      }
+    }
+    if (error?.name) wrapped.name = error.name;
+    throw wrapped;
   }
 }
 
