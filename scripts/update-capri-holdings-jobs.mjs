@@ -41,6 +41,7 @@ import {
   readExistingCrawlerJobs,
 } from './assemble-jobs-dataset.mjs';
 import { crawledAtFromObservation } from './lib/source-crawl-observation.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './lib/authoritative-empty-snapshot.mjs';
 import {
   runDedicatedBaseCrawler,
   validateDedicatedLocaleCoverage,
@@ -58,7 +59,7 @@ import {
   isSwissLocationText,
   swissCityFromLocationField,
 } from './lib/target-swiss-locations.mjs';
-import { exitCrawlerOnError, isConnectionLevelFetchError } from './lib/crawler-template.mjs';
+import { exitCrawlerOnError, isConnectionLevelFetchError, runStandardCrawlerPipeline } from './lib/crawler-template.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
@@ -375,7 +376,7 @@ export async function listSwissJobs(site, brand) {
   }
 }
 
-async function listSwissJobsWithContext(site, brand, requestContext) {
+async function listSwissJobsWithContext(site, brand, requestContext, boardEvidence = null) {
   const apiUrl = `${WORKDAY_API_BASE}/${site}/jobs`;
   const allPostings = [];
 
@@ -387,20 +388,24 @@ async function listSwissJobsWithContext(site, brand, requestContext) {
       let offset = 0;
       let queryPostingsFetched = 0;
       let queryExpectedTotal;
+      let queryFacets;
       const queryPostingIdentities = new Set();
       const queryPostings = [];
 
       try {
         while (true) {
           const body = JSON.stringify({ appliedFacets: {}, limit, offset, searchText });
-          const { jobPostings, declaredTotal } = await fetchWorkdayPage(apiUrl, body, {
+          const { jobPostings, declaredTotal, facets } = await fetchWorkdayPage(apiUrl, body, {
             brand,
             searchText,
             offset,
             expectedTotal: queryExpectedTotal,
             apiBase: `${WORKDAY_API_BASE}/${site}`,
           }, requestContext);
-          if (queryExpectedTotal === undefined) queryExpectedTotal = declaredTotal;
+          if (queryExpectedTotal === undefined) {
+            queryExpectedTotal = declaredTotal;
+            queryFacets = facets;
+          }
           const pageLength = jobPostings.length;
           // Workday's declared total and page length are the pagination
           // contract. Every counted row must also retain the identity needed
@@ -465,6 +470,17 @@ async function listSwissJobsWithContext(site, brand, requestContext) {
         if (!isSwissWorkdayListing(posting)) continue;
         allPostings.push({ ...posting, brand });
       }
+      // The unfiltered query is the whole board: keep what is needed to prove,
+      // later, that the board has no Swiss posting at all.
+      if (searchText === '' && boardEvidence) {
+        boardEvidence.board = {
+          site,
+          declaredTotal: queryExpectedTotal,
+          fetched: queryPostingsFetched,
+          identifiable: queryPostings.length,
+          facets: queryFacets,
+        };
+      }
       queryCompleted = true;
       break;
     }
@@ -523,7 +539,7 @@ export function assertWorkdayPage(data, {
     error.code = 'WORKDAY_TOTAL_CHANGED';
     throw error;
   }
-  return { jobPostings: data.jobPostings, declaredTotal };
+  return { jobPostings: data.jobPostings, declaredTotal, facets: data.facets };
 }
 
 async function fetchWorkdayPage(apiUrl, body, context, requestContext) {
@@ -627,6 +643,55 @@ export function dropCapriFabricatedText(job) {
   return dropFabricatedLocaleText(job, 'it', CAPRI_IT_BLURB_RE);
 }
 
+const CAPRI_COUNTRY_FACET = 'locationHierarchy1';
+const SWISS_COUNTRY_LABEL_RE = /\b(?:switzerland|schweiz|suisse|svizzera)\b/i;
+
+function capriCountryFacetLeaves(facets) {
+  let found = null;
+  const walk = (nodes) => {
+    for (const node of Array.isArray(nodes) ? nodes : []) {
+      if (!node || typeof node !== 'object') continue;
+      if (node.facetParameter === CAPRI_COUNTRY_FACET && Array.isArray(node.values)) {
+        found = node.values;
+        return;
+      }
+      if (Array.isArray(node.values)) walk(node.values);
+      if (found) return;
+    }
+  };
+  walk(facets);
+  return found && found.length > 0 && found.every((v) => v && typeof v === 'object' && !Array.isArray(v.values))
+    ? found
+    : null;
+}
+
+/**
+ * True only when the whole unfiltered board was enumerated and the employer's
+ * own country facet states that no posting is in Switzerland. Every condition
+ * is a fail-closed one: a partial enumeration, a posting without identity, a
+ * facet that is missing, unreadable, truncated (its counts cannot cover the
+ * board total) or that lists Switzerland with postings leaves the zero
+ * unproven and the stored slice untouched.
+ *
+ * @param {{ declaredTotal?: number, fetched?: number, identifiable?: number, facets?: unknown }|undefined} board
+ */
+export function provesCapriBoardHasNoSwissPosting(board) {
+  const total = board?.declaredTotal;
+  if (!Number.isSafeInteger(total) || total <= 0) return false;
+  if (board.fetched !== total || board.identifiable !== total) return false;
+  const leaves = capriCountryFacetLeaves(board.facets);
+  if (!leaves) return false;
+  let covered = 0;
+  for (const leaf of leaves) {
+    if (!Number.isSafeInteger(leaf.count) || leaf.count < 0) return false;
+    const swiss = SWISS_COUNTRY_LABEL_RE.test(String(leaf.descriptor || ''))
+      || isSwissLocationText(String(leaf.descriptor || ''));
+    if (swiss && leaf.count !== 0) return false;
+    covered += leaf.count;
+  }
+  return covered >= total;
+}
+
 export async function fetchCapriHoldingsJobs() {
   const contexts = new Map();
   try {
@@ -642,12 +707,15 @@ async function fetchCapriHoldingsJobsWithContexts(contexts) {
   console.log(`   Sites: ${WORKDAY_SITES.map((s) => s.site).join(', ')}\n`);
 
   const allSwissListings = [];
+  const boardEvidences = [];
 
   for (const { site, brand } of WORKDAY_SITES) {
     console.log(`  🏷️  Querying ${brand} (${site})...`);
     const requestContext = createWorkdayRequestContext(`${WORKDAY_API_BASE}/${site}`);
     contexts.set(site, requestContext);
-    const listings = await listSwissJobsWithContext(site, brand, requestContext);
+    const boardEvidence = {};
+    boardEvidences.push(boardEvidence);
+    const listings = await listSwissJobsWithContext(site, brand, requestContext, boardEvidence);
     console.log(`     Swiss-location candidates found: ${listings.length}`);
     // Tag with site for detail fetching
     for (const l of listings) l._site = site;
@@ -655,6 +723,17 @@ async function fetchCapriHoldingsJobsWithContexts(contexts) {
   }
 
   console.log(`\n  📋 Total Swiss-location candidates across all brands: ${allSwissListings.length}`);
+
+  // The employer's own country facet over the whole enumerated board settles
+  // it: no posting is Swiss, so any row the listing predicate let through as a
+  // "candidate" is a false positive by construction and its detail is not read.
+  // Without the proof of EVERY queried site nothing changes: candidates are
+  // classified one by one and a zero stays a bare [] (the stored slice is kept).
+  if (boardEvidences.length > 0 && boardEvidences.every((e) => provesCapriBoardHasNoSwissPosting(e.board))) {
+    const evidence = `Capri Workday ${boardEvidences.map((e) => `${e.board.site} board enumerated ${e.board.fetched}/${e.board.declaredTotal}`).join(', ')}; country facet lists no Switzerland`;
+    console.log(`  ✅ ${evidence}`);
+    return markAuthoritativeEmptySnapshot([], evidence);
+  }
   if (allSwissListings.length === 0) return [];
 
   const crawledAt = crawledAtFromObservation(new Date());
@@ -971,6 +1050,22 @@ async function main() {
     await rewriteStoredJobsWithoutThinSource(
       readExistingCrawlerJobs(CAPRI_KEY, DATA_JOBS).filter(isCapriJob),
     );
+    return;
+  }
+
+  if (discoveredJobs.length === 0 && isAuthoritativeEmptySnapshot(discoveredJobs)) {
+    // The board proof held in this very run: hand the stamped zero to the
+    // shared pipeline, the one place that retires stored jobs on a proven zero.
+    console.log('\n✅ Capri Holdings: the Workday board proves zero Swiss postings.');
+    await runStandardCrawlerPipeline({
+      companyKey: CAPRI_KEY,
+      companyLabel: CAPRI_COMPANY_NAME,
+      root: ROOT,
+      fetchJobs: async () => discoveredJobs,
+      isCompanyJob: isCapriJob,
+      isTrustedDomain,
+      defaultSourceLang: 'en',
+    });
     return;
   }
 
