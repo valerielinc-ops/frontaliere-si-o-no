@@ -151,6 +151,7 @@ describe('public stop report', () => {
       routeClass: 'unknown',
       postingOwnership: 'unknown',
       ctaBinding: 'unknown',
+      ctaPhase: 'unknown',
       postClickTarget: 'unknown',
     });
   });
