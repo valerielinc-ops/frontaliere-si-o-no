@@ -147,7 +147,9 @@ export async function fetchAllSpitalZollikerbergJobs() {
   const html = await fetchHtml(PUBLIC_CAREER_URL);
   const rows = parseListing(html);
   console.log(`  ✓ ${rows.length} jobs from listing page`);
-  if (!rows.length) return [];
+  if (!rows.length) {
+    throw new Error('Spital Zollikerberg listing returned no recognized jobs and no source-proven empty state');
+  }
 
   // Render the real job ads from the pi-asp GWT detail pages (SPA-only —
   // see pi-asp-bewerber-web-detail.mjs). Failures degrade per-job to the

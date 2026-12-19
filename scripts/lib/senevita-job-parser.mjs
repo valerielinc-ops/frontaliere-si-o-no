@@ -52,12 +52,14 @@ import {
   detectHealthcareExperienceLevel,
   detectHealthcareEmploymentType,
 } from './hospital-custom-html-helpers.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 export const SENEVITA_KEY = 'senevita';
 export const SENEVITA_COMPANY_NAME = 'Senevita';
 export const SENEVITA_COMPANY_DOMAIN = 'senevita.ch';
 const BASE_URL = 'https://jobs.senevita.ch';
 const LISTING_PAGE_SIZE = 100;
+const MAX_LISTING_PAGES = 10;
 const DETAIL_DELAY_MS = 200;
 
 function normalize(s = '') {
@@ -250,63 +252,54 @@ export async function fetchAllSenevitaJobs() {
   const listings = [];
   const seenIds = new Set();
   let declaredTotal = null;
-  for (let start = 0; start < 1000; start += LISTING_PAGE_SIZE) {
+  for (let page = 0; page < MAX_LISTING_PAGES; page += 1) {
+    const start = page * LISTING_PAGE_SIZE;
+    if (declaredTotal !== null && start >= declaredTotal) break;
     const url = `${BASE_URL}/stellenangebote.html?start=${start}`;
     let html;
     try {
       html = await fetchHtml(url);
     } catch (err) {
-      if (start === 0) throw err;
-      console.warn(`  ⚠️ Pagination failed at start=${start}: ${err?.message || err}`);
-      break;
+      throw new Error(`Senevita listing fetch failed at start=${start}: ${err?.message || err}`);
     }
-    if (declaredTotal === null) declaredTotal = parseSenevitaDeclaredTotal(html);
+    const pageTotal = parseSenevitaDeclaredTotal(html);
+    if (pageTotal === null) {
+      throw new Error(`Senevita listing page at start=${start} omitted source data-all-count`);
+    }
+    if (declaredTotal !== null && pageTotal !== declaredTotal) {
+      throw new Error(`Senevita source total changed during pagination: ${declaredTotal} → ${pageTotal}`);
+    }
+    declaredTotal = pageTotal;
+    if (declaredTotal > LISTING_PAGE_SIZE * MAX_LISTING_PAGES) {
+      throw new Error(`Senevita source total ${declaredTotal} exceeds the ${MAX_LISTING_PAGES}-page safety cap`);
+    }
     const rows = parseSenevitaListing(html);
     let added = 0;
+    const expected = Math.min(LISTING_PAGE_SIZE, declaredTotal - listings.length);
+    if (rows.length !== expected) {
+      throw new Error(`Senevita listing page at start=${start} contained ${rows.length}/${expected} expected rows (total=${declaredTotal})`);
+    }
+    if (declaredTotal === 0) {
+      return markAuthoritativeEmptySnapshot([], 'Senevita rexx listing declares data-all-count=0 and contains no job cards');
+    }
     for (const r of rows) {
-      if (seenIds.has(r.jobId)) continue;
+      if (seenIds.has(r.jobId)) throw new Error(`Senevita pagination repeated job ${r.jobId} at start=${start}`);
       seenIds.add(r.jobId);
       listings.push(r);
       added += 1;
     }
     console.log(`  📄 start=${start}: +${added} (total: ${listings.length})`);
-    if (added === 0) break;
-    if (rows.length < LISTING_PAGE_SIZE) break;
+    if (listings.length === declaredTotal) break;
+    if (page === MAX_LISTING_PAGES - 1) {
+      throw new Error(`Senevita pagination exceeded the ${MAX_LISTING_PAGES}-page safety cap with ${listings.length}/${declaredTotal} listings`);
+    }
     await new Promise((r) => setTimeout(r, DETAIL_DELAY_MS));
   }
 
-  // ── Completeness reconciliation (#5246) ────────────────────────────────
-  // What broke here was not a fetch: every page came back 200 with all 172
-  // cards on it, and the extractor quietly matched none of them. "Some links
-  // found" is not a success criterion when the source publishes its own total,
-  // so we compare the two and fail loudly on the first run that disagrees —
-  // rather than writing a truncated (or empty) slice and waiting for a
-  // downstream guard to notice hours later. Same reasoning as #5200 for
-  // grace-la-margna; see scripts/lib/grace-job-parser.mjs.
-  //
-  // Deliberately NOT fail-closed on a missing counter, unlike grace: this
-  // crawler has never depended on `data-all-count`, and turning its absence
-  // into a hard failure would let a cosmetic rexx change take down a crawler
-  // that is otherwise working. A missing counter therefore warns and continues
-  // — no worse than the status quo — while a counter that disagrees with what
-  // we extracted stops the run.
-  //
-  // The 90% floor absorbs the one benign disagreement possible here: jobs
-  // added or expired by the ATS between the first page fetch and the last.
-  // A selector break does not land in that band — it lands at 0%.
-  const COMPLETENESS_FLOOR = 0.9;
-  if (declaredTotal === null) {
-    console.warn('  ⚠️ Source-declared total (data-all-count) not found — completeness unverified.');
-  } else if (listings.length < Math.floor(declaredTotal * COMPLETENESS_FLOOR)) {
-    throw new Error(
-      `Senevita listing extraction is incomplete: found ${listings.length} of ${declaredTotal} jobs `
-      + `declared by the source (floor: ${Math.round(COMPLETENESS_FLOOR * 100)}%). `
-      + 'The listing markup most likely changed — check parseSenevitaListing() against '
-      + `${BASE_URL}/stellenangebote.html before trusting this run.`,
-    );
-  } else {
-    console.log(`  ✅ Completeness: ${listings.length}/${declaredTotal} declared by source`);
+  if (declaredTotal === null || listings.length !== declaredTotal) {
+    throw new Error(`Senevita pagination incomplete: fetched ${listings.length}/${declaredTotal ?? 'unknown'} declared listings`);
   }
+  console.log(`  ✅ Completeness: ${listings.length}/${declaredTotal} declared by source`);
 
   if (!listings.length) {
     console.warn(`⚠️ No listings found on ${BASE_URL}`);

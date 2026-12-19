@@ -123,7 +123,9 @@ export async function fetchAllKlinikAdelheidJobs() {
   const feedUrl = `${OSTENDIS_BASE}/ojp/data/${version}/jobs/${token}/${OSTENDIS_LANG}?domain=${OSTENDIS_DOMAIN}`;
   const rows = parseAdelheidListing(await fetchJson(feedUrl));
   console.log(`  ✓ ${rows.length} jobs from listing`);
-  if (!rows.length) return [];
+  if (!rows.length) {
+    throw new Error('Klinik Adelheid Ostendis feed returned no recognized jobs and no source-proven empty state');
+  }
 
   const jobs = [];
   let detailHits = 0;

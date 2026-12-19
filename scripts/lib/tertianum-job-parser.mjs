@@ -72,7 +72,7 @@ export function parseTertianumSitemap(xml = '') {
   while ((m = re.exec(xml)) !== null) {
     const url = m[1].trim();
     const idMatch = url.match(/\/(\d{6,})\/?$/);
-    if (!idMatch) continue;
+    if (!idMatch) throw new Error(`Tertianum sitemap job URL is missing a stable numeric ID: ${url}`);
     out.push({ url, jobId: idMatch[1] });
   }
   return out;

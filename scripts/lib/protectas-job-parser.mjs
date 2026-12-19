@@ -15,6 +15,7 @@ import { fetchHtml, fetchJson, slugify, stripHtml } from './crawler-template.mjs
 import { readAttr, scanMarkupTags, scanStartTags } from './html-attr.mjs';
 import { inferAnyCanton } from './target-swiss-locations.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -361,10 +362,13 @@ function hasProtectasApiListingMarker(html = '') {
 
 async function fetchProtectasApiListings() {
   const vacancyUrls = new Set();
-  let totalPages = 1;
+  let totalPages = null;
   let totalJobListings = null;
 
-  for (let page = 1; page <= totalPages; page += 1) {
+  for (let page = 1; totalPages === null || page <= totalPages; page += 1) {
+    if (page > MAX_LISTING_PAGES) {
+      throw new Error(`Protectas API pagination exceeded the safety limit of ${MAX_LISTING_PAGES} pages`);
+    }
     const url = `${PROTECTAS_LISTINGS_API_URL}?page=${page}&lang=it-ch`;
     let payload;
     try {
@@ -382,44 +386,57 @@ async function fetchProtectasApiListings() {
       throw new Error(`Protectas listings API returned no jobListings array for page ${page}`);
     }
 
-    if (page === 1) {
-      const rawTotalJobListings = payload.totalJobListings;
-      const parsedTotalJobListings = Number(rawTotalJobListings);
-      totalJobListings = rawTotalJobListings != null
-        && rawTotalJobListings !== ''
-        && Number.isFinite(parsedTotalJobListings)
-        ? parsedTotalJobListings
-        : null;
-      const declaredTotalPages = Number(payload.totalPages);
-      if (Number.isInteger(declaredTotalPages) && declaredTotalPages > 0) {
-        totalPages = declaredTotalPages;
-      }
+    const pageTotalJobListings = parseNonNegativeSourceCount(payload.totalJobListings);
+    const pageTotalPages = parseNonNegativeSourceCount(payload.totalPages);
+    if (pageTotalJobListings === null || pageTotalPages === null) {
+      throw new Error(`Protectas listings API page ${page} omitted a valid totalJobListings or totalPages count`);
+    }
+    if (totalJobListings === null) {
+      totalJobListings = pageTotalJobListings;
+      totalPages = pageTotalPages;
       if (totalPages > MAX_LISTING_PAGES) {
         throw new Error(
           `Protectas API pagination exceeded the safety limit of ${MAX_LISTING_PAGES} pages before traversal completed`,
         );
       }
+      if (totalJobListings === 0) {
+        if (payload.jobListings.length !== 0 || totalPages > 1) {
+          throw new Error('Protectas listings API reported zero vacancies with non-empty or multi-page results');
+        }
+        return {
+          listings: [],
+          authoritativeEmptyEvidence: 'Protectas listings API reports a valid totalJobListings=0 and an empty jobListings array',
+        };
+      }
+      if (totalPages === 0) {
+        throw new Error('Protectas listings API reported positive vacancies with totalPages=0');
+      }
+    } else if (pageTotalJobListings !== totalJobListings || pageTotalPages !== totalPages) {
+      throw new Error(`Protectas listings API pagination metadata changed on page ${page}`);
     }
 
-    for (const url of extractProtectasApiVacancyUrls(payload, page)) vacancyUrls.add(url);
+    const pageVacancyUrls = extractProtectasApiVacancyUrls(payload, page);
+    if (pageVacancyUrls.length !== payload.jobListings.length) {
+      throw new Error(`Protectas listings API page ${page} contains duplicate vacancy URLs`);
+    }
+    for (const url of pageVacancyUrls) {
+      if (vacancyUrls.has(url)) {
+        throw new Error(`Protectas listings API repeated vacancy URL across pages: ${url}`);
+      }
+      vacancyUrls.add(url);
+    }
+    if (vacancyUrls.size > totalJobListings) {
+      throw new Error(`Protectas API returned ${vacancyUrls.size} unique links above its declared total ${totalJobListings}`);
+    }
   }
 
-  if (totalJobListings === 0) {
-    if (vacancyUrls.size > 0) {
-      throw new Error('Protectas listings API declared zero vacancies but returned official vacancy links');
-    }
-    return {
-      listings: [],
-      authoritativeEmptyEvidence: 'Protectas listings API reports "0 totalJobListings"',
-    };
+  if (totalJobListings === null || totalPages === null || vacancyUrls.size !== totalJobListings) {
+    throw new Error(
+      `Protectas API pagination incomplete: fetched ${vacancyUrls.size}/${totalJobListings ?? 'unknown'} declared vacancy links across ${totalPages ?? 'unknown'} pages`,
+    );
   }
   if (vacancyUrls.size === 0) {
     throw new Error('Protectas listings API exposed no official vacancy detail links');
-  }
-  if (totalJobListings != null && vacancyUrls.size < totalJobListings) {
-    throw new Error(
-      `Protectas listings API returned only ${vacancyUrls.size}/${totalJobListings} declared vacancy links`,
-    );
   }
 
   return {
