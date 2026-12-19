@@ -8879,7 +8879,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   }
  }, [activeSumUpPayment, assistedPayOption, completeSumUpOrder, sumUpSheetCheckout, t]);
 
- const handleSumUpReady = useCallback((readyOption: AssistedApplicationPaymentOption) => {
+ const handleSumUpReady = useCallback((readyOption: AssistedApplicationPaymentOption = assistedPayOption) => {
   if (!activeSumUpPayment || activeSumUpPayment.requestVersion !== assistedCheckoutRequestVersionRef.current) return;
   // Both forms are mounted ahead: the one that reports is not necessarily the chosen one.
   const registering = readyOption === 'on_submission';
@@ -8902,7 +8902,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    ...(!registering && timing ? { checkout_ms: Math.round(now - timing.startedAt) } : {}),
    ...(!registering && timing?.functionMs != null ? { function_ms: timing.functionMs } : {}),
   });
- }, [activeSumUpPayment, cardSetup]);
+ }, [activeSumUpPayment, assistedPayOption, cardSetup]);
 
  const handleSumUpWidgetError = useCallback((error: unknown) => {
   if (!activeSumUpPayment || activeSumUpPayment.requestVersion !== assistedCheckoutRequestVersionRef.current) return;

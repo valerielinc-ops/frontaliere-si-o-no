@@ -67,7 +67,7 @@ export async function fetchWithAttemptTimeout(
   url: string,
   init: RequestInit,
   timeoutMs: number = PAYMENT_ATTEMPT_TIMEOUT_MS,
-  fetchImpl: typeof fetch = (...args) => fetch(...args),
+  fetchImpl: typeof fetch = (input, requestInit) => fetch(input, requestInit),
 ): Promise<Response> {
   if (!(timeoutMs > 0) || typeof AbortController === 'undefined') return fetchImpl(url, init);
   const controller = new AbortController();

@@ -281,7 +281,7 @@ describe('AssistedApplicationCardPanel', () => {
       expect(hidden).toHaveAttribute('inert');
       expect(hidden.className).toMatch(/invisible/);
       expect(hidden.className).toMatch(/h-0/);
-      expect(hidden.className).not.toMatch(/\bhidden\b/);
+      expect(hidden.className.split(/\s+/)).not.toContain('hidden');
     });
 
     it('presses the button of the chosen form only, and reports which form is ready', async () => {

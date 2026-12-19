@@ -159,7 +159,7 @@ describe('JobBoard, two ways to pay', () => {
 
   it('reports the readiness of the form that is ready, not of the chosen one, and once per checkout', () => {
     const ready = between('const handleSumUpReady = useCallback(', 'const handleSumUpWidgetError');
-    expect(ready).toContain('(readyOption: AssistedApplicationPaymentOption)');
+    expect(ready).toContain('(readyOption: AssistedApplicationPaymentOption = assistedPayOption)');
     expect(ready).toContain("const registering = readyOption === 'on_submission';");
     expect(ready).toContain('assistedReadyReportedRef.current.has(reportedCheckoutId)');
     expect(ready).toContain('payment_option: readyOption,');
