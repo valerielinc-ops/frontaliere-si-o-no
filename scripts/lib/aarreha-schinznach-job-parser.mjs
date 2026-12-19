@@ -106,6 +106,11 @@ export function parseAarrehaListing(html) {
   return out;
 }
 
+function parseAarrehaDeclaredTotal(html = '') {
+  const match = String(html || '').match(/\b(\d+)\s+Stellenangebote\s*,\s*Seite\s+\d+\b/i);
+  return match ? Number(match[1]) : null;
+}
+
 /**
  * Vacancy text of a Talentsoft detail page: the `#contenu-ficheoffre`
  * container, without the apply bar and footer menu that follow it.
@@ -134,11 +139,23 @@ export async function fetchAllAarrehaSchinznachJobs() {
   const MAX_PAGES = 20;
   const rows = [];
   const seenKeys = new Set();
+  // When the listing declares its total, it is authoritative: a page that
+  // parses to nothing (markup drift, truncated response) must not pass as EOF.
+  let declaredTotal = null;
   for (let page = 1; page <= MAX_PAGES; page += 1) {
     const url = page === 1 ? LISTING_URL : `${LISTING_URL}&page=${page}`;
     const html = await fetchHtml(url);
     const pageRows = parseAarrehaListing(html);
+    const pageDeclared = parseAarrehaDeclaredTotal(html);
+    if (page === 1) {
+      declaredTotal = pageDeclared;
+    } else if (pageDeclared !== null && declaredTotal !== null && pageDeclared !== declaredTotal) {
+      throw new Error(`aarReha Talentsoft total changed from ${declaredTotal} to ${pageDeclared} on page ${page}`);
+    }
     if (!pageRows.length) {
+      if (declaredTotal !== null && rows.length < declaredTotal) {
+        throw new Error(`aarReha Talentsoft page ${page} parsed 0 rows with ${rows.length}/${declaredTotal} declared offers fetched`);
+      }
       // fetchHtml() throws on genuine failure and auto-rescues 200-challenge
       // pages, so an empty parse here is usually real EOF — but a parser/
       // markup drift would look identical. Warn so a sustained pattern is
@@ -156,6 +173,9 @@ export async function fetchAllAarrehaSchinznachJobs() {
     }
     console.log(`  · page ${page}: ${pageRows.length} parsed (+${added} new)`);
     if (added === 0) break;
+  }
+  if (declaredTotal !== null && rows.length !== declaredTotal) {
+    throw new Error(`aarReha Talentsoft snapshot incomplete: fetched ${rows.length}/${declaredTotal} declared offers`);
   }
   console.log(`  ✓ ${rows.length} Talentsoft offers (deduped across pages)`);
   if (!rows.length) return [];
