@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-19T14:53:56.784Z",
+  "generatedAt": "2026-12-19T15:30:15.396Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -999,6 +999,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-11T18:18:38.587Z"
+    },
+    "fr-agenda:contre-les-femmes-la-satire-10-de-boileau::9ae4e8028fb9ecc286f7c015656b28aec78842f1f949882311beaeefb1ebcfb9": {
+      "id": "fr-agenda:contre-les-femmes-la-satire-10-de-boileau",
+      "sourceDescriptionHash": "9ae4e8028fb9ecc286f7c015656b28aec78842f1f949882311beaeefb1ebcfb9",
+      "description": "La conferenza esamina la decima satira di Boileau, rivolta contro le donne. È organizzata dalla Bibliothèque cantonale et universitaire a Friburgo.",
+      "descriptionByLocale": {
+        "it": "La conferenza esamina la decima satira di Boileau, rivolta contro le donne. È organizzata dalla Bibliothèque cantonale et universitaire a Friburgo.",
+        "en": "The conference examines Boileau’s tenth satire, directed against women. It is organized by the Bibliothèque cantonale et universitaire in Fribourg.",
+        "de": "Die Konferenz behandelt Boileaus zehnte Satire, die sich gegen Frauen richtet. Sie wird von der Bibliothèque cantonale et universitaire in Fribourg organisiert.",
+        "fr": "La conférence examine la dixième satire de Boileau, dirigée contre les femmes. Elle est organisée par la Bibliothèque cantonale et universitaire à Fribourg."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T15:23:47.627Z"
     },
     "fr-agenda:corpus-le-corps-liquide-visite-de-lexposition-et-champagne::8b52bcd9d8ece6726c526e28b464a61e9b03568184a695a34ab766c09d0386fb": {
       "id": "fr-agenda:corpus-le-corps-liquide-visite-de-lexposition-et-champagne",
@@ -40788,6 +40802,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T15:14:20.821Z"
     },
+    "guidle:AASEjWs::df958b08434e13ce61494f7430d9b181c6aa2bb8ca6d29092e2a706916bb7030": {
+      "id": "guidle:AASEjWs",
+      "sourceDescriptionHash": "df958b08434e13ce61494f7430d9b181c6aa2bb8ca6d29092e2a706916bb7030",
+      "description": "L’incontro di Qi Gong presso Harmonische Drachen – Tao-Zentrum approfondisce il lavoro con le mani attraverso tecniche yin-yang e pratiche di attenzione meditativa. Tratta anche la biologia del contatto ed è pertinente per chi è interessato al massaggio o alle terapie corporee.",
+      "descriptionByLocale": {
+        "it": "L’incontro di Qi Gong presso Harmonische Drachen – Tao-Zentrum approfondisce il lavoro con le mani attraverso tecniche yin-yang e pratiche di attenzione meditativa. Tratta anche la biologia del contatto ed è pertinente per chi è interessato al massaggio o alle terapie corporee.",
+        "en": "The Qi Gong session at Harmonische Drachen – Tao-Zentrum explores hand-based practice through yin-yang techniques and meditative attention. It also addresses the biology of touch and is relevant to people interested in massage or body therapies.",
+        "de": "Die Qi-Gong-Einheit bei Harmonische Drachen – Tao-Zentrum widmet sich der Arbeit mit den Händen, darunter Yin-Yang-Techniken und meditative Wahrnehmung. Auch die Biologie der Berührung wird behandelt; die Inhalte sind für Menschen mit Interesse an Massage und Körpertherapie geeignet.",
+        "fr": "La séance de qi gong à Harmonische Drachen – Tao-Zentrum aborde le travail des mains à travers des techniques yin-yang et des exercices d’attention méditative. Elle traite aussi de la biologie du toucher et s’adresse également aux personnes intéressées par le massage ou les thérapies corporelles."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T15:17:45.740Z"
+    },
     "guidle:AASjBiG::d68aa5ae893c49f752e7a228741e47982681ff664ae507783f5674877eecfd31": {
       "id": "guidle:AASjBiG",
       "sourceDescriptionHash": "d68aa5ae893c49f752e7a228741e47982681ff664ae507783f5674877eecfd31",
@@ -65091,6 +65119,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-22T16:24:00.619Z"
+    },
+    "guidle:AkU7dks::cbdce5295d21a70cd7249cc2630ac1a41bfcb15e195955ce7e2ae0d1951c4b16": {
+      "id": "guidle:AkU7dks",
+      "sourceDescriptionHash": "cbdce5295d21a70cd7249cc2630ac1a41bfcb15e195955ce7e2ae0d1951c4b16",
+      "description": "L’uscita guidata in mountain bike elettrica attraversa Basilea seguendo il Reno e prosegue verso l’Alsazia. È una tappa del tour Grenzflow; la sede indicata è Rheinufer Kleinbasel, a Basilea.",
+      "descriptionByLocale": {
+        "it": "L’uscita guidata in mountain bike elettrica attraversa Basilea seguendo il Reno e prosegue verso l’Alsazia. È una tappa del tour Grenzflow; la sede indicata è Rheinufer Kleinbasel, a Basilea.",
+        "en": "A guided electric mountain-bike ride travels through Basel along the Rhine and continues toward Alsace. It forms part of the Grenzflow tour, with Rheinufer Kleinbasel in Basel listed as the venue.",
+        "de": "Die geführte E-Mountainbike-Ausfahrt führt entlang des Rheins durch Basel und weiter ins Elsass. Sie ist eine Etappe des Grenzflow-Tours; als Veranstaltungsort ist das Rheinufer Kleinbasel in Basel angegeben.",
+        "fr": "Cette sortie guidée en VTT électrique traverse Bâle en longeant le Rhin, puis se poursuit vers l’Alsace. Elle constitue une étape du tour Grenzflow, et le lieu indiqué est Rheinufer Kleinbasel, à Bâle."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T15:19:17.855Z"
     },
     "guidle:AKUUkdK::24602bad4956b8876aa2cb4d5a080346248fcfb63ca932bee18afde117545236": {
       "id": "guidle:AKUUkdK",
@@ -94799,6 +94841,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T23:30:00.444Z"
+    },
+    "guidle:AyKUuaT::d89b4598a20ae7e654a5efa9889f093f1a728ef388e26ac67ae38fed8f0e17c5": {
+      "id": "guidle:AyKUuaT",
+      "sourceDescriptionHash": "d89b4598a20ae7e654a5efa9889f093f1a728ef388e26ac67ae38fed8f0e17c5",
+      "description": "L’incontro di basket vede affrontarsi GC Zürich e Fribourg Olympic. La partita si svolge presso Im Birch Zürich, nella città di Zurigo.",
+      "descriptionByLocale": {
+        "it": "L’incontro di basket vede affrontarsi GC Zürich e Fribourg Olympic. La partita si svolge presso Im Birch Zürich, nella città di Zurigo.",
+        "en": "GC Zürich and Friborg Olympic meet in a basketball game. The match takes place at Im Birch Zürich in Zürich.",
+        "de": "Im Basketball treffen GC Zürich und Friburg Olympic aufeinander. Die Partie wird in Im Birch Zürich in Zürich ausgetragen.",
+        "fr": "GC Zürich affronte Fribourg Olympic lors d’un match de basket. La rencontre se déroule à Im Birch Zürich, dans la commune de Zurich."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T15:24:45.329Z"
     },
     "guidle:AyL4ciP::bff99319235ed72058c0443d8f8e32973bd9b28d041ac8d5a5b1f6257b4e354e": {
       "id": "guidle:AyL4ciP",
@@ -236493,15 +236549,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "fr-agenda:contre-les-femmes-la-satire-10-de-boileau::9ae4e8028fb9ecc286f7c015656b28aec78842f1f949882311beaeefb1ebcfb9": {
-      "id": "fr-agenda:contre-les-femmes-la-satire-10-de-boileau",
-      "sourceDescriptionHash": "9ae4e8028fb9ecc286f7c015656b28aec78842f1f949882311beaeefb1ebcfb9",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:14:39.982Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "fr-agenda:des-vides-a-remplir-atelier-creatif-avec-marinka-limat-et-denis-roueche::3d41787b1b09239dc09b147a8e53fb8792bdfe749ee1bd820942fa6240aa7431": {
       "id": "fr-agenda:des-vides-a-remplir-atelier-creatif-avec-marinka-limat-et-denis-roueche",
       "sourceDescriptionHash": "3d41787b1b09239dc09b147a8e53fb8792bdfe749ee1bd820942fa6240aa7431",
@@ -236533,8 +236580,8 @@
       "id": "fr-agenda:giuliano-musio-literarische-begegnung",
       "sourceDescriptionHash": "89ee5d0ae3830ecec3120f084747371ff393c7aa2f0aee2572d3ed4e0a98facd",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T12:52:57.656Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-19T15:22:08.775Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -236542,8 +236589,8 @@
       "id": "fr-agenda:la-memoire-paysanne-en-image",
       "sourceDescriptionHash": "111d3d83b0fb64cf10bd1583b7bd26049bc239c811992076a6deae2a9b127212",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:07:05.015Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-19T15:20:15.660Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238023,15 +238070,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AASEjWs::df958b08434e13ce61494f7430d9b181c6aa2bb8ca6d29092e2a706916bb7030": {
-      "id": "guidle:AASEjWs",
-      "sourceDescriptionHash": "df958b08434e13ce61494f7430d9b181c6aa2bb8ca6d29092e2a706916bb7030",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:05:08.682Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AaUg1pv::9315905ae3636cebbac9d26dd89b3299b76e0fc27e5da341895281028b377547": {
       "id": "guidle:AaUg1pv",
       "sourceDescriptionHash": "9315905ae3636cebbac9d26dd89b3299b76e0fc27e5da341895281028b377547",
@@ -238305,9 +238343,9 @@
     "guidle:ADhEWGQ::f4767f4f4518c1b8d199f37a81461346f849a78a74bb3666e1f67fd1b865daa1": {
       "id": "guidle:ADhEWGQ",
       "sourceDescriptionHash": "f4767f4f4518c1b8d199f37a81461346f849a78a74bb3666e1f67fd1b865daa1",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:08:18.051Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-19T15:21:04.983Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -239121,15 +239159,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AkU7dks::cbdce5295d21a70cd7249cc2630ac1a41bfcb15e195955ce7e2ae0d1951c4b16": {
-      "id": "guidle:AkU7dks",
-      "sourceDescriptionHash": "cbdce5295d21a70cd7249cc2630ac1a41bfcb15e195955ce7e2ae0d1951c4b16",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:11:25.008Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AKw4naT::f6d9139b38b727a721c90cea77b4651c7b37d5a2a209605a17a1fbfe2a9b874e": {
       "id": "guidle:AKw4naT",
       "sourceDescriptionHash": "f6d9139b38b727a721c90cea77b4651c7b37d5a2a209605a17a1fbfe2a9b874e",
@@ -239719,8 +239748,8 @@
       "id": "guidle:ApyK5K3",
       "sourceDescriptionHash": "58d3a814e44ded959b861912c32989909dd8fe2caa7057a61fc1aa953d123526",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T12:54:09.952Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-19T15:23:14.746Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240169,8 +240198,8 @@
       "id": "guidle:AtGkgmX",
       "sourceDescriptionHash": "205501b359c451f248367d0c4964d19b790ec3da3765600b86f1c92b11b3c6d9",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:05:59.308Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-19T15:20:05.770Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240984,15 +241013,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AyKUuaT::d89b4598a20ae7e654a5efa9889f093f1a728ef388e26ac67ae38fed8f0e17c5": {
-      "id": "guidle:AyKUuaT",
-      "sourceDescriptionHash": "d89b4598a20ae7e654a5efa9889f093f1a728ef388e26ac67ae38fed8f0e17c5",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:12:08.262Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AypZZqh::df673a876fbfb31b7ee9047d7573ccdabe0a9974921db9d5fb50b58f37bb312b": {
       "id": "guidle:AypZZqh",
       "sourceDescriptionHash": "df673a876fbfb31b7ee9047d7573ccdabe0a9974921db9d5fb50b58f37bb312b",
@@ -241024,8 +241044,8 @@
       "id": "guidle:AYrnVXy",
       "sourceDescriptionHash": "71b0ebd2776e3a15758ebfd385290e98e9bb8210ff4453e12e28da7c6f5a5d54",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:08:59.716Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-19T15:19:19.368Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
