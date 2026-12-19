@@ -406,9 +406,48 @@ async function waitForNoTooLong(page, { timeout, guard, step, snap }) {
 }
 
 /**
+ * What the `active_stories` page shows, read inside the page (passed as is to
+ * page.evaluate, so it uses nothing from this module).
+ *
+ * Measured on Business Suite (19-12, English UI): a `<thead>` row of five
+ * column headers («Story», «Viewers», «Date published», «Status») is a row too,
+ * and the Story cell reads «0:48Video · 49 seconds23 hours remainingBoost»:
+ * its countdown, like the viewer count, changes between the read before Share
+ * and the read after it. So the header row is never a story, and a story row
+ * is known by its «Date published» cell («19 December 18:58»), which does not
+ * change while the story is live. Without that column the row text is used,
+ * still without the header row.
+ */
+export function activeStoriesSnapshot() {
+  const text = (el) => (el?.textContent || '').replace(/\s+/g, ' ').trim();
+  const idOf = (el) => (el.getAttribute('aria-label') || '').match(/ID\s*([\w-]+)/i)?.[1] || el.getAttribute('data-story-id') || '';
+  const ids = [...document.querySelectorAll('[aria-label*="item with ID" i], [data-story-id]')].map(idOf).filter(Boolean);
+  const isHeader = (row) => Boolean(row.closest('thead') || row.querySelector('th, [role="columnheader"]'));
+  // the column headers of the table a row belongs to: «Date published» is looked up there, never in another table
+  const columnsOf = (row) => {
+    const table = row.closest('table, [role="grid"], [role="table"]');
+    const header = table ? [...table.querySelectorAll('[role="row"], tr')].find(isHeader) : null;
+    const headers = header ? [...header.querySelectorAll('th, [role="columnheader"]')].map(text) : [];
+    return { headers, date: headers.findIndex((h) => /date published|published|data di pubblicazione|pubblicat|veröffentlicht|date de publication/i.test(h)) };
+  };
+  const rows = [];
+  for (const row of document.querySelectorAll('[role="row"], tr')) {
+    if (isHeader(row)) continue;
+    const cells = [...row.querySelectorAll('td, [role="cell"], [role="gridcell"]')];
+    const columns = columnsOf(row);
+    const date = columns.date >= 0 && cells.length === columns.headers.length ? text(cells[columns.date]) : '';
+    if (date) { rows.push(`published:${date}`); continue; }
+    const whole = text(row).slice(0, 60);
+    if (whole) rows.push(`row:${whole}`);
+  }
+  return { ids: [...new Set(ids)], rows: [...new Set(rows)].slice(0, 60), text: (document.body?.innerText || document.body?.textContent || '').replace(/\s+/g, ' ') };
+}
+
+/**
  * What `active_stories` shows now: story ids when rows expose them (else the
- * first characters of each row), whether the empty state is on, and whether the
- * list could be read at all. An unreadable list never counts as proof.
+ * identity of each row, see activeStoriesSnapshot), whether the empty state is
+ * on, and whether the list could be read at all. An unreadable list never
+ * counts as proof.
  */
 export async function readActiveStories(page, { url = BUSINESS_SUITE_ACTIVE_STORIES, guard, step, timeout = DEFAULT_TIMEOUTS.ui } = {}) {
   step?.set?.('story-active-stories');
@@ -416,19 +455,12 @@ export async function readActiveStories(page, { url = BUSINESS_SUITE_ACTIVE_STOR
   if (guard) await guard();
   const deadline = Date.now() + timeout;
   for (;;) {
-    const snapshot = await page.evaluate(() => {
-      const idOf = (el) => (el.getAttribute('aria-label') || '').match(/ID\s*([\w-]+)/i)?.[1] || el.getAttribute('data-story-id') || '';
-      const ids = [...document.querySelectorAll('[aria-label*="item with ID" i], [data-story-id]')].map(idOf).filter(Boolean);
-      const rows = [...document.querySelectorAll('[role="row"], tr')]
-        .map((el) => (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60))
-        .filter(Boolean);
-      return { ids: [...new Set(ids)], rows: [...new Set(rows)].slice(0, 60), text: (document.body?.innerText || '').replace(/\s+/g, ' ') };
-    }).catch(() => null);
+    const snapshot = await page.evaluate(activeStoriesSnapshot).catch(() => null);
     if (snapshot) {
       const empty = STORY_RX.noActivity.test(snapshot.text);
       if (snapshot.ids.length > 0) return { ids: snapshot.ids, empty: false, unreadable: false };
       if (empty) return { ids: [], empty: true, unreadable: false };
-      if (snapshot.rows.length > 1) return { ids: snapshot.rows.map((row) => `row:${row}`), empty: false, unreadable: false };
+      if (snapshot.rows.length > 0) return { ids: snapshot.rows, empty: false, unreadable: false };
     }
     if (Date.now() >= deadline) return { ids: [], empty: false, unreadable: true };
     await sleep(500);
