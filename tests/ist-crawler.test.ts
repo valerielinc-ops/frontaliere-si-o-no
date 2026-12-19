@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import * as ts from 'typescript';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 import { keepStoredSourceBodies } from '../scripts/lib/stored-source-body.mjs';
 import { extractStableJobId } from '../scripts/lib/job-match-key.mjs';
@@ -12,10 +12,12 @@ import {
   dropIstFabricatedText,
   extractIstMicrodata,
   filterPublishableIstStoredJobs,
+  fetchIstJobs,
   hasCompleteIstDetailEvidence,
   hasIstSitemapPositiveHint,
   isIstDetailJob,
   markIstFacilityFacetEmptySnapshot,
+  markIstSearchEmptySnapshot,
   parseIstFacilityFacetResponse,
   parseCountryCode,
   parseIstSitemapJobUrls,
@@ -843,6 +845,7 @@ describe('IST description fields', () => {
       isIstJob: (job: any) => job?.companyKey === 'international-school-of-ticino',
       dropIstFabricatedText: () => false,
       filterPublishableIstStoredJobs,
+  fetchIstJobs,
       keepStoredSourceBodies,
       extractStableJobId,
       mergePreserveLocaleData: (existing: unknown[], fresh: unknown[]) => [...existing, ...fresh],
@@ -882,5 +885,51 @@ describe('IST description fields', () => {
     expect(dropIstFabricatedText(job)).toBe(true);
     expect(Object.keys(job.descriptionByLocale)).toEqual(['en']);
     expect(job.needsRetranslation).toBe(true);
+  });
+});
+
+
+describe('IST official search empty proof', () => {
+  const html = fs.readFileSync(new URL('./fixtures/ist/search-empty.html', import.meta.url), 'utf8');
+  const url = 'https://jobs.inspirededu.com/search/?q=ticino';
+
+  it('stamps the official 200 response with the query-specific empty message', () => {
+    const snapshot = markIstSearchEmptySnapshot(html, url, 200);
+    expect(isAuthoritativeEmptySnapshot(snapshot)).toBe(true);
+    expect(snapshot?.authoritativeEmptyEvidence).toContain('no open positions matching "ticino"');
+  });
+
+  it('uses the verified search when the native facet cannot prove absence', async () => {
+    const fetchMock = vi.fn(async (request: string) => {
+      if (request.endsWith('/sitemap.xml')) {
+        return new Response('<urlset><url><loc>https://jobs.inspirededu.com/job/London/123/</loc></url></urlset>');
+      }
+      if (request.includes('/facetValues/')) return Response.json({});
+      if (request !== url) throw new Error(`Unexpected request: ${request}`);
+      const response = new Response(html);
+      Object.defineProperty(response, 'url', { value: url });
+      return response;
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      expect(isAuthoritativeEmptySnapshot(await fetchIstJobs())).toBe(true);
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('rejects the empty notice when an opaque job URL is present', () => {
+    const contradictory = html.replace('</body>', '<a href="/job/123/">Teacher — Lugano</a></body>');
+    expect(markIstSearchEmptySnapshot(contradictory, url, 200)).toBeNull();
+  });
+
+  it('rejects failures, other sources and queries, and unrecognized or contradictory HTML', () => {
+    expect(markIstSearchEmptySnapshot(html, url, 206)).toBeNull();
+    expect(markIstSearchEmptySnapshot(html, url.replace('inspirededu.com', 'example.com'), 200)).toBeNull();
+    expect(markIstSearchEmptySnapshot(html, url.replace('q=ticino', 'q=lugano'), 200)).toBeNull();
+    expect(markIstSearchEmptySnapshot(html.replace('Inspired Education Jobs', 'Other Jobs'), url, 200)).toBeNull();
+    expect(markIstSearchEmptySnapshot(html.replace('id="noresults"', 'id="other"'), url, 200)).toBeNull();
+    expect(markIstSearchEmptySnapshot(html.replace('</body>', '<a href="/job/Ticino/123/">Teaching role</a></body>'), url, 200)).toBeNull();
   });
 });

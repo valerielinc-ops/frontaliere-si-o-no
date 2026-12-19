@@ -9106,12 +9106,12 @@
     },
     {
       "id": "kliniken-valens-3410c8ee5f5a",
-      "slug": "arztsekretar-in-stationssekretar-in-80-kliniken-valens-valens",
+      "slug": "segretario-a-medico-a-segretario-a-di-reparto-80-kliniken-valens-valens",
       "slugByLocale": {
         "de": "arztsekretar-in-stationssekretar-in-80-kliniken-valens-valens",
-        "it": "arztsekretar-in-stationssekretar-in-80-kliniken-valens-valens",
-        "en": "arztsekretar-in-stationssekretar-in-80-kliniken-valens-valens",
-        "fr": "arztsekretar-in-stationssekretar-in-80-kliniken-valens-valens"
+        "it": "segretario-a-medico-a-segretario-a-di-reparto-80-kliniken-valens-valens",
+        "en": "medical-secretary-ward-secretary-80-kliniken-valens-valens",
+        "fr": "secretaire-medical-e-secretaire-de-service-80-kliniken-valens-valens"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -9119,9 +9119,9 @@
       "title": "Arztsekretär/-in / Stationssekretär/-in 80 %",
       "titleByLocale": {
         "de": "Arztsekretär/-in / Stationssekretär/-in 80 %",
-        "it": "Arztsekretär/-in / Stationssekretär/-in 80 %",
-        "en": "Arztsekretär/-in / Stationssekretär/-in 80 %",
-        "fr": "Arztsekretär/-in / Stationssekretär/-in 80 %"
+        "it": "Segretario/a medico/a / Segretario/a di reparto 80%",
+        "en": "Medical Secretary/Ward Secretary 80%",
+        "fr": "Secrétaire médical(e)/secrétaire de service 80 %"
       },
       "description": "Weitblick für Reha und meine Karriere – das ist das Lebens- und Arbeitsgefühl bei der Klinikgruppe Valens. Austausch, Fortschritt, interdisziplinäres Teamwork und gute Aussichten werden hier gross geschrieben.<br/><br/>Als Ergänzung unseres Teams suchen wir per sofort oder nach Vereinbarung eine/n\n\nAufgaben:\n• Unterstützung der Ärzte bei administrativen Aufgaben\n\n• Schreiben nach Diktat, Redaktion und Versand medizinischer Berichte\n\n• Unterstützung bei der Erstellung von medizinischen Berichten\n\n• Kontrolle terminkritischer betriebsinterner Abläufe, Monitoring des Austritts- und Kostengutsprachenmanagements\n\n• Teilnahme an den interdisziplinären Visiten\n\n• Durchführung der patientenbezogenen Kommunikation mit ausserbetrieblichen Stellen\n\n• Organisation externer medizinischer Akten\n\n• Mitarbeit bei Prozessoptimierungen\n\n• Organisation von Transporten und externen Terminen\n\nAnforderungen:\n• Aufgeschlossene, dienstleistungsorientierte und teamfähige Person\n\n• Speditive und selbstständige Arbeitsweise\n\n• Ausbildung als Arztsekretär/-in oder medizinische oder kaufmännische Grundausbildung\n\n• Sehr gute Deutsch- sowie fundierte PC-Anwenderkenntnisse\n\n• Gute Kenntnisse in der medizinischen Terminologie\n\nWir bieten:\n• Perspektivenreicher und gut zu erreichender Arbeitsplatz – in einem kollegialen Umfeld mit klaren Strukturen, kompetenten Führungskräften und wertschätzender Kommunikation\n\n• Echte Benefits statt leere Worthülsen – 28 Tagen Ferien sowie zahlreichen internen und externen Vergünstigungen und Angeboten. Überzeuge dich selbst\n\n• Weiterbildung, die dich voranbringt – interne und externe Schulungen, unter anderem über unsere Valens Academy, das gruppenweite Fort- und Weiterbildungszentrum\n\n• Vielfalt als Stärke – Wir setzen auf mitdenkende, selbstbewusste und kritische Mitarbeitende mit unterschiedlichen Erfahrungen, Qualifikationen und Perspektiven, weil wir überzeugt sind, dass das uns alle weiterbringt\n\nDie Klinikgruppe Valens ist mit 13 Standorten und neun Fachbereichen der grösste Rehabilitationsanbieter der Schweiz. Als Träger der Labels \"Friendly Work Space\" und \"Beste Arbeitgeber Schweiz\" unterstützen wir unsere 2300 Mitarbeitenden bei ihrer Work-Life-Balance und pflegen eine Kultur des Miteinanders.",
       "descriptionByLocale": {
@@ -9174,7 +9174,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T02:35:36.546Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:35:36.546Z"
+      "firstSeenAt": "2026-12-18T02:35:36.546Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretar-in-stationssekretar-in-80-kliniken-valens-valens"
+        ],
+        "en": [
+          "arztsekretar-in-stationssekretar-in-80-kliniken-valens-valens"
+        ],
+        "fr": [
+          "arztsekretar-in-stationssekretar-in-80-kliniken-valens-valens"
+        ]
+      }
     },
     {
       "id": "kliniken-valens-57a34f9912c0",
@@ -9182,8 +9193,8 @@
       "slugByLocale": {
         "de": "fachspezialist-in-patientendisposition-m-w-a-80-90-kliniken-valens-gais",
         "it": "fachspezialist-in-patientendisposition-m-w-a-80-90-kliniken-valens-gais",
-        "en": "fachspezialist-in-patientendisposition-m-w-a-80-90-kliniken-valens-gais",
-        "fr": "fachspezialist-in-patientendisposition-m-w-a-80-90-kliniken-valens-gais"
+        "en": "patient-scheduling-specialist-m-f-other-80-90-kliniken-valens-gais",
+        "fr": "specialiste-de-la-planification-des-patients-h-f-a-80-90-kliniken-valens-gais"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -9191,9 +9202,9 @@
       "title": "Fachspezialist/-in Patientendisposition (m/w/a) 80 - 90 %",
       "titleByLocale": {
         "de": "Fachspezialist/-in Patientendisposition (m/w/a) 80 - 90 %",
-        "it": "Fachspezialist/-in Patientendisposition (m/w/a) 80 - 90 %",
-        "en": "Fachspezialist/-in Patientendisposition (m/w/a) 80 - 90 %",
-        "fr": "Fachspezialist/-in Patientendisposition (m/w/a) 80 - 90 %"
+        "it": "Specialista in pianificazione dei pazienti (m/f/d) 80 - 90%",
+        "en": "Patient Scheduling Specialist (m/f/other) 80–90%",
+        "fr": "Spécialiste de la planification des patients (h/f/a) 80 - 90 %"
       },
       "description": "Weitblick für Reha und meine Karriere – das ist das Lebens- und Arbeitsgefühl bei der Klinikgruppe Valens. Austausch, Fortschritt, interdisziplinäres Teamwork und gute Aussichten werden hier gross geschrieben.<br/><br/>Als Ergänzung unseres Teams suchen wir per sofort oder nach Vereinbarung eine/n\n\nAufgaben:\n• Patientenanmeldungen entgegennehmen\n\n• Patientendatenerfassung in der SAP-Planung der stationären Patienten für mehrere Standorte (Rehaklinik Gais, Rehaklinik St.Gallen, Rehaklinik Walzenhausen und Rehaklinik Triemli)\n\n• Einholen von Kostengutsprachen und Abklärung von zusätzlichen Kosten\n\n• Erstellen von Offerten für Differenzkosten, Leistungs- und Zimmerupgrades\n\n• Allgemeine administrative Tätigkeiten\n\n• Kontakt mit Versicherern und Zuweisern\n\n• Interdisziplinäre Zusammenarbeit intern und extern\n\nAnforderungen:\n• Medizinische Grundausbildung oder Kaufmännische Grundausbildung mit Erfahrung im Gesundheitswesen\n\n• Gute PC-Anwenderkenntnissen mit Erfahrung von SAP von Vorteil\n\n• Weiterbildung Sachbearbeiter/-in Gesundheitswesen von Vorteil\n\n• Erfahrungen im Gesundheitswesen bzw. in der Patientenadministration oder in der Krankenversicherungsbranche\n\n• Fundierte Kenntnisse der schweizerischen Gesundheitsgesetze mit seinen Tarifsystemen (DRG, TARPSY und ST-Reha) von Vorteil\n\n• Freude am Umgang mit Patienten sowie Gästen\n\n• Hohe Belastbarkeit sowie ein kompetentes und freundliches Auftreten\n\n• Rasche Auffassungsgabe sowie eine speditive, selbständige und eigenverantwortliche Arbeitsweise\n\n• Gutes mündliches und schriftliches Ausdrucksvermögen\n\nWir bieten:\n• Perspektivenreicher und gut zu erreichender Arbeitsplatz – in einem kollegialen Umfeld mit klaren Strukturen, kompetenten Führungskräften und wertschätzender Kommunikation\n\n• Echte Benefits statt leere Worthülsen – mit freier Dienstplanung * , bezahlter Umkleidezeit, Einspringprämie, 28 Tagen Ferien sowie zahlreichen internen und externen Vergünstigungen und Angeboten. Überzeuge dich selbst\n\n• Weiterbildung, die dich voranbringt – interne und externe Schulungen, unter anderem über unsere Valens Academy, das gruppenweite Fort- und Weiterbildungszentrum\n\n• Vielfalt als Stärke – Wir setzen auf mitdenkende, selbstbewusste und kritische Mitarbeitende mit unterschiedlichen Erfahrungen, Qualifikationen und Perspektiven, weil wir überzeugt sind, dass das uns alle weiterbringt\n\nDie Klinikgruppe Valens ist mit 13 Standorten und neun Fachbereichen der grösste Rehabilitationsanbieter der Schweiz. Als Träger der Labels \"Friendly Work Space\" und \"Beste Arbeitgeber Schweiz\" unterstützen wir unsere 2300 Mitarbeitenden bei ihrer Work-Life-Balance und pflegen eine Kultur des Miteinanders.",
       "descriptionByLocale": {
@@ -9246,7 +9257,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T02:35:36.478Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:35:36.478Z"
+      "firstSeenAt": "2026-12-18T02:35:36.478Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "fachspezialist-in-patientendisposition-m-w-a-80-90-kliniken-valens-gais"
+        ],
+        "fr": [
+          "fachspezialist-in-patientendisposition-m-w-a-80-90-kliniken-valens-gais"
+        ]
+      }
     },
     {
       "id": "kliniken-valens-bd1d2453bd76",

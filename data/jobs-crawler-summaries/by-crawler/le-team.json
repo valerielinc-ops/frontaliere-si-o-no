@@ -1,7 +1,7 @@
 {
   "key": "le-team",
   "label": "le team sa",
-  "generatedAt": "2026-12-15T10:30:15.706Z",
+  "generatedAt": "2026-12-18T23:15:58.275Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -47,10 +47,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 103327,
-  "avgDurationMs": 103327,
+  "durationMs": 99514,
+  "avgDurationMs": 99514,
   "durationHistory": [
-    103327
+    99514
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -69,7 +69,7 @@
       "url": "https://team.jobs/fr/offres-demplois/betonwerker-betonbauer/macon-b-h-f-d/Hagz1kmEzkUfZnEz9JwcJO",
       "source": "le team sa Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T10:28:34.352Z",
+      "crawledAt": "2026-12-18T23:14:20.839Z",
       "addressLocality": "Porrentruy",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -91,7 +91,7 @@
       "postalCode": "2900",
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T10:28:34.352Z",
+      "validThrough": "2027-01-17T23:14:20.839Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -102,5 +102,5 @@
       }
     }
   ],
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }

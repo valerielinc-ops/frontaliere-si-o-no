@@ -1728,12 +1728,12 @@
     },
     {
       "id": "bls-000ffa1b6e09",
-      "slug": "landerwerber-in-bls-ch",
+      "slug": "responsabile-dell-acquisizione-di-terreni-bls-ag-bern",
       "slugByLocale": {
         "de": "landerwerber-in-bls-ch",
-        "it": "landerwerber-in-bls-ch",
-        "en": "landerwerber-in-bls-ch",
-        "fr": "landerwerber-in-bls-ch"
+        "it": "responsabile-dell-acquisizione-di-terreni-bls-ag-bern",
+        "en": "land-acquisition-specialist-bls-ag-bern",
+        "fr": "charge-e-d-acquisition-fonciere-bls-ag-bern"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -1741,9 +1741,9 @@
       "title": "Landerwerber: in",
       "titleByLocale": {
         "de": "Landerwerber: in",
-        "it": "Landerwerber: in",
-        "en": "Landerwerber: in",
-        "fr": "Landerwerber: in"
+        "it": "Responsabile dell’acquisizione di terreni",
+        "en": "Land Acquisition Specialist",
+        "fr": "Chargé·e d’acquisition foncière"
       },
       "description": "Damit wir unsere Bahninfrastruktur weiterentwickeln können, brauchen wir nicht nur gute Bauprojekte, sondern auch Menschen, die unterschiedliche Interessen zusammenbringen. Mit deinem Verhandlungsgeschick, deinem Gespür für Menschen und deinem Verständnis für rechtliche Zusammenhänge schaffst du die Voraussetzungen dafür, dass aus geplanten Infrastrukturprojekten Realität wird.\n\nDas wartet auf dich:\n\n• Übernimm die Teilprojektleitung für den Landerwerb bei Infrastrukturprojekten\n\n• Sichere Grundstücke und Rechte, die für den Ausbau und die Weiterentwicklung unserer Bahninfrastruktur benötigt werden\n\n• Begleite Plangenehmigungsverfahren in bau- und enteignungsrechtlichen Fragen\n\n• Führe eigenständig Verhandlungen und vertrete die Interessen der BLS gegenüber Nachbar:innen, Vertragspartner:innen und weiteren Anspruchsgruppen\n\n• Sei Teil eines interdisziplinären Teams bestehend aus Landerwerber:innen und Jurist:innen\n\n• Übernimm bei entsprechenden sprachlichen Kenntnissen den Landerwerb für das Grossprojekt Marin\n\nDas bringst du mit:\n\n• Kaufmännische, technische oder planerische Grundausbildung, idealerweise mit Bezug zu Immobilien, Bauwesen, Raumplanung oder Recht (Paralegal, HF Recht o.ä.)\n\n• Erfahrung in Verhandlungen, Baurecht, Projektarbeit oder im Umgang mit unterschiedlichen Anspruchsgruppen\n\n• Sehr gute Deutschkenntnisse, verhandlungssichere Französischkenntnisse sind von Vorteil\n\n• Freude daran, Interessen zusammenzuführen und tragfähige Lösungen zu entwickeln\n\n• Kommunikationsstärke, Fingerspitzengefühl und gesundes Durchsetzungsvermögen\n\n• Selbstständige und strukturierte Arbeitsweise sowie die Bereitschaft, Verantwortung zu übernehmen\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
       "descriptionByLocale": {
@@ -1811,16 +1811,27 @@
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T01:43:26.796Z"
+      "firstSeenAt": "2026-12-18T01:43:26.796Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "landerwerber-in-bls-ch"
+        ],
+        "en": [
+          "landerwerber-in-bls-ch"
+        ],
+        "fr": [
+          "landerwerber-in-bls-ch"
+        ]
+      }
     },
     {
       "id": "bls-6fe9385d103c",
-      "slug": "hochschulpraktikant-in-customer-experience-management-bls-ch",
+      "slug": "tirocinante-universitario-a-in-gestione-della-customer-experience-bls-ag-bern",
       "slugByLocale": {
         "de": "hochschulpraktikant-in-customer-experience-management-bls-ch",
-        "it": "hochschulpraktikant-in-customer-experience-management-bls-ch",
+        "it": "tirocinante-universitario-a-in-gestione-della-customer-experience-bls-ag-bern",
         "en": "hochschulpraktikant-in-customer-experience-management-bls-ch",
-        "fr": "hochschulpraktikant-in-customer-experience-management-bls-ch"
+        "fr": "stagiaire-universitaire-en-gestion-de-l-experience-client-bls-ag-bern"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -1828,9 +1839,9 @@
       "title": "Hochschulpraktikant:in Customer Experience Management",
       "titleByLocale": {
         "de": "Hochschulpraktikant:in Customer Experience Management",
-        "it": "Hochschulpraktikant:in Customer Experience Management",
-        "en": "Hochschulpraktikant:in Customer Experience Management",
-        "fr": "Hochschulpraktikant:in Customer Experience Management"
+        "it": "Tirocinante universitario/a in gestione della customer experience",
+        "en": "University Intern in Customer Experience Management",
+        "fr": "Stagiaire universitaire en gestion de l’expérience client"
       },
       "description": "Was bewegt unsere Kundinnen und Kunden? Wie können wir deren Reise noch einfacher und angenehmer gestalten? Und woher wissen wir, ob unsere Verbesserungen tatsächlich wirken?\n\nOb im Zug, im Bus, auf dem Schiff oder beim Autoverlad: Bei der BLS erwarten dich vielfältige Kundenerlebnisse, die du aktiv mitgestalten kannst. Im Customer Experience Management verbindest du Marktforschung, analytisches Denken und kreative Lösungsentwicklung. Du bringst deine Ideen ein, übernimmst Verantwortung und verwandelst Erkenntnisse in konkrete Verbesserungen für unsere Kundinnen und Kunden.\n\nDas wartet auf dich:\n\n• Befragungen konzipieren, durchführen und auswerten\n\n• Daten und Feedback der Kund:innen analysieren und Handlungsempfehlungen ableiten\n\n• Kundenzentrierte Lösungen gemeinsam mit den Fachbereichen entwickeln und weiterentwickeln\n\n• Pilotierungen im Auftrag der Fachbereiche planen, begleiten und testen\n\n• Kundenzentrierte Methoden innerhalb der BLS fördern und etablieren\n\nDas bringst du mit:\n\n• Abgeschlossenes Hochschulstudium (mind. auf Stufe Bachelor), beispielsweise in Psychologie, Wirtschaftspsychologie, Betriebswirtschaft oder einer vergleichbaren Fachrichtung\n\n• Begeisterung dafür, Kundenbedürfnisse zu verstehen und daraus Verbesserungen zu entwickeln\n\n• Interesse an Marktforschung, Datenanalyse und kundenzentrierten Methoden, idealerweise mit ersten praktischen Erfahrungen\n\n• Eine analytische, strukturierte und selbstständige Arbeitsweise\n\n• Eigeninitiative, Freude am Einbringen eigener Ideen und an der Zusammenarbeit mit unterschiedlichen Menschen\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• 18 Tage Vaterschaftsurlaub und 18 Wochen Mutterschaftsurlaub mit Option, diesen um weitere 6 Monate als unbezahlten Urlaub zu verlängern.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
       "descriptionByLocale": {
@@ -1896,7 +1907,15 @@
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T01:43:26.186Z"
+      "firstSeenAt": "2026-12-18T01:43:26.186Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hochschulpraktikant-in-customer-experience-management-bls-ch"
+        ],
+        "fr": [
+          "hochschulpraktikant-in-customer-experience-management-bls-ch"
+        ]
+      }
     },
     {
       "id": "bls-b752ff7d1118",
@@ -1999,8 +2018,8 @@
       "slugByLocale": {
         "de": "bauingenieur-in-kunstbauten-und-geotechnik-bls-ch",
         "it": "bauingenieur-in-kunstbauten-e-geotechnik-bls-ag-bern",
-        "en": "bauingenieur-in-kunstbauten-und-geotechnik-bls-ch",
-        "fr": "bauingenieur-in-kunstbauten-und-geotechnik-bls-ch"
+        "en": "civil-engineer-in-engineered-structures-and-geotechnics-bls-ag-bern",
+        "fr": "ingenieur-e-en-ouvrages-d-art-et-geotechnique-bls-ag-bern"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -2008,9 +2027,9 @@
       "title": "Bauingenieur: in Kunstbauten und Geotechnik",
       "titleByLocale": {
         "de": "Bauingenieur: in Kunstbauten und Geotechnik",
-        "it": "Bauingenieur: in Kunstbauten e Geotechnik",
-        "en": "Bauingenieur: in Kunstbauten und Geotechnik",
-        "fr": "Bauingenieur: in Kunstbauten und Geotechnik"
+        "it": "Ingegnere civile in opere d’arte e geotecnica",
+        "en": "Civil Engineer in Engineered Structures and Geotechnics",
+        "fr": "Ingénieur·e en ouvrages d’art et géotechnique"
       },
       "description": "Von historischen Eisenbahnbrücken über Stütz- und Schutzbauwerke bis hin zu Tunneln: Die Bahninfrastruktur der BLS ist vielfältig.\nBei der BLS bringst du deine ingenieurtechnische Expertise dort ein, wo bestehende Bauwerke erhalten, Risiken beurteilt und nachhaltige Lösungen entwickelt werden.\nDu übernimmst fachliche Verantwortung, entwickelst die Bauwerksüberwachung aktiv weiter und trägst dazu bei, unsere Bahninfrastruktur auch für kommende Generationen zuverlässig und sicher zu erhalten\n\nDas wartet auf dich:\n\n• Übernimm die fachliche Verantwortung für Kunstbauten und geotechnische Fragestellungen und vertrete die Interessen der BLS gegenüber Dritten\n\n• Leite anspruchsvolle Erhaltungs- und Erneuerungsprojekte von Brücken, Galerien und Stützbauwerken und von der Vorstudie bis zur Inbetriebnahme\n\n• Beurteile den Zustand bestehender Bauwerke und entwickle geeignete Erhaltungsmassnahmen\n\n• Entwickle die Bauwerksüberwachung (Monitoring) weiter und bringe neue Technologien zum Einsatz\n\n• Überführe normative Vorgaben in technische BLS-Standards zur Sicherstellung einer langfristigen und wirtschaftlichen Bauwerkserhaltung\n\nDas bringst du mit:\n\n• Hochschulabschluss in Bauingenieurwesen (ETH/FH) oder eine vergleichbare Ausbildung\n\n• Mehrjährige Berufserfahrung im konstruktiven Ingenieurbau, in der Geotechnik oder in der Erhaltung von Infrastrukturbauten\n\n• Erfahrung in der Projektierung, Projektleitung oder Bauherrenvertretung anspruchsvoller Infrastrukturprojekte\n\n• Idealerweise Kenntnisse im Tunnelbau, in der Tunnelsanierung oder in der Bauwerkserhaltung\n\n• Vernetztes Denken, selbstständige Arbeitsweise und Freude daran, fachliche Verantwortung zu übernehmen und Lösungen gemeinsam voranzutreiben\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
       "descriptionByLocale": {
@@ -2064,6 +2083,12 @@
       "previousSlugsByLocale": {
         "it": [
           "bauingenieur-in-kunstbauten-und-geotechnik-bls-ch"
+        ],
+        "en": [
+          "bauingenieur-in-kunstbauten-und-geotechnik-bls-ch"
+        ],
+        "fr": [
+          "bauingenieur-in-kunstbauten-und-geotechnik-bls-ch"
         ]
       },
       "previousSlugs": [
@@ -2089,12 +2114,12 @@
     },
     {
       "id": "bls-920e975be184",
-      "slug": "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch",
+      "slug": "responsabile-degli-interventi-vigili-del-fuoco-bls-bls-ag-frutigen",
       "slugByLocale": {
         "de": "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch",
-        "it": "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch",
-        "en": "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch",
-        "fr": "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch"
+        "it": "responsabile-degli-interventi-vigili-del-fuoco-bls-bls-ag-frutigen",
+        "en": "incident-response-lead-bls-fire-department-bls-ag-frutigen",
+        "fr": "chef-fe-d-intervention-service-d-incendie-bls-bls-ag-frutigen"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -2102,9 +2127,9 @@
       "title": "Einsatzleiter :in Intervention / Feuerwehr BLS",
       "titleByLocale": {
         "de": "Einsatzleiter :in Intervention / Feuerwehr BLS",
-        "it": "Einsatzleiter :in Intervention / Feuerwehr BLS",
-        "en": "Einsatzleiter :in Intervention / Feuerwehr BLS",
-        "fr": "Einsatzleiter :in Intervention / Feuerwehr BLS"
+        "it": "Responsabile degli interventi / Vigili del fuoco BLS",
+        "en": "Incident Response Lead / BLS Fire Department",
+        "fr": "Chef·fe d’intervention / service d’incendie BLS"
       },
       "description": "Dich braucht es immer dann ganz speziell, wenn etwas nicht exakt nach Plan läuft. Du bist Teil eines gut funktionierenden und eingespielten Teams, welches bei verschiedensten Ereignissen und Notsituation Hilfeleistungen erbringt. Schnelles Erfassen von Situationen sowie folgerichtiges Handeln unter Zeitdruck sind die zentralen Herausforderungen im Einsatz.\n\nDas wartet auf dich:\n\n• Einsatzleitungen auf dem Bahngebiet im Berner Oberland\n\n• Ausrücken im Ereignisfall zum Schutz von Menschen, Tieren, Umwelt und der Bahninfrastruktur\n\n• Koordination von Aktivitäten bei Ereignissen auf der Bahninfrastruktur in Zusammenarbeit mit den Blaulichtorganisationen\n\n• Bereitschaftsdienst im Interventionszentrum Frutigen (24 Stunden vor Ort, auch an Wochenenden)\n\n• Sicherstellung der technischen Einsatzbereitschaft der Schienen- und Strassenfahrzeuge sowie der dazugehörenden Einsatzmaterialien und Ausrüstungen\n\nDas bringst du mit:\n\n• Ausbildung als Einsatzleiter:in Feuerwehr oder Bereitschaft, diese zu absolvieren\n\n• Bereitschaft zur Weiterentwicklung in den Bereichen Feuerwehr und Bahn\n\n• Atemschutztauglichkeit und Einsatzerfahrung\n\n• Hohe Belastbarkeit in physischer und psychischer Hinsicht\n\n• Abgeschlossene technische oder handwerkliche Grundausbildung, beispielsweise in den Bereichen Automation, Elektrik oder Mechanik\n\n• Freude an vielseitigen technischen Aufgaben und am Umgang mit unterschiedlichen Fahrzeugen und Geräten\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Wir fördern eine möglichst flexible Planung deiner Touren und Schichten\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Du hast Freizeit, wenn andere arbeiten. Für Pensen in der Nacht und am Wochenende gibt es Zuschläge.\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen.\n\n• Finanzielle Unterstützung bei externen Weiterbildungen und ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
       "descriptionByLocale": {
@@ -2173,7 +2198,18 @@
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T01:43:24.348Z"
+      "firstSeenAt": "2026-12-18T01:43:24.348Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch"
+        ],
+        "en": [
+          "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch"
+        ],
+        "fr": [
+          "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch"
+        ]
+      }
     },
     {
       "id": "bls-c91b7e2a89ae",

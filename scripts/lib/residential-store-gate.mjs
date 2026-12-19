@@ -178,20 +178,20 @@ export function createResidentialStoreGate({
     /**
      * La richiesta e' nello store e si serve? Non conta hit ne' miss: serve a chi deve decidere PRIMA
      * di una pausa o di un limite di ritmo che una hit non richiede.
-     * @param {{ method?: string, url: string, body?: unknown }} request
+     * @param {{ method?: string, url: string, body?: unknown, storeVariant?: string }} request
      */
-    async serves({ method = 'GET', url, body }) {
+    async serves({ method = 'GET', url, body, storeVariant }) {
       if (!active) return false;
       await load();
       if (!store) return false;
-      const entry = store.entries.get(pageStoreKey({ method, url, body })) ?? null;
+      const entry = store.entries.get(pageStoreKey({ method, url, body, storeVariant })) ?? null;
       return Boolean(entry) && interpret(entry).ok;
     },
     /**
-     * @param {{ tenant?: string, method?: string, url: string, body?: unknown }} request
+     * @param {{ tenant?: string, method?: string, url: string, body?: unknown, storeVariant?: string }} request
      * @returns {Promise<{ hit: boolean, value?: any, entry?: any, complete?: boolean }>}
      */
-    async lookup({ tenant = '', method = 'GET', url, body }) {
+    async lookup({ tenant = '', method = 'GET', url, body, storeVariant }) {
       if (!active) return { hit: false };
       await load();
       if (!store) return { hit: false };
@@ -199,7 +199,7 @@ export function createResidentialStoreGate({
         tenants.add(tenant);
         onHealthy(tenant);
       }
-      const entry = store.entries.get(pageStoreKey({ method, url, body })) ?? null;
+      const entry = store.entries.get(pageStoreKey({ method, url, body, storeVariant })) ?? null;
       const served = entry ? interpret(entry) : { ok: false };
       if (!entry || !served.ok) {
         counters.misses += 1;

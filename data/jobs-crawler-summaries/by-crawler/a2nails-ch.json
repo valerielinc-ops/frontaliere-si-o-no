@@ -1,7 +1,7 @@
 {
   "key": "a2nails-ch",
   "label": "A2 Nails Nyon",
-  "generatedAt": "2026-12-14T23:05:06.656Z",
+  "generatedAt": "2026-12-19T01:15:40.044Z",
   "total": 1,
   "discovered": 4,
   "parsed": 4,
@@ -51,19 +51,20 @@
   "detailCandidates": 4,
   "detailGone": 0,
   "detailRejected": 0,
-  "resurrectedJobs": 0,
+  "resurrectedJobs": 1,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
-  "removedCount": 1,
+  "newCount": 0,
+  "updatedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 165171,
-  "avgDurationMs": 165171,
+  "durationMs": 12206,
+  "avgDurationMs": 12206,
   "durationHistory": [
-    165171
+    12206
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "a2nails-ch-c9d676be7428",
       "slug": "specialista-in-manicure-e-pedicure-a2-nails-nyon-nyon",
@@ -76,7 +77,7 @@
       "url": "https://a2nails.ch/jobs/?lang=ru&utm_source=a2nails_site&utm_medium=organic_site&utm_campaign=hr_site_recruitment_202605&utm_content=ru_home_join_team",
       "source": "A2 Nails Nyon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-14T23:02:26.699Z",
+      "crawledAt": "2026-12-19T01:15:33.512Z",
       "addressLocality": "Nyon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -94,61 +95,12 @@
       "postedDate": "2026-07-29",
       "postingDateSource": "reported",
       "applyUrl": "https://a2nails.ch/jobs/?lang=ru&utm_source=a2nails_site&utm_medium=organic_site&utm_campaign=hr_site_recruitment_202605&utm_content=ru_home_join_team",
-      "needsRetranslation": true,
-      "salaryMin": 60500,
-      "salaryMax": 91500,
-      "salarySource": "estimated",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-13T23:02:26.699Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-07T09:48:11.755Z",
-      "_qualityScore": 93,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
-  "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "a2nails-ch-1352b4d181e6",
-      "slug": "specialista-in-manicure-e-pedicure-a2-nails-nyon-nyon-vaud",
-      "company": "A2 Nails Nyon",
-      "companyKey": "a2nails-ch",
-      "companyDomain": "a2nails.ch",
-      "title": "Spécialiste en manucure et pédicure",
-      "location": "Nyon, Vaud",
-      "canton": "VD",
-      "url": "https://a2nails.ch/jobs/",
-      "source": "A2 Nails Nyon Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:34:43.755Z",
-      "addressLocality": "Nyon",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1260",
-      "streetAddress": "Rue Neuve 14",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-07-29",
-      "postedDate": "2026-07-29",
-      "postingDateSource": "reported",
-      "applyUrl": "https://a2nails.ch/jobs/",
       "firstSeenAt": "2026-11-07T09:48:11.755Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:34:43.755Z",
+      "validThrough": "2027-01-18T01:15:33.512Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -159,6 +111,7 @@
       }
     }
   ],
+  "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "c1f765170a230a88dba65bc043805dac9c0c5591"
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }

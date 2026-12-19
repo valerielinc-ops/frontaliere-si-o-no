@@ -105,9 +105,9 @@ describe('decision-bench', () => {
     expect(lines.join('')).toContain('Nessun caso');
   });
 
-  it('default questions keep the options in the measured order', () => {
+  it('default portal state keeps the measured options in order with unknown appended', () => {
     expect(PORTAL_PAGE_QUESTIONS[0].options.map((option: any) => option.value))
-      .toEqual(['submitted', 'form', 'review', 'error', 'login', 'captcha', 'closed']);
+      .toEqual(['submitted', 'form', 'review', 'error', 'login', 'captcha', 'closed', 'unknown']);
   });
 });
 

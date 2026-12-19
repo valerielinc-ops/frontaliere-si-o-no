@@ -1,7 +1,7 @@
 {
   "crawlerKey": "comuni-ticino",
-  "assembledAt": "2026-12-18T02:11:21.272Z",
-  "runId": "179754131029959021",
+  "assembledAt": "2026-12-19T01:14:27.261Z",
+  "runId": "179763469029960578",
   "jobs": [
     {
       "id": "comune-di-serravalle-713ddeab79",
@@ -32,9 +32,7 @@
         "fr": "Comune di Serravalle info@serravalle.ch Via Orino 11 6713 Malvaglia Municipio 091 870 11 45 C O N CO R SO PER L ’ A SS UN Z I O N E D I UN / A A P PR EN D I STA I M PI EG A TO / A D I CO M M ER CI O PE R I L P ER I O D O 2 02 7 - 2 0 3 0 Il Municipio di Serravalle apre il concorso per l’assunzione di un/a apprendista impiegato/a di commercio per il periodo dal 30 agosto 2027 al 31 agosto 2030. Il rapporto d’impiego si concluderà con la fine del periodo di apprendistato. L’apprendista dovrà frequentare il corso triennale presso la Scuola professionale commerciale.\n\nAl concorso sono ammessi giovani che:\n\n- frequentano, o hanno superato, l’ultimo anno di scuola obbligatoria;\n\n- sono di nazionalità Svizzera o stranieri domiciliati (permesso “C”).\n\nPercorso formativo Durante il tirocinio triennale, l’apprendista avrà l’opportunità di conoscere i diversi settori dell’Amministrazione comunale, svolgendo attività legate allo sportello, al centralino, alla Cancelleria, al Controllo abitanti, all’Agenzia postale e agli altri servizi comunali, acquisendo progressivamente le competenze previste dalla formazione. Requisiti\n\n- entusiasmo nello svolgere attività diverse tra loro;\n\n- disponibilità ad assumersi responsabilità;\n\n- piacere al contatto con le persone e capacità di comunicazione;\n\n- autonomia, affidabilità, disponibilità ed interesse all’apprendimento.\n\nCondizioni salariali Per lo stipendio degli apprendistati facciamo riferimento ai salari applicabili agli apprendisti del Cantone Ticino della Divisione della formazione professionale. (1° anno: chf 650.- / 2° anno: chf 845.- / 3° anno: chf 1'100.-). Candidature Le candidature in busta chiusa con la dicitura esterna “Concorso apprendista” devono essere consegnate entro le ore 16.30 di venerdì 29 gennaio 2027 corredate dai seguenti documenti:\n\n- lettera di presentazione con motivazione e curriculum vitae con fotografia;\n\n- attestato scolastico finale 3a media e attestati intermedi o finali della 4a media;\n\n- autocertificazione sullo stato di salute da scaricare dal nostro sito.\n\nNon verranno considerate le candidature inviate per e-mail o che non adempiono i requisiti richiesti. L’assunzione avverrà ad esclusivo giudizio del Municipio. Il Municipio Serravalle, 17 dicembre 2027"
       },
       "requirements": [],
-      "requirementsByLocale": {
-        "it": []
-      },
+      "requirementsByLocale": {},
       "location": "Serravalle",
       "canton": "TI",
       "addressLocality": "Malvaglia",
@@ -59,8 +57,23 @@
       "source": "Comune di Serravalle Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-18T02:08:18.634Z",
+      "crawledAt": "2026-12-19T01:11:06.784Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "concorso-assunzione-apprendista-2027-2030-serravalle"
+        ],
+        "de": [
+          "concorso-assunzione-apprendista-2027-2030-serravalle"
+        ],
+        "fr": [
+          "concorso-assunzione-apprendista-2027-2030-serravalle"
+        ]
+      },
+      "previousSlugs": [
+        "concorso-assunzione-apprendista-2027-2030-serravalle"
+      ],
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-18T02:08:18.634Z",
       "salaryMin": 41600,
       "salaryMax": 63000,
       "salarySource": "estimated",
@@ -75,28 +88,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T02:08:18.634Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "concorso-assunzione-apprendista-2027-2030-serravalle"
-        ],
-        "de": [
-          "concorso-assunzione-apprendista-2027-2030-serravalle"
-        ],
-        "fr": [
-          "concorso-assunzione-apprendista-2027-2030-serravalle"
-        ]
-      }
+      "validThroughSource": "source"
     },
     {
       "id": "comune-di-chiasso-38ce90ed04",
       "slug": "incarico-temporaneo-rinnovabile-educatrice-educatore-ufficio-servizi-attivita-chiasso",
       "slugByLocale": {
         "it": "incarico-temporaneo-rinnovabile-educatrice-educatore-ufficio-servizi-attivita-chiasso",
-        "en": "incarico-temporaneo-rinnovabile-educatrice-educatore-ufficio-servizi-attivita-chiasso",
-        "de": "incarico-temporaneo-rinnovabile-educatrice-educatore-ufficio-servizi-attivita-chiasso",
-        "fr": "incarico-temporaneo-rinnovabile-educatrice-educatore-ufficio-servizi-attivita-chiasso"
+        "en": "temporary-renewable-assignment-educator-services-office-social-and-youth-activities-comune-di-chiasso-chiasso",
+        "de": "befristeter-verlangerbarer-auftrag-erzieherin-erzieher-im-amt-fur-dienstleistungen-soziale-aktivitaten-und-jugend-comune",
+        "fr": "engagement-temporaire-renouvelable-educatrice-educateur-bureau-des-services-des-activites-sociales-et-de-la-jeunesse"
       },
       "company": "Comune di Chiasso",
       "companyKey": "comune-di-chiasso",
@@ -106,21 +107,19 @@
       "title": "Incarico temporaneo, rinnovabile, Educatrice/Educatore Ufficio Servizi, attività sociali e giovani",
       "titleByLocale": {
         "it": "Incarico temporaneo, rinnovabile, Educatrice/Educatore Ufficio Servizi, attività sociali e giovani",
-        "en": "Incarico temporaneo, rinnovabile, Educatrice/Educatore Ufficio Servizi, attività sociali e giovani",
-        "de": "Incarico temporaneo, rinnovabile, Educatrice/Educatore Ufficio Servizi, attività sociali e giovani",
-        "fr": "Incarico temporaneo, rinnovabile, Educatrice/Educatore Ufficio Servizi, attività sociali e giovani"
+        "en": "Temporary, renewable assignment, Educator, Services Office, social and youth activities",
+        "de": "Befristeter, verlängerbarer Auftrag, Erzieherin/Erzieher im Amt für Dienstleistungen, soziale Aktivitäten und Jugend",
+        "fr": "Engagement temporaire, renouvelable, éducatrice/éducateur, Bureau des services, des activités sociales et de la jeunesse"
       },
-      "description": "A.P. n. 153/2026 Chiasso, 11 dicembre 2026 Ris. mun. 1475/9 dicembre 2026 Municipio Piazza Col C. Bernasconi 1 6830 Chiasso Tel. +41 (58) 122 48 21 CONCORSO PER UN INCARICO TEMPORANEO PER 12 MESI, RIN- NOVABILE, QUALE EDUCA- TRICE/EDUCATORE AL 100 % PRESSO L’UFFICIO SERVIZI, AT- TIVITÀ SOCIALI E GIOVANI IL MUNICIPIO DI CHIASSO apre il concorso per un incarico di un anno rinnovabile, per un’educatrice o un educatore al 100% presso l’Ufficio Servizi, attività sociali e giovani del Comune di Chiasso.\n\nRequisiti:\n\nComune di Chiasso o“% licenza universitaria o diploma SUPSI in campo sociale; attitudine al lavoro in un piccolo team; capacità di gestire in modo autonomo il lavoro; solida esperienza nell’ambito del reinserimento socio-professionale; conoscenza del mercato del lavoro; conoscenza della rete sociale cantonale; predisposizione ai contatti con il pubblico; buona conoscenza delle lingue nazionali; auspicata cittadinanza svizzera. o“ °,Od . .,% ., Dod .dv ®dv % Od d\n\nMansioni:\n\naccompagnare utenti in situazione di fragilità sociale nelle attività di utilità pubblica; analizzare, e rafforzare le competenze degli utenti; promuovere il miglioramento dell’autoefficacia (self-efficacy) tramite un per- corso di consapevolezza e co-costruzione di un bilancio di competenze; contribuire alla co-costruzione degli obiettivi socio-lavorativi realistici e mi- surabili; sostenere gli utenti nella gestione delle difficoltà e nella prevenzione dell’ab- bandono dei percorsi; creare un bacino di aziende sensibili ai temi dell'inserimento ai fini dell’as- sunzione; sostenere i datori di lavoro nel percorso di inserimento lavorativo. Stipendio: classi dalla 13 alla 15 del Regolamento organico dei collaboratori del Comune di Chiasso (ROC), al 100 %: minimo fr. 80'120.--, massimo fr. 105'565.-- tredicesima compresa. Entrata in servizio: da concordare.\n\nLe domande, corredate dai seguenti documenti:\n\n- curriculum vitae, __\n\n- certificati di studioe gi lavoro\n\nernasconi f Confederazione Svizzera Tel. +41 ISS 102 A II Cantone Ticino Città dell'energia [@JESS) Comune di Chiasso Pagina 2 di 2 - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario canto- nale per i dipendenti dello Stato), * - autocertificazione sullo stato di salute (v. questionario cantonale per i dipendenti dello Stato),* - fotografia formato passaporto, dovranno pervenire alla Cancelleria comunale di Chiasso, Piazza Col. C. Bernasconi 1, 6830 Chiasso, in busta chiusa, con la dicitura esterna “Concorso educatrice/educatore al 100 %”, entro il giorno di: martedì, 29 dicembre 2026, alle ore 16.30. Il presente bando di concorso è scaricabile dal sito web del Comune: www.chiasso.ch 0 può essere richiesto presso la Cancelleria comunale di Chiasso. Il Municipio ha la facoltà di procedere ad una preselezione dei candidati, per la convoca- zione alle audizioni di quelli considerati più idonei. L'assunzione avverrà ad esclusivo giudizio del Municipio, che si riserva di intraprendere le modalità di assunzione più appropriate, unitamente alla facoltà di non procedere all’as- sunzione qualora non ci fosse alcun candidato idoneo, come pure a ritirare e annullare il concorso in ogni momento. Le candidature con documentazione incompleta oppure prive dei requisiti richiesti non verranno prese in considerazione. Il Municipio non potrà, in nessun caso, considerare offerte di concorso che per tardiva trasmissione postale o di terzi dovessero giungere alla Cancelleria comunale dopo l’ora indicata del giorno di scadenza. Non saranno ritenuti valevoli offerte e documenti di concorso trasmessi via e-mail.\n\n* è possibile scaricare questi documenti da www.chiasso.ch (An.ministrazione + Concorsi\n\ne Assunzioni). PER IL MUNICIPIO, sl la Segretaria comunale a.i.: : Avv. Laura Cafhevese Piazza Col C. Bernasconi 1 Confederazione Svizzera Tel. +41 OO dara Cantone Ticino Città dell'energia [@JEBS)",
+      "description": "A.P. n. 153/2026 Chiasso, 11 dicembre 2026 Ris. mun. 1475/9 dicembre 2026 Municipio Piazza Col C. Bernasconi 1 6830 Chiasso Tel. +41 (58) 122 48 21 CONCORSO PER UN INCARICO TEMPORANEO PER 12 MESI, RIN- NOVABILE, QUALE EDUCA- TRICE/EDUCATORE AL 100 % PRESSO L’UFFICIO SERVIZI, AT- TIVITÀ SOCIALI E GIOVANI IL MUNICIPIO DI CHIASSO apre il concorso per un incarico di un anno rinnovabile, per un’educatrice o un educatore al 100% presso l’Ufficio Servizi, attività sociali e giovani del Comune di Chiasso.\n\nRequisiti:\n\nComune di Chiasso o“% licenza universitaria o diploma SUPSI in campo sociale; attitudine al lavoro in un piccolo team; capacità di gestire in modo autonomo il lavoro; solida esperienza nell’ambito del reinserimento socio-professionale; conoscenza del mercato del lavoro; conoscenza della rete sociale cantonale; predisposizione ai contatti con il pubblico; buona conoscenza delle lingue nazionali; auspicata cittadinanza svizzera. o“ °,Od..,%., Dod.dv ®dv % Od d\n\nMansioni:\n\naccompagnare utenti in situazione di fragilità sociale nelle attività di utilità pubblica; analizzare, e rafforzare le competenze degli utenti; promuovere il miglioramento dell’autoefficacia (self-efficacy) tramite un per- corso di consapevolezza e co-costruzione di un bilancio di competenze; contribuire alla co-costruzione degli obiettivi socio-lavorativi realistici e mi- surabili; sostenere gli utenti nella gestione delle difficoltà e nella prevenzione dell’ab- bandono dei percorsi; creare un bacino di aziende sensibili ai temi dell'inserimento ai fini dell’as- sunzione; sostenere i datori di lavoro nel percorso di inserimento lavorativo. Stipendio: classi dalla 13 alla 15 del Regolamento organico dei collaboratori del Comune di Chiasso (ROC), al 100 %: minimo fr. 80'120.--, massimo fr. 105'565.-- tredicesima compresa. Entrata in servizio: da concordare.\n\nLe domande, corredate dai seguenti documenti:\n\n- curriculum vitae, __\n\n- certificati di studioe gi lavoro\n\nernasconi f Confederazione Svizzera Tel. +41 ISS 102 A II Cantone Ticino Città dell'energia [@JESS) Comune di Chiasso Pagina 2 di 2 - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario canto- nale per i dipendenti dello Stato), * - autocertificazione sullo stato di salute (v. questionario cantonale per i dipendenti dello Stato),* - fotografia formato passaporto, dovranno pervenire alla Cancelleria comunale di Chiasso, Piazza Col. C. Bernasconi 1, 6830 Chiasso, in busta chiusa, con la dicitura esterna “Concorso educatrice/educatore al 100 %”, entro il giorno di: martedì, 29 dicembre 2026, alle ore 16.30. Il presente bando di concorso è scaricabile dal sito web del Comune: www.chiasso.ch 0 può essere richiesto presso la Cancelleria comunale di Chiasso. Il Municipio ha la facoltà di procedere ad una preselezione dei candidati, per la convoca- zione alle audizioni di quelli considerati più idonei. L'assunzione avverrà ad esclusivo giudizio del Municipio, che si riserva di intraprendere le modalità di assunzione più appropriate, unitamente alla facoltà di non procedere all’as- sunzione qualora non ci fosse alcun candidato idoneo, come pure a ritirare e annullare il concorso in ogni momento. Le candidature con documentazione incompleta oppure prive dei requisiti richiesti non verranno prese in considerazione. Il Municipio non potrà, in nessun caso, considerare offerte di concorso che per tardiva trasmissione postale o di terzi dovessero giungere alla Cancelleria comunale dopo l’ora indicata del giorno di scadenza. Non saranno ritenuti valevoli offerte e documenti di concorso trasmessi via e-mail.\n\n* è possibile scaricare questi documenti da www.chiasso.ch (An.ministrazione + Concorsi\n\ne Assunzioni). PER IL MUNICIPIO, sl la Segretaria comunale a.i.:: Avv. Laura Cafhevese Piazza Col C. Bernasconi 1 Confederazione Svizzera Tel. +41 OO dara Cantone Ticino Città dell'energia [@JEBS)",
       "descriptionByLocale": {
-        "it": "A.P. n. 153/2026 Chiasso, 11 dicembre 2026 Ris. mun. 1475/9 dicembre 2026 Municipio Piazza Col C. Bernasconi 1 6830 Chiasso Tel. +41 (58) 122 48 21 CONCORSO PER UN INCARICO TEMPORANEO PER 12 MESI, RIN- NOVABILE, QUALE EDUCA- TRICE/EDUCATORE AL 100 % PRESSO L’UFFICIO SERVIZI, AT- TIVITÀ SOCIALI E GIOVANI IL MUNICIPIO DI CHIASSO apre il concorso per un incarico di un anno rinnovabile, per un’educatrice o un educatore al 100% presso l’Ufficio Servizi, attività sociali e giovani del Comune di Chiasso.\n\nRequisiti:\n\nComune di Chiasso o“% licenza universitaria o diploma SUPSI in campo sociale; attitudine al lavoro in un piccolo team; capacità di gestire in modo autonomo il lavoro; solida esperienza nell’ambito del reinserimento socio-professionale; conoscenza del mercato del lavoro; conoscenza della rete sociale cantonale; predisposizione ai contatti con il pubblico; buona conoscenza delle lingue nazionali; auspicata cittadinanza svizzera. o“ °,Od . .,% ., Dod .dv ®dv % Od d\n\nMansioni:\n\naccompagnare utenti in situazione di fragilità sociale nelle attività di utilità pubblica; analizzare, e rafforzare le competenze degli utenti; promuovere il miglioramento dell’autoefficacia (self-efficacy) tramite un per- corso di consapevolezza e co-costruzione di un bilancio di competenze; contribuire alla co-costruzione degli obiettivi socio-lavorativi realistici e mi- surabili; sostenere gli utenti nella gestione delle difficoltà e nella prevenzione dell’ab- bandono dei percorsi; creare un bacino di aziende sensibili ai temi dell'inserimento ai fini dell’as- sunzione; sostenere i datori di lavoro nel percorso di inserimento lavorativo. Stipendio: classi dalla 13 alla 15 del Regolamento organico dei collaboratori del Comune di Chiasso (ROC), al 100 %: minimo fr. 80'120.--, massimo fr. 105'565.-- tredicesima compresa. Entrata in servizio: da concordare.\n\nLe domande, corredate dai seguenti documenti:\n\n- curriculum vitae, __\n\n- certificati di studioe gi lavoro\n\nernasconi f Confederazione Svizzera Tel. +41 ISS 102 A II Cantone Ticino Città dell'energia [@JESS) Comune di Chiasso Pagina 2 di 2 - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario canto- nale per i dipendenti dello Stato), * - autocertificazione sullo stato di salute (v. questionario cantonale per i dipendenti dello Stato),* - fotografia formato passaporto, dovranno pervenire alla Cancelleria comunale di Chiasso, Piazza Col. C. Bernasconi 1, 6830 Chiasso, in busta chiusa, con la dicitura esterna “Concorso educatrice/educatore al 100 %”, entro il giorno di: martedì, 29 dicembre 2026, alle ore 16.30. Il presente bando di concorso è scaricabile dal sito web del Comune: www.chiasso.ch 0 può essere richiesto presso la Cancelleria comunale di Chiasso. Il Municipio ha la facoltà di procedere ad una preselezione dei candidati, per la convoca- zione alle audizioni di quelli considerati più idonei. L'assunzione avverrà ad esclusivo giudizio del Municipio, che si riserva di intraprendere le modalità di assunzione più appropriate, unitamente alla facoltà di non procedere all’as- sunzione qualora non ci fosse alcun candidato idoneo, come pure a ritirare e annullare il concorso in ogni momento. Le candidature con documentazione incompleta oppure prive dei requisiti richiesti non verranno prese in considerazione. Il Municipio non potrà, in nessun caso, considerare offerte di concorso che per tardiva trasmissione postale o di terzi dovessero giungere alla Cancelleria comunale dopo l’ora indicata del giorno di scadenza. Non saranno ritenuti valevoli offerte e documenti di concorso trasmessi via e-mail.\n\n* è possibile scaricare questi documenti da www.chiasso.ch (An.ministrazione + Concorsi\n\ne Assunzioni). PER IL MUNICIPIO, sl la Segretaria comunale a.i.: : Avv. Laura Cafhevese Piazza Col C. Bernasconi 1 Confederazione Svizzera Tel. +41 OO dara Cantone Ticino Città dell'energia [@JEBS)",
+        "it": "A.P. n. 153/2026 Chiasso, 11 dicembre 2026 Ris. mun. 1475/9 dicembre 2026 Municipio Piazza Col C. Bernasconi 1 6830 Chiasso Tel. +41 (58) 122 48 21 CONCORSO PER UN INCARICO TEMPORANEO PER 12 MESI, RIN- NOVABILE, QUALE EDUCA- TRICE/EDUCATORE AL 100 % PRESSO L’UFFICIO SERVIZI, AT- TIVITÀ SOCIALI E GIOVANI IL MUNICIPIO DI CHIASSO apre il concorso per un incarico di un anno rinnovabile, per un’educatrice o un educatore al 100% presso l’Ufficio Servizi, attività sociali e giovani del Comune di Chiasso.\n\nRequisiti:\n\nComune di Chiasso o“% licenza universitaria o diploma SUPSI in campo sociale; attitudine al lavoro in un piccolo team; capacità di gestire in modo autonomo il lavoro; solida esperienza nell’ambito del reinserimento socio-professionale; conoscenza del mercato del lavoro; conoscenza della rete sociale cantonale; predisposizione ai contatti con il pubblico; buona conoscenza delle lingue nazionali; auspicata cittadinanza svizzera. o“ °,Od..,%., Dod.dv ®dv % Od d\n\nMansioni:\n\naccompagnare utenti in situazione di fragilità sociale nelle attività di utilità pubblica; analizzare, e rafforzare le competenze degli utenti; promuovere il miglioramento dell’autoefficacia (self-efficacy) tramite un per- corso di consapevolezza e co-costruzione di un bilancio di competenze; contribuire alla co-costruzione degli obiettivi socio-lavorativi realistici e mi- surabili; sostenere gli utenti nella gestione delle difficoltà e nella prevenzione dell’ab- bandono dei percorsi; creare un bacino di aziende sensibili ai temi dell'inserimento ai fini dell’as- sunzione; sostenere i datori di lavoro nel percorso di inserimento lavorativo. Stipendio: classi dalla 13 alla 15 del Regolamento organico dei collaboratori del Comune di Chiasso (ROC), al 100 %: minimo fr. 80'120.--, massimo fr. 105'565.-- tredicesima compresa. Entrata in servizio: da concordare.\n\nLe domande, corredate dai seguenti documenti:\n\n- curriculum vitae, __\n\n- certificati di studioe gi lavoro\n\nernasconi f Confederazione Svizzera Tel. +41 ISS 102 A II Cantone Ticino Città dell'energia [@JESS) Comune di Chiasso Pagina 2 di 2 - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario canto- nale per i dipendenti dello Stato), * - autocertificazione sullo stato di salute (v. questionario cantonale per i dipendenti dello Stato),* - fotografia formato passaporto, dovranno pervenire alla Cancelleria comunale di Chiasso, Piazza Col. C. Bernasconi 1, 6830 Chiasso, in busta chiusa, con la dicitura esterna “Concorso educatrice/educatore al 100 %”, entro il giorno di: martedì, 29 dicembre 2026, alle ore 16.30. Il presente bando di concorso è scaricabile dal sito web del Comune: www.chiasso.ch 0 può essere richiesto presso la Cancelleria comunale di Chiasso. Il Municipio ha la facoltà di procedere ad una preselezione dei candidati, per la convoca- zione alle audizioni di quelli considerati più idonei. L'assunzione avverrà ad esclusivo giudizio del Municipio, che si riserva di intraprendere le modalità di assunzione più appropriate, unitamente alla facoltà di non procedere all’as- sunzione qualora non ci fosse alcun candidato idoneo, come pure a ritirare e annullare il concorso in ogni momento. Le candidature con documentazione incompleta oppure prive dei requisiti richiesti non verranno prese in considerazione. Il Municipio non potrà, in nessun caso, considerare offerte di concorso che per tardiva trasmissione postale o di terzi dovessero giungere alla Cancelleria comunale dopo l’ora indicata del giorno di scadenza. Non saranno ritenuti valevoli offerte e documenti di concorso trasmessi via e-mail.\n\n* è possibile scaricare questi documenti da www.chiasso.ch (An.ministrazione + Concorsi\n\ne Assunzioni). PER IL MUNICIPIO, sl la Segretaria comunale a.i.:: Avv. Laura Cafhevese Piazza Col C. Bernasconi 1 Confederazione Svizzera Tel. +41 OO dara Cantone Ticino Città dell'energia [@JEBS)",
         "en": "A.P. n. 153/2026 Chiasso, 11 dicembre 2026 Ris. mun. 1475/9 dicembre 2026 Municipio Piazza Col C. Bernasconi 1 6830 Chiasso Tel. +41 (58) 122 48 21 CONCORSO PER UN INCARICO TEMPORANEO PER 12 MESI, RIN- NOVABILE, QUALE EDUCA- TRICE/EDUCATORE AL 100 % PRESSO L’UFFICIO SERVIZI, AT- TIVITÀ SOCIALI E GIOVANI IL MUNICIPIO DI CHIASSO apre il concorso per un incarico di un anno rinnovabile, per un’educatrice o un educatore al 100% presso l’Ufficio Servizi, attività sociali e giovani del Comune di Chiasso.\n\nRequisiti:\n\nComune di Chiasso o“% licenza universitaria o diploma SUPSI in campo sociale; attitudine al lavoro in un piccolo team; capacità di gestire in modo autonomo il lavoro; solida esperienza nell’ambito del reinserimento socio-professionale; conoscenza del mercato del lavoro; conoscenza della rete sociale cantonale; predisposizione ai contatti con il pubblico; buona conoscenza delle lingue nazionali; auspicata cittadinanza svizzera. o“ °,Od . .,% ., Dod .dv ®dv % Od d\n\nMansioni:\n\naccompagnare utenti in situazione di fragilità sociale nelle attività di utilità pubblica; analizzare, e rafforzare le competenze degli utenti; promuovere il miglioramento dell’autoefficacia (self-efficacy) tramite un per- corso di consapevolezza e co-costruzione di un bilancio di competenze; contribuire alla co-costruzione degli obiettivi socio-lavorativi realistici e mi- surabili; sostenere gli utenti nella gestione delle difficoltà e nella prevenzione dell’ab- bandono dei percorsi; creare un bacino di aziende sensibili ai temi dell'inserimento ai fini dell’as- sunzione; sostenere i datori di lavoro nel percorso di inserimento lavorativo. Stipendio: classi dalla 13 alla 15 del Regolamento organico dei collaboratori del Comune di Chiasso (ROC), al 100 %: minimo fr. 80'120.--, massimo fr. 105'565.-- tredicesima compresa. Entrata in servizio: da concordare.\n\nLe domande, corredate dai seguenti documenti:\n\n- curriculum vitae, __\n\n- certificati di studioe gi lavoro\n\nernasconi f Confederazione Svizzera Tel. +41 ISS 102 A II Cantone Ticino Città dell'energia [@JESS) Comune di Chiasso Pagina 2 di 2 - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario canto- nale per i dipendenti dello Stato), * - autocertificazione sullo stato di salute (v. questionario cantonale per i dipendenti dello Stato),* - fotografia formato passaporto, dovranno pervenire alla Cancelleria comunale di Chiasso, Piazza Col. C. Bernasconi 1, 6830 Chiasso, in busta chiusa, con la dicitura esterna “Concorso educatrice/educatore al 100 %”, entro il giorno di: martedì, 29 dicembre 2026, alle ore 16.30. Il presente bando di concorso è scaricabile dal sito web del Comune: www.chiasso.ch 0 può essere richiesto presso la Cancelleria comunale di Chiasso. Il Municipio ha la facoltà di procedere ad una preselezione dei candidati, per la convoca- zione alle audizioni di quelli considerati più idonei. L'assunzione avverrà ad esclusivo giudizio del Municipio, che si riserva di intraprendere le modalità di assunzione più appropriate, unitamente alla facoltà di non procedere all’as- sunzione qualora non ci fosse alcun candidato idoneo, come pure a ritirare e annullare il concorso in ogni momento. Le candidature con documentazione incompleta oppure prive dei requisiti richiesti non verranno prese in considerazione. Il Municipio non potrà, in nessun caso, considerare offerte di concorso che per tardiva trasmissione postale o di terzi dovessero giungere alla Cancelleria comunale dopo l’ora indicata del giorno di scadenza. Non saranno ritenuti valevoli offerte e documenti di concorso trasmessi via e-mail.\n\n* è possibile scaricare questi documenti da www.chiasso.ch (An.ministrazione + Concorsi\n\ne Assunzioni). PER IL MUNICIPIO, sl la Segretaria comunale a.i.: : Avv. Laura Cafhevese Piazza Col C. Bernasconi 1 Confederazione Svizzera Tel. +41 OO dara Cantone Ticino Città dell'energia [@JEBS)",
         "de": "A.P. n. 153/2026 Chiasso, 11 dicembre 2026 Ris. mun. 1475/9 dicembre 2026 Municipio Piazza Col C. Bernasconi 1 6830 Chiasso Tel. +41 (58) 122 48 21 CONCORSO PER UN INCARICO TEMPORANEO PER 12 MESI, RIN- NOVABILE, QUALE EDUCA- TRICE/EDUCATORE AL 100 % PRESSO L’UFFICIO SERVIZI, AT- TIVITÀ SOCIALI E GIOVANI IL MUNICIPIO DI CHIASSO apre il concorso per un incarico di un anno rinnovabile, per un’educatrice o un educatore al 100% presso l’Ufficio Servizi, attività sociali e giovani del Comune di Chiasso.\n\nRequisiti:\n\nComune di Chiasso o“% licenza universitaria o diploma SUPSI in campo sociale; attitudine al lavoro in un piccolo team; capacità di gestire in modo autonomo il lavoro; solida esperienza nell’ambito del reinserimento socio-professionale; conoscenza del mercato del lavoro; conoscenza della rete sociale cantonale; predisposizione ai contatti con il pubblico; buona conoscenza delle lingue nazionali; auspicata cittadinanza svizzera. o“ °,Od . .,% ., Dod .dv ®dv % Od d\n\nMansioni:\n\naccompagnare utenti in situazione di fragilità sociale nelle attività di utilità pubblica; analizzare, e rafforzare le competenze degli utenti; promuovere il miglioramento dell’autoefficacia (self-efficacy) tramite un per- corso di consapevolezza e co-costruzione di un bilancio di competenze; contribuire alla co-costruzione degli obiettivi socio-lavorativi realistici e mi- surabili; sostenere gli utenti nella gestione delle difficoltà e nella prevenzione dell’ab- bandono dei percorsi; creare un bacino di aziende sensibili ai temi dell'inserimento ai fini dell’as- sunzione; sostenere i datori di lavoro nel percorso di inserimento lavorativo. Stipendio: classi dalla 13 alla 15 del Regolamento organico dei collaboratori del Comune di Chiasso (ROC), al 100 %: minimo fr. 80'120.--, massimo fr. 105'565.-- tredicesima compresa. Entrata in servizio: da concordare.\n\nLe domande, corredate dai seguenti documenti:\n\n- curriculum vitae, __\n\n- certificati di studioe gi lavoro\n\nernasconi f Confederazione Svizzera Tel. +41 ISS 102 A II Cantone Ticino Città dell'energia [@JESS) Comune di Chiasso Pagina 2 di 2 - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario canto- nale per i dipendenti dello Stato), * - autocertificazione sullo stato di salute (v. questionario cantonale per i dipendenti dello Stato),* - fotografia formato passaporto, dovranno pervenire alla Cancelleria comunale di Chiasso, Piazza Col. C. Bernasconi 1, 6830 Chiasso, in busta chiusa, con la dicitura esterna “Concorso educatrice/educatore al 100 %”, entro il giorno di: martedì, 29 dicembre 2026, alle ore 16.30. Il presente bando di concorso è scaricabile dal sito web del Comune: www.chiasso.ch 0 può essere richiesto presso la Cancelleria comunale di Chiasso. Il Municipio ha la facoltà di procedere ad una preselezione dei candidati, per la convoca- zione alle audizioni di quelli considerati più idonei. L'assunzione avverrà ad esclusivo giudizio del Municipio, che si riserva di intraprendere le modalità di assunzione più appropriate, unitamente alla facoltà di non procedere all’as- sunzione qualora non ci fosse alcun candidato idoneo, come pure a ritirare e annullare il concorso in ogni momento. Le candidature con documentazione incompleta oppure prive dei requisiti richiesti non verranno prese in considerazione. Il Municipio non potrà, in nessun caso, considerare offerte di concorso che per tardiva trasmissione postale o di terzi dovessero giungere alla Cancelleria comunale dopo l’ora indicata del giorno di scadenza. Non saranno ritenuti valevoli offerte e documenti di concorso trasmessi via e-mail.\n\n* è possibile scaricare questi documenti da www.chiasso.ch (An.ministrazione + Concorsi\n\ne Assunzioni). PER IL MUNICIPIO, sl la Segretaria comunale a.i.: : Avv. Laura Cafhevese Piazza Col C. Bernasconi 1 Confederazione Svizzera Tel. +41 OO dara Cantone Ticino Città dell'energia [@JEBS)",
         "fr": "A.P. n. 153/2026 Chiasso, 11 dicembre 2026 Ris. mun. 1475/9 dicembre 2026 Municipio Piazza Col C. Bernasconi 1 6830 Chiasso Tel. +41 (58) 122 48 21 CONCORSO PER UN INCARICO TEMPORANEO PER 12 MESI, RIN- NOVABILE, QUALE EDUCA- TRICE/EDUCATORE AL 100 % PRESSO L’UFFICIO SERVIZI, AT- TIVITÀ SOCIALI E GIOVANI IL MUNICIPIO DI CHIASSO apre il concorso per un incarico di un anno rinnovabile, per un’educatrice o un educatore al 100% presso l’Ufficio Servizi, attività sociali e giovani del Comune di Chiasso.\n\nRequisiti:\n\nComune di Chiasso o“% licenza universitaria o diploma SUPSI in campo sociale; attitudine al lavoro in un piccolo team; capacità di gestire in modo autonomo il lavoro; solida esperienza nell’ambito del reinserimento socio-professionale; conoscenza del mercato del lavoro; conoscenza della rete sociale cantonale; predisposizione ai contatti con il pubblico; buona conoscenza delle lingue nazionali; auspicata cittadinanza svizzera. o“ °,Od . .,% ., Dod .dv ®dv % Od d\n\nMansioni:\n\naccompagnare utenti in situazione di fragilità sociale nelle attività di utilità pubblica; analizzare, e rafforzare le competenze degli utenti; promuovere il miglioramento dell’autoefficacia (self-efficacy) tramite un per- corso di consapevolezza e co-costruzione di un bilancio di competenze; contribuire alla co-costruzione degli obiettivi socio-lavorativi realistici e mi- surabili; sostenere gli utenti nella gestione delle difficoltà e nella prevenzione dell’ab- bandono dei percorsi; creare un bacino di aziende sensibili ai temi dell'inserimento ai fini dell’as- sunzione; sostenere i datori di lavoro nel percorso di inserimento lavorativo. Stipendio: classi dalla 13 alla 15 del Regolamento organico dei collaboratori del Comune di Chiasso (ROC), al 100 %: minimo fr. 80'120.--, massimo fr. 105'565.-- tredicesima compresa. Entrata in servizio: da concordare.\n\nLe domande, corredate dai seguenti documenti:\n\n- curriculum vitae, __\n\n- certificati di studioe gi lavoro\n\nernasconi f Confederazione Svizzera Tel. +41 ISS 102 A II Cantone Ticino Città dell'energia [@JESS) Comune di Chiasso Pagina 2 di 2 - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario canto- nale per i dipendenti dello Stato), * - autocertificazione sullo stato di salute (v. questionario cantonale per i dipendenti dello Stato),* - fotografia formato passaporto, dovranno pervenire alla Cancelleria comunale di Chiasso, Piazza Col. C. Bernasconi 1, 6830 Chiasso, in busta chiusa, con la dicitura esterna “Concorso educatrice/educatore al 100 %”, entro il giorno di: martedì, 29 dicembre 2026, alle ore 16.30. Il presente bando di concorso è scaricabile dal sito web del Comune: www.chiasso.ch 0 può essere richiesto presso la Cancelleria comunale di Chiasso. Il Municipio ha la facoltà di procedere ad una preselezione dei candidati, per la convoca- zione alle audizioni di quelli considerati più idonei. L'assunzione avverrà ad esclusivo giudizio del Municipio, che si riserva di intraprendere le modalità di assunzione più appropriate, unitamente alla facoltà di non procedere all’as- sunzione qualora non ci fosse alcun candidato idoneo, come pure a ritirare e annullare il concorso in ogni momento. Le candidature con documentazione incompleta oppure prive dei requisiti richiesti non verranno prese in considerazione. Il Municipio non potrà, in nessun caso, considerare offerte di concorso che per tardiva trasmissione postale o di terzi dovessero giungere alla Cancelleria comunale dopo l’ora indicata del giorno di scadenza. Non saranno ritenuti valevoli offerte e documenti di concorso trasmessi via e-mail.\n\n* è possibile scaricare questi documenti da www.chiasso.ch (An.ministrazione + Concorsi\n\ne Assunzioni). PER IL MUNICIPIO, sl la Segretaria comunale a.i.: : Avv. Laura Cafhevese Piazza Col C. Bernasconi 1 Confederazione Svizzera Tel. +41 OO dara Cantone Ticino Città dell'energia [@JEBS)"
       },
       "requirements": [],
-      "requirementsByLocale": {
-        "it": []
-      },
+      "requirementsByLocale": {},
       "location": "Chiasso",
       "canton": "TI",
       "addressLocality": "Chiasso",
@@ -145,8 +144,23 @@
       "source": "Comune di Chiasso Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-18T02:08:18.634Z",
+      "crawledAt": "2026-12-19T01:11:06.784Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "incarico-temporaneo-rinnovabile-educatrice-educatore-ufficio-servizi-attivita-chiasso"
+        ],
+        "de": [
+          "incarico-temporaneo-rinnovabile-educatrice-educatore-ufficio-servizi-attivita-chiasso"
+        ],
+        "fr": [
+          "incarico-temporaneo-rinnovabile-educatrice-educatore-ufficio-servizi-attivita-chiasso"
+        ]
+      },
+      "previousSlugs": [
+        "incarico-temporaneo-rinnovabile-educatrice-educatore-ufficio-servizi-attivita-chiasso"
+      ],
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-18T02:08:18.634Z",
       "salaryMin": 49500,
       "salaryMax": 75000,
       "salarySource": "estimated",
@@ -161,8 +175,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T02:08:18.634Z"
+      "validThroughSource": "source"
     },
     {
       "id": "comune-di-faido-a6efb93625",
@@ -218,7 +231,7 @@
       "source": "Comune di Faido Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-18T02:08:18.634Z",
+      "crawledAt": "2026-12-19T01:11:06.784Z",
       "previousSlugs": [
         "assistente-capo-ufficio-tecnico-comunale-utc-faido"
       ],
@@ -304,7 +317,7 @@
       "source": "Comune di Gordola Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-18T02:08:18.634Z",
+      "crawledAt": "2026-12-19T01:11:06.784Z",
       "previousSlugsByLocale": {
         "it": [
           "capo-squadra-gordola"
@@ -393,7 +406,7 @@
       "source": "Comune di Chiasso Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-18T02:08:18.634Z",
+      "crawledAt": "2026-12-19T01:11:06.784Z",
       "previousSlugsByLocale": {
         "it": [
           "segretario-a-comunale-chiasso"
@@ -412,78 +425,6 @@
         "segretario-a-comunale-chiasso"
       ],
       "firstSeenAt": "2026-12-03T09:33:49.911Z",
-      "salaryMin": 49500,
-      "salaryMax": 75000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 75000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
-    },
-    {
-      "id": "comune-di-massagno-d5a4657ee9",
-      "slug": "personale-per-la-casa-anziani-girasole-massagno",
-      "slugByLocale": {
-        "it": "personale-per-la-casa-anziani-girasole-massagno",
-        "en": "staff-for-girasole-nursing-home-comune-di-massagno-massagno",
-        "de": "personal-fur-das-altersheim-girasole-comune-di-massagno-massagno",
-        "fr": "personnel-pour-la-casa-anziani-girasole-comune-di-massagno-massagno"
-      },
-      "company": "Comune di Massagno",
-      "companyKey": "comune-di-massagno",
-      "municipalityKey": "comune-di-massagno",
-      "companyDomain": "massagno.ch",
-      "companyDomainSource": "ticino-comuni-registry",
-      "title": "Personale per la Casa anziani Girasole",
-      "titleByLocale": {
-        "it": "Personale per la Casa anziani Girasole",
-        "en": "Staff for Girasole nursing home",
-        "de": "Personal für das Altersheim Girasole",
-        "fr": "Personnel pour la Casa anziani Girasole"
-      },
-      "description": "Comune di Massagno Casella Postale 6908 Massagno T 091 960 35 11 comune@massagno.ch Massagno, 5 febbraio 2026 Ris. mun. 26.01.2026 Avviso di concorso Il Municipio di Massagno apre il concorso generale per l‘assunzione del seguente personale per la Casa anziani Girasole per l’anno 2026: infermieri/e (diploma CH o riconosciuto CRS); operatori/trici sociosanitari/e (con AFC); assistenti/e, addetti/e, ausiliari/e alle cure (con diploma/certificato CH o equivalente); cuochi/che; animatori/trici; ausiliari/e di cucina; ausiliari/e di economia domestica; apprendisti/e addetti/e alle cure sociosanitarie; apprendisti/e operatori/trici sociosanitari/e; alle condizioni del Regolamento organico dei dipendenti della Casa per anziani medicalizzata (ROD CA) e del relativo capitolato ottenibile presso la Casa anziani Girasole o sul sito internet Le candidature dovranno essere inoltrate preferibilmente tramite e-mail all’indirizzo info@girasolemassagno.ch oppure tramite posta alla Segreteria della Casa anziani Girasole, Via Giuseppe Motta 64, CP 8043, 6908 Massagno, con l’indicazione per quale funzione si concorre, entro e non oltre venerdì 18 dicembre 2026 alle ore 16:00. Per il Municipio\n\nLa Sindaca: Il Segretario:\n\nSimona Rusconi Christian Barelli",
-      "descriptionByLocale": {
-        "it": "Comune di Massagno Casella Postale 6908 Massagno T 091 960 35 11 comune@massagno.ch Massagno, 5 febbraio 2026 Ris. mun. 26.01.2026 Avviso di concorso Il Municipio di Massagno apre il concorso generale per l‘assunzione del seguente personale per la Casa anziani Girasole per l’anno 2026: infermieri/e (diploma CH o riconosciuto CRS); operatori/trici sociosanitari/e (con AFC); assistenti/e, addetti/e, ausiliari/e alle cure (con diploma/certificato CH o equivalente); cuochi/che; animatori/trici; ausiliari/e di cucina; ausiliari/e di economia domestica; apprendisti/e addetti/e alle cure sociosanitarie; apprendisti/e operatori/trici sociosanitari/e; alle condizioni del Regolamento organico dei dipendenti della Casa per anziani medicalizzata (ROD CA) e del relativo capitolato ottenibile presso la Casa anziani Girasole o sul sito internet Le candidature dovranno essere inoltrate preferibilmente tramite e-mail all’indirizzo info@girasolemassagno.ch oppure tramite posta alla Segreteria della Casa anziani Girasole, Via Giuseppe Motta 64, CP 8043, 6908 Massagno, con l’indicazione per quale funzione si concorre, entro e non oltre venerdì 18 dicembre 2026 alle ore 16:00. Per il Municipio\n\nLa Sindaca: Il Segretario:\n\nSimona Rusconi Christian Barelli",
-        "en": "Municipality of Massagno PO Box 6908 Massagno T 091 960 35 11 comune@massagno.ch Massagno, 5 February 2026 Res. mun. 01.26.2026 Competition notice The Municipality of Massagno opens the general competition for the hiring of the following staff for the Girasole elderly home for the year 2026: nurses (CH diploma or CRS recognized); social and health workers (with AFC); assistants, workers, care auxiliaries (with CH diploma/certificate or equivalent); cooks; entertainers; kitchen assistants; home economics assistants; apprentices assigned to social and health care; apprentices in social and health care workers; under the conditions of the Organic Regulations of the employees of the Medicalized Home for the Elderly (ROD CA) and the relevant specifications which can be obtained from the Home for the Elderly Girasole or on the website. Applications must preferably be sent by e-mail to the address info@girasolemassagno.ch or by post to the Secretariat of the Home for the Elderly Girasole, Via Giuseppe Motta 64, CP 8043, 6908 Massagno, with the indication for which function one is applying, no later than Friday December 18, 2026 at 4:00 pm. For the Town Hall\n\nThe Mayor: The Secretary:\n\nSimona Rusconi Christian Barelli",
-        "de": "Gemeinde Massagno Postfach 6908 Massagno T 091 960 35 11 comune@massagno.ch Massagno, 5. Februar 2026 Res. mun. 26.01.2026 Bekanntmachung des Wettbewerbs Die Gemeinde Massagno eröffnet den allgemeinen Wettbewerb für die Einstellung des folgenden Personals für das Seniorenheim Girasole für das Jahr 2026: Krankenpfleger (CH-Diplom oder CRS-anerkannt); Sozial- und Gesundheitspersonal (mit AFC); Assistenten, Arbeiter, Pflegehilfskräfte (mit CH-Diplom/Zeugnis oder Äquivalent); Köche; Entertainer; Küchenhilfen; Hauswirtschaftsassistenten; Auszubildende im Sozial- und Gesundheitswesen; Auszubildende im Sozial- und Gesundheitswesen; unter den Bedingungen der Bio-Verordnung der Mitarbeiter des Medicalized Home for the Elderly (ROD CA) und der entsprechenden Spezifikationen, die im Home for the Elderly Girasole oder auf der Website erhältlich sind. Bewerbungen müssen vorzugsweise per E-Mail an die Adresse info@girasolemassagno.ch oder per Post an das Sekretariat des Seniorenheims Girasole, Via Giuseppe Motta 64, CP 8043, 6908 Massagno, mit Angabe der Funktion, für die man sich bewirbt, bis spätestens Freitag, 18. Dezember 2026, 16:00 Uhr gesendet werden. Für das Rathaus\n\nDer Bürgermeister: Der Sekretär:\n\nSimona Rusconi Christian Barelli",
-        "fr": "Commune de Massagno Case postale 6908 Massagno T 091 960 35 11 comune@massagno.ch Massagno, le 5 février 2026 Rés. mun. 26.01.2026 Avis de concours La Commune de Massagno ouvre le concours général pour l'embauche du personnel suivant pour la maison de retraite Girasole pour l'année 2026 : infirmiers (diplôme CH ou CRS reconnus) ; les travailleurs sociaux et sanitaires (avec AFC) ; assistants, ouvriers, aides-soignants (avec diplôme/certificat CH ou équivalent) ; cuisiniers; artistes du spectacle; aides-cuisiniers; assistants en économie domestique; les apprentis affectés aux services sociaux et sanitaires ; apprentis travailleurs sociaux et sanitaires; dans les conditions du Règlement Organique des salariés de l'Espace Médicalisé pour Personnes Âgées (ROD CA) et du cahier des charges y afférent qui peut être obtenu auprès de l'Espace pour Personnes Âgées Girasole ou sur le site Internet. Les candidatures doivent être envoyées de préférence par e-mail à l'adresse info@girasolemassagno.ch ou par courrier au Secrétariat de la Maison pour Personnes Âgées Girasole, Via Giuseppe Motta 64, CP 8043, 6908 Massagno, en indiquant la fonction pour laquelle on postule, au plus tard le vendredi 18 décembre 2026 à 16h00. Pour la mairie\n\nLe Maire : Le Secrétaire :\n\nSimona RusconiChristian Barelli"
-      },
-      "requirements": [],
-      "requirementsByLocale": {},
-      "location": "Massagno",
-      "canton": "TI",
-      "addressLocality": "Massagno",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6900",
-      "streetAddress": "Via Motta 53",
-      "category": "public-admin",
-      "sector": "Amministrazione pubblica",
-      "employmentType": "FULL_TIME",
-      "contract": "full-time",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-02-05",
-      "postedDate": "2026-02-05",
-      "postingDateSource": "reported",
-      "validThrough": "2026-12-18T23:59:59.999Z",
-      "url": "https://www.massagno.ch/Avviso-di-concorso-generale-per-l-assunzione-di-personale-per-la-Casa-anziani-Girasole-8ca46200?i=1",
-      "pdfUrl": "https://www.massagno.ch/Avviso-di-concorso-generale-per-l-assunzione-di-personale-per-la-Casa-anziani-Girasole-8ca46200?i=1",
-      "applyUrl": "https://www.massagno.ch/Avviso-di-concorso-generale-per-l-assunzione-di-personale-per-la-Casa-anziani-Girasole-8ca46200?i=1",
-      "source": "Comune di Massagno Dedicated Parser (albo + PDF)",
-      "sourceCrawler": "comuni-ticino",
-      "sourceLang": "it",
-      "crawledAt": "2026-12-18T02:08:18.634Z",
-      "firstSeenAt": "2026-10-31T22:00:21.787Z",
       "salaryMin": 49500,
       "salaryMax": 75000,
       "salarySource": "estimated",
@@ -554,7 +495,7 @@
       "source": "Comune di Chiasso Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-18T02:08:18.634Z",
+      "crawledAt": "2026-12-19T01:11:06.784Z",
       "firstSeenAt": "2026-10-31T22:00:21.787Z",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -601,9 +542,7 @@
         "fr": "CAPITOLATO DI CONCORSO PER L’ASSUNZIONE DI UN/A APPRENDISTA IMPIEGATO/A DI COMMERCIO AFC NB: la terminologia usata al maschile è altrettanto valida al femminile Il Municipio di Agno apre il concorso per l’assunzione di un/a Apprendista Impiegato/a di commercio AFC (ramo Amministrazione pubblica) presso l’Amministrazione comunale alle condizioni del relativo Regolamento Organico dei Dipendenti del Comune (ROD).\n\nRequisiti formali e attitudinali:\n\n- cittadinanza svizzera, riservata l’applicazione dell’Accordo sulla libera circolazione\n\ndelle persone tra la Svizzera e l’UE (ALC);\n\n- interesse e motivazione verso la formazione e il lavoro;\n\n- buone capacità relazionali;\n\n- buone capacità comunicative;\n\n- entusiasmo nello svolgere attività diverse tra loro;\n\n- disponibilità ad assumersi responsabilità;\n\n- condotta e applicazione scolastiche complessivamente soddisfacenti;\n\n- affidabilità, disponibilità, puntualità e discrezione;\n\n- conoscenza dei principali programmi informatici (pacchetto MS Office, ambiente\n\nWindows, ecc.);\n\n- idoneità a svolgere le mansioni previste dalla formazione;\n\n- disponibilità a svolgere uno stage / una prova pratica.\n\nDocumenti da produrre:\n\n- lettera motivazionale manoscritta;\n\n- curriculum vitae;\n\n- copia del documento d’identità;\n\n- copia del permesso, se stranieri;\n\n- fotografia formato passaporto;\n\n- per chi stesse frequentando la quarta media: Dichiarazione sul profitto scolastico\n\n(reperibile presso la segreteria della scuola) e copia dell’attestato scolastico (pagella) dell’anno scolastico precedente;\n\n- per chi avesse già terminato la scuola dell’obbligo: copia di tutti gli attestati scolastici\n\n(pagelle) di tutti gli anni di scuola media;\n\n- questionario (autocertificazione) relativo al casellario giudiziale per l’assunzione alle\n\ndipendenze del comune (può essere richiesto alla Cancelleria comunale di Agno - tel. 091/612.23.23 - o scaricato dal sito www.agno.ch) sottoscritto dai genitori o dal rappresentante legale se minorenne;\n\n- questionario (autocertificazione) sullo stato di salute (può essere richiesto alla\n\nCancelleria comunale di Agno - tel. 091/612.23.23 - o scaricato dal sito www.agno.ch) sottoscritto dai genitori o dal rappresentante legale se minorenne;\n\n- eventuali attestati di stage, esperienze lavorative o attività extrascolastiche svolti.\n\nEntrata in servizio L’inizio del contratto di formazione è previsto per il 1° agosto 2027 o data da concordare. Condizioni salariali Lo stipendio degli apprendistati è stabilito facendo riferimento ai salari applicabili agli apprendisti del Cantone Ticino della Divisione della formazione professionale. Presentazione delle offerte e scadenza del concorso Le offerte dovranno pervenire alla Cancelleria comunale di Agno, in busta chiusa e con la dicitura esterna “Concorso apprendista di commercio”, entro le ore 11.45 di mercoledì 17 febbraio 2027. Il Municipio non terrà in considerazione offerte che dovessero giungere alla Cancelleria comunale dopo la data e/o l’orario indicati, trasmesse per fax o via e-mail. Il mittente si assume la responsabilità per il recapito entro la scadenza del concorso. Non sono pure prese in considerazione le candidature incomplete dei documenti richiesti o che non rispondono ai requisiti formali e attitudinali richiesti. Condizioni generali\n\n- Il Municipio si riserva la possibilità di annullare il concorso in qualsiasi momento, sia\n\nqualora le candidature pervenute non dovessero soddisfare i requisiti posti nel bando di concorso, sia per altri motivi, come pure di richiedere ulteriori documenti durante il processo di selezione e/o al momento dell’assunzione;\n\n- la decisione di assunzione avverrà ad esclusivo e insindacabile giudizio del Municipio;\n\n- durata della formazione: 3 anni, a partire dall’anno scolastico 2027/2028;\n\n- nel corso della formazione è prevista una rotazione nei vari Settori\n\ndell’Amministrazione comunale;\n\n- in caso di risultati scolastici/lavorativi insufficienti, il Municipio deciderà se l’apprendista\n\npotrà continuare il tirocinio. Una decisione negativa equivarrà allo scioglimento anticipato del contratto di tirocinio;\n\n- al termine del periodo di apprendistato cesserà il rapporto di lavoro;\n\n- sarà data preferenza a candidati domiciliati nel comune di Agno;\n\n- il Municipio offrirebbe per questa posizione, a chi ne possiede i requisiti e manifesta\n\ninteresse, la possibilità di intraprendere il percorso per il conseguimento della maturità professionale parallelamente all’apprendistato, secondo le condizioni previste dal sistema formativo cantonale. Informazioni Ulteriori informazioni possono essere richieste al signor Davide Ferranti, Segretario comunale, tel. 091/612.23.23, email comuneagno@agno.ch. IL MUNICIPIO 6982 Agno, 17 dicembre 2026"
       },
       "requirements": [],
-      "requirementsByLocale": {
-        "it": []
-      },
+      "requirementsByLocale": {},
       "location": "Agno",
       "canton": "TI",
       "addressLocality": "Agno",
@@ -628,8 +567,23 @@
       "source": "Comune di Agno Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-18T02:08:18.634Z",
+      "crawledAt": "2026-12-19T01:11:06.784Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "apprendista-impiegato-a-commercio-agno"
+        ],
+        "de": [
+          "apprendista-impiegato-a-commercio-agno"
+        ],
+        "fr": [
+          "apprendista-impiegato-a-commercio-agno"
+        ]
+      },
+      "previousSlugs": [
+        "apprendista-impiegato-a-commercio-agno"
+      ],
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-18T02:08:18.634Z",
       "salaryMin": 41600,
       "salaryMax": 63000,
       "salarySource": "estimated",
@@ -644,19 +598,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T02:08:18.634Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "apprendista-impiegato-a-commercio-agno"
-        ],
-        "de": [
-          "apprendista-impiegato-a-commercio-agno"
-        ],
-        "fr": [
-          "apprendista-impiegato-a-commercio-agno"
-        ]
-      }
+      "validThroughSource": "source"
     },
     {
       "id": "comune-di-capriasca-c793610d9f",
@@ -712,7 +654,7 @@
       "source": "Comune di Capriasca Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-18T02:08:18.634Z",
+      "crawledAt": "2026-12-19T01:11:06.784Z",
       "previousSlugs": [
         "apprendista-di-commercio-afc-capriasca"
       ],
@@ -798,7 +740,7 @@
       "source": "Comune di Capriasca Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-18T02:08:18.634Z",
+      "crawledAt": "2026-12-19T01:11:06.784Z",
       "previousSlugs": [
         "apprendista-operatore-di-edifici-e-infrastrutture-afc-servizi-generali-capriasca"
       ],
@@ -884,7 +826,7 @@
       "source": "Comune di Collina d'Oro Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-18T02:08:18.634Z",
+      "crawledAt": "2026-12-19T01:11:06.784Z",
       "firstSeenAt": "2026-10-31T22:00:21.787Z",
       "salaryMin": 41600,
       "salaryMax": 63000,

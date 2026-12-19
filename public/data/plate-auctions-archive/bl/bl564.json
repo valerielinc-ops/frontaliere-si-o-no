@@ -12,20 +12,20 @@
       "listingType": "auction",
       "vehicleType": "car",
       "auctionStatus": "closed",
-      "currentBidChf": 9001,
+      "currentBidChf": 10001,
       "startingPriceChf": 1920,
-      "bidCount": 8,
+      "bidCount": 12,
       "minimumIncrementChf": 1,
       "endsAt": "2026-11-22T19:00:00.000Z",
       "closedAt": "2026-11-22T19:00:00.000Z",
       "officialAuctionUrl": "https://eauktion.bl.ch/ecari-auction/ui/app/init",
       "officialDetailUrl": "https://eauktion.bl.ch/ecari-auction/ui/app/details/app?id=1174",
-      "sourceFetchedAt": "2026-11-22T06:44:52.307Z",
-      "lastVerifiedAt": "2026-11-22T06:44:52.307Z",
+      "sourceFetchedAt": "2026-11-22T17:47:06.849Z",
+      "lastVerifiedAt": "2026-11-22T17:47:06.849Z",
       "firstSeenAt": "2026-11-16T22:03:35.347Z",
-      "lastSeenAt": "2026-11-22T06:44:52.307Z",
+      "lastSeenAt": "2026-11-22T17:47:06.849Z",
       "dataConfidence": "partial",
-      "rawSnapshotHash": "714fe62a2a71"
+      "rawSnapshotHash": "6ff2fb35984f"
     }
   ]
 }

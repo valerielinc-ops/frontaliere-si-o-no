@@ -191,8 +191,8 @@
       "slugByLocale": {
         "fr": "business-intelligence-manager-a-100-en-cdi-hopital-la-tour-meyrin",
         "it": "business-intelligence-manager-a-100-en-cdi-hopital-la-tour-meyrin",
-        "en": "business-intelligence-manager-a-100-en-cdi-hopital-la-tour-meyrin",
-        "de": "business-intelligence-manager-a-100-en-cdi-hopital-la-tour-meyrin"
+        "en": "business-intelligence-manager-full-time-permanent-contract-hopital-de-la-tour-meyrin",
+        "de": "business-intelligence-manager-in-vollzeit-mit-unbefristetem-arbeitsvertrag-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -200,9 +200,9 @@
       "title": "Business Intelligence Manager à 100 % en CDI",
       "titleByLocale": {
         "fr": "Business Intelligence Manager à 100 % en CDI",
-        "it": "Business Intelligence Manager à 100 % en CDI",
-        "en": "Business Intelligence Manager à 100 % en CDI",
-        "de": "Business Intelligence Manager à 100 % en CDI"
+        "it": "Business Intelligence Manager al 100% a tempo indeterminato",
+        "en": "Business Intelligence Manager, full-time, permanent contract",
+        "de": "Business Intelligence Manager in Vollzeit mit unbefristetem Arbeitsvertrag"
       },
       "description": "L’Hôpital de La Tour est un établissement de soins aigus de haut niveau, privé, indépendant et à dimension humaine. Ancré dans sa mission de restaurer la meilleure qualité de vie possible pour ses patients, l’Hôpital de La Tour place l’amélioration continue, l’excellence médicale et l’accompagnement de ses collaborateurs au cœur de ses priorités. L’institution emploie plus de 1’200 collaborateurs, représentant plus de 60 métiers, et collabore avec plus de 550 médecins agréés.\n\nNous recrutons un/e\n\nBusiness Intelligence Manager à 100 % (ref : 2029) en CDI\n\nVous souhaitez conjuguer expertise BI, proximité avec les métiers et impact stratégique dans un environnement en pleine transformation ?\n\nCréée il y a six ans, la fonction Business Intelligence de l’Hôpital de La Tour accompagne aujourd’hui plus de 100 utilisateurs au moyen de plus de 100 tableaux de bord , alimentés par une douzaine de systèmes sources.\n\nLa fonction entre dans une nouvelle phase de son développement : migration de la plateforme de données, renforcement des données externes, analyses prédictives et création d’un portail destiné aux médecins.\n\nVous êtes l’interlocuteur ou l’interlocutrice privilégié·e de l’institution sur les sujets BI . Vous assurez la continuité de l’unité tout en structurant son évolution et en renforçant la place de la data dans les processus décisionnels.\n\nVotre rôle\n\nÀ l’interface entre stratégie, technologie et métiers, vous pilotez une activité BI à fort impact et transformez les données en leviers concrets d’aide à la décision.\n\nPilotage et développement de la BI\n\n• Recueillir les besoins des métiers et développer de nouveaux tableaux de bord Power BI en lien avec la stratégie de l’Hôpital.\n\n• Faire évoluer les sources de données avec la DSIO et contribuer à la migration de la plateforme.\n\n• Contribuer au développement des analyses prédictives et du portail médecins.\n\n• Renforcer la structure par le recrutement d’un adjoint et d’un stagiaire.\n\nAnalyse et aide à la décision\n\n• Réaliser des analyses ad hoc et stratégiques, notamment sur la facturation, les flux de patients et l’efficience de la dotation.\n\n• Présenter les analyses aux directions et contribuer au pilotage de l’institution.\n\n• Automatiser les traitements et les productions statistiques, notamment OFS et REKOLE.\n\n• Intervenir sur des domaines variés : finance, facturation, ressources humaines, soins stationnaires et ambulatoires, pharmacie, codage médical, achats, qualité et médico-technique.\n\nGouvernance et qualité des données\n\n• Gérer les droits d’accès et la sécurité des données : groupes, rôles et filtres par périmètre.\n\n• Assurer la maintenance des tableaux de bord, les contrôles de qualité et les corrections nécessaires.\n\n• Accompagner les utilisateurs dans l’interprétation des données et répondre aux demandes quotidiennes des services.\n\n• Mettre en place un système de ticketing afin de structurer et prioriser les demandes.\n\nPourquoi rejoindre ce projet ?\n\n• Prendre la responsabilité d’une fonction BI déjà solidement implantée dans l’institution.\n\n• Piloter une nouvelle étape de transformation de la plateforme de données.\n\n• Travailler au contact direct de la direction générale, du contrôle de gestion, de la DSIO et des responsables de services.\n\n• Contribuer à des décisions ayant un impact concret sur les activités médicales, administratives et opérationnelles.\n\n• Développer une équipe et structurer durablement l’activité BI.\n\n• Rejoindre un établissement privé, indépendant et à dimension humaine.\n\nVotre profil\n\n• Master ou bachelor universitaire ou HES en informatique, informatique de gestion, statistique, économie ou domaine équivalent.\n\n• Minimum cinq ans d’expérience en business intelligence ou en analyse de données. Une expérience dans le secteur de la santé constitue un atout.\n\n• Maîtrise de SQL et d’un outil de dashboarding tel que Power BI, Qlik, Looker ou Tableau.\n\n• Maîtrise de R ou de Python et bonne maîtrise d’Excel.\n\n• Capacité à comprendre les enjeux métiers et à dialoguer avec des interlocuteurs non spécialistes.\n\n• Rigueur, autonomie, sens des priorités et discrétion.\n\n• Excellente maîtrise du français.\n\nEnvie de faire grandir la BI avec nous ?\n\nRejoignez l’Hôpital de La Tour et contribuez à transformer la donnée en décisions utiles, fiables et porteuses de valeur pour l’ensemble de l’institution.\n\nNous nous réjouissons de découvrir votre candidature.",
       "descriptionByLocale": {
@@ -266,7 +266,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:24:38.324Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:24:38.324Z"
+      "firstSeenAt": "2026-12-18T02:24:38.324Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "business-intelligence-manager-a-100-en-cdi-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "business-intelligence-manager-a-100-en-cdi-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-31768c572652",
@@ -1592,12 +1600,12 @@
     },
     {
       "id": "hopital-la-tour-31fcd0cc71d2",
-      "slug": "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin",
+      "slug": "infermiere-a-presso-il-pronto-soccorso-contratto-a-tempo-indeterminato-all-80-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin",
-        "it": "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin",
-        "en": "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin",
-        "de": "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin"
+        "it": "infermiere-a-presso-il-pronto-soccorso-contratto-a-tempo-indeterminato-all-80-hopital-de-la-tour-meyrin",
+        "en": "nurse-in-the-emergency-department-permanent-contract-at-80-hopital-de-la-tour-meyrin",
+        "de": "krankenpfleger-in-in-der-notaufnahme-unbefristeter-vertrag-zu-80-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -1605,9 +1613,9 @@
       "title": "Infirmier(-ière) au service des Urgences – CDI à 80 %",
       "titleByLocale": {
         "fr": "Infirmier(-ière) au service des Urgences – CDI à 80 %",
-        "it": "Infirmier(-ière) au service des Urgences – CDI à 80 %",
-        "en": "Infirmier(-ière) au service des Urgences – CDI à 80 %",
-        "de": "Infirmier(-ière) au service des Urgences – CDI à 80 %"
+        "it": "Infermiere/a presso il Pronto Soccorso – Contratto a tempo indeterminato all'80%",
+        "en": "Nurse in the Emergency Department – Permanent contract at 80%",
+        "de": "Krankenpfleger/in in der Notaufnahme – Unbefristeter Vertrag zu 80 %"
       },
       "description": "L’Hôpital de La Tour dispose d’un service d’urgences ouvert 24 heures sur 24, 7 jours sur 7 , accueillant des patients de tous âges et présentant des situations cliniques variées, de la consultation ambulatoire à l'urgence vitale.\n\nDoté d'une infrastructure moderne et adaptée, notre service permet d'assurer une prise en charge complète des patients, de leur accueil jusqu'à leur orientation.\n\nIl s'articule autour de trois secteurs complémentaires : une voie aiguë, une voie ambulatoire et une unité d'observation , auxquels s'ajoute un service de consultations post-urgences.\n\nAfin de renforcer notre équipe, nous recherchons un(e) infirmier(-ière) motivé(e), souhaitant évoluer dans un environnement stimulant, où la collaboration, la réactivité et la qualité des soins sont au cœur de notre pratique quotidienne. C'est pourquoi nous recrutons un/e :\n\nInfirmier(-ière) au service des Urgences – CDI à 80 % (ref : 2119)\n\nAu sein d'une équipe pluridisciplinaire, vous contribuez à assurer une prise en charge sécurisée, individualisée et de qualité.\n\nVotre mission :\n\n• Accueillir, évaluer et prendre en charge des patients présentant des situations cliniques de gravité variable.\n\n• Réaliser les soins infirmiers techniques et assurer une surveillance clinique adaptée à l'état de santé des patients.\n\n• Évaluer l'évolution de l'état clinique des patients et anticiper les situations d'urgence.\n\n• Organiser et prioriser les soins en fonction du degré d'urgence et des besoins des patients.\n\n• Accompagner et soutenir les patients et leurs proches, en faisant preuve d'écoute, de bienveillance et de professionnalisme.\n\n• Collaborer étroitement avec les équipes médicales et les différents professionnels de santé pour garantir la continuité et la qualité des soins.\n\n• Assurer des transmissions écrites et orales précises, favorisant la sécurité des prises en charge.\n\n• Participer activement à la dynamique du service, au partage des connaissances et à l'amélioration continue des pratiques professionnelles.\n\nNous recherchons un profil répondant aux critères suivants :\n\n• Bachelor en soins infirmiers ou titre jugé équivalent (reconnaissance Croix-Rouge suisse pour les diplômes étrangers).\n\n• Une expérience au sein d'un service d'urgences constitue un atout.\n\n• Bonne capacité d'analyse clinique, sens des priorités et réactivité face aux situations imprévues.\n\n• Autonomie, rigueur, polyvalence et capacité à s'adapter à un environnement dynamique.\n\n• Esprit d'équipe,sens de la collaboration et excellentes qualités relationnelles.\n\n• Disponibilité pour travailler en horaires irréguliers (jours, nuits et week-ends).\n\nNous vous proposons :\n\n• L'opportunité d'évoluer au sein d'un établissement de pointe, dans un environnement de travail dynamique et varié.\n\n• Une équipe pluridisciplinaire soudée et engagée.\n\n• Un cadre de travail favorisant la collaboration, le partage d'expérience et l'entraide.\n\n• L'opportunité de contribuer activement à l'évolution des pratiques et aux projets du service.\n\n• Des possibilités de formation continue et de perfectionnement professionnel.\n\nType de contrat : Contrat à Durée Indéterminée\n Pourcentage : 80%\n Type d'horaires : Irréguliers : jour/nuit",
       "descriptionByLocale": {
@@ -1671,16 +1679,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:24:38.289Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:24:38.289Z"
+      "firstSeenAt": "2026-12-18T02:24:38.289Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-484615166b02",
-      "slug": "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin",
+      "slug": "farmacista-clinico-a-e-addetto-a-alla-logistica-100-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin",
-        "it": "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin",
-        "en": "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin",
-        "de": "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin"
+        "it": "farmacista-clinico-a-e-addetto-a-alla-logistica-100-hopital-de-la-tour-meyrin",
+        "en": "clinical-and-logistics-pharmacist-100-hopital-de-la-tour-meyrin",
+        "de": "klinischer-klinische-apotheker-in-und-logistik-100-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -1688,9 +1707,9 @@
       "title": "Pharmacien-ne clinicien-ne et logistique 100%",
       "titleByLocale": {
         "fr": "Pharmacien-ne clinicien-ne et logistique 100%",
-        "it": "Pharmacien-ne clinicien-ne et logistique 100%",
-        "en": "Pharmacien-ne clinicien-ne et logistique 100%",
-        "de": "Pharmacien-ne clinicien-ne et logistique 100%"
+        "it": "Farmacista clinico/a e addetto/a alla logistica 100%",
+        "en": "Clinical and Logistics Pharmacist 100%",
+        "de": "Klinischer/Klinische Apotheker/in und Logistik 100 %"
       },
       "description": "L'Hôpital de La Tour réunit le meilleur de deux mondes. La médecine privée dans un environnement qui stimule le développement de la compétence. La pratique indépendante couplée au soutien institutionnel des médecins dans la recherche et la qualité. A l'Hôpital de La Tour, nous aspirons à rassembler les meilleurs talents autour de nos patients, à développer une équipe qui s'inspire de ce qui se fait de mieux dans le monde et à être un lieu de motivation pour les professionnels de la santé qui ont l'ambition de prodiguer des soins chaque jour meilleurs.\n\nAfin de compléter notre Pharmacie nous recrutons un(-e) ;\n\nNous recrutons un/e\n\nPharmacien-ne clinicien-ne et logistique 100% (ref : 2120)\n\nVotre mission :\n\nAu sein d’une équipe de pharmacie dynamique, vous occupez un poste varié en collaboration quotidienne avec les équipes médicosoignantes.\n\nA ce titre vous êtes en charge :\n\n• Pharmacie Clinique / Assistance pharmaceutique\n\nActivités cliniques\n\nCollaboration interdisciplinaire avec les médecins et soignants autour de la prise en charge thérapeutique des patients, éducation thérapeutique des patients\n\nParticipation active à l’optimisation des thérapies médicamenteuses par une présence régulière dans les unités de soins (services de médecine interne et de chirurgie) en tant que « référent métier » pour toutes les questions de l’équipe médico-soignante.\n\nRévision de la pharmacothérapie des traitements des patients de médecine interne générale : bilan de médication, anamnèse médicamenteuse, détection de situations à risque d’évènements indésirables médicamenteux.\n\nRemplacement de la pharmacienne référente de l’organisation et mise en œuvre des consultations pharmaceutiques individualisées adressées aux patients et/ou des aidants dans le cadre de la dispensation des médicaments anticancéreux oraux.\n\n• Sécurité et qualité des soins\n\nPromotion de la sécurité d’utilisation et de l’usage rationnel des médicaments\n\nPrévention des événements indésirables médicamenteux\n\nParticipation à la gestion des risques et à la pharmacovigilance\n\nParamétrage des médicaments dans le système d’information clinique\n\nÉlaboration, mise à jour et diffusion de protocoles thérapeutiques\n\n• Information et formation\n\nCommunication d’informations thérapeutiques : informations (logistiques, pharmaceutiques et cliniques) sur les médicaments aux patients et professionnels médico-soignant\n\nSoutien et conseil pharmaceutique auprès du personnel medico-soignant : réponse aux questions et diffusion d’informations actualisées et indépendantes sur les médicaments\n\nFormation et sensibilisation des équipes soignantes au bon usage du médicament\n\nContribution au renforcement du lien ville–hôpital par la coordination avec d’autres professionnels de santé impliqués dans le parcours du patient\n\n• Assurance Qualité\n\nRédaction et mise à jour des documents qualité\n\nGestion des communications de sécurité (DHPC) et rappels de lots de médicaments\n\nFormation et sensibilisation des collaborateurs aux enjeux qualité\n\nMise en œuvre des audits internes\n\nCollaboration avec le Service Qualité de l’établissement\n\n• Logistique Pharmaceutique\n\nSoutient à la gestion des remplacements des articles et au développement de l’assortiment ; optimisation, remplacement, gestion et communication des ruptures d’approvisionnement\n\nNous recherchons un profil répondant aux critères suivants :\n\n• Diplôme de pharmacien avec titre FPH hospitalier ou clinique ou titre jugé équivalent, expérience aseptique souhaitée\n\n• Une personne rigoureuse, consciencieuse, bienveillante, dotée d’un bon sens de l’organisation et appréciant le travail en équipe\n\n• Maîtrise des outils informatiques de bureautique standards\n\nNous vous proposons :\n\nType de contrat : Contrat à Durée Indéterminée\n Pourcentage : 100%\n Absence d’astreinte le week-end et de garde\n Nous proposons une rémunération attractive ainsi qu’une organisation du travail flexible et confortable qui sera fixée en fonction de vos expériences et de votre profil.",
       "descriptionByLocale": {
@@ -1754,16 +1773,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:24:38.287Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:24:38.287Z"
+      "firstSeenAt": "2026-12-18T02:24:38.287Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-3b5834ae58dd",
-      "slug": "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin",
+      "slug": "farmacista-produzione-e-logistica-contratto-a-tempo-indeterminato-100-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin",
-        "it": "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin",
-        "en": "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin",
-        "de": "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin"
+        "it": "farmacista-produzione-e-logistica-contratto-a-tempo-indeterminato-100-hopital-de-la-tour-meyrin",
+        "en": "production-and-logistics-pharmacist-permanent-contract-full-time-hopital-de-la-tour-meyrin",
+        "de": "pharmazeut-in-produktion-und-logistik-festanstellung-100-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -1771,9 +1801,9 @@
       "title": "Pharmacien(-ne) production et logistique CDI 100%",
       "titleByLocale": {
         "fr": "Pharmacien(-ne) production et logistique CDI 100%",
-        "it": "Pharmacien(-ne) production et logistique CDI 100%",
-        "en": "Pharmacien(-ne) production et logistique CDI 100%",
-        "de": "Pharmacien(-ne) production et logistique CDI 100%"
+        "it": "Farmacista produzione e logistica Contratto a tempo indeterminato 100%",
+        "en": "Production and Logistics Pharmacist Permanent contract, full-time",
+        "de": "Pharmazeut/in Produktion und Logistik Festanstellung 100 %"
       },
       "description": "L'Hôpital de La Tour réunit le meilleur de deux mondes. La médecine privée dans un environnement qui stimule le développement de la compétence. La pratique indépendante couplée au soutien institutionnel des médecins dans la recherche et la qualité. A l'Hôpital de La Tour, nous aspirons à rassembler les meilleurs talents autour de nos patients, à développer une équipe qui s'inspire de ce qui se fait de mieux dans le monde et à être un lieu de motivation pour les professionnels de la santé qui ont l'ambition de prodiguer des soins chaque jour meilleurs.\n\nAfin de compléter notre Pharmacie nous recrutons un(-e) ;\n\nNous recrutons un/e\n\nPharmacien(-ne) production et logistique CDI 100% (ref : 2118)\n\nVotre mission :\n\nAu sein d’une équipe de pharmacie dynamique, vous occupez un poste varié en collaboration quotidienne avec les équipes médicosoignantes.\n\nA ce titre vous êtes en charge ;\n\n• Adjoint du responsable production aseptique\n\nCollaboration interdisciplinaire avec médecins et soignants autour de la prise en charge thérapeutique des patients\n\nDispensation d’informations thérapeutiques : fournir des informations (logistiques, pharmaceutiques et cliniques) sur les médicaments aux patients et professionnels médico-soignant, promouvoir la sécurité d’utilisation des médicaments, l’usage rationnel des médicaments à hauts risques, permettre le développement de la collaboration interprofessionnelle entre médecins, pharmaciens et soignants.\n\nGestion de l’assurance qualité de documents liées à la production aseptique en collaboration avec la responsable de l’assurance qualité de la pharmacie\n\nGestion de la formation continue des collaborateurs de la pharmacie impliqués dans l’activité de production\n\nLibération des productions aseptiques\n\n• Adjoint du responsable de fabrication non stérile\n\nGestion de l’assortiment des préparations (optimisation, remplacement, développement) et encadrement des fabrications non stériles\n\nFormation continue des collaborateurs de la pharmacie\n\nResponsable de libération des productions non-stériles\n\n• Gestion du paramétrage des logiciels de prescription\n\nParamétrage des prescriptibles, protocoles et packs de prescription dans le logiciel de prescription institutionnel\n\n• Pilotage des équipes en charge de la gestion du circuit du médicament\n\nGestion (achat, stockage, délivrance, distribution et élimination) de l’ensemble des médicaments de l’hôpital, y compris les médicaments destinés aux essais cliniques, dans le respect des dispositions légales et des standards de qualité.\n\nGarantie d’un approvisionnement sûr et continu de médicaments dans des situations particulières telles que pénuries, retraits de lot et réclamations, ainsi que la gestion des médicaments d’urgence (antidotes, stocks en cas de catastrophe).\n\nGestion des systèmes de distribution des médicaments, analyse des problématiques touchant au circuit du médicament et élaboration de solutions en collaboration avec les équipes médicales, soignantes et administratives.\n\nParticipation en collaboration avec la Direction financière à l’optimisation de la facturation patient.\n\nNous recherchons un profil répondant aux critères suivants :\n\n• Diplôme de pharmacien avec titre FPH hospitalier ou titre jugé équivalent, expérience aseptique souhaitée\n\n• Une personne rigoureuse, consciencieuse, bienveillante, dotée d’un bon sens de l’organisation et appréciant le travail en équipe\n\n• Maîtrise des outils informatiques de bureautique standards\n\nAvantages divers :\n\n• Absence d’astreinte le week-end et de garde\n\n• Nous proposons une rémunération attractive ainsi qu’une organisation du travail flexible et confortable qui sera fixée en fonction de vos expériences et de votre profil.\n\n• Prime de 13e mois\n\nNous vous proposons :\n\nType de contrat : Contrat à Durée Indéterminée\n Pourcentage : 100%\n Absence d’astreinte le week-end et de garde\n Nous proposons une rémunération attractive ainsi qu’une organisation du travail flexible et confortable qui sera fixée en fonction de vos expériences et de votre profil.",
       "descriptionByLocale": {
@@ -1837,16 +1867,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:24:38.282Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:24:38.282Z"
+      "firstSeenAt": "2026-12-18T02:24:38.282Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-2a91da0585f3",
-      "slug": "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin",
+      "slug": "autotrasportatore-m-f-contratto-a-tempo-indeterminato-al-50-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin",
-        "it": "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin",
-        "en": "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin",
-        "de": "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin"
+        "it": "autotrasportatore-m-f-contratto-a-tempo-indeterminato-al-50-hopital-de-la-tour-meyrin",
+        "en": "carrier-m-f-permanent-contract-at-50-hopital-de-la-tour-meyrin",
+        "de": "transporteur-m-w-unbefristeter-vertrag-zu-50-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -1854,9 +1895,9 @@
       "title": "Transporteur (H/F) - CDI à 50 %",
       "titleByLocale": {
         "fr": "Transporteur (H/F) - CDI à 50 %",
-        "it": "Transporteur (H/F) - CDI à 50 %",
-        "en": "Transporteur (H/F) - CDI à 50 %",
-        "de": "Transporteur (H/F) - CDI à 50 %"
+        "it": "Autotrasportatore (M/F) - Contratto a tempo indeterminato al 50%",
+        "en": "Carrier (M/F) – Permanent contract at 50%",
+        "de": "Transporteur (M/W) – unbefristeter Vertrag zu 50 %"
       },
       "description": "Nous recrutons un/e\n\nTransporteur (H/F) - CDI à 50 % (ref : 2121)\n\nAu sein du département Achats et Supply Chain de l’Hôpital de La Tour, vous intégrerez une équipe dynamique et contribuerez au bon fonctionnement des différents services hospitaliers.\nVous assurerez notamment le transport du matériel entre le bloc opératoire et la stérilisation, ainsi que diverses activités d’approvisionnement et de transport interne.\n\nVotre mission :\n\nDans un environnement hospitalier dynamique, vous assurez le transport sécurisé du matériel stérile et souillé, ainsi que différentes missions d’approvisionnement et de transport interne. À ce titre, vous serez chargé de :\n\n• Acheminer le matériel stérile vers le bloc opératoire.\n\n• Collecter et transporter le matériel souillé jusqu’au service de stérilisation.\n\n• Respecter les circuits propres et sales ainsi que les règles d’hygiène et de sécurité.\n\n• Réapprovisionner les différents services en bouteilles d’eau.\n\n• Réaliser les transports ponctuels demandés par les services en fonction des priorités.\n\n• Participer au bon fonctionnement du service en collaborant avec les différentes équipes.\n\nNous recherchons un profil répondant aux critères suivants :\n\n• Vous disposez idéalement d’une expérience dans une fonction de transporteur ou de chauffeur.\n\n• Vous êtes titulaire d’un permis de conduire.\n\n• Vous avez une bonne condition physique, notamment pour la manutention et le port de charges.\n\n• Vous êtes ponctuel, fiable et rigoureux, avec un bon sens de l’organisation.\n\n• Vous appréciez le travail en équipe, faites preuve de discrétion et savez travailler de façon autonome.\n\n• Une connaissance du milieu hospitalier et des règles d’hygiène est un atout.\n\nNous vous proposons :\n\nType de contrat : Contrat à Durée Indéterminée\n Pourcentage : 50%\nType d'horaires : Du lundi au vendredi, de 16h00 à 20h00\nDate d'entrée : Dès que possible",
       "descriptionByLocale": {
@@ -1920,16 +1961,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:24:38.279Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:24:38.279Z"
+      "firstSeenAt": "2026-12-18T02:24:38.279Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-6a9c02fc848b",
-      "slug": "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin",
+      "slug": "segretaria-medica-in-radiologia-contratto-a-tempo-determinato-di-2-mesi-al-100-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin",
-        "it": "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin",
-        "en": "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin",
-        "de": "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin"
+        "it": "segretaria-medica-in-radiologia-contratto-a-tempo-determinato-di-2-mesi-al-100-hopital-de-la-tour-meyrin",
+        "en": "medical-secretary-in-radiology-fixed-term-contract-for-2-months-at-100-hopital-de-la-tour-meyrin",
+        "de": "medizinische-sekretarin-in-der-radiologie-befristeter-vertrag-2-monate-zu-100-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -1937,9 +1989,9 @@
       "title": "Secrétaire médicale en Radiologie CDMax 2 mois à 100%",
       "titleByLocale": {
         "fr": "Secrétaire médicale en Radiologie CDMax 2 mois à 100%",
-        "it": "Secrétaire médicale en Radiologie CDMax 2 mois à 100%",
-        "en": "Secrétaire médicale en Radiologie CDMax 2 mois à 100%",
-        "de": "Secrétaire médicale en Radiologie CDMax 2 mois à 100%"
+        "it": "Segretaria medica in Radiologia Contratto a tempo determinato di 2 mesi al 100%",
+        "en": "Medical Secretary in Radiology – Fixed-term contract for 2 months at 100%",
+        "de": "Medizinische Sekretärin in der Radiologie Befristeter Vertrag 2 Monate zu 100 %"
       },
       "description": "Au cœur du parcours de soins des patients, notre service de Radiologie joue un rôle essentiel dans le diagnostic et le suivi médical. Il s’appuie sur une collaboration étroite entre médecins, techniciens en radiologie médicale et personnel administratif afin de garantir une prise en charge efficace et de qualité.\n\nDans le cadre d'un remplacement temporaire , nous recrutons un/e\n\nSecrétaire médicale en Radiologie CDMax 2 mois à 100% (ref : 2124)\n\nVotre mission\n\nVous assurez un accueil professionnel et chaleureux des patients et contribuez au bon fonctionnement administratif du service de radiologie.\n\nÀ ce titre, vos principales responsabilités seront :\n\n•\n Accueillir, renseigner et orienter les patients avec professionnalisme et bienveillance.\n\n•\n Assurer la gestion des appels téléphoniques et des demandes de rendez-vous.\n\n•\n Organiser et planifier les examens radiologiques.\n\n•\n Gérer les dossiers administratifs des patients et assurer le suivi des documents.\n\n•\n Collaborer étroitement avec les équipes médicales et soignantes afin de garantir une prise en charge fluide et de qualité.\n\nVotre profil\n\nNous recherchons une personne :\n\n•\n Expérience en secrétariat médical exigé, idéalement en radiologie.\n\n•\n Dotée d’un excellent sens de l’accueil et du service.\n\n•\n Organisée, rigoureuse, réactive et autonome.\n\n•\n À l’aise dans la gestion des priorités et le travail en équipe.\n\n•\n Discrète et respectueuse de la confidentialité des informations médicales.\n\n•\n Disponible immédiatement.\n\nNous vous proposons\n\n•\n Un remplacement de 2 mois à 100 %.\n\n•\n Une prise de poste immédiate.\n\n•\n Un environnement de travail dynamique et stimulant.\n\n•\n Une collaboration au sein d’une équipe engagée et professionnelle.\n\nVous êtes disponible sans délai et souhaitez mettre vos compétences au service d’une équipe dynamique ? Nous nous réjouissons de recevoir votre candidature !",
       "descriptionByLocale": {
@@ -2003,16 +2055,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:24:38.277Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:24:38.277Z"
+      "firstSeenAt": "2026-12-18T02:24:38.277Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-be7316580fa6",
-      "slug": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin",
+      "slug": "infermiere-a-pediatrico-a-in-pediatria-cdm-al-90-8-mesi-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin",
-        "it": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin",
-        "en": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin",
-        "de": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin"
+        "it": "infermiere-a-pediatrico-a-in-pediatria-cdm-al-90-8-mesi-hopital-de-la-tour-meyrin",
+        "en": "paediatric-nurse-90-cdm-8-months-hopital-de-la-tour-meyrin",
+        "de": "kinderkrankenschwester-pfleger-in-der-padiatrie-cdm-zu-90-8-monate-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -2020,9 +2083,9 @@
       "title": "Infirmier-ière puéricultrice en Pédiatrie - CDM à 90% - 8 mois",
       "titleByLocale": {
         "fr": "Infirmier-ière puéricultrice en Pédiatrie - CDM à 90% - 8 mois",
-        "it": "Infirmier-ière puéricultrice en Pédiatrie - CDM à 90% - 8 mois",
-        "en": "Infirmier-ière puéricultrice en Pédiatrie - CDM à 90% - 8 mois",
-        "de": "Infirmier-ière puéricultrice en Pédiatrie - CDM à 90% - 8 mois"
+        "it": "Infermiere/a pediatrico/a in Pediatria - CDM al 90% - 8 mesi",
+        "en": "Paediatric Nurse - 90% CDM - 8 months",
+        "de": "Kinderkrankenschwester/-pfleger in der Pädiatrie – CDM zu 90 % – 8 Monate"
       },
       "description": "Nous recrutons un/e :\nInfirmier-ière puéricultrice en Pédiatrie - CDM à 90% - 8 mois\n\nVotre mission :\n\nDans un établissement de pointe vous occupez un poste varié au sein d'une équipe pluridisciplinaire comprenant des infirmiers(-ères), des aides-soignants(-es), des gynécologues, des pédiatres.\n\nVous devrez assurer l’accueil des enfants et nouveaux-nés atteints de pathologies polyvalentes, dans le cadre d’une prise en charge globale en phase aigüe.\n\nA ce titre vous avez la charge de :\n\n• Accueillir les familles et recueillir les informations concernant le développement et la santé de l’enfant,\n\n• Prodiguer des soins généraux et administration de traitements,\n\n• Gérer les situations d'urgences, pour accompagner les patients et leurs proches, en mettant à contribution vos qualités humaines et techniques,\n\n• Prise en charge de tout nouveau-né à terme ou prématuré (34 semaines min.) nécessitant une surveillance étroite ou des soins spécialisés,\n\n• Favoriser la relation et la communication avec les familles\n\nNous recherchons un profil répondant aux critères suivants :\n\n• 2 à 3 années d'expérience minimum auprès d'une structure hospitalière\n\n• Expérience en pédiatrie exigée/obligatoire\n\n• Diplôme d’Infirmier(-ère) suisse ou au bénéfice d'une reconnaissance de la Croix-Rouge Suisse\n\n• Diplôme en Puériculture, et/ou Néonatologie un réel atout\n\n• La maitrise de l’anglais est un réel atout\n\n• Autonome, bienveillance, polyvalence, capacité d'adaptation, d'organisation et sens des priorités sont des qualités essentielles.\n\nNous vous proposons :\n\nType de contrat : Contrat à Durée Maximale de 8 mois - Pourcentage : 90%\n Type d'horaires : Irréguliers\n Date d'entrée en fonction: Dès que possible",
       "descriptionByLocale": {
@@ -2086,7 +2149,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:24:38.272Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:24:38.272Z"
+      "firstSeenAt": "2026-12-18T02:24:38.272Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-c9a152315ac3",

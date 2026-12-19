@@ -426,6 +426,7 @@ describe('Workday JSON transport', () => {
 
     const parser = createWorkdaySwissParser({
       companyKey: 'testco',
+      countryFacetParameter: 'locationCountry',
       companyName: 'Test Co',
       companyDomain: 'testco.com',
       tenantHost: 'testco.wd3.myworkdayjobs.com',
@@ -463,6 +464,7 @@ describe('Workday JSON transport', () => {
     vi.stubGlobal('fetch', directFetch);
     const parser = createWorkdaySwissParser({
       companyKey: 'testco',
+      countryFacetParameter: 'locationCountry',
       companyName: 'Test Co',
       companyDomain: 'testco.com',
       tenantHost: 'testco.wd3.myworkdayjobs.com',

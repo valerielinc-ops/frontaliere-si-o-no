@@ -1,7 +1,7 @@
 {
   "key": "klinik-susenberg",
   "label": "Klinik Susenberg",
-  "generatedAt": "2026-12-15T15:59:23.805Z",
+  "generatedAt": "2026-12-18T23:03:47.899Z",
   "total": 7,
   "discovered": null,
   "parsed": 7,
@@ -17,27 +17,27 @@
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 42603,
-  "avgDurationMs": 42603,
+  "durationMs": 12264,
+  "avgDurationMs": 12264,
   "durationHistory": [
-    42603
+    12264
   ],
   "newJobs": [],
   "updatedJobs": [
     {
       "id": "klinik-susenberg-52330af58274",
-      "slug": "impiegato-a-accettazione-20-30-klinik-susenberg-zurich",
+      "slug": "addetto-a-accoglienza-20-30-klinik-susenberg-zurich",
       "company": "Klinik Susenberg",
       "companyKey": "klinik-susenberg",
       "companyDomain": "susenbergklinik.ch",
       "title": "Mitarbeiter/-in Empfang, 20% - 30%",
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/04-Mitarbeiterin-Empfang-WoE_20-30_2026-12-09.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T15:58:43.842Z",
+      "crawledAt": "2026-12-18T23:03:35.920Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -61,12 +61,12 @@
       "salaryMax": 38400,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T15:58:43.842Z",
+      "validThrough": "2027-03-15T23:03:35.920Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 95,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
-        "richness": 22,
+        "richness": 18,
         "translation": 25,
         "completeness": 23
       }
@@ -86,7 +86,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/17-AGuS_EBA-70-100-2026-12-02.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T15:58:45.376Z",
+      "crawledAt": "2026-12-18T23:03:37.318Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -110,7 +110,7 @@
       "salaryMax": 134500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T15:58:45.376Z",
+      "validThrough": "2027-03-02T23:03:37.318Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -132,7 +132,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/12-dipl._Pflegefahprson_HF_FH_40_100-2026-12-02.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T15:58:44.951Z",
+      "crawledAt": "2026-12-18T23:03:37.092Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -156,7 +156,7 @@
       "salaryMax": 128000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T15:58:44.951Z",
+      "validThrough": "2027-03-02T23:03:37.092Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -178,7 +178,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/13-Berufsbildner-in_HF_FH-40-60-2026-08-28.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T15:58:44.702Z",
+      "crawledAt": "2026-12-18T23:03:36.849Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -202,7 +202,7 @@
       "salaryMax": 76800,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-14T15:58:44.702Z",
+      "validThrough": "2027-01-17T23:03:36.849Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -225,7 +225,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/13-dipl._Pflegefachperson_HF_FH_mit_Zusatzfunktion_BB_80-100_2026-08-05.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T15:58:44.412Z",
+      "crawledAt": "2026-12-18T23:03:36.600Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -249,7 +249,7 @@
       "salaryMax": 128000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-14T15:58:44.412Z",
+      "validThrough": "2027-01-17T23:03:36.600Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -271,7 +271,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/16-FAGE-BB-80-100-per_sofort_2026-07-02-.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T15:58:44.080Z",
+      "crawledAt": "2026-12-18T23:03:36.462Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -295,7 +295,7 @@
       "salaryMax": 134500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-14T15:58:44.080Z",
+      "validThrough": "2027-01-17T23:03:36.462Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -318,7 +318,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/03-Mitarbeiterin-VerwaltungServices_80-100-2026-11-18.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T15:58:42.356Z",
+      "crawledAt": "2026-12-18T23:03:35.628Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -342,7 +342,7 @@
       "salaryMax": 128000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T15:58:42.356Z",
+      "validThrough": "2027-02-02T23:03:35.628Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -353,5 +353,5 @@
       }
     }
   ],
-  "codeCommit": "410bfb1e3b828b1510568b448f6de50aa95f3d88"
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }

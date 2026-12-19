@@ -69,6 +69,15 @@ describe('JobBoard, two ways to pay', () => {
     expect(source).toContain("trigger={spontaneousOfferOpen ? 'spontaneous' : boardFallbackSingleScreen ? OFFERWALL_FIRST_UNIFIED_TRIGGER : undefined}");
   });
 
+  it('keeps spontaneous offers on the list and waits for the final auth-keyed board', () => {
+    const routeEffect = between('// A treatment click', '// Rewarded treatment clicks');
+    expect(routeEffect).toMatch(/if \([^)]*isSpontaneousJob\(assistedApplicationJob\)[^]*?\) return;\s*openDetail/);
+    const openDetail = between('const openDetail = useCallback', 'const renderJobCard');
+    expect(openDetail).toContain('if (!authResolved || isSpontaneousJob(job)) return;');
+    expect(source).toContain('{spontaneousOfferJsx}');
+    expect(source).toContain('offerReady={authResolved && !newsletterAutologinInFlight && assistedApplicationVariantReady}');
+  });
+
   it('keeps the unavailable Offerwall fallback inline only with the board flag on', () => {
     expect(source).toMatch(/boardFallbackSingleScreen = boardSingleScreen && \(rewardedFallbackOffer \|\| spontaneousOfferOpen\)\s*&& Boolean\(assistedApplicationJob\)/);
     const checkout = between('const autoStartBoardCheckout', 'if (!assistedApplicationJob) {');

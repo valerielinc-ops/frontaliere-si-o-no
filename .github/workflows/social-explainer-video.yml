@@ -161,6 +161,10 @@ jobs:
         uses: ./.github/actions/setup-claude-haiku-fallback
         with:
           codex_auth_json: ${{ secrets.CODEX_AUTH_JSON }}
+          # Owner decision (2026-12-18): high for script writing and meaning checks.
+          # Same-prompt timings: 255 → 67 s and 1624 → 119 s.
+          # The rest of the repo keeps the broker default of max.
+          codex_reasoning_effort: high
 
       # ── Job video: the active jobs dataset (cached like the slide posters) ─
       - name: Compute assemble-jobs cache key

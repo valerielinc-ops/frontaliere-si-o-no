@@ -39,6 +39,23 @@ function tmpEnvFile() {
   return path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'gh-env-')), 'env');
 }
 
+it('reserves high broker effort for the social explainer workflow', () => {
+  const highEffortWorkflows = [];
+  for (const name of fs.readdirSync(path.join(ROOT, '.github/workflows')).filter((file) => file.endsWith('.yml'))) {
+    const source = read(`.github/workflows/${name}`);
+    if (!source.includes('codex_reasoning_effort')) continue;
+    YAML.visit(YAML.parseDocument(source), {
+      Pair(_key, pair) {
+        if (YAML.isScalar(pair.key) && pair.key.value === 'codex_reasoning_effort'
+          && YAML.isScalar(pair.value) && pair.value.value === 'high') {
+          highEffortWorkflows.push(name);
+        }
+      },
+    });
+  }
+  expect(highEffortWorkflows).toEqual(['social-explainer-video.yml']);
+});
+
 describe('SOCIAL_EXPLAINER_MODE', () => {
   it('defaults to off for anything that is not off, dry or live', () => {
     expect(DEFAULT_SOCIAL_EXPLAINER_MODE).toBe('off');

@@ -191,6 +191,11 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
           } : {}),
           // Playwright's Locator.getAttribute is async and resolves null for an absent attribute; the
           // runner reads a link's href and target through it before and after the click.
+          waitFor: async () => {
+            if (!(state.snapshot.links || []).some((candidate: any) => candidate.id === controlId)) {
+              throw new Error('not a visible link');
+            }
+          },
           getAttribute: async (name: string, _options?: unknown) => {
             const control: any = [...(state.snapshot.links || []), ...(state.snapshot.buttons || [])]
               .find((candidate: any) => candidate.id === controlId);
@@ -1977,6 +1982,47 @@ describe('runner final guard across three application stages', () => {
     expect(result.event).toMatchObject({ type: 'submit_handoff' });
     expect(result.event.reason).not.toBe('application_stage_unknown');
     expect(state.snapshot.url).toBe(signInUrl);
+    expect(result.evidence.stopReport.diagnostics.ctaHop).toBeGreaterThan(1);
+    expect(result.evidence.stopReport.diagnostics).not.toHaveProperty('postClickObserved');
+    expect(result.evidence.stopReport.diagnostics.postClickTarget).toBe('unknown');
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it('does not report a click when the selected SuccessFactors link only loads through href fallback', async () => {
+    const applyUrl = 'https://career55.sapsf.eu/career?company=Fixture&career_job_req_id=77123&lang=de_DE&career_ns=job_application';
+    const postingUrl = 'https://jobs.fictional-employer.test/job/customer-success-manager/990021/';
+    const postingRouteProof = { via: 'successfactors', applyUrl, postingUrl };
+    const posting = {
+      ...snapshot(postingUrl, 'Fictional Employer GmbH · Customer Success Manager', []),
+      links: [{ id: 'apply-link', text: 'Postuler »»', href: applyUrl, vacancyContext: 'Fictional Employer GmbH\nCustomer Success Manager' }],
+    };
+    const signIn = {
+      ...snapshot(applyUrl, 'Sign in to continue your application', [{ id: 'sign-in', text: 'Sign in' }]),
+      fields: [
+        { id: 'email', label: 'Email address', kind: 'text', inputType: 'email', required: true },
+        { id: 'password', label: 'Password', kind: 'text', inputType: 'password', required: true },
+      ],
+      passwordVisible: true,
+    };
+    const failedClick = vi.fn(async () => { throw new Error('synthetic click timeout'); });
+    const f = fixture(posting, null, review, null, {
+      applyUrl,
+      postingUrl,
+      postingRouteProof,
+      channelType: 'successfactors',
+      job: { company: 'Fictional Employer GmbH', title: 'Customer Success Manager' },
+      applySnapshot: signIn,
+      buttonTransitions: { '[data-aa-id="apply-link"]': failedClick },
+    });
+
+    const result = await f.run();
+
+    expect(failedClick).toHaveBeenCalledOnce();
+    expect(f.page.goto).toHaveBeenCalledWith(applyUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+    expect(result.event).toMatchObject({ type: 'submit_handoff' });
+    expect(result.evidence.stopReport.diagnostics).not.toHaveProperty('postClickObserved');
+    expect(result.evidence.stopReport.diagnostics.postClickTarget).toBe('unknown');
     expect(f.guard).not.toHaveBeenCalled();
     expect(f.click).not.toHaveBeenCalled();
   });
@@ -2285,6 +2331,7 @@ describe('runner final guard across three application stages', () => {
     const result = await f.run();
 
     expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'posting_mismatch' });
+    expect(result.evidence.stopReport.diagnostics).not.toHaveProperty('postClickObserved');
     expect(f.guard).not.toHaveBeenCalled();
     expect(f.click).not.toHaveBeenCalled();
   });
@@ -2331,6 +2378,24 @@ describe('runner final guard across three application stages', () => {
     expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'portal_control_click_unresolved' });
     expect(result.evidence.controlClickFailure).toEqual({ stage: 'intermediate', outcome: 'pre_dispatch' });
     expect(result.evidence.stopReport.reason).toBe('portal_control_click_unresolved');
+    expect(result.evidence.stopReport.diagnostics).toMatchObject({
+      pageClass: expect.stringMatching(/^(?:form|account|posting|search|receipt|unknown)$/),
+      routeClass: expect.stringMatching(/^(?:application|account|posting|search|other|unknown)$/),
+      postingOwnership: expect.stringMatching(/^(?:bound|unbound|mismatch|unknown)$/),
+      ctaBinding: expect.stringMatching(/^(?:bound|unbound|ambiguous|not_evaluated|unknown)$/),
+      ctaHop: expect.any(Number),
+      ctaPhase: expect.stringMatching(/^(?:cookie_check|entry_selection|after_click|direct_route|unknown)$/),
+      postClickTarget: expect.stringMatching(/^(?:selected_posting|bound_application|mismatch|unknown)$/),
+      fieldCount: expect.any(Number),
+      buttonCount: expect.any(Number),
+      errorCount: expect.any(Number),
+      ctaCandidateCount: expect.any(Number),
+      ctaOwnedCount: expect.any(Number),
+      ctaAmbiguousCount: expect.any(Number),
+    });
+    expect(result.evidence.stopReport.diagnostics.ctaCandidateCount).toBeLessThanOrEqual(30);
+    expect(result.evidence.stopReport.diagnostics).not.toHaveProperty('postClickObserved');
+    expect(JSON.stringify(result.evidence.stopReport.diagnostics)).not.toContain(applyUrl);
     expect(result.evidence.finalOutcomes).toBeUndefined();
   });
 
@@ -3006,6 +3071,7 @@ describe('runner final guard across three application stages', () => {
     const result = await f.run();
 
     expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'posting_mismatch' });
+    expect(result.evidence.stopReport.diagnostics).not.toHaveProperty('postClickObserved');
     expect(f.guard).not.toHaveBeenCalled();
     expect(f.click).not.toHaveBeenCalled();
   });

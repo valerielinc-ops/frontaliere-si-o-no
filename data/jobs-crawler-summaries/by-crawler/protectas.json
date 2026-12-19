@@ -1,31 +1,30 @@
 {
   "key": "protectas",
   "label": "Protectas SA",
-  "generatedAt": "2026-12-15T11:29:20.456Z",
-  "total": 1,
-  "discovered": null,
-  "parsed": 1,
+  "generatedAt": "2026-12-18T23:50:41.948Z",
+  "total": 0,
+  "discovered": 0,
+  "parsed": 0,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 1,
+  "written": 0,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
-  "authoritativeEmptySnapshot": false,
+  "authoritativeEmptySnapshot": true,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 4590,
-  "avgDurationMs": 4590,
+  "removedCount": 1,
+  "unchangedCount": 0,
+  "durationMs": 1907,
+  "avgDurationMs": 1907,
   "durationHistory": [
-    4590
+    1907
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "removedJobs": [
     {
       "id": "protectas-9f5e51eeddc4",
       "slug": "agente-di-sicurezza-ausiliario-contratto-orario-lugano-protectas-ch",
@@ -72,5 +71,6 @@
       }
     }
   ],
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "unchangedJobs": [],
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }
