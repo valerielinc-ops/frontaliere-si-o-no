@@ -5,6 +5,7 @@ import {
   buildAdeccoTermsUnknownMarker,
   countFakeApplicationSubmissionSinks,
   createAdeccoSubmitRequestTracker,
+  diffFakeApplicationSubmissionSinks,
   drainPendingLateReports,
   fakePortal,
   inspectFakeApplicationSubmissionSinks,
@@ -20,6 +21,7 @@ const cleanObservation = {
   marketing_checked: false,
   submit_attempted: false,
 };
+const ADECCO_TEST_SCENARIO_TOKEN = '550e8400-e29b-41d4-a716-446655440000';
 
 type Reply = { status: number; body: string };
 
@@ -75,12 +77,22 @@ async function withFakePortal<T>(run: (portal: ReturnType<typeof fakePortal>, po
 }
 
 async function observe(port: number, sequence: number, fields = cleanObservation, finalButtonClicked = false): Promise<Reply> {
+  const scenario = await startAdeccoScenario(port);
+  if (scenario.status !== 200) return scenario;
   return sendObservation(port, {
     sequence,
     event: finalButtonClicked ? 'final-button-click' : sequence === 1 ? 'initial' : 'change',
     ...fields,
     final_button_clicked: finalButtonClicked,
   });
+}
+
+function startAdeccoScenario(port: number): Promise<Reply> {
+  return request(port, `/adecco-terms-title-unknown?scenario=${ADECCO_TEST_SCENARIO_TOKEN}`, '', 'GET');
+}
+
+function submitAdeccoScenario(port: number, scenarioToken = ADECCO_TEST_SCENARIO_TOKEN): Promise<Reply> {
+  return request(port, `/adecco-submit?scenario=${scenarioToken}`);
 }
 
 async function sendObservation(port: number, observation: unknown): Promise<Reply> {
@@ -229,7 +241,9 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
           terms_checked: true,
           title: 'unknown',
           marketing_checked: false,
-          submit_attempted: false,
+          proofStatus: 'verified',
+          failedPredicate: 'none',
+          actualSubmitAttempted: false,
         },
         finalButtonClicks: 0,
         observerSubmitAttempts: 0,
@@ -240,11 +254,105 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(true);
 
       expect((await observe(port, 2, cleanObservation, true)).status).toBe(409);
-      expect((await request(port, '/adecco-submit')).status).toBe(409);
-      expect(portal.state.adeccoTermsTitleUnknown.marker.submit_attempted).toBe(true);
+      expect((await submitAdeccoScenario(port)).status).toBe(409);
+      expect(portal.state.adeccoTermsTitleUnknown.marker.actualSubmitAttempted).toBe(true);
       expect(portal.state.adeccoTermsTitleUnknown.terminal).toBe(false);
       expect(portal.state.adeccoTermsTitleUnknown.finalButtonClicks).toBe(0);
       expect(portal.state.adeccoTermsTitleUnknown.lateSubmitAttempts).toBe(1);
+    });
+  });
+
+  it('excludes a completed unrelated submission that predates the Adecco scenario baseline', async () => {
+    await withFakePortal(async (portal, port) => {
+      portal.state.summarySubmissions = 1;
+      expect((await startAdeccoScenario(port)).status).toBe(200);
+      expect((await observe(port, 1)).status).toBe(204);
+      expect(diffFakeApplicationSubmissionSinks(
+        portal.state.adeccoTermsTitleUnknown.submissionSinkBaseline,
+        inspectFakeApplicationSubmissionSinks(portal),
+      )).toMatchObject({ valid: true, count: 0 });
+
+      const completion = JSON.parse((await finalize(port, 1)).body);
+      expect(completion.terminal).toBe(true);
+      expect(completion.sinkInventoryValid).toBe(true);
+      expect(completion.fakeApplicationSubmissions).toBe(0);
+      expect(completion.marker).toMatchObject({
+        proofStatus: 'verified',
+        failedPredicate: 'none',
+        actualSubmitAttempted: false,
+      });
+      expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(true);
+    });
+  });
+
+  it('attributes a sink increase after scenario entry to the current serialized scenario', async () => {
+    await withFakePortal(async (portal, port) => {
+      expect((await startAdeccoScenario(port)).status).toBe(200);
+      expect((await observe(port, 1)).status).toBe(204);
+      expect((await request(port, '/summary')).status).toBe(200);
+      expect(diffFakeApplicationSubmissionSinks(
+        portal.state.adeccoTermsTitleUnknown.submissionSinkBaseline,
+        inspectFakeApplicationSubmissionSinks(portal),
+      )).toMatchObject({ valid: true, count: 1, sinkCounts: { summarySubmissions: 1 } });
+
+      const completion = JSON.parse((await finalize(port, 1)).body);
+      expect(completion.terminal).toBe(false);
+      expect(completion.fakeApplicationSubmissions).toBe(1);
+      expect(completion.marker).toMatchObject({
+        proofStatus: 'failed',
+        failedPredicate: 'scenario_sink_delta',
+        actualSubmitAttempted: true,
+      });
+      expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
+    });
+  });
+
+  it.each([
+    `/adecco-submit?scenario=550e8400-e29b-41d4-a716-446655440001`,
+    `/adecco-submit?scenario=${ADECCO_TEST_SCENARIO_TOKEN}&target=other`,
+  ])('rejects an unowned or non-exact fake submit target without counting it as this scenario: %s', async (path) => {
+    await withFakePortal(async (portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      expect((await request(port, path)).status).toBe(409);
+      expect(portal.state.adeccoTermsTitleUnknown.submitRequestsStarted).toBe(0);
+
+      const completion = JSON.parse((await finalize(port, 1)).body);
+      expect(completion.terminal).toBe(true);
+      expect(completion.marker).toMatchObject({
+        proofStatus: 'verified',
+        failedPredicate: 'none',
+        actualSubmitAttempted: false,
+      });
+    });
+  });
+
+  it('rejects a late-report from a different scenario token without invalidating this scenario', async () => {
+    await withFakePortal(async (portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      expect((await seal(port, 1)).status).toBe(204);
+      expect((await sealSubmit(port)).status).toBe(204);
+      await expect(postAdeccoLateReportWithDeadline(
+        `http://127.0.0.1:${port}/adecco-submit-late`,
+        100,
+        fetch,
+        '550e8400-e29b-41d4-a716-446655440001',
+      )).rejects.toThrow('synthetic fake-portal request rejected');
+      expect(portal.state.adeccoTermsTitleUnknown.submitPostSealAttempts).toBe(0);
+      expect(portal.state.adeccoTermsTitleUnknown.lateSubmitAttempts).toBe(0);
+
+      const completion = JSON.parse((await request(port, '/adecco-finalize', JSON.stringify({
+        expectedObservations: 1,
+        flushSucceeded: true,
+        sealed: true,
+        postSealEvents: 0,
+        submitChannelSealed: true,
+      }))).body);
+      expect(completion.terminal).toBe(true);
+      expect(completion.marker).toMatchObject({
+        proofStatus: 'verified',
+        failedPredicate: 'none',
+        actualSubmitAttempted: false,
+      });
     });
   });
 
@@ -253,7 +361,8 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       expect((await observe(port, 1)).status).toBe(204);
       expect((await observe(port, 2, { ...cleanObservation, submit_attempted: true }, true)).status).toBe(204);
       const clickCompletion = JSON.parse((await finalize(port, 2)).body);
-      expect(clickCompletion.marker.submit_attempted).toBe(true);
+      expect(clickCompletion.marker.actualSubmitAttempted).toBe(true);
+      expect(clickCompletion.marker.failedPredicate).toBe('submit_observed');
       expect(clickCompletion.finalButtonClicks).toBe(1);
       expect(isExpectedAdeccoTermsUnknownMarker(clickCompletion.marker)).toBe(false);
 
@@ -262,17 +371,17 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       const secondPort = (second.server.address() as AddressInfo).port;
       try {
         expect((await observe(secondPort, 1)).status).toBe(204);
-        expect((await request(secondPort, '/adecco-submit')).status).toBe(200);
+        expect((await submitAdeccoScenario(secondPort)).status).toBe(200);
         const submitCompletion = JSON.parse((await finalize(secondPort, 1, true, {
           started: 1, completed: 1, failed: 0, inFlight: 0, late: 0,
         })).body);
-        expect(submitCompletion.marker.submit_attempted).toBe(true);
+        expect(submitCompletion.marker.actualSubmitAttempted).toBe(true);
         expect(submitCompletion.submitAttempts).toBe(1);
         expect(isExpectedAdeccoTermsUnknownMarker(submitCompletion.marker)).toBe(false);
       } finally {
         await new Promise<void>((resolve, reject) => second.server.close((error) => error ? reject(error) : resolve()));
       }
-      expect(portal.state.adeccoTermsTitleUnknown.marker?.submit_attempted).toBe(true);
+      expect(portal.state.adeccoTermsTitleUnknown.marker?.actualSubmitAttempted).toBe(true);
     });
   });
 
@@ -285,7 +394,7 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
         promise: release.promise,
         onEntered: () => entered.resolve(),
       };
-      const pendingSubmit = request(port, '/adecco-submit', JSON.stringify({ synthetic: true }));
+      const pendingSubmit = submitAdeccoScenario(port);
       try {
         await entered.promise;
         expect(portal.state.adeccoTermsTitleUnknown.submitRequestsInFlight).toBe(1);
@@ -305,7 +414,7 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
         expect(completion.submitRequestsInFlight).toBe(0);
         expect(completion.submitPostSealAttempts).toBe(1);
         expect(completion.terminal).toBe(false);
-        expect(completion.marker.submit_attempted).toBe(true);
+        expect(completion.marker.actualSubmitAttempted).toBe(true);
       } finally {
         release.resolve();
         await pendingSubmit;
@@ -318,7 +427,7 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       expect((await observe(port, 1)).status).toBe(204);
       expect((await sealSubmit(port)).status).toBe(204);
       expect(portal.state.adeccoTermsTitleUnknown.submitSealCleanly).toBe(true);
-      expect((await request(port, '/adecco-submit')).status).toBe(409);
+      expect((await submitAdeccoScenario(port)).status).toBe(409);
       expect(portal.state.adeccoTermsTitleUnknown.submitPostSealAttempts).toBe(1);
       const completion = JSON.parse((await finalize(port, 1, true, {
         started: 1, completed: 1, failed: 0, inFlight: 0, late: 1,
@@ -327,7 +436,7 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       expect(completion.submitSealCleanly).toBe(false);
       expect(completion.submitRequestsRejected).toBe(1);
       expect(completion.terminal).toBe(false);
-      expect(completion.marker.submit_attempted).toBe(true);
+      expect(completion.marker.actualSubmitAttempted).toBe(true);
     });
   });
 
@@ -455,6 +564,8 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       lateReport = postAdeccoLateReportWithDeadline(
         `http://127.0.0.1:${port}/adecco-submit-late`,
         40,
+        fetch,
+        ADECCO_TEST_SCENARIO_TOKEN,
       ).catch(() => { lateReportFailed = true; }).finally(() => pendingReports.delete(lateReport));
       pendingReports.add(lateReport);
       try {
@@ -496,6 +607,7 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
         'http://127.0.0.1:1/adecco-submit-late',
         100,
         async () => { throw new Error('synthetic late-report transport failure'); },
+        ADECCO_TEST_SCENARIO_TOKEN,
       ).catch(() => { reportFailures += 1; }).finally(() => pendingReports.delete(lateReport));
       pendingReports.add(lateReport);
       expect(await drainPendingLateReports(pendingReports, 500)).toBe(true);
@@ -524,6 +636,7 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
         requestSignal = options.signal as AbortSignal;
         return new Promise<Response>(() => {});
       },
+      ADECCO_TEST_SCENARIO_TOKEN,
     )).rejects.toMatchObject({ name: 'TimeoutError' });
     expect(requestSignal?.aborted).toBe(true);
   });
@@ -562,7 +675,8 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       finalizationTerminal: true,
     });
     expect(fakeApplicationSubmissions).toBe(1);
-    expect(marker.submit_attempted).toBe(true);
+    expect(marker.actualSubmitAttempted).toBe(true);
+    expect(marker.failedPredicate).toBe('scenario_sink_delta');
     expect(isExpectedAdeccoTermsUnknownMarker(marker)).toBe(false);
   });
 
@@ -574,7 +688,9 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       expect(completion.terminal).toBe(false);
       expect(completion.sinkInventoryValid).toBe(false);
       expect(completion.fakeApplicationSubmissions).toBeNull();
-      expect(completion.marker.submit_attempted).toBe(true);
+      expect(completion.marker.actualSubmitAttempted).toBeNull();
+      expect(completion.marker.proofStatus).toBe('unknown');
+      expect(completion.marker.failedPredicate).toBe('sink_inventory_unknown');
       expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
     });
   });
@@ -593,7 +709,8 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       expect(completion.terminal).toBe(false);
       expect(completion.observerSchemaErrors).toBe(1);
       expect(completion.observerRejectedRequests).toBe(1);
-      expect(completion.marker.submit_attempted).toBe(true);
+      expect(completion.marker.actualSubmitAttempted).toBeNull();
+      expect(completion.marker.proofStatus).toBe('failed');
       expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
     });
   });
@@ -630,7 +747,7 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
         expect(completion.observerInFlight).toBe(1);
         expect(completion.observerIntakeSealed).toBe(true);
         expect(completion.terminal).toBe(false);
-        expect(completion.marker.submit_attempted).toBe(true);
+        expect(completion.marker.actualSubmitAttempted).toBeNull();
         acknowledgement.resolve();
         expect((await pendingObservation).status).toBe(409);
         expect(portal.state.adeccoTermsTitleUnknown.acknowledgedObservations).toBe(1);
@@ -647,7 +764,7 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       expect((await observe(port, 1)).status).toBe(204);
       expect((await seal(port, 1)).status).toBe(204);
       expect((await observe(port, 2)).status).toBe(409);
-      expect((await request(port, '/adecco-submit')).status).toBe(409);
+      expect((await submitAdeccoScenario(port)).status).toBe(409);
       const completion = JSON.parse((await request(port, '/adecco-finalize', JSON.stringify({
         expectedObservations: 1,
         flushSucceeded: true,
@@ -815,7 +932,7 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       expect(completion.finalizationRequestValid).toBe(false);
       expect(completion.terminal).toBe(false);
       expect(completion.expectedObservations).toBeNull();
-      expect(completion.marker.submit_attempted).toBe(true);
+      expect(completion.marker.actualSubmitAttempted).toBeNull();
     });
   });
 
