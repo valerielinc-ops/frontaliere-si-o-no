@@ -24,6 +24,7 @@ import { sourceRssPostingDateFields } from './source-posting-date.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 export const ADUS_KLINIK_KEY = 'adus-klinik';
 export const ADUS_KLINIK_COMPANY_NAME = 'ADUS Klinik';
@@ -183,6 +184,63 @@ async function fetchText(url) {
   }
 }
 
+/**
+ * Strict read for the zero proof: no redirect, only a full 200, and the final
+ * URL is the requested one. A page the tenant did not answer in full proves
+ * nothing.
+ */
+async function fetchProofPage(url, accept) {
+  const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
+  const res = await fetch(url, {
+    headers: { 'User-Agent': USER_AGENT, Accept: accept },
+    redirect: 'error',
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (res.status !== 200) throw new Error(`HTTP ${res.status} from ${url}`);
+  if (res.url && res.url !== url) throw new Error(`Unexpected response URL ${res.url} for ${url}`);
+  return res.text();
+}
+
+/**
+ * The tenant's own statement of zero. A feed with no `<item>` is not enough
+ * (an empty channel is also what a failed render looks like), so the zero is
+ * admitted only when BOTH say it:
+ *   - the RSS document is complete, is the channel of this career site and has
+ *     no item;
+ *   - the public career page is complete, is the ADUS Klinik site, shows the
+ *     "Offene Stellen" listing with Teamtailor's empty-state heading and
+ *     links no vacancy of the tenant.
+ * Anything else (a partial page, another heading, a vacancy link next to the
+ * message) is unproven: the caller keeps the stored slice.
+ */
+export function isProvenEmptyAdusBoard({ rssXml = '', careerHtml = '' } = {}) {
+  const feed = String(rssXml);
+  const careerUrlRe = CAREER_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (!/^\s*(?:<\?xml[^>]*\?>\s*)?<rss\b[^>]*>\s*<channel>/i.test(feed)
+    || !/<\/channel>\s*<\/rss>\s*$/i.test(feed)
+    || /<item[\s>]/i.test(feed)
+    || !new RegExp(`<channel>[\\s\\S]*?<link>${careerUrlRe}</link>`, 'i').test(feed)) {
+    return false;
+  }
+  const page = String(careerHtml);
+  if (!/<\/body>\s*<\/html>\s*$/i.test(page)) return false;
+  const visible = page
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<!--[\s\S]*?-->/g, '');
+  const title = normalizeSpace(decodeEntities((visible.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || ''));
+  if (!/\bADUS Klinik\b/i.test(title)) return false;
+  const headings = [...visible.matchAll(/<h([13])\b[^>]*>([\s\S]*?)<\/h\1>/gi)]
+    .map((m) => [m[1], normalizeSpace(decodeEntities(m[2].replace(/<[^>]+>/g, ' ')))]);
+  if (!headings.some(([level, text]) => level === '1' && text === 'Offene Stellen')
+    || headings.filter(([level, text]) => level === '3' && text === 'Gerade keine offenen Stellen').length !== 1) {
+    return false;
+  }
+  // A vacancy of this tenant is linked as /jobs/<id>-<slug>; any such link
+  // contradicts the message.
+  return !/href\s*=\s*["'](?:https?:\/\/karriere\.adus-klinik\.ch)?\/jobs\/\d+/i.test(visible);
+}
+
 /* ── ParsedJob builder ────────────────────────────────────── */
 
 function buildParsedJob(item) {
@@ -248,7 +306,7 @@ function buildParsedJob(item) {
 
 /* ── Main fetcher ─────────────────────────────────────────── */
 
-export async function fetchAllAdusKlinikJobs() {
+export async function fetchAllAdusKlinikJobs({ proofDelayMs = 1000 } = {}) {
   console.log(`🔍 Fetching ADUS Klinik jobs (Teamtailor RSS)`);
   console.log(`   Source: ${CAREER_URL}`);
   console.log(`   Feed:   ${RSS_URL}\n`);
@@ -265,6 +323,23 @@ export async function fetchAllAdusKlinikJobs() {
   }
   const items = parseRssItems(xml);
   console.log(`   Parsed ${items.length} RSS items`);
+
+  if (items.length === 0) {
+    // An empty channel alone is ambiguous: read the career page itself (one
+    // request, a second after the feed) before calling the zero real. A
+    // transport failure here is a failure, not a zero.
+    await new Promise((resolve) => setTimeout(resolve, proofDelayMs));
+    const careerHtml = await fetchProofPage(CAREER_URL, 'text/html');
+    if (isProvenEmptyAdusBoard({ rssXml: xml, careerHtml })) {
+      console.log('   ✅ Career page and feed both state zero open positions.');
+      return markAuthoritativeEmptySnapshot(
+        [],
+        'ADUS Klinik Teamtailor feed has no item and the career page shows "Gerade keine offenen Stellen"',
+      );
+    }
+    console.warn('   ⚠️ Empty feed without the career-page empty state: zero not proven, keeping the stored slice.');
+    return [];
+  }
 
   const jobs = [];
   for (const item of items) {
