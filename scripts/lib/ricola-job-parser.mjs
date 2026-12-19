@@ -36,8 +36,8 @@
  * combo (`…"applyNote"`) and carries no personal data, so it survives.
  *
  * Pagination: `?tc66856=p{n}` (Umantis table id `66856`, stable across
- * requests/langs) — walked until an empty page or until we hit the same
- * first-job-id seen on page 1 (Umantis wraps past the last page back to p1).
+ * requests/langs) — walked until an out-of-range request actually redirects
+ * to p1 and returns the exact first-page ID sequence.
  * Currently only 1 vacancy is published; the loop is still generic so it
  * keeps working as headcount grows.
  *
@@ -60,6 +60,7 @@ import { slugify, stripHtml, fetchHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { dropFabricatedDescriptions } from './drop-fabricated-description.mjs';
+import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
 
 /* ── Constants ────────────────────────────────────────────── */
 
@@ -90,8 +91,10 @@ const SECTOR = 'Industria alimentare / Dolciumi';
 const ROW_RX = /<tr class="tableaslist_contentrow[12]">([\s\S]*?)<\/tr>/gi;
 const TITLE_LINK_RX = /<a\s+[^>]*href="(\/Vacancies\/(\d+)\/Description\/\d+)"[^>]*>([^<]+)<\/a>/i;
 
-const PAGE_LIMIT = 30; // Hard cap on pagination loops (~300 jobs)
+const PAGE_LIMIT = 31; // 30 source pages plus the p1-wrap probe.
 const ROW_HARD_CAP = 300;
+const USER_AGENT = process.env.JOBS_CRAWLER_USER_AGENT
+  || 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)';
 
 /* ── Helpers ──────────────────────────────────────────────── */
 
@@ -231,6 +234,56 @@ export function buildPageUrl(pageIdx) {
   return `${UMANTIS_LISTING_URL}&${UMANTIS_TABLE_PARAM}=p${pageIdx}`;
 }
 
+async function fetchRicolaListingPage(url) {
+  const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
+  const response = await fetchWithRetry(async () => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, {
+        headers: {
+          Accept: 'text/html,application/xhtml+xml',
+          'User-Agent': USER_AGENT,
+        },
+        signal: controller.signal,
+        redirect: 'follow',
+      });
+      if (!res.ok) {
+        const err = new Error(`HTTP ${res.status} from ${url}`);
+        err.status = res.status;
+        err.retryable = RETRYABLE_STATUS.has(res.status);
+        throw err;
+      }
+      return res;
+    } finally {
+      clearTimeout(timer);
+    }
+  }, { label: `Ricola Umantis listing ${url}` });
+  const html = await response.text();
+  if (!html) throw new Error(`Ricola Umantis listing page returned an empty body from ${url}`);
+  return { html, url: response.url || url, status: response.status, redirected: response.redirected === true };
+}
+
+function umantisPageNumber(rawUrl) {
+  try {
+    const value = new URL(rawUrl).searchParams.get(UMANTIS_TABLE_PARAM);
+    const match = value?.match(/^p(\d+)$/i);
+    return match ? Number(match[1]) : null;
+  } catch {
+    return null;
+  }
+}
+
+function sameUmantisListingEndpoint(left, right) {
+  try {
+    const leftUrl = new URL(left);
+    const rightUrl = new URL(right);
+    return leftUrl.origin === rightUrl.origin && leftUrl.pathname === rightUrl.pathname;
+  } catch {
+    return false;
+  }
+}
+
 /** Resolve a relative Umantis href to an absolute career.ricola.com URL. */
 export function resolveDetailUrl(rawHref = '') {
   if (!rawHref) return UMANTIS_LISTING_URL;
@@ -249,11 +302,11 @@ export function extractListingRows(html = '') {
   while ((m = ROW_RX.exec(html))) {
     const rowHtml = m[1];
     const linkMatch = rowHtml.match(TITLE_LINK_RX);
-    if (!linkMatch) continue;
+    if (!linkMatch) throw new Error('Ricola Umantis vacancy row has no recognized detail link');
     const href = linkMatch[1];
     const vacancyId = linkMatch[2];
     const title = normalizeSpace(decodeEntities(linkMatch[3]));
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) throw new Error(`Ricola Umantis vacancy ${vacancyId} has no usable title`);
     const cellText = normalizeSpace(decodeEntities(stripHtml(rowHtml)));
     out.push({ vacancyId, title, href, cellText });
   }
@@ -261,39 +314,76 @@ export function extractListingRows(html = '') {
 }
 
 /**
- * Fetch + paginate the Umantis listing until an empty page or a
+ * Fetch + paginate the Umantis listing until its verified p1 redirect proves
  * wrap-around (Umantis loops back to page 1 once N exceeds the total).
  */
 async function fetchJobListings(options = {}) {
-  const fetchPage = options._fetchHtml || fetchHtml;
+  const fetchPage = options._fetchListingPage || (options._fetchHtml
+    ? async (url) => ({
+        html: await options._fetchHtml(url),
+        url,
+        status: 200,
+        redirected: false,
+      })
+    : fetchRicolaListingPage);
   const out = [];
   const seenIds = new Set();
-  let firstPageFirstId = null;
+  let firstPageIds = null;
+  let firstPageUrl = '';
+  let complete = false;
 
   for (let pageIdx = 1; pageIdx <= PAGE_LIMIT; pageIdx += 1) {
-    let html;
+    let pageResponse;
+    const requestedUrl = buildPageUrl(pageIdx);
     try {
-      html = await fetchPage(buildPageUrl(pageIdx));
+      pageResponse = await fetchPage(requestedUrl);
+      if (!pageResponse || typeof pageResponse.html !== 'string') {
+        throw new Error('listing fetch did not return HTML with response metadata');
+      }
+      if (!Number.isInteger(Number(pageResponse.status))
+          || Number(pageResponse.status) < 200 || Number(pageResponse.status) >= 300) {
+        throw new Error(`HTTP ${pageResponse.status} from ${requestedUrl}`);
+      }
     } catch (err) {
       console.warn(`  ⚠️ Ricola: fetch failed on page ${pageIdx} (${err?.message || err}). Stopping pagination.`);
       throw err;
     }
 
-    const rows = extractListingRows(html);
-    if (rows.length === 0) break;
-
-    const pageFirstId = rows[0].vacancyId;
-    if (pageIdx === 1) {
-      firstPageFirstId = pageFirstId;
-    } else if (firstPageFirstId && pageFirstId === firstPageFirstId) {
-      break; // Umantis wrapped back to page 1.
+    const rows = extractListingRows(pageResponse.html);
+    if (rows.length === 0) {
+      throw new Error(`Ricola Umantis page ${pageIdx} contained no parseable vacancy IDs; pagination completeness is unverified`);
     }
 
-    let newRowsThisPage = 0;
+    if (pageIdx === 1) {
+      firstPageIds = rows.map((row) => row.vacancyId);
+      firstPageUrl = pageResponse.url || requestedUrl;
+    } else {
+      const pageIds = rows.map((row) => row.vacancyId);
+      const repeatedFirstPage = pageIds.length === firstPageIds.length
+        && pageIds.every((id, index) => id === firstPageIds[index]);
+      const requestedPage = umantisPageNumber(requestedUrl);
+      const redirectedPage = umantisPageNumber(pageResponse.url);
+      if (repeatedFirstPage) {
+        if (pageResponse.redirected === true && requestedPage > 1 && redirectedPage === 1
+            && sameUmantisListingEndpoint(pageResponse.url, firstPageUrl)) {
+          // Umantis redirects an out-of-range p{N} request to p1; require the
+          // actual final URL, redirect flag, and exact ordered IDs as proof.
+          complete = true;
+          break;
+        }
+        throw new Error(`Ricola Umantis page ${pageIdx} repeated page 1 without a verified redirect to p1`);
+      }
+      for (const id of pageIds) {
+        if (seenIds.has(id)) throw new Error(`Ricola Umantis page ${pageIdx} repeated vacancy ${id} without a verified p1 redirect`);
+      }
+    }
+
     for (const row of rows) {
-      if (seenIds.has(row.vacancyId)) continue;
+      if (seenIds.has(row.vacancyId)) throw new Error(`Ricola Umantis pagination repeated vacancy ${row.vacancyId}`);
+      if (out.length >= ROW_HARD_CAP) {
+        throw new Error(`Ricola Umantis pagination exceeded the ${ROW_HARD_CAP}-listing safety cap without proving end-of-list`);
+      }
       seenIds.add(row.vacancyId);
-      newRowsThisPage += 1;
 
       const meta = parseRowMetadata(row.cellText, row.title);
       out.push({
@@ -305,12 +395,12 @@ async function fetchJobListings(options = {}) {
         contractTerm: meta.contractTerm,
       });
 
-      if (out.length >= ROW_HARD_CAP) return out;
     }
-
-    if (newRowsThisPage === 0) break; // Nothing new — avoid infinite loop.
   }
 
+  if (!complete) {
+    throw new Error(`Ricola Umantis pagination exhausted the ${PAGE_LIMIT}-page safety cap without a verified redirect to p1`);
+  }
   return out;
 }
 

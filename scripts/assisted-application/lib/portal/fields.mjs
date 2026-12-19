@@ -1,4 +1,5 @@
 import { avatureProtocolMatches, readPortalProtocolInPage } from './protocol.mjs';
+import { markStreetHouseNumberPairs } from './address-pair.mjs';
 /**
  * Form-field discovery for the portal runner. `extractFieldsInPage` runs
  * inside the page (Playwright `evaluate`) and is self-contained on purpose.
@@ -2434,6 +2435,8 @@ export async function extractFields(page, { listboxOptions = true, channelType =
       if (avatureProtocolMatches(protocol, snapshot.url)) result.protocol = protocol;
     }
   }
+  // «Strasse» beside a «Hausnummer»: each field learns that the other exists (the planner sends the street name only).
+  markStreetHouseNumberPairs(result.fields);
   result.pageMarker = JSON.stringify(pageMarkers);
   result.chromeControlLabels = [...new Set(result.chromeControlLabels)];
   if (!result.chromeControlLabels.length) delete result.chromeControlLabels;

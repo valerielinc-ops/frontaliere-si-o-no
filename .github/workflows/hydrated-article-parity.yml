@@ -377,6 +377,7 @@ jobs:
             "$(cat parity-report.txt)")
           node scripts/lib/github-issue-creator.mjs \
             --title "Hydrated article parity: the hub renders articles the client does not have" \
+            --exact-title \
             --description "$BODY" \
             --priority high \
             --label validation-failure \
@@ -393,5 +394,6 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs --resolve \
             --title "Hydrated article parity: the hub renders articles the client does not have" \
+            --exact-title \
             --workflow "${{ github.workflow }}" \
             --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"

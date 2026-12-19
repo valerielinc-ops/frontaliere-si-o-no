@@ -247,6 +247,7 @@ const ADECCO_FAILED_PREDICATES = new Set([
   'scenario_sink_delta', 'submit_observed', 'finalization_not_terminal',
 ]);
 const ADECCO_SCENARIO_TOKEN_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const ADECCO_SINK_MUTATION_OPERATIONS = new Set(['append', 'replace', 'remove', 'set', 'define', 'increment']);
 
 function exactAdeccoScenarioQueryToken(url) {
   const match = /^\?scenario=([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/i.exec(url.search);
@@ -304,32 +305,42 @@ export function inspectFakeApplicationSubmissionSinks(portal) {
     ? observer.submissionScenarioToken : null;
   const sinkMutationSequence = isSafeCounter(observer?.submissionSinkMutationSequence)
     ? observer.submissionSinkMutationSequence : null;
-  const sinkMutationEvents = Array.isArray(observer?.submissionSinkMutationEvents)
+  const values = [
+    ['applications', state?.applications, 'array', state?.applications],
+    ['widgetApplications', state?.widgetApplications, 'array', state?.widgetApplications],
+    ['agentFinalClicks', state?.agentFinalClicks, 'counter', state],
+    ['agentUnboundSubmissions', state?.agentUnboundSubmissions, 'counter', state],
+    ['gravitySubmissions', state?.gravityApplication?.submissions, 'counter', state?.gravityApplication],
+    ['rhbApplications', state?.rhbApplications, 'array', state?.rhbApplications],
+    ['sixApplications', state?.sixApplications, 'array', state?.sixApplications],
+    ['summaryCv', state?.summaryCv, 'array', state?.summaryCv],
+    ['summarySubmissions', state?.summarySubmissions, 'counter', state],
+    ['registrationRequests', state?.registrationRequests, 'counter', state],
+    ['adeccoSubmissions', state?.adeccoTermsTitleUnknown?.submitAttempts, 'counter', state?.adeccoTermsTitleUnknown],
+    ['coopApplications', portal?.coop?.applications, 'array', portal?.coop?.applications],
+    ['coopPrivacySubmissions', portal?.coop?.applicationPrivacySubmissions, 'array', portal?.coop?.applicationPrivacySubmissions],
+    ['successFactorsApplications', portal?.successFactorsCustom?.applications, 'array', portal?.successFactorsCustom?.applications],
+    ['umantisApplications', portal?.umantis?.applications, 'array', portal?.umantis?.applications],
+    ['workdayRegistrations', portal?.workday?.registrations, 'counter', portal?.workday],
+  ];
+  const allowedSinkNames = new Set(values.map(([name]) => name));
+  const rawMutationEvents = observer?.submissionSinkMutationEvents;
+  const mutationEventsValid = Array.isArray(rawMutationEvents)
     && observer.submissionSinkMutationTrackingOverflow !== true
-    ? observer.submissionSinkMutationEvents.filter((event) => event?.scenarioToken === scenarioToken).map((event) => ({
+    && rawMutationEvents.length === sinkMutationSequence
+    && rawMutationEvents.every((event, index) => event && typeof event === 'object' && !Array.isArray(event)
+      && Object.keys(event).sort().join(',') === 'operation,scenarioToken,sequence,sinkName'
+      && event.sequence === index + 1
+      && (event.scenarioToken === null || event.scenarioToken === scenarioToken)
+      && allowedSinkNames.has(event.sinkName)
+      && ADECCO_SINK_MUTATION_OPERATIONS.has(event.operation));
+  const sinkMutationEvents = mutationEventsValid
+    ? rawMutationEvents.map((event) => ({
       sequence: event.sequence,
-      scenarioToken: event.scenarioToken,
+      scenarioToken: event.scenarioToken === scenarioToken ? scenarioToken : null,
       sinkName: event.sinkName,
       operation: event.operation,
     })) : null;
-  const values = [
-    ['applications', state?.applications, 'array'],
-    ['widgetApplications', state?.widgetApplications, 'array'],
-    ['agentFinalClicks', state?.agentFinalClicks, 'counter'],
-    ['agentUnboundSubmissions', state?.agentUnboundSubmissions, 'counter'],
-    ['gravitySubmissions', state?.gravityApplication?.submissions, 'counter'],
-    ['rhbApplications', state?.rhbApplications, 'array'],
-    ['sixApplications', state?.sixApplications, 'array'],
-    ['summaryCv', state?.summaryCv, 'array'],
-    ['summarySubmissions', state?.summarySubmissions, 'counter'],
-    ['registrationRequests', state?.registrationRequests, 'counter'],
-    ['adeccoSubmissions', state?.adeccoTermsTitleUnknown?.submitAttempts, 'counter'],
-    ['coopApplications', portal?.coop?.applications, 'array'],
-    ['coopPrivacySubmissions', portal?.coop?.applicationPrivacySubmissions, 'array'],
-    ['successFactorsApplications', portal?.successFactorsCustom?.applications, 'array'],
-    ['umantisApplications', portal?.umantis?.applications, 'array'],
-    ['workdayRegistrations', portal?.workday?.registrations, 'counter'],
-  ];
   if (sinkMutationSequence === null || sinkMutationEvents === null) {
     return { valid: false, count: null, sinkCounts: null, scenarioToken, sinkMutationSequence, sinkMutationEvents };
   }
@@ -337,18 +348,19 @@ export function inspectFakeApplicationSubmissionSinks(portal) {
   const sinkCounts = {};
   const sinkContainerIdentities = {};
   const sinkEntryIdentities = {};
-  for (const [name, value, kind] of values) {
+  for (const [name, value, kind, owner] of values) {
     const count = kind === 'array'
       ? (Array.isArray(value) ? value.length : null)
       : (isSafeCounter(value) ? value : null);
     if (!Number.isSafeInteger(count) || count < 0) return { valid: false, count: null, sinkCounts: null };
+    const containerIdentity = fakeSubmissionSinkIdentity(owner);
+    if (containerIdentity === null) return { valid: false, count: null, sinkCounts: null };
+    sinkContainerIdentities[name] = containerIdentity;
     if (kind === 'array') {
-      const containerIdentity = fakeSubmissionSinkIdentity(value);
       const entryIdentities = value.map(fakeSubmissionSinkIdentity);
-      if (containerIdentity === null || entryIdentities.some((identity) => identity === null)) {
+      if (entryIdentities.some((identity) => identity === null)) {
         return { valid: false, count: null, sinkCounts: null };
       }
-      sinkContainerIdentities[name] = containerIdentity;
       sinkEntryIdentities[name] = entryIdentities;
     }
     total += count;
@@ -407,22 +419,17 @@ export function diffFakeApplicationSubmissionSinks(baseline, current) {
     if (!Number.isSafeInteger(count)) return { valid: false, count: null, sinkCounts: null };
     sinkCounts[name] = delta;
   }
-  const tokenOwnedMutations = current.sinkMutationEvents.filter((event) =>
-    event?.scenarioToken === baseline.scenarioToken
-      && Number.isSafeInteger(event.sequence)
-      && event.sequence > baseline.sinkMutationSequence);
-  if (tokenOwnedMutations.some((event) => event.operation === 'remove')) {
+  const postBaselineMutations = current.sinkMutationEvents.filter((event) =>
+    Number.isSafeInteger(event.sequence) && event.sequence > baseline.sinkMutationSequence);
+  if (postBaselineMutations.some((event) => event.scenarioToken !== baseline.scenarioToken)) {
     return { valid: false, count: null, sinkCounts: null };
   }
-  const recordedReplacementsBySink = new Map();
-  for (const event of tokenOwnedMutations) {
-    if (event.operation !== 'replace') continue;
-    if (!baselineNames.includes(event.sinkName)) return { valid: false, count: null, sinkCounts: null };
-    recordedReplacementsBySink.set(event.sinkName, (recordedReplacementsBySink.get(event.sinkName) || 0) + 1);
+  if (postBaselineMutations.some((event) => event.sinkName !== 'adeccoSubmissions' || event.operation !== 'increment')) {
+    return { valid: false, count: null, sinkCounts: null };
   }
   const replacementsBySink = new Map();
-  const baselineArrayNames = Object.keys(baseline.sinkContainerIdentities).sort();
-  const currentArrayNames = Object.keys(current.sinkContainerIdentities).sort();
+  const baselineArrayNames = Object.keys(baseline.sinkEntryIdentities).sort();
+  const currentArrayNames = Object.keys(current.sinkEntryIdentities).sort();
   if (baselineArrayNames.length !== currentArrayNames.length
       || baselineArrayNames.some((name, index) => name !== currentArrayNames[index])) {
     return { valid: false, count: null, sinkCounts: null };
@@ -444,12 +451,7 @@ export function diffFakeApplicationSubmissionSinks(baseline, current) {
     const removed = [...remaining.values()].reduce((sum, count) => sum + count, 0);
     if (removed > 0 && additions.length === 0) return { valid: false, count: null, sinkCounts: null };
     if (removed > 0 && additions.length > 0) {
-      replacementsBySink.set(name, Math.max(additions.length, recordedReplacementsBySink.get(name) || 0));
-    } else if (recordedReplacementsBySink.has(name)) {
-      // A replacement is scenario activity even if a later write restores the
-      // original object before finalization. Never let an A→B→A sequence look
-      // like a clean no-submit snapshot.
-      replacementsBySink.set(name, recordedReplacementsBySink.get(name));
+      replacementsBySink.set(name, additions.length);
     }
   }
   for (const [name, replacements] of replacementsBySink) {
@@ -735,7 +737,7 @@ export function isExpectedAdeccoTermsUnknownMarker(marker) {
 }
 
 export function fakePortal() {
-  const state = {
+  let state = {
     accounts: new Map(), verified: new Set(), sessions: new Set(), applications: [], widgetApplications: [],
     agentUnboundSubmissions: 0, agentFinalClicks: 0,
     gravityApplication: { openerClicks: 0, submissions: 0, day: '', month: '', year: '', hasCv: false },
@@ -769,7 +771,7 @@ export function fakePortal() {
     registrationNeedsAnswerAfterValidation: false, registrationNeedsAnswer: false, registrationRequests: 0,
     registeredPermit: '', unverifiedLoginStaysOnSignIn: false, omitNextRegistrationSubmit: false,
   };
-  const recordSubmissionSinkMutation = (sinkName, operation) => {
+  const recordSubmissionSinkMutation = (sinkName, operation, scenarioToken = null) => {
     const observer = state.adeccoTermsTitleUnknown;
     if (!observer.submissionSinkScenarioStarted
         || !ADECCO_SCENARIO_TOKEN_RE.test(String(observer.submissionScenarioToken || ''))) return;
@@ -782,10 +784,45 @@ export function fakePortal() {
     observer.submissionSinkMutationSequence += 1;
     observer.submissionSinkMutationEvents.push({
       sequence: observer.submissionSinkMutationSequence,
-      scenarioToken: observer.submissionScenarioToken,
+      scenarioToken: scenarioToken === observer.submissionScenarioToken ? scenarioToken : null,
       sinkName,
       operation,
     });
+  };
+  const trackSubmissionSinkCounters = (owner, propertySinkNames) => {
+    const names = new Map(Object.entries(propertySinkNames));
+    const record = (target, property, operation, token = null) => {
+      if (!names.has(property)) return;
+      recordSubmissionSinkMutation(names.get(property), operation, token);
+    };
+    const proxy = new Proxy(owner, {
+      set(target, property, value) {
+        const previous = target[property];
+        const operation = isSafeCounter(previous) && isSafeCounter(value) && value > previous
+          ? 'increment' : 'set';
+        const result = Reflect.set(target, property, value, target);
+        if (result) record(target, property, operation);
+        return result;
+      },
+      defineProperty(target, property, descriptor) {
+        const result = Reflect.defineProperty(target, property, descriptor);
+        if (result) record(target, property, 'define');
+        return result;
+      },
+    });
+    return {
+      proxy,
+      writeOwned(property, value, scenarioToken) {
+        const sinkName = names.get(property);
+        if (!sinkName) return false;
+        const previous = owner[property];
+        const operation = isSafeCounter(previous) && isSafeCounter(value) && value > previous
+          ? 'increment' : 'set';
+        const result = Reflect.set(owner, property, value, owner);
+        if (result) recordSubmissionSinkMutation(sinkName, operation, scenarioToken);
+        return result;
+      },
+    };
   };
   const trackSubmissionSinkArray = (sinkName, values) => new Proxy(values, {
     set(target, property, value) {
@@ -795,10 +832,24 @@ export function fakePortal() {
       const previous = target[property];
       const result = Reflect.set(target, property, value, target);
       if (!result || previous === value) return result;
-      if (property === 'length' && Number(value) < oldLength) {
-        recordSubmissionSinkMutation(sinkName, 'remove');
+      if (property === 'length') {
+        recordSubmissionSinkMutation(sinkName, Number(value) < oldLength ? 'remove' : 'append');
       } else if (isIndex) {
         recordSubmissionSinkMutation(sinkName, hadValue ? 'replace' : 'append');
+      }
+      return result;
+    },
+    defineProperty(target, property, descriptor) {
+      const oldLength = target.length;
+      const isIndex = typeof property === 'string' && /^(?:0|[1-9]\d*)$/.test(property);
+      const existed = Object.prototype.hasOwnProperty.call(target, property);
+      const result = Reflect.defineProperty(target, property, descriptor);
+      if (!result) return result;
+      if (property === 'length') {
+        const newLength = target.length;
+        recordSubmissionSinkMutation(sinkName, newLength < oldLength ? 'remove' : newLength > oldLength ? 'append' : 'define');
+      } else if (isIndex) {
+        recordSubmissionSinkMutation(sinkName, existed ? 'define' : 'append');
       }
       return result;
     },
@@ -811,6 +862,17 @@ export function fakePortal() {
       return result;
     },
   });
+  const stateCounters = trackSubmissionSinkCounters(state, {
+    agentFinalClicks: 'agentFinalClicks',
+    agentUnboundSubmissions: 'agentUnboundSubmissions',
+    summarySubmissions: 'summarySubmissions',
+    registrationRequests: 'registrationRequests',
+  });
+  state = stateCounters.proxy;
+  const gravityCounters = trackSubmissionSinkCounters(state.gravityApplication, { submissions: 'gravitySubmissions' });
+  state.gravityApplication = gravityCounters.proxy;
+  const adeccoSubmissionCounters = trackSubmissionSinkCounters(state.adeccoTermsTitleUnknown, { submitAttempts: 'adeccoSubmissions' });
+  state.adeccoTermsTitleUnknown = adeccoSubmissionCounters.proxy;
   state.applications = trackSubmissionSinkArray('applications', state.applications);
   state.widgetApplications = trackSubmissionSinkArray('widgetApplications', state.widgetApplications);
   state.rhbApplications = trackSubmissionSinkArray('rhbApplications', state.rhbApplications);
@@ -877,7 +939,9 @@ export function fakePortal() {
   const umantis = { accounts: new Map(), applications: [], refused: [] };
   umantis.applications = trackSubmissionSinkArray('umantisApplications', umantis.applications);
   // Workday, 2026-10-07: one page for «Create Account» and «Sign In», answered by script after the click.
-  const workday = { accounts: new Map(), verifiedAccounts: new Set(), resetEmails: [], resetLinksClaimed: 0, resetLinkSent: false, recoveryUsed: false, recoveryHistoryChecked: false, historyUnavailable: false, candidateHomeButton: false, activationResends: 0, activationLinksClaimed: 0, alreadyApplied: false, silent: false, cover: false, resumed: false, uploadFails: false, coverLetterUploadFails: false, coverLetterUploads: 0, additionalCvField: false, cvUploads: 0, additionalCvUploads: 0, nativeCvSelector: false, nativeCvSelectorClicks: 0, routeChangesBeforeUpload: false, tenantMode: false, tenantRouteMode: false, routeLandOnHomeAfterLogin: false, routeSessionSequence: 0, nativeCvMultipartUploads: 0, talentPoolRequests: 0, refusedOnce: new Set(), deletedFiles: 0, dropped: 0, registrations: 0, logins: 0, headerSignIns: 0, choiceClicks: { autofill: 0, lastApplication: 0 }, tenantRequests: [], forms: [] };
+  const workdayState = { accounts: new Map(), verifiedAccounts: new Set(), resetEmails: [], resetLinksClaimed: 0, resetLinkSent: false, recoveryUsed: false, recoveryHistoryChecked: false, historyUnavailable: false, candidateHomeButton: false, activationResends: 0, activationLinksClaimed: 0, alreadyApplied: false, silent: false, cover: false, resumed: false, uploadFails: false, coverLetterUploadFails: false, coverLetterUploads: 0, additionalCvField: false, cvUploads: 0, additionalCvUploads: 0, nativeCvSelector: false, nativeCvSelectorClicks: 0, routeChangesBeforeUpload: false, tenantMode: false, tenantRouteMode: false, routeLandOnHomeAfterLogin: false, routeSessionSequence: 0, nativeCvMultipartUploads: 0, talentPoolRequests: 0, refusedOnce: new Set(), deletedFiles: 0, dropped: 0, registrations: 0, logins: 0, headerSignIns: 0, choiceClicks: { autofill: 0, lastApplication: 0 }, tenantRequests: [], forms: [] };
+  const workdayCounters = trackSubmissionSinkCounters(workdayState, { registrations: 'workdayRegistrations' });
+  const workday = workdayCounters.proxy;
   const page = (title, body) => `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>${title}</title></head><body><main>${body}</main></body></html>`;
   const form = (action, inner, multipart = false) => `<form method="post" action="${receiptQuery(action)}"${multipart ? ' enctype="multipart/form-data"' : ''}>${inner}</form>`;
   const invalidateAdeccoTerminalProof = (observer) => {
@@ -1764,6 +1828,7 @@ export function fakePortal() {
     }
     if (route === 'POST /adecco-submit') {
       const observer = state.adeccoTermsTitleUnknown;
+      const scenarioToken = exactAdeccoScenarioQueryToken(url);
       if (!observer.submissionSinkScenarioStarted
           || !hasExactAdeccoScenarioQuery(url, observer.submissionScenarioToken)) {
         res.writeHead(409);
@@ -1788,7 +1853,7 @@ export function fakePortal() {
           status = 409;
         } else {
           await readBody(req);
-          observer.submitAttempts += 1;
+          adeccoSubmissionCounters.writeOwned('submitAttempts', observer.submitAttempts + 1, scenarioToken);
         }
       } catch {
         observer.submitRequestsFailed += 1;

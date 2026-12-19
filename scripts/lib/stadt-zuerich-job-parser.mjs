@@ -1052,8 +1052,15 @@ export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCu
   const sourceLang = 'de';
   const jobs = [];
   const publicationByRef = new Map();
+  const rowsWithoutReference = rows.filter((row) => !String(row.ref ?? '').trim());
+  if (rowsWithoutReference.length > 0) {
+    throw new Error(
+      `[stadt-zuerich-detail-snapshot] ${rowsWithoutReference.length} current listing(s) have no source reference number`,
+    );
+  }
+  const wantedRefs = new Set(rows.map((row) => String(row.ref)));
   const officialTexts = await fetchOfficialAdTexts(
-    new Set(rows.map((r) => r.ref).filter(Boolean)),
+    wantedRefs,
     Math.min(delayMs, 300),
     {
       publicationByRef,
@@ -1062,7 +1069,19 @@ export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCu
       fetchCurrentOfficialIndexPage,
     },
   );
-  let withoutText = 0;
+  const missingTextCount = [...wantedRefs].filter((ref) => !officialTexts?.has(ref)).length;
+  if (missingTextCount > 0) {
+    throw new Error(
+      `[stadt-zuerich-detail-snapshot] official vacancy text missing for ${missingTextCount}/${wantedRefs.size} current listing reference(s)`,
+    );
+  }
+  const unpublishableRefs = [...wantedRefs].filter((ref) => !meetsSourceBodyFloor(officialTexts.get(ref) || ''));
+  if (unpublishableRefs.length > 0) {
+    throw new Error(
+      `[stadt-zuerich-detail-snapshot] official vacancy text below the shared source-body floor for `
+      + `${unpublishableRefs.length}/${wantedRefs.size} current listing reference(s): ${unpublishableRefs.slice(0, 10).join(', ')}`,
+    );
+  }
 
   for (const row of rows) {
     const title = row.title;
@@ -1081,8 +1100,9 @@ export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCu
     // portal does not publish is not published here either (issue 5253).
     const officialText = row.ref ? officialTexts.get(String(row.ref)) : '';
     if (!officialText || !meetsSourceBodyFloor(officialText)) {
-      withoutText += 1;
-      continue;
+      throw new Error(
+        `[stadt-zuerich-detail-snapshot] current listing reference ${row.ref || row.jobId} lost its publishable official text before output construction`,
+      );
     }
     const descriptionText = officialText;
     const employmentType = detectEmploymentType(title);
@@ -1135,9 +1155,6 @@ export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCu
     console.log(`  ✅ ${title.substring(0, 55)} — ${row.department || 'N/A'} / ${row.unit || 'N/A'}`);
   }
 
-  if (withoutText > 0) {
-    console.log(`  ⏭️ ${withoutText} tile(s) whose Referenz-Nr. has no official ad page — not published.`);
-  }
   // The same ad re-posted under a second Referenz-Nr. (same title, service
   // and official text: Gastro-Allrounder*in 51367/51788, Heizwerkführer*in
   // 50406/51591 on 2026-09-29) is one vacancy: one page.

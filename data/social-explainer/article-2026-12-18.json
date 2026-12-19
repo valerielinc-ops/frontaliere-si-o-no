@@ -1,0 +1,428 @@
+{
+  "version": 1,
+  "kind": "article",
+  "slotDay": "2026-12-18",
+  "builtAt": "2026-12-19T12:48:05.358Z",
+  "script": {
+    "version": 1,
+    "id": "article-2026-12-18",
+    "kind": "article",
+    "day": "2026-12-18",
+    "sourceUrl": "https://frontaliereticino.ch/articoli-frontaliere/calcolare-imposta-fonte-ticino/",
+    "sourceLabel": "frontaliereticino.ch · Come calcolare imposta fonte Ticino",
+    "scenes": [
+      {
+        "type": "hook",
+        "show": {
+          "kicker": "RITENUTA ALLA FONTE",
+          "title": "Il datore svizzero trattiene l'imposta, non l'Italia."
+        },
+        "say": "Il datore svizzero trattiene l'imposta, non l'Italia."
+      },
+      {
+        "type": "number",
+        "say": "I 10000 euro non sono una franchigia generale. La legge 83/2023 limita la soglia. Vale per i redditi richiamati dall'articolo 1, comma 175, della legge 147/2013.",
+        "show": {
+          "label": "Soglia per redditi indicati",
+          "value": 10000,
+          "unit": "EUR",
+          "note": "Non è una franchigia generale"
+        }
+      },
+      {
+        "type": "date",
+        "say": "Il nuovo Accordo vale dal 1 gennaio 2024. I vecchi frontalieri restano tassati solo in Svizzera per i redditi coperti dall'articolo 9.",
+        "show": {
+          "day": 1,
+          "month": "gennaio",
+          "year": 2024,
+          "label": "Applicazione del nuovo Accordo"
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Seguimi: ti spiego ritenute svizzere e credito d'imposta nel 730.",
+        "show": {
+          "text": "Ritenute e credito d'imposta nel 730"
+        }
+      },
+      {
+        "type": "document",
+        "say": "La ritenuta è trattenuta solo dal datore svizzero. Non avviene in entrambi i paesi.",
+        "show": {
+          "title": "Ritenuta svizzera",
+          "lines": [
+            "Trattenuta dal datore svizzero",
+            "Non in entrambi i paesi"
+          ]
+        }
+      },
+      {
+        "type": "steps",
+        "say": "Nel 730 dichiari il reddito lordo svizzero nel quadro CE. L'Italia riconosce un credito per le imposte svizzere già versate.",
+        "show": {
+          "title": "Dichiarazione in Italia",
+          "items": [
+            "Dichiara il reddito lordo nel quadro CE",
+            "Credito per imposte svizzere già versate"
+          ]
+        }
+      },
+      {
+        "type": "percent",
+        "say": "AVS, AI e IPG valgono il 5,3 per cento del salario lordo.",
+        "show": {
+          "value": 5.3,
+          "label": "AVS, AI e IPG sul salario lordo"
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve, il datore svizzero trattiene l'imposta. I 10000 euro non sono una franchigia generale; il 730 riconosce un credito.",
+        "show": {
+          "title": "In breve",
+          "rows": [
+            {
+              "badge": "Ritenuta",
+              "text": "Trattenuta dal datore svizzero"
+            },
+            {
+              "badge": "Soglia",
+              "text": "10.000 euro, non franchigia generale"
+            },
+            {
+              "badge": "730",
+              "text": "Credito per imposte svizzere"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Quale voce controllerai? Leggi l'articolo completo sul sito, link in bio.",
+        "show": {
+          "question": "Quale voce controllerai?",
+          "cta": "Articolo completo: link in bio"
+        }
+      }
+    ],
+    "summary": "Come funziona la ritenuta svizzera, la soglia di 10000 euro e il credito d’imposta nel 730."
+  },
+  "ledgerItems": [
+    {
+      "id": "calcolare-imposta-fonte-ticino",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/calcolare-imposta-fonte-ticino/",
+      "views": 7
+    }
+  ],
+  "lines": [],
+  "video": {
+    "bytes": 11720060,
+    "sha256": "b2092948b95b2e9ffdb90ecb524e843092ed5cc7f0c960db5cc75cd838539540",
+    "durationMs": 55267,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+d7354c92",
+    "voiceId": "supertonic-3/M4/molto-espressiva",
+    "voiceDirection": "supertonic-direction-2/molto-espressiva",
+    "hookMotif": "money",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 16/16 superati",
+    "aiDisclosureInVideo": true
+  },
+  "story": true,
+  "aiDisclosureInVideo": true,
+  "meaning": {
+    "calls": 3,
+    "claims": [
+      {
+        "n": 1,
+        "scene": 1,
+        "channel": "voce",
+        "text": "Il datore svizzero trattiene l'imposta, non l'Italia.",
+        "verdetto": "sostenuta",
+        "citazione": "Per il frontaliere che lavora in Svizzera e risiede in Italia, l'imposta alla fonte è trattenuta SOLO dal datore svizzero.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 2,
+        "scene": 1,
+        "channel": "card",
+        "text": "Il datore svizzero trattiene l'imposta, non l'Italia.",
+        "verdetto": "sostenuta",
+        "citazione": "Per il frontaliere che lavora in Svizzera e risiede in Italia, l'imposta alla fonte è trattenuta SOLO dal datore svizzero.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 3,
+        "scene": 2,
+        "channel": "voce",
+        "text": "I 10000 euro non sono una franchigia generale.",
+        "verdetto": "sostenuta",
+        "citazione": "La soglia di 10.000 euro non è una franchigia generale: l’art. 4 della L. 83/2023 la limita ai redditi richiamati dall’art. 1, comma 175, della L. 147/2013.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 4,
+        "scene": 2,
+        "channel": "voce",
+        "text": "La legge 83/2023 limita la soglia.",
+        "verdetto": "sostenuta",
+        "citazione": "La soglia di 10.000 euro non è una franchigia generale: l’art. 4 della L. 83/2023 la limita ai redditi richiamati dall’art. 1, comma 175, della L. 147/2013.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 5,
+        "scene": 2,
+        "channel": "voce",
+        "text": "Vale per i redditi richiamati dall'articolo 1, comma 175, della legge 147/2013.",
+        "verdetto": "sostenuta",
+        "citazione": "La soglia di 10.000 euro non è una franchigia generale: l’art. 4 della L. 83/2023 la limita ai redditi richiamati dall’art. 1, comma 175, della L. 147/2013.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 6,
+        "scene": 2,
+        "channel": "card",
+        "text": "Soglia per redditi indicati: 10000 EUR (Non è una franchigia generale)",
+        "verdetto": "sostenuta",
+        "citazione": "La soglia di 10.000 euro non è una franchigia generale: l’art. 4 della L. 83/2023 la limita ai redditi richiamati dall’art. 1, comma 175, della L. 147/2013.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 7,
+        "scene": 3,
+        "channel": "voce",
+        "text": "Il nuovo Accordo vale dal 1 gennaio 2024.",
+        "verdetto": "sostenuta",
+        "citazione": "Il regime del nuovo Accordo si applica dal 1° gennaio 2024.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 8,
+        "scene": 3,
+        "channel": "voce",
+        "text": "I vecchi frontalieri restano tassati solo in Svizzera per i redditi coperti dall'articolo 9.",
+        "verdetto": "sostenuta",
+        "citazione": "I vecchi frontalieri restano tassati solo in Svizzera (art. 9 dell'Accordo del 2020).",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 9,
+        "scene": 3,
+        "channel": "card",
+        "text": "Applicazione del nuovo Accordo: 1 gennaio 2024",
+        "verdetto": "sostenuta",
+        "citazione": "Il regime del nuovo Accordo si applica dal 1° gennaio 2024.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 10,
+        "scene": 5,
+        "channel": "voce",
+        "text": "La ritenuta è trattenuta solo dal datore svizzero.",
+        "verdetto": "sostenuta",
+        "citazione": "Per il frontaliere che lavora in Svizzera e risiede in Italia, l'imposta alla fonte è trattenuta SOLO dal datore svizzero.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 11,
+        "scene": 5,
+        "channel": "voce",
+        "text": "Non avviene in entrambi i paesi.",
+        "verdetto": "sostenuta",
+        "citazione": "Non avviene, contrariamente a quanto talvolta creduto, in entrambi i paesi.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 12,
+        "scene": 5,
+        "channel": "card",
+        "text": "Ritenuta svizzera: Trattenuta dal datore svizzero Non in entrambi i paesi",
+        "verdetto": "sostenuta",
+        "citazione": "Per il frontaliere che lavora in Svizzera e risiede in Italia, l'imposta alla fonte è trattenuta SOLO dal datore svizzero.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 13,
+        "scene": 6,
+        "channel": "voce",
+        "text": "Nel 730 dichiari il reddito lordo svizzero nel quadro CE.",
+        "verdetto": "sostenuta",
+        "citazione": "Quando il frontaliere compila il modello 730 italiano, dichiara il reddito lordo estero (quello da lavoro svizzero) nel quadro CE.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 14,
+        "scene": 6,
+        "channel": "voce",
+        "text": "L'Italia riconosce un credito per le imposte svizzere già versate.",
+        "verdetto": "sostenuta",
+        "citazione": "L'Agenzia delle Entrate riconosce il credito per le imposte svizzere già versate",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 15,
+        "scene": 6,
+        "channel": "card",
+        "text": "Dichiara il reddito lordo nel quadro CE",
+        "verdetto": "sostenuta",
+        "citazione": "Quando il frontaliere compila il modello 730 italiano, dichiara il reddito lordo estero (quello da lavoro svizzero) nel quadro CE.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 16,
+        "scene": 6,
+        "channel": "card",
+        "text": "Credito per imposte svizzere già versate",
+        "verdetto": "sostenuta",
+        "citazione": "L'Agenzia delle Entrate riconosce il credito per le imposte svizzere già versate",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 17,
+        "scene": 7,
+        "channel": "voce",
+        "text": "AVS, AI e IPG valgono il 5,3 per cento del salario lordo.",
+        "verdetto": "sostenuta",
+        "citazione": "AVS/AI/IPG (previdenza sociale, assicurazione invalidità): 5,3% del salario lordo",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 18,
+        "scene": 7,
+        "channel": "card",
+        "text": "5.3 per cento — AVS, AI e IPG sul salario lordo",
+        "verdetto": "sostenuta",
+        "citazione": "AVS/AI/IPG (previdenza sociale, assicurazione invalidità): 5,3% del salario lordo",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 19,
+        "scene": 8,
+        "channel": "voce",
+        "text": "In breve, il datore svizzero trattiene l'imposta.",
+        "verdetto": "sostenuta",
+        "citazione": "Per il frontaliere che lavora in Svizzera e risiede in Italia, l'imposta alla fonte è trattenuta SOLO dal datore svizzero.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 20,
+        "scene": 8,
+        "channel": "voce",
+        "text": "I 10000 euro non sono una franchigia generale; il 730 riconosce un credito.",
+        "verdetto": "sostenuta",
+        "citazione": "Credito d'imposta italiano: recupero nel 730 (quadro CE), evita doppia tassazione",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 21,
+        "scene": 8,
+        "channel": "card",
+        "text": "Ritenuta: Trattenuta dal datore svizzero",
+        "verdetto": "sostenuta",
+        "citazione": "Per il frontaliere che lavora in Svizzera e risiede in Italia, l'imposta alla fonte è trattenuta SOLO dal datore svizzero.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 22,
+        "scene": 8,
+        "channel": "card",
+        "text": "Soglia: 10.000 euro, non franchigia generale",
+        "verdetto": "sostenuta",
+        "citazione": "La soglia di 10.000 euro non è una franchigia generale: l’art. 4 della L. 83/2023 la limita ai redditi richiamati dall’art. 1, comma 175, della L. 147/2013.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 23,
+        "scene": 8,
+        "channel": "card",
+        "text": "730: Credito per imposte svizzere",
+        "verdetto": "sostenuta",
+        "citazione": "Credito d'imposta italiano: recupero nel 730 (quadro CE), evita doppia tassazione",
+        "correzione": "",
+        "motivo": "sostenuta"
+      }
+    ],
+    "hooks": [
+      {
+        "g": 0,
+        "text": "Il datore svizzero trattiene l'imposta, non l'Italia.",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "Per il frontaliere che lavora in Svizzera e risiede in Italia, l'imposta alla fonte è trattenuta SOLO dal datore svizzero.",
+        "concretezza": 2,
+        "posta": 2,
+        "sorpresa": 1,
+        "punti": 5
+      },
+      {
+        "g": 1,
+        "text": "I 10000 euro non sono una franchigia generale.",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "La soglia di 10.000 euro non è una franchigia generale: l’art. 4 della L. 83/2023 la limita ai redditi richiamati dall’art. 1, comma 175, della L. 147/2013.",
+        "concretezza": 3,
+        "posta": 2,
+        "sorpresa": 2,
+        "punti": 7
+      },
+      {
+        "g": 2,
+        "text": "Vecchi frontalieri, imposta solo in Svizzera.",
+        "verdetto": "condizione mancante",
+        "ok": false,
+        "citazione": "Per i redditi da lavoro coperti dall’art. 9, l’imposizione resta esclusivamente alla fonte in Svizzera",
+        "concretezza": 2,
+        "posta": 3,
+        "sorpresa": 2,
+        "punti": 7
+      }
+    ],
+    "hookChoice": {
+      "writer": 0,
+      "final": 0,
+      "swapped": false
+    },
+    "freshness": {
+      "verdetto": "attuale",
+      "motivo": "La guida descrive regole del nuovo Accordo applicate dal 1° gennaio 2024, che la fonte presenta come regime vigente e non come misura temporanea ormai conclusa.",
+      "citazione": "Il regime del nuovo Accordo si applica dal 1° gennaio 2024."
+    },
+    "modelCalls": 3
+  },
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-18.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-18-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-18.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-18-0.jpg"
+    }
+  }
+}

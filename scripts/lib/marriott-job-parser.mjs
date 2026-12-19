@@ -27,6 +27,8 @@ import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { slugify, stripHtml, normalizeSpace, normalizeDescriptionBullets } from './crawler-template.mjs';
 import {  inferSwissTargetCanton, inferAnyCanton, normalizeSwissCantonCode  } from './target-swiss-locations.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -38,6 +40,7 @@ const BASE_URL = 'https://careers.marriott.com';
 const JOBS_PAGE_URL = `${BASE_URL}/jobs`;
 const API_URL = `${BASE_URL}/api/get-jobs`;
 const PAGE_SIZE = 10; // Paradox API max per page
+const MAX_PAGES = 100;
 
 const USER_AGENT =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
@@ -292,28 +295,60 @@ async function fetchJobListings() {
   }
 
   const allListings = [];
+  const seenIds = new Set();
   let pageNumber = 1;
-  let totalJob = 0;
+  let expectedTotal = null;
 
-  while (true) {
+  while (pageNumber <= MAX_PAGES) {
     console.log(`  📄 Fetching page ${pageNumber}...`);
     const data = await callSearchApi(cookie, pageNumber);
-    totalJob = data.totalJob || totalJob;
+    if (!data || typeof data !== 'object' || Array.isArray(data) || !Array.isArray(data.jobs)) {
+      throw new Error(`Marriott Paradox page ${pageNumber} is missing its jobs[] response envelope`);
+    }
+    const pageTotal = parseNonNegativeSourceCount(data.totalJob);
+    if (pageTotal === null) {
+      throw new Error(`Marriott Paradox page ${pageNumber} has no valid totalJob`);
+    }
     const jobs = assertJsonListShape(data, { key: 'jobs', source: MARRIOTT_KEY });
+    if (pageNumber === 1 && jobs.length === 0 && pageTotal === 0) {
+      return markAuthoritativeEmptySnapshot([], 'Marriott Paradox reports totalJob=0 with an empty jobs array');
+    }
+    if (expectedTotal !== null && expectedTotal !== pageTotal) {
+      throw new Error(`Marriott Paradox totalJob changed between pages (${expectedTotal} → ${pageTotal})`);
+    }
+    expectedTotal = pageTotal;
 
-    if (jobs.length === 0) break;
+    for (const job of jobs) {
+      const identity = String(job?.uniqueID || job?.requisitionID || job?.originalURL || '').trim();
+      if (!identity) throw new Error(`Marriott Paradox page ${pageNumber} contains a job without a stable identity`);
+      if (seenIds.has(identity)) {
+        throw new Error(`Marriott Paradox repeated job identity ${identity} before completing pagination`);
+      }
+      seenIds.add(identity);
+    }
     allListings.push(...jobs);
 
-    console.log(`     → ${jobs.length} jobs (total so far: ${allListings.length}/${totalJob})`);
+    console.log(`     → ${jobs.length} jobs (total so far: ${allListings.length}/${expectedTotal})`);
 
-    if (allListings.length >= totalJob) break;
-    if (jobs.length < PAGE_SIZE) break;
+    if (allListings.length > expectedTotal) {
+      throw new Error(`Marriott Paradox returned ${allListings.length} jobs, above its declared total ${expectedTotal}`);
+    }
+    if (allListings.length === expectedTotal) return allListings;
+    if (jobs.length === 0) {
+      throw new Error(`Marriott Paradox returned an unverified empty page ${pageNumber} after ${allListings.length} of ${expectedTotal} jobs`);
+    }
+    // A non-empty short page is not proof of EOF while Paradox still declares
+    // unseen jobs. Continue until the declared total is covered; an empty
+    // page or the cap below will fail closed if the source total is wrong.
+    if (pageNumber === MAX_PAGES) {
+      throw new Error(`Marriott Paradox pagination safety cap reached after ${MAX_PAGES} pages with ${allListings.length} of ${expectedTotal} jobs`);
+    }
 
     pageNumber++;
     await new Promise((r) => setTimeout(r, 500)); // Rate limiting
   }
 
-  return allListings;
+  throw new Error(`Marriott Paradox pagination stopped before covering ${expectedTotal} declared jobs`);
 }
 
 /* ── Build job from API data ──────────────────────────────── */
@@ -439,6 +474,7 @@ export async function fetchAllMarriottJobs() {
   console.log(`   Portal: ${JOBS_PAGE_URL}\n`);
 
   const listings = await fetchJobListings();
+  if (isAuthoritativeEmptySnapshot(listings)) return listings;
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No Swiss job listings returned from Paradox API.');
     return [];

@@ -16,6 +16,11 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, normalizeDescriptionSpace } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { classifyCountryValue } from './prospector/country-inventory.mjs';
+import { coerceCountryField } from './ch-country-guard.mjs';
+import { isExplicitlyForeign } from './prospector/location-evidence.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -112,8 +117,8 @@ function detectEmploymentType(text = '') {
  * same "country-only posting" case, avoiding a silent HQ (Zürich) route.
  */
 export function resolveAppleRetailSwitzerlandCanton(location = '') {
-  if (location === 'Switzerland') return '';
-  return inferSwissTargetCanton(location) || 'ZH';
+  if (/^(?:switzerland|ch|che)$/i.test(String(location || '').trim())) return '';
+  return inferSwissTargetCanton(location) || '';
 }
 
 /* ── Fetch + Parse ─────────────────────────────────────────── */
@@ -199,10 +204,11 @@ async function fetchJobListings() {
 
   const listings = [];
   let page = 1;
-  let totalRecords = Infinity;
+  let totalRecords = null;
   let pageSize = 0;
+  const seenPositionIds = new Set();
 
-  while (listings.length < totalRecords && page <= PAGE_SAFETY_CAP) {
+  while (page <= PAGE_SAFETY_CAP && (totalRecords === null || listings.length < totalRecords)) {
     const res = await fetchWithTimeout(SEARCH_URL, {
       method: 'POST',
       headers,
@@ -220,15 +226,53 @@ async function fetchJobListings() {
     const payload = await res.json();
     if (payload?.error) throw new Error(`Apple search API error: ${payload.error}`);
 
-    const pageResults = payload?.res?.searchResults || [];
-    totalRecords = Number(payload?.res?.totalRecords ?? pageResults.length);
+    const pageResults = payload?.res?.searchResults;
+    const pageTotal = parseNonNegativeSourceCount(payload?.res?.totalRecords);
+    if (!Array.isArray(pageResults) || pageTotal === null) {
+      throw new Error(`Apple search page ${page} has malformed result/count metadata`);
+    }
+    if (totalRecords !== null && totalRecords !== pageTotal) {
+      throw new Error(`Apple search totalRecords changed between pages (${totalRecords} → ${pageTotal})`);
+    }
+    totalRecords = pageTotal;
     if (page === 1) pageSize = pageResults.length;
+    if (pageResults.length > pageSize && page > 1) {
+      throw new Error(`Apple search page ${page} exceeded the first-page size ${pageSize}`);
+    }
+
+    for (const [index, listing] of pageResults.entries()) {
+      const positionId = String(listing?.positionId || listing?.jobPositionId || '').trim();
+      const title = normalizeSpace(listing?.postingTitle || '');
+      if (!listing || typeof listing !== 'object' || !positionId || title.length < 3) {
+        throw new Error(`Apple search page ${page} row ${index + 1}/${pageResults.length} is malformed`);
+      }
+      if (seenPositionIds.has(positionId)) {
+        throw new Error(`Apple search inventory repeats position ID ${positionId}`);
+      }
+      seenPositionIds.add(positionId);
+    }
 
     listings.push(...pageResults);
 
-    if (pageResults.length === 0 || (pageSize > 0 && pageResults.length < pageSize)) break;
+    if (listings.length > totalRecords) {
+      throw new Error(`Apple search collected ${listings.length} rows above totalRecords=${totalRecords}`);
+    }
+    if (pageResults.length === 0) {
+      if (listings.length !== totalRecords) throw new Error(`Apple search ended at ${listings.length}/${totalRecords} records`);
+      break;
+    }
+    if (pageResults.length < pageSize && listings.length < totalRecords) {
+      throw new Error(`Apple search short page ${page} ended at ${listings.length}/${totalRecords} records`);
+    }
     page += 1;
     await new Promise((r) => setTimeout(r, 250)); // Rate limiting between pages
+  }
+
+  if (totalRecords === null || listings.length !== totalRecords) {
+    throw new Error(`Apple search pagination limit reached at ${listings.length}/${totalRecords ?? 'unknown'} records`);
+  }
+  if (listings.length === 0) {
+    return markAuthoritativeEmptySnapshot([], 'Apple search API reports totalRecords=0 for Switzerland');
   }
 
   return listings;
@@ -311,15 +355,13 @@ export function buildAppleJobDescription(jobsData) {
 }
 
 async function fetchAppleJobDescription(url) {
-  try {
-    const res = await fetchWithTimeout(url, {
-      headers: { 'User-Agent': BROWSER_UA, Accept: 'text/html' },
-    });
-    if (!res.ok) return '';
-    return buildAppleJobDescription(parseAppleJobDetailsData(await res.text()));
-  } catch {
-    return '';
-  }
+  const res = await fetchWithTimeout(url, {
+    headers: { 'User-Agent': BROWSER_UA, Accept: 'text/html' },
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} fetching Apple job detail ${url}`);
+  const jobsData = parseAppleJobDetailsData(await res.text());
+  if (!jobsData) throw new Error(`Apple job detail has no hydrated jobsData: ${url}`);
+  return buildAppleJobDescription(jobsData);
 }
 
 /**
@@ -335,38 +377,73 @@ export async function fetchAllAppleRetailSwitzerlandJobs() {
 
   const listings = await fetchJobListings();
   if (!listings || listings.length === 0) {
+    if (isAuthoritativeEmptySnapshot(listings)) return listings;
     console.warn('⚠️ No job listings returned.');
-    return [];
+    throw new Error('Apple search returned no jobs without authoritative-empty evidence');
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
 
   const jobs = [];
   const seenIds = new Set();
-  let withoutBody = 0;
+  let explicitForeignCount = 0;
   for (const listing of listings) {
     const title = normalizeSpace(listing.postingTitle || '');
     const positionId = String(listing.positionId || listing.jobPositionId || '').trim();
-    if (!title || title.length < 3 || !positionId || seenIds.has(positionId)) continue;
+    if (!title || title.length < 3 || !positionId) {
+      throw new Error('Apple search inventory contains a listing without a valid position ID/title');
+    }
+    if (seenIds.has(positionId)) throw new Error(`Apple search inventory repeats position ID ${positionId}`);
     seenIds.add(positionId);
 
-    // Apple's own location entries carry a `name` (city, or bare "Switzerland"
-    // for company-wide retail pipeline roles) — never a street/canton string.
-    const locationEntry = Array.isArray(listing.locations) ? listing.locations[0] : null;
-    const location = normalizeSpace(locationEntry?.name || 'Switzerland');
-    const canton = resolveAppleRetailSwitzerlandCanton(location);
+    const locationEntries = Array.isArray(listing.locations) ? listing.locations : [];
+    if (locationEntries.length === 0) {
+      throw new Error(`Apple job ${positionId} has no source location entries`);
+    }
+    const swissLocationNames = [];
+    let foreignLocationCount = 0;
+    let unknownLocationCount = 0;
+    for (const entry of locationEntries) {
+      const name = normalizeSpace(entry?.name || entry?.city || '');
+      const country = coerceCountryField(entry?.countryCode || entry?.country || entry?.addressCountry);
+      if (country) {
+        const countryClass = classifyCountryValue(country);
+        if (countryClass === 'foreign') {
+          foreignLocationCount += 1;
+          continue;
+        }
+        if (countryClass === 'unknown') {
+          unknownLocationCount += 1;
+          continue;
+        }
+        swissLocationNames.push(name || 'Switzerland');
+      } else if (isExplicitlyForeign(name)) {
+        foreignLocationCount += 1;
+      } else if (name && (classifyCountryValue(name) === 'CH' || inferSwissTargetCanton(name))) {
+        swissLocationNames.push(name);
+      } else {
+        unknownLocationCount += 1;
+      }
+    }
+    if (swissLocationNames.length === 0) {
+      if (foreignLocationCount === locationEntries.length) {
+        explicitForeignCount += 1;
+        continue;
+      }
+      throw new Error(`Apple job ${positionId} has unknown source geography (${unknownLocationCount} unclassified location(s))`);
+    }
+    const concreteSwissLocations = [...new Set(swissLocationNames.filter((name) => name !== 'Switzerland'))];
+    const location = concreteSwissLocations.length > 0
+      ? concreteSwissLocations.join(' / ')
+      : 'Switzerland';
+    const cantons = [...new Set(concreteSwissLocations.map(resolveAppleRetailSwitzerlandCanton).filter(Boolean))];
+    const canton = cantons.length === 1 ? cantons[0] : '';
     const publicUrl = buildJobUrl(listing);
-    const detailDescription = positionId ? await fetchAppleJobDescription(publicUrl) : '';
-    if (positionId) await new Promise((r) => setTimeout(r, 300)); // polite detail pacing
-    const descriptionSource = listing.jobSummary || '';
-    // Only the posting's own text is published (issue 5253): without the
-    // detail record and without a search summary the posting used to go out
-    // as "{title} — Apple Retail Switzerland"; it is not published any more.
-    const descriptionText = detailDescription || stripHtml(descriptionSource);
+    const detailDescription = await fetchAppleJobDescription(publicUrl);
+    await new Promise((r) => setTimeout(r, 300)); // polite detail pacing
+    const descriptionText = detailDescription;
     if (!meetsSourceBodyFloor(descriptionText)) {
-      console.log(`  ⏭️ no vacancy text on the detail page nor in the search summary, not published: ${title}`);
-      withoutBody += 1;
-      continue;
+      throw new Error(`Apple detail body for position ${positionId} is unreadable or below the source body floor`);
     }
 
     const sourceLang = detectLang(descriptionText || title, 'en');
@@ -421,8 +498,11 @@ export async function fetchAllAppleRetailSwitzerlandJobs() {
     jobs.push(job);
   }
 
-  if (withoutBody > 0) {
-    console.log(`  ⏭️ ${withoutBody} posting(s) without vacancy text — not published.`);
+  if (jobs.length + explicitForeignCount !== listings.length) {
+    throw new Error(`Apple built ${jobs.length} Swiss jobs and excluded ${explicitForeignCount} explicit foreign rows from ${listings.length} listings`);
+  }
+  if (jobs.length === 0 && explicitForeignCount > 0) {
+    return markAuthoritativeEmptySnapshot([], `Apple checked all ${explicitForeignCount} current rows and found only explicit foreign jobs`);
   }
   console.log(`\n📋 Total Apple Retail Switzerland jobs discovered: ${jobs.length}`);
   return jobs;

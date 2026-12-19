@@ -197,12 +197,12 @@
     },
     {
       "id": "klinik-aadorf-bcfd18f156ec",
-      "slug": "assistenzarztin-assistenzarzt-bzw-oberarztin-oberarzt-station-oase-w-m-d-klinik-aadorf",
+      "slug": "medica-assistente-medico-assistente-ovvero-medica-caposervizio-medico-caposervizio-reparto-oase-m-f-d-klinik-aadorf",
       "slugByLocale": {
         "de": "assistenzarztin-assistenzarzt-bzw-oberarztin-oberarzt-station-oase-w-m-d-klinik-aadorf",
-        "it": "assistenzarztin-assistenzarzt-bzw-oberarztin-oberarzt-station-oase-w-m-d-klinik-aadorf",
-        "en": "assistenzarztin-assistenzarzt-bzw-oberarztin-oberarzt-station-oase-w-m-d-klinik-aadorf",
-        "fr": "assistenzarztin-assistenzarzt-bzw-oberarztin-oberarzt-station-oase-w-m-d-klinik-aadorf"
+        "it": "medica-assistente-medico-assistente-ovvero-medica-caposervizio-medico-caposervizio-reparto-oase-m-f-d-klinik-aadorf",
+        "en": "resident-physician-attending-physician-oase-ward-m-f-d-klinik-aadorf-aadorf",
+        "fr": "medecin-assistante-medecin-assistant-ou-medecin-adjointe-medecin-adjoint-unite-oase-h-f-d-klinik-aadorf-aadorf"
       },
       "company": "Klinik Aadorf",
       "companyKey": "klinik-aadorf",
@@ -210,9 +210,9 @@
       "title": "ASSISTENZÄRZTIN / ASSISTENZARZT BZW. OBERÄRZTIN / OBERARZT STATION OASE (W/M/D)",
       "titleByLocale": {
         "de": "ASSISTENZÄRZTIN / ASSISTENZARZT BZW. OBERÄRZTIN / OBERARZT STATION OASE (W/M/D)",
-        "it": "ASSISTENZÄRZTIN / ASSISTENZARZT BZW. OBERÄRZTIN / OBERARZT STATION OASE (W/M/D)",
-        "en": "ASSISTENZÄRZTIN / ASSISTENZARZT BZW. OBERÄRZTIN / OBERARZT STATION OASE (W/M/D)",
-        "fr": "ASSISTENZÄRZTIN / ASSISTENZARZT BZW. OBERÄRZTIN / OBERARZT STATION OASE (W/M/D)"
+        "it": "MEDICA ASSISTENTE / MEDICO ASSISTENTE OVVERO MEDICA CAPOSERVIZIO / MEDICO CAPOSERVIZIO REPARTO OASE (M/F/D)",
+        "en": "RESIDENT PHYSICIAN / ATTENDING PHYSICIAN, OASE WARD (M/F/D)",
+        "fr": "MÉDECIN ASSISTANTE / MÉDECIN ASSISTANT OU MÉDECIN ADJOINTE / MÉDECIN ADJOINT, UNITÉ Oase (H/F/D)"
       },
       "description": "Wir sind eine ärztlich geleitete Fachklinik für Psychiatrie, Psychotherapie und Psychosomatik mit insgesamt 58 Betten. Das fokussierte Angebot liegt in den Fachbereichen Essstörungen (Anorexie, Bulimie, Binge-Eating-Störung, Adipositas) / Depressionen / Angststörungen / Burnout sowie Psychotherapie für Menschen der Generation 50+.\nAls anerkannte Weiterbildungsstätte FMH Kategorie B können zwei stationäre Jahre für die fachärztliche Weiterbildung angerechnet werden. Die Behandlung erfolgt nach evidenzbasiert-integrativem Ansatz.\nZur Ergänzung unseres Teams der Station für Essstörungen (Anorexie / Bulimie) mit 16 Betten, suchen wir nach Vereinbarung eine Assistenzärztin / einen Assistenzarzt bzw. eine Oberärztin / einen Oberarzt 80-100% (W/M/D).\n\nSIE ÜBERNEHMEN (JE NACH WEITERBILDUNGSGRAD):\n• die medizinisch-psychiatrische Versorgung der Patientinnen und Patienten\n• die psychotherapeutische Fallführung\n• Co-Leitung von Gruppentherapien\n\nDAS BRINGEN SIE MIT:\n• ein Eidgenössisches Arztdiplom von der MEBEKO anerkennbaren Studienabschluss in Medizin\n• Vorkenntnisse in psychiatrisch-psychotherapeutischer Arbeit\n• begonnene oder geplante Weiterbildung zum Facharzttitel Psychiatrie und Psychotherapie, alternativ in einem anderen Facharztgebiet mit Wunsch, ein Fremdjahr im Fach Psychiatrie zu absolvieren\n• sehr gute Deutschkenntnisse (mind. Niveau C1)\n• Freude an patientenorientierter, interdisziplinärer therapeutischer und medizinischer Arbeit\n\nDARAUF DÜRFEN SIE SICH FREUEN:\n• eine abwechslungsreiche Tätigkeit in einem engagierten Team\n• kein Notfall- und Nachtdienst\n• ruhige, planbare Arbeitsatmosphäre\n• familienfreundliche Arbeitszeiten\n• zeitliche und finanzielle Beteiligung bei Ihrer Fort- und Weiterbildung\n• interne und externe Supervision\nHaben wir Ihr Interesse geweckt? Dann senden Sie uns Ihre Bewerbungsunterlagen zu (bitte via grüner Button \"Bewerben\").\nBei Fragen steht Ihnen Frau Prof. PMU Dr. med. Dipl.-Psych. Isa Sammet, Chefärztin und Bereichsleiter Station Oase unter +41 52 368 88 88 gern zur Verfügung.\n\nStandort: Klinik Aadorf AG - Aadorf, Fohrenbergstrasse 23\n\nEintritt: nach Vereinbarung\n\nKlinik Aadorf — Privatklinik für Psychiatrie und Psychotherapie, Aadorf (TG), Schweiz.",
       "descriptionByLocale": {
@@ -276,7 +276,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-19T01:04:22.994Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:04:22.994Z"
+      "firstSeenAt": "2026-12-19T01:04:22.994Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzarztin-assistenzarzt-bzw-oberarztin-oberarzt-station-oase-w-m-d-klinik-aadorf"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-bzw-oberarztin-oberarzt-station-oase-w-m-d-klinik-aadorf"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-bzw-oberarztin-oberarzt-station-oase-w-m-d-klinik-aadorf"
+        ]
+      }
     }
   ]
 }

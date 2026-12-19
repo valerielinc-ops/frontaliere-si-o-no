@@ -33,6 +33,9 @@
  * address fallback, slug building).
  */
 
+import { markAuthoritativeEmptySnapshot } from '../authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from '../source-count.mjs';
+
 const DEFAULT_TIMEOUT_MS = 20000;
 const DEFAULT_PAGE_SIZE = 25;
 const DEFAULT_MAX_PAGES = 50;
@@ -170,7 +173,7 @@ async function fetchWithAuth(url, token, cookies, options = {}) {
  * @param {number} [params.maxPages]
  * @param {number} [params.timeoutMs]
  * @param {string} [params.userAgent]
- * @returns {Promise<any[]|null>}
+ * @returns {Promise<any[]|null>} Complete jobs array, or null only for a 401 that needs token refresh.
  */
 export async function searchCsodJobs(cloudApiBase, token, cookies, params = {}) {
   const {
@@ -184,9 +187,18 @@ export async function searchCsodJobs(cloudApiBase, token, cookies, params = {}) 
     userAgent,
   } = params;
 
+  if (!Number.isSafeInteger(pageSize) || pageSize <= 0) {
+    throw new Error(`CSOD pageSize must be a positive safe integer, got ${pageSize}`);
+  }
+  if (!Number.isSafeInteger(maxPages) || maxPages <= 0) {
+    throw new Error(`CSOD maxPages must be a positive safe integer, got ${maxPages}`);
+  }
+
   const allJobs = [];
+  const seenIds = new Set();
   let pageNumber = 1;
   let retries = 0;
+  let declaredTotal = null;
 
   const apiBase = cloudApiBase.endsWith('/') ? cloudApiBase : `${cloudApiBase}/`;
   const searchUrl = `${apiBase}rec-job-search/external/jobs`;
@@ -223,8 +235,7 @@ export async function searchCsodJobs(cloudApiBase, token, cookies, params = {}) 
     });
 
     if (!response) {
-      console.warn('⚠️ CSOD: no response from cloud search API');
-      break;
+      throw new Error(`CSOD search API returned no response on page ${pageNumber}`);
     }
 
     if (response.status === 401) {
@@ -232,50 +243,63 @@ export async function searchCsodJobs(cloudApiBase, token, cookies, params = {}) 
     }
 
     if (!response.ok) {
-      console.warn(`⚠️ CSOD: search API returned HTTP ${response.status}`);
       if (retries < 2) {
         retries++;
         await new Promise((r) => setTimeout(r, 2000 * retries));
         continue;
       }
-      break;
+      throw new Error(`CSOD search API returned HTTP ${response.status} on page ${pageNumber} after retries`);
     }
 
     let data;
     try {
       data = await response.json();
     } catch (err) {
-      console.warn(`⚠️ CSOD: failed to parse JSON response: ${err.message}`);
-      break;
+      throw new Error(`CSOD search API returned invalid JSON on page ${pageNumber}: ${err.message}`);
     }
 
     const innerData = data?.data || data;
-    const jobs = Array.isArray(innerData?.requisitions)
-      ? innerData.requisitions
-      : Array.isArray(data?.requisitions)
-        ? data.requisitions
-        : Array.isArray(innerData?.data)
-          ? innerData.data
-          : [];
-
-    if (!Array.isArray(jobs)) {
-      console.warn('⚠️ CSOD: unexpected response shape — no requisitions array found');
-      break;
+    const jobs = [innerData?.requisitions, data?.requisitions, innerData?.data]
+      .find((candidate) => Array.isArray(candidate));
+    if (!jobs) {
+      throw new Error(`CSOD search API response on page ${pageNumber} omitted the requisitions array`);
     }
 
-    allJobs.push(...jobs);
+    const rawTotal = innerData?.totalCount ?? data?.totalCount ?? data?.total ?? data?.totalResults;
+    const pageTotal = parseNonNegativeSourceCount(rawTotal);
+    if (pageTotal === null) {
+      throw new Error(`CSOD search API response on page ${pageNumber} omitted a valid totalCount`);
+    }
+    if (declaredTotal !== null && declaredTotal !== pageTotal) {
+      throw new Error(`CSOD source total changed during pagination: ${declaredTotal} → ${pageTotal}`);
+    }
+    declaredTotal = pageTotal;
+    const expected = Math.min(pageSize, declaredTotal - allJobs.length);
+    if (jobs.length !== expected) {
+      throw new Error(`CSOD page ${pageNumber} returned ${jobs.length}/${expected} expected requisitions (total=${declaredTotal})`);
+    }
+    if (declaredTotal === 0) {
+      return markAuthoritativeEmptySnapshot(allJobs, 'CSOD returned totalCount=0 with an empty requisitions array');
+    }
 
-    const total = innerData?.totalCount || data?.total || data?.totalCount || 0;
-    if (total > 0 && allJobs.length >= total) break;
-    if (jobs.length < pageSize) break;
-    if (jobs.length === 0) break;
+    for (const [index, job] of jobs.entries()) {
+      const id = String(job?.requisitionId ?? job?.id ?? job?.jobId ?? job?.reqId ?? '').trim();
+      if (!id) throw new Error(`CSOD page ${pageNumber}, row ${index} has no stable requisition identity`);
+      if (seenIds.has(id)) throw new Error(`CSOD pagination repeated requisition ${id} on page ${pageNumber}`);
+      seenIds.add(id);
+    }
+    allJobs.push(...jobs);
+    if (allJobs.length === declaredTotal) return allJobs;
+    if (pageNumber === maxPages) {
+      throw new Error(`CSOD pagination exceeded the ${maxPages}-page safety cap with ${allJobs.length}/${declaredTotal} requisitions`);
+    }
 
     pageNumber++;
     retries = 0;
     await new Promise((r) => setTimeout(r, 500));
   }
 
-  return allJobs;
+  throw new Error(`CSOD pagination ended without a complete total: fetched ${allJobs.length}/${declaredTotal ?? 'unknown'} requisitions`);
 }
 
 /**
@@ -293,7 +317,7 @@ export async function searchCsodJobs(cloudApiBase, token, cookies, params = {}) 
  * @param {number} [options.maxPages]
  * @param {number} [options.timeoutMs]
  * @param {string} [options.userAgent]
- * @returns {Promise<any[]>} Raw requisition objects (empty array on failure).
+ * @returns {Promise<any[]>} Complete raw requisition snapshot; rejects when authentication or pagination fails.
  */
 export async function fetchCsodJobs(tenantHost, careerSiteId, options = {}) {
   const {
@@ -310,7 +334,7 @@ export async function fetchCsodJobs(tenantHost, careerSiteId, options = {}) {
   const careerUrl = buildCsodCareerUrl(tenantHost, careerSiteId, companyParam, cultureName);
 
   let auth = await acquireCsodToken(careerUrl, { timeoutMs, userAgent });
-  if (!auth) return [];
+  if (!auth) throw new Error(`CSOD could not acquire a career-site token for ${tenantHost}`);
 
   let jobs = await searchCsodJobs(auth.cloudApiBase, auth.token, auth.cookies, {
     careerSiteId,
@@ -326,7 +350,7 @@ export async function fetchCsodJobs(tenantHost, careerSiteId, options = {}) {
   if (jobs === null) {
     // Token expired mid-search — re-acquire once and retry from page 1.
     auth = await acquireCsodToken(careerUrl, { timeoutMs, userAgent });
-    if (!auth) return [];
+    if (!auth) throw new Error(`CSOD could not reacquire a career-site token for ${tenantHost}`);
     jobs = await searchCsodJobs(auth.cloudApiBase, auth.token, auth.cookies, {
       careerSiteId,
       cultureId,
@@ -339,5 +363,8 @@ export async function fetchCsodJobs(tenantHost, careerSiteId, options = {}) {
     });
   }
 
-  return Array.isArray(jobs) ? jobs : [];
+  if (!Array.isArray(jobs)) {
+    throw new Error(`CSOD search did not produce a complete requisition snapshot for ${tenantHost}`);
+  }
+  return jobs;
 }

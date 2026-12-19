@@ -27,6 +27,8 @@ import {
   keepLowestStableIdPerKey,
 } from './identical-posting-dedupe.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -138,10 +140,13 @@ async function fetchJson(url, options = {}) {
 
 async function listSwissJobs(requestContext) {
   const allPostings = [];
+  const seenExternalPaths = new Set();
   let offset = 0;
   let pages = 0;
   const limit = 20;
   const MAX_PAGES = 100;
+  let total = null;
+  let complete = false;
 
   while (true) {
     const body = JSON.stringify({
@@ -159,19 +164,60 @@ async function listSwissJobs(requestContext) {
     });
 
     if (!data || !Array.isArray(data.jobPostings)) {
-      if (offset === 0) console.warn('⚠️ Failed to fetch Workday listings.');
-      break;
+      throw new Error(`Lonza Workday listing response at offset=${offset} has no jobPostings array.`);
     }
 
-    allPostings.push(...data.jobPostings);
+    const pagePostings = data.jobPostings;
+    for (const posting of pagePostings) {
+      const externalPath = String(posting?.externalPath || '').trim();
+      if (!externalPath) throw new Error(`Lonza Workday listing at offset=${offset} has no externalPath ID.`);
+      if (seenExternalPaths.has(externalPath)) {
+        throw new Error(`Lonza Workday repeated externalPath ${externalPath} while paginating.`);
+      }
+      seenExternalPaths.add(externalPath);
+    }
+    const hasReportedTotal = data.total !== null && data.total !== undefined;
+    const reportedTotal = hasReportedTotal ? parseNonNegativeSourceCount(data.total) : null;
+    if (hasReportedTotal && reportedTotal === null) {
+      throw new Error(`Lonza Workday returned an invalid total at offset=${offset}.`);
+    }
+    // This tenant has been observed returning total:0 with non-empty pages;
+    // that value is not authoritative, so coverage falls back to page EOF.
+    const authoritativeTotal = reportedTotal === 0 && (pagePostings.length > 0 || allPostings.length > 0)
+      ? null
+      : reportedTotal;
+    if (authoritativeTotal !== null) {
+      if (total !== null && total !== authoritativeTotal) {
+        throw new Error(`Lonza Workday total changed between pages (${total} → ${authoritativeTotal}).`);
+      }
+      total = authoritativeTotal;
+    }
+    if (pagePostings.length > limit) {
+      throw new Error(`Lonza Workday returned ${pagePostings.length} jobs for a ${limit}-job page.`);
+    }
+    if (total !== null) {
+      const expectedPageSize = Math.min(limit, total - allPostings.length);
+      if (expectedPageSize < 0 || pagePostings.length !== expectedPageSize) {
+        throw new Error(
+          `Lonza Workday page at offset=${offset} returned ${pagePostings.length} jobs; `
+          + `expected ${Math.max(0, expectedPageSize)} for total=${total}.`,
+        );
+      }
+    }
+
+    allPostings.push(...pagePostings);
     pages += 1;
 
-    // Stop on a short/empty page (genuine end of results). Trust `total` as a
-    // positive upper bound ONLY: a degenerate Workday response can echo total:0
-    // alongside a full page, so `length >= 0` must not break here or every
-    // posting on pages 2+ is silently dropped.
-    if (data.jobPostings.length < limit) break;
-    if ((data.total || 0) > 0 && allPostings.length >= data.total) break;
+    if (total !== null && allPostings.length === total) {
+      complete = true;
+      break;
+    }
+    if (pagePostings.length < limit) {
+      if (total !== null) throw new Error(`Lonza Workday pagination ended at ${allPostings.length}/${total} jobs.`);
+      if (allPostings.length === 0) throw new Error('Lonza Workday returned an empty page without a source-declared total=0.');
+      complete = true;
+      break;
+    }
     if (pages >= MAX_PAGES) {
       throw new Error(
         `Lonza Workday pagination safety cap reached at ${allPostings.length} postings without a verified end.`,
@@ -182,11 +228,18 @@ async function listSwissJobs(requestContext) {
     await new Promise((r) => setTimeout(r, 500));
   }
 
+  if (!complete) {
+    throw new Error(`Lonza Workday pagination safety cap reached at ${allPostings.length} postings without a verified end.`);
+  }
+
+  if (allPostings.length === 0 && total === 0) {
+    return markAuthoritativeEmptySnapshot([], 'Lonza Workday returned total=0 with an empty jobPostings array');
+  }
   return allPostings;
 }
 
 async function fetchJobDetail(externalPath, requestContext) {
-  return fetchJson(`${LONZA_API_BASE}${externalPath}`, { requestContext });
+  return fetchJson(`${LONZA_API_BASE}${externalPath}`, { requestContext, throwOnError: true });
 }
 
 /* ── Location & canton ─────────────────────────────────────── */
@@ -316,19 +369,19 @@ export async function fetchAllLonzaJobs() {
 
   const listings = await listSwissJobs(requestContext);
   if (!listings || listings.length === 0) {
-    console.warn('⚠️ No Swiss job listings returned from Workday API.');
-    return [];
+    if (isAuthoritativeEmptySnapshot(listings)) return listings;
+    throw new Error('Lonza Workday returned no Swiss listings without a verified zero total.');
   }
 
   console.log(`  📋 Swiss job listings found: ${listings.length}`);
 
   const jobs = [];
-  let withoutBody = 0;
+  const seenJobReqIds = new Set();
   // Workday attributes that tell two postings apart, kept out of the record.
   const advertisementKeys = new Map();
   for (const listing of listings) {
-    const externalPath = listing.externalPath;
-    if (!externalPath) continue;
+    const externalPath = String(listing.externalPath || '').trim();
+    if (!externalPath) throw new Error('Lonza Workday listing lost its validated externalPath ID.');
 
     console.log(`  📄 Fetching detail: ${listing.title}`);
     const detail = await fetchJobDetail(externalPath, requestContext);
@@ -336,9 +389,15 @@ export async function fetchAllLonzaJobs() {
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');
     if (!title || title.length < 3) {
-      console.log(`  ⏭️  Skipped — empty title`);
-      await new Promise((r) => setTimeout(r, 300));
-      continue;
+      throw new Error(`Lonza Workday listing ${externalPath} has no usable title.`);
+    }
+    const jobReqId = info.jobReqId || (listing.bulletFields || [])[0] || '';
+    if (jobReqId) {
+      const normalizedJobReqId = String(jobReqId).trim();
+      if (seenJobReqIds.has(normalizedJobReqId)) {
+        throw new Error(`Lonza Workday repeated requisition ID ${normalizedJobReqId} across listing records.`);
+      }
+      seenJobReqIds.add(normalizedJobReqId);
     }
 
  // listSwissJobs() already scoped this listing to Switzerland via a
@@ -374,9 +433,7 @@ export async function fetchAllLonzaJobs() {
  const resolvedLocation = publishLocation
   || (recovered ? { city: recovered.location, canton: recovered.canton } : null);
  if (!resolvedLocation) {
-  console.log(`  ⏭️  Skipped (no Swiss primary location): ${primaryLocationText || '(empty)'} — ${title}`);
-  await new Promise((r) => setTimeout(r, 300));
-  continue;
+  throw new Error(`Lonza Workday Swiss-faceted listing ${externalPath} has no resolvable Swiss primary location: ${primaryLocationText || '(empty)'}.`);
  }
  const { city, canton } = resolvedLocation;
 
@@ -390,17 +447,13 @@ export async function fetchAllLonzaJobs() {
     // 5253).
     const descEn = descriptionText.trim();
     if (!meetsSourceBodyFloor(descEn)) {
-      console.log(`  ⏭️  Skipped — no vacancy text in the Workday detail: ${title}`);
-      withoutBody += 1;
-      await new Promise((r) => setTimeout(r, 300));
-      continue;
+      throw new Error(`Lonza Workday Swiss-faceted listing ${externalPath} has no usable vacancy text in its detail.`);
     }
 
     const sourceLang = detectLang(descriptionText || title, 'en');
     const jobSlug = slugify(title, 'lonza-ch');
     const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);
     const employmentType = detectEmploymentType(info.timeType || '');
-    const jobReqId = info.jobReqId || (listing.bulletFields || [])[0] || '';
 
     // ParsedJob contract: only set source-locale fields.
     // Other locales are filled by mergePreserveLocaleData (preserves previous runs)
@@ -469,10 +522,6 @@ export async function fetchAllLonzaJobs() {
  const dropped = [...byRequisition.dropped, ...byAdvertisement.dropped];
  if (dropped.length > 0) {
   console.log(`  🧹 Dropped ${dropped.length} double publication(s): ${byRequisition.dropped.length} same requisition id under another URL, ${byAdvertisement.dropped.length} identical posting under another req.`);
- }
-
- if (withoutBody > 0) {
-  console.log(`  ⏭️  ${withoutBody} req(s) without vacancy text in the Workday detail — not published.`);
  }
 
  console.log(`\n📋 Total unique Lonza jobs discovered: ${unique.length}`);

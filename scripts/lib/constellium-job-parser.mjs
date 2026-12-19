@@ -30,6 +30,7 @@ import { slugify, stripHtml, normalizeSpace, fetchHtml } from './crawler-templat
 import {  inferSwissTargetCanton, inferAnyCanton, rescueSwissCityFromText  } from './target-swiss-locations.mjs';
 import { markLocationDerivedFromVacancyText } from './crawler-location-config.mjs';
 import { isSuccessFactorsWidgetText, sanitizeSuccessFactorsField } from './successfactors-jobs2web-widget-guard.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -148,7 +149,7 @@ function isSwissLocation(locationsText = '') {
 /**
  * Parse one Jobs2Web search-results page (server-rendered `<tr class="data-row">`
  * table). Returns `{ rows, total }` where `total` is the "Results X to Y of
- * TOTAL" count parsed from the page (0 if not found).
+ * TOTAL" count parsed from the page (`null` when the source omits it).
  */
 export function parseSearchPage(html = '') {
   const rows = [];
@@ -177,7 +178,8 @@ export function parseSearchPage(html = '') {
     });
   }
   const totalM = html.match(/Results\s+\d+\s+to\s+\d+\s+of\s+(\d+)/i);
-  return { rows, total: totalM ? Number(totalM[1]) : 0 };
+  const total = totalM ? Number(totalM[1]) : null;
+  return { rows, total };
 }
 
 /**
@@ -188,8 +190,9 @@ export function parseSearchPage(html = '') {
 async function listSwissJobs() {
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
   const allRows = [];
+  const seenHrefs = new Set();
   let startrow = 0;
-  let expectedTotal = 0;
+  let expectedTotal = null;
 
   for (let page = 0; page < MAX_PAGES; page += 1) {
     const url = `${CAREER_URL}?q=&sortColumn=referencedate&sortDirection=desc&startrow=${startrow}`;
@@ -204,11 +207,36 @@ async function listSwissJobs() {
       throw err;
     }
     const { rows, total } = parseSearchPage(html);
-    if (page === 0) expectedTotal = total;
-    if (rows.length === 0) break;
+    if (total === null) {
+      throw new Error(`Constellium Jobs2Web listing at startrow=${startrow} has no source-declared total`);
+    }
+    if (expectedTotal !== null && expectedTotal !== total) {
+      throw new Error(`Constellium Jobs2Web total changed between pages (${expectedTotal} → ${total})`);
+    }
+    expectedTotal = total;
+    if (page === 0 && total === 0 && rows.length === 0) {
+      return markAuthoritativeEmptySnapshot([], 'Constellium Jobs2Web search page declares zero results');
+    }
+    if (rows.length === 0) {
+      throw new Error(`Constellium Jobs2Web returned an unverified empty page at startrow=${startrow} after ${allRows.length} of ${expectedTotal} rows`);
+    }
+    for (const row of rows) {
+      if (seenHrefs.has(row.href)) {
+        throw new Error(`Constellium Jobs2Web repeated listing URL ${row.href} before completing pagination`);
+      }
+      seenHrefs.add(row.href);
+    }
     allRows.push(...rows);
-    if (rows.length < PAGE_SIZE) break;
-    if (expectedTotal > 0 && allRows.length >= expectedTotal) break;
+    if (allRows.length > expectedTotal) {
+      throw new Error(`Constellium Jobs2Web returned ${allRows.length} rows, above its declared total ${expectedTotal}`);
+    }
+    if (allRows.length === expectedTotal) break;
+    if (rows.length < PAGE_SIZE) {
+      throw new Error(`Constellium Jobs2Web ended after ${allRows.length} of ${expectedTotal} declared rows`);
+    }
+    if (page === MAX_PAGES - 1) {
+      throw new Error(`Constellium Jobs2Web pagination safety cap reached after ${MAX_PAGES} pages with ${allRows.length} of ${expectedTotal} rows`);
+    }
     startrow += PAGE_SIZE;
     await new Promise((r) => setTimeout(r, 500));
   }
@@ -296,6 +324,7 @@ export async function fetchAllConstelliumJobs() {
   console.log(`   Filter: Switzerland (jobFacility country + location text)\n`);
 
   const listings = await listSwissJobs();
+  if (isAuthoritativeEmptySnapshot(listings)) return listings;
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No Swiss job listings found on the Jobs2Web board.');
     return [];
