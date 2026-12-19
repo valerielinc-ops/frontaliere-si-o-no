@@ -1,4 +1,5 @@
 import React, { Suspense } from 'react';
+import { cdnDataUrl } from '@/services/cdnDataBase';
 import { lazyRetry } from '@/services/lazyRetry';
 import { useTranslation, type Locale } from '@/services/i18n';
 import { useNavigation } from '@/services/NavigationContext';
@@ -295,7 +296,7 @@ export default function GuidaTabContent() {
  React.useEffect(() => {
   if (!isGuideIndexPage || guideIndex) return;
   const controller = new AbortController();
-  fetch('/data/guide-dossier-index.json', { signal: controller.signal })
+  fetch(cdnDataUrl('/data/guide-dossier-index.json'), { signal: controller.signal })
    .then((response) => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
    .then((payload: Partial<Record<Locale, GuideDossierIndexData>>) => {
     const data = payload[locale];
@@ -339,7 +340,7 @@ export default function GuidaTabContent() {
  </div>
  <figure className="guide-dossier-hero__figure">
  <img
- src={coverVisual.src}
+ src={cdnDataUrl(coverVisual.src)}
  alt={coverVisual.alt[locale]}
  width={coverVisual.width}
  height={coverVisual.height}
