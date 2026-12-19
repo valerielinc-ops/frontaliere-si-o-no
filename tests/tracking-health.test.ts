@@ -43,6 +43,16 @@ function days(): { ga4Hours: Ga4; cfHours: Record<string, number> } {
   return { ga4Hours, cfHours };
 }
 
+function makeLowVolumeTarget(t: ReturnType<typeof days>, target: string) {
+  for (const daysBack of [1, 2]) {
+    const baseline = shiftDateHour(target, -24 * daysBack);
+    t.ga4Hours[baseline] = { sessions: 5, events: 20 };
+    t.cfHours[baseline] = 10;
+  }
+  t.ga4Hours[target] = { sessions: 200, events: 1500 };
+  t.cfHours[target] = 900;
+}
+
 describe('tracking decision', () => {
   it('stays ok on steady traffic', () => {
     const d = trackingDecision({ ...days(), currentHour: CURRENT });
@@ -129,6 +139,20 @@ describe('tracking decision', () => {
 
     expect(trackingDecision({ ...t, currentHour: '2026101514' }).status).toBe('watching');
     expect(trackingDecision({ ...t, currentHour: '2026101516' }).status).toBe('recovered');
+  });
+
+  it('does not resolve from one clean target after the oldest retained alarm expires', () => {
+    const t = days();
+    t.ga4Hours['2026101419'] = { sessions: 20, events: 100 };
+    // Keep the alarm's successors incomplete until it falls outside the replay
+    // range; the latest three then contain only one comparable clean target.
+    for (let k = '2026101420'; k < '2026101512'; k = shiftDateHour(k, 1)) delete t.cfHours[k];
+    makeLowVolumeTarget(t, '2026101512');
+    makeLowVolumeTarget(t, '2026101513');
+
+    expect(trackingDecision({ ...t, currentHour: '2026101515' }).status).toBe('watching');
+    expect(trackingDecision({ ...t, currentHour: '2026101516' }).status).toBe('watching');
+    expect(trackingDecision({ ...t, currentHour: '2026101518' }).status).toBe('recovered');
   });
 
   it('detects at the first hourly run whose target is the broken hour', () => {

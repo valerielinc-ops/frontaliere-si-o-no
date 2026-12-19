@@ -148,7 +148,7 @@ export function evaluateTracking({ ga4Hours, cfHours, currentHour, config = DEFA
  * What the hourly run does with the issue:
  * - `alarm`: open or comment (dedup on ISSUE_TITLE);
  * - `pending`: GA4/Cloudflare not complete: neutral, neither open nor resolve;
- * - `watching`: an alarm within the last `recoveryRuns` targets: leave it;
+ * - `watching`: a retained alarm is not followed by enough complete clean targets;
  * - `recovered`: no alarm in those targets and one measured `ok`: resolve it;
  * - `quiet`: nothing judgeable (night volumes, no baseline): do nothing.
  * Past targets are re-evaluated on the same data, so a skipped cron is no gap.
@@ -175,6 +175,7 @@ export function trackingDecision({ ga4Hours, cfHours, currentHour, config = DEFA
   // source data breaks the clean streak; it is never interpreted as zero.
   let activeAlarmHour = null;
   let cleanMeasuredHours = 0;
+  let recoveredAlarmInReplay = false;
   for (const past of history) {
     if (past.alarms.length > 0) {
       activeAlarmHour = past.targetHour;
@@ -193,6 +194,7 @@ export function trackingDecision({ ga4Hours, cfHours, currentHour, config = DEFA
       cleanMeasuredHours++;
       if (cleanMeasuredHours >= config.recoveryRuns) {
         activeAlarmHour = null;
+        recoveredAlarmInReplay = true;
         cleanMeasuredHours = 0;
       }
     }
@@ -202,7 +204,17 @@ export function trackingDecision({ ga4Hours, cfHours, currentHour, config = DEFA
 
   const recoveryWindow = history.slice(-config.recoveryRuns);
   if (recoveryWindow.some(pending)) return { status: 'pending', evaluation };
-  return { status: recoveryWindow.some(measured) ? 'recovered' : 'quiet', evaluation };
+  if (recoveredAlarmInReplay) return { status: 'recovered', evaluation };
+
+  // If a prior alarm has just fallen outside retained source history, do not
+  // resolve from a single clean target. Require the same complete streak that
+  // would have cleared it while it was still visible in the replay.
+  let trailingCleanHours = 0;
+  for (let i = recoveryWindow.length - 1; i >= 0 && measured(recoveryWindow[i]); i--) {
+    trailingCleanHours++;
+  }
+  if (trailingCleanHours >= config.recoveryRuns) return { status: 'recovered', evaluation };
+  return { status: recoveryWindow.some(measured) ? 'watching' : 'quiet', evaluation };
 }
 
 /** Number of retained target hours whose full same-hour baselines fit the CF query range. */
