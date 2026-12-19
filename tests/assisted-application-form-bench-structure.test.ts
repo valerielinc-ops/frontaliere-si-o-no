@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -158,5 +158,73 @@ describe('optional fields that are the candidate\'s own', () => {
     snapshot.fields[0].value = '079 111 22 33';
     const plan = await planPage({ snapshot, candidate: await inventedCandidate(), candidateLocale: 'en', codex: async () => ({ actions: [], missingRequired: [] }) });
     expect(plan.actions).toEqual([]);
+  });
+});
+
+describe('from-report: the bench reads the pages of a run report', () => {
+  const field = (label: string, extra: any = {}) => ({ kind: 'text', label, required: false, ...extra });
+  const page = (url: string, labels: string[], extra: any = {}) => ({ schema: 1, id: 'runner-page', provider: 'unknown', source: 'runner snapshot', pageUrl: url, fields: labels.map((label) => field(label)), buttons: [{ text: 'Next' }], ...extra });
+  const write = (report: any) => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'form-bench-'));
+    tmp.push(dir);
+    const file = path.join(dir, 'report.json');
+    writeFileSync(file, JSON.stringify(report));
+    return { dir, file, out: path.join(dir, 'cases') };
+  };
+  const read = (out: string) => readdirSync(out).sort().map((name) => JSON.parse(readFileSync(path.join(out, name), 'utf8')));
+
+  it('writes one case for each page with fields, once for a repeated signature, and none for the pages without', async () => {
+    const first = page('https://employer.example/<slug>/apply', ['First name', 'Email']);
+    const second = page('https://employer.example/<slug>/confirmation', ['Country']);
+    const { file, out } = write({ applyUrl: 'x', evidence: { formStructures: [
+      { ...first, signature: 'x' }, { ...second }, { ...first, pageUrl: 'https://employer.example/<slug>/apply' },
+      { skipped: 'not_anonymous', problems: 1 }, page('https://employer.example/<slug>/thanks', []),
+    ] } });
+    const lines: string[] = [];
+    const result: any = await main(['from-report', file, '--out', out], { out: (text: string) => lines.push(text) });
+    const cases = read(out);
+    expect(cases).toHaveLength(2);
+    expect(cases.map((made: any) => made.fields.map((f: any) => f.label))).toEqual(expect.arrayContaining([['First name', 'Email'], ['Country']]));
+    expect(cases.every((made: any) => /^report-[a-p]{12}$/.test(made.id) && made.schema === 1 && !('signature' in made))).toBe(true);
+    expect(result).toMatchObject({ duplicates: 1, skipped: 1, empty: 1, refused: [] });
+    expect(lines.join('\n')).toMatch(/written 2 case\(s\).*\nleft out: 1 repeated, 1 not kept by the runner, 1 without fields, 0 not anonymous/);
+    // The cases run in the bench like any other.
+    const report = await runBench(cases, { codexFor: noModel });
+    expect(report.cases).toHaveLength(2);
+  });
+
+  it('takes formStructure when the report has no list, as the reports before this change', async () => {
+    const { file, out } = write({ evidence: { formStructure: page('https://employer.example/<slug>/apply', ['First name']) } });
+    await main(['from-report', file, '--out', out, '--prefix', 'old-report'], { out: () => {} });
+    expect(read(out).map((made: any) => made.id)).toEqual([expect.stringMatching(/^old-report-[a-p]{12}$/)]);
+  });
+
+  it('a report with only buttons writes nothing', async () => {
+    const { file, out } = write({ evidence: { formStructure: page('https://employer.example/<slug>/thanks', []) } });
+    const result: any = await main(['from-report', file, '--out', out], { out: () => {} });
+    expect(result.cases).toEqual([]);
+    expect(existsSync(out)).toBe(false);
+  });
+
+  it('the blocklist and the anonymity check look again: the page that fails is not written, the others are', async () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'form-bench-'));
+    tmp.push(dir);
+    const blocklist = path.join(dir, 'blocklist.txt');
+    writeFileSync(blocklist, '# invented\nmarmellata\n');
+    const { file, out } = write({ evidence: { formStructures: [
+      page('https://employer.example/<slug>/apply', ['First name']),
+      page('https://employer.example/<slug>/confirmation', ['Do you like Marmellata?']),
+      page('https://employer.example/<slug>/thanks', ['Write to ada.rossi@example.test']),
+      page('https://real-employer.example/jobs/42', ['Country']),
+    ] } });
+    const lines: string[] = [];
+    const result: any = await main(['from-report', file, '--out', out, '--blocklist', blocklist], { out: (text: string) => lines.push(text) });
+    expect(read(out).map((made: any) => made.fields[0].label)).toEqual(['First name']);
+    expect(result.refused).toHaveLength(3);
+    expect(lines.join('\n')).toMatch(/3 not anonymous .*blocklist.*email.*url/s);
+  });
+
+  it('needs the report and --out', async () => {
+    await expect(main(['from-report'], { out: () => {} })).rejects.toThrow(/usage: from-report/);
   });
 });

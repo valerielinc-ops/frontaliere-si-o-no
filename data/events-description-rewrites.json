@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-19T15:30:15.396Z",
+  "generatedAt": "2026-12-19T16:39:42.069Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -3113,6 +3113,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v1",
       "rewrittenAt": "2026-10-07T17:49:57.406Z"
+    },
+    "ge-agenda:animations-musique-marche-helvetique::7420da4c136f36a739063355c0488c3da0903147a95e04d34d7d70363f73a860": {
+      "id": "ge-agenda:animations-musique-marche-helvetique",
+      "sourceDescriptionHash": "7420da4c136f36a739063355c0488c3da0903147a95e04d34d7d70363f73a860",
+      "description": "Il mercato Helvétique fa da cornice a un evento con attività e musica. L’iniziativa è annunciata a Ginevra.",
+      "descriptionByLocale": {
+        "it": "Il mercato Helvétique fa da cornice a un evento con attività e musica. L’iniziativa è annunciata a Ginevra.",
+        "en": "The Helvétique market is the setting for an event featuring music and activities. The event is listed in Geneva.",
+        "de": "Der Markt Helvétique bildet den Rahmen einer Veranstaltung mit Musik und Animationen. Sie ist in Genf angesiedelt.",
+        "fr": "Le marché Helvétique sert de cadre à un rendez-vous comprenant des animations et de la musique. Il est annoncé à Genève."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T16:20:00.760Z"
     },
     "ge-agenda:animaux-bioparc::12e7dbba7c77971443a362279cd427f1111100536a8a2bbf6d14d1cb92fd6643": {
       "id": "ge-agenda:animaux-bioparc",
@@ -236508,8 +236522,8 @@
       "id": "fr-agenda:45-images-150-ans-de-photographie-fribourgeoise",
       "sourceDescriptionHash": "02242d80034ba8139d72d63f5049143ac82af8495908be42b45c48ddd0928d7a",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:18:47.361Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-19T16:21:36.344Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -236526,8 +236540,8 @@
       "id": "fr-agenda:bessere-bilder-die-freiburger-fotoindustrie-im-20-jahrhundert",
       "sourceDescriptionHash": "b2031e993cee58bf7bdb7b317bbf666b4a44a31e2dadaf4015c96d7f95640569",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:21:36.540Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-19T16:25:09.149Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -236711,21 +236725,12 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:animations-musique-marche-helvetique::7420da4c136f36a739063355c0488c3da0903147a95e04d34d7d70363f73a860": {
-      "id": "ge-agenda:animations-musique-marche-helvetique",
-      "sourceDescriptionHash": "7420da4c136f36a739063355c0488c3da0903147a95e04d34d7d70363f73a860",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T14:16:31.325Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:atelier-creez-carte-voeux-chocolat::58f53def719c012c5fd7d9ec326660a0457f13bf54a8ebd21c90de82774701fb": {
       "id": "ge-agenda:atelier-creez-carte-voeux-chocolat",
       "sourceDescriptionHash": "58f53def719c012c5fd7d9ec326660a0457f13bf54a8ebd21c90de82774701fb",
       "code": "new-date-or-price",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T14:11:40.515Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T16:19:08.201Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237534,8 +237539,8 @@
       "id": "guidle:A2xyAca",
       "sourceDescriptionHash": "a90a088979b6cd977dac9f8921bd69664cedb6ee182b88af7a00e0a88ffef85e",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:22:59.025Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-19T16:26:22.856Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237606,8 +237611,8 @@
       "id": "guidle:A4B1jt6",
       "sourceDescriptionHash": "bb25286ec25e95a014847ad92323489e031c0f994fcb453c3f8ee3e5ff63ee55",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:37:26.794Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-19T16:34:25.967Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237857,9 +237862,9 @@
     "guidle:A8cys1g::369ed10042d4e0fe3125e3a778ce4de5965bece721f541b3e2967f1f00fe24f3": {
       "id": "guidle:A8cys1g",
       "sourceDescriptionHash": "369ed10042d4e0fe3125e3a778ce4de5965bece721f541b3e2967f1f00fe24f3",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:30:39.476Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-19T16:29:48.555Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238074,8 +238079,8 @@
       "id": "guidle:AaUg1pv",
       "sourceDescriptionHash": "9315905ae3636cebbac9d26dd89b3299b76e0fc27e5da341895281028b377547",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:27:26.957Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-19T16:19:38.885Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238442,9 +238447,9 @@
     "guidle:AE6DEWa::a9ef7f4b0ae292a12aecce6a910a17eb1ec450036afa2bced67118fd22bed89c": {
       "id": "guidle:AE6DEWa",
       "sourceDescriptionHash": "a9ef7f4b0ae292a12aecce6a910a17eb1ec450036afa2bced67118fd22bed89c",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:26:30.939Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-19T16:32:36.879Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238614,8 +238619,8 @@
       "id": "guidle:AfNHyie",
       "sourceDescriptionHash": "49dbdae74a7b96bab9b448d6ceef54d23bb37ae5579a5138e57b0c28b137c764",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:31:56.765Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-19T16:30:41.205Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240792,8 +240797,8 @@
       "id": "guidle:Ax9VaZx",
       "sourceDescriptionHash": "7e6ddf9e61aff777acaf96031478eb56d7b9c880a2bbc785a88bbca7d0a8ff15",
       "code": "source-ngram-8",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-19T14:33:03.932Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-19T16:31:38.536Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246507,26 +246512,26 @@
       "id": "tio-agenda:65385",
       "sourceDescriptionHash": "bb016a6036f0c185d5ba87c282a136623c76607581454d4bc9fe54c71386078a",
       "code": "new-date-or-price",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T14:15:41.314Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T16:19:41.690Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "tio-agenda:65408::4dd1d2c3ea21fd019bf0bd0d8b27f119f5ea28489237ae24f634a2a6b3f2e190": {
       "id": "tio-agenda:65408",
       "sourceDescriptionHash": "4dd1d2c3ea21fd019bf0bd0d8b27f119f5ea28489237ae24f634a2a6b3f2e190",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T14:10:30.908Z",
+      "code": "new-date-or-price",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T16:20:57.711Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "tio-agenda:65433::beaa8a98c88ae754be0bf8a2e00b201eb62e928a35ddea6951c4bd53363c46e1": {
       "id": "tio-agenda:65433",
       "sourceDescriptionHash": "beaa8a98c88ae754be0bf8a2e00b201eb62e928a35ddea6951c4bd53363c46e1",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T14:14:42.292Z",
+      "code": "source-ngram-8",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T16:18:48.396Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246542,9 +246547,9 @@
     "tio-agenda:65450::db3c83e0913d1d98c074feeacc12d1c0343873e7e9b3b57dbc4cb3cf74ff6dab": {
       "id": "tio-agenda:65450",
       "sourceDescriptionHash": "db3c83e0913d1d98c074feeacc12d1c0343873e7e9b3b57dbc4cb3cf74ff6dab",
-      "code": "source-ngram-8",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T14:13:00.815Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T16:20:10.412Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246561,8 +246566,8 @@
       "id": "tio-agenda:65461",
       "sourceDescriptionHash": "34dac6015be3ea5e74df6a0f24a91294ba12557cc12d4e8d0b07e86cb4b647dc",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T14:13:52.566Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T16:21:06.979Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }
