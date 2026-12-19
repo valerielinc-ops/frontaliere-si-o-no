@@ -1810,6 +1810,24 @@ describe('runner final guard across three application stages', () => {
     expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'portal_control_click_unresolved' });
     expect(result.evidence.controlClickFailure).toEqual({ stage: 'intermediate', outcome: 'pre_dispatch' });
     expect(result.evidence.stopReport.reason).toBe('portal_control_click_unresolved');
+    expect(result.evidence.stopReport.diagnostics).toMatchObject({
+      pageClass: expect.stringMatching(/^(?:form|account|posting|search|receipt|unknown)$/),
+      routeClass: expect.stringMatching(/^(?:application|account|posting|search|other|unknown)$/),
+      postingOwnership: expect.stringMatching(/^(?:bound|unbound|mismatch|unknown)$/),
+      ctaBinding: expect.stringMatching(/^(?:bound|unbound|ambiguous|not_evaluated|unknown)$/),
+      ctaHop: expect.any(Number),
+      ctaPhase: expect.stringMatching(/^(?:cookie_check|entry_selection|after_click|direct_route|unknown)$/),
+      postClickTarget: expect.stringMatching(/^(?:selected_posting|bound_application|mismatch|unknown)$/),
+      fieldCount: expect.any(Number),
+      buttonCount: expect.any(Number),
+      errorCount: expect.any(Number),
+      ctaCandidateCount: expect.any(Number),
+      ctaOwnedCount: expect.any(Number),
+      ctaAmbiguousCount: expect.any(Number),
+      postClickObserved: false,
+    });
+    expect(result.evidence.stopReport.diagnostics.ctaCandidateCount).toBeLessThanOrEqual(30);
+    expect(JSON.stringify(result.evidence.stopReport.diagnostics)).not.toContain(applyUrl);
     expect(result.evidence.finalOutcomes).toBeUndefined();
   });
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bindingDiagnosticInputs, formPostingMatch, stopReportFrom } from '../scripts/assisted-application/lib/portal/portal.mjs';
-import { redactStopReport, stopIssue } from '../scripts/assisted-application/lib/portal/stop-report.mjs';
+import { redactStopReport, sanitizePortalStopDiagnostics, stopIssue } from '../scripts/assisted-application/lib/portal/stop-report.mjs';
 
 // Synthetic SuccessFactors session form of a city posting (public posting data, no candidate data).
 const applyUrl = 'https://career2.successfactors.eu/career?company=EXAMPLE&career_job_req_id=52113&lang=de_DE&career_ns=job_application';
@@ -85,5 +85,73 @@ describe('public stop report', () => {
       const report = stopReportFrom({ url: pageUrl, reason: 'posting_unbound', step: 4, seen, bindingGuard: text });
       expect(redactStopReport(report)).not.toHaveProperty('bindingGuard');
     }
+  });
+
+  it('persists only bounded, allowlisted portal diagnostics in the public stop issue', () => {
+    const report = stopReportFrom({
+      url: pageUrl,
+      reason: 'application_stage_unknown',
+      step: 2,
+      seen,
+      diagnostics: {
+        pageClass: 'form',
+        routeClass: 'application',
+        postingOwnership: 'bound',
+        ctaBinding: 'bound',
+        ctaHop: 2,
+        ctaPhase: 'after_click',
+        postClickTarget: 'bound_application',
+        applicationSurface: true,
+        postingEntryProven: true,
+        applicationEntryProven: true,
+        finalClickAttempted: false,
+        selectedActionMatchesOwnedEntry: true,
+        postClickObserved: true,
+        fieldCount: 70,
+        buttonCount: 3,
+        errorCount: 0,
+        ctaCandidateCount: 2,
+        ctaOwnedCount: 1,
+        ctaAmbiguousCount: 1,
+        url: 'https://secret.example/apply?candidate=private',
+        title: 'Private posting title',
+        postingId: 'private-id',
+      },
+    });
+    const clean = redactStopReport(report);
+    const issue = stopIssue(clean);
+    const serialized = `${JSON.stringify(clean)}\n${issue.description}`;
+
+    expect(clean.diagnostics).toMatchObject({
+      pageClass: 'form', routeClass: 'application', postingOwnership: 'bound',
+      ctaBinding: 'bound', ctaHop: 2, ctaPhase: 'after_click', postClickTarget: 'bound_application',
+      applicationSurface: true, postingEntryProven: true, applicationEntryProven: true,
+      finalClickAttempted: false, selectedActionMatchesOwnedEntry: true, postClickObserved: true,
+      fieldCount: 30, buttonCount: 3, errorCount: 0,
+      ctaCandidateCount: 2, ctaOwnedCount: 1, ctaAmbiguousCount: 1,
+    });
+    expect(issue.description).toContain('Diagnostica tecnica candidate-free');
+    expect(serialized).not.toMatch(/secret\.example|candidate=private|Private posting title|private-id/);
+    expect(serialized).not.toContain('url');
+    expect(serialized).not.toContain('postingId');
+  });
+
+  it('keeps missing or malformed diagnostic booleans and counts absent', () => {
+    expect(sanitizePortalStopDiagnostics({
+      pageClass: 'not-an-enum',
+      routeClass: 'APPLICATION',
+      postingOwnership: null,
+      ctaBinding: 'unknown',
+      postClickTarget: 'unknown',
+      applicationSurface: 'false',
+      fieldCount: -1,
+      buttonCount: '2',
+    })).toEqual({
+      pageClass: 'unknown',
+      routeClass: 'unknown',
+      postingOwnership: 'unknown',
+      ctaBinding: 'unknown',
+      postClickTarget: 'unknown',
+    });
   });
 });

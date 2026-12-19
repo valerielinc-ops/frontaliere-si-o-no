@@ -84,6 +84,7 @@ import { supportingDocumentRole } from './document-role.mjs';
 import { pageFingerprint, pageReader } from './page-decision.mjs';
 import { accountAfterRejectedPassword, reserveOrBusyHandoff } from './accountDeposit.mjs';
 import { scopeHistoryFindingToJob } from './accountHistoryScope.mjs';
+import { sanitizePortalStopDiagnostics } from './stop-report.mjs';
 
 function workdayPostingRouteMismatch(pageUrl, applyUrl, workdayApplicationEntryProven = false) {
   if (!isWorkdayTenantUrl(applyUrl)) return false;
@@ -1818,6 +1819,120 @@ export function anonymizePath(url) {
   }).join('/')}`;
 }
 
+const STOP_REPORT_PAGE_CLASS_BY_STAGE = Object.freeze({
+  form: 'form',
+  final_review: 'form',
+  review_navigation: 'form',
+  application_start: 'form',
+  account: 'account',
+  receipt: 'receipt',
+  posting_mismatch: 'posting',
+});
+
+/** Candidate-free snapshot of classifiers already used by the portal runner. */
+function portalStopDiagnosticsFrom({
+  url = '', reason = '', snapshot = null, evidence = {}, applyUrl = '', postingUrl = '', sourceProtocol = null,
+  postingEntryProven = false, applicationEntryProven = false, workdayApplicationEntryProven = false,
+  finalClickAttempted = false, cta = {},
+} = {}) {
+  let routeClass = 'unknown';
+  let pageClass = 'unknown';
+  let stageKind = '';
+  try {
+    const stage = applicationStage({ ...(snapshot || {}), url }, {
+      url,
+      applyUrl,
+      postingUrl,
+      sourceProtocol,
+      postingEntry: postingEntryProven,
+      applicationEntryProven,
+      workdayApplicationEntryProven,
+    });
+    stageKind = String(stage?.kind || '');
+    pageClass = STOP_REPORT_PAGE_CLASS_BY_STAGE[stageKind] || 'unknown';
+  } catch {
+    // A diagnostic read must not change a portal handoff.
+  }
+  try {
+    if (authPageKind(snapshot) !== 'none') routeClass = 'account';
+    else if (isNonApplicationJobSearchSurface(snapshot)) routeClass = 'search';
+    else if (isApplicationRouteBound(url, applyUrl, sourceProtocol, workdayApplicationEntryProven)) routeClass = 'application';
+    else if (postingUrl && samePostingAddress(url, postingUrl)) routeClass = 'posting';
+    else if (url) routeClass = 'other';
+  } catch {
+    routeClass = 'unknown';
+  }
+  if (pageClass === 'unknown') {
+    if (routeClass === 'account') pageClass = 'account';
+    else if (routeClass === 'search') pageClass = 'search';
+    else if (routeClass === 'posting') pageClass = 'posting';
+  }
+  let currentRouteBoundToSelection = false;
+  try {
+    currentRouteBoundToSelection = Boolean(
+      (postingUrl && samePostingAddress(url, postingUrl))
+      || (applyUrl && samePostingAddress(url, applyUrl))
+      || isApplicationRouteBound(url, applyUrl, sourceProtocol, workdayApplicationEntryProven)
+      || (applicationEntryProven && evidence?.entryClicked === true)
+    );
+  } catch {
+    currentRouteBoundToSelection = false;
+  }
+  const postingOwnership = evidence?.postingMatch === 'mismatch' || reason === 'posting_mismatch' || stageKind === 'posting_mismatch'
+    ? 'mismatch'
+    : reason === 'posting_unbound' ? 'unbound'
+      : evidence?.postingMatch === 'match' && currentRouteBoundToSelection ? 'bound'
+        : 'unknown';
+  const candidateCount = Number.isSafeInteger(cta?.ctaCandidateCount) && cta.ctaCandidateCount >= 0 ? cta.ctaCandidateCount : undefined;
+  const ownedCount = Number.isSafeInteger(cta?.ctaOwnedCount) && cta.ctaOwnedCount >= 0 ? cta.ctaOwnedCount : undefined;
+  const ambiguousCount = Number.isSafeInteger(cta?.ctaAmbiguousCount) && cta.ctaAmbiguousCount >= 0 ? cta.ctaAmbiguousCount : undefined;
+  const ctaHop = Number.isSafeInteger(cta?.ctaHop) && cta.ctaHop >= 0 ? cta.ctaHop : undefined;
+  const selectedActionMatchesOwnedEntry = cta?.selectedActionEvaluated === true
+    ? cta.selectedActionMatchesOwnedEntry === true : undefined;
+  const ctaBinding = cta?.selectedActionEvaluated === true
+    ? selectedActionMatchesOwnedEntry ? 'bound' : ambiguousCount > 0 ? 'ambiguous' : 'unbound'
+    : cta?.evaluated === true && candidateCount === 0 ? 'not_evaluated' : 'unknown';
+  const postClickObserved = typeof cta?.postClickObserved === 'boolean' ? cta.postClickObserved
+    : typeof evidence?.entryClicked === 'boolean' ? evidence.entryClicked : undefined;
+  let postClickTarget = 'unknown';
+  if (postClickObserved === true) {
+    if (reason === 'posting_mismatch' || stageKind === 'posting_mismatch') postClickTarget = 'mismatch';
+    else if (postingUrl && samePostingAddress(url, postingUrl)) postClickTarget = 'selected_posting';
+    else if (isApplicationRouteBound(url, applyUrl, sourceProtocol, workdayApplicationEntryProven)
+      || (applicationEntryProven && evidence?.entryClicked === true)) postClickTarget = 'bound_application';
+  }
+  let applicationSurface;
+  if (snapshot && typeof snapshot === 'object') {
+    try {
+      applicationSurface = hasApplicationSurface(snapshot, { pageUrl: url, applyUrl, postingUrl, postingMatch: evidence?.postingMatch || '' });
+    } catch {
+      // Without a readable snapshot, the surface state is unknown rather than false.
+    }
+  }
+  const count = (value) => Array.isArray(value) ? Math.min(30, value.length) : undefined;
+  return sanitizePortalStopDiagnostics({
+    pageClass,
+    routeClass,
+    postingOwnership,
+    ctaBinding,
+    ctaPhase: cta?.ctaPhase || 'unknown',
+    ...(ctaHop !== undefined ? { ctaHop } : {}),
+    postClickTarget,
+    ...(typeof applicationSurface === 'boolean' ? { applicationSurface } : {}),
+    postingEntryProven: postingEntryProven === true,
+    applicationEntryProven: applicationEntryProven === true,
+    finalClickAttempted: finalClickAttempted === true,
+    ...(typeof selectedActionMatchesOwnedEntry === 'boolean' ? { selectedActionMatchesOwnedEntry } : {}),
+    ...(typeof postClickObserved === 'boolean' ? { postClickObserved } : {}),
+    ...(count(snapshot?.fields) !== undefined ? { fieldCount: count(snapshot?.fields) } : {}),
+    ...(count(snapshot?.buttons) !== undefined ? { buttonCount: count(snapshot?.buttons) } : {}),
+    ...(count(snapshot?.errors) !== undefined ? { errorCount: count(snapshot?.errors) } : {}),
+    ...(candidateCount !== undefined ? { ctaCandidateCount: candidateCount } : {}),
+    ...(ownedCount !== undefined ? { ctaOwnedCount: ownedCount } : {}),
+    ...(ambiguousCount !== undefined ? { ctaAmbiguousCount: ambiguousCount } : {}),
+  });
+}
+
 /**
  * Where and why the runner stopped, as a fixer needs it and nothing more
  * (self-correction, level 3): the portal's host, the anonymized page, the
@@ -1827,7 +1942,7 @@ export function anonymizePath(url) {
  * `empty`, `email`, `name`, `mismatch:name`…), and `readback` the runner's
  * own comparison of what it typed with what the page kept (`truncated`).
  */
-export function stopReportFrom({ url, reason, step, seen, agent = [], readback = [], bindingGuard = '', accountFailure: rawAccountFailure = null }) {
+export function stopReportFrom({ url, reason, step, seen, agent = [], readback = [], bindingGuard = '', accountFailure: rawAccountFailure = null, diagnostics = null }) {
   let host = '';
   try {
     host = new URL(url).hostname;
@@ -1835,6 +1950,7 @@ export function stopReportFrom({ url, reason, step, seen, agent = [], readback =
     host = '';
   }
   const accountFailure = serializeAccountFailure(rawAccountFailure);
+  const safeDiagnostics = sanitizePortalStopDiagnostics(diagnostics);
   return {
     host,
     path: anonymizePath(url),
@@ -1849,6 +1965,7 @@ export function stopReportFrom({ url, reason, step, seen, agent = [], readback =
     agent: agent.map((item) => ({ hint: item.hint, status: item.status })),
     ...(/^[a-z][a-z_]{2,47}$/.test(String(bindingGuard || '')) ? { bindingGuard } : {}),
     ...(accountFailure ? { accountFailure } : {}),
+    ...(safeDiagnostics ? { diagnostics: safeDiagnostics } : {}),
   };
 }
 
@@ -4960,6 +5077,17 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
   let publicSearchTarget = false;
   let publicSearchSearched = false;
   let customSuccessFactorsEntryClicked = false;
+  const navigationDiagnostics = {
+    candidateCount: null,
+    ownedCount: null,
+    ambiguousCount: null,
+    hop: null,
+    phase: 'unknown',
+    evaluated: false,
+    selectedActionEvaluated: false,
+    selectedActionMatchesOwnedEntry: false,
+    postClickObserved: false,
+  };
   let workdayEntryControlSignature = '';
   let workdayPreClickEntryIdentities = new Set();
   const result = (extra = {}) => ({
@@ -4971,6 +5099,19 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     ...(resolvedPostingUrl ? { resolvedPostingUrl } : {}),
     ...(resolvedApplicationUrl ? { resolvedApplicationUrl } : {}),
     ...(publicSearchTarget ? { publicSearchTarget: true } : {}),
+    ...(navigationDiagnostics.hop !== null ? {
+      stopNavigationDiagnostics: {
+        ...(navigationDiagnostics.candidateCount !== null ? { ctaCandidateCount: navigationDiagnostics.candidateCount } : {}),
+        ...(navigationDiagnostics.ownedCount !== null ? { ctaOwnedCount: navigationDiagnostics.ownedCount } : {}),
+        ...(navigationDiagnostics.ambiguousCount !== null ? { ctaAmbiguousCount: navigationDiagnostics.ambiguousCount } : {}),
+        ctaHop: navigationDiagnostics.hop,
+        ctaPhase: navigationDiagnostics.phase,
+        evaluated: navigationDiagnostics.evaluated,
+        selectedActionEvaluated: navigationDiagnostics.selectedActionEvaluated,
+        selectedActionMatchesOwnedEntry: navigationDiagnostics.selectedActionMatchesOwnedEntry,
+        postClickObserved: navigationDiagnostics.postClickObserved,
+      },
+    } : {}),
     ...extra,
   });
   const portalControlSignature = (control = {}) => JSON.stringify([
@@ -5133,7 +5274,36 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     if (challenge?.challenged) snapshot = await extractFields(page, NAVIGATION).catch(() => snapshot);
     return true;
   };
-  const reportNavigation = ({ hop, phase, cookieStatus, controls = [], ownedEntries = [], entryResolution = null, selectedControlKind = 'none', linkVisible = false }) => {
+  const reportNavigation = ({ hop, phase, cookieStatus, controls = [], ownedEntries = [], entryResolution = null, selectedControlKind = 'none', linkVisible = false, selectedActionMatchesOwnedEntry = undefined }) => {
+    const boundedCount = (value, max) => Math.min(max, Math.max(0, Number.isInteger(value) ? value : 0));
+    const candidateCount = boundedCount(controls.length, 30);
+    const ownedCount = boundedCount(ownedEntries.length, 30);
+    const conflictCount = boundedCount(entryResolution?.vacancyEmployerConflictCount, 20);
+    navigationDiagnostics.hop = boundedCount(hop, 4);
+    navigationDiagnostics.phase = ['cookie_check', 'entry_selection', 'after_click', 'direct_route'].includes(phase) ? phase : 'unknown';
+    if (phase === 'direct_route') {
+      navigationDiagnostics.candidateCount = null;
+      navigationDiagnostics.ownedCount = null;
+      navigationDiagnostics.ambiguousCount = null;
+      navigationDiagnostics.evaluated = false;
+      navigationDiagnostics.selectedActionEvaluated = false;
+      navigationDiagnostics.selectedActionMatchesOwnedEntry = false;
+    } else {
+      navigationDiagnostics.evaluated = true;
+      navigationDiagnostics.candidateCount = candidateCount;
+      navigationDiagnostics.ownedCount = ownedCount;
+      navigationDiagnostics.ambiguousCount = boundedCount(Math.max(0, candidateCount - ownedCount - conflictCount), 30);
+      if (phase === 'cookie_check') {
+        navigationDiagnostics.selectedActionEvaluated = false;
+        navigationDiagnostics.selectedActionMatchesOwnedEntry = false;
+      }
+    }
+    if (typeof selectedActionMatchesOwnedEntry === 'boolean') {
+      navigationDiagnostics.selectedActionEvaluated = true;
+      navigationDiagnostics.selectedActionMatchesOwnedEntry = navigationDiagnostics.selectedActionMatchesOwnedEntry
+        || selectedActionMatchesOwnedEntry;
+    }
+    if (phase === 'after_click') navigationDiagnostics.postClickObserved = true;
     if (typeof stageContext?.onPortalNavigationDiagnostic !== 'function') return;
     let location = null;
     try {
@@ -5142,7 +5312,6 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     } catch {
       // A location is optional; never pass the raw URL to the observer.
     }
-    const boundedCount = (value, max) => Math.min(max, Math.max(0, Number.isInteger(value) ? value : 0));
     try {
       stageContext.onPortalNavigationDiagnostic({
         hop: boundedCount(hop, 3),
@@ -5151,9 +5320,11 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
         location,
         applicationControlCandidateCount: boundedCount(controls.length, 50),
         applicationEntryControlCount: boundedCount(ownedEntries.length, 20),
+        ctaAmbiguousCount: boundedCount(Math.max(0, candidateCount - ownedCount - conflictCount), 30),
         ...(entryResolution ? { entryResolution } : {}),
         selectedControlKind: ['none', 'button', 'manual_button', 'link'].includes(selectedControlKind) ? selectedControlKind : 'none',
         linkVisible: linkVisible === true,
+        ...(typeof selectedActionMatchesOwnedEntry === 'boolean' ? { selectedActionMatchesOwnedEntry } : {}),
       });
     } catch {
       // A test-only observer must not change the portal runner's behavior.
@@ -5352,6 +5523,10 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
       ? await link.waitFor({ state: 'visible', timeout: 6_000 }).then(() => true, () => false)
       : false;
     const selectedControlKind = manual ? 'manual_button' : apply ? 'button' : linkVisible ? 'link' : 'none';
+    const selectedEntryControl = manual || apply || (linkVisible ? linkEntry : null);
+    const selectedActionMatchesOwnedEntry = selectedEntryControl
+      ? ownedEntries.includes(selectedEntryControl)
+      : undefined;
     const customSuccessFactorsEntry = isSuccessFactorsCustomPostingRoute(snapshot, stageContext)
       && Boolean(manual || apply || (linkVisible && linkEntry))
       && (manual || apply || linkEntry)?.popup !== true
@@ -5364,7 +5539,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     }
     reportNavigation({
       hop: hop + 1, phase: 'entry_selection', cookieStatus, controls: applicationControls, ownedEntries,
-      entryResolution,
+      entryResolution, selectedActionMatchesOwnedEntry,
       selectedControlKind, linkVisible,
     });
     let followedApplicationEntryThisHop = false;
@@ -5525,7 +5700,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     applicationEntryUrl = page.url();
     reportNavigation({
       hop: hop + 1, phase: 'after_click', cookieStatus, controls: applicationControls, ownedEntries,
-      selectedControlKind, linkVisible,
+      selectedControlKind, linkVisible, selectedActionMatchesOwnedEntry,
     });
   }
   return result();
@@ -14754,6 +14929,7 @@ export async function submitViaPortal(ctx) {
   let diagnostics = null;
   let finalClickAttempt = null;
   let activeFinalFormGuard = null;
+  let stopNavigationDiagnostics = null;
   let enteredFromMatchingPosting = verifiedPostingEntryFor(ctx) || jobRoomApiEntryProven(ctx);
   let workdayApplicationEntryProven = false;
   let enteredThroughApplicationEntry = false;
@@ -14924,7 +15100,21 @@ export async function submitViaPortal(ctx) {
         const bindingGuard = reason === 'posting_unbound'
           ? evidence.steps.findLast?.((entry) => entry?.bindingDiagnostics)?.bindingDiagnostics?.guard
           : reason === 'posting_mismatch' ? evidence.formMatchDiagnostics?.guard : '';
-        evidence.stopReport = stopReportFrom({ url: page.url(), reason, step: evidence.steps.length, seen, agent: evidence.steps.at(-1)?.agent || [], readback: metadata.valueShapes || [], bindingGuard, accountFailure: failure });
+        const reportDiagnostics = portalStopDiagnosticsFrom({
+          url: page.url(),
+          reason,
+          snapshot: seen,
+          evidence,
+          applyUrl: ctx.applyUrl || '',
+          postingUrl: ctx.postingUrl || '',
+          sourceProtocol,
+          postingEntryProven: enteredFromMatchingPosting || evidence.postingMatch === 'match',
+          applicationEntryProven: enteredThroughApplicationEntry || workdayApplicationEntryProven,
+          workdayApplicationEntryProven,
+          finalClickAttempted: Number.isSafeInteger(finalClickAttempt),
+          cta: stopNavigationDiagnostics,
+        });
+        evidence.stopReport = stopReportFrom({ url: page.url(), reason, step: evidence.steps.length, seen, agent: evidence.steps.at(-1)?.agent || [], readback: metadata.valueShapes || [], bindingGuard, accountFailure: failure, diagnostics: reportDiagnostics });
       }
     }
     return { event: { type: 'submit_handoff', reason, ...(failure ? { accountFailure: failure } : {}),
@@ -15367,6 +15557,7 @@ export async function submitViaPortal(ctx) {
       onPortalChallenge: targetPage => passAssistedPortalChallenge(targetPage, browser, log),
     });
     ({ page, snapshot } = opened);
+    stopNavigationDiagnostics = opened.stopNavigationDiagnostics || null;
     if (opened.resolvedApplicationUrl) ctx.applyUrl = opened.resolvedApplicationUrl;
     workdayApplicationEntryProven = workdayApplicationEntryProven || opened.workdayApplicationEntryProven === true;
     evidence.entryClicked = opened.enteredThroughApplicationEntry === true;
@@ -15614,6 +15805,7 @@ export async function submitViaPortal(ctx) {
           onPortalChallenge: targetPage => passAssistedPortalChallenge(targetPage, browser, log),
         });
         ({ page, snapshot } = reopened);
+        stopNavigationDiagnostics = reopened.stopNavigationDiagnostics || null;
         workdayApplicationEntryProven = workdayApplicationEntryProven || reopened.workdayApplicationEntryProven === true;
         enteredThroughApplicationEntry = enteredThroughApplicationEntry || reopened.enteredThroughApplicationEntry === true;
         if (reopened.applicationEntryUrl) applicationEntryUrl = reopened.applicationEntryUrl;
@@ -16269,6 +16461,7 @@ export async function submitViaPortal(ctx) {
             onPortalChallenge: targetPage => passAssistedPortalChallenge(targetPage, browser, log),
           });
           ({ page, snapshot } = reopened);
+          stopNavigationDiagnostics = reopened.stopNavigationDiagnostics || null;
           if (reopened.resolvedApplicationUrl) ctx.applyUrl = reopened.resolvedApplicationUrl;
           workdayApplicationEntryProven = workdayApplicationEntryProven || reopened.workdayApplicationEntryProven === true;
           if (!reopened.handoff) {
@@ -16461,6 +16654,7 @@ export async function submitViaPortal(ctx) {
             onPortalChallenge: targetPage => passAssistedPortalChallenge(targetPage, browser, log),
           });
           ({ page, snapshot } = reopened);
+          stopNavigationDiagnostics = reopened.stopNavigationDiagnostics || null;
           workdayApplicationEntryProven = workdayApplicationEntryProven || reopened.workdayApplicationEntryProven === true;
           evidence.entryClicked = evidence.entryClicked || reopened.enteredThroughApplicationEntry === true;
           if (reopened.resolvedPostingUrl) {
@@ -16668,6 +16862,7 @@ export async function submitViaPortal(ctx) {
             onPortalChallenge: targetPage => passAssistedPortalChallenge(targetPage, browser, log),
           });
           ({ page, snapshot } = reopened);
+          stopNavigationDiagnostics = reopened.stopNavigationDiagnostics || null;
           workdayApplicationEntryProven = workdayApplicationEntryProven || reopened.workdayApplicationEntryProven === true;
           evidence.entryClicked = evidence.entryClicked || reopened.enteredThroughApplicationEntry === true;
           if (reopened.resolvedPostingUrl) {
