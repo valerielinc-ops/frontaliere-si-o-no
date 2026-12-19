@@ -263,6 +263,32 @@ describe('sitemap family URL coverage ratchet', () => {
       expect(result.bridgeEvidenceErrors[0]).toContain(week(99));
     });
 
+    it.each([
+      ['an unreadable file marker', [{ reason: 'evidence file sitemap-family-bridge-evidence-en.json is incomplete, unreadable or has an unsupported schema' }]],
+      ['a receipt that could not be built', [{ reason: 'cannot build bridge evidence: tar unreadable' }]],
+      ['an incomplete receipt that names nothing', []],
+    ])('refuses a count-neutral loss when the receipt is unusable for every family (%s)', (_name, missing) => {
+      const week = (n: number) => `https://frontaliereticino.ch/mercato-fittizio/settimana-${n}-2099/`;
+      const previous = snapshot({ 'sitemap-job-market.xml': [week(50)] });
+      const current = snapshot({ 'sitemap-job-market.xml': [week(51)] });
+      const evidence = { schemaVersion: 1, kind: 'sitemap-family-bridge-evidence', complete: false, entries: [], missing };
+      const result = evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, evidence);
+
+      expect(result.bridgeEvidenceErrors).toEqual(['job-market: bridge evidence is missing or has an unsupported schema']);
+    });
+
+    it('names a lost URL once even if the receipt carries it twice', () => {
+      const week = (n: number) => `https://frontaliereticino.ch/mercato-fittizio/settimana-${n}-2099/`;
+      const previous = snapshot({ 'sitemap-job-market.xml': [week(50)] });
+      const current = snapshot({ 'sitemap-job-market.xml': [week(51)] });
+      const row = { family: 'job-market', url: week(50), reason: 'bridge file is absent from dist' };
+      const evidence = { schemaVersion: 1, kind: 'sitemap-family-bridge-evidence', complete: false, entries: [], missing: [row, { ...row, reason: 'bridge file is not noindex,follow' }] };
+      const result = evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, evidence);
+
+      expect(result.bridgeEvidenceErrors).toHaveLength(1);
+      expect(result.bridgeEvidenceErrors[0]).toContain('job-market: 1 URL(s) left the sitemap');
+    });
+
     it('does not report anything for a rolling-window family whose pages are all bridged', () => {
       const week = (n: number) => `https://frontaliereticino.ch/mercato-fittizio/settimana-${n}-2099/`;
       const previous = snapshot({ 'sitemap-job-market.xml': [week(97), week(98), week(99)] });
