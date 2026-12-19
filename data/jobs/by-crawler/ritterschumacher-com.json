@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ritterschumacher-com",
-  "assembledAt": "2026-12-19T00:11:40.233Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:19:25.350Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "ritterschumacher-com-c245dba08291",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "responsabile-generale-di-progetto-nel-settore-edile-coira-o-engadina-ritter-schumacher-ag-chur",
         "en": "overall-project-manager-for-building-construction-chur-or-engadin-ritter-schumacher-ag-chur-oder-engadin",
-        "de": "gesamtprojektleiter-in-hochbau-chur-oder-engadin-ritter-schumacher-ag-chur",
+        "de": "gesamtprojektleiter-in-hochbau-chur-oder-engadin-chur-oder-engadin-ritterschumacher-com-ch",
         "fr": "responsable-general-e-de-projet-dans-le-domaine-de-la-construction-coire-ou-engadine-ritter-schumacher-ag-chur-oder"
       },
       "company": "Ritter Schumacher AG",
@@ -34,14 +34,14 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/gesamtprojektleiterin-hochbau-chur-oder-engadin",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:32.933Z",
+      "crawledAt": "2026-12-19T21:19:18.634Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7000",
       "streetAddress": "Chur",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -56,7 +56,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gesamtprojektleiter-in-hochbau-chur-oder-engadin-chur-oder-engadin-ritterschumacher-com-ch"
+          "gesamtprojektleiter-in-hochbau-chur-oder-engadin-ritter-schumacher-ag-chur"
         ],
         "it": [
           "gesamtprojektleiter-in-hochbau-chur-oder-engadin-chur-oder-engadin-ritterschumacher-com-ch",
@@ -77,21 +77,21 @@
         "responsabile-generale-di-progetto-nel-settore-edile-coira-o-engadina-ritter-schumacher-ag-chur-oder-engadin"
       ],
       "firstSeenAt": "2026-11-17T21:23:04.691Z",
-      "salaryMin": 79000,
-      "salaryMax": 120000,
+      "salaryMin": 92000,
+      "salaryMax": 140000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 120000,
+          "minValue": 92000,
+          "maxValue": 140000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T00:11:32.933Z",
+      "validThrough": "2027-02-16T21:19:18.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -100,7 +100,7 @@
       "slugByLocale": {
         "it": "specialista-in-fisica-dell-edilizia-ed-energia-coira-ritter-schumacher-ag-chur",
         "en": "specialist-in-building-physics-and-energy-chur-ritter-schumacher-ag-chur",
-        "de": "fachspezialist-in-bauphysik-und-energie-chur-ritter-schumacher-ag-chur",
+        "de": "fachspezialist-in-bauphysik-und-energie-chur-chur-ritterschumacher-com-ch",
         "fr": "specialiste-en-physique-du-batiment-et-en-energie-coire-ritter-schumacher-ag-chur"
       },
       "company": "Ritter Schumacher AG",
@@ -125,14 +125,14 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/fachspezialistin-bauphysik-und-energie-chur",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:32.925Z",
+      "crawledAt": "2026-12-19T21:19:18.631Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7000",
       "streetAddress": "Chur",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -147,7 +147,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "fachspezialist-in-bauphysik-und-energie-chur-chur-ritterschumacher-com-ch"
+          "fachspezialist-in-bauphysik-und-energie-chur-ritter-schumacher-ag-chur"
         ],
         "it": [
           "fachspezialist-in-bauphysik-und-energie-chur-chur-ritterschumacher-com-ch",
@@ -166,21 +166,21 @@
         "fachspezialist-in-bauphysik-und-energie-chur-ritter-schumacher-ag-chur"
       ],
       "firstSeenAt": "2026-11-17T21:23:04.690Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 67000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 67000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T00:11:32.925Z",
+      "validThrough": "2027-02-16T21:19:18.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -214,14 +214,14 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/projekt-und-bauleiterin-energetische-sanierungen-und-bestandsbauten-chur",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:32.923Z",
+      "crawledAt": "2026-12-19T21:19:18.630Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7000",
       "streetAddress": "Chur",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -251,21 +251,21 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:23:04.690Z",
-      "salaryMin": 79000,
-      "salaryMax": 120000,
+      "salaryMin": 92000,
+      "salaryMax": 140000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 120000,
+          "minValue": 92000,
+          "maxValue": 140000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T00:11:32.923Z",
+      "validThrough": "2027-02-16T21:19:18.630Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -274,7 +274,7 @@
       "slugByLocale": {
         "it": "direttore-trice-lavori-arosa-ritter-schumacher-ag-arosa",
         "en": "construction-manager-arosa-ritter-schumacher-ag-arosa",
-        "de": "bauleiter-in-arosa-ritter-schumacher-ag-arosa",
+        "de": "bauleiter-in-arosa-arosa-ritterschumacher-com-ch",
         "fr": "conducteur-rice-de-travaux-arosa-ritter-schumacher-ag-arosa"
       },
       "company": "Ritter Schumacher AG",
@@ -299,14 +299,14 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/bauleiterin-arosa",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:32.920Z",
+      "crawledAt": "2026-12-19T21:19:18.628Z",
       "addressLocality": "Arosa",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7050",
       "streetAddress": "Arosa",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -321,7 +321,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "bauleiter-in-arosa-arosa-ritterschumacher-com-ch"
+          "bauleiter-in-arosa-ritter-schumacher-ag-arosa"
         ],
         "it": [
           "bauleiter-in-arosa-arosa-ritterschumacher-com-ch"
@@ -338,21 +338,21 @@
         "bauleiter-in-arosa-ritter-schumacher-ag-arosa"
       ],
       "firstSeenAt": "2026-11-17T21:23:04.689Z",
-      "salaryMin": 79000,
-      "salaryMax": 120000,
+      "salaryMin": 92000,
+      "salaryMax": 140000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 120000,
+          "minValue": 92000,
+          "maxValue": 140000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T00:11:32.920Z",
+      "validThrough": "2027-02-16T21:19:18.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -361,7 +361,7 @@
       "slugByLocale": {
         "it": "direttore-trice-dei-lavori-zurigo-svizzera-centrale-ritter-schumacher-ag-zurich",
         "en": "construction-manager-zurich-central-switzerland-ritter-schumacher-ag-zurich-zentralschweiz",
-        "de": "bauleiter-in-zurich-zentralschweiz-ritter-schumacher-ag-zurich",
+        "de": "bauleiter-in-zurich-zentralschweiz-zurich-zentralschweiz-ritterschumacher-com-ch",
         "fr": "conducteur-rice-de-travaux-zurich-suisse-centrale-ritter-schumacher-ag-zurich-zentralschweiz"
       },
       "company": "Ritter Schumacher AG",
@@ -386,14 +386,14 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/bauleiterin-zuerichzentralschweiz",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:32.916Z",
+      "crawledAt": "2026-12-19T21:19:18.625Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8001",
       "streetAddress": "Zürich",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -408,7 +408,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "bauleiter-in-zurich-zentralschweiz-zurich-zentralschweiz-ritterschumacher-com-ch"
+          "bauleiter-in-zurich-zentralschweiz-ritter-schumacher-ag-zurich"
         ],
         "it": [
           "bauleiter-in-zurich-zentralschweiz-zurich-zentralschweiz-ritterschumacher-com-ch",
@@ -427,21 +427,21 @@
         "direttore-trice-lavori-zurich-zentralschweiz-ritter-schumacher-ag-zurich"
       ],
       "firstSeenAt": "2026-11-17T21:23:04.688Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMin": 113500,
+      "salaryMax": 172000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
+          "minValue": 113500,
+          "maxValue": 172000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T00:11:32.916Z",
+      "validThrough": "2027-02-16T21:19:18.625Z",
       "validThroughSource": "last-observed-window"
     }
   ]

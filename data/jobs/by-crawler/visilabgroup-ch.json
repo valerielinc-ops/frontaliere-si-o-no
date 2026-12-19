@@ -1,7 +1,7 @@
 {
   "crawlerKey": "visilabgroup-ch",
-  "assembledAt": "2026-12-19T00:13:01.986Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:19:38.754Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "visilabgroup-ch-38d3991bdd91",
@@ -34,7 +34,7 @@
       "url": "https://www.careers-page.com/visilabgroup/job/7983w5",
       "source": "VisilabGroup SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:11:45.253Z",
+      "crawledAt": "2026-12-19T21:19:31.148Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -54,6 +54,9 @@
       "applyUrl": "https://www.careers-page.com/visilabgroup/job/7983w5",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "opticiens-monteur-m-f-100-1217-meyrin-visilabgroup-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "opticiens-monteur-m-f-100-1217-meyrin-visilabgroup-ch-ch"
@@ -62,9 +65,6 @@
           "opticiens-monteur-m-f-100-1217-meyrin-visilabgroup-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "opticiens-monteur-m-f-100-1217-meyrin-visilabgroup-ch-ch"
-      ],
       "firstSeenAt": "2026-12-16T22:53:34.417Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -80,7 +80,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T00:11:45.253Z",
+      "validThrough": "2027-03-17T21:19:31.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +114,7 @@
       "url": "https://www.careers-page.com/visilabgroup/job/qv66rwvr",
       "source": "VisilabGroup SA Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T00:11:45.252Z",
+      "crawledAt": "2026-12-19T21:19:31.147Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -134,14 +134,14 @@
       "applyUrl": "https://www.careers-page.com/visilabgroup/job/qv66rwvr",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "teamleader-it-development-m-f-100-1217-meyrin-visilabgroup-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "teamleader-it-development-m-f-100-1217-meyrin-visilabgroup-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "teamleader-it-development-m-f-100-1217-meyrin-visilabgroup-ch-ch"
-      ],
       "firstSeenAt": "2026-12-16T22:53:34.416Z",
       "salaryMin": 63000,
       "salaryMax": 107500,
@@ -157,7 +157,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T00:11:45.252Z",
+      "validThrough": "2027-03-17T21:19:31.147Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -191,7 +191,7 @@
       "url": "https://www.careers-page.com/visilabgroup/job/l9r45xy4",
       "source": "VisilabGroup SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:11:45.250Z",
+      "crawledAt": "2026-12-19T21:19:31.145Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -211,6 +211,9 @@
       "applyUrl": "https://www.careers-page.com/visilabgroup/job/l9r45xy4",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "stagiaire-online-marketing-h-f-100-6-mois-1217-meyrin-visilabgroup-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "stagiaire-online-marketing-h-f-100-6-mois-1217-meyrin-visilabgroup-ch-ch"
@@ -222,9 +225,6 @@
           "stagiaire-online-marketing-h-f-100-6-mois-1217-meyrin-visilabgroup-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "stagiaire-online-marketing-h-f-100-6-mois-1217-meyrin-visilabgroup-ch-ch"
-      ],
       "firstSeenAt": "2026-12-16T22:53:34.415Z",
       "salaryMin": 51100,
       "salaryMax": 90500,
@@ -240,7 +240,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T00:11:45.250Z",
+      "validThrough": "2027-03-17T21:19:31.145Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -274,14 +274,14 @@
       "url": "https://www.careers-page.com/visilabgroup/job/l49xvr9v",
       "source": "VisilabGroup SA Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T00:11:45.249Z",
+      "crawledAt": "2026-12-19T21:19:31.143Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1217",
       "streetAddress": "Meyrin",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "junior",
@@ -294,6 +294,9 @@
       "applyUrl": "https://www.careers-page.com/visilabgroup/job/l49xvr9v",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "junior-business-controller-m-f-100-geneva-fixed-term-contract-6-months-1217-meyrin"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "junior-business-controller-m-f-100-geneva-fixed-term-contract-6-months-1217-meyrin"
@@ -305,25 +308,22 @@
           "junior-business-controller-m-f-100-geneva-fixed-term-contract-6-months-1217-meyrin"
         ]
       },
-      "previousSlugs": [
-        "junior-business-controller-m-f-100-geneva-fixed-term-contract-6-months-1217-meyrin"
-      ],
       "firstSeenAt": "2026-12-16T22:53:34.410Z",
-      "salaryMin": 51100,
-      "salaryMax": 77500,
+      "salaryMin": 73000,
+      "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51100,
-          "maxValue": 77500,
+          "minValue": 73000,
+          "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T00:11:45.249Z",
+      "validThrough": "2027-03-17T21:19:31.143Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -357,14 +357,14 @@
       "url": "https://www.careers-page.com/visilabgroup/job/8x76x5wv",
       "source": "VisilabGroup SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:11:45.247Z",
+      "crawledAt": "2026-12-19T21:19:31.142Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1217",
       "streetAddress": "Meyrin",
-      "category": "Altro",
+      "category": "sales",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "senior",
@@ -392,21 +392,21 @@
         "responsable-de-magasin-h-f-1217-meyrin-visilabgroup-ch-ch"
       ],
       "firstSeenAt": "2026-12-16T22:53:34.409Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 101500,
+      "salaryMax": 156000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 101500,
+          "maxValue": 156000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T00:11:45.247Z",
+      "validThrough": "2027-03-17T21:19:31.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -440,14 +440,14 @@
       "url": "https://www.careers-page.com/visilabgroup/job/5wr44y4r",
       "source": "VisilabGroup SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:11:45.245Z",
+      "crawledAt": "2026-12-19T21:19:31.140Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1217",
       "streetAddress": "Meyrin",
-      "category": "Altro",
+      "category": "health",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -477,21 +477,21 @@
         "optometriste-h-f-mcoptic-crissier-1217-meyrin-visilabgroup-ch-ch"
       ],
       "firstSeenAt": "2026-12-16T22:53:34.407Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 86500,
+      "salaryMax": 120500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 86500,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T00:11:45.245Z",
+      "validThrough": "2027-03-17T21:19:31.140Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -525,14 +525,14 @@
       "url": "https://www.careers-page.com/visilabgroup/job/9348843y",
       "source": "VisilabGroup SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:11:45.240Z",
+      "crawledAt": "2026-12-19T21:19:31.136Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1217",
       "streetAddress": "Meyrin",
-      "category": "Altro",
+      "category": "sales",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -545,7 +545,9 @@
       "applyUrl": "https://www.careers-page.com/visilabgroup/job/9348843y",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-16T22:53:34.403Z",
+      "previousSlugs": [
+        "opticien-h-f-mcoptic-yverdon-les-bains-1217-meyrin-visilabgroup-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "opticien-h-f-mcoptic-yverdon-les-bains-1217-meyrin-visilabgroup-ch-ch"
@@ -557,24 +559,22 @@
           "opticien-h-f-mcoptic-yverdon-les-bains-1217-meyrin-visilabgroup-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "opticien-h-f-mcoptic-yverdon-les-bains-1217-meyrin-visilabgroup-ch-ch"
-      ],
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "firstSeenAt": "2026-12-16T22:53:34.403Z",
+      "salaryMin": 72000,
+      "salaryMax": 111000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 72000,
+          "maxValue": 111000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T00:11:45.240Z",
+      "validThrough": "2027-03-17T21:19:31.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -608,7 +608,7 @@
       "url": "https://www.careers-page.com/visilabgroup/job/93vv6xwy",
       "source": "VisilabGroup SA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:11:45.232Z",
+      "crawledAt": "2026-12-19T21:19:31.128Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -641,6 +641,7 @@
         "real-estate-amp-expansion-specialist-1217-meyrin-visilabgroup-ch-ch",
         "real-estate-expansion-specialista-visilabgroup-sa-meyrin-392ed75c36"
       ],
+      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 6534,
       "retranslationAttempts": 6,
@@ -659,9 +660,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T00:11:45.232Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-17T21:19:31.128Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "visilabgroup-ch-e58752d7cd92",
@@ -694,7 +694,7 @@
       "url": "https://www.careers-page.com/visilabgroup/job/75w783",
       "source": "VisilabGroup SA Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T00:11:45.211Z",
+      "crawledAt": "2026-12-19T21:19:31.118Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -714,7 +714,9 @@
       "applyUrl": "https://www.careers-page.com/visilabgroup/job/75w783",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-16T22:53:34.372Z",
+      "previousSlugs": [
+        "mitarbeiterempfehlung-recommandation-des-employes-1217-meyrin-visilabgroup-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiterempfehlung-recommandation-des-employes-1217-meyrin-visilabgroup-ch-ch"
@@ -723,9 +725,7 @@
           "mitarbeiterempfehlung-recommandation-des-employes-1217-meyrin-visilabgroup-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiterempfehlung-recommandation-des-employes-1217-meyrin-visilabgroup-ch-ch"
-      ],
+      "firstSeenAt": "2026-12-16T22:53:34.372Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -740,7 +740,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T00:11:45.211Z",
+      "validThrough": "2027-03-17T21:19:31.118Z",
       "validThroughSource": "last-observed-window"
     }
   ]

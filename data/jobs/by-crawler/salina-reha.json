@@ -1,7 +1,7 @@
 {
   "crawlerKey": "salina-reha",
-  "assembledAt": "2026-12-19T00:02:40.580Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:08:52.653Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "salina-reha-faa86d7f81ae",
@@ -34,7 +34,7 @@
       "url": "https://link.ostendis.com/publication/mitarbeiter-in-technischer-dienst/msbpp6odv00cqa9il39bv6b9i306zzmlwnkyj4rqrizm0jisf2qded5yco2kcsb8",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:02:33.237Z",
+      "crawledAt": "2026-12-19T21:08:45.607Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -79,7 +79,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T00:02:33.237Z",
+      "validThrough": "2027-02-04T21:08:45.607Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -113,7 +113,7 @@
       "url": "https://link.ostendis.com/publication/physiotherapeut-in-stationaer/g6wckeprdbkl28epaic6dqysaunbxphfh42npqi06nubiz36a5o3eru4h40nujkj",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:02:32.404Z",
+      "crawledAt": "2026-12-19T21:08:44.740Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -163,7 +163,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:02:32.404Z",
+      "validThrough": "2027-01-18T21:08:44.740Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -197,7 +197,7 @@
       "url": "https://link.ostendis.com/publication/facharzt-aerztin-dermatologie/ndcmis5jbkwlmmyh6nj6w25ymykch9ut7bmtvh8ezvsqm3lmdqincv7brsfqjadl",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:02:31.592Z",
+      "crawledAt": "2026-12-19T21:08:43.921Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -247,7 +247,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T00:02:31.592Z",
+      "validThrough": "2027-02-17T21:08:43.921Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -281,7 +281,7 @@
       "url": "https://link.ostendis.com/publication/pflegefachperson-hf-inhouse-spitex-pool/l2xrmwc8znoqzxjxlua8ghdt87wxcf02326qktur4ceej3dxse41uwqnut2qelkt",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:02:30.801Z",
+      "crawledAt": "2026-12-19T21:08:43.088Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -330,7 +330,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T00:02:30.801Z",
+      "validThrough": "2027-02-24T21:08:43.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -364,13 +364,13 @@
       "url": "https://link.ostendis.com/publication/med-praxisassistenz/tvmeqiyi73ovrob3hxq33bqeeg660hg0fqe5wzrl7xsiy11ypdqpsgdxs6oqi6pr",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:02:30.005Z",
+      "crawledAt": "2026-12-19T21:08:42.216Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4310",
-      "category": "Altro",
+      "category": "health",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -399,22 +399,22 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:17:55.228Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 88000,
+      "salaryMax": 123000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 88000,
+          "maxValue": 123000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T00:02:30.005Z",
+      "validThrough": "2027-02-25T21:08:42.216Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -448,7 +448,7 @@
       "url": "https://link.ostendis.com/publication/psychotherapeut-in/busy2qktsvis75ecdf8xwhe1tpdb7bg3ejrbltowe83y40uy5nylbe38wthkei25",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:02:29.204Z",
+      "crawledAt": "2026-12-19T21:08:41.328Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -532,7 +532,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:02:29.204Z",
+      "validThrough": "2027-01-18T21:08:41.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -566,7 +566,7 @@
       "url": "https://link.ostendis.com/publication/pflegehilfe-assistenz-gesundheit-und-soziales-pool/rz5q7ciu6k7y7wj6wdezxnwi6uz4ts79qab1rfoe8wf2n7warsnxp4568rzqq2q8",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:02:28.414Z",
+      "crawledAt": "2026-12-19T21:08:40.472Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -618,7 +618,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T00:02:28.414Z",
+      "validThrough": "2027-03-03T21:08:40.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -652,7 +652,7 @@
       "url": "https://link.ostendis.com/publication/ergotherapeut-in/ghmo1nji3nkcy0ey1p3pwmnh8o0kqsokzywheisp4yu41agpp0jlx30lhsdseoep",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:02:27.628Z",
+      "crawledAt": "2026-12-19T21:08:39.620Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -671,24 +671,24 @@
       "applyUrl": "https://link.ostendis.com/publication/ergotherapeut-in/ghmo1nji3nkcy0ey1p3pwmnh8o0kqsokzywheisp4yu41agpp0jlx30lhsdseoep",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "ergotherapeut-in-salina-rheinfelden",
+        "ergotherapeut-in-salina-rehaklinik-rheinfelden-rheinfelden"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "ergotherapeut-in-salina-rehaklinik-rheinfelden-rheinfelden"
-        ],
         "it": [
           "ergotherapeut-in-salina-rheinfelden"
         ],
         "en": [
           "ergotherapeut-in-salina-rheinfelden"
         ],
+        "de": [
+          "ergotherapeut-in-salina-rehaklinik-rheinfelden-rheinfelden"
+        ],
         "fr": [
           "ergotherapeut-in-salina-rheinfelden"
         ]
       },
-      "previousSlugs": [
-        "ergotherapeut-in-salina-rheinfelden",
-        "ergotherapeut-in-salina-rehaklinik-rheinfelden-rheinfelden"
-      ],
       "firstSeenAt": "2026-12-03T09:17:47.353Z",
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -705,16 +705,16 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T00:02:27.628Z",
+      "validThrough": "2027-03-03T21:08:39.620Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "salina-reha-6e027cacfca4",
       "slug": "operatrice-operatore-sociosanitario-afc-salina-rehaklinik-rheinfelden-rheinfelden",
       "slugByLocale": {
-        "de": "fachfrau-mann-gesundheit-efz-salina-rheinfelden",
         "it": "operatrice-operatore-sociosanitario-afc-salina-rehaklinik-rheinfelden-rheinfelden",
         "en": "healthcare-specialist-efz-salina-rehaklinik-rheinfelden-rheinfelden",
+        "de": "fachfrau-mann-gesundheit-efz-salina-rheinfelden",
         "fr": "assistante-assistant-en-soins-et-sante-communautaire-cfc-salina-rehaklinik-rheinfelden-rheinfelden"
       },
       "company": "Salina Rehaklinik Rheinfelden",
@@ -722,24 +722,24 @@
       "companyDomain": "salina-reha.ch",
       "title": "Fachfrau/-mann Gesundheit EFZ",
       "titleByLocale": {
-        "de": "Fachfrau/-mann Gesundheit EFZ",
         "it": "Operatrice / operatore sociosanitario AFC",
         "en": "Healthcare Specialist EFZ",
+        "de": "Fachfrau/-mann Gesundheit EFZ",
         "fr": "Assistante / assistant en soins et santé communautaire CFC"
       },
       "description": "Salina Rehaklinik\n\nFraufrau/- mann EFZ\n Rehaklinik Salina\n70%\n per 1. Januar 2026 oder nach Vereinbarung\n• Festanstellung\n• Rheinfelden\n\nDie Reha Rheinfelden, die Salina Rehaklinik und die Park-Hotel am Rhein AG beschäftigen rund 1'000 Mitarbeitende. Für die Erreichung der bestmöglichen Rehabilitation wird in interdisziplinären Teams zusammengearbeitet, wobei das Fachwissen und die Erfahrung jedes Einzelnen zum Erfolg beiträgt. Die Salina Rehaklinik (Rehaklinik, Fachärzte und Therapien) bietet ein fächerübergreifendes Konzept zur Prävention, Diagnostik und Behandlung des Stütz- und Bewegungsapparates. Das medizinische Kompetenzzentrum umfasst moderne Diagnostik- und Therapieeinrichtungen mit einem kompetenten Team von Fachärzten, Therapeuten und Pflegepersonal.\n Ihr Team\n In der Rehaklinik Salina arbeiten Ärztinnen und Ärzte, Therapeutinnen und Therapeuten sowie Pflegepersonal Hand in Hand zusammenarbeiten, um für die Patienten und Patientinnen das Bestmögliche bei Prävention, Diagnostik und Behandlung des Bewegungsapparates zu leisten. Das Tätigkeitsspektrum umfasst stationäre und ambulante Rehabilitation muskuloskelettaler Art, ein breites physiotherapeutisches und komplementärmedizinisches Angebot sowie fachärztliche Diagnostik und Behandlung verschiedenster Disziplinen.\n\nWas Sie erwartet\n\n• Durchführen der Rehabilitationspflege-, Grund- und Behandlungspflege im Früh- und Spätdienst\n\n• Fachgerechte Pflege und Betreuung nach Pflegeplanung unter Berücksichtigung der individuellen Bedürfnisse\n\n• Führen von Ein- und Austrittsgesprächen\n\n• Beraten und unterstützen der Patienten, Angehörigen und weiteren Bezugspersonen\n\n• Durchführung medizinischer Verrichtungen gemäss Kompetenzbereich\n\n• Führen von Pflegedokumentationen\n\n• Erstellen von Leistungsabrechnungen\n\n• Interdisziplinäre Zusammenarbeit mit diversen Berufsgruppen\n\n• Mithilfe bei der Einführung neuer Mitarbeitenden und Begleitung der Lernenden\n\nWas Sie mitbringen\n\n• Sie sind eine empathische, freundliche und aufgestellte Person und verfügen über eine abgeschlossene Ausbildung zur Fachfrau/-mann Gesundheit EFZ idealerweise mit Reha Erfahrung\n\n• Sie haben eine hohe Patientenorientierung und ein ausgeprägtes Organisationsvermögen\n\n• Sie sind teamfähig, zuverlässig und arbeiten gerne mit den Team und weiteren Fachpersonen zusammen\n\n• Sie verfügen über gute Deutschkenntnisse in Wort und Schrift und kommunizieren klar, einfühlsam und professionell\n\nInteressiert?\n Jetzt bewerben Lisa De Korte freut sich auf Ihre Online-Bewerbung.\n\nLisa De Korte\n Co-Leiterin Pflege\n+41 61 836 54 51\n\nSalina Rehaklinik, Reha Rheinfelden, Roberstenstrasse 37, CH-4310 Rheinfelden",
       "descriptionByLocale": {
-        "de": "Salina Rehaklinik\n\nFraufrau/- mann EFZ\n Rehaklinik Salina\n70%\n per 1. Januar 2026 oder nach Vereinbarung\n• Festanstellung\n• Rheinfelden\n\nDie Reha Rheinfelden, die Salina Rehaklinik und die Park-Hotel am Rhein AG beschäftigen rund 1'000 Mitarbeitende. Für die Erreichung der bestmöglichen Rehabilitation wird in interdisziplinären Teams zusammengearbeitet, wobei das Fachwissen und die Erfahrung jedes Einzelnen zum Erfolg beiträgt. Die Salina Rehaklinik (Rehaklinik, Fachärzte und Therapien) bietet ein fächerübergreifendes Konzept zur Prävention, Diagnostik und Behandlung des Stütz- und Bewegungsapparates. Das medizinische Kompetenzzentrum umfasst moderne Diagnostik- und Therapieeinrichtungen mit einem kompetenten Team von Fachärzten, Therapeuten und Pflegepersonal.\n Ihr Team\n In der Rehaklinik Salina arbeiten Ärztinnen und Ärzte, Therapeutinnen und Therapeuten sowie Pflegepersonal Hand in Hand zusammenarbeiten, um für die Patienten und Patientinnen das Bestmögliche bei Prävention, Diagnostik und Behandlung des Bewegungsapparates zu leisten. Das Tätigkeitsspektrum umfasst stationäre und ambulante Rehabilitation muskuloskelettaler Art, ein breites physiotherapeutisches und komplementärmedizinisches Angebot sowie fachärztliche Diagnostik und Behandlung verschiedenster Disziplinen.\n\nWas Sie erwartet\n\n• Durchführen der Rehabilitationspflege-, Grund- und Behandlungspflege im Früh- und Spätdienst\n\n• Fachgerechte Pflege und Betreuung nach Pflegeplanung unter Berücksichtigung der individuellen Bedürfnisse\n\n• Führen von Ein- und Austrittsgesprächen\n\n• Beraten und unterstützen der Patienten, Angehörigen und weiteren Bezugspersonen\n\n• Durchführung medizinischer Verrichtungen gemäss Kompetenzbereich\n\n• Führen von Pflegedokumentationen\n\n• Erstellen von Leistungsabrechnungen\n\n• Interdisziplinäre Zusammenarbeit mit diversen Berufsgruppen\n\n• Mithilfe bei der Einführung neuer Mitarbeitenden und Begleitung der Lernenden\n\nWas Sie mitbringen\n\n• Sie sind eine empathische, freundliche und aufgestellte Person und verfügen über eine abgeschlossene Ausbildung zur Fachfrau/-mann Gesundheit EFZ idealerweise mit Reha Erfahrung\n\n• Sie haben eine hohe Patientenorientierung und ein ausgeprägtes Organisationsvermögen\n\n• Sie sind teamfähig, zuverlässig und arbeiten gerne mit den Team und weiteren Fachpersonen zusammen\n\n• Sie verfügen über gute Deutschkenntnisse in Wort und Schrift und kommunizieren klar, einfühlsam und professionell\n\nInteressiert?\n Jetzt bewerben Lisa De Korte freut sich auf Ihre Online-Bewerbung.\n\nLisa De Korte\n Co-Leiterin Pflege\n+41 61 836 54 51\n\nSalina Rehaklinik, Reha Rheinfelden, Roberstenstrasse 37, CH-4310 Rheinfelden",
-        "it": "Salina Rehaklinik\n\nFraufrau/- mann EFZ\n Rehaklinik Salina\n70%\n per 1. Januar 2026 oder nach Vereinbarung\n• Festanstellung\n• Rheinfelden\n\nDie Reha Rheinfelden, die Salina Rehaklinik und die Park-Hotel am Rhein AG beschäftigen rund 1'000 Mitarbeitende. Für die Erreichung der bestmöglichen Rehabilitation wird in interdisziplinären Teams zusammengearbeitet, wobei das Fachwissen und die Erfahrung jedes Einzelnen zum Erfolg beiträgt. Die Salina Rehaklinik (Rehaklinik, Fachärzte und Therapien) bietet ein fächerübergreifendes Konzept zur Prävention, Diagnostik und Behandlung des Stütz- und Bewegungsapparates. Das medizinische Kompetenzzentrum umfasst moderne Diagnostik- und Therapieeinrichtungen mit einem kompetenten Team von Fachärzten, Therapeuten und Pflegepersonal.\n Ihr Team\n In der Rehaklinik Salina arbeiten Ärztinnen und Ärzte, Therapeutinnen und Therapeuten sowie Pflegepersonal Hand in Hand zusammenarbeiten, um für die Patienten und Patientinnen das Bestmögliche bei Prävention, Diagnostik und Behandlung des Bewegungsapparates zu leisten. Das Tätigkeitsspektrum umfasst stationäre und ambulante Rehabilitation muskuloskelettaler Art, ein breites physiotherapeutisches und komplementärmedizinisches Angebot sowie fachärztliche Diagnostik und Behandlung verschiedenster Disziplinen.\n\nWas Sie erwartet\n\n• Durchführen der Rehabilitationspflege-, Grund- und Behandlungspflege im Früh- und Spätdienst\n\n• Fachgerechte Pflege und Betreuung nach Pflegeplanung unter Berücksichtigung der individuellen Bedürfnisse\n\n• Führen von Ein- und Austrittsgesprächen\n\n• Beraten und unterstützen der Patienten, Angehörigen und weiteren Bezugspersonen\n\n• Durchführung medizinischer Verrichtungen gemäss Kompetenzbereich\n\n• Führen von Pflegedokumentationen\n\n• Erstellen von Leistungsabrechnungen\n\n• Interdisziplinäre Zusammenarbeit mit diversen Berufsgruppen\n\n• Mithilfe bei der Einführung neuer Mitarbeitenden und Begleitung der Lernenden\n\nWas Sie mitbringen\n\n• Sie sind eine empathische, freundliche und aufgestellte Person und verfügen über eine abgeschlossene Ausbildung zur Fachfrau/-mann Gesundheit EFZ idealerweise mit Reha Erfahrung\n\n• Sie haben eine hohe Patientenorientierung und ein ausgeprägtes Organisationsvermögen\n\n• Sie sind teamfähig, zuverlässig und arbeiten gerne mit den Team und weiteren Fachpersonen zusammen\n\n• Sie verfügen über gute Deutschkenntnisse in Wort und Schrift und kommunizieren klar, einfühlsam und professionell\n\nInteressiert?\n Jetzt bewerben Lisa De Korte freut sich auf Ihre Online-Bewerbung.\n\nLisa De Korte\n Co-Leiterin Pflege\n+41 61 836 54 51\n\nSalina Rehaklinik, Reha Rheinfelden, Roberstenstrasse 37, CH-4310 Rheinfelden",
-        "en": "Salina Rehaklinik\n\nFraufrau/- mann EFZ\n Rehaklinik Salina\n70%\n per 1. Januar 2026 oder nach Vereinbarung\n• Festanstellung\n• Rheinfelden\n\nDie Reha Rheinfelden, die Salina Rehaklinik und die Park-Hotel am Rhein AG beschäftigen rund 1'000 Mitarbeitende. Für die Erreichung der bestmöglichen Rehabilitation wird in interdisziplinären Teams zusammengearbeitet, wobei das Fachwissen und die Erfahrung jedes Einzelnen zum Erfolg beiträgt. Die Salina Rehaklinik (Rehaklinik, Fachärzte und Therapien) bietet ein fächerübergreifendes Konzept zur Prävention, Diagnostik und Behandlung des Stütz- und Bewegungsapparates. Das medizinische Kompetenzzentrum umfasst moderne Diagnostik- und Therapieeinrichtungen mit einem kompetenten Team von Fachärzten, Therapeuten und Pflegepersonal.\n Ihr Team\n In der Rehaklinik Salina arbeiten Ärztinnen und Ärzte, Therapeutinnen und Therapeuten sowie Pflegepersonal Hand in Hand zusammenarbeiten, um für die Patienten und Patientinnen das Bestmögliche bei Prävention, Diagnostik und Behandlung des Bewegungsapparates zu leisten. Das Tätigkeitsspektrum umfasst stationäre und ambulante Rehabilitation muskuloskelettaler Art, ein breites physiotherapeutisches und komplementärmedizinisches Angebot sowie fachärztliche Diagnostik und Behandlung verschiedenster Disziplinen.\n\nWas Sie erwartet\n\n• Durchführen der Rehabilitationspflege-, Grund- und Behandlungspflege im Früh- und Spätdienst\n\n• Fachgerechte Pflege und Betreuung nach Pflegeplanung unter Berücksichtigung der individuellen Bedürfnisse\n\n• Führen von Ein- und Austrittsgesprächen\n\n• Beraten und unterstützen der Patienten, Angehörigen und weiteren Bezugspersonen\n\n• Durchführung medizinischer Verrichtungen gemäss Kompetenzbereich\n\n• Führen von Pflegedokumentationen\n\n• Erstellen von Leistungsabrechnungen\n\n• Interdisziplinäre Zusammenarbeit mit diversen Berufsgruppen\n\n• Mithilfe bei der Einführung neuer Mitarbeitenden und Begleitung der Lernenden\n\nWas Sie mitbringen\n\n• Sie sind eine empathische, freundliche und aufgestellte Person und verfügen über eine abgeschlossene Ausbildung zur Fachfrau/-mann Gesundheit EFZ idealerweise mit Reha Erfahrung\n\n• Sie haben eine hohe Patientenorientierung und ein ausgeprägtes Organisationsvermögen\n\n• Sie sind teamfähig, zuverlässig und arbeiten gerne mit den Team und weiteren Fachpersonen zusammen\n\n• Sie verfügen über gute Deutschkenntnisse in Wort und Schrift und kommunizieren klar, einfühlsam und professionell\n\nInteressiert?\n Jetzt bewerben Lisa De Korte freut sich auf Ihre Online-Bewerbung.\n\nLisa De Korte\n Co-Leiterin Pflege\n+41 61 836 54 51\n\nSalina Rehaklinik, Reha Rheinfelden, Roberstenstrasse 37, CH-4310 Rheinfelden",
-        "fr": "Salina Rehaklinik\n\nFraufrau/- mann EFZ\n Rehaklinik Salina\n70%\n per 1. Januar 2026 oder nach Vereinbarung\n• Festanstellung\n• Rheinfelden\n\nDie Reha Rheinfelden, die Salina Rehaklinik und die Park-Hotel am Rhein AG beschäftigen rund 1'000 Mitarbeitende. Für die Erreichung der bestmöglichen Rehabilitation wird in interdisziplinären Teams zusammengearbeitet, wobei das Fachwissen und die Erfahrung jedes Einzelnen zum Erfolg beiträgt. Die Salina Rehaklinik (Rehaklinik, Fachärzte und Therapien) bietet ein fächerübergreifendes Konzept zur Prävention, Diagnostik und Behandlung des Stütz- und Bewegungsapparates. Das medizinische Kompetenzzentrum umfasst moderne Diagnostik- und Therapieeinrichtungen mit einem kompetenten Team von Fachärzten, Therapeuten und Pflegepersonal.\n Ihr Team\n In der Rehaklinik Salina arbeiten Ärztinnen und Ärzte, Therapeutinnen und Therapeuten sowie Pflegepersonal Hand in Hand zusammenarbeiten, um für die Patienten und Patientinnen das Bestmögliche bei Prävention, Diagnostik und Behandlung des Bewegungsapparates zu leisten. Das Tätigkeitsspektrum umfasst stationäre und ambulante Rehabilitation muskuloskelettaler Art, ein breites physiotherapeutisches und komplementärmedizinisches Angebot sowie fachärztliche Diagnostik und Behandlung verschiedenster Disziplinen.\n\nWas Sie erwartet\n\n• Durchführen der Rehabilitationspflege-, Grund- und Behandlungspflege im Früh- und Spätdienst\n\n• Fachgerechte Pflege und Betreuung nach Pflegeplanung unter Berücksichtigung der individuellen Bedürfnisse\n\n• Führen von Ein- und Austrittsgesprächen\n\n• Beraten und unterstützen der Patienten, Angehörigen und weiteren Bezugspersonen\n\n• Durchführung medizinischer Verrichtungen gemäss Kompetenzbereich\n\n• Führen von Pflegedokumentationen\n\n• Erstellen von Leistungsabrechnungen\n\n• Interdisziplinäre Zusammenarbeit mit diversen Berufsgruppen\n\n• Mithilfe bei der Einführung neuer Mitarbeitenden und Begleitung der Lernenden\n\nWas Sie mitbringen\n\n• Sie sind eine empathische, freundliche und aufgestellte Person und verfügen über eine abgeschlossene Ausbildung zur Fachfrau/-mann Gesundheit EFZ idealerweise mit Reha Erfahrung\n\n• Sie haben eine hohe Patientenorientierung und ein ausgeprägtes Organisationsvermögen\n\n• Sie sind teamfähig, zuverlässig und arbeiten gerne mit den Team und weiteren Fachpersonen zusammen\n\n• Sie verfügen über gute Deutschkenntnisse in Wort und Schrift und kommunizieren klar, einfühlsam und professionell\n\nInteressiert?\n Jetzt bewerben Lisa De Korte freut sich auf Ihre Online-Bewerbung.\n\nLisa De Korte\n Co-Leiterin Pflege\n+41 61 836 54 51\n\nSalina Rehaklinik, Reha Rheinfelden, Roberstenstrasse 37, CH-4310 Rheinfelden"
+        "it": "Salina Rehaklinik\n\nFraufrau/- mann EFZ\nRehaklinik Salina\n70%\nper 1. Januar 2026 oder nach Vereinbarung\n• Festanstellung\n• Rheinfelden\n\nDie Reha Rheinfelden, die Salina Rehaklinik und die Park-Hotel am Rhein AG beschäftigen rund 1'000 Mitarbeitende. Für die Erreichung der bestmöglichen Rehabilitation wird in interdisziplinären Teams zusammengearbeitet, wobei das Fachwissen und die Erfahrung jedes Einzelnen zum Erfolg beiträgt. Die Salina Rehaklinik (Rehaklinik, Fachärzte und Therapien) bietet ein fächerübergreifendes Konzept zur Prävention, Diagnostik und Behandlung des Stütz- und Bewegungsapparates. Das medizinische Kompetenzzentrum umfasst moderne Diagnostik- und Therapieeinrichtungen mit einem kompetenten Team von Fachärzten, Therapeuten und Pflegepersonal.\nIhr Team\nIn der Rehaklinik Salina arbeiten Ärztinnen und Ärzte, Therapeutinnen und Therapeuten sowie Pflegepersonal Hand in Hand zusammenarbeiten, um für die Patienten und Patientinnen das Bestmögliche bei Prävention, Diagnostik und Behandlung des Bewegungsapparates zu leisten. Das Tätigkeitsspektrum umfasst stationäre und ambulante Rehabilitation muskuloskelettaler Art, ein breites physiotherapeutisches und komplementärmedizinisches Angebot sowie fachärztliche Diagnostik und Behandlung verschiedenster Disziplinen.\n\nWas Sie erwartet\n\n• Durchführen der Rehabilitationspflege-, Grund- und Behandlungspflege im Früh- und Spätdienst\n\n• Fachgerechte Pflege und Betreuung nach Pflegeplanung unter Berücksichtigung der individuellen Bedürfnisse\n\n• Führen von Ein- und Austrittsgesprächen\n\n• Beraten und unterstützen der Patienten, Angehörigen und weiteren Bezugspersonen\n\n• Durchführung medizinischer Verrichtungen gemäss Kompetenzbereich\n\n• Führen von Pflegedokumentationen\n\n• Erstellen von Leistungsabrechnungen\n\n• Interdisziplinäre Zusammenarbeit mit diversen Berufsgruppen\n\n• Mithilfe bei der Einführung neuer Mitarbeitenden und Begleitung der Lernenden\n\nWas Sie mitbringen\n\n• Sie sind eine empathische, freundliche und aufgestellte Person und verfügen über eine abgeschlossene Ausbildung zur Fachfrau/-mann Gesundheit EFZ idealerweise mit Reha Erfahrung\n\n• Sie haben eine hohe Patientenorientierung und ein ausgeprägtes Organisationsvermögen\n\n• Sie sind teamfähig, zuverlässig und arbeiten gerne mit den Team und weiteren Fachpersonen zusammen\n\n• Sie verfügen über gute Deutschkenntnisse in Wort und Schrift und kommunizieren klar, einfühlsam und professionell\n\nInteressiert?\nJetzt bewerben Lisa De Korte freut sich auf Ihre Online-Bewerbung.\n\nLisa De Korte\nCo-Leiterin Pflege\n+41 61 836 54 51\n\nSalina Rehaklinik, Reha Rheinfelden, Roberstenstrasse 37, CH-4310 Rheinfelden",
+        "en": "Salina Rehaklinik\n\nFraufrau/- mann EFZ\nRehaklinik Salina\n70%\nper 1. Januar 2026 oder nach Vereinbarung\n• Festanstellung\n• Rheinfelden\n\nDie Reha Rheinfelden, die Salina Rehaklinik und die Park-Hotel am Rhein AG beschäftigen rund 1'000 Mitarbeitende. Für die Erreichung der bestmöglichen Rehabilitation wird in interdisziplinären Teams zusammengearbeitet, wobei das Fachwissen und die Erfahrung jedes Einzelnen zum Erfolg beiträgt. Die Salina Rehaklinik (Rehaklinik, Fachärzte und Therapien) bietet ein fächerübergreifendes Konzept zur Prävention, Diagnostik und Behandlung des Stütz- und Bewegungsapparates. Das medizinische Kompetenzzentrum umfasst moderne Diagnostik- und Therapieeinrichtungen mit einem kompetenten Team von Fachärzten, Therapeuten und Pflegepersonal.\nIhr Team\nIn der Rehaklinik Salina arbeiten Ärztinnen und Ärzte, Therapeutinnen und Therapeuten sowie Pflegepersonal Hand in Hand zusammenarbeiten, um für die Patienten und Patientinnen das Bestmögliche bei Prävention, Diagnostik und Behandlung des Bewegungsapparates zu leisten. Das Tätigkeitsspektrum umfasst stationäre und ambulante Rehabilitation muskuloskelettaler Art, ein breites physiotherapeutisches und komplementärmedizinisches Angebot sowie fachärztliche Diagnostik und Behandlung verschiedenster Disziplinen.\n\nWas Sie erwartet\n\n• Durchführen der Rehabilitationspflege-, Grund- und Behandlungspflege im Früh- und Spätdienst\n\n• Fachgerechte Pflege und Betreuung nach Pflegeplanung unter Berücksichtigung der individuellen Bedürfnisse\n\n• Führen von Ein- und Austrittsgesprächen\n\n• Beraten und unterstützen der Patienten, Angehörigen und weiteren Bezugspersonen\n\n• Durchführung medizinischer Verrichtungen gemäss Kompetenzbereich\n\n• Führen von Pflegedokumentationen\n\n• Erstellen von Leistungsabrechnungen\n\n• Interdisziplinäre Zusammenarbeit mit diversen Berufsgruppen\n\n• Mithilfe bei der Einführung neuer Mitarbeitenden und Begleitung der Lernenden\n\nWas Sie mitbringen\n\n• Sie sind eine empathische, freundliche und aufgestellte Person und verfügen über eine abgeschlossene Ausbildung zur Fachfrau/-mann Gesundheit EFZ idealerweise mit Reha Erfahrung\n\n• Sie haben eine hohe Patientenorientierung und ein ausgeprägtes Organisationsvermögen\n\n• Sie sind teamfähig, zuverlässig und arbeiten gerne mit den Team und weiteren Fachpersonen zusammen\n\n• Sie verfügen über gute Deutschkenntnisse in Wort und Schrift und kommunizieren klar, einfühlsam und professionell\n\nInteressiert?\nJetzt bewerben Lisa De Korte freut sich auf Ihre Online-Bewerbung.\n\nLisa De Korte\nCo-Leiterin Pflege\n+41 61 836 54 51\n\nSalina Rehaklinik, Reha Rheinfelden, Roberstenstrasse 37, CH-4310 Rheinfelden",
+        "de": "Salina Rehaklinik\n\nFraufrau/- mann EFZ\nRehaklinik Salina\n70%\nper 1. Januar 2026 oder nach Vereinbarung\n• Festanstellung\n• Rheinfelden\n\nDie Reha Rheinfelden, die Salina Rehaklinik und die Park-Hotel am Rhein AG beschäftigen rund 1'000 Mitarbeitende. Für die Erreichung der bestmöglichen Rehabilitation wird in interdisziplinären Teams zusammengearbeitet, wobei das Fachwissen und die Erfahrung jedes Einzelnen zum Erfolg beiträgt. Die Salina Rehaklinik (Rehaklinik, Fachärzte und Therapien) bietet ein fächerübergreifendes Konzept zur Prävention, Diagnostik und Behandlung des Stütz- und Bewegungsapparates. Das medizinische Kompetenzzentrum umfasst moderne Diagnostik- und Therapieeinrichtungen mit einem kompetenten Team von Fachärzten, Therapeuten und Pflegepersonal.\nIhr Team\nIn der Rehaklinik Salina arbeiten Ärztinnen und Ärzte, Therapeutinnen und Therapeuten sowie Pflegepersonal Hand in Hand zusammenarbeiten, um für die Patienten und Patientinnen das Bestmögliche bei Prävention, Diagnostik und Behandlung des Bewegungsapparates zu leisten. Das Tätigkeitsspektrum umfasst stationäre und ambulante Rehabilitation muskuloskelettaler Art, ein breites physiotherapeutisches und komplementärmedizinisches Angebot sowie fachärztliche Diagnostik und Behandlung verschiedenster Disziplinen.\n\nWas Sie erwartet\n\n• Durchführen der Rehabilitationspflege-, Grund- und Behandlungspflege im Früh- und Spätdienst\n\n• Fachgerechte Pflege und Betreuung nach Pflegeplanung unter Berücksichtigung der individuellen Bedürfnisse\n\n• Führen von Ein- und Austrittsgesprächen\n\n• Beraten und unterstützen der Patienten, Angehörigen und weiteren Bezugspersonen\n\n• Durchführung medizinischer Verrichtungen gemäss Kompetenzbereich\n\n• Führen von Pflegedokumentationen\n\n• Erstellen von Leistungsabrechnungen\n\n• Interdisziplinäre Zusammenarbeit mit diversen Berufsgruppen\n\n• Mithilfe bei der Einführung neuer Mitarbeitenden und Begleitung der Lernenden\n\nWas Sie mitbringen\n\n• Sie sind eine empathische, freundliche und aufgestellte Person und verfügen über eine abgeschlossene Ausbildung zur Fachfrau/-mann Gesundheit EFZ idealerweise mit Reha Erfahrung\n\n• Sie haben eine hohe Patientenorientierung und ein ausgeprägtes Organisationsvermögen\n\n• Sie sind teamfähig, zuverlässig und arbeiten gerne mit den Team und weiteren Fachpersonen zusammen\n\n• Sie verfügen über gute Deutschkenntnisse in Wort und Schrift und kommunizieren klar, einfühlsam und professionell\n\nInteressiert?\nJetzt bewerben Lisa De Korte freut sich auf Ihre Online-Bewerbung.\n\nLisa De Korte\nCo-Leiterin Pflege\n+41 61 836 54 51\n\nSalina Rehaklinik, Reha Rheinfelden, Roberstenstrasse 37, CH-4310 Rheinfelden",
+        "fr": "Salina Rehaklinik\n\nFraufrau/- mann EFZ\nRehaklinik Salina\n70%\nper 1. Januar 2026 oder nach Vereinbarung\n• Festanstellung\n• Rheinfelden\n\nDie Reha Rheinfelden, die Salina Rehaklinik und die Park-Hotel am Rhein AG beschäftigen rund 1'000 Mitarbeitende. Für die Erreichung der bestmöglichen Rehabilitation wird in interdisziplinären Teams zusammengearbeitet, wobei das Fachwissen und die Erfahrung jedes Einzelnen zum Erfolg beiträgt. Die Salina Rehaklinik (Rehaklinik, Fachärzte und Therapien) bietet ein fächerübergreifendes Konzept zur Prävention, Diagnostik und Behandlung des Stütz- und Bewegungsapparates. Das medizinische Kompetenzzentrum umfasst moderne Diagnostik- und Therapieeinrichtungen mit einem kompetenten Team von Fachärzten, Therapeuten und Pflegepersonal.\nIhr Team\nIn der Rehaklinik Salina arbeiten Ärztinnen und Ärzte, Therapeutinnen und Therapeuten sowie Pflegepersonal Hand in Hand zusammenarbeiten, um für die Patienten und Patientinnen das Bestmögliche bei Prävention, Diagnostik und Behandlung des Bewegungsapparates zu leisten. Das Tätigkeitsspektrum umfasst stationäre und ambulante Rehabilitation muskuloskelettaler Art, ein breites physiotherapeutisches und komplementärmedizinisches Angebot sowie fachärztliche Diagnostik und Behandlung verschiedenster Disziplinen.\n\nWas Sie erwartet\n\n• Durchführen der Rehabilitationspflege-, Grund- und Behandlungspflege im Früh- und Spätdienst\n\n• Fachgerechte Pflege und Betreuung nach Pflegeplanung unter Berücksichtigung der individuellen Bedürfnisse\n\n• Führen von Ein- und Austrittsgesprächen\n\n• Beraten und unterstützen der Patienten, Angehörigen und weiteren Bezugspersonen\n\n• Durchführung medizinischer Verrichtungen gemäss Kompetenzbereich\n\n• Führen von Pflegedokumentationen\n\n• Erstellen von Leistungsabrechnungen\n\n• Interdisziplinäre Zusammenarbeit mit diversen Berufsgruppen\n\n• Mithilfe bei der Einführung neuer Mitarbeitenden und Begleitung der Lernenden\n\nWas Sie mitbringen\n\n• Sie sind eine empathische, freundliche und aufgestellte Person und verfügen über eine abgeschlossene Ausbildung zur Fachfrau/-mann Gesundheit EFZ idealerweise mit Reha Erfahrung\n\n• Sie haben eine hohe Patientenorientierung und ein ausgeprägtes Organisationsvermögen\n\n• Sie sind teamfähig, zuverlässig und arbeiten gerne mit den Team und weiteren Fachpersonen zusammen\n\n• Sie verfügen über gute Deutschkenntnisse in Wort und Schrift und kommunizieren klar, einfühlsam und professionell\n\nInteressiert?\nJetzt bewerben Lisa De Korte freut sich auf Ihre Online-Bewerbung.\n\nLisa De Korte\nCo-Leiterin Pflege\n+41 61 836 54 51\n\nSalina Rehaklinik, Reha Rheinfelden, Roberstenstrasse 37, CH-4310 Rheinfelden"
       },
       "location": "Rheinfelden",
       "canton": "AG",
       "url": "https://link.ostendis.com/publication/fachfrau-mann-gesundheit-efz/ysarqnqrdjk3lih20bz7oh3eb2quh7tc5ire3wotguptfismoefz0uptc4om424n",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:02:26.816Z",
+      "crawledAt": "2026-12-19T21:08:38.728Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -757,10 +757,12 @@
       "postingDateSource": "reported",
       "applyUrl": "https://link.ostendis.com/publication/fachfrau-mann-gesundheit-efz/ysarqnqrdjk3lih20bz7oh3eb2quh7tc5ire3wotguptfismoefz0uptc4om424n",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "needsRetranslation": true,
+      "previousSlugs": [
+        "fachfrau-mann-gesundheit-efz-salina-rheinfelden",
+        "fachfrau-mann-gesundheit-cfc-salina-rehaklinik-rheinfelden"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-mann-gesundheit-efz-salina-rheinfelden",
@@ -773,10 +775,7 @@
           "fachfrau-mann-gesundheit-efz-salina-rheinfelden"
         ]
       },
-      "previousSlugs": [
-        "fachfrau-mann-gesundheit-efz-salina-rheinfelden",
-        "fachfrau-mann-gesundheit-cfc-salina-rehaklinik-rheinfelden"
-      ],
+      "firstSeenAt": "2026-12-19T00:02:26.816Z",
       "salaryMin": 88000,
       "salaryMax": 123000,
       "salarySource": "estimated",
@@ -792,96 +791,8 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T00:02:26.816Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:02:26.816Z"
-    },
-    {
-      "id": "salina-reha-c6d07cb028f8",
-      "slug": "impiegato-a-nella-pianificazione-delle-terapie-salina-rehaklinik-rheinfelden-rheinfelden",
-      "slugByLocale": {
-        "it": "impiegato-a-nella-pianificazione-delle-terapie-salina-rehaklinik-rheinfelden-rheinfelden",
-        "en": "therapy-scheduling-assistant-salina-rehaklinik-rheinfelden-rheinfelden",
-        "de": "mitarbeiter-in-therapiedisposition-salina-rheinfelden",
-        "fr": "collaborateur-trice-a-la-planification-des-therapies-salina-rehaklinik-rheinfelden-rheinfelden"
-      },
-      "company": "Salina Rehaklinik Rheinfelden",
-      "companyKey": "salina-reha",
-      "companyDomain": "salina-reha.ch",
-      "title": "Mitarbeiter/-in Therapiedisposition",
-      "titleByLocale": {
-        "it": "Impiegato/a nella pianificazione delle terapie",
-        "en": "Therapy Scheduling Assistant",
-        "de": "Mitarbeiter/-in Therapiedisposition",
-        "fr": "Collaborateur/-trice à la planification des thérapies"
-      },
-      "description": "Salina Rehaklinik\n\nMitarbeiter/-in Therapiedisposition\n\n80-90%\n per sofort oder nach Vereinbarung\n• befristet bis 30. Juni 2027• Rheinfelden\n\nDie Reha Rheinfelden, die Salina Rehaklinik und die Park-Hotel am Rhein AG beschäftigen rund 1'000 Mitarbeitende. Für die Erreichung der bestmöglichen Rehabilitation wird in interdisziplinären Teams zusammengearbeitet, wobei das Fachwissen und die Erfahrung jedes Einzelnen zum Erfolg beiträgt. Die Salina Rehaklinik (Rehaklinik, Fachärzte und Therapien) bietet ein fächerübergreifendes Konzept zur Prävention, Diagnostik und Behandlung des Stütz- und Bewegungsapparates. Das medizinische Kompetenzzentrum umfasst moderne Diagnostik- und Therapieeinrichtungen mit einem kompetenten Team von Fachärzten, Therapeuten und Pflegepersonal.\n Ihr Team\n Am Standort Salina Therapien der Reha Rheinfelden suchen wir für unser Team der ambulanten und stationären Therapiedisposition im Rahmen einer befristeten Vertretung eine engagierte und herzliche Persönlichkeit, die uns tatkräftig unterstützt. Du behältst gerne den Überblick, hast Freude am Kontakt mit Menschen und sorgst mit deiner zuverlässigen Art dafür, dass im Hintergrund alles rundläuft? Dann freuen wir uns darauf, dich kennenzulernen.\n\nWas Sie erwartet\n\n• Entgegennahme und Bearbeitung von Therapieverordnungen\n\n• Einholen und Bearbeiten von Kostengutsprachen bei Krankenkassen und Versicherungen\n\n• Planung und Koordination der ambulanten und stationären Therapietermine\n\n• Freundliche und kompetente Betreuung unserer Patientinnen und Patienten, persönlich und telefonisch\n\n• Enge Zusammenarbeit mit unseren Therapeutinnen und Therapeuten sowie weiteren internen Stellen\n\nWas Sie mitbringen\n\n• Ausbildung im administrativen Bereich\n\n• Sicherer Umgang mit IT- und Datensystemen\n\n• Interesse am Gesundheitswesen\n\n• Zuverlässige und sorgfältige Arbeitsweise\n\n• Freude am persönlichen und telefonischen Kontakt mit Menschen\n\n• Teamfähigkeit\n\n• Flexible und belastbare Persönlichkeit\n\nInteressiert?\n Jetzt bewerben Janine Born freut sich auf Ihre Online-Bewerbung.\n\nJanine Born\n Co-Leiterin Therapien &\nLeiterin Therapiedisposition\n+41 61 836 69 84\n\nSalina Rehaklinik, Reha Rheinfelden, Roberstenstrasse 37, CH-4310 Rheinfelden",
-      "descriptionByLocale": {
-        "it": "Clinica di riabilitazione Salina\n\nDipendenti / in terapia disposizione\n\n80-90%\nAccordo\n• limitata nel tempo a 30. Giugno 2027• Rheinfelden\n\nReha Rheinfelden, Salina Rehaklinik e Park-Hotel am Rhein AG impiegano circa 1.000 persone. Per ottenere la migliore riabilitazione possibile, i team interdisciplinari lavorano insieme, con le competenze e l'esperienza di ogni individuo che contribuiscono al successo. La Salina Rehaklinik (ambulatorio di riabilitazione, specialisti e terapie) offre un concetto interdisciplinare per la prevenzione, la diagnosi e il trattamento del supporto e del sistema muscolo-scheletrico. Il centro di competenza medica comprende moderne strutture diagnostiche e terapeutiche con un team competente di specialisti, terapisti e personale di cura.\nLa tua squadra\nNel sito di Salina Therapies di Reha Rheinfelden, stiamo cercando una personalità impegnata e cordiale per il nostro team di disposizioni terapeutiche ambulatoriale e inpaziente nel quadro di una rappresentanza temporanea, che ci sostiene attivamente. Ti piace tenere traccia, godere del contatto con le persone e utilizzare il vostro modo affidabile per garantire che tutto funziona senza problemi in background? Allora non vediamo l'ora di incontrarti.\n\nCosa aspettarsi\n\n• Accettazione e trattamento dei regolamenti terapeutici\n\n• Ottenere e trattare le lingue di costo-beneficio da fondi di assicurazione sanitaria e compagnie di assicurazione\n\n• Pianificazione e coordinamento degli appuntamenti di terapia ambulatoriale e ospedaliera\n\n• Cura amichevole e competente dei nostri pazienti, personalmente e per telefono\n\n• Una stretta collaborazione con i nostri terapisti e altri organismi interni\n\nCosa porti\n\n• Formazione amministrativa\n\n• Gestione sicura dei sistemi IT e dati\n\n• Interessi nel settore sanitario\n\n• Metodi di lavoro affidabili e attenti\n\n• Gioia di contatto personale e telefonico con le persone\n\n• Lavoro di squadra\n\n• Personalità flessibile e resiliente\n\nInteressante?\nApplica ora Janine Born non vede l'ora della tua applicazione online.\n\nJanine Nato\nCo-Head of Therapies &\nResponsabile della Disposizione Terapia\n+41 61 836 69 84\n\nSalina Rehaklinik, Reha Rheinfelden, Roberstenstrasse 37, CH-4310 Rheinfelden",
-        "en": "Salina rehab clinic\n\nEmployee/in therapy disposition\n\n80-90%\nBy agreement\n• limited in time to 30. June 2027• Rheinfelden\n\nReha Rheinfelden, Salina Rehaklinik and Park-Hotel am Rhein AG employ around 1,000 people. To achieve the best possible rehabilitation, interdisciplinary teams work together, with each individual’s expertise and experience contributing to success. The Salina Rehaklinik (rehabilitation clinic, specialists and therapies) offers an interdisciplinary concept for the prevention, diagnosis and treatment of the support and musculoskeletal system. The medical competence centre comprises modern diagnostic and therapeutic facilities with a competent team of specialists, therapists and nursing staff.\nYour team\nAt the Salina Therapies site of Reha Rheinfelden, we are looking for a committed and cordial personality for our team of outpatient and inpatient therapy disposition within the framework of a temporary representation, who supports us actively. Do you like to keep track, enjoy contact with people and use your reliable way to ensure that everything runs smoothly in the background? Then we look forward to meeting you.\n\nWhat to expect\n\n• Acceptance and processing of therapy regulations\n\n• Obtaining and processing cost-benefit languages from health insurance funds and insurance companies\n\n• Planning and coordination of outpatient and inpatient therapy appointments\n\n• Friendly and competent care of our patients, personally and by phone\n\n• Close cooperation with our therapists and other internal bodies\n\nWhat you bring\n\n• Administrative training\n\n• Secure handling of IT and data systems\n\n• Interest in healthcare\n\n• Reliable and careful working methods\n\n• Joy of personal and telephone contact with people\n\n• Teamwork\n\n• Flexible and resilient personality\n\nInterested?\nApply now Janine Born is looking forward to your online application.\n\nJanine Born\nCo-Head of Therapies &\nHead of Therapy Disposition\n+41 61 836 69 84\n\nSalina Rehaklinik, Reha Rheinfelden, Roberstenstrasse 37, CH-4310 Rheinfelden",
-        "de": "Salina Rehaklinik\n\nMitarbeiter/-in Therapiedisposition\n\n80-90%\nper sofort oder nach Vereinbarung\n• befristet bis 30. Juni 2027• Rheinfelden\n\nDie Reha Rheinfelden, die Salina Rehaklinik und die Park-Hotel am Rhein AG beschäftigen rund 1'000 Mitarbeitende. Für die Erreichung der bestmöglichen Rehabilitation wird in interdisziplinären Teams zusammengearbeitet, wobei das Fachwissen und die Erfahrung jedes Einzelnen zum Erfolg beiträgt. Die Salina Rehaklinik (Rehaklinik, Fachärzte und Therapien) bietet ein fächerübergreifendes Konzept zur Prävention, Diagnostik und Behandlung des Stütz- und Bewegungsapparates. Das medizinische Kompetenzzentrum umfasst moderne Diagnostik- und Therapieeinrichtungen mit einem kompetenten Team von Fachärzten, Therapeuten und Pflegepersonal.\nIhr Team\nAm Standort Salina Therapien der Reha Rheinfelden suchen wir für unser Team der ambulanten und stationären Therapiedisposition im Rahmen einer befristeten Vertretung eine engagierte und herzliche Persönlichkeit, die uns tatkräftig unterstützt. Du behältst gerne den Überblick, hast Freude am Kontakt mit Menschen und sorgst mit deiner zuverlässigen Art dafür, dass im Hintergrund alles rundläuft? Dann freuen wir uns darauf, dich kennenzulernen.\n\nWas Sie erwartet\n\n• Entgegennahme und Bearbeitung von Therapieverordnungen\n\n• Einholen und Bearbeiten von Kostengutsprachen bei Krankenkassen und Versicherungen\n\n• Planung und Koordination der ambulanten und stationären Therapietermine\n\n• Freundliche und kompetente Betreuung unserer Patientinnen und Patienten, persönlich und telefonisch\n\n• Enge Zusammenarbeit mit unseren Therapeutinnen und Therapeuten sowie weiteren internen Stellen\n\nWas Sie mitbringen\n\n• Ausbildung im administrativen Bereich\n\n• Sicherer Umgang mit IT- und Datensystemen\n\n• Interesse am Gesundheitswesen\n\n• Zuverlässige und sorgfältige Arbeitsweise\n\n• Freude am persönlichen und telefonischen Kontakt mit Menschen\n\n• Teamfähigkeit\n\n• Flexible und belastbare Persönlichkeit\n\nInteressiert?\nJetzt bewerben Janine Born freut sich auf Ihre Online-Bewerbung.\n\nJanine Born\nCo-Leiterin Therapien &\nLeiterin Therapiedisposition\n+41 61 836 69 84\n\nSalina Rehaklinik, Reha Rheinfelden, Roberstenstrasse 37, CH-4310 Rheinfelden",
-        "fr": "Clinique de désintox de Salina\n\nEmployé/en traitement\n\n80-90%\nPar accord\n• limité dans le temps à 30. Juin 2027• Rheinfelden\n\nReha Rheinfelden, Salina Rehaklinik et Park-Hotel am Rhein AG emploient environ 1000 personnes. Pour réaliser la meilleure réhabilitation possible, des équipes interdisciplinaires travaillent ensemble, chaque individu ayant son expertise et son expérience contribuant au succès. La Salina Rehaklinik (clinique de réadaptation, spécialistes et thérapies) offre un concept interdisciplinaire pour la prévention, le diagnostic et le traitement du soutien et du système musculosquelettique. Le centre de compétence médicale comprend des installations modernes de diagnostic et de thérapie avec une équipe compétente de spécialistes, de thérapeutes et de personnel infirmier.\nVotre équipe\nSur le site Salina Therapies de Reha Rheinfelden, nous recherchons une personnalité engagée et cordiale pour notre équipe de traitement ambulatoire et hospitalier dans le cadre d'une représentation temporaire, qui nous soutient activement. Vous aimez garder la trace, profiter du contact avec les gens et utiliser votre manière fiable pour s'assurer que tout fonctionne bien en arrière-plan? Alors nous avons hâte de vous rencontrer.\n\nÀ quoi s'attendre\n\n• Acceptation et traitement des règlements thérapeutiques\n\n• Obtenir et traiter des langues coûts-avantages auprès des caisses d'assurance maladie et des compagnies d'assurance\n\n• Planification et coordination des rendez-vous ambulatoires et hospitaliers\n\n• Un soin amical et compétent de nos patients, personnellement et par téléphone\n\n• Coopération étroite avec nos thérapeutes et d'autres organismes internes\n\nCe que vous apportez\n\n• Formation administrative\n\n• Traitement sécurisé des systèmes informatiques et de données\n\n• Intérêt pour les soins de santé\n\n• Méthodes de travail fiables et prudentes\n\n• Joy de contact personnel et téléphonique avec les gens\n\n• Travail d'équipe\n\n• Personnalité flexible et résistante\n\nIntéressé ?\nPostulez maintenant Janine Born attend avec impatience votre candidature en ligne.\n\nJanine Né\nCo-chef des thérapies &\nResponsable de la disposition thérapeutique\n+41 61 836 69 84\n\nSalina Rehaklinik, Reha Rheinfelden, Roberstenstrasse 37, CH-4310 Rheinfelden"
-      },
-      "location": "Rheinfelden",
-      "canton": "AG",
-      "url": "https://link.ostendis.com/publication/mitarbeiter-in-therapiedisposition/lf7ntzvxs457cxgwalsadejs1ry5gbil2l7l3oziajv7x7nev0yoprweseensxda",
-      "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-15T05:36:38.394Z",
-      "addressLocality": "Rheinfelden",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4310",
-      "category": "Sanità",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-03",
-      "postedDate": "2026-12-03",
-      "postingDateSource": "reported",
-      "applyUrl": "https://link.ostendis.com/publication/mitarbeiter-in-therapiedisposition/lf7ntzvxs457cxgwalsadejs1ry5gbil2l7l3oziajv7x7nev0yoprweseensxda",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "mitarbeiter-in-therapiedisposition-salina-rheinfelden",
-        "collaboratore-trice-in-therapiedisposition-salina-rehaklinik-rheinfelden"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiter-in-therapiedisposition-salina-rheinfelden",
-          "collaboratore-trice-in-therapiedisposition-salina-rehaklinik-rheinfelden"
-        ],
-        "en": [
-          "mitarbeiter-in-therapiedisposition-salina-rheinfelden"
-        ],
-        "fr": [
-          "mitarbeiter-in-therapiedisposition-salina-rheinfelden"
-        ]
-      },
-      "firstSeenAt": "2026-09-03T13:35:09.816Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Rheinfelden",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T05:36:38.394Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T00:02:33.285Z"
+      "validThrough": "2027-03-17T21:08:38.728Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

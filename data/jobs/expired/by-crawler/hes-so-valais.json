@@ -175,7 +175,38 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://www.hevs.ch/fr/recruitee/professeurs-hes-ou-professeures-hes-***-professoren-fh-und-professorinnen-fh-215676",
-    "firstSeenAt": "2026-11-17T21:17:34.119Z"
+    "firstSeenAt": "2026-11-17T21:17:34.119Z",
+    "previousSlugsByLocale": {
+      "it": [
+        "professeurs-hes-ou-professeures-hes-professoren-fh-e-hes-so-valais-wallis-sion"
+      ],
+      "en": [
+        "hes-professors-or-female-hes-professors-fh-professors-and-hes-so-valais-wallis-sion",
+        "professeurs-hes-ou-professeures-hes-professoren-fh-und-hes-so-valais"
+      ],
+      "de": [
+        "professoren-hes-oder-professoren-hes-professoren-fh-und-hes-so-valais-wallis-sion",
+        "professeurs-hes-ou-professeures-hes-professoren-fh-und-hes-so-valais"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "professeurs-hes-ou-professeures-hes-professoren-fh-e-hes-so-valais-wallis-sion": "VS"
+      },
+      "en": {
+        "hes-professors-or-female-hes-professors-fh-professors-and-hes-so-valais-wallis-sion": "VS",
+        "professeurs-hes-ou-professeures-hes-professoren-fh-und-hes-so-valais": "VS"
+      },
+      "de": {
+        "professoren-hes-oder-professoren-hes-professoren-fh-und-hes-so-valais-wallis-sion": "VS",
+        "professeurs-hes-ou-professeures-hes-professoren-fh-und-hes-so-valais": "VS"
+      }
+    },
+    "previousSlugs": [
+      "professeurs-hes-ou-professeures-hes-professoren-fh-e-hes-so-valais-wallis-sion",
+      "hes-professors-or-female-hes-professors-fh-professors-and-hes-so-valais-wallis-sion",
+      "professoren-hes-oder-professoren-hes-professoren-fh-und-hes-so-valais-wallis-sion"
+    ]
   },
   {
     "slug": "leitende-wissenschaftliche-mitarbeiterin-oder-leitender-hes-so-valais",

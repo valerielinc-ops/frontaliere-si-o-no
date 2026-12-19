@@ -1,7 +1,7 @@
 {
   "crawlerKey": "patek-philippe",
-  "assembledAt": "2026-12-19T00:08:33.170Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:16:30.826Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "patek-philippe-ffc29a60c4b3",
@@ -34,7 +34,7 @@
       "url": "https://careers.patek.com/job/Plan-Les-Ouates-Ordonnanceur-%28HF%29/1378121355/",
       "source": "Patek Philippe Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:06:38.411Z",
+      "crawledAt": "2026-12-19T21:14:28.598Z",
       "hiringOrganization": "Patek Philippe SA",
       "addressLocality": "Plan-Les-Ouates",
       "postalCode": "1228",
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T00:06:38.411Z",
+      "validThrough": "2027-02-21T21:14:28.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://careers.patek.com/job/Plan-Les-Ouates-Charg%C3%A9-de-S%C3%BBret%C3%A9-et-S%C3%A9curit%C3%A9-%28HF%29/1369899255/",
       "source": "Patek Philippe Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:06:38.045Z",
+      "crawledAt": "2026-12-19T21:14:28.239Z",
       "hiringOrganization": "Patek Philippe SA",
       "addressLocality": "Plan-Les-Ouates",
       "postalCode": "1228",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T00:06:38.045Z",
+      "validThrough": "2027-01-18T21:14:28.239Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://careers.patek.com/job/La-Chaux-de-Fonds-Apprenti-Sertisseur-de-Pierres-Pr%C3%A9cieuses-%28HF%29/1379401155/",
       "source": "Patek Philippe Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:06:37.669Z",
+      "crawledAt": "2026-12-19T21:14:27.876Z",
       "hiringOrganization": "Patek Philippe SA",
       "addressLocality": "La Chaux-de-Fonds",
       "addressRegion": "NE",
@@ -252,7 +252,7 @@
       "postalCode": "2300",
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:06:37.669Z",
+      "validThrough": "2027-01-18T21:14:27.876Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -286,7 +286,7 @@
       "url": "https://careers.patek.com/job/La-Chaux-de-Fonds-Formateur-Sertissage-%28HF%29/1379501355/",
       "source": "Patek Philippe Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:06:37.306Z",
+      "crawledAt": "2026-12-19T21:14:27.524Z",
       "hiringOrganization": "Patek Philippe SA",
       "addressLocality": "La Chaux-de-Fonds",
       "addressRegion": "NE",
@@ -336,7 +336,7 @@
       "postalCode": "2300",
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T00:06:37.306Z",
+      "validThrough": "2027-03-03T21:14:27.524Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -370,7 +370,7 @@
       "url": "https://careers.patek.com/job/Plan-Les-Ouates-Responsable-Atelier-Bracelet-%28HF%29/1367485555/",
       "source": "Patek Philippe Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:06:36.953Z",
+      "crawledAt": "2026-12-19T21:14:27.173Z",
       "hiringOrganization": "Patek Philippe SA",
       "addressLocality": "Plan-Les-Ouates",
       "postalCode": "1228",
@@ -378,7 +378,7 @@
       "addressRegion": "Genève",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
       "sector": "Luxury / Watchmaking (Manufacturing)",
@@ -418,21 +418,21 @@
         ]
       },
       "firstSeenAt": "2026-09-07T15:07:37.249Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 97500,
+      "salaryMax": 148000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 97500,
+          "maxValue": 148000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T00:06:36.953Z",
+      "validThrough": "2027-01-18T21:14:27.173Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -466,7 +466,7 @@
       "url": "https://careers.patek.com/job/Plan-Les-Ouates-Sp%C3%A9cialiste-Projets-Visual-Merchandising-%28HF%29/1379653155/",
       "source": "Patek Philippe Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:06:36.562Z",
+      "crawledAt": "2026-12-19T21:14:26.802Z",
       "hiringOrganization": "Patek Philippe SA",
       "addressLocality": "Plan-Les-Ouates",
       "postalCode": "1228",
@@ -518,7 +518,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T00:06:36.562Z",
+      "validThrough": "2027-03-04T21:14:26.802Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -552,7 +552,7 @@
       "url": "https://careers.patek.com/job/Plan-Les-Ouates-Partenaire-RH-%28HF%29/1379740255/",
       "source": "Patek Philippe Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:06:36.210Z",
+      "crawledAt": "2026-12-19T21:14:26.430Z",
       "hiringOrganization": "Patek Philippe SA",
       "addressLocality": "Plan-Les-Ouates",
       "postalCode": "1228",
@@ -602,7 +602,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T00:06:36.210Z",
+      "validThrough": "2027-03-04T21:14:26.430Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -636,7 +636,7 @@
       "url": "https://careers.patek.com/job/Plan-Les-Ouates-Charg%C3%A9-d'Am%C3%A9lioration-Qualit%C3%A9-%28HF%29/1379905055/",
       "source": "Patek Philippe Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:06:35.837Z",
+      "crawledAt": "2026-12-19T21:14:26.075Z",
       "hiringOrganization": "Patek Philippe SA",
       "addressLocality": "Plan-Les-Ouates",
       "postalCode": "1228",
@@ -686,7 +686,85 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T00:06:35.837Z",
+      "validThrough": "2027-03-07T21:14:26.075Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "patek-philippe-e20c4339d889",
+      "slug": "costruttore-movimento-miglioramento-continuo-m-f-patek-philippe-plan-les-ouates",
+      "slugByLocale": {
+        "it": "costruttore-movimento-miglioramento-continuo-m-f-patek-philippe-plan-les-ouates",
+        "en": "constructeur-mouvement-amelioration-continue-h-f-patek-philippe-plan-les-ouates",
+        "de": "constructeur-mouvement-amelioration-continue-h-f-patek-philippe-plan-les-ouates",
+        "fr": "constructeur-mouvement-amelioration-continue-h-f-patek-philippe-plan-les-ouates"
+      },
+      "company": "Patek Philippe",
+      "companyKey": "patek-philippe",
+      "companyDomain": "patek.com",
+      "title": "Constructeur Mouvement Amélioration Continue (H/F)",
+      "titleByLocale": {
+        "it": "Costruttore Movimento Miglioramento Continuo (M/F)",
+        "en": "Continuous Improvement Movement Builder (M/F)",
+        "de": "Konstrukteur für Bewegung und kontinuierliche Verbesserung (M/W)",
+        "fr": "Constructeur Mouvement Amélioration Continue (H/F)"
+      },
+      "description": "Mission\n\nDans le cadre de cette fonction, rattachée à notre Division Recherche & Développement, vous aurez pour mission d’améliorer durablement les performances et la qualité de nos produits existants. Vous piloterez également la reconception de composants horlogers dans le but de garantir la réparation et la pérennité de l’ensemble de nos anciens calibres par le Service Clients International (SCI), contribuant ainsi à la préservation de notre patrimoine horloger et à la satisfaction de nos clients.\n\nResponsabilités\n\n• Mener des études de faisabilité et de constructions de mécanismes partiels allant des mouvements de base mécaniques aux grandes complications en passant par les automatiques, les quartz, les quantièmes et les chronographes, et ce, de manière autonome.\n\n• Assurer le pilotage d’une équipe de projet pluridisciplinaire en étant le garant de la robustesse de la solution proposée dans le respect des délais.\n\n• Gérer les phases de prototypage et de qualifications ainsi que le suivi du déploiement de l’amélioration en partenariat avec des différents services de la Division.\n\n• Etablir, gérer et suivre les reportings sur l’avancement des projets en collaboration avec le responsable hiérarchique.\n\nProfil recherché\n\n• Bachelor en mécanique ou microtechnique, connaissances en construction mécanique, spécialisation en construction horlogère un plus.\n\n• Maîtrise de la CAO (idéalement Solidworks).\n\n• Rigueur, précision, sens de l’analyse et de la synthèse.\n\n• Force de proposition, autonomie, résilience.\n\n• Aisance relationnelle, esprit d’équipe, sens de la diplomatie.\n\n• Pragmatisme, orientation résultats et terrain.\n\n• Facilité d’adaptation dans les équipes de projet.\n\nRéférence du poste\n\n3747",
+      "descriptionByLocale": {
+        "it": "Missione\n\nNell’ambito di questo ruolo, che fa capo alla nostra Divisione Ricerca & Sviluppo, avrà il compito di migliorare in modo duraturo le prestazioni e la qualità dei nostri prodotti esistenti. Dirigerà inoltre la riprogettazione di componenti orologieri al fine di garantire la riparazione e la longevità di tutti i nostri vecchi calibri da parte del Servizio Clienti Internazionale (SCI), contribuendo così alla salvaguardia del nostro patrimonio orologiero e alla soddisfazione dei nostri clienti.\n\nResponsabilità\n\n• Condurre in autonomia studi di fattibilità e di progettazione di meccanismi parziali, dai movimenti meccanici di base alle grandi complicazioni, passando per gli automatici, i quarzi, i calendari e i cronografi.\n\n• Assicurare la gestione di un team di progetto multidisciplinare, garantendo la robustezza della soluzione proposta nel rispetto delle scadenze.\n\n• Gestire le fasi di prototipazione e qualificazione, nonché il monitoraggio dell’implementazione del miglioramento in collaborazione con i diversi servizi della Divisione.\n\n• Redigere, gestire e monitorare i report sullo stato di avanzamento dei progetti in collaborazione con il responsabile gerarchico.\n\nProfilo ricercato\n\n• Laurea triennale in meccanica o microtecnica, conoscenze di progettazione meccanica; la specializzazione in progettazione orologiera costituisce un titolo preferenziale.\n\n• Padronanza del CAD (idealmente Solidworks).\n\n• Rigore, precisione, capacità di analisi e sintesi.\n\n• Capacità propositiva, autonomia, resilienza.\n\n• Facilità nei rapporti interpersonali, spirito di squadra, senso della diplomazia.\n\n• Pragmatismo, orientamento ai risultati e al lavoro sul campo.\n\n• Facilità di adattamento nei team di progetto.\n\nRiferimento della posizione\n\n3747",
+        "en": "Role\n\nAs part of this role, which reports to our Research & Development Division, you will be responsible for sustainably improving the performance and quality of our existing products. You will also lead the redesign of watch components to ensure that all our older calibers can be repaired and remain in service by International Customer Service (SCI), thereby helping preserve our watchmaking heritage and satisfy our customers.\n\nResponsibilities\n\n• Independently conduct feasibility and design studies for partial mechanisms, ranging from basic mechanical movements to grand complications, including automatic, quartz, calendar and chronograph movements.\n\n• Lead a multidisciplinary project team and ensure the proposed solution is robust and delivered on time.\n\n• Manage the prototyping and qualification phases, as well as follow up on the rollout of improvements in partnership with the Division’s various departments.\n\n• Prepare, manage and track project progress reports in collaboration with your line manager.\n\nCandidate profile\n\n• Bachelor’s degree in mechanical engineering or microengineering; knowledge of mechanical design required, with a specialization in watchmaking design an asset.\n\n• Proficiency in CAD (ideally Solidworks).\n\n• Thoroughness, precision, analytical and synthesis skills.\n\n• Proactive, independent and resilient.\n\n• Strong interpersonal skills, team spirit and diplomacy.\n\n• Pragmatic, results-oriented and hands-on.\n\n• Ability to adapt easily within project teams.\n\nJob reference\n\n3747",
+        "de": "Aufgabe\n\nIm Rahmen dieser Funktion, die unserer Abteilung Forschung & Entwicklung angegliedert ist, besteht Ihre Aufgabe darin, die Leistungsfähigkeit und Qualität unserer bestehenden Produkte nachhaltig zu verbessern. Außerdem werden Sie die Neukonstruktion von Uhrwerkskomponenten steuern, um die Reparaturfähigkeit und Langlebigkeit all unserer älteren Kaliber durch den Internationalen Kundendienst (SCI) zu gewährleisten und so zur Bewahrung unseres uhrmacherischen Erbes sowie zur Zufriedenheit unserer Kunden beizutragen.\n\nVerantwortlichkeiten\n\n• Durchführung von Machbarkeits- und Konstruktionsstudien zu Teilmechanismen, von mechanischen Basiswerken bis hin zu großen Komplikationen, einschließlich Automatik-, Quarz-, Kalender- und Chronographenwerken, und zwar selbstständig.\n\n• Die Leitung eines multidisziplinären Projektteams übernehmen und dabei für die Robustheit der vorgeschlagenen Lösung unter Einhaltung der Fristen verantwortlich sein.\n\n• Die Prototyping- und Qualifizierungsphasen verwalten und die Umsetzung der Verbesserung gemeinsam mit den verschiedenen Abteilungen der Division nachverfolgen.\n\n• Berichte zum Projektfortschritt in Zusammenarbeit mit der vorgesetzten Führungskraft erstellen, verwalten und nachverfolgen.\n\nGesuchtes Profil\n\n• Bachelorabschluss in Maschinenbau oder Mikrotechnik, Kenntnisse in der mechanischen Konstruktion, Spezialisierung auf Uhrenkonstruktion von Vorteil.\n\n• Beherrschung von CAD (idealerweise Solidworks).\n\n• Sorgfalt, Präzision, analytisches und synthetisches Denkvermögen.\n\n• Initiative, Selbstständigkeit, Belastbarkeit.\n\n• Ausgeprägte Kommunikationsfähigkeit, Teamgeist, diplomatisches Geschick.\n\n• Pragmatismus, Ergebnis- und Praxisorientierung.\n\n• Gute Anpassungsfähigkeit in Projektteams.\n\nStellenreferenz\n\n3747",
+        "fr": "Mission\n\nDans le cadre de cette fonction, rattachée à notre Division Recherche & Développement, vous aurez pour mission d’améliorer durablement les performances et la qualité de nos produits existants. Vous piloterez également la reconception de composants horlogers dans le but de garantir la réparation et la pérennité de l’ensemble de nos anciens calibres par le Service Clients International (SCI), contribuant ainsi à la préservation de notre patrimoine horloger et à la satisfaction de nos clients.\n\nResponsabilités\n\n• Mener des études de faisabilité et de constructions de mécanismes partiels allant des mouvements de base mécaniques aux grandes complications en passant par les automatiques, les quartz, les quantièmes et les chronographes, et ce, de manière autonome.\n\n• Assurer le pilotage d’une équipe de projet pluridisciplinaire en étant le garant de la robustesse de la solution proposée dans le respect des délais.\n\n• Gérer les phases de prototypage et de qualifications ainsi que le suivi du déploiement de l’amélioration en partenariat avec des différents services de la Division.\n\n• Etablir, gérer et suivre les reportings sur l’avancement des projets en collaboration avec le responsable hiérarchique.\n\nProfil recherché\n\n• Bachelor en mécanique ou microtechnique, connaissances en construction mécanique, spécialisation en construction horlogère un plus.\n\n• Maîtrise de la CAO (idéalement Solidworks).\n\n• Rigueur, précision, sens de l’analyse et de la synthèse.\n\n• Force de proposition, autonomie, résilience.\n\n• Aisance relationnelle, esprit d’équipe, sens de la diplomatie.\n\n• Pragmatisme, orientation résultats et terrain.\n\n• Facilité d’adaptation dans les équipes de projet.\n\nRéférence du poste\n\n3747"
+      },
+      "location": "Plan-Les-Ouates",
+      "canton": "GE",
+      "url": "https://careers.patek.com/job/Plan-Les-Ouates-Constructeur-Mouvement-Am%C3%A9lioration-Continue-%28HF%29/1372806355/",
+      "source": "Patek Philippe Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-19T21:14:25.704Z",
+      "hiringOrganization": "Patek Philippe SA",
+      "addressLocality": "Plan-Les-Ouates",
+      "postalCode": "1228",
+      "streetAddress": "Chemin du Pont-du-Centenaire 141",
+      "addressRegion": "Genève",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Tecnica",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Luxury / Watchmaking (Manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-16T02:00:00Z",
+      "postedDate": "2026-12-16T02:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://careers.patek.com/job/Plan-Les-Ouates-Constructeur-Mouvement-Am%C3%A9lioration-Continue-%28HF%29/1372806355/",
+      "jobReqId": "1372806355",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "constructeur-mouvement-amelioration-continue-h-f-patek-philippe-plan-les-ouates"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "constructeur-mouvement-amelioration-continue-h-f-patek-philippe-plan-les-ouates"
+        ]
+      },
+      "firstSeenAt": "2026-10-14T21:19:08.010Z",
+      "salaryMin": 71000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 71000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-16T21:14:25.704Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -720,7 +798,7 @@
       "url": "https://careers.patek.com/job/Saint-Imier-Responsable-Qualit%C3%A9-%28HF%29/1364655255/",
       "source": "Patek Philippe Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:06:35.475Z",
+      "crawledAt": "2026-12-19T21:14:25.352Z",
       "hiringOrganization": "Patek Philippe SA",
       "addressLocality": "Saint-Imier",
       "addressRegion": "BE",
@@ -791,87 +869,8 @@
       "postalCode": "2610",
       "streetAddress": "Saint-Imier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:06:35.475Z",
+      "validThrough": "2027-01-18T21:14:25.352Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "patek-philippe-e20c4339d889",
-      "slug": "costruttore-movimento-miglioramento-continuo-m-f-patek-philippe-plan-les-ouates",
-      "slugByLocale": {
-        "fr": "constructeur-mouvement-amelioration-continue-h-f-patek-philippe-plan-les-ouates",
-        "it": "costruttore-movimento-miglioramento-continuo-m-f-patek-philippe-plan-les-ouates",
-        "en": "constructeur-mouvement-amelioration-continue-h-f-patek-philippe-plan-les-ouates",
-        "de": "constructeur-mouvement-amelioration-continue-h-f-patek-philippe-plan-les-ouates"
-      },
-      "company": "Patek Philippe",
-      "companyKey": "patek-philippe",
-      "companyDomain": "patek.com",
-      "title": "Constructeur Mouvement Amélioration Continue (H/F)",
-      "titleByLocale": {
-        "fr": "Constructeur Mouvement Amélioration Continue (H/F)",
-        "it": "Costruttore Movimento Miglioramento Continuo (M/F)",
-        "en": "Continuous Improvement Movement Builder (M/F)",
-        "de": "Konstrukteur für Bewegung und kontinuierliche Verbesserung (M/W)"
-      },
-      "description": "Mission\n\nDans le cadre de cette fonction, rattachée à notre Division Recherche & Développement, vous aurez pour mission d’améliorer durablement les performances et la qualité de nos produits existants. Vous piloterez également la reconception de composants horlogers dans le but de garantir la réparation et la pérennité de l’ensemble de nos anciens calibres par le Service Clients International (SCI), contribuant ainsi à la préservation de notre patrimoine horloger et à la satisfaction de nos clients.\n\nResponsabilités\n\n• Mener des études de faisabilité et de constructions de mécanismes partiels allant des mouvements de base mécaniques aux grandes complications en passant par les automatiques, les quartz, les quantièmes et les chronographes, et ce, de manière autonome.\n\n• Assurer le pilotage d’une équipe de projet pluridisciplinaire en étant le garant de la robustesse de la solution proposée dans le respect des délais.\n\n• Gérer les phases de prototypage et de qualifications ainsi que le suivi du déploiement de l’amélioration en partenariat avec des différents services de la Division.\n\n• Etablir, gérer et suivre les reportings sur l’avancement des projets en collaboration avec le responsable hiérarchique.\n\nProfil recherché\n\n• Bachelor en mécanique ou microtechnique, connaissances en construction mécanique, spécialisation en construction horlogère un plus.\n\n• Maîtrise de la CAO (idéalement Solidworks).\n\n• Rigueur, précision, sens de l’analyse et de la synthèse.\n\n• Force de proposition, autonomie, résilience.\n\n• Aisance relationnelle, esprit d’équipe, sens de la diplomatie.\n\n• Pragmatisme, orientation résultats et terrain.\n\n• Facilité d’adaptation dans les équipes de projet.\n\nRéférence du poste\n\n3747",
-      "descriptionByLocale": {
-        "fr": "Mission\n\nDans le cadre de cette fonction, rattachée à notre Division Recherche & Développement, vous aurez pour mission d’améliorer durablement les performances et la qualité de nos produits existants. Vous piloterez également la reconception de composants horlogers dans le but de garantir la réparation et la pérennité de l’ensemble de nos anciens calibres par le Service Clients International (SCI), contribuant ainsi à la préservation de notre patrimoine horloger et à la satisfaction de nos clients.\n\nResponsabilités\n\n• Mener des études de faisabilité et de constructions de mécanismes partiels allant des mouvements de base mécaniques aux grandes complications en passant par les automatiques, les quartz, les quantièmes et les chronographes, et ce, de manière autonome.\n\n• Assurer le pilotage d’une équipe de projet pluridisciplinaire en étant le garant de la robustesse de la solution proposée dans le respect des délais.\n\n• Gérer les phases de prototypage et de qualifications ainsi que le suivi du déploiement de l’amélioration en partenariat avec des différents services de la Division.\n\n• Etablir, gérer et suivre les reportings sur l’avancement des projets en collaboration avec le responsable hiérarchique.\n\nProfil recherché\n\n• Bachelor en mécanique ou microtechnique, connaissances en construction mécanique, spécialisation en construction horlogère un plus.\n\n• Maîtrise de la CAO (idéalement Solidworks).\n\n• Rigueur, précision, sens de l’analyse et de la synthèse.\n\n• Force de proposition, autonomie, résilience.\n\n• Aisance relationnelle, esprit d’équipe, sens de la diplomatie.\n\n• Pragmatisme, orientation résultats et terrain.\n\n• Facilité d’adaptation dans les équipes de projet.\n\nRéférence du poste\n\n3747",
-        "it": "Missione\n\nNell’ambito di questo ruolo, che fa capo alla nostra Divisione Ricerca & Sviluppo, avrà il compito di migliorare in modo duraturo le prestazioni e la qualità dei nostri prodotti esistenti. Dirigerà inoltre la riprogettazione di componenti orologieri al fine di garantire la riparazione e la longevità di tutti i nostri vecchi calibri da parte del Servizio Clienti Internazionale (SCI), contribuendo così alla salvaguardia del nostro patrimonio orologiero e alla soddisfazione dei nostri clienti.\n\nResponsabilità\n\n• Condurre in autonomia studi di fattibilità e di progettazione di meccanismi parziali, dai movimenti meccanici di base alle grandi complicazioni, passando per gli automatici, i quarzi, i calendari e i cronografi.\n\n• Assicurare la gestione di un team di progetto multidisciplinare, garantendo la robustezza della soluzione proposta nel rispetto delle scadenze.\n\n• Gestire le fasi di prototipazione e qualificazione, nonché il monitoraggio dell’implementazione del miglioramento in collaborazione con i diversi servizi della Divisione.\n\n• Redigere, gestire e monitorare i report sullo stato di avanzamento dei progetti in collaborazione con il responsabile gerarchico.\n\nProfilo ricercato\n\n• Laurea triennale in meccanica o microtecnica, conoscenze di progettazione meccanica; la specializzazione in progettazione orologiera costituisce un titolo preferenziale.\n\n• Padronanza del CAD (idealmente Solidworks).\n\n• Rigore, precisione, capacità di analisi e sintesi.\n\n• Capacità propositiva, autonomia, resilienza.\n\n• Facilità nei rapporti interpersonali, spirito di squadra, senso della diplomazia.\n\n• Pragmatismo, orientamento ai risultati e al lavoro sul campo.\n\n• Facilità di adattamento nei team di progetto.\n\nRiferimento della posizione\n\n3747",
-        "en": "Role\n\nAs part of this role, which reports to our Research & Development Division, you will be responsible for sustainably improving the performance and quality of our existing products. You will also lead the redesign of watch components to ensure that all our older calibers can be repaired and remain in service by International Customer Service (SCI), thereby helping preserve our watchmaking heritage and satisfy our customers.\n\nResponsibilities\n\n• Independently conduct feasibility and design studies for partial mechanisms, ranging from basic mechanical movements to grand complications, including automatic, quartz, calendar and chronograph movements.\n\n• Lead a multidisciplinary project team and ensure the proposed solution is robust and delivered on time.\n\n• Manage the prototyping and qualification phases, as well as follow up on the rollout of improvements in partnership with the Division’s various departments.\n\n• Prepare, manage and track project progress reports in collaboration with your line manager.\n\nCandidate profile\n\n• Bachelor’s degree in mechanical engineering or microengineering; knowledge of mechanical design required, with a specialization in watchmaking design an asset.\n\n• Proficiency in CAD (ideally Solidworks).\n\n• Thoroughness, precision, analytical and synthesis skills.\n\n• Proactive, independent and resilient.\n\n• Strong interpersonal skills, team spirit and diplomacy.\n\n• Pragmatic, results-oriented and hands-on.\n\n• Ability to adapt easily within project teams.\n\nJob reference\n\n3747",
-        "de": "Aufgabe\n\nIm Rahmen dieser Funktion, die unserer Abteilung Forschung & Entwicklung angegliedert ist, besteht Ihre Aufgabe darin, die Leistungsfähigkeit und Qualität unserer bestehenden Produkte nachhaltig zu verbessern. Außerdem werden Sie die Neukonstruktion von Uhrwerkskomponenten steuern, um die Reparaturfähigkeit und Langlebigkeit all unserer älteren Kaliber durch den Internationalen Kundendienst (SCI) zu gewährleisten und so zur Bewahrung unseres uhrmacherischen Erbes sowie zur Zufriedenheit unserer Kunden beizutragen.\n\nVerantwortlichkeiten\n\n• Durchführung von Machbarkeits- und Konstruktionsstudien zu Teilmechanismen, von mechanischen Basiswerken bis hin zu großen Komplikationen, einschließlich Automatik-, Quarz-, Kalender- und Chronographenwerken, und zwar selbstständig.\n\n• Die Leitung eines multidisziplinären Projektteams übernehmen und dabei für die Robustheit der vorgeschlagenen Lösung unter Einhaltung der Fristen verantwortlich sein.\n\n• Die Prototyping- und Qualifizierungsphasen verwalten und die Umsetzung der Verbesserung gemeinsam mit den verschiedenen Abteilungen der Division nachverfolgen.\n\n• Berichte zum Projektfortschritt in Zusammenarbeit mit der vorgesetzten Führungskraft erstellen, verwalten und nachverfolgen.\n\nGesuchtes Profil\n\n• Bachelorabschluss in Maschinenbau oder Mikrotechnik, Kenntnisse in der mechanischen Konstruktion, Spezialisierung auf Uhrenkonstruktion von Vorteil.\n\n• Beherrschung von CAD (idealerweise Solidworks).\n\n• Sorgfalt, Präzision, analytisches und synthetisches Denkvermögen.\n\n• Initiative, Selbstständigkeit, Belastbarkeit.\n\n• Ausgeprägte Kommunikationsfähigkeit, Teamgeist, diplomatisches Geschick.\n\n• Pragmatismus, Ergebnis- und Praxisorientierung.\n\n• Gute Anpassungsfähigkeit in Projektteams.\n\nStellenreferenz\n\n3747"
-      },
-      "location": "Plan-Les-Ouates",
-      "canton": "GE",
-      "url": "https://careers.patek.com/job/Plan-Les-Ouates-Constructeur-Mouvement-Am%C3%A9lioration-Continue-%28HF%29/1372806355/",
-      "source": "Patek Philippe Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:06:35.099Z",
-      "hiringOrganization": "Patek Philippe SA",
-      "addressLocality": "Plan-Les-Ouates",
-      "postalCode": "1228",
-      "streetAddress": "Chemin du Pont-du-Centenaire 141",
-      "addressRegion": "Genève",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Tecnica",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Luxury / Watchmaking (Manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-16T02:00:00Z",
-      "postedDate": "2026-12-16T02:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.patek.com/job/Plan-Les-Ouates-Constructeur-Mouvement-Am%C3%A9lioration-Continue-%28HF%29/1372806355/",
-      "jobReqId": "1372806355",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "needsRetranslation": false,
-      "salaryMin": 71000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T00:06:35.099Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-14T21:19:08.010Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "constructeur-mouvement-amelioration-continue-h-f-patek-philippe-plan-les-ouates"
-        ]
-      },
-      "previousSlugs": [
-        "constructeur-mouvement-amelioration-continue-h-f-patek-philippe-plan-les-ouates"
-      ]
     },
     {
       "id": "patek-philippe-e92615811d94",
@@ -904,7 +903,7 @@
       "url": "https://careers.patek.com/job/Saint-Imier-Charg%C3%A9-d'Am%C3%A9lioration-Qualit%C3%A9-%28HF%29/1381403755/",
       "source": "Patek Philippe Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:06:34.724Z",
+      "crawledAt": "2026-12-19T21:14:25.003Z",
       "hiringOrganization": "Patek Philippe SA",
       "addressLocality": "Saint-Imier",
       "addressRegion": "BE",
@@ -923,6 +922,9 @@
       "jobReqId": "1381403755",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "charge-d-amelioration-qualite-h-f-patek-philippe-saint-imier"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "charge-d-amelioration-qualite-h-f-patek-philippe-saint-imier"
@@ -934,9 +936,6 @@
           "charge-d-amelioration-qualite-h-f-patek-philippe-saint-imier"
         ]
       },
-      "previousSlugs": [
-        "charge-d-amelioration-qualite-h-f-patek-philippe-saint-imier"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:01:35.223Z",
       "salaryMin": 94500,
@@ -955,7 +954,7 @@
       "postalCode": "2610",
       "streetAddress": "Saint-Imier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T00:06:34.724Z",
+      "validThrough": "2027-03-17T21:14:25.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -989,7 +988,7 @@
       "url": "https://careers.patek.com/job/Plan-Les-Ouates-Horloger-Rhabilleur-%28HF%29/1381333755/",
       "source": "Patek Philippe Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:06:34.372Z",
+      "crawledAt": "2026-12-19T21:14:24.644Z",
       "hiringOrganization": "Patek Philippe SA",
       "addressLocality": "Plan-Les-Ouates",
       "postalCode": "1228",
@@ -1010,6 +1009,9 @@
       "jobReqId": "1381333755",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "horloger-rhabilleur-h-f-patek-philippe-plan-les-ouates"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "horloger-rhabilleur-h-f-patek-philippe-plan-les-ouates"
@@ -1021,9 +1023,6 @@
           "horloger-rhabilleur-h-f-patek-philippe-plan-les-ouates"
         ]
       },
-      "previousSlugs": [
-        "horloger-rhabilleur-h-f-patek-philippe-plan-les-ouates"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:01:34.835Z",
       "salaryMin": 71000,
@@ -1040,256 +1039,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T00:06:34.372Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "patek-philippe-780b6e8a8080",
-      "slug": "apprentice-dressing-terminator-watchmaker-m-f-patek-philippe-plan-les-ouates",
-      "slugByLocale": {
-        "it": "apprentice-dressing-terminator-watchmaker-m-f-patek-philippe-plan-les-ouates",
-        "en": "apprentice-dressing-terminator-watchmaker-m-f-patek-philippe-plan-les-ouates",
-        "de": "lehrling-dressing-terminator-uhrmacher-m-w-patek-philippe-plan-les-ouates",
-        "fr": "apprenti-termineur-en-habillage-horloger-h-f-patek-philippe-plan-les-ouates"
-      },
-      "company": "Patek Philippe",
-      "companyKey": "patek-philippe",
-      "companyDomain": "patek.com",
-      "title": "Apprenti Termineur en Habillage Horloger (H/F)",
-      "titleByLocale": {
-        "it": "Apprentice Dressing Terminator Watchmaker (M/F)",
-        "en": "Apprentice Dressing Terminator Watchmaker (M/F)",
-        "de": "Lehrling Dressing Terminator Uhrmacher (M/W)",
-        "fr": "Apprenti Termineur en Habillage Horloger (H/F)"
-      },
-      "description": "Mission\n\nVous souhaitez vous investir dans une formation exigeante pour vous préparer à cette profession dans le domaine de l’horlogerie haut de gamme et êtes motivé pour suivre une formation duale d’une durée de 3 ans à l’issue de laquelle vous obtiendrez un CFC de Termineur en Habillage Horloger.\n\nResponsabilités\n\nLe Termineur en Habillage Horloger est chargé de donner une esthétique parfaite aux parties constitutives d’une montre telles que carrures, lunettes, fonds, maillons de bracelets, fermoirs et bracelets, à l’aide de différents supports (disques en toile, brosses) recouverts de matière abrasive. Ils effectuent leurs tâches manuellement à l'aide d'outils spécifiques.\n\nEncadrés par des formateurs expérimentés, cette formation vous permettra d’envisager de belles perspectives d’avenir grâce à l’apprentissage d’un savoir-faire d’exception.\n\nProfil recherché\n\n• Vif intérêt pour la mécanique, le dessin technique et le travail des métaux.\n\n• Excellente acuité visuelle.\n\n• Bonne capacité de concentration.\n\n• Dextérité manuelle reconnue.\n\nLe dossier complet devra contenir un curriculum vitae, une lettre de motivation ainsi que les bulletins scolaires des 3 dernières années.\n\nRéférence du poste\n\n3841\n\nDélai de postulation\n\nCette publication est en ligne pour une durée limitée. Nous vous encourageons à postuler dans les meilleurs délais.",
-      "descriptionByLocale": {
-        "it": "Missione\n\nVuoi investire in una formazione impegnativa per prepararti a questa professione nel campo dell'orologeria di fascia alta e sono motivati a prendere un corso di formazione duale di 3 anni alla fine del quale si otterrà un CFC di Terminator in Dressing Watchmaker.\n\nresponsabilità\n\nIl Watchmaker Clothes Terminator è responsabile di dare un'estetica perfetta alle parti costituenti di un orologio come piastrelle, occhiali, fondi, braccialetti, clasps e braccialetti, utilizzando diversi supporti (schetti di trama, pennelli) coperti con materiale abrasivo. Essi svolgono le loro attività manualmente utilizzando strumenti specifici.\n\nGuidata da formatori esperti, questa formazione vi permetterà di prevedere un buon futuro con l'apprendimento di un know-how eccezionale.\n\nProfilo ricercato\n\n• Vif interesse per la meccanica, il disegno tecnico e la lavorazione dei metalli.\n\n• Eccellente acutezza visiva.\n\n• Buona capacità di concentrazione.\n\n• Destrezza manuale riconosciuta.\n\nIl file completo deve contenere un curriculum vitae, una lettera di copertura e i bollettini scolastici per gli ultimi 3 anni.\n\nRiferimenti\n\n3841\n\nTempo di pubblicazione\n\nQuesta pubblicazione è online per un tempo limitato. Ti invitiamo a candidarti il prima possibile.",
-        "en": "Mission\n\nYou want to invest in a demanding training to prepare you for this profession in the field of high-end watchmaking and are motivated to take a dual training course of 3 years at the end of which you will get a CFC of Terminator in Dressing Watchmaker.\n\nResponsibilities\n\nThe Watchmaker Clothes Terminator is responsible for giving a perfect aesthetic to the constituent parts of a watch such as tiles, glasses, bottoms, bracelet links, clasps and bracelets, using different supports (cloth discs, brushes) covered with abrasive material. They perform their tasks manually using specific tools.\n\nGuided by experienced trainers, this training will allow you to envisage a good future with the learning of exceptional know-how.\n\nProfile sought\n\n• Vif interest in mechanics, technical drawing and metalworking.\n\n• Excellent visual acuity.\n\n• Good concentration capacity.\n\n• Recognised manual dexterity.\n\nThe complete file must contain a curriculum vitae, a cover letter and the school bulletins for the last 3 years.\n\nPost reference\n\n3841\n\nPosting time\n\nThis publication is online for a limited time. We encourage you to apply as soon as possible.",
-        "de": "Mission\n\nSie möchten in eine anspruchsvolle Ausbildung investieren, um Sie auf diesen Beruf im Bereich der High-End-Uhrmacherei vorzubereiten, und sind motiviert, eine duale Ausbildung von 3 Jahren zu absolvieren, an deren Ende Sie einen CFC Terminator in Dressing Watchmaker erhalten.\n\nZuständigkeiten\n\nDer Watchmaker Clothes Terminator ist dafür verantwortlich, den Bestandteilen einer Uhr wie Fliesen, Gläser, Böden, Armbandverbindungen, Verschlüsse und Armbänder eine perfekte Ästhetik zu verleihen, wobei verschiedene Träger (Tuchscheiben, Bürsten) mit abrasivem Material verwendet werden. Sie erledigen ihre Aufgaben manuell mit speziellen Tools.\n\nDieses Training wird von erfahrenen Trainern geleitet und ermöglicht es Ihnen, sich eine gute Zukunft mit dem Erlernen von außergewöhnlichem Know-how vorzustellen.\n\nProfil gesucht\n\n• Vif Interesse an Mechanik, technische Zeichnung und Metallbearbeitung.\n\n• Hervorragende Sehschärfe.\n\n• Gute Konzentrationskapazität.\n\n• Anerkannte manuelle Fingerfertigkeit.\n\nDie vollständige Akte muss einen Lebenslauf, ein Anschreiben und die Schulbulletins der letzten 3 Jahre enthalten.\n\nPostleitzahl\n\n3841\n\nPostzeit\n\nDiese Publikation ist für eine begrenzte Zeit online. Wir empfehlen Ihnen, sich so schnell wie möglich zu bewerben.",
-        "fr": "Mission\n\nVous souhaitez vous investir dans une formation exigeante pour vous préparer à cette profession dans le domaine de l’horlogerie haut de gamme et êtes motivé pour suivre une formation duale d’une durée de 3 ans à l’issue de laquelle vous obtiendrez un CFC de Termineur en Habillage Horloger.\n\nResponsabilités\n\nLe Termineur en Habillage Horloger est chargé de donner une esthétique parfaite aux parties constitutives d’une montre telles que carrures, lunettes, fonds, maillons de bracelets, fermoirs et bracelets, à l’aide de différents supports (disques en toile, brosses) recouverts de matière abrasive. Ils effectuent leurs tâches manuellement à l'aide d'outils spécifiques.\n\nEncadrés par des formateurs expérimentés, cette formation vous permettra d’envisager de belles perspectives d’avenir grâce à l’apprentissage d’un savoir-faire d’exception.\n\nProfil recherché\n\n• Vif intérêt pour la mécanique, le dessin technique et le travail des métaux.\n\n• Excellente acuité visuelle.\n\n• Bonne capacité de concentration.\n\n• Dextérité manuelle reconnue.\n\nLe dossier complet devra contenir un curriculum vitae, une lettre de motivation ainsi que les bulletins scolaires des 3 dernières années.\n\nRéférence du poste\n\n3841\n\nDélai de postulation\n\nCette publication est en ligne pour une durée limitée. Nous vous encourageons à postuler dans les meilleurs délais."
-      },
-      "location": "Plan-Les-Ouates",
-      "canton": "GE",
-      "url": "https://careers.patek.com/job/Plan-Les-Ouates-Apprenti-Termineur-en-Habillage-Horloger-%28HF%29/1377520455/",
-      "source": "Patek Philippe Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:06:33.227Z",
-      "hiringOrganization": "Patek Philippe SA",
-      "addressLocality": "Plan-Les-Ouates",
-      "postalCode": "1228",
-      "streetAddress": "Chemin du Pont-du-Centenaire 141",
-      "addressRegion": "Genève",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Tecnica",
-      "employmentType": "INTERN",
-      "experienceLevel": "intern",
-      "sector": "Luxury / Watchmaking (Manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-18T00:00:00Z",
-      "postedDate": "2026-11-18T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.patek.com/job/Plan-Les-Ouates-Apprenti-Termineur-en-Habillage-Horloger-%28HF%29/1377520455/",
-      "jobReqId": "1377520455",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprenti-termineur-en-habillage-horloger-h-f-patek-philippe-plan-les-ouates"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-termineur-en-habillage-horloger-h-f-patek-philippe-plan-les-ouates"
-        ],
-        "en": [
-          "apprenti-termineur-en-habillage-horloger-h-f-patek-philippe-plan-les-ouates"
-        ],
-        "de": [
-          "apprenti-termineur-en-habillage-horloger-h-f-patek-philippe-plan-les-ouates"
-        ]
-      },
-      "firstSeenAt": "2026-11-18T21:21:45.420Z",
-      "salaryMin": 51100,
-      "salaryMax": 74500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 51100,
-          "maxValue": 74500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T00:06:33.227Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "patek-philippe-3033fec7cd9c",
-      "slug": "apprendista-tecnico-della-qualita-in-microtecnica-m-f-patek-philippe-plan-les-ouates",
-      "slugByLocale": {
-        "it": "apprendista-tecnico-della-qualita-in-microtecnica-m-f-patek-philippe-plan-les-ouates",
-        "en": "microtechnology-quality-technician-apprentice-m-f-patek-philippe-plan-les-ouates",
-        "de": "auszubildende-qualisticien-und-mikrotechnik-m-w-patek-philippe-plan-les-ouates",
-        "fr": "apprenti-qualiticien-en-microtechnique-h-f-patek-philippe-plan-les-ouates"
-      },
-      "company": "Patek Philippe",
-      "companyKey": "patek-philippe",
-      "companyDomain": "patek.com",
-      "title": "Apprenti Qualiticien en microtechnique (H/F)",
-      "titleByLocale": {
-        "it": "Apprendista tecnico della qualità in microtecnica (M/F)",
-        "en": "Microtechnology Quality Technician Apprentice (M/F)",
-        "de": "Auszubildende Qualisticien und Mikrotechnik (M/W)",
-        "fr": "Apprenti Qualiticien en microtechnique (H/F)"
-      },
-      "description": "Mission\n\nVous souhaitez vous investir dans une formation exigeante avec la chance de la réaliser dans le domaine de l’horlogerie haut de gamme et êtes motivé pour suivre une formation duale d’une durée de 4 ans à l’issue de laquelle vous obtiendrez un CFC de Qualiticien en microtechnique.\n\nResponsabilités\n\nLe Qualiticien en microtechnique exerce son activité au sein d'ateliers de production ou d’assemblage. Il contribue à garantir la qualité et la conformité des pièces produites ainsi que la maîtrise et l’amélioration des procédés de fabrication.\n\nIl possède des connaissances poussées des outils et méthodes de contrôle dimensionnel et esthétique, sait établir les gammes de contrôle adéquates et est capable de mettre sous contrôle un parc d’appareils de mesures.\n\nSa maîtrise des outils statistiques et des méthodologies Qualité lui permet de participer ou de conduire des démarches de résolution de problèmes et d’amélioration, autant au niveau des produits que des processus.\n\nEncadré par des formateurs expérimentés, cette formation vous permettra d’envisager de belles perspectives d’avenir grâce à l’apprentissage d’activités multiples, variées et pluridisciplinaires.\n\nProfil recherché\n\n• Aptitudes pour les mathématiques et les statistiques.\n\n• Aisance rédactionnelle.\n\n• Esprit logique, analytique et de synthèse.\n\n• Bonnes capacités en communication.\n\n• A l’aise dans les contacts humains.\n\n• Rigueur.\n\nLe dossier complet devra contenir un curriculum vitae, une lettre de motivation ainsi que les bulletins scolaires des 3 dernières années.\n\nRéférence du poste\n\n3838\n\nDélai de postulation\n\nCette publication est en ligne pour une durée limitée. Nous vous encourageons à postuler dans les meilleurs délais.",
-      "descriptionByLocale": {
-        "it": "Missione\n\nSi desidera investire in una formazione impegnativa con la possibilità di realizzarlo nel campo dell'orologeria di fascia alta e sono motivati a prendere un corso di formazione duale di 4 anni dopo di che si otterrà un CFC di Qualistician in microtecnica.\n\nresponsabilità\n\nIl Qualisticiano in microtecnica opera in laboratori di produzione o assemblaggio. Aiuta a garantire la qualità e la conformità delle parti prodotte e il controllo e il miglioramento dei processi produttivi.\n\nHa una vasta conoscenza di strumenti e metodi di controllo dimensionali ed estetici, è in grado di stabilire gli intervalli di controllo appropriati ed è in grado di controllare una flotta di dispositivi di misura.\n\nLa sua padronanza di strumenti statistici e metodologie Qualità permette di partecipare o condurre approcci alla soluzione e al miglioramento dei problemi, sia nei prodotti che nei processi.\n\nScatolato da formatori esperti, questa formazione vi permetterà di considerare un buon futuro attraverso l'apprendimento di attività multiple, varie e multidisciplinari.\n\nProfilo ricercato\n\n• Competenze per matematica e statistica.\n\n• Esperienza di scrittura.\n\n• Logico, analitico e sintetico.\n\n• Buone capacità di comunicazione.\n\n• Facile nei contatti umani.\n\n• Rigor.\n\nIl file completo deve contenere un curriculum vitae, una lettera di copertura e i bollettini scolastici per gli ultimi 3 anni.\n\nRiferimenti\n\n3838\n\nTempo di pubblicazione\n\nQuesta pubblicazione è online per un tempo limitato. Ti invitiamo a candidarti il prima possibile.",
-        "en": "Mission\n\nYou want to invest in a demanding training with the chance to realize it in the field of high-end watchmaking and are motivated to take a dual training course of 4 years after which you will obtain a CFC of Qualistician in microtechnics.\n\nResponsibilities\n\nThe Qualistician in microtechnics operates in production or assembly workshops. It helps to ensure the quality and conformity of the parts produced and the control and improvement of manufacturing processes.\n\nHe has extensive knowledge of dimensional and aesthetic control tools and methods, is able to establish the appropriate control ranges and is able to control a fleet of measuring devices.\n\nIts mastery of statistical tools and methodologies Quality allows it to participate or lead approaches to problem solving and improvement, both in products and processes.\n\nBoxed by experienced trainers, this training will allow you to consider a good future through the learning of multiple, varied and multidisciplinary activities.\n\nProfile sought\n\n• Skills for mathematics and statistics.\n\n• Writing experience.\n\n• Logical, analytical and synthetic.\n\n• Good communication skills.\n\n• Easy in human contacts.\n\n• Rigor.\n\nThe complete file must contain a curriculum vitae, a cover letter and the school bulletins for the last 3 years.\n\nPost reference\n\n3838\n\nPosting time\n\nThis publication is online for a limited time. We encourage you to apply as soon as possible.",
-        "de": "Mission\n\nSie möchten in eine anspruchsvolle Ausbildung mit der Chance investieren, diese im Bereich der High-End-Uhrmacherei zu realisieren und sind motiviert, eine duale Ausbildung von 4 Jahren zu absolvieren, nach der Sie einen CFC Qualistician in Mikrotechnik erhalten.\n\nZuständigkeiten\n\nDer Qualistician in Mikrotechnik arbeitet in Produktions- oder Montagewerkstätten. Es trägt dazu bei, die Qualität und Konformität der produzierten Teile sowie die Kontrolle und Verbesserung der Herstellungsprozesse zu gewährleisten.\n\nEr verfügt über umfangreiche Kenntnisse der dimensionalen und ästhetischen Steuerungswerkzeuge und -methoden, ist in der Lage, die entsprechenden Steuerungsbereiche festzulegen und eine Flotte von Messgeräten zu steuern.\n\nSeine Beherrschung der statistischen Werkzeuge und Methoden Qualität ermöglicht es ihm, an Ansätzen zur Problemlösung und -verbesserung sowohl in Produkten als auch in Prozessen teilzunehmen oder zu führen.\n\nDieses Training, das von erfahrenen Trainern angeboten wird, ermöglicht es Ihnen, eine gute Zukunft durch das Erlernen mehrerer, vielfältiger und multidisziplinärer Aktivitäten in Betracht zu ziehen.\n\nProfil gesucht\n\n• Fähigkeiten für Mathematik und Statistik.\n\n• Schreiberfahrung.\n\n• Logisch, analytische und synthetische.\n\n• Gute Kommunikationsfähigkeiten.\n\n• Einfach in menschlichen Kontakten.\n\n• Rigor.\n\nDie vollständige Akte muss einen Lebenslauf, ein Anschreiben und die Schulbulletins der letzten 3 Jahre enthalten.\n\nPostleitzahl\n\n3838\n\nPostzeit\n\nDiese Publikation ist für eine begrenzte Zeit online. Wir empfehlen Ihnen, sich so schnell wie möglich zu bewerben.",
-        "fr": "Mission\n\nVous souhaitez vous investir dans une formation exigeante avec la chance de la réaliser dans le domaine de l’horlogerie haut de gamme et êtes motivé pour suivre une formation duale d’une durée de 4 ans à l’issue de laquelle vous obtiendrez un CFC de Qualiticien en microtechnique.\n\nResponsabilités\n\nLe Qualiticien en microtechnique exerce son activité au sein d'ateliers de production ou d’assemblage. Il contribue à garantir la qualité et la conformité des pièces produites ainsi que la maîtrise et l’amélioration des procédés de fabrication.\n\nIl possède des connaissances poussées des outils et méthodes de contrôle dimensionnel et esthétique, sait établir les gammes de contrôle adéquates et est capable de mettre sous contrôle un parc d’appareils de mesures.\n\nSa maîtrise des outils statistiques et des méthodologies Qualité lui permet de participer ou de conduire des démarches de résolution de problèmes et d’amélioration, autant au niveau des produits que des processus.\n\nEncadré par des formateurs expérimentés, cette formation vous permettra d’envisager de belles perspectives d’avenir grâce à l’apprentissage d’activités multiples, variées et pluridisciplinaires.\n\nProfil recherché\n\n• Aptitudes pour les mathématiques et les statistiques.\n\n• Aisance rédactionnelle.\n\n• Esprit logique, analytique et de synthèse.\n\n• Bonnes capacités en communication.\n\n• A l’aise dans les contacts humains.\n\n• Rigueur.\n\nLe dossier complet devra contenir un curriculum vitae, une lettre de motivation ainsi que les bulletins scolaires des 3 dernières années.\n\nRéférence du poste\n\n3838\n\nDélai de postulation\n\nCette publication est en ligne pour une durée limitée. Nous vous encourageons à postuler dans les meilleurs délais."
-      },
-      "location": "Plan-Les-Ouates",
-      "canton": "GE",
-      "url": "https://careers.patek.com/job/Plan-Les-Ouates-Apprenti-Qualiticien-en-microtechnique-%28HF%29/1377518855/",
-      "source": "Patek Philippe Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:06:33.979Z",
-      "hiringOrganization": "Patek Philippe SA",
-      "addressLocality": "Plan-Les-Ouates",
-      "postalCode": "1228",
-      "streetAddress": "Chemin du Pont-du-Centenaire 141",
-      "addressRegion": "Genève",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "employmentType": "INTERN",
-      "experienceLevel": "intern",
-      "sector": "Luxury / Watchmaking (Manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-18T00:00:00Z",
-      "postedDate": "2026-11-18T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.patek.com/job/Plan-Les-Ouates-Apprenti-Qualiticien-en-microtechnique-%28HF%29/1377518855/",
-      "jobReqId": "1377518855",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprenti-qualiticien-en-microtechnique-h-f-patek-philippe-plan-les-ouates"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-qualiticien-en-microtechnique-h-f-patek-philippe-plan-les-ouates"
-        ],
-        "en": [
-          "apprenti-qualiticien-en-microtechnique-h-f-patek-philippe-plan-les-ouates"
-        ],
-        "de": [
-          "apprenti-qualiticien-en-microtechnique-h-f-patek-philippe-plan-les-ouates"
-        ]
-      },
-      "firstSeenAt": "2026-11-18T21:21:44.771Z",
-      "salaryMin": 51100,
-      "salaryMax": 77500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 51100,
-          "maxValue": 77500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T00:06:33.979Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "patek-philippe-58896d715b05",
-      "slug": "ottimizzazione-fase-del-processo-di-produzione-del-platino-patek-philippe-plan-les-ouates",
-      "slugByLocale": {
-        "it": "ottimizzazione-fase-del-processo-di-produzione-del-platino-patek-philippe-plan-les-ouates",
-        "en": "stage-optimization-of-the-platinum-manufacturing-process-patek-philippe-plan-les-ouates",
-        "de": "stufenoptimierung-des-platinherstellungsprozesses-patek-philippe-plan-les-ouates",
-        "fr": "stage-optimisation-du-processus-de-fabrication-de-platines-patek-philippe-plan-les-ouates"
-      },
-      "company": "Patek Philippe",
-      "companyKey": "patek-philippe",
-      "companyDomain": "patek.com",
-      "title": "Stage Optimisation du processus de fabrication de platines",
-      "titleByLocale": {
-        "it": "Ottimizzazione fase del processo di produzione del platino",
-        "en": "Stage Optimization of the platinum manufacturing process",
-        "de": "Stufenoptimierung des Platinherstellungsprozesses",
-        "fr": "Stage Optimisation du processus de fabrication de platines"
-      },
-      "description": "Mission\n\nRattaché à notre Division Composants, vous aurez la charge de la gestion complète du projet d’amélioration qualité et process interne de fabrication de platines, en partenariat avec le responsable d’atelier, les collaborateurs et les fonctions support.\n\nResponsabilités\n\n• Réaliser une revue des pratiques de l’atelier afin d’identifier les paramètres influents du process de rectification plane et d’établir un état de l’art.\n\n• Collecter, analyser et structurer les données existantes liées aux process de fabrication de platines.\n\n• Créer un plan d’expérience sur la base des paramètres identifiés au préalable (méthode Taguchi), réaliser les essais nécessaires en production et analyser les résultats.\n\n• Quantifier l’usure des meules de manière empirique.\n\n• Évaluer la pertinence et l’impact des pratiques de l’atelier et formuler des recommandations d’amélioration.\n\n• Proposer des standards de production (instructions de réglages, cadenceur pour l’affûtage des meules) robustes et répétables, afin de garantir les exigences dimensionnelles et esthétiques du composant (planéité, rugosité, etc…).\n\nProfil recherché\n\n• Actuellement en Master en Science et génie des matériaux, ou microtechnique.\n\n• Maitrise d’Excel avancé.\n\n• Compétences en analyse de données et en gestion de projet.\n\n• Capacité à structurer, synthétiser et valoriser des informations issues de sources variées.\n\n• Connaissances d’un ERP, un plus.\n\n• Rigueur, précision, esprit d'analyse et de synthèse.\n\n• Orientation « solutions » et force de proposition.\n\n• Stage conventionné ou dans le cadre d'un Projet de Master, d’une durée de 6 mois.\n\nRéférence du poste\n\n3770",
-      "descriptionByLocale": {
-        "it": "Missione\n\nAttaccato alla nostra Divisione Componenti, sarete responsabili della gestione completa del progetto di miglioramento della qualità e del processo interno della produzione di platino, in collaborazione con il responsabile del workshop, i dipendenti e le funzioni di supporto.\n\nresponsabilità\n\n• Condurre una revisione delle pratiche di laboratorio per identificare i parametri influenti del processo di rettifica piana e per stabilire uno stato d'arte.\n\n• Raccogliere, analizzare e strutturare i dati esistenti relativi ai processi di produzione del platino.\n\n• Creare un piano di esperimento basato sui parametri precedentemente identificati (metodo Taguchi), eseguire i test necessari in produzione e analizzare i risultati.\n\n• Quantify Mill indossa empiricamente.\n\n• Valutare la rilevanza e l'impatto delle pratiche di laboratorio e formulare raccomandazioni per il miglioramento.\n\n• Proporre standard di produzione robusti e ripetibili (istruzioni di montaggio, cadenzatore di rettifica) per garantire i requisiti dimensionali ed estetici del componente (pianezza, rugosità, ecc.).\n\nProfilo ricercato\n\n• Attualmente in Master in Scienze e Ingegneria dei Materiali, o Microtechnique.\n\n• Mastery di Excel avanzato.\n\n• Analisi dei dati e capacità di gestione dei progetti.\n\n• Capacità di strutturare, sintetizzare e valorizzare informazioni da varie fonti.\n\n• Conoscenza di un LES, un plus.\n\n• Rigor, precisione, analisi e sintesi.\n\n• Orientamento \"soluzioni\" e forza della proposta.\n\n• Contratto di stage o come parte di un progetto di Master, della durata di 6 mesi.\n\nRiferimenti\n\n3770",
-        "en": "Mission\n\nAttached to our Components Division, you will be responsible for the complete management of the quality improvement project and the internal process of the manufacture of platinums, in partnership with the workshop manager, the employees and the support functions.\n\nResponsibilities\n\n• Conduct a review of workshop practices to identify the influential parameters of the flat grinding process and to establish a state of art.\n\n• Collect, analyze and structure existing data related to platinum manufacturing processes.\n\n• Create an experiment plan based on the parameters previously identified (Taguchi method), perform the necessary tests in production and analyze the results.\n\n• Quantify mill wear empirically.\n\n• Assess relevance and impact of workshop practices and make recommendations for improvement.\n\n• Propose robust and repeatable production standards (setting instructions, grinding cadencer) to ensure the dimensional and aesthetic requirements of the component (planeness, roughness, etc.).\n\nProfile sought\n\n• Currently in Master in Materials Science and Engineering, or Microtechnique.\n\n• Mastery of Excel advanced.\n\n• Data analysis and project management skills.\n\n• Ability to structure, synthesize and value information from various sources.\n\n• Knowledge of an LES, a plus.\n\n• Rigor, precision, analysis and synthesis.\n\n• Orientation \"solutions\" and strength of proposal.\n\n• Internship contract or as part of a Master's Project, lasting 6 months.\n\nPost reference\n\n3770",
-        "de": "Mission\n\nAn unsere Components Division angeschlossen, sind Sie für die komplette Verwaltung des Qualitätsverbesserungsprojekts und den internen Prozess der Herstellung von Platinen in Zusammenarbeit mit dem Werkstattleiter, den Mitarbeitern und den Supportfunktionen verantwortlich.\n\nZuständigkeiten\n\n• Führen Sie eine Überprüfung der Werkstattpraktiken durch, um die einflussreichen Parameter des flachen Schleifprozesses zu identifizieren und einen Stand der Technik zu etablieren.\n\n• Sammeln, analysieren und strukturieren Sie vorhandene Daten im Zusammenhang mit Platin-Herstellungsprozessen.\n\n• Erstellen Sie einen Versuchsplan basierend auf den zuvor identifizierten Parametern (Taguchi-Methode), führen Sie die notwendigen Tests in der Produktion durch und analysieren Sie die Ergebnisse.\n\n• Mühlenverschleiß empirisch quantifizieren.\n\n• Beurteilen Sie die Relevanz und Auswirkungen von Workshop-Praktiken und geben Sie Empfehlungen für Verbesserungen.\n\n• Vorschlagen Sie robuste und wiederholbare Produktionsstandards (Einstellanweisungen, Schleifkadencer), um die dimensionalen und ästhetischen Anforderungen des Bauteils (Planeness, Rauheit usw.) zu gewährleisten.\n\nProfil gesucht\n\n• Derzeit in Master in Materials Science and Engineering, oder Mikrotechnik.\n\n• Beherrschung von Excel Advanced.\n\n• Datenanalyse und Projektmanagementfähigkeiten.\n\n• Fähigkeit, Informationen aus verschiedenen Quellen zu strukturieren, zu synthetisieren und zu bewerten.\n\n• Wissen über ein LES, ein Plus.\n\n• Strenge, Präzision, Analyse und Synthese.\n\n• Orientierung \"Lösungen\" und Stärke des Vorschlags.\n\n• Praktikumsvertrag oder im Rahmen eines Master-Projekts, Dauer 6 Monate.\n\nPostleitzahl\n\n3770",
-        "fr": "Mission\n\nRattaché à notre Division Composants, vous aurez la charge de la gestion complète du projet d’amélioration qualité et process interne de fabrication de platines, en partenariat avec le responsable d’atelier, les collaborateurs et les fonctions support.\n\nResponsabilités\n\n• Réaliser une revue des pratiques de l’atelier afin d’identifier les paramètres influents du process de rectification plane et d’établir un état de l’art.\n\n• Collecter, analyser et structurer les données existantes liées aux process de fabrication de platines.\n\n• Créer un plan d’expérience sur la base des paramètres identifiés au préalable (méthode Taguchi), réaliser les essais nécessaires en production et analyser les résultats.\n\n• Quantifier l’usure des meules de manière empirique.\n\n• Évaluer la pertinence et l’impact des pratiques de l’atelier et formuler des recommandations d’amélioration.\n\n• Proposer des standards de production (instructions de réglages, cadenceur pour l’affûtage des meules) robustes et répétables, afin de garantir les exigences dimensionnelles et esthétiques du composant (planéité, rugosité, etc…).\n\nProfil recherché\n\n• Actuellement en Master en Science et génie des matériaux, ou microtechnique.\n\n• Maitrise d’Excel avancé.\n\n• Compétences en analyse de données et en gestion de projet.\n\n• Capacité à structurer, synthétiser et valoriser des informations issues de sources variées.\n\n• Connaissances d’un ERP, un plus.\n\n• Rigueur, précision, esprit d'analyse et de synthèse.\n\n• Orientation « solutions » et force de proposition.\n\n• Stage conventionné ou dans le cadre d'un Projet de Master, d’une durée de 6 mois.\n\nRéférence du poste\n\n3770"
-      },
-      "location": "Plan-Les-Ouates",
-      "canton": "GE",
-      "url": "https://careers.patek.com/job/Plan-Les-Ouates-Stage-Optimisation-du-processus-de-fabrication-de-platines/1369119755/",
-      "source": "Patek Philippe Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:06:33.599Z",
-      "hiringOrganization": "Patek Philippe SA",
-      "addressLocality": "Plan-Les-Ouates",
-      "postalCode": "1228",
-      "streetAddress": "Chemin du Pont-du-Centenaire 141",
-      "addressRegion": "Genève",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "employmentType": "INTERN",
-      "experienceLevel": "intern",
-      "sector": "Luxury / Watchmaking (Manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-21T00:00:00Z",
-      "postedDate": "2026-09-21T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.patek.com/job/Plan-Les-Ouates-Stage-Optimisation-du-processus-de-fabrication-de-platines/1369119755/",
-      "jobReqId": "1369119755",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "stage-optimisation-du-processus-de-fabrication-de-platines-patek-philippe-plan-les-ouates"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "stage-optimisation-du-processus-de-fabrication-de-platines-patek-philippe-plan-les-ouates"
-        ],
-        "en": [
-          "stage-optimisation-du-processus-de-fabrication-de-platines-patek-philippe-plan-les-ouates"
-        ]
-      },
-      "firstSeenAt": "2026-10-07T09:23:11.276Z",
-      "salaryMin": 51100,
-      "salaryMax": 77500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 51100,
-          "maxValue": 77500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T00:06:33.599Z",
+      "validThrough": "2027-03-17T21:14:24.644Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1323,7 +1073,7 @@
       "url": "https://careers.patek.com/job/Plan-Les-Ouates-Apprenti-Horloger-de-Production-%28HF%29/1377523455/",
       "source": "Patek Philippe Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T00:06:32.843Z",
+      "crawledAt": "2026-12-19T21:14:24.285Z",
       "hiringOrganization": "Patek Philippe SA",
       "addressLocality": "Plan-Les-Ouates",
       "postalCode": "1228",
@@ -1373,7 +1123,256 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T00:06:32.843Z",
+      "validThrough": "2027-01-18T21:14:24.285Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "patek-philippe-780b6e8a8080",
+      "slug": "apprentice-dressing-terminator-watchmaker-m-f-patek-philippe-plan-les-ouates",
+      "slugByLocale": {
+        "it": "apprentice-dressing-terminator-watchmaker-m-f-patek-philippe-plan-les-ouates",
+        "en": "apprentice-dressing-terminator-watchmaker-m-f-patek-philippe-plan-les-ouates",
+        "de": "lehrling-dressing-terminator-uhrmacher-m-w-patek-philippe-plan-les-ouates",
+        "fr": "apprenti-termineur-en-habillage-horloger-h-f-patek-philippe-plan-les-ouates"
+      },
+      "company": "Patek Philippe",
+      "companyKey": "patek-philippe",
+      "companyDomain": "patek.com",
+      "title": "Apprenti Termineur en Habillage Horloger (H/F)",
+      "titleByLocale": {
+        "it": "Apprentice Dressing Terminator Watchmaker (M/F)",
+        "en": "Apprentice Dressing Terminator Watchmaker (M/F)",
+        "de": "Lehrling Dressing Terminator Uhrmacher (M/W)",
+        "fr": "Apprenti Termineur en Habillage Horloger (H/F)"
+      },
+      "description": "Mission\n\nVous souhaitez vous investir dans une formation exigeante pour vous préparer à cette profession dans le domaine de l’horlogerie haut de gamme et êtes motivé pour suivre une formation duale d’une durée de 3 ans à l’issue de laquelle vous obtiendrez un CFC de Termineur en Habillage Horloger.\n\nResponsabilités\n\nLe Termineur en Habillage Horloger est chargé de donner une esthétique parfaite aux parties constitutives d’une montre telles que carrures, lunettes, fonds, maillons de bracelets, fermoirs et bracelets, à l’aide de différents supports (disques en toile, brosses) recouverts de matière abrasive. Ils effectuent leurs tâches manuellement à l'aide d'outils spécifiques.\n\nEncadrés par des formateurs expérimentés, cette formation vous permettra d’envisager de belles perspectives d’avenir grâce à l’apprentissage d’un savoir-faire d’exception.\n\nProfil recherché\n\n• Vif intérêt pour la mécanique, le dessin technique et le travail des métaux.\n\n• Excellente acuité visuelle.\n\n• Bonne capacité de concentration.\n\n• Dextérité manuelle reconnue.\n\nLe dossier complet devra contenir un curriculum vitae, une lettre de motivation ainsi que les bulletins scolaires des 3 dernières années.\n\nRéférence du poste\n\n3841\n\nDélai de postulation\n\nCette publication est en ligne pour une durée limitée. Nous vous encourageons à postuler dans les meilleurs délais.",
+      "descriptionByLocale": {
+        "it": "Missione\n\nVuoi investire in una formazione impegnativa per prepararti a questa professione nel campo dell'orologeria di fascia alta e sono motivati a prendere un corso di formazione duale di 3 anni alla fine del quale si otterrà un CFC di Terminator in Dressing Watchmaker.\n\nresponsabilità\n\nIl Watchmaker Clothes Terminator è responsabile di dare un'estetica perfetta alle parti costituenti di un orologio come piastrelle, occhiali, fondi, braccialetti, clasps e braccialetti, utilizzando diversi supporti (schetti di trama, pennelli) coperti con materiale abrasivo. Essi svolgono le loro attività manualmente utilizzando strumenti specifici.\n\nGuidata da formatori esperti, questa formazione vi permetterà di prevedere un buon futuro con l'apprendimento di un know-how eccezionale.\n\nProfilo ricercato\n\n• Vif interesse per la meccanica, il disegno tecnico e la lavorazione dei metalli.\n\n• Eccellente acutezza visiva.\n\n• Buona capacità di concentrazione.\n\n• Destrezza manuale riconosciuta.\n\nIl file completo deve contenere un curriculum vitae, una lettera di copertura e i bollettini scolastici per gli ultimi 3 anni.\n\nRiferimenti\n\n3841\n\nTempo di pubblicazione\n\nQuesta pubblicazione è online per un tempo limitato. Ti invitiamo a candidarti il prima possibile.",
+        "en": "Mission\n\nYou want to invest in a demanding training to prepare you for this profession in the field of high-end watchmaking and are motivated to take a dual training course of 3 years at the end of which you will get a CFC of Terminator in Dressing Watchmaker.\n\nResponsibilities\n\nThe Watchmaker Clothes Terminator is responsible for giving a perfect aesthetic to the constituent parts of a watch such as tiles, glasses, bottoms, bracelet links, clasps and bracelets, using different supports (cloth discs, brushes) covered with abrasive material. They perform their tasks manually using specific tools.\n\nGuided by experienced trainers, this training will allow you to envisage a good future with the learning of exceptional know-how.\n\nProfile sought\n\n• Vif interest in mechanics, technical drawing and metalworking.\n\n• Excellent visual acuity.\n\n• Good concentration capacity.\n\n• Recognised manual dexterity.\n\nThe complete file must contain a curriculum vitae, a cover letter and the school bulletins for the last 3 years.\n\nPost reference\n\n3841\n\nPosting time\n\nThis publication is online for a limited time. We encourage you to apply as soon as possible.",
+        "de": "Mission\n\nSie möchten in eine anspruchsvolle Ausbildung investieren, um Sie auf diesen Beruf im Bereich der High-End-Uhrmacherei vorzubereiten, und sind motiviert, eine duale Ausbildung von 3 Jahren zu absolvieren, an deren Ende Sie einen CFC Terminator in Dressing Watchmaker erhalten.\n\nZuständigkeiten\n\nDer Watchmaker Clothes Terminator ist dafür verantwortlich, den Bestandteilen einer Uhr wie Fliesen, Gläser, Böden, Armbandverbindungen, Verschlüsse und Armbänder eine perfekte Ästhetik zu verleihen, wobei verschiedene Träger (Tuchscheiben, Bürsten) mit abrasivem Material verwendet werden. Sie erledigen ihre Aufgaben manuell mit speziellen Tools.\n\nDieses Training wird von erfahrenen Trainern geleitet und ermöglicht es Ihnen, sich eine gute Zukunft mit dem Erlernen von außergewöhnlichem Know-how vorzustellen.\n\nProfil gesucht\n\n• Vif Interesse an Mechanik, technische Zeichnung und Metallbearbeitung.\n\n• Hervorragende Sehschärfe.\n\n• Gute Konzentrationskapazität.\n\n• Anerkannte manuelle Fingerfertigkeit.\n\nDie vollständige Akte muss einen Lebenslauf, ein Anschreiben und die Schulbulletins der letzten 3 Jahre enthalten.\n\nPostleitzahl\n\n3841\n\nPostzeit\n\nDiese Publikation ist für eine begrenzte Zeit online. Wir empfehlen Ihnen, sich so schnell wie möglich zu bewerben.",
+        "fr": "Mission\n\nVous souhaitez vous investir dans une formation exigeante pour vous préparer à cette profession dans le domaine de l’horlogerie haut de gamme et êtes motivé pour suivre une formation duale d’une durée de 3 ans à l’issue de laquelle vous obtiendrez un CFC de Termineur en Habillage Horloger.\n\nResponsabilités\n\nLe Termineur en Habillage Horloger est chargé de donner une esthétique parfaite aux parties constitutives d’une montre telles que carrures, lunettes, fonds, maillons de bracelets, fermoirs et bracelets, à l’aide de différents supports (disques en toile, brosses) recouverts de matière abrasive. Ils effectuent leurs tâches manuellement à l'aide d'outils spécifiques.\n\nEncadrés par des formateurs expérimentés, cette formation vous permettra d’envisager de belles perspectives d’avenir grâce à l’apprentissage d’un savoir-faire d’exception.\n\nProfil recherché\n\n• Vif intérêt pour la mécanique, le dessin technique et le travail des métaux.\n\n• Excellente acuité visuelle.\n\n• Bonne capacité de concentration.\n\n• Dextérité manuelle reconnue.\n\nLe dossier complet devra contenir un curriculum vitae, une lettre de motivation ainsi que les bulletins scolaires des 3 dernières années.\n\nRéférence du poste\n\n3841\n\nDélai de postulation\n\nCette publication est en ligne pour une durée limitée. Nous vous encourageons à postuler dans les meilleurs délais."
+      },
+      "location": "Plan-Les-Ouates",
+      "canton": "GE",
+      "url": "https://careers.patek.com/job/Plan-Les-Ouates-Apprenti-Termineur-en-Habillage-Horloger-%28HF%29/1377520455/",
+      "source": "Patek Philippe Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-19T21:14:23.930Z",
+      "hiringOrganization": "Patek Philippe SA",
+      "addressLocality": "Plan-Les-Ouates",
+      "postalCode": "1228",
+      "streetAddress": "Chemin du Pont-du-Centenaire 141",
+      "addressRegion": "Genève",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Tecnica",
+      "employmentType": "INTERN",
+      "experienceLevel": "intern",
+      "sector": "Luxury / Watchmaking (Manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-18T00:00:00Z",
+      "postedDate": "2026-11-18T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://careers.patek.com/job/Plan-Les-Ouates-Apprenti-Termineur-en-Habillage-Horloger-%28HF%29/1377520455/",
+      "jobReqId": "1377520455",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "apprenti-termineur-en-habillage-horloger-h-f-patek-philippe-plan-les-ouates"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-termineur-en-habillage-horloger-h-f-patek-philippe-plan-les-ouates"
+        ],
+        "en": [
+          "apprenti-termineur-en-habillage-horloger-h-f-patek-philippe-plan-les-ouates"
+        ],
+        "de": [
+          "apprenti-termineur-en-habillage-horloger-h-f-patek-philippe-plan-les-ouates"
+        ]
+      },
+      "firstSeenAt": "2026-11-18T21:21:45.420Z",
+      "salaryMin": 51100,
+      "salaryMax": 74500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 51100,
+          "maxValue": 74500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-18T21:14:23.930Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "patek-philippe-58896d715b05",
+      "slug": "ottimizzazione-fase-del-processo-di-produzione-del-platino-patek-philippe-plan-les-ouates",
+      "slugByLocale": {
+        "it": "ottimizzazione-fase-del-processo-di-produzione-del-platino-patek-philippe-plan-les-ouates",
+        "en": "stage-optimization-of-the-platinum-manufacturing-process-patek-philippe-plan-les-ouates",
+        "de": "stufenoptimierung-des-platinherstellungsprozesses-patek-philippe-plan-les-ouates",
+        "fr": "stage-optimisation-du-processus-de-fabrication-de-platines-patek-philippe-plan-les-ouates"
+      },
+      "company": "Patek Philippe",
+      "companyKey": "patek-philippe",
+      "companyDomain": "patek.com",
+      "title": "Stage Optimisation du processus de fabrication de platines",
+      "titleByLocale": {
+        "it": "Ottimizzazione fase del processo di produzione del platino",
+        "en": "Stage Optimization of the platinum manufacturing process",
+        "de": "Stufenoptimierung des Platinherstellungsprozesses",
+        "fr": "Stage Optimisation du processus de fabrication de platines"
+      },
+      "description": "Mission\n\nRattaché à notre Division Composants, vous aurez la charge de la gestion complète du projet d’amélioration qualité et process interne de fabrication de platines, en partenariat avec le responsable d’atelier, les collaborateurs et les fonctions support.\n\nResponsabilités\n\n• Réaliser une revue des pratiques de l’atelier afin d’identifier les paramètres influents du process de rectification plane et d’établir un état de l’art.\n\n• Collecter, analyser et structurer les données existantes liées aux process de fabrication de platines.\n\n• Créer un plan d’expérience sur la base des paramètres identifiés au préalable (méthode Taguchi), réaliser les essais nécessaires en production et analyser les résultats.\n\n• Quantifier l’usure des meules de manière empirique.\n\n• Évaluer la pertinence et l’impact des pratiques de l’atelier et formuler des recommandations d’amélioration.\n\n• Proposer des standards de production (instructions de réglages, cadenceur pour l’affûtage des meules) robustes et répétables, afin de garantir les exigences dimensionnelles et esthétiques du composant (planéité, rugosité, etc…).\n\nProfil recherché\n\n• Actuellement en Master en Science et génie des matériaux, ou microtechnique.\n\n• Maitrise d’Excel avancé.\n\n• Compétences en analyse de données et en gestion de projet.\n\n• Capacité à structurer, synthétiser et valoriser des informations issues de sources variées.\n\n• Connaissances d’un ERP, un plus.\n\n• Rigueur, précision, esprit d'analyse et de synthèse.\n\n• Orientation « solutions » et force de proposition.\n\n• Stage conventionné ou dans le cadre d'un Projet de Master, d’une durée de 6 mois.\n\nRéférence du poste\n\n3770",
+      "descriptionByLocale": {
+        "it": "Missione\n\nAttaccato alla nostra Divisione Componenti, sarete responsabili della gestione completa del progetto di miglioramento della qualità e del processo interno della produzione di platino, in collaborazione con il responsabile del workshop, i dipendenti e le funzioni di supporto.\n\nresponsabilità\n\n• Condurre una revisione delle pratiche di laboratorio per identificare i parametri influenti del processo di rettifica piana e per stabilire uno stato d'arte.\n\n• Raccogliere, analizzare e strutturare i dati esistenti relativi ai processi di produzione del platino.\n\n• Creare un piano di esperimento basato sui parametri precedentemente identificati (metodo Taguchi), eseguire i test necessari in produzione e analizzare i risultati.\n\n• Quantify Mill indossa empiricamente.\n\n• Valutare la rilevanza e l'impatto delle pratiche di laboratorio e formulare raccomandazioni per il miglioramento.\n\n• Proporre standard di produzione robusti e ripetibili (istruzioni di montaggio, cadenzatore di rettifica) per garantire i requisiti dimensionali ed estetici del componente (pianezza, rugosità, ecc.).\n\nProfilo ricercato\n\n• Attualmente in Master in Scienze e Ingegneria dei Materiali, o Microtechnique.\n\n• Mastery di Excel avanzato.\n\n• Analisi dei dati e capacità di gestione dei progetti.\n\n• Capacità di strutturare, sintetizzare e valorizzare informazioni da varie fonti.\n\n• Conoscenza di un LES, un plus.\n\n• Rigor, precisione, analisi e sintesi.\n\n• Orientamento \"soluzioni\" e forza della proposta.\n\n• Contratto di stage o come parte di un progetto di Master, della durata di 6 mesi.\n\nRiferimenti\n\n3770",
+        "en": "Mission\n\nAttached to our Components Division, you will be responsible for the complete management of the quality improvement project and the internal process of the manufacture of platinums, in partnership with the workshop manager, the employees and the support functions.\n\nResponsibilities\n\n• Conduct a review of workshop practices to identify the influential parameters of the flat grinding process and to establish a state of art.\n\n• Collect, analyze and structure existing data related to platinum manufacturing processes.\n\n• Create an experiment plan based on the parameters previously identified (Taguchi method), perform the necessary tests in production and analyze the results.\n\n• Quantify mill wear empirically.\n\n• Assess relevance and impact of workshop practices and make recommendations for improvement.\n\n• Propose robust and repeatable production standards (setting instructions, grinding cadencer) to ensure the dimensional and aesthetic requirements of the component (planeness, roughness, etc.).\n\nProfile sought\n\n• Currently in Master in Materials Science and Engineering, or Microtechnique.\n\n• Mastery of Excel advanced.\n\n• Data analysis and project management skills.\n\n• Ability to structure, synthesize and value information from various sources.\n\n• Knowledge of an LES, a plus.\n\n• Rigor, precision, analysis and synthesis.\n\n• Orientation \"solutions\" and strength of proposal.\n\n• Internship contract or as part of a Master's Project, lasting 6 months.\n\nPost reference\n\n3770",
+        "de": "Mission\n\nAn unsere Components Division angeschlossen, sind Sie für die komplette Verwaltung des Qualitätsverbesserungsprojekts und den internen Prozess der Herstellung von Platinen in Zusammenarbeit mit dem Werkstattleiter, den Mitarbeitern und den Supportfunktionen verantwortlich.\n\nZuständigkeiten\n\n• Führen Sie eine Überprüfung der Werkstattpraktiken durch, um die einflussreichen Parameter des flachen Schleifprozesses zu identifizieren und einen Stand der Technik zu etablieren.\n\n• Sammeln, analysieren und strukturieren Sie vorhandene Daten im Zusammenhang mit Platin-Herstellungsprozessen.\n\n• Erstellen Sie einen Versuchsplan basierend auf den zuvor identifizierten Parametern (Taguchi-Methode), führen Sie die notwendigen Tests in der Produktion durch und analysieren Sie die Ergebnisse.\n\n• Mühlenverschleiß empirisch quantifizieren.\n\n• Beurteilen Sie die Relevanz und Auswirkungen von Workshop-Praktiken und geben Sie Empfehlungen für Verbesserungen.\n\n• Vorschlagen Sie robuste und wiederholbare Produktionsstandards (Einstellanweisungen, Schleifkadencer), um die dimensionalen und ästhetischen Anforderungen des Bauteils (Planeness, Rauheit usw.) zu gewährleisten.\n\nProfil gesucht\n\n• Derzeit in Master in Materials Science and Engineering, oder Mikrotechnik.\n\n• Beherrschung von Excel Advanced.\n\n• Datenanalyse und Projektmanagementfähigkeiten.\n\n• Fähigkeit, Informationen aus verschiedenen Quellen zu strukturieren, zu synthetisieren und zu bewerten.\n\n• Wissen über ein LES, ein Plus.\n\n• Strenge, Präzision, Analyse und Synthese.\n\n• Orientierung \"Lösungen\" und Stärke des Vorschlags.\n\n• Praktikumsvertrag oder im Rahmen eines Master-Projekts, Dauer 6 Monate.\n\nPostleitzahl\n\n3770",
+        "fr": "Mission\n\nRattaché à notre Division Composants, vous aurez la charge de la gestion complète du projet d’amélioration qualité et process interne de fabrication de platines, en partenariat avec le responsable d’atelier, les collaborateurs et les fonctions support.\n\nResponsabilités\n\n• Réaliser une revue des pratiques de l’atelier afin d’identifier les paramètres influents du process de rectification plane et d’établir un état de l’art.\n\n• Collecter, analyser et structurer les données existantes liées aux process de fabrication de platines.\n\n• Créer un plan d’expérience sur la base des paramètres identifiés au préalable (méthode Taguchi), réaliser les essais nécessaires en production et analyser les résultats.\n\n• Quantifier l’usure des meules de manière empirique.\n\n• Évaluer la pertinence et l’impact des pratiques de l’atelier et formuler des recommandations d’amélioration.\n\n• Proposer des standards de production (instructions de réglages, cadenceur pour l’affûtage des meules) robustes et répétables, afin de garantir les exigences dimensionnelles et esthétiques du composant (planéité, rugosité, etc…).\n\nProfil recherché\n\n• Actuellement en Master en Science et génie des matériaux, ou microtechnique.\n\n• Maitrise d’Excel avancé.\n\n• Compétences en analyse de données et en gestion de projet.\n\n• Capacité à structurer, synthétiser et valoriser des informations issues de sources variées.\n\n• Connaissances d’un ERP, un plus.\n\n• Rigueur, précision, esprit d'analyse et de synthèse.\n\n• Orientation « solutions » et force de proposition.\n\n• Stage conventionné ou dans le cadre d'un Projet de Master, d’une durée de 6 mois.\n\nRéférence du poste\n\n3770"
+      },
+      "location": "Plan-Les-Ouates",
+      "canton": "GE",
+      "url": "https://careers.patek.com/job/Plan-Les-Ouates-Stage-Optimisation-du-processus-de-fabrication-de-platines/1369119755/",
+      "source": "Patek Philippe Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-19T21:14:23.550Z",
+      "hiringOrganization": "Patek Philippe SA",
+      "addressLocality": "Plan-Les-Ouates",
+      "postalCode": "1228",
+      "streetAddress": "Chemin du Pont-du-Centenaire 141",
+      "addressRegion": "Genève",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Amministrazione",
+      "employmentType": "INTERN",
+      "experienceLevel": "intern",
+      "sector": "Luxury / Watchmaking (Manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-09-21T00:00:00Z",
+      "postedDate": "2026-09-21T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://careers.patek.com/job/Plan-Les-Ouates-Stage-Optimisation-du-processus-de-fabrication-de-platines/1369119755/",
+      "jobReqId": "1369119755",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "stage-optimisation-du-processus-de-fabrication-de-platines-patek-philippe-plan-les-ouates"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "stage-optimisation-du-processus-de-fabrication-de-platines-patek-philippe-plan-les-ouates"
+        ],
+        "en": [
+          "stage-optimisation-du-processus-de-fabrication-de-platines-patek-philippe-plan-les-ouates"
+        ]
+      },
+      "firstSeenAt": "2026-10-07T09:23:11.276Z",
+      "salaryMin": 51100,
+      "salaryMax": 77500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 51100,
+          "maxValue": 77500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-18T21:14:23.550Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "patek-philippe-3033fec7cd9c",
+      "slug": "apprendista-tecnico-della-qualita-in-microtecnica-m-f-patek-philippe-plan-les-ouates",
+      "slugByLocale": {
+        "it": "apprendista-tecnico-della-qualita-in-microtecnica-m-f-patek-philippe-plan-les-ouates",
+        "en": "microtechnology-quality-technician-apprentice-m-f-patek-philippe-plan-les-ouates",
+        "de": "auszubildende-qualisticien-und-mikrotechnik-m-w-patek-philippe-plan-les-ouates",
+        "fr": "apprenti-qualiticien-en-microtechnique-h-f-patek-philippe-plan-les-ouates"
+      },
+      "company": "Patek Philippe",
+      "companyKey": "patek-philippe",
+      "companyDomain": "patek.com",
+      "title": "Apprenti Qualiticien en microtechnique (H/F)",
+      "titleByLocale": {
+        "it": "Apprendista tecnico della qualità in microtecnica (M/F)",
+        "en": "Microtechnology Quality Technician Apprentice (M/F)",
+        "de": "Auszubildende Qualisticien und Mikrotechnik (M/W)",
+        "fr": "Apprenti Qualiticien en microtechnique (H/F)"
+      },
+      "description": "Mission\n\nVous souhaitez vous investir dans une formation exigeante avec la chance de la réaliser dans le domaine de l’horlogerie haut de gamme et êtes motivé pour suivre une formation duale d’une durée de 4 ans à l’issue de laquelle vous obtiendrez un CFC de Qualiticien en microtechnique.\n\nResponsabilités\n\nLe Qualiticien en microtechnique exerce son activité au sein d'ateliers de production ou d’assemblage. Il contribue à garantir la qualité et la conformité des pièces produites ainsi que la maîtrise et l’amélioration des procédés de fabrication.\n\nIl possède des connaissances poussées des outils et méthodes de contrôle dimensionnel et esthétique, sait établir les gammes de contrôle adéquates et est capable de mettre sous contrôle un parc d’appareils de mesures.\n\nSa maîtrise des outils statistiques et des méthodologies Qualité lui permet de participer ou de conduire des démarches de résolution de problèmes et d’amélioration, autant au niveau des produits que des processus.\n\nEncadré par des formateurs expérimentés, cette formation vous permettra d’envisager de belles perspectives d’avenir grâce à l’apprentissage d’activités multiples, variées et pluridisciplinaires.\n\nProfil recherché\n\n• Aptitudes pour les mathématiques et les statistiques.\n\n• Aisance rédactionnelle.\n\n• Esprit logique, analytique et de synthèse.\n\n• Bonnes capacités en communication.\n\n• A l’aise dans les contacts humains.\n\n• Rigueur.\n\nLe dossier complet devra contenir un curriculum vitae, une lettre de motivation ainsi que les bulletins scolaires des 3 dernières années.\n\nRéférence du poste\n\n3838\n\nDélai de postulation\n\nCette publication est en ligne pour une durée limitée. Nous vous encourageons à postuler dans les meilleurs délais.",
+      "descriptionByLocale": {
+        "it": "Missione\n\nSi desidera investire in una formazione impegnativa con la possibilità di realizzarlo nel campo dell'orologeria di fascia alta e sono motivati a prendere un corso di formazione duale di 4 anni dopo di che si otterrà un CFC di Qualistician in microtecnica.\n\nresponsabilità\n\nIl Qualisticiano in microtecnica opera in laboratori di produzione o assemblaggio. Aiuta a garantire la qualità e la conformità delle parti prodotte e il controllo e il miglioramento dei processi produttivi.\n\nHa una vasta conoscenza di strumenti e metodi di controllo dimensionali ed estetici, è in grado di stabilire gli intervalli di controllo appropriati ed è in grado di controllare una flotta di dispositivi di misura.\n\nLa sua padronanza di strumenti statistici e metodologie Qualità permette di partecipare o condurre approcci alla soluzione e al miglioramento dei problemi, sia nei prodotti che nei processi.\n\nScatolato da formatori esperti, questa formazione vi permetterà di considerare un buon futuro attraverso l'apprendimento di attività multiple, varie e multidisciplinari.\n\nProfilo ricercato\n\n• Competenze per matematica e statistica.\n\n• Esperienza di scrittura.\n\n• Logico, analitico e sintetico.\n\n• Buone capacità di comunicazione.\n\n• Facile nei contatti umani.\n\n• Rigor.\n\nIl file completo deve contenere un curriculum vitae, una lettera di copertura e i bollettini scolastici per gli ultimi 3 anni.\n\nRiferimenti\n\n3838\n\nTempo di pubblicazione\n\nQuesta pubblicazione è online per un tempo limitato. Ti invitiamo a candidarti il prima possibile.",
+        "en": "Mission\n\nYou want to invest in a demanding training with the chance to realize it in the field of high-end watchmaking and are motivated to take a dual training course of 4 years after which you will obtain a CFC of Qualistician in microtechnics.\n\nResponsibilities\n\nThe Qualistician in microtechnics operates in production or assembly workshops. It helps to ensure the quality and conformity of the parts produced and the control and improvement of manufacturing processes.\n\nHe has extensive knowledge of dimensional and aesthetic control tools and methods, is able to establish the appropriate control ranges and is able to control a fleet of measuring devices.\n\nIts mastery of statistical tools and methodologies Quality allows it to participate or lead approaches to problem solving and improvement, both in products and processes.\n\nBoxed by experienced trainers, this training will allow you to consider a good future through the learning of multiple, varied and multidisciplinary activities.\n\nProfile sought\n\n• Skills for mathematics and statistics.\n\n• Writing experience.\n\n• Logical, analytical and synthetic.\n\n• Good communication skills.\n\n• Easy in human contacts.\n\n• Rigor.\n\nThe complete file must contain a curriculum vitae, a cover letter and the school bulletins for the last 3 years.\n\nPost reference\n\n3838\n\nPosting time\n\nThis publication is online for a limited time. We encourage you to apply as soon as possible.",
+        "de": "Mission\n\nSie möchten in eine anspruchsvolle Ausbildung mit der Chance investieren, diese im Bereich der High-End-Uhrmacherei zu realisieren und sind motiviert, eine duale Ausbildung von 4 Jahren zu absolvieren, nach der Sie einen CFC Qualistician in Mikrotechnik erhalten.\n\nZuständigkeiten\n\nDer Qualistician in Mikrotechnik arbeitet in Produktions- oder Montagewerkstätten. Es trägt dazu bei, die Qualität und Konformität der produzierten Teile sowie die Kontrolle und Verbesserung der Herstellungsprozesse zu gewährleisten.\n\nEr verfügt über umfangreiche Kenntnisse der dimensionalen und ästhetischen Steuerungswerkzeuge und -methoden, ist in der Lage, die entsprechenden Steuerungsbereiche festzulegen und eine Flotte von Messgeräten zu steuern.\n\nSeine Beherrschung der statistischen Werkzeuge und Methoden Qualität ermöglicht es ihm, an Ansätzen zur Problemlösung und -verbesserung sowohl in Produkten als auch in Prozessen teilzunehmen oder zu führen.\n\nDieses Training, das von erfahrenen Trainern angeboten wird, ermöglicht es Ihnen, eine gute Zukunft durch das Erlernen mehrerer, vielfältiger und multidisziplinärer Aktivitäten in Betracht zu ziehen.\n\nProfil gesucht\n\n• Fähigkeiten für Mathematik und Statistik.\n\n• Schreiberfahrung.\n\n• Logisch, analytische und synthetische.\n\n• Gute Kommunikationsfähigkeiten.\n\n• Einfach in menschlichen Kontakten.\n\n• Rigor.\n\nDie vollständige Akte muss einen Lebenslauf, ein Anschreiben und die Schulbulletins der letzten 3 Jahre enthalten.\n\nPostleitzahl\n\n3838\n\nPostzeit\n\nDiese Publikation ist für eine begrenzte Zeit online. Wir empfehlen Ihnen, sich so schnell wie möglich zu bewerben.",
+        "fr": "Mission\n\nVous souhaitez vous investir dans une formation exigeante avec la chance de la réaliser dans le domaine de l’horlogerie haut de gamme et êtes motivé pour suivre une formation duale d’une durée de 4 ans à l’issue de laquelle vous obtiendrez un CFC de Qualiticien en microtechnique.\n\nResponsabilités\n\nLe Qualiticien en microtechnique exerce son activité au sein d'ateliers de production ou d’assemblage. Il contribue à garantir la qualité et la conformité des pièces produites ainsi que la maîtrise et l’amélioration des procédés de fabrication.\n\nIl possède des connaissances poussées des outils et méthodes de contrôle dimensionnel et esthétique, sait établir les gammes de contrôle adéquates et est capable de mettre sous contrôle un parc d’appareils de mesures.\n\nSa maîtrise des outils statistiques et des méthodologies Qualité lui permet de participer ou de conduire des démarches de résolution de problèmes et d’amélioration, autant au niveau des produits que des processus.\n\nEncadré par des formateurs expérimentés, cette formation vous permettra d’envisager de belles perspectives d’avenir grâce à l’apprentissage d’activités multiples, variées et pluridisciplinaires.\n\nProfil recherché\n\n• Aptitudes pour les mathématiques et les statistiques.\n\n• Aisance rédactionnelle.\n\n• Esprit logique, analytique et de synthèse.\n\n• Bonnes capacités en communication.\n\n• A l’aise dans les contacts humains.\n\n• Rigueur.\n\nLe dossier complet devra contenir un curriculum vitae, une lettre de motivation ainsi que les bulletins scolaires des 3 dernières années.\n\nRéférence du poste\n\n3838\n\nDélai de postulation\n\nCette publication est en ligne pour une durée limitée. Nous vous encourageons à postuler dans les meilleurs délais."
+      },
+      "location": "Plan-Les-Ouates",
+      "canton": "GE",
+      "url": "https://careers.patek.com/job/Plan-Les-Ouates-Apprenti-Qualiticien-en-microtechnique-%28HF%29/1377518855/",
+      "source": "Patek Philippe Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-19T21:14:23.171Z",
+      "hiringOrganization": "Patek Philippe SA",
+      "addressLocality": "Plan-Les-Ouates",
+      "postalCode": "1228",
+      "streetAddress": "Chemin du Pont-du-Centenaire 141",
+      "addressRegion": "Genève",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Amministrazione",
+      "employmentType": "INTERN",
+      "experienceLevel": "intern",
+      "sector": "Luxury / Watchmaking (Manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-18T00:00:00Z",
+      "postedDate": "2026-11-18T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://careers.patek.com/job/Plan-Les-Ouates-Apprenti-Qualiticien-en-microtechnique-%28HF%29/1377518855/",
+      "jobReqId": "1377518855",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "apprenti-qualiticien-en-microtechnique-h-f-patek-philippe-plan-les-ouates"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-qualiticien-en-microtechnique-h-f-patek-philippe-plan-les-ouates"
+        ],
+        "en": [
+          "apprenti-qualiticien-en-microtechnique-h-f-patek-philippe-plan-les-ouates"
+        ],
+        "de": [
+          "apprenti-qualiticien-en-microtechnique-h-f-patek-philippe-plan-les-ouates"
+        ]
+      },
+      "firstSeenAt": "2026-11-18T21:21:44.771Z",
+      "salaryMin": 51100,
+      "salaryMax": 77500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 51100,
+          "maxValue": 77500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-18T21:14:23.171Z",
       "validThroughSource": "last-observed-window"
     }
   ]
