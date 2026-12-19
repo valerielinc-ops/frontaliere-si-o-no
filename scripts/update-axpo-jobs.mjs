@@ -39,6 +39,7 @@ import { exitCrawlerOnError } from './lib/crawler-template.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
+import { assertXmlRecordCount, parseCompleteXmlFeed } from './lib/complete-xml-feed.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -132,10 +133,19 @@ function mapEmploymentType(role = '') {
 // ──────────────────────────────────────────────────────────────
 
 function parseRssItems(xmlText) {
+  const feed = parseCompleteXmlFeed(xmlText, {
+    source: RSS_URL,
+    rootPath: ['rss'],
+    containerPath: ['rss', 'channel'],
+    recordsPath: ['rss', 'channel', 'item'],
+    nextLinkPath: ['rss', 'channel', 'atom:link'],
+  });
   const items = [];
-  const itemRegex = /<item>([\s\S]*?)<\/item>/g;
+  const itemRegex = /<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/g;
   let match;
+  let scannedRecordCount = 0;
   while ((match = itemRegex.exec(xmlText)) !== null) {
+    scannedRecordCount += 1;
     const block = match[1];
     const get = (tag) => {
       const m = block.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`));
@@ -168,11 +178,22 @@ function parseRssItems(xmlText) {
       });
     }
 
+    const title = get('title');
+    const link = get('link');
+    if (!title || !link) {
+      throw new Error(`${RSS_URL}: item ${scannedRecordCount} is missing title or detail URL`);
+    }
+    if (locations.length === 0 || locations.some((location) => (
+      !location.country || (location.country === 'Switzerland' && !location.city)
+    ))) {
+      throw new Error(`${RSS_URL}: item ${scannedRecordCount} is missing source location evidence`);
+    }
+
     items.push({
-      title: get('title'),
+      title,
       description: get('description'),
       pubDate: get('pubDate'),
-      link: get('link'),
+      link,
       guid: get('guid'),
       companyName: get('company_name'),
       department: get('tt:department'),
@@ -181,6 +202,7 @@ function parseRssItems(xmlText) {
       locations,
     });
   }
+  assertXmlRecordCount(RSS_URL, feed.records.length, scannedRecordCount);
   return items;
 }
 
@@ -227,8 +249,7 @@ function buildJob(item) {
   const city = swissLoc.city || '';
   const canton = inferAnyCanton(city);
   if (!canton) {
-    console.warn(`  ⚠️ Skipping Axpo job with unresolved Swiss canton: ${title} (${city || '?'})`);
-    return null;
+    throw new Error(`Axpo RSS identifies a Swiss location without a supported canton: ${title} (${city || '?'})`);
   }
   const slug = slugify(`${title}-${item.guid || ''}`);
 
@@ -388,7 +409,7 @@ async function main() {
   console.log('\n═══════════════════════════════════════');
   console.log('Phase 3: Build job objects');
   console.log('═══════════════════════════════════════');
-  const jobs = swissItems.map(buildJob).filter(Boolean);
+  const jobs = swissItems.map(buildJob);
   console.log(`📊 Built ${jobs.length} job objects`);
 
   // Phase 4 — Merge

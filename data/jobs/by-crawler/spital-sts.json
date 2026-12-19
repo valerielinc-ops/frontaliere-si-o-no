@@ -4975,12 +4975,12 @@
     },
     {
       "id": "spital-sts-3c6f7f0e95ad",
-      "slug": "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-e-hamatologiezentrum-spital-sts-thun",
+      "slug": "assistente-di-studio-medico-segretaria-medica-centro-di-oncologia-ed-ematologia-spital-sts-thun",
       "slugByLocale": {
         "de": "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und",
-        "it": "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-e-hamatologiezentrum-spital-sts-thun",
-        "en": "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und",
-        "fr": "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und"
+        "it": "assistente-di-studio-medico-segretaria-medica-centro-di-oncologia-ed-ematologia-spital-sts-thun",
+        "en": "medical-practice-assistant-medical-secretary-oncology-and-hematology-center-spital-sts-thun",
+        "fr": "assistant-e-medical-e-secretaire-medical-e-du-centre-d-oncologie-et-d-hematologie-spital-sts-thun"
       },
       "company": "Spital STS",
       "companyKey": "spital-sts",
@@ -5029,11 +5029,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und",
+          "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-e-hamatologiezentrum-spital-sts-thun"
+        ],
+        "en": [
+          "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und"
+        ],
+        "fr": [
           "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und"
         ]
       },
       "previousSlugs": [
-        "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und"
+        "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und",
+        "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-e-hamatologiezentrum-spital-sts-thun"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,

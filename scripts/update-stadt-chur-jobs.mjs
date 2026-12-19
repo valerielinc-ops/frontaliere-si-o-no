@@ -325,8 +325,16 @@ async function fetchFeedXml() {
     const res = await fetchWithRetry(FEED_URL, { headers }, 1);
     if (res.ok) {
       const xml = await res.text();
-      if (/<(entry|item)[\s>]/.test(xml)) return xml;
-      console.warn('  ⚠️ Direct feed response had no <entry>/<item>; trying proxy.');
+      if (/<(entry|item)[\s>]/.test(xml)) {
+        try {
+          parseFeed(xml);
+          return xml;
+        } catch (err) {
+          console.warn(`  ⚠️ Direct feed response is incomplete or malformed (${err.message}); trying proxy.`);
+        }
+      } else {
+        console.warn('  ⚠️ Direct feed response had no <entry>/<item>; trying proxy.');
+      }
     } else {
       console.warn(`  ⚠️ Direct feed fetch HTTP ${res.status}; trying proxy.`);
     }
@@ -338,7 +346,9 @@ async function fetchFeedXml() {
   console.log(`  ↪ Fetching via feed proxy: ${FEED_PROXY_BASE}`);
   const res = await fetchWithRetry(proxied, { headers });
   if (!res.ok) throw new Error(`Feed fetch failed (direct + proxy): ${res.status} ${res.statusText}`);
-  return res.text();
+  const xml = await res.text();
+  parseFeed(xml);
+  return xml;
 }
 
 async function fetchFeedViaRss2Json() {
@@ -349,7 +359,11 @@ async function fetchFeedViaRss2Json() {
   if (json.status !== 'ok' || !Array.isArray(json.items)) {
     throw new Error(`rss2json returned an error: ${json.message || 'unexpected response shape'}`);
   }
-  return parseRss2JsonItems(json.items);
+  // rss2json does not return a source item total or a continuation token. Its
+  // documented `items` array can therefore be a capped prefix with no way to
+  // distinguish it from a complete feed. Do not let that fallback become a
+  // successful replacement snapshot when both XML paths are unavailable.
+  throw new Error('rss2json response has no source count or pagination evidence; refusing an unverifiable feed snapshot');
 }
 
 async function fetchFeed() {

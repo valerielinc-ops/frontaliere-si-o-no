@@ -38,6 +38,8 @@
  *   - slugify() / stripHtml()  — Re-exported from crawler-template.mjs
  */
 import { sourcePostingDateCandidatesFields } from './source-posting-date.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchJson } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
@@ -52,6 +54,7 @@ const CAREER_URL = 'https://offres-emploi.vd.ch/';
 const ORACLE_HOST = 'https://fa-ewrg-saasfaeuraprod1.fa.ocs.oraclecloud.com';
 const SITE_NUMBER = 'CX_1';
 const PAGE_LIMIT = 25;
+const MAX_PAGES = 100;
 
 const ORACLE_HEADERS = { 'ora-irc-vanity-domain': 'Y' };
 
@@ -245,10 +248,20 @@ async function fetchJobRequisitionsPage(offset) {
   const finder = `findReqs;siteNumber=${SITE_NUMBER},limit=${PAGE_LIMIT},offset=${offset},sortBy=POSTING_DATES_DESC`;
   const url = `${ORACLE_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=all&finder=${finder}`;
   const data = await fetchJson(url, { headers: ORACLE_HEADERS });
+  if (!Array.isArray(data?.items) || !data.items[0] || typeof data.items[0] !== 'object') {
+    throw new Error(`État de Vaud Oracle page at offset=${offset} has no requisition envelope.`);
+  }
   const page = data?.items?.[0];
+  const totalCount = parseNonNegativeSourceCount(page.TotalJobsCount);
+  if (totalCount === null) {
+    throw new Error(`État de Vaud Oracle page at offset=${offset} has an invalid TotalJobsCount.`);
+  }
+  if (!Array.isArray(page.requisitionList)) {
+    throw new Error(`État de Vaud Oracle page at offset=${offset} has no requisitionList array.`);
+  }
   return {
-    totalCount: Number(page?.TotalJobsCount) || 0,
-    requisitions: Array.isArray(page?.requisitionList) ? page.requisitionList : [],
+    totalCount,
+    requisitions: page.requisitionList,
   };
 }
 
@@ -262,7 +275,10 @@ async function fetchJobRequisitionDetail(id) {
   const finder = `ById;Id=%22${id}%22,siteNumber=${SITE_NUMBER}`;
   const url = `${ORACLE_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?onlyData=true&expand=all&finder=${finder}`;
   const data = await fetchJson(url, { headers: ORACLE_HEADERS });
-  return data?.items?.[0] || null;
+  if (!Array.isArray(data?.items) || !data.items[0] || typeof data.items[0] !== 'object') {
+    throw new Error(`État de Vaud Oracle detail response for requisition ${id} has no detail record.`);
+  }
+  return data.items[0];
 }
 
 /**
@@ -270,16 +286,46 @@ async function fetchJobRequisitionDetail(id) {
  */
 async function fetchAllRequisitions() {
   const all = [];
+  const seenIds = new Set();
   let offset = 0;
-  let totalCount = Infinity;
-  while (offset < totalCount) {
+  let totalCount = null;
+  for (let page = 0; page < MAX_PAGES; page += 1) {
     const { totalCount: count, requisitions } = await fetchJobRequisitionsPage(offset);
+    if (totalCount !== null && count !== totalCount) {
+      throw new Error(`État de Vaud Oracle TotalJobsCount changed between pages (${totalCount} → ${count}).`);
+    }
     totalCount = count;
-    if (requisitions.length === 0) break;
+    const expectedPageSize = Math.min(PAGE_LIMIT, totalCount - all.length);
+    if (expectedPageSize < 0 || requisitions.length !== expectedPageSize) {
+      throw new Error(
+        `État de Vaud Oracle page at offset=${offset} returned ${requisitions.length} requisitions; `
+        + `expected ${Math.max(0, expectedPageSize)} for TotalJobsCount=${totalCount}.`,
+      );
+    }
+    if (totalCount === 0) {
+      return markAuthoritativeEmptySnapshot(
+        [],
+        'État de Vaud Oracle declared TotalJobsCount=0 with an empty requisitionList',
+      );
+    }
+    const pageIds = new Set();
+    for (const requisition of requisitions) {
+      const id = String(requisition?.Id || '').trim();
+      const title = normalizeSpace(requisition?.Title || '');
+      if (!id || !title) {
+        throw new Error(`État de Vaud requisition at offset=${offset} is missing its stable ID or title.`);
+      }
+      if (pageIds.has(id) || seenIds.has(id)) {
+        throw new Error(`État de Vaud Oracle repeated requisition ${id} while paginating at offset=${offset}.`);
+      }
+      pageIds.add(id);
+      seenIds.add(id);
+    }
     all.push(...requisitions);
+    if (all.length === totalCount) return all;
     offset += PAGE_LIMIT;
   }
-  return all;
+  throw new Error(`État de Vaud Oracle pagination reached the ${MAX_PAGES}-page safety cap at ${all.length}/${totalCount} requisitions.`);
 }
 
 /**
@@ -302,9 +348,9 @@ export async function fetchAllEtatDeVaudJobs() {
     throw err;
   }
 
-  if (!requisitions || requisitions.length === 0) {
-    console.warn('⚠️ No job requisitions found.');
-    return [];
+  if (isAuthoritativeEmptySnapshot(requisitions)) return requisitions;
+  if (!Array.isArray(requisitions) || requisitions.length === 0) {
+    throw new Error('État de Vaud Oracle returned no requisitions without an authoritative empty marker.');
   }
 
   console.log(`  📋 Requisitions found: ${requisitions.length}`);
@@ -313,14 +359,11 @@ export async function fetchAllEtatDeVaudJobs() {
   for (const req of requisitions) {
     const id = String(req?.Id || '').trim();
     const title = normalizeSpace(req?.Title || '');
-    if (!id || !title) continue;
-
-    let detail = null;
-    try {
-      detail = await fetchJobRequisitionDetail(id);
-    } catch (err) {
-      console.warn(`   ⚠️ Detail fetch failed for requisition ${id}: ${err?.message || err}`);
+    if (!id || !title) {
+      throw new Error('État de Vaud requisition is missing its stable ID or title.');
     }
+
+    const detail = await fetchJobRequisitionDetail(id);
 
     const descriptionParts = [
       stripHtml(detail?.ExternalDescriptionStr || ''),

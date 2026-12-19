@@ -153,12 +153,12 @@ export function parseRexxListing(html = '') {
     const detailUrl = m[1];
     const inner = m[2];
     const linkMatch = inner.match(/<a[^>]+href="[^"]+"[^>]*>([^<]+)<\/a>/);
-    if (!linkMatch) continue;
+    if (!linkMatch) throw new Error(`Rexx joboffer container has no title link: ${detailUrl}`);
     const title = normalizeSpace(decodeEntities(linkMatch[1]));
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) throw new Error(`Rexx joboffer container has no usable title: ${detailUrl}`);
     // Extract numeric job id from `…-j{NUMBER}.html`
     const idMatch = detailUrl.match(/-j(\d+)\.html?$/i);
-    if (!idMatch) continue;
+    if (!idMatch) throw new Error(`Rexx joboffer container has no stable job ID: ${detailUrl}`);
     const id = idMatch[1];
     if (seen.has(id)) continue;
     seen.add(id);

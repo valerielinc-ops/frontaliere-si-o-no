@@ -21,6 +21,7 @@ describe('the panel row of each use', () => {
         record({ model_outcome: 'rejection' }),
         record({ model_outcome: 'rejection', confidence: 0.5 }),
         record({ model_outcome: null, confidence: null, provider: 'none', failure: 'http_500', ms: 100 }),
+        record({ mode: 'on', locale: 'fr' }),
         record({ locale: 'de', model_outcome: 'other' }),
         record({ question: 'other_question' }),
         record({ created_at: new Date(NOW - 40 * DAY) }),
@@ -46,6 +47,7 @@ describe('the panel row of each use', () => {
     const sent = (ref: string, over: Record<string, unknown> = {}) => portal({ model_outcome: 'submitted', ref, ...over });
     const records = [
       sent('ok'), sent('wrong'), sent('missing-order'),
+      sent('active', { mode: 'on' }),
       sent('too-fresh', { created_at: new Date(NOW - 2 * 60 * 60 * 1000) }),
       sent('below', { confidence: 0.6 }),
     ];
@@ -63,27 +65,48 @@ describe('the panel row of each use', () => {
 });
 
 describe('the endpoint read', () => {
+  function recordsQuery(docs: any[], queries: unknown[][] = [], indexError?: number) {
+    function query(filters: unknown[][] = []) {
+      return {
+        where: (...filter: unknown[]) => query([...filters, filter]),
+        limit: (count: number) => ({
+          get: async () => {
+            queries.push(filters);
+            const use = filters.find(([field]) => field === 'use');
+            if (use && indexError) throw Object.assign(new Error('query failed'), { code: indexError });
+            return { docs: docs.filter((doc) => !use || doc.data().use === use[2]).slice(0, count) };
+          },
+        }),
+      };
+    }
+    return query();
+  }
+
   it('reads the records, the orders behind «sent» readings and the switches, and returns sums only', async () => {
     const docs = [
       portal({ model_outcome: 'submitted', ref: 'order_a' }),
       portal({ model_outcome: 'submitted', ref: 'order_b' }),
     ].map((data) => ({ data: () => data }));
     const orders: Record<string, any> = { order_a: { submissionStatus: 'submitted' }, order_b: { submissionStatus: 'in_progress' } };
+    const queries: unknown[][] = [];
     const db = {
       collection: (name: string) => (name === 'decision_shadow'
-        ? { where: () => ({ limit: () => ({ get: async () => ({ docs }) }) }) }
+        ? recordsQuery(docs, queries)
         : { doc: (id: string) => ({ get: async () => ({ exists: Boolean(orders[id]), data: () => orders[id] }) }) }),
     };
     const result = await handleDecisionStats(db, { nowMs: NOW, readSetting: async (name: string) => (name === 'DECISION_USE_PORTAL_PAGE' ? 'shadow' : '') });
     expect(result.status).toBe(200);
+    expect(queries).toEqual(['portal_page', 'inbox'].map((use) => [
+      ['use', '==', use], ['created_at', '>=', expect.any(Date)],
+    ]));
     const page = result.body.stats.uses.find((row: any) => row.use === 'portal_page');
     expect(page).toMatchObject({ mode: 'shadow', cases: 2, falseSent: { checked: 2, wrong: 1 } });
     expect(JSON.stringify(result.body)).not.toContain('order_a');
   });
 
-  const dbWith = (docs: any[], orders: Record<string, any>, batches: number[] = []) => ({
+  const dbWith = (docs: any[], orders: Record<string, any>, batches: number[] = [], queries: unknown[][] = [], indexError?: number) => ({
     collection: (name: string) => (name === 'decision_shadow'
-      ? { where: () => ({ limit: (count: number) => ({ get: async () => ({ docs: docs.slice(0, count) }) }) }) }
+      ? recordsQuery(docs, queries, indexError)
       : { doc: (id: string) => ({ id }) }),
     getAll: async (...refs: Array<{ id: string }>) => {
       batches.push(refs.length);
@@ -101,9 +124,20 @@ describe('the endpoint read', () => {
     expect(batches).toEqual([100, 100, 1]);
   });
 
-  it('is partial only when there are more records than the cap', async () => {
-    const make = (count: number) => Array.from({ length: count }, () => ({ data: () => record({}) }));
-    expect((await handleDecisionStats(dbWith(make(5000), {}), { nowMs: NOW })).body.stats.partial).toBe(false);
-    expect((await handleDecisionStats(dbWith(make(5001), {}), { nowMs: NOW })).body.stats.partial).toBe(true);
+  it('marks partial against each use cap and excludes crawler records from the query', async () => {
+    const make = (count: number, use: string) => Array.from({ length: count }, () => ({ data: () => record({ use }) }));
+    const docs = [...make(6000, 'crawler'), ...make(5000, 'inbox'), ...make(5000, 'portal_page')];
+    expect((await handleDecisionStats(dbWith(docs, {}), { nowMs: NOW })).body.stats.partial).toBe(false);
+    expect((await handleDecisionStats(dbWith([...docs, ...make(1, 'inbox')], {}), { nowMs: NOW })).body.stats.partial).toBe(true);
+  });
+
+  it('falls back to the unfiltered window when the index is unavailable', async () => {
+    const queries: unknown[][] = [];
+    const docs = [{ data: () => record({}) }];
+    const result = await handleDecisionStats(dbWith(docs, {}, [], queries, 9), { nowMs: NOW });
+    expect(queries).toHaveLength(3);
+    expect(queries.at(-1)).toEqual([['created_at', '>=', expect.any(Date)]]);
+    expect(result.body.stats.uses.find(({ use }) => use === 'inbox')?.cases).toBe(1);
+    await expect(handleDecisionStats(dbWith(docs, {}, [], [], 7), { nowMs: NOW })).rejects.toMatchObject({ code: 7 });
   });
 });

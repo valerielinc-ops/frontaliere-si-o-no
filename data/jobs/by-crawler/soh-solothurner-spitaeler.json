@@ -14498,12 +14498,12 @@
     },
     {
       "id": "soh-solothurner-spitaeler-8a4c0412c65e",
-      "slug": "fachfrau-fachmann-textilpflege-in-ausbildung-w-m-d-soh-solothurner-spitaeler-solothurn",
+      "slug": "operatrice-specializzata-operatore-specializzato-nella-cura-dei-tessili-in-formazione-m-f-d-solothurner-spitaler-ag-soh",
       "slugByLocale": {
         "de": "fachfrau-fachmann-textilpflege-in-ausbildung-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "it": "fachfrau-fachmann-textilpflege-in-ausbildung-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "en": "fachfrau-fachmann-textilpflege-in-ausbildung-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "fr": "fachfrau-fachmann-textilpflege-in-ausbildung-w-m-d-soh-solothurner-spitaeler-solothurn"
+        "it": "operatrice-specializzata-operatore-specializzato-nella-cura-dei-tessili-in-formazione-m-f-d-solothurner-spitaler-ag-soh",
+        "en": "textile-care-specialist-in-training-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "fr": "specialiste-en-entretien-des-textiles-en-formation-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
       "companyKey": "soh-solothurner-spitaeler",
@@ -14566,7 +14566,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:56:22.519Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:56:22.519Z"
+      "firstSeenAt": "2026-12-18T23:56:22.519Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-textilpflege-in-ausbildung-w-m-d-soh-solothurner-spitaeler-solothurn"
+        ],
+        "en": [
+          "fachfrau-fachmann-textilpflege-in-ausbildung-w-m-d-soh-solothurner-spitaeler-solothurn"
+        ],
+        "fr": [
+          "fachfrau-fachmann-textilpflege-in-ausbildung-w-m-d-soh-solothurner-spitaeler-solothurn"
+        ]
+      }
     },
     {
       "id": "soh-solothurner-spitaeler-b93e5535fbb1",

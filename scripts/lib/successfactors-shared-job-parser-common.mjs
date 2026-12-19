@@ -38,6 +38,7 @@
 import { createHash } from 'node:crypto';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { successFactorsPostingDateFields } from './ats-clients/successfactors-client.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import {
   detectLang,
   hqPostalCodeForLocality,
@@ -228,12 +229,12 @@ function parseLooseDate(raw = '') {
  *   "Ergebnisse 1 bis 25 von 78"    /  "Results 1 to 25 of 78"   (Sonova etc.)
  */
 export function extractCsbTotal(html) {
-  if (!html) return 0;
+  if (!html) return null;
   // Separator: en-dash, hyphen, non-breaking hyphen, OR "bis"/"to"/"a"/"à" word.
   const m = html.match(
-    /(?:Ergebnisse|Results|R[ée]sultats|Risultati)\s+\d+\s*(?:[–\-‑]|bis|to|à|a)\s*\d+\s+(?:von|of|de|di)\s+(\d+)/i,
+    /(?:Ergebnisse|Results|R[ée]sultats|Risultati)\s+\d+\s*(?:[–\-‑]|bis|to|à|a)\s*\d+\s+(?:von|of|de|di|sur)\s+(\d+)/i,
   );
-  return m ? parseInt(m[1], 10) : 0;
+  return m ? parseInt(m[1], 10) : null;
 }
 
 /* ── Detail page parser ──────────────────────────────────── */
@@ -510,10 +511,10 @@ export function parseCsbDetailPage(html) {
  *   the `/search/?...` listing endpoint (e.g. `{ locationsearch: 'Switzerland' }`
  *   to restrict a multi-country SF tenant to CH jobs). The factory always sets
  *   `startrow` itself; do not include it here.
- * @param {(job: any) => boolean} [config.acceptJob] Optional final-stage filter.
- *   When the listing endpoint cannot restrict to CH (or the filter is fuzzy),
- *   return `false` to drop a parsed job. Receives the same shape as the final
- *   ParsedJob (location, canton, addressLocality, addressCountry resolved).
+ * @param {(job: any) => boolean} [config.acceptJob] Optional final-stage
+ *   validator. It must return `true`; a false or non-boolean result aborts the
+ *   snapshot because only explicit foreign-location evidence may exclude a
+ *   reconciled listing.
  * @param {boolean} [config.trustPageLangAttr=true] Whether to trust the CSB
  *   detail page's `<html lang>` / `xml:lang` attribute (`detail.language`,
  *   see `parseCsbDetailPage`) as the job's content language. Defaults to
@@ -608,11 +609,13 @@ export function createSuccessFactorsParser(config) {
     const listings = [];
     const seenIds = new Set();
     let startrow = 0;
-    let total = 0;
+    let total = null;
     let pages = 0;
-    while (true) {
+    while (total === null || listings.length < total) {
+      if (pages >= 200) {
+        throw new Error(`SuccessFactors CSB pagination exceeded the 200-page safety cap with ${listings.length}/${total ?? 'unknown'} listings`);
+      }
       pages += 1;
-      if (pages > 200) break; // hard stop safety
       // Build URL with optional extra search params (e.g. locationsearch=Switzerland)
       let url = `${baseUrl}/search/?startrow=${startrow}`;
       if (searchParams && typeof searchParams === 'object') {
@@ -625,63 +628,83 @@ export function createSuccessFactorsParser(config) {
       try {
         html = await fetchHtml(url);
       } catch (err) {
-        if (startrow === 0) {
-          throw new Error(`Failed to fetch ${url}: ${err?.message || err}`);
-        }
-        console.warn(`  ⚠️ Pagination failed at startrow=${startrow}: ${err?.message || err}`);
-        break;
+        throw new Error(`Failed to fetch SuccessFactors listing page at startrow=${startrow}: ${err?.message || err}`);
       }
       const pageRows = parseCsbSearchResults(html);
-      if (pageRows.length === 0) {
-        // Fetch succeeded but parsed to zero rows — could be genuine EOF or
-        // a challenge/error page rendered with a 200 status. Warn so a
-        // sustained pattern is visible, since we can't tell the two apart.
-        console.warn(`  ⚠️ startrow=${startrow}: parsed 0 rows — treating as end of pagination.`);
+      const pageTotal = extractCsbTotal(html);
+      if (!Number.isSafeInteger(pageTotal) || pageTotal < 0) {
+        throw new Error(`SuccessFactors CSB page at startrow=${startrow} omitted a valid source result total`);
       }
-      if (total === 0) total = extractCsbTotal(html) || 0;
-
-      let added = 0;
+      if (total !== null && pageTotal !== total) {
+        throw new Error(`SuccessFactors CSB source total changed during pagination: ${total} → ${pageTotal}`);
+      }
+      total = pageTotal;
+      if (total === 0) {
+        if (pageRows.length !== 0 || listings.length !== 0) {
+          throw new Error(`SuccessFactors CSB declared total=0 but returned ${pageRows.length} listings`);
+        }
+        return markAuthoritativeEmptySnapshot([], `${companyName} SuccessFactors CSB search page declared zero results`);
+      }
+      const expected = Math.min(PAGE_SIZE, total - listings.length);
+      if (pageRows.length !== expected) {
+        throw new Error(`SuccessFactors CSB page at startrow=${startrow} returned ${pageRows.length}/${expected} expected rows (total=${total})`);
+      }
       for (const r of pageRows) {
-        if (seenIds.has(r.jobId)) continue;
+        if (!r.jobId) throw new Error(`SuccessFactors CSB row on page startrow=${startrow} has no stable job ID`);
+        if (seenIds.has(r.jobId)) {
+          throw new Error(`SuccessFactors CSB pagination repeated job ID ${r.jobId} at startrow=${startrow}`);
+        }
         seenIds.add(r.jobId);
         listings.push(r);
-        added += 1;
       }
-      console.log(`  📄 startrow=${startrow}: +${added} (total seen so far: ${listings.length}${total ? `/${total}` : ''})`);
-
-      // Stop conditions:
-      if (added === 0) break;
-      if (total > 0 && listings.length >= total) break;
-      // CSB returns ALL jobs on the first page when total ≤ page-size; in that
-      // case `total` was already extracted and we stopped above. If the site
-      // didn't expose the counter, we paginate via PAGE_SIZE.
-      if (pageRows.length < PAGE_SIZE && total === 0) break;
+      console.log(`  📄 startrow=${startrow}: +${pageRows.length} (total seen so far: ${listings.length}/${total})`);
+      if (listings.length === total) break;
+      if (pageRows.length < PAGE_SIZE) {
+        throw new Error(`SuccessFactors CSB ended its page early at startrow=${startrow}: fetched ${listings.length}/${total}`);
+      }
 
       startrow += PAGE_SIZE;
       await new Promise((r) => setTimeout(r, DETAIL_DELAY_MS));
     }
 
+    if (total === null || listings.length !== total) {
+      throw new Error(`SuccessFactors CSB pagination incomplete: fetched ${listings.length}/${total ?? 'unknown'} listings`);
+    }
+
     if (!listings.length) {
-      console.warn(`⚠️ No listings found on ${baseUrl}/search/`);
-      return [];
+      throw new Error(`SuccessFactors CSB returned no listings without a source-declared zero result count on ${baseUrl}/search/`);
     }
     console.log(`  📋 Total listings discovered: ${listings.length}\n`);
 
     // Step 2 — fetch detail pages
     const jobs = [];
-    let withoutBody = 0;
+    let explicitlyForeignSkipped = 0;
     for (const listing of listings) {
-      const fullUrl = `${baseUrl}${listing.relUrl}`;
-      let detail = null;
-      try {
-        const detailHtml = await fetchHtml(fullUrl);
-        detail = parseCsbDetailPage(detailHtml);
-      } catch (err) {
-        console.warn(`  ⚠️ Detail fetch failed for ${listing.title} (${listing.jobId}): ${err?.message || err}`);
+      const title = (listing.title || '').trim();
+      if (!title) throw new Error(`SuccessFactors CSB listing ${listing.jobId} has no usable source title`);
+
+      const listingSegments = String(listing.location || '')
+        .split(',')
+        .slice(1)
+        .map((segment) => segment.trim());
+      const listingHasSwissCountry = isChCountry(listing.location)
+        || listingSegments.some((segment) => isChCountry(segment));
+      // Explicit foreign evidence is a permitted source partition. An
+      // unrecognized location remains an error later in resolution.
+      const listingHasExplicitForeignCountry = listingSegments.some((segment) =>
+        !normalizeCantonCode(segment)
+        && !isChCountry(segment)
+        && isLocationExplicitlyForeign(segment),
+      );
+      if (listingHasExplicitForeignCountry) {
+        console.warn(`  ⏭️ Skipping explicitly foreign listing location "${listing.location}": ${listing.title} (${listing.jobId})`);
+        explicitlyForeignSkipped += 1;
+        continue;
       }
 
-      const title = (detail?.title || listing.title || '').trim();
-      if (!title) continue;
+      const fullUrl = `${baseUrl}${listing.relUrl}`;
+      const detailHtml = await fetchHtml(fullUrl);
+      const detail = parseCsbDetailPage(detailHtml);
 
       // Resolve city: prefer detail.city, then first comma-segment of the
       // listing location. Drop country-name fallbacks like
@@ -702,26 +725,6 @@ export function createSuccessFactorsParser(config) {
         const first = stripHybridSuffix(listing.location.split(',')[0]);
         return COUNTRY_TOKEN.test(first) ? '' : first;
       })();
-      const listingSegments = String(listing.location || '')
-          .split(',')
-          .slice(1)
-          .map((segment) => segment.trim());
-      const listingHasSwissCountry = isChCountry(listing.location)
-        || listingSegments.some((segment) => isChCountry(segment));
-      // A detail page may omit `addressCountry` while the search row still
-      // exposes an explicit foreign country (e.g. `Zürich, Germany`). Do not
-      // let the Swiss-looking city win that negative evidence and infer a
-      // target canton. Canton-shaped tokens stay ambiguous here: `Epagny, FR`
-      // is a valid Swiss locality when the detail supplies CH evidence.
-      const listingHasExplicitForeignCountry = listingSegments.some((segment) =>
-        !normalizeCantonCode(segment)
-        && !isChCountry(segment)
-        && isLocationExplicitlyForeign(segment),
-      );
-      if (listingHasExplicitForeignCountry) {
-        console.warn(`  ⏭️ Skipping explicitly foreign listing location "${listing.location}": ${listing.title} (${listing.jobId})`);
-        continue;
-      }
       const sourceCountry = String(detail?.country || '').trim();
       // The Tecan tenant currently emits the non-standard country token "Sw"
       // on detail pages, while the listing row says "Switzerland". Accept it
@@ -732,8 +735,12 @@ export function createSuccessFactorsParser(config) {
         || (normalize(sourceCountry) === 'sw' && listingHasSwissCountry)
       ));
       if (sourceCountry && !detailHasSwissCountry) {
-        console.warn(`  ⏭️ Skipping non-CH detail location (${sourceCountry}) for ${listing.title} (${listing.jobId})`);
-        continue;
+        if (isLocationExplicitlyForeign(sourceCountry)) {
+          console.warn(`  ⏭️ Skipping explicitly foreign detail country (${sourceCountry}) for ${listing.title} (${listing.jobId})`);
+          explicitlyForeignSkipped += 1;
+          continue;
+        }
+        throw new Error(`SuccessFactors CSB listing ${listing.jobId} has an ambiguous detail country: ${sourceCountry}`);
       }
       // A two-segment listing such as "NotARealCity, FR" is not evidence that
       // FR is a Swiss canton. Normalize listing regions only after a detail or
@@ -744,11 +751,11 @@ export function createSuccessFactorsParser(config) {
         : '';
       const city = detailCity || listingCity;
       if (!city) {
-        console.warn(`  ⏭️ Skipping location without a city: ${listing.title} (${listing.jobId})`);
-        continue;
+        throw new Error(`SuccessFactors CSB listing ${listing.jobId} has no source-backed city`);
       }
       if (isLocationExplicitlyForeign(city)) {
         console.warn(`  ⏭️ Skipping explicitly foreign city "${city}": ${listing.title} (${listing.jobId})`);
+        explicitlyForeignSkipped += 1;
         continue;
       }
       // Keep source-backed Swiss localities that are absent from the BFS
@@ -762,8 +769,7 @@ export function createSuccessFactorsParser(config) {
           : ''
       );
       if (!canton) {
-        console.warn(`  ⏭️ Skipping location without a Swiss canton: ${city} — ${listing.title} (${listing.jobId})`);
-        continue;
+        throw new Error(`SuccessFactors CSB listing ${listing.jobId} has no source-backed Swiss canton for ${city}`);
       }
       // defaultPostalCode is the HQ CAP: only for a vacancy at the HQ (#9841).
       const postalCode = detail?.postalCode || hqPostalCodeForLocality(city, defaultCity, defaultPostalCode, defaultCanton);
@@ -779,9 +785,7 @@ export function createSuccessFactorsParser(config) {
       // not published: no invented brand summary, no thin page. Measured on
       // main (2026-09-29): 1 such row over the 14 tenants (helsana 1/54).
       if (!meetsSourceBodyFloor(description)) {
-        withoutBody += 1;
-        await new Promise((r) => setTimeout(r, DETAIL_DELAY_MS));
-        continue;
+        throw new Error(`SuccessFactors CSB detail page for ${listing.jobId} has no publishable source body`);
       }
 
       const publication = mergeSourcePostingDates(listing, detail || {});
@@ -835,13 +839,11 @@ export function createSuccessFactorsParser(config) {
         requirementsByLocale: { [sourceLang]: [] },
       };
 
-      // Optional caller-supplied filter: drop jobs that don't pass an
-      // employer-specific predicate (e.g. multi-country SF tenant restricted
-      // to CH). Applied AFTER detail fetch so the predicate can see the
-      // resolved city / location / language.
-      if (typeof acceptJob === 'function' && !acceptJob(job)) {
-        await new Promise((r) => setTimeout(r, DETAIL_DELAY_MS));
-        continue;
+      // Optional caller-supplied invariant check. Foreign postings have
+      // already been excluded only on explicit source evidence; another false
+      // result would hide a reconciled listing and therefore fails closed.
+      if (typeof acceptJob === 'function' && acceptJob(job) !== true) {
+        throw new Error(`SuccessFactors CSB acceptJob attempted to exclude reconciled listing ${listing.jobId} without explicit foreign-location evidence`);
       }
 
       jobs.push(job);
@@ -854,14 +856,20 @@ export function createSuccessFactorsParser(config) {
     const deduped = [];
     for (const job of jobs) {
       const k = job.url.toLowerCase();
-      if (seen.has(k)) continue;
+      if (seen.has(k)) throw new Error(`SuccessFactors CSB produced duplicate source URL ${job.url}`);
       seen.add(k);
       deduped.push(job);
     }
-    if (withoutBody > 0) {
-      console.log(`  ⏭️  ${withoutBody} listing(s) without a vacancy body on the detail page — not published.`);
-    }
     console.log(`\n📋 Total unique ${companyName} jobs: ${deduped.length}`);
+    if (deduped.length === 0) {
+      if (explicitlyForeignSkipped === listings.length) {
+        return markAuthoritativeEmptySnapshot(
+          [],
+          `${companyName} SuccessFactors CSB fully returned ${listings.length} listings and all had explicit foreign-location evidence`,
+        );
+      }
+      throw new Error(`SuccessFactors CSB produced no jobs from ${listings.length} reconciled listings without explicit foreign proof for every exclusion`);
+    }
     return deduped;
   }
 

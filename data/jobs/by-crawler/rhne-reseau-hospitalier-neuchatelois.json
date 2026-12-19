@@ -202,12 +202,12 @@
     },
     {
       "id": "rhne-reseau-hospitalier-neuchatelois-2c85a816bc74",
-      "slug": "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds",
+      "slug": "assistente-di-farmacia-all-80-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
       "slugByLocale": {
         "fr": "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds",
-        "it": "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds",
-        "en": "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds",
-        "de": "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds"
+        "it": "assistente-di-farmacia-all-80-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
+        "en": "pharmacy-assistant-80-fte-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
+        "de": "apothekenassistent-in-80-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds"
       },
       "company": "Réseau hospitalier neuchâtelois (RHNE)",
       "companyKey": "rhne-reseau-hospitalier-neuchatelois",
@@ -271,7 +271,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T01:59:59.163Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:59:59.163Z"
+      "firstSeenAt": "2026-12-19T01:59:59.163Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds"
+        ],
+        "en": [
+          "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds"
+        ],
+        "de": [
+          "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds"
+        ]
+      }
     },
     {
       "id": "rhne-reseau-hospitalier-neuchatelois-154cbfbff0a9",
@@ -873,12 +884,12 @@
     },
     {
       "id": "rhne-reseau-hospitalier-neuchatelois-9ff421cacadf",
-      "slug": "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de",
+      "slug": "tecnico-a-di-manutenzione-cvse-nord-al-100-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
       "slugByLocale": {
         "fr": "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de",
-        "it": "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de",
-        "en": "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de",
-        "de": "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de"
+        "it": "tecnico-a-di-manutenzione-cvse-nord-al-100-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
+        "en": "hvac-maintenance-technician-north-full-time-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
+        "de": "techniker-in-fur-hlkse-wartung-nord-100-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds"
       },
       "company": "Réseau hospitalier neuchâtelois (RHNE)",
       "companyKey": "rhne-reseau-hospitalier-neuchatelois",
@@ -942,16 +953,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:59:39.806Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:59:39.806Z"
+      "firstSeenAt": "2026-12-19T01:59:39.806Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de"
+        ],
+        "en": [
+          "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de"
+        ],
+        "de": [
+          "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de"
+        ]
+      }
     },
     {
       "id": "rhne-reseau-hospitalier-neuchatelois-10a020caadfd",
-      "slug": "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel",
+      "slug": "contabile-al-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
       "slugByLocale": {
         "fr": "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel",
-        "it": "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel",
-        "en": "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel",
-        "de": "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+        "it": "contabile-al-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
+        "en": "100-accountant-reseau-hospitalier-neuchatelois-rhne-neuchatel",
+        "de": "buchhalterin-mit-100-pensum-reseau-hospitalier-neuchatelois-rhne-neuchatel"
       },
       "company": "Réseau hospitalier neuchâtelois (RHNE)",
       "companyKey": "rhne-reseau-hospitalier-neuchatelois",
@@ -1015,7 +1037,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T01:59:37.197Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:59:37.197Z"
+      "firstSeenAt": "2026-12-19T01:59:37.197Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+        ],
+        "en": [
+          "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+        ],
+        "de": [
+          "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+        ]
+      }
     },
     {
       "id": "rhne-reseau-hospitalier-neuchatelois-6f13d70f0c37",

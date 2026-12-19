@@ -12264,12 +12264,12 @@
     },
     {
       "id": "roche-543e91f24f41",
-      "slug": "intern-in-ai-for-genomics-and-drug-safety-basel-10-12-months-roche-ch",
+      "slug": "tirocinante-in-ia-per-la-genomica-e-la-sicurezza-dei-farmaci-basilea-10-12-mesi-roche-basel",
       "slugByLocale": {
         "en": "intern-in-ai-for-genomics-and-drug-safety-basel-10-12-months-roche-ch",
-        "it": "intern-in-ai-for-genomics-and-drug-safety-basel-10-12-months-roche-ch",
-        "de": "intern-in-ai-for-genomics-and-drug-safety-basel-10-12-months-roche-ch",
-        "fr": "intern-in-ai-for-genomics-and-drug-safety-basel-10-12-months-roche-ch"
+        "it": "tirocinante-in-ia-per-la-genomica-e-la-sicurezza-dei-farmaci-basilea-10-12-mesi-roche-basel",
+        "de": "praktikum-im-bereich-ki-fur-genomik-und-arzneimittelsicherheit-basel-10-12-monate-roche-basel",
+        "fr": "stagiaire-en-ia-pour-la-genomique-et-la-securite-des-medicaments-bale-10-12-mois-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12332,16 +12332,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T00:59:21.888Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:59:21.888Z"
+      "firstSeenAt": "2026-12-19T00:59:21.888Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "intern-in-ai-for-genomics-and-drug-safety-basel-10-12-months-roche-ch"
+        ],
+        "de": [
+          "intern-in-ai-for-genomics-and-drug-safety-basel-10-12-months-roche-ch"
+        ],
+        "fr": [
+          "intern-in-ai-for-genomics-and-drug-safety-basel-10-12-months-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-1efd42e97fc5",
-      "slug": "clinical-decision-support-roche-ch",
+      "slug": "supporto-alle-decisioni-cliniche-roche-rotkreuz",
       "slugByLocale": {
         "en": "clinical-decision-support-roche-ch",
-        "it": "clinical-decision-support-roche-ch",
-        "de": "clinical-decision-support-roche-ch",
-        "fr": "clinical-decision-support-roche-ch"
+        "it": "supporto-alle-decisioni-cliniche-roche-rotkreuz",
+        "de": "klinische-entscheidungsunterstutzung-roche-rotkreuz",
+        "fr": "aide-a-la-decision-clinique-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12404,16 +12415,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T00:59:21.244Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:59:21.244Z"
+      "firstSeenAt": "2026-12-19T00:59:21.244Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "clinical-decision-support-roche-ch"
+        ],
+        "de": [
+          "clinical-decision-support-roche-ch"
+        ],
+        "fr": [
+          "clinical-decision-support-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-dcaab23c32f2",
-      "slug": "global-patient-experience-reach-lead-obesity-roche-ch",
+      "slug": "responsabile-globale-dell-esperienza-e-della-copertura-dei-pazienti-obesita-roche-basel",
       "slugByLocale": {
         "en": "global-patient-experience-reach-lead-obesity-roche-ch",
-        "it": "global-patient-experience-reach-lead-obesity-roche-ch",
-        "de": "global-patient-experience-reach-lead-obesity-roche-ch",
-        "fr": "global-patient-experience-reach-lead-obesity-roche-ch"
+        "it": "responsabile-globale-dell-esperienza-e-della-copertura-dei-pazienti-obesita-roche-basel",
+        "de": "leitung-fur-globale-patientenerfahrung-und-reichweite-im-bereich-adipositas-roche-basel",
+        "fr": "responsable-mondial-de-l-experience-et-de-la-portee-aupres-des-patients-obesite-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12476,16 +12498,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T00:59:20.827Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:59:20.827Z"
+      "firstSeenAt": "2026-12-19T00:59:20.827Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-patient-experience-reach-lead-obesity-roche-ch"
+        ],
+        "de": [
+          "global-patient-experience-reach-lead-obesity-roche-ch"
+        ],
+        "fr": [
+          "global-patient-experience-reach-lead-obesity-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-66884ccf3d00",
-      "slug": "early-development-expert-roche-ch",
+      "slug": "esperto-di-sviluppo-nelle-fasi-iniziali-roche-rotkreuz",
       "slugByLocale": {
         "en": "early-development-expert-roche-ch",
-        "it": "early-development-expert-roche-ch",
-        "de": "early-development-expert-roche-ch",
-        "fr": "early-development-expert-roche-ch"
+        "it": "esperto-di-sviluppo-nelle-fasi-iniziali-roche-rotkreuz",
+        "de": "fachkraft-fur-fruhe-entwicklung-roche-rotkreuz",
+        "fr": "expert-en-developpement-precoce-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12548,16 +12581,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T00:59:20.242Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:59:20.242Z"
+      "firstSeenAt": "2026-12-19T00:59:20.242Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "early-development-expert-roche-ch"
+        ],
+        "de": [
+          "early-development-expert-roche-ch"
+        ],
+        "fr": [
+          "early-development-expert-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-ded68ee803d2",
-      "slug": "packaging-distribution-engineer-temporary-digital-twins-iot-cold-chain-roche-ch",
+      "slug": "ingegnere-di-confezionamento-e-distribuzione-temporaneo-gemelli-digitali-iot-e-catena-del-freddo-roche-basel",
       "slugByLocale": {
         "en": "packaging-distribution-engineer-temporary-digital-twins-iot-cold-chain-roche-ch",
-        "it": "packaging-distribution-engineer-temporary-digital-twins-iot-cold-chain-roche-ch",
-        "de": "packaging-distribution-engineer-temporary-digital-twins-iot-cold-chain-roche-ch",
-        "fr": "packaging-distribution-engineer-temporary-digital-twins-iot-cold-chain-roche-ch"
+        "it": "ingegnere-di-confezionamento-e-distribuzione-temporaneo-gemelli-digitali-iot-e-catena-del-freddo-roche-basel",
+        "de": "ingenieur-fur-verpackung-und-distribution-befristet-digitale-zwillinge-iot-kuhlkette-roche-basel",
+        "fr": "ingenieur-emballage-et-distribution-poste-temporaire-jumeaux-numeriques-iot-et-chaine-du-froid-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12620,16 +12664,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T00:59:19.805Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:59:19.805Z"
+      "firstSeenAt": "2026-12-19T00:59:19.805Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "packaging-distribution-engineer-temporary-digital-twins-iot-cold-chain-roche-ch"
+        ],
+        "de": [
+          "packaging-distribution-engineer-temporary-digital-twins-iot-cold-chain-roche-ch"
+        ],
+        "fr": [
+          "packaging-distribution-engineer-temporary-digital-twins-iot-cold-chain-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-97fc7a6b049c",
-      "slug": "digital-health-mobile-sensor-data-platform-lead-roche-ch",
+      "slug": "responsabile-della-piattaforma-di-dati-dei-sensori-mobili-per-la-salute-digitale-roche-basel",
       "slugByLocale": {
         "en": "digital-health-mobile-sensor-data-platform-lead-roche-ch",
-        "it": "digital-health-mobile-sensor-data-platform-lead-roche-ch",
-        "de": "digital-health-mobile-sensor-data-platform-lead-roche-ch",
-        "fr": "digital-health-mobile-sensor-data-platform-lead-roche-ch"
+        "it": "responsabile-della-piattaforma-di-dati-dei-sensori-mobili-per-la-salute-digitale-roche-basel",
+        "de": "leitung-der-plattform-fur-mobile-sensordaten-im-bereich-digitale-gesundheit-roche-basel",
+        "fr": "responsable-de-la-plateforme-de-donnees-de-capteurs-mobiles-en-sante-numerique-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12692,16 +12747,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T00:59:19.360Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:59:19.360Z"
+      "firstSeenAt": "2026-12-19T00:59:19.360Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "digital-health-mobile-sensor-data-platform-lead-roche-ch"
+        ],
+        "de": [
+          "digital-health-mobile-sensor-data-platform-lead-roche-ch"
+        ],
+        "fr": [
+          "digital-health-mobile-sensor-data-platform-lead-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-666ca67ad440",
-      "slug": "lab-head-principal-scientist-analytical-development-quality-control-roche-ch",
+      "slug": "responsabile-di-laboratorio-scienziato-principale-sviluppo-analitico-e-controllo-qualita-roche-basel",
       "slugByLocale": {
         "en": "lab-head-principal-scientist-analytical-development-quality-control-roche-ch",
-        "it": "lab-head-principal-scientist-analytical-development-quality-control-roche-ch",
-        "de": "lab-head-principal-scientist-analytical-development-quality-control-roche-ch",
-        "fr": "lab-head-principal-scientist-analytical-development-quality-control-roche-ch"
+        "it": "responsabile-di-laboratorio-scienziato-principale-sviluppo-analitico-e-controllo-qualita-roche-basel",
+        "de": "laborleitung-leitende-wissenschaftliche-fachkraft-analytische-entwicklung-und-qualitatskontrolle-roche-basel",
+        "fr": "responsable-de-laboratoire-scientifique-principal-developpement-analytique-et-controle-qualite-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12764,16 +12830,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T00:59:18.939Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:59:18.939Z"
+      "firstSeenAt": "2026-12-19T00:59:18.939Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lab-head-principal-scientist-analytical-development-quality-control-roche-ch"
+        ],
+        "de": [
+          "lab-head-principal-scientist-analytical-development-quality-control-roche-ch"
+        ],
+        "fr": [
+          "lab-head-principal-scientist-analytical-development-quality-control-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-917b9d462438",
-      "slug": "global-strategic-insights-manager-roche-information-solutions-roche-ch",
+      "slug": "responsabile-globale-degli-insight-strategici-roche-information-solutions-roche-rotkreuz",
       "slugByLocale": {
         "en": "global-strategic-insights-manager-roche-information-solutions-roche-ch",
-        "it": "global-strategic-insights-manager-roche-information-solutions-roche-ch",
+        "it": "responsabile-globale-degli-insight-strategici-roche-information-solutions-roche-rotkreuz",
         "de": "global-strategic-insights-manager-roche-information-solutions-roche-ch",
-        "fr": "global-strategic-insights-manager-roche-information-solutions-roche-ch"
+        "fr": "responsable-mondial-des-etudes-strategiques-roche-information-solutions-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12836,16 +12913,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T00:59:18.452Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:59:18.452Z"
+      "firstSeenAt": "2026-12-19T00:59:18.452Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-strategic-insights-manager-roche-information-solutions-roche-ch"
+        ],
+        "fr": [
+          "global-strategic-insights-manager-roche-information-solutions-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-c38f83e4ecbd",
-      "slug": "global-insights-solution-manager-marketing-performance-insights-roche-ch",
+      "slug": "responsabile-globale-delle-soluzioni-di-insight-insight-sulle-performance-di-marketing-roche-rotkreuz",
       "slugByLocale": {
         "en": "global-insights-solution-manager-marketing-performance-insights-roche-ch",
-        "it": "global-insights-solution-manager-marketing-performance-insights-roche-ch",
-        "de": "global-insights-solution-manager-marketing-performance-insights-roche-ch",
-        "fr": "global-insights-solution-manager-marketing-performance-insights-roche-ch"
+        "it": "responsabile-globale-delle-soluzioni-di-insight-insight-sulle-performance-di-marketing-roche-rotkreuz",
+        "de": "globaler-insights-losungsmanager-marketing-performance-insights-roche-rotkreuz",
+        "fr": "responsable-mondial-des-solutions-d-etudes-etudes-de-la-performance-marketing-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12908,16 +12993,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T00:59:18.017Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:59:18.017Z"
+      "firstSeenAt": "2026-12-19T00:59:18.017Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-insights-solution-manager-marketing-performance-insights-roche-ch"
+        ],
+        "de": [
+          "global-insights-solution-manager-marketing-performance-insights-roche-ch"
+        ],
+        "fr": [
+          "global-insights-solution-manager-marketing-performance-insights-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-34520737b649",
-      "slug": "global-commercial-marketing-lead-alzheimer-roche-ch",
+      "slug": "responsabile-globale-del-marketing-commerciale-alzheimer-roche-basel",
       "slugByLocale": {
         "en": "global-commercial-marketing-lead-alzheimer-roche-ch",
-        "it": "global-commercial-marketing-lead-alzheimer-roche-ch",
-        "de": "global-commercial-marketing-lead-alzheimer-roche-ch",
-        "fr": "global-commercial-marketing-lead-alzheimer-roche-ch"
+        "it": "responsabile-globale-del-marketing-commerciale-alzheimer-roche-basel",
+        "de": "globale-leitung-fur-kommerzielles-marketing-alzheimer-roche-basel",
+        "fr": "responsable-du-marketing-commercial-mondial-maladie-d-alzheimer-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12980,16 +13076,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T00:59:17.610Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:59:17.610Z"
+      "firstSeenAt": "2026-12-19T00:59:17.610Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-commercial-marketing-lead-alzheimer-roche-ch"
+        ],
+        "de": [
+          "global-commercial-marketing-lead-alzheimer-roche-ch"
+        ],
+        "fr": [
+          "global-commercial-marketing-lead-alzheimer-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-99b47f56ce23",
-      "slug": "international-product-manager-infectious-diseases-rbss-roche-ch",
+      "slug": "responsabile-internazionale-di-prodotto-malattie-infettive-rbss-roche-rotkreuz",
       "slugByLocale": {
         "en": "international-product-manager-infectious-diseases-rbss-roche-ch",
-        "it": "international-product-manager-infectious-diseases-rbss-roche-ch",
-        "de": "international-product-manager-infectious-diseases-rbss-roche-ch",
-        "fr": "international-product-manager-infectious-diseases-rbss-roche-ch"
+        "it": "responsabile-internazionale-di-prodotto-malattie-infettive-rbss-roche-rotkreuz",
+        "de": "internationaler-produktmanager-infektionskrankheiten-rbss-roche-rotkreuz",
+        "fr": "chef-de-produit-international-maladies-infectieuses-rbss-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -13052,7 +13159,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T00:59:17.202Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:59:17.202Z"
+      "firstSeenAt": "2026-12-19T00:59:17.202Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "international-product-manager-infectious-diseases-rbss-roche-ch"
+        ],
+        "de": [
+          "international-product-manager-infectious-diseases-rbss-roche-ch"
+        ],
+        "fr": [
+          "international-product-manager-infectious-diseases-rbss-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-4c29421969f2",
@@ -13136,12 +13254,12 @@
     },
     {
       "id": "roche-7983f4c4433f",
-      "slug": "head-data-asset-and-global-biobank-strategy-roche-ch",
+      "slug": "responsabile-strategia-degli-asset-di-dati-e-della-biobanca-globale-roche-basel",
       "slugByLocale": {
         "en": "head-data-asset-and-global-biobank-strategy-roche-ch",
-        "it": "head-data-asset-and-global-biobank-strategy-roche-ch",
-        "de": "head-data-asset-and-global-biobank-strategy-roche-ch",
-        "fr": "head-data-asset-and-global-biobank-strategy-roche-ch"
+        "it": "responsabile-strategia-degli-asset-di-dati-e-della-biobanca-globale-roche-basel",
+        "de": "leitung-daten-asset-und-globale-biobankstrategie-roche-basel",
+        "fr": "responsable-strategie-mondiale-des-actifs-de-donnees-et-des-biobanques-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -13204,7 +13322,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T00:59:16.274Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:59:16.274Z"
+      "firstSeenAt": "2026-12-19T00:59:16.274Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-data-asset-and-global-biobank-strategy-roche-ch"
+        ],
+        "de": [
+          "head-data-asset-and-global-biobank-strategy-roche-ch"
+        ],
+        "fr": [
+          "head-data-asset-and-global-biobank-strategy-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-37094f560e09",

@@ -179,12 +179,12 @@
     },
     {
       "id": "kone-f1c399100669",
-      "slug": "servicetechniker-in-aufzuge-region-luzern-kone-bruttisellen",
+      "slug": "tecnico-a-di-assistenza-ascensori-regione-di-lucerna-kone-bruttisellen",
       "slugByLocale": {
         "de": "servicetechniker-in-aufzuge-region-luzern-kone-ch",
-        "it": "servicetechniker-in-aufzuge-region-luzern-kone-bruttisellen",
-        "en": "servicetechniker-in-aufzuge-region-luzern-kone-ch",
-        "fr": "servicetechniker-in-aufzuge-region-luzern-kone-ch"
+        "it": "tecnico-a-di-assistenza-ascensori-regione-di-lucerna-kone-bruttisellen",
+        "en": "elevator-service-technician-lucerne-region-kone-bruttisellen",
+        "fr": "technicien-ne-de-service-en-ascenseurs-region-de-lucerne-kone-bruttisellen"
       },
       "company": "KONE",
       "companyKey": "kone",
@@ -232,11 +232,19 @@
       "jobReqId": "R0666713",
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-in-aufzuge-region-luzern-kone-ch",
+          "servicetechniker-in-aufzuge-region-luzern-kone-bruttisellen"
+        ],
+        "en": [
+          "servicetechniker-in-aufzuge-region-luzern-kone-ch"
+        ],
+        "fr": [
           "servicetechniker-in-aufzuge-region-luzern-kone-ch"
         ]
       },
       "previousSlugs": [
-        "servicetechniker-in-aufzuge-region-luzern-kone-ch"
+        "servicetechniker-in-aufzuge-region-luzern-kone-ch",
+        "servicetechniker-in-aufzuge-region-luzern-kone-bruttisellen"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -351,12 +359,12 @@
     },
     {
       "id": "kone-784d63b3dd52",
-      "slug": "reparateur-trice-ascenseurs-region-valais-vaud-kone-ch",
+      "slug": "riparatore-riparatrice-di-ascensori-regione-vallese-vaud-kone-sion",
       "slugByLocale": {
         "fr": "reparateur-trice-ascenseurs-region-valais-vaud-kone-ch",
-        "it": "reparateur-trice-ascenseurs-region-valais-vaud-kone-ch",
-        "en": "reparateur-trice-ascenseurs-region-valais-vaud-kone-ch",
-        "de": "reparateur-trice-ascenseurs-region-valais-vaud-kone-ch"
+        "it": "riparatore-riparatrice-di-ascensori-regione-vallese-vaud-kone-sion",
+        "en": "elevator-repair-technician-valais-vaud-region-kone-sion",
+        "de": "aufzugsreparateur-in-region-wallis-waadt-kone-sion"
       },
       "company": "KONE",
       "companyKey": "kone",
@@ -420,7 +428,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T00:05:25.504Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:05:25.504Z"
+      "firstSeenAt": "2026-12-19T00:05:25.504Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "reparateur-trice-ascenseurs-region-valais-vaud-kone-ch"
+        ],
+        "en": [
+          "reparateur-trice-ascenseurs-region-valais-vaud-kone-ch"
+        ],
+        "de": [
+          "reparateur-trice-ascenseurs-region-valais-vaud-kone-ch"
+        ]
+      }
     },
     {
       "id": "kone-6d06cdb6c928",

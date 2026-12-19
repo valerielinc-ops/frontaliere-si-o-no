@@ -18289,12 +18289,12 @@
     },
     {
       "id": "usz-ca0ded08b635",
-      "slug": "spezialpflege-berufsbildner-in-pflege-per-la-internistisch-gefuhrte-interdisziplinare-imc-70-100-universitatsspital-zurich-usz-zurich",
+      "slug": "assistenza-specialistica-formatore-formatrice-in-cure-infermieristiche-per-l-imc-interdisciplinare-diretta-dalla",
       "slugByLocale": {
         "de": "spezialpflege-berufsbildner-in-pflege-fur-die-internistisch-gefuhrte-interdisziplinare-imc",
-        "it": "spezialpflege-berufsbildner-in-pflege-per-la-internistisch-gefuhrte-interdisziplinare-imc-70-100-universitatsspital-zurich-usz-zurich",
-        "en": "spezialpflege-berufsbildner-in-pflege-fur-die-internistisch-gefuhrte-interdisziplinare-imc",
-        "fr": "spezialpflege-berufsbildner-in-pflege-fur-die-internistisch-gefuhrte-interdisziplinare-imc"
+        "it": "assistenza-specialistica-formatore-formatrice-in-cure-infermieristiche-per-l-imc-interdisciplinare-diretta-dalla",
+        "en": "specialist-nursing-nursing-educator-for-the-internal-medicine-led-interdisciplinary-imc-70-100-universitatsspital-zurich",
+        "fr": "soins-specialises-formateur-rice-en-soins-infirmiers-pour-l-imc-interdisciplinaire-geree-par-la-medecine-interne-70-100"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18342,11 +18342,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "spezialpflege-berufsbildner-in-pflege-fur-die-internistisch-gefuhrte-interdisziplinare-imc",
+          "spezialpflege-berufsbildner-in-pflege-per-la-internistisch-gefuhrte-interdisziplinare-imc-70-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "spezialpflege-berufsbildner-in-pflege-fur-die-internistisch-gefuhrte-interdisziplinare-imc"
+        ],
+        "fr": [
           "spezialpflege-berufsbildner-in-pflege-fur-die-internistisch-gefuhrte-interdisziplinare-imc"
         ]
       },
       "previousSlugs": [
-        "spezialpflege-berufsbildner-in-pflege-fur-die-internistisch-gefuhrte-interdisziplinare-imc"
+        "spezialpflege-berufsbildner-in-pflege-fur-die-internistisch-gefuhrte-interdisziplinare-imc",
+        "spezialpflege-berufsbildner-in-pflege-per-la-internistisch-gefuhrte-interdisziplinare-imc-70-100-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -18369,12 +18377,12 @@
     },
     {
       "id": "usz-31093efe50db",
-      "slug": "medizinstudierende-r-per-das-forschungsprojekt-intuitive-universitatsspital-zurich-usz-zurich",
+      "slug": "studente-ssa-di-medicina-per-il-progetto-di-ricerca-intuitive-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "medizinstudierende-r-fur-das-forschungsprojekt-intuitive-usz-ch",
-        "it": "medizinstudierende-r-per-das-forschungsprojekt-intuitive-universitatsspital-zurich-usz-zurich",
-        "en": "medizinstudierende-r-fur-das-forschungsprojekt-intuitive-usz-ch",
-        "fr": "medizinstudierende-r-fur-das-forschungsprojekt-intuitive-usz-ch"
+        "it": "studente-ssa-di-medicina-per-il-progetto-di-ricerca-intuitive-universitatsspital-zurich-usz-zurich",
+        "en": "medical-student-for-the-intuitive-research-project-universitatsspital-zurich-usz-zurich",
+        "fr": "etudiant-e-en-medecine-pour-le-projet-de-recherche-intuitive-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18422,11 +18430,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "medizinstudierende-r-fur-das-forschungsprojekt-intuitive-usz-ch",
+          "medizinstudierende-r-per-das-forschungsprojekt-intuitive-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "medizinstudierende-r-fur-das-forschungsprojekt-intuitive-usz-ch"
+        ],
+        "fr": [
           "medizinstudierende-r-fur-das-forschungsprojekt-intuitive-usz-ch"
         ]
       },
       "previousSlugs": [
-        "medizinstudierende-r-fur-das-forschungsprojekt-intuitive-usz-ch"
+        "medizinstudierende-r-fur-das-forschungsprojekt-intuitive-usz-ch",
+        "medizinstudierende-r-per-das-forschungsprojekt-intuitive-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,

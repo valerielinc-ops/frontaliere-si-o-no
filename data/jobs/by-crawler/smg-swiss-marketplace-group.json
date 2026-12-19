@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "smg-swiss-marketplace-group-20fe130e1733",
-      "slug": "senior-valuation-services-manager-f-m-d-100-hybrid-working-model-lausanne-smg-swiss",
+      "slug": "responsabile-senior-dei-servizi-di-valutazione-m-f-d-100-modalita-di-lavoro-ibrida-lausanne-smg-swiss-marketplace-group",
       "slugByLocale": {
         "fr": "senior-valuation-services-manager-f-m-d-100-hybrid-working-model-lausanne-smg-swiss",
-        "it": "senior-valuation-services-manager-f-m-d-100-hybrid-working-model-lausanne-smg-swiss",
+        "it": "responsabile-senior-dei-servizi-di-valutazione-m-f-d-100-modalita-di-lavoro-ibrida-lausanne-smg-swiss-marketplace-group",
         "en": "senior-valuation-services-manager-f-m-d-100-hybrid-working-model-lausanne-smg-swiss",
-        "de": "senior-valuation-services-manager-f-m-d-100-hybrid-working-model-lausanne-smg-swiss"
+        "de": "senior-manager-fur-bewertungsdienstleistungen-m-w-d-100-hybrides-arbeitsmodell-lausanne-smg-swiss-marketplace-group"
       },
       "company": "SMG Swiss Marketplace Group",
       "companyKey": "smg-swiss-marketplace-group",
@@ -73,7 +73,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:03:08.670Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:03:08.670Z"
+      "firstSeenAt": "2026-12-19T00:03:08.670Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-valuation-services-manager-f-m-d-100-hybrid-working-model-lausanne-smg-swiss"
+        ],
+        "de": [
+          "senior-valuation-services-manager-f-m-d-100-hybrid-working-model-lausanne-smg-swiss"
+        ]
+      }
     },
     {
       "id": "smg-swiss-marketplace-group-7fb8e0426c9b",
@@ -621,12 +629,12 @@
     },
     {
       "id": "smg-swiss-marketplace-group-9dcf97e15b98",
-      "slug": "head-of-corporate-communication-public-affairs-f-m-d-80-100-hybrid-working-model-zurich",
+      "slug": "responsabile-della-comunicazione-aziendale-e-degli-affari-pubblici-f-m-d-80-100-modello-di-lavoro-ibrido-zurigo-smg",
       "slugByLocale": {
         "en": "head-of-corporate-communication-public-affairs-f-m-d-80-100-hybrid-working-model-zurich",
-        "it": "head-of-corporate-communication-public-affairs-f-m-d-80-100-hybrid-working-model-zurich",
-        "de": "head-of-corporate-communication-public-affairs-f-m-d-80-100-hybrid-working-model-zurich",
-        "fr": "head-of-corporate-communication-public-affairs-f-m-d-80-100-hybrid-working-model-zurich"
+        "it": "responsabile-della-comunicazione-aziendale-e-degli-affari-pubblici-f-m-d-80-100-modello-di-lavoro-ibrido-zurigo-smg",
+        "de": "leitung-unternehmenskommunikation-public-affairs-w-m-d-80-100-hybrides-arbeitsmodell-zurich-smg-swiss-marketplace-group",
+        "fr": "responsable-de-la-communication-d-entreprise-et-des-affaires-publiques-f-m-d-80-100-modele-de-travail-hybride-zurich-smg"
       },
       "company": "SMG Swiss Marketplace Group",
       "companyKey": "smg-swiss-marketplace-group",
@@ -689,7 +697,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T00:03:08.634Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:03:08.634Z"
+      "firstSeenAt": "2026-12-19T00:03:08.634Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-of-corporate-communication-public-affairs-f-m-d-80-100-hybrid-working-model-zurich"
+        ],
+        "de": [
+          "head-of-corporate-communication-public-affairs-f-m-d-80-100-hybrid-working-model-zurich"
+        ],
+        "fr": [
+          "head-of-corporate-communication-public-affairs-f-m-d-80-100-hybrid-working-model-zurich"
+        ]
+      }
     },
     {
       "id": "smg-swiss-marketplace-group-e929c0c1d289",
@@ -698,7 +717,7 @@
         "fr": "valuation-services-analyst-f-m-d-100-hybrid-working-model-lausanne-smg-swiss-marketplace",
         "it": "valuation-services-analyst-f-m-d-100-hybrid-working-model-lausanne-smg-swiss-marketplace",
         "en": "valuation-services-analyst-f-m-d-100-hybrid-working-model-lausanne-smg-swiss-marketplace",
-        "de": "valuation-services-analyst-f-m-d-100-hybrid-working-model-lausanne-smg-swiss-marketplace"
+        "de": "analyst-fur-bewertungsdienstleistungen-m-w-d-100-hybrides-arbeitsmodell-lausanne-smg-swiss-marketplace-group-lausanne"
       },
       "company": "SMG Swiss Marketplace Group",
       "companyKey": "smg-swiss-marketplace-group",
@@ -761,7 +780,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:03:08.624Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:03:08.624Z"
+      "firstSeenAt": "2026-12-19T00:03:08.624Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "valuation-services-analyst-f-m-d-100-hybrid-working-model-lausanne-smg-swiss-marketplace"
+        ]
+      }
     },
     {
       "id": "smg-swiss-marketplace-group-37f09b367175",

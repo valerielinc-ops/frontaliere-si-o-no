@@ -153,7 +153,9 @@ export async function fetchAllKlinikSusenbergJobs() {
   const html = await fetchHtml(CAREER_URL);
   const rows = parseSusenbergJobsPage(html);
   console.log(`  ✓ ${rows.length} job PDFs discovered`);
-  if (!rows.length) return [];
+  if (!rows.length) {
+    throw new Error('Klinik Susenberg career page returned no recognized job PDFs and no source-proven empty state');
+  }
 
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 30000;
   const jobs = [];

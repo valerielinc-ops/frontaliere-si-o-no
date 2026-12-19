@@ -27,6 +27,7 @@ import { readJsonFile } from './read-large-json.mjs';
 import { CRAWLER_GRACE_PERIOD_MAX_MISSES } from './crawler-grace-policy.mjs';
 import { CRAWLER_FETCH_FAILURE_OUTCOMES } from './crawler-fetch-outcome.mjs';
 import { chargeMiss } from './crawler-miss-accounting.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -3822,54 +3823,49 @@ function extractGenericAtsListingUrls(html, baseUrl) {
   return [...out];
 }
 
-function extractSitemapUrls(xml) {
+async function extractSitemapUrlsRobust(xml = '') {
+  const source = String(xml || '');
+  const parserModule = await getFastXmlParserModule();
+  if (!parserModule?.XMLParser || !parserModule?.XMLValidator) {
+    throw new Error('strict XML parser unavailable for sitemap discovery');
+  }
+  const validation = parserModule.XMLValidator.validate(source);
+  if (validation !== true) {
+    throw new Error(`invalid sitemap XML: ${validation?.err?.msg || 'validation failed'}`);
+  }
+  const parser = new parserModule.XMLParser({
+    ignoreAttributes: true,
+    trimValues: true,
+    parseTagValue: false,
+    processEntities: true,
+  });
+  const parsed = parser.parse(source);
+  const isUrlSet = parsed?.urlset && typeof parsed.urlset === 'object';
+  const isSitemapIndex = parsed?.sitemapindex && typeof parsed.sitemapindex === 'object';
+  if (!isUrlSet && !isSitemapIndex) throw new Error('sitemap XML has no urlset or sitemapindex root');
+
+  const nodes = isUrlSet ? parsed.urlset.url : parsed.sitemapindex.sitemap;
+  const entries = nodes === undefined ? [] : (Array.isArray(nodes) ? nodes : [nodes]);
   const out = [];
-  const rx = /<loc>([^<]+)<\/loc>/gi;
-  let m;
-  while ((m = rx.exec(xml)) !== null) {
-    const u = tryUrl(m[1]);
-    if (u) out.push(u);
+  for (const node of entries) {
+    const raw = normalizeSpace(node?.loc || '');
+    const loc = tryUrl(raw);
+    if (!raw || !loc) throw new Error('sitemap XML contains a missing or invalid loc');
+    out.push(loc);
   }
   return out;
-}
-
-async function extractSitemapUrlsRobust(xml = '') {
-  const fallback = extractSitemapUrls(xml);
-  const parserModule = await getFastXmlParserModule();
-  if (!parserModule?.XMLParser) return fallback;
-  try {
-    const parser = new parserModule.XMLParser({
-      ignoreAttributes: true,
-      trimValues: true,
-      parseTagValue: false,
-      processEntities: true,
-    });
-    const parsed = parser.parse(xml);
-    const out = [];
-    const collectLocs = (nodes) => {
-      if (!nodes) return;
-      const arr = Array.isArray(nodes) ? nodes : [nodes];
-      for (const node of arr) {
-        const loc = tryUrl(normalizeSpace(node?.loc || ''));
-        if (loc) out.push(loc);
-      }
-    };
-    collectLocs(parsed?.urlset?.url);
-    collectLocs(parsed?.sitemapindex?.sitemap);
-    if (out.length > 0) return out;
-  } catch {
-    // fallback below
-  }
-  return fallback;
 }
 
 async function discoverSitemapUrlsFromRobots(companyWebsite) {
   const out = new Set();
   const robotsUrl = tryUrl('/robots.txt', companyWebsite);
-  if (!robotsUrl) return out;
+  if (!robotsUrl) return { urls: out, sourceFetchFailures: 0 };
   try {
     const res = await fetchWithTimeout(robotsUrl, { headers: { Accept: 'text/plain,*/*' } });
-    if (!res.ok) return out;
+    // A missing robots file is a valid absence. Other HTTP failures can hide
+    // sitemap URLs, so stale-pruning must not treat this host as fully seen.
+    if (res.status === 404 || res.status === 410) return { urls: out, sourceFetchFailures: 0 };
+    if (!res.ok) return { urls: out, sourceFetchFailures: 1 };
     const body = await res.text();
     for (const line of body.split(/\r?\n/)) {
       const trimmed = normalizeSpace(line);
@@ -3879,15 +3875,15 @@ async function discoverSitemapUrlsFromRobots(companyWebsite) {
       if (sitemapUrl) out.add(sitemapUrl);
     }
   } catch {
-    // ignore robots.txt failures
+    return { urls: out, sourceFetchFailures: 1 };
   }
-  return out;
+  return { urls: out, sourceFetchFailures: 0 };
 }
 
 async function discoverCareerUrlsFromSitemap(companyWebsite) {
   const out = new Set();
   const root = tryUrl('/', companyWebsite);
-  if (!root) return out;
+  if (!root) return { urls: out, sourceFetchFailures: 0 };
   const queue = [];
   const seenSitemaps = new Set();
   const enqueueSitemap = (value) => {
@@ -3899,8 +3895,9 @@ async function discoverCareerUrlsFromSitemap(companyWebsite) {
 
   enqueueSitemap('sitemap.xml');
   enqueueSitemap('sitemap_index.xml');
-  const robotsSitemaps = await discoverSitemapUrlsFromRobots(root);
-  for (const url of robotsSitemaps) enqueueSitemap(url);
+  const robotsDiscovery = await discoverSitemapUrlsFromRobots(root);
+  let sourceFetchFailures = robotsDiscovery.sourceFetchFailures;
+  for (const url of robotsDiscovery.urls) enqueueSitemap(url);
 
   let fetchedSitemaps = 0;
   while (queue.length > 0 && fetchedSitemaps < SITEMAP_MAX_FETCHES_PER_COMPANY) {
@@ -3910,11 +3907,24 @@ async function discoverCareerUrlsFromSitemap(companyWebsite) {
     try {
       // eslint-disable-next-line no-await-in-loop
       const res = await fetchWithTimeout(sitemapUrl, { headers: { Accept: 'application/xml,text/xml,*/*' } });
-      if (!res.ok) continue;
+      if (res.status === 404 || res.status === 410) continue;
+      if (!res.ok) {
+        sourceFetchFailures += 1;
+        continue;
+      }
       // eslint-disable-next-line no-await-in-loop
       const xml = await res.text();
       // eslint-disable-next-line no-await-in-loop
-      const locs = (await extractSitemapUrlsRobust(xml)).slice(0, SITEMAP_MAX_URLS_PER_FILE);
+      const locs = await extractSitemapUrlsRobust(xml);
+      if (locs.length > SITEMAP_MAX_URLS_PER_FILE) {
+        // This is a resource cap, not just a stale-pruning signal. Processing
+        // the oversized file would still let it inflate candidateCareerUrls
+        // and could make a partial sitemap look like a complete observation.
+        // Keep any discoveries from other files, but mark this host unobserved
+        // so no source rows are pruned on the strength of an incomplete index.
+        sourceFetchFailures += 1;
+        continue;
+      }
       for (const loc of locs) {
         if (/\.xml(\?|$)/i.test(loc)) {
           enqueueSitemap(loc);
@@ -3925,10 +3935,13 @@ async function discoverCareerUrlsFromSitemap(companyWebsite) {
         if (CAREER_DISCOVERY_HINT_RE.test(loc)) out.add(loc);
       }
     } catch {
-      // ignore sitemap discovery failure
+      sourceFetchFailures += 1;
     }
   }
-  return out;
+  // The crawl cap is a resource bound, not proof that the rest of the index
+  // was empty. Preserve known vacancies when the queue was left unvisited.
+  if (queue.length > 0) sourceFetchFailures += 1;
+  return { urls: out, sourceFetchFailures };
 }
 
 function parseSmartRecruitersSource(listingUrl) {
@@ -4089,11 +4102,28 @@ async function crawlWorkdayJobs(
     // `offset < total` guard used to stop after page 1, silently dropping every
     // posting on pages 2+. The short-page break is the genuine terminator, but
     // it is only accepted early when the source has not declared more records.
-    const pageTotal = Number(payload?.total);
-    if (Number.isFinite(pageTotal) && pageTotal > 0 && (declaredTotal === null || declaredTotal === 0)) {
+    const rawPageTotal = payload?.total;
+    const hasPageTotal = rawPageTotal !== null && rawPageTotal !== undefined;
+    const pageTotal = hasPageTotal ? parseNonNegativeSourceCount(rawPageTotal) : null;
+    if (hasPageTotal && pageTotal === null) {
+      throw new Error(
+        `Workday listing returned an invalid total count for ${company?.name || source?.endpoint || 'unknown company'}`,
+      );
+    }
+    if (pageTotal > 0) {
+      if (declaredTotal !== null && pageTotal !== declaredTotal) {
+        throw new Error(
+          `Workday listing total changed from ${declaredTotal} to ${pageTotal} for ${company?.name || source?.endpoint || 'unknown company'}`,
+        );
+      }
       declaredTotal = pageTotal;
     }
     scanned += postings.length;
+    if (declaredTotal !== null && scanned > declaredTotal) {
+      throw new Error(
+        `Workday listing returned ${scanned} rows above its declared total ${declaredTotal} for ${company?.name || source?.endpoint || 'unknown company'}`,
+      );
+    }
     for (const p of postings) {
       const title = normalizeSpace(p?.title || '');
       if (!title || title.length < 6 || isLikelyGenericCareerTitle(title)) continue;
@@ -4280,7 +4310,7 @@ async function crawlWorkdayJobs(
       }
       break;                                        // no positive total: short page is the terminator
     }
-    if (declaredTotal > 0 && scanned >= declaredTotal) break; // positive upper bound only
+    if (declaredTotal > 0 && scanned === declaredTotal) break; // positive upper bound only
     if (pageCount >= WORKDAY_MAX_PAGES) {
       const failure = new Error(
         `Workday listing pagination safety cap reached at ${pageCount} pages for ${company?.name || source?.endpoint || 'unknown company'} (scanned ${scanned}; declared total ${declaredTotal || 'unknown'})`,
@@ -5197,7 +5227,14 @@ function pruneStaleCrawlerJobs(existingJobs, incomingJobs, results, options = {}
     // A run that read no page because every vacancy of its authoritative
     // snapshot was declared unchanged still observed the source: its snapshot
     // must keep retiring the vacancies that left it.
-    .filter((r) => (r?.processedCandidates || 0) > 0 || (r?.scrapedJobPages || 0) > 0 || (r?.discardedCount || 0) > 0 || (r?.reusedDetailUrls || 0) > 0);
+    // A failed discovery source is active evidence too, even when the host had
+    // no other signals and therefore produced no candidate/page counts.
+    .filter((r) => (r?.processedCandidates || 0) > 0
+      || (r?.scrapedJobPages || 0) > 0
+      || (r?.discardedCount || 0) > 0
+      || (r?.reusedDetailUrls || 0) > 0
+      || Number(r?.sourceFetchFailures) > 0
+      || CRAWLER_FETCH_FAILURE_OUTCOMES.has(r?.fetchOutcome));
   const activeDomains = new Set();
   // Domains whose run could not observe the whole source (failed request,
   // block, timeout, feed outage): a job missing from such a run says nothing
@@ -5640,8 +5677,9 @@ async function processCompany(
       addJobLink(link, 'adapter_seed_detail');
     }
   }
-  const sitemapCareerUrls = await discoverCareerUrlsFromSitemap(company.website);
-  for (const link of sitemapCareerUrls) routeDiscoveredUrl(link, 'sitemap');
+  const sitemapDiscovery = await discoverCareerUrlsFromSitemap(company.website);
+  result.sourceFetchFailures += sitemapDiscovery.sourceFetchFailures;
+  for (const link of sitemapDiscovery.urls) routeDiscoveredUrl(link, 'sitemap');
   for (const link of webDiscovery.urls) {
     routeDiscoveredUrl(link, 'web_search');
   }

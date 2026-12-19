@@ -338,12 +338,12 @@
     },
     {
       "id": "trafigura-317e67822d2b",
-      "slug": "carbon-originator-trafigura-ch",
+      "slug": "originatore-di-carbonio-trafigura-geneva",
       "slugByLocale": {
         "en": "carbon-originator-trafigura-ch",
-        "it": "carbon-originator-trafigura-ch",
-        "de": "carbon-originator-trafigura-ch",
-        "fr": "carbon-originator-trafigura-ch"
+        "it": "originatore-di-carbonio-trafigura-geneva",
+        "de": "originator-fur-co-zertifikate-trafigura-geneva",
+        "fr": "responsable-de-l-origination-carbone-trafigura-geneva"
       },
       "company": "Trafigura",
       "companyKey": "trafigura",
@@ -407,16 +407,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T00:03:20.791Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:03:20.791Z"
+      "firstSeenAt": "2026-12-19T00:03:20.791Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "carbon-originator-trafigura-ch"
+        ],
+        "de": [
+          "carbon-originator-trafigura-ch"
+        ],
+        "fr": [
+          "carbon-originator-trafigura-ch"
+        ]
+      }
     },
     {
       "id": "trafigura-1387be9f6b93",
-      "slug": "geneva-development-graduate-programme-trafigura-ch",
+      "slug": "programma-per-laureati-in-sviluppo-di-ginevra-trafigura-geneva",
       "slugByLocale": {
         "en": "geneva-development-graduate-programme-trafigura-ch",
-        "it": "geneva-development-graduate-programme-trafigura-ch",
-        "de": "geneva-development-graduate-programme-trafigura-ch",
-        "fr": "geneva-development-graduate-programme-trafigura-ch"
+        "it": "programma-per-laureati-in-sviluppo-di-ginevra-trafigura-geneva",
+        "de": "genfer-graduate-programm-fur-entwicklung-trafigura-geneva",
+        "fr": "programme-de-jeunes-diplomes-en-developpement-a-geneve-trafigura-geneva"
       },
       "company": "Trafigura",
       "companyKey": "trafigura",
@@ -480,16 +491,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T00:03:20.426Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:03:20.426Z"
+      "firstSeenAt": "2026-12-19T00:03:20.426Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "geneva-development-graduate-programme-trafigura-ch"
+        ],
+        "de": [
+          "geneva-development-graduate-programme-trafigura-ch"
+        ],
+        "fr": [
+          "geneva-development-graduate-programme-trafigura-ch"
+        ]
+      }
     },
     {
       "id": "trafigura-18a103703cc5",
-      "slug": "gasoline-trader-trafigura-ch",
+      "slug": "trader-di-benzina-trafigura-geneva",
       "slugByLocale": {
         "en": "gasoline-trader-trafigura-ch",
-        "it": "gasoline-trader-trafigura-ch",
-        "de": "gasoline-trader-trafigura-ch",
-        "fr": "gasoline-trader-trafigura-ch"
+        "it": "trader-di-benzina-trafigura-geneva",
+        "de": "benzinhandler-trafigura-geneva",
+        "fr": "negociant-e-en-essence-trafigura-geneva"
       },
       "company": "Trafigura",
       "companyKey": "trafigura",
@@ -553,7 +575,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T00:03:20.064Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:03:20.064Z"
+      "firstSeenAt": "2026-12-19T00:03:20.064Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gasoline-trader-trafigura-ch"
+        ],
+        "de": [
+          "gasoline-trader-trafigura-ch"
+        ],
+        "fr": [
+          "gasoline-trader-trafigura-ch"
+        ]
+      }
     },
     {
       "id": "trafigura-01401977788d",

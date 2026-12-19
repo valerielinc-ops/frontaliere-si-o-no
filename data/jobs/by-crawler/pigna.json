@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "pigna-2dba33b29fe9",
-      "slug": "agogische-gruppenleitung-werkstatt-100-pigna-kloten",
+      "slug": "direzione-pedagogica-di-gruppo-laboratorio-100-stiftung-pigna-kloten",
       "slugByLocale": {
         "de": "agogische-gruppenleitung-werkstatt-100-pigna-kloten",
-        "it": "agogische-gruppenleitung-werkstatt-100-pigna-kloten",
-        "en": "agogische-gruppenleitung-werkstatt-100-pigna-kloten",
-        "fr": "agogische-gruppenleitung-werkstatt-100-pigna-kloten"
+        "it": "direzione-pedagogica-di-gruppo-laboratorio-100-stiftung-pigna-kloten",
+        "en": "educational-group-leadership-workshop-100-stiftung-pigna-kloten",
+        "fr": "direction-pedagogique-de-groupe-atelier-100-stiftung-pigna-kloten"
       },
       "company": "Stiftung Pigna",
       "companyKey": "pigna",
@@ -73,16 +73,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:34:08.329Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:34:08.329Z"
+      "firstSeenAt": "2026-12-19T01:34:08.329Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "agogische-gruppenleitung-werkstatt-100-pigna-kloten"
+        ],
+        "en": [
+          "agogische-gruppenleitung-werkstatt-100-pigna-kloten"
+        ],
+        "fr": [
+          "agogische-gruppenleitung-werkstatt-100-pigna-kloten"
+        ]
+      }
     },
     {
       "id": "pigna-431fc9e73a9c",
-      "slug": "fachverantwortung-hr-administration-100-pigna-kloten",
+      "slug": "responsabilita-specialistica-amministrazione-hr-100-stiftung-pigna-kloten",
       "slugByLocale": {
         "de": "fachverantwortung-hr-administration-100-pigna-kloten",
-        "it": "fachverantwortung-hr-administration-100-pigna-kloten",
-        "en": "fachverantwortung-hr-administration-100-pigna-kloten",
-        "fr": "fachverantwortung-hr-administration-100-pigna-kloten"
+        "it": "responsabilita-specialistica-amministrazione-hr-100-stiftung-pigna-kloten",
+        "en": "specialist-responsibility-for-hr-administration-100-stiftung-pigna-kloten",
+        "fr": "responsabilite-specialisee-administration-rh-100-stiftung-pigna-kloten"
       },
       "company": "Stiftung Pigna",
       "companyKey": "pigna",
@@ -145,7 +156,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:34:07.890Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:34:07.890Z"
+      "firstSeenAt": "2026-12-19T01:34:07.890Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachverantwortung-hr-administration-100-pigna-kloten"
+        ],
+        "en": [
+          "fachverantwortung-hr-administration-100-pigna-kloten"
+        ],
+        "fr": [
+          "fachverantwortung-hr-administration-100-pigna-kloten"
+        ]
+      }
     },
     {
       "id": "pigna-1a7560e61d56",

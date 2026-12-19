@@ -27,6 +27,7 @@ import { getCompanyDefaults } from './crawler-location-config.mjs';
 import { classifyMalformedRowDrift } from './malformed-row-observability.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { sourceLangOfBody } from './source-locale-slots.mjs';
+import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -85,7 +86,7 @@ export function detectEmploymentType(raw = '') {
  * cells and duplicate URLs are not malformed and do not increment the count.
  */
 export function parseListingPage(html) {
-  if (!html || typeof html !== 'string') return { jobs: [], skippedMalformedRows: 0 };
+  if (!html || typeof html !== 'string') throw new Error('Würth International listing page is empty');
 
   const jobs = [];
   const seen = new Set();
@@ -93,7 +94,8 @@ export function parseListingPage(html) {
 
   // Find the DataTables table content
   const tableMatch = html.match(/<table[^>]*id="sortableTable9375499"[^>]*>([\s\S]*?)<\/table>/i);
-  const tableHtml = tableMatch ? tableMatch[1] : html;
+  if (!tableMatch) throw new Error('Würth International listing table is missing');
+  const tableHtml = tableMatch[1];
 
   // Parse each row
   const rowRe = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
@@ -116,10 +118,10 @@ export function parseListingPage(html) {
     }
 
     const title = cells[0];
-    const location = cells[1] || 'Chur';
+    const location = cells[1] || '';
     const entryLevel = cells[2] || '';
 
-    if (!title || title.length < 3) {
+    if (!title || title.length < 3 || !location) {
       skippedMalformedRows += 1;
       continue;
     }
@@ -136,7 +138,11 @@ export function parseListingPage(html) {
       ? detailPath
       : `${BASE_URL}${detailPath}`;
 
-    if (seen.has(fullUrl)) continue;
+    if (!isTrustedDomain(fullUrl)) {
+      skippedMalformedRows += 1;
+      continue;
+    }
+    if (seen.has(fullUrl)) throw new Error('Würth International listing repeats detail URL ' + fullUrl);
     seen.add(fullUrl);
 
     jobs.push({ title, url: fullUrl, location, entryLevel });
@@ -161,7 +167,7 @@ export function parseDetailPage(html) {
 
   // Extract attributes: location, employment type, posted date
   const attrMatch = html.match(/<div[^>]*class="[^"]*atribute-container[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
-  let location = 'Chur';
+  let location = '';
   let employmentType = 'FULL_TIME';
   let postedDate = '';
 
@@ -171,7 +177,7 @@ export function parseDetailPage(html) {
     // Location: <i class="icon-location-pin ..."></i> Chur
     const locMatch = attrHtml.match(/icon-location-pin[^>]*><\/i>\s*([^<]+)/i);
     if (locMatch) {
-      location = normalizeSpace(locMatch[1]) || 'Chur';
+      location = normalizeSpace(locMatch[1]);
     }
 
     // Employment type: <i class="icon-interface-clock-b ..."></i>Vollzeit
@@ -332,11 +338,6 @@ export async function fetchAllWuerthInternationalJobs() {
   const { jobs: listings, skippedMalformedRows } = parseListingPage(listingHtml);
   const listingDiagnostic = classifyMalformedRowDrift(listings.length, skippedMalformedRows);
   if (skippedMalformedRows > 0) {
-    console.warn(
-      `⚠️ Würth International listing: skipped ${skippedMalformedRows}/${listingDiagnostic.total} malformed row(s).`,
-    );
-  }
-  if (listingDiagnostic.severity === 'error') {
     throw new Error(
       `Würth International listing structure drift: ${skippedMalformedRows}/${listingDiagnostic.total} rows malformed`,
     );
@@ -344,36 +345,33 @@ export async function fetchAllWuerthInternationalJobs() {
   console.log(`  📋 Found ${listings.length} job listings\n`);
 
   if (listings.length === 0) {
-    console.warn('⚠️ No job listings found on the career page.');
-    return [];
+    throw new Error('Würth International listing table has no verifiable job rows');
   }
 
   // Step 2: Fetch detail pages
   const jobs = [];
   for (const listing of listings) {
     try {
-      let detail = null;
-      try {
-        const detailHtml = await fetchHtml(listing.url, {
-          timeoutMs,
-          headers: { 'User-Agent': userAgent },
-        });
-        detail = parseDetailPage(detailHtml);
-      } catch (err) {
-        // Preserve the old listing-only fallback for an HTTP detail response,
-        // while letting connection failures reach the outer guard so a missing
-        // detail cannot silently turn into a published partial job.
-        if (!Number.isFinite(err?.status)) throw err;
+      const detailHtml = await fetchHtml(listing.url, {
+        timeoutMs,
+        headers: { 'User-Agent': userAgent },
+      });
+      const detail = parseDetailPage(detailHtml);
+      if (!detail?.title || !detail.location) {
+        throw new Error('detail page has no authoritative title/location');
       }
 
       // Build job object
-      const title = detail?.title || listing.title;
-      const location = detail?.location || listing.location || 'Chur';
-      const employmentTypeRaw = detail?.employmentType || 'FULL_TIME';
+      const title = detail.title;
+      const location = detail.location;
+      const canton = inferSwissTargetCanton(location);
+      if (!canton) throw new Error('detail location has unknown Swiss geography: ' + location);
+      const employmentTypeRaw = detail.employmentType;
 
 
       // Build description: the detail text only (see wuerthDescriptionFromDetail).
       const description = wuerthDescriptionFromDetail(detail);
+      if (!description) throw new Error('detail vacancy body is unreadable or below the source body floor');
 
       const urlHash = createHash('sha1').update(listing.url).digest('hex').slice(0, 12);
       const jobSlug = slugify(`${title} wuerth-international ${location}`);
@@ -392,13 +390,13 @@ export async function fetchAllWuerthInternationalJobs() {
         description,
         descriptionByLocale: description ? { [sourceLang]: description } : {},
         location,
-        canton: HQ.canton,
+        canton,
         addressLocality: location,
-        addressRegion: HQ.canton,
+        addressRegion: canton,
         addressCountry: 'CH',
         country: 'CH',
-        postalCode: HQ.postalCode,
-        streetAddress: `${location}, Graubünden`,
+        postalCode: location.toLowerCase() === String(HQ.city).toLowerCase() ? HQ.postalCode : '',
+        streetAddress: '',
         category: detectCategory(title, description),
         sector: 'Industria / Distribuzione',
         contract: employmentTypeRaw === 'PART_TIME' ? 'part-time' : 'full-time',
@@ -416,23 +414,16 @@ export async function fetchAllWuerthInternationalJobs() {
       jobs.push(job);
       console.log(`  ✅ ${title.substring(0, 60)}`);
     } catch (err) {
-      console.warn(`  ⚠️ Skipping ${listing.title} — detail fetch failed: ${err?.message || err}`);
+      throw new Error(`Würth International detail snapshot failed for ${listing.url}: ${err?.message || err}`);
     }
 
     // Polite delay between requests
     await new Promise((r) => setTimeout(r, 300));
   }
 
-  // Deduplicate by URL
-  const seen = new Set();
-  const deduped = [];
-  for (const job of jobs) {
-    const key = job.url.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    deduped.push(job);
+  if (jobs.length !== listings.length) {
+    throw new Error(`Würth International built ${jobs.length}/${listings.length} advertised listings`);
   }
-
-  console.log(`\n📋 Total unique Würth International jobs discovered: ${deduped.length}`);
-  return deduped;
+  console.log(`\n📋 Total Würth International jobs discovered: ${jobs.length}`);
+  return jobs;
 }

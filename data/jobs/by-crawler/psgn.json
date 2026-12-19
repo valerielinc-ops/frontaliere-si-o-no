@@ -573,12 +573,12 @@
     },
     {
       "id": "psgn-505fe9e67c4d",
-      "slug": "direktorin-direktor-pfafers-psgn-pfafers",
+      "slug": "direttrice-direttore-pfafers-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
         "de": "direktorin-direktor-pfafers-psgn-pfafers",
-        "it": "direktorin-direktor-pfafers-psgn-pfafers",
-        "en": "direktorin-direktor-pfafers-psgn-pfafers",
-        "fr": "direktorin-direktor-pfafers-psgn-pfafers"
+        "it": "direttrice-direttore-pfafers-psychiatrie-st-gallen-pfafers",
+        "en": "director-of-pfafers-psychiatrie-st-gallen-pfafers",
+        "fr": "directrice-directeur-pfafers-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -641,16 +641,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:02:29.202Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:02:29.202Z"
+      "firstSeenAt": "2026-12-19T00:02:29.202Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "direktorin-direktor-pfafers-psgn-pfafers"
+        ],
+        "en": [
+          "direktorin-direktor-pfafers-psgn-pfafers"
+        ],
+        "fr": [
+          "direktorin-direktor-pfafers-psgn-pfafers"
+        ]
+      }
     },
     {
       "id": "psgn-f4b98d04b776",
-      "slug": "biomedizinische-analytikerin-biomedizinischer-analytiker-psychiatrie-st-gallen-pfafers",
+      "slug": "analista-biomedica-analista-biomedico-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
         "de": "biomedizinische-analytikerin-biomedizinischer-analytiker-psgn-pfafers",
-        "it": "biomedizinische-analytikerin-biomedizinischer-analytiker-psychiatrie-st-gallen-pfafers",
-        "en": "biomedizinische-analytikerin-biomedizinischer-analytiker-psychiatrie-st-gallen-pfafers",
-        "fr": "biomedizinische-analytikerin-biomedizinischer-analytiker-psychiatrie-st-gallen-pfafers"
+        "it": "analista-biomedica-analista-biomedico-psychiatrie-st-gallen-pfafers",
+        "en": "biomedical-analyst-psychiatrie-st-gallen-pfafers",
+        "fr": "analyste-biomedicale-analyste-biomedical-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -698,11 +709,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "biomedizinische-analytikerin-biomedizinischer-analytiker-psgn-pfafers"
+          "biomedizinische-analytikerin-biomedizinischer-analytiker-psgn-pfafers",
+          "biomedizinische-analytikerin-biomedizinischer-analytiker-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "biomedizinische-analytikerin-biomedizinischer-analytiker-psychiatrie-st-gallen-pfafers"
+        ],
+        "fr": [
+          "biomedizinische-analytikerin-biomedizinischer-analytiker-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
-        "biomedizinische-analytikerin-biomedizinischer-analytiker-psgn-pfafers"
+        "biomedizinische-analytikerin-biomedizinischer-analytiker-psgn-pfafers",
+        "biomedizinische-analytikerin-biomedizinischer-analytiker-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -725,12 +744,12 @@
     },
     {
       "id": "psgn-fb41e2348bef",
-      "slug": "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers",
+      "slug": "responsabile-di-progetto-per-la-tecnica-degli-edifici-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
         "de": "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers",
-        "it": "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers",
-        "en": "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers",
-        "fr": "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers"
+        "it": "responsabile-di-progetto-per-la-tecnica-degli-edifici-psychiatrie-st-gallen-pfafers",
+        "en": "building-services-project-manager-psychiatrie-st-gallen-pfafers",
+        "fr": "cheffe-de-projet-en-technique-du-batiment-chef-de-projet-en-technique-du-batiment-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -778,11 +797,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers"
+          "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers",
+          "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers"
+        ],
+        "fr": [
+          "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
-        "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers"
+        "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers",
+        "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,

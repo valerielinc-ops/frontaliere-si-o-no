@@ -11,6 +11,7 @@
  *   - slugify() / stripHtml()     — Re-exported from crawler-template.mjs
  */
 import { createHash } from 'node:crypto';
+import { assertXmlRecordCount, parseCompleteXmlFeed } from './complete-xml-feed.mjs';
 import { sourcePostingDateFields, sourcePostingDateCandidatesFields, sourceRssPostingDateFields, withLegacyPostingDay } from './source-posting-date.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { fetchHtml, slugify, stripHtml } from './crawler-template.mjs';
@@ -138,14 +139,26 @@ async function fetchRssFeed() {
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} from RSS feed`);
     const xml = await res.text();
+    const feed = parseCompleteXmlFeed(xml, {
+      source: RSS_URL,
+      rootPath: ['rss'],
+      containerPath: ['rss', 'channel'],
+      recordsPath: ['rss', 'channel', 'item'],
+      nextLinkPath: ['rss', 'channel', 'atom:link'],
+    });
 
     const items = [];
-    const itemRegex = /<item>([\s\S]*?)<\/item>/g;
+    const itemRegex = /<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/g;
     let match;
+    let scannedRecordCount = 0;
     while ((match = itemRegex.exec(xml)) !== null) {
+      scannedRecordCount += 1;
       const block = match[1];
       const title = extractTag(block, 'title');
       const link = extractTag(block, 'link');
+      if (!normalizeSpace(title) || !normalizeSpace(link)) {
+        throw new Error(`${RSS_URL}: malformed item ${scannedRecordCount} is missing title or detail URL`);
+      }
       const pubDate = extractTag(block, 'pubDate');
 
       // Teamtailor uses tt: namespace prefix for custom fields
@@ -166,6 +179,9 @@ async function fetchRssFeed() {
         zip = extractTag(locBlock[1], 'tt:zip');
         street = extractTag(locBlock[1], 'tt:address');
       }
+      if (!country || (!city && !locationName)) {
+        throw new Error(`${RSS_URL}: item ${scannedRecordCount} is missing source location evidence`);
+      }
 
       items.push({
         title: normalizeSpace(title),
@@ -180,6 +196,7 @@ async function fetchRssFeed() {
         remoteStatus: normalizeSpace(remoteStatus),
       });
     }
+    assertXmlRecordCount(RSS_URL, feed.records.length, scannedRecordCount);
     return items;
   } finally {
     clearTimeout(timer);
@@ -301,15 +318,13 @@ export function parseCsdDetailPage(html = '', expectedDetail = {}) {
 async function fetchDetailPage(url, title = '') {
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 15_000;
 
-  try {
-    // Shared fetchHtml (retry + WAF/Jina rescue) instead of a naked fetch:
-    // the single-attempt fetch left ~12 jobs on the "{title} — CSD" placeholder
-    // whenever one request hiccuped (audit run 29094286784 residue).
-    const html = await fetchHtml(url, { timeoutMs, headers: { Accept: 'text/html', 'User-Agent': USER_AGENT } });
-    return parseCsdDetailPage(html, { url, title });
-  } catch {
-    return null;
-  }
+  // Shared fetchHtml (retry + WAF/Jina rescue) instead of a naked fetch:
+  // the single-attempt fetch left ~12 jobs on the "{title} — CSD" placeholder
+  // whenever one request hiccuped (audit run 29094286784 residue). Propagate
+  // transport and parse failures so a known Swiss listing cannot disappear
+  // from a successful subset before the crawler writes its slice.
+  const html = await fetchHtml(url, { timeoutMs, headers: { Accept: 'text/html', 'User-Agent': USER_AGENT } });
+  return parseCsdDetailPage(html, { url, title });
 }
 
 /* ── Main fetch function ──────────────────────────────────── */
@@ -354,19 +369,14 @@ export async function fetchAllCsdEngineersJobs() {
   const skippedNoDescription = [];
   for (const item of swissItems) {
     const title = item.title;
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) throw new Error(`${RSS_URL}: item has an invalid title`);
+    if (!item.link) throw new Error(`CSD RSS entry "${title}" has no detail URL`);
 
     // Fetch detail page for richer data
-    let detail = null;
-    if (item.link) {
-      try {
-        detail = await fetchDetailPage(item.link, title);
-        console.log(`  ✅ ${title.substring(0, 60)}`);
-      } catch (err) {
-        console.warn(`  ⚠️ Detail fetch failed for ${title}: ${err?.message}`);
-      }
-      await new Promise((r) => setTimeout(r, 300));
-    }
+    const detail = await fetchDetailPage(item.link, title);
+    if (!detail) throw new Error(`CSD detail did not yield an identity-matched JobPosting for "${title}"`);
+    console.log(`  ✅ ${title.substring(0, 60)}`);
+    await new Promise((r) => setTimeout(r, 300));
 
     // Use RSS city/location data, fall back to detail page
     const city = item.city || detail?.city || '';

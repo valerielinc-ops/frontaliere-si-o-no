@@ -229,7 +229,7 @@ describe('Prospector synthesis transient source failures', () => {
     });
 
     expect(result.spec).toMatchObject({
-      pagination: { maxPages: 10, minCoverage: 0.95 },
+      pagination: { maxPages: 40, minCoverage: 0.95 },
     });
     const pagination = normalizeSpecPagination(result.spec);
     expect(readDeclaredListingTotal(

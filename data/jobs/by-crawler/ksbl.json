@@ -9061,12 +9061,12 @@
     },
     {
       "id": "ksbl-17e62d7e5b3c",
-      "slug": "sous-chefin-sous-chef-kuche-a-ksbl-liestal",
+      "slug": "seconda-chef-di-cucina-secondo-chef-di-cucina-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "sous-chefin-sous-chef-kuche-a-ksbl-liestal",
-        "it": "sous-chefin-sous-chef-kuche-a-ksbl-liestal",
-        "en": "sous-chefin-sous-chef-kuche-a-ksbl-liestal",
-        "fr": "sous-chefin-sous-chef-kuche-a-ksbl-liestal"
+        "it": "seconda-chef-di-cucina-secondo-chef-di-cucina-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "sous-chef-sous-chef-kitchen-a-kantonsspital-baselland-ksbl-liestal",
+        "fr": "sous-chef-sous-cheffe-de-cuisine-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -9129,7 +9129,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:52:23.202Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:52:23.202Z"
+      "firstSeenAt": "2026-12-18T23:52:23.202Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sous-chefin-sous-chef-kuche-a-ksbl-liestal"
+        ],
+        "en": [
+          "sous-chefin-sous-chef-kuche-a-ksbl-liestal"
+        ],
+        "fr": [
+          "sous-chefin-sous-chef-kuche-a-ksbl-liestal"
+        ]
+      }
     }
   ]
 }

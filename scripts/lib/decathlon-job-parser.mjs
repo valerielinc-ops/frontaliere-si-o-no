@@ -18,6 +18,8 @@ import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { extractJobPostingDescription, extractJobPostingField } from './jobposting-jsonld.mjs';
 import { coerceCountryField, CH_COUNTRY_RX } from './ch-country-guard.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -34,6 +36,7 @@ const CAREER_URL = `https://${CAREER_DOMAIN}/fr_CH/annonces`;
 const API_BASE = 'https://api.digitalrecruiters.com/public/v1/careers-site/job-ads';
 const API_LOCALE = 'fr_CH';
 const PAGE_LIMIT = 200;
+const MAX_PAGES = 25;
 const DETAIL_URL_PREFIX = `https://${CAREER_DOMAIN}/${API_LOCALE}/annonce/`;
 
 /* ── Helpers ───────────────────────────────────────────────── */
@@ -149,10 +152,12 @@ async function fetchJobListings() {
 
   const collected = [];
   let page = 1;
-  let total = Infinity;
+  let total = null;
+  let complete = false;
+  const seenSlugs = new Set();
 
   // Hard cap on pages as a safety net (count is ~72; PAGE_LIMIT=200 fits in 1).
-  while (collected.length < total && page <= 25) {
+  while (page <= MAX_PAGES) {
     const url = `${API_BASE}?domainName=${encodeURIComponent(CAREER_DOMAIN)}&limit=${PAGE_LIMIT}&page=${page}&locale=${API_LOCALE}`;
     const data = await fetchJson(url, {
       method: 'POST',
@@ -161,14 +166,58 @@ async function fetchJobListings() {
     });
 
     const items = assertJsonListShape(data, { key: 'items', source: 'decathlon' });
-    if (typeof data?.count === 'number') total = data.count;
-    if (items.length === 0) break;
+    if (!Array.isArray(data?.items)) {
+      throw new Error('Decathlon listing response has no `items` array; refusing a partial snapshot.');
+    }
+
+    const hasReportedCount = data.count != null;
+    const reportedCount = hasReportedCount ? parseNonNegativeSourceCount(data.count) : null;
+    if (hasReportedCount && reportedCount === null) {
+      throw new Error(`Decathlon returned an invalid listing count: ${String(data.count)}`);
+    }
+    if (reportedCount !== null) {
+      if (total !== null && reportedCount !== total) {
+        throw new Error(`Decathlon listing count changed between pages (${total} → ${reportedCount}).`);
+      }
+      total = reportedCount;
+    }
+    if (items.length > PAGE_LIMIT) {
+      throw new Error(`Decathlon returned ${items.length} listings for a ${PAGE_LIMIT}-item page.`);
+    }
+    for (const item of items) {
+      const slug = String(item?.url || '').trim();
+      if (!slug) throw new Error(`Decathlon listing page ${page} contains a row without a stable URL slug.`);
+      if (seenSlugs.has(slug)) throw new Error(`Decathlon repeated listing slug ${slug} while paginating.`);
+      seenSlugs.add(slug);
+    }
 
     collected.push(...items);
-    if (items.length < PAGE_LIMIT) break; // last page
+    if (total !== null) {
+      if (collected.length > total) {
+        throw new Error(`Decathlon returned ${collected.length} listings for an advertised total of ${total}.`);
+      }
+      if (collected.length === total) {
+        complete = true;
+        break;
+      }
+      if (items.length < PAGE_LIMIT) {
+        throw new Error(`Decathlon page ended at ${collected.length}/${total} advertised listings.`);
+      }
+    } else if (items.length < PAGE_LIMIT) {
+      // Without a reported count, a valid short page is the source's EOF signal.
+      complete = true;
+      break;
+    }
     page += 1;
   }
 
+  if (!complete) {
+    throw new Error(`Decathlon listing pagination reached the ${MAX_PAGES}-page safety cap before completion.`);
+  }
+
+  if (collected.length === 0 && total === 0) {
+    return markAuthoritativeEmptySnapshot([], 'Decathlon DigitalRecruiters API returned count=0 with an empty items array');
+  }
   return collected;
 }
 
@@ -233,21 +282,23 @@ export async function fetchAllDecathlonJobs() {
 
   const listings = await fetchJobListings();
   if (!listings || listings.length === 0) {
-    console.warn('⚠️ No job listings returned.');
-    return [];
+    if (isAuthoritativeEmptySnapshot(listings)) return listings;
+    throw new Error('Decathlon returned no listings without a source-declared count=0 proof');
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
 
   const jobs = [];
+  let explicitlyForeignListings = 0;
   const seen = new Set();
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) throw new Error('Decathlon listing is missing a usable title.');
 
     // url slug is the stable per-ad identifier; build the public detail URL.
     const slug = String(listing.url || '').trim();
-    if (!slug || seen.has(slug)) continue;
+    if (!slug) throw new Error('Decathlon listing is missing its stable URL slug.');
+    if (seen.has(slug)) throw new Error(`Decathlon repeated listing slug ${slug} before mapping.`);
     seen.add(slug);
     const publicUrl = `${DETAIL_URL_PREFIX}${slug}`;
 
@@ -261,6 +312,7 @@ export async function fetchAllDecathlonJobs() {
       listing.country ?? listing.countryCode ?? listing.address?.country,
     );
     if (listingCountry && !CH_COUNTRY_RX.test(listingCountry)) {
+      explicitlyForeignListings += 1;
       continue;
     }
 
@@ -334,6 +386,13 @@ export async function fetchAllDecathlonJobs() {
     };
 
     jobs.push(job);
+  }
+
+  if (jobs.length === 0 && explicitlyForeignListings === listings.length) {
+    return markAuthoritativeEmptySnapshot([], `Decathlon completed ${listings.length} listings and every posting explicitly declared a non-CH country`);
+  }
+  if (jobs.length === 0) {
+    throw new Error('Decathlon returned no publishable jobs without a source-proven Swiss empty state');
   }
 
   console.log(`\n📋 Total Decathlon jobs discovered: ${jobs.length}`);

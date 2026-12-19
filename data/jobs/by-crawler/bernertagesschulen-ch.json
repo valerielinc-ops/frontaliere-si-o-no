@@ -541,12 +541,12 @@
     },
     {
       "id": "bernertagesschulen-ch-4c94e5e4f25f",
-      "slug": "anstellung-come-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz",
+      "slug": "impiego-come-vice-responsabile-di-sede-verein-berner-tagesschulen-koniz",
       "slugByLocale": {
         "de": "anstellung-als-stellvertretende-standortleitung-koniz-bernertagesschulen-ch-ch",
-        "it": "anstellung-come-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz",
-        "en": "anstellung-als-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz",
-        "fr": "anstellung-als-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz"
+        "it": "impiego-come-vice-responsabile-di-sede-verein-berner-tagesschulen-koniz",
+        "en": "employment-as-deputy-site-manager-verein-berner-tagesschulen-koniz",
+        "fr": "poste-de-responsable-adjoint-e-de-site-verein-berner-tagesschulen-koniz"
       },
       "company": "Verein Berner Tagesschulen",
       "companyKey": "bernertagesschulen-ch",
@@ -595,11 +595,20 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "anstellung-als-stellvertretende-standortleitung-koniz-bernertagesschulen-ch-ch"
+          "anstellung-als-stellvertretende-standortleitung-koniz-bernertagesschulen-ch-ch",
+          "anstellung-come-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz"
+        ],
+        "en": [
+          "anstellung-als-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz"
+        ],
+        "fr": [
+          "anstellung-als-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz"
         ]
       },
       "previousSlugs": [
-        "anstellung-als-stellvertretende-standortleitung-koniz-bernertagesschulen-ch-ch"
+        "anstellung-als-stellvertretende-standortleitung-koniz-bernertagesschulen-ch-ch",
+        "anstellung-come-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz",
+        "anstellung-als-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,

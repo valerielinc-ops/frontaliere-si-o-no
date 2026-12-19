@@ -25,7 +25,7 @@ export function analyze({ records, attempts, receipts, labels = {}, now = Date.n
   for (const record of records) {
     const at = millis(record.created_at);
     if (record.use !== 'portal_page' || !(at >= CUTOFF)) continue;
-    const id = JSON.stringify([record.ref, at, record.text_hash]);
+    const id = JSON.stringify([record.ref, at, record.text_hash, record.mode ?? 'shadow']);
     if (!pages.has(id)) pages.set(id, {});
     pages.get(id)[record.question] = record;
   }
@@ -53,7 +53,7 @@ export function analyze({ records, attempts, receipts, labels = {}, now = Date.n
   }
   for (const { id, evidence, presubmitReviewValues = [] } of attempts) {
     const pre = evidence?.presubmitCompare;
-    if (pre?.mode === 'shadow') {
+    if (pre?.mode === 'shadow' || pre?.mode === 'on') {
       compare.checked += pre.checked || 0;
       const values = new Map(presubmitReviewValues.map((value) => [value.index, value]));
       for (const [index, field] of (pre.fields || []).entries()) {
@@ -72,13 +72,16 @@ export function analyze({ records, attempts, receipts, labels = {}, now = Date.n
     }
     for (const check of evidence?.fieldMemoryChecks || []) {
       const choice = check.choice;
-      if (!choice || choice.proposed === choice.defaultMethod || check.method !== choice.defaultMethod) continue;
+      if (!choice || choice.proposed === choice.defaultMethod) continue;
+      const active = choice.mode === 'on';
+      if (check.method !== (active ? choice.proposed : choice.defaultMethod)) continue;
       memory.decisions++;
       if (check.noteSaved && check.rereadAfterTransition && check.status === 'same') {
         memory.succeeded++;
-        if (choice.priorFailures > 0) memory.unsafe++;
+        if (!active && choice.priorFailures > 0) memory.unsafe++;
       } else if (check.applyFailed || (check.noteSaved && check.rereadAfterTransition && check.status === 'different')) {
         memory.failed++;
+        if (active) memory.unsafe++;
       } else {
         memory.unknown++;
       }
@@ -87,39 +90,125 @@ export function analyze({ records, attempts, receipts, labels = {}, now = Date.n
   return { portal, compare, memory, review };
 }
 
-export function render({ portal: p, compare: c, memory: m }) {
-  const ready = (value) => value ? 'PRONTO' : 'non ancora';
-  const warning = p.noQuote || p.wrongSent || c.requiredFalse || m.unsafe
-    ? '> **NON accendere gli interruttori con violazioni nella tabella.**\n\n' : '';
-  return warning + [
+function switchRows({ portal: p, compare: c, memory: m }) {
+  return [
+    {
+      flag: FLAGS[0], label: 'Pagina del portale',
+      ready: p.known >= 20 && !p.noQuote && !p.wrongSent && p.agree / p.known >= 0.9,
+      violations: { noQuote: p.noQuote, wrongSent: p.wrongSent },
+      counts: `esiti noti ${p.known}, accordi ${p.agree}, in attesa ${p.pending}, dubbi ${p.doubtful}, inviate senza citazione ${p.noQuote}, senza prova entro 72 ore ${p.wrongSent}`,
+    },
+    {
+      flag: FLAGS[1], label: 'Confronto pre-invio',
+      ready: c.checked >= 10 && !c.unreviewed && !c.requiredFalse,
+      violations: { requiredFalse: c.requiredFalse },
+      counts: `campi ${c.checked}, differenze ${c.differences}, da rivedere ${c.unreviewed}, falsi allarmi ${c.falseAlarms}, su obbligatori ${c.requiredFalse}`,
+    },
+    {
+      flag: FLAGS[2], label: 'Memoria dei campi',
+      ready: m.decisions >= 10 && !m.unsafe,
+      violations: { unsafe: m.unsafe },
+      counts: `decisioni ${m.decisions}, predefinito riuscito ${m.succeeded}, fallito ${m.failed}, incerto ${m.unknown}, sostituzioni a rischio ${m.unsafe}`,
+    },
+  ].map((row) => ({
+    ...row,
+    violations: Object.entries(row.violations).filter(([, count]) => count > 0)
+      .map(([name, count]) => `${name}=${count}`),
+  }));
+}
+
+function switchParameter(template, flag) {
+  return template.parameters?.[flag] ?? Object.values(template.parameterGroups ?? {})
+    .map((group) => group.parameters?.[flag]).find(Boolean);
+}
+
+export async function reconcileSwitches(report, config, remoteConfig, { apply = false, now = new Date() } = {}) {
+  let current = config;
+  let applied = [];
+  let error = false;
+  const cohortOff = FLAGS.filter((flag) => Object.values(switchParameter(config, flag)?.conditionalValues ?? {})
+    .some(({ value }) => value === 'off'));
+  const planned = switchRows(report).flatMap(({ flag, ready, violations }) => {
+    const state = switchParameter(config, flag)?.defaultValue?.value;
+    if (state === 'shadow' && ready && !violations.length && !cohortOff.includes(flag)) return [{ flag, to: 'on', violations }];
+    if (state === 'on' && violations.length) return [{ flag, to: 'shadow', violations }];
+    return [];
+  });
+
+  if (apply && planned.length) {
+    try {
+      const next = remoteConfig.createTemplateFromJSON(JSON.stringify(config));
+      for (const { flag, to } of planned) switchParameter(next, flag).defaultValue.value = to;
+      await remoteConfig.validateTemplate(next);
+      // Publish the same payload with the ETag from getTemplate().
+      current = await remoteConfig.publishTemplate(next);
+      applied = planned;
+    } catch {
+      error = true;
+    }
+  }
+
+  const states = Object.fromEntries(FLAGS.map((flag) => [
+    flag, switchParameter(current, flag)?.defaultValue?.value,
+  ]));
+  return {
+    states, applied, error, cohortOff, preview: apply ? [] : planned, date: now.toISOString().slice(0, 10),
+    allOn: switchRows(report).every(({ flag, violations }) => states[flag] === 'on' && !violations.length
+      && Object.values(switchParameter(current, flag)?.conditionalValues ?? {})
+        .every(({ value }) => value === undefined || value === 'on')),
+  };
+}
+
+export function render(report, { states = {}, applied = [], preview = [], cohortOff = [], error, date } = {}) {
+  const rows = switchRows(report);
+  const describeChange = ({ flag, violations }) => [flag, ...violations].join(', ');
+  const warnings = applied.filter(({ to }) => to === 'shadow')
+    .map((change) => `> **Rimesso in ombra da solo: ${describeChange(change)}**`);
+  if (!warnings.length && rows.some(({ violations }) => violations.length)) {
+    warnings.push('> **NON accendere gli interruttori con violazioni nella tabella.**');
+  }
+  if (error) warnings.push('> **Pubblicazione Remote Config fallita (errore o conflitto ETag). Il prossimo giro rileggerà il template.**');
+  return [
+    ...warnings.flatMap((warning) => [warning, '']),
     '<!-- candidatura-readiness -->',
     '',
-    '| Interruttore | Stato | Conteggi |',
-    '| --- | --- | --- |',
-    `| Pagina del portale | ${ready(p.known >= 20 && !p.noQuote && !p.wrongSent && p.agree / p.known >= 0.9)} | esiti noti ${p.known}, accordi ${p.agree}, in attesa ${p.pending}, dubbi ${p.doubtful}, inviate senza citazione ${p.noQuote}, senza prova entro 72 ore ${p.wrongSent} |`,
-    `| Confronto pre-invio | ${ready(c.checked >= 10 && !c.unreviewed && !c.requiredFalse)} | campi ${c.checked}, differenze ${c.differences}, da rivedere ${c.unreviewed}, falsi allarmi ${c.falseAlarms}, su obbligatori ${c.requiredFalse} |`,
-    `| Memoria dei campi | ${ready(m.decisions >= 10 && !m.unsafe)} | decisioni ${m.decisions}, predefinito riuscito ${m.succeeded}, fallito ${m.failed}, incerto ${m.unknown}, sostituzioni a rischio ${m.unsafe} |`,
+    '| Interruttore | Prontezza | Remote Config | Conteggi |',
+    '| --- | --- | --- | --- |',
+    ...rows.map(({ flag, label, ready, counts }) => {
+      const state = states[flag];
+      const changed = applied.find((change) => change.flag === flag);
+      const action = changed ? ` · ${changed.to === 'on' ? 'acceso da solo' : 'rimesso in ombra'} il ${date}` : '';
+      const cohort = cohortOff.includes(flag) ? ' · coorte impostata su off, accensione automatica bloccata' : '';
+      return `| ${label} | ${ready ? 'PRONTO' : 'non ancora'} | ${['on', 'shadow', 'off'].includes(state) ? state : 'sconosciuto'}${action}${cohort} | ${counts} |`;
+    }),
+    ...preview.flatMap((change) => [
+      '', `${change.to === 'on' ? 'accenderei' : 'rimetterei in ombra'}: ${describeChange(change)}`,
+    ]),
   ].join('\n');
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { labels: { type: 'string' }, review: { type: 'string' } } });
+  const { values } = parseArgs({ options: {
+    labels: { type: 'string' }, review: { type: 'string' }, 'apply-switches': { type: 'boolean' },
+    'validate-copy': { type: 'boolean' },
+  } });
+  if (values['validate-copy'] && values['apply-switches']) throw new Error('Incompatible options');
   const labels = values.labels ? JSON.parse(await readFile(values.labels, 'utf8')) : {};
   const db = await getFirestoreDb();
   const { getStorage } = await import('firebase-admin/storage');
   const { getRemoteConfig } = await import('firebase-admin/remote-config');
-  const config = await getRemoteConfig().getTemplate();
-  const allOn = FLAGS.every((flag) => {
-    const parameter = config.parameters?.[flag];
-    return parameter?.defaultValue?.value === 'on'
-      && Object.values(parameter.conditionalValues || {}).every((value) => value.value === 'on');
-  });
-  if (allOn && process.env.GITHUB_OUTPUT && !values.review) {
-    await writeFile(process.env.GITHUB_OUTPUT, 'all_on=true\n', { flag: 'a' });
-    return;
+  const remoteConfig = getRemoteConfig();
+  const config = await remoteConfig.getTemplate();
+  if (values['validate-copy']) {
+    const copy = remoteConfig.createTemplateFromJSON(JSON.stringify(config));
+    const flag = FLAGS.find((name) => switchParameter(copy, name)?.defaultValue?.value === 'shadow');
+    if (!flag || copy.etag !== config.etag) throw new Error('Cannot validate a shadow switch with the original ETag');
+    switchParameter(copy, flag).defaultValue.value = 'on';
+    await remoteConfig.validateTemplate(copy);
+    console.log(`Copia Remote Config validata con ETag originale (${flag}: shadow → on).`);
   }
   const snapshot = await db.collection(DECISION_SHADOW_COLLECTION).where('created_at', '>=', new Date(CUTOFF))
-    .select('use', 'locale', 'question', 'created_at', 'text_hash', 'ref', 'confidence', 'model_outcome', 'rules_outcome').get();
+    .select('use', 'mode', 'locale', 'question', 'created_at', 'text_hash', 'ref', 'confidence', 'model_outcome', 'rules_outcome').get();
   const records = snapshot.docs.map((doc) => doc.data()).filter((row) => row.use === 'portal_page');
   const receipts = new Map();
   const refs = new Set(records.filter((row) => row.ref && row.model_outcome === 'submitted').map((row) => row.ref));
@@ -148,8 +237,9 @@ async function main() {
   }
   const report = analyze({ records, attempts, receipts, labels });
   if (values.review) await writeFile(values.review, JSON.stringify(report.review, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
-  console.log(render(report));
-  if (process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT, `all_on=${allOn}\n`, { flag: 'a' });
+  const switches = await reconcileSwitches(report, config, remoteConfig, { apply: values['apply-switches'] });
+  console.log(render(report, switches));
+  if (process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT, `all_on=${switches.allOn}\n`, { flag: 'a' });
 }
 
 if (isInvokedDirectly(import.meta.url)) {
