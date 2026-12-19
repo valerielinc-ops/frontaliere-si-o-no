@@ -29,6 +29,11 @@
       "issue": 16277,
       "reason": "Il crawler company (elvetino) e' stato ritirato dal manifest e dal roster nel commit 58d04dc2dce (#15129); la slice residua del corpus e' storica e non rappresenta un crawler attivo"
     },
+    "solothurner-spitaeler": {
+      "retiredAt": "2026-12-19T07:25:25Z",
+      "issue": 22286,
+      "reason": "La PR #6798 ha rimosso il duplicato solothurner-spitaeler. La bacheca ufficiale soH e le offerte di jobs.so-h.ch sono coperte dal crawler soh-solothurner-spitaeler."
+    },
     "pzm-muensingen": {
       "retiredAt": "2026-10-03T14:53:47Z",
       "issue": 11094,
