@@ -1,71 +1,20 @@
 {
   "key": "ermenegildo-zegna-logistica",
   "label": "Zegna",
-  "generatedAt": "2026-12-15T05:50:09.507Z",
-  "total": 4,
+  "generatedAt": "2026-12-19T00:13:03.290Z",
+  "total": 2,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 4,
-  "durationMs": 13462,
-  "avgDurationMs": 13462,
+  "removedCount": 2,
+  "unchangedCount": 2,
+  "durationMs": 13642,
+  "avgDurationMs": 13642,
   "durationHistory": [
-    13462
+    13642
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
-    {
-      "url": "https://careers.zegnagroup.com/jobs/job-details?JobID=275981362&Team=231361275",
-      "applyUrl": "https://careers.zegnagroup.com/jobs/job-details?JobID=275981362&Team=231361275",
-      "title": "Finance Master Data Specialist – Business Partner",
-      "company": "Ermenegildo Zegna Group",
-      "companyKey": "ermenegildo-zegna-logistica",
-      "location": "Stabio",
-      "canton": "TI",
-      "country": "CH",
-      "addressLocality": "Stabio",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "slug": "finanza-master-data-specialista-business-partner-ermenegildo-zegna-group-stabio",
-      "department": "Corporate and Staff Functions/Finance & Control",
-      "category": "Corporate and Staff Functions/Finance & Control",
-      "datePosted": "",
-      "source": "zegna-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Finanza",
-      "brand": "Zegna",
-      "contractType": "Permanent Job",
-      "_targetScope": {
-        "canton": "TI",
-        "location": "Stabio"
-      },
-      "sourceLang": "en",
-      "crawledAt": "2026-12-15T05:50:04.966Z",
-      "id": "ermenegildo-zegna-logistica-0293238593f2",
-      "salaryMin": 85500,
-      "salaryMax": 150000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "streetAddress": "Via Lugano 13",
-      "postalCode": "6855",
-      "firstSeenAt": "2026-09-21T16:00:49.902Z",
-      "sourceIdentity": "url:https://careers.zegnagroup.com/jobs/job-details?jobid=275981362&team=231361275",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-14T05:50:04.966Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 88,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
+  "removedJobs": [
     {
       "url": "https://careers.zegnagroup.com/jobs/job-details?JobID=278031009&Team=231361275",
       "applyUrl": "https://careers.zegnagroup.com/jobs/job-details?JobID=278031009&Team=231361275",
@@ -165,6 +114,58 @@
         "translation": 25,
         "completeness": 20
       }
+    }
+  ],
+  "unchangedJobs": [
+    {
+      "url": "https://careers.zegnagroup.com/jobs/job-details?JobID=275981362&Team=231361275",
+      "applyUrl": "https://careers.zegnagroup.com/jobs/job-details?JobID=275981362&Team=231361275",
+      "title": "Finance Master Data Specialist – Business Partner",
+      "company": "Ermenegildo Zegna Group",
+      "companyKey": "ermenegildo-zegna-logistica",
+      "location": "Stabio",
+      "canton": "TI",
+      "country": "CH",
+      "addressLocality": "Stabio",
+      "addressRegion": "TI",
+      "addressCountry": "CH",
+      "slug": "finanza-master-data-specialista-business-partner-ermenegildo-zegna-group-stabio",
+      "department": "Corporate and Staff Functions/Finance & Control",
+      "category": "Corporate and Staff Functions/Finance & Control",
+      "datePosted": "",
+      "source": "zegna-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "",
+      "sector": "Finanza",
+      "brand": "Zegna",
+      "contractType": "Permanent Job",
+      "_targetScope": {
+        "canton": "TI",
+        "location": "Stabio"
+      },
+      "sourceLang": "en",
+      "crawledAt": "2026-12-19T00:12:55.156Z",
+      "id": "ermenegildo-zegna-logistica-0293238593f2",
+      "salaryMin": 85500,
+      "salaryMax": 150000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "streetAddress": "Via Lugano 13",
+      "postalCode": "6855",
+      "firstSeenAt": "2026-09-21T16:00:49.902Z",
+      "sourceIdentity": "url:https://careers.zegnagroup.com/jobs/job-details?jobid=275981362&team=231361275",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-18T00:12:55.156Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 88,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 18,
+        "translation": 25,
+        "completeness": 20
+      }
     },
     {
       "url": "https://careers.zegnagroup.com/jobs/job-details?JobID=280476573&Team=231361275",
@@ -184,7 +185,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-15T05:49:59.167Z",
+      "crawledAt": "2026-12-19T00:12:52.242Z",
       "source": "zegna-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -204,7 +205,7 @@
       "streetAddress": "Via Lugano 13",
       "postalCode": "6855",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T05:49:59.167Z",
+      "validThrough": "2027-02-22T00:12:52.242Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-23T21:17:56.973Z",
       "sourceIdentity": "url:https://careers.zegnagroup.com/jobs/job-details?jobid=280476573&team=231361275",
@@ -217,5 +218,5 @@
       }
     }
   ],
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }
