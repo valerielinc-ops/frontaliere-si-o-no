@@ -218,7 +218,8 @@ export function isProvenEmptyAdusBoard({ rssXml = '', careerHtml = '' } = {}) {
   const careerUrlRe = CAREER_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   if (!/^\s*(?:<\?xml[^>]*\?>\s*)?<rss\b[^>]*>\s*<channel>/i.test(feed)
     || !/<\/channel>\s*<\/rss>\s*$/i.test(feed)
-    || /<item[\s>]/i.test(feed)
+    // Any item start tag, self-closing `<item/>` included, contradicts the zero.
+    || /<item(?![\w:.-])/i.test(feed)
     || !new RegExp(`<channel>[\\s\\S]*?<link>${careerUrlRe}</link>`, 'i').test(feed)) {
     return false;
   }

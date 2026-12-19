@@ -96,6 +96,21 @@ describe('ADUS Klinik zero proof', () => {
     expect(isProvenEmptyAdusBoard({ rssXml: emptyFeed, careerHtml })).toBe(false);
   });
 
+  it.each([
+    ['a self-closing item', '<item/>'],
+    ['a self-closing item with a space', '<item />'],
+    ['an item with attributes', '<item guid="1"></item>'],
+    ['an uppercase item', '<ITEM/>'],
+  ])('refuses the zero when the feed carries %s', (_label, item) => {
+    const rssXml = `<rss><channel><link>https://karriere.adus-klinik.ch/jobs</link>${item}</channel></rss>`;
+    expect(isProvenEmptyAdusBoard({ rssXml, careerHtml: emptyPage })).toBe(false);
+  });
+
+  it('does not mistake other tags that start with item for an item', () => {
+    const rssXml = `<rss><channel><link>https://karriere.adus-klinik.ch/jobs</link><itemization>x</itemization></channel></rss>`;
+    expect(isProvenEmptyAdusBoard({ rssXml, careerHtml: emptyPage })).toBe(true);
+  });
+
   it('needs both the feed and the page for the predicate', () => {
     expect(isProvenEmptyAdusBoard({ rssXml: emptyFeed, careerHtml: emptyPage })).toBe(true);
     expect(isProvenEmptyAdusBoard({ rssXml: emptyFeed })).toBe(false);
