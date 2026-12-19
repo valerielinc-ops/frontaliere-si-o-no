@@ -420,6 +420,48 @@ describe('reconcileSitemapJobsWithDist — dist truth, not enumeration', () => {
     }
   });
 
+  it('keeps a source-language-only detail (no Italian twin) when the allowlist is rebuilt from the files', async () => {
+    // A job waiting for its translation is listed through its German page only:
+    // nothing in sitemap-jobs.xml names it, the shard entry has no annotation and
+    // carries the producer marker. A rehydrated dist or a cache hit must keep it
+    // and still drop an unmarked, unknown detail next to it.
+    const sourceOnly = `${BASE}/de/jobs-im-aargau/zimmermann-mit-holzbau-aarau/`;
+    const unmarkedStale = `${BASE}/de/jobs-im-aargau/old-unmarked-detail/`;
+    const itOther = `${BASE}/cerca-lavoro-ticino/current-cache-detail/`;
+    const shardPath = path.join(dist, 'sitemap-jobs-argovia-de.xml');
+    const block = (loc: string, changefreq: string) =>
+      `  <url>\n    <loc>${loc}</loc>\n    <changefreq>${changefreq}</changefreq>\n    <priority>0.6</priority>\n  </url>`;
+    fs.writeFileSync(
+      shardPath,
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${block(sourceOnly, 'daily')}\n${block(unmarkedStale, 'weekly')}\n</urlset>\n`,
+      'utf-8',
+    );
+    fs.writeFileSync(
+      path.join(dist, 'sitemap-jobs.xml'),
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+        `  <url><loc>${itOther}</loc><priority>0.6</priority></url>\n</urlset>\n`,
+      'utf-8',
+    );
+
+    const previousBuildLocale = process.env.BUILD_LOCALE;
+    process.env.BUILD_LOCALE = 'it';
+    try {
+      vi.resetModules();
+      const shard = await import('../build-plugins/relatedSearchClustersPlugin');
+      const signals = await import('../build-plugins/shared/buildSignals');
+      signals.setActiveJobSitemapLocs(null);
+      signals.setJobSitemapAllowlist(null);
+      await shard.reconcileSitemapJobsWithDist(dist, [], { checkDistTruth: false });
+      expect(shard.extractSitemapLocs(fs.readFileSync(shardPath, 'utf-8'))).toEqual([sourceOnly]);
+    } finally {
+      if (previousBuildLocale === undefined) delete process.env.BUILD_LOCALE;
+      else process.env.BUILD_LOCALE = previousBuildLocale;
+      const signals = await import('../build-plugins/shared/buildSignals');
+      signals.setActiveJobSitemapLocs(null);
+      signals.setJobSitemapAllowlist(null);
+    }
+  });
+
   it('removes shard copies of sitemap-jobs.xml entries on a cache-hit path, keeping the legacy file and the allowlist intact', async () => {
     // Reproduces the cache-hit reconciliation with a shard restored from a
     // pre-dedupe artifact: the IT detail is listed BOTH in sitemap-jobs.xml and

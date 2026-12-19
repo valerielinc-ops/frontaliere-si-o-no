@@ -11,6 +11,7 @@ import {
   filterExternallyServedUrlsFromSitemapCoverage,
   isExpiredJobSitemapKey,
   SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION,
+  isKnownSitemapFamily,
   SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND,
   SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION,
   loadSitemapLeftOutReceipts,
@@ -633,12 +634,30 @@ function mergeSitemapFamilyRetentionEvidence(evidenceFiles) {
   });
 }
 
+// A complete file explains itself. An incomplete one does too when it has the
+// right schema and every `missing` item names the family it belongs to.
+function evidenceFileExplainsItself(evidence, { schemaVersion, kind }) {
+  if (evidence?.schemaVersion !== schemaVersion || evidence?.kind !== kind) return false;
+  if (evidence.complete === true) return true;
+  const missing = Array.isArray(evidence.missing) ? evidence.missing : [];
+  return missing.length > 0 && missing.every((item) => isKnownSitemapFamily(item?.family));
+}
+
 function mergeSitemapFamilyEvidence(evidenceFiles, { schemaVersion, kind, missingKey }) {
   if (evidenceFiles.length === 0) return null;
 
   const entries = new Map();
   const missing = new Map();
-  for (const { evidence } of evidenceFiles) {
+  for (const { name, evidence } of evidenceFiles) {
+    // A bridge receipt file that is not complete, or is unreadable or of
+    // another schema, and does not say which family's URL is missing, would
+    // vanish into the merge: the per-family reading of the merged `missing`
+    // list would then take the other files for the whole truth. Record it as a
+    // family-less missing item, which no family can rely on.
+    if (missingKey === 'missing' && !evidenceFileExplainsItself(evidence, { schemaVersion, kind })) {
+      const item = { reason: `evidence file ${name ?? 'unknown'} is incomplete, unreadable or has an unsupported schema` };
+      missing.set(JSON.stringify(item), item);
+    }
     for (const entry of Array.isArray(evidence?.entries) ? evidence.entries : []) {
       const family = String(entry?.family ?? '');
       const url = String(entry?.url ?? '');

@@ -152,3 +152,40 @@ export function mergeNewJobsSitemap(liveXml, newBlocks, { removeLocs = [], nowMs
   });
   return pruneNewJobsSitemapXml(renderNewJobsSitemap([...incoming, ...kept], cap), nowMs, cap);
 }
+
+/**
+ * Measure of the 72-hour window for the build log. `record` is called once per
+ * job first seen in the window: `listed` when at least one of its URLs went
+ * into `sitemap-new-jobs.xml` (`sourceLocaleOnly` when that was only the page
+ * in its source language, during a pending translation), otherwise with the
+ * `reason` it stayed out. `eligible` = every job in the window that is not
+ * excluded for a reason the regular sitemaps share; `listed / eligible` is the
+ * share the fix is measured on.
+ */
+export function createNewJobsCoverage() {
+  const summary = { inWindow: 0, listed: 0, sourceLocaleOnly: 0, excluded: {} };
+  return {
+    record({ listed, sourceLocaleOnly = false, reason = 'unknown' }) {
+      summary.inWindow++;
+      if (listed) {
+        summary.listed++;
+        if (sourceLocaleOnly) summary.sourceLocaleOnly++;
+      } else {
+        summary.excluded[reason] = (summary.excluded[reason] ?? 0) + 1;
+      }
+    },
+    summary() {
+      return { ...summary, excluded: { ...summary.excluded } };
+    },
+  };
+}
+
+/** `[new-jobs-sitemap] window=72h inWindow=N listed=M sourceLocaleOnly=S excluded={thinDescription:a}` */
+export function formatNewJobsCoverageLog(summary, windowHours = NEW_JOBS_WINDOW_HOURS) {
+  const excluded = Object.entries(summary.excluded)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([reason, count]) => `${reason}:${count}`)
+    .join(',');
+  const eligible = summary.inWindow - (summary.excluded.thinDescription ?? 0);
+  return `[new-jobs-sitemap] window=${windowHours}h inWindow=${summary.inWindow} eligible=${eligible} listed=${summary.listed} sourceLocaleOnly=${summary.sourceLocaleOnly} excluded={${excluded}}`;
+}

@@ -175,6 +175,133 @@ describe('sitemap family URL coverage ratchet', () => {
     expect(result.bridgeEvidenceErrors.join('\n')).toContain('missing or has an unsupported schema');
   });
 
+  describe('a missing bridge page of one family does not void the receipt of the others', () => {
+    const orphanPrevious = snapshot({ 'sitemap-orphan-landings.xml': familyUrls('orphan-landings', 100) });
+    const orphanCurrent = snapshot({ 'sitemap-orphan-landings.xml': familyUrls('orphan-landings', 93) });
+    const lostWeek = 'https://frontaliereticino.ch/mercato-fittizio/settimana-99-2099/';
+    const withMissing = (missing: unknown[], complete = false) => ({
+      ...bridgeEvidence(orphanPrevious, orphanCurrent, 'orphan-landings'),
+      complete,
+      missing,
+    });
+
+    it('accepts the bridges of a family when the only missing page belongs to another family', () => {
+      // the measured shape of publish 50471103355: orphan-landings fully bridged, one
+      // rolling-window page (job-market) absent from dist
+      const week = (n: number) => `https://frontaliereticino.ch/mercato-fittizio/settimana-${n}-2099/`;
+      const previous = snapshot({
+        ...orphanPrevious.perSitemap,
+        'sitemap-job-market.xml': [week(97), week(98), week(99)],
+      });
+      const current = snapshot({
+        ...orphanCurrent.perSitemap,
+        'sitemap-job-market.xml': [week(96), week(97), week(98)],
+      });
+      const evidence = {
+        ...bridgeEvidence(previous, current, 'orphan-landings'),
+        entries: bridgeEvidence(orphanPrevious, orphanCurrent, 'orphan-landings').entries,
+        complete: false,
+        missing: [{ family: 'job-market', url: week(99), reason: 'bridge file is absent from dist' }],
+      };
+      const result = evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, evidence);
+
+      expect(result.regressions).toEqual([]);
+      expect(result.churn).toMatchObject([{ family: 'orphan-landings', previousCount: 100, currentCount: 93 }]);
+      // only the family that lost a page answers for it, by name
+      expect(result.bridgeEvidenceErrors).toHaveLength(1);
+      expect(result.bridgeEvidenceErrors[0]).toMatch(/^job-market: /u);
+      expect(result.bridgeEvidenceErrors[0]).toContain(week(99));
+    });
+
+    it('ignores a missing item whose URL did not leave the sitemap of its family', () => {
+      const evidence = withMissing([{ family: 'job-market', url: lostWeek, reason: 'bridge file is absent from dist' }]);
+      const result = evaluateSitemapFamilyCoverage(orphanPrevious, orphanCurrent, NO_DECLARATIONS, evidence);
+
+      expect(result.bridgeEvidenceErrors).toEqual([]);
+      expect(result.churn).toMatchObject([{ family: 'orphan-landings' }]);
+    });
+
+    it('still refuses the family whose own page is missing', () => {
+      const evidence = withMissing([{ family: 'orphan-landings', url: familyUrls('orphan-landings', 100)[99], reason: 'bridge file is absent from dist' }]);
+      const result = evaluateSitemapFamilyCoverage(orphanPrevious, orphanCurrent, NO_DECLARATIONS, evidence);
+
+      expect(result.churn).toEqual([]);
+      expect(result.regressions).toHaveLength(1);
+      expect(result.bridgeEvidenceErrors.join('\n')).toContain('orphan-landings: bridge evidence is missing or has an unsupported schema');
+    });
+
+    it.each([
+      ['an incomplete receipt that names nothing', []],
+      ['a receipt that could not be built (item without a family)', [{ reason: 'cannot build bridge evidence: tar unreadable' }]],
+      ['a missing item whose family is blank', [{ family: '', url: lostWeek, reason: 'bridge file is absent from dist' }]],
+      ['a missing item attributed to an unknown family', [{ family: 'unexpected-family', url: lostWeek, reason: 'bridge file is absent from dist' }]],
+    ])('fails closed for every family on %s', (_name, missing) => {
+      const result = evaluateSitemapFamilyCoverage(orphanPrevious, orphanCurrent, NO_DECLARATIONS, withMissing(missing as unknown[]));
+
+      expect(result.churn).toEqual([]);
+      expect(result.regressions).toHaveLength(1);
+      expect(result.bridgeEvidenceErrors.join('\n')).toContain('bridge evidence is missing or has an unsupported schema');
+    });
+
+    it('refuses by name a page that left a rolling-window family without lowering its count', () => {
+      // job-market lists a window of weekly archives: week 98 slides out, week 97 slides in,
+      // so the count is unchanged, but the page of the week that left is gone from dist.
+      const week = (n: number) => `https://frontaliereticino.ch/mercato-fittizio/settimana-${n}-2099/`;
+      const previous = snapshot({ 'sitemap-job-market.xml': [week(97), week(98), week(99)] });
+      const current = snapshot({ 'sitemap-job-market.xml': [week(96), week(97), week(98)] });
+      const evidence = {
+        schemaVersion: 1,
+        kind: 'sitemap-family-bridge-evidence',
+        complete: false,
+        entries: [],
+        missing: [{ family: 'job-market', url: week(99), reason: 'bridge file is absent from dist' }],
+      };
+      const result = evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, evidence);
+
+      expect(result.families.find((entry) => entry.family === 'job-market')?.delta).toBe(0);
+      expect(result.bridgeEvidenceErrors).toHaveLength(1);
+      expect(result.bridgeEvidenceErrors[0]).toContain('job-market: 1 URL(s) left the sitemap');
+      expect(result.bridgeEvidenceErrors[0]).toContain(week(99));
+    });
+
+    it.each([
+      ['an unreadable file marker', [{ reason: 'evidence file sitemap-family-bridge-evidence-en.json is incomplete, unreadable or has an unsupported schema' }]],
+      ['a receipt that could not be built', [{ reason: 'cannot build bridge evidence: tar unreadable' }]],
+      ['an incomplete receipt that names nothing', []],
+      ['a missing item attributed to an unknown family', [{ family: 'unexpected-family', url: 'https://frontaliereticino.ch/mercato-fittizio/settimana-50-2099/', reason: 'bridge file is absent from dist' }]],
+    ])('refuses a count-neutral loss when the receipt is unusable for every family (%s)', (_name, missing) => {
+      const week = (n: number) => `https://frontaliereticino.ch/mercato-fittizio/settimana-${n}-2099/`;
+      const previous = snapshot({ 'sitemap-job-market.xml': [week(50)] });
+      const current = snapshot({ 'sitemap-job-market.xml': [week(51)] });
+      const evidence = { schemaVersion: 1, kind: 'sitemap-family-bridge-evidence', complete: false, entries: [], missing };
+      const result = evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, evidence);
+
+      expect(result.bridgeEvidenceErrors).toEqual(['job-market: bridge evidence is missing or has an unsupported schema']);
+    });
+
+    it('names a lost URL once even if the receipt carries it twice', () => {
+      const week = (n: number) => `https://frontaliereticino.ch/mercato-fittizio/settimana-${n}-2099/`;
+      const previous = snapshot({ 'sitemap-job-market.xml': [week(50)] });
+      const current = snapshot({ 'sitemap-job-market.xml': [week(51)] });
+      const row = { family: 'job-market', url: week(50), reason: 'bridge file is absent from dist' };
+      const evidence = { schemaVersion: 1, kind: 'sitemap-family-bridge-evidence', complete: false, entries: [], missing: [row, { ...row, reason: 'bridge file is not noindex,follow' }] };
+      const result = evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, evidence);
+
+      expect(result.bridgeEvidenceErrors).toHaveLength(1);
+      expect(result.bridgeEvidenceErrors[0]).toContain('job-market: 1 URL(s) left the sitemap');
+    });
+
+    it('does not report anything for a rolling-window family whose pages are all bridged', () => {
+      const week = (n: number) => `https://frontaliereticino.ch/mercato-fittizio/settimana-${n}-2099/`;
+      const previous = snapshot({ 'sitemap-job-market.xml': [week(97), week(98), week(99)] });
+      const current = snapshot({ 'sitemap-job-market.xml': [week(96), week(97), week(98)] });
+      const result = evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, bridgeEvidence(previous, current, 'job-market'));
+
+      expect(result.bridgeEvidenceErrors).toEqual([]);
+      expect(result.regressions).toEqual([]);
+    });
+  });
+
   it('admits exactly the 10% collapse bound and rejects a decrease beyond it', () => {
     const atBound = evaluateSitemapFamilyCoverage(
       snapshot({ 'sitemap-orphan-landings.xml': familyUrls('orphan-landings', 1000) }),
