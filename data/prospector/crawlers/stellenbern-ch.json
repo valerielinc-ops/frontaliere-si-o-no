@@ -1,0 +1,26 @@
+{
+  "companyKey": "stellenbern-ch",
+  "companyName": "STELLENBERN GMBH",
+  "companyHost": "stellenbern.ch",
+  "verifiedEmployerDomain": "stellenbern.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.stellenbern.ch/freie-stellen"
+  ],
+  "detailTemplate": "/freie-stellen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Verkaufsinnendienst & Administration Fest Anforderungen Berufserfahrung im Lebensmittel- oder Fleischbereich Arbeitsort Deutschschweiz Jetzt Bewerben",
+    "Zimmermann Temporär Anforderungen Zimmermann EFZ Arbeitsort Berner Oberland Jetzt Bewerben",
+    "Strassenbauer Temporär Anforderungen Strassenbauer EFZ oder mehrjährige Erfahrung Arbeitsort Verschiedene Kantone Jetzt Bewerben",
+    "Chauffeur C mit ADR Try & Hire Anforderungen Langjährige Berufserfahrung und in guter körperlicher Verfassung Arbeitsort Winterthur Jetzt Bewerben"
+  ],
+  "canton": "BL",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-19T12:46:55.135Z",
+  "candidateKey": "stellenbern@sursee"
+}

@@ -1,0 +1,32 @@
+{
+  "companyKey": "waldstaetterhof-ch",
+  "companyName": "Seehotel Waldstätterhof",
+  "companyHost": "waldstaetterhof.ch",
+  "verifiedEmployerDomain": "waldstaetterhof.ch",
+  "platform": "",
+  "mode": "free-text",
+  "seedUrls": [
+    "https://waldstaetterhof.ch/jobs/arbeiten-bei-waldstaetterhof"
+  ],
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": false,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Commis de Cuisine (w/m)",
+    "Chef Tournant (w/m)"
+  ],
+  "canton": "SZ",
+  "freeTextContractVersion": 1,
+  "sourceLocation": {
+    "location": "Brunnen",
+    "addressLocality": "Brunnen",
+    "addressRegion": "SZ",
+    "addressCountry": "CH",
+    "postalCode": "6440"
+  },
+  "permanentApplications": [],
+  "sourceLang": "de",
+  "learnedAt": "2026-12-19T12:57:15.418Z",
+  "candidateKey": "seehotel-waldstatterhof@brunnen"
+}
