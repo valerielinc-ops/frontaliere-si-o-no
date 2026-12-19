@@ -552,7 +552,9 @@ jobs:
         continue-on-error: true
         run: |
           python3 -m pip install --quiet --upgrade pip==26.2.1
-          python3 -m pip install --quiet argostranslate==1.11.0
+          # The constraints file pins EVERY dependency (torch 2.16.0 of 2026-12-17
+          # broke the stanza model loading: 0 ok / 8638 failed on a green run).
+          python3 -m pip install --quiet -c scripts/local-mt-constraints.txt argostranslate==1.11.0
           python3 scripts/local-mt-translate.py --install
       - name: Initialize translation run clock
         if: inputs.skip_translate != true
