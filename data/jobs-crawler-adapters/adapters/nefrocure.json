@@ -1,0 +1,13 @@
+{
+  "companyKey": "nefrocure",
+  "companyName": "Centro Dialisi Nefrocure",
+  "companyHost": "nefrocure.ch",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://nefrocure.ch/it/LAVORA%20CON%20NOI"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}

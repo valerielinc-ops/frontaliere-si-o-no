@@ -1,0 +1,13 @@
+{
+  "companyKey": "regazzi",
+  "companyName": "Regazzi",
+  "companyHost": "regazzi.ch",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://www.regazzi.ch/de/rollladen-ueber-uns/jobs"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}
