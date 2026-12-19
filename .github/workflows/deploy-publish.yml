@@ -110,12 +110,42 @@ jobs:
       actions: read
     steps:
       - name: Checkout promotion gate
+        id: checkout_promotion_gate
+        continue-on-error: true
         uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
           sparse-checkout: |
             /scripts/ci/production-promotion-gate.mjs
           sparse-checkout-cone-mode: false
+
+      - name: Retry checkout promotion gate after a partial-clone fetch failure
+        if: steps.checkout_promotion_gate.outcome == 'failure'
+        shell: bash
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+          CHECKOUT_DIR: ${{ github.workspace }}
+        run: |
+          set -uo pipefail
+          # The lazy blob fetch of `git checkout` in a blob:none partial clone is
+          # not retried by actions/checkout (runs 50419741209, 50381675712).
+          cd "$CHECKOUT_DIR" || { echo "::error::checkout directory $CHECKOUT_DIR is missing: the checkout failed before the repository was initialised"; exit 1; }
+          sparse_file="$(git rev-parse --git-path info/sparse-checkout)"
+          if [ "$(git config --get core.sparseCheckout || true)" != true ] || [ ! -s "$sparse_file" ]; then
+            echo "::error::the checkout failed before its sparse profile was set up; not retrying a full checkout"
+            exit 1
+          fi
+          for wait_s in 10 30; do
+            echo "::warning::partial-clone checkout failed; retrying in ${wait_s}s"
+            sleep "$wait_s"
+            if timeout 60 git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin "$CHECKOUT_REF" \
+              && timeout 90 git checkout --progress --force FETCH_HEAD; then
+              echo "checkout recovered"
+              exit 0
+            fi
+          done
+          echo "::error::checkout of $CHECKOUT_REF failed after 3 attempts (the action plus 2 retries)"
+          exit 1
 
       - name: Reject non-main publish dispatch
         env:
@@ -227,6 +257,8 @@ jobs:
       reason: ${{ steps.plan.outputs.reason }}
     steps:
       - name: Checkout admission validator
+        id: checkout_admission_validator
+        continue-on-error: true
         uses: actions/checkout@v7
         with:
           # checkout sparse: generato da scripts/ci/apply-checkout-profiles.mjs
@@ -254,6 +286,34 @@ jobs:
             !/data/health-premiums/
             !/data/jobs-crawler-summaries/
           sparse-checkout-cone-mode: false
+
+      - name: Retry checkout admission validator after a partial-clone fetch failure
+        if: steps.checkout_admission_validator.outcome == 'failure'
+        shell: bash
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+          CHECKOUT_DIR: ${{ github.workspace }}
+        run: |
+          set -uo pipefail
+          # The lazy blob fetch of `git checkout` in a blob:none partial clone is
+          # not retried by actions/checkout (runs 50419741209, 50381675712).
+          cd "$CHECKOUT_DIR" || { echo "::error::checkout directory $CHECKOUT_DIR is missing: the checkout failed before the repository was initialised"; exit 1; }
+          sparse_file="$(git rev-parse --git-path info/sparse-checkout)"
+          if [ "$(git config --get core.sparseCheckout || true)" != true ] || [ ! -s "$sparse_file" ]; then
+            echo "::error::the checkout failed before its sparse profile was set up; not retrying a full checkout"
+            exit 1
+          fi
+          for wait_s in 10 30; do
+            echo "::warning::partial-clone checkout failed; retrying in ${wait_s}s"
+            sleep "$wait_s"
+            if timeout 60 git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin "$CHECKOUT_REF" \
+              && timeout 90 git checkout --progress --force FETCH_HEAD; then
+              echo "checkout recovered"
+              exit 0
+            fi
+          done
+          echo "::error::checkout of $CHECKOUT_REF failed after 3 attempts (the action plus 2 retries)"
+          exit 1
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -390,12 +450,42 @@ jobs:
       statuses: write
     steps:
       - name: Checkout current deploy queue helper
+        id: checkout_current_deploy_queue_helper
+        continue-on-error: true
         uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
           sparse-checkout: |
             /scripts/ci/deploy-rearm-request.mjs
           sparse-checkout-cone-mode: false
+
+      - name: Retry checkout current deploy queue helper after a partial-clone fetch failure
+        if: steps.checkout_current_deploy_queue_helper.outcome == 'failure'
+        shell: bash
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+          CHECKOUT_DIR: ${{ github.workspace }}
+        run: |
+          set -uo pipefail
+          # The lazy blob fetch of `git checkout` in a blob:none partial clone is
+          # not retried by actions/checkout (runs 50419741209, 50381675712).
+          cd "$CHECKOUT_DIR" || { echo "::error::checkout directory $CHECKOUT_DIR is missing: the checkout failed before the repository was initialised"; exit 1; }
+          sparse_file="$(git rev-parse --git-path info/sparse-checkout)"
+          if [ "$(git config --get core.sparseCheckout || true)" != true ] || [ ! -s "$sparse_file" ]; then
+            echo "::error::the checkout failed before its sparse profile was set up; not retrying a full checkout"
+            exit 1
+          fi
+          for wait_s in 10 30; do
+            echo "::warning::partial-clone checkout failed; retrying in ${wait_s}s"
+            sleep "$wait_s"
+            if timeout 60 git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin "$CHECKOUT_REF" \
+              && timeout 90 git checkout --progress --force FETCH_HEAD; then
+              echo "checkout recovered"
+              exit 0
+            fi
+          done
+          echo "::error::checkout of $CHECKOUT_REF failed after 3 attempts (the action plus 2 retries)"
+          exit 1
       - name: Enqueue one current build for the legacy source contract
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -422,7 +512,7 @@ jobs:
           needs.resolve-publish-plan.outputs.allowed == 'true' &&
           needs.resolve-publish-plan.outputs.it_admitted == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     permissions:
       contents: read
       statuses: read
@@ -447,6 +537,8 @@ jobs:
       receipt_it_groups: ${{ steps.receipts.outputs.receipt_it_groups }}
     steps:
       - name: Checkout receipt resolver
+        id: checkout_receipt_resolver
+        continue-on-error: true
         uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
@@ -454,6 +546,34 @@ jobs:
             /scripts/ci/publish-receipts.mjs
             /scripts/ci/it-shard-group-contract.mjs
           sparse-checkout-cone-mode: false
+
+      - name: Retry checkout receipt resolver after a partial-clone fetch failure
+        if: steps.checkout_receipt_resolver.outcome == 'failure'
+        shell: bash
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+          CHECKOUT_DIR: ${{ github.workspace }}
+        run: |
+          set -uo pipefail
+          # The lazy blob fetch of `git checkout` in a blob:none partial clone is
+          # not retried by actions/checkout (runs 50419741209, 50381675712).
+          cd "$CHECKOUT_DIR" || { echo "::error::checkout directory $CHECKOUT_DIR is missing: the checkout failed before the repository was initialised"; exit 1; }
+          sparse_file="$(git rev-parse --git-path info/sparse-checkout)"
+          if [ "$(git config --get core.sparseCheckout || true)" != true ] || [ ! -s "$sparse_file" ]; then
+            echo "::error::the checkout failed before its sparse profile was set up; not retrying a full checkout"
+            exit 1
+          fi
+          for wait_s in 10 30; do
+            echo "::warning::partial-clone checkout failed; retrying in ${wait_s}s"
+            sleep "$wait_s"
+            if timeout 60 git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin "$CHECKOUT_REF" \
+              && timeout 90 git checkout --progress --force FETCH_HEAD; then
+              echo "checkout recovered"
+              exit 0
+            fi
+          done
+          echo "::error::checkout of $CHECKOUT_REF failed after 3 attempts (the action plus 2 retries)"
+          exit 1
 
       # The plan carries the digest each group receipt must match. It is read
       # best-effort: without it every IT group stays pending (more work, never
@@ -512,6 +632,8 @@ jobs:
       ready: ${{ steps.preflight.outputs.ready }}
     steps:
       - name: Checkout current layout publisher
+        id: checkout_current_layout_publisher
+        continue-on-error: true
         uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
@@ -524,6 +646,34 @@ jobs:
             /scripts/ci/section-tree-layout-preflight.mjs
             /infra/cloudflare-worker/
           sparse-checkout-cone-mode: false
+
+      - name: Retry checkout current layout publisher after a partial-clone fetch failure
+        if: steps.checkout_current_layout_publisher.outcome == 'failure'
+        shell: bash
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+          CHECKOUT_DIR: ${{ github.workspace }}
+        run: |
+          set -uo pipefail
+          # The lazy blob fetch of `git checkout` in a blob:none partial clone is
+          # not retried by actions/checkout (runs 50419741209, 50381675712).
+          cd "$CHECKOUT_DIR" || { echo "::error::checkout directory $CHECKOUT_DIR is missing: the checkout failed before the repository was initialised"; exit 1; }
+          sparse_file="$(git rev-parse --git-path info/sparse-checkout)"
+          if [ "$(git config --get core.sparseCheckout || true)" != true ] || [ ! -s "$sparse_file" ]; then
+            echo "::error::the checkout failed before its sparse profile was set up; not retrying a full checkout"
+            exit 1
+          fi
+          for wait_s in 10 30; do
+            echo "::warning::partial-clone checkout failed; retrying in ${wait_s}s"
+            sleep "$wait_s"
+            if timeout 60 git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin "$CHECKOUT_REF" \
+              && timeout 90 git checkout --progress --force FETCH_HEAD; then
+              echo "checkout recovered"
+              exit 0
+            fi
+          done
+          echo "::error::checkout of $CHECKOUT_REF failed after 3 attempts (the action plus 2 retries)"
+          exit 1
 
       - name: Check the source tree metrics contract
         id: source-contract
@@ -1208,6 +1358,8 @@ jobs:
       - name: Record IT shard group job start (#7106 deadline safety margin)
         run: echo "CDN_JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
       - name: Checkout publisher toolchain at the dispatch SHA
+        id: checkout_publisher_toolchain_at_the_dispatch_sha
+        continue-on-error: true
         uses: actions/checkout@v7
         with:
           # Scripts pinned to github.sha (see the header); the group payload
@@ -1238,6 +1390,34 @@ jobs:
             !/data/health-premiums/
             !/data/jobs-crawler-summaries/
           sparse-checkout-cone-mode: false
+
+      - name: Retry checkout publisher toolchain at the dispatch SHA after a partial-clone fetch failure
+        if: steps.checkout_publisher_toolchain_at_the_dispatch_sha.outcome == 'failure'
+        shell: bash
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+          CHECKOUT_DIR: ${{ github.workspace }}
+        run: |
+          set -uo pipefail
+          # The lazy blob fetch of `git checkout` in a blob:none partial clone is
+          # not retried by actions/checkout (runs 50419741209, 50381675712).
+          cd "$CHECKOUT_DIR" || { echo "::error::checkout directory $CHECKOUT_DIR is missing: the checkout failed before the repository was initialised"; exit 1; }
+          sparse_file="$(git rev-parse --git-path info/sparse-checkout)"
+          if [ "$(git config --get core.sparseCheckout || true)" != true ] || [ ! -s "$sparse_file" ]; then
+            echo "::error::the checkout failed before its sparse profile was set up; not retrying a full checkout"
+            exit 1
+          fi
+          for wait_s in 10 30; do
+            echo "::warning::partial-clone checkout failed; retrying in ${wait_s}s"
+            sleep "$wait_s"
+            if timeout 60 git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin "$CHECKOUT_REF" \
+              && timeout 90 git checkout --progress --force FETCH_HEAD; then
+              echo "checkout recovered"
+              exit 0
+            fi
+          done
+          echo "::error::checkout of $CHECKOUT_REF failed after 3 attempts (the action plus 2 retries)"
+          exit 1
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
@@ -2343,6 +2523,8 @@ jobs:
       # Keep the race check on the current workflow contract, not on the
       # historical source checkout used for its payload.
       - name: Checkout durable receipt resolver
+        id: checkout_durable_receipt_resolver
+        continue-on-error: true
         uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
@@ -2352,6 +2534,34 @@ jobs:
             /scripts/ci/it-shard-group-contract.mjs
           sparse-checkout-cone-mode: false
 
+      - name: Retry checkout durable receipt resolver after a partial-clone fetch failure
+        if: steps.checkout_durable_receipt_resolver.outcome == 'failure'
+        shell: bash
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+          CHECKOUT_DIR: ${{ github.workspace }}/receipt-resolver
+        run: |
+          set -uo pipefail
+          # The lazy blob fetch of `git checkout` in a blob:none partial clone is
+          # not retried by actions/checkout (runs 50419741209, 50381675712).
+          cd "$CHECKOUT_DIR" || { echo "::error::checkout directory $CHECKOUT_DIR is missing: the checkout failed before the repository was initialised"; exit 1; }
+          sparse_file="$(git rev-parse --git-path info/sparse-checkout)"
+          if [ "$(git config --get core.sparseCheckout || true)" != true ] || [ ! -s "$sparse_file" ]; then
+            echo "::error::the checkout failed before its sparse profile was set up; not retrying a full checkout"
+            exit 1
+          fi
+          for wait_s in 10 30; do
+            echo "::warning::partial-clone checkout failed; retrying in ${wait_s}s"
+            sleep "$wait_s"
+            if timeout 60 git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin "$CHECKOUT_REF" \
+              && timeout 90 git checkout --progress --force FETCH_HEAD; then
+              echo "checkout recovered"
+              exit 0
+            fi
+          done
+          echo "::error::checkout of $CHECKOUT_REF failed after 3 attempts (the action plus 2 retries)"
+          exit 1
+
       # The source checkout above is intentionally pinned to the build SHA so
       # its artifact-facing validators match the payload. Shard publishers are
       # different: their fixes must also reach a queued/replayed tail whose
@@ -2360,6 +2570,8 @@ jobs:
       # run), not to a moving refs/heads/main that two jobs of the same run
       # could resolve differently.
       - name: Checkout current shard publisher
+        id: checkout_current_shard_publisher
+        continue-on-error: true
         uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
@@ -2372,6 +2584,34 @@ jobs:
             /infra/cloudflare-worker/
             /services/publicConfigConstants.mjs
           sparse-checkout-cone-mode: false
+
+      - name: Retry checkout current shard publisher after a partial-clone fetch failure
+        if: steps.checkout_current_shard_publisher.outcome == 'failure'
+        shell: bash
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+          CHECKOUT_DIR: ${{ github.workspace }}/publisher-resolver
+        run: |
+          set -uo pipefail
+          # The lazy blob fetch of `git checkout` in a blob:none partial clone is
+          # not retried by actions/checkout (runs 50419741209, 50381675712).
+          cd "$CHECKOUT_DIR" || { echo "::error::checkout directory $CHECKOUT_DIR is missing: the checkout failed before the repository was initialised"; exit 1; }
+          sparse_file="$(git rev-parse --git-path info/sparse-checkout)"
+          if [ "$(git config --get core.sparseCheckout || true)" != true ] || [ ! -s "$sparse_file" ]; then
+            echo "::error::the checkout failed before its sparse profile was set up; not retrying a full checkout"
+            exit 1
+          fi
+          for wait_s in 10 30; do
+            echo "::warning::partial-clone checkout failed; retrying in ${wait_s}s"
+            sleep "$wait_s"
+            if timeout 60 git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin "$CHECKOUT_REF" \
+              && timeout 90 git checkout --progress --force FETCH_HEAD; then
+              echo "checkout recovered"
+              exit 0
+            fi
+          done
+          echo "::error::checkout of $CHECKOUT_REF failed after 3 attempts (the action plus 2 retries)"
+          exit 1
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -4210,6 +4450,8 @@ jobs:
       actions: read
     steps:
       - name: Checkout IT history writer
+        id: checkout_it_history_writer
+        continue-on-error: true
         uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
@@ -4225,6 +4467,34 @@ jobs:
             /scripts/load-rc-env.mjs
             /scripts/lib/remote-config-template-url.mjs
           sparse-checkout-cone-mode: false
+
+      - name: Retry checkout IT history writer after a partial-clone fetch failure
+        if: steps.checkout_it_history_writer.outcome == 'failure'
+        shell: bash
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+          CHECKOUT_DIR: ${{ github.workspace }}
+        run: |
+          set -uo pipefail
+          # The lazy blob fetch of `git checkout` in a blob:none partial clone is
+          # not retried by actions/checkout (runs 50419741209, 50381675712).
+          cd "$CHECKOUT_DIR" || { echo "::error::checkout directory $CHECKOUT_DIR is missing: the checkout failed before the repository was initialised"; exit 1; }
+          sparse_file="$(git rev-parse --git-path info/sparse-checkout)"
+          if [ "$(git config --get core.sparseCheckout || true)" != true ] || [ ! -s "$sparse_file" ]; then
+            echo "::error::the checkout failed before its sparse profile was set up; not retrying a full checkout"
+            exit 1
+          fi
+          for wait_s in 10 30; do
+            echo "::warning::partial-clone checkout failed; retrying in ${wait_s}s"
+            sleep "$wait_s"
+            if timeout 60 git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin "$CHECKOUT_REF" \
+              && timeout 90 git checkout --progress --force FETCH_HEAD; then
+              echo "checkout recovered"
+              exit 0
+            fi
+          done
+          echo "::error::checkout of $CHECKOUT_REF failed after 3 attempts (the action plus 2 retries)"
+          exit 1
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
@@ -4380,6 +4650,8 @@ jobs:
       reason: ${{ steps.plan.outputs.reason }}
     steps:
       - name: Checkout current publish resolver
+        id: checkout_current_publish_resolver
+        continue-on-error: true
         uses: actions/checkout@v7
         with:
           # The receipts come from the source run, but this resolver belongs to
@@ -4392,6 +4664,34 @@ jobs:
             scripts/ci/publish-receipts.mjs
             scripts/ci/it-shard-group-contract.mjs
           sparse-checkout-cone-mode: false
+
+      - name: Retry checkout current publish resolver after a partial-clone fetch failure
+        if: steps.checkout_current_publish_resolver.outcome == 'failure'
+        shell: bash
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+          CHECKOUT_DIR: ${{ github.workspace }}
+        run: |
+          set -uo pipefail
+          # The lazy blob fetch of `git checkout` in a blob:none partial clone is
+          # not retried by actions/checkout (runs 50419741209, 50381675712).
+          cd "$CHECKOUT_DIR" || { echo "::error::checkout directory $CHECKOUT_DIR is missing: the checkout failed before the repository was initialised"; exit 1; }
+          sparse_file="$(git rev-parse --git-path info/sparse-checkout)"
+          if [ "$(git config --get core.sparseCheckout || true)" != true ] || [ ! -s "$sparse_file" ]; then
+            echo "::error::the checkout failed before its sparse profile was set up; not retrying a full checkout"
+            exit 1
+          fi
+          for wait_s in 10 30; do
+            echo "::warning::partial-clone checkout failed; retrying in ${wait_s}s"
+            sleep "$wait_s"
+            if timeout 60 git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin "$CHECKOUT_REF" \
+              && timeout 90 git checkout --progress --force FETCH_HEAD; then
+              echo "checkout recovered"
+              exit 0
+            fi
+          done
+          echo "::error::checkout of $CHECKOUT_REF failed after 3 attempts (the action plus 2 retries)"
+          exit 1
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -4549,6 +4849,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_first.outputs.page_url }}
     steps:
       - name: Checkout
+        id: checkout_deploy
+        continue-on-error: true
         uses: actions/checkout@v7
         with:
           # checkout sparse: generato da scripts/ci/apply-checkout-profiles.mjs
@@ -4576,6 +4878,34 @@ jobs:
             !/data/health-premiums/
             !/data/jobs-crawler-summaries/
           sparse-checkout-cone-mode: false
+
+      - name: Retry checkout after a partial-clone fetch failure
+        if: steps.checkout_deploy.outcome == 'failure'
+        shell: bash
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+          CHECKOUT_DIR: ${{ github.workspace }}
+        run: |
+          set -uo pipefail
+          # The lazy blob fetch of `git checkout` in a blob:none partial clone is
+          # not retried by actions/checkout (runs 50419741209, 50381675712).
+          cd "$CHECKOUT_DIR" || { echo "::error::checkout directory $CHECKOUT_DIR is missing: the checkout failed before the repository was initialised"; exit 1; }
+          sparse_file="$(git rev-parse --git-path info/sparse-checkout)"
+          if [ "$(git config --get core.sparseCheckout || true)" != true ] || [ ! -s "$sparse_file" ]; then
+            echo "::error::the checkout failed before its sparse profile was set up; not retrying a full checkout"
+            exit 1
+          fi
+          for wait_s in 10 30; do
+            echo "::warning::partial-clone checkout failed; retrying in ${wait_s}s"
+            sleep "$wait_s"
+            if timeout 60 git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin "$CHECKOUT_REF" \
+              && timeout 90 git checkout --progress --force FETCH_HEAD; then
+              echo "checkout recovered"
+              exit 0
+            fi
+          done
+          echo "::error::checkout of $CHECKOUT_REF failed after 3 attempts (the action plus 2 retries)"
+          exit 1
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -5246,6 +5576,8 @@ jobs:
       actions: read
     steps:
       - name: Checkout failure reporter sources
+        id: checkout_failure_reporter_sources
+        continue-on-error: true
         uses: actions/checkout@v7
         with:
           fetch-depth: 1
@@ -5261,6 +5593,34 @@ jobs:
             .github/workflows/post-deploy-validate-live.yml
             .github/workflows/post-deploy-publish.yml
           sparse-checkout-cone-mode: false
+
+      - name: Retry checkout failure reporter sources after a partial-clone fetch failure
+        if: steps.checkout_failure_reporter_sources.outcome == 'failure'
+        shell: bash
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+          CHECKOUT_DIR: ${{ github.workspace }}
+        run: |
+          set -uo pipefail
+          # The lazy blob fetch of `git checkout` in a blob:none partial clone is
+          # not retried by actions/checkout (runs 50419741209, 50381675712).
+          cd "$CHECKOUT_DIR" || { echo "::error::checkout directory $CHECKOUT_DIR is missing: the checkout failed before the repository was initialised"; exit 1; }
+          sparse_file="$(git rev-parse --git-path info/sparse-checkout)"
+          if [ "$(git config --get core.sparseCheckout || true)" != true ] || [ ! -s "$sparse_file" ]; then
+            echo "::error::the checkout failed before its sparse profile was set up; not retrying a full checkout"
+            exit 1
+          fi
+          for wait_s in 10 30; do
+            echo "::warning::partial-clone checkout failed; retrying in ${wait_s}s"
+            sleep "$wait_s"
+            if timeout 60 git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin "$CHECKOUT_REF" \
+              && timeout 90 git checkout --progress --force FETCH_HEAD; then
+              echo "checkout recovered"
+              exit 0
+            fi
+          done
+          echo "::error::checkout of $CHECKOUT_REF failed after 3 attempts (the action plus 2 retries)"
+          exit 1
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
