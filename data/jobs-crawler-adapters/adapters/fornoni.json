@@ -1,0 +1,13 @@
+{
+  "companyKey": "fornoni",
+  "companyName": "Fornoni Elettrodomestici",
+  "companyHost": "fornoni.ch",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://fornoni.ch/it/lavora-con-noi/"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}

@@ -4,27 +4,27 @@
   "generatorSha256": "a79497ac44dddfb95f419a7a5b765df297a20c6b4e68cd8c5a37ab30c67136c4",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "4bf9c59cd5112ab1537f1bce91f77142fb63036b",
-  "sourceCommitVerified": true,
+  "sourceCommit": "80b27edc3ebf1f7b279498325f2d509c3c33292f",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "a79497ac44dddfb95f419a7a5b765df297a20c6b4e68cd8c5a37ab30c67136c4",
     "sourceRef": "main",
-    "sourceCommit": "4bf9c59cd5112ab1537f1bce91f77142fb63036b"
+    "sourceCommit": "80b27edc3ebf1f7b279498325f2d509c3c33292f"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 740,
+  "crawlerCount": 748,
   "crawlerRosterCardinality": {
-    "sourceCommit": "4bf9c59cd5112ab1537f1bce91f77142fb63036b",
+    "sourceCommit": "80b27edc3ebf1f7b279498325f2d509c3c33292f",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 740
+    "crawlerCount": 748
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:b9aa0f62341df573dfb4547ab342888744c4e8573acc9e7ef9c96b56a78d2adc",
+    "rosterDigest": "sha256:6c5c07b04115d9b0298b5683ea172949afc264cfa7e0b3b0814102f315d678ba",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -107,6 +107,7 @@
     "scripts/update-albergo-gardenia-jobs.mjs",
     "scripts/update-alcon-jobs.mjs",
     "scripts/update-alfa-personal-ch-jobs.mjs",
+    "scripts/update-alvad-jobs.mjs",
     "scripts/update-ameos-ch-jobs.mjs",
     "scripts/update-amina-bank-jobs.mjs",
     "scripts/update-amstein-walthert-jobs.mjs",
@@ -221,6 +222,7 @@
     "scripts/update-cordenpharma-jobs.mjs",
     "scripts/update-corealis-consulting-ag-jobs.mjs",
     "scripts/update-creditx-ch-jobs.mjs",
+    "scripts/update-croce-rossa-sottoceneri-jobs.mjs",
     "scripts/update-croix-rouge-fribourgeoise-jobs.mjs",
     "scripts/update-crr-suva-sion-jobs.mjs",
     "scripts/update-cs-bregaglia-jobs.mjs",
@@ -240,6 +242,8 @@
     "scripts/update-delea-angelo-jobs.mjs",
     "scripts/update-deloitte-jobs.mjs",
     "scripts/update-dic-sa-jobs.mjs",
+    "scripts/update-digitam-jobs.mjs",
+    "scripts/update-dionea-jobs.mjs",
     "scripts/update-dormakaba-jobs.mjs",
     "scripts/update-ducksch-anliker-ag-jobs.mjs",
     "scripts/update-duferco-jobs.mjs",
@@ -276,6 +280,7 @@
     "scripts/update-faulhaber-jobs.mjs",
     "scripts/update-favresa-ch-jobs.mjs",
     "scripts/update-felfel-jobs.mjs",
+    "scripts/update-ferrari-industria-jobs.mjs",
     "scripts/update-ferring-jobs.mjs",
     "scripts/update-fhgr-jobs.mjs",
     "scripts/update-fielmann-jobs.mjs",
@@ -290,6 +295,7 @@
     "scripts/update-fondazione-san-gottardo-jobs.mjs",
     "scripts/update-forel-klinik-jobs.mjs",
     "scripts/update-formacomm-ch-jobs.mjs",
+    "scripts/update-fornoni-jobs.mjs",
     "scripts/update-franklin-university-jobs.mjs",
     "scripts/update-freestarinformatik-jobs.mjs",
     "scripts/update-frutiger-com-jobs.mjs",
@@ -593,6 +599,7 @@
     "scripts/update-sonnweid-jobs.mjs",
     "scripts/update-sonova-jobs.mjs",
     "scripts/update-sophia-genetics-jobs.mjs",
+    "scripts/update-spinelli-jobs.mjs",
     "scripts/update-spitaeler-schaffhausen-jobs.mjs",
     "scripts/update-spital-affoltern-jobs.mjs",
     "scripts/update-spital-buelach-jobs.mjs",
@@ -686,6 +693,7 @@
     "scripts/update-vereinaklosters-jobs.mjs",
     "scripts/update-vicollective-ag-jobs.mjs",
     "scripts/update-victorinox-jobs.mjs",
+    "scripts/update-villa-castagnola-jobs.mjs",
     "scripts/update-villa-im-park-jobs.mjs",
     "scripts/update-visilabgroup-ch-jobs.mjs",
     "scripts/update-visionapartments-jobs.mjs",
@@ -1036,8 +1044,8 @@
     {
       "file": "crawler-group-08.yml",
       "sourceLogic": "crawler-group-08-logic.yml",
-      "sourceSha256": "6fe17c1d258a56d2555d6e72ab4f1460100a50a6a6661103a9d95e39c7ea0053",
-      "artifactSha256": "f01a470eb46acb6553506bf3f0f2b37c75c64cd8626488e8ce53ff7856070d6c",
+      "sourceSha256": "582a2b590ca067a261f1bfeef33038c8a36a151e889ca3dbdae7a198c98e8096",
+      "artifactSha256": "9fa13ae86592a3ed980fcb5d12b29dd79591a5557eeefa2bf05631b8a03ae17c",
       "generatorSha256": "a79497ac44dddfb95f419a7a5b765df297a20c6b4e68cd8c5a37ab30c67136c4",
       "members": [
         "salina-reha",
@@ -1071,14 +1079,15 @@
         "c-and-a-schweiz",
         "grund-ag-ch",
         "ritterschumacher-com",
-        "visilabgroup-ch"
+        "visilabgroup-ch",
+        "villa-castagnola"
       ]
     },
     {
       "file": "crawler-group-09.yml",
       "sourceLogic": "crawler-group-09-logic.yml",
-      "sourceSha256": "15e6cd9ac7475c678684203caa8875c988ddbdc4c92ef88ec598f69249ee2dfd",
-      "artifactSha256": "77babd8013112d36beecf79694a6cc47bbdb432d3db52c55f52134763077f213",
+      "sourceSha256": "c27ab3328bf15bbea92bf100ee595fb0ded14c48ef068ee0e702b04987716f55",
+      "artifactSha256": "91f7d704c7ae167c1052b4d90867b75783d73e14e2c3b6b1bfae3a9c4909e692",
       "generatorSha256": "a79497ac44dddfb95f419a7a5b765df297a20c6b4e68cd8c5a37ab30c67136c4",
       "members": [
         "solina",
@@ -1112,14 +1121,15 @@
         "lwphr",
         "walter-zoo-ag-gossau",
         "careanesth-com",
-        "swenex-swiss-energy-exchange-ltd"
+        "swenex-swiss-energy-exchange-ltd",
+        "spinelli"
       ]
     },
     {
       "file": "crawler-group-10.yml",
       "sourceLogic": "crawler-group-10-logic.yml",
-      "sourceSha256": "053ecd054eb2ebc70cd6b1b6f60e565fd08d1b303ca4553c3214a44d633b6635",
-      "artifactSha256": "f64dac0b6b6d2c6fc869f1977812cc8a095c5df4b4b741843c7f14020080db82",
+      "sourceSha256": "7e0b17f6e168ab0b625624f7c24edad817f9db12f9906ee22b2c726f1db9ba6c",
+      "artifactSha256": "e9a5cd1affb2034f44f234ddfe2e953d9813d48489296dcc6f90a8d78dc599b9",
       "generatorSha256": "a79497ac44dddfb95f419a7a5b765df297a20c6b4e68cd8c5a37ab30c67136c4",
       "members": [
         "jumbo",
@@ -1153,14 +1163,15 @@
         "sympajobs-reinach-bl",
         "teo-jakob-ag",
         "cnvo-ch",
-        "lifejob-ch"
+        "lifejob-ch",
+        "fornoni"
       ]
     },
     {
       "file": "crawler-group-11.yml",
       "sourceLogic": "crawler-group-11-logic.yml",
-      "sourceSha256": "959c00c927af0210916ab171bb10f5a78e2909e235584a60af094de0cac36ab9",
-      "artifactSha256": "f821b8ca495aef3191632ea8899c51af6531b5e1e0493a9dcb9c4b5b1a16061d",
+      "sourceSha256": "d84a13cfa70d2dec7443f6fcf1d0fa9e4c30755978125ce1d38fea164cd3b2d4",
+      "artifactSha256": "f227f48d1022d34bf5af922951921edb677fc037812c6ec497ac44b0e54e032b",
       "generatorSha256": "a79497ac44dddfb95f419a7a5b765df297a20c6b4e68cd8c5a37ab30c67136c4",
       "members": [
         "rehab-basel",
@@ -1194,14 +1205,15 @@
         "tpl-lugano",
         "ch",
         "stiftung-ilgenhalde",
-        "heitzmann-ch"
+        "heitzmann-ch",
+        "ferrari-industria"
       ]
     },
     {
       "file": "crawler-group-12.yml",
       "sourceLogic": "crawler-group-12-logic.yml",
-      "sourceSha256": "3b4337e6846dd67938cc3ce4d0722016aa382af91e019161b2865c61b7230f7a",
-      "artifactSha256": "180ec9ed8c58737b31d2cc23137ba2706a9b1bae972fcd3070d56093761682c8",
+      "sourceSha256": "ad9c854d314dc9e4ffa7e878921484d04c1365ec7f6addeb3d4dda7ec8c7a3ff",
+      "artifactSha256": "ec50f9ab762c8cbfe0c92e9d091c398a6dbf95e9f3aac23de0ca387b793f5d97",
       "generatorSha256": "a79497ac44dddfb95f419a7a5b765df297a20c6b4e68cd8c5a37ab30c67136c4",
       "members": [
         "klinik-sgm",
@@ -1235,14 +1247,15 @@
         "axa",
         "servicekuhn-ch",
         "heini-ch-heini-ch",
-        "hausmanager-ch"
+        "hausmanager-ch",
+        "dionea"
       ]
     },
     {
       "file": "crawler-group-13.yml",
       "sourceLogic": "crawler-group-13-logic.yml",
-      "sourceSha256": "f8716dd3e6be1adc018f47652deae7654885ce44e11ab093260b2734aa1591fc",
-      "artifactSha256": "bbb0ab28de4b0fb03d3d16e91d09ada00638ad491b94bb9fef6f556f2e496ab2",
+      "sourceSha256": "9665890956be3220741021cc8adc6689d74fdccdad07df2336edd9387bf1248d",
+      "artifactSha256": "553423a50926aed72ceb08f1af058a0a8abb4fba7f10012de1344bc53740ef6c",
       "generatorSha256": "a79497ac44dddfb95f419a7a5b765df297a20c6b4e68cd8c5a37ab30c67136c4",
       "members": [
         "pwc",
@@ -1276,14 +1289,15 @@
         "buehler",
         "alfa-personal-ch",
         "fixit-ch",
-        "bithawk-ch"
+        "bithawk-ch",
+        "digitam"
       ]
     },
     {
       "file": "crawler-group-14.yml",
       "sourceLogic": "crawler-group-14-logic.yml",
-      "sourceSha256": "849c48d071ece243c3ace50847b94f0d75e11b323140c8c2bc05a728ec6a322b",
-      "artifactSha256": "538be81bb07227e9f2e57d242ee602ed768ebf45677f9aeee219dda8bc62a33b",
+      "sourceSha256": "b64f9efd77b82bc39d10a5f7582a9cec7d82df61ea5cd5983407b3913fbb7770",
+      "artifactSha256": "fa11b020c16a70b36ab3b1689aef5a9014759d85d11aa25631a85426dfa10e7a",
       "generatorSha256": "a79497ac44dddfb95f419a7a5b765df297a20c6b4e68cd8c5a37ab30c67136c4",
       "members": [
         "spruengli",
@@ -1317,7 +1331,8 @@
         "abbott",
         "seiro",
         "bankslm",
-        "p3b-ch"
+        "p3b-ch",
+        "croce-rossa-sottoceneri"
       ]
     },
     {
@@ -1401,8 +1416,8 @@
     {
       "file": "crawler-group-17.yml",
       "sourceLogic": "crawler-group-17-logic.yml",
-      "sourceSha256": "01025dbccfc3d7cd92b8996f564fd44fa069aae22a7c7154239cfc2e3b9ddab1",
-      "artifactSha256": "d49de4354a834a10e01f5b66cb26bed9808ba571ff495507d2e788d86f3be747",
+      "sourceSha256": "c5241b19364507b07b1bfbaf80e8d4566242daf1676026215dd979044bba8c74",
+      "artifactSha256": "e7e07532ef6215d016530216e8d02d8a32c639d01cdf7fa4bb80396bd65570ef",
       "generatorSha256": "a79497ac44dddfb95f419a7a5b765df297a20c6b4e68cd8c5a37ab30c67136c4",
       "members": [
         "siemens-healthineers",
@@ -1436,7 +1451,8 @@
         "asile-des-aveugles",
         "technic-emplois",
         "averecura-holding-ag",
-        "kidston-ch"
+        "kidston-ch",
+        "alvad"
       ]
     },
     {

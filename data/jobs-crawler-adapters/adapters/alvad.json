@@ -1,0 +1,13 @@
+{
+  "companyKey": "alvad",
+  "companyName": "ALVAD",
+  "companyHost": "alvad.ch",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://www.alvad.ch/Kontakt/Arbeiten-Sie-mit-uns/PXG7q/"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}

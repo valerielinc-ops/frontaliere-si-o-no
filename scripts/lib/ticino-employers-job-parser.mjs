@@ -15,7 +15,8 @@ const virtualConsole = new VirtualConsole();
 const spontaneous = /\b(?:auto.?candidatura|candidatur[ae] spontane[ae])\b/i;
 
 function withDocument(html, read) {
-  const { window } = new JSDOM(html, { virtualConsole });
+  // Le regole CSS inline non servono e alcuni CMS ne emettono di non analizzabili da jsdom.
+  const { window } = new JSDOM(String(html).replace(/<style\b[\s\S]*?<\/style>/gi, ''), { virtualConsole });
   try {
     return read(window.document);
   } finally {
@@ -89,6 +90,85 @@ function linkListings(doc, config) {
   }).filter((row) => row.href);
 }
 
+
+function followingText(start, stop = () => false) {
+  const body = [];
+  for (let node = start; node && !stop(node); node = node.nextElementSibling) body.push(node);
+  return textOf(body);
+}
+
+function crsListings(doc) {
+  const heading = [...doc.querySelectorAll('h2')].find((node) => /^stiamo cercando/i.test(titleOf(node)));
+  const scope = heading?.closest('.pwr-sec, section') ?? doc;
+  return [...scope.querySelectorAll('.pwr-accordion')].map((node) => ({
+    title: titleOf(node.querySelector('.pwr-accordion__title')),
+    body: stripHtml(node.querySelector('.pwr-accordion__desc')?.innerHTML || ''),
+  }));
+}
+
+function villaCastagnolaListings(doc) {
+  const heading = [...doc.querySelectorAll('h2')].find((node) => /^posizioni vacanti$/i.test(titleOf(node)));
+  let scope = heading;
+  while (scope && !scope.querySelector('h3')) scope = scope.parentElement;
+  return [...scope?.querySelectorAll('h3') ?? []].map((node) => ({
+    title: titleOf(node),
+    body: followingText(node.nextElementSibling),
+  }));
+}
+
+function fornoniListings(doc) {
+  const titles = [...doc.querySelectorAll('h2.section-main-title')];
+  const start = titles.findIndex((node) => /^posizioni aperte$/i.test(titleOf(node)));
+  if (start < 0) return [];
+  return titles.slice(start + 1).map((node) => ({
+    title: titleOf(node),
+    body: stripHtml(node.closest('.vc_row')?.querySelector('.wpb_text_column')?.innerHTML || ''),
+  }));
+}
+
+function dioneaListings(doc) {
+  const intro = [...doc.querySelectorAll('p')].find((node) => /per rinforzare il nostro team .* cerchiamo:?$/i.test(titleOf(node)));
+  const title = intro?.nextElementSibling;
+  if (!title?.querySelector('strong')) return [];
+  return [{ title: titleOf(title), body: followingText(title.nextElementSibling) }];
+}
+
+function ferrariListings(doc) {
+  return [...doc.querySelectorAll('div._text > h2.wp-block-heading')].map((node) => ({
+    title: titleOf(node),
+    body: followingText(node.nextElementSibling),
+  }));
+}
+
+function spinelliListings(doc) {
+  const open = [...doc.querySelectorAll('.accordion')].find((node) => /^posizioni aperte$/i.test(titleOf(node.querySelector('.accordion__header h2'))));
+  return [...open?.querySelectorAll('.accordion__content h2') ?? []].map((node) => ({
+    title: titleOf(node).replace(/^n\.\s*\d+\s+/i, ''),
+    body: stripHtml(open.querySelector('.accordion__footer')?.innerHTML || ''),
+  }));
+}
+
+function alvadListings(doc) {
+  const rows = [];
+  const intro = [...doc.querySelectorAll('p')].find((node) => /necessitiamo di:?$/i.test(titleOf(node)));
+  const role = intro?.nextElementSibling;
+  if (role?.querySelector('strong')) {
+    rows.push({
+      title: titleOf(role).replace(/^[-–]\s*/, ''),
+      body: followingText(role.nextElementSibling, (node) => /^verrà data risposta/i.test(titleOf(node))),
+    });
+  }
+  const stage = [...doc.querySelectorAll('p > strong')].find((node) => /^stage 52 settimane$/i.test(titleOf(node)));
+  const stageBlock = stage?.parentElement;
+  if (stageBlock) {
+    rows.push({
+      title: 'Stage 52 settimane',
+      body: followingText(stageBlock.nextElementSibling, (node) => /^verrà data risposta/i.test(titleOf(node))),
+    });
+  }
+  return rows;
+}
+
 function deleaDetail(doc) {
   const script = doc.querySelector('article.jb-job [data-jb-html-source]');
   return { body: stripHtml(JSON.parse(script?.textContent || '""')) };
@@ -150,6 +230,58 @@ export const EMPLOYERS = {
     rows: '#roles a.jb-row[data-title][href^="/a/careers/"]',
     titleAttr: 'data-title',
     detail: deleaDetail,
+  },
+  digitam: {
+    name: 'Digitam',
+    url: 'https://digitam.ch/lavora-con-noi',
+    location: 'Medeglia',
+    rows: 'article.lcn-ruolo',
+    link: 'a.lcn-ruolo-a',
+    title: 'h3',
+    detail: 'section#ruolo',
+  },
+  'croce-rossa-sottoceneri': {
+    name: 'Croce Rossa Svizzera, Sezione del Sottoceneri',
+    url: 'https://www.crocerossaticino.ch/lavoro',
+    location: 'Lugano',
+    listings: crsListings,
+  },
+  'villa-castagnola': {
+    name: 'Grand Hotel Villa Castagnola',
+    url: 'https://www.villacastagnola.com/lavora-con-noi',
+    location: 'Lugano',
+    listings: villaCastagnolaListings,
+  },
+  fornoni: {
+    name: 'Fornoni Elettrodomestici',
+    url: 'https://fornoni.ch/it/lavora-con-noi/',
+    location: 'Lugano',
+    listings: fornoniListings,
+  },
+  dionea: {
+    name: 'Dionea',
+    url: 'https://dionea.ch/lavora-con-noi/',
+    location: 'Lugano',
+    listings: dioneaListings,
+  },
+  'ferrari-industria': {
+    name: 'Ferrari Industria',
+    url: 'https://www.ferrari-industria.ch/it/lavora-con-noi/',
+    location: 'Ticino',
+    minGapMs: 10_000,
+    listings: ferrariListings,
+  },
+  spinelli: {
+    name: 'Spinelli',
+    url: 'https://www.spinelli.ch/chi-siamo/lavora-con-noi/',
+    location: 'Massagno',
+    listings: spinelliListings,
+  },
+  alvad: {
+    name: 'ALVAD',
+    url: 'https://www.alvad.ch/Kontakt/Arbeiten-Sie-mit-uns/PXG7q/',
+    location: 'Locarno',
+    listings: alvadListings,
   },
   'energy-vault': {
     name: 'Energy Vault',

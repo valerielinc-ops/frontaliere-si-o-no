@@ -1,0 +1,13 @@
+{
+  "companyKey": "ferrari-industria",
+  "companyName": "Ferrari Industria",
+  "companyHost": "ferrari-industria.ch",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://www.ferrari-industria.ch/it/lavora-con-noi/"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}

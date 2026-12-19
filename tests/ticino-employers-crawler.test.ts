@@ -17,6 +17,14 @@ const fixtures = [
   ['monte-tamaro', '<div class="column"><div class="text"><h2>Ruolo impianti</h2><p>' + body + '</p><h2>Ruolo parco</h2><p>' + body.replaceAll('lavori', 'sentieri') + '</p></div></div>', 2, ''],
   ['filippini-partner', '<div class="e-loop-item type-jobs"><div class="elementor-widget-theme-post-title"><h1>Ruolo di studio</h1></div><a href="/jobs/ruolo/">Dettagli</a></div><div class="e-loop-item type-jobs"><div class="elementor-widget-theme-post-title"><h1>Autocandidatura</h1></div><a href="/jobs/form/">Dettagli</a></div>', 1, '<main><div class="elementor-widget-theme-post-content">Per la sede di Biasca. ' + body + '</div></main>'],
   ['delea-angelo', '<div id="roles"><a class="jb-row" data-title="Ruolo in cantina" href="/a/careers/ruolo"></a></div>', 1, '<article class="jb-job"><script data-jb-html-source type="application/json">' + JSON.stringify('<p>' + body + '</p>') + '</script></article>'],
+  ['digitam', '<article class="lcn-ruolo"><a class="lcn-ruolo-a" href="posizione-ruolo-digitale"></a><h3>Ruolo digitale</h3></article>', 1, '<section id="ruolo"><p>' + body + '</p></section>'],
+  ['croce-rossa-sottoceneri', '<div class="pwr-sec"><h2>Stiamo cercando le seguenti figure:</h2><div class="pwr-accordion"><span class="pwr-accordion__title">Ruolo di terapia</span><span class="pwr-accordion__desc"><p>' + body + '</p></span></div></div>', 1, ''],
+  ['villa-castagnola', '<div><div><h2>Posizioni vacanti</h2></div><div><div><h3>Ruolo notturno</h3><div><p>' + body + '</p></div></div></div></div>', 1, ''],
+  ['fornoni', '<h2 class="section-main-title">Posizioni aperte</h2><div class="vc_row"><h2 class="section-main-title">Ruolo tecnico</h2><div class="wpb_text_column"><p>' + body + '</p></div></div>', 1, ''],
+  ['dionea', '<main><p>Per rinforzare il nostro team nella sede di Lugano cerchiamo:</p><p><strong>Ruolo ambientale</strong></p><p>' + body + '</p></main>', 1, ''],
+  ['ferrari-industria', '<div class="_text"><h2 class="wp-block-heading">Ruolo commerciale</h2><p>' + body + '</p></div>', 1, ''],
+  ['spinelli', '<div class="accordion"><div class="accordion__header"><h2>Posizioni aperte</h2></div><div class="accordion__content"><h2>n. 1 Ruolo elettrico</h2></div><div class="accordion__footer"><p>' + body + '</p></div></div><div class="accordion"><div class="accordion__header"><h2>Apprendistato</h2></div><div class="accordion__content"><h2>Ruolo di apprendistato</h2></div></div>', 1, ''],
+  ['alvad', '<p>Per potenziare l\'amministrazione necessitiamo di:</p><p><strong>-Ruolo amministrativo (grado d\'impiego: 80 – 100%)</strong></p><p>' + body + '</p><p>Verrà data risposta solo ai candidati idonei.</p><p><strong>Stage 52 settimane</strong></p><p>' + body + '</p><p>Verrà data risposta solo ai candidati idonei.</p>', 2, ''],
 ] as const;
 
 it.each(fixtures)('%s mantiene URL, corpi, locale e identità', async (key, listing, count, detail) => {
@@ -47,6 +55,8 @@ it.each(fixtures)('%s mantiene URL, corpi, locale e identità', async (key, list
     expect(jobs[1].description).toContain('sentieri');
   }
   if (key === 'filippini-partner') expect(jobs[0].location).toBe('Biasca');
+  if (key === 'alvad') expect(jobs.map((job) => job.title)).toEqual(['Ruolo amministrativo (grado d\'impiego: 80 – 100%)', 'Stage 52 settimane']);
+  if (key === 'spinelli') expect(jobs[0].title).toBe('Ruolo elettrico');
 });
 
 it('OTAF prende solo la scheda aperta e proietta la scadenza dalla pagina HTML', () => {
@@ -112,4 +122,10 @@ it('interrompe a robots 403 e ai redirect della pagina', async () => {
   });
   await expect(createEmployerFetch(config, { fetchImpl: redirected, sleep: async () => {} })(config.url)).rejects.toThrow('HTTP 302');
   expect(redirected).toHaveBeenCalledTimes(2);
+});
+
+it('ignora le regole CSS inline che jsdom non sa leggere', () => {
+  const html = '<style>@import url(//fonts.example.test/css?family=A&#038;subset=latin);</style>'
+    + '<h2 class="section-main-title">Posizioni aperte</h2><div class="vc_row"><h2 class="section-main-title">Ruolo tecnico</h2><div class="wpb_text_column"><p>' + body + '</p></div></div>';
+  expect(parseEmployerListings('fornoni', html)).toHaveLength(1);
 });
