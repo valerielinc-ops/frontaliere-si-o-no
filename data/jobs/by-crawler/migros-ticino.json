@@ -11626,7 +11626,7 @@
     },
     {
       "id": "company-ibsmme",
-      "slug": "collaboratore-trice-in-frische-genossenschaft-migros-aare-bern-ibsmme",
+      "slug": "addetto-a-al-reparto-freschi-genossenschaft-migros-aare-bern",
       "company": "Genossenschaft Migros Aare",
       "title": "Mitarbeiter*in Frische",
       "location": "Bern",
@@ -11699,7 +11699,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "collaboratore-trice-in-frische-genossenschaft-migros-aare-bern-ibsmme",
+        "it": "addetto-a-al-reparto-freschi-genossenschaft-migros-aare-bern",
         "en": "mitarbeiter-in-frische-genossenschaft-migros-aare-bern-ibsmme",
         "de": "mitarbeiter-in-frische-genossenschaft-migros-aare-bern-ibsmme",
         "fr": "mitarbeiter-in-frische-genossenschaft-migros-aare-bern-ibsmme"
@@ -11707,11 +11707,13 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-frische-genossenschaft-migros-aare-bern"
+          "mitarbeiter-in-frische-genossenschaft-migros-aare-bern",
+          "collaboratore-trice-in-frische-genossenschaft-migros-aare-bern-ibsmme"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-frische-genossenschaft-migros-aare-bern"
+        "mitarbeiter-in-frische-genossenschaft-migros-aare-bern",
+        "collaboratore-trice-in-frische-genossenschaft-migros-aare-bern-ibsmme"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -63198,7 +63200,7 @@
     },
     {
       "id": "company-kj6xbu",
-      "slug": "fachleiter-in-food-genossenschaft-migros-zurich-kj6xbu",
+      "slug": "responsabile-di-reparto-alimentari-genossenschaft-migros-zurich-zurich",
       "company": "Genossenschaft Migros Zürich",
       "title": "Fachleiter*in Food",
       "location": "Zürich",
@@ -63280,7 +63282,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "fachleiter-in-food-genossenschaft-migros-zurich-kj6xbu",
+        "it": "responsabile-di-reparto-alimentari-genossenschaft-migros-zurich-zurich",
         "en": "fachleiter-in-food-genossenschaft-migros-zurich-kj6xbu",
         "de": "fachleiter-in-food-genossenschaft-migros-zurich-kj6xbu",
         "fr": "fachleiter-in-food-genossenschaft-migros-zurich-kj6xbu"
@@ -63288,7 +63290,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fachleiter-in-food-genossenschaft-migros-zurich-3"
+          "fachleiter-in-food-genossenschaft-migros-zurich-3",
+          "fachleiter-in-food-genossenschaft-migros-zurich-kj6xbu"
         ],
         "en": [
           "specialistfood-manager-genossenschaft-migros-zurich-kj6xbu"

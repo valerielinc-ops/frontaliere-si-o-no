@@ -190472,12 +190472,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T01:10:54.238Z",
-      "translationHoldSince": "2026-12-19T01:16:32.863Z",
       "previousSlugsByLocale": {
         "en": [
           "architecte-epf-hes-100-cdi-h-f-d-adecco-verbier-0618bae6"
         ]
-      }
+      },
+      "translationHoldReleasedAt": "2026-12-19T20:38:45.262Z"
     },
     {
       "id": "seco-jobroom-08191950-a5b6-4365-9c7d-655ecfed8c8c",
@@ -190552,12 +190552,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T01:10:54.238Z",
-      "translationHoldSince": "2026-12-19T01:16:32.863Z",
       "previousSlugsByLocale": {
         "en": [
           "analyste-credit-80-100-cdi-h-f-d-adecco-sion-08191950"
         ]
-      }
+      },
+      "translationHoldReleasedAt": "2026-12-19T20:38:45.262Z"
     },
     {
       "id": "seco-jobroom-283a1616-47dc-47ae-a08e-22c671e903e3",
@@ -192372,10 +192372,10 @@
     },
     {
       "id": "seco-jobroom-58977b4e-44de-4980-8e76-139e91c8afc7",
-      "slug": "mitarbeiterin-collaboratore-trice-hauswirtschaft-m-w-a-70-80-zurcher-rehazentren-davos-clavadel",
+      "slug": "addetta-addetto-ai-servizi-di-economia-domestica-m-f-a-70-80-zurcher-rehazentren-davos-davos-clavadel-58977b4e",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-hauswirtschaft-m-w-a-70-80-zurcher-rehazentren-davos-58977b4e",
-        "it": "mitarbeiterin-collaboratore-trice-hauswirtschaft-m-w-a-70-80-zurcher-rehazentren-davos-clavadel",
+        "it": "addetta-addetto-ai-servizi-di-economia-domestica-m-f-a-70-80-zurcher-rehazentren-davos-davos-clavadel-58977b4e",
         "en": "housekeeping-employee-m-f-any-70-80-zurcher-rehazentren-davos-davos-clavadel-58977b4e",
         "fr": "employe-e-d-entretien-menager-h-f-a-70-80-zurcher-rehazentren-davos-davos-clavadel-58977b4e"
       },
@@ -192429,7 +192429,8 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiterin-mitarbeiter-hauswirtschaft-m-w-a-70-80-zurcher-rehazentren-davos-58977b4e"
+          "mitarbeiterin-mitarbeiter-hauswirtschaft-m-w-a-70-80-zurcher-rehazentren-davos-58977b4e",
+          "mitarbeiterin-collaboratore-trice-hauswirtschaft-m-w-a-70-80-zurcher-rehazentren-davos-clavadel"
         ],
         "en": [
           "mitarbeiterin-mitarbeiter-hauswirtschaft-m-w-a-70-80-zurcher-rehazentren-davos-58977b4e"
@@ -192439,7 +192440,8 @@
         ]
       },
       "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-hauswirtschaft-m-w-a-70-80-zurcher-rehazentren-davos-58977b4e"
+        "mitarbeiterin-mitarbeiter-hauswirtschaft-m-w-a-70-80-zurcher-rehazentren-davos-58977b4e",
+        "mitarbeiterin-collaboratore-trice-hauswirtschaft-m-w-a-70-80-zurcher-rehazentren-davos-clavadel"
       ],
       "salaryMin": 46000,
       "salaryMax": 69600,

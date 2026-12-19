@@ -4057,12 +4057,12 @@
     },
     {
       "id": "rolex-86afc805b2a6",
-      "slug": "responsable-de-groupe-h-f-rolex-ch-2",
+      "slug": "responsabile-di-gruppo-m-f-rolex-bienne",
       "slugByLocale": {
         "fr": "responsable-de-groupe-h-f-rolex-ch",
-        "it": "responsable-de-groupe-h-f-rolex-ch-2",
-        "en": "responsable-de-groupe-h-f-rolex-ch-2",
-        "de": "responsable-de-groupe-h-f-rolex-ch-2"
+        "it": "responsabile-di-gruppo-m-f-rolex-bienne",
+        "en": "group-manager-m-f-rolex-bienne",
+        "de": "gruppenleiter-m-w-rolex-bienne-39bb90"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -4123,7 +4123,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T23:08:53.731Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-26T13:57:59.272Z"
+      "firstSeenAt": "2026-09-26T13:57:59.272Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-groupe-h-f-rolex-ch-2"
+        ],
+        "en": [
+          "responsable-de-groupe-h-f-rolex-ch-2"
+        ],
+        "de": [
+          "responsable-de-groupe-h-f-rolex-ch-2"
+        ]
+      },
+      "previousSlugs": [
+        "responsable-de-groupe-h-f-rolex-ch-2"
+      ]
     },
     {
       "id": "rolex-70aee8063317",

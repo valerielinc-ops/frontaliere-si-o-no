@@ -6903,12 +6903,12 @@
     },
     {
       "id": "szb-chb-86be43d069db",
-      "slug": "infermiere-a-diplomato-a-40-50-chirurgia-ambulatoriale-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+      "slug": "infermiere-a-diplomato-a-40-50-ambulatorio-chirurgico-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
       "slugByLocale": {
-        "it": "infermiere-a-diplomato-a-40-50-chirurgia-ambulatoriale-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
-        "en": "qualified-nurse-40-50-ambulatory-surgery-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+        "it": "infermiere-a-diplomato-a-40-50-ambulatorio-chirurgico-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+        "en": "registered-nurse-40-50-surgical-outpatient-clinic-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
         "de": "diplomierte-r-pflegefachfrau-mann-40-50-chirurgisches-ambulatorium-szb-chb-biel-bienne",
-        "fr": "infirmi-ere-diplome-e-40-50-chirurgie-ambulatoire-szb-chb-biel-bienne"
+        "fr": "infirmier-ere-diplome-e-40-50-consultation-ambulatoire-de-chirurgie-spitalzentrum-biel-centre-hospitalier-bienne-biel"
       },
       "company": "Spitalzentrum Biel / Centre hospitalier Bienne",
       "companyKey": "szb-chb",
@@ -6959,15 +6959,22 @@
         ],
         "it": [
           "infirmi-ere-diplome-e-40-50-chirurgie-ambulatoire-szb-chb-biel-bienne",
-          "diplomierte-r-pflegefachfrau-mann-40-50-chirurgisches-ambulatorium-szb-chb-biel-bienne"
+          "diplomierte-r-pflegefachfrau-mann-40-50-chirurgisches-ambulatorium-szb-chb-biel-bienne",
+          "infermiere-a-diplomato-a-40-50-chirurgia-ambulatoriale-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
         ],
         "en": [
+          "infirmi-ere-diplome-e-40-50-chirurgie-ambulatoire-szb-chb-biel-bienne",
+          "qualified-nurse-40-50-ambulatory-surgery-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+        ],
+        "fr": [
           "infirmi-ere-diplome-e-40-50-chirurgie-ambulatoire-szb-chb-biel-bienne"
         ]
       },
       "previousSlugs": [
         "infirmi-ere-diplome-e-40-50-chirurgie-ambulatoire-szb-chb-biel-bienne",
-        "diplomierte-r-pflegefachfrau-mann-40-50-chirurgisches-ambulatorium-szb-chb-biel-bienne"
+        "diplomierte-r-pflegefachfrau-mann-40-50-chirurgisches-ambulatorium-szb-chb-biel-bienne",
+        "infermiere-a-diplomato-a-40-50-chirurgia-ambulatoriale-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+        "qualified-nurse-40-50-ambulatory-surgery-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
       ],
       "firstSeenAt": "2026-12-18T01:01:39.487Z",
       "salaryMin": 42500,

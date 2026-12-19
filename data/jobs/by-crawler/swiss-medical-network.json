@@ -4598,9 +4598,10 @@
       },
       "slugByLocale": {
         "de": "team-lead-hr-administration-payroll-de-swiss-medical-network",
-        "fr": "chef-d-equipe-administration-des-rh-et-paie-de-swiss-medical-network-zurich"
+        "fr": "chef-d-equipe-administration-des-rh-et-paie-de-swiss-medical-network-zurich",
+        "it": "responsabile-del-team-amministrazione-hr-e-payroll-de-swiss-medical-network-zurich"
       },
-      "slug": "team-lead-hr-administration-payroll-de-swiss-medical-network",
+      "slug": "responsabile-del-team-amministrazione-hr-e-payroll-de-swiss-medical-network-zurich",
       "category": "admin",
       "datePosted": "2026-11-19T11:05:19.693Z",
       "postedDate": "2026-11-19T11:05:19.693Z",
@@ -4624,15 +4625,18 @@
         "it": [
           "amministrazione-e-retribuzione-delle-risorse-umane-del-team-di-guida-it-swiss-medical-network-zurich-6aada63fd9",
           "amministrazione-e-retribuzione-delle-risorse-umane-del-team-di-guida-it-swiss-medical-network-zurich-94d73a9c10",
-          "amministrazione-e-retribuzione-delle-risorse-umane-del-team-di-guida-it-swiss-medical-network-zurich"
+          "amministrazione-e-retribuzione-delle-risorse-umane-del-team-di-guida-it-swiss-medical-network-zurich",
+          "team-lead-hr-administration-payroll-de-swiss-medical-network"
         ],
         "en": [
-          "amministrazione-e-retribuzione-delle-risorse-umane-del-team-di-guida-it-swiss-medical-network-zurich-6aada63fd9"
+          "amministrazione-e-retribuzione-delle-risorse-umane-del-team-di-guida-it-swiss-medical-network-zurich-6aada63fd9",
+          "team-lead-hr-administration-payroll-de-swiss-medical-network"
         ],
         "fr": [
           "amministrazione-e-retribuzione-delle-risorse-umane-del-team-di-guida-it-swiss-medical-network-zurich-6aada63fd9"
         ]
       },
+      "needsRetranslation": true,
       "firstSeenAt": "2026-10-08T09:16:14.363Z",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
@@ -4654,8 +4658,7 @@
       },
       "retranslationAttempts": 3,
       "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 2797,
-      "needsRetranslation": true
+      "localeMismatchSuppressedLen": 2797
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162489230-team-lead-administration-payroll-it",
@@ -4756,9 +4759,10 @@
       },
       "slugByLocale": {
         "de": "team-lead-hr-administration-payroll-it-swiss-medical-network",
-        "fr": "chef-d-equipe-administration-des-rh-et-remuneration-ti-swiss-medical-network-chiasso"
+        "fr": "chef-d-equipe-administration-des-rh-et-remuneration-ti-swiss-medical-network-chiasso",
+        "it": "responsabile-del-team-amministrazione-hr-e-payroll-it-swiss-medical-network-chiasso"
       },
-      "slug": "team-lead-hr-administration-payroll-it-swiss-medical-network",
+      "slug": "responsabile-del-team-amministrazione-hr-e-payroll-it-swiss-medical-network-chiasso",
       "category": "admin",
       "datePosted": "2026-11-19T10:57:36.150Z",
       "postedDate": "2026-11-19T10:57:36.150Z",
@@ -4773,6 +4777,7 @@
         "location": "Chiasso"
       },
       "sourceLang": "de",
+      "needsRetranslation": true,
       "firstSeenAt": "2026-11-11T21:22:44.865Z",
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
@@ -4795,7 +4800,14 @@
       "retranslationAttempts": 3,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2809,
-      "needsRetranslation": true
+      "previousSlugsByLocale": {
+        "it": [
+          "team-lead-hr-administration-payroll-it-swiss-medical-network"
+        ],
+        "en": [
+          "team-lead-hr-administration-payroll-it-swiss-medical-network"
+        ]
+      }
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162484702-apprenti-e-cuisinier-ere-cfc-saint-imier-",
@@ -6862,9 +6874,12 @@
         "de": "Technische Assistenz Sterilisation, Stufe I"
       },
       "slugByLocale": {
-        "fr": "assistant-e-technique-en-sterilisation-niveau-i-swiss-medical-network"
+        "fr": "assistant-e-technique-en-sterilisation-niveau-i-swiss-medical-network",
+        "it": "assistente-tecnico-a-in-sterilizzazione-di-livello-i-swiss-medical-network-neuchatel",
+        "en": "level-i-sterilization-technician-assistant-swiss-medical-network-neuchatel",
+        "de": "technische-assistenz-sterilisation-stufe-i-swiss-medical-network-neuchatel"
       },
-      "slug": "assistant-e-technique-en-sterilisation-niveau-i-swiss-medical-network",
+      "slug": "assistente-tecnico-a-in-sterilizzazione-di-livello-i-swiss-medical-network-neuchatel",
       "category": "admin",
       "datePosted": "2026-12-18T09:01:42.113Z",
       "postedDate": "2026-12-18T09:01:42.113Z",
@@ -6897,7 +6912,18 @@
           "unitText": "YEAR"
         }
       },
-      "firstSeenAt": "2026-11-23T21:23:13.693Z"
+      "firstSeenAt": "2026-11-23T21:23:13.693Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-technique-en-sterilisation-niveau-i-swiss-medical-network"
+        ],
+        "en": [
+          "assistant-e-technique-en-sterilisation-niveau-i-swiss-medical-network"
+        ],
+        "de": [
+          "assistant-e-technique-en-sterilisation-niveau-i-swiss-medical-network"
+        ]
+      }
     }
   ]
 }
