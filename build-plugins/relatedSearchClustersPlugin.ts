@@ -156,7 +156,7 @@ import {
   setJobSitemapAllowlist,
 } from './shared/buildSignals';
 import { parseAnnotatedSitemapUrls } from './shared/localeVariantSitemap';
-import { SOURCE_LOCALE_ONLY_CHANGEFREQ } from './shared/activeJobSitemapEligibility';
+import { NO_ITALIAN_JOB_SITEMAP_CHANGEFREQ } from './shared/activeJobSitemapEligibility';
 import { SITEMAP_SHARD_CAP, padShardIndex } from '../scripts/lib/sitemap-limits.mjs';
 import {
   isAuthoritativeJobSitemapShardFilename,
@@ -5480,15 +5480,12 @@ function deriveActiveJobSitemapLocs(
       for (const annotation of entry.annotations) addSiteUrl(annotation.href);
     }
   }
-  // A job waiting for its translation is listed through the page in its source
-  // language only: no Italian twin in `sitemap-jobs.xml`, no annotation, so the
-  // legacy family above cannot vouch for it. The producer marks such an entry
-  // with SOURCE_LOCALE_ONLY_CHANGEFREQ; without this a rehydrated or cache-hit
-  // dist would judge every one of them stale and drop it.
+  // Some pending-translation groups are emitted entirely in locale shards.
+  // Their marked URLs have no Italian entry to attest to them on cache hits.
   for (const { file, xml } of files) {
     if (!isJobSitemapShardFilename(file) || isAuthoritativeJobSitemapShardFilename(file)) continue;
     for (const block of xml.matchAll(/[ \t]*<url>[\s\S]*?<\/url>\n?/g)) {
-      if (!SOURCE_LOCALE_ONLY_BLOCK_RE.test(block[0])) continue;
+      if (!NO_ITALIAN_JOB_SITEMAP_BLOCK_RE.test(block[0])) continue;
       const loc = block[0].match(/<loc>([^<]+)<\/loc>/)?.[1];
       if (loc) addSiteUrl(loc);
     }
@@ -5496,9 +5493,9 @@ function deriveActiveJobSitemapLocs(
   return active;
 }
 
-const SOURCE_LOCALE_ONLY_BLOCK_RE = new RegExp(
-  `<changefreq>\\s*${SOURCE_LOCALE_ONLY_CHANGEFREQ}\\s*</changefreq>[\\s\\S]*<priority>\\s*0\\.6\\s*</priority>`
-  + `|<priority>\\s*0\\.6\\s*</priority>[\\s\\S]*<changefreq>\\s*${SOURCE_LOCALE_ONLY_CHANGEFREQ}\\s*</changefreq>`,
+const NO_ITALIAN_JOB_SITEMAP_BLOCK_RE = new RegExp(
+  `<changefreq>\\s*${NO_ITALIAN_JOB_SITEMAP_CHANGEFREQ}\\s*</changefreq>[\\s\\S]*<priority>\\s*0\\.6\\s*</priority>`
+  + `|<priority>\\s*0\\.6\\s*</priority>[\\s\\S]*<changefreq>\\s*${NO_ITALIAN_JOB_SITEMAP_CHANGEFREQ}\\s*</changefreq>`,
   'i',
 );
 

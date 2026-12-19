@@ -420,12 +420,11 @@ describe('reconcileSitemapJobsWithDist — dist truth, not enumeration', () => {
     }
   });
 
-  it('keeps a source-language-only detail (no Italian twin) when the allowlist is rebuilt from the files', async () => {
-    // A job waiting for its translation is listed through its German page only:
-    // nothing in sitemap-jobs.xml names it, the shard entry has no annotation and
-    // carries the producer marker. A rehydrated dist or a cache hit must keep it
-    // and still drop an unmarked, unknown detail next to it.
+  it('keeps a pending group without an Italian twin when the allowlist is rebuilt from the files', async () => {
+    // The German and French members are both marked in their locale shards.
     const sourceOnly = `${BASE}/de/jobs-im-aargau/zimmermann-mit-holzbau-aarau/`;
+    const frMember = `${BASE}/fr/emploi-argovie/menuisier-atelier-aarau/`;
+    const frShardPath = path.join(dist, 'sitemap-jobs-argovia-fr.xml');
     const unmarkedStale = `${BASE}/de/jobs-im-aargau/old-unmarked-detail/`;
     const itOther = `${BASE}/cerca-lavoro-ticino/current-cache-detail/`;
     const shardPath = path.join(dist, 'sitemap-jobs-argovia-de.xml');
@@ -443,6 +442,9 @@ describe('reconcileSitemapJobsWithDist — dist truth, not enumeration', () => {
       'utf-8',
     );
 
+    fs.writeFileSync(frShardPath, fs.readFileSync(shardPath, 'utf8')
+      .replace(block(sourceOnly, 'daily'), block(frMember, 'daily'))
+      .replace(block(unmarkedStale, 'weekly'), ''));
     const previousBuildLocale = process.env.BUILD_LOCALE;
     process.env.BUILD_LOCALE = 'it';
     try {
@@ -453,6 +455,7 @@ describe('reconcileSitemapJobsWithDist — dist truth, not enumeration', () => {
       signals.setJobSitemapAllowlist(null);
       await shard.reconcileSitemapJobsWithDist(dist, [], { checkDistTruth: false });
       expect(shard.extractSitemapLocs(fs.readFileSync(shardPath, 'utf-8'))).toEqual([sourceOnly]);
+      expect(shard.extractSitemapLocs(fs.readFileSync(frShardPath, 'utf-8'))).toEqual([frMember]);
     } finally {
       if (previousBuildLocale === undefined) delete process.env.BUILD_LOCALE;
       else process.env.BUILD_LOCALE = previousBuildLocale;
