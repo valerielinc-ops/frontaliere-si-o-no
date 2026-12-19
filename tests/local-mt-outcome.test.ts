@@ -267,7 +267,8 @@ describe('outcome ledger and CLI', () => {
       const tryBody = source.slice(start, source.indexOf('} catch (err) {', start));
       expect(tryBody).toContain('if (!outcomeAttempted) recordOutcome(');
       expect(tryBody).not.toContain('outcomeRecorded');
-      expect(tryBody).toMatch(/if \(outcomeLost\) console\.log\([^\n]*\n\s+else recordLocalMtDone\(\);/);
+      expect(tryBody).toMatch(/if \(outcomeLost\) \{[\s\S]*?process\.exitCode = 1;\s*\} else recordLocalMtDone\(\);/);
+      expect(tryBody).toContain("recordLocalMtOutcome({ requests: 0, ok: 0, failed: 0, reason: 'crashed' })");
     });
 
     it('the ledger left by that failure (fallback row without done) is rejected', () => {

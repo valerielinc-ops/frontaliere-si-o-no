@@ -1510,8 +1510,13 @@ async function main() {
     // The closing line comes LAST, after every slice write: without it the checker
     // rejects the pass, so a crash whose own row could not be appended still fails.
     // A failed append of the worker verdict leaves the pass unproven for the same reason.
-    if (outcomeLost) console.log('::error title=Argos outcome::the outcome ledger could not be written: the pass stays unproven');
-    else recordLocalMtDone();
+    if (outcomeLost) {
+      // Fail closed: best-effort `crashed` row (explicit reason in the verdict), no `done`
+      // line (the checker rejects the pass anyway) and a non-zero exit code of the step.
+      console.log('::error title=Argos outcome::the outcome ledger could not be written: the pass stays unproven');
+      recordLocalMtOutcome({ requests: 0, ok: 0, failed: 0, reason: 'crashed' });
+      process.exitCode = 1;
+    } else recordLocalMtDone();
   } catch (err) {
     // Also record the crash when the worker line is already in the ledger: a pass
     // whose translations were produced but never persisted must not leave a
