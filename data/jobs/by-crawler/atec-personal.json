@@ -1,7 +1,7 @@
 {
   "crawlerKey": "atec-personal",
-  "assembledAt": "2026-12-18T14:43:13.700Z",
-  "runId": "179760486829960081",
+  "assembledAt": "2026-12-19T22:55:57.487Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "atec-personal-2571a42ca5c8",
@@ -34,14 +34,14 @@
       "url": "https://atec-personal.ch/stellenangebot/schreiner-allrounder-80-100-a-3185-schmitten-fr/c7a1cdf8-2bb1-4b95-b834-a0457751086a",
       "source": "ATEC Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T14:43:04.205Z",
+      "crawledAt": "2026-12-19T22:55:49.848Z",
       "addressLocality": "Schmitten FR",
       "addressRegion": "FR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3185",
       "streetAddress": "-",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -88,21 +88,21 @@
         ]
       },
       "firstSeenAt": "2026-12-15T08:18:05.842Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T14:43:04.205Z",
+      "validThrough": "2027-03-15T22:55:49.848Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -136,14 +136,14 @@
       "url": "https://atec-personal.ch/stellenangebot/zeichner-efz-fachrichtung-architektur-80-100-a-3178-boesingen/99a3ab56-0938-4f49-bec5-392a3229310c",
       "source": "ATEC Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T14:43:04.199Z",
+      "crawledAt": "2026-12-19T22:55:49.840Z",
       "addressLocality": "Bösingen",
       "addressRegion": "FR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3178",
       "streetAddress": "-",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -193,21 +193,21 @@
         ]
       },
       "firstSeenAt": "2026-12-15T08:18:05.841Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T14:43:04.199Z",
+      "validThrough": "2027-03-15T22:55:49.840Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -241,14 +241,14 @@
       "url": "https://atec-personal.ch/stellenangebot/geschaeftsleiter-in-100-3186-duedingen/06315ddb-ecb5-4685-8792-472e32499f1a",
       "source": "ATEC Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T14:43:04.198Z",
+      "crawledAt": "2026-12-19T22:55:49.838Z",
       "addressLocality": "Düdingen",
       "addressRegion": "FR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3186",
       "streetAddress": "Hauptstrasse 44",
-      "category": "Altro",
+      "category": "sales",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -276,16 +276,16 @@
         ]
       },
       "firstSeenAt": "2026-11-28T21:34:03.302Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMin": 109000,
+      "salaryMax": 167000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
+          "minValue": 109000,
+          "maxValue": 167000,
           "unitText": "YEAR"
         }
       },
@@ -301,7 +301,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T14:43:04.198Z",
+      "validThrough": "2027-02-26T22:55:49.838Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -335,7 +335,7 @@
       "url": "https://atec-personal.ch/stellenangebot/sachbearbeiter-in-export-80-100-region-fribourg/64f9a2b5-8931-4ce4-afdb-ac75157d91f9",
       "source": "ATEC Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T14:43:04.193Z",
+      "crawledAt": "2026-12-19T22:55:49.835Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -384,7 +384,7 @@
       "postalCode": "1700",
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-27T14:43:04.193Z",
+      "validThrough": "2027-02-26T22:55:49.835Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -418,7 +418,7 @@
       "url": "https://atec-personal.ch/stellenangebot/export-specialist-80-100-fribourg/84772793-50f6-4d0f-bbd4-e836049d9668",
       "source": "ATEC Personal AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T14:43:04.187Z",
+      "crawledAt": "2026-12-19T22:55:49.833Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -467,7 +467,7 @@
       },
       "postalCode": "1700",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-27T14:43:04.187Z",
+      "validThrough": "2027-02-26T22:55:49.833Z",
       "validThroughSource": "last-observed-window"
     }
   ]

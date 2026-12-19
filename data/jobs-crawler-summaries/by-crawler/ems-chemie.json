@@ -1,19 +1,21 @@
 {
   "key": "ems-chemie",
   "label": "EMS-Chemie AG",
-  "generatedAt": "2026-12-19T02:07:33.637Z",
+  "generatedAt": "2026-12-19T22:51:09.802Z",
   "total": 10,
   "newCount": 0,
-  "updatedCount": 3,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 7,
-  "durationMs": 85518,
-  "avgDurationMs": 85518,
+  "unchangedCount": 10,
+  "durationMs": 72174,
+  "avgDurationMs": 72174,
   "durationHistory": [
-    85518
+    72174
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "title": "Leiter Verkauf Schweiz (m/w/d) 100%",
       "company": "EMS-Chemie AG",
@@ -33,7 +35,7 @@
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-19T02:07:31.263Z",
+      "crawledAt": "2026-12-19T22:51:08.710Z",
       "source": "company-website",
       "slug": "leiter-vendita-schweiz-m-w-d-100-ems-chemie-ag-domat-ems",
       "id": "ems-chemie-eb32b1a8509f",
@@ -43,7 +45,7 @@
       "salarySource": "estimated",
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/leiter-verkauf-schweiz-m-w-d/3f1c447d-33b8-4402-899e-5ddf49e7996f",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T02:07:31.263Z",
+      "validThrough": "2027-03-18T22:51:08.710Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-02T11:29:39.710Z",
       "previousSlugCantonByLocale": {
@@ -51,6 +53,7 @@
           "leiter-verkauf-schweiz-m-w-d-100-ems-chemie-domat-ems": "GR"
         }
       },
+      "experienceLevel": "senior",
       "_qualityScore": 90,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -78,7 +81,7 @@
       "datePosted": "2026-12-16",
       "postedDate": "2026-12-16",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-19T02:07:31.263Z",
+      "crawledAt": "2026-12-19T22:51:08.710Z",
       "source": "company-website",
       "slug": "ingegnere-di-simulazione-cae-m-f-d-100-ems-chemie-ag-domat-ems",
       "id": "ems-chemie-fb35c0900667",
@@ -88,9 +91,10 @@
       "salarySource": "estimated",
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/cae-berechnungsingenieur-m-w-d/b8fd87d8-a465-4610-9970-9f0b865188cc",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T02:07:31.263Z",
+      "validThrough": "2027-03-16T22:51:08.710Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T14:44:07.674Z",
+      "experienceLevel": "mid",
       "_qualityScore": 90,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -118,7 +122,7 @@
       "datePosted": "2026-12-15",
       "postedDate": "2026-12-15",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-19T02:07:31.263Z",
+      "crawledAt": "2026-12-19T22:51:08.710Z",
       "source": "company-website",
       "slug": "collaboratore-trice-sanitatsstelle-m-w-d-70-80-ems-chemie-ag-domat-ems",
       "id": "ems-chemie-37854376cea9",
@@ -128,7 +132,7 @@
       "salarySource": "estimated",
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/mitarbeiter-sanitaetsstelle-m-w-d/d6991e2d-178a-4ea3-b650-5ed992c79c18",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T02:07:31.263Z",
+      "validThrough": "2027-03-15T22:51:08.710Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T14:44:07.674Z",
       "previousSlugCantonByLocale": {
@@ -136,6 +140,7 @@
           "mitarbeiter-sanitatsstelle-m-w-d-70-80-ems-chemie-domat-ems": "GR"
         }
       },
+      "experienceLevel": "junior",
       "_qualityScore": 90,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -143,10 +148,7 @@
         "translation": 25,
         "completeness": 22
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "title": "Event- & Kommunikationsmanager (m/w/d) 100%",
       "company": "EMS-Chemie AG",
@@ -166,7 +168,7 @@
       "datePosted": "2026-12-15",
       "postedDate": "2026-12-15",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-19T02:07:31.263Z",
+      "crawledAt": "2026-12-19T22:51:08.710Z",
       "source": "company-website",
       "slug": "manager-eventi-e-comunicazione-h-f-d-100-ems-chemie-ag-domat-ems",
       "id": "ems-chemie-85c6fc7d991d",
@@ -176,13 +178,14 @@
       "salarySource": "estimated",
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/event-kommunikationsmanager-m-w-d/9a7a60d3-534b-40b9-887e-1a36aec484b6",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T02:07:31.263Z",
+      "validThrough": "2027-03-15T22:51:08.710Z",
       "validThroughSource": "last-observed-window",
       "previousSlugCantonByLocale": {
         "it": {
           "event-kommunikationsmanager-m-w-d-100-ems-chemie-domat-ems": "GR"
         }
       },
+      "experienceLevel": "mid",
       "_qualityScore": 90,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -210,7 +213,7 @@
       "datePosted": "2026-12-07",
       "postedDate": "2026-12-07",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-19T02:07:31.263Z",
+      "crawledAt": "2026-12-19T22:51:08.710Z",
       "source": "company-website",
       "slug": "project-manager-applicazioni-plastiche-industria-consumer-m-w-d-100-ems-chemie-ag-domat-ems",
       "id": "ems-chemie-dae17c18336a",
@@ -220,7 +223,7 @@
       "salarySource": "reported",
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/projektleiter-kunststoffanwendungen-industrie-consumer-m-w-d/53db7e13-9ae3-48b2-a224-a1fa2f79f526",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T02:07:31.263Z",
+      "validThrough": "2027-03-07T22:51:08.710Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-03T13:34:33.172Z",
       "previousSlugCantonByLocale": {
@@ -228,6 +231,7 @@
           "projektleiter-kunststoffanwendungen-industrie-consumer-m-w-d-100-ems-chemie-domat-ems": "GR"
         }
       },
+      "experienceLevel": "mid",
       "_qualityScore": 90,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -255,7 +259,7 @@
       "datePosted": "2026-12-04",
       "postedDate": "2026-12-04",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-19T02:07:31.263Z",
+      "crawledAt": "2026-12-19T22:51:08.710Z",
       "source": "company-website",
       "slug": "testa-di-tecnologia-m-f-d-100-ems-chemie-ag-domat-ems",
       "id": "ems-chemie-72c3a12ee796",
@@ -265,9 +269,10 @@
       "salarySource": "estimated",
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/leiter-technik-m-w-d/d6aee723-c684-4b01-8f0b-9cb81160e2e8",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T02:07:31.263Z",
+      "validThrough": "2027-03-04T22:51:08.710Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-02T21:17:48.535Z",
+      "experienceLevel": "senior",
       "_qualityScore": 90,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -295,7 +300,7 @@
       "datePosted": "2026-12-03",
       "postedDate": "2026-12-03",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-19T02:07:31.263Z",
+      "crawledAt": "2026-12-19T22:51:08.710Z",
       "source": "company-website",
       "slug": "project-manager-applicazioni-di-plastica-automotive-m-w-d-100-ems-chemie-ag-domat-ems",
       "id": "ems-chemie-17b867242242",
@@ -305,9 +310,10 @@
       "salarySource": "reported",
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/projektleiter-kunststoffanwendungen-automobil-m-w-d/3e7b3b79-a587-4c14-8d86-8cc60ee541dc",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T02:07:31.263Z",
+      "validThrough": "2027-03-03T22:51:08.710Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-12T22:01:15.395Z",
+      "experienceLevel": "mid",
       "_qualityScore": 90,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -335,7 +341,7 @@
       "datePosted": "2026-12-01",
       "postedDate": "2026-12-01",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-19T02:07:31.263Z",
+      "crawledAt": "2026-12-19T22:51:08.710Z",
       "source": "company-website",
       "slug": "responsabile-del-controllo-di-produzione-m-f-d-100-ems-chemie-ag-domat-ems",
       "id": "ems-chemie-628e1dab715e",
@@ -345,9 +351,10 @@
       "salarySource": "estimated",
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/leiter-produktionscontrolling-m-w-d/ae3f9c25-1a84-4b64-bc3a-56d5fa7cb5e9",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T02:07:31.263Z",
+      "validThrough": "2027-03-01T22:51:08.710Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-29T12:15:49.049Z",
+      "experienceLevel": "senior",
       "_qualityScore": 90,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -375,7 +382,7 @@
       "datePosted": "2026-11-26",
       "postedDate": "2026-11-26",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-19T02:07:31.263Z",
+      "crawledAt": "2026-12-19T22:51:08.710Z",
       "source": "company-website",
       "slug": "produktionscontroller-m-w-d-100-ems-chemie-domat-ems",
       "id": "ems-chemie-e3758a912e03",
@@ -385,10 +392,11 @@
       "salarySource": "estimated",
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/produktionscontroller-m-w-d/96401527-53ac-44e5-ad05-96e24faaad59",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T02:07:31.263Z",
+      "validThrough": "2027-02-24T22:51:08.710Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-27T09:27:51.959Z",
       "sourceIdentity": "url:https://jobs.ems-group.com/offene-stellen/produktionscontroller-m-w-d/96401527-53ac-44e5-ad05-96e24faaad59",
+      "experienceLevel": "mid",
       "_qualityScore": 90,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -416,7 +424,7 @@
       "datePosted": "2026-11-24",
       "postedDate": "2026-11-24",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-19T02:07:31.263Z",
+      "crawledAt": "2026-12-19T22:51:08.710Z",
       "source": "company-website",
       "slug": "impiegato-alla-formazione-professionale-con-funzione-di-formazione-professionale-kv-80-100-ems-chemie-ag-domat-ems",
       "id": "ems-chemie-4071e422e674",
@@ -426,10 +434,11 @@
       "salarySource": "estimated",
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/sachbearbeiter-in-berufsbildung-mit-berufsbildnerfunktion-kv/548330ce-6362-43ee-a3d1-37b0c0888506",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T02:07:31.263Z",
+      "validThrough": "2027-02-22T22:51:08.710Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-24T21:22:25.899Z",
       "sourceIdentity": "url:https://jobs.ems-group.com/offene-stellen/sachbearbeiter-in-berufsbildung-mit-berufsbildnerfunktion-kv/548330ce-6362-43ee-a3d1-37b0c0888506",
+      "experienceLevel": "mid",
       "_qualityScore": 90,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -439,5 +448,5 @@
       }
     }
   ],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }

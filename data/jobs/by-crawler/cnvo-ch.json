@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cnvo-ch",
-  "assembledAt": "2026-12-18T14:44:38.887Z",
-  "runId": "179760486829960081",
+  "assembledAt": "2026-12-19T22:56:25.285Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "cnvo-ch-331408950081",
@@ -34,14 +34,14 @@
       "url": "https://www.cnvo.ch/offres-demploi",
       "source": "CNVO SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-18T14:44:34.679Z",
+      "crawledAt": "2026-12-19T22:56:19.405Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1400",
       "streetAddress": "Ruelle Vautier 10",
-      "category": "Altro",
+      "category": "health",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -76,16 +76,16 @@
         ]
       },
       "firstSeenAt": "2026-11-15T21:39:58.788Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 86500,
+      "salaryMax": 120500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 86500,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       },
@@ -104,7 +104,7 @@
         "checkedAt": "2026-11-16T15:23:20.848Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-14T14:44:34.679Z",
+      "validThrough": "2027-02-13T22:56:19.405Z",
       "validThroughSource": "last-observed-window"
     }
   ]
