@@ -1,7 +1,7 @@
 {
   "crawlerKey": "corner-banca",
-  "assembledAt": "2026-12-18T23:10:37.114Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:26:44.425Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "corner-banca-a80c5e7e66b5",
@@ -58,7 +58,7 @@
       "url": "https://jobs.corner.ch/o/commercial-apprenticeship",
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-18T23:10:22.942Z",
+      "crawledAt": "2026-12-19T22:26:34.232Z",
       "previousSlugs": [
         "initiativbewerbung-lehre-corner-banca-switzerland",
         "commercial-apprenticeship-corner-banca-switzerland",
@@ -81,6 +81,7 @@
         ]
       },
       "firstSeenAt": "2026-05-17T10:02:58.679Z",
+      "experienceLevel": "intern",
       "salaryMin": 59500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -100,7 +101,7 @@
       "applyUrl": "https://jobs.corner.ch/o/commercial-apprenticeship",
       "streetAddress": "Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:10:22.942Z",
+      "validThrough": "2027-01-18T22:26:34.232Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -158,8 +159,9 @@
       "url": "https://jobs.corner.ch/o/it-apprenticeship",
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-18T23:10:22.941Z",
+      "crawledAt": "2026-12-19T22:26:34.230Z",
       "firstSeenAt": "2026-10-30T21:57:21.399Z",
+      "experienceLevel": "intern",
       "salaryMin": 59500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -179,7 +181,7 @@
       "applyUrl": "https://jobs.corner.ch/o/it-apprenticeship",
       "streetAddress": "Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:10:22.941Z",
+      "validThrough": "2027-01-18T22:26:34.230Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -246,9 +248,10 @@
       "url": "https://jobs.corner.ch/o/customer-advisor-60-team-zurich-ref-1075b",
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:10:22.936Z",
+      "crawledAt": "2026-12-19T22:26:34.228Z",
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-17T22:25:15.075Z",
+      "experienceLevel": "junior",
       "salaryMin": 49800,
       "salaryMax": 76500,
       "salarySource": "estimated",
@@ -268,7 +271,7 @@
       "applyUrl": "https://jobs.corner.ch/o/customer-advisor-60-team-zurich-ref-1075b",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:10:22.936Z",
+      "validThrough": "2027-03-17T22:26:34.228Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -329,7 +332,7 @@
       "canton": "ZH",
       "addressLocality": "Wallisellen",
       "addressCountry": "CH",
-      "category": "other",
+      "category": "finance",
       "contract": "full-time",
       "currency": "CHF",
       "featured": false,
@@ -339,7 +342,7 @@
       "url": "https://jobs.corner.ch/o/legal-collection-case-manager-ref-1095",
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:10:22.934Z",
+      "crawledAt": "2026-12-19T22:26:34.226Z",
       "previousSlugs": [
         "gestionnaire-de-dossier-de-recouvrement-juridique-corner-banca-wallisellen",
         "fallmanager-fur-rechtssammlung-corner-banca-wallisellen",
@@ -370,16 +373,17 @@
         ]
       },
       "firstSeenAt": "2026-08-14T10:12:28.233Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
+      "experienceLevel": "mid",
+      "salaryMin": 189000,
+      "salaryMax": 331500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
+          "minValue": 189000,
+          "maxValue": 331500,
           "unitText": "YEAR"
         }
       },
@@ -389,7 +393,7 @@
       "applyUrl": "https://jobs.corner.ch/o/legal-collection-case-manager-ref-1095",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:10:22.934Z",
+      "validThrough": "2027-01-18T22:26:34.226Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -460,8 +464,21 @@
       "url": "https://jobs.corner.ch/o/fi-administration-business-support-100-ref-1116",
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:10:22.928Z",
+      "crawledAt": "2026-12-19T22:26:34.223Z",
+      "previousSlugs": [
+        "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano"
+        ],
+        "de": [
+          "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano"
+        ]
+      },
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-17T22:25:15.069Z",
+      "experienceLevel": "junior",
       "salaryMin": 49500,
       "salaryMax": 75000,
       "salarySource": "estimated",
@@ -481,20 +498,8 @@
       "employmentType": "FULL_TIME",
       "applyUrl": "https://jobs.corner.ch/o/fi-administration-business-support-100-ref-1116",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:10:22.928Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:25:15.069Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano"
-        ],
-        "de": [
-          "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano"
-        ]
-      },
-      "previousSlugs": [
-        "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano"
-      ]
+      "validThrough": "2027-03-17T22:26:34.223Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "corner-banca-d340d5737202",
@@ -554,7 +559,7 @@
       "canton": "TI",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
-      "category": "other",
+      "category": "sales",
       "contract": "full-time",
       "currency": "CHF",
       "featured": false,
@@ -564,18 +569,19 @@
       "url": "https://jobs.corner.ch/o/online-campaign-manager-ref-1102",
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:10:22.923Z",
+      "crawledAt": "2026-12-19T22:26:34.219Z",
       "firstSeenAt": "2026-08-25T21:51:32.218Z",
-      "salaryMin": 68000,
-      "salaryMax": 103000,
+      "experienceLevel": "mid",
+      "salaryMin": 82500,
+      "salaryMax": 127000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68000,
-          "maxValue": 103000,
+          "minValue": 82500,
+          "maxValue": 127000,
           "unitText": "YEAR"
         }
       },
@@ -585,7 +591,7 @@
       "employmentType": "FULL_TIME",
       "applyUrl": "https://jobs.corner.ch/o/online-campaign-manager-ref-1102",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:10:22.923Z",
+      "validThrough": "2027-01-18T22:26:34.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -663,8 +669,9 @@
       "url": "https://jobs.corner.ch/o/credit-client-advisor-70-mf-ref-1128-a",
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:10:22.917Z",
+      "crawledAt": "2026-12-19T22:26:34.216Z",
       "firstSeenAt": "2026-11-26T09:41:19.922Z",
+      "experienceLevel": "junior",
       "salaryMin": 41300,
       "salaryMax": 63300,
       "salarySource": "estimated",
@@ -684,7 +691,7 @@
       "employmentType": "FULL_TIME",
       "applyUrl": "https://jobs.corner.ch/o/credit-client-advisor-70-mf-ref-1128-a",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T23:10:22.917Z",
+      "validThrough": "2027-02-24T22:26:34.216Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -751,7 +758,7 @@
       "url": "https://jobs.corner.ch/o/customer-advisor-evening-and-weekend-40-ref-1014",
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:10:22.912Z",
+      "crawledAt": "2026-12-19T22:26:34.210Z",
       "previousSlugs": [
         "customer-advisor-evening-and-weekend-60-ref-1014-corner-banca-wallisellen",
         "customer-advisor-evening-and-weekend-40-ref-1014-corner-banca-wallisellen",
@@ -776,6 +783,7 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:09:44.967Z",
+      "experienceLevel": "junior",
       "salaryMin": 49800,
       "salaryMax": 76500,
       "salarySource": "estimated",
@@ -795,7 +803,7 @@
       "applyUrl": "https://jobs.corner.ch/o/customer-advisor-evening-and-weekend-40-ref-1014",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:10:22.912Z",
+      "validThrough": "2027-01-18T22:26:34.210Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -853,7 +861,7 @@
       "url": "https://jobs.corner.ch/o/litigation-department-officer-ref-1131",
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:10:22.903Z",
+      "crawledAt": "2026-12-19T22:26:34.208Z",
       "previousSlugs": [
         "litigation-department-officer-ref-1131-corner-banca-lugano"
       ],
@@ -866,6 +874,7 @@
         ]
       },
       "firstSeenAt": "2026-10-02T21:39:35.720Z",
+      "experienceLevel": "mid",
       "salaryMin": 49500,
       "salaryMax": 75000,
       "salarySource": "estimated",
@@ -885,7 +894,7 @@
       "employmentType": "FULL_TIME",
       "applyUrl": "https://jobs.corner.ch/o/litigation-department-officer-ref-1131",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:10:22.903Z",
+      "validThrough": "2027-01-18T22:26:34.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -956,7 +965,7 @@
       "url": "https://jobs.corner.ch/o/corporate-actions-specialist-ref-1132",
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:10:22.902Z",
+      "crawledAt": "2026-12-19T22:26:34.206Z",
       "previousSlugs": [
         "corporate-actions-specialist-ref-1132-corner-banca-lugano"
       ],
@@ -967,6 +976,7 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-10-08T21:38:21.764Z",
+      "experienceLevel": "mid",
       "salaryMin": 85500,
       "salaryMax": 150000,
       "salarySource": "estimated",
@@ -986,7 +996,7 @@
       "employmentType": "FULL_TIME",
       "applyUrl": "https://jobs.corner.ch/o/corporate-actions-specialist-ref-1132",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:10:22.902Z",
+      "validThrough": "2027-01-18T22:26:34.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -994,7 +1004,7 @@
       "slug": "customer-advisor-100-team-zurich-corner-banca-wallisellen",
       "slugByLocale": {
         "it": "customer-advisor-100-team-zurich-corner-banca-wallisellen",
-        "en": "customer-advisor-100-team-zurich-corner-banca-wallisellen",
+        "en": "customer-advisor-100-team-zurich-ref-1133-corner-banca-wallisellen",
         "de": "customer-advisor-100-team-zurich-ref-1133-corner-banca-wallisellen",
         "fr": "customer-advisor-100-team-zurich-ref-1133-corner-banca-wallisellen"
       },
@@ -1053,19 +1063,21 @@
       "url": "https://jobs.corner.ch/o/customer-advisor-100-team-zurich-ref-1133",
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:10:22.896Z",
+      "crawledAt": "2026-12-19T22:26:34.204Z",
       "previousSlugs": [
-        "customer-consulente-100-team-zurich-corner-banca-wallisellen-fafdbb3854"
+        "customer-consulente-100-team-zurich-corner-banca-wallisellen-fafdbb3854",
+        "customer-advisor-100-team-zurich-corner-banca-wallisellen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "customer-consulente-100-team-zurich-corner-banca-wallisellen-fafdbb3854"
         ],
         "en": [
-          "customer-advisor-100-team-zurich-ref-1133-corner-banca-wallisellen"
+          "customer-advisor-100-team-zurich-corner-banca-wallisellen"
         ]
       },
       "firstSeenAt": "2026-10-22T09:42:14.142Z",
+      "experienceLevel": "junior",
       "salaryMin": 83000,
       "salaryMax": 127500,
       "salarySource": "estimated",
@@ -1085,7 +1097,7 @@
       "applyUrl": "https://jobs.corner.ch/o/customer-advisor-100-team-zurich-ref-1133",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:10:22.896Z",
+      "validThrough": "2027-01-20T22:26:34.204Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1156,7 +1168,7 @@
       "url": "https://jobs.corner.ch/o/investment-risk-manager-ref-1140",
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:10:22.890Z",
+      "crawledAt": "2026-12-19T22:26:34.201Z",
       "previousSlugs": [
         "investment-risk-manager-ref-1140-corner-banca-lugano"
       ],
@@ -1169,6 +1181,7 @@
         ]
       },
       "firstSeenAt": "2026-11-17T09:31:49.839Z",
+      "experienceLevel": "junior",
       "salaryMin": 142000,
       "salaryMax": 249500,
       "salarySource": "estimated",
@@ -1188,7 +1201,7 @@
       "employmentType": "FULL_TIME",
       "applyUrl": "https://jobs.corner.ch/o/investment-risk-manager-ref-1140",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T23:10:22.890Z",
+      "validThrough": "2027-02-15T22:26:34.201Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1258,8 +1271,9 @@
       "url": "https://jobs.corner.ch/o/fi-administration-business-support-100-ref-1138",
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:10:22.884Z",
+      "crawledAt": "2026-12-19T22:26:34.197Z",
       "firstSeenAt": "2026-11-26T09:41:19.914Z",
+      "experienceLevel": "mid",
       "salaryMin": 49500,
       "salaryMax": 75000,
       "salarySource": "estimated",
@@ -1279,7 +1293,7 @@
       "employmentType": "FULL_TIME",
       "applyUrl": "https://jobs.corner.ch/o/fi-administration-business-support-100-ref-1138",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T23:10:22.884Z",
+      "validThrough": "2027-02-24T22:26:34.197Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1365,8 +1379,9 @@
       "url": "https://jobs.corner.ch/o/employee-fraud-prevention-analytics-ref-1134",
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:10:22.875Z",
+      "crawledAt": "2026-12-19T22:26:34.189Z",
       "firstSeenAt": "2026-11-27T13:47:45.565Z",
+      "experienceLevel": "junior",
       "salaryMin": 59000,
       "salaryMax": 90500,
       "salarySource": "estimated",
@@ -1386,7 +1401,7 @@
       "employmentType": "FULL_TIME",
       "applyUrl": "https://jobs.corner.ch/o/employee-fraud-prevention-analytics-ref-1134",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T23:10:22.875Z",
+      "validThrough": "2027-02-25T22:26:34.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1457,8 +1472,21 @@
       "url": "https://jobs.corner.ch/o/fi-administration-business-support-100-ref-1136",
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:10:22.862Z",
+      "crawledAt": "2026-12-19T22:26:34.183Z",
+      "previousSlugs": [
+        "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano"
+        ],
+        "de": [
+          "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano"
+        ]
+      },
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-17T22:25:15.003Z",
+      "experienceLevel": "junior",
       "salaryMin": 49500,
       "salaryMax": 75000,
       "salarySource": "estimated",
@@ -1478,20 +1506,8 @@
       "employmentType": "FULL_TIME",
       "applyUrl": "https://jobs.corner.ch/o/fi-administration-business-support-100-ref-1136",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:10:22.862Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:25:15.003Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano"
-        ],
-        "de": [
-          "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano"
-        ]
-      },
-      "previousSlugs": [
-        "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano"
-      ]
+      "validThrough": "2027-03-17T22:26:34.183Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
