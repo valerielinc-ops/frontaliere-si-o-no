@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-18T11:58:04.949Z",
+  "assembledAt": "2026-12-19T11:19:05.055Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -83087,7 +83087,6 @@
       },
       "startDate": "2027-04-09",
       "endDate": "2027-04-09",
-      "startTime": "17:00",
       "category": "Event",
       "venue": "Visp",
       "comune": "Visp",
@@ -83100,6 +83099,14 @@
         "lng": 7.8834446
       },
       "recurring": false,
+      "performer": [
+        {
+          "name": "Mut"
+        },
+        {
+          "name": "Herz"
+        }
+      ],
       "sourceDescriptionHash": "e1b41ab74093435b504d60aa50df89febb33136035168f49ef2c96da84d55fcf"
     },
     {
@@ -159106,7 +159113,6 @@
       },
       "startDate": "2027-06-13",
       "endDate": "2027-06-13",
-      "startTime": "19:30",
       "category": "Event",
       "venue": "Schaffhausen",
       "comune": "Schaffhausen",
@@ -159219,7 +159225,6 @@
       },
       "startDate": "2027-01-08",
       "endDate": "2027-01-08",
-      "startTime": "19:00",
       "category": "Event",
       "venue": "Langendorf",
       "comune": "Langendorf",
@@ -168998,7 +169003,6 @@
       },
       "startDate": "2026-12-18",
       "endDate": "2026-12-18",
-      "startTime": "20:00",
       "category": "Event",
       "venue": "Neuchâtel",
       "comune": "Neuchâtel",
@@ -189924,7 +189928,6 @@
       },
       "startDate": "2027-01-13",
       "endDate": "2027-01-13",
-      "startTime": "20:00",
       "category": "Event",
       "venue": "Schlieren",
       "comune": "Schlieren",
@@ -189933,10 +189936,13 @@
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
       "geo": {
-        "lat": 47.3965066,
-        "lng": 8.4453419
+        "lat": 47.3965152,
+        "lng": 8.4453532
       },
       "recurring": false,
+      "performer": {
+        "name": "Duo Krebs"
+      },
       "sourceDescriptionHash": "e26091de2f30796d92340fdb37e4430a3da9069be5347ae50f863b71c63953d2"
     },
     {
@@ -229387,7 +229393,6 @@
       },
       "startDate": "2026-12-20",
       "endDate": "2026-12-20",
-      "startTime": "11:00",
       "category": "Event",
       "venue": "Urdorf",
       "comune": "Urdorf",
@@ -229396,19 +229401,10 @@
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
       "geo": {
-        "lat": 47.3818414,
-        "lng": 8.4248696
+        "lat": 47.3818515,
+        "lng": 8.4248109
       },
       "recurring": false,
-      "organizer": {
-        "@type": "Organization",
-        "name": "MySwitzerland",
-        "url": "https://www.myswitzerland.com/en/"
-      },
-      "performer": {
-        "@type": "Organization",
-        "name": "Urdorf"
-      },
       "sourceDescriptionHash": "5924ff3808e434272d9deec5b21d025ff68293580015f688789e6eda973263d8"
     },
     {
@@ -290567,6 +290563,344 @@
       },
       "recurring": false,
       "sourceDescriptionHash": "4a1974d408426fcb3ecc522597eb13da05ea78e68699889f41a5492a9e03ff71"
+    },
+    {
+      "id": "myswitzerland:167f180c987c4df481c61507cf8e4a40",
+      "title": "Frühlingsauftakt im Besucherzentrum",
+      "titleByLocale": {
+        "it": "Frühlingsauftakt im Besucherzentrum",
+        "en": "Frühlingsauftakt im Besucherzentrum",
+        "de": "Frühlingsauftakt im Besucherzentrum",
+        "fr": "Frühlingsauftakt im Besucherzentrum"
+      },
+      "startDate": "2027-03-28",
+      "endDate": "2027-03-28",
+      "category": "Event",
+      "venue": "Sihlwald",
+      "comune": "Horgen",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/fruehlingsauftakt-im-besucherzentrum/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.2713916,
+        "lng": 8.5554214
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f14f80365c3bcfc6423b495ad01ecbed1b8dede835ce73ebe4866351ffc18548"
+    },
+    {
+      "id": "myswitzerland:165e6ed6eb7a404b917ca61e146a4968",
+      "title": "Les animaux, acteurs du Jardin",
+      "titleByLocale": {
+        "it": "Les animaux, acteurs du Jardin",
+        "en": "Les animaux, acteurs du Jardin",
+        "de": "Les animaux, acteurs du Jardin",
+        "fr": "Les animaux, acteurs du Jardin"
+      },
+      "startDate": "2027-05-05",
+      "endDate": "2027-05-05",
+      "category": "Event",
+      "venue": "Chambésy",
+      "comune": "Genève",
+      "canton": "GE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/les-animaux-acteurs-du-jardin/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2275694,
+        "lng": 6.1468444
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "103adc826ecb9342988fa3a9814e1d553e881911fa6fa6d298c9600780ab2e39"
+    },
+    {
+      "id": "myswitzerland:163b336960bf4a8fb7ba70b770be88f4",
+      "title": "Beethoven IX",
+      "titleByLocale": {
+        "it": "Beethoven IX",
+        "en": "Beethoven IX",
+        "de": "Beethoven IX",
+        "fr": "Beethoven IX"
+      },
+      "startDate": "2027-06-19",
+      "endDate": "2027-06-19",
+      "category": "Event",
+      "venue": "La Chaux-de-Fonds",
+      "comune": "La Chaux-de-Fonds",
+      "canton": "NE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/beethoven-ix/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1017711,
+        "lng": 6.828762
+      },
+      "recurring": false,
+      "performer": {
+        "name": "ESN"
+      },
+      "sourceDescriptionHash": "dd70dfe2e929542c824468e5922a748f3f7a38821d40302c4c7b2ce85bade209"
+    },
+    {
+      "id": "myswitzerland:15a82358cffc4c2fb857d91a0723796f",
+      "title": "Winzer-Schiff",
+      "titleByLocale": {
+        "it": "Winzer-Schiff",
+        "en": "Winzer-Schiff",
+        "de": "Winzer-Schiff",
+        "fr": "Bateau Vignerons"
+      },
+      "startDate": "2027-04-04",
+      "endDate": "2027-04-04",
+      "category": "Event",
+      "venue": "Biel",
+      "comune": "Biel/Bienne",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/winzer-schiff/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1317021,
+        "lng": 7.2359794
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a059dcdcc8530104c36f0ed332f98724a0cecb59f734d5de6fce58da4d20a49e"
+    },
+    {
+      "id": "myswitzerland:154964b51d5b47b4b1fc0c50952e3a63",
+      "title": "Wallace et Gromit : Le Mystère du lapin-garou (version française)",
+      "titleByLocale": {
+        "it": "Wallace et Gromit : Le Mystère du lapin-garou (version française)",
+        "en": "Wallace et Gromit : Le Mystère du lapin-garou (version française)",
+        "de": "Wallace et Gromit : Le Mystère du lapin-garou (version française)",
+        "fr": "Wallace et Gromit : Le Mystère du lapin-garou (version française)"
+      },
+      "startDate": "2027-01-01",
+      "endDate": "2027-02-14",
+      "category": "Event",
+      "venue": "Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/wallace-et-gromit-le-mystere-du-lapingarou-version-francaise/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5184353,
+        "lng": 6.6356516
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "0be1b6bf26d1d7d7d34a689e49392b8f44cf101b58b86c09765bbc864e79272e"
+    },
+    {
+      "id": "myswitzerland:14ee31dd014c4657ae6b85858ca7d38d",
+      "title": "CINE-DOC: The Voice of the Herd",
+      "titleByLocale": {
+        "it": "CINE-DOC: The Voice of the Herd",
+        "en": "CINE-DOC: The Voice of the Herd",
+        "de": "CINE-DOC: Die Stimme der Herde",
+        "fr": "Ciné-Doc: La voix du troupeau"
+      },
+      "startDate": "2027-02-09",
+      "endDate": "2027-02-09",
+      "category": "Event",
+      "venue": "Vevey",
+      "comune": "Vevey",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/cine-doc-the-voice-of-the-herd/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4614833,
+        "lng": 6.8428283
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f1c455777e14e16ec79d4c590b2835cab85ed8e6032007653ea15f472045bee3"
+    },
+    {
+      "id": "myswitzerland:14a4cac0bdcb4ab5a787e95bae74ef0c",
+      "title": "Star’aoké",
+      "titleByLocale": {
+        "it": "Star’aoké",
+        "en": "Star’aoké",
+        "de": "Star’aoké",
+        "fr": "Star’aoké"
+      },
+      "startDate": "2027-01-22",
+      "endDate": "2027-01-22",
+      "category": "Event",
+      "venue": "Neuchâtel",
+      "comune": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/staraoke/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9927472,
+        "lng": 6.9319926
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d0f9bbdd3dc3205060e68912974650afee7be5692d87ea0d0f55aa300add006d"
+    },
+    {
+      "id": "myswitzerland:13c64937d8484910a07ffc2b4ebfa44d",
+      "title": "Dans tous les coins",
+      "titleByLocale": {
+        "it": "Dans tous les coins",
+        "en": "Dans tous les coins",
+        "de": "Dans tous les coins",
+        "fr": "Dans tous les coins"
+      },
+      "startDate": "2027-04-22",
+      "endDate": "2027-04-25",
+      "category": "Event",
+      "venue": "Neuchâtel",
+      "comune": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/dans-tous-les-coins/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9927472,
+        "lng": 6.9319926
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "20ae7748b467025db7cb4b318930fc202b24f82b75c4fb5173a7bf143593cc4f"
+    },
+    {
+      "id": "myswitzerland:12f64100d12d479fbfe3e108af38c66a",
+      "title": "Héros et Héroïnes",
+      "titleByLocale": {
+        "it": "Héros et Héroïnes",
+        "en": "Héros et Héroïnes",
+        "de": "Héros et Héroïnes",
+        "fr": "Héros et Héroïnes"
+      },
+      "startDate": "2027-04-18",
+      "endDate": "2027-05-23",
+      "category": "Event",
+      "venue": "Neuchâtel",
+      "comune": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/heros-et-heroines-5/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9931474,
+        "lng": 6.9294353
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "1494b3761e53c85d68382f28548bce7c97c5d700ac3892c6a9d02ed4c2911227"
+    },
+    {
+      "id": "myswitzerland:11fe75079dcd41d68a964453d477423f",
+      "title": "Joséphine Thurre - À travers tes mots",
+      "titleByLocale": {
+        "it": "Joséphine Thurre - À travers tes mots",
+        "en": "Joséphine Thurre - À travers tes mots",
+        "de": "Joséphine Thurre - À travers tes mots",
+        "fr": "Joséphine Thurre - À travers tes mots"
+      },
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-23",
+      "category": "Event",
+      "venue": "Neuchâtel",
+      "comune": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/josephine-thurre-a-travers-tes-mots-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9931474,
+        "lng": 6.9294353
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "fd511248990b8a6f1f8781014b51212010398f4fd5d862693f46192f0d4920e4"
+    },
+    {
+      "id": "myswitzerland:11eb8e2cda694fe4a4018b149d2bcc4e",
+      "title": "Atelier d’initiation aux marionnettes",
+      "titleByLocale": {
+        "it": "Atelier d’initiation aux marionnettes",
+        "en": "Atelier d’initiation aux marionnettes",
+        "de": "Atelier d’initiation aux marionnettes",
+        "fr": "Atelier d’initiation aux marionnettes"
+      },
+      "startDate": "2027-02-27",
+      "endDate": "2027-02-27",
+      "category": "Event",
+      "venue": "Neuchâtel",
+      "comune": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/atelier-dinitiation-aux-marionnettes/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9927472,
+        "lng": 6.9319926
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d9299d687e09e8d43ea0ea544254f127bce2f5de41e93c8e1319a93275b91b3a"
+    },
+    {
+      "id": "myswitzerland:1135226a6d784ae5b2187aaae0efc0d0",
+      "title": "Husky Kids Day | Saas-Grund | 1.5 hours",
+      "titleByLocale": {
+        "it": "Husky Kids Day | Saas-Grund | 1.5 hours",
+        "en": "Husky Kids Day | Saas-Grund | 1.5 hours",
+        "de": "Husky Kids Day | Saas-Grund | 1.5 Stunden",
+        "fr": "Husky Kids Day | Saas-Grund | 1.5 heures"
+      },
+      "startDate": "2026-12-26",
+      "endDate": "2027-03-20",
+      "category": "Event",
+      "venue": "Saas-Grund",
+      "comune": "Saas-Grund",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/husky-kids-day-saasgrund-15-hours/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "price": {
+        "amount": 110,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "myswitzerland",
+        "priceField": "index-content"
+      },
+      "geo": {
+        "lat": 46.130536,
+        "lng": 7.935703
+      },
+      "recurring": true,
+      "italianFrontierComuni": [
+        "Antrona Schieranco"
+      ],
+      "sourceDescriptionHash": "9ac5e69fbf14b751460583a8660a0a1a225bc566c7c13718a24d88474d1e9ad9"
+    },
+    {
+      "id": "myswitzerland:110c385f5a71400d8a096c1020c6123a",
+      "title": "Midi Théâtre — Swiss Maker",
+      "titleByLocale": {
+        "it": "Midi Théâtre — Swiss Maker",
+        "en": "Midi Théâtre — Swiss Maker",
+        "de": "Midi Théâtre — Swiss Maker",
+        "fr": "Midi Théâtre — Swiss Maker"
+      },
+      "startDate": "2027-01-13",
+      "endDate": "2027-01-15",
+      "category": "Event",
+      "venue": "Neuchâtel",
+      "comune": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/midi-theatre-swiss-maker/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9927472,
+        "lng": 6.9319926
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "cb9a330e8acff47322ec1ead86dd7e620b61badb2b71c0ce84cc5f1196a0e236"
     }
   ]
 }
