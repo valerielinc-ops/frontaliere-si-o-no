@@ -65,7 +65,7 @@ export function createWorkdayStoreGate({
     enabled: gate.enabled,
     summary: gate.summary,
     /**
-     * @param {{ tenant: string, method?: string, url: string, body?: unknown }} request
+     * @param {{ tenant: string, method?: string, url: string, body?: unknown, storeVariant?: string }} request
      * @returns {Promise<{ hit: boolean, data?: unknown, complete?: boolean }>}
      */
     async lookup(request) {

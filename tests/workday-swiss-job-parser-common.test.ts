@@ -1484,7 +1484,11 @@ describe('createWorkdaySwissParser — country facet discovery before filtering'
         if (keys.length === 0) {
           if (sawFiltered && boardAfterFiltered) {
             const { jobPostings, facets } = boardAfterFiltered;
-            return Response.json({ total: jobPostings.length, jobPostings: jobPostings.slice(0, body.limit), facets });
+            // A tenant may derive its facets from the single row requested.
+            const visibleFacets = body.limit === 1 && jobPostings[0] === FOREIGN_POSTING
+              ? [{ facetParameter: 'Country', values: [FR] }]
+              : facets;
+            return Response.json({ total: jobPostings.length, jobPostings: jobPostings.slice(0, body.limit), facets: visibleFacets });
           }
           return new Response(JSON.stringify({ total: boardTotal, jobPostings: board, facets }), { status: 200 });
         }
@@ -1547,9 +1551,30 @@ describe('createWorkdaySwissParser — country facet discovery before filtering'
     expect(bodies.map(({ appliedFacets, limit }) => [appliedFacets, limit])).toEqual([
       [{}, 20],
       [{ Country: [CH_ID] }, 20],
-      [{}, 1],
+      [{}, 20],
       [{}, 20],
     ]);
+  });
+
+  it('does not stamp a Swiss zero when the Swiss posting is beyond the first unfiltered row', async () => {
+    const bodies = mockTenant({
+      accepts: { Country: [] },
+      board: [FOREIGN_POSTING],
+      facets: [{ facetParameter: 'Country', values: [FR] }],
+      boardAfterFiltered: {
+        jobPostings: [FOREIGN_POSTING, SWISS_POSTING],
+        facets: [{ facetParameter: 'Country', values: [FR, CH] }],
+      },
+    });
+
+    const jobs = await makeParser().fetchAllJobs();
+
+    expect(isAuthoritativeEmptySnapshot(jobs)).toBe(false);
+    expect(jobs.map((job: any) => job.title)).toEqual([SWISS_POSTING.title]);
+    expect(bodies[2]).toEqual(bodies[0]);
+    const fetchCalls = vi.mocked(global.fetch).mock.calls;
+    expect(fetchCalls[2][1]).toMatchObject({ storeVariant: 'workday-swiss-zero-proof' });
+    expect((fetchCalls[0][1] as { storeVariant?: string })?.storeVariant).toBeUndefined();
   });
 
   it('uses the strict CH fallback after HTTP 422 on an automatically discovered facet', async () => {

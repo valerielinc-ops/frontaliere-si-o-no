@@ -4,6 +4,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   createWorkdayRequestContext,
+  fetchWorkdayBoardSummary,
   fetchWorkdayJobDetail,
   fetchWorkdayJobs,
   resetWorkdayImplicitRateLimitStateForTests,
@@ -185,6 +186,33 @@ describe('recordMember with the real Workday client', () => {
     const replay = await replayCrawl({ entry: ENTRY, stageDir: dir, crawl: () => crawl() });
     expect(replay).toMatchObject({ hits: 5, misses: 0, networkAttempts: 0, jobs: 3, error: null });
     expect(requests).toHaveLength(0);
+  });
+
+  it('records and replays distinct board reads with the same HTTP request', async () => {
+    const storeVariant = 'workday-swiss-zero-proof';
+    const sent: RequestInit[] = [];
+    const realFetch = async (_url: string, init: RequestInit) => {
+      sent.push(init);
+      return Response.json({ total: sent.length, jobPostings: [], facets: [] });
+    };
+    const crawlBoards = async () => {
+      const requestContext = createWorkdayRequestContext(BASE);
+      try {
+        const discovery = await fetchWorkdayBoardSummary(BASE, { requestContext });
+        const proof = await fetchWorkdayBoardSummary(BASE, { requestContext, storeVariant });
+        expect([discovery.total, proof.total]).toEqual([1, 2]);
+        return [];
+      } finally {
+        await requestContext.close();
+      }
+    };
+    const entry = await recordMember({ entry: ENTRY, crawl: crawlBoards, stageDir: dir, ...noWait, realFetch: realFetch as never });
+    expect(entry.complete).toBe(true);
+    expect(sent).toHaveLength(2);
+    expect(sent[1].body).toBe(sent[0].body);
+    expect(sent[1]).not.toHaveProperty('storeVariant');
+    const replay = await replayCrawl({ entry: ENTRY, stageDir: dir, crawl: crawlBoards });
+    expect(replay).toMatchObject({ hits: 2, misses: 0, networkAttempts: 0, error: null });
   });
 
   it('marks the store partial when the replay finds a request the first pass did not make', async () => {

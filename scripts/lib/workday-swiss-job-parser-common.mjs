@@ -808,7 +808,7 @@ export function createWorkdaySwissParser(config) {
       // from the discovery request and the first full unfiltered page.
       summary = await fetchWorkdayBoardSummary(API_BASE, {
         requestContext,
-        pageSize: countryFacetDeclared ? undefined : 1,
+        storeVariant: 'workday-swiss-zero-proof',
       });
     } catch (err) {
       if (err instanceof WorkdayRateLimitError) throw err;
