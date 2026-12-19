@@ -1,0 +1,13 @@
+{
+  "companyKey": "isotech-ticino",
+  "companyName": "Isotech Ticino",
+  "companyHost": "www.isotech-ticino.ch",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://www.isotech-ticino.ch/lavora-con-noi/"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}

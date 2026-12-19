@@ -4,27 +4,27 @@
   "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "7e975ccc6a4bd9851be970f04aaaf3fa332d960d",
-  "sourceCommitVerified": true,
+  "sourceCommit": "0f842509a2bf9c57a2616ea44a7b21de2df0db32",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
     "sourceRef": "main",
-    "sourceCommit": "7e975ccc6a4bd9851be970f04aaaf3fa332d960d"
+    "sourceCommit": "0f842509a2bf9c57a2616ea44a7b21de2df0db32"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 731,
+  "crawlerCount": 740,
   "crawlerRosterCardinality": {
-    "sourceCommit": "7e975ccc6a4bd9851be970f04aaaf3fa332d960d",
+    "sourceCommit": "0f842509a2bf9c57a2616ea44a7b21de2df0db32",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 731
+    "crawlerCount": 740
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:ba418891b7fb4d064a5de62607094e3bb8e0efe9cd3eac6437f57e02366039e9",
+    "rosterDigest": "sha256:b097bd0e0e3456a81405ab94cad6368f6923693134f7dce82a7994541ada0af6",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -237,6 +237,7 @@
     "scripts/update-debiopharm-jobs.mjs",
     "scripts/update-decathlon-jobs.mjs",
     "scripts/update-deillon-delley-architectes-jobs.mjs",
+    "scripts/update-delea-angelo-jobs.mjs",
     "scripts/update-deloitte-jobs.mjs",
     "scripts/update-dic-sa-jobs.mjs",
     "scripts/update-dormakaba-jobs.mjs",
@@ -255,6 +256,7 @@
     "scripts/update-empa-jobs.mjs",
     "scripts/update-endeso-jobs.mjs",
     "scripts/update-endress-hauser-jobs.mjs",
+    "scripts/update-energy-vault-jobs.mjs",
     "scripts/update-entero-jobs.mjs",
     "scripts/update-epfl-jobs.mjs",
     "scripts/update-epi-geneve-jobs.mjs",
@@ -277,12 +279,14 @@
     "scripts/update-ferring-jobs.mjs",
     "scripts/update-fhgr-jobs.mjs",
     "scripts/update-fielmann-jobs.mjs",
+    "scripts/update-filippini-partner-jobs.mjs",
     "scripts/update-fisba-jobs.mjs",
     "scripts/update-fixit-ch-jobs.mjs",
     "scripts/update-flury-stiftung-jobs.mjs",
     "scripts/update-fmi-jobs.mjs",
     "scripts/update-fondation-domus-jobs.mjs",
     "scripts/update-fondation-soins-lausanne-jobs.mjs",
+    "scripts/update-fondazione-otaf-jobs.mjs",
     "scripts/update-fondazione-san-gottardo-jobs.mjs",
     "scripts/update-forel-klinik-jobs.mjs",
     "scripts/update-formacomm-ch-jobs.mjs",
@@ -309,6 +313,7 @@
     "scripts/update-google-switzerland-jobs.mjs",
     "scripts/update-grand-resort-bad-ragaz-jobs.mjs",
     "scripts/update-grischapersonal-jobs.mjs",
+    "scripts/update-grotto-ca-nostra-jobs.mjs",
     "scripts/update-groupe-e-jobs.mjs",
     "scripts/update-groupe-mutuel-jobs.mjs",
     "scripts/update-grund-ag-ch-jobs.mjs",
@@ -356,12 +361,14 @@
     "scripts/update-imad-jobs.mjs",
     "scripts/update-imerys-jobs.mjs",
     "scripts/update-implenia-jobs.mjs",
+    "scripts/update-info-centro-jobs.mjs",
     "scripts/update-institution-lavigny-jobs.mjs",
     "scripts/update-integra-biosciences-jobs.mjs",
     "scripts/update-interdiscount-jobs.mjs",
     "scripts/update-invias-swiss-jobs.mjs",
     "scripts/update-ipersonal-jobs.mjs",
     "scripts/update-ipw-jobs.mjs",
+    "scripts/update-isotech-ticino-jobs.mjs",
     "scripts/update-jensen-ag-jobs.mjs",
     "scripts/update-jobdoor-ch-jobs.mjs",
     "scripts/update-jobmatchpro-ch-jobs.mjs",
@@ -420,6 +427,7 @@
     "scripts/update-lhm-luzerner-hohenklinik-montana-jobs.mjs",
     "scripts/update-liebherr-jobs.mjs",
     "scripts/update-lifejob-ch-jobs.mjs",
+    "scripts/update-lifetech-jobs.mjs",
     "scripts/update-lindenhofgruppe-jobs.mjs",
     "scripts/update-lindt-spruengli-jobs.mjs",
     "scripts/update-lipsuisse-ch-jobs.mjs",
@@ -454,6 +462,7 @@
     "scripts/update-modellstation-somosa-jobs.mjs",
     "scripts/update-molecular-partners-jobs.mjs",
     "scripts/update-moncucco-jobs.mjs",
+    "scripts/update-monte-tamaro-jobs.mjs",
     "scripts/update-mountains-ch-jobs.mjs",
     "scripts/update-mpa-praxisstellen-ch-jobs.mjs",
     "scripts/update-msc-cargo-jobs.mjs",
@@ -780,8 +789,8 @@
     {
       "file": "crawler-group-02.yml",
       "sourceLogic": "crawler-group-02-logic.yml",
-      "sourceSha256": "3cd487e7f916ff76d89b1d4dec78c4ca7aa266f426af4ed4e6fc0cb593de59df",
-      "artifactSha256": "c1443618f88e0b327297e393ee5bf20a02d749328e8ddcc2d3ad6e19e1689a34",
+      "sourceSha256": "9902c2364a1bcbbd4627b72af94b12e92bc7022420af9874fc46bd94381b108e",
+      "artifactSha256": "93e7c704ce45b64f3169618de46fec9244e0eaf3e8bea0df4a39b020f1a5efdd",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "roche",
@@ -814,14 +823,15 @@
         "grischapersonal",
         "oscam",
         "fondazione-san-gottardo",
-        "ronda-ch"
+        "ronda-ch",
+        "filippini-partner"
       ]
     },
     {
       "file": "crawler-group-03.yml",
       "sourceLogic": "crawler-group-03-logic.yml",
-      "sourceSha256": "72ddfc2ea28bc386fbe079d49ae9f8975939388f5ff56cbc6c2c4efe82468bb9",
-      "artifactSha256": "8ced5ead57985f9d4bdcaed650966f13c740923bfe7b02ea428bc9d28993eedf",
+      "sourceSha256": "5f12611f1b5e22e6e16d16cbc4f7c7d1ace18d908c5a93b2d2718947411faef7",
+      "artifactSha256": "cf295ae11e38c278eefc8e819cc50c052736927ea684477dd4b5a631ce5de285",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "felfel",
@@ -854,14 +864,15 @@
         "schweizerhof-flims",
         "schindler",
         "nishcom",
-        "swiss-education-company-ch"
+        "swiss-education-company-ch",
+        "energy-vault"
       ]
     },
     {
       "file": "crawler-group-04.yml",
       "sourceLogic": "crawler-group-04-logic.yml",
-      "sourceSha256": "4b32160b619a88f48e127072c423af00bc01ef2e161e208799f1789975e74cb2",
-      "artifactSha256": "e98fc547c6d9b41638e42b05c313fd149ecee8a4017e3ade8c4dc02220735ac6",
+      "sourceSha256": "cfdcb7eed01fb331b0530c6ceaa77a5133d2a261a3f34f9b24d5a4604c7039a5",
+      "artifactSha256": "30decac63d1e6340228994599ed0deb2dadac11d8ebdb403297995287523924d",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "spital-limmattal",
@@ -895,7 +906,8 @@
         "pole-sante-pays-enhaut",
         "medimeo",
         "opacc-software-ag",
-        "jensen-ag"
+        "jensen-ag",
+        "grotto-ca-nostra"
       ]
     },
     {
@@ -1471,8 +1483,8 @@
     {
       "file": "crawler-group-19.yml",
       "sourceLogic": "crawler-group-19-logic.yml",
-      "sourceSha256": "1f53809074e3ee54258a85ae8b43dbdaf1b50157e7d847dc10842db7935c36ae",
-      "artifactSha256": "b4ed46e173ced87b45b089106e7d1dd1c12054c8514e395f3f7ff3690ddf173b",
+      "sourceSha256": "39ca7e7059f4e54fb6060c140b97aa374e10fcd4f3ece97d422362b2145e2491",
+      "artifactSha256": "015e6c8e090ef95cb6562ab44837668f1aafcf7b0917471a495ed027f82a5d19",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "migros",
@@ -1506,14 +1518,15 @@
         "agat",
         "hanseisenring",
         "proplaning-ag",
-        "corealis-consulting-ag"
+        "corealis-consulting-ag",
+        "monte-tamaro"
       ]
     },
     {
       "file": "crawler-group-20.yml",
       "sourceLogic": "crawler-group-20-logic.yml",
-      "sourceSha256": "548a9f103a70a0c6de81a3fa1b204ff1fc02aa4323ce469523f1d3d614a23284",
-      "artifactSha256": "eeb795b2e5bf39c8c7d7583cc4b51bfce12be2c4eea21aec3316c6d9386ffb3d",
+      "sourceSha256": "5784e9f5d597ba2a90b95693c090110631b4a89338d90173eb7658c7f033771a",
+      "artifactSha256": "b2b85542a1b123834bbdcf106072bf47bf28132e411a08cdb441c13bfd443d2c",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "ottos",
@@ -1547,14 +1560,15 @@
         "proman-fleurier",
         "csem",
         "absolut-liv-ch",
-        "climeco-ch"
+        "climeco-ch",
+        "lifetech"
       ]
     },
     {
       "file": "crawler-group-21.yml",
       "sourceLogic": "crawler-group-21-logic.yml",
-      "sourceSha256": "d5357c544fa4a4c3df589e0ef3c3da649cee15ac848dc9d63bdb66d3f46f491f",
-      "artifactSha256": "5f83075c98673979d9516259900ea0bad29f7f628c3aad1583d172ed08901d24",
+      "sourceSha256": "7a8f9882262dc224fd2bcf16d35f75decce434d7f6937ab8a8080c15feda516c",
+      "artifactSha256": "f4ef1886da1b52595a9ab6d0abaa76a01e6ab1784c42ea248327a5e1be2c3f49",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "orell-fuessli-thalia",
@@ -1588,14 +1602,15 @@
         "seniorenzentrum-engelhof",
         "medimeo-ch",
         "policelavaux-ch",
-        "bernertagesschulen-ch"
+        "bernertagesschulen-ch",
+        "isotech-ticino"
       ]
     },
     {
       "file": "crawler-group-22.yml",
       "sourceLogic": "crawler-group-22-logic.yml",
-      "sourceSha256": "747dc86069f142398603dc9facda031be3ffbf859f17740a7a03f92b8f6e9db3",
-      "artifactSha256": "388a415259fa4f213469f1a3b0234782304062c29d0bc2f4fac9824e6e44ec06",
+      "sourceSha256": "5187e634578c2d0b8eafec430b155063d48cb79fe3b90673c191fc83bae45183",
+      "artifactSha256": "94f8b0dad1d88dbd9d2ff0761d806cd0004f9d17d9addc78a6ef676d3f87c3b2",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "rittmeyer",
@@ -1629,14 +1644,15 @@
         "rh-expert-ch",
         "project-interim",
         "pks-bewerbung-ch",
-        "4-b-ch"
+        "4-b-ch",
+        "info-centro"
       ]
     },
     {
       "file": "crawler-group-23.yml",
       "sourceLogic": "crawler-group-23-logic.yml",
-      "sourceSha256": "d52a13d08f53a4d61791858b5c9eed4b1308d12a4dcb6f36c11718ad6cadc023",
-      "artifactSha256": "66494175ac0f4d96a351c380f04117178ed7d445b1d255c2a8cfdd9365210032",
+      "sourceSha256": "68fedeb91c5c267380e2f392693cd8f37608d9c9ae53bbebace63ae3260d9c00",
+      "artifactSha256": "f5a66047b46e44ccf5750503ed91f117de3c58a37537bf7d7be02d135f82748a",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "albergo-gardenia",
@@ -1669,14 +1685,15 @@
         "zaugg",
         "physioswiss",
         "elektriker-elektromonteur-jobs-ch",
-        "frutiger-com"
+        "frutiger-com",
+        "delea-angelo"
       ]
     },
     {
       "file": "crawler-group-24.yml",
       "sourceLogic": "crawler-group-24-logic.yml",
-      "sourceSha256": "51811f994e471bd7378b2a16155dff997f1f82d8f0138d77e9d0747970624ab4",
-      "artifactSha256": "accdcadf733c21a7b18c482d46093951789a5521ad5dcde0d66a91e37b5cc23d",
+      "sourceSha256": "2b05018aac37a9c7de80e4463910af03cd057b06094ce568937b9952e31b51b2",
+      "artifactSha256": "1c996bd2a2c74f774d79510dbaf50f06460dd29b20a21a444af71bccc0e81733",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "seco-jobroom",
@@ -1710,7 +1727,8 @@
         "benisasa-ch",
         "barockjob",
         "ducksch-anliker-ag",
-        "arlewo-ag"
+        "arlewo-ag",
+        "fondazione-otaf"
       ]
     },
     {

@@ -1,0 +1,13 @@
+{
+  "companyKey": "delea-angelo",
+  "companyName": "Delea Angelo",
+  "companyHost": "www.delea.ch",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://www.delea.ch/a/careers"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}

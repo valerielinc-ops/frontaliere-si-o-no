@@ -1,0 +1,13 @@
+{
+  "companyKey": "lifetech",
+  "companyName": "Lifetech",
+  "companyHost": "lifetech.ch",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://lifetech.ch/lavora-con-noi/"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}
