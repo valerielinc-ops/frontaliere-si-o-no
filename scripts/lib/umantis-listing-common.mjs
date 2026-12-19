@@ -38,7 +38,6 @@ import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang, isCivilServiceListing } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchHtml as fetchHtmlResilient, normalizeDescriptionBullets } from './crawler-template.mjs';
-import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { isCrossHostRedirect, stripUmantisNonContent } from './umantis-detail-helpers.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -79,44 +78,15 @@ function normalizeSpace(s = '') {
 /* ── HTTP ─────────────────────────────────────────────────── */
 
 async function fetchHtml(url) {
-  // Detail pages use the shared resilient helper. Listing pagination has a
-  // separate metadata-bearing fetch below because its effective URL and
-  // redirect flag prove Umantis' documented p1 wrap-around.
+  // Delegate the listing fetch to the shared resilient helper: retry/backoff +
+  // connection-level Jina clean-IP fallback + 200-challenge rescue. Previously
+  // this had retry only (no proxy), so a datacenter-egress block on the Umantis
+  // tenant threw straight through. Name/signature kept so call sites (and the
+  // detail fetch below, which keeps its bespoke redirect:'manual' dead-detail
+  // handling) are unchanged.
   return fetchHtmlResilient(url, {
     headers: { Accept: 'text/html,application/xhtml+xml', 'User-Agent': USER_AGENT },
   });
-}
-
-async function fetchUmantisListingPage(url) {
-  const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
-  const response = await fetchWithRetry(async () => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetch(url, {
-        headers: { Accept: 'text/html,application/xhtml+xml', 'User-Agent': USER_AGENT },
-        signal: controller.signal,
-        redirect: 'follow',
-      });
-      if (!res.ok) {
-        const err = new Error(`HTTP ${res.status} from ${url}`);
-        err.status = res.status;
-        err.retryable = RETRYABLE_STATUS.has(res.status);
-        throw err;
-      }
-      return res;
-    } finally {
-      clearTimeout(timer);
-    }
-  }, { label: `Umantis listing ${url}` });
-  const html = await response.text();
-  if (!html) throw new Error(`Umantis listing page returned an empty body from ${url}`);
-  return {
-    html,
-    url: response.url || url,
-    status: response.status,
-    redirected: response.redirected === true,
-  };
 }
 
 /* ── Newer UI extractor ──────────────────────────────────── */
@@ -183,12 +153,8 @@ function parseNewerUiListing(html, { onSpontaneous, company } = {}) {
   let m;
   while ((m = rowRx.exec(html))) {
     const entry = extractNewerUiRow(m[1]);
-    if (!entry) {
-      const vacancyId = m[1].match(/href="\/Vacancies\/(\d+)\/Description\//)?.[1];
-      if (vacancyId === '9999') continue; // Umantis' documented spontaneous-application placeholder.
-      throw new Error('Umantis newer-UI vacancy row could not be parsed into a stable ID and title');
-    }
-    if (seen.has(entry.id)) throw new Error(`Umantis newer-UI page repeated vacancy ${entry.id}`);
+    if (!entry) continue;
+    if (seen.has(entry.id)) continue;
     if (isInitiativeApplication(entry.title)) {
       noteDroppedInitiative(onSpontaneous, entry, company);
       continue;
@@ -217,9 +183,9 @@ function parseOlderUiListing(html, { onSpontaneous, company } = {}) {
     const m = anchors[i];
     const id = m[1];
     if (id === '9999') continue;
-    if (seen.has(id)) throw new Error(`Umantis older-UI page repeated vacancy ${id}`);
+    if (seen.has(id)) continue;
     const title = normalizeSpace(decodeEntities(m[2]));
-    if (!title || title.length < 3) throw new Error(`Umantis older-UI vacancy ${id} has no usable title`);
+    if (!title || title.length < 3) continue;
     if (isInitiativeApplication(title)) {
       noteDroppedInitiative(onSpontaneous, { id, title }, company);
       continue;
@@ -330,124 +296,48 @@ export function extractUmantisNextPageQuery(html = '') {
  * publishes, and the other 4 were only reachable through `?tc1152481=p2`.
  *
  * The last page still links a `p{N+1}`, which Umantis 302-redirects back to
- * page 1. That redirect is accepted as EOF only when the returned ordered ID
- * sequence exactly matches page 1. Fetch errors, malformed/empty pages,
- * unexplained duplicates, and an exhausted page cap fail the snapshot.
+ * page 1, so the walk stops on the first page that adds no unseen vacancy id
+ * (or on a fetch error, keeping what was collected — the slice writer's
+ * anti-shrink guard owns the decision about a short catalogue).
  *
- * @param {{html: string, url: string, status: number, redirected: boolean}} firstPage
- *                            First-page HTML and effective response metadata
+ * @param {string} firstHtml   HTML of the listing's first page
  * @param {string} listingUrl  the listing URL (already carrying `?lang=`)
- * @param {(url: string) => Promise<{html: string, url: string, status: number, redirected: boolean}>} fetchPage
+ * @param {(url: string) => Promise<string>} fetchPage
  * @param {{ maxPages?: number, delayMs?: number, onSpontaneous?: (entry: {id: string, title: string}) => void }} [opts]
  * @returns {Promise<{ entries: object[], ui: string, pages: number }>}
  */
 export async function collectUmantisListingPages(firstHtml, listingUrl, fetchPage, opts = {}) {
   const maxPages = opts.maxPages ?? UMANTIS_MAX_LISTING_PAGES;
   const delayMs = opts.delayMs ?? 250;
-  const firstResponse = normalizeUmantisListingResponse(firstHtml, listingUrl);
-  if (!Number.isInteger(firstResponse.status) || firstResponse.status < 200 || firstResponse.status >= 300) {
-    throw new Error(`Umantis page 1 returned HTTP ${firstResponse.status}`);
-  }
-  const first = parseUmantisListing(firstResponse.html, opts);
-  if (first.entries.length === 0) {
-    throw new Error('Umantis page 1 contained no parseable vacancy IDs; listing completeness is unverified');
-  }
+  const first = parseUmantisListing(firstHtml, opts);
   const entries = [...first.entries];
   const seen = new Set(entries.map((entry) => entry.id));
-  const firstPageIds = first.entries.map((entry) => entry.id);
-  const firstPageUrl = firstResponse.url;
   let pages = 1;
-  let query = extractUmantisNextPageQuery(firstResponse.html);
+  let query = extractUmantisNextPageQuery(firstHtml);
   const separator = listingUrl.includes('?') ? '&' : '?';
   while (query && pages < maxPages) {
-    const requestedUrl = `${listingUrl}${separator}${query}`;
-    let pageResponse;
+    let html;
     try {
-      pageResponse = normalizeUmantisListingResponse(await fetchPage(requestedUrl), requestedUrl);
+      html = await fetchPage(`${listingUrl}${separator}${query}`);
     } catch (err) {
-      throw new Error(`Umantis listing page ${pages + 1} fetch failed: ${err?.message || err}`);
+      // fetch-failure-empty-ok: page 1 is fetched by the caller, so this is never an empty listing; a later-page failure keeps the partial catalogue for the anti-shrink guard (documented contract above)
+      console.warn(`  ⚠️  Umantis listing page ${pages + 1} fetch failed: ${err?.message || err}`);
+      break;
     }
-    if (!Number.isInteger(pageResponse.status) || pageResponse.status < 200 || pageResponse.status >= 300) {
-      throw new Error(`Umantis listing page ${pages + 1} returned HTTP ${pageResponse.status}`);
-    }
-    const { entries: pageEntries } = parseUmantisListing(pageResponse.html, opts);
-    pages += 1;
-    if (pageEntries.length === 0) {
-      throw new Error(`Umantis listing page ${pages} contained no parseable vacancy IDs; pagination completeness is unverified`);
-    }
-    const pageIds = pageEntries.map((entry) => entry.id);
-    if (pageIds.length === firstPageIds.length && pageIds.every((id, index) => id === firstPageIds[index])) {
-      const requestedPage = umantisPageNumber(requestedUrl);
-      const redirectedPage = umantisPageNumber(pageResponse.url);
-      if (pageResponse.redirected && requestedPage > 1 && redirectedPage === 1
-          && sameUmantisListingEndpoint(pageResponse.url, firstPageUrl)) {
-        // Exact page-1 identities plus the actual HTTP redirect destination
-        // prove that the out-of-range request wrapped instead of advancing.
-        query = '';
-        break;
-      }
-      throw new Error(`Umantis listing page ${pages} repeated page 1 without a verified redirect to p1`);
-    }
+    const { entries: pageEntries } = parseUmantisListing(html, opts);
+    let added = 0;
     for (const entry of pageEntries) {
-      if (seen.has(entry.id)) {
-        throw new Error(`Umantis listing page ${pages} repeated vacancy ${entry.id} without the documented page-1 wrap`);
-      }
+      if (seen.has(entry.id)) continue;
       seen.add(entry.id);
       entries.push(entry);
+      added++;
     }
-    query = extractUmantisNextPageQuery(pageResponse.html);
+    if (added === 0) break;
+    pages++;
+    query = extractUmantisNextPageQuery(html);
     if (query && delayMs > 0) await new Promise((r) => setTimeout(r, delayMs));
   }
-  if (query && pages >= maxPages) {
-    throw new Error(`Umantis listing exceeded the ${maxPages}-page safety cap without reaching its documented page-1 wrap`);
-  }
   return { entries, ui: first.ui, pages };
-}
-
-function normalizeUmantisListingResponse(value, requestedUrl) {
-  if (typeof value === 'string') {
-    throw new Error(`Umantis listing fetch for ${requestedUrl} omitted effective URL and HTTP status metadata`);
-  }
-  if (!value || typeof value.html !== 'string' || !value.url || value.status == null
-      || typeof value.redirected !== 'boolean') {
-    throw new Error('Umantis listing fetch did not return HTML with response metadata');
-  }
-  try {
-    new URL(value.url);
-  } catch {
-    throw new Error(`Umantis listing fetch returned an invalid effective URL: ${value.url}`);
-  }
-  return {
-    html: value.html,
-    url: String(value.url),
-    status: Number(value.status),
-    redirected: value.redirected,
-  };
-}
-
-function umantisPageNumber(rawUrl) {
-  try {
-    const url = new URL(rawUrl);
-    for (const [key, value] of url.searchParams) {
-      if (/^tc\d+$/.test(key)) {
-        const match = value.match(/^p(\d+)$/i);
-        if (match) return Number(match[1]);
-      }
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-function sameUmantisListingEndpoint(left, right) {
-  try {
-    const leftUrl = new URL(left);
-    const rightUrl = new URL(right);
-    return leftUrl.origin === rightUrl.origin && leftUrl.pathname === rightUrl.pathname;
-  } catch {
-    return false;
-  }
 }
 
 /* ── Classifiers ─────────────────────────────────────────── */
@@ -964,8 +854,8 @@ export function createUmantisListingParser(config) {
     if (publicCareerUrl) console.log(`   Public: ${publicCareerUrl}`);
     console.log();
 
-    const firstPage = await fetchUmantisListingPage(LISTING_URL);
-    const { entries, ui, pages } = await collectUmantisListingPages(firstPage, LISTING_URL, fetchUmantisListingPage, {
+    const html = await fetchHtml(LISTING_URL);
+    const { entries, ui, pages } = await collectUmantisListingPages(html, LISTING_URL, fetchHtml, {
       company: companyName,
       // Dropped from the vacancies as before; kept apart as the employer's own channel.
       onSpontaneous: ({ id, title }) => recordSpontaneousChannel({

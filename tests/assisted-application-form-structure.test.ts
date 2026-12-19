@@ -286,18 +286,70 @@ describe('the pages of the form are kept, not only the last one', () => {
     expect(evidence.formStructuresDropped).toBe(2);
   });
 
-  it('a page that is not anonymous is a { skipped } entry and does not stop the others', () => {
+  it('a page that is not anonymous is counted, not kept: no entry, and the others are not stopped', () => {
     const evidence: any = {};
     const ctx = { job: { company: 'Acme SA', title } };
     recordFormStructure(evidence, pageOf(applyUrl, ['First name']), ctx);
     recordFormStructure(evidence, pageOf(profileUrl, ['Acme-SA careers']), ctx);
     recordFormStructure(evidence, pageOf(reviewUrl, ['Country']), ctx);
-    expect(evidence.formStructures).toHaveLength(3);
-    expect(evidence.formStructures[1]).toMatchObject({ skipped: 'not_anonymous', problems: 1 });
-    expect(evidence.formStructures[1]).not.toHaveProperty('fields');
-    expect(evidence.formStructures[0].fields[0].label).toBe('First name');
-    expect(evidence.formStructures[2].fields[0].label).toBe('Country');
+    expect(evidence.formStructures.map((entry: any) => entry.fields[0].label)).toEqual(['First name', 'Country']);
+    expect(evidence.formStructures.every((entry: any) => !entry.skipped)).toBe(true);
+    expect(evidence.formStructuresSkipped).toEqual({ not_anonymous: 1 });
+    expect(evidence.formStructure.fields[0].label).toBe('Country');
     expect(JSON.stringify(evidence)).not.toMatch(/Acme-SA/);
+  });
+
+  it('pages that are not kept take no place from the useful pages seen after them, and each is counted once', () => {
+    const evidence: any = {};
+    const ctx = { job: { company: 'Acme SA', title } };
+    const bad = (i: number) => pageOf(applyUrl, [`Acme-SA question ${String.fromCharCode(97 + i)}`]);
+    for (let i = 0; i < FORM_STRUCTURE_LIMITS.maxPages + 2; i++) recordFormStructure(evidence, bad(i), ctx);
+    for (let i = 0; i < FORM_STRUCTURE_LIMITS.maxPages + 2; i++) recordFormStructure(evidence, bad(i), ctx);
+    const huge = snapshot(applyUrl, 'x', [], Array.from({ length: 150 }, (_, i) => ({ id: `f${i}`, kind: 'text', label: `Q${i} ${'long caption '.repeat(40)}`, context: 'c '.repeat(95), section: 's '.repeat(95), required: false })));
+    recordFormStructure(evidence, huge, ctx);
+    recordFormStructure(evidence, huge, ctx);
+    expect(evidence.formStructures).toBeUndefined();
+    expect(evidence.formStructuresSkipped).toEqual({ not_anonymous: FORM_STRUCTURE_LIMITS.maxPages + 2, too_large: 1 });
+    for (let i = 0; i < FORM_STRUCTURE_LIMITS.maxPages; i++) recordFormStructure(evidence, pageOf(applyUrl, [`Good question ${String.fromCharCode(97 + i)}`]), ctx);
+    expect(evidence.formStructures).toHaveLength(FORM_STRUCTURE_LIMITS.maxPages);
+    expect(evidence.formStructuresDropped).toBeUndefined();
+    expect(evidence.formStructure.fields[0].label).toBe(`Good question ${String.fromCharCode(97 + FORM_STRUCTURE_LIMITS.maxPages - 1)}`);
+  });
+
+  it('a page seen again that is no longer kept does not replace the good entry, nor the good formStructure', () => {
+    const evidence: any = {};
+    const ctx = { job: { company: 'Acme SA', title } };
+    // The same kinds and captions: the same page. The second time the employer shows in an option, which the signature does not read.
+    const again = (option: string) => snapshot(applyUrl, 'x', [{ text: 'Next' }], [{ id: 'f1', kind: 'select', label: 'Country', required: true, options: [{ label: option, value: 'x' }], form: 0, frame: 0 }]);
+    recordFormStructure(evidence, again('Switzerland'), ctx);
+    const good = JSON.stringify(evidence.formStructures);
+    expect(evidence.formStructure.fields[0].options).toEqual(['Switzerland']);
+    // The employer spelled as the cleaning does not know it: the page is not anonymous this time.
+    recordFormStructure(evidence, again('Acme-SA office'), ctx);
+    expect(JSON.stringify(evidence.formStructures)).toBe(good);
+    expect(evidence.formStructure.fields[0].options).toEqual(['Switzerland']);
+    expect(evidence.formStructure).not.toHaveProperty('skipped');
+    expect(evidence.formStructuresSkipped).toBeUndefined();
+    // Another page that is not kept, with a good structure already there: the marker goes nowhere.
+    recordFormStructure(evidence, pageOf(profileUrl, ['Acme-SA careers']), ctx);
+    expect(evidence.formStructure.fields[0].label).toBe('Country');
+    expect(evidence.formStructuresSkipped).toEqual({ not_anonymous: 1 });
+    // And a good look at the page still replaces it.
+    recordFormStructure(evidence, again('Italy'), ctx);
+    expect(evidence.formStructures).toHaveLength(1);
+    expect(evidence.formStructures[0].fields[0].options).toEqual(['Italy']);
+  });
+
+  it('the marker goes only where there was nothing: a first page that is not kept leaves it in formStructure, a good one replaces it', () => {
+    const evidence: any = {};
+    const ctx = { job: { company: 'Acme SA', title } };
+    recordFormStructure(evidence, pageOf(applyUrl, ['Acme-SA careers']), ctx);
+    expect(evidence.formStructure).toEqual({ skipped: 'not_anonymous', problems: 1 });
+    recordFormStructure(evidence, pageOf(profileUrl, ['Acme-SA jobs']), ctx);
+    expect(evidence.formStructure).toEqual({ skipped: 'not_anonymous', problems: 1 });
+    recordFormStructure(evidence, pageOf(reviewUrl, ['Country']), ctx);
+    expect(evidence.formStructure.fields[0].label).toBe('Country');
+    expect(evidence.formStructuresSkipped).toEqual({ not_anonymous: 2 });
   });
 
   it('a page with nothing on it changes nothing, and a failure never throws and never erases a page kept', () => {

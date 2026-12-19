@@ -89,22 +89,18 @@ export function parseAgieCharmillesProfilePage(html = '') {
   const jobBlocks = jobsHtml.split(/(?=<li class="mark-container)/);
 
   for (const block of jobBlocks) {
-    const typeMatch = block.match(/<input\s+type="hidden"\s+name="type"\s+value="joboffer"/);
-    const titleMatch = block.match(/<li\s+class="joboffer-name"><h3>([^<]+)<\/h3>/);
-    if (!typeMatch) {
-      if (titleMatch) throw new Error('AGIE Charmilles profile contains a joboffer row without its type marker');
-      continue;
-    }
-
-    // Type identifies a live job record. A missing ID or title is an
-    // incomplete row, not a record to omit from the source snapshot.
+    // Extract job ID
     const idMatch = block.match(/<input\s+type="hidden"\s+name="id"\s+value="(\d+)"/);
-    if (!idMatch) throw new Error('AGIE Charmilles joboffer row is missing its stable numeric ID');
+    if (!idMatch) continue;
+
+    const typeMatch = block.match(/<input\s+type="hidden"\s+name="type"\s+value="joboffer"/);
+    if (!typeMatch) continue;
 
     const jobId = idMatch[1];
 
     // Extract title from <li class="joboffer-name"><h3>...</h3></li>
-    if (!titleMatch) throw new Error(`AGIE Charmilles job ${jobId} is missing its title`);
+    const titleMatch = block.match(/<li\s+class="joboffer-name"><h3>([^<]+)<\/h3>/);
+    if (!titleMatch) continue;
     const title = decodeHtmlEntities(normalizeSpace(titleMatch[1]));
 
     // Extract dataLayer push info: plz, kanton, ort

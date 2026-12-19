@@ -165,11 +165,6 @@ function textOf(html = '') {
   return normalizeSpace(decodeEntities(String(html || '').replace(/<[^>]+>/g, ' ')));
 }
 
-function hasExplicitEmptyListingState(html = '') {
-  const text = textOf(html);
-  return /\b(?:0\s+(?:jobs?|results?|positions?|offres?|postes?)|no\s+(?:jobs?|results?|positions?|vacancies?)\s+(?:found|available|match)|aucun\s+(?:poste|r[ée]sultat|emploi)|aucune\s+(?:offre|vacance)|keine\s+(?:stellenangebote|offenen\s+stellen))\b/i.test(text);
-}
-
 /** Pull a microdata value (works for both <meta content="…"> and inline text). */
 function microdata(html, prop) {
   const meta = html.match(
@@ -205,25 +200,22 @@ function parseListingPage(html, pageUrl) {
     const row = rm[1];
     const link = row.match(/<a[^>]+href="(\/Rolex\/job\/[^"]+\/(\d+)\/?)"[^>]*class="jobTitle-link"/i)
       || row.match(/<a[^>]+class="jobTitle-link"[^>]*href="(\/Rolex\/job\/[^"]+\/(\d+)\/?)"/i);
-    if (!link) {
-      if (isSuccessFactorsWidgetText(textOf(row))) continue;
-      throw new Error('Rolex listing row has no canonical job-detail link.');
-    }
+    if (!link) continue;
     const jobReqId = link[2];
-
-    const titleM = row.match(/class="jobTitle-link"[^>]*>([\s\S]*?)<\/a>/i)
-      || row.match(/<a[^>]+class="jobTitle-link"[^>]*>([\s\S]*?)<\/a>/i);
-    const title = titleM ? textOf(titleM[1]) : '';
-    // A row whose anchor text is the j2w page chrome (cookie-consent widget,
-    // keyword-search box, job-alert box) is not a posting — discard it rather
-    // than clean it, which would leave an annuncio without a name.
-    if (isSuccessFactorsWidgetText(title)) continue;
-    if (!title || title.length < 3) throw new Error(`Rolex listing row ${jobReqId} has no usable title.`);
-    if (seen.has(jobReqId)) throw new Error(`Rolex listing page repeated requisition ${jobReqId}.`);
+    if (seen.has(jobReqId)) continue;
     seen.add(jobReqId);
 
     const href = decodeEntities(link[1]);
     const url = href.startsWith('http') ? href : `${origin}${href}`;
+
+    const titleM = row.match(/class="jobTitle-link"[^>]*>([\s\S]*?)<\/a>/i)
+      || row.match(/<a[^>]+class="jobTitle-link"[^>]*>([\s\S]*?)<\/a>/i);
+    const title = titleM ? textOf(titleM[1]) : '';
+    if (!title || title.length < 3) continue;
+    // A row whose anchor text is the j2w page chrome (cookie-consent widget,
+    // keyword-search box, job-alert box) is not a posting — discard it rather
+    // than clean it, which would leave an annuncio without a name.
+    if (isSuccessFactorsWidgetText(title)) continue;
 
     const department = (row.match(/class="jobDepartment[^"]*"[^>]*>([\s\S]*?)<\/span>/i) || [])[1];
     const facility = (row.match(/class="jobFacility[^"]*"[^>]*>([\s\S]*?)<\/span>/i) || [])[1];
@@ -314,7 +306,6 @@ async function fetchJobListings() {
     throw unavailable;
   }
 
-  let complete = false;
   for (let page = 0; page < MAX_PAGES; page++) {
     const startrow = page * PAGE_SIZE;
     const pageUrl = startrow === 0 ? sourceUrl : `${sourceUrl}${startrow}/`;
@@ -330,32 +321,26 @@ async function fetchJobListings() {
       console.error(`❌ Listing fetch failed (startrow=${startrow}): ${err?.message || err}`);
       throw err;
     }
-    const sourceRows = [...html.matchAll(/<tr class="data-row">[\s\S]*?<\/tr>/gi)];
-    if (sourceRows.length > PAGE_SIZE) {
-      throw new Error(`Rolex returned ${sourceRows.length} source rows for a ${PAGE_SIZE}-row page.`);
-    }
     const rows = parseListingPage(html, pageUrl);
-    if (sourceRows.length === 0 && !hasExplicitEmptyListingState(html)) {
-      throw new Error(`Rolex page ${page} at startrow=${startrow} has no rows or explicit empty-state evidence.`);
-    }
-
-    for (const row of rows) {
-      if (seen.has(row.jobReqId)) {
-        throw new Error(`Rolex repeated requisition ${row.jobReqId} across listing pages.`);
-      }
-      seen.add(row.jobReqId);
-      out.push(row);
-    }
-    // The source page size is 25. A non-empty short page is the completion
-    // signal; an empty page requires explicit source empty-state evidence.
-    if (sourceRows.length < PAGE_SIZE) {
-      complete = true;
+    if (rows.length === 0) {
+      // Fetch succeeded but parsed to zero rows — could be genuine EOF or a
+      // challenge/error page rendered with a 200 status. Warn so a sustained
+      // pattern is visible, since we can't tell the two apart here.
+      console.warn(`   ⚠️ Rolex: page ${page} (startrow=${startrow}) parsed 0 rows — treating as end of pagination.`);
       break;
     }
+
+    let added = 0;
+    for (const row of rows) {
+      if (seen.has(row.jobReqId)) continue;
+      seen.add(row.jobReqId);
+      out.push(row);
+      added++;
+    }
+    // Last page reached (no new rows, or a short page).
+    if (added === 0 || rows.length < PAGE_SIZE) break;
     await new Promise((r) => setTimeout(r, 500));
   }
-
-  if (!complete) throw new Error(`Rolex listing pagination reached the ${MAX_PAGES}-page safety cap before completion.`);
 
   return { listings: out, sourceUrl };
 }

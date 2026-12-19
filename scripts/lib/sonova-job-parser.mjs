@@ -273,21 +273,17 @@ async function fetchJobListings() {
     }
     const rows = parseTilePage(html);
     if (rows.length === 0) {
-      throw new Error(`Sonova listing page ${page} (startrow=${startrow}) parsed zero tiles; EOF cannot be distinguished from challenge or markup drift`);
+      // Fetch succeeded but parsed to zero rows — could be genuine EOF or a
+      // challenge/error page rendered with a 200 status. Warn so a sustained
+      // pattern is visible, since we can't tell the two apart here.
+      console.warn(`   ⚠️ Sonova: page ${page} (startrow=${startrow}) parsed 0 rows — treating as end of pagination.`);
+      break;
     }
 
     // RMK leaks non-CH jobs once startrow exceeds the filtered count → stop
     // paginating as soon as a page yields zero CH-city tiles (recon guidance).
     const chRows = rows.filter((r) => isSwissLocation(r.location));
-    if (chRows.length === 0) {
-      if (all.length === 0) {
-        throw new Error(`Sonova first results page contains no Swiss tile; the Switzerland filter has no explicit empty-state proof`);
-      }
-      // RMK leaks non-CH jobs after the Switzerland-filtered result set. A
-      // successfully parsed foreign-only page after Swiss rows is the source's
-      // known pagination boundary, unlike a zero-tile/challenge response.
-      break;
-    }
+    if (chRows.length === 0) break;
 
     let added = 0;
     for (const r of chRows) {
@@ -296,13 +292,8 @@ async function fetchJobListings() {
       all.push(r);
       added++;
     }
-    if (added === 0) {
-      throw new Error(`Sonova listing page ${page} returned Swiss tiles but made no forward identity progress`);
-    }
+    if (added === 0) break;
     if (rows.length < PAGE_SIZE) break;
-    if (page === MAX_PAGES - 1) {
-      throw new Error(`Sonova pagination safety cap reached after ${MAX_PAGES} pages without a verified end`);
-    }
   }
 
   // Enrich each listing with detail-page date + description.

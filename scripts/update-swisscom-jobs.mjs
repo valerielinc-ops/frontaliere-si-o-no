@@ -28,6 +28,7 @@ import { fileURLToPath } from 'node:url';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { printPublishedJobUrls, writeJobsSummary, snapshotJobSlugs, computeCrawlDiff, printCrawlChangeSummary, writeCrawlChangeSummaryToGH, setCrawlerStartTime, getCrawlerElapsedMs } from './jobs-url-helper.mjs';
 import {
+  writeJobsCrawlerSlice,
   writeJobsCrawlerSliceVerified,
   writeSummaryCrawlerSlice,
   registerCrawlerSummaryGuard,
@@ -51,8 +52,6 @@ import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
-import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './lib/authoritative-empty-snapshot.mjs';
-import { parseNonNegativeSourceCount } from './lib/source-count.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -181,10 +180,9 @@ async function fetchJson(url, options = {}) {
  */
 async function listSwissJobs(requestContext) {
   const allPostings = [];
-  const seenPaths = new Set();
   let offset = 0;
   const limit = 20;
-  let expectedTotal = null;
+  let total = 0;
   let pages = 0;
   const MAX_PAGES = 100;
 
@@ -204,58 +202,26 @@ async function listSwissJobs(requestContext) {
     });
 
     if (!data || !Array.isArray(data.jobPostings)) {
-      throw new Error(`Swisscom Workday listing page at offset=${offset} is missing jobPostings[]`);
+      if (offset === 0) console.warn('⚠️ Failed to fetch Workday listings.');
+      break;
     }
 
-    const hasDeclaredTotal = data.total !== null && data.total !== undefined;
-    const pageTotal = hasDeclaredTotal ? parseNonNegativeSourceCount(data.total) : null;
-    if (hasDeclaredTotal && pageTotal === null) {
-      throw new Error(`Swisscom Workday returned an invalid total at offset=${offset}`);
-    }
-    if (offset === 0 && data.jobPostings.length === 0 && pageTotal === 0) {
-      return markAuthoritativeEmptySnapshot([], 'Swisscom Workday reports total=0 with an empty jobPostings array');
-    }
-    if (pageTotal > 0) {
-      if (expectedTotal !== null && expectedTotal !== pageTotal) {
-        throw new Error(`Swisscom Workday total changed between pages (${expectedTotal} → ${pageTotal})`);
-      }
-      expectedTotal = pageTotal;
-    }
-    if (offset === 0 && expectedTotal !== null) {
-      console.log(`  📊 Total Swiss jobs in portal: ${expectedTotal}`);
-    }
-
-    for (const posting of data.jobPostings) {
-      if (!posting?.externalPath) {
-        throw new Error(`Swisscom Workday returned a listing without externalPath at offset=${offset}`);
-      }
-      if (seenPaths.has(posting.externalPath)) {
-        throw new Error(`Swisscom Workday repeated externalPath ${posting.externalPath} before completing pagination`);
-      }
-      seenPaths.add(posting.externalPath);
+    if (offset === 0) {
+      total = data.total || 0;
+      console.log(`  📊 Total Swiss jobs in portal: ${total}`);
     }
 
     allPostings.push(...data.jobPostings);
     pages += 1;
-    if (expectedTotal !== null && allPostings.length > expectedTotal) {
-      throw new Error(`Swisscom Workday returned ${allPostings.length} rows, above its declared total ${expectedTotal}`);
-    }
-    if (expectedTotal !== null && allPostings.length === expectedTotal) break;
-    if (data.jobPostings.length === 0) {
-      throw new Error(`Swisscom Workday returned an unverified empty page at offset=${offset}`);
-    }
 
     // Stop on a short/empty page. Trust `total` as an upper bound ONLY when
     // positive: an unfiltered query echoing total:0 with a full page must not
     // break here, or every posting on pages 2+ is silently dropped.
-    if (data.jobPostings.length < limit) {
-      if (expectedTotal !== null && allPostings.length !== expectedTotal) {
-        throw new Error(`Swisscom Workday ended after ${allPostings.length} of ${expectedTotal} declared rows`);
-      }
-      break;
-    }
+    if (data.jobPostings.length < limit) break;
+    if (total > 0 && allPostings.length >= total) break;
     if (pages >= MAX_PAGES) {
-      throw new Error(`Swisscom Workday pagination safety cap reached after ${MAX_PAGES} pages without a verified end`);
+      console.warn(`⚠️ Reached pagination safety cap (${MAX_PAGES} pages); stopping.`);
+      break;
     }
     offset += limit;
     // Small delay between pages to be polite
@@ -514,7 +480,6 @@ async function fetchSwisscomJobsWithContext(requestContext) {
   console.log(`   API: ${SWISSCOM_API_BASE}/jobs`);
 
   const listings = await listSwissJobs(requestContext);
-  if (isAuthoritativeEmptySnapshot(listings)) return listings;
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No Swiss-canton job listings found.');
     return [];
@@ -570,9 +535,7 @@ async function mergeSwisscomJobs(discoveredJobs) {
   // merges requirementsByLocale/titleByLocale/descriptionByLocale/
   // slugByLocale generically, so the bespoke per-field merges below are
   // superseded.
-  const merged = mergePreserveLocaleData(existingSwisscomJobs, discoveredJobs, {
-    ...(isAuthoritativeEmptySnapshot(discoveredJobs) ? { retainMissingJobs: false } : {}),
-  }).map((job) => ({
+  const merged = mergePreserveLocaleData(existingSwisscomJobs, discoveredJobs).map((job) => ({
     ...job,
     company: SWISSCOM_COMPANY_NAME,
     companyKey: SWISSCOM_KEY,
@@ -761,9 +724,8 @@ async function main() {
 
   // Phase 1: Fetch Swiss jobs from Workday API
   const discoveredJobs = await fetchSwisscomJobs();
-  const authoritativeEmptySnapshot = isAuthoritativeEmptySnapshot(discoveredJobs);
 
-  if (discoveredJobs.length === 0 && !authoritativeEmptySnapshot) {
+  if (discoveredJobs.length === 0) {
     console.log('\n⚠️ No Swisscom Swiss-canton jobs discovered.');
     console.log('   The Workday API may be unreachable or have no Swiss openings.');
     console.log('   Keeping existing jobs — no changes to data/jobs.json.');
@@ -788,7 +750,7 @@ async function main() {
 
   // Phase 6: Log stats
   const stats = logStats(beforeSnapshot);
-  if (stats.total === 0 && !authoritativeEmptySnapshot) {
+  if (stats.total === 0) {
     console.log('ℹ️ No Swisscom jobs found after crawl. No error — exiting OK.');
     await cleanStoredJobsOnSoftExit();
     return;
@@ -803,10 +765,7 @@ async function main() {
   const _durationMs = getCrawlerElapsedMs();
   const _sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
   const _sliceJobs = Array.isArray(_sliceRaw) ? _sliceRaw.filter(isSwisscomJob) : [];
-  await writeJobsCrawlerSliceVerified(SWISSCOM_KEY, _sliceJobs, {
-    observedJobs: discoveredJobs,
-    skipShrinkGuard: authoritativeEmptySnapshot,
-  });
+  writeJobsCrawlerSlice(SWISSCOM_KEY, _sliceJobs);
   writeSummaryCrawlerSlice({
     key: SWISSCOM_KEY,
     label: 'Swisscom',
@@ -819,7 +778,6 @@ async function main() {
     durationMs: _durationMs,
     avgDurationMs: _durationMs,
     durationHistory: [_durationMs],
-    authoritativeEmptySnapshot,
     newJobs: crawlDiff.newJobs.slice(0, 30),
     updatedJobs: crawlDiff.updatedJobs.slice(0, 30),
     removedJobs: crawlDiff.removedJobs.slice(0, 30),

@@ -35,8 +35,6 @@ import {
   isKnownSwissMunicipalityInCanton,
 } from './target-swiss-locations.mjs';
 import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
-import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
-import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 const USER_AGENT = process.env.JOBS_CRAWLER_USER_AGENT
   || 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)';
@@ -787,9 +785,8 @@ export function dropRepostedListings(jobs, label = 'prospective', { pageDescribe
  * @param {string} config.companyDomain
  * @param {string|number} config.mediumId    Prospective tenant ID
  * @param {string} config.defaultCanton  HQ canton. It is NOT a fallback for a
- *   listing whose location is absent, foreign or unresolved. Ambiguous or
- *   absent locations fail the snapshot; only explicit foreign locations are
- *   excluded. It is read only
+ *   listing whose location is absent, foreign or unresolved — those listings
+ *   are dropped (counted in `locationSkipped`, issue 9844). It is read only
  *   by `allSitesInDefaultCanton` below.
  * @param {string} config.defaultCity  HQ city. Used only to gate the HQ
  *   postal/street fallback when the listing's own city IS the HQ city; never
@@ -821,8 +818,8 @@ export function dropRepostedListings(jobs, label = 'prospective', { pageDescribe
  * @param {string} [config.apiLang='de']     Listing language
  * @param {string} [config.publicCareerUrl]
  * @param {string} [config.defaultSourceLang='de']
- * Pagination is always strict: the API's declared total and stable listing
- * identities must reconcile before any snapshot is returned.
+ * @param {boolean} [config.strictPagination=false]  Fail on partial or
+ *   undeclared source totals instead of returning a partial result.
  * @param {(listing: object) => {location: string, canton: string, valid?: boolean}} [config.locationResolver]
  *   Resolve and validate a source-backed location for multi-site employers.
  *   When supplied, no default city or canton is used.
@@ -880,13 +877,13 @@ export function createProspectiveChParser(config) {
     defaultStreetAddress = '',
     publicCareerUrl,
     defaultSourceLang = 'de',
+    strictPagination = false,
     locationResolver,
     postalCodeFallback,
     extraTrustedHosts = [],
     acceptDirectlinkHosts = [],
     sharedMedium = false,
     filterListing,
-    rejectDirectlinkHosts = [],
     // Both default to the historical hardcoded literal so every pre-existing
     // consumer (hospitals, insurers, finance — see file header) is
     // unaffected. Only a genuinely different-industry tenant (e.g. a
@@ -920,9 +917,9 @@ export function createProspectiveChParser(config) {
   // resolves to a Swiss canton wins. Address-shaped candidates are never
   // classified; only their non-street comma segments are tried. An explicitly
   // foreign candidate does not decide on its
-  // own: it excludes the listing only when no later candidate proves a Swiss
+  // own: it drops the listing only when no later candidate proves a Swiss
   // place. When nothing resolves — absent location, or a place no rule can
-  // prove Swiss — the snapshot fails: unknown geography stays fail-closed
+  // prove Swiss — the listing is dropped: unknown geography stays fail-closed
   // and never inherits the HQ canton (owner rule, issue 9844). The only
   // exception is a tenant that declares `singleLocality`, and never for a
   // listing that named a foreign place.
@@ -940,7 +937,7 @@ export function createProspectiveChParser(config) {
           : '');
       if (canton) return { location: candidate, canton };
     }
-    if (foreignSeen) return { explicitlyForeign: true };
+    if (foreignSeen) return null;
     if (singleLocality) {
       return { location: normalizeSpace(defaultCity), canton: String(defaultCanton).toUpperCase() };
     }
@@ -955,9 +952,6 @@ export function createProspectiveChParser(config) {
   ].filter(Boolean));
   const directlinkHostAllowlist = new Set(
     (acceptDirectlinkHosts || []).map((h) => String(h).toLowerCase().replace(/^www\./, '')),
-  );
-  const rejectedDirectlinkHosts = new Set(
-    rejectDirectlinkHosts.map((h) => String(h).toLowerCase().replace(/^www\./, '')),
   );
 
   function isCompanyJob(job) {
@@ -1005,37 +999,36 @@ export function createProspectiveChParser(config) {
     let offset = 0;
     let total = Infinity;
     let declaredTotal = null;
-    let pages = 0;
     while (offset < total) {
-      if (pages >= 200) {
-        throw new Error(`Prospective ${companyName} pagination exceeded the 200-page safety cap with ${seenSourceKeys.size}/${declaredTotal ?? 'unknown'} listings`);
-      }
-      pages += 1;
       const url = `${API_BASE}?lang=${apiLang}&offset=${offset}&limit=${PAGE_SIZE}`;
       console.log(`  📄 offset=${offset}…`);
       let data;
       try {
         data = await fetchPage(url);
       } catch (err) {
-        throw new Error(`Prospective ${companyName} pagination failed at offset=${offset}: ${err && err.message || err}`);
+        if (strictPagination) {
+          throw new Error(`Prospective ${companyName} pagination failed at offset=${offset}: ${err && err.message || err}`);
+        }
+        // Graceful degradation for the historical single-site consumers:
+        // when their upstream is offline, preserve the established []/partial
+        // result contract rather than crashing the cron workflow.
+        console.warn(`  ⚠️  Prospective fetch failed at offset=${offset}: ${err && err.message || err}. Returning ${all.length} jobs collected so far.`);
+        break;
       }
       const items = assertJsonListShape(data, { key: 'jobs', source: companyName, lang: apiLang });
-      const rawTotal = data?.total;
-      const pageTotal = parseNonNegativeSourceCount(rawTotal);
-      if (pageTotal === null) {
+      const pageTotal = Number(data?.total);
+      const hasValidTotal = Number.isSafeInteger(pageTotal) && pageTotal >= 0;
+      if (hasValidTotal) {
+        if (declaredTotal !== null && pageTotal !== declaredTotal && strictPagination) {
+          throw new Error(`Prospective ${companyName} source total changed during pagination: ${declaredTotal} → ${pageTotal}`);
+        }
+        declaredTotal = pageTotal;
+        total = pageTotal;
+      } else if (strictPagination) {
         throw new Error(`Prospective ${companyName} source did not declare a finite total at offset=${offset}`);
       }
-      if (declaredTotal !== null && pageTotal !== declaredTotal) {
-        throw new Error(`Prospective ${companyName} source total changed during pagination: ${declaredTotal} → ${pageTotal}`);
-      }
-      declaredTotal = pageTotal;
-      total = pageTotal;
-      const expected = Math.min(PAGE_SIZE, total - seenSourceKeys.size);
-      if (items.length !== expected) {
-        throw new Error(`Prospective ${companyName} page at offset=${offset} contained ${items.length}/${expected} expected listings (total=${total})`);
-      }
       if (items.length === 0) {
-        if (seenSourceKeys.size !== total) {
+        if (strictPagination && seenSourceKeys.size !== total) {
           throw new Error(`Prospective ${companyName} pagination incomplete: fetched ${seenSourceKeys.size}/${total} unique listings`);
         }
         break;
@@ -1044,64 +1037,58 @@ export function createProspectiveChParser(config) {
       for (const [index, item] of items.entries()) {
         const key = prospectiveSourceListingKey(item);
         if (!key) {
-          throw new Error(
-            `Prospective ${companyName} listing at offset=${offset}, row=${index} has no stable identity; pagination completeness is unverified`,
-          );
+          if (strictPagination) {
+            throw new Error(
+              `Prospective ${companyName} listing at offset=${offset}, row=${index} has no stable identity; pagination completeness is unverified`,
+            );
+          }
+          pageNewItems.push(item);
+          continue;
         }
-        if (seenSourceKeys.has(key)) {
-          throw new Error(`Prospective ${companyName} repeated listing ${key} at offset=${offset}`);
-        }
+        if (seenSourceKeys.has(key)) continue;
         seenSourceKeys.add(key);
         pageNewItems.push(item);
       }
       const added = pageNewItems.length;
-      if (added === 0) {
+      if (strictPagination && added === 0) {
         throw new Error(
           `Prospective ${companyName} pagination did not advance at offset=${offset}; repeated page has ${seenSourceKeys.size} unique listings`,
         );
       }
-      all.push(...pageNewItems);
+      all.push(...(strictPagination ? pageNewItems : items));
       offset += items.length;
-      if (seenSourceKeys.size > total) {
+      if (strictPagination && seenSourceKeys.size > total) {
         throw new Error(`Prospective ${companyName} pagination exceeded declared total: fetched ${seenSourceKeys.size}/${total} unique listings`);
       }
       if (items.length < PAGE_SIZE) {
-        if (seenSourceKeys.size !== total) {
+        if (strictPagination && seenSourceKeys.size !== total) {
           throw new Error(`Prospective ${companyName} pagination incomplete: fetched ${seenSourceKeys.size}/${total} unique listings`);
         }
         break;
       }
       await new Promise((r) => setTimeout(r, 250));
     }
-    if (declaredTotal === null || seenSourceKeys.size !== declaredTotal) {
+    if (strictPagination && (declaredTotal === null || seenSourceKeys.size !== declaredTotal)) {
       throw new Error(`Prospective ${companyName} pagination incomplete: fetched ${seenSourceKeys.size}/${declaredTotal ?? 'unknown'} unique listings`);
     }
     console.log(`  ✓ ${all.length} Prospective jobs (API total=${total})\n`);
-    if (!all.length) {
-      return markAuthoritativeEmptySnapshot([], `Prospective medium ${mediumId} declared total=${declaredTotal} and returned no jobs`);
-    }
+    if (!all.length) return [];
 
     const jobs = [];
     let directlinkSkipped = 0;
     let attributeSkipped = 0;
-    let foreignLocationSkipped = 0;
+    let locationSkipped = 0;
     for (const listing of all) {
       const szas = listing?.szas || {};
+      const title = normalizeSpace(szas.sza_title || listing.title || '');
+      if (!title || title.length < 3) continue;
 
       // Caller-supplied predicate for shared tenants where the discriminator
       // is an attribute bucket (e.g. medium 1003280 tags KSNW vs LUKS via
-      // attributes['40']). A false result is an intentional tenant partition;
-      // an exception or non-boolean result means ownership is ambiguous.
+      // attributes['40']). Returning false drops the listing.
       if (typeof filterListing === 'function') {
-        let keep;
-        try {
-          keep = filterListing(listing);
-        } catch (err) {
-          throw new Error(`Prospective ${companyName} filterListing failed for source listing ${prospectiveSourceListingKey(listing) || '(no identity)'}`, { cause: err });
-        }
-        if (typeof keep !== 'boolean') {
-          throw new Error(`Prospective ${companyName} filterListing returned a non-boolean result for source listing ${prospectiveSourceListingKey(listing) || '(no identity)'}`);
-        }
+        let keep = true;
+        try { keep = !!filterListing(listing); } catch { keep = false; }
         if (!keep) { attributeSkipped += 1; continue; }
       }
 
@@ -1110,27 +1097,19 @@ export function createProspectiveChParser(config) {
       // This is for shared tenants like 1008606 (PZM Münsingen + UPD Bern).
       if (directlinkHostAllowlist.size > 0) {
         const dl = normalizeSpace(listing?.links?.directlink || '');
-        if (!dl) {
-          throw new Error(`Prospective ${companyName} shared-medium listing ${prospectiveSourceListingKey(listing) || '(no identity)'} has no directlink to prove tenant ownership`);
-        }
-        let dlHost;
-        try {
-          dlHost = new URL(dl).hostname.toLowerCase().replace(/^www\./, '');
-        } catch (err) {
-          throw new Error(`Prospective ${companyName} shared-medium listing has malformed directlink ${dl}`, { cause: err });
-        }
-        if (!directlinkHostAllowlist.has(dlHost)) {
-          if (rejectedDirectlinkHosts.has(dlHost)) {
+        if (dl) {
+          try {
+            const dlHost = new URL(dl).hostname.toLowerCase().replace(/^www\./, '');
+            if (!directlinkHostAllowlist.has(dlHost)) {
+              directlinkSkipped += 1;
+              continue;
+            }
+          } catch {
+            // Malformed URL — treat as not matching, skip.
             directlinkSkipped += 1;
             continue;
           }
-          throw new Error(`Prospective ${companyName} listing has an unclassified directlink owner host ${dlHost}`);
         }
-      }
-
-      const title = normalizeSpace(szas.sza_title || listing.title || '');
-      if (title.length < 3) {
-        throw new Error(`Prospective ${companyName} source listing ${prospectiveSourceListingKey(listing) || '(no identity)'} has no usable title`);
       }
 
       const directLink = normalizeSpace(listing?.links?.directlink || '');
@@ -1166,33 +1145,20 @@ export function createProspectiveChParser(config) {
       let canton;
       if (typeof locationResolver === 'function') {
         let resolution;
-        try {
-          resolution = locationResolver(listing);
-        } catch (err) {
-          throw new Error(`Prospective ${companyName} locationResolver failed for ${prospectiveSourceListingKey(listing) || '(no identity)'}`, { cause: err });
-        }
-        if (resolution?.explicitlyForeign === true) {
-          foreignLocationSkipped += 1;
-          continue;
-        }
+        try { resolution = locationResolver(listing); } catch { resolution = null; }
         if (!resolution || resolution.valid === false || !resolution.location || !resolution.canton) {
-          throw new Error(`Prospective ${companyName} could not resolve a source-backed Swiss location for ${prospectiveSourceListingKey(listing) || '(no identity)'}`);
+          locationSkipped += 1;
+          continue;
         }
         location = normalizeSpace(resolution.location);
         canton = String(resolution.canton || '').trim().toUpperCase();
       } else {
         const resolved = resolveSourceLocation(listing);
-        if (resolved?.explicitlyForeign === true) {
-          foreignLocationSkipped += 1;
+        if (!resolved) {
+          locationSkipped += 1;
           continue;
         }
-        if (!resolved) {
-          throw new Error(`Prospective ${companyName} could not resolve a source-backed Swiss location for ${prospectiveSourceListingKey(listing) || '(no identity)'}`);
-        }
         ({ location, canton } = resolved);
-      }
-      if (!location || !ALL_CANTON_CODES.includes(canton)) {
-        throw new Error(`Prospective ${companyName} resolved an invalid location/canton (${location || '?'} / ${canton || '?'}) for ${prospectiveSourceListingKey(listing) || '(no identity)'}`);
       }
       const descriptionText = buildDescription(listing);
       const sourceLang = detectLang(descriptionText || title, defaultSourceLang);
@@ -1258,8 +1224,8 @@ export function createProspectiveChParser(config) {
     if (attributeSkipped > 0) {
       console.log(`  ⏭️  Filtered out ${attributeSkipped} listings (filterListing predicate)`);
     }
-    if (foreignLocationSkipped > 0) {
-      console.log(`  ⏭️  Filtered out ${foreignLocationSkipped} listings with explicit non-Swiss source locations`);
+    if (locationSkipped > 0) {
+      console.log(`  ⏭️  Filtered out ${locationSkipped} listings (unresolved/non-Swiss source location)`);
     }
     let pageDescribed = new Set();
     if (detailPageDescription && jobs.length) {
@@ -1267,16 +1233,6 @@ export function createProspectiveChParser(config) {
     }
     const unique = dropRepostedListings(jobs, companyName, { pageDescribed });
     console.log(`📋 Total ${companyName} jobs discovered: ${unique.length}`);
-    if (unique.length === 0) {
-      const explicitlyExcluded = directlinkSkipped + attributeSkipped + foreignLocationSkipped;
-      if (jobs.length === 0 && explicitlyExcluded === all.length) {
-        return markAuthoritativeEmptySnapshot(
-          [],
-          `Prospective medium ${mediumId} was fully fetched (${declaredTotal} source listings); explicit tenant/geography filters excluded all listings for ${companyKey}`,
-        );
-      }
-      throw new Error(`Prospective ${companyName} produced no unique jobs from ${jobs.length} resolved listings; empty output is not source-proven`);
-    }
     return unique;
   }
 

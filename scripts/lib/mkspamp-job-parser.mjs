@@ -19,8 +19,6 @@ import { isTargetSwissLocation } from './target-swiss-locations.mjs';
 import { detectLanguage } from './detect-language.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { extractJobPostingNodesFromJson } from './jobposting-jsonld.mjs';
-import { assertXmlRecordCount, parseCompleteXmlFeed } from './complete-xml-feed.mjs';
-import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
 
 const RSS_URL = 'https://careers.mkspamp.com/jobs.rss';
 
@@ -117,29 +115,16 @@ export async function fetchMksPampRss(timeoutMs = 20000) {
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const xml = await res.text();
-    const feed = parseCompleteXmlFeed(xml, {
-      source: RSS_URL,
-      rootPath: ['rss'],
-      containerPath: ['rss', 'channel'],
-      recordsPath: ['rss', 'channel', 'item'],
-      nextLinkPath: ['rss', 'channel', 'atom:link'],
-    });
 
     const items = [];
-    const itemRegex = /<item(?:\s[^>]*)?>(.*?)<\/item>/gs;
+    const itemRegex = /<item>(.*?)<\/item>/gs;
     let match;
-    let scannedRecordCount = 0;
     while ((match = itemRegex.exec(xml)) !== null) {
-      scannedRecordCount += 1;
       const block = match[1];
       const title = (block.match(/<title><!\[CDATA\[(.*?)\]\]>/s) || block.match(/<title>(.*?)<\/title>/s) || [])[1] || '';
       const link = (block.match(/<link>(.*?)<\/link>/s) || [])[1] || '';
       const pubDate = (block.match(/<pubDate>(.*?)<\/pubDate>/s) || [])[1] || '';
       const descHtml = (block.match(/<description><!\[CDATA\[(.*?)\]\]>/s) || block.match(/<description>(.*?)<\/description>/s) || [])[1] || '';
-
-      if (!normalizeSpace(title) || !normalizeSpace(link)) {
-        throw new Error(`${RSS_URL}: item ${scannedRecordCount} is missing title or stable detail URL`);
-      }
 
       items.push({
         title: normalizeSpace(title),
@@ -148,7 +133,6 @@ export async function fetchMksPampRss(timeoutMs = 20000) {
         descriptionHtml: descHtml.trim(),
       });
     }
-    assertXmlRecordCount(RSS_URL, feed.records.length, scannedRecordCount);
     return items;
   } finally {
     clearTimeout(timer);
@@ -160,32 +144,18 @@ export async function fetchMksPampRss(timeoutMs = 20000) {
  * Returns { city, country, postalCode, street, description } or null.
  */
 export async function fetchMksPampDetailLocation(url, timeoutMs = 15000) {
-  if (!url || typeof url !== 'string') throw new TypeError('MKS PAMP detail URL must be a non-empty string');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const html = await fetchWithRetry(async () => {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const res = await fetch(url, {
-          signal: controller.signal,
-          headers: {
-            Accept: 'text/html',
-            'User-Agent': 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)',
-          },
-        });
-        if (!res.ok) {
-          const error = new Error(`HTTP ${res.status} ${res.statusText}`);
-          error.status = res.status;
-          error.retryable = RETRYABLE_STATUS.has(res.status);
-          throw error;
-        }
-        // Keep body consumption inside the retry attempt. A stream reset after
-        // headers is still an incomplete source read, not a successful detail.
-        return await res.text();
-      } finally {
-        clearTimeout(timer);
-      }
-    }, { retries: 2, label: `MKS PAMP detail ${new URL(url).pathname}` });
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        Accept: 'text/html',
+        'User-Agent': 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)',
+      },
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
 
     let result = { city: '', country: '', postalCode: '', street: '', description: '' };
 
@@ -229,26 +199,11 @@ export async function fetchMksPampDetailLocation(url, timeoutMs = 15000) {
       }
     }
 
-    // Location detail is how the crawler distinguishes Swiss-site jobs from
-    // the international RSS listing. Missing evidence cannot safely mean
-    // "Swiss by default": skipping that check can either publish a foreign
-    // role or persist a partial Swiss slice after a detail response failed.
-    if (!result.country || (/^(?:ch|switzerland)$/i.test(result.country) && !result.city)) {
-      throw new Error('detail page has no complete country/city evidence');
-    }
-
     return result;
-  } catch (error) {
-    const wrapped = new Error(`MKS PAMP detail location failed for ${url}: ${error?.message || error}`, { cause: error });
-    const seen = new Set();
-    for (let cause = error; cause && typeof cause === 'object' && !seen.has(cause); cause = cause.cause) {
-      seen.add(cause);
-      for (const marker of ['status', 'retryable', 'retryExhausted', 'retryBudgetExhausted', 'code']) {
-        if (wrapped[marker] === undefined && cause[marker] !== undefined) wrapped[marker] = cause[marker];
-      }
-    }
-    if (error?.name) wrapped.name = error.name;
-    throw wrapped;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
 

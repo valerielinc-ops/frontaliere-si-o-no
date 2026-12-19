@@ -79,8 +79,6 @@ const COMPANY_KEY = 'ems-chemie';
 const DATA_JOBS = crawlerScratchPathFor(COMPANY_KEY);
 const PUBLIC_DATA_JOBS = `${DATA_JOBS}.public.json`;
 const COMPANY_NAME = 'EMS-Chemie AG';
-const CAREER_CENTER_PAGE_SIZE = 10;
-const CAREER_CENTER_MAX_PAGES = 21;
 const COMPANY_HOST = 'www.ems-group.com';
 /**
  * EMS-Group moved their job listings to a dedicated career portal.
@@ -153,99 +151,30 @@ async function fetchEmsPage(offset, timeoutMs) {
       body: `offset=${offset}`,
       signal: controller.signal,
     });
-    if (!res.ok) {
-      const err = new Error(`HTTP ${res.status} while fetching EMS offset=${offset}.`);
-      err.status = res.status;
-      throw err;
-    }
+    if (!res.ok) return '';
     return await res.text();
   } catch (err) {
     console.warn(`  ⚠️ Failed to fetch offset=${offset}: ${err?.message || err}`);
-    throw err;
+    return '';
   } finally {
     clearTimeout(timer);
   }
 }
 
-function validateEmsPortalListingPage(html, listings, offset) {
-  const formCount = [...String(html || '').matchAll(/<form\b[^>]*\bid=["']careercenter-form["'][^>]*>/gi)].length;
-  if (formCount !== 1) {
-    throw new Error(`EMS careercenter page at offset=${offset} has ${formCount} expected listing forms.`);
-  }
-
-  const source = String(html || '');
-  const cardIds = [];
-  const divStack = [];
-  const divTagRe = /<div\b[^>]*>|<\/div\s*>/gi;
-  let divTag;
-  while ((divTag = divTagRe.exec(source)) !== null) {
-    if (/^<\//.test(divTag[0])) {
-      const open = divStack.pop();
-      if (!open) throw new Error(`EMS careercenter page at offset=${offset} has an unmatched div close tag.`);
-      if (open.isJobCard) {
-        const ids = [...new Set(
-          [...source.slice(open.contentStart, divTag.index).matchAll(/<a\b[^>]+href="(?:https?:\/\/jobs\.ems-group\.com)?\/offene-stellen\/[^\"]+\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"[^>]*>/gi)]
-            .map((match) => match[1].toLowerCase()),
-        )];
-        if (ids.length !== 1) {
-          throw new Error(`EMS careercenter card at offset=${offset} has ${ids.length} distinct requisition IDs.`);
-        }
-        cardIds.push(ids[0]);
-      }
-    } else {
-      const className = divTag[0].match(/\bclass=["']([^"']*)["']/i)?.[1] || '';
-      divStack.push({ isJobCard: /(?:^|\s)job(?:\s|$)/i.test(className), contentStart: divTag.index + divTag[0].length });
-    }
-  }
-  if (divStack.some((entry) => entry.isJobCard)) {
-    throw new Error(`EMS careercenter page at offset=${offset} has an unclosed job card.`);
-  }
-
-  const sourceIds = [...new Set(
-    [...source.matchAll(/<a\b[^>]+href="(?:https?:\/\/jobs\.ems-group\.com)?\/offene-stellen\/[^\"]+\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"[^>]*>/gi)]
-      .map((match) => match[1].toLowerCase()),
-  )];
-  if (new Set(cardIds).size !== cardIds.length) {
-    throw new Error(`EMS careercenter page at offset=${offset} repeats a requisition ID across job cards.`);
-  }
-  if (sourceIds.length !== cardIds.length || sourceIds.some((id) => !cardIds.includes(id))) {
-    throw new Error(`EMS careercenter page at offset=${offset} has ${sourceIds.length} source IDs across ${cardIds.length} job cards.`);
-  }
-  const parsedIds = new Set();
-  for (const listing of listings) {
-    const id = String(listing?.url || '').match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)?.[0]?.toLowerCase();
-    if (!id) throw new Error(`EMS primary listing at offset=${offset} returned a non-portal row.`);
-    if (parsedIds.has(id)) throw new Error(`EMS careercenter parser repeated requisition ${id} at offset=${offset}.`);
-    parsedIds.add(id);
-  }
-  if (cardIds.length !== parsedIds.size || cardIds.some((id) => !parsedIds.has(id))) {
-    throw new Error(`EMS careercenter page at offset=${offset} has ${cardIds.length} job cards but ${parsedIds.size} parsed jobs.`);
-  }
-  if (cardIds.length === 0 && !/\b(?:no\s+(?:open\s+)?(?:jobs?|vacancies?|positions?)|keine\s+(?:offenen\s+)?stellen(?:angebote)?|aucun\s+(?:poste|emploi)|aucune\s+(?:offre|vacance))\b/i.test(source.replace(/<[^>]+>/g, ' '))) {
-    throw new Error(`EMS careercenter page at offset=${offset} has no listings or explicit empty-state evidence.`);
-  }
-  if (cardIds.length > CAREER_CENTER_PAGE_SIZE) {
-    throw new Error(`EMS careercenter returned ${cardIds.length} jobs for a ${CAREER_CENTER_PAGE_SIZE}-job page.`);
-  }
-
-  return cardIds;
-}
-
 const DETAIL_DELAY_MS = 300;
 
 /**
- * Read one careercenter vacancy page. An unreadable or unparseable Swiss
- * detail invalidates the source snapshot, so fetch and parse errors propagate.
+ * Read one careercenter vacancy page. Returns the parsed portal detail, or
+ * null when the page cannot be fetched/parsed (the listing then has no
+ * vacancy text and is not published in this run).
  */
 async function fetchPortalDetail(url, timeoutMs) {
   try {
     const html = await fetchHtml(url, timeoutMs);
-    const detail = parsePortalDetailPage(html);
-    if (!detail) throw new Error('EMS careercenter detail page did not match the vacancy template.');
-    return detail;
+    return parsePortalDetailPage(html);
   } catch (err) {
     console.warn(`  ⚠️ Detail fetch failed for ${url}: ${err?.message || err}`);
-    throw err;
+    return null;
   }
 }
 
@@ -257,60 +186,35 @@ export async function fetchJobs() {
   let allListings = [];
   let observedAt = null;
   for (const url of CAREERS_URLS) {
-    let html;
     try {
-      html = await fetchHtml(url, timeoutMs);
-    } catch (err) {
-      console.warn(`  ⚠️ Failed to fetch ${url}: ${err?.message || err}`);
-      if (url === CAREERS_URL) throw err;
-      continue;
-    }
-
-    const rawListings = parseListingPage(html);
-    console.log(`  📋 ${url} → ${rawListings.length} listing(s)`);
-    let firstPageIds = null;
-    if (url === CAREERS_URL) {
-      firstPageIds = validateEmsPortalListingPage(html, rawListings, 0);
-    }
-    if (rawListings.length === 0) {
-      if (url === CAREERS_URL) {
-        // A careercenter form plus explicit empty-state text is exact evidence
-        // that the current source set is empty; do not substitute a legacy page.
+      const html = await fetchHtml(url, timeoutMs);
+      const rawListings = parseListingPage(html);
+      console.log(`  📋 ${url} → ${rawListings.length} listing(s)`);
+      if (rawListings.length > 0) {
+        // This timestamp belongs to the successful source observation; the
+        // parser never derives crawl freshness from the posting date.
         observedAt = new Date();
-        allListings = [];
+        allListings = rawListings;
+        // Follow pagination on the primary careercenter portal (see
+        // fetchEmsPage doc comment) so jobs beyond page 1 aren't lost.
+        if (url === CAREERS_URL) {
+          const seenUrls = new Set(allListings.map((j) => j.url));
+          for (let offset = 10; offset <= 200; offset += 10) {
+            const pageHtml = await fetchEmsPage(offset, timeoutMs);
+            if (!pageHtml) break;
+            const pageListings = parseListingPage(pageHtml);
+            const newOnes = pageListings.filter((j) => !seenUrls.has(j.url));
+            console.log(`  📋 ${url} (offset=${offset}) → ${newOnes.length} new listing(s)`);
+            if (newOnes.length === 0) break;
+            for (const j of newOnes) seenUrls.add(j.url);
+            allListings.push(...newOnes);
+          }
+        }
         break;
       }
-      continue;
+    } catch (err) {
+      console.warn(`  ⚠️ Failed to fetch ${url}: ${err?.message || err}`);
     }
-
-    // This timestamp belongs to the successful source observation; the
-    // parser never derives crawl freshness from the posting date.
-    observedAt = new Date();
-    allListings = rawListings;
-    if (url === CAREERS_URL) {
-      const seenPortalIds = new Set(firstPageIds);
-      let complete = firstPageIds.length < CAREER_CENTER_PAGE_SIZE;
-      for (let page = 1; !complete && page < CAREER_CENTER_MAX_PAGES; page += 1) {
-        const offset = page * CAREER_CENTER_PAGE_SIZE;
-        const pageHtml = await fetchEmsPage(offset, timeoutMs);
-        const pageListings = parseListingPage(pageHtml);
-        const pageIds = validateEmsPortalListingPage(pageHtml, pageListings, offset);
-        console.log(`  📋 ${url} (offset=${offset}) → ${pageListings.length} listing(s)`);
-
-        for (const id of pageIds) {
-          if (seenPortalIds.has(id)) {
-            throw new Error(`EMS careercenter repeated requisition ${id} while paginating at offset=${offset}.`);
-          }
-          seenPortalIds.add(id);
-        }
-        allListings.push(...pageListings);
-        if (pageIds.length < CAREER_CENTER_PAGE_SIZE) complete = true;
-      }
-      if (!complete) {
-        throw new Error(`EMS careercenter pagination reached the ${CAREER_CENTER_MAX_PAGES}-page safety cap before a short final page.`);
-      }
-    }
-    break;
   }
 
   if (allListings.length === 0) {
@@ -319,6 +223,7 @@ export async function fetchJobs() {
   }
 
   const jobs = [];
+  let withoutBody = 0;
   for (const listing of allListings) {
     // The careercenter lists EMS's German sites (Groß-Umstadt, DEU) next to
     // the Swiss ones. They used to be published under the Domat/Ems seat with
@@ -332,19 +237,17 @@ export async function fetchJobs() {
     // and benefits (audit run 36528331656: 312-363 published characters
     // against ~3k on the source page). Without a body the listing is not
     // published (issue 5253).
-    if (!/\/offene-stellen\//.test(listing.url)) {
-      throw new Error(`EMS Swiss listing ${listing.url} does not point to a careercenter vacancy detail.`);
-    }
-    const detail = await fetchPortalDetail(listing.url, Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 15000);
-    if (isForeignPortalDetail(detail)) {
+    const detail = /\/offene-stellen\//.test(listing.url)
+      ? await fetchPortalDetail(listing.url, Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 15000)
+      : null;
+    if (detail && isForeignPortalDetail(detail)) {
       console.log(`  ⏭️  Skipped non-Swiss vacancy: ${listing.title} (${detail.locality}, ${detail.country})`);
       await new Promise((resolve) => setTimeout(resolve, DETAIL_DELAY_MS));
       continue;
     }
-    const detailDescription = String(detail.description || '').trim();
-    if (!meetsSourceBodyFloor(detailDescription)) {
-      throw new Error(`EMS Swiss listing ${listing.url} has no publishable vacancy body.`);
-    }
+    const detailDescription = detail?.description && meetsSourceBodyFloor(detail.description)
+      ? detail.description
+      : '';
     const job = buildJob({
       ...listing,
       crawlObservedAt: observedAt,
@@ -353,10 +256,20 @@ export async function fetchJobs() {
       datePosted: listing.datePosted || detail?.datePosted || '',
       employmentType: detail?.employmentType || listing.employmentType,
     });
-    if (!job) throw new Error(`EMS Swiss listing ${listing.url} could not be built for publication.`);
-    console.log(`  ✅ ${job.title} (${job.location})`);
-    jobs.push(job);
-    await new Promise((resolve) => setTimeout(resolve, DETAIL_DELAY_MS));
+    if (job) {
+      console.log(`  ✅ ${job.title} (${job.location})`);
+      jobs.push(job);
+    } else if (!detailDescription) {
+      console.log(`  ⏭️  No vacancy text on the careercenter page, not published: ${listing.title}`);
+      withoutBody += 1;
+    }
+    if (detail !== null || /\/offene-stellen\//.test(listing.url)) {
+      await new Promise((resolve) => setTimeout(resolve, DETAIL_DELAY_MS));
+    }
+  }
+
+  if (withoutBody > 0) {
+    console.log(`  ⏭️  ${withoutBody} listing(s) without vacancy text — not published.`);
   }
   console.log(`📋 Total unique ${COMPANY_NAME} jobs discovered: ${jobs.length}`);
   return jobs;

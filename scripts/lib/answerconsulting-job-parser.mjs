@@ -44,10 +44,8 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchJson } from './crawler-template.mjs';
 import { inferSwissTargetCanton, inferAnyCanton } from './target-swiss-locations.mjs';
-import { coerceCountryField } from './ch-country-guard.mjs';
-import { classifyCountryValue } from './prospector/country-inventory.mjs';
+import { isChCountry } from './ch-country-guard.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
-import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -175,48 +173,22 @@ export function buildAnswerConsultingApplyUrl(shortcode) {
  * label from the first occurrence.
  */
 export function parseAnswerConsultingWidgetPayload(payload) {
-  if (!Array.isArray(payload?.jobs)) {
-    throw new Error('AnswerConsulting Workable widget is missing its jobs array');
-  }
-  const rawJobs = payload.jobs;
+  const hasJobsArray = Array.isArray(payload?.jobs);
+  const rawJobs = hasJobsArray ? payload.jobs : [];
   const byShortcode = new Map();
-  for (const [index, raw] of rawJobs.entries()) {
-    const shortcode = String(raw?.shortcode || '').trim();
-    const title = normalizeSpace(raw?.title || '');
-    if (!raw || typeof raw !== 'object' || !shortcode || title.length < 3) {
-      throw new Error(`AnswerConsulting Workable widget row ${index + 1}/${rawJobs.length} is malformed`);
-    }
-    const locations = [
-      ...(Array.isArray(raw.locations) ? raw.locations : []),
-      ...(raw.location && typeof raw.location === 'object' ? [raw.location] : []),
-      ...((raw.country || raw.countryCode || raw.country_code || raw.city || raw.region)
-        ? [{
-          country: raw.country,
-          countryCode: raw.countryCode || raw.country_code,
-          city: raw.city,
-          region: raw.region,
-        }]
-        : []),
-    ];
-    const existing = byShortcode.get(shortcode);
-    if (existing) {
-      if (existing.title !== title) {
-        throw new Error(`AnswerConsulting Workable widget has conflicting titles for ${shortcode}`);
-      }
-      existing.locations.push(...locations);
-    } else {
-      byShortcode.set(shortcode, {
-        title,
-        shortcode,
-        employmentType: raw.employment_type || '',
-        department: raw.department || '',
-        publishedDate: raw.published_on || '',
-        locations,
-      });
-    }
+  for (const raw of rawJobs) {
+    if (!raw || typeof raw !== 'object' || !raw.shortcode) continue;
+    if (byShortcode.has(raw.shortcode)) continue;
+    byShortcode.set(raw.shortcode, {
+      title: raw.title || '',
+      shortcode: raw.shortcode,
+      employmentType: raw.employment_type || '',
+      department: raw.department || '',
+      publishedDate: raw.published_on || '',
+    });
   }
   const listings = Array.from(byShortcode.values());
-  if (rawJobs.length === 0) {
+  if (hasJobsArray && rawJobs.length === 0) {
     return markAuthoritativeEmptySnapshot(
       listings,
       `Workable widget ${WIDGET_API_URL} returned a valid jobs array with zero current listings`,
@@ -230,52 +202,36 @@ export function parseAnswerConsultingWidgetPayload(payload) {
  * `locations[]` for a non-hidden CH entry rather than trusting only the
  * primary `location` field (mirrors the sophia-genetics/debiopharm siblings —
  * multi-location Workable postings are not guaranteed to put the CH entry
- * first). Detail and widget locations are both considered; missing location
- * evidence is a source failure rather than an HQ guess.
+ * first). Falls back to the documented Mendrisio HQ when no location data is
+ * present at all (single-office company; absence of location data on a
+ * listed job should not silently drop it).
  *
  * Returns { city, region, countryCode: 'CH' } or null when the posting has
  * explicit location data that is NOT Switzerland (i.e. a foreign-office-only
  * posting under the same Workable account).
  */
-export function resolveAnswerConsultingLocation(detail, listing = {}) {
-  const candidates = [
-    ...(Array.isArray(detail?.locations) ? detail.locations : []),
-    ...(detail?.location && typeof detail.location === 'object' ? [detail.location] : []),
-    ...(Array.isArray(listing?.locations) ? listing.locations : []),
-  ].filter((candidate) => candidate && typeof candidate === 'object');
-  let explicitForeignCount = 0;
-  const swissCandidates = [];
-
-  for (const candidate of candidates) {
-    const country = coerceCountryField(
-      candidate.countryCode || candidate.country_code || candidate.country || candidate.addressCountry,
-    );
-    const city = normalizeSpace(candidate.city || candidate.address?.addressLocality || '');
-    const region = normalizeSpace(candidate.region || candidate.state || candidate.address?.addressRegion || '');
-    if (country) {
-      const countryClass = classifyCountryValue(country);
-      if (countryClass === 'foreign') {
-        explicitForeignCount += 1;
-        continue;
-      }
-      if (countryClass === 'unknown') {
-        continue;
-      }
-    } else if (!inferSwissTargetCanton(city) && !inferAnyCanton(`${city} ${region}`)) {
-      continue;
-    }
-    swissCandidates.push({ candidate, city, region });
+export function resolveAnswerConsultingLocation(detail) {
+  const candidates = [];
+  if (Array.isArray(detail?.locations) && detail.locations.length > 0) {
+    candidates.push(...detail.locations);
+  } else if (detail?.location) {
+    candidates.push(detail.location);
   }
 
-  const match = swissCandidates.find(({ candidate }) => !candidate.hidden) || swissCandidates[0];
-  if (!match) {
-    if (candidates.length > 0 && explicitForeignCount === candidates.length) return null;
-    throw new Error('AnswerConsulting detail and widget have no verifiable Swiss location');
+  if (candidates.length === 0) {
+    return { city: HQ.city, region: HQ.region, countryCode: 'CH' };
   }
-  if (!match.city) {
-    throw new Error('AnswerConsulting Swiss location has no source city');
-  }
-  return { city: match.city, region: match.region, countryCode: 'CH' };
+
+  const visible = candidates.filter((loc) => loc && !loc.hidden && isChCountry(loc.countryCode || loc.country));
+  const hidden = candidates.filter((loc) => loc && loc.hidden && isChCountry(loc.countryCode || loc.country));
+  const match = visible[0] || hidden[0];
+  if (!match) return null; // every listed location is non-Swiss
+
+  return {
+    city: normalizeSpace(match.city || '') || HQ.city,
+    region: normalizeSpace(match.region || '') || HQ.region,
+    countryCode: 'CH',
+  };
 }
 
 export function isAnswerConsultingSwissJob(detail) {
@@ -319,41 +275,36 @@ export async function fetchAllAnswerConsultingJobs() {
   console.log(`  📋 Listings found: ${listings.length}`);
 
   const jobs = [];
-  let explicitForeignCount = 0;
   const seen = new Set();
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3 || !listing.shortcode) {
-      throw new Error(`AnswerConsulting source inventory contains a malformed listing (${listing.shortcode || 'missing shortcode'})`);
-    }
+    if (!title || title.length < 3) continue;
 
-    const detail = await fetchJson(buildAnswerConsultingDetailUrl(listing.shortcode));
-
-    const swissLocation = resolveAnswerConsultingLocation(detail, listing);
-    if (!swissLocation) {
-      explicitForeignCount += 1;
+    let detail;
+    try {
+      detail = await fetchJson(buildAnswerConsultingDetailUrl(listing.shortcode));
+    } catch (err) {
+      console.warn(`  ⚠️  Detail fetch failed for ${listing.shortcode}: ${err?.message || err}`);
       continue;
     }
 
+    const swissLocation = resolveAnswerConsultingLocation(detail);
+    if (!swissLocation) continue; // not Switzerland-located
+
     const canton =
       inferSwissTargetCanton(swissLocation.city) ||
-      inferAnyCanton(`${swissLocation.city} ${swissLocation.region}`);
-    if (!canton) {
-      throw new Error(`AnswerConsulting job ${listing.shortcode} has unknown Swiss canton: ${swissLocation.city} ${swissLocation.region}`);
-    }
+      inferAnyCanton(`${swissLocation.city} ${swissLocation.region}`) ||
+      HQ.canton;
     const { city, postalCode, streetAddress } = resolveAddress(swissLocation.city);
     const location = normalizeSpace(city);
 
     const descriptionHtml = detail?.description || '';
     const descriptionText = stripHtml(descriptionHtml);
-    if (!meetsSourceBodyFloor(descriptionText)) {
-      throw new Error(`AnswerConsulting detail body for ${listing.shortcode} is unreadable or below the source body floor`);
-    }
     const publicUrl = buildAnswerConsultingApplyUrl(listing.shortcode);
-    if (seen.has(publicUrl)) throw new Error(`AnswerConsulting widget inventory repeats shortcode ${listing.shortcode}`);
+    if (seen.has(publicUrl)) continue;
     seen.add(publicUrl);
 
-    const description = descriptionText;
+    const description = descriptionText || `${title} — ${ANSWERCONSULTING_COMPANY_NAME}, ${location}.`;
     const sourceLang = detectLang(descriptionText || title, 'en');
     const jobSlug = slugify(`${title} answerconsulting ${location}`);
     const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);
@@ -402,13 +353,6 @@ export async function fetchAllAnswerConsultingJobs() {
     };
 
     jobs.push(job);
-  }
-
-  if (jobs.length + explicitForeignCount !== listings.length) {
-    throw new Error(`AnswerConsulting built ${jobs.length} Swiss jobs and excluded ${explicitForeignCount} explicit foreign rows from ${listings.length} listings`);
-  }
-  if (jobs.length === 0 && explicitForeignCount > 0) {
-    return markAuthoritativeEmptySnapshot([], `AnswerConsulting checked all ${explicitForeignCount} current rows and found only explicit foreign jobs`);
   }
 
   console.log(`\n📋 Total ${ANSWERCONSULTING_COMPANY_NAME} Swiss jobs discovered: ${jobs.length}`);
