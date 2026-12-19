@@ -7,6 +7,7 @@ import YAML from 'yaml';
 
 import { PLAIN_WORD_RC_KEYS, RC_TO_ENV } from '../scripts/load-rc-env.mjs';
 import { queuePathFor } from '../scripts/lib/social-publish-queue.mjs';
+import { ALARM_TITLE } from '../scripts/lib/social-explainer-run.mjs';
 import {
   DEFAULT_SOCIAL_EXPLAINER_MODE,
   DEFAULT_SOCIAL_STORY_MODE,
@@ -287,6 +288,47 @@ describe('social-explainer-video.yml', () => {
     expect(indexOfStep('social-explainer-video.yml', fail)).toBeGreaterThan(indexOfStep('social-explainer-video.yml', commit));
   });
 
+  it('gives gh a token in the build step, where the alarm is raised and resolved', () => {
+    // run 50465061170: without it gh refused, the lookup was "unreliable" and no issue was opened
+    const build = step('social-explainer-video.yml', /Build the videos/);
+    expect(build.env?.GH_TOKEN).toBe('${{ secrets.GITHUB_TOKEN }}');
+  });
+
+  it('closes the alarm on a live run that ended green, with the same exact title', () => {
+    const resolve = step('social-explainer-video.yml', /Resolve the alarm when the run is green/);
+    // never after a dry run or a failed build: only a live, fully successful run proves recovery
+    expect(resolve.if).toContain('success()');
+    expect(resolve.if).toContain("steps.build.outcome == 'success'");
+    expect(resolve.if).toContain("env.SOCIAL_EXPLAINER_RUN == 'true'");
+    expect(resolve.if).toContain("env.SOCIAL_EXPLAINER_LIVE == 'true'");
+    expect(resolve['continue-on-error']).toBe(true);
+    expect(resolve.env?.GH_TOKEN).toBe('${{ secrets.GITHUB_TOKEN }}');
+    expect(resolve.run).toContain('--resolve');
+    expect(resolve.run).toContain(`--title "${ALARM_TITLE}"`);
+    expect(resolve.run).toContain('--exact-title');
+    // before the alarm, which stays the last step
+    const alarm = step('social-explainer-video.yml', /Raise the alarm when the run failed outside the build/);
+    expect(indexOfStep('social-explainer-video.yml', resolve)).toBeLessThan(indexOfStep('social-explainer-video.yml', alarm));
+  });
+
+  it('raises the same alarm when a live run fails outside the build step', () => {
+    const alarm = step('social-explainer-video.yml', /Raise the alarm when the run failed outside the build/);
+    expect(alarm.if).toContain('failure()');
+    // a build that failed under continue-on-error leaves the job green: its outcome is enough on its own
+    expect(alarm.if).toContain("(failure() || steps.build.outcome == 'failure')");
+    expect(alarm.if).toContain("env.SOCIAL_EXPLAINER_LIVE == 'true'");
+    // the build step already raised it, with the failed checks, when it says so: never twice for one run
+    expect(alarm.if).toContain("steps.build.outputs.alarm != 'raised'");
+    expect(alarm['continue-on-error']).toBe(true);
+    expect(alarm.env?.GH_TOKEN).toBe('${{ secrets.GITHUB_TOKEN }}');
+    // the stable title of the build step's alarm, so the two land on ONE issue
+    expect(alarm.run).toContain(`--title "${ALARM_TITLE}"`);
+    expect(alarm.run).toContain('--exact-title');
+    expect(alarm.run).toContain('scripts/lib/github-issue-creator.mjs');
+    // last step, after the commit of the queue: a lost push is covered too
+    expect(indexOfStep('social-explainer-video.yml', alarm)).toBe(all.length - 1);
+  });
+
   it('commits both queues in one commit, with credentials loaded before the push', () => {
     const commit = step('social-explainer-video.yml', /Commit the queue entries/);
     expect(commit.if).toContain("env.SOCIAL_EXPLAINER_LIVE == 'true'");
@@ -300,6 +342,15 @@ describe('social-explainer-video.yml', () => {
     expect(run.indexOf('load-rc-env.mjs --only-env=GITHUB_PAT')).toBeLessThan(run.indexOf('git-push-with-retry.sh'));
     // posted ledgers are the robot's: this workflow never touches them
     expect(run).not.toContain('-posted.json');
+  });
+
+  it('keeps the QA report of every video, live runs included', () => {
+    const qa = step('social-explainer-video.yml', /Upload the QA reports/);
+    expect(qa.if).toContain('always()');
+    expect(qa.if).not.toContain('SOCIAL_EXPLAINER_LIVE');
+    expect(qa['continue-on-error']).toBe(true);
+    expect(qa.uses).toMatch(/^actions\/upload-artifact@/);
+    expect((qa as { with?: { path?: string } }).with?.path).toContain('*-qa.json');
   });
 
   it('uploads the proof artifact (mp4, cover, script) when it did not queue', () => {

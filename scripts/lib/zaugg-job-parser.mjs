@@ -19,6 +19,7 @@ import {
   WAF_IP_BLOCK_STATUS,
 } from './crawler-template.mjs';
 import { fetchHtmlViaJinaWithRetry, looksLikeAntiBotChallenge } from './jina-proxy.mjs';
+import { transportErrorKind } from './transient-fetch.mjs';
 import { stripContactPII } from './strip-contact-pii.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { extractStableJobId } from './job-match-key.mjs';
@@ -321,11 +322,30 @@ async function fetchZauggPage(
     if (!isConnectionLevelFetchError(error) && !WAF_IP_BLOCK_STATUS.has(error?.status)) {
       throw error;
     }
-    console.warn(`  Direct fetch to ZAUGG ${url} failed (${error?.message || error}) — retrying via Jina clean-IP proxy...`);
+    console.warn(`  Direct fetch to ZAUGG ${url} failed (${describeZauggTransportFailure(error)}) — retrying via Jina clean-IP proxy...`);
     const rescued = await fetchJinaImpl(url, { timeoutMs });
     if (rescued != null) return rescued;
     throw error;
   }
+}
+
+/**
+ * «fetch failed» alone hides WHY the runner could not reach the host. Name the
+ * transport class and the innermost error codes (ECONNRESET, ETIMEDOUT,
+ * UNABLE_TO_VERIFY_LEAF_SIGNATURE, ...) so a persistent failure from one egress
+ * is diagnosable from the log instead of from a guess.
+ */
+function describeZauggTransportFailure(error) {
+  const seen = new Set();
+  const codes = [];
+  for (let e = error; e && typeof e === 'object' && !seen.has(e); e = e.cause) {
+    seen.add(e);
+    const code = String(e.code || (Number.isFinite(e.status) ? `HTTP_${e.status}` : ''));
+    if (code) codes.push(code);
+  }
+  const kind = transportErrorKind(error);
+  const detail = codes.length ? `; ${codes.join(' <- ')}` : '';
+  return `${error?.message || error} [${kind}${detail}]`;
 }
 
 /** Fetch and map only source-proven open welding vacancies. */

@@ -311,6 +311,7 @@ jobs:
         run: |
           node scripts/submit-google-indexing-jobs.js \
             --max 15 \
+            --pace-remainder \
             --priority-file "$RUNNER_TEMP/jobs-fast-priority/jobs-fast-priority.json" \
             --ledger "$RUNNER_TEMP/indexing-api-jobs-ledger.json"
 

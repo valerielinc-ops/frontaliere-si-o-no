@@ -33,7 +33,7 @@ import { sceneryVariant, scenerySvg } from '../scripts/social-video/lib/scenery.
 import { motifSchedule, motifMarkup } from '../scripts/social-video/lib/motifs.mjs';
 
 // @ts-expect-error moduli .mjs senza tipi
-import { fmtNum, decimalsOf } from '../scripts/social-video/lib/scenes.mjs';
+import { fmtNum, decimalsOf, waitPulse, WAIT_PULSE } from '../scripts/social-video/lib/scenes.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { compareFinals, checkCoverTitle, checkStorySafe, checkAiDisclosure, GRID_CROP } from '../scripts/social-video/lib/dom-qa.mjs';
 // @ts-expect-error moduli .mjs senza tipi
@@ -345,6 +345,27 @@ describe('QA: calcoli', () => {
     expect(qa.checkTranscription(script, t).ok).toBe(true);
     expect(qa.checkTranscription(script, t.slice(0, 6)).ok).toBe(false);
   });
+
+  it('margini: misura e limite di ogni controllo con un numero, anche quando passa', () => {
+    // the job video of 19-12 passed its hook check at exactly the limit
+    const checks = [
+      { name: 'gancio: movimento nei primi 6 s', ok: true, maxStaticSec: 1 },
+      { name: 'card: movimento e riempimento', ok: true, maxStaticSec: 1.2, maxBlankSec: 0 },
+      { name: 'ritrascrizione', ok: true, coverage: 0.941, coveragePrimary: 0.902, coverageSecond: 0.88 },
+      { name: 'numeri parlati = copione (trascrizione)', ok: true, expected: 8, recovered: 1, failed: [] },
+      qa.checkLoudness({ integratedLufs: -14.5, truePeakDb: -1.7 }),
+      { name: 'fotogrammi neri/uniformi', ok: true, worstSec: 0 },
+      { name: 'lampeggi', ok: true, worst: 0 },
+      qa.checkDuration(48.4667),
+      { name: 'hyperframes check', ok: true, detail: '0 errori' },
+    ];
+    expect(qa.qaMargins(checks)).toBe('gancio 1/1 s, card 1.2/1.8 s (vuota 0/0.3 s), ritrascrizione 94.1%/90%, primo motore 90.2%, '
+      + 'numeri 8/8 (1 alla seconda trascrizione), loudness -14.5 LUFS (-14 ±1), picco -1.7/-1 dBTP, uniformi 0/0.3 s, lampeggi 0/6, durata 48.47 s (25-59)');
+    // a failed number is counted as missing; a check that is absent is simply not listed
+    expect(qa.qaMargins([{ name: 'numeri parlati = copione (trascrizione)', ok: false, expected: 8, recovered: 0, failed: [{}, {}] }])).toBe('numeri 6/8');
+    // a measure that is not a number is left out, never printed as NaN
+    expect(qa.qaMargins([{ name: 'loudness', ok: false, integratedLufs: -14.2, truePeakDb: Number.NaN }])).toBe('loudness -14.2 LUFS (-14 ±1)');
+  });
 });
 
 describe('audio e mosaico', () => {
@@ -410,6 +431,52 @@ describe('v2: gancio cinetico', () => {
     const moving = new Uint8Array(n * size);
     for (let i = 0; i < n; i++) for (let k = 0; k < size; k++) moving[i * size + k] = (i * 37 + k * 11) % 256;
     expect(qa.checkHookMotion(qa.hookWindow({ data: moving, frameSize: size, frames: n }, fps)).ok).toBe(true);
+  });
+});
+
+describe('v2: aperture di scena senza buchi fermi (finestra del gancio)', () => {
+  // Il 19-12 il video del lavoro fu bocciato: gancio breve → la finestra di 6 s copre l'apertura della classifica,
+  // dove il posto vuoto pulsava solo a cicli interi da 0,9 s (e con opacità pallida, sotto soglia) e restava fermo 1,07 s.
+  it('waitPulse: riempie l\u2019attesa per intero, mezze corse ≤ 0,45 s, finisce prima del cue', () => {
+    for (const [from, until] of [[4.4, 5.0], [4.4, 5.35], [4.4, 5.9], [4.4, 6.0], [0.45, 9.3]] as const) {
+      const w = waitPulse(from, until)!;
+      expect(w.start).toBe(from);
+      expect(w.half).toBeLessThanOrEqual(WAIT_PULSE.half + 1e-9);
+      const end = w.start + w.half * w.halves;
+      expect(end).toBeLessThanOrEqual(until - WAIT_PULSE.guard + 0.002);
+      expect(end).toBeGreaterThanOrEqual(until - WAIT_PULSE.guard - 0.002);
+    }
+    expect(waitPulse(4.4, 4.5)).toBeNull();
+  });
+
+  // gancio di 4, 6 e 8 s di voce: nelle scene che aspettano la voce nessun intervallo fermo > 0,8 s tra entrata e prima battuta
+  it.each([0.2, 0.3, 0.4])('classifica e documento dopo un gancio con parole ogni %s s: attesa riempita da una pulsazione', (step) => {
+    const s = normalizeScript(example('job-classifica-15-dicembre'));
+    const sw = scriptWords(s.scenes);
+    let t = 0.3; let scene = 0;
+    const words = sw.map((w: any) => { if (w.scene !== scene) { t += 0.35; scene = w.scene; } const r = { text: w.text, scene: w.scene, start: t, end: t + 0.28, how: 'match' }; t += scene === 0 ? step : 0.6; return r; });
+    const c = composeExplainer(s, { words, duration: Math.ceil((t + 1.3) * 30) / 30 });
+    const rk = c.plan.scenes.find((x: any) => x.type === 'ranking')!;
+    for (const rank of rk.data.mine as number[]) {
+      const at = rk.beats.times[rank];
+      const w = rk.beats.pulse[rank];
+      if (!w) { expect(at - (rk.ready + 0.2)).toBeLessThan(WAIT_PULSE.minSpan + WAIT_PULSE.guard); continue; }
+      expect(w.start).toBeCloseTo(rk.ready + 0.2, 3);
+      expect(w.start + w.half * w.halves).toBeLessThanOrEqual(at);
+      expect(at - (w.start + w.half * w.halves)).toBeLessThanOrEqual(WAIT_PULSE.guard + 0.003);
+    }
+    // documento: la carta respira fino alla prima riga
+    const sd = normalizeScript(example('article-vecchio-o-nuovo'));
+    const swd = scriptWords(sd.scenes);
+    let td = 0.3; let sc2 = 0;
+    const wd = swd.map((w: any) => { if (w.scene !== sc2) { td += 0.35; sc2 = w.scene; } const r = { text: w.text, scene: w.scene, start: td, end: td + 0.28, how: 'match' }; td += sc2 === 0 ? step : 0.6; return r; });
+    const cd = composeExplainer(sd, { words: wd, duration: Math.ceil((td + 1.3) * 30) / 30 });
+    const doc = cd.plan.scenes.find((x: any) => x.type === 'document');
+    if (doc?.beats.idle) {
+      const i = doc.beats.idle;
+      expect(i.halves + (i.halves % 2)).toBeGreaterThanOrEqual(2);
+      expect(i.start + i.half * i.halves).toBeLessThanOrEqual(doc.beats.lines[0]);
+    }
   });
 });
 

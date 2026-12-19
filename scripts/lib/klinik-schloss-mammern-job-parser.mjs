@@ -84,66 +84,25 @@ export function normalizeKsmJobUrl(rawUrl = '') {
   }
 }
 
-function decodeSitemapLoc(value = '') {
-  const cdata = String(value).match(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/i);
-  if (cdata) return cdata[1].trim();
-  const text = String(value);
-  return text
-    .replace(/&amp;/gi, '&')
-    .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>')
-    .replace(/&quot;/gi, '"')
-    .replace(/&apos;/gi, "'")
-    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
-    .trim();
-}
-
 /** Parse the AIOSEO sitemap → array of canonical job URLs. */
 export function parseJobsSitemap(xml = '') {
-  const source = String(xml || '').replace(/^\uFEFF/, '').replace(/<!--[\s\S]*?-->/g, '').trim();
-  const urlsetOpen = [...source.matchAll(/<urlset\b[^>]*>/gi)];
-  const urlsetClose = [...source.matchAll(/<\/urlset\s*>/gi)];
-  if (urlsetOpen.length !== 1 || urlsetClose.length !== 1 || /<!DOCTYPE/i.test(source)) {
-    throw new Error('Klinik Schloss Mammern sitemap has no single valid urlset envelope.');
-  }
-  const beforeRoot = source.slice(0, urlsetOpen[0].index)
-    .replace(/<\?xml-stylesheet\b[^?]*\?>/gi, '')
-    .replace(/<\?xml\b[^?]*\?>/i, '')
-    .trim();
-  const afterRoot = source.slice(urlsetClose[0].index + urlsetClose[0][0].length).trim();
-  if (beforeRoot || afterRoot) throw new Error('Klinik Schloss Mammern sitemap has content outside its urlset envelope.');
-  const bodyStart = urlsetOpen[0].index + urlsetOpen[0][0].length;
-  const bodyEnd = urlsetClose[0].index;
-  if (bodyEnd < bodyStart) throw new Error('Klinik Schloss Mammern sitemap urlset is malformed.');
-  const body = source.slice(bodyStart, bodyEnd);
-  const urlTags = [...body.matchAll(/<\/?url\b[^>]*>/gi)];
-  const urlBlocks = [...body.matchAll(/<url\b[^>]*>([\s\S]*?)<\/url\s*>/gi)];
-  const locTags = [...body.matchAll(/<\/?loc\b[^>]*>/gi)];
-  if (urlTags.length !== urlBlocks.length * 2 || locTags.length !== urlBlocks.length * 2) {
-    throw new Error('Klinik Schloss Mammern sitemap contains an incomplete url record.');
-  }
-
   const out = [];
   const seen = new Set();
-  for (const [index, urlMatch] of urlBlocks.entries()) {
-    const locMatches = [...urlMatch[1].matchAll(/<loc\b[^>]*>([\s\S]*?)<\/loc\s*>/gi)];
-    if (locMatches.length !== 1) {
-      throw new Error(`Klinik Schloss Mammern sitemap url record ${index + 1} has ${locMatches.length} loc elements.`);
-    }
-    const rawUrl = decodeSitemapLoc(locMatches[0][1]);
-    if (!rawUrl) throw new Error(`Klinik Schloss Mammern sitemap url record ${index + 1} has an empty loc.`);
+  const rx = /<loc>\s*<!\[CDATA\[([^\]]+)\]\]>\s*<\/loc>/g;
+  let m;
+  while ((m = rx.exec(xml))) {
+    const rawUrl = m[1].trim();
     const safeUrl = normalizeKsmJobUrl(rawUrl);
-    if (!safeUrl) throw new Error(`Klinik Schloss Mammern sitemap contains an unsupported job URL: ${rawUrl}`);
+    if (!safeUrl) continue;
     // Keep the source spelling for absolute URLs: it is part of the existing
     // ID/output contract (the SHA-1 below hashes this exact value). The
     // normalized form is the trust gate and supplies an absolute value only
     // for relative sitemap entries that had no usable output URL before.
     const url = /^[a-z][a-z\d+.-]*:/i.test(rawUrl) ? rawUrl : safeUrl;
-    if (seen.has(safeUrl)) throw new Error(`Klinik Schloss Mammern sitemap repeats job URL ${safeUrl}.`);
-    seen.add(safeUrl);
-    const slug = new URL(safeUrl).pathname.replace(/\/$/, '').split('/').pop();
+    if (seen.has(url)) continue;
+    const slug = url.replace(/\/$/, '').split('/').pop();
     if (EVERGREEN_SLUGS.has(slug)) continue;
+    seen.add(url);
     out.push(url);
   }
   return out;

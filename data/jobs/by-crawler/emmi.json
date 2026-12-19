@@ -6563,9 +6563,9 @@
     },
     {
       "id": "emmi-48bfb93f6511",
-      "slug": "aushilfsmitarbeiter-in-produktion-emmi-emmen",
+      "slug": "addetto-a-temporaneo-a-alla-produzione-emmi-emmen-luzern",
       "slugByLocale": {
-        "it": "aushilfsmitarbeiter-in-produktion-emmi-emmen",
+        "it": "addetto-a-temporaneo-a-alla-produzione-emmi-emmen-luzern",
         "en": "temporary-worker-in-production-emmi-emmen-luzern",
         "de": "aushilfsmitarbeiter-in-produktion-emmi-ch",
         "fr": "employe-e-interimaire-production-emmi-emmen-luzern"
@@ -6575,7 +6575,7 @@
       "companyDomain": "emmi.com",
       "title": "Aushilfsmitarbeiter:in Produktion",
       "titleByLocale": {
-        "it": "Aushilfsmitarbeiter:in Produktion",
+        "it": "Addetto/a temporaneo/a alla produzione",
         "en": "Temporary worker in production",
         "de": "Aushilfsmitarbeiter:in Produktion",
         "fr": "Employé(e) intérimaire : production"
@@ -6628,7 +6628,8 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "aushilfsmitarbeiter-in-produktion-emmi-ch"
+          "aushilfsmitarbeiter-in-produktion-emmi-ch",
+          "aushilfsmitarbeiter-in-produktion-emmi-emmen"
         ],
         "en": [
           "aushilfsmitarbeiter-in-produktion-emmi-emmen"
@@ -6637,7 +6638,6 @@
           "aushilfsmitarbeiter-in-produktion-emmi-emmen"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-16T22:55:50.100Z",
       "salaryMin": 69500,
       "salaryMax": 106000,

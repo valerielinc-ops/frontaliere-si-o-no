@@ -75,9 +75,24 @@ const entries = [
     introducedAt: '2026-12-19T08:25:00Z',
     inputs: { dry_run: 'false' },
   },
-  // The same idempotent command retries content the 08:25 UTC slot could not
-  // build (e.g. a Codex timeout) before the robot's 18:30 Zurich window.
-  // Content already queued or published is skipped.
+  // A content the 08:25 UTC slot could not build is retried at 09:30 UTC, so
+  // it is queued before the robot's 11:30 Zurich window (10:30 UTC + up to
+  // 20 min of jitter). Built only at 12:40, two contents meet one window: the
+  // robot posts one per window, and the next day's video of the same kind
+  // replaces the other in the queue (upsertPending) — on 19-12 the job video
+  // was saved only by a hand-started robot run. The id fixes the slot (hash):
+  // 'site-social-video-before-window' → 09:30 UTC. Already queued = skipped,
+  // and the article's Codex budget is reserved once per report day.
+  {
+    id: 'site-social-video-before-window',
+    repo: 'site',
+    workflow: 'social-explainer-video.yml',
+    everyMinutes: 1440,
+    introducedAt: '2026-12-20T09:30:00Z',
+    inputs: { dry_run: 'false' },
+  },
+  // The same idempotent command retries again at 12:40 UTC, before the
+  // robot's 18:30 Zurich window. Content already queued or published is skipped.
   {
     id: 'site-social-video-recover',
     repo: 'site',

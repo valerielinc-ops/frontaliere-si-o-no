@@ -30,8 +30,16 @@
  * scripts/lib/indexing-ledger-store.mjs) that also carries the per-day
  * request counter.
  * Every URL is fetched live before it is notified: URL_UPDATED only for a 200
- * page carrying JobPosting without noindex, URL_DELETED only for 404/410 or
- * noindex. Nothing that is not a job page is ever sent.
+ * page carrying JobPosting without noindex, self-canonical, URL_DELETED only
+ * for 404/410 or noindex. Nothing that is not a job page is ever sent.
+ *
+ * The run keeps checking candidates, wave after wave, until its budget is
+ * spent or MAX_LIVE_CHECKS_PER_RUN candidates were checked: the 2026-12-17 run
+ * (budget 140) spent its fixed window of 560 checks on 548 section/city
+ * landing pages that share the job-detail URL shape and sent 12 requests.
+ * `--pace-remainder` (post-publish top-ups) lets a run take a share of the
+ * quota still unspent that grows with the Pacific day, so a day whose runs
+ * were few or failed is not closed with the reserve unused.
  *
  * Authentication — the first identity Google accepts as Search Console OWNER
  * (checked with the read-only urlNotifications/metadata endpoint, which does
@@ -104,10 +112,11 @@ function fetchWithTimeout(url, options = {}) {
 }
 
 export function parseArgs(argv) {
-  const args = { max: DEFAULT_MAX, maxFirstRun: 0, priorityFile: null, ledger: DEFAULT_INDEXING_LEDGER, dryRun: false };
+  const args = { max: DEFAULT_MAX, maxFirstRun: 0, priorityFile: null, ledger: DEFAULT_INDEXING_LEDGER, dryRun: false, paceRemainder: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--dry-run') args.dryRun = true;
+    else if (a === '--pace-remainder') args.paceRemainder = true;
     else if (a === '--max') args.max = Number(argv[++i]);
     else if (a === '--max-first-run') args.maxFirstRun = Number(argv[++i]);
     else if (a === '--priority-file') args.priorityFile = argv[++i];
@@ -120,17 +129,35 @@ export function parseArgs(argv) {
   return args;
 }
 
+/** Fraction (0..1) of the America/Los_Angeles day elapsed at `now`. */
+export function quotaDayElapsed(now = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles', hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
+  }).formatToParts(now);
+  const num = (type) => Number(parts.find((p) => p.type === type)?.value) || 0;
+  return Math.min(1, (num('hour') * 60 + num('minute')) / 1440);
+}
+
 /**
  * Per-run cap. `--max-first-run` lets whichever run opens the quota day
  * (nothing spent yet) take the large share, so it does not matter whether the
  * 08:20 schedule or a deploy-triggered run gets there first.
+ *
+ * `--pace-remainder` raises the cap to the share of the unspent quota that the
+ * elapsed part of the Pacific day entitles: a top-up at noon may take half of
+ * what is left, one at 22:00 nearly all of it. The reserve the opening run
+ * leaves for top-ups (INDEXING_API_TOPUP_RESERVE) is otherwise spent only by
+ * as many 15-request top-ups as publishes happen: on the days with none
+ * (2026-12-10..13, 16) it stayed unspent, 60 requests a day.
  */
-export function runBudgetFor(args, spent) {
+export function runBudgetFor(args, spent, now = new Date()) {
   // An explicit --max 0 (e.g. indexing_max=0 on dispatch) is a hard stop:
   // the first-run share must never turn "send nothing" into 2,000 requests.
   if (!(args.max > 0)) return 0;
-  const cap = spent === 0 && args.maxFirstRun > args.max ? args.maxFirstRun : args.max;
-  return Math.max(0, Math.min(cap, DAILY_BUDGET - spent));
+  const remaining = Math.max(0, DAILY_BUDGET - spent);
+  let cap = spent === 0 && args.maxFirstRun > args.max ? args.maxFirstRun : args.max;
+  if (args.paceRemainder) cap = Math.max(cap, Math.ceil(remaining * quotaDayElapsed(now)));
+  return Math.max(0, Math.min(cap, remaining));
 }
 
 // ── Sitemaps ────────────────────────────────────────────────
@@ -187,6 +214,17 @@ async function liveCheck(type, url, item = {}) {
 }
 
 export const LIVE_CHECK_CONCURRENCY = 32;
+/**
+ * Upper bound of live checks in one run, whatever the budget. Landing pages
+ * share the job-detail URL shape (`/cerca-lavoro-basilea/arlesheim/`) and a
+ * plan whose head is full of them must not turn one run into unbounded GETs;
+ * but the bound is on the whole run, not a fixed window of 4x the budget: a
+ * run that finds 3 usable URLs in its first 560 candidates keeps going.
+ */
+export const MAX_LIVE_CHECKS_PER_RUN = 4000;
+/** Wall-clock limit of the checking phase, well inside the job's 30 minutes. */
+export const LIVE_CHECK_DEADLINE_MS = 12 * 60_000;
+export const MIN_LIVE_CHECK_WAVE = 40;
 
 /** Run live checks with a fixed worker pool so a full quota day fits the job deadline. */
 export async function runLiveChecks(plan, { concurrency = LIVE_CHECK_CONCURRENCY, check = liveCheck } = {}) {
@@ -205,6 +243,29 @@ export async function runLiveChecks(plan, { concurrency = LIVE_CHECK_CONCURRENCY
   };
   await Promise.all(Array.from({ length: workerCount }, worker));
   return results;
+}
+
+/**
+ * Live-check `selected` in waves sized from the budget still to spend
+ * (`remaining()`, read before each wave) and yield each wave's results in plan
+ * order. The consumer stops the iteration when the budget is spent; the
+ * generator also stops when the candidates or the deadline run out. Unchecked
+ * candidates are never recorded, so they stay plannable on the next run.
+ * @param {Array<object>} selected
+ * @param {{remaining: () => number, check?: Function, concurrency?: number, deadlineMs?: number, now?: () => number}} opts
+ */
+export async function* liveCheckWaves(selected, {
+  remaining, check = liveCheck, concurrency = LIVE_CHECK_CONCURRENCY, deadlineMs = LIVE_CHECK_DEADLINE_MS, now = Date.now,
+}) {
+  const started = now();
+  let at = 0;
+  while (at < selected.length && remaining() > 0) {
+    if (now() - started >= deadlineMs) return;
+    const size = Math.max(MIN_LIVE_CHECK_WAVE, remaining() * 2);
+    const wave = selected.slice(at, at + size);
+    at += wave.length;
+    yield await runLiveChecks(wave, { concurrency, check });
+  }
 }
 
 // ── Publish ─────────────────────────────────────────────────
@@ -409,7 +470,7 @@ async function main() {
       ? `${priority.length} priority URL(s) without Jobs rich result from ${args.priorityFile}`
       : `No ${args.priorityFile} (the GSC monitor did not run in this workflow run)`);
   }
-  const plan = planSubmissions(ledger, { today, max: runBudget, priority, groups: buildJobGroups(merged.entries) });
+  const plan = planSubmissions(ledger, { today, max: runBudget, priority, groups: buildJobGroups(merged.entries, merged.datasetOnly) });
   if (plan.length === 0) { save(); report('Nothing to notify'); return; }
 
   const token = args.dryRun ? null : await resolveOwnerToken(plan[0].url);
@@ -423,53 +484,67 @@ async function main() {
   let consecutive429 = 0;
   let verdict = 'Done';
   let fatal = false;
-  // Bound the live fetches: landing pages share the job-detail URL shape, and
-  // a backlog full of them must not turn one run into thousands of GETs.
-  // Dataset-only URLs may take at most half of them (selectLiveChecks).
-  const maxChecks = runBudget * 4;
-  const checked = await runLiveChecks(selectLiveChecks(plan, merged.datasetOnly, { maxChecks, maxDatasetChecks: runBudget * 2 }));
-  for (const { item, verdict: live } of checked) {
-    if (sent >= runBudget) break;
-    if (live !== 'ok') {
-      counts.liveSkipped += 1;
-      if (live === 'not-live') counts.notLive += 1;
-      if (!args.dryRun && live !== 'transient') {
-        recordOutcome(ledger, item, live, today);
+  // Bound the live fetches (MAX_LIVE_CHECKS_PER_RUN): landing pages share the
+  // job-detail URL shape, and a backlog full of them must not turn one run
+  // into thousands of GETs. Dataset-only URLs may take at most half of them
+  // (selectLiveChecks).
+  const selected = selectLiveChecks(plan, merged.datasetOnly, {
+    maxChecks: MAX_LIVE_CHECKS_PER_RUN, maxDatasetChecks: MAX_LIVE_CHECKS_PER_RUN / 2,
+  });
+  let checkedCount = 0;
+  let stop = false;
+  for await (const wave of liveCheckWaves(selected, { remaining: () => runBudget - sent })) {
+    checkedCount += wave.length;
+    for (const { item, verdict: live } of wave) {
+      if (sent >= runBudget) { stop = true; break; }
+      if (live !== 'ok') {
+        counts.liveSkipped += 1;
+        if (live === 'not-live') counts.notLive += 1;
+        if (!args.dryRun && live !== 'transient') recordOutcome(ledger, item, live, today);
+        continue;
+      }
+      if (args.dryRun) {
+        sent += 1;
+        countSent(item);
+        log('  ', `would ${item.type} [${item.tier}/${item.source}] ${item.url}`);
+        continue;
+      }
+      const res = await publish(token, item.url, item.type, 1, reserveRequest);
+      if (res.quotaExhausted) { verdict = 'Shared daily quota exhausted'; stop = true; break; }
+      if (res.ok) {
+        sent += 1;
+        consecutive429 = 0;
+        countSent(item);
+        recordOutcome(ledger, item, 'sent', today, { quotaReserved: true });
         save();
+        log('  ✅', `${item.type} [${item.tier}/${item.source}] ${item.url}`);
+      } else {
+        counts.failed += 1;
+        log('  ⚠️', `${item.type} ${res.status} ${item.url} ${res.body || ''}`.trim());
+        if (res.status === 401 || res.status === 403) {
+          verdict = `Permission error ${res.status} from the Indexing API — run aborted`;
+          fatal = true;
+          stop = true;
+          break;
+        }
+        if (res.status === 429 && ++consecutive429 >= 2) {
+          // Google's own counter is the truth: close the day so later callers skip.
+          ledger.days[today] = DAILY_BUDGET;
+          verdict = 'Google quota exceeded (429) — day closed, resumes after the PT reset';
+          stop = true;
+          break;
+        }
       }
-      continue;
+      await sleep(150);
     }
-    if (args.dryRun) {
-      sent += 1;
-      countSent(item);
-      log('  ', `would ${item.type} [${item.tier}/${item.source}] ${item.url}`);
-      continue;
-    }
-    const res = await publish(token, item.url, item.type, 1, reserveRequest);
-    if (res.quotaExhausted) { verdict = 'Shared daily quota exhausted'; break; }
-    if (res.ok) {
-      sent += 1;
-      consecutive429 = 0;
-      countSent(item);
-      recordOutcome(ledger, item, 'sent', today, { quotaReserved: true });
-      save();
-      log('  ✅', `${item.type} [${item.tier}/${item.source}] ${item.url}`);
-    } else {
-      counts.failed += 1;
-      log('  ⚠️', `${item.type} ${res.status} ${item.url} ${res.body || ''}`.trim());
-      if (res.status === 401 || res.status === 403) {
-        verdict = `Permission error ${res.status} from the Indexing API — run aborted`;
-        fatal = true;
-        break;
-      }
-      if (res.status === 429 && ++consecutive429 >= 2) {
-        // Google's own counter is the truth: close the day so later callers skip.
-        ledger.days[today] = DAILY_BUDGET;
-        verdict = 'Google quota exceeded (429) — day closed, resumes after the PT reset';
-        break;
-      }
-    }
-    await sleep(150);
+    // The skip marks of the wave (not-job / still-live / not-live) are saved
+    // once per wave: a write of the whole ledger per skipped URL would cost
+    // minutes when thousands are skipped. A sent URL is still saved at once.
+    save();
+    if (stop) break;
+  }
+  if (!stop && sent < runBudget && !fatal) {
+    log('ℹ️', `Candidates exhausted before the budget: sent ${sent} of ${runBudget} after ${checkedCount} live checks (${selected.length} selected, cap ${MAX_LIVE_CHECKS_PER_RUN})`);
   }
   save();
   if (fatal) fail(verdict); else report(args.dryRun ? `${verdict} (dry run)` : verdict);

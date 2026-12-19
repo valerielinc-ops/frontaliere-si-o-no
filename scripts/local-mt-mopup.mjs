@@ -106,6 +106,20 @@ import {
   semanticWriteKind,
 } from './lib/local-mt-semantic-rollout.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
+import { recordLocalMtDone, recordLocalMtOutcome } from './lib/local-mt-outcome.mjs';
+
+// `outcomeAttempted`: this process already tried to write its verdict line (even if
+// the append failed, so the zero-request fallback must not stand in for it).
+// `outcomeLost`: at least one append failed, so the ledger no longer tells the
+// whole story and the closing line must NOT be written (the checker then fails).
+let outcomeAttempted = false;
+let outcomeLost = false;
+function recordOutcome(entry) {
+  outcomeAttempted = true;
+  const written = recordLocalMtOutcome(entry);
+  if (!written) outcomeLost = true;
+  return written;
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1490,6 +1504,25 @@ async function main() {
   const candidateRecorder = createSemanticCandidateRecorder();
   try {
     await runMopup({ dryRun, maxJobs, rollout, candidateRecorder });
+    // Every early return of the pass (nothing queued, dry run, budget exhausted)
+    // still owes the CI guard its line: a missing proof is a red run.
+    if (!outcomeAttempted) recordOutcome({ requests: 0, ok: 0, failed: 0, reason: dryRun ? 'dry-run' : 'no-batch' });
+    // The closing line comes LAST, after every slice write: without it the checker
+    // rejects the pass, so a crash whose own row could not be appended still fails.
+    // A failed append of the worker verdict leaves the pass unproven for the same reason.
+    if (outcomeLost) {
+      // Fail closed: best-effort `crashed` row (explicit reason in the verdict), no `done`
+      // line (the checker rejects the pass anyway) and a non-zero exit code of the step.
+      console.log('::error title=Argos outcome::the outcome ledger could not be written: the pass stays unproven');
+      recordLocalMtOutcome({ requests: 0, ok: 0, failed: 0, reason: 'crashed' });
+      process.exitCode = 1;
+    } else recordLocalMtDone();
+  } catch (err) {
+    // Also record the crash when the worker line is already in the ledger: a pass
+    // whose translations were produced but never persisted must not leave a
+    // passing row as the only proof (and without `done` it is rejected anyway).
+    recordOutcome({ requests: 0, ok: 0, failed: 0, reason: 'crashed' });
+    throw err;
   } finally {
     reportSemanticTelemetry(rollout.snapshot());
     reportSemanticCandidates(candidateRecorder.snapshot());
@@ -1767,6 +1800,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
   const bufOverflow = proc.error?.code === 'ENOBUFS';
   if (proc.error && !timedOut && !bufOverflow) {
     console.error(`❌ [local-mt] Failed to spawn Python worker: ${proc.error.message}`);
+    recordOutcome({ requests: requests.length, ok: 0, failed: requests.length, reason: 'spawn-error' });
     process.exitCode = 1;
     return;
   }
@@ -1779,6 +1813,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
     console.warn(`⚠️  [local-mt] Python worker stdout exceeded 256 MB maxBuffer — parsing captured partial results. Consider reducing --max-jobs or LOCAL_MT_MAX_JOBS.`);
   } else if (proc.status !== 0) {
     console.error(`❌ [local-mt] Python worker exited with status ${proc.status}.`);
+    recordOutcome({ requests: requests.length, ok: 0, failed: requests.length, reason: `worker-exit-${proc.status}` });
     process.exitCode = 1;
     return;
   }
@@ -1800,6 +1835,10 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
     }
   }
   console.log(`   ✅ ${okCount} translated · ${errCount} failed · ${Math.round((Date.now() - started) / 1000)}s\n`);
+  // CI guard (scripts/ci/check-local-mt-outcome.mjs): with zero or mostly failed
+  // translations this step still exits 0 and leaves the slices untouched, so the
+  // run would stay green. Record the verdict inputs for the job's final step.
+  recordOutcome({ requests: requests.length, ok: okCount, failed: errCount, reason: timedOut ? 'timeout' : 'completed' });
 
   if (okCount === 0) {
     console.log('⚠️  [local-mt] Zero successful translations — leaving slices untouched.');

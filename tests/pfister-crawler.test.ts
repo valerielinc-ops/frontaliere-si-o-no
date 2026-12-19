@@ -79,6 +79,26 @@ describe('Pfister crawler parser', () => {
         .toEqual(existingJobs.map(({ url }) => url));
     });
 
+    it('accepts the tenant\'s own single no-vacancies notice in the result container', async () => {
+      const notice = board.replace('<div id="resultLenght"> </div>',
+        '<div id="resultLenght">\n        <div>Zurzeit sind keine Vakanzen verfügbar.</div>\n      </div>');
+      expect(notice).not.toBe(board);
+      stubSource({ initialBoard: notice, freshBoard: notice });
+      const jobs = await fetchAllPfisterJobs({ existingJobs });
+      expect(isAuthoritativeEmptySnapshot(jobs)).toBe(true);
+    });
+
+    it.each([
+      ['another wording', '<div>Keine Treffer.</div>'],
+      ['the notice with extra content', '<div>Zurzeit sind keine Vakanzen verfügbar.</div><div>Mehr</div>'],
+      ['the notice next to a listing row', '<div>Zurzeit sind keine Vakanzen verfügbar.</div><table><tr><td class="position">Stelle</td></tr></table>'],
+      ['the notice with a link', '<div>Zurzeit sind keine Vakanzen verfügbar. <a href="/x">Info</a></div>'],
+    ])('keeps the slice when the result container holds %s', async (_label, inner) => {
+      const changed = board.replace('<div id="resultLenght"> </div>', `<div id="resultLenght">${inner}</div>`);
+      stubSource({ initialBoard: changed, freshBoard: changed });
+      expect(isAuthoritativeEmptySnapshot(await fetchAllPfisterJobs({ existingJobs }))).toBe(false);
+    });
+
     it('re-verifies persisted zero even after the active slice has no jobs', async () => {
       const fetchMock = stubSource();
       expect(isAuthoritativeEmptySnapshot(await fetchAllPfisterJobs({ existingJobs: [] }))).toBe(true);

@@ -21,8 +21,22 @@ import {
   isActiveJobLocaleIndexable,
   isActiveJobLocaleSitemapEligible,
   isActiveJobSitemapEligible,
+  isActiveJobSitemapGroupCandidate,
+  isActiveJobSourceLocaleOnly,
+  pendingTranslationSourceLocale,
+  SOURCE_LOCALE_ONLY_CHANGEFREQ,
   type ActiveJobSitemapCandidate,
+  type ActiveJobSitemapLocale,
 } from '../build-plugins/shared/activeJobSitemapEligibility';
+import {
+  NEW_JOBS_WINDOW_MS,
+  createNewJobsCoverage,
+  formatNewJobsCoverageLog,
+  newJobFirstSeenIso,
+  parseNewJobsSitemapBlocks,
+  renderNewJobsSitemap,
+  renderNewJobsSitemapEntry,
+} from '../scripts/lib/new-jobs-sitemap.mjs';
 
 interface SitemapJob extends ActiveJobSitemapCandidate {
   title?: string;
@@ -227,7 +241,10 @@ describe('sitemap-jobs.xml eligibility filter', () => {
     };
 
     expect(isActiveJobLocaleIndexable(job, 'de', selfCanonicalDecision)).toBe(true);
-    expect(isActiveJobLocaleSitemapEligible(job, 'de', selfCanonicalDecision)).toBe(false);
+    // The Italian group is out, the page in the source language is not.
+    expect(isActiveJobSitemapEligible(job)).toBe(false);
+    expect(isActiveJobLocaleSitemapEligible(job, 'de', selfCanonicalDecision)).toBe(true);
+    expect(isActiveJobLocaleSitemapEligible(job, 'it', selfCanonicalDecision)).toBe(false);
   });
 
   it('does not treat a keywords-only canonical record as prepass source evidence', () => {
@@ -244,5 +261,158 @@ describe('sitemap-jobs.xml eligibility filter', () => {
     expect(resolver).toContain('const canonicalLocale = canonicalLocaleHasSignal(canonicalLocaleRaw)');
     expect(resolver).toContain('cleanItems(canonicalLocale?.keywords, 8)');
     expect(resolver).not.toContain('cleanItems(canonicalLocaleRaw?.keywords, 8)');
+  });
+});
+
+describe('pending translation: only the source-language page is listed', () => {
+  const LOCALES: ActiveJobSitemapLocale[] = ['it', 'en', 'de', 'fr'];
+  const NOW = Date.parse('2026-12-19T18:00:00.000Z');
+  const url = (locale: string) => `https://frontaliereticino.ch/${locale === 'it' ? '' : `${locale}/`}jobs/${locale}-example/`;
+  const decisionFor = (locale: string, overrides: Record<string, unknown> = {}) => ({
+    canonicalUrl: url(locale),
+    effectiveCanonicalUrl: url(locale),
+    hasIndexableRenderedBody: true,
+    sourceDetailWordCount: 50,
+    ...overrides,
+  });
+  /** What the sitemap writer does for a job: one new-jobs row per listed locale. */
+  function listedLocales(job: SitemapJob, decisions: Record<string, unknown> = {}): ActiveJobSitemapLocale[] {
+    if (!isActiveJobSitemapGroupCandidate(job)) return [];
+    return LOCALES.filter((locale) => isActiveJobLocaleSitemapEligible(
+      job,
+      locale,
+      decisionFor(locale, (decisions[locale] as Record<string, unknown>) ?? {}),
+    ));
+  }
+  function newJobsDocument(jobs: Array<{ job: SitemapJob & { firstSeenAt?: string }; decisions?: Record<string, unknown> }>) {
+    const blocks: string[] = [];
+    const coverage = createNewJobsCoverage();
+    for (const { job, decisions } of jobs) {
+      const firstSeen = newJobFirstSeenIso(job, NOW);
+      if (!firstSeen) continue;
+      const locales = listedLocales(job, decisions);
+      if (locales.length === 0) {
+        coverage.record({ listed: false, reason: isActiveJobSitemapGroupCandidate(job) ? 'noIndexableOwnedUrl' : 'thinDescription' });
+        continue;
+      }
+      const sourceLocaleOnly = isActiveJobSourceLocaleOnly(job);
+      // A group of one page has no hreflang annotation; a regular group keeps its mesh.
+      const alternates = sourceLocaleOnly
+        ? []
+        : [
+          ...locales.map((l) => ({ hreflang: l, href: url(l) })),
+          { hreflang: 'x-default', href: url('it') },
+        ];
+      for (const l of locales) blocks.push(renderNewJobsSitemapEntry({ loc: url(l), alternates, lastmod: firstSeen }));
+      coverage.record({ listed: true, sourceLocaleOnly });
+    }
+    return { xml: renderNewJobsSitemap(blocks), coverage: coverage.summary() };
+  }
+  const pendingDe = (firstSeenAt: string): SitemapJob & { firstSeenAt?: string } => ({
+    descriptionByLocale: { it: INDEXABLE_DESC, de: INDEXABLE_DESC },
+    needsRetranslation: true,
+    sourceLang: 'de',
+    firstSeenAt,
+  });
+  const hoursAgo = (h: number) => new Date(NOW - h * 3_600_000).toISOString();
+
+  it('lists the de URL of a de job waiting for translation, in the shard rule and in new-jobs, and no other locale', () => {
+    const job = pendingDe(hoursAgo(10));
+    expect(pendingTranslationSourceLocale(job)).toBe('de');
+    expect(isActiveJobSourceLocaleOnly(job)).toBe(true);
+    expect(listedLocales(job)).toEqual(['de']);
+
+    const { xml, coverage } = newJobsDocument([{ job }]);
+    const locs = parseNewJobsSitemapBlocks(xml).map((b) => /<loc>([^<]+)<\/loc>/.exec(b)![1]);
+    expect(locs).toEqual([url('de')]);
+    // No alternate toward a page whose body is not translated yet: no annotation at all.
+    expect(xml).not.toContain(url('it'));
+    expect(xml).not.toContain(url('en'));
+    expect(xml).not.toContain(url('fr'));
+    expect(xml).not.toContain('hreflang=');
+    expect(coverage).toMatchObject({ inWindow: 1, listed: 1, sourceLocaleOnly: 1 });
+  });
+
+  it('keeps a de job seen more than 72h ago out of new-jobs (the regular shard rule still lists it)', () => {
+    const job = pendingDe(new Date(NOW - NEW_JOBS_WINDOW_MS - 3_600_000).toISOString());
+    expect(listedLocales(job)).toEqual(['de']);
+    expect(newJobsDocument([{ job }]).xml).toBe('');
+  });
+
+  it('works for en and fr sources too, never for the Italian one', () => {
+    for (const sourceLang of ['en', 'fr'] as const) {
+      const job: SitemapJob = { ...pendingDe(hoursAgo(1)), sourceLang, descriptionByLocale: { it: INDEXABLE_DESC, [sourceLang]: INDEXABLE_DESC } };
+      expect(listedLocales(job)).toEqual([sourceLang]);
+    }
+    expect(pendingTranslationSourceLocale({ needsRetranslation: true, sourceLang: 'it' })).toBeNull();
+    expect(pendingTranslationSourceLocale({ needsRetranslation: true })).toBeNull();
+  });
+
+  it('leaves an Italian job unchanged: every indexable locale is listed, Italian first', () => {
+    const job: SitemapJob = { descriptionByLocale: { it: INDEXABLE_DESC }, needsRetranslation: true, sourceLang: 'it' };
+    expect(isActiveJobSourceLocaleOnly(job)).toBe(false);
+    expect(listedLocales(job)).toEqual(['it', 'en', 'de', 'fr']);
+    const translated: SitemapJob = { ...pendingDe(hoursAgo(1)), needsRetranslation: false };
+    expect(listedLocales(translated)).toEqual(['it', 'en', 'de', 'fr']);
+  });
+
+  it('lists nothing when the source-language page is not indexable or not self-canonical', () => {
+    const job = pendingDe(hoursAgo(1));
+    expect(listedLocales(job, { de: { hasIndexableRenderedBody: false, sourceDetailWordCount: 49 } })).toEqual([]);
+    expect(listedLocales(job, { de: { effectiveCanonicalUrl: 'https://frontaliereticino.ch/de/companies/example/' } })).toEqual([]);
+    const { xml, coverage } = newJobsDocument([{ job, decisions: { de: { effectiveCanonicalUrl: url('it') } } }]);
+    expect(xml).toBe('');
+    expect(coverage.excluded).toEqual({ noIndexableOwnedUrl: 1 });
+  });
+
+  it('measures the 50-word floor on the source-language text, never on the Italian copy', () => {
+    const job: SitemapJob = {
+      description: 'x',
+      descriptionByLocale: { de: '', it: INDEXABLE_DESC },
+      needsRetranslation: true,
+      sourceLang: 'de',
+    };
+    const decision = { ...selfCanonicalDecision, hasIndexableRenderedBody: true, sourceDetailWordCount: 0 };
+    expect(isActiveJobSitemapGroupCandidate(job)).toBe(false);
+    expect(isActiveJobLocaleSitemapEligible(job, 'de', decision)).toBe(false);
+    expect(isActiveJobLocaleSitemapEligible({ ...job, description: INDEXABLE_DESC }, 'de', decision)).toBe(true);
+  });
+
+  it('applies the same 50-word floor to the source text', () => {
+    const thin: SitemapJob = { ...pendingDe(hoursAgo(1)), descriptionByLocale: { it: descriptionWithWords(49), de: descriptionWithWords(49) } };
+    expect(isActiveJobSitemapGroupCandidate(thin)).toBe(false);
+    expect(listedLocales(thin)).toEqual([]);
+  });
+
+  it('measure: at least 90% of the eligible jobs seen in the last 72h are listed', () => {
+    const jobs = [
+      ...Array.from({ length: 10 }, (_, i) => ({ job: pendingDe(hoursAgo(i + 1)) })),
+      ...Array.from({ length: 10 }, (_, i) => ({ job: { descriptionByLocale: { it: INDEXABLE_DESC }, firstSeenAt: hoursAgo(i + 1) } as SitemapJob & { firstSeenAt?: string } })),
+      { job: { description: 'short', firstSeenAt: hoursAgo(2) } as SitemapJob & { firstSeenAt?: string } },
+    ];
+    const { coverage } = newJobsDocument(jobs);
+    const eligible = coverage.inWindow - (coverage.excluded.thinDescription ?? 0);
+    expect(eligible).toBe(20);
+    expect(coverage.listed / eligible).toBeGreaterThanOrEqual(0.9);
+    expect(coverage.sourceLocaleOnly).toBe(10);
+    expect(formatNewJobsCoverageLog(coverage)).toBe(
+      '[new-jobs-sitemap] window=72h inWindow=21 eligible=20 listed=20 sourceLocaleOnly=10 excluded={thinDescription:1}',
+    );
+  });
+
+  it('marks the source-only shard entry with a changefreq the regular detail entries never use', () => {
+    expect(SOURCE_LOCALE_ONLY_CHANGEFREQ).toBe('daily');
+  });
+
+  it('wires the writer: group candidate gate, source-only group, no Italian entry for it', () => {
+    const source = readFileSync(new URL('../build-plugins/jobsSeoPagesPlugin.ts', import.meta.url), 'utf8');
+    expect(source).toContain('validJobs.filter(isActiveJobSitemapGroupCandidate)');
+    expect(source).toContain("const sourceLocaleOnly = isActiveJobSourceLocaleOnly(job);");
+    expect(source).toContain('if (sourceLocaleOnly) return \'\';');
+    expect(source).toContain('...(sourceLocaleOnly ? { changefreq: SOURCE_LOCALE_ONLY_CHANGEFREQ } : {})');
+    expect(source).toContain("changefreq: group.changefreq ?? 'weekly'");
+    expect(source).toContain('formatNewJobsCoverageLog(newJobsCoverage.summary(), NEW_JOBS_WINDOW_HOURS)');
+    // The fast lane keeps the Italian-group rule: it never lists a pending source job.
+    expect(source).toMatch(/fastLaneSitemapEntries = activeJobsToRender\.flatMap\(\(job\) => \{\s*if \(!isActiveJobSitemapEligible\(job\)\) return \[\];/);
   });
 });

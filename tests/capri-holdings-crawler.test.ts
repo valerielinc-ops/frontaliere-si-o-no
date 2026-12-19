@@ -21,6 +21,7 @@ import {
   assertUniqueWorkdayPostings,
   classifyCapriFetchAbortKind,
   listSwissJobs,
+  provesCapriBoardHasNoSwissPosting,
   isSwissWorkdayListing,
   resolveWorkdayCity,
   resolveWorkdayLocation,
@@ -28,6 +29,7 @@ import {
   dropCapriFabricatedText,
 } from '../scripts/update-capri-holdings-jobs.mjs';
 import { resolveSwissStructuredAddress } from '../scripts/lib/swiss-structured-address.mjs';
+import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 import {
   resetWorkdayImplicitRateLimitStateForTests,
   WorkdayRateLimitCooldownError,
@@ -697,5 +699,203 @@ describe('Capri Holdings: il nome mostrato è il marchio Michael Kors (owner 202
     expect(isBrandAlias('capri-holdings-michael-kors-versace')).toBe(true);
     expect(canonicalCompanyProfileSlug('Capri Holdings (Michael Kors / Versace)', 'capri-holdings')).toBe('michael-kors');
     expect(companyDisplayIdentityKeys('Capri Holdings (Michael Kors / Versace)')).toEqual(['michael-kors']);
+  });
+});
+
+// Board shape measured on the live tenant (page store of 2026-12-18): the
+// country facet sits inside the `locationMainGroup` group.
+describe('Capri Swiss zero proof', () => {
+  const countries = (rows: Array<[string, number]>) => [{
+    facetParameter: 'locationMainGroup',
+    values: [
+      { facetParameter: 'locationHierarchy1', descriptor: 'Country / Region / Territory', values: rows.map(([descriptor, count], i) => ({ id: `c${i}`, descriptor, count })) },
+      { facetParameter: 'locations', descriptor: 'Office / Store Location', values: [{ id: 'o1', descriptor: 'Store', count: 1 }] },
+    ],
+  }];
+  const foreign: Array<[string, number]> = [['Michael Kors Austria', 1], ['Michael Kors Germany', 1], ['Michael Kors United States of America', 1]];
+  const row = (place: string, extra: string[] = []) => ({
+    title: `Sales Associate ${place}`, externalPath: `/job/${place}/Sales-Associate`, bulletFields: [place, ...extra],
+  });
+  const foreignRows = [row('Berlin'), row('Vienna', ['MK Vienna Graben']), row('Chicago')];
+  const board = (over: Record<string, unknown> = {}) => ({
+    site: 'Michael_Kors', declaredTotal: 3, fetched: 3, identifiable: 3, facets: countries(foreign), rows: foreignRows, laterFacets: [], ...over,
+  });
+
+  it('proves zero for a fully enumerated board whose country facet has no Switzerland', () => {
+    expect(provesCapriBoardHasNoSwissPosting(board())).toBe(true);
+    expect(provesCapriBoardHasNoSwissPosting(board({
+      facets: countries([...foreign, ['Michael Kors Switzerland', 0]]),
+    }))).toBe(true);
+  });
+
+  it('proves a board that states zero postings with an explicit empty country facet', () => {
+    const emptyFacet = [{ facetParameter: 'locationHierarchy1', values: [] }];
+    expect(provesCapriBoardHasNoSwissPosting({ declaredTotal: 0, fetched: 0, identifiable: 0, facets: emptyFacet })).toBe(true);
+    expect(provesCapriBoardHasNoSwissPosting({
+      declaredTotal: 0, fetched: 0, identifiable: 0, rows: [], facets: [{ facetParameter: 'locationMainGroup', values: emptyFacet }],
+    })).toBe(true);
+  });
+
+  it.each([
+    ['no facet', { facets: [] }],
+    ['a facet that still lists a country', { facets: countries([['Michael Kors Germany', 0]]) }],
+    ['a row on a zero board', { rows: [row('Berlin')], facets: [{ facetParameter: 'locationHierarchy1', values: [] }] }],
+    ['rows read on a zero board', { fetched: 1, facets: [{ facetParameter: 'locationHierarchy1', values: [] }] }],
+  ])('does not prove a zero board with %s', (_label, over) => {
+    expect(provesCapriBoardHasNoSwissPosting({ declaredTotal: 0, fetched: 0, identifiable: 0, ...over } as never)).toBe(false);
+  });
+
+  it('stamps the crawler when every query returns a zero total with the explicit empty country facet', async () => {
+    const facets = [{ facetParameter: 'locationHierarchy1', values: [] }];
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ total: 0, jobPostings: [], facets }), { status: 200 })));
+    expect(isAuthoritativeEmptySnapshot(await fetchCapriHoldingsJobs())).toBe(true);
+  });
+
+  it('refuses a duplicated country facet, even when the first node is clean', () => {
+    const dup = (values: unknown[]) => ({ facetParameter: 'locationHierarchy1', values });
+    expect(provesCapriBoardHasNoSwissPosting({
+      declaredTotal: 1, fetched: 1, identifiable: 1, rows: [{}],
+      facets: [dup([{ descriptor: 'Italy', count: 1 }]), dup([{ descriptor: 'Switzerland', count: 1 }])],
+    } as never)).toBe(false);
+    expect(provesCapriBoardHasNoSwissPosting({
+      declaredTotal: 0, fetched: 0, identifiable: 0, rows: [],
+      facets: [dup([]), dup([{ descriptor: 'Switzerland', count: 1 }])],
+    } as never)).toBe(false);
+    // Nested under different groups counts as a duplicate too.
+    expect(provesCapriBoardHasNoSwissPosting({
+      declaredTotal: 1, fetched: 1, identifiable: 1, rows: [{}],
+      facets: [
+        { facetParameter: 'locationMainGroup', values: [dup([{ descriptor: 'Italy', count: 1 }])] },
+        { facetParameter: 'otherGroup', values: [dup([{ descriptor: 'Italy', count: 1 }])] },
+      ],
+    } as never)).toBe(false);
+  });
+
+  it('accepts an empty facets array on later pages and a roll-up that explains the overrun', () => {
+    expect(provesCapriBoardHasNoSwissPosting(board({ laterFacets: [[], []] }))).toBe(true);
+    expect(provesCapriBoardHasNoSwissPosting(board({
+      laterFacets: [countries(foreign)],
+    }))).toBe(true);
+    expect(provesCapriBoardHasNoSwissPosting(board({
+      rows: [row('Berlin'), row('3 Locations', ['MK Metzingen']), row('Chicago')],
+      facets: countries([...foreign, ['Michael Kors Italy', 1]]),
+    }))).toBe(true);
+  });
+
+  it.each([
+    ['a Swiss country with postings', board({ facets: countries([...foreign, ['Michael Kors Switzerland', 2]]) })],
+    ['a Schweiz label with postings', board({ facets: countries([...foreign, ['Schweiz', 1]]) })],
+    ['a missing facet', board({ facets: [] })],
+    ['another facet name', board({ facets: [{ facetParameter: 'locationHierarchy2', values: [{ id: 'x', descriptor: 'Berlin', count: 3 }] }] })],
+    ['counts that cannot cover the board', board({ facets: countries([['Michael Kors Austria', 1]]) })],
+    ['a facet value without a numeric count', board({ facets: countries([...foreign, ['Michael Kors Italy', null as unknown as number]]) })],
+    ['a Swiss candidate row masked by an Italia/count=2 facet', board({
+      declaredTotal: 2, fetched: 2, identifiable: 2,
+      rows: [row('Mendrisio', ['Switzerland']), row('Milan')], facets: countries([['Italia', 2]]),
+    })],
+    ['a Swiss place without a country, masked by a foreign facet', board({
+      declaredTotal: 2, fetched: 2, identifiable: 2,
+      rows: [row('Lugano'), row('Milan')], facets: countries([['Italia', 2]]),
+    })],
+    ['a count-only leaf on a one-row board', board({
+      declaredTotal: 1, fetched: 1, identifiable: 1, rows: [row('Berlin')],
+      facets: [{ facetParameter: 'locationHierarchy1', values: [{ id: 'c0', count: 1 }] }],
+    })],
+    ['a blank facet label', board({ facets: countries([['  ', 3]]) })],
+    ['facet counts exceeding the total without a roll-up to explain them', board({ facets: countries([...foreign, ['Michael Kors Italy', 1]]) })],
+    ['a facet count above the board total', board({ facets: countries([['Michael Kors Germany', 4]]) })],
+    ['a later page whose facet lists Switzerland', board({ laterFacets: [countries([...foreign, ['Michael Kors Switzerland', 1]])] })],
+    ['a later page whose facet counts differ', board({ laterFacets: [countries([['Michael Kors Austria', 1], ['Michael Kors Germany', 1], ['Michael Kors United States of America', 2]])] })],
+    ['a later page with facets but no country facet', board({ laterFacets: [[{ facetParameter: 'remoteType', values: [{ id: 'r', descriptor: 'Remote', count: 1 }] }]] })],
+    ['rows missing from the evidence', board({ rows: foreignRows.slice(0, 2) })],
+    ['a partial enumeration', board({ fetched: 2 })],
+    ['a posting without identity', board({ identifiable: 2 })],
+    ['an empty board', board({ declaredTotal: 0, fetched: 0, identifiable: 0 })],
+    ['no board evidence', undefined],
+  ])('does not prove zero with %s', (_label, evidence) => {
+    expect(provesCapriBoardHasNoSwissPosting(evidence as never)).toBe(false);
+  });
+
+  function stubBoard({ facets = countries(foreign), swissInTitle = false } = {}) {
+    const postings = [['Berlin', 'R1'], ['Vienna', 'R2'], ['Chicago', 'R3']].map(([city, id]) => ({
+      title: `Sales Associate ${id}`, externalPath: `/job/${city}/Sales-Associate_${id}`, locationsText: undefined, bulletFields: [swissInTitle && id === 'R1' ? 'Mendrisio' : city, id],
+    }));
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
+      if (!String(url).endsWith('/jobs')) {
+        return new Response(JSON.stringify({ jobPostingInfo: { title: 'Sales Associate', location: 'Berlin', country: { alpha2Code: 'DE', descriptor: 'Germany' }, jobDescription: 'x', timeType: 'Full time' } }), { status: 200 });
+      }
+      const { searchText } = JSON.parse(String(init?.body || '{}'));
+      return new Response(JSON.stringify(searchText === ''
+        ? { total: 3, jobPostings: postings, facets }
+        : { total: 0, jobPostings: [], facets }), { status: 200 });
+    }));
+  }
+
+  it('stamps the zero of the crawler when the whole board is foreign and the facet agrees', async () => {
+    stubBoard();
+    const jobs = await fetchCapriHoldingsJobs();
+    expect(jobs).toHaveLength(0);
+    expect(isAuthoritativeEmptySnapshot(jobs)).toBe(true);
+  });
+
+  it('does not read any detail when the facet settles the board, even for unclassified rows', async () => {
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (!String(url).endsWith('/jobs')) throw new Error(`Unexpected detail request ${url}`);
+      const { searchText } = JSON.parse(String(init?.body || '{}'));
+      return new Response(JSON.stringify(searchText === ''
+        ? {
+          total: 3,
+          jobPostings: ['Houston Metro', 'Metzingen', '3 Locations'].map((place, i) => ({
+            title: `Sales Associate ${i}`, externalPath: `/job/x/Sales-Associate_${i}`, bulletFields: [place, `R${i}`],
+          })),
+          facets: countries(foreign),
+        }
+        : { total: 0, jobPostings: [], facets: countries(foreign) }), { status: 200 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const jobs = await fetchCapriHoldingsJobs();
+    expect(isAuthoritativeEmptySnapshot(jobs)).toBe(true);
+    expect(fetchMock.mock.calls.every(([url]) => String(url).endsWith('/jobs'))).toBe(true);
+  });
+
+  function stubPagedBoard(laterFacets: unknown[]) {
+    const rows = Array.from({ length: 21 }, (_, i) => ({
+      title: `Sales Associate ${i}`, externalPath: `/job/Berlin/Sales-Associate_${i}`, bulletFields: ['Berlin', `R${i}`],
+    }));
+    const firstFacets = countries([['Michael Kors Germany', 21]]);
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
+      if (!String(url).endsWith('/jobs')) throw new Error(`Unexpected detail request ${url}`);
+      const { searchText, offset } = JSON.parse(String(init?.body || '{}'));
+      if (searchText !== '') return new Response(JSON.stringify({ total: 0, jobPostings: [], facets: firstFacets }), { status: 200 });
+      return new Response(JSON.stringify(offset === 0
+        ? { total: 21, jobPostings: rows.slice(0, 20), facets: firstFacets }
+        // Workday repeats total 0 and an empty facets array on later pages.
+        : { total: 0, jobPostings: rows.slice(20), facets: laterFacets }), { status: 200 });
+    }));
+  }
+
+  it('stamps a paginated board when later pages carry the usual empty facets', async () => {
+    stubPagedBoard([]);
+    expect(isAuthoritativeEmptySnapshot(await fetchCapriHoldingsJobs())).toBe(true);
+  });
+
+  it('does not stamp when a later page reports Switzerland and the total is unchanged', async () => {
+    stubPagedBoard(countries([['Michael Kors Germany', 20], ['Michael Kors Switzerland', 1]]));
+    const jobs = await fetchCapriHoldingsJobs();
+    expect(jobs).toHaveLength(0);
+    expect(isAuthoritativeEmptySnapshot(jobs)).toBe(false);
+  });
+
+  it('keeps the stored slice when the board facet is missing', async () => {
+    stubBoard({ facets: [] });
+    const jobs = await fetchCapriHoldingsJobs();
+    expect(jobs).toHaveLength(0);
+    expect(isAuthoritativeEmptySnapshot(jobs)).toBe(false);
+  });
+
+  it('keeps the stored slice when the facet lists Switzerland even if no Swiss row survives', async () => {
+    stubBoard({ facets: countries([...foreign, ['Michael Kors Switzerland', 1]]) });
+    const jobs = await fetchCapriHoldingsJobs();
+    expect(isAuthoritativeEmptySnapshot(jobs)).toBe(false);
   });
 });

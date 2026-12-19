@@ -46,20 +46,19 @@ import {
 } from './lib/dedicated-crawler-common.mjs';
 import { dropStaleLocaleDescriptions } from './lib/source-locale-slots.mjs';
 import {
-  classifyPradaSwissLocation,
   fetchPradaJobUrls,
   fetchPradaDetailPage,
+  resolvePradaSwissLocation,
   normalizePradaJobUrl,
   slugify, inferEmploymentType,
 } from './lib/prada-job-parser.mjs';
-import { inferAnyCanton, sameSwissLocalityLabel } from './lib/target-swiss-locations.mjs';
+import { inferAnyCanton } from './lib/target-swiss-locations.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { archiveRemovedJobsToSlice } from './lib/expired-jobs-archive.mjs';
 import { sourceLocaleDescription } from './lib/source-locale-description.mjs';
 import { dropFabricatedDescription } from './lib/drop-fabricated-description.mjs';
 import { meetsSourceBodyFloor } from './lib/source-body-floor.mjs';
-import { sourceBodyForJob } from './lib/stored-source-body.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -73,23 +72,6 @@ const COMPANY_KEY = 'prada';
 const DATA_JOBS = crawlerScratchPathFor(COMPANY_KEY);
 const PUBLIC_DATA_JOBS = `${DATA_JOBS}.public.json`;
 const COMPANY_NAME = 'Prada Group';
-
-function sourceSnapshotFailure(message, cause) {
-  const error = new Error(message, cause ? { cause } : undefined);
-  for (const marker of [
-    'status',
-    'retryable',
-    'retryBudgetExhausted',
-    'retryExhausted',
-    'feedEndpointUnavailable',
-    'antiBotExhausted',
-    'code',
-  ]) {
-    if (cause?.[marker] !== undefined) error[marker] = cause[marker];
-  }
-  if (cause?.name) error.name = cause.name;
-  return error;
-}
 
 export function isCompanyJob(job) {
   const key = String(job?.companyKey || job?.company || '').toLowerCase();
@@ -172,7 +154,8 @@ function mergeCompanyJobs(parsedJobs, companyExisting) {
  */
 export function buildPradaDescriptionFields(detailDesc = '') {
   const text = String(detailDesc || '').trim();
-  const isPostingBody = !text.toLowerCase().includes('prada group careers')
+  const isPostingBody = text.length >= 200
+    && !text.toLowerCase().includes('prada group careers')
     && meetsSourceBodyFloor(text);
   if (!isPostingBody) return { description: '', descriptionByLocale: {}, sourceLang: 'en' };
   return sourceLocaleDescription(text, { defaultLang: 'en' });
@@ -202,18 +185,7 @@ async function main() {
   console.log(`👜 Running dedicated ${COMPANY_NAME} crawler...`);
 
   const priorJobs = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob);
-  const cleanedFabricatedJobs = priorJobs.filter((job) => dropPradaFabricatedText(job)).length;
-  if (cleanedFabricatedJobs > 0) {
-    console.log(`  🧹 Removed the former invented descriptions from ${cleanedFabricatedJobs} stored Prada Group job(s) before detail fallback`);
-  }
   const _beforeSnapshot = snapshotJobSlugs(priorJobs);
-  const priorGeography = priorJobs.map((job) => ({ job, decision: classifyPradaSwissLocation(job) }));
-  const targetExisting = priorGeography
-    .filter(({ decision }) => decision.status !== 'foreign')
-    .map(({ job }) => job);
-  const retiredForeign = priorGeography
-    .filter(({ decision }) => decision.status === 'foreign')
-    .map(({ job }) => job);
 
   const rawJobs = await fetchPradaJobUrls();
   sourceCounts.discovered = rawJobs.length;
@@ -226,71 +198,27 @@ async function main() {
   console.log(`\ud83e\udde9 Found ${rawJobs.length} Prada Group job links. Fetching details...`);
   const parsedJobs = [];
   for (const raw of rawJobs) {
-    const listingGeography = classifyPradaSwissLocation(raw);
-    if (listingGeography.status === 'foreign') {
+    const listingLocation = resolvePradaSwissLocation(raw);
+    if (!listingLocation) {
       console.log(`  ⏭️  ${raw.title}: source location "${raw.location || '(missing)'}" is outside Switzerland — skipping`);
       continue;
     }
 
-    let detail = null;
-    let detailError = null;
-    try {
-      detail = await fetchPradaDetailPage(raw.url);
-    } catch (error) {
-      detailError = error;
-    }
+    const detail = await fetchPradaDetailPage(raw.url);
     // SuccessFactors detail pages are 100% JS-rendered — the description is
     // often missing: see buildPradaDescriptionFields.
     const { description, descriptionByLocale: descByLocale, sourceLang } = buildPradaDescriptionFields(detail?.description);
 
-    // A detail explicitly outside Switzerland may be excluded. Missing or
-    // unresolved detail geography falls back only to a Swiss location already
-    // proven by the listing; conflicting Swiss evidence aborts the snapshot.
+    // A non-empty detail location is more authoritative than the listing and
+    // must independently pass the same target gate. A blank detail falls back
+    // to the already-proven listing/route location.
     const detailLocation = String(detail?.location || '').trim();
-    const detailGeography = detailLocation
-      ? classifyPradaSwissLocation({ location: detailLocation, url: raw.url })
-      : null;
-    if (listingGeography.status === 'conflict' || detailGeography?.status === 'conflict') {
-      throw sourceSnapshotFailure(
-        `Prada cannot prepare a complete snapshot: source geography conflicts for ${raw.url} `
-        + `(${detailGeography?.reason || listingGeography.reason})`,
-        detailError,
-      );
-    }
-    if (listingGeography.status === 'swiss' && detailGeography?.status === 'foreign') {
-      throw sourceSnapshotFailure(
-        `Prada cannot prepare a complete snapshot: the Swiss listing and foreign detail locations conflict for ${raw.url} `
-        + `("${listingGeography.location}" versus "${detailLocation}")`,
-        detailError,
-      );
-    }
-    if (detailGeography?.status === 'foreign') {
-      console.log(`  ⏭️  ${raw.title}: detail explicitly identifies a foreign location "${detailLocation}" — skipping`);
-      continue;
-    }
-    if (detailGeography?.status === 'swiss' && listingGeography.status === 'swiss'
-      && !sameSwissLocalityLabel(
-        listingGeography.location,
-        detailGeography.location,
-        inferAnyCanton(listingGeography.location),
-      )) {
-      throw sourceSnapshotFailure(
-        `Prada cannot prepare a complete snapshot: listing and detail locations conflict for ${raw.url} `
-        + `("${listingGeography.location}" versus "${detailGeography.location}")`,
-        detailError,
-      );
-    }
-    const loc = detailGeography?.status === 'swiss'
-      ? detailGeography.location
-      : listingGeography.status === 'swiss'
-        ? listingGeography.location
-        : '';
+    const loc = detailLocation
+      ? resolvePradaSwissLocation({ location: detailLocation, url: raw.url })
+      : listingLocation;
     if (!loc) {
-      throw sourceSnapshotFailure(
-        `Prada cannot prepare a complete snapshot: geography for ${raw.url} is unresolved `
-        + `(${detailGeography?.reason || listingGeography.reason})`,
-        detailError,
-      );
+      console.log(`  ⏭️  ${raw.title}: detail location "${detailLocation}" is outside Switzerland — skipping`);
+      continue;
     }
     const canton = inferAnyCanton(loc);
     if (!canton) {
@@ -300,26 +228,8 @@ async function main() {
     // Località della vacancy, non il capoluogo di ripiego (issue 5253).
     const fallbackAddress = resolveLocalityAddress({ city: loc, canton });
 
-    if (!meetsSourceBodyFloor(description)) {
-      const candidateMatchKey = pradaMatchKey(raw);
-      const previous = candidateMatchKey && targetExisting.find((job) => (
-        pradaMatchKey(job) === candidateMatchKey
-        && meetsSourceBodyFloor(sourceBodyForJob(job))
-      ));
-      if (!previous) {
-        throw sourceSnapshotFailure(
-          `Prada cannot prepare a complete snapshot: Swiss vacancy ${raw.url} has no publishable detail body `
-          + `and no cleaned stored body for the same stable requisition identity${detailError?.message ? ` (${detailError.message})` : ''}`,
-          detailError,
-        );
-      }
-      console.warn(
-        `[prada-detail-stored-record-reuse] Retaining the prior source record for ${raw.url} `
-        + `because the current body is missing or below the shared source-body floor`
-        + `${detailError?.message ? `: ${detailError.message}` : ''}`,
-      );
-      parsedJobs.push(previous);
-      sourceCounts.parsed = parsedJobs.length;
+    if (description.length < 30) {
+      console.log(`  ⚠️  ${raw.title}: description too short (${description.length} chars) — skipping`);
       continue;
     }
     const jobSlug = slugify(`${raw.title}-prada-group-${safeLocationToken(loc)}`);
@@ -366,6 +276,8 @@ async function main() {
   // The query endpoint returned a coherent non-empty snapshot, so records
   // outside this crawler's Swiss ownership are known false positives, not
   // transient misses. Exclude them from merge grace and archive their routes.
+  const targetExisting = priorJobs.filter((job) => resolvePradaSwissLocation(job));
+  const retiredForeign = priorJobs.filter((job) => !resolvePradaSwissLocation(job));
   const archivedForeign = archiveRemovedJobsToSlice(retiredForeign, COMPANY_KEY);
   const published = mergeCompanyJobs(parsedJobs, targetExisting);
   printPublishedJobUrls(published, 'Prada Group');

@@ -157,7 +157,7 @@ describe('locale-router expired job R2 soft landings', () => {
 
     expect(response.status).toBe(404);
     expect(response.headers.get('Retry-After')).toBeNull();
-    expect(response.headers.get('Cache-Control')).toContain('s-maxage=7200');
+    expect(response.headers.get('Cache-Control')).toContain('s-maxage=300');
     expect(await response.text()).toContain('Job not found');
     expect(fetchedPaths.some((path) => path.startsWith('cdn.frontaliereticino.ch/job-canon/'))).toBe(false);
   });

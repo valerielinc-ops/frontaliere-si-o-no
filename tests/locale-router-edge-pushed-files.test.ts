@@ -16,6 +16,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // @ts-expect-error — plain JS Worker module, no type declarations.
 import worker, {
   EDGE_PUSHED_FILES,
+  NEWS_CANDIDATES_CDN_KEY,
+  isCompleteSitemapDocument,
   NEWS_SITEMAP_WINDOW_HOURS,
   pruneNewsSitemapToWindow,
   resolveEdgePushedFileEntry,
@@ -781,6 +783,156 @@ describe('sitemap-news window at the edge (SEO audit 2026-10-31: 40 of 56 URLs p
   it('applies the same window as the writers', async () => {
     const { NEWS_SITEMAP_WINDOW_HOURS: writers } = await import('../data/news-sitemap-whitelist');
     expect(NEWS_SITEMAP_WINDOW_HOURS).toBe(writers);
+  });
+});
+
+describe('sitemap-news.xml is served from the corpus candidates (corpus left GitHub; sync workflow disabled)', () => {
+  const PATH = '/sitemap-news.xml';
+  const H = 3_600_000;
+  const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
+  const block = (loc: string, published: string) =>
+    `  <url>\n    <loc>${loc}</loc>\n    <news:news><news:publication_date>${published}</news:publication_date></news:news>\n  </url>\n\n`;
+  const sitemap = (...blocks: string[]) =>
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n\n${blocks.join('')}</urlset>\n`;
+  const locs = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+
+  // The R2 copy frozen empty on 2026-12-08 and the corpus candidates are two
+  // different CDN keys: the mock answers each by its exact key.
+  function mockSources(opts: { candidates?: { status: number; body?: string }; pushed?: { status: number; body?: string }; origin?: string }): string[] {
+    const asked: string[] = [];
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+      const u = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+      if (u.endsWith(NEWS_CANDIDATES_CDN_KEY)) {
+        asked.push('candidates');
+        return new Response(opts.candidates?.body ?? '', { status: opts.candidates?.status ?? 404 });
+      }
+      if (u.endsWith('/edge/sitemap-news.xml')) {
+        asked.push('pushed');
+        return new Response(opts.pushed?.body ?? '', { status: opts.pushed?.status ?? 404 });
+      }
+      asked.push('origin');
+      return new Response(opts.origin ?? 'origin-body', { status: 200 });
+    });
+    return asked;
+  }
+
+  it('reads the key the corpus publisher writes under articles-api, not a second copy', () => {
+    expect(NEWS_CANDIDATES_CDN_KEY).toBe('/edge/articles-api/sitemap-news-candidates.xml');
+    // the pushed entry stays registered: it is the fallback and the wrangler route
+    expect(EDGE_PUSHED_FILES[PATH]?.cdnKey).toBe('/edge/sitemap-news.xml');
+  });
+
+  it('serves the last 48 hours of the candidates even when the pushed copy is the empty urlset', async () => {
+    const asked = mockSources({
+      candidates: {
+        status: 200,
+        body: sitemap(
+          block('https://frontaliereticino.ch/articoli-frontaliere/a/', ago(5 * H)),
+          block('https://frontaliereticino.ch/en/cross-border-articles/a/', ago(5 * H)),
+          block('https://frontaliereticino.ch/articoli-svizzera/b/', ago(47 * H)),
+          block('https://frontaliereticino.ch/articoli-svizzera/old/', ago(49 * H)),
+        ),
+      },
+      pushed: { status: 200, body: sitemap() },
+    });
+
+    const res = await worker.fetch(new Request(`${APEX}${PATH}`), {}, ctx);
+    const xml = await res.text();
+
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Content-Type')).toBe('application/xml; charset=utf-8');
+    expect(locs(xml)).toEqual([
+      'https://frontaliereticino.ch/articoli-frontaliere/a/',
+      'https://frontaliereticino.ch/en/cross-border-articles/a/',
+      'https://frontaliereticino.ch/articoli-svizzera/b/',
+    ]);
+    expect(asked).toEqual(['candidates']);
+  });
+
+  it('serves a valid empty urlset on a quiet day instead of the stale pushed copy', async () => {
+    mockSources({
+      candidates: { status: 200, body: sitemap(block('https://frontaliereticino.ch/articoli-frontaliere/old/', ago(60 * H))) },
+      pushed: { status: 200, body: sitemap(block('https://frontaliereticino.ch/articoli-frontaliere/stale/', ago(1 * H))) },
+    });
+
+    const xml = await (await worker.fetch(new Request(`${APEX}${PATH}`), {}, ctx)).text();
+
+    expect(locs(xml)).toEqual([]);
+    expect(xml).toContain('<urlset');
+  });
+
+  it('falls back to the pushed copy when the candidates are missing or are not a sitemap', async () => {
+    const complete = sitemap(block('https://frontaliereticino.ch/articoli-frontaliere/c/', ago(1 * H)));
+    const cases = [
+      { status: 404 },
+      { status: 503 },
+      { status: 200, body: '{"error":"truncated"}' },
+      { status: 200, body: '<?xml version="1.0"?>\n<urlset' },
+      { status: 200, body: '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' },
+      // cut in the middle of a <url> block
+      { status: 200, body: complete.slice(0, complete.indexOf('<news:publication_date>') + 10) },
+      // every block intact but the closing tag lost
+      { status: 200, body: complete.replace('</urlset>\n', '') },
+    ];
+    for (const candidates of cases) {
+      vi.restoreAllMocks();
+      const asked = mockSources({
+        candidates,
+        pushed: { status: 200, body: sitemap(block('https://frontaliereticino.ch/articoli-frontaliere/p/', ago(2 * H))) },
+      });
+
+      const xml = await (await worker.fetch(new Request(`${APEX}${PATH}`), {}, ctx)).text();
+
+      expect(locs(xml)).toEqual(['https://frontaliereticino.ch/articoli-frontaliere/p/']);
+      expect(asked).toEqual(['candidates', 'pushed']);
+    }
+  });
+
+  it('accepts only an opened and closed urlset: a quiet-day document passes, a truncated one does not', () => {
+    expect(isCompleteSitemapDocument('<urlset></urlset>')).toBe(true);
+    expect(isCompleteSitemapDocument(sitemap())).toBe(true);
+    expect(isCompleteSitemapDocument(`${sitemap(block('https://x/a/', ago(H)))}\n  \n`)).toBe(true);
+    expect(isCompleteSitemapDocument('<urlset')).toBe(false);
+    expect(isCompleteSitemapDocument('<urlset xmlns="x">\n<url><loc>https://x/a/</loc>')).toBe(false);
+    expect(isCompleteSitemapDocument('</urlset>')).toBe(false);
+    expect(isCompleteSitemapDocument('')).toBe(false);
+  });
+
+  it('serves an empty <urlset></urlset> candidate as a quiet day without touching the pushed copy', async () => {
+    const asked = mockSources({
+      candidates: { status: 200, body: '<urlset></urlset>' },
+      pushed: { status: 200, body: sitemap(block('https://frontaliereticino.ch/articoli-frontaliere/stale/', ago(1 * H))) },
+    });
+
+    const res = await worker.fetch(new Request(`${APEX}${PATH}`), {}, ctx);
+
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe('<urlset></urlset>');
+    expect(asked).toEqual(['candidates']);
+  });
+
+  it('falls open to the origin passthrough when neither source can be read', async () => {
+    const asked = mockSources({ candidates: { status: 404 }, pushed: { status: 404 }, origin: 'origin-served' });
+
+    const res = await worker.fetch(new Request(`${APEX}${PATH}`), {}, ctx);
+
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe('origin-served');
+    expect(asked).toEqual(['candidates', 'pushed', 'origin']);
+  });
+
+  it('does not change how any other pushed file is read', async () => {
+    const asked = mockSources({ candidates: { status: 200, body: sitemap() } });
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+      const u = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+      asked.push(u);
+      return u.includes('/edge/sitemap-blog.xml') ? new Response('<xml>blog</xml>', { status: 200 }) : new Response('origin', { status: 200 });
+    });
+
+    const res = await worker.fetch(new Request(`${APEX}/sitemap-blog.xml`), {}, ctx);
+
+    expect(await res.text()).toBe('<xml>blog</xml>');
+    expect(asked.some((u) => u.includes('sitemap-news-candidates'))).toBe(false);
   });
 });
 

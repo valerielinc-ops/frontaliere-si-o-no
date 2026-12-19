@@ -696,13 +696,30 @@ export function splitPrivateUnsubParams(searchParams) {
 
 // Edge-cache TTLs for shard pages. Two layers, deliberately different:
 //
-//   ORIGIN_CACHE_TTL (2h) — the positive-status TTL in
-//   `cf.cacheTtlByStatus` on the origin fetch: CF caches the ORIGIN response
-//   (tiered/cross-colo) so repeat misses don't re-contact
-//   GitHub Pages. Kept at 2h because with cacheEverything it also negative-
-//   caches origin 404s: a page that flips 404→200 on deploy may serve a
-//   cached 404 from an already-probed colo for up to this TTL, and deploys
-//   land 2-3×/day — 2h bounds that staleness window.
+//   ORIGIN_CACHE_TTL (2h) — the 2xx/3xx TTL in `cf.cacheTtlByStatus` on the
+//   origin fetch: CF caches the ORIGIN response (tiered/cross-colo) so repeat
+//   misses don't re-contact GitHub Pages. 5xx are never stored.
+//
+//   JOB_SHARD_NEGATIVE_TTL (5 min) — the 4xx TTL of the same fetch for the
+//   job shards. With cacheEverything an origin 404 is cached too, and a job
+//   page is requested BEFORE it exists: the dataset and the job-canon map reach
+//   the CDN ahead of the shard push, so a client that follows them hits the
+//   origin while Pages still answers 404. At the old 2h a colo kept that 404
+//   (or the 301 to the hub derived from it) for two hours while other colos
+//   already served 200 — on 2026-12-19 Googlebot, always in ATL, got 404/301
+//   for seven Ticino ads until 16:12Z although the pages were live from
+//   14:26Z. 5 min bounds that window. The price: URLs that are really dead
+//   (about 51k requests/day, see NOT_FOUND_CACHE_CONTROL) reach GitHub Pages
+//   again every 5 min per colo instead of every 2 h — at most that order of
+//   magnitude per day, to be re-measured on the `edgeWorkerFetch` 404 logs.
+//   Articles use their own, shorter ARTICLE_SHARD_NEGATIVE_TTL (60 s).
+//
+//   No other layer the Worker controls may hold a job-URL 404, or the 301 to
+//   the hub that recoverExpiredJobToCantonRoot derives from it, longer than
+//   JOB_SHARD_NEGATIVE_TTL: the Cache API alias entry
+//   (JOB_ALIAS_NEGATIVE_CACHE_TTL) and the Cache-Control of those responses
+//   (JOB_NOT_FOUND_CACHE_CONTROL) are tied to it, and
+//   tests/locale-router-job-negative-ttl.test.ts fails if any exceeds 300 s.
 //
 //   CACHE_MAX_AGE (6h) — `max-age`/`s-maxage` stamped on the 200 responses we
 //   return. CORRECTION (2026-06-11, vs the #1865 rationale): this does NOT
@@ -745,7 +762,8 @@ function publicOriginCacheOptions(ttl, negativeTtl = ttl) {
   };
 }
 
-const SHARD_ORIGIN_FETCH_CF = publicOriginCacheOptions(ORIGIN_CACHE_TTL);
+export const JOB_SHARD_NEGATIVE_TTL = 300; // 5 min — see the TTL block above
+const SHARD_ORIGIN_FETCH_CF = publicOriginCacheOptions(ORIGIN_CACHE_TTL, JOB_SHARD_NEGATIVE_TTL);
 const ARTICLE_SHARD_NEGATIVE_TTL = 60;
 const ARTICLE_SHARD_ORIGIN_FETCH_CF = publicOriginCacheOptions(ORIGIN_CACHE_TTL, ARTICLE_SHARD_NEGATIVE_TTL);
 
@@ -757,7 +775,17 @@ const ARTICLE_SHARD_ORIGIN_FETCH_CF = publicOriginCacheOptions(ORIGIN_CACHE_TTL,
 // re-invokes the Worker. s-maxage lets the edge absorb repeats; short
 // browser max-age so a human who lands on a just-published URL that
 // transiently 404'd retries fresh soon after.
+//
+// NOT_FOUND_CACHE_CONTROL keeps the long s-maxage for decisions that do not
+// flip on a deploy (410 Gone, retirements). Everything the shard 404 chain
+// derives from an origin 404 of a job URL — the 404 itself and the 301s to a
+// successor or to the hub — uses JOB_NOT_FOUND_CACHE_CONTROL instead, so a
+// downstream cache cannot outlive the origin's JOB_SHARD_NEGATIVE_TTL (see the
+// TTL block above). The Worker runs before the zone cache, so the shorter
+// s-maxage does not add Worker invocations: it only reaches proxies.
 const NOT_FOUND_CACHE_CONTROL = 'public, max-age=300, s-maxage=7200';
+export const JOB_NOT_FOUND_CACHE_CONTROL =
+  `public, max-age=${JOB_SHARD_NEGATIVE_TTL}, s-maxage=${JOB_SHARD_NEGATIVE_TTL}`;
 
 // Freehire-grade Edge Cache Policies (sub-50ms TTFB on Cloudflare PoPs)
 export const JOB_DETAIL_CACHE_CONTROL = 'public, max-age=0, s-maxage=86400, stale-while-revalidate=86400';
@@ -987,13 +1015,15 @@ const CANTON_ROOT_GUARD_TIMEOUT_MS = 2000;
 // GET (not HEAD) to match every other origin-fetch's caching convention in
 // this file; the body is never read. Edge-cached via cacheEverything so many
 // orphans that share one canton root (e.g. several pruned company hubs in the
-// same canton) cost a single origin round trip. ORIGIN_CACHE_TTL (2 h) reused
-// for the same reason it exists elsewhere: bounds a 404-vs-200 flip around a
-// deploy without inventing a parallel TTL knob.
+// same canton) cost a single origin round trip. ORIGIN_CACHE_TTL (2 h) holds a
+// 200; a 404 is held only JOB_SHARD_NEGATIVE_TTL. This is the same cache entry
+// the page itself is later served from (same origin URL), so a probe that hits
+// a successor or hub page before it is published must not leave a 2 h 404
+// behind for the real request.
 // `probe`, when given, receives why the answer was 'unavailable' (log only).
 async function redirectTargetAvailability(pathname, origin, probe = null) {
   return probeAvailability(new URL(pathname, `https://${origin}`), {
-    cf: publicOriginCacheOptions(ORIGIN_CACHE_TTL),
+    cf: publicOriginCacheOptions(ORIGIN_CACHE_TTL, JOB_SHARD_NEGATIVE_TTL),
   }, probe);
 }
 
@@ -1093,7 +1123,7 @@ function logJobCanonMarkerUnavailable(outcome) {
 const MAP_FETCH_TIMEOUT_MS = 2000;
 const JOB_CANON_CACHE_TTL = 21600; // 6 h — map changes only on deploy
 const JOB_ALIAS_REDIRECT_CACHE_TTL = 86400; // 24 h — verified slug mappings are stable
-const JOB_ALIAS_NEGATIVE_CACHE_TTL = 600; // 10 min — unknown slugs can appear in a later deploy
+const JOB_ALIAS_NEGATIVE_CACHE_TTL = JOB_SHARD_NEGATIVE_TTL; // 5 min — never longer than the origin 404 it mirrors
 const JOB_ALIAS_CACHE_KEY_PREFIX = '/__worker-cache/job-alias-v2/';
 const JOB_ALIAS_CACHE_DIAGNOSTIC_HEADER = 'x-frontaliere-canon-cache';
 const CANTON_DRIFT_CANONICAL_NULL = Symbol('canton-drift-canonical-null');
@@ -1707,7 +1737,7 @@ async function readJobAliasCacheResult(request, url, locale, sectionRoute, key) 
         status: 301,
         headers: {
           Location: `${target}${url.search}${url.hash}`,
-          'Cache-Control': NOT_FOUND_CACHE_CONTROL,
+          'Cache-Control': JOB_NOT_FOUND_CACHE_CONTROL,
           [JOB_ALIAS_CACHE_DIAGNOSTIC_HEADER]: 'hit',
         },
       });
@@ -1720,7 +1750,7 @@ async function readJobAliasCacheResult(request, url, locale, sectionRoute, key) 
         headers: {
           'Content-Type': 'text/html; charset=utf-8',
           'Content-Language': locale,
-          'Cache-Control': NOT_FOUND_CACHE_CONTROL,
+          'Cache-Control': JOB_NOT_FOUND_CACHE_CONTROL,
           [JOB_ALIAS_CACHE_DIAGNOSTIC_HEADER]: 'hit',
         },
       });
@@ -1801,7 +1831,7 @@ async function recoverCantonDriftOrphan(url, locale, aliasCacheKey, ctx, buildId
     status: 301,
     headers: {
       Location: location,
-      'Cache-Control': NOT_FOUND_CACHE_CONTROL,
+      'Cache-Control': JOB_NOT_FOUND_CACHE_CONTROL,
       [JOB_ALIAS_CACHE_DIAGNOSTIC_HEADER]: 'miss',
     },
   });
@@ -2075,6 +2105,17 @@ export const EDGE_PUSHED_CACHE_TTL = 300; // 5 min
 export const NEWS_SITEMAP_PATH = '/sitemap-news.xml';
 export const NEWS_SITEMAP_WINDOW_HOURS = 48;
 
+// Since the corpus left GitHub (2026-12-14) nothing pushes /edge/sitemap-news.xml
+// any more: sync-articles-sitemaps.yml, its only writer, is disabled (it cloned
+// the corpus from GitHub) and the R2 copy froze as an empty <urlset> on
+// 2026-12-08, while articles kept coming out every day. The corpus publisher,
+// however, emits on every publish the Google News candidates it derives from the
+// registry (every locale page of an article, withdrawn and canonical-shadowed
+// pages already excluded) next to the rest of its API. The window is applied
+// below at the moment of the request, so that file is the live source and the
+// pushed copy only a fallback for when it cannot be read.
+export const NEWS_CANDIDATES_CDN_KEY = '/edge/articles-api/sitemap-news-candidates.xml';
+
 // Drops the <url> blocks published outside the window. Same predicate as the
 // writers: a missing or unparsable date, or one in the future, is out. A file
 // that is not a news sitemap (no publication date at all) is returned as is, so
@@ -2086,6 +2127,12 @@ export function pruneNewsSitemapToWindow(xml, nowMs) {
     const ageMs = nowMs - Date.parse(published ?? '');
     return ageMs >= 0 && ageMs <= NEWS_SITEMAP_WINDOW_HOURS * 3_600_000 ? block : '';
   });
+}
+
+// A truncated upload must never reach Google as a 200 sitemap: the document has
+// to open a <urlset> and, once trimmed, end with its closing tag.
+export function isCompleteSitemapDocument(xml) {
+  return /<urlset[\s>]/.test(xml) && xml.trimEnd().endsWith('</urlset>');
 }
 
 // Returns a 200 Response served from the R2-pushed copy of `pathname`, or
@@ -2100,28 +2147,50 @@ async function servePushedEdgeFile(pathname) {
   const entry = resolveEdgePushedFileEntry(pathname);
   if (!entry) return null;
 
+  const isNews = pathname === NEWS_SITEMAP_PATH;
+  // The news sitemap tries the corpus candidates first (see NEWS_CANDIDATES_CDN_KEY),
+  // then the pushed copy. A candidates document is accepted only if it is a
+  // complete sitemap (opened and closed <urlset>): an empty <urlset></urlset> is
+  // a valid quiet day, any other body — a JSON error, a file cut mid-<url> — is
+  // a broken publish and falls through to the next source.
+  const cdnKeys = isNews ? [NEWS_CANDIDATES_CDN_KEY, entry.cdnKey] : [entry.cdnKey];
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), EDGE_PUSHED_FETCH_TIMEOUT_MS);
   try {
-    const cdnUrl = new URL(entry.cdnKey, CDN_BASE);
-    const resp = await fetch(cdnUrl.toString(), {
-      signal: controller.signal,
-      cf: publicOriginCacheOptions(EDGE_PUSHED_CACHE_TTL),
-    });
-    if (!resp.ok) return null; // not yet published (or purged/expired) → origin passthrough
-    // Time-windowed sitemaps are pruned at the moment of the request.
-    const body = pathname === NEWS_SITEMAP_PATH
-      ? pruneNewsSitemapToWindow(await resp.text(), Date.now())
-      : pathname === NEW_JOBS_SITEMAP_PATH
-        ? pruneNewJobsSitemapForServing(await resp.text(), Date.now())
-        : await resp.arrayBuffer();
-    return new Response(body, {
-      status: 200,
-      headers: {
-        'Content-Type': entry.contentType,
-        'Cache-Control': `public, max-age=${EDGE_PUSHED_CACHE_TTL}`,
-      },
-    });
+    for (const cdnKey of cdnKeys) {
+      const cdnUrl = new URL(cdnKey, CDN_BASE);
+      let resp;
+      try {
+        resp = await fetch(cdnUrl.toString(), {
+          signal: controller.signal,
+          cf: publicOriginCacheOptions(EDGE_PUSHED_CACHE_TTL),
+        });
+      } catch {
+        if (controller.signal.aborted) break; // one shared deadline for all sources
+        continue;
+      }
+      if (!resp.ok) continue; // not yet published (or purged/expired) → next source / origin passthrough
+      // Time-windowed sitemaps are pruned at the moment of the request.
+      let body;
+      if (isNews) {
+        const text = await resp.text();
+        if (!isCompleteSitemapDocument(text)) continue;
+        body = pruneNewsSitemapToWindow(text, Date.now());
+      } else {
+        body = pathname === NEW_JOBS_SITEMAP_PATH
+          ? pruneNewJobsSitemapForServing(await resp.text(), Date.now())
+          : await resp.arrayBuffer();
+      }
+      return new Response(body, {
+        status: 200,
+        headers: {
+          'Content-Type': entry.contentType,
+          'Cache-Control': `public, max-age=${EDGE_PUSHED_CACHE_TTL}`,
+        },
+      });
+    }
+    return null;
   } catch {
     return null; // timeout / network error → origin passthrough
   } finally {
@@ -3637,7 +3706,7 @@ function recoverCrossLocaleCompanyPrefix(url, locale) {
   const location = canonical + url.search + url.hash;
   return new Response(null, {
     status: 301,
-    headers: { Location: location, 'Cache-Control': NOT_FOUND_CACHE_CONTROL },
+    headers: { Location: location, 'Cache-Control': JOB_NOT_FOUND_CACHE_CONTROL },
   });
 }
 
@@ -3672,7 +3741,7 @@ async function recoverPrunedCompanyHub(url, locale, origin) {
   const location = sectionRoot + url.search + url.hash;
   return new Response(null, {
     status: 301,
-    headers: { Location: location, 'Cache-Control': NOT_FOUND_CACHE_CONTROL },
+    headers: { Location: location, 'Cache-Control': JOB_NOT_FOUND_CACHE_CONTROL },
   });
 }
 
@@ -3775,7 +3844,7 @@ async function recoverExpiredJobToCantonRoot(url, origin, buildId, requestMap = 
   const location = sectionRoot + url.search + url.hash;
   return new Response(null, {
     status: 301,
-    headers: { Location: location, 'Cache-Control': NOT_FOUND_CACHE_CONTROL },
+    headers: { Location: location, 'Cache-Control': JOB_NOT_FOUND_CACHE_CONTROL },
   });
 }
 
@@ -5099,7 +5168,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
         headers: {
           'Content-Type': 'text/html; charset=utf-8',
           'Content-Language': recoveryLocale,
-          'Cache-Control': NOT_FOUND_CACHE_CONTROL,
+          'Cache-Control': JOB_NOT_FOUND_CACHE_CONTROL,
         },
       });
     }
@@ -5274,7 +5343,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
     // Localized body (see renderNotFoundPage). Fresh headers: the origin's
     // Content-Length/ETag describe the Italian 404.html, not this document.
     const negativeCacheControl = jobCanonMarkerUnavailable ? 'no-store'
-      : articleSection ? CORPUS_NOT_FOUND_CACHE_CONTROL : NOT_FOUND_CACHE_CONTROL;
+      : articleSection ? CORPUS_NOT_FOUND_CACHE_CONTROL : JOB_NOT_FOUND_CACHE_CONTROL;
     const page = renderNotFoundPage(url.pathname, recoveryLocale, sectionRoute, { force: localizedNotFound });
     if (page !== null) {
       const headers = new Headers({

@@ -221,7 +221,7 @@ jobs:
         run: |
           python3 -m pip install --quiet --upgrade pip==26.2.1
           # argostranslate pulls ctranslate2 + sentencepiece (the int8 CPU runtime).
-          python3 -m pip install --quiet argostranslate==1.11.0
+          python3 -m pip install --quiet -c scripts/local-mt-constraints.txt argostranslate==1.11.0
           # Download the it/en/de/fr xx<->en packages once (Argos pivots the cross
           # pairs through English). Idempotent + retried inside the script.
           python3 scripts/local-mt-translate.py --install
