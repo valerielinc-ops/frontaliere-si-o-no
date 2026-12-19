@@ -16,7 +16,10 @@
   const isTop = window === window.top;
   // Steps a whole application may take, and one page's attempts at moving on.
   const MAX_ADVANCES = 40;
-  const state = { kit: null, busy: false, stopped: false, done: false, sawForm: false, sawFinal: false, submittedRetryAt: 0, reportAttempt: 0, advances: 0, lastAdvance: '', lastAdvanceAt: 0, started: '' };
+  const state = { kit: null, busy: false, stopped: false, done: false, sawForm: false, sawFinal: false, submittedRetryAt: 0, reportAttempt: 0, advances: 0, lastAdvance: '', lastAdvanceAt: 0, started: '',
+    // Portal account (registration, sign-in, link or code): see accountTick().
+    account: null, accountAt: 0, accountRetryAt: 0, accountError: '', accountStep: '', accountHost: '',
+    verifyCheckAt: 0, verifyStartedAt: 0, usedMessage: '', codeSentAt: 0, signInTried: 0, told: new Set() };
   const attempts = new WeakMap();
   const uploaded = new Set();
   const files = {};
@@ -119,6 +122,175 @@
     button.closest('form')?.addEventListener('submit', tell, { capture: true });
   }
 
+
+  // ---- Portal accounts --------------------------------------------------------
+  // A portal that wants an account first (SuccessFactors: Hirslanden, Coop)
+  // hides a CAPTCHA behind it. Valerie solves the CAPTCHA and presses «Crea
+  // account»; everything else is the extension's: the e-mail is the order's
+  // alias, the password is generated and kept by the queue (never shown), and
+  // the e-mail the portal sends to the alias (link or one-time code) is fetched
+  // from the queue and opened or typed here. Nothing is pressed that sends the
+  // application, and no CAPTCHA is touched.
+  const ACCOUNT_ERRORS = {
+    account_exists_unknown_password: 'Esiste già un account su questo portale per l’alias, ma la password non è nota: usa «Password dimenticata» sul portale (la mail arriva sull’alias) e poi riprova.',
+    not_taken_over: 'L’ordine non è più in presa in carico: ricarica la coda.',
+    no_alias: 'L’ordine non ha un indirizzo candidature: controlla l’ordine in coda.',
+    queue_tab_unavailable: 'Riapri la coda ordini (scheda admin) e riprova: serve per account e password.',
+    queue_answer_timeout: 'La coda non risponde: tieni aperta la scheda admin e riprova.',
+    ambiguous_account: 'Ci sono due account per questo portale nell’ordine: servono controlli in coda.',
+    run_key_missing: 'Chiave di cifratura non disponibile: riprova più tardi.',
+  };
+  const VERIFY_WAIT_MS = 6 * 60 * 1000;
+  const VERIFY_POLL_MS = 8000;
+
+  const request = (action) => send({ type: 'queue-request', action, host: location.hostname });
+  const tellOnce = (key, status, detail) => {
+    if (state.told.has(key)) return;
+    state.told.add(key);
+    report(status, detail);
+  };
+
+  /** The order's account on this portal (created pending on first use, the same one after). */
+  async function accountCredentials() {
+    if (state.account && Date.now() - state.accountAt < 10 * 60 * 1000) return state.account;
+    if (Date.now() < state.accountRetryAt) return null;
+    const response = await request('automationPortalAccount');
+    if (!response?.ok || !response.data?.password) {
+      state.accountRetryAt = Date.now() + 30_000;
+      state.accountError = response?.error || 'errore';
+      return null;
+    }
+    state.account = response.data;
+    state.accountAt = Date.now();
+    state.accountError = '';
+    return state.account;
+  }
+
+  async function markStep(step, host) {
+    state.accountStep = step;
+    state.accountHost = host;
+    await send({ type: 'mark', accountStep: step, accountHost: host });
+  }
+
+  /** Reports the press of the account form's button (Valerie's click, after the CAPTCHA). */
+  function watchAccountSubmit(button) {
+    if (button.dataset.compilaWatched) return;
+    button.dataset.compilaWatched = '1';
+    const tell = () => { void markStep('created', location.hostname); };
+    button.addEventListener('pointerdown', tell, { capture: true });
+    button.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') tell(); }, { capture: true });
+    button.closest('form')?.addEventListener('submit', tell, { capture: true });
+  }
+
+  /** What the alias received for this account, at most every few seconds and for a bounded time. */
+  async function accountMail() {
+    if (!state.verifyStartedAt) state.verifyStartedAt = Date.now();
+    if (Date.now() - state.verifyCheckAt < VERIFY_POLL_MS) return { wait: true };
+    state.verifyCheckAt = Date.now();
+    const response = await request('automationAccountVerification');
+    if (!response?.ok) return { wait: true, error: response?.error || '' };
+    return { ...response.data };
+  }
+
+  /** Registration and sign-in pages: type the account, leave the CAPTCHA and the button to Valerie. */
+  async function accountFormTick(ap) {
+    const credentials = await accountCredentials();
+    if (!credentials) {
+      show(ACCOUNT_ERRORS[state.accountError] || `Account del portale non disponibile (${state.accountError || 'errore'}): crealo tu con l’alias dell’ordine.`, 'warn');
+      tellOnce(`account-${state.accountError}`, 'needs', 'account del portale');
+      return;
+    }
+    F.fillAccountPage(ap, credentials);
+    // The rest of the page (names, consents) as for any form.
+    const result = await F.fillPage(document, state.kit, { getFile, getFiles, attempts, uploaded });
+    if (ap.kind === 'sign_in' && !ap.captcha && credentials.verifiedAt && ap.submit && state.signInTried < 1
+      && ap.email.value === credentials.email && ap.passwords.every((field) => field.value)) {
+      // The account exists and is verified: one sign-in, never repeated with a wrong password.
+      state.signInTried += 1;
+      show('Account già verificato: accedo con l’alias dell’ordine…');
+      F.press(ap.submit);
+      return;
+    }
+    if (ap.submit) {
+      highlight(ap.submit);
+      if (ap.kind === 'create') watchAccountSubmit(ap.submit);
+    }
+    const button = ap.submit ? `«${F.textOf(ap.submit)}»` : 'il pulsante del modulo';
+    const lines = result.missing.map((item) => item.label);
+    if (ap.kind === 'create') {
+      show(`Account del portale: email dell’alias e password inseriti. ${ap.captcha ? 'Risolvi il CAPTCHA e p' : 'P'}remi ${button}. L’email di verifica la gestisco io.`, 'ok', lines);
+    } else {
+      show(`Accesso al portale: email dell’alias e password inseriti. Premi ${button}.`, 'ok', lines);
+    }
+  }
+
+  /** The page that asks for the one-time code the portal mailed to the alias. */
+  async function accountCodeTick(ap) {
+    const mail = await accountMail();
+    if (mail.known === false || mail.verified) {
+      show('Il portale chiede un codice di verifica: leggilo dall’email arrivata sull’alias dell’ordine e scrivilo qui.', 'warn');
+      return;
+    }
+    if (mail.code && mail.messageId !== state.usedMessage) {
+      F.fillAccountPage(ap, {}, mail.code);
+      if (ap.code.value === mail.code) {
+        state.usedMessage = mail.messageId;
+        state.codeSentAt = Date.now();
+        await markStep('code_typed', location.hostname);
+        show('Codice di verifica inserito dall’email dell’alias: confermo…');
+        if (ap.submit) F.press(ap.submit);
+        return;
+      }
+    }
+    if (Date.now() - state.verifyStartedAt > VERIFY_WAIT_MS) {
+      show('L’email con il codice non è arrivata sull’alias entro 6 minuti: controlla la casella dell’ordine o richiedi un nuovo codice.', 'warn');
+      tellOnce('code-timeout', 'needs', 'codice di verifica non arrivato');
+      return;
+    }
+    show(state.usedMessage ? 'Codice inserito: attendo la conferma del portale (se è rifiutato ne userò uno nuovo appena arriva)…' : 'Attendo l’email con il codice sull’alias dell’ordine…');
+  }
+
+  /**
+   * «Check your e-mail»: open the link the alias received, on this portal's own site.
+   * @returns {Promise<boolean>} whether the account path handled the page (false: the robot's own path, JOIN)
+   */
+  async function accountLinkTick(onVerifyPage) {
+    const mail = await accountMail();
+    // No account of this order waiting on this host, and none worked by this tab: the robot's own path (JOIN) via the queue.
+    if (mail.known === false || (mail.verified && !state.accountStep)) return false;
+    if (mail.verified) {
+      show('Email verificata ✓: continua nella scheda del portale appena aperta.', 'ok');
+      return true;
+    }
+    if (mail.url && mail.messageId !== state.usedMessage) {
+      state.usedMessage = mail.messageId;
+      show('Email di verifica arrivata sull’alias: apro il link…');
+      const opened = await send({ type: 'open-verification', orderId: state.kit.orderId, url: mail.url, accountHost: location.hostname });
+      if (!opened?.ok) {
+        show(`Non riesco ad aprire il link di verifica (${opened?.error || 'errore'}): aprilo dall’email arrivata sull’alias.`, 'warn');
+        tellOnce('link-open-failed', 'needs', 'link di verifica');
+      }
+      return true;
+    }
+    if (Date.now() - state.verifyStartedAt > VERIFY_WAIT_MS) {
+      show('L’email di verifica non è arrivata sull’alias entro 6 minuti: controlla la casella dell’ordine.', 'warn');
+      tellOnce('link-timeout', 'needs', 'email di verifica non arrivata');
+      return onVerifyPage;
+    }
+    show('Il portale chiede di verificare l’email dell’alias: apro il link appena arriva…');
+    return true;
+  }
+
+  /**
+   * After the link was opened or the code typed, the first page that is no
+   * account step any more shows the portal accepted it: the account is verified.
+   */
+  async function accountVerifiedTick() {
+    if (!['link_opened', 'code_typed'].includes(state.accountStep) || !state.accountHost) return;
+    const response = await send({ type: 'queue-request', action: 'automationPortalAccountVerified', host: state.accountHost });
+    if (response?.ok) await markStep('done', state.accountHost);
+  }
+
   // ---- The loop ---------------------------------------------------------------
   function schedule() {
     clearTimeout(timer);
@@ -155,7 +327,18 @@
         show('Schermata ambigua: non compilo un modulo estraneo. Verifica il portale e aggiorna la coda se l’invio è già avvenuto.', 'warn');
         return;
       }
+      const cookies = F.cookieRefusal(document);
+      if (cookies && !state.sawForm) F.press(cookies);
+      const ap = F.accountPage(document);
+      // The page the verification link led to (or the one after the typed code): not an account step any more.
+      if (!ap?.code && ap?.kind !== 'create' && page.kind !== 'verify') await accountVerifiedTick();
+      if (ap?.code) { await accountCodeTick(ap); return; }
+      if (ap) { await accountFormTick(ap); return; }
+      // «Crea account» was pressed in this tab: the portal's mail is awaited even when its page is not worded as a verification.
+      if (!ap && state.accountStep === 'created' && page.kind === 'unknown' && await accountLinkTick(false)) return;
       if (page.kind === 'verify') {
+        // A pending account of this order waits for its mail: the link is opened here.
+        if (await accountLinkTick(true)) return;
         // The verification e-mail reaches the order's alias: the queue
         // fetches its link and the extension opens it here. Asked once per page.
         if (state.verifyAsked === location.href) return;
@@ -164,8 +347,6 @@
         await report('verify-email');
         return;
       }
-      const cookies = F.cookieRefusal(document);
-      if (cookies && !state.sawForm) F.press(cookies);
       if (page.kind === 'posting') {
         if (state.started === location.href) return;
         state.started = location.href;
@@ -237,6 +418,8 @@
     state.kit = entry.kit;
     state.sawForm = Boolean(entry.sawForm);
     state.sawFinal = Boolean(entry.sawFinal);
+    state.accountStep = entry.accountStep || '';
+    state.accountHost = entry.accountHost || '';
     if (box) box.querySelector('.job').textContent = [entry.kit.job?.title, entry.kit.job?.company].filter(Boolean).join(' — ');
     new MutationObserver(schedule).observe(document.documentElement, {
       childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'aria-checked', 'aria-disabled', 'data-empty'],

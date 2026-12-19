@@ -56,6 +56,29 @@ async function reportSubmittedToQueue(entry, requestId, detail) {
   }
 }
 
+
+// What a portal tab may ask the owner queue (the queue holds the credentials and the alias's mail):
+// the account of this order on the portal, the e-mail it sent, and «verified».
+const QUEUE_ACTIONS = new Set(['automationPortalAccount', 'automationAccountVerification', 'automationPortalAccountVerified']);
+
+async function askQueue(entry, action, params) {
+  const tabIds = await queueTabIds(entry.queueTabId);
+  if (!tabIds.length) return { ok: false, error: 'queue_tab_unavailable' };
+  const requestId = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  const attempts = tabIds.map((tabId) => chrome.tabs.sendMessage(tabId, {
+    type: 'queue-request', orderId: entry.kit.orderId, requestId, action, params,
+  }).then((response) => {
+    if (response?.ok) return response;
+    throw new Error(response?.error || 'queue_not_answered');
+  }));
+  try {
+    return await Promise.any(attempts);
+  } catch (error) {
+    const reason = (error?.errors || []).map((item) => String(item?.message || item)).find(Boolean);
+    return { ok: false, error: String(reason || 'queue_not_answered').slice(0, 200) };
+  }
+}
+
 function base64Of(buffer) {
   const bytes = new Uint8Array(buffer);
   let binary = '';
@@ -103,12 +126,26 @@ async function handle(message, sender) {
         ...entry,
         sawForm: entry.sawForm || Boolean(message.sawForm),
         sawFinal: entry.sawFinal || Boolean(message.sawFinal),
+        // The portal account of this order the tab is working (registration, link or code, verified).
+        ...(['created', 'link_opened', 'code_typed', 'done'].includes(message.accountStep)
+          ? { accountStep: message.accountStep, accountHost: String(message.accountHost || '').toLowerCase().slice(0, 200) } : {}),
         // The engine pressed the posting's start: the tab it opens is the form's.
         ...(Number.isFinite(Number(message.startedAt)) && Number(message.startedAt) > 0
           ? { startedAt: Number(message.startedAt), startUrl: String(message.startUrl || '').slice(0, 8192) }
           : {}),
       } });
       return { ok: true };
+    }
+    case 'queue-request': {
+      const entry = sender.tab ? await entryFor(sender.tab.id) : null;
+      if (!entry) return { ok: false, error: 'no_order_tab' };
+      if (!QUEUE_ACTIONS.has(message.action)) return { ok: false, error: 'action_not_allowed' };
+      const host = String(message.host || '').toLowerCase();
+      // Only the portal this very page (frame) is on: never an account for another site.
+      // («verified» may come from the page the link led to, on the account's own host.)
+      const pageHost = sender.url ? new URL(sender.url).hostname.toLowerCase() : '';
+      if (!host || (pageHost !== host && !(message.action === 'automationPortalAccountVerified' && entry.accountHost === host))) return { ok: false, error: 'host_mismatch' };
+      return askQueue(entry, message.action, { host });
     }
     case 'open-verification': {
       // From the queue: the verification link that reached the order's alias.
@@ -128,7 +165,9 @@ async function handle(message, sender) {
       }
       if (!sites.has(siteOf(url.hostname))) return { ok: false, error: 'other_site' };
       const tab = await chrome.tabs.create({ url: 'about:blank', active: true });
-      await chrome.storage.session.set({ [tabKey(tab.id)]: { ...portal, openedAt: Date.now(), verification: true } });
+      // The tab that opens the account's own verification link: once its page loads the account is verified.
+      const accountHost = String(message.accountHost || '').toLowerCase().slice(0, 200);
+      await chrome.storage.session.set({ [tabKey(tab.id)]: { ...portal, openedAt: Date.now(), verification: true, ...(accountHost ? { accountStep: 'link_opened', accountHost } : {}) } });
       await chrome.tabs.update(tab.id, { url: url.href });
       return { ok: true, tabId: tab.id };
     }
