@@ -53,6 +53,7 @@ import {
 } from './hospital-custom-html-helpers.mjs';
 import { extractTalentsoftOfferHtml } from './talentsoft-offer-detail.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -254,6 +255,13 @@ function parseVictorinoxListing(html = '') {
   return out;
 }
 
+function parseVictorinoxDeclaredTotal(html = '') {
+  const match = String(html || '').match(/(?:Anzahl\s+der\s+Ergebnisse|Number\s+of\s+results)\s*:?\s*([\d.]+(?:\s[\d.]+)*)/i);
+  if (!match) return null;
+  const total = Number(match[1].replace(/[.\s]/g, ''));
+  return Number.isSafeInteger(total) && total >= 0 ? total : null;
+}
+
 /**
  * Vacancy text of a Talentsoft detail page: the `#contenu-ficheoffre`
  * container, without the apply bar and footer menu that follow it.
@@ -291,31 +299,45 @@ export async function fetchAllVictorinoxJobs() {
 
   const rows = [];
   const seenKeys = new Set();
+  let expectedTotal = null;
   for (let page = 1; page <= MAX_PAGES; page += 1) {
     const url = page === 1 ? LISTING_URL : `${LISTING_URL}&page=${page}`;
     const html = await fetchHtml(url);
+    const pageTotal = parseVictorinoxDeclaredTotal(html);
+    if (pageTotal === null) {
+      throw new Error(`Victorinox Talentsoft page ${page} has no parseable source-declared result total`);
+    }
+    if (expectedTotal !== null && expectedTotal !== pageTotal) {
+      throw new Error(`Victorinox Talentsoft total changed between pages (${expectedTotal} → ${pageTotal})`);
+    }
+    expectedTotal = pageTotal;
     const pageRows = parseVictorinoxListing(html);
-    if (!pageRows.length) {
-      // fetchHtml() throws on genuine failure and auto-rescues 200-challenge
-      // pages, so an empty parse here is usually a real end-of-pagination —
-      // but sustained parser/markup drift would look identical. Warn so a
-      // sustained pattern is visible.
-      console.warn(` ⚠️ page ${page}: parsed 0 rows — treating as end of pagination.`);
-      break;
+    if (page === 1 && pageTotal === 0 && pageRows.length === 0) {
+      return markAuthoritativeEmptySnapshot([], 'Victorinox Talentsoft results page declares zero offers');
+    }
+    if (pageRows.length === 0) {
+      throw new Error(`Victorinox Talentsoft page ${page} parsed zero offers before covering ${rows.length} of ${expectedTotal}`);
     }
     let added = 0;
     for (const r of pageRows) {
       const key = r.ref || r.detailUrl;
-      if (seenKeys.has(key)) continue;
+      if (seenKeys.has(key)) {
+        throw new Error(`Victorinox Talentsoft repeated offer ${key} before completing pagination`);
+      }
       seenKeys.add(key);
       rows.push(r);
       added += 1;
     }
     console.log(`   · page ${page}: ${pageRows.length} parsed (+${added} new)`);
-    if (added === 0) break;
+    if (rows.length > expectedTotal) {
+      throw new Error(`Victorinox Talentsoft returned ${rows.length} offers, above its declared total ${expectedTotal}`);
+    }
+    if (rows.length === expectedTotal) break;
+    if (page === MAX_PAGES) {
+      throw new Error(`Victorinox Talentsoft pagination safety cap reached after ${MAX_PAGES} pages with ${rows.length} of ${expectedTotal} offers`);
+    }
   }
   console.log(`   ✓ ${rows.length} Talentsoft offers (deduped across pages)`);
-  if (!rows.length) return [];
 
   const jobs = [];
   for (let i = 0; i < rows.length; i += 1) {

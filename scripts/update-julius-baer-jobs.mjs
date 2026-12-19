@@ -34,6 +34,7 @@ import { inferAnyCanton } from './lib/target-swiss-locations.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './lib/authoritative-empty-snapshot.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -109,11 +110,13 @@ async function listAllJobs(requestContext) {
   console.log(`  🔍 Strategy: Location_Country facet filter (Switzerland: ${SWISS_COUNTRY_FACET_ID})`);
   let offset = 0;
   const limit = 20;
+  let pages = 0;
+  const MAX_PAGES = 100;
   // Julius Baer's Workday tenant only returns `total` on the first page —
   // subsequent pages report total=0 even when they have rows. So we capture
   // the total once and only stop when (a) we've reached it, or (b) a page
   // comes back shorter than the page size (last page).
-  let knownTotal = Infinity;
+  let knownTotal = null;
   while (true) {
     const body = JSON.stringify({ appliedFacets: { Location_Country: [SWISS_COUNTRY_FACET_ID] }, limit, offset, searchText: '' });
     const data = await fetchJson(`${WORKDAY_API_BASE}/jobs`, requestContext, {
@@ -121,13 +124,48 @@ async function listAllJobs(requestContext) {
       body,
       throwOnError: true,
     });
-    if (!data || !Array.isArray(data.jobPostings)) break;
-    if (offset === 0 && Number.isFinite(data.total) && data.total > 0) knownTotal = data.total;
-    for (const p of data.jobPostings) {
-      if (!seenPaths.has(p.externalPath)) { seenPaths.add(p.externalPath); allPostings.push(p); }
+    if (!data || !Array.isArray(data.jobPostings)) {
+      throw new Error(`Julius Baer Workday listing page at offset=${offset} is missing jobPostings[]`);
     }
-    if (data.jobPostings.length < limit) break;
-    if (allPostings.length >= knownTotal) break;
+    const hasDeclaredTotal = data.total !== null && data.total !== undefined && data.total !== '';
+    const pageTotal = hasDeclaredTotal ? Number(data.total) : null;
+    if (hasDeclaredTotal && (!Number.isSafeInteger(pageTotal) || pageTotal < 0)) {
+      throw new Error(`Julius Baer Workday returned an invalid total at offset=${offset}`);
+    }
+    if (offset === 0 && data.jobPostings.length === 0 && pageTotal === 0) {
+      return markAuthoritativeEmptySnapshot([], 'Julius Baer Workday reports total=0 with an empty jobPostings array');
+    }
+    if (pageTotal > 0) {
+      if (knownTotal !== null && knownTotal !== pageTotal) {
+        throw new Error(`Julius Baer Workday total changed between pages (${knownTotal} → ${pageTotal})`);
+      }
+      knownTotal = pageTotal;
+    }
+    for (const p of data.jobPostings) {
+      if (!p?.externalPath) throw new Error(`Julius Baer Workday returned a listing without externalPath at offset=${offset}`);
+      if (seenPaths.has(p.externalPath)) {
+        throw new Error(`Julius Baer Workday repeated externalPath ${p.externalPath} before completing pagination`);
+      }
+      seenPaths.add(p.externalPath);
+      allPostings.push(p);
+    }
+    pages += 1;
+    if (knownTotal !== null && allPostings.length > knownTotal) {
+      throw new Error(`Julius Baer Workday returned ${allPostings.length} rows, above its declared total ${knownTotal}`);
+    }
+    if (knownTotal !== null && allPostings.length === knownTotal) break;
+    if (data.jobPostings.length === 0) {
+      throw new Error(`Julius Baer Workday returned an unverified empty page at offset=${offset}`);
+    }
+    if (data.jobPostings.length < limit) {
+      if (knownTotal !== null && allPostings.length !== knownTotal) {
+        throw new Error(`Julius Baer Workday ended after ${allPostings.length} of ${knownTotal} declared rows`);
+      }
+      break;
+    }
+    if (pages >= MAX_PAGES) {
+      throw new Error(`Julius Baer Workday pagination safety cap reached after ${MAX_PAGES} pages without a verified end`);
+    }
     offset += limit;
   }
   console.log(`     Found: ${allPostings.length} via facet`);
@@ -153,6 +191,7 @@ async function fetchJuliusBaerJobsWithContext(requestContext) {
   console.log(`   API: ${WORKDAY_API_BASE}/jobs`);
 
   const allListings = await listAllJobs(requestContext);
+  if (isAuthoritativeEmptySnapshot(allListings)) return allListings;
   console.log(`  📋 Total listings: ${allListings.length}`);
 
   // Filter for any target Swiss canton

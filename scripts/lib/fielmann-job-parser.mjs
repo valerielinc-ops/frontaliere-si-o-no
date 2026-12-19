@@ -19,6 +19,7 @@ import { slugify, stripHtml } from './crawler-template.mjs';
 import {  inferSwissTargetCanton, inferAnyCanton, rescueSwissCityFromText  } from './target-swiss-locations.mjs';
 import { markLocationDerivedFromVacancyText } from './crawler-location-config.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -150,9 +151,11 @@ async function fetchJson(url, requestContext, options = {}) {
  */
 async function fetchSwissJobListings(requestContext) {
   const allPostings = [];
+  const seenPaths = new Set();
   let offset = 0;
   let pages = 0;
   const MAX_PAGES = 100;
+  let expectedTotal = null;
 
   while (true) {
     console.log(`  📄 Fetching page at offset ${offset}...`);
@@ -168,20 +171,52 @@ async function fetchSwissJobListings(requestContext) {
     });
 
     if (!data || !Array.isArray(data.jobPostings)) {
-      if (offset === 0) console.warn('⚠️ Failed to fetch Workday listings.');
-      break;
+      throw new Error(`Fielmann Workday listing page at offset=${offset} is missing jobPostings[]`);
     }
 
+    const hasDeclaredTotal = data.total !== null && data.total !== undefined && data.total !== '';
+    const pageTotal = hasDeclaredTotal ? Number(data.total) : null;
+    if (hasDeclaredTotal && (!Number.isSafeInteger(pageTotal) || pageTotal < 0)) {
+      throw new Error(`Fielmann Workday returned an invalid total at offset=${offset}`);
+    }
+    if (offset === 0 && data.jobPostings.length === 0 && pageTotal === 0) {
+      return markAuthoritativeEmptySnapshot([], 'Fielmann Workday reports total=0 with an empty jobPostings array');
+    }
+    if (pageTotal > 0) {
+      if (expectedTotal !== null && expectedTotal !== pageTotal) {
+        throw new Error(`Fielmann Workday total changed between pages (${expectedTotal} → ${pageTotal})`);
+      }
+      expectedTotal = pageTotal;
+    }
+    for (const posting of data.jobPostings) {
+      if (!posting?.externalPath) throw new Error(`Fielmann Workday returned a listing without externalPath at offset=${offset}`);
+      if (seenPaths.has(posting.externalPath)) {
+        throw new Error(`Fielmann Workday repeated externalPath ${posting.externalPath} before completing pagination`);
+      }
+      seenPaths.add(posting.externalPath);
+    }
     allPostings.push(...data.jobPostings);
     pages += 1;
     console.log(`  📋 Fetched ${data.jobPostings.length} jobs (total so far: ${allPostings.length} / ${data.total})`);
+
+    if (expectedTotal !== null && allPostings.length > expectedTotal) {
+      throw new Error(`Fielmann Workday returned ${allPostings.length} rows, above its declared total ${expectedTotal}`);
+    }
+    if (expectedTotal !== null && allPostings.length === expectedTotal) break;
+    if (data.jobPostings.length === 0) {
+      throw new Error(`Fielmann Workday returned an unverified empty page at offset=${offset}`);
+    }
 
     // Stop on a short/empty page (genuine end of results). Trust `total` as a
     // positive upper bound ONLY: a degenerate Workday response can echo total:0
     // alongside a full page, so `length >= 0` must not break here or every
     // posting on pages 2+ is silently dropped.
-    if (data.jobPostings.length < PAGE_SIZE) break;
-    if ((data.total || 0) > 0 && allPostings.length >= data.total) break;
+    if (data.jobPostings.length < PAGE_SIZE) {
+      if (expectedTotal !== null && allPostings.length !== expectedTotal) {
+        throw new Error(`Fielmann Workday ended after ${allPostings.length} of ${expectedTotal} declared rows`);
+      }
+      break;
+    }
     if (pages >= MAX_PAGES) {
       throw new Error(`Fielmann Workday pagination safety cap reached after ${MAX_PAGES} pages without a verified end.`);
     }
@@ -259,6 +294,7 @@ async function fetchAllFielmannJobsWithContext(requestContext) {
   console.log(`   Filter: Switzerland\n`);
 
   const listings = await fetchSwissJobListings(requestContext);
+  if (isAuthoritativeEmptySnapshot(listings)) return listings;
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No Swiss job listings returned from Workday API.');
     return [];

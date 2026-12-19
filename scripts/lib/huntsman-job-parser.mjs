@@ -17,6 +17,7 @@ import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, firstLocationSe
 import { slugify, stripHtml } from './crawler-template.mjs';
 import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
 import { recoverWorkdayPrimarySwissPlace } from './workday-swiss-job-parser-common.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -148,10 +149,12 @@ async function fetchJson(url, requestContext, options = {}) {
  */
 async function listSwissJobs(requestContext) {
   const allPostings = [];
+  const seenPaths = new Set();
   let offset = 0;
   let pages = 0;
   const limit = 20;
   const MAX_PAGES = 100;
+  let expectedTotal = null;
 
   while (true) {
     const body = JSON.stringify({
@@ -171,19 +174,50 @@ async function listSwissJobs(requestContext) {
     });
 
     if (!data || !Array.isArray(data.jobPostings)) {
-      if (offset === 0) console.warn('⚠️ Failed to fetch Workday listings.');
-      break;
+      throw new Error(`Huntsman Workday listing page at offset=${offset} is missing jobPostings[]`);
     }
 
+    const hasDeclaredTotal = data.total !== null && data.total !== undefined && data.total !== '';
+    const pageTotal = hasDeclaredTotal ? Number(data.total) : null;
+    if (hasDeclaredTotal && (!Number.isSafeInteger(pageTotal) || pageTotal < 0)) {
+      throw new Error(`Huntsman Workday returned an invalid total at offset=${offset}`);
+    }
+    if (offset === 0 && data.jobPostings.length === 0 && pageTotal === 0) {
+      return markAuthoritativeEmptySnapshot([], 'Huntsman Workday reports total=0 with an empty jobPostings array');
+    }
+    if (pageTotal > 0) {
+      if (expectedTotal !== null && expectedTotal !== pageTotal) {
+        throw new Error(`Huntsman Workday total changed between pages (${expectedTotal} → ${pageTotal})`);
+      }
+      expectedTotal = pageTotal;
+    }
+    for (const posting of data.jobPostings) {
+      if (!posting?.externalPath) throw new Error(`Huntsman Workday returned a listing without externalPath at offset=${offset}`);
+      if (seenPaths.has(posting.externalPath)) {
+        throw new Error(`Huntsman Workday repeated externalPath ${posting.externalPath} before completing pagination`);
+      }
+      seenPaths.add(posting.externalPath);
+    }
     allPostings.push(...data.jobPostings);
     pages += 1;
+    if (expectedTotal !== null && allPostings.length > expectedTotal) {
+      throw new Error(`Huntsman Workday returned ${allPostings.length} rows, above its declared total ${expectedTotal}`);
+    }
+    if (expectedTotal !== null && allPostings.length === expectedTotal) break;
+    if (data.jobPostings.length === 0) {
+      throw new Error(`Huntsman Workday returned an unverified empty page at offset=${offset}`);
+    }
 
     // Stop on a short/empty page (genuine end of results). Trust `total` as a
     // positive upper bound ONLY: a degenerate Workday response can echo total:0
     // alongside a full page, so `length >= 0` must not break here or every
     // posting on pages 2+ is silently dropped.
-    if (data.jobPostings.length < limit) break;
-    if ((data.total || 0) > 0 && allPostings.length >= data.total) break;
+    if (data.jobPostings.length < limit) {
+      if (expectedTotal !== null && allPostings.length !== expectedTotal) {
+        throw new Error(`Huntsman Workday ended after ${allPostings.length} of ${expectedTotal} declared rows`);
+      }
+      break;
+    }
     if (pages >= MAX_PAGES) {
       throw new Error(`Huntsman Workday pagination safety cap reached after ${MAX_PAGES} pages without a verified end.`);
     }
@@ -313,6 +347,7 @@ async function fetchAllHuntsmanJobsWithContext(requestContext) {
   console.log(`   Filter: Switzerland (all Swiss locations)\n`);
 
   const listings = await listSwissJobs(requestContext);
+  if (isAuthoritativeEmptySnapshot(listings)) return listings;
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No Swiss job listings returned from Workday API.');
     return [];
