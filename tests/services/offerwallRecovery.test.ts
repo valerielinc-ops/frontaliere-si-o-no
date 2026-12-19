@@ -20,6 +20,14 @@ import {
 } from '@/services/offerwallRecovery';
 import { reopenAdsConsentMessage } from '@/services/adsConsent';
 
+function appendFundingChoicesScript() {
+  const script = document.createElement('script');
+  script.setAttribute('data-test-fc', '');
+  script.src = 'https://fundingchoicesmessages.google.com/i/test';
+  document.head.appendChild(script);
+  return script;
+}
+
 type GateWindow = Window & { __ftOfferwallGate?: { state?: string; release?: () => boolean } };
 const gateWindow = window as GateWindow;
 
@@ -96,6 +104,16 @@ describe('waitForOfferwallGate', () => {
     await expect(pending).resolves.toBe('absent');
   });
 
+  it('takes the fallback as soon as a pending Funding Choices download fails', async () => {
+    vi.useFakeTimers();
+    const script = appendFundingChoicesScript();
+    const pending = waitForOfferwallGate(3000);
+    await vi.advanceTimersByTimeAsync(100);
+    script.dataset.failed = '1';
+    await vi.advanceTimersByTimeAsync(100);
+    await expect(pending).resolves.toBe('absent');
+  });
+
   it('stops waiting when aborted', async () => {
     vi.useFakeTimers();
     const watch = new AbortController();
@@ -112,11 +130,14 @@ describe('offerwallGateWaitMs', () => {
   });
 
   it('waits for a Funding Choices script already in the page', () => {
-    const script = document.createElement('script');
-    script.setAttribute('data-test-fc', '');
-    script.src = 'https://fundingchoicesmessages.google.com/i/pub-8628054934855353?ers=1';
-    document.head.appendChild(script);
+    appendFundingChoicesScript();
     expect(offerwallGateWaitMs(false)).toBe(OFFERWALL_GATE_WAIT_MS);
+  });
+
+  it('skips the wait after a confirmed script error, including after reload', () => {
+    appendFundingChoicesScript().dataset.failed = '1';
+    expect(offerwallGateWaitMs(false)).toBe(0);
+    expect(offerwallGateWaitMs(true)).toBe(0);
   });
 
   it('waits longer while the loader has only scheduled Funding Choices (bridge, no script yet)', () => {
