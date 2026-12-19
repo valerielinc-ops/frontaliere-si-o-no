@@ -25,7 +25,7 @@ import { transcribe } from './lib/asr.mjs';
 import { runTranscriptionChecks } from './lib/asr-checks.mjs';
 import { CONFIG, kitVersion } from './lib/config.mjs';
 import { coverShotProblem, runDomChecks } from './lib/dom-qa.mjs';
-import { checkChartProportions, planCadence, runHyperframesCheck, runVideoChecks, summarize } from './lib/qa.mjs';
+import { checkChartProportions, planCadence, qaMargins, runHyperframesCheck, runVideoChecks, summarize } from './lib/qa.mjs';
 
 const KIT = fileURLToPath(new URL('./', import.meta.url));
 const noop = () => {};
@@ -173,6 +173,7 @@ export async function buildExplainer(script, opts = {}) {
   else checks.push(...tr.checks);
   lap('qa', t);
   log(`tempi: voce ${times.voce} s, allineamento ${times.allineamento} s, check ${times.check} s, render ${times.render} s, audio ${times.audio} s, DOM ${times.dom} s, filmati ${times.controlliVideo} s, trascrizione ${times.trascrizione ?? 0} s${tr?.asr?.secondOpinion ? ' (con secondo parere Whisper)' : ''}, controlli in parallelo ${times.qa} s`);
+  log(`margini: ${qaMargins(checks)}`);
   const qa = {
     ...summarize(checks), id: s.id, provider: voice.provider, voice: voice.voice, timingSource, alignment: aligned.stats,
     renderSeconds: times.render, timings: times, totalSeconds: r2((Date.now() - t0) / 1000),

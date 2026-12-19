@@ -345,6 +345,25 @@ describe('QA: calcoli', () => {
     expect(qa.checkTranscription(script, t).ok).toBe(true);
     expect(qa.checkTranscription(script, t.slice(0, 6)).ok).toBe(false);
   });
+
+  it('margini: misura e limite di ogni controllo con un numero, anche quando passa', () => {
+    // the job video of 19-12 passed its hook check at exactly the limit
+    const checks = [
+      { name: 'gancio: movimento nei primi 6 s', ok: true, maxStaticSec: 1 },
+      { name: 'card: movimento e riempimento', ok: true, maxStaticSec: 1.2, maxBlankSec: 0 },
+      { name: 'ritrascrizione', ok: true, coverage: 0.941, coveragePrimary: 0.902, coverageSecond: 0.88 },
+      { name: 'numeri parlati = copione (trascrizione)', ok: true, expected: 8, recovered: 1, failed: [] },
+      qa.checkLoudness({ integratedLufs: -14.5, truePeakDb: -1.7 }),
+      { name: 'fotogrammi neri/uniformi', ok: true, worstSec: 0 },
+      { name: 'lampeggi', ok: true, worst: 0 },
+      qa.checkDuration(48.4667),
+      { name: 'hyperframes check', ok: true, detail: '0 errori' },
+    ];
+    expect(qa.qaMargins(checks)).toBe('gancio 1/1 s, card 1.2/1.8 s (vuota 0/0.3 s), ritrascrizione 94.1%/90%, primo motore 90.2%, '
+      + 'numeri 8/8 (1 alla seconda trascrizione), loudness -14.5 LUFS (-14 ±1), picco -1.7/-1 dBTP, uniformi 0/0.3 s, lampeggi 0/6, durata 48.47 s (25-59)');
+    // a failed number is counted as missing; a check that is absent is simply not listed
+    expect(qa.qaMargins([{ name: 'numeri parlati = copione (trascrizione)', ok: false, expected: 8, recovered: 0, failed: [{}, {}] }])).toBe('numeri 6/8');
+  });
 });
 
 describe('audio e mosaico', () => {

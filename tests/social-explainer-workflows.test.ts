@@ -298,8 +298,8 @@ describe('social-explainer-video.yml', () => {
     const alarm = step('social-explainer-video.yml', /Raise the alarm when the run failed outside the build/);
     expect(alarm.if).toContain('failure()');
     expect(alarm.if).toContain("env.SOCIAL_EXPLAINER_LIVE == 'true'");
-    // the build step already raised it, with the failed checks: never twice for one run
-    expect(alarm.if).toContain("steps.build.outcome != 'failure'");
+    // the build step already raised it, with the failed checks, when it says so: never twice for one run
+    expect(alarm.if).toContain("steps.build.outputs.alarm != 'raised'");
     expect(alarm['continue-on-error']).toBe(true);
     expect(alarm.env?.GH_TOKEN).toBe('${{ secrets.GITHUB_TOKEN }}');
     // the stable title of the build step's alarm, so the two land on ONE issue
@@ -323,6 +323,15 @@ describe('social-explainer-video.yml', () => {
     expect(run.indexOf('load-rc-env.mjs --only-env=GITHUB_PAT')).toBeLessThan(run.indexOf('git-push-with-retry.sh'));
     // posted ledgers are the robot's: this workflow never touches them
     expect(run).not.toContain('-posted.json');
+  });
+
+  it('keeps the QA report of every video, live runs included', () => {
+    const qa = step('social-explainer-video.yml', /Upload the QA reports/);
+    expect(qa.if).toContain('always()');
+    expect(qa.if).not.toContain('SOCIAL_EXPLAINER_LIVE');
+    expect(qa['continue-on-error']).toBe(true);
+    expect(qa.uses).toMatch(/^actions\/upload-artifact@/);
+    expect((qa as { with?: { path?: string } }).with?.path).toContain('*-qa.json');
   });
 
   it('uploads the proof artifact (mp4, cover, script) when it did not queue', () => {
