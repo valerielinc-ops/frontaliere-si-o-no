@@ -11,12 +11,12 @@ const WORKFLOWS = ['deploy-publish.yml', 'post-deploy-validate-dist.yml'];
 
 function sparseCheckouts(file: string) {
   const workflow = YAML.parse(readFileSync(resolve(import.meta.dirname, '../.github/workflows', file), 'utf8')) as any;
-  const rows: Array<{ job: string; step: any; next: any }> = [];
+  const rows: Array<{ job: string; step: any; next: any; minutes: number }> = [];
   for (const [job, definition] of Object.entries<any>(workflow.jobs)) {
     const steps: any[] = definition.steps ?? [];
     steps.forEach((step, index) => {
       if (String(step.uses ?? '').startsWith('actions/checkout@') && step.with?.['sparse-checkout']) {
-        rows.push({ job, step, next: steps[index + 1] });
+        rows.push({ job, step, next: steps[index + 1], minutes: Number(definition['timeout-minutes']) });
       }
     });
   }
@@ -30,7 +30,7 @@ describe.each(WORKFLOWS)('%s: sparse checkouts survive a hung partial-clone fetc
     expect(rows.length).toBeGreaterThan(0);
   });
 
-  it.each(rows.map((row) => [`${row.job} / ${row.step.name}`, row] as const))('%s is retried at most twice more, then fails plainly', (_label, { step, next }) => {
+  it.each(rows.map((row) => [`${row.job} / ${row.step.name}`, row] as const))('%s is retried at most twice more, then fails plainly', (_label, { step, next, minutes }) => {
     expect(step.id).toMatch(/^checkout_/u);
     expect(step['continue-on-error']).toBe(true);
     // the retry is the very next step and runs only when the checkout failed
@@ -48,6 +48,9 @@ describe.each(WORKFLOWS)('%s: sparse checkouts survive a hung partial-clone fetc
     // the end of the retry is a failure, never a pass
     expect(run.trim().endsWith('exit 1')).toBe(true);
     expect(next['continue-on-error']).toBeUndefined();
+    // the job outlives the whole budget: the 300 s the action can hang, both waits,
+    // both rounds (60 s fetch + 90 s checkout each) and two minutes of remaining work
+    expect(minutes * 60).toBeGreaterThanOrEqual(300 + 10 + (60 + 90) + 30 + (60 + 90) + 120);
   });
 
   it('keeps the checkout ids unique inside each job', () => {

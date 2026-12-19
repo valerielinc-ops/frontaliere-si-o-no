@@ -102,7 +102,7 @@ jobs:
   validate-source-build:
     name: Validate canonical source build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     outputs:
       source_run_attempt: ${{ steps.validate-source-build-identity.outputs.source_run_attempt }}
     permissions:
@@ -444,7 +444,7 @@ jobs:
       ${{ needs.resolve-publish-plan.result == 'success' &&
           needs.resolve-publish-plan.outputs.recovery_required == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: read
       statuses: write
@@ -512,7 +512,7 @@ jobs:
           needs.resolve-publish-plan.outputs.allowed == 'true' &&
           needs.resolve-publish-plan.outputs.it_admitted == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     permissions:
       contents: read
       statuses: read
@@ -4635,7 +4635,7 @@ jobs:
           needs.resolve-publish-plan.outputs.it_admitted == 'true' &&
           needs.resolve-publish-receipts.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: read
       actions: read
@@ -5569,7 +5569,7 @@ jobs:
            needs.publish.result == 'failure' ||
            needs.runtime-watchdog.result == 'failure') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: read
       issues: write

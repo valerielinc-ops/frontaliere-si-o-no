@@ -162,7 +162,7 @@ describe('publisher integrity gate and asynchronous historical audits', () => {
     const workflow = YAML.parse(VALIDATION_YML) as any;
     const job = workflow.jobs['fast-gate'];
     const gateStep = job.steps.find((step: any) => step.id === 'publisher-fast-gate');
-    expect(job['timeout-minutes']).toBe(10);
+    expect(job['timeout-minutes']).toBe(15); // 10 + 5: a sparse checkout that hangs 300 s is retried twice (tests/publish-checkout-retry.test.ts)
     expect(job.steps[0].id).toBe('gate-clock');
     expect(gateStep.env.GATE_START_MS).toContain('steps.gate-clock.outputs.start_ms');
     expect(gateStep.run).toContain('publisherFastGateDurationMs');

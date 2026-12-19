@@ -37,7 +37,7 @@ jobs:
   fast-gate:
     name: Validate sitemap and shard receipts
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     outputs:
       integrity_ok: ${{ steps.publisher-fast-gate.outputs.integrity_ok }}
       failed_gates: ${{ steps.publisher-fast-gate.outputs.failed_gates }}

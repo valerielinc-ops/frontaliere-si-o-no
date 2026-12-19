@@ -32,8 +32,8 @@ describe('validate-dist: quality reports stay outside the blocking gate', () => 
     expect(distText).not.toContain('VALIDATE_DIST_STARTED_AT=');
   });
 
-  it('keeps the blocking job fail-closed and bounded at 10 minutes', () => {
-    expect(distJob['timeout-minutes']).toBe(10);
+  it('keeps the blocking job fail-closed and bounded at 15 minutes (10 + the checkout retry budget)', () => {
+    expect(distJob['timeout-minutes']).toBe(15);
     expect(distText).toContain('publisher-fast-gate.mjs');
     expect(distText).toContain("echo 'integrity_ok=false' >> \"$GITHUB_OUTPUT\"");
     expect(distText).toContain('exit "$result"');
