@@ -19,9 +19,11 @@ import {
   promotePreviousSlugToLegacy,
 } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchHtml } from './crawler-template.mjs';
-import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
+import { isExplicitlyForeign, resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { extractMicrodataDescription, extractJobPostingField } from './jobposting-jsonld.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -357,10 +359,11 @@ async function fetchJobListings() {
   };
 
   const listings = [];
-  let pageNumber = 0;
-  let totalJobs = Infinity;
+  const seenRequestIds = new Set();
+  let totalJobs;
+  let pageCount;
 
-  while (pageNumber * PAGE_SIZE < totalJobs) {
+  for (let pageNumber = 0; pageNumber < (pageCount ?? 1); pageNumber += 1) {
     const body = JSON.stringify({
       locale: 'de_DE',
       pageNumber, // 0-based
@@ -379,21 +382,60 @@ async function fetchJobListings() {
     if (!res.ok) throw new Error(`HTTP ${res.status} from jobs API (page ${pageNumber})`);
 
     const data = await res.json();
-    if (Number.isFinite(data.totalJobs)) totalJobs = data.totalJobs;
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      throw new Error(`Implenia jobs API returned an invalid response envelope on page ${pageNumber}`);
+    }
+    if (!Number.isSafeInteger(data.totalJobs) || data.totalJobs < 0) {
+      throw new Error(`Implenia jobs API returned an invalid totalJobs on page ${pageNumber}`);
+    }
+    if (totalJobs === undefined) {
+      totalJobs = data.totalJobs;
+      pageCount = Math.ceil(totalJobs / PAGE_SIZE);
+      if (pageCount > 50) {
+        throw new Error(`Implenia jobs API advertises ${totalJobs} jobs, exceeding the ${50 * PAGE_SIZE}-job pagination safety cap`);
+      }
+    } else if (data.totalJobs !== totalJobs) {
+      throw new Error(`Implenia jobs API totalJobs changed from ${totalJobs} to ${data.totalJobs} on page ${pageNumber}`);
+    }
 
     const results = assertJsonListShape(data, { key: 'jobSearchResult', source: 'implenia' });
-    if (results.length === 0) break;
+    if (!Array.isArray(data.jobSearchResult)) {
+      throw new Error(`Implenia jobs API omitted jobSearchResult on page ${pageNumber}`);
+    }
+    const expectedCount = Math.min(PAGE_SIZE, totalJobs - pageNumber * PAGE_SIZE);
+    if (results.length !== expectedCount) {
+      throw new Error(`Implenia jobs API page ${pageNumber} returned ${results.length} of ${expectedCount} expected rows`);
+    }
+    if (totalJobs === 0) {
+      return markAuthoritativeEmptySnapshot([], 'Implenia jobs API reports totalJobs=0 and returned an empty jobSearchResult');
+    }
 
-    for (const item of results) {
-      const r = item?.response || {};
-      const id = String(r.id || '');
+    for (let rowIndex = 0; rowIndex < results.length; rowIndex += 1) {
+      const item = results[rowIndex];
+      const r = item?.response;
+      if (!r || typeof r !== 'object' || Array.isArray(r)) {
+        throw new Error(`Implenia jobs API page ${pageNumber} row ${rowIndex} has no response object`);
+      }
+      const id = String(r.id ?? '').trim();
       const title = normalizeSpace(r.unifiedStandardTitle || '');
-      if (!id || !title) continue;
+      if (!/^\d+$/.test(id) || !title) {
+        throw new Error(`Implenia jobs API page ${pageNumber} row ${rowIndex} is missing a stable requisition id or title`);
+      }
+      if (seenRequestIds.has(id)) {
+        throw new Error(`Implenia jobs API returned duplicate requisition id ${id}`);
+      }
+      seenRequestIds.add(id);
 
       const urlTitle = r.unifiedUrlTitle || r.urlTitle || '';
       const url = buildImpleniaJobUrl(urlTitle, id);
+      if (!impleniaJobMatchKey(url)) {
+        throw new Error(`Implenia jobs API row ${id} has no stable detail URL`);
+      }
 
       const { location, postalCode, streetAddress } = parseLocation(r.jobLocationShort);
+      if (!location) {
+        throw new Error(`Implenia jobs API row ${id} has no workplace location evidence`);
+      }
       const jobFunction = Array.isArray(r.cust_JobFunction) ? r.cust_JobFunction[0] : '';
       const contractType = Array.isArray(r.cust_contractType) ? r.cust_contractType[0] : '';
 
@@ -402,6 +444,7 @@ async function fetchJobListings() {
         title,
         url,
         location,
+        addressCountry: 'CH', // The authoritative listing query filters jobLocationCountry=Schweiz.
         postalCode,
         streetAddress,
         jobFunction: normalizeSpace(jobFunction || ''),
@@ -410,9 +453,11 @@ async function fetchJobListings() {
       });
     }
 
-    pageNumber += 1;
-    if (pageNumber > 50) break; // hard safety cap
-    await new Promise((resolve) => setTimeout(resolve, 200));
+    if (pageNumber + 1 < pageCount) await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+
+  if (listings.length !== totalJobs) {
+    throw new Error(`Implenia jobs API pagination consumed ${listings.length} of ${totalJobs} advertised jobs`);
   }
 
   return listings;
@@ -489,19 +534,17 @@ export function impleniaDetailText(html = '') {
  * RMK unifiedStandardStart is not used: its publication semantics are unverified.
  */
 async function fetchImpleniaDetail(url) {
-  if (!url || !/^https?:\/\//.test(url)) return { description: '', ...sourcePostingDateFields('') };
-  try {
-    const html = await fetchHtml(url, {
-      timeoutMs: 15000,
-      headers: { 'User-Agent': BROWSER_UA },
-    });
-    return {
-      description: extractMicrodataDescription(html),
-      ...sourcePostingDateFields(extractJobPostingField(html, 'datePosted')),
-    };
-  } catch {
-    return { description: '', ...sourcePostingDateFields('') }; // network/timeout → metadata lede only
+  if (!url || !/^https?:\/\//.test(url)) {
+    throw new Error('Implenia detail URL is missing or invalid');
   }
+  const html = await fetchHtml(url, {
+    timeoutMs: 15000,
+    headers: { 'User-Agent': BROWSER_UA },
+  });
+  return {
+    description: extractMicrodataDescription(html),
+    ...sourcePostingDateFields(extractJobPostingField(html, 'datePosted')),
+  };
 }
 
 /**
@@ -516,28 +559,40 @@ export async function fetchAllImpleniaJobs() {
   console.log(`   Source: ${CAREER_URL}\n`);
 
   const listings = await fetchJobListings();
-  if (!listings || listings.length === 0) {
+  if (!Array.isArray(listings)) {
+    throw new Error('Implenia listing parser did not return an array');
+  }
+  if (listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
-    return [];
+    // Preserve the source proof attached to totalJobs=0 for the standard
+    // pipeline's authoritative-empty decision.
+    return listings;
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
 
   const jobs = [];
-  const seen = new Set();
+  let explicitlyForeignCount = 0;
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title) throw new Error(`Implenia row ${listing.jobReqId} has no title`);
 
-    const publicUrl = listing.url || CAREER_URL;
-    // Un URL fuori dal formato delle posizioni non ha chiave: resta distinto
-    // per URL, come prima, invece di collassare su una chiave vuota.
-    const matchKey = impleniaJobMatchKey(publicUrl) || publicUrl;
-    if (seen.has(matchKey)) continue;
-    seen.add(matchKey);
+    const publicUrl = listing.url;
+    const matchKey = impleniaJobMatchKey(publicUrl);
+    if (!matchKey) throw new Error(`Implenia row ${listing.jobReqId} has no stable detail URL`);
 
-    const geography = resolveSourceBackedSwissGeography(listing.location);
-    if (!geography) continue;
+    const geography = resolveSourceBackedSwissGeography({
+      location: listing.location,
+      postalCode: listing.postalCode,
+      addressCountry: listing.addressCountry,
+    });
+    if (!geography) {
+      if (isExplicitlyForeign(listing.location, listing.addressCountry)) {
+        explicitlyForeignCount += 1;
+        continue;
+      }
+      throw new Error(`Implenia row ${listing.jobReqId} has no resolvable Swiss workplace evidence: ${listing.location}`);
+    }
     const { location, canton } = geography;
     const postalCode = listing.postalCode || (location === HQ.city ? HQ.postalCode : '');
     const streetAddress = listing.streetAddress || (location === HQ.city ? HQ.streetAddress : '');
@@ -546,18 +601,17 @@ export async function fetchAllImpleniaJobs() {
     // The RMK listing API carries no description body. Fetch the REAL job body
     // from the server-rendered detail page's itemprop="description" microdata
     // so jobs aren't thin → boilerplate-padded → boilerplate-guard failure
-    // (#1723). Fall back to a concise metadata lede on any fetch failure
-    // (fail-per-record, never fake content).
+    // (#1723). A failed or incomplete detail aborts the listing snapshot: the
+    // RMK metadata is not a substitute for the source posting body.
     const detail = await fetchImpleniaDetail(publicUrl);
     const detailDescHtml = detail.description;
     const detailDescText = detailDescHtml
       ? impleniaDetailText(detailDescHtml)
       : '';
-    const descParts = [title];
-    if (listing.jobFunction) descParts.push(listing.jobFunction);
-    if (location) descParts.push(location);
-    const descriptionText = detailDescText
-      || `${descParts.join(' — ')}. ${IMPLENIA_COMPANY_NAME}, ${SECTOR.split('(')[0].trim()}.`;
+    if (!meetsSourceBodyFloor(detailDescText)) {
+      throw new Error(`Implenia detail for ${listing.jobReqId} has no complete source description`);
+    }
+    const descriptionText = detailDescText;
 
     const sourceLang = detectLang(descriptionText || title, 'de');
     const jobSlug = slugify(`${title} implenia ch`);
@@ -603,6 +657,13 @@ export async function fetchAllImpleniaJobs() {
     };
 
     jobs.push(job);
+  }
+
+  if (jobs.length === 0 && explicitlyForeignCount === listings.length) {
+    return markAuthoritativeEmptySnapshot(
+      [],
+      `Implenia returned ${listings.length} complete listings and every workplace was explicitly non-Swiss`,
+    );
   }
 
   console.log(`\n📋 Total Implenia jobs discovered: ${jobs.length}`);
