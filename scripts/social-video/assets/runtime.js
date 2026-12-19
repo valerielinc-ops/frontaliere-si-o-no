@@ -617,6 +617,12 @@
       ft(hl, { scaleX: 0, opacity: 0.85 }, { scaleX: 1, duration: 0.5, ease: 'power2.out' }, t + 0.35);
       ft(hl, { opacity: 0.85 }, { opacity: 0, duration: 0.5 }, t + 1.0);
     }
+    // la carta respira finché non arriva la prima riga (poi si muovono le righe); finisce prima di b.lines[0]
+    if (b.idle) {
+      // numero PARI di mezze corse: la carta torna dritta (rotation 0) prima delle righe
+      var ih = b.idle.halves + (b.idle.halves % 2), idur = b.idle.half * b.idle.halves / ih;
+      ft(paper, { rotation: 0 }, { rotation: -1.2, duration: idur, yoyo: true, repeat: ih - 1, ease: 'sine.inOut' }, b.idle.start);
+    }
     // l'evidenziatore ripassa le righe finché la scena dura
     var per = 1.1 * n, t1 = b.stamp + 0.6;
     for (var tt = t1; tt < sc.end - 0.4; tt += per) for (var j = 0; j < n; j++) {
@@ -676,10 +682,14 @@
     var times = d.mine.map(function (r) { return b.times[r]; });
     d.mine.forEach(function (rank, k) {
       var r = E(id + '-r' + rank), g = E(id + '-g' + rank), nb = E(id + '-n' + rank), t = times[k], tn = k + 1 < times.length ? times[k + 1] : null;
-      // il posto vuoto pulsa finché la voce non lo nomina
-      // (cicli interi che finiscono PRIMA di `t`: un tween ancora attivo dopo `t` batterebbe l'opacità 0 dell'istante t)
-      var pulses = Math.floor((t - (t0 + 0.25)) / 0.9);
-      if (pulses >= 1) ft(g, { opacity: 0.55 }, { opacity: 1, duration: 0.45, yoyo: true, repeat: pulses * 2 - 1, ease: 'sine.inOut' }, t0 + 0.2);
+      // il posto vuoto pulsa finché la voce non lo nomina: mezze corse uguali che riempiono l'attesa e finiscono PRIMA di `t`
+      // (un tween ancora attivo dopo `t` batterebbe l'opacità 0 dell'istante t); il calcolo è in scenes.mjs (waitPulse)
+      var wp = b.pulse && b.pulse[rank];
+      if (wp) {
+        ft(g, { opacity: 0.55 }, { opacity: 1, duration: wp.half, yoyo: true, repeat: wp.halves - 1, ease: 'sine.inOut' }, wp.start);
+        // il numero del posto vuoto vira al viola dell'accento e respira: il solo opacità del posto, pallido, è quasi invisibile
+        ft(g.querySelector('.rk-n'), { backgroundColor: '#c9c0ff', scale: 1 }, { backgroundColor: '#8f7dff', scale: 1.1, duration: wp.half, yoyo: true, repeat: wp.halves - 1, ease: 'sine.inOut' }, wp.start);
+      }
       st(g, { opacity: 0 }, t);
       ft(r, { opacity: 0, x: 150, scale: 0.9 }, { opacity: 1, x: 0, scale: 1.04, duration: 0.5, ease: 'back.out(1.5)' }, t);
       ft(nb, { scale: 0.2, rotation: -120 }, { scale: 1, rotation: 0, duration: 0.5, ease: 'back.out(2.4)' }, t + 0.08);

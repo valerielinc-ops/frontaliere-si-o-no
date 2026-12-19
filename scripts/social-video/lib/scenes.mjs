@@ -14,6 +14,21 @@ import { normToken } from './align.mjs';
 import { motifMarkup, motifSchedule, stageFor } from './motifs.mjs';
 const r3 = (n) => Math.round(n * 1000) / 1000;
 
+/**
+ * Pulsazione d'attesa di un elemento che aspetta la voce: parte a `from` e finisce poco PRIMA di `until`
+ * (un tween ancora attivo dopo `until` batterebbe il `set` dell'istante `until`). Le mezze corse sono tutte
+ * uguali, non più lunghe di `half`, e riempiono l'intervallo per intero (prima solo cicli interi da 0,9 s:
+ * nel resto restava fermo, e il solo cambio d'opacità del posto, pallido, non superava la soglia del controllo).
+ * → { start, half, halves } oppure null se l'attesa è troppo breve per muoversi.
+ */
+export const WAIT_PULSE = Object.freeze({ half: 0.45, minSpan: 0.2, guard: 0.04 });
+export function waitPulse(from, until) {
+  const span = until - WAIT_PULSE.guard - from;
+  if (span < WAIT_PULSE.minSpan) return null;
+  const halves = Math.max(1, Math.ceil(span / WAIT_PULSE.half));
+  return { start: r3(from), half: Math.round((span / halves) * 1e6) / 1e6, halves };
+}
+
 export const CARD = Object.freeze({ x: 84, y: 352, w: 732, h: 676 });
 export const PAD = 40;
 export const IW = 660;
@@ -331,7 +346,9 @@ ${sf ? `<div class="stamp" id="${id}-stamp" style="font-size:${sf.size}px;letter
       const stampWord = show.stamp ? ctx.cue(show.stamp.split(/\s+/u)[0], { frac: 0.78 }) : { t: ctx.at(0.78) };
       const stamp = Math.min(Math.max(stampWord.t - 0.05, lt[n - 1] + 0.9), ctx.end - 0.7);
       ctx.sfx(stamp, 'stamp', 1); ctx.ev(rule, 'doc-in', true); ctx.ev(stamp, 'stamp-slam', true);
-      return { data: { n, stamp: Boolean(show.stamp) }, beats: { rule, lines: lt, stamp } };
+      // la carta respira finché non arriva la prima riga (la voce può farla attendere fino a CUE_MAX_LAG)
+      const idle = waitPulse(ctx.ready + 0.65, lt[0]);
+      return { data: { n, stamp: Boolean(show.stamp) }, beats: { rule, lines: lt, stamp, idle } };
     },
   },
 
@@ -448,9 +465,12 @@ ${sf ? `<div class="stamp" id="${id}-stamp" style="font-size:${sf.size}px;letter
         const first = it.rank === 1;
         ctx.sfx(t, first ? 'whoosh' : 'pop', first ? 0.6 : 0.75); ctx.ev(t, first ? 'winner' : 'rank-in', true);
       });
+      // il posto vuoto pulsa finché la voce non lo nomina, senza buchi fermi
+      const pulse = {};
+      for (const it of mine) { const w = waitPulse(ctx.ready + 0.2, times[it.rank]); if (w) pulse[it.rank] = w; }
       const win = times[1] ?? null;
       if (win !== null) { ctx.sfx(win + 0.3, 'ding', 1); ctx.sfx(win + 0.35, 'confetti', 0.8); }
-      return { data: { total: g.total, before: g.before.map((i) => i.rank), mine: mine.map((i) => i.rank), hasFirst: win !== null }, beats: { times, win } };
+      return { data: { total: g.total, before: g.before.map((i) => i.rank), mine: mine.map((i) => i.rank), hasFirst: win !== null }, beats: { times, win, pulse } };
     },
   },
 
