@@ -219,19 +219,29 @@ export function evaluateRevenueSignals({ hours, currentHour, config = DEFAULT_CO
 /**
  * What the hourly run should do with the issue:
  * - `alarm`: open it, or comment on the open one (dedup on ISSUE_TITLE);
- * - `pending`/`incomplete`: GA4 has not completed the current window; this is neutral for
- *   recovery and does not open or resolve the issue;
+ * - `pending`/`incomplete`: GA4 has not completed the current window; this does not
+ *   open or resolve the issue, and blocks recovery until the rows arrive;
+ * - `low_volume`: a complete target slot skipped for low signal-to-noise; it is
+ *   neutral for recovery, but is not itself evidence that the alarm recovered;
  * - `watching`: no alarm now, but one in the last `recoveryRuns` runs, or a
  *   signal below threshold for its first run: leave it;
- * - `recovered`: no alarm in the last `recoveryRuns` runs, nothing below
- *   threshold now, and every run in that final window has a measured signal;
+ * - `recovered`: every target in the final `recoveryRuns` window is complete,
+ *   has no below-threshold or missing-baseline signal, and at least one signal
+ *   is measured (`ok`) somewhere in that window;
  * - `quiet`: nothing measurable (night volumes, missing baseline): do nothing.
  * Past runs are re-evaluated on the same data, so a skipped cron is not a gap.
  */
 export function monitorDecision({ hours, currentHour, config = DEFAULT_CONFIG }) {
   const evaluation = evaluateRevenueSignals({ hours, currentHour, config });
   if (evaluation.alarms.length > 0) return { status: 'alarm', evaluation };
-  const measured = (e) => e.checks.some((c) => SIGNALS[c.signal] && (c.status === 'ok' || c.status === 'below_once'));
+  const signalChecks = (e) => e.checks.filter((c) => SIGNALS[c.signal]);
+  const measured = (e) => signalChecks(e).some((c) => c.status === 'ok' || c.status === 'below_once');
+  const hasRecoveryEvidence = (e) => signalChecks(e).some((c) => c.status === 'ok');
+  const completeRecoveryTarget = (e) => {
+    const checks = signalChecks(e);
+    return checks.length === Object.keys(SIGNALS).length
+      && checks.every((c) => c.status === 'ok' || c.status === 'low_volume');
+  };
   const pending = (e) => e.checks.some((c) => c.status === 'pending' || c.status === 'incomplete');
   const recoveryEvaluations = [evaluation];
   let anyMeasured = measured(evaluation);
@@ -245,11 +255,12 @@ export function monitorDecision({ hours, currentHour, config = DEFAULT_CONFIG })
   }
   // A signal on its way to an alarm is not a recovery.
   if (evaluation.checks.some((c) => c.status === 'below_once')) return { status: 'watching', evaluation, lastAlarmHour: null };
-  // Pending/incomplete is neutral: do not close an issue while its recovery window is
-  // not measurable. Once rows arrive, the same data is re-evaluated here.
+  // Pending/incomplete and missing baselines block recovery. A complete low-volume
+  // slot is neutral, but only an `ok` signal proves that recovery was measured.
   if (anyPending) return { status: 'pending', evaluation };
   const completeRecovery = recoveryEvaluations.length === config.recoveryRuns
-    && recoveryEvaluations.every(measured);
+    && recoveryEvaluations.every(completeRecoveryTarget)
+    && recoveryEvaluations.some(hasRecoveryEvidence);
   if (completeRecovery) return { status: 'recovered', evaluation };
   return { status: anyMeasured ? 'watching' : 'quiet', evaluation };
 }

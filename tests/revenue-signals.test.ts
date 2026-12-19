@@ -185,17 +185,34 @@ describe('monitorDecision', () => {
     expect(monitorDecision({ hours, currentHour: '2026092816' }).status).toBe('quiet');
   });
 
-  it('recovers only after all 24 final hourly evaluations are measured and clean', () => {
+  it('recovers after 24 complete clean targets when low-volume slots are neutral', () => {
     const hours = syntheticWeeks();
     const currentHour = '2026092816';
+    let hasMeasuredSignal = false;
     for (let back = 0; back < DEFAULT_CONFIG.recoveryRuns; back++) {
       const runHour = shiftDateHour(currentHour, -back);
       const evaluation = evaluateRevenueSignals({ hours, currentHour: runHour });
       expect(evaluation.alarms).toEqual([]);
-      expect(evaluation.checks.some((check) => SIGNALS[check.signal as keyof typeof SIGNALS]
-        && (check.status === 'ok' || check.status === 'below_once'))).toBe(true);
+      const signalChecks = evaluation.checks.filter((check) => SIGNALS[check.signal as keyof typeof SIGNALS]);
+      expect(signalChecks).toHaveLength(Object.keys(SIGNALS).length);
+      expect(signalChecks.every((check) => check.status === 'ok' || check.status === 'low_volume')).toBe(true);
+      hasMeasuredSignal ||= signalChecks.some((check) => check.status === 'ok');
     }
+    expect(hasMeasuredSignal).toBe(true);
     expect(monitorDecision({ hours, currentHour }).status).toBe('recovered');
+  });
+
+  it('does not treat a complete all-low-volume target as recovery evidence', () => {
+    const hours = syntheticWeeks();
+    const decision = monitorDecision({
+      hours,
+      currentHour: '2026092805',
+      config: { ...DEFAULT_CONFIG, recoveryRuns: 1 },
+    });
+    const signalChecks = decision.evaluation.checks.filter((check) => SIGNALS[check.signal as keyof typeof SIGNALS]);
+    expect(signalChecks).toHaveLength(Object.keys(SIGNALS).length);
+    expect(signalChecks.every((check) => check.status === 'low_volume')).toBe(true);
+    expect(decision.status).toBe('quiet');
   });
 
   it('keeps the revenue issue open when only one of the final 24 runs is measured', () => {
