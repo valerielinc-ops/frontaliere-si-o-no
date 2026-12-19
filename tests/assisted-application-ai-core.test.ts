@@ -683,7 +683,8 @@ describe('job posting fetch', () => {
   it.each([
     ['URL only', (id: string) => ({ jobId: '', jobUrl: `https://www.job-room.ch:8443/job-search/${id}` })],
     ['namespaced ID paired with that route', (id: string) => ({ jobId: `seco-jobroom-${id}`, jobUrl: `https://www.job-room.ch:8443/job-search/${id}` })],
-  ])('keeps a non-default-port Job-Room route unknown for %s before fetching', async (_source, orderForId) => {
+    ['fragment-bearing URL', (id: string) => ({ jobId: `seco-jobroom-${id}`, jobUrl: `https://www.work.swiss/job-search/${id}#details` })],
+  ])('keeps an unverified Job-Room source unknown for %s before fetching', async (_source, orderForId) => {
     const id = '11111111-2222-3333-4444-555555555555';
     const fetchImpl = vi.fn(async () => new Response('', { status: 404 }));
     const posting = await fetchJobPosting(orderForId(id), { fetchImpl });

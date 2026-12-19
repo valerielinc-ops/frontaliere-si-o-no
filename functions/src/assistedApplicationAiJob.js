@@ -553,7 +553,7 @@ function salaryText(baseSalary) {
   return '';
 }
 
-function jobRoomAdvertisementIdentity(order = {}) {
+export function jobRoomAdvertisementIdentity(order = {}) {
   const rawJobIdValue = order?.jobId;
   const rawJobId = typeof rawJobIdValue === 'string' ? rawJobIdValue.trim() : '';
   const jobIdMatch = JOB_ROOM_JOB_ID_RE.exec(rawJobId)?.[1]?.toLowerCase() || '';
@@ -567,7 +567,7 @@ function jobRoomAdvertisementIdentity(order = {}) {
   try {
     const url = new URL(rawJobUrl);
     jobUrlClaimsJobRoom = isJobRoomHost(url.hostname);
-    if (url.protocol === 'https:' && !url.port && !url.username && !url.password && jobUrlClaimsJobRoom) {
+    if (url.protocol === 'https:' && !url.port && !url.username && !url.password && !url.hash && jobUrlClaimsJobRoom) {
       const pathId = url.pathname.match(/^\/job-search\/([^/]+)\/?$/i)?.[1] || '';
       if (JOB_ROOM_UUID_RE.test(pathId)) jobUrlId = pathId.toLowerCase();
     }

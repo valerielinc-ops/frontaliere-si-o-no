@@ -29,7 +29,7 @@ import { withRegisteredCandidateEmail } from '../../../functions/src/assistedApp
 import { cvToSend } from '../../../functions/src/assistedApplicationDocxInPlace.js';
 import { candidateAnswersForQuestions, candidateQuestionAnswerKey, candidateWithEdits, factSourcesNow, formAnswersWithEdits,
   questionsForCandidate, requiredPortalConsentAffirmed, validatedCandidateAnswerForQuestion } from '../../../functions/src/assistedApplicationCandidateEdits.js';
-import { classifyApplicationChannel, isPlausibleEmail, refreshApplicationChannel, resolveApplyUrl } from '../../../functions/src/assistedApplicationAiJob.js';
+import { classifyApplicationChannel, isPlausibleEmail, jobRoomAdvertisementIdentity, refreshApplicationChannel, resolveApplyUrl } from '../../../functions/src/assistedApplicationAiJob.js';
 import { extraDocumentFileName, extraDocumentsToSend, openRequiredDocuments } from '../../../functions/src/assistedApplicationExtraDocuments.js';
 import { prepareCvPortraitDocument } from '../../../functions/src/assistedApplicationPhoto.js';
 import { employerMailIdentity, EMPLOYER_MAIL_FROM, replyThreadMessageId, textToHtml } from '../../../functions/src/assistedApplicationEmployerMail.js';
@@ -335,8 +335,33 @@ export async function submitApplication(ctx) {
   const initialJob = draft?.job && typeof draft.job === 'object' ? draft.job : {};
   const initialPostingUrl = initialJob.postingUrl || draft?.channel?.postingUrl || order?.jobUrl || '';
   const initialApplyUrl = draft?.channel?.applyUrl || initialJob.applyUrl || order?.applyUrl || '';
-  if (isJobRoomAdvertisementIdentityUnbound({
-    job: initialJob,
+  const orderIdentity = jobRoomAdvertisementIdentity(order || {});
+  const orderRouteIdentity = jobRoomAdvertisementIdentity({ jobUrl: order?.jobUrl || '' });
+  const orderSourceUrl = typeof order?.jobUrl === 'string' ? order.jobUrl.trim() : '';
+  const draftStatus = initialJob.jobRoomAdvertisementIdentityStatus;
+  const draftId = initialJob.jobRoomAdvertisementId;
+  const draftSourceValues = [initialJob.publishedPostingUrl, initialJob.jobRoomPublishedPostingUrl]
+    .filter((value) => value !== undefined && value !== null && value !== '');
+  const draftStatusCompatible = draftStatus == null || draftStatus === '' || draftStatus === 'verified';
+  const draftIdCompatible = draftId == null || draftId === ''
+    || (typeof draftId === 'string' && draftId.trim().toLowerCase() === orderIdentity.id);
+  const draftSourcesCompatible = draftSourceValues.every((value) => {
+    if (typeof value !== 'string') return false;
+    const sourceIdentity = jobRoomAdvertisementIdentity({ jobUrl: value });
+    return sourceIdentity.status === 'verified' && sourceIdentity.id === orderIdentity.id;
+  });
+  const canRefreshFromVerifiedOrderSource = orderIdentity.status === 'verified'
+    && orderRouteIdentity.status === 'verified'
+    && orderRouteIdentity.id === orderIdentity.id
+    && draftStatusCompatible && draftIdCompatible && draftSourcesCompatible;
+  const identityPreflightJob = canRefreshFromVerifiedOrderSource ? {
+    ...initialJob,
+    jobRoomAdvertisementIdentityStatus: draftStatus || 'verified',
+    jobRoomAdvertisementId: draftId || orderIdentity.id,
+    ...(draftSourceValues.length === 0 ? { publishedPostingUrl: orderSourceUrl } : {}),
+  } : initialJob;
+  const initialJobRoomContext = {
+    job: identityPreflightJob,
     postingUrl: initialPostingUrl,
     applyUrl: initialApplyUrl,
     jobRoomCandidateRoutes: [
@@ -349,10 +374,31 @@ export async function submitApplication(ctx) {
       order?.applyUrl,
       order?.postingUrl,
     ],
-  })) {
+  };
+  if (isJobRoomAdvertisementIdentityUnbound(initialJobRoomContext) && !canRefreshFromVerifiedOrderSource) {
     return { type: 'submit_handoff', reason: 'posting_unbound' };
   }
   draft = await refreshApplicationChannel(draft, order, { fetchImpl, resolve: ctx.resolve });
+  const refreshedJob = draft?.job && typeof draft.job === 'object' ? draft.job : {};
+  const refreshedPostingUrl = refreshedJob.postingUrl || draft?.channel?.postingUrl || order?.jobUrl || '';
+  const refreshedApplyUrl = draft?.channel?.applyUrl || refreshedJob.applyUrl || order?.applyUrl || '';
+  if (isJobRoomAdvertisementIdentityUnbound({
+    job: refreshedJob,
+    postingUrl: refreshedPostingUrl,
+    applyUrl: refreshedApplyUrl,
+    jobRoomCandidateRoutes: [
+      refreshedJob.postingUrl,
+      refreshedJob.publishedPostingUrl,
+      refreshedJob.applyUrl,
+      draft?.channel?.postingUrl,
+      draft?.channel?.applyUrl,
+      order?.jobUrl,
+      order?.applyUrl,
+      order?.postingUrl,
+    ],
+  })) {
+    return { type: 'submit_handoff', reason: 'posting_unbound' };
+  }
   const { cvBuffer, cvType, cvSent, cvKey } = await chooseCv({ draft, flow, bucket, cvBuffer: ctx.cvBuffer, cvType: ctx.cvType, cvKey: order?.cvStorageKey || null });
   const nowMs = ctx.nowMs || Date.now();
   // Resolve facts that the CV already states before the generic required-question gate.

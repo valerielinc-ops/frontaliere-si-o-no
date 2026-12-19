@@ -1343,6 +1343,62 @@ describe('submit mode', () => {
     expect(sendCascade).not.toHaveBeenCalled();
   });
 
+  it('refreshes a strict order-bound Job-Room identity before submitting an empty draft', async () => {
+    const id = '11111111-2222-4333-8444-555555555555';
+    const route = `https://www.work.swiss/job-search/${id}`;
+    const apiUrl = `https://www.job-room.ch/jobadservice/api/jobAdvertisements/${id}`;
+    const externalUrl = 'https://careers.example.test/jobs/selected';
+    const applyUrl = 'https://careers.example.test/apply/selected';
+    const calls: string[] = [];
+    const fetchImpl = vi.fn(async (url: string, init: any = {}) => {
+      calls.push(`${init.method || 'GET'} ${url}`);
+      if (url === apiUrl) {
+        return new Response(JSON.stringify({
+          jobContent: { externalUrl, applyChannel: { formUrl: applyUrl } },
+        }), { status: 200, headers: { 'content-type': 'application/json' } });
+      }
+      if (url === route && init.method === 'HEAD') return new Response(null, { status: 200 });
+      if (url === route) {
+        return new Response(`<main><h1>Selected role</h1><p>${'Public Job-Room listing. '.repeat(20)}</p></main>`, {
+          status: 200, headers: { 'content-type': 'text/html' },
+        });
+      }
+      if (url === JOB_ACTIVE_IDS_URL) return new Response('', { status: 404 });
+      if (url.startsWith(JOB_DETAIL_BASE)) return new Response('', { status: 404 });
+      return new Response('', { status: 404 });
+    });
+    const portalRunner = vi.fn(async () => ({
+      event: { type: 'submit_handoff', reason: 'captcha' }, evidence: { steps: [] },
+    }));
+    const sendCascade = vi.fn();
+
+    const result = await submitApplicationImpl({
+      order: { ...order, jobId: `seco-jobroom-${id}`, jobUrl: route },
+      orderId: ORDER_ID,
+      flow: { answers: { salary_expectation: 'CHF 80k' } },
+      draft: {
+        ...baseDraft,
+        channel: { type: 'employer_site', applyUrl: route, host: 'www.work.swiss', requiresAccount: false },
+        job: {},
+      },
+      cvBuffer: cvPdf(), cvType: 'pdf', bucket: fakeBucket(), runKey: KEY,
+      sendCascade, fetchImpl, resolve: publicDns, log: quiet, codex: vi.fn(), portalRunner, dryRun: true,
+    });
+
+    expect(result).toMatchObject({ type: 'submit_handoff', reason: 'captcha' });
+    expect(calls).toContain(`GET ${apiUrl}`);
+    expect(portalRunner).toHaveBeenCalledOnce();
+    expect(portalRunner).toHaveBeenCalledWith(expect.objectContaining({
+      job: expect.objectContaining({
+        jobRoomAdvertisementIdentityStatus: 'verified',
+        jobRoomAdvertisementId: id,
+        jobRoomChannelResolved: true,
+        publishedPostingUrl: route,
+      }),
+    }));
+    expect(sendCascade).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['job-room.ch', 'https://www.job-room.ch'],
     ['work.swiss', 'https://www.work.swiss'],
