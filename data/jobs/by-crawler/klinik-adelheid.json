@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-adelheid",
-  "assembledAt": "2026-12-18T23:07:23.323Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:15:38.994Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "klinik-adelheid-0a2f0e21b5e4",
@@ -34,7 +34,7 @@
       "url": "https://link.ostendis.com/publication/psychologin-psychologe/3qeph7itpvzn4tvfnjtppqymb4hx2tegof7nnf2nbrssrzh3gwr6etxt6p1yt8pc",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:07:13.051Z",
+      "crawledAt": "2026-12-19T21:15:27.358Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -87,7 +87,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T23:07:13.051Z",
+      "validThrough": "2027-02-04T21:15:27.358Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -96,7 +96,7 @@
       "slugByLocale": {
         "it": "civilista-nel-settore-delle-cure-e-della-terapia-klinik-adelheid-unterageri",
         "en": "civil-service-providers-in-the-field-of-care-and-therapy-klinik-adelheid-unterageri",
-        "de": "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unterageri",
+        "de": "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unteraegeri",
         "fr": "fournisseurs-de-services-publics-dans-le-domaine-des-soins-et-de-la-therapie-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -122,7 +122,7 @@
       "url": "https://link.ostendis.com/publication/zivildienstleistende-im-pflege-und-therapiebereich/jm63m0vcmwbitrcjb33ytlskdqycc5ufynqoslx4ap63xdecec4yllgjosqbpcg4",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:07:12.747Z",
+      "crawledAt": "2026-12-19T21:15:27.055Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -144,7 +144,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unteraegeri"
+          "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unterageri"
         ],
         "it": [
           "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unteraegeri",
@@ -163,6 +163,9 @@
         "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unterageri"
       ],
       "firstSeenAt": "2026-05-19T13:03:35.349Z",
+      "classifierHints": {
+        "crossBorder": "unfit"
+      },
       "salaryMin": 86500,
       "salaryMax": 120500,
       "salarySource": "estimated",
@@ -177,7 +180,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:07:12.747Z",
+      "validThrough": "2027-01-18T21:15:27.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -212,7 +215,7 @@
       "url": "https://link.ostendis.com/publication/studium-zur-dipl-pflegefachperson-hf/poughkmwxvwzwqyhtvp22jfs7llu3emjn9qmdiw2ybz78ydv667fohq4jmmfzchh",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:07:12.451Z",
+      "crawledAt": "2026-12-19T21:15:26.755Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -266,7 +269,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:07:12.451Z",
+      "validThrough": "2027-01-18T21:15:26.755Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -300,7 +303,7 @@
       "url": "https://link.ostendis.com/publication/chefarztsekretaerin-chefarztsekretaer/r3dfzwc08fityixtj0prdyzkqusll64qx12zlp7sr0lvdqqo3bdqeddr6psx2672",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:07:12.146Z",
+      "crawledAt": "2026-12-19T21:15:26.454Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -354,7 +357,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:07:12.146Z",
+      "validThrough": "2027-01-18T21:15:26.454Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -363,7 +366,7 @@
       "slugByLocale": {
         "it": "medica-dirigente-medico-dirigente-100-con-specializzazione-in-pmr-klinik-adelheid-unterageri",
         "en": "lead-doctor-lead-doctor-100-with-specialist-pmr-klinik-adelheid-unterageri",
-        "de": "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unterageri",
+        "de": "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri",
         "fr": "medecin-en-chef-medecin-en-chef-100-avec-specialiste-pmr-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -389,7 +392,7 @@
       "url": "https://link.ostendis.com/publication/leitende-aerztin-leitender-arzt-mit-facharzt-pmr/yw4oorzoto351bbx3ik0tjo643cp3bv620nw5bdeny5asre2y7skprxbybue8kld",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:07:11.851Z",
+      "crawledAt": "2026-12-19T21:15:26.145Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -412,7 +415,7 @@
       "previousSlugsByLocale": {
         "de": [
           "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri-315faf14",
-          "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri"
+          "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unterageri"
         ],
         "it": [
           "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri",
@@ -438,7 +441,8 @@
         "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri-f73ede90",
         "medica-dirigente-medico-dirigente-100-con-specializzazione-in-pmr-klinik-adelheid-unterageri-47b9f458",
         "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri-52e3498c",
-        "lead-doctor-lead-doctor-100-with-specialist-pmr-klinik-adelheid-unterageri-7c5e42c8"
+        "lead-doctor-lead-doctor-100-with-specialist-pmr-klinik-adelheid-unterageri-7c5e42c8",
+        "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unterageri"
       ],
       "firstSeenAt": "2026-11-06T09:37:06.834Z",
       "salaryMin": 117000,
@@ -455,16 +459,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T23:07:11.851Z",
+      "validThrough": "2027-01-26T21:15:26.145Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "klinik-adelheid-6a7d30c6d2c9",
       "slug": "informatica-informatico-100-klinik-adelheid-unterageri",
       "slugByLocale": {
-        "de": "informatikerin-informatiker-100-klinik-adelheid-unteraegeri",
         "it": "informatica-informatico-100-klinik-adelheid-unterageri",
         "en": "it-specialist-100-klinik-adelheid-unterageri",
+        "de": "informatikerin-informatiker-100-klinik-adelheid-unteraegeri",
         "fr": "informaticienne-informaticien-100-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -472,17 +476,17 @@
       "companyDomain": "klinik-adelheid.ch",
       "title": "Informatikerin / Informatiker 100%",
       "titleByLocale": {
-        "de": "Informatikerin / Informatiker 100%",
         "it": "Informatica / Informatico 100%",
         "en": "IT Specialist 100%",
+        "de": "Informatikerin / Informatiker 100%",
         "fr": "Informaticienne / Informaticien 100%"
       },
       "description": "Die Klinik Adelheid mit 140 Betten steht als führendes Rehazentrum der Zentralschweiz für höchste Qualität in der Patientenbetreuung. Das Leistungsangebot umfasst die stationäre Rehabilitation von muskuloskelettalen, neurologischen, internistisch-onkologischen und geriatrischen Patientinnen und Patienten. Die Klinik liegt an traumhafter Lage oberhalb des Ägerisees und ist ein Unternehmen der Gemeinnützigen Gesellschaft Zug.\nWir suchen nach Vereinbarung eine / einen\n Informatiker / Informatikerin 100%\n Ihre Hauptaufgaben\n\n• Mitarbeit im First/Second-Level-Support als zentrale Anlaufstelle\n• Koordination mit externen Partnern und Lieferanten bei komplexen Vorfällen\n• Unterstützung in der Benutzerverwaltung (Ein- und Austritte von Klinik-Mitarbeitenden)\n• Sicherstellen des reibungslosen Betriebs und Wartung der IT Infrastruktur und Klinik-Anwendungen\n• Leitung und Mitarbeit in IT und IT-nahen Projekten\n• regelmässige Pikett-Dienste (7x24) in Absprache mit dem Team\n\nUnser Wunschprofil\n\n• Ausbildung als Informatiker oder gleichwertige Weiterbildungen sowie mehrjährige Berufserfahrung in der Informatik\n• fundierte Kenntnisse im Microsoft-Umfeld (Windows Client / Server, Exchange, Azure, M365)\n• gute Kenntnisse im Netzwerkbereich (Active Directory, Gruppenrichtlinien, DNS, DHCP)\n• Kenntnisse im Linux-Umfeld von Vorteil\n• selbstständige und lösungsorientierte Arbeitsweise\n• Fähigkeit, Abläufe und Prozesse zu erfassen und entsprechende Bedürfnisse abzuleiten\n• team-, kunden- und dienstleistungsorientierte Persönlichkeit mit gepflegtem und sicherem Auftreten\n• stilsichere Deutschkenntnisse in Wort und Schrift\n Ihr neuer Arbeitsplatz\n Wir bieten Ihnen ein interessantes, vielseitiges Aufgabengebiet in einem engagierten, motivierten und kollegialen Team. Es erwartet Sie eine innovative und zukunftsgerichtete Rehabilitationsklinik mit attraktiven Anstellungsbedingungen (z.B. 27 Tage Ferien, hervorragende Sozialleistungen, preiswerte Verpflegung) sowie persönlichen Entwicklungsmöglichkeiten.\n Wir freuen uns, Sie persönlich kennen zu lernen. Herr Reto Steiner, Leiter Informatik, Telefon 041 754 35 79, erteilt Ihnen gerne weitere Auskünfte.\n Wir freuen uns auf Ihre Bewerbung.\n Jetzt bewerben\n Klinik Adelheid AG - Höhenweg 71 - 6314 Unterägeri",
       "descriptionByLocale": {
-        "de": "Die Klinik Adelheid mit 140 Betten steht als führendes Rehazentrum der Zentralschweiz für höchste Qualität in der Patientenbetreuung. Das Leistungsangebot umfasst die stationäre Rehabilitation von muskuloskelettalen, neurologischen, internistisch-onkologischen und geriatrischen Patientinnen und Patienten. Die Klinik liegt an traumhafter Lage oberhalb des Ägerisees und ist ein Unternehmen der Gemeinnützigen Gesellschaft Zug.\nWir suchen nach Vereinbarung eine / einen\n Informatiker / Informatikerin 100%\n Ihre Hauptaufgaben\n\n• Mitarbeit im First/Second-Level-Support als zentrale Anlaufstelle\n• Koordination mit externen Partnern und Lieferanten bei komplexen Vorfällen\n• Unterstützung in der Benutzerverwaltung (Ein- und Austritte von Klinik-Mitarbeitenden)\n• Sicherstellen des reibungslosen Betriebs und Wartung der IT Infrastruktur und Klinik-Anwendungen\n• Leitung und Mitarbeit in IT und IT-nahen Projekten\n• regelmässige Pikett-Dienste (7x24) in Absprache mit dem Team\n\nUnser Wunschprofil\n\n• Ausbildung als Informatiker oder gleichwertige Weiterbildungen sowie mehrjährige Berufserfahrung in der Informatik\n• fundierte Kenntnisse im Microsoft-Umfeld (Windows Client / Server, Exchange, Azure, M365)\n• gute Kenntnisse im Netzwerkbereich (Active Directory, Gruppenrichtlinien, DNS, DHCP)\n• Kenntnisse im Linux-Umfeld von Vorteil\n• selbstständige und lösungsorientierte Arbeitsweise\n• Fähigkeit, Abläufe und Prozesse zu erfassen und entsprechende Bedürfnisse abzuleiten\n• team-, kunden- und dienstleistungsorientierte Persönlichkeit mit gepflegtem und sicherem Auftreten\n• stilsichere Deutschkenntnisse in Wort und Schrift\n Ihr neuer Arbeitsplatz\n Wir bieten Ihnen ein interessantes, vielseitiges Aufgabengebiet in einem engagierten, motivierten und kollegialen Team. Es erwartet Sie eine innovative und zukunftsgerichtete Rehabilitationsklinik mit attraktiven Anstellungsbedingungen (z.B. 27 Tage Ferien, hervorragende Sozialleistungen, preiswerte Verpflegung) sowie persönlichen Entwicklungsmöglichkeiten.\n Wir freuen uns, Sie persönlich kennen zu lernen. Herr Reto Steiner, Leiter Informatik, Telefon 041 754 35 79, erteilt Ihnen gerne weitere Auskünfte.\n Wir freuen uns auf Ihre Bewerbung.\n Jetzt bewerben\n Klinik Adelheid AG - Höhenweg 71 - 6314 Unterägeri",
-        "it": "Die Klinik Adelheid mit 140 Betten steht als führendes Rehazentrum der Zentralschweiz für höchste Qualität in der Patientenbetreuung. Das Leistungsangebot umfasst die stationäre Rehabilitation von muskuloskelettalen, neurologischen, internistisch-onkologischen und geriatrischen Patientinnen und Patienten. Die Klinik liegt an traumhafter Lage oberhalb des Ägerisees und ist ein Unternehmen der Gemeinnützigen Gesellschaft Zug.\nWir suchen nach Vereinbarung eine / einen\n Informatiker / Informatikerin 100%\n Ihre Hauptaufgaben\n\n• Mitarbeit im First/Second-Level-Support als zentrale Anlaufstelle\n• Koordination mit externen Partnern und Lieferanten bei komplexen Vorfällen\n• Unterstützung in der Benutzerverwaltung (Ein- und Austritte von Klinik-Mitarbeitenden)\n• Sicherstellen des reibungslosen Betriebs und Wartung der IT Infrastruktur und Klinik-Anwendungen\n• Leitung und Mitarbeit in IT und IT-nahen Projekten\n• regelmässige Pikett-Dienste (7x24) in Absprache mit dem Team\n\nUnser Wunschprofil\n\n• Ausbildung als Informatiker oder gleichwertige Weiterbildungen sowie mehrjährige Berufserfahrung in der Informatik\n• fundierte Kenntnisse im Microsoft-Umfeld (Windows Client / Server, Exchange, Azure, M365)\n• gute Kenntnisse im Netzwerkbereich (Active Directory, Gruppenrichtlinien, DNS, DHCP)\n• Kenntnisse im Linux-Umfeld von Vorteil\n• selbstständige und lösungsorientierte Arbeitsweise\n• Fähigkeit, Abläufe und Prozesse zu erfassen und entsprechende Bedürfnisse abzuleiten\n• team-, kunden- und dienstleistungsorientierte Persönlichkeit mit gepflegtem und sicherem Auftreten\n• stilsichere Deutschkenntnisse in Wort und Schrift\n Ihr neuer Arbeitsplatz\n Wir bieten Ihnen ein interessantes, vielseitiges Aufgabengebiet in einem engagierten, motivierten und kollegialen Team. Es erwartet Sie eine innovative und zukunftsgerichtete Rehabilitationsklinik mit attraktiven Anstellungsbedingungen (z.B. 27 Tage Ferien, hervorragende Sozialleistungen, preiswerte Verpflegung) sowie persönlichen Entwicklungsmöglichkeiten.\n Wir freuen uns, Sie persönlich kennen zu lernen. Herr Reto Steiner, Leiter Informatik, Telefon 041 754 35 79, erteilt Ihnen gerne weitere Auskünfte.\n Wir freuen uns auf Ihre Bewerbung.\n Jetzt bewerben\n Klinik Adelheid AG - Höhenweg 71 - 6314 Unterägeri",
-        "en": "Die Klinik Adelheid mit 140 Betten steht als führendes Rehazentrum der Zentralschweiz für höchste Qualität in der Patientenbetreuung. Das Leistungsangebot umfasst die stationäre Rehabilitation von muskuloskelettalen, neurologischen, internistisch-onkologischen und geriatrischen Patientinnen und Patienten. Die Klinik liegt an traumhafter Lage oberhalb des Ägerisees und ist ein Unternehmen der Gemeinnützigen Gesellschaft Zug.\nWir suchen nach Vereinbarung eine / einen\n Informatiker / Informatikerin 100%\n Ihre Hauptaufgaben\n\n• Mitarbeit im First/Second-Level-Support als zentrale Anlaufstelle\n• Koordination mit externen Partnern und Lieferanten bei komplexen Vorfällen\n• Unterstützung in der Benutzerverwaltung (Ein- und Austritte von Klinik-Mitarbeitenden)\n• Sicherstellen des reibungslosen Betriebs und Wartung der IT Infrastruktur und Klinik-Anwendungen\n• Leitung und Mitarbeit in IT und IT-nahen Projekten\n• regelmässige Pikett-Dienste (7x24) in Absprache mit dem Team\n\nUnser Wunschprofil\n\n• Ausbildung als Informatiker oder gleichwertige Weiterbildungen sowie mehrjährige Berufserfahrung in der Informatik\n• fundierte Kenntnisse im Microsoft-Umfeld (Windows Client / Server, Exchange, Azure, M365)\n• gute Kenntnisse im Netzwerkbereich (Active Directory, Gruppenrichtlinien, DNS, DHCP)\n• Kenntnisse im Linux-Umfeld von Vorteil\n• selbstständige und lösungsorientierte Arbeitsweise\n• Fähigkeit, Abläufe und Prozesse zu erfassen und entsprechende Bedürfnisse abzuleiten\n• team-, kunden- und dienstleistungsorientierte Persönlichkeit mit gepflegtem und sicherem Auftreten\n• stilsichere Deutschkenntnisse in Wort und Schrift\n Ihr neuer Arbeitsplatz\n Wir bieten Ihnen ein interessantes, vielseitiges Aufgabengebiet in einem engagierten, motivierten und kollegialen Team. Es erwartet Sie eine innovative und zukunftsgerichtete Rehabilitationsklinik mit attraktiven Anstellungsbedingungen (z.B. 27 Tage Ferien, hervorragende Sozialleistungen, preiswerte Verpflegung) sowie persönlichen Entwicklungsmöglichkeiten.\n Wir freuen uns, Sie persönlich kennen zu lernen. Herr Reto Steiner, Leiter Informatik, Telefon 041 754 35 79, erteilt Ihnen gerne weitere Auskünfte.\n Wir freuen uns auf Ihre Bewerbung.\n Jetzt bewerben\n Klinik Adelheid AG - Höhenweg 71 - 6314 Unterägeri",
-        "fr": "Die Klinik Adelheid mit 140 Betten steht als führendes Rehazentrum der Zentralschweiz für höchste Qualität in der Patientenbetreuung. Das Leistungsangebot umfasst die stationäre Rehabilitation von muskuloskelettalen, neurologischen, internistisch-onkologischen und geriatrischen Patientinnen und Patienten. Die Klinik liegt an traumhafter Lage oberhalb des Ägerisees und ist ein Unternehmen der Gemeinnützigen Gesellschaft Zug.\nWir suchen nach Vereinbarung eine / einen\n Informatiker / Informatikerin 100%\n Ihre Hauptaufgaben\n\n• Mitarbeit im First/Second-Level-Support als zentrale Anlaufstelle\n• Koordination mit externen Partnern und Lieferanten bei komplexen Vorfällen\n• Unterstützung in der Benutzerverwaltung (Ein- und Austritte von Klinik-Mitarbeitenden)\n• Sicherstellen des reibungslosen Betriebs und Wartung der IT Infrastruktur und Klinik-Anwendungen\n• Leitung und Mitarbeit in IT und IT-nahen Projekten\n• regelmässige Pikett-Dienste (7x24) in Absprache mit dem Team\n\nUnser Wunschprofil\n\n• Ausbildung als Informatiker oder gleichwertige Weiterbildungen sowie mehrjährige Berufserfahrung in der Informatik\n• fundierte Kenntnisse im Microsoft-Umfeld (Windows Client / Server, Exchange, Azure, M365)\n• gute Kenntnisse im Netzwerkbereich (Active Directory, Gruppenrichtlinien, DNS, DHCP)\n• Kenntnisse im Linux-Umfeld von Vorteil\n• selbstständige und lösungsorientierte Arbeitsweise\n• Fähigkeit, Abläufe und Prozesse zu erfassen und entsprechende Bedürfnisse abzuleiten\n• team-, kunden- und dienstleistungsorientierte Persönlichkeit mit gepflegtem und sicherem Auftreten\n• stilsichere Deutschkenntnisse in Wort und Schrift\n Ihr neuer Arbeitsplatz\n Wir bieten Ihnen ein interessantes, vielseitiges Aufgabengebiet in einem engagierten, motivierten und kollegialen Team. Es erwartet Sie eine innovative und zukunftsgerichtete Rehabilitationsklinik mit attraktiven Anstellungsbedingungen (z.B. 27 Tage Ferien, hervorragende Sozialleistungen, preiswerte Verpflegung) sowie persönlichen Entwicklungsmöglichkeiten.\n Wir freuen uns, Sie persönlich kennen zu lernen. Herr Reto Steiner, Leiter Informatik, Telefon 041 754 35 79, erteilt Ihnen gerne weitere Auskünfte.\n Wir freuen uns auf Ihre Bewerbung.\n Jetzt bewerben\n Klinik Adelheid AG - Höhenweg 71 - 6314 Unterägeri"
+        "it": "Die Klinik Adelheid mit 140 Betten steht als führendes Rehazentrum der Zentralschweiz für höchste Qualität in der Patientenbetreuung. Das Leistungsangebot umfasst die stationäre Rehabilitation von muskuloskelettalen, neurologischen, internistisch-onkologischen und geriatrischen Patientinnen und Patienten. Die Klinik liegt an traumhafter Lage oberhalb des Ägerisees und ist ein Unternehmen der Gemeinnützigen Gesellschaft Zug.\nWir suchen nach Vereinbarung eine / einen\nInformatiker / Informatikerin 100%\nIhre Hauptaufgaben\n\n• Mitarbeit im First/Second-Level-Support als zentrale Anlaufstelle\n• Koordination mit externen Partnern und Lieferanten bei komplexen Vorfällen\n• Unterstützung in der Benutzerverwaltung (Ein- und Austritte von Klinik-Mitarbeitenden)\n• Sicherstellen des reibungslosen Betriebs und Wartung der IT Infrastruktur und Klinik-Anwendungen\n• Leitung und Mitarbeit in IT und IT-nahen Projekten\n• regelmässige Pikett-Dienste (7x24) in Absprache mit dem Team\n\nUnser Wunschprofil\n\n• Ausbildung als Informatiker oder gleichwertige Weiterbildungen sowie mehrjährige Berufserfahrung in der Informatik\n• fundierte Kenntnisse im Microsoft-Umfeld (Windows Client / Server, Exchange, Azure, M365)\n• gute Kenntnisse im Netzwerkbereich (Active Directory, Gruppenrichtlinien, DNS, DHCP)\n• Kenntnisse im Linux-Umfeld von Vorteil\n• selbstständige und lösungsorientierte Arbeitsweise\n• Fähigkeit, Abläufe und Prozesse zu erfassen und entsprechende Bedürfnisse abzuleiten\n• team-, kunden- und dienstleistungsorientierte Persönlichkeit mit gepflegtem und sicherem Auftreten\n• stilsichere Deutschkenntnisse in Wort und Schrift\nIhr neuer Arbeitsplatz\nWir bieten Ihnen ein interessantes, vielseitiges Aufgabengebiet in einem engagierten, motivierten und kollegialen Team. Es erwartet Sie eine innovative und zukunftsgerichtete Rehabilitationsklinik mit attraktiven Anstellungsbedingungen (z.B. 27 Tage Ferien, hervorragende Sozialleistungen, preiswerte Verpflegung) sowie persönlichen Entwicklungsmöglichkeiten.\nWir freuen uns, Sie persönlich kennen zu lernen. Herr Reto Steiner, Leiter Informatik, Telefon 041 754 35 79, erteilt Ihnen gerne weitere Auskünfte.\nWir freuen uns auf Ihre Bewerbung.\nJetzt bewerben\nKlinik Adelheid AG - Höhenweg 71 - 6314 Unterägeri",
+        "en": "Die Klinik Adelheid mit 140 Betten steht als führendes Rehazentrum der Zentralschweiz für höchste Qualität in der Patientenbetreuung. Das Leistungsangebot umfasst die stationäre Rehabilitation von muskuloskelettalen, neurologischen, internistisch-onkologischen und geriatrischen Patientinnen und Patienten. Die Klinik liegt an traumhafter Lage oberhalb des Ägerisees und ist ein Unternehmen der Gemeinnützigen Gesellschaft Zug.\nWir suchen nach Vereinbarung eine / einen\nInformatiker / Informatikerin 100%\nIhre Hauptaufgaben\n\n• Mitarbeit im First/Second-Level-Support als zentrale Anlaufstelle\n• Koordination mit externen Partnern und Lieferanten bei komplexen Vorfällen\n• Unterstützung in der Benutzerverwaltung (Ein- und Austritte von Klinik-Mitarbeitenden)\n• Sicherstellen des reibungslosen Betriebs und Wartung der IT Infrastruktur und Klinik-Anwendungen\n• Leitung und Mitarbeit in IT und IT-nahen Projekten\n• regelmässige Pikett-Dienste (7x24) in Absprache mit dem Team\n\nUnser Wunschprofil\n\n• Ausbildung als Informatiker oder gleichwertige Weiterbildungen sowie mehrjährige Berufserfahrung in der Informatik\n• fundierte Kenntnisse im Microsoft-Umfeld (Windows Client / Server, Exchange, Azure, M365)\n• gute Kenntnisse im Netzwerkbereich (Active Directory, Gruppenrichtlinien, DNS, DHCP)\n• Kenntnisse im Linux-Umfeld von Vorteil\n• selbstständige und lösungsorientierte Arbeitsweise\n• Fähigkeit, Abläufe und Prozesse zu erfassen und entsprechende Bedürfnisse abzuleiten\n• team-, kunden- und dienstleistungsorientierte Persönlichkeit mit gepflegtem und sicherem Auftreten\n• stilsichere Deutschkenntnisse in Wort und Schrift\nIhr neuer Arbeitsplatz\nWir bieten Ihnen ein interessantes, vielseitiges Aufgabengebiet in einem engagierten, motivierten und kollegialen Team. Es erwartet Sie eine innovative und zukunftsgerichtete Rehabilitationsklinik mit attraktiven Anstellungsbedingungen (z.B. 27 Tage Ferien, hervorragende Sozialleistungen, preiswerte Verpflegung) sowie persönlichen Entwicklungsmöglichkeiten.\nWir freuen uns, Sie persönlich kennen zu lernen. Herr Reto Steiner, Leiter Informatik, Telefon 041 754 35 79, erteilt Ihnen gerne weitere Auskünfte.\nWir freuen uns auf Ihre Bewerbung.\nJetzt bewerben\nKlinik Adelheid AG - Höhenweg 71 - 6314 Unterägeri",
+        "de": "Die Klinik Adelheid mit 140 Betten steht als führendes Rehazentrum der Zentralschweiz für höchste Qualität in der Patientenbetreuung. Das Leistungsangebot umfasst die stationäre Rehabilitation von muskuloskelettalen, neurologischen, internistisch-onkologischen und geriatrischen Patientinnen und Patienten. Die Klinik liegt an traumhafter Lage oberhalb des Ägerisees und ist ein Unternehmen der Gemeinnützigen Gesellschaft Zug.\nWir suchen nach Vereinbarung eine / einen\nInformatiker / Informatikerin 100%\nIhre Hauptaufgaben\n\n• Mitarbeit im First/Second-Level-Support als zentrale Anlaufstelle\n• Koordination mit externen Partnern und Lieferanten bei komplexen Vorfällen\n• Unterstützung in der Benutzerverwaltung (Ein- und Austritte von Klinik-Mitarbeitenden)\n• Sicherstellen des reibungslosen Betriebs und Wartung der IT Infrastruktur und Klinik-Anwendungen\n• Leitung und Mitarbeit in IT und IT-nahen Projekten\n• regelmässige Pikett-Dienste (7x24) in Absprache mit dem Team\n\nUnser Wunschprofil\n\n• Ausbildung als Informatiker oder gleichwertige Weiterbildungen sowie mehrjährige Berufserfahrung in der Informatik\n• fundierte Kenntnisse im Microsoft-Umfeld (Windows Client / Server, Exchange, Azure, M365)\n• gute Kenntnisse im Netzwerkbereich (Active Directory, Gruppenrichtlinien, DNS, DHCP)\n• Kenntnisse im Linux-Umfeld von Vorteil\n• selbstständige und lösungsorientierte Arbeitsweise\n• Fähigkeit, Abläufe und Prozesse zu erfassen und entsprechende Bedürfnisse abzuleiten\n• team-, kunden- und dienstleistungsorientierte Persönlichkeit mit gepflegtem und sicherem Auftreten\n• stilsichere Deutschkenntnisse in Wort und Schrift\nIhr neuer Arbeitsplatz\nWir bieten Ihnen ein interessantes, vielseitiges Aufgabengebiet in einem engagierten, motivierten und kollegialen Team. Es erwartet Sie eine innovative und zukunftsgerichtete Rehabilitationsklinik mit attraktiven Anstellungsbedingungen (z.B. 27 Tage Ferien, hervorragende Sozialleistungen, preiswerte Verpflegung) sowie persönlichen Entwicklungsmöglichkeiten.\nWir freuen uns, Sie persönlich kennen zu lernen. Herr Reto Steiner, Leiter Informatik, Telefon 041 754 35 79, erteilt Ihnen gerne weitere Auskünfte.\nWir freuen uns auf Ihre Bewerbung.\nJetzt bewerben\nKlinik Adelheid AG - Höhenweg 71 - 6314 Unterägeri",
+        "fr": "Die Klinik Adelheid mit 140 Betten steht als führendes Rehazentrum der Zentralschweiz für höchste Qualität in der Patientenbetreuung. Das Leistungsangebot umfasst die stationäre Rehabilitation von muskuloskelettalen, neurologischen, internistisch-onkologischen und geriatrischen Patientinnen und Patienten. Die Klinik liegt an traumhafter Lage oberhalb des Ägerisees und ist ein Unternehmen der Gemeinnützigen Gesellschaft Zug.\nWir suchen nach Vereinbarung eine / einen\nInformatiker / Informatikerin 100%\nIhre Hauptaufgaben\n\n• Mitarbeit im First/Second-Level-Support als zentrale Anlaufstelle\n• Koordination mit externen Partnern und Lieferanten bei komplexen Vorfällen\n• Unterstützung in der Benutzerverwaltung (Ein- und Austritte von Klinik-Mitarbeitenden)\n• Sicherstellen des reibungslosen Betriebs und Wartung der IT Infrastruktur und Klinik-Anwendungen\n• Leitung und Mitarbeit in IT und IT-nahen Projekten\n• regelmässige Pikett-Dienste (7x24) in Absprache mit dem Team\n\nUnser Wunschprofil\n\n• Ausbildung als Informatiker oder gleichwertige Weiterbildungen sowie mehrjährige Berufserfahrung in der Informatik\n• fundierte Kenntnisse im Microsoft-Umfeld (Windows Client / Server, Exchange, Azure, M365)\n• gute Kenntnisse im Netzwerkbereich (Active Directory, Gruppenrichtlinien, DNS, DHCP)\n• Kenntnisse im Linux-Umfeld von Vorteil\n• selbstständige und lösungsorientierte Arbeitsweise\n• Fähigkeit, Abläufe und Prozesse zu erfassen und entsprechende Bedürfnisse abzuleiten\n• team-, kunden- und dienstleistungsorientierte Persönlichkeit mit gepflegtem und sicherem Auftreten\n• stilsichere Deutschkenntnisse in Wort und Schrift\nIhr neuer Arbeitsplatz\nWir bieten Ihnen ein interessantes, vielseitiges Aufgabengebiet in einem engagierten, motivierten und kollegialen Team. Es erwartet Sie eine innovative und zukunftsgerichtete Rehabilitationsklinik mit attraktiven Anstellungsbedingungen (z.B. 27 Tage Ferien, hervorragende Sozialleistungen, preiswerte Verpflegung) sowie persönlichen Entwicklungsmöglichkeiten.\nWir freuen uns, Sie persönlich kennen zu lernen. Herr Reto Steiner, Leiter Informatik, Telefon 041 754 35 79, erteilt Ihnen gerne weitere Auskünfte.\nWir freuen uns auf Ihre Bewerbung.\nJetzt bewerben\nKlinik Adelheid AG - Höhenweg 71 - 6314 Unterägeri"
       },
       "needsRetranslation": true,
       "location": "Unterägeri",
@@ -490,7 +494,7 @@
       "url": "https://link.ostendis.com/publication/informatikerin-informatiker/myymzoif8ekf0wl8uhnrykf453mx47p1cqtq652hterdp5vzo80yxcn1lsaaimz0",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:07:11.545Z",
+      "crawledAt": "2026-12-19T21:15:25.836Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -509,9 +513,22 @@
       "postingDateSource": "reported",
       "applyUrl": "https://link.ostendis.com/publication/informatikerin-informatiker/myymzoif8ekf0wl8uhnrykf453mx47p1cqtq652hterdp5vzo80yxcn1lsaaimz0",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "informatikerin-informatiker-100-klinik-adelheid-unteraegeri"
+        ],
+        "en": [
+          "informatikerin-informatiker-100-klinik-adelheid-unteraegeri"
+        ],
+        "fr": [
+          "informatikerin-informatiker-100-klinik-adelheid-unteraegeri"
+        ]
       },
+      "previousSlugs": [
+        "informatikerin-informatiker-100-klinik-adelheid-unteraegeri"
+      ],
+      "firstSeenAt": "2026-12-18T23:07:11.545Z",
       "salaryMin": 74500,
       "salaryMax": 127000,
       "salarySource": "estimated",
@@ -526,20 +543,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:07:11.545Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:07:11.545Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "informatikerin-informatiker-100-klinik-adelheid-unteraegeri"
-        ],
-        "en": [
-          "informatikerin-informatiker-100-klinik-adelheid-unteraegeri"
-        ],
-        "fr": [
-          "informatikerin-informatiker-100-klinik-adelheid-unteraegeri"
-        ]
-      }
+      "validThrough": "2027-03-18T21:15:25.836Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "klinik-adelheid-c4aa45be5b2c",
@@ -547,7 +552,7 @@
       "slugByLocale": {
         "it": "sous-chef-100-klinik-adelheid-unterageri",
         "en": "sous-chef-100-klinik-adelheid-unterageri",
-        "de": "sous-chef-in-100-klinik-adelheid-unterageri",
+        "de": "sous-chef-in-100-klinik-adelheid-unteraegeri",
         "fr": "sous-chef-cheffe-a-100-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -573,7 +578,7 @@
       "url": "https://link.ostendis.com/publication/sous-chef-in/vsy1chyvd2lm0iwm35y4zisux53spisc40g3x2v0dwz7dqw0toz4mwofcvzt0jb3",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:07:11.244Z",
+      "crawledAt": "2026-12-19T21:15:25.536Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -596,7 +601,7 @@
       "previousSlugsByLocale": {
         "de": [
           "sous-chef-in-100-klinik-adelheid-unteraegeri-1c68b85e",
-          "sous-chef-in-100-klinik-adelheid-unteraegeri"
+          "sous-chef-in-100-klinik-adelheid-unterageri"
         ],
         "it": [
           "sous-chef-in-100-klinik-adelheid-unteraegeri",
@@ -626,7 +631,8 @@
         "sous-chef-in-100-klinik-adelheid-unteraegeri-6cb6597f",
         "sous-chef-in-100-klinik-adelheid-unteraegeri-f8cc3579",
         "sous-chef-in-100-klinik-adelheid-unteraegeri-8de2759f",
-        "sous-chef-100-klinik-adelheid-unterageri-c0286d75"
+        "sous-chef-100-klinik-adelheid-unterageri-c0286d75",
+        "sous-chef-in-100-klinik-adelheid-unterageri"
       ],
       "firstSeenAt": "2026-11-06T09:37:06.437Z",
       "salaryMin": 69500,
@@ -643,7 +649,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T23:07:11.244Z",
+      "validThrough": "2027-01-25T21:15:25.536Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gesundheitsnetz-kuesnacht",
-  "assembledAt": "2026-12-18T23:11:29.996Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:17:46.138Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "gesundheitsnetz-kuesnacht-19c9cefc10b8",
@@ -35,7 +35,7 @@
       "url": "https://apply.refline.ch/780392/0147/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:41.068Z",
+      "crawledAt": "2026-12-19T21:17:35.610Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -89,7 +89,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:09:41.068Z",
+      "validThrough": "2027-03-17T21:17:35.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +124,7 @@
       "url": "https://apply.refline.ch/780392/0146/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:40.735Z",
+      "crawledAt": "2026-12-19T21:17:35.274Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -147,6 +147,9 @@
       "pensumMin": 40,
       "pensumMax": 40,
       "pensum": "40%",
+      "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-im-nachtdienst-gesundheitsnetz-kuesnacht-kusnacht"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-fachmann-gesundheit-im-nachtdienst-gesundheitsnetz-kuesnacht-kusnacht"
@@ -158,9 +161,6 @@
           "fachfrau-fachmann-gesundheit-im-nachtdienst-gesundheitsnetz-kuesnacht-kusnacht"
         ]
       },
-      "previousSlugs": [
-        "fachfrau-fachmann-gesundheit-im-nachtdienst-gesundheitsnetz-kuesnacht-kusnacht"
-      ],
       "firstSeenAt": "2026-12-17T21:13:12.018Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -177,7 +177,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:09:40.735Z",
+      "validThrough": "2027-03-17T21:17:35.274Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -212,7 +212,7 @@
       "url": "https://apply.refline.ch/780392/0090/pub/14/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:40.396Z",
+      "crawledAt": "2026-12-19T21:17:34.933Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -275,7 +275,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:09:40.396Z",
+      "validThrough": "2027-01-18T21:17:34.933Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -309,7 +309,7 @@
       "url": "https://apply.refline.ch/780392/0111/pub/9/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:40.048Z",
+      "crawledAt": "2026-12-19T21:17:34.596Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -370,7 +370,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:09:40.048Z",
+      "validThrough": "2027-01-18T21:17:34.596Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -405,7 +405,7 @@
       "url": "https://apply.refline.ch/780392/0144/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:39.709Z",
+      "crawledAt": "2026-12-19T21:17:34.263Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -460,7 +460,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:09:39.709Z",
+      "validThrough": "2027-03-02T21:17:34.263Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -495,7 +495,7 @@
       "url": "https://apply.refline.ch/780392/0088/pub/13/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:39.369Z",
+      "crawledAt": "2026-12-19T21:17:33.927Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -571,7 +571,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:09:39.369Z",
+      "validThrough": "2027-01-18T21:17:33.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -606,7 +606,7 @@
       "url": "https://apply.refline.ch/780392/0102/pub/15/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:38.931Z",
+      "crawledAt": "2026-12-19T21:17:33.588Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -669,7 +669,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:09:38.931Z",
+      "validThrough": "2027-01-18T21:17:33.588Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -704,7 +704,7 @@
       "url": "https://apply.refline.ch/780392/0143/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:37.808Z",
+      "crawledAt": "2026-12-19T21:17:33.255Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -760,7 +760,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:09:37.808Z",
+      "validThrough": "2027-02-28T21:17:33.255Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -794,7 +794,7 @@
       "url": "https://apply.refline.ch/780392/0142/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:37.470Z",
+      "crawledAt": "2026-12-19T21:17:32.914Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -847,7 +847,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T23:09:37.470Z",
+      "validThrough": "2027-02-14T21:17:32.914Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -881,7 +881,7 @@
       "url": "https://apply.refline.ch/780392/0141/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:37.129Z",
+      "crawledAt": "2026-12-19T21:17:32.576Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -933,7 +933,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T23:09:37.129Z",
+      "validThrough": "2027-02-04T21:17:32.576Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -968,7 +968,7 @@
       "url": "https://apply.refline.ch/780392/0087/pub/13/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:36.793Z",
+      "crawledAt": "2026-12-19T21:17:32.236Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1029,7 +1029,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:09:36.793Z",
+      "validThrough": "2027-01-18T21:17:32.236Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1064,7 +1064,7 @@
       "url": "https://apply.refline.ch/780392/0137/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:36.455Z",
+      "crawledAt": "2026-12-19T21:17:31.896Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1117,7 +1117,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:09:36.455Z",
+      "validThrough": "2027-01-18T21:17:31.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1151,7 +1151,7 @@
       "url": "https://apply.refline.ch/780392/0084/pub/15/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:36.116Z",
+      "crawledAt": "2026-12-19T21:17:31.551Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1246,7 +1246,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:09:36.116Z",
+      "validThrough": "2027-01-18T21:17:31.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1281,7 +1281,7 @@
       "url": "https://apply.refline.ch/780392/0130/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:35.782Z",
+      "crawledAt": "2026-12-19T21:17:31.217Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1334,7 +1334,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:09:35.782Z",
+      "validThrough": "2027-01-18T21:17:31.217Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1369,7 +1369,7 @@
       "url": "https://apply.refline.ch/780392/0131/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:35.449Z",
+      "crawledAt": "2026-12-19T21:17:30.878Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1422,7 +1422,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:09:35.449Z",
+      "validThrough": "2027-01-18T21:17:30.878Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1457,7 +1457,7 @@
       "url": "https://apply.refline.ch/780392/0121/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:35.109Z",
+      "crawledAt": "2026-12-19T21:17:30.544Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1510,7 +1510,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:09:35.109Z",
+      "validThrough": "2027-01-18T21:17:30.544Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1544,7 +1544,7 @@
       "url": "https://apply.refline.ch/780392/0120/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:34.767Z",
+      "crawledAt": "2026-12-19T21:17:30.198Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1599,7 +1599,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:09:34.767Z",
+      "validThrough": "2027-01-18T21:17:30.198Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1608,7 +1608,7 @@
       "slugByLocale": {
         "it": "apprendistato-come-assistent-in-gesundheit-e-soziales-afp-2027-gesundheitsnetz-kusnacht-ag-kusnacht",
         "en": "apprenticeship-as-health-and-social-assistant-eba-2027-gesundheitsnetz-kusnacht-ag-kusnacht",
-        "de": "lehrstelle-als-assistent-in-gesundheit-und-soziales-eba-2027-gesundheitsnetz-kusnacht-ag-kusnacht",
+        "de": "lehrstelle-als-assistent-in-gesundheit-und-soziales-eba-2027-gesundheitsnetz-kuesnacht",
         "fr": "apprentissage-comme-assistante-sociale-et-de-sante-eba-2027-gesundheitsnetz-kusnacht-ag-kusnacht"
       },
       "company": "Gesundheitsnetz Küsnacht AG",
@@ -1633,7 +1633,7 @@
       "url": "https://apply.refline.ch/780392/0119/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:34.426Z",
+      "crawledAt": "2026-12-19T21:17:29.852Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1659,7 +1659,7 @@
       "previousSlugsByLocale": {
         "de": [
           "motivierte-r-assistent-in-gesundheit-und-soziales-gesundheitsnetz-kuesnacht-kusnacht",
-          "lehrstelle-als-assistent-in-gesundheit-und-soziales-eba-2027-gesundheitsnetz-kuesnacht"
+          "lehrstelle-als-assistent-in-gesundheit-und-soziales-eba-2027-gesundheitsnetz-kusnacht-ag-kusnacht"
         ],
         "it": [
           "lehrstelle-als-assistent-in-gesundheit-und-soziales-eba-2027-gesundheitsnetz-kuesnacht",
@@ -1705,7 +1705,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:09:34.426Z",
+      "validThrough": "2027-01-18T21:17:29.852Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1740,7 +1740,7 @@
       "url": "https://apply.refline.ch/780392/0093/pub/4/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:09:34.079Z",
+      "crawledAt": "2026-12-19T21:17:29.495Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1793,284 +1793,8 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:09:34.079Z",
+      "validThrough": "2027-01-18T21:17:29.495Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "gesundheitsnetz-kuesnacht-6fbefa8628f0",
-      "slug": "spitex-dipl-pflegefachperson-hf-fh-per-la-fallfuhrung-gesundheitsnetz-kusnacht-ag-kusnacht",
-      "slugByLocale": {
-        "it": "spitex-dipl-pflegefachperson-hf-fh-per-la-fallfuhrung-gesundheitsnetz-kusnacht-ag-kusnacht",
-        "en": "spitex-dipl-pflegefachperson-hf-fh-fur-die-fallfuhrung-gesundheitsnetz-kuesnacht-kusnacht",
-        "de": "spitex-dipl-pflegefachperson-hf-fh-fur-die-fallfuhrung-gesundheitsnetz-kuesnacht-kusnacht",
-        "fr": "spitex-dipl-pflegefachperson-hf-fh-fur-die-fallfuhrung-gesundheitsnetz-kuesnacht-kusnacht"
-      },
-      "company": "Gesundheitsnetz Küsnacht AG",
-      "companyKey": "gesundheitsnetz-kuesnacht",
-      "companyDomain": "gnk.ch",
-      "title": "Spitex - Dipl. Pflegefachperson HF/FH für die Fallführung",
-      "titleByLocale": {
-        "it": "Spitex - Infermiere/a diplomato/a HF/FH per la gestione dei casi",
-        "en": "Spitex - Dipl. Care professional HF/FH for case management",
-        "de": "Spitex - Dipl. Pflegefachperson HF/FH für die Fallführung",
-        "fr": "- L'épitex. Soins professionnels HF/FH pour la gestion de cas"
-      },
-      "description": "• -->\n\nSpitex - Dipl. Pflegefachperson HF/FH für die Fallführung\n\n60% - 80%\n\nKüsnacht\n\nnach Vereinbarung\n\nTeilen\n\nDie Gesundheitsnetz Küsnacht AG (GNK) mit den Alters- und Gesundheitszentren Tägerhalde und Wangensbach mit rund 130 Bewohnerinnen und Bewohnern sowie Tagesheim, der Spitex, dem Wohnen im Alter und der Beratung mit insgesamt rund 250 Mitarbeiterinnen und Mitarbeiter ist eine gemeinnützige Aktiengesellschaft in vollständigem Eigentum der Gemeinde Küsnacht.\n\nDu möchtest Teil eines motivierten Spitex-Teams werden? Dann suchen wir genau dich – eine aufgestellte Persönlichkeit mit Freude an der Arbeit mit Menschen.\n\nIhre neuen Aufgaben\n\n• Assessment und Fallführung in komplexen pflegerischen Situationen\n• Übernahme der komplexen Pflege sowie Anleitung und Delegation\n• Leistungserfassung und Pflegedokumentation mittels Nexus und RAI-HC\n• Leitung und Gestaltung der Pflegeprozesse\n• Aktive Mitwirkung bei der Neugestaltung der Prozesse und der Standards\n• Einarbeitung von neuen Mitarbeitenden\n• Abgeschlossene Ausbildung als Dipl. Pflegefachperson HF/FH\n• Stark im Assessment mit RAI-HC und in der Fallführung in der Spitex\n• Gute organisatorische und delegierende Fähigkeiten\n• Hohe Selbständigkeit und vernetztes Denken\n• Sehr gute mündliche und schriftliche Deutsch- sowie EDV-Kenntnisse\n• Fahrausweis Kategorie B zwingend\n• 6 Wochen bis zur Vollendung des 20. Altersjahr\n• ab dem 21. Altersjahr 5 Wochen\n• ab dem 50. Altersjahr 6 Wochen\n• ganztägiger Feiertag «Sechseläuten & Chilbi-Montag»\n• 1/2 Arbeitstag Nachmittag des 24. & 31. Dezembers\n• Zwei bezahlte Pausen pro Tag zu 15 Minuten\n• Bezahlte Umkleidezeit\n• Geschenke zum Geburtstag\n• Firmen- und Teamanlässe\n• Dienstaltersgeschenk ab dem 5. Dienstjahr\n• Attraktive Fort- und Weiterbildungen\n• 2/3 der Pensionskassenbeiträge durch Arbeitgeberin\n• Krankentaggeld Prämienübernahme durch Arbeitgeberin\n• Private Unfallversicherung (BU/NBU) Prämienübernahme durch Arbeitgeberin\n• Vermittlungsprämie für Weiterempfehlung neuer Mitarbeitende\n• automatischer Teuerungsausgleich\n• Gratis-Getränke wie Wasser, Tee und Kaffee\n• grosses Angebot an Verpflegung (Mittagessen, Getränke, Snacks etc.) zu reduzierten Preisen\n• wesentliche Vergünstigung beim ZVV-BonusPass\n• 50% Rabatt für die Saisonkarte der Badeanstalten in Küsnacht\n• 50% Rabatt auf das Fitnessabonnement / Fitnessräumlichkeiten inhouse\n• Vergünstigungen in der Apotheke Hotz Küsnacht\n• Leistungsstarke und gut gewartete e-Bikes\n• Autos stehen zur Verfügung",
-      "descriptionByLocale": {
-        "it": "• -->\n\nSpitex - Infermiere/a diplomato/a HF/FH per la gestione dei casi\n\n60% - 80%\n\nKusnacht\n\nda concordare\n\nCondividi\n\nLa Gesundheitsnetz Küsnacht AG (GNK), con i centri per anziani e salute Tägerhalde e Wangensbach, che ospitano circa 130 residenti, nonché il centro diurno, il servizio Spitex, gli alloggi per anziani e il servizio di consulenza, con complessivamente circa 250 collaboratrici e collaboratori, è una società per azioni senza scopo di lucro interamente di proprietà del Comune di Küsnacht.\n\nVuoi entrare a far parte di un team Spitex motivato? Allora cerchiamo proprio te: una persona dinamica che ami lavorare con gli altri.\n\nI tuoi nuovi compiti\n\n• Valutazione e gestione dei casi in situazioni assistenziali complesse\n• Assunzione dell'assistenza complessa, nonché istruzione e delega\n• Rilevazione delle prestazioni e documentazione assistenziale tramite Nexus e RAI-HC\n• Direzione e progettazione dei processi assistenziali\n• Partecipazione attiva alla riprogettazione dei processi e degli standard\n• Inserimento dei nuovi collaboratori\n• Formazione completata come professionista infermieristico diplomato HF/FH\n• Competenza nella valutazione con RAI-HC e nella gestione dei casi presso Spitex\n• Buone capacità organizzative e di delega\n• Elevata autonomia e pensiero sistemico\n• Ottima conoscenza del tedesco, orale e scritto, nonché buone competenze informatiche\n• Patente di guida categoria B obbligatoria\n• 6 settimane fino al compimento del 20° anno di età\n• Dai 21 anni di età: 5 settimane\n• Dai 50 anni di età: 6 settimane\n• Giorno festivo per l’intera giornata «Sechseläuten & Chilbi-Montag»\n• 1/2 giornata lavorativa nel pomeriggio del 24. & 31. Di dicembre\n• Due pause retribuite al giorno di 15 minuti ciascuna\n• Tempo retribuito per cambiarsi\n• Regali per il compleanno\n• Eventi aziendali e di team\n• Regalo per anzianità di servizio a partire dal 5° anno di servizio\n• Interessanti opportunità di formazione e perfezionamento\n• 2/3 dei contributi alla cassa pensioni a carico della datrice di lavoro\n• Assunzione dei premi dell’assicurazione d’indennità giornaliera per malattia da parte della datrice di lavoro\n• Assunzione dei premi dell’assicurazione privata contro gli infortuni (BU/NBU) da parte della datrice di lavoro\n• Premio di segnalazione per la raccomandazione di nuovi collaboratori\n• Adeguamento automatico al rincaro\n• Bevande gratuite come acqua, tè e caffè\n• Ampia scelta di pasti (pranzi, bevande, snack ecc.) a prezzi ridotti\n• Sconto significativo sullo ZVV-BonusPass\n• Sconto del 50% sull’abbonamento stagionale agli stabilimenti balneari di Küsnacht\n• Sconto del 50% sull’abbonamento fitness / sulle sale fitness in sede\n• Sconti presso la farmacia Hotz Küsnacht\n• E-bike potenti e ben manutenute\n• Auto a disposizione",
-        "en": "• -->\n\nSpitex - Registered Nurse HF/FH for Case Management\n\n60% - 80%\n\nKusnacht\n\nBy agreement\n\nShare\n\nGesundheitsnetz Küsnacht AG (GNK), with the Tägerhalde and Wangensbach senior living and health centers, around 130 residents and a day center, Spitex, housing for older adults, and advisory services, and around 250 employees in total, is a nonprofit corporation wholly owned by the municipality of Küsnacht.\n\nWould you like to join a motivated Spitex team? Then we’re looking for exactly you—a positive person who enjoys working with people.\n\nYour new responsibilities\n\n• Assessment and case management in complex nursing situations\n• Providing complex nursing care, as well as instruction and delegation\n• Recording services and nursing documentation using Nexus and RAI-HC\n• Management and development of nursing processes\n• Active participation in redesigning processes and standards\n• Orientation of new employees\n• Completed training as a registered nurse HF/FH\n• Strong assessment skills with RAI-HC and in case management in Spitex\n• Good organizational and delegation skills\n• A high degree of independence and networked thinking\n• Very good spoken and written German and IT skills\n• Category B driver's license required\n• 6 weeks until reaching the age of 20\n• 5 weeks from the age of 21\n• 6 weeks from the age of 50\n• Full-day public holiday “Sechseläuten & Chilbi Monday”\n• 1/2 working day, afternoon of 24. & 31. December\n• Two paid 15-minute breaks per day\n• Paid changing time\n• Birthday gifts\n• Company and team events\n• Long-service gift from the 5th year of service\n• Attractive training and continuing education\n• 2/3 of pension fund contributions paid by the employer\n• Daily sickness allowance premiums covered by the employer\n• Private accident insurance (BU/NBU) premiums covered by the employer\n• Referral bonus for recommending new employees\n• automatic cost-of-living adjustment\n• Free drinks such as water, tea and coffee\n• Wide range of food (lunch, drinks, snacks etc.) at reduced prices\n• Significant discount on the ZVV-BonusPass\n• 50% discount on the season pass for the bathing facilities in Küsnacht\n• 50% discount on the fitness membership / in-house fitness facilities\n• Discounts at Apotheke Hotz Küsnacht\n• High-performance, well-maintained e-bikes\n• Cars are available",
-        "de": "• -->\n\nSpitex - Dipl. Pflegefachperson HF/FH für die Fallführung\n\n60% - 80%\n\nKüsnacht\n\nnach Vereinbarung\n\nTeilen\n\nDie Gesundheitsnetz Küsnacht AG (GNK) mit den Alters- und Gesundheitszentren Tägerhalde und Wangensbach mit rund 130 Bewohnerinnen und Bewohnern sowie Tagesheim, der Spitex, dem Wohnen im Alter und der Beratung mit insgesamt rund 250 Mitarbeiterinnen und Mitarbeiter ist eine gemeinnützige Aktiengesellschaft in vollständigem Eigentum der Gemeinde Küsnacht.\n\nDu möchtest Teil eines motivierten Spitex-Teams werden? Dann suchen wir genau dich – eine aufgestellte Persönlichkeit mit Freude an der Arbeit mit Menschen.\n\nIhre neuen Aufgaben\n\n• Assessment und Fallführung in komplexen pflegerischen Situationen\n• Übernahme der komplexen Pflege sowie Anleitung und Delegation\n• Leistungserfassung und Pflegedokumentation mittels Nexus und RAI-HC\n• Leitung und Gestaltung der Pflegeprozesse\n• Aktive Mitwirkung bei der Neugestaltung der Prozesse und der Standards\n• Einarbeitung von neuen Mitarbeitenden\n• Abgeschlossene Ausbildung als Dipl. Pflegefachperson HF/FH\n• Stark im Assessment mit RAI-HC und in der Fallführung in der Spitex\n• Gute organisatorische und delegierende Fähigkeiten\n• Hohe Selbständigkeit und vernetztes Denken\n• Sehr gute mündliche und schriftliche Deutsch- sowie EDV-Kenntnisse\n• Fahrausweis Kategorie B zwingend\n• 6 Wochen bis zur Vollendung des 20. Altersjahr\n• ab dem 21. Altersjahr 5 Wochen\n• ab dem 50. Altersjahr 6 Wochen\n• ganztägiger Feiertag «Sechseläuten & Chilbi-Montag»\n• 1/2 Arbeitstag Nachmittag des 24. & 31. Dezembers\n• Zwei bezahlte Pausen pro Tag zu 15 Minuten\n• Bezahlte Umkleidezeit\n• Geschenke zum Geburtstag\n• Firmen- und Teamanlässe\n• Dienstaltersgeschenk ab dem 5. Dienstjahr\n• Attraktive Fort- und Weiterbildungen\n• 2/3 der Pensionskassenbeiträge durch Arbeitgeberin\n• Krankentaggeld Prämienübernahme durch Arbeitgeberin\n• Private Unfallversicherung (BU/NBU) Prämienübernahme durch Arbeitgeberin\n• Vermittlungsprämie für Weiterempfehlung neuer Mitarbeitende\n• automatischer Teuerungsausgleich\n• Gratis-Getränke wie Wasser, Tee und Kaffee\n• grosses Angebot an Verpflegung (Mittagessen, Getränke, Snacks etc.) zu reduzierten Preisen\n• wesentliche Vergünstigung beim ZVV-BonusPass\n• 50% Rabatt für die Saisonkarte der Badeanstalten in Küsnacht\n• 50% Rabatt auf das Fitnessabonnement / Fitnessräumlichkeiten inhouse\n• Vergünstigungen in der Apotheke Hotz Küsnacht\n• Leistungsstarke und gut gewartete e-Bikes\n• Autos stehen zur Verfügung",
-        "fr": "• -->\n\n- L'épitex. Soins professionnels HF/FH pour la gestion de cas\n\n60% - 80%\n\nSoirée baiser\n\nPar accord\n\nPièces\n\nLe Gesundheitsnetz Küsnacht AG (GNK) avec les centres de retraite et de santé Tägerhalde et Wangensbach avec environ 130 résidents ainsi que la maison de jour, le Spitex, la vie dans la vieillesse et la consultation avec un total d'environ 250 employés est une société à but non lucratif par actions à part entière de la municipalité de Küsnacht.\n\nVoulez-vous faire partie d'une équipe Spitex motivée ? Ensuite, nous cherchons exactement vous – une personnalité positionnée avec plaisir à travailler avec les gens.\n\nVos nouvelles tâches\n\n• Évaluation et gestion des cas dans des situations de soins infirmiers complexes\n• Prendre en charge les soins complexes ainsi que les conseils et la délégation\n• Documentation d'enregistrement et de maintenance des performances utilisant Nexus et RAI-HC\n• Gestion et conception des processus de soins\n• Participation active à la refonte des processus et des normes\n• Formation des nouveaux employés\n• La formation terminée en tant que dipl. Soins professionnels HF/FH\n• Fort en évaluation avec RAI-HC et en gestion de cas chez Spitex\n• Bonne organisation et délégation des compétences\n• Haute indépendance et pensée en réseau\n• Très bonnes compétences orales et écrites en allemand et en informatique\n• Billet de catégorie B obligatoire\n• 6 semaines avant l'achèvement des 20. Année\n• à partir de 21. Âge 5 semaines\n• à partir de 50. Âge 6 semaines\n• Vacances toute la journée «Sechseläuten & Chilbi-Montag»\n• 1/2 jour ouvrable après-midi du 24 et 31 décembre\n• Deux pauses payées par jour à 15 minutes\n• Temps de changement payé\n• Cadeaux pour anniversaire\n• Événements d'entreprise et d'équipe\n• Don d'ancienneté de 5 ans de service\n• Formation attractive\n• 2/3 des cotisations de retraite de l'employeur\n• Indemnité de jour pour soins médicaux\n• Assurance accidents privés (BU/NBU)\n• Frais de recrutement pour l'orientation des nouveaux employés\n• Compensation automatique des prix\n• Boissons gratuites telles que l'eau, le thé et le café\n• grande offre de nourriture (lunch, boissons, collations, etc.) à prix réduit\n• Avantage significatif pour le ZVV-BonusPass\n• Réduction de 50% pour le billet de saison des établissements balnéaires à Küsnacht\n• Réduction de 50% sur l'abonnement fitness / installations de fitness en interne\n• Réductions dans la pharmacie Hotz Küsnacht\n• Des vélos électriques puissants et bien entretenus\n• Des voitures sont disponibles"
-      },
-      "needsRetranslation": false,
-      "location": "Küsnacht",
-      "canton": "ZH",
-      "url": "https://apply.refline.ch/780392/0145/pub/1/index.html",
-      "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-17T21:13:11.689Z",
-      "addressLocality": "Küsnacht",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8700",
-      "category": "Sanità / Ospedali",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-07T10:58:10.288021+00:00",
-      "postedDate": "2026-12-07T10:58:10.288021+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://apply.refline.ch/780392/0145/pub/1/index.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "0145",
-      "pensumMin": 60,
-      "pensumMax": 60,
-      "pensum": "60%",
-      "previousSlugs": [
-        "spitex-dipl-pflegefachperson-hf-fh-fur-die-fallfuhrung-gesundheitsnetz-kuesnacht-kusnacht",
-        "spitex-dipl-care-professional-hf-fh-for-case-management-gesundheitsnetz-kusnacht-ag-kusnacht"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "spitex-dipl-pflegefachperson-hf-fh-fur-die-fallfuhrung-gesundheitsnetz-kuesnacht-kusnacht"
-        ],
-        "en": [
-          "spitex-dipl-care-professional-hf-fh-for-case-management-gesundheitsnetz-kusnacht-ag-kusnacht"
-        ]
-      },
-      "firstSeenAt": "2026-08-06T12:02:51.379Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Küsnacht",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:13:11.689Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T23:09:41.388Z"
-    },
-    {
-      "id": "gesundheitsnetz-kuesnacht-81253780514f",
-      "slug": "svegliato-dipl-infermiera-hf-fh-per-servizio-serale-spitex-gesundheitsnetz-kusnacht-ag-kusnacht",
-      "slugByLocale": {
-        "it": "svegliato-dipl-infermiera-hf-fh-per-servizio-serale-spitex-gesundheitsnetz-kusnacht-ag-kusnacht",
-        "en": "awakened-dipl-nurse-hf-fh-for-evening-service-spitex-gesundheitsnetz-kusnacht-ag-kusnacht",
-        "de": "aufgeweckte-dipl-pflegefachperson-hf-fh-fur-abenddienst-spitex-gesundheitsnetz-kuesnacht",
-        "fr": "eveille-dipl-infirmiere-hf-fh-pour-le-service-du-soir-spitex-gesundheitsnetz-kusnacht-ag-kusnacht"
-      },
-      "company": "Gesundheitsnetz Küsnacht AG",
-      "companyKey": "gesundheitsnetz-kuesnacht",
-      "companyDomain": "gnk.ch",
-      "title": "aufgeweckte Dipl. Pflegefachperson HF/FH für Abenddienst Spitex",
-      "titleByLocale": {
-        "it": "Svegliato Dipl. Infermiera HF/FH per servizio serale Spitex",
-        "en": "Awakened Dipl. Nurse HF/FH for evening service Spitex",
-        "de": "aufgeweckte Dipl. Pflegefachperson HF/FH für Abenddienst Spitex",
-        "fr": "Éveillé Dipl. Infirmière HF/FH pour le service du soir Spitex"
-      },
-      "description": "• -->\n\nSpitex Dipl. Pflegefachperson HF/FH für Abenddienst\n\n40% - 80%\n\nKüsnacht\n\nnach Vereinbarung\n\nTeilen\n\nDie Gesundheitsnetz Küsnacht AG (GNK) mit den Alters- und Gesundheitszentren Tägerhalde und Wangensbach mit rund 130 Bewohnerinnen und Bewohnern sowie Tagesheim, der Spitex, dem Wohnen im Alter und der Beratung mit insgesamt rund 240 Mitarbeiterinnen und Mitarbeiter ist eine gemeinnützige Aktiengesellschaft in vollständigem Eigentum der Gemeinde Küsnacht.\n\nWir suchen nach Vereinbarung eine entwicklungsfreudige Verstärkung.\n\nIhre neuen Aufgaben\n\n• Abendeinsätze von 16:00 bis 22:00\n• Assessment und Fallführung in komplexen pflegerischen Situationen\n• Übernahme der komplexen Pflege sowie Anleitung und Delegation\n• Leistungserfassung und Pflegedokumentation mittels Nexus und RAI-HC\n• Leitung und Gestaltung der Pflegeprozesse\n• Aktive Mitwirkung bei der Neugestaltung der Prozesse und der Standards\n• Abgeschlossene Ausbildung als Dipl. Pflegefachperson HF/FH\n• Stark im Assessment mit RAI-HC und in der Fallführung in der Spitex\n• Hohe Selbständigkeit und vernetztes Denken\n• Sehr gute mündliche und schriftliche Deutsch- sowie EDV-Kenntnisse\n• Fahrausweis Kategorie B von Vorteil\n• 6 Wochen bis zur Vollendung des 20. Altersjahr\n• ab dem 21. Altersjahr 5 Wochen\n• ab dem 50. Altersjahr 6 Wochen\n• ganztägiger Feiertag «Sechseläuten & Chilbi-Montag»\n• 1/2 Arbeitstag Nachmittag des 24. & 31. Dezembers\n• Zwei bezahlte Pausen pro Tag zu 15 Minuten\n• Bezahlte Umkleidezeit\n• Geschenke zum Geburtstag\n• Firmen- und Teamanlässe\n• Dienstaltersgeschenk ab dem 5. Dienstjahr\n• Attraktive Fort- und Weiterbildungen\n• 2/3 der Pensionskassenbeiträge durch Arbeitgeberin\n• Krankentaggeld Prämienübernahme durch Arbeitgeberin\n• Private Unfallversicherung (BU/NBU) Prämienübernahme durch Arbeitgeberin\n• Vermittlungsprämie für Weiterempfehlung neuer Mitarbeitende\n• automatischer Teuerungsausgleich\n• Gratis-Getränke wie Wasser, Tee und Kaffee\n• grosses Angebot an Verpflegung (Mittagessen, Getränke, Snacks etc.) zu reduzierten Preisen\n• wesentliche Vergünstigung beim ZVV-BonusPass\n• 50% Rabatt für die Saisonkarte der Badeanstalten in Küsnacht\n• 50% Rabatt auf das Fitnessabonnement / Fitnessräumlichkeiten inhouse\n• Vergünstigungen in der Apotheke Hotz Küsnacht\n• Leistungsstarke und gut gewartete e-Bikes\n• Autos stehen zur Verfügung",
-      "descriptionByLocale": {
-        "it": "• -->\n\nSpitex Dipl. Infermiera HF/FH per servizio serale\n\n40% - 80%\n\nBacio notte\n\nAccordo\n\nParti\n\nLa Gesundheitsnetz Küsnacht AG (GNK) con i centri di vecchiaia e salute Tägerhalde e Wangensbach con circa 130 residenti e la casa diurna, la Spitex, la vita in età avanzata e la consulenza con un totale di circa 240 dipendenti è una società non-profit interamente di proprietà del comune di Küsnacht.\n\nStiamo cercando un rinforzo favorevole allo sviluppo dopo l'accordo.\n\nLe nuove attività\n\n• Assegnazioni serali dalle 16:00 alle 22:00\n• Valutazione e gestione dei casi in situazioni di cura complesse\n• Assumere cure complesse, guida e delegazione\n• Documentazione di registrazione e manutenzione delle prestazioni utilizzando Nexus e RAI-HC\n• Gestione e progettazione dei processi di cura\n• Partecipazione attiva alla riprogettazione dei processi e degli standard\n• Allenamento completato come Dipl. Cura professionale HF/FH\n• Forte nella valutazione con RAI-HC e nella gestione dei casi in Spitex\n• Alta indipendenza e pensiero in rete\n• Molto buona orale e scritto tedesco e competenze informatiche\n• Il biglietto della categoria B è vantaggioso\n• 6 settimane fino al completamento delle 20. Età anno\n• da 21. Età 5 settimane\n• da 50. Età 6 settimane\n• Vacanza di tutti i giorni «Sechseläuten & Chilbi-Montag»\n• 1/2 pomeriggio di lavoro del 24 e 31 dicembre\n• Due pause pagate al giorno a 15 minuti\n• Tempo di cambio pagato\n• Regali per compleanno\n• Eventi aziendali e di squadra\n• Regalo di anzianità da 5 anni di servizio\n• Formazione attraente\n• 2/3 dei contributi pensionistici del datore di lavoro\n• Presunzione Premium del datore di lavoro\n• Assicurazione per infortuni privati (BU/NBU) Copertura premium da parte del datore di lavoro\n• Tassa di raccomandazione per il rinvio di nuovi dipendenti\n• Compensazione automatica dei prezzi\n• Bevande gratuite come acqua, tè e caffè\n• ampia offerta di cibo (pranzo, bevande, snack, ecc.) a prezzi ridotti\n• Vantaggio significativo per ZVV-BonusPass\n• 50% di sconto per il biglietto stagionale degli stabilimenti balneari a Küsnacht\n• 50% di sconto su abbonamento fitness / fitness in-house\n• Sconti in farmacia Hotz Küsnacht\n• E-bike potenti e ben mantenute\n• Auto sono disponibili",
-        "en": "• -->\n\nSpitex Dipl. Nurse HF/FH for evening service\n\n40% - 80%\n\nKiss Night\n\nBy agreement\n\nParts\n\nThe Gesundheitsnetz Küsnacht AG (GNK) with the old age and health centers Tägerhalde and Wangensbach with about 130 residents as well as the day home, the Spitex, the living in old age and the consulting with a total of about 240 employees is a non-profit corporation fully owned by the municipality of Küsnacht.\n\nWe are looking for a development-friendly reinforcement after agreement.\n\nYour new tasks\n\n• Evening assignments from 16:00 to 22:00\n• Assessment and case management in complex nursing situations\n• Taking over complex care as well as guidance and delegation\n• Performance recording and maintenance documentation using Nexus and RAI-HC\n• Management and design of care processes\n• Active participation in the redesign of processes and standards\n• Completed training as a Dipl. Care professional HF/FH\n• Strong in assessment with RAI-HC and in case management in Spitex\n• High independence and networked thinking\n• Very good oral and written German and computer skills\n• Category B ticket is advantageous\n• 6 weeks until completion of the 20. Age year\n• from 21. Age 5 weeks\n• from 50. Age 6 weeks\n• All-day holiday «Sechseläuten & Chilbi-Montag»\n• 1/2 working day afternoon of the 24th & 31st December\n• Two paid breaks per day to 15 minutes\n• Paid changing time\n• Gifts for birthday\n• Company and team events\n• Gift of seniority from 5 years of service\n• Attractive training\n• 2/3 of pension contributions by employer\n• Medical day allowance Premium assumption by employer\n• Private Accident Insurance (BU/NBU) Premium coverage by employer\n• Recommendation fee for referral of new employees\n• Automatic price compensation\n• Free drinks such as water, tea and coffee\n• large offer of food (lunch, drinks, snacks, etc.) at reduced prices\n• Significant advantage for the ZVV-BonusPass\n• 50% discount for the seasonal ticket of the bathing establishments in Küsnacht\n• 50% discount on fitness subscription / fitness facilities in-house\n• Discounts in the pharmacy Hotz Küsnacht\n• Powerful and well-maintained e-bikes\n• Cars are available",
-        "de": "• -->\n\nSpitex Dipl. Pflegefachperson HF/FH für Abenddienst\n\n40% - 80%\n\nKüsnacht\n\nnach Vereinbarung\n\nTeilen\n\nDie Gesundheitsnetz Küsnacht AG (GNK) mit den Alters- und Gesundheitszentren Tägerhalde und Wangensbach mit rund 130 Bewohnerinnen und Bewohnern sowie Tagesheim, der Spitex, dem Wohnen im Alter und der Beratung mit insgesamt rund 240 Mitarbeiterinnen und Mitarbeiter ist eine gemeinnützige Aktiengesellschaft in vollständigem Eigentum der Gemeinde Küsnacht.\n\nWir suchen nach Vereinbarung eine entwicklungsfreudige Verstärkung.\n\nIhre neuen Aufgaben\n\n• Abendeinsätze von 16:00 bis 22:00\n• Assessment und Fallführung in komplexen pflegerischen Situationen\n• Übernahme der komplexen Pflege sowie Anleitung und Delegation\n• Leistungserfassung und Pflegedokumentation mittels Nexus und RAI-HC\n• Leitung und Gestaltung der Pflegeprozesse\n• Aktive Mitwirkung bei der Neugestaltung der Prozesse und der Standards\n• Abgeschlossene Ausbildung als Dipl. Pflegefachperson HF/FH\n• Stark im Assessment mit RAI-HC und in der Fallführung in der Spitex\n• Hohe Selbständigkeit und vernetztes Denken\n• Sehr gute mündliche und schriftliche Deutsch- sowie EDV-Kenntnisse\n• Fahrausweis Kategorie B von Vorteil\n• 6 Wochen bis zur Vollendung des 20. Altersjahr\n• ab dem 21. Altersjahr 5 Wochen\n• ab dem 50. Altersjahr 6 Wochen\n• ganztägiger Feiertag «Sechseläuten & Chilbi-Montag»\n• 1/2 Arbeitstag Nachmittag des 24. & 31. Dezembers\n• Zwei bezahlte Pausen pro Tag zu 15 Minuten\n• Bezahlte Umkleidezeit\n• Geschenke zum Geburtstag\n• Firmen- und Teamanlässe\n• Dienstaltersgeschenk ab dem 5. Dienstjahr\n• Attraktive Fort- und Weiterbildungen\n• 2/3 der Pensionskassenbeiträge durch Arbeitgeberin\n• Krankentaggeld Prämienübernahme durch Arbeitgeberin\n• Private Unfallversicherung (BU/NBU) Prämienübernahme durch Arbeitgeberin\n• Vermittlungsprämie für Weiterempfehlung neuer Mitarbeitende\n• automatischer Teuerungsausgleich\n• Gratis-Getränke wie Wasser, Tee und Kaffee\n• grosses Angebot an Verpflegung (Mittagessen, Getränke, Snacks etc.) zu reduzierten Preisen\n• wesentliche Vergünstigung beim ZVV-BonusPass\n• 50% Rabatt für die Saisonkarte der Badeanstalten in Küsnacht\n• 50% Rabatt auf das Fitnessabonnement / Fitnessräumlichkeiten inhouse\n• Vergünstigungen in der Apotheke Hotz Küsnacht\n• Leistungsstarke und gut gewartete e-Bikes\n• Autos stehen zur Verfügung",
-        "fr": "• -->\n\nC'est Spitex Dipl. Infirmière HF/FH pour le service du soir\n\n40% - 80%\n\nSoirée baiser\n\nPar accord\n\nPièces\n\nLe Gesundheitsnetz Küsnacht AG (GNK) avec la vieillesse et les centres de santé Tägerhalde et Wangensbach avec environ 130 résidents ainsi que la maison de jour, le Spitex, la vie dans la vieillesse et la consultation avec un total d'environ 240 employés est une société à but non lucratif entièrement détenue par la municipalité de Küsnacht.\n\nNous cherchons un renforcement favorable au développement après accord.\n\nVos nouvelles tâches\n\n• Affectations du soir de 16:00 à 22:00\n• Évaluation et gestion des cas dans des situations de soins infirmiers complexes\n• Prendre en charge les soins complexes ainsi que les conseils et la délégation\n• Documentation d'enregistrement et d'entretien des performances utilisant Nexus et RAI-HC\n• Gestion et conception des processus de soins\n• Participation active à la refonte des processus et des normes\n• Formation terminée en tant que diplômé. Soins professionnels HF/FH\n• Fort en évaluation avec RAI-HC et en gestion de cas chez Spitex\n• Haute indépendance et pensée en réseau\n• Très bonnes compétences orales et écrites en allemand et en informatique\n• Le billet de catégorie B est avantageux\n• 6 semaines avant l'achèvement des 20. Année\n• à partir de 21. Âge 5 semaines\n• à partir de 50. Âge 6 semaines\n• Vacances toute la journée «Sechseläuten & Chilbi-Montag»\n• 1/2 jour ouvrable après-midi du 24 et 31 décembre\n• Deux pauses payées par jour à 15 minutes\n• Temps de changement payé\n• Cadeaux pour anniversaire\n• Événements d'entreprise et d'équipe\n• Don d'ancienneté de 5 ans de service\n• Formation attractive\n• 2/3 des cotisations de retraite de l'employeur\n• Indemnité de jour pour soins médicaux\n• Assurance accidents privés (BU/NBU)\n• Frais de recommandation pour le renvoi de nouveaux employés\n• Compensation automatique des prix\n• Boissons gratuites telles que l'eau, le thé et le café\n• grande offre de nourriture (lunch, boissons, collations, etc.) à prix réduit\n• Avantage significatif pour le ZVV-BonusPass\n• Réduction de 50% pour le billet saisonnier des établissements de baignade à Küsnacht\n• Remise de 50% sur l'abonnement fitness / installations de fitness en interne\n• Réductions dans la pharmacie Hotz Küsnacht\n• Des vélos électriques puissants et bien entretenus\n• Des voitures sont disponibles"
-      },
-      "needsRetranslation": false,
-      "location": "Küsnacht",
-      "canton": "ZH",
-      "url": "https://apply.refline.ch/780392/0085/pub/14/index.html",
-      "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-17T21:13:10.034Z",
-      "addressLocality": "Küsnacht",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8700",
-      "category": "Sanità / Ospedali",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2025-10-07T09:17:07.184078+00:00",
-      "postedDate": "2025-10-07T09:17:07.184078+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://apply.refline.ch/780392/0085/pub/14/index.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "0085",
-      "pensumMin": 40,
-      "pensumMax": 40,
-      "pensum": "40%",
-      "previousSlugs": [
-        "aufgeweckte-dipl-pflegefachperson-hf-fh-fur-abenddienst-spitex-gesundheitsnetz-kuesnacht",
-        "aufgeweckte-dipl-pflegefachperson-hf-fh-per-abenddienst-spitex-gesundheitsnetz-kusnacht-ag-kusnacht",
-        "aufgeweckte-dipl-pflegefachperson-hf-fh-fur-abenddienst-spitex-gesundheitsnetz-kusnacht-ag-kusnacht"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "aufgeweckte-dipl-pflegefachperson-hf-fh-fur-abenddienst-spitex-gesundheitsnetz-kuesnacht",
-          "aufgeweckte-dipl-pflegefachperson-hf-fh-per-abenddienst-spitex-gesundheitsnetz-kusnacht-ag-kusnacht"
-        ],
-        "en": [
-          "aufgeweckte-dipl-pflegefachperson-hf-fh-fur-abenddienst-spitex-gesundheitsnetz-kusnacht-ag-kusnacht"
-        ],
-        "de": [
-          "aufgeweckte-dipl-pflegefachperson-hf-fh-fur-abenddienst-spitex-gesundheitsnetz-kusnacht-ag-kusnacht"
-        ],
-        "fr": [
-          "aufgeweckte-dipl-pflegefachperson-hf-fh-fur-abenddienst-spitex-gesundheitsnetz-kusnacht-ag-kusnacht"
-        ]
-      },
-      "firstSeenAt": "2026-08-06T12:02:50.962Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Küsnacht",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-16T21:13:10.034Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T23:09:41.388Z"
-    },
-    {
-      "id": "gesundheitsnetz-kuesnacht-baaa1d27c093",
-      "slug": "pool-spitex-di-aiuti-domestici-e-assistenti-alla-cura-srk-gesundheitsnetz-kusnacht-ag-kusnacht",
-      "slugByLocale": {
-        "it": "pool-spitex-di-aiuti-domestici-e-assistenti-alla-cura-srk-gesundheitsnetz-kusnacht-ag-kusnacht",
-        "en": "spitex-pool-home-and-care-assistance-srk-gesundheitsnetz-kusnacht-ag-kusnacht",
-        "de": "spitex-pool-haushilfen-und-pflegehilfen-srk-gesundheitsnetz-kuesnacht-kusnacht",
-        "fr": "spitex-pool-aide-a-la-maison-et-aux-soins-srk-gesundheitsnetz-kusnacht-ag-kusnacht"
-      },
-      "company": "Gesundheitsnetz Küsnacht AG",
-      "companyKey": "gesundheitsnetz-kuesnacht",
-      "companyDomain": "gnk.ch",
-      "title": "Spitex-Pool Haushilfen und Pflegehilfen SRK",
-      "titleByLocale": {
-        "it": "Pool Spitex di aiuti domestici e assistenti alla cura SRK",
-        "en": "Spitex-Pool Home and Care Assistance SRK",
-        "de": "Spitex-Pool Haushilfen und Pflegehilfen SRK",
-        "fr": "Spitex-Pool Aide à la maison et aux soins SRK"
-      },
-      "description": "• -->\n\nSpitex-Pool Haushilfen und Pflegehilfen SRK\n\n10% - 20%\n\nKüsnacht\n\nper sofort\n\nTeilen\n\nDie Gesundheitsnetz Küsnacht AG (GNK) mit den Alters- und Gesundheitszentren Tägerhalde und Wangensbach mit rund 130 Bewohnerinnen und Bewohnern sowie Tagesheim, der Spitex, dem Wohnen im Alter und der Beratung mit insgesamt rund 250 Mitarbeiterinnen und Mitarbeiter ist eine gemeinnützige Aktiengesellschaft in vollständigem Eigentum der Gemeinde Küsnacht.\n\nFamiliäre Verpflichtung, Wiedereinstieg, Teilzeit- oder Halbtagespensum, Work-Life-Balance, Einsatz nur an bestimmten Tagen oder Stundenweise? In unserem Pool haben Sie die Möglichkeit, Ihr individuelles Pensum auf Stundenlohnbasis Ihren persönlichen Bedürfnissen anzupassen.\nDie Einsätze sind auf Stundenbasis und können nach den Bedürfnissen von berufstätigen Frauen und Männern mit Kindern geplant werden (Einsätze entweder nur vormittags, nachmittags oder abends).\n\nIhre neuen Aufgaben\n\n• Selbständige Umsetzung klar definierter Haushaltstätigkeiten unter Einbezug unserer Kundinnen und Kunden\n• Beobachtung von Veränderungen zur Früherkennung und Prävention, Weiterleitung an die Fallführung.\n• Absolvierter Lehrgang als Haushelfer/in Spitex (oder Bereitschaft, diesen nachzuholen)\n• Fahrausweis Kategorie B von Vorteil\n• 6 Wochen bis zur Vollendung des 20. Altersjahr\n• ab dem 21. Altersjahr 5 Wochen\n• ab dem 50. Altersjahr 6 Wochen\n• ganztägiger Feiertag «Sechseläuten & Chilbi-Montag»\n• 1/2 Arbeitstag Nachmittag des 24. & 31. Dezembers\n• Zwei bezahlte Pausen pro Tag zu 15 Minuten\n• Bezahlte Umkleidezeit\n• Geschenke zum Geburtstag\n• Firmen- und Teamanlässe\n• Dienstaltersgeschenk ab dem 5. Dienstjahr\n• Attraktive Fort- und Weiterbildungen\n• 2/3 der Pensionskassenbeiträge durch Arbeitgeberin\n• Krankentaggeld Prämienübernahme durch Arbeitgeberin\n• Private Unfallversicherung (BU/NBU) Prämienübernahme durch Arbeitgeberin\n• Vermittlungsprämie für Weiterempfehlung neuer Mitarbeitende\n• automatischer Teuerungsausgleich\n• Gratis-Getränke wie Wasser, Tee und Kaffee\n• grosses Angebot an Verpflegung (Mittagessen, Getränke, Snacks etc.) zu reduzierten Preisen\n• wesentliche Vergünstigung beim ZVV-BonusPass\n• 50% Rabatt für die Saisonkarte der Badeanstalten in Küsnacht\n• 50% Rabatt auf das Fitnessabonnement / Fitnessräumlichkeiten inhouse\n• Vergünstigungen in der Apotheke Hotz Küsnacht\n• Leistungsstarke und gut gewartete e-Bikes\n• Autos stehen zur Verfügung",
-      "descriptionByLocale": {
-        "it": "• -->\n\nSpitex-Pool per aiuti domestici e assistenti alla cura SRK\n\n10% - 20%\n\nKusnacht\n\nda subito\n\nCondividere\n\nLa Gesundheitsnetz Küsnacht AG (GNK), con i centri per anziani e sanitari Tägerhalde e Wangensbach, con circa 130 residenti, nonché il centro diurno, la Spitex, il servizio abitativo per anziani e la consulenza, con complessivamente circa 250 collaboratrici e collaboratori, è una società anonima di utilità pubblica interamente di proprietà del Comune di Küsnacht.\n\nImpegni familiari, rientro al lavoro, impiego a tempo parziale o a metà giornata, equilibrio tra vita professionale e vita privata, impiego solo in determinati giorni o a ore? Nel nostro pool avete la possibilità di adattare il vostro grado d'impiego individuale alle vostre esigenze personali con una retribuzione oraria.\nGli incarichi sono su base oraria e possono essere pianificati in base alle esigenze di donne e uomini che lavorano e hanno figli (incarichi esclusivamente al mattino, al pomeriggio o alla sera).\n\nLe vostre nuove mansioni\n\n• Svolgimento autonomo di attività domestiche chiaramente definite con il coinvolgimento delle nostre clienti e dei nostri clienti\n• Osservazione dei cambiamenti per l'individuazione precoce e la prevenzione, segnalazione alla gestione del caso.\n• Corso di formazione completato come assistente domiciliare Spitex (o disponibilità a frequentarlo successivamente)\n• Patente di guida di categoria B costituisce titolo preferenziale\n• 6 settimane fino al compimento del 20° anno di età\n• 5 settimane a partire dal 21° anno di età\n• 6 settimane a partire dal 50° anno di età\n• giorno festivo per l'intera giornata «Sechseläuten & Chilbi-Montag»\n• 1/2 giornata lavorativa, pomeriggio del 24. & 31. Dicembre\n• Due pause retribuite al giorno di 15 minuti\n• Tempo retribuito per cambiarsi\n• Regali di compleanno\n• Eventi aziendali e di team\n• Regalo per anzianità di servizio a partire dal 5° anno di servizio\n• Interessanti opportunità di formazione e perfezionamento\n• 2/3 dei contributi alla cassa pensioni a carico della datrice di lavoro\n• Assunzione dei premi dell'assicurazione d'indennità giornaliera per malattia da parte della datrice di lavoro\n• Assunzione dei premi dell'assicurazione privata contro gli infortuni (BU/NBU) da parte della datrice di lavoro\n• Premio per la segnalazione di nuovi collaboratori\n• Adeguamento automatico al rincaro\n• Bevande gratuite come acqua, tè e caffè\n• Ampia offerta di vitto (pranzi, bevande, snack ecc.) a prezzi ridotti\n• Notevole riduzione sullo ZVV-BonusPass\n• 50% di sconto sull'abbonamento stagionale degli stabilimenti balneari di Küsnacht\n• 50% di sconto sull'abbonamento fitness / sulle strutture fitness interne\n• Sconti presso la farmacia Hotz Küsnacht\n• e-bike potenti e ben mantenute\n• Auto a disposizione",
-        "en": "• -->\n\nSpitex pool household helpers and SRK care assistants\n\n10% - 20%\n\nKusnacht\n\nwith immediate effect\n\nShare\n\nGesundheitsnetz Küsnacht AG (GNK), with the Tägerhalde and Wangensbach senior and health centres serving around 130 residents, as well as a day-care centre, Spitex, senior living and counselling services with a total of around 250 employees, is a non-profit joint-stock company wholly owned by the municipality of Küsnacht.\n\nFamily commitments, returning to work, a part-time or half-day position, work-life balance, working only on certain days or by the hour? In our pool, you have the opportunity to adapt your individual workload on an hourly wage basis to your personal needs.\nThe assignments are on an hourly basis and can be scheduled according to the needs of working women and men with children (assignments either only in the mornings, afternoons or evenings).\n\nYour new tasks\n\n• Independently carrying out clearly defined household tasks with the involvement of our clients\n• Observation of changes for early detection and prevention, forwarding them to case management.\n• Completed course as a Spitex household helper (or willingness to complete it later)\n• Category B driving licence an advantage\n• 6 weeks up to the age of 20\n• from the age of 21, 5 weeks\n• from the age of 50, 6 weeks\n• full-day holiday «Sechseläuten & Chilbi-Montag»\n• 1/2 working day afternoon of 24. & 31. December's\n• Two paid breaks of 15 minutes per day\n• Paid changing time\n• Birthday gifts\n• Company and team events\n• Long-service gift from the 5th year of service\n• Attractive continuing education and professional development opportunities\n• 2/3 of pension fund contributions paid by the employer\n• Daily sickness allowance insurance premiums covered by the employer\n• Private accident insurance (BU/NBU) premiums paid by the employer\n• Referral bonus for recommending new employees\n• Automatic inflation adjustment\n• Free drinks such as water, tea and coffee\n• Large selection of food (lunch, drinks, snacks etc.) at reduced prices\n• Significant discount on the ZVV-BonusPass\n• 50% discount on the season pass for the bathing facilities in Küsnacht\n• 50% discount on the fitness membership / fitness facilities in-house\n• Discounts at the Hotz Küsnacht pharmacy\n• High-performance and well-maintained e-bikes\n• Cars are available",
-        "de": "• -->\n\nSpitex-Pool Haushilfen und Pflegehilfen SRK\n\n10% - 20%\n\nKüsnacht\n\nper sofort\n\nTeilen\n\nDie Gesundheitsnetz Küsnacht AG (GNK) mit den Alters- und Gesundheitszentren Tägerhalde und Wangensbach mit rund 130 Bewohnerinnen und Bewohnern sowie Tagesheim, der Spitex, dem Wohnen im Alter und der Beratung mit insgesamt rund 250 Mitarbeiterinnen und Mitarbeiter ist eine gemeinnützige Aktiengesellschaft in vollständigem Eigentum der Gemeinde Küsnacht.\n\nFamiliäre Verpflichtung, Wiedereinstieg, Teilzeit- oder Halbtagespensum, Work-Life-Balance, Einsatz nur an bestimmten Tagen oder Stundenweise? In unserem Pool haben Sie die Möglichkeit, Ihr individuelles Pensum auf Stundenlohnbasis Ihren persönlichen Bedürfnissen anzupassen.\nDie Einsätze sind auf Stundenbasis und können nach den Bedürfnissen von berufstätigen Frauen und Männern mit Kindern geplant werden (Einsätze entweder nur vormittags, nachmittags oder abends).\n\nIhre neuen Aufgaben\n\n• Selbständige Umsetzung klar definierter Haushaltstätigkeiten unter Einbezug unserer Kundinnen und Kunden\n• Beobachtung von Veränderungen zur Früherkennung und Prävention, Weiterleitung an die Fallführung.\n• Absolvierter Lehrgang als Haushelfer/in Spitex (oder Bereitschaft, diesen nachzuholen)\n• Fahrausweis Kategorie B von Vorteil\n• 6 Wochen bis zur Vollendung des 20. Altersjahr\n• ab dem 21. Altersjahr 5 Wochen\n• ab dem 50. Altersjahr 6 Wochen\n• ganztägiger Feiertag «Sechseläuten & Chilbi-Montag»\n• 1/2 Arbeitstag Nachmittag des 24. & 31. Dezembers\n• Zwei bezahlte Pausen pro Tag zu 15 Minuten\n• Bezahlte Umkleidezeit\n• Geschenke zum Geburtstag\n• Firmen- und Teamanlässe\n• Dienstaltersgeschenk ab dem 5. Dienstjahr\n• Attraktive Fort- und Weiterbildungen\n• 2/3 der Pensionskassenbeiträge durch Arbeitgeberin\n• Krankentaggeld Prämienübernahme durch Arbeitgeberin\n• Private Unfallversicherung (BU/NBU) Prämienübernahme durch Arbeitgeberin\n• Vermittlungsprämie für Weiterempfehlung neuer Mitarbeitende\n• automatischer Teuerungsausgleich\n• Gratis-Getränke wie Wasser, Tee und Kaffee\n• grosses Angebot an Verpflegung (Mittagessen, Getränke, Snacks etc.) zu reduzierten Preisen\n• wesentliche Vergünstigung beim ZVV-BonusPass\n• 50% Rabatt für die Saisonkarte der Badeanstalten in Küsnacht\n• 50% Rabatt auf das Fitnessabonnement / Fitnessräumlichkeiten inhouse\n• Vergünstigungen in der Apotheke Hotz Küsnacht\n• Leistungsstarke und gut gewartete e-Bikes\n• Autos stehen zur Verfügung",
-        "fr": "• -->\n\nSpitex-Pool pour aides ménagères et auxiliaires de soins SRK\n\n10% - 20%\n\nKüsnacht,\n\ndès maintenant\n\nPartager\n\nLa Gesundheitsnetz Küsnacht AG (GNK), qui regroupe les centres pour personnes âgées et de santé Tägerhalde et Wangensbach accueillant environ 130 résidentes et résidents, ainsi qu'un accueil de jour, la Spitex, des logements pour personnes âgées et des services de conseil, et qui emploie au total environ 250 collaboratrices et collaborateurs, est une société anonyme d'utilité publique entièrement détenue par la commune de Küsnacht.\n\nObligations familiales, reprise d'une activité professionnelle, taux d'occupation à temps partiel ou à mi-temps, équilibre entre vie professionnelle et vie privée, travail uniquement certains jours ou à l'heure ? Dans notre pool, vous avez la possibilité d'adapter votre taux d'occupation individuel à vos besoins personnels sur la base d'un salaire horaire.\nLes interventions sont rémunérées à l'heure et peuvent être planifiées en fonction des besoins de femmes et d'hommes actifs ayant des enfants (interventions uniquement le matin, l'après-midi ou le soir).\n\nVos nouvelles tâches\n\n• Réalisation autonome de tâches ménagères clairement définies en impliquant nos clientes et clients\n• Observation des changements pour la détection précoce et la prévention, transmission au gestionnaire de cas.\n• Formation achevée d'aide à domicile Spitex (ou volonté de la suivre ultérieurement)\n• Permis de conduire de catégorie B, un atout\n• 6 semaines jusqu'à la fin de la 20e année\n• à partir de la 21e année 5 semaines\n• à partir de la 50e année 6 semaines\n• jour férié toute la journée «Sechseläuten & Chilbi-Montag»\n• 1/2 journée de travail l'après-midi du 24. & 31. De décembre\n• Deux pauses rémunérées de 15 minutes par jour\n• Temps d'habillage rémunéré\n• Cadeaux d'anniversaire\n• Événements de l'entreprise et de l'équipe\n• Cadeau d'ancienneté à partir de la 5e année de service\n• Formations continues et perfectionnements attractifs\n• 2/3 des cotisations à la caisse de pensions prises en charge par l'employeuse\n• Prise en charge des primes d'indemnités journalières en cas de maladie par l'employeuse\n• Prise en charge des primes de l'assurance-accidents privée (BU/NBU) par l'employeuse\n• Prime de recommandation pour le recrutement de nouveaux collaborateurs\n• compensation automatique du renchérissement\n• Boissons gratuites telles que l'eau, le thé et le café\n• vaste offre de restauration (repas de midi, boissons, en-cas, etc.) à prix réduits\n• réduction substantielle sur le ZVV-BonusPass\n• 50% de réduction sur la carte saisonnière des établissements de bains de Küsnacht\n• 50% de réduction sur l'abonnement de fitness / les installations de fitness sur place\n• Réductions à la pharmacie Hotz Küsnacht\n• Des vélos électriques performants et bien entretenus\n• Des voitures sont à disposition"
-      },
-      "needsRetranslation": false,
-      "location": "Küsnacht",
-      "canton": "ZH",
-      "url": "https://apply.refline.ch/780392/0134/pub/1/index.html",
-      "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-17T21:13:06.664Z",
-      "addressLocality": "Küsnacht",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8700",
-      "category": "Sanità / Ospedali",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-13T08:16:58.373635+00:00",
-      "postedDate": "2026-10-13T08:16:58.373635+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://apply.refline.ch/780392/0134/pub/1/index.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "0134",
-      "pensumMin": 10,
-      "pensumMax": 10,
-      "pensum": "10%",
-      "previousSlugs": [
-        "spitex-pool-haushilfen-und-pflegehilfen-srk-gesundheitsnetz-kuesnacht-kusnacht",
-        "spitex-pool-haushilfen-e-pflegehilfen-srk-gesundheitsnetz-kusnacht-ag-kusnacht"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "spitex-pool-haushilfen-und-pflegehilfen-srk-gesundheitsnetz-kuesnacht-kusnacht",
-          "spitex-pool-haushilfen-e-pflegehilfen-srk-gesundheitsnetz-kusnacht-ag-kusnacht"
-        ],
-        "en": [
-          "spitex-pool-haushilfen-und-pflegehilfen-srk-gesundheitsnetz-kuesnacht-kusnacht"
-        ],
-        "fr": [
-          "spitex-pool-haushilfen-und-pflegehilfen-srk-gesundheitsnetz-kuesnacht-kusnacht"
-        ]
-      },
-      "firstSeenAt": "2026-10-13T09:28:03.701Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Küsnacht",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-16T21:13:06.664Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T23:09:41.388Z"
     }
   ]
 }

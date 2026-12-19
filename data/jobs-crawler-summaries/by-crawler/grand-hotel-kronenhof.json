@@ -1,84 +1,20 @@
 {
   "key": "grand-hotel-kronenhof",
   "label": "kronenhof",
-  "generatedAt": "2026-12-18T22:59:35.956Z",
+  "generatedAt": "2026-12-19T21:01:54.268Z",
   "total": 1,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 1928,
-  "avgDurationMs": 1928,
+  "durationMs": 2444,
+  "avgDurationMs": 2444,
   "durationHistory": [
-    1928
+    2444
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "title": "Employee Kids Club (January - April) (m/w/d)",
-      "slug": "employee-kids-club-gennaio-aprile-m-f-d-kulm-hotel-st-moritz-st-moritz",
-      "url": "https://careers.kronenhof.com/en/vacancies/757",
-      "applyUrl": "https://careers.kronenhof.com/en/vacancies/757",
-      "company": "Kulm Hotel St. Moritz",
-      "companyKey": "grand-hotel-kronenhof",
-      "companyDomain": "kronenhof.com",
-      "location": "St. Moritz",
-      "addressLocality": "St. Moritz",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "canton": "GR",
-      "country": "CH",
-      "category": "Turismo & Ospitalità",
-      "sector": "Hotellerie & Gastronomia",
-      "source": "kronenhof-dedicated-crawler",
-      "sourceLang": "en",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "jobStartDate": "2027-01-01T00:00:00.000000Z",
-      "validThrough": "2027-03-07T09:28:59.306Z",
-      "contract": "seasonal",
-      "employmentType": "full-time",
-      "contractType": "seasonal",
-      "crawledAt": "2026-12-15T09:28:59.306Z",
-      "id": "grand-hotel-kronenhof-936b6935839f",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "7500",
-      "streetAddress": "St. Moritz",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-06T21:30:20.733Z",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "employee-kids-club-gennaio-aprile-m-f-d-kulm-hotel-st-moritz-st-moritz-436f7e": "GR",
-          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz": "GR",
-          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz-st-moritz-757": "GR"
-        },
-        "en": {
-          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz": "GR"
-        },
-        "de": {
-          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz": "GR"
-        },
-        "fr": {
-          "club-des-enfants-des-employes-janvier-a-avril-h-f-d-kulm-hotel-st-moritz-st-moritz-436f7e": "GR",
-          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz": "GR",
-          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz-st-moritz-757": "GR"
-        }
-      },
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "title": "Accountant (m/w/d)",
@@ -102,11 +38,11 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "jobStartDate": "2027-01-01T00:00:00.000000Z",
-      "validThrough": "2027-03-06T22:59:32.763Z",
+      "validThrough": "2027-03-07T21:01:50.504Z",
       "contract": "permanent",
       "employmentType": "full-time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-18T22:59:32.763Z",
+      "crawledAt": "2026-12-19T21:01:50.504Z",
       "id": "grand-hotel-kronenhof-06be0a2da9b8",
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -146,5 +82,5 @@
       }
     }
   ],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }
