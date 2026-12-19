@@ -83,7 +83,7 @@ export function createRecordingFetch({
     return new RecordingRefusedError(message, reason);
   };
 
-  async function recordingFetch(input, init = {}) {
+  async function recordingFetch(input, { storeVariant, ...init } = {}) {
     // Un `Request` porta URL, metodo e corpo in se': chiave e chiamata vera li devono usare (il client Workday
     // chiama sempre fetch(url, init), ma il registratore sta al posto di `fetch` per qualunque chiamante).
     const isRequest = typeof Request !== 'undefined' && input instanceof Request;
@@ -111,7 +111,7 @@ export function createRecordingFetch({
     }
     // Lo stop puo' essere arrivato mentre si aspettava il ritmo.
     if (state.stop) throw refuse(`recording stopped (${state.stop.reason}): ${method} ${url}`, state.stop.reason);
-    attempted.add(pageStoreKey({ method, url, body }));
+    attempted.add(pageStoreKey({ method, url, body, storeVariant }));
     let response;
     try {
       sent += 1;
@@ -147,6 +147,7 @@ export function createRecordingFetch({
         method,
         url,
         body,
+        storeVariant,
         status: response.status,
         contentType,
         location,

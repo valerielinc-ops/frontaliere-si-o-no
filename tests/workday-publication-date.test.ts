@@ -38,7 +38,7 @@ describe('Workday source publication dates', () => {
       }
       return new Response(JSON.stringify({ jobPostingInfo: { title: 'Engineer', location: 'Zurich, Switzerland', jobDescription: roleBody, startDate, postedOn: 'Posted 30+ Days Ago', country: { alpha2Code: 'CH' } } }));
     }));
-    const parser = createWorkdaySwissParser({ companyKey: 'testco', companyName: 'Test Co', companyDomain: 'testco.com', tenantHost: 'testco.wd3.myworkdayjobs.com', sitePath: 'Test_Careers', defaultCanton: 'ZH' });
+    const parser = createWorkdaySwissParser({ countryFacetParameter: 'locationCountry', companyKey: 'testco', companyName: 'Test Co', companyDomain: 'testco.com', tenantHost: 'testco.wd3.myworkdayjobs.com', sitePath: 'Test_Careers', defaultCanton: 'ZH' });
     return parser.fetchAllJobs().then((jobs: any[]) => {
       expect(jobs).toHaveLength(1);
       expect(jobs[0]).toMatchObject({ postedDate: startDate, datePosted: startDate, postingDateSource: startDate ? 'reported' : 'unknown' });

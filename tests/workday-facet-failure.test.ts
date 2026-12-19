@@ -22,9 +22,10 @@ const SWISS_ID = '187134fccb084a0ea9b4b95f23890dbe';
 const listMock = vi.mocked(fetchWorkdayJobs);
 const summaryMock = vi.mocked(fetchWorkdayBoardSummary);
 
-function makeParser() {
+function makeParser(countryFacetParameter?: string) {
   return createWorkdaySwissParser({
     companyKey: 'testco',
+    countryFacetParameter,
     companyName: 'Test Co',
     companyDomain: 'testco.com',
     tenantHost: 'testco.wd3.myworkdayjobs.com',
@@ -65,7 +66,7 @@ describe('createWorkdaySwissParser — fail-closed facet transport errors', () =
     const error = makeError();
     listMock.mockImplementation(() => fail(error) as any);
 
-    await expect(makeParser().fetchAllJobs()).rejects.toBe(error);
+    await expect(makeParser('locationCountry').fetchAllJobs()).rejects.toBe(error);
 
     expect(listMock).toHaveBeenCalledTimes(1);
     expect(summaryMock).not.toHaveBeenCalled();
@@ -76,7 +77,7 @@ describe('createWorkdaySwissParser — fail-closed facet transport errors', () =
     const authError = new WorkdayAuthError('anti-bot block', 403);
     listMock.mockImplementation(() => fail(authError) as any);
 
-    const jobs = await makeParser().fetchAllJobs();
+    const jobs = await makeParser('locationCountry').fetchAllJobs();
 
     expect(jobs).toHaveLength(0);
     expect((jobs as any).fetchOutcome).toBe('anti_bot_block');
@@ -93,7 +94,7 @@ describe('createWorkdaySwissParser — fail-closed facet transport errors', () =
     ));
     summaryMock.mockResolvedValue({ total: 0, postingCount: 0, facets: [] });
 
-    const jobs = await makeParser().fetchAllJobs();
+    const jobs = await makeParser('locationCountry').fetchAllJobs();
 
     expect(jobs).toHaveLength(0);
     expect(requestedFacets()).toEqual([
@@ -102,75 +103,41 @@ describe('createWorkdaySwissParser — fail-closed facet transport errors', () =
     ]);
   });
 
-  it('allows a discovered facet retry to fall back only when that retry also returns 400/422', async () => {
-    listMock.mockImplementation((_apiBase, options) => {
-      const key = Object.keys(options.appliedFacets)[0];
-      if (key === 'locationCountry') return fail(new WorkdayApiError('default facet rejected', 400)) as any;
-      if (key === 'Country') return fail(new WorkdayApiError('discovered facet rejected', 422)) as any;
-      return empty() as any;
-    });
+  it('propagates HTTP 500 on the discovered facet without querying another path', async () => {
+    const error = new WorkdayApiError('discovered facet failed', 500);
+    listMock.mockImplementation(() => fail(error) as any);
     summaryMock.mockResolvedValue({
       total: 1,
       postingCount: 1,
       facets: [{ facetParameter: 'Country', values: [{ id: SWISS_ID, descriptor: 'Switzerland', count: 1 }] }],
     });
 
-    const jobs = await makeParser().fetchAllJobs();
+    await expect(makeParser().fetchAllJobs()).rejects.toBe(error);
 
-    expect(jobs).toHaveLength(0);
-    expect(requestedFacets()).toEqual([
-      { locationCountry: [SWISS_ID] },
-      { Country: [SWISS_ID] },
-      {},
-    ]);
+    expect(requestedFacets()).toEqual([{ Country: [SWISS_ID] }]);
     expect(summaryMock).toHaveBeenCalledTimes(1);
   });
 
   it('propagates a board-summary failure instead of falling back unfiltered', async () => {
     const summaryError = new WorkdayApiError('summary failed', 500);
-    listMock.mockImplementation(() => fail(new WorkdayApiError('facet rejected', 400)) as any);
     summaryMock.mockRejectedValue(summaryError);
 
     await expect(makeParser().fetchAllJobs()).rejects.toBe(summaryError);
 
-    expect(listMock).toHaveBeenCalledTimes(1);
+    expect(listMock).not.toHaveBeenCalled();
     expect(summaryMock).toHaveBeenCalledTimes(1);
-    expect(requestedFacets()).toEqual([{ locationCountry: [SWISS_ID] }]);
   });
 
-  it('records an auth block while discovering a replacement facet without an unfiltered query', async () => {
+  it('records an auth block while discovering the country facet without an unfiltered query', async () => {
     const authError = new WorkdayAuthError('anti-bot block', 403);
-    listMock.mockImplementation(() => fail(new WorkdayApiError('facet rejected', 422)) as any);
     summaryMock.mockRejectedValue(authError);
 
     const jobs = await makeParser().fetchAllJobs();
 
     expect(jobs).toHaveLength(0);
     expect((jobs as any).fetchOutcome).toBe('anti_bot_block');
-    expect(listMock).toHaveBeenCalledTimes(1);
+    expect(listMock).not.toHaveBeenCalled();
     expect(summaryMock).toHaveBeenCalledTimes(1);
-    expect(requestedFacets()).toEqual([{ locationCountry: [SWISS_ID] }]);
   });
 
-  it('propagates a transient discovered-facet retry failure without the unfiltered request', async () => {
-    const retryError = new WorkdayApiError('discovered facet server error', 500);
-    listMock.mockImplementation((_apiBase, options) => {
-      const key = Object.keys(options.appliedFacets)[0];
-      if (key === 'locationCountry') return fail(new WorkdayApiError('default facet rejected', 400)) as any;
-      if (key === 'Country') return fail(retryError) as any;
-      return empty() as any;
-    });
-    summaryMock.mockResolvedValue({
-      total: 1,
-      postingCount: 1,
-      facets: [{ facetParameter: 'Country', values: [{ id: SWISS_ID, descriptor: 'Switzerland', count: 1 }] }],
-    });
-
-    await expect(makeParser().fetchAllJobs()).rejects.toBe(retryError);
-
-    expect(requestedFacets()).toEqual([
-      { locationCountry: [SWISS_ID] },
-      { Country: [SWISS_ID] },
-    ]);
-  });
 });

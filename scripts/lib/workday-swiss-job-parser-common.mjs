@@ -156,10 +156,8 @@ export function provesWorkdaySwissAbsentFromBoard(summary, { facetParameter, swi
 }
 
 /**
- * Country-facet names seen on the fleet's Workday tenants, the closed list the
- * factory may fall back to when a tenant rejects the default key with HTTP
- * 400/422 and its board summary shows no facet holding the Swiss id. Only facets whose
- * values are COUNTRIES belong here: the proof reads the same facet's values.
+ * Known country-facet names, used when the unfiltered board has no facet
+ * holding the Swiss id. Only facets whose values are countries belong here.
  *
  * `locationMainGroup` is deliberately absent. It is a group of nested facets
  * (`locations`, `primaryLocation`, `locationCountry`), not a filter key:
@@ -176,8 +174,7 @@ export const WORKDAY_COUNTRY_FACET_PARAMETERS = Object.freeze([
 ]);
 
 /**
- * Pick the facet a Swiss-scoped query should use on a tenant that rejected the
- * configured key, from the UNFILTERED board summary (`fetchWorkdayBoardSummary`).
+ * Pick the Swiss query facet from the tenant’s unfiltered board summary.
  *
  *   1. `swiss-value`: the one facet, at any nesting depth, whose own values
  *      carry a Swiss id (Galderma `alocationCountry`, Vontobel `Location`,
@@ -660,13 +657,8 @@ function detectEmploymentType(timeType = '', title = '') {
  *   bootstrap the Workday browser fallback when the API host's derived
  *   `en-US` page is not the tenant's real public site.
  * @param {string[]} [config.locationFilters] Override the Swiss country facet.
- * @param {string} [config.countryFacetParameter='locationCountry'] Name of the
- *   tenant's country/location facet. Most tenants call it `locationCountry`;
- *   some (Imerys, KONE) call it `Country` and answer HTTP 400/422 to the default
- *   key. Leave it out: when the default is rejected with either validation
- *   response, the factory reads the board's facets and picks the country facet itself
- *   (`discoverWorkdayCountryFacet`). Declare it only when that discovery finds
- *   nothing or the wrong facet; a declared key is never second-guessed.
+ * @param {string} [config.countryFacetParameter] Explicit tenant facet override.
+ *   Otherwise discover the key from the unfiltered board before querying it.
  * @param {boolean} [config.proveSwissAbsentFromLiveBoard=true] Stamp an empty
  *   result as a source-proven zero when the Swiss-faceted query itself states
  *   `total: 0` AND the unfiltered board is live (`total > 0`) with Switzerland
@@ -767,12 +759,6 @@ export function createWorkdaySwissParser(config) {
     facetParameter = countryFacetParameter,
   }) {
     const out = [];
-    // Default path applies the canonical Swiss `locationCountry` facet. Some
-    // tenants name their country facet differently (`Location`,
-    // `alocationCountry`, …) and reject `locationCountry` with HTTP 400/422 — for
-    // those fetchAllJobs() first looks for the tenant's own country facet, and
-    // only without one refetches the unfiltered board under strict canton
-    // inference.
     const fetchOpts = useCountryFacet
       ? { appliedFacets: { [facetParameter]: locationFilters }, maxPages: 100000, requestContext, stats }
       : { appliedFacets: {}, maxPages: 100000, requestContext, stats };
@@ -795,9 +781,6 @@ export function createWorkdaySwissParser(config) {
       }
     } catch (err) {
       if (err instanceof WorkdayAuthError) {
-        // A blocked Swiss-faceted request reaches fetchAllJobs(), which
-        // returns an empty anti_bot_block batch without another listing query.
-        // Only 400/422 facet validation errors authorize the unfiltered path.
         if (useCountryFacet) throw err;
         console.error(`❌ Workday anti-bot block (${companyName}): ${err.message}`);
         // The unfiltered retry is the last transport attempt. Preserve the
@@ -817,18 +800,20 @@ export function createWorkdaySwissParser(config) {
    * Switzerland returns null so the caller can retry through the strict
    * per-listing CH gate.
    */
-  async function proveSwissAbsentOnLiveBoard(facetParameter, boardCache, reason, requestContext) {
+  async function proveSwissAbsentOnLiveBoard(facetParameter, reason, requestContext) {
     const empty = [];
-    let summary = boardCache?.summary;
-    if (!summary) {
-      try {
-        summary = await fetchWorkdayBoardSummary(API_BASE, { requestContext });
-      } catch (err) {
-        if (err instanceof WorkdayRateLimitError) throw err;
-        console.warn(`⚠️ ${companyName}: could not read the unfiltered Workday board to prove the Swiss zero (${err?.message || err}).`);
-        return empty;
-      }
-      if (boardCache) boardCache.summary = summary;
+    let summary;
+    try {
+      // Keep post-filter evidence under a different residential store key
+      // from the discovery request and the first full unfiltered page.
+      summary = await fetchWorkdayBoardSummary(API_BASE, {
+        requestContext,
+        storeVariant: 'workday-swiss-zero-proof',
+      });
+    } catch (err) {
+      if (err instanceof WorkdayRateLimitError) throw err;
+      console.warn(`⚠️ ${companyName}: could not read the unfiltered Workday board to prove the Swiss zero (${err?.message || err}).`);
+      return empty;
     }
     if (!provesWorkdaySwissAbsentFromBoard(summary, { facetParameter, swissIds: locationFilters })) {
       console.warn(`⚠️ ${companyName}: the unfiltered Workday board does not prove the Swiss zero `
@@ -861,53 +846,18 @@ export function createWorkdaySwissParser(config) {
    * faceted zero is then inconsistent with the source and the caller must
    * refetch the unfiltered board through the strict per-listing CH gate.
    * `facetParameter` is the key the faceted query actually used (declared or
-   * discovered): the board must be read on that same facet. `boardCache` holds
-   * the unfiltered summary already read in this run (by facet discovery or an
-   * earlier proof attempt), so the board is read at most once per run; a failed
-   * read is not cached.
+   * discovered): the fresh unfiltered summary must prove absence on that facet.
    */
-  async function proveSwissAbsentEmpty(facetApplied, facetStats, facetParameter, boardCache, requestContext) {
-    const facetSaidZero = facetApplied
-      && facetStats?.firstPageTotal === 0
+  async function proveSwissAbsentEmpty(facetStats, facetParameter, requestContext) {
+    const facetSaidZero = facetStats?.firstPageTotal === 0
       && facetStats?.endReason === 'empty-page'
       && facetStats?.yielded === 0;
     if (!facetSaidZero) return [];
     return proveSwissAbsentOnLiveBoard(
       facetParameter,
-      boardCache,
       'Swiss-faceted query total 0',
       requestContext,
     );
-  }
-
-  /**
-   * After the Swiss-faceted query failed: when it was an HTTP 400 or 422 on
-   * the default key (the tenant names its country facet differently), read
-   * the unfiltered board's facets and pick the tenant's own country facet.
-   * Workday tenants have returned both statuses for the same invalid facet
-   * payload. A Workday auth failure is reported by fetchAllJobs as an empty
-   * anti_bot_block batch without another listing query. Other failures (429,
-   * 5xx, network) propagate and cannot authorize an unfiltered retry; a key
-   * the parser declared or a board without one unambiguous country facet returns
-   * `null`.
-   * The summary read here is kept in `boardCache` for the zero proof.
-   */
-  async function discoverCountryFacetAfterRejection(err, boardCache, requestContext) {
-    if (countryFacetDeclared || !isWorkdayFacetValidationError(err)) return null;
-    let summary;
-    try {
-      summary = await fetchWorkdayBoardSummary(API_BASE, { requestContext });
-    } catch (summaryErr) {
-      console.warn(`⚠️ ${companyName}: could not read the Workday board facets to find the country facet (${summaryErr?.message || summaryErr}).`);
-      throw summaryErr;
-    }
-    if (boardCache) boardCache.summary = summary;
-    const discovered = discoverWorkdayCountryFacet(summary, { rejectedParameter: countryFacetParameter, swissIds: locationFilters });
-    if (!discovered) {
-      const names = (summary?.facets || []).map((facet) => facet?.facetParameter).filter(Boolean);
-      console.warn(`⚠️ ${companyName}: no single country facet on the Workday board (facets: ${names.join(', ') || 'none'}).`);
-    }
-    return discovered;
   }
 
   async function fetchAllJobs() {
@@ -922,75 +872,37 @@ export function createWorkdaySwissParser(config) {
     const requestContext = createWorkdayRequestContext(API_BASE, { publicUrl: browserPublicUrl });
     try {
 
-    let facetApplied = true;
-    let facetReturnedEmpty = false;
-    let emptyProof;
-    let listings = [];
-    // How the faceted pagination ended — the completeness evidence for the
-    // authoritative-empty proof. Only the faceted fetch fills it.
     const facetStats = {};
-    // When a tenant rejects the configured country facet, the complete-board
-    // proof must inspect the stats of the unfiltered fallback, not the failed
-    // faceted attempt. Keeping them separate also prevents a partial fallback
-    // from being mistaken for a complete source snapshot.
     const unfilteredStats = {};
-    let listingsStats = facetStats;
-    // The facet key the Swiss-scoped query ends up using: the declared one, or
-    // the one discovered on the board after the default was rejected.
     let facetParameter = countryFacetParameter;
-    // The unfiltered board summary, read at most once per run and shared by
-    // facet discovery and the zero proof.
-    const boardCache = {};
-    try {
-      listings = await fetchJobListings({
-        useCountryFacet: true,
-        requestContext,
-        stats: facetStats,
-        facetParameter,
-      });
-    } catch (err) {
-      if (err instanceof WorkdayAuthError) return markWorkdayAntiBotBlock([]);
-      if (!isWorkdayFacetValidationError(err)) throw err;
-      console.warn(`⚠️ ${companyName}: ${countryFacetParameter} facet rejected (${err?.message || err}).`);
-      let discovered;
+    if (!countryFacetDeclared) {
+      let summary;
       try {
-        discovered = await discoverCountryFacetAfterRejection(err, boardCache, requestContext);
-      } catch (summaryErr) {
-        if (summaryErr instanceof WorkdayAuthError) return markWorkdayAntiBotBlock([]);
-        throw summaryErr;
+        summary = await fetchWorkdayBoardSummary(API_BASE, { requestContext });
+      } catch (err) {
+        if (err instanceof WorkdayAuthError) return markWorkdayAntiBotBlock([]);
+        throw err;
       }
-      let discoveredListings = null;
-      if (discovered) {
-        console.warn(`⚠️ ${companyName}: using the board's own country facet "${discovered.facetParameter}" `
-          + `(found by ${discovered.reason === 'swiss-value' ? 'its Swiss value' : 'its known name'}).`);
-        try {
-          discoveredListings = await fetchJobListings({
-            useCountryFacet: true,
-            requestContext,
-            stats: facetStats,
-            facetParameter: discovered.facetParameter,
-          });
-          facetParameter = discovered.facetParameter;
-        } catch (retryErr) {
-          if (retryErr instanceof WorkdayAuthError) return markWorkdayAntiBotBlock([]);
-          if (!isWorkdayFacetValidationError(retryErr)) throw retryErr;
-          console.warn(`⚠️ ${companyName}: discovered facet "${discovered.facetParameter}" rejected too (${retryErr?.message || retryErr}).`);
-        }
-      }
-      if (discoveredListings) {
-        listings = discoveredListings;
-      } else {
-        // No usable country facet on this tenant — refetch the full board and
-        // apply a strict Swiss-canton gate per listing instead.
-        console.warn(`⚠️ ${companyName}: refetching unfiltered with strict CH gate.`);
+      facetParameter = discoverWorkdayCountryFacet(summary, { swissIds: locationFilters })?.facetParameter;
+    }
+
+    let facetApplied = Boolean(facetParameter);
+    let listings;
+    if (facetApplied) {
+      try {
+        listings = await fetchJobListings({ useCountryFacet: true, requestContext, stats: facetStats, facetParameter });
+      } catch (err) {
+        if (err instanceof WorkdayAuthError) return markWorkdayAntiBotBlock([]);
+        if (!isWorkdayFacetValidationError(err)) throw err;
+        console.warn(`⚠️ ${companyName}: ${facetParameter} facet rejected (${err?.message || err}).`);
         facetApplied = false;
-        listings = await fetchJobListings({
-          useCountryFacet: false,
-          requestContext,
-          stats: unfilteredStats,
-        });
-        listingsStats = unfilteredStats;
       }
+    }
+    let listingsStats = facetStats;
+    if (!facetApplied) {
+      console.log(`  ${companyName}: reading the unfiltered board with strict CH gate.`);
+      listings = await fetchJobListings({ useCountryFacet: false, requestContext, stats: unfilteredStats });
+      listingsStats = unfilteredStats;
     }
 
     // Some tenants accept the locationCountry facet without erroring and
@@ -1005,7 +917,6 @@ export function createWorkdaySwissParser(config) {
       if (proveSwissAbsentFromLiveBoard) {
         const proof = await proveSwissAbsentOnLiveBoard(
           facetParameter,
-          boardCache,
           'Swiss-faceted query returned foreign listing(s)',
           requestContext,
         );
@@ -1021,13 +932,10 @@ export function createWorkdaySwissParser(config) {
     // rejected-facet path: retry the live board and apply the strict per-listing
     // Swiss gate instead of turning a live source into `no-jobs-parsed`.
     if (facetApplied && listings.length === 0) {
-      facetReturnedEmpty = true;
       if (proveSwissAbsentFromLiveBoard) {
-        emptyProof = await proveSwissAbsentEmpty(
-          true,
+        const emptyProof = await proveSwissAbsentEmpty(
           facetStats,
           facetParameter,
-          boardCache,
           requestContext,
         );
         if (isAuthoritativeEmptySnapshot(emptyProof)) return emptyProof;
@@ -1050,21 +958,6 @@ export function createWorkdaySwissParser(config) {
     const strictSwiss = !facetApplied;
     if (!listings || listings.length === 0) {
       console.warn('⚠️ No Swiss job listings returned from Workday API.');
-      // The unfiltered retry is the last transport attempt. Do not replace its
-      // annotated empty array while probing for an authoritative zero.
-      if (listings?.fetchOutcome === 'anti_bot_block') return listings;
-      if (proveSwissAbsentFromLiveBoard) {
-        const proof = emptyProof === undefined
-          ? await proveSwissAbsentEmpty(
-            facetReturnedEmpty || facetApplied,
-            facetStats,
-            facetParameter,
-            boardCache,
-            requestContext,
-          )
-          : emptyProof;
-        if (isAuthoritativeEmptySnapshot(proof)) return proof;
-      }
       return listings || [];
     }
     console.log(`  📋 Listings found: ${listings.length}${strictSwiss ? ' (unfiltered — strict CH gate active)' : ' (Swiss facet)'}`);
@@ -1304,22 +1197,6 @@ export function createWorkdaySwissParser(config) {
       value: missingDetailUrlCount,
       enumerable: false,
     });
-    // A facet-empty response can be a stale/unsupported filter rather than a
-    // proof on its own. Once the unfiltered retry has gone through the strict
-    // Swiss gate, the same live-board summary proof is valid when that retry
-    // produces no Swiss jobs. Preserve an unproven result as a bare batch.
-    if (proveSwissAbsentFromLiveBoard && facetReturnedEmpty && jobs.length === 0) {
-      const proven = emptyProof === undefined || (Array.isArray(emptyProof) && !isAuthoritativeEmptySnapshot(emptyProof))
-        ? await proveSwissAbsentEmpty(
-          true,
-          facetStats,
-          facetParameter,
-          boardCache,
-          requestContext,
-        )
-        : emptyProof;
-      if (isAuthoritativeEmptySnapshot(proven)) return proven;
-    }
     // Source-proven zero: the board used for the final listing set was
     // observed whole (the iterator yielded exactly the `total` page 0
     // announced and no page failed — a short page alone is not proof, a tenant
