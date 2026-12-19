@@ -13,8 +13,9 @@
  * stay consistent with other Tier-3 marquee parsers.
  *
  * Pagination: `?tc1152481=p{n}` — 10 entries per page. A short page proves
- * the end; repeated pages and unverified empty pages fail closed because the
- * wrap-around signal cannot distinguish EOF from a stale first-page response.
+ * the end. Exact-multiple catalogues end when an out-of-range page redirects
+ * to p1; accept that only when the full p1 identity sequence repeats after
+ * every preceding page was full. Other repeated or empty pages fail closed.
  *
  * Exports the 4 required functions for the crawler template:
  *   - fetchAllBobstJobs()   — Fetch and parse all jobs
@@ -28,7 +29,8 @@ import { slugify, stripHtml } from './crawler-template.mjs';
 import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { extractUmantisDetailContent, parseSwissDate } from './umantis-listing-common.mjs';
-import { meetsSourceBodyFloor, sourceBodyWordCount } from './source-body-floor.mjs';
+import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 const DETAIL_USER_AGENT = process.env.JOBS_CRAWLER_USER_AGENT
   || 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)';
@@ -152,8 +154,8 @@ const BOBST_SWISS_SITE_CANTONS = new Map([['mex', 'VD']]);
  * `Italy (San Giorgio Monferrato)`, `USA (Parsippany)`, `India (Pune)`. The
  * legacy scaffold stamped every cell it could not resolve with the HQ
  * (`|| 'Mex'`, `|| 'VD'`), so 22 foreign vacancies went out as Vaud rows
- * (issue 9842). A foreign country, an empty cell or a Swiss locality that does
- * not resolve to one canton now returns `null` and the vacancy is dropped.
+ * (issue 9842). A foreign country or foreign locality returns `null`; an
+ * unclassified cell is not treated as an exclusion by the snapshot builder.
  *
  * @param {string} rawLocation
  * @returns {{ location: string, canton: string } | null}
@@ -170,6 +172,12 @@ export function resolveBobstSwissGeography(rawLocation = '') {
   if (siteCanton) return { location, canton: siteCanton };
   const geography = resolveSourceBackedSwissGeography(city);
   return geography ? { location, canton: geography.canton } : null;
+}
+
+function isBobstLocationExplicitlyForeign(rawLocation = '') {
+  const location = normalizeSpace(rawLocation);
+  const cell = location.match(/^([^()]+?)\s*\(([^()]+)\)$/);
+  return isLocationExplicitlyForeign(cell ? cell[1] : location);
 }
 
 /* ── Category Detection ────────────────────────────────────── */
@@ -218,6 +226,14 @@ function buildPageUrl(n) {
   const url = new URL(UMANTIS_LISTING_URL);
   url.searchParams.set(UMANTIS_TABLE_PARAM, `p${n}`);
   return url.toString();
+}
+
+function getUmantisPageValue(url = '') {
+  try {
+    return new URL(url).searchParams.get(UMANTIS_TABLE_PARAM);
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -377,7 +393,7 @@ async function fetchJobListings(options = {}) {
 
     const seenIds = new Set();
     const out = [];
-    let firstPageFirstId = '';
+    let firstPageIds = [];
     let complete = false;
 
     for (let pageIdx = 1; pageIdx <= PAGE_LIMIT; pageIdx++) {
@@ -391,6 +407,7 @@ async function fetchJobListings(options = {}) {
         throw new Error(`Bobst Umantis rows did not render on page ${pageIdx}`, { cause: err });
       }
 
+      const resolvedPageUrl = typeof page.url === 'function' ? page.url() : '';
       const rows = await extractRows(page);
       await page.close().catch(() => undefined);
 
@@ -402,21 +419,32 @@ async function fetchJobListings(options = {}) {
         }
       }
 
-      // Detect Umantis wrap-around — page index past the end loops back to p1.
-      const pageFirstHref = rows[0]?.href || '';
-      const pageFirstIdMatch = pageFirstHref.match(/\/Vacancies\/(\d+)\//);
-      const pageFirstId = pageFirstIdMatch ? pageFirstIdMatch[1] : pageFirstHref;
+      const pageIds = rows.map((row) => {
+        const idMatch = row.href.match(/\/Vacancies\/(\d+)\//);
+        if (!idMatch) throw new Error(`Bobst Umantis row has no stable numeric vacancy ID: ${row.href}`);
+        return idMatch[1];
+      });
+
       if (pageIdx === 1) {
-        firstPageFirstId = pageFirstId;
-      } else if (pageFirstId === firstPageFirstId && firstPageFirstId) {
-        throw new Error(`Bobst Umantis page ${pageIdx} repeated page 1 before a short page proved the end`);
+        firstPageIds = pageIds;
+      } else {
+        const repeatedFirstPage = pageIds.length === firstPageIds.length
+          && pageIds.every((id, index) => id === firstPageIds[index]);
+        const redirectedToFirstPage = getUmantisPageValue(url) !== 'p1'
+          && getUmantisPageValue(resolvedPageUrl) === 'p1';
+        const previousPagesWereFull = out.length === (pageIdx - 1) * PAGE_SIZE;
+        if (repeatedFirstPage && redirectedToFirstPage && previousPagesWereFull) {
+          complete = true;
+          break;
+        }
+        if (pageIds.some((id) => seenIds.has(id))) {
+          throw new Error(`Bobst Umantis page ${pageIdx} repeated vacancy identities without a verified p1 redirect`);
+        }
       }
 
       let newRowsThisPage = 0;
-      for (const row of rows) {
-        const idMatch = row.href.match(/\/Vacancies\/(\d+)\//);
-        if (!idMatch) throw new Error(`Bobst Umantis row has no stable numeric vacancy ID: ${row.href}`);
-        const vacancyId = idMatch[1];
+      for (const [rowIndex, row] of rows.entries()) {
+        const vacancyId = pageIds[rowIndex];
         if (seenIds.has(vacancyId)) throw new Error(`Bobst Umantis pagination repeated vacancy ID ${vacancyId}`);
         seenIds.add(vacancyId);
         newRowsThisPage += 1;
@@ -501,15 +529,18 @@ export async function fetchAllBobstJobs(options = {}) {
   console.log(`  📋 Listings found: ${listings.length}`);
 
   const jobs = [];
-  let withoutBody = 0;
+  let explicitlyForeignCount = 0;
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
     if (!title || title.length < 3) throw new Error(`Bobst listing row ${listing.url || '(unknown)'} has no usable title`);
 
     const geography = resolveBobstSwissGeography(listing.location);
     if (!geography) {
-      console.log(`  ⏭️  Skipped non-Swiss or unresolved location: ${listing.location || '(none)'} — ${title}`);
-      continue;
+      if (isBobstLocationExplicitlyForeign(listing.location)) {
+        explicitlyForeignCount += 1;
+        continue;
+      }
+      throw new Error(`Bobst Umantis row ${listing.url || '(missing URL)'} has no verifiable Swiss or explicit foreign location: ${listing.location || '(empty)'}.`);
     }
     const { location, canton } = geography;
     const publicUrl = listing.url || UMANTIS_LISTING_URL;
@@ -527,9 +558,7 @@ export async function fetchAllBobstJobs(options = {}) {
     // this run, so the standard pipeline keeps the body stored from the
     // source under its miss grace, and a job never read is not published.
     if (!meetsSourceBodyFloor(descriptionText)) {
-      withoutBody += 1;
-      console.log(`  ⏭️ ${title}: no source body (${sourceBodyWordCount(descriptionText)} words) — not published in this run`);
-      continue;
+      throw new Error(`Bobst Swiss vacancy ${listing.url} has no usable source detail body.`);
     }
 
     const sourceLang = detectLang(descriptionText, 'en');
@@ -582,7 +611,9 @@ export async function fetchAllBobstJobs(options = {}) {
   }
 
   console.log(`\n📋 Total Bobst jobs discovered: ${jobs.length}`);
-  if (withoutBody > 0) console.log(`   Without a source body: ${withoutBody}/${listings.length}`);
+  if (jobs.length === 0 && explicitlyForeignCount === listings.length) {
+    return markAuthoritativeEmptySnapshot([], `Bobst completed ${listings.length} global rows and every location explicitly declared a foreign country`);
+  }
   return jobs;
 }
 

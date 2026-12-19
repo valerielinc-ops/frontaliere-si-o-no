@@ -34,6 +34,7 @@
  */
 
 import { markAuthoritativeEmptySnapshot } from '../authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from '../source-count.mjs';
 
 const DEFAULT_TIMEOUT_MS = 20000;
 const DEFAULT_PAGE_SIZE = 25;
@@ -265,10 +266,8 @@ export async function searchCsodJobs(cloudApiBase, token, cookies, params = {}) 
     }
 
     const rawTotal = innerData?.totalCount ?? data?.totalCount ?? data?.total ?? data?.totalResults;
-    const pageTotal = Number(rawTotal);
-    if (rawTotal == null
-        || (typeof rawTotal === 'string' && !rawTotal.trim())
-        || !Number.isSafeInteger(pageTotal) || pageTotal < 0) {
+    const pageTotal = parseNonNegativeSourceCount(rawTotal);
+    if (pageTotal === null) {
       throw new Error(`CSOD search API response on page ${pageNumber} omitted a valid totalCount`);
     }
     if (declaredTotal !== null && declaredTotal !== pageTotal) {

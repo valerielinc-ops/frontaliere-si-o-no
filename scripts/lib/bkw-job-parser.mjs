@@ -245,6 +245,7 @@ async function enrichListing(row) {
   const jp = extractJobPostingJsonLd(html);
   if (!jp) throw new Error(`BKW detail page has no JobPosting JSON-LD: ${row.url}`);
 
+  const listingCanton = inferSwissTargetCanton(row.location);
   const addressLocations = (Array.isArray(jp.jobLocation) ? jp.jobLocation : [jp.jobLocation]).filter(Boolean);
   const swissAddresses = [];
   let explicitForeignCount = 0;
@@ -268,6 +269,9 @@ async function enrichListing(row) {
   }
   if (swissAddresses.length === 0) {
     if (addressLocations.length > 0 && explicitForeignCount === addressLocations.length) {
+      if (listingCanton) {
+        throw new Error(`BKW Swiss listing location conflicts with foreign-only detail locations: ${row.url}`);
+      }
       return { explicitForeign: true, url: row.url };
     }
     throw new Error(`BKW detail page has no verifiable Swiss geography: ${row.url}`);

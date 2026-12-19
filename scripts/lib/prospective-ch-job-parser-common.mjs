@@ -36,6 +36,7 @@ import {
 } from './target-swiss-locations.mjs';
 import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 const USER_AGENT = process.env.JOBS_CRAWLER_USER_AGENT
   || 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)';
@@ -885,6 +886,7 @@ export function createProspectiveChParser(config) {
     acceptDirectlinkHosts = [],
     sharedMedium = false,
     filterListing,
+    rejectDirectlinkHosts = [],
     // Both default to the historical hardcoded literal so every pre-existing
     // consumer (hospitals, insurers, finance — see file header) is
     // unaffected. Only a genuinely different-industry tenant (e.g. a
@@ -954,6 +956,9 @@ export function createProspectiveChParser(config) {
   const directlinkHostAllowlist = new Set(
     (acceptDirectlinkHosts || []).map((h) => String(h).toLowerCase().replace(/^www\./, '')),
   );
+  const rejectedDirectlinkHosts = new Set(
+    rejectDirectlinkHosts.map((h) => String(h).toLowerCase().replace(/^www\./, '')),
+  );
 
   function isCompanyJob(job) {
     if (!job) return false;
@@ -1016,10 +1021,8 @@ export function createProspectiveChParser(config) {
       }
       const items = assertJsonListShape(data, { key: 'jobs', source: companyName, lang: apiLang });
       const rawTotal = data?.total;
-      const pageTotal = Number(rawTotal);
-      if (rawTotal == null
-          || (typeof rawTotal === 'string' && !rawTotal.trim())
-          || !Number.isSafeInteger(pageTotal) || pageTotal < 0) {
+      const pageTotal = parseNonNegativeSourceCount(rawTotal);
+      if (pageTotal === null) {
         throw new Error(`Prospective ${companyName} source did not declare a finite total at offset=${offset}`);
       }
       if (declaredTotal !== null && pageTotal !== declaredTotal) {
@@ -1117,8 +1120,11 @@ export function createProspectiveChParser(config) {
           throw new Error(`Prospective ${companyName} shared-medium listing has malformed directlink ${dl}`, { cause: err });
         }
         if (!directlinkHostAllowlist.has(dlHost)) {
-          directlinkSkipped += 1;
-          continue;
+          if (rejectedDirectlinkHosts.has(dlHost)) {
+            directlinkSkipped += 1;
+            continue;
+          }
+          throw new Error(`Prospective ${companyName} listing has an unclassified directlink owner host ${dlHost}`);
         }
       }
 

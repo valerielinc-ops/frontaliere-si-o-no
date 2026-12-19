@@ -14,6 +14,7 @@
  * API: https://ohws.prospective.ch/public/v1/medium/1003280/jobs?lang=de
  */
 import { createProspectiveChParser } from './prospective-ch-job-parser-common.mjs';
+import { isLuksSharedMediumListing } from './luks-shared-medium.mjs';
 
 export const SPITAL_NIDWALDEN_KEY = 'spital-nidwalden';
 export const SPITAL_NIDWALDEN_COMPANY_NAME = 'Spital Nidwalden';
@@ -31,12 +32,7 @@ const parser = createProspectiveChParser({
   publicCareerUrl: 'https://www.spital-nidwalden.ch/offene-stellen',
   defaultSourceLang: 'de',
   extraTrustedHosts: ['jobs.luks.ch', 'recruitment.luks.ch'],
-  filterListing: (listing) => {
-    const tag = Array.isArray(listing?.attributes?.['40'])
-      ? listing.attributes['40'].map((s) => String(s || '').toUpperCase())
-      : [];
-    return tag.includes('KSNW');
-  },
+  filterListing: (listing) => isLuksSharedMediumListing(listing, 'KSNW'),
   // The page text is what proves a re-post: the two "Leitung Spital
   // Nidwalden" listings render the same vacancy (audit 2026-09-29).
   detailPageDescription: true,

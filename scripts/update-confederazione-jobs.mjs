@@ -423,10 +423,10 @@ export async function fetchNationalListings({ fetchJsonImpl = fetchJson } = {}) 
     pageCount += 1;
 
     if (progress.hasReached(declaredTotal)) {
-      if (!progress.hasMinimumUniqueCoverage(declaredTotal, 0.9)) {
+      if (progress.uniqueCount !== declaredTotal) {
         throw new Error(
           `Confederazione API pagination incomplete: received ${progress.uniqueCount} unique of `
-          + `${declaredTotal} declared rows (minimum coverage 0.9).`,
+          + `${declaredTotal} declared source rows; duplicate pagination rows cannot count as coverage.`,
         );
       }
       break;

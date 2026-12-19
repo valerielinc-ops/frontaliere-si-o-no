@@ -16,6 +16,7 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferAnyCanton } from './target-swiss-locations.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -206,10 +207,8 @@ async function fetchAllJobListings() {
     }
     pages += 1;
     const { jobsTotalCount, jobs } = await fetchJobListingsPage(offset);
-    const pageTotal = Number(jobsTotalCount);
-    if (jobsTotalCount == null
-        || (typeof jobsTotalCount === 'string' && !jobsTotalCount.trim())
-        || !Number.isSafeInteger(pageTotal) || pageTotal < 0) {
+    const pageTotal = parseNonNegativeSourceCount(jobsTotalCount);
+    if (pageTotal === null) {
       throw new Error(`C&A Schweiz source omitted a valid jobsTotalCount at offset=${offset}`);
     }
     if (total !== null && pageTotal !== total) {

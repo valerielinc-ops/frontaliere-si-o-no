@@ -38,6 +38,8 @@
  *   - slugify() / stripHtml()  — Re-exported from crawler-template.mjs
  */
 import { sourcePostingDateCandidatesFields } from './source-posting-date.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchJson } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
@@ -250,8 +252,8 @@ async function fetchJobRequisitionsPage(offset) {
     throw new Error(`État de Vaud Oracle page at offset=${offset} has no requisition envelope.`);
   }
   const page = data?.items?.[0];
-  const totalCount = Number(page.TotalJobsCount);
-  if (!Number.isSafeInteger(totalCount) || totalCount < 0) {
+  const totalCount = parseNonNegativeSourceCount(page.TotalJobsCount);
+  if (totalCount === null) {
     throw new Error(`État de Vaud Oracle page at offset=${offset} has an invalid TotalJobsCount.`);
   }
   if (!Array.isArray(page.requisitionList)) {
@@ -300,6 +302,12 @@ async function fetchAllRequisitions() {
         + `expected ${Math.max(0, expectedPageSize)} for TotalJobsCount=${totalCount}.`,
       );
     }
+    if (totalCount === 0) {
+      return markAuthoritativeEmptySnapshot(
+        [],
+        'État de Vaud Oracle declared TotalJobsCount=0 with an empty requisitionList',
+      );
+    }
     const pageIds = new Set();
     for (const requisition of requisitions) {
       const id = String(requisition?.Id || '').trim();
@@ -340,9 +348,9 @@ export async function fetchAllEtatDeVaudJobs() {
     throw err;
   }
 
-  if (!requisitions || requisitions.length === 0) {
-    console.warn('⚠️ No job requisitions found.');
-    return [];
+  if (isAuthoritativeEmptySnapshot(requisitions)) return requisitions;
+  if (!Array.isArray(requisitions) || requisitions.length === 0) {
+    throw new Error('État de Vaud Oracle returned no requisitions without an authoritative empty marker.');
   }
 
   console.log(`  📋 Requisitions found: ${requisitions.length}`);

@@ -21,6 +21,7 @@ import {
 } from './prospector/location-evidence.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { extractJobPostingNodesFromJson } from './jobposting-jsonld.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -204,6 +205,9 @@ async function fetchJobListings() {
 
   if (!complete) throw new Error(`Sika listing pagination reached the ${MAX_OFFSET}-offset safety cap before completion.`);
 
+  if (listings.length === 0) {
+    return markAuthoritativeEmptySnapshot([], 'Sika country=ch API returned nextOffset=null with no listings');
+  }
   return listings;
 }
 
@@ -313,14 +317,25 @@ async function fetchJobDetail(url) {
 }
 
 export function resolveSikaListingGeography(listing = {}, detail = {}) {
-  return resolveDetailOrListingSwissGeography(
-    {
-      locationCandidates: detail.locationCandidates || [],
-      location: [detail.addressLocality, detail.addressRegion].filter(Boolean).join(', '),
-      addressCountry: detail.addressCountry || '',
-    },
-    { location: listing.location || '' },
-  );
+  const detailEvidence = {
+    locationCandidates: detail.locationCandidates || [],
+    location: [detail.addressLocality, detail.addressRegion].filter(Boolean).join(', '),
+    addressCountry: detail.addressCountry || '',
+  };
+  const listingEvidence = { location: listing.location || '' };
+  const detailDecision = resolveDetailOrListingSwissGeography(detailEvidence, {});
+  const listingDecision = resolveDetailOrListingSwissGeography({}, listingEvidence);
+  if ((detailDecision.geography && listingDecision.explicitlyForeign)
+    || (detailDecision.explicitlyForeign && listingDecision.geography)) {
+    return {
+      geography: null,
+      explicitlyForeign: false,
+      hasDeclaredLocation: true,
+      conflictingEvidence: true,
+      candidate: detailDecision.candidate,
+    };
+  }
+  return resolveDetailOrListingSwissGeography(detailEvidence, listingEvidence);
 }
 
 /**
@@ -336,8 +351,8 @@ export async function fetchAllSikaJobs() {
 
   const listings = await fetchJobListings();
   if (!listings || listings.length === 0) {
-    console.warn('⚠️ No job listings returned.');
-    return [];
+    if (isAuthoritativeEmptySnapshot(listings)) return listings;
+    throw new Error('Sika returned no listings without a source completion proof');
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
@@ -443,6 +458,13 @@ export async function fetchAllSikaJobs() {
 
     jobs.push(job);
     await new Promise((r) => setTimeout(r, 200)); // Rate limiting
+  }
+
+  if (jobs.length === 0 && explicitlyForeignCount === listings.length) {
+    return markAuthoritativeEmptySnapshot([], `Sika completed ${listings.length} country=ch listings and all had explicit foreign geography`);
+  }
+  if (jobs.length === 0) {
+    throw new Error('Sika returned no publishable jobs without a source-proven Swiss empty state');
   }
 
   if (jobs.length + explicitlyForeignCount !== listings.length) {

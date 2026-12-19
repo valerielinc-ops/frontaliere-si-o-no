@@ -55,10 +55,11 @@
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { extractJobPostingField } from './jobposting-jsonld.mjs';
 import { createHash } from 'node:crypto';
-import { detectLang } from './dedicated-crawler-common.mjs';
+import { detectLang, isLocationExplicitlyForeign } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -407,6 +408,7 @@ async function fetchJobListings() {
   const seenSourceUrls = new Set();
   let total = null;
   let observedRows = 0;
+  let explicitForeignCount = 0;
   let complete = false;
   for (let page = 0; page < MAX_PAGES; page++) {
     const offset = page * PAGE_SIZE;
@@ -457,6 +459,12 @@ async function fetchJobListings() {
     } else if (blocks.length === 0) {
       throw new Error(`TotalEnergies listing page at offset=${offset} is empty without an exact zero-result total.`);
     }
+    if (total === 0) {
+      return markAuthoritativeEmptySnapshot(
+        [],
+        'TotalEnergies Avature result legend declared exactly zero Switzerland search results and rendered zero rows',
+      );
+    }
 
     for (const block of blocks) {
       const stub = parseListingArticle(block);
@@ -469,9 +477,13 @@ async function fetchJobListings() {
       // Defensive first pass at the listing level (Non-Negotiable-adjacent
       // CH-scope guard) — the detail-page Country field re-check below is
       // authoritative, this just avoids enriching obviously-foreign rows.
-      if (stub.listCountry && !isSwissLocation(stub.listCountry)) continue;
-
-      byUrl.set(stub.url, stub);
+      if (isSwissLocation(stub.listCountry)) {
+        byUrl.set(stub.url, stub);
+      } else if (isLocationExplicitlyForeign(stub.listCountry)) {
+        explicitForeignCount += 1;
+      } else {
+        byUrl.set(stub.url, stub);
+      }
     }
     observedRows += blocks.length;
 
@@ -495,18 +507,33 @@ async function fetchJobListings() {
   const listings = [];
   for (const stub of stubs) {
     const detail = await fetchJobDetail(stub.url);
+    if (!detail) {
+      throw new Error(`TotalEnergies Swiss candidate detail could not be fetched: ${stub.url}`);
+    }
 
     // Authoritative CH-scope re-check against the detail page's own
     // structured Country field — catches the confirmed false positive
     // (a Madrid VIE role that only text-matched the keyword search).
-    if (detail && detail.country && !isSwissLocation(detail.country)) {
-      console.log(`   ⏭️  skipping non-Swiss job (Country="${detail.country}"): ${stub.title}`);
+    if (isSwissLocation(detail.country)) {
+      listings.push({ ...stub, detail });
       await new Promise((r) => setTimeout(r, 200));
       continue;
     }
-
-    listings.push({ ...stub, detail });
-    await new Promise((r) => setTimeout(r, 200));
+    if (isLocationExplicitlyForeign(detail.country)) {
+      console.log(`   ⏭️  skipping non-Swiss job (Country="${detail.country}"): ${stub.title}`);
+      explicitForeignCount += 1;
+      await new Promise((r) => setTimeout(r, 200));
+      continue;
+    }
+    throw new Error(
+      `TotalEnergies source candidate has an unknown Country value (${JSON.stringify(detail.country)}): ${stub.url}`,
+    );
+  }
+  if (listings.length === 0 && observedRows > 0 && explicitForeignCount === observedRows) {
+    return markAuthoritativeEmptySnapshot(
+      [],
+      `TotalEnergies completed all ${observedRows} source rows and each declared a non-CH country`,
+    );
   }
   return listings;
 }
@@ -523,9 +550,9 @@ export async function fetchAllTotalEnergiesJobs() {
   console.log(`   Source: ${CAREER_URL} (Avature portal "Careers")\n`);
 
   const listings = await fetchJobListings();
+  if (isAuthoritativeEmptySnapshot(listings)) return listings;
   if (!listings || listings.length === 0) {
-    console.warn('⚠️ No Switzerland-scoped job listings returned.');
-    return [];
+    throw new Error('TotalEnergies completed its source listing without a Swiss job or explicit foreign-country proof.');
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
@@ -533,14 +560,18 @@ export async function fetchAllTotalEnergiesJobs() {
   const jobs = [];
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) {
+      throw new Error(`TotalEnergies source listing ${listing.url || '(missing URL)'} has no usable title.`);
+    }
 
     const detail = listing.detail || {};
     const { city, canton, postalCode, streetAddress, region } = resolveAddress(detail.city);
     const location = normalizeSpace(city || HQ.city);
 
     const descriptionText = normalizeSpace(detail.description || '');
-    if (!meetsSourceBodyFloor(descriptionText)) continue;
+    if (!meetsSourceBodyFloor(descriptionText)) {
+      throw new Error(`TotalEnergies Swiss listing ${listing.url || '(missing URL)'} has no usable detail description.`);
+    }
     const description = descriptionText;
 
     const publicUrl = listing.url || CAREER_URL;

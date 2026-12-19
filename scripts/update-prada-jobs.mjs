@@ -257,6 +257,13 @@ async function main() {
         detailError,
       );
     }
+    if (listingGeography.status === 'swiss' && detailGeography?.status === 'foreign') {
+      throw sourceSnapshotFailure(
+        `Prada cannot prepare a complete snapshot: the Swiss listing and foreign detail locations conflict for ${raw.url} `
+        + `("${listingGeography.location}" versus "${detailLocation}")`,
+        detailError,
+      );
+    }
     if (detailGeography?.status === 'foreign') {
       console.log(`  ⏭️  ${raw.title}: detail explicitly identifies a foreign location "${detailLocation}" — skipping`);
       continue;

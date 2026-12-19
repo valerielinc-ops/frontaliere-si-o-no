@@ -11,7 +11,6 @@ import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
  * so we rely on the sitemap for discovery and individual job pages for details.
  */
 import {
-  fetchHtml,
   stripScriptsAndStyles,
   stripHtml as stripHtmlKeepLines,
   normalizeDescriptionSpace,
@@ -204,7 +203,6 @@ function makeHilconaHttpError(url, status) {
  * Returns array of { id, jobId, title, url }.
  */
 export function parseHilconaSitemapXml(xml) {
-  if (!xml || typeof xml !== 'string') return [];
   return parseHilconaSitemap(xml).jobs;
 }
 
@@ -399,14 +397,24 @@ export function parseHilconaDetailHtml(html) {
 export async function fetchHilconaJobUrls(timeoutMs = 15000) {
   let xml;
   try {
-    // Use the shared HTML transport: it retries the origin and rescues
-    // connection-level egress failures through the clean-IP Jina path. The
-    // sitemap body remains raw XML for the strict completeness parser below.
-    xml = await fetchHtml(SITEMAP_URL, {
-      timeoutMs,
-      headers: { Accept: 'application/xml, text/xml' },
-      label: 'Hilcona job sitemap',
-    });
+    // Retry the source over the runner's ordinary egress. Do not route this
+    // request through a proxy: a persistent connection failure must remain
+    // visible with its original cause rather than being masked by alternate
+    // egress. The XML body remains raw for the strict completeness parser.
+    xml = await fetchWithRetry(async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(SITEMAP_URL, {
+          headers: { 'User-Agent': UA, Accept: 'application/xml, text/xml' },
+          signal: controller.signal,
+        });
+        if (!response.ok) throw makeHilconaHttpError(SITEMAP_URL, response.status);
+        return await response.text();
+      } finally {
+        clearTimeout(timer);
+      }
+    }, { label: 'Hilcona job sitemap' });
   } catch (err) {
     const kind = transportErrorKind(err);
     console.warn(`⚠️ Failed to fetch Bell Food Group job sitemap [${kind}]: ${describeCauseChain(err)}`);

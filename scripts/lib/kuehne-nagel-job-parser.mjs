@@ -35,6 +35,7 @@ import { fetchWithRetry } from './transient-fetch.mjs';
 import { inferSwissTargetCanton, normalizeCantonCode } from './target-swiss-locations.mjs';
 import { extractJobPostingNodes } from './jobposting-jsonld.mjs';
 import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -259,10 +260,8 @@ async function fetchJobStubs(timeoutMs) {
       throw new Error(`Kuehne+Nagel search response omitted the jobs array at from=${from}`);
     }
     const reportedTotal = result?.totalHits;
-    const pageTotal = Number(reportedTotal);
-    if (reportedTotal == null
-        || (typeof reportedTotal === 'string' && !reportedTotal.trim())
-        || !Number.isSafeInteger(pageTotal) || pageTotal < 0) {
+    const pageTotal = parseNonNegativeSourceCount(reportedTotal);
+    if (pageTotal === null) {
       throw new Error(`Kuehne+Nagel search response omitted a valid totalHits at from=${from}`);
     }
     if (totalHits !== null && pageTotal !== totalHits) {
