@@ -222,8 +222,10 @@ import {
  isActiveJobLocaleSitemapEligible,
  isActiveJobSitemapEligible,
  isActiveJobSitemapGroupCandidate,
- isActiveJobSourceLocaleOnly,
- SOURCE_LOCALE_ONLY_CHANGEFREQ,
+ activeJobSitemapAlternates,
+ isNewJobLocaleSitemapEligible,
+ pendingTranslationSourceLocale,
+ NO_ITALIAN_JOB_SITEMAP_CHANGEFREQ,
 } from './shared/activeJobSitemapEligibility';
 import {
   ALTERNATE_LOCALES,
@@ -4418,11 +4420,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // assembled near the sitemap writer, after most hubs had already emitted
  // their cards, which let raw-corpus jobs leak noindex, redirect, or missing
  // localized targets into the internal graph.
- // A job gets a sitemap group when its Italian page is eligible, or, while it
- // waits for the translation of a non-Italian source, through the page in its
- // own source language alone (the per-locale decision below lists only that).
+ // Pending translations can form a group from the locales with eligible content.
  const sitemapEligibleJobs = validJobs.filter(isActiveJobSitemapGroupCandidate);
  const sitemapEligibleJobCount = sitemapEligibleJobs.length;
+ const sitemapEligibleJobSet = new Set(sitemapEligibleJobs);
  const activeJobSitemapLocs = new Set<string>();
  // URL → the single job that owns it (first claim of its (canton, locale,
  // slug) tuple, the active emitter's own rule), for every locale regardless
@@ -4433,6 +4434,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // activeJobIds: a sitemap-only fast lane has an empty render batch but still
  // needs every valid source URL to protect existing entries from deletion.
  const jobSitemapLocOwner = new Map<string, unknown>();
+ const pendingNewJobLocOwner = new Map<string, unknown>();
  const activeJobSitemapLocOwnerIds = new Map<string, string>();
  const claimedActiveJobPaths = new Set<string>();
  for (const job of validJobs) {
@@ -4447,10 +4449,19 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    claimedActiveJobPaths.add(key);
    const localeUrl = `${BASE_URL}${buildCanonicalJobDetailPath(locale, job, slug, jobCanton)}`;
    const effectiveLocaleUrl = resolveCanonicalUrl(slug, localeUrl);
+   const indexabilitySignals = resolveSourceBackedLocaleIndexabilitySignals(job, locale);
+   if (job.needsRetranslation === true && isNewJobLocaleSitemapEligible(job, locale)
+       && isActiveJobLocaleIndexable(job, locale, {
+        canonicalUrl: localeUrl,
+        effectiveCanonicalUrl: effectiveLocaleUrl,
+        ...indexabilitySignals,
+       }) && !pendingNewJobLocOwner.has(localeUrl)) {
+    pendingNewJobLocOwner.set(localeUrl, job);
+   }
    if (!isActiveJobLocaleSitemapEligible(job, locale, {
     canonicalUrl: localeUrl,
     effectiveCanonicalUrl: effectiveLocaleUrl,
-    ...resolveSourceBackedLocaleIndexabilitySignals(job, locale),
+    ...indexabilitySignals,
    })) continue;
    // The sitemap lists every locale (the IT build writes it for all four;
    // the EN/DE/FR pages live on their own locale shard). Internal links stay
@@ -12549,10 +12560,11 @@ ${staticAnalyticsHtml}
  // Measure for the `[new-jobs-sitemap]` log line: jobs first seen in the window,
  // how many got at least one URL, how many only through their source language.
  const newJobsCoverage = createNewJobsCoverage();
+ const pendingCoverage = { flagged: 0, groups: 0, it: 0, en: 0, de: 0, fr: 0, sourceOnly: 0, none: 0 };
  const jobSitemapHreflangGroups: Array<{
   canton: string;
   lastmod: string | undefined;
-  /** Set for a source-language-only group, see SOURCE_LOCALE_ONLY_CHANGEFREQ. */
+  /** Marks a group without an Italian entry in the legacy sitemap. */
   changefreq?: string;
   alternates: Array<{ hreflang: string; href: string }>;
   localeUrls: Array<{ locale: typeof localeList[number]; loc: string }>;
@@ -12578,14 +12590,9 @@ ${staticAnalyticsHtml}
  // so advertising the per-job slug in the sitemap raises a "Non-canonical
  // URL in sitemap" error. The brand-hub canonical is already advertised
  // via companyEntries above.
- const overrideUrl = resolveCanonicalUrl(perLocaleSlugMap.it, itUrl);
- // A job listed through its source language only never lists the Italian URL,
- // so the Italian override does not decide it; each locale is checked below.
- if (overrideUrl !== itUrl && !isActiveJobSourceLocaleOnly(job)) {
- if (newJobFirstSeenIso(job, newJobsSitemapNowMs) !== null) newJobsCoverage.record({ listed: false, sourceLocaleOnly: false, reason: 'noIndexableOwnedUrl' });
- return '';
- }
+ const source = pendingTranslationSourceLocale(job);
  const sitemapLocalePaths = new Map<typeof localeList[number], string>();
+ const pendingNewJobPaths = new Map<typeof localeList[number], string>();
  for (const l of localeList) {
  const localePath = buildCanonicalJobDetailPath(l, job, perLocaleSlugMap[l], jobCantonForSitemap);
  const localeUrl = `${BASE_URL}${localePath}`;
@@ -12599,61 +12606,59 @@ ${staticAnalyticsHtml}
  // locale, slug) tuple lists it. The registry is source-level and covers
  // every locale, so the IT build also lists the EN/DE/FR pages that live on
  // the other locale shards.
- if (jobSitemapLocOwner.get(localeUrl) !== job) continue;
- sitemapLocalePaths.set(l, localePath);
+ if (jobSitemapLocOwner.get(localeUrl) === job) sitemapLocalePaths.set(l, localePath);
+ if (pendingNewJobLocOwner.get(localeUrl) === job) pendingNewJobPaths.set(l, localePath);
  }
- // While the translation of a non-Italian source is pending, the Italian URL
- // is not listed: the group is the source-language page alone (no alternate
- // toward a page whose body is not translated yet, x-default = itself).
- const sourceLocaleOnly = isActiveJobSourceLocaleOnly(job);
- const newJobInWindow = newJobFirstSeenIso(job, newJobsSitemapNowMs) !== null;
- if (!sitemapLocalePaths.has('it') && !(sourceLocaleOnly && sitemapLocalePaths.size > 0)) {
-  if (newJobInWindow) newJobsCoverage.record({ listed: false, sourceLocaleOnly: false, reason: 'noIndexableOwnedUrl' });
-  return '';
+ const hasItalian = sitemapLocalePaths.has('it');
+ const hasGroup = source === null ? hasItalian : sitemapLocalePaths.size > 0;
+ const newJobFirstSeen = newJobFirstSeenIso(job, newJobsSitemapNowMs);
+ if (newJobFirstSeen) {
+  const paths = job.needsRetranslation === true ? pendingNewJobPaths : sitemapLocalePaths;
+  const sourceLocaleOnly = source !== null && source !== 'it';
+  const listed = sourceLocaleOnly ? paths.size > 0 : paths.has('it');
+  const hadNewJobGroup = isNewJobLocaleSitemapEligible(job, source ?? 'it');
+  if (listed) {
+   const alternates = sourceLocaleOnly ? [] : activeJobSitemapAlternates(paths, null, BASE_URL);
+   for (const p of paths.values()) {
+    newJobsSitemapBlocks.push(renderNewJobsSitemapEntry({ loc: `${BASE_URL}${p}`, alternates, lastmod: newJobFirstSeen }));
+   }
+  }
+  newJobsCoverage.record({
+   listed, sourceLocaleOnly, reason: hadNewJobGroup ? 'noIndexableOwnedUrl' : 'thinDescription',
+   pendingLocales: source !== null && hasGroup ? [...sitemapLocalePaths.keys()] : [],
+  });
  }
- const alternateLinks = [...sitemapLocalePaths.entries()].map(([l, p]) =>
- ` <xhtml:link rel="alternate" hreflang="${l}" href="${BASE_URL}${p}" />`,
- ).join('\n');
- const xDefault = ` <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}${itPath}" />`;
- // Real listing date (reported publication / first observation), never the
- // crawl heartbeat or the build clock — see shared/jobSitemapLastmod.ts.
- const jobLastmod = renderJobSitemapLastmod(job);
- // The EN/DE/FR members of this hreflang group are listed in the per-canton,
- // per-locale shards below with the SAME group, so the reciprocity sanitizer
- // keeps the annotations on both sides.
+ if (job.needsRetranslation === true) {
+  pendingCoverage.flagged++;
+  if (hasGroup) {
+   pendingCoverage.groups++;
+   for (const locale of sitemapLocalePaths.keys()) pendingCoverage[locale]++;
+   if (source !== null && sitemapLocalePaths.size === 1 && sitemapLocalePaths.has(source)) pendingCoverage.sourceOnly++;
+  } else {
+   pendingCoverage.none++;
+  }
+ }
+ if (!hasGroup) return '';
+
+ const alternates = activeJobSitemapAlternates(sitemapLocalePaths, source, BASE_URL);
  jobSitemapHreflangGroups.push({
   canton: jobCantonForSitemap,
   lastmod: jobSitemapLastmodDay(job),
-  // A group of one page carries no hreflang information (the sanitizer strips
-  // it anyway): the on-page mesh is the signal, the sitemap entry has none.
-  ...(sourceLocaleOnly ? { changefreq: SOURCE_LOCALE_ONLY_CHANGEFREQ } : {}),
-  alternates: sourceLocaleOnly
-   ? []
-   : [
-    ...[...sitemapLocalePaths.entries()].map(([l, p]) => ({ hreflang: l, href: `${BASE_URL}${p}` })),
-    { hreflang: 'x-default', href: `${BASE_URL}${itPath}` },
-   ],
+  ...(!hasItalian ? { changefreq: NO_ITALIAN_JOB_SITEMAP_CHANGEFREQ } : {}),
+  alternates,
   localeUrls: [...sitemapLocalePaths.entries()]
    .filter(([l]) => l !== 'it')
    .map(([l, p]) => ({ locale: l, loc: `${BASE_URL}${p}` })),
  });
- // Same URLs, same hreflang group, `lastmod` = when the job was first seen.
- const newJobFirstSeen = newJobFirstSeenIso(job, newJobsSitemapNowMs);
- if (newJobFirstSeen) {
-  const newJobAlternates = sourceLocaleOnly
-   ? []
-   : [
-    ...[...sitemapLocalePaths.entries()].map(([l, p]) => ({ hreflang: l, href: `${BASE_URL}${p}` })),
-    { hreflang: 'x-default', href: `${BASE_URL}${itPath}` },
-   ];
-  for (const [, p] of sitemapLocalePaths) {
-   newJobsSitemapBlocks.push(renderNewJobsSitemapEntry({ loc: `${BASE_URL}${p}`, alternates: newJobAlternates, lastmod: newJobFirstSeen }));
-  }
-  newJobsCoverage.record({ listed: true, sourceLocaleOnly });
- }
- // The Italian entry of sitemap-jobs.xml exists only for a job whose Italian
- // page is listed; a source-language-only group lives in the locale shards.
- if (sourceLocaleOnly) return '';
+ if (!hasItalian) return '';
+ const alternateLinks = alternates.filter(({ hreflang }) => hreflang !== 'x-default').map(({ hreflang, href }) =>
+ ` <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`,
+ ).join('\n');
+ const defaultAlternate = alternates.find(({ hreflang }) => hreflang === 'x-default');
+ const xDefault = defaultAlternate
+  ? ` <xhtml:link rel="alternate" hreflang="x-default" href="${defaultAlternate.href}" />`
+  : '';
+ const jobLastmod = renderJobSitemapLastmod(job);
  return ` <url>\n <loc>${itUrl}</loc>\n${alternateLinks}\n${xDefault}\n${jobLastmod ? ` ${jobLastmod}\n` : ''} <changefreq>weekly</changefreq>\n <priority>0.6</priority>\n </url>`;
  }).filter((s) => s.length > 0).join('\n');
 
@@ -12882,10 +12887,16 @@ ${staticAnalyticsHtml}
  const newJobsSitemapXml = renderNewJobsSitemap(newJobsSitemapBlocks);
  // Jobs in the window that never got a group (thin description) are counted here.
  for (const job of validJobs) {
-  if (newJobFirstSeenIso(job, newJobsSitemapNowMs) !== null && !isActiveJobSitemapGroupCandidate(job)) {
-   newJobsCoverage.record({ listed: false, sourceLocaleOnly: false, reason: 'thinDescription' });
+  if (sitemapEligibleJobSet.has(job)) continue;
+  if (job.needsRetranslation === true) {
+   pendingCoverage.flagged++;
+   pendingCoverage.none++;
+  }
+  if (newJobFirstSeenIso(job, newJobsSitemapNowMs) !== null) {
+   newJobsCoverage.record({ listed: false, reason: 'thinDescription' });
   }
  }
+ console.log(`[jobs-sitemap-pending] ${Object.entries(pendingCoverage).map(([key, count]) => `${key}=${count}`).join(' ')}`);
  console.log(formatNewJobsCoverageLog(newJobsCoverage.summary(), NEW_JOBS_WINDOW_HOURS));
  const newJobsSitemapPath = np.join(distDir, NEW_JOBS_SITEMAP_FILE);
  if (newJobsSitemapXml) fs.writeFileSync(newJobsSitemapPath, newJobsSitemapXml, 'utf-8');

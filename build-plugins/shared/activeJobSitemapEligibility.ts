@@ -1,4 +1,12 @@
+import {
+  detectJobTitleLocaleDetails,
+  detectTextLocale,
+  normalizeLocalizedValue,
+  shouldDropLocalizedValue,
+} from '../../scripts/lib/job-locale-utils.mjs';
+
 export interface ActiveJobSitemapCandidate {
+  titleByLocale?: Partial<Record<ActiveJobSitemapLocale, unknown>> | null;
   description?: unknown;
   descriptionByLocale?: Partial<Record<ActiveJobSitemapLocale, unknown>> | null;
   needsRetranslation?: unknown;
@@ -27,26 +35,13 @@ export function isActiveJobSitemapEligible(job: ActiveJobSitemapCandidate): bool
   return wordCount >= MIN_SITEMAP_DESCRIPTION_WORDS;
 }
 
-const SOURCE_ONLY_LOCALES: readonly ActiveJobSitemapLocale[] = ['en', 'de', 'fr'];
+const LOCALES: readonly ActiveJobSitemapLocale[] = ['it', 'en', 'de', 'fr'];
 
-/**
- * The only locale that may be listed while a job waits for its translation.
- *
- * A job flagged `needsRetranslation` whose own source language is not Italian
- * has no Italian body yet: the Italian page carries the source text. Its page
- * in the source language is the original text, nothing mixed, so that single
- * locale can be listed on its own; the other three stay out until the
- * translation lands and the flag drops. Returns null for every other job
- * (translated, or Italian-sourced: those follow `isActiveJobSitemapEligible`).
- */
 export function pendingTranslationSourceLocale(
   job: ActiveJobSitemapCandidate,
 ): ActiveJobSitemapLocale | null {
   if (job.needsRetranslation !== true) return null;
-  const source = String(job.sourceLang || 'it');
-  return (SOURCE_ONLY_LOCALES as readonly string[]).includes(source)
-    ? (source as ActiveJobSitemapLocale)
-    : null;
+  return LOCALES.find((locale) => locale === (job.sourceLang || 'it')) ?? null;
 }
 
 /**
@@ -63,33 +58,77 @@ function sourceLocaleDescriptionWordCount(
   ]);
 }
 
-/**
- * Job-level gate for building a sitemap group at all: the regular Italian
- * group, or (while the translation is pending) the source-language-only group.
- * The per-locale decision (`isActiveJobLocaleSitemapEligible`) still has to
- * pass for every URL that is actually listed.
- */
+export function isPendingJobLocaleContentEligible(
+  job: ActiveJobSitemapCandidate,
+  locale: ActiveJobSitemapLocale,
+  source: ActiveJobSitemapLocale,
+): boolean {
+  if (locale === source) {
+    return sourceLocaleDescriptionWordCount(job, source) >= MIN_SITEMAP_DESCRIPTION_WORDS;
+  }
+  const title = job.titleByLocale?.[locale];
+  const description = String(job.descriptionByLocale?.[locale] || '').trim();
+  if (!String(title || '').trim() || contentWordCount([description]) < MIN_SITEMAP_DESCRIPTION_WORDS) return false;
+
+  // A shared short title can be legitimate. Require the detector's evidence
+  // of the wrong language without treating equality with the source as proof.
+  if (shouldDropLocalizedValue({
+    value: title,
+    locale,
+    sourceLocale: source,
+    sourceValue: undefined,
+    minCharsForDetection: 8,
+    minConfidence: 0.55,
+    detect: detectJobTitleLocaleDetails,
+  })) return false;
+
+  const sourceValue = String(job.descriptionByLocale?.[source] || job.description || '');
+  const substantial = description.length >= 120 && normalizeLocalizedValue(description) !== normalizeLocalizedValue(sourceValue);
+  return !shouldDropLocalizedValue({
+    value: description,
+    locale,
+    sourceLocale: source,
+    sourceValue,
+    minCharsForDetection: substantial ? 200 : 80,
+    minConfidence: substantial ? 0.70 : 0.25,
+    checkScoreRatio: substantial,
+    detect: detectTextLocale,
+  });
+}
+
 export function isActiveJobSitemapGroupCandidate(job: ActiveJobSitemapCandidate): boolean {
+  const source = pendingTranslationSourceLocale(job);
+  return source === null
+    ? isActiveJobSitemapEligible(job)
+    : LOCALES.some((locale) => isPendingJobLocaleContentEligible(job, locale, source));
+}
+
+export function activeJobSitemapAlternates(
+  localePaths: ReadonlyMap<ActiveJobSitemapLocale, string>,
+  source: ActiveJobSitemapLocale | null,
+  baseUrl: string,
+): Array<{ hreflang: string; href: string }> {
+  if (source !== null && localePaths.size < 2) return [];
+  const alternates: Array<{ hreflang: string; href: string }> = [...localePaths]
+    .map(([hreflang, path]) => ({ hreflang, href: baseUrl + path }));
+  const defaultPath = localePaths.get('it') ?? (source && localePaths.get(source));
+  if (defaultPath) alternates.push({ hreflang: 'x-default', href: baseUrl + defaultPath });
+  return alternates;
+}
+
+/** Marker for locale shards whose group has no Italian entry in the legacy sitemap. */
+export const NO_ITALIAN_JOB_SITEMAP_CHANGEFREQ = 'daily';
+
+/** Keep the existing 72-hour sitemap eligibility rule. */
+export function isNewJobLocaleSitemapEligible(
+  job: ActiveJobSitemapCandidate,
+  locale: ActiveJobSitemapLocale,
+): boolean {
   if (isActiveJobSitemapEligible(job)) return true;
   const source = pendingTranslationSourceLocale(job);
-  return source !== null && sourceLocaleDescriptionWordCount(job, source) >= MIN_SITEMAP_DESCRIPTION_WORDS;
+  return source !== null && locale === source
+    && sourceLocaleDescriptionWordCount(job, source) >= MIN_SITEMAP_DESCRIPTION_WORDS;
 }
-
-/** True when the job is listed only through its source language (pending translation). */
-export function isActiveJobSourceLocaleOnly(job: ActiveJobSitemapCandidate): boolean {
-  return pendingTranslationSourceLocale(job) !== null && !isActiveJobSitemapEligible(job);
-}
-
-/**
- * `<changefreq>` of a source-language-only shard entry. Such an entry has no
- * Italian twin in `sitemap-jobs.xml` and no hreflang annotation left (a group
- * of one is degenerate and the reciprocity sanitizer strips it), so a
- * reconciler that rebuilds the active allowlist from the written files
- * (rehydrated dist, cache hit) cannot tell it from a stale detail URL. The
- * value is the marker that lets it recognise the entry; regular detail
- * entries keep `weekly`.
- */
-export const SOURCE_LOCALE_ONLY_CHANGEFREQ = 'daily';
 
 export type ActiveJobSitemapExclusionReason = 'thinDescription';
 
@@ -131,11 +170,8 @@ export function isActiveJobLocaleSitemapEligible(
   decision: ActiveJobLocaleIndexabilityDecision,
 ): boolean {
   if (!isActiveJobLocaleIndexable(job, locale, decision)) return false;
-  if (isActiveJobSitemapEligible(job)) return true;
-  // Pending translation of a non-Italian source: only the source-language
-  // page is listed, and only if the source text clears the same word floor.
   const source = pendingTranslationSourceLocale(job);
-  return source !== null
-    && locale === source
-    && sourceLocaleDescriptionWordCount(job, source) >= MIN_SITEMAP_DESCRIPTION_WORDS;
+  return source === null
+    ? isActiveJobSitemapEligible(job)
+    : isPendingJobLocaleContentEligible(job, locale, source);
 }
