@@ -223,6 +223,7 @@ import {
  isActiveJobSitemapEligible,
  isActiveJobSitemapGroupCandidate,
  isActiveJobSourceLocaleOnly,
+ SOURCE_LOCALE_ONLY_CHANGEFREQ,
 } from './shared/activeJobSitemapEligibility';
 import {
   ALTERNATE_LOCALES,
@@ -12551,6 +12552,8 @@ ${staticAnalyticsHtml}
  const jobSitemapHreflangGroups: Array<{
   canton: string;
   lastmod: string | undefined;
+  /** Set for a source-language-only group, see SOURCE_LOCALE_ONLY_CHANGEFREQ. */
+  changefreq?: string;
   alternates: Array<{ hreflang: string; href: string }>;
   localeUrls: Array<{ locale: typeof localeList[number]; loc: string }>;
  }> = [];
@@ -12611,10 +12614,7 @@ ${staticAnalyticsHtml}
  const alternateLinks = [...sitemapLocalePaths.entries()].map(([l, p]) =>
  ` <xhtml:link rel="alternate" hreflang="${l}" href="${BASE_URL}${p}" />`,
  ).join('\n');
- // x-default is the Italian page, except for a source-language-only group where
- // the Italian page is not listed: there it is the source page itself.
- const groupDefaultPath = sourceLocaleOnly ? [...sitemapLocalePaths.values()][0] : itPath;
- const xDefault = ` <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}${groupDefaultPath}" />`;
+ const xDefault = ` <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}${itPath}" />`;
  // Real listing date (reported publication / first observation), never the
  // crawl heartbeat or the build clock — see shared/jobSitemapLastmod.ts.
  const jobLastmod = renderJobSitemapLastmod(job);
@@ -12624,10 +12624,15 @@ ${staticAnalyticsHtml}
  jobSitemapHreflangGroups.push({
   canton: jobCantonForSitemap,
   lastmod: jobSitemapLastmodDay(job),
-  alternates: [
-   ...[...sitemapLocalePaths.entries()].map(([l, p]) => ({ hreflang: l, href: `${BASE_URL}${p}` })),
-   { hreflang: 'x-default', href: `${BASE_URL}${groupDefaultPath}` },
-  ],
+  // A group of one page carries no hreflang information (the sanitizer strips
+  // it anyway): the on-page mesh is the signal, the sitemap entry has none.
+  ...(sourceLocaleOnly ? { changefreq: SOURCE_LOCALE_ONLY_CHANGEFREQ } : {}),
+  alternates: sourceLocaleOnly
+   ? []
+   : [
+    ...[...sitemapLocalePaths.entries()].map(([l, p]) => ({ hreflang: l, href: `${BASE_URL}${p}` })),
+    { hreflang: 'x-default', href: `${BASE_URL}${itPath}` },
+   ],
   localeUrls: [...sitemapLocalePaths.entries()]
    .filter(([l]) => l !== 'it')
    .map(([l, p]) => ({ locale: l, loc: `${BASE_URL}${p}` })),
@@ -12635,10 +12640,12 @@ ${staticAnalyticsHtml}
  // Same URLs, same hreflang group, `lastmod` = when the job was first seen.
  const newJobFirstSeen = newJobFirstSeenIso(job, newJobsSitemapNowMs);
  if (newJobFirstSeen) {
-  const newJobAlternates = [
-   ...[...sitemapLocalePaths.entries()].map(([l, p]) => ({ hreflang: l, href: `${BASE_URL}${p}` })),
-   { hreflang: 'x-default', href: `${BASE_URL}${groupDefaultPath}` },
-  ];
+  const newJobAlternates = sourceLocaleOnly
+   ? []
+   : [
+    ...[...sitemapLocalePaths.entries()].map(([l, p]) => ({ hreflang: l, href: `${BASE_URL}${p}` })),
+    { hreflang: 'x-default', href: `${BASE_URL}${itPath}` },
+   ];
   for (const [, p] of sitemapLocalePaths) {
    newJobsSitemapBlocks.push(renderNewJobsSitemapEntry({ loc: `${BASE_URL}${p}`, alternates: newJobAlternates, lastmod: newJobFirstSeen }));
   }
@@ -12956,7 +12963,7 @@ ${staticAnalyticsHtml}
        shardUrls.push({
          loc,
          lastmod: group.lastmod,
-         changefreq: 'weekly',
+         changefreq: group.changefreq ?? 'weekly',
          priority: 0.6,
          _canton: group.canton,
          _locale: locale,

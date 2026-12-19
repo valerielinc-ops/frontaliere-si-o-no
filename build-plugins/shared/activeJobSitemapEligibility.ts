@@ -80,6 +80,17 @@ export function isActiveJobSourceLocaleOnly(job: ActiveJobSitemapCandidate): boo
   return pendingTranslationSourceLocale(job) !== null && !isActiveJobSitemapEligible(job);
 }
 
+/**
+ * `<changefreq>` of a source-language-only shard entry. Such an entry has no
+ * Italian twin in `sitemap-jobs.xml` and no hreflang annotation left (a group
+ * of one is degenerate and the reciprocity sanitizer strips it), so a
+ * reconciler that rebuilds the active allowlist from the written files
+ * (rehydrated dist, cache hit) cannot tell it from a stale detail URL. The
+ * value is the marker that lets it recognise the entry; regular detail
+ * entries keep `weekly`.
+ */
+export const SOURCE_LOCALE_ONLY_CHANGEFREQ = 'daily';
+
 export type ActiveJobSitemapExclusionReason = 'thinDescription';
 
 /** Why a job gets no sitemap group at all (null when it has one). */

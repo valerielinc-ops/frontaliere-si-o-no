@@ -24,6 +24,7 @@ import {
   isActiveJobSitemapGroupCandidate,
   isActiveJobSourceLocaleOnly,
   pendingTranslationSourceLocale,
+  SOURCE_LOCALE_ONLY_CHANGEFREQ,
   type ActiveJobSitemapCandidate,
   type ActiveJobSitemapLocale,
 } from '../build-plugins/shared/activeJobSitemapEligibility';
@@ -295,11 +296,13 @@ describe('pending translation: only the source-language page is listed', () => {
         continue;
       }
       const sourceLocaleOnly = isActiveJobSourceLocaleOnly(job);
-      const defaultUrl = sourceLocaleOnly ? url(locales[0]) : url('it');
-      const alternates = [
-        ...locales.map((l) => ({ hreflang: l, href: url(l) })),
-        { hreflang: 'x-default', href: defaultUrl },
-      ];
+      // A group of one page has no hreflang annotation; a regular group keeps its mesh.
+      const alternates = sourceLocaleOnly
+        ? []
+        : [
+          ...locales.map((l) => ({ hreflang: l, href: url(l) })),
+          { hreflang: 'x-default', href: url('it') },
+        ];
       for (const l of locales) blocks.push(renderNewJobsSitemapEntry({ loc: url(l), alternates, lastmod: firstSeen }));
       coverage.record({ listed: true, sourceLocaleOnly });
     }
@@ -322,11 +325,11 @@ describe('pending translation: only the source-language page is listed', () => {
     const { xml, coverage } = newJobsDocument([{ job }]);
     const locs = parseNewJobsSitemapBlocks(xml).map((b) => /<loc>([^<]+)<\/loc>/.exec(b)![1]);
     expect(locs).toEqual([url('de')]);
-    // hreflang only toward the page that is listed; x-default is the page itself.
+    // No alternate toward a page whose body is not translated yet: no annotation at all.
     expect(xml).not.toContain(url('it'));
     expect(xml).not.toContain(url('en'));
     expect(xml).not.toContain(url('fr'));
-    expect(xml).toContain(`hreflang="x-default" href="${url('de')}"`);
+    expect(xml).not.toContain('hreflang=');
     expect(coverage).toMatchObject({ inWindow: 1, listed: 1, sourceLocaleOnly: 1 });
   });
 
@@ -397,11 +400,17 @@ describe('pending translation: only the source-language page is listed', () => {
     );
   });
 
+  it('marks the source-only shard entry with a changefreq the regular detail entries never use', () => {
+    expect(SOURCE_LOCALE_ONLY_CHANGEFREQ).toBe('daily');
+  });
+
   it('wires the writer: group candidate gate, source-only group, no Italian entry for it', () => {
     const source = readFileSync(new URL('../build-plugins/jobsSeoPagesPlugin.ts', import.meta.url), 'utf8');
     expect(source).toContain('validJobs.filter(isActiveJobSitemapGroupCandidate)');
     expect(source).toContain("const sourceLocaleOnly = isActiveJobSourceLocaleOnly(job);");
     expect(source).toContain('if (sourceLocaleOnly) return \'\';');
+    expect(source).toContain('...(sourceLocaleOnly ? { changefreq: SOURCE_LOCALE_ONLY_CHANGEFREQ } : {})');
+    expect(source).toContain("changefreq: group.changefreq ?? 'weekly'");
     expect(source).toContain('formatNewJobsCoverageLog(newJobsCoverage.summary(), NEW_JOBS_WINDOW_HOURS)');
     // The fast lane keeps the Italian-group rule: it never lists a pending source job.
     expect(source).toMatch(/fastLaneSitemapEntries = activeJobsToRender\.flatMap\(\(job\) => \{\s*if \(!isActiveJobSitemapEligible\(job\)\) return \[\];/);
