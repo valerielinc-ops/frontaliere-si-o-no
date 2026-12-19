@@ -27,6 +27,7 @@ import { readJsonFile } from './read-large-json.mjs';
 import { CRAWLER_GRACE_PERIOD_MAX_MISSES } from './crawler-grace-policy.mjs';
 import { CRAWLER_FETCH_FAILURE_OUTCOMES } from './crawler-fetch-outcome.mjs';
 import { chargeMiss } from './crawler-miss-accounting.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -4101,11 +4102,28 @@ async function crawlWorkdayJobs(
     // `offset < total` guard used to stop after page 1, silently dropping every
     // posting on pages 2+. The short-page break is the genuine terminator, but
     // it is only accepted early when the source has not declared more records.
-    const pageTotal = Number(payload?.total);
-    if (Number.isFinite(pageTotal) && pageTotal > 0 && (declaredTotal === null || declaredTotal === 0)) {
+    const rawPageTotal = payload?.total;
+    const hasPageTotal = rawPageTotal !== null && rawPageTotal !== undefined;
+    const pageTotal = hasPageTotal ? parseNonNegativeSourceCount(rawPageTotal) : null;
+    if (hasPageTotal && pageTotal === null) {
+      throw new Error(
+        `Workday listing returned an invalid total count for ${company?.name || source?.endpoint || 'unknown company'}`,
+      );
+    }
+    if (pageTotal > 0) {
+      if (declaredTotal !== null && pageTotal !== declaredTotal) {
+        throw new Error(
+          `Workday listing total changed from ${declaredTotal} to ${pageTotal} for ${company?.name || source?.endpoint || 'unknown company'}`,
+        );
+      }
       declaredTotal = pageTotal;
     }
     scanned += postings.length;
+    if (declaredTotal !== null && scanned > declaredTotal) {
+      throw new Error(
+        `Workday listing returned ${scanned} rows above its declared total ${declaredTotal} for ${company?.name || source?.endpoint || 'unknown company'}`,
+      );
+    }
     for (const p of postings) {
       const title = normalizeSpace(p?.title || '');
       if (!title || title.length < 6 || isLikelyGenericCareerTitle(title)) continue;
@@ -4292,7 +4310,7 @@ async function crawlWorkdayJobs(
       }
       break;                                        // no positive total: short page is the terminator
     }
-    if (declaredTotal > 0 && scanned >= declaredTotal) break; // positive upper bound only
+    if (declaredTotal > 0 && scanned === declaredTotal) break; // positive upper bound only
     if (pageCount >= WORKDAY_MAX_PAGES) {
       const failure = new Error(
         `Workday listing pagination safety cap reached at ${pageCount} pages for ${company?.name || source?.endpoint || 'unknown company'} (scanned ${scanned}; declared total ${declaredTotal || 'unknown'})`,

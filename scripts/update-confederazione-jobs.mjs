@@ -82,6 +82,7 @@ import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
 import { isAgroscopeApiRecord } from './lib/agroscope-job-parser.mjs';
 import { isVtgApiRecord } from './lib/federal-job-ownership.mjs';
+import { parseNonNegativeSourceCount } from './lib/source-count.mjs';
 import {
   createMutableFeedPaginationTracker,
   recordMutableFeedPageWithRetry,
@@ -400,9 +401,10 @@ export async function fetchNationalListings({ fetchJsonImpl = fetchJson } = {}) 
     const items = ownedItems.map(parseApiJob);
 
     const rawTotal = page.data?.total;
-    if (rawTotal !== undefined && rawTotal !== null && rawTotal !== '') {
-      const pageTotal = Number(rawTotal);
-      if (!Number.isFinite(pageTotal) || pageTotal < 0) {
+    const hasDeclaredPageTotal = rawTotal !== undefined && rawTotal !== null;
+    if (hasDeclaredPageTotal) {
+      const pageTotal = parseNonNegativeSourceCount(rawTotal);
+      if (pageTotal === null) {
         throw new Error(`Confederazione API pagination failed at offset ${offset}: invalid declared total.`);
       }
       // Some API responses expose total=0 while still returning rows. Treat

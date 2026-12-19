@@ -20,6 +20,7 @@ import { fetchPostWidgetWithAntiBotHardening } from './pastahr-widget-client.mjs
 import { extractJsonLd, selectDetailStructuredRecords } from './prospector/extract.mjs';
 import { isExplicitlyForeign } from './prospector/location-evidence.mjs';
 import { classifyCountryValue } from './prospector/country-inventory.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -192,12 +193,8 @@ async function fetchJobListings() {
 
     const refine = data?.refineSearch;
     const jobs = refine?.data?.jobs;
-    const parsedTotal = Number(refine?.totalHits);
-    if (!Array.isArray(jobs)
-      || refine?.totalHits == null
-      || String(refine.totalHits).trim() === ''
-      || !Number.isSafeInteger(parsedTotal)
-      || parsedTotal < 0) {
+    const parsedTotal = parseNonNegativeSourceCount(refine?.totalHits);
+    if (!Array.isArray(jobs) || parsedTotal === null) {
       throw new Error('Straumann widget returned an incomplete jobs/totalHits response');
     }
     if (totalHits === null) {
