@@ -3915,7 +3915,15 @@ async function discoverCareerUrlsFromSitemap(companyWebsite) {
       const xml = await res.text();
       // eslint-disable-next-line no-await-in-loop
       const locs = await extractSitemapUrlsRobust(xml);
-      if (locs.length > SITEMAP_MAX_URLS_PER_FILE) sourceFetchFailures += 1;
+      if (locs.length > SITEMAP_MAX_URLS_PER_FILE) {
+        // This is a resource cap, not just a stale-pruning signal. Processing
+        // the oversized file would still let it inflate candidateCareerUrls
+        // and could make a partial sitemap look like a complete observation.
+        // Keep any discoveries from other files, but mark this host unobserved
+        // so no source rows are pruned on the strength of an incomplete index.
+        sourceFetchFailures += 1;
+        continue;
+      }
       for (const loc of locs) {
         if (/\.xml(\?|$)/i.test(loc)) {
           enqueueSitemap(loc);

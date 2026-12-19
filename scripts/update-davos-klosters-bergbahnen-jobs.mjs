@@ -23,8 +23,9 @@ import { safeLocationToken } from './lib/safe-location-token.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { meetsSourceBodyFloor } from './lib/source-body-floor.mjs';
-import { collectThinSourceJobsForQuarantine, keepStoredSourceBodiesByKey, sourceBodyForJob } from './lib/stored-source-body.mjs';
+import { collectThinSourceJobsForQuarantine, keepStoredSourceBodiesByKey, sourceBodyForJob, storedJobForFailedSource } from './lib/stored-source-body.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
+import { archiveRemovedJobsToSlice } from './lib/expired-jobs-archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -96,23 +97,102 @@ async function rewriteStoredJobsWithoutThinSource(storedJobs) {
   });
 }
 
+async function publishAuthoritativeEmptySnapshot(existingJobs, evidence) {
+  const emptyDiff = computeCrawlDiff(snapshotJobSlugs(existingJobs), snapshotJobSlugs([]));
+  const archived = archiveRemovedJobsToSlice(existingJobs, COMPANY_KEY);
+  printCrawlChangeSummary(emptyDiff, COMPANY_NAME);
+  await writeJobsCrawlerSliceVerified(COMPANY_KEY, [], {
+    isTargetJob: isCompanyJob,
+    skipShrinkGuard: true,
+  });
+  writeCrawlChangeSummaryToGH(emptyDiff, COMPANY_NAME);
+  const durationMs = getCrawlerElapsedMs();
+  writeSummaryCrawlerSlice({
+    key: COMPANY_KEY,
+    label: COMPANY_NAME,
+    generatedAt: new Date().toISOString(),
+    total: 0,
+    discovered: 0,
+    parsed: 0,
+    written: 0,
+    sourceProvenEmpty: true,
+    authoritativeEmptySnapshot: true,
+    authoritativeSnapshotVerified: true,
+    newCount: 0,
+    updatedCount: 0,
+    removedCount: emptyDiff.removedJobs.length,
+    unchangedCount: 0,
+    durationMs,
+    avgDurationMs: durationMs,
+    durationHistory: [durationMs],
+    newJobs: [],
+    updatedJobs: [],
+    removedJobs: emptyDiff.removedJobs.slice(0, 30),
+    unchangedJobs: [],
+  });
+  await assembleJobsDataset();
+  console.log(`ℹ️ Persisted authoritative Davos Klosters zero (${evidence}); archived ${archived} previous route(s).`);
+}
+
+function sourceSnapshotFailure(message, cause) {
+  const error = new Error(message, cause ? { cause } : undefined);
+  for (const marker of [
+    'status',
+    'retryable',
+    'retryBudgetExhausted',
+    'retryExhausted',
+    'feedEndpointUnavailable',
+    'antiBotExhausted',
+    'code',
+  ]) {
+    if (cause?.[marker] !== undefined) error[marker] = cause[marker];
+  }
+  if (cause?.name) error.name = cause.name;
+  return error;
+}
+
 async function main() {
   setCrawlerStartTime();
   registerCrawlerSummaryGuard(COMPANY_KEY, 'Davos Klosters Bergbahnen');
   console.log('🏔️ Running dedicated Davos Klosters Bergbahnen crawler...');
-  const _beforeSnapshot = snapshotJobSlugs(readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob));
+  const existingTargetJobs = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob);
+  const _beforeSnapshot = snapshotJobSlugs(existingTargetJobs);
   const rawJobs = await fetchDavosKlostersBergbahnenJobUrls();
   if (rawJobs.length === 0) {
-    console.log('⚠️ No jobs found. Keeping existing publishable jobs and quarantining thin-source rows.');
-    await rewriteStoredJobsWithoutThinSource(readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob));
+    // The parser requires a stable declared count, walks every page, and checks
+    // parsed IDs against it. A returned [] is therefore a verified source zero.
+    await publishAuthoritativeEmptySnapshot(existingTargetJobs, 'validated listing count=0 and zero parsed rows');
     return;
   }
   console.log(`🧩 Found ${rawJobs.length} job links. Fetching details...`);
 
   const parsedJobs = [];
   for (const raw of rawJobs) {
-    const detail = await fetchDavosKlostersBergbahnenDetailPage(raw.url);
-    const description = detail?.description || '';
+    let detail = null;
+    let detailError = null;
+    try {
+      detail = await fetchDavosKlostersBergbahnenDetailPage(raw.url);
+    } catch (error) {
+      detailError = error;
+    }
+    const description = String(detail?.description || '').trim();
+    if (!meetsSourceBodyFloor(description)) {
+      const retained = storedJobForFailedSource(jobMatchKey(raw), existingTargetJobs, jobMatchKey);
+      if (!retained) {
+        throw sourceSnapshotFailure(
+          `Davos Klosters cannot prepare a complete snapshot: Swiss vacancy ${raw.url} has no publishable detail body `
+          + `and no publishable stored body for the same stable identity${detailError?.message ? ` (${detailError.message})` : ''}`,
+          detailError,
+        );
+      }
+      console.warn(
+        `[davos-klosters-detail-stored-body-reuse] Retaining the prior source record for ${raw.url} `
+        + `because the current body is missing or below the shared source-body floor`
+        + `${detailError?.message ? `: ${detailError.message}` : ''}`,
+      );
+      parsedJobs.push(retained);
+      continue;
+    }
     const urlHash = createHash('sha1').update(raw.url).digest('hex').slice(0, 12);
     const jobSlug = slugify(`${raw.title}-davos-klosters-bergbahnen-${safeLocationToken(raw.location)}`);
     // The language the body is written in, not a fixed `de` key.
@@ -137,7 +217,7 @@ async function main() {
 
   if (parsedJobs.length === 0) {
     console.log('⚠️ No valid jobs parsed.');
-    await rewriteStoredJobsWithoutThinSource(readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob));
+    await rewriteStoredJobsWithoutThinSource(existingTargetJobs);
     return;
   }
   const stats = mergeCompanyJobs(parsedJobs);

@@ -1,4 +1,5 @@
 import { fetchWithRetry, RETRYABLE_STATUS, transportErrorKind } from './transient-fetch.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 /**
  * Hilcona AG (Bell Food Group) job parser.
@@ -428,6 +429,9 @@ export async function fetchHilconaJobUrls(timeoutMs = 15000) {
     + `${listing.jobs.length} unique German jobs, ${listing.otherLocaleCount} translated entries, `
     + `${listing.offOriginCount} off-origin entries rejected.`,
   );
+  if (listing.sourceEntryCount === 0) {
+    return markAuthoritativeEmptySnapshot([], 'validated Bell Food Group sitemap contains zero source entries');
+  }
   return listing.jobs;
 }
 

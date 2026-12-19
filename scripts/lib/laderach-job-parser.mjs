@@ -147,20 +147,36 @@ function textValue(value) {
   return '';
 }
 
-function feedLocation(item) {
-  const locations = Array.isArray(item?.jobLocation) ? item.jobLocation : [item?.jobLocation];
-  let firstNonEmpty = '';
-  for (const location of locations) {
-    const address = location?.address || {};
-    const value = [address.addressLocality, address.addressRegion, address.addressCountry]
-      .map(textValue)
-      .filter(Boolean)
-      .join(', ');
-    if (!value) continue;
-    if (!firstNonEmpty) firstNonEmpty = value;
-    if (inferAnyCanton(value)) return value;
+function feedJobLocations(item) {
+  const sourceLocations = item?.jobLocation == null
+    ? []
+    : Array.isArray(item.jobLocation) ? item.jobLocation : [item.jobLocation];
+  const addresses = sourceLocations.map((sourceLocation) => {
+    const address = sourceLocation?.address && typeof sourceLocation.address === 'object'
+      ? sourceLocation.address
+      : {};
+    return {
+      addressLocality: textValue(address.addressLocality) || textValue(sourceLocation?.name),
+      addressRegion: textValue(address.addressRegion),
+      addressCountry: textValue(address.addressCountry),
+      postalCode: textValue(address.postalCode),
+      streetAddress: textValue(address.streetAddress),
+    };
+  });
+
+  // Preserve an unstructured top-level location only as an unknown address.
+  // The runner requires an explicit country and source locality before it can
+  // publish a Swiss record.
+  if (addresses.length === 0 && textValue(item?.location)) {
+    addresses.push({
+      addressLocality: textValue(item.location),
+      addressRegion: '',
+      addressCountry: '',
+      postalCode: '',
+      streetAddress: '',
+    });
   }
-  return firstNonEmpty || textValue(item?.location);
+  return addresses;
 }
 
 /**
@@ -187,14 +203,21 @@ export function parseLaderachJobFeed(feed) {
     if (seen.has(url)) throw new Error(`Läderach structured feed contains duplicate job URL: ${url}`);
     seen.add(url);
     const jobId = textValue(item?.identifier?.value) || url.match(/\/jobs\/(\d+)\//i)?.[1] || '';
-    const location = feedLocation(item);
+    const jobLocations = feedJobLocations(item);
+    // `location` remains a display field for old consumers. Geography checks
+    // use the structured jobLocations and their original country fields only.
+    const location = jobLocations
+      .map((address) => [address.addressLocality, address.addressRegion, address.addressCountry].filter(Boolean).join(', '))
+      .filter(Boolean)
+      .join(' / ');
     result.push({
       id: slugify(title),
       jobId,
       title,
       url,
       location,
-      canton: inferAnyCanton(location) || '',
+      jobLocations,
+      canton: '',
       department: '',
     });
   }
@@ -295,8 +318,19 @@ export function parseLaderachDetailHtml(html) {
 
 function terminalHttpError(error, suffix = ' (after retries)') {
   if (!Number.isFinite(error?.status)) return error;
-  const terminal = new Error(`${error.message}${suffix}`);
-  terminal.status = error.status;
+  const terminal = new Error(`${error.message}${suffix}`, { cause: error });
+  for (const marker of [
+    'status',
+    'retryable',
+    'retryBudgetExhausted',
+    'retryExhausted',
+    'feedEndpointUnavailable',
+    'antiBotExhausted',
+    'code',
+  ]) {
+    if (error?.[marker] !== undefined) terminal[marker] = error[marker];
+  }
+  if (error?.name) terminal.name = error.name;
   return terminal;
 }
 
@@ -334,20 +368,31 @@ export async function fetchLaderachJobUrls(timeoutMs = 15_000) {
 
 export async function fetchLaderachDetailPage(url, timeoutMs = 15_000) {
   const safeUrl = normalizeLaderachJobUrl(url);
-  if (!safeUrl) return null;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  if (!safeUrl) throw new Error(`Läderach detail URL is not canonical: ${String(url || '')}`);
   try {
-    const res = await fetch(safeUrl, {
-      headers: { 'User-Agent': UA },
-      signal: controller.signal,
-    });
-    if (!res.ok) return null;
-    const html = await res.text();
-    return parseLaderachDetailHtml(html);
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timeout);
+    return await fetchWithRetry(async () => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(safeUrl, {
+          headers: { 'User-Agent': UA },
+          signal: controller.signal,
+        });
+        if (!res.ok) {
+          const error = new Error(`HTTP ${res.status} for ${safeUrl}`);
+          error.status = res.status;
+          error.response = res;
+          throw error;
+        }
+        const html = await res.text();
+        const detail = parseLaderachDetailHtml(html);
+        if (!detail) throw new Error(`Läderach detail page had no recognized content: ${safeUrl}`);
+        return detail;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }, { label: `Läderach detail ${safeUrl}` });
+  } catch (error) {
+    throw terminalHttpError(error);
   }
 }

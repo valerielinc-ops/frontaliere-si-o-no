@@ -43,6 +43,7 @@ import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { decodeEntities } from './hospital-custom-html-helpers.mjs';
+import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { parseCsbDetailPage } from './successfactors-shared-job-parser-common.mjs';
 import { mergeSourcePostingDates, sourceRssPostingDateFields } from './source-posting-date.mjs';
 import { isSuccessFactorsWidgetText } from './successfactors-jobs2web-widget-guard.mjs';
@@ -343,12 +344,41 @@ async function fetchNordAngliaDetail(url) {
     // Every HTML-listing row requires a source-bound detail page. Returning a
     // tagged null lets the caller publish only its successful siblings, which
     // turns an unobserved known vacancy into a later miss. Propagate a plain
-    // error so the standard pipeline leaves the previous slice untouched.
+    // error so the standard pipeline leaves the previous slice untouched,
+    // while preserving the fetch classification used by its soft-exit and
+    // crawler-health paths.
     const status = Number.isFinite(error?.status) ? ` (HTTP ${error.status})` : '';
-    throw new Error(
+    const wrapped = new Error(
       `[nord-anglia-detail-snapshot] required detail fetch failed for ${jobUrlForDiagnostic(url)}${status}`,
       { cause: error },
     );
+    for (const marker of [
+      'status',
+      'retryable',
+      'retryBudgetExhausted',
+      'retryExhausted',
+      'feedEndpointUnavailable',
+      'antiBotExhausted',
+      'code',
+    ]) {
+      if (error?.[marker] !== undefined) wrapped[marker] = error[marker];
+    }
+    // `httpFetchWithRetry` returns once response headers arrive; `res.text()`
+    // is consumed afterwards and can fail with the network code nested below
+    // the original TypeError. The standard crawler's transient classifier
+    // reads one cause level, so surface a recognized socket/DNS code directly
+    // while retaining the original error in `cause` for diagnostics.
+    const seen = new Set();
+    for (let current = error; current && typeof current === 'object' && !seen.has(current); current = current.cause) {
+      seen.add(current);
+      const code = String(current.code || '');
+      if (/^(ECONNRESET|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|EPIPE|ENETUNREACH|ENOTFOUND|UND_ERR_)/i.test(code)) {
+        wrapped.code = code;
+        break;
+      }
+    }
+    if (error?.name) wrapped.name = error.name;
+    throw wrapped;
   }
   const detail = parseCsbDetailPage(html);
   if (!detail || typeof detail !== 'object') {
@@ -359,6 +389,11 @@ async function fetchNordAngliaDetail(url) {
   if (!detail.title && !detail.descriptionText && !detail.location) {
     throw new Error(
       `[nord-anglia-detail-snapshot] required detail page had no recognized job fields for ${jobUrlForDiagnostic(url)}`,
+    );
+  }
+  if (!meetsSourceBodyFloor(detail.descriptionText || '')) {
+    throw new Error(
+      `[nord-anglia-detail-snapshot] required detail page has no publishable source body for ${jobUrlForDiagnostic(url)}`,
     );
   }
   return detail;
@@ -747,13 +782,16 @@ export async function fetchAllNordAngliaJobs() {
       detail = await fetchNordAngliaDetail(publicUrl);
     }
     const detailDescriptionText = normalizeSpace(detail?.descriptionText || '');
-    if (isHtmlListing && detailDescriptionText.split(/\s+/).filter(Boolean).length < 50) {
-      swissScopeDrops++;
-      console.warn(
-        `[nord-anglia-detail-drop] Skipped "${title}" at ${jobUrlForDiagnostic(publicUrl)} `
-        + 'because the live detail page did not expose a substantive description',
+    // HTML search rows have no complete listing-body fallback. Every Swiss
+    // candidate must therefore carry source text from its detail page; the
+    // fetch helper enforces that contract before this snapshot can continue.
+    // The shared source-body floor is the publishing contract. A Swiss row
+    // below it invalidates the complete HTML snapshot instead of being
+    // silently dropped while successful siblings are written.
+    if (isHtmlListing && !meetsSourceBodyFloor(detailDescriptionText)) {
+      throw new Error(
+        `[nord-anglia-detail-snapshot] required detail page has no publishable source body for ${jobUrlForDiagnostic(publicUrl)}`,
       );
-      continue;
     }
 
     const descriptionHtml = item.description;

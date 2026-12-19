@@ -21,6 +21,7 @@ import { dropStaleLocaleDescriptions, sourceLangOfBody } from './lib/source-loca
 import { inferAnyCanton, isKnownSwissMunicipalityInCanton } from './lib/target-swiss-locations.mjs';
 import { fetchHilconaJobUrls, fetchHilconaDetailPage, slugify, inferEmploymentType } from './lib/hilcona-job-parser.mjs';
 import { archiveRemovedJobsToSlice } from './lib/expired-jobs-archive.mjs';
+import { isAuthoritativeEmptySnapshot } from './lib/authoritative-empty-snapshot.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
@@ -144,15 +145,62 @@ function classifyHilconaDetailLocation(detail = {}) {
   return { kind: 'swiss', location: swissLocation };
 }
 
+async function publishAuthoritativeEmptySnapshot(priorJobs, beforeSnapshot, evidence, discovered) {
+  const emptyDiff = computeCrawlDiff(beforeSnapshot, snapshotJobSlugs([]));
+  const archived = archiveRemovedJobsToSlice(priorJobs, COMPANY_KEY);
+  printCrawlChangeSummary(emptyDiff, 'Hilcona');
+  await writeJobsCrawlerSliceVerified(COMPANY_KEY, [], {
+    isTargetJob: isCompanyJob,
+    skipShrinkGuard: true,
+  });
+  writeCrawlChangeSummaryToGH(emptyDiff, 'Hilcona');
+  const durationMs = getCrawlerElapsedMs();
+  writeSummaryCrawlerSlice({
+    key: COMPANY_KEY,
+    label: 'Hilcona',
+    generatedAt: new Date().toISOString(),
+    total: 0,
+    discovered,
+    parsed: 0,
+    written: 0,
+    sourceProvenEmpty: true,
+    authoritativeEmptySnapshot: true,
+    authoritativeSnapshotVerified: true,
+    newCount: 0,
+    updatedCount: 0,
+    removedCount: emptyDiff.removedJobs.length,
+    unchangedCount: 0,
+    durationMs,
+    avgDurationMs: durationMs,
+    durationHistory: [durationMs],
+    newJobs: [],
+    updatedJobs: [],
+    removedJobs: emptyDiff.removedJobs.slice(0, 30),
+    unchangedJobs: [],
+  });
+  await assembleJobsDataset();
+  console.log(`ℹ️ Persisted authoritative Hilcona zero (${evidence}); archived ${archived} previous route(s).`);
+}
+
 async function main() {
   setCrawlerStartTime();
   registerCrawlerSummaryGuard(COMPANY_KEY, 'Hilcona');
   console.log('🥗 Running dedicated Hilcona crawler...');
-  const _beforeSnapshot = snapshotJobSlugs(readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob));
+  const priorCompanyJobs = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob);
+  const _beforeSnapshot = snapshotJobSlugs(priorCompanyJobs);
   const rawJobs = await fetchHilconaJobUrls();
   if (rawJobs.length === 0) {
-    console.log('⚠️ No jobs found. Keeping existing publishable jobs and quarantining thin-source rows.');
-    await rewriteStoredJobsWithoutThinSource(readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob));
+    if (isAuthoritativeEmptySnapshot(rawJobs)) {
+      await publishAuthoritativeEmptySnapshot(
+        priorCompanyJobs,
+        _beforeSnapshot,
+        'validated sitemap sourceEntryCount=0',
+        rawJobs.discoveredCount || 0,
+      );
+    } else {
+      console.log('⚠️ No jobs found. Keeping existing publishable jobs and quarantining thin-source rows.');
+      await rewriteStoredJobsWithoutThinSource(priorCompanyJobs);
+    }
     return;
   }
   console.log(`🧩 Found ${rawJobs.length} job links. Fetching details...`);
@@ -218,8 +266,17 @@ async function main() {
   );
 
   if (parsedJobs.length === 0) {
+    if (rawJobs.length > 0 && explicitForeignJobs === rawJobs.length) {
+      await publishAuthoritativeEmptySnapshot(
+        priorCompanyJobs,
+        _beforeSnapshot,
+        'complete sitemap with every vacancy explicitly outside Switzerland',
+        rawJobs.length,
+      );
+      return;
+    }
     console.log('⚠️ No valid jobs parsed.');
-    await rewriteStoredJobsWithoutThinSource(readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob));
+    await rewriteStoredJobsWithoutThinSource(priorCompanyJobs);
     return;
   }
   const stats = mergeCompanyJobs(parsedJobs);

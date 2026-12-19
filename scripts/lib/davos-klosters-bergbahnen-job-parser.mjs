@@ -14,6 +14,7 @@ import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 import { getCompanyDefaults } from './crawler-location-config.mjs';
 import { readAttr } from './html-attr.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
 
 const HQ = getCompanyDefaults('davos-klosters-bergbahnen');
 
@@ -222,7 +223,7 @@ export function parseDavosKlostersBergbahnenListingHtml(html) {
 
 function parseDavosKlostersListingEvidence(html) {
   const source = String(html || '');
-  const countMatches = [...source.matchAll(/\b(\d+)\s*(?:jobs?|job\(s\))\b/gi)]
+  const countMatches = [...source.matchAll(/\b(\d+)\s*(?:jobs?|job\(s\))(?=$|[^\p{L}\p{N}_])/giu)]
     .map((match) => Number(match[1]));
   if (countMatches.length === 0 || countMatches.some((count) => count !== countMatches[0])) {
     throw new Error('Davos Klosters listing has no consistent source job count');
@@ -355,27 +356,49 @@ export function parseDavosKlostersBergbahnenDetailHtml(html) {
 
 // ── fetch helpers ─────────────────────────────────────────────────────
 
+function terminalHttpError(error, suffix = ' (after retries)') {
+  if (!Number.isFinite(error?.status)) return error;
+  const terminal = new Error(`${error.message}${suffix}`, { cause: error });
+  for (const marker of [
+    'status',
+    'retryable',
+    'retryBudgetExhausted',
+    'retryExhausted',
+    'feedEndpointUnavailable',
+    'antiBotExhausted',
+    'code',
+  ]) {
+    if (error?.[marker] !== undefined) terminal[marker] = error[marker];
+  }
+  if (error?.name) terminal.name = error.name;
+  return terminal;
+}
+
 export async function fetchDavosKlostersBergbahnenJobUrls(timeoutMs = 15_000) {
   const fetchPage = async (page) => {
     const pageUrl = new URL(CAREERS_URL);
     if (page > 1) pageUrl.searchParams.set('page', String(page));
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetch(pageUrl, {
-        headers: { 'User-Agent': UA },
-        signal: controller.signal,
-      });
-      if (!res.ok) {
-        const error = new Error(`HTTP ${res.status} for ${pageUrl}`);
-        error.status = res.status;
-        throw error;
+    return fetchWithRetry(async () => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(pageUrl, {
+          headers: { 'User-Agent': UA },
+          signal: controller.signal,
+        });
+        if (!res.ok) {
+          const error = new Error(`HTTP ${res.status} for ${pageUrl}`);
+          error.status = res.status;
+          error.retryable = RETRYABLE_STATUS.has(res.status);
+          error.response = res;
+          throw error;
+        }
+        const html = await res.text();
+        return { res, html };
+      } finally {
+        clearTimeout(timeout);
       }
-      const html = await res.text();
-      return { res, html };
-    } finally {
-      clearTimeout(timeout);
-    }
+    }, { retries: 2, label: `Davos Klosters listing page ${page}` });
   };
 
   const first = await fetchPage(1);
@@ -411,20 +434,31 @@ export async function fetchDavosKlostersBergbahnenJobUrls(timeoutMs = 15_000) {
 
 export async function fetchDavosKlostersBergbahnenDetailPage(url, timeoutMs = 15_000) {
   const safeUrl = normalizeDavosKlostersBergbahnenJobUrl(url);
-  if (!safeUrl) return null;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  if (!safeUrl) throw new Error(`Davos Klosters detail URL is not canonical: ${String(url || '')}`);
   try {
-    const res = await fetch(safeUrl, {
-      headers: { 'User-Agent': UA },
-      signal: controller.signal,
-    });
-    if (!res.ok) return null;
-    const html = await res.text();
-    return parseDavosKlostersBergbahnenDetailHtml(html);
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timeout);
+    return await fetchWithRetry(async () => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(safeUrl, {
+          headers: { 'User-Agent': UA },
+          signal: controller.signal,
+        });
+        if (!res.ok) {
+          const error = new Error(`HTTP ${res.status} for ${safeUrl}`);
+          error.status = res.status;
+          error.response = res;
+          throw error;
+        }
+        const html = await res.text();
+        const detail = parseDavosKlostersBergbahnenDetailHtml(html);
+        if (!detail) throw new Error(`Davos Klosters detail page had no recognized content: ${safeUrl}`);
+        return detail;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }, { label: `Davos Klosters detail ${safeUrl}` });
+  } catch (error) {
+    throw terminalHttpError(error);
   }
 }
