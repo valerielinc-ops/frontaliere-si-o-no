@@ -1900,7 +1900,7 @@ function portalStopDiagnosticsFrom({
     else if (postingUrl && samePostingAddress(url, postingUrl)) postClickTarget = 'selected_posting';
     else if (isApplicationRouteBound(url, applyUrl, sourceProtocol, workdayApplicationEntryProven)
       || (currentRouteBoundToSelection && applicationEntryProven && applicationEntryUrl
-        && (samePostingAddress(url, applicationEntryUrl) || sameBrassRingPostingAddress(url, applicationEntryUrl))) postClickTarget = 'bound_application';
+        && (samePostingAddress(url, applicationEntryUrl) || sameBrassRingPostingAddress(url, applicationEntryUrl)))) postClickTarget = 'bound_application';
   }
   let applicationSurface;
   if (snapshot && typeof snapshot === 'object') {
