@@ -73,7 +73,7 @@ export function candidateApplicationFeedback(orders, previousFeedback) {
 }
 
 export async function selectCandidateApplicationProposal({
-  db, userId, profileRecord, jobs, orders, previousFeedback = [], nowMs = Date.now(),
+  db, userId, profileRecord, jobs, jobsNormalized = false, orders, previousFeedback = [], nowMs = Date.now(),
   evaluate = preflightExistingCvEligibility, readCv = readCandidateProposalCvEvidence, signal = null,
 }) {
   const empty = { proposal: null, scan: null };
@@ -96,8 +96,9 @@ export async function selectCandidateApplicationProposal({
   const { ledger: employerLedger, countedJobs } = candidateEmployerLedger(profileRecord, orders, nowMs);
   const readAnswers = await loadCandidateAnswerEvidence({ db, profileRecord, userId, nowMs });
   const candidateAnswerEvidence = readAnswers({}, { purpose: 'matching' }).answerEvidence;
+  const matchingJobs = jobsNormalized ? jobs : jobs.map(normalizeConciergeJobRecord);
   const ranked = rankConciergeJobs({
-    jobs: jobs.map(normalizeConciergeJobRecord),
+    jobs: matchingJobs,
     profile,
     candidateLocation: profile.municipality || '',
     matchSignals: { candidateAnswerEvidence },
@@ -190,6 +191,23 @@ export async function selectCandidateApplicationProposal({
   return { proposal, scan };
 }
 
+function freezeCandidateJobIndexValue(value, seen = new WeakSet()) {
+  if (!value || typeof value !== 'object' || seen.has(value)) return value;
+  seen.add(value);
+  for (const nested of Object.values(value)) freezeCandidateJobIndexValue(nested, seen);
+  return Object.freeze(value);
+}
+
+/**
+ * Normalize the public index once per refresh batch, then share this immutable
+ * snapshot across profile workers. Candidate-specific ranking and matching
+ * state remains local to each worker.
+ */
+export function createCandidateProposalJobIndexSnapshot(jobs) {
+  if (!Array.isArray(jobs)) throw new Error('candidate_proposal_job_index_invalid_shape');
+  return Object.freeze(jobs.map(job => freezeCandidateJobIndexValue(normalizeConciergeJobRecord(job))));
+}
+
 export async function collectCandidateApplicationHistory({ db, userId }) {
   const [orders, services] = await Promise.all([
     db.collection(ASSISTED_APPLICATIONS_COLLECTION).where('userId', '==', userId).get(),
@@ -271,7 +289,7 @@ export async function queueCandidateApplicationProposals({ db, scheduledAt, now 
 }
 
 export async function runCandidateApplicationProposal({
-  db, userId, scheduledAt, fetchIndex = fetchConciergeJobIndex,
+  db, userId, scheduledAt, fetchIndex = fetchConciergeJobIndex, loadJobIndex = null,
   select = selectCandidateApplicationProposal, deliver = async () => false, now = Date.now,
   signal = AbortSignal.timeout((CANDIDATE_PROPOSAL_WORKER_SECONDS - 60) * 1000),
 }) {
@@ -309,9 +327,13 @@ export async function runCandidateApplicationProposal({
     }
     const [history, jobs] = await Promise.all([
       collectCandidateApplicationHistory({ db, userId }),
-      fetchIndex(undefined, signal),
+      typeof loadJobIndex === 'function'
+        ? loadJobIndex()
+        : fetchIndex(undefined, signal).then(createCandidateProposalJobIndexSnapshot),
     ]);
-    const { proposal, scan } = await select({ db, userId, profileRecord, jobs, nowMs: now(), signal, ...history });
+    const { proposal, scan } = await select({
+      db, userId, profileRecord, jobs, jobsNormalized: true, nowMs: now(), signal, ...history,
+    });
     const selected = await db.runTransaction(async tx => {
       const current = await tx.get(ref);
       const profile = current.data();

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { candidateApplicationFeedback, declineCandidateApplicationProposal, queueCandidateApplicationProposals, runCandidateApplicationProposal,
-  selectCandidateApplicationProposal } from '../functions/src/candidateApplicationProposals.js';
+import { candidateApplicationFeedback, createCandidateProposalJobIndexSnapshot, declineCandidateApplicationProposal,
+  queueCandidateApplicationProposals, runCandidateApplicationProposal, selectCandidateApplicationProposal } from '../functions/src/candidateApplicationProposals.js';
 import { formatCandidateProposalReasons } from '../functions/src/candidateProposalReasons.js';
 import { PROFILE_APPLICATION_IMPORT_VERSION } from '../functions/src/candidateProfileApplicationImport.js';
 import { buildActiveJobIdIndex } from '../functions/src/assistedApplicationActiveJobIndex.js';
@@ -82,6 +82,25 @@ describe('one-off candidate proposals', () => {
     expect(formatCandidateProposalReasons(result?.reasonDetails, 'en').join(' ')).toContain('Skills in your CV');
     expect(formatCandidateProposalReasons(result?.reasonDetails, 'fr').join(' ')).toContain('Compétences dans votre CV');
     expect(evaluate.mock.calls.map(([{ job }]) => job.id)).toEqual(['a-unverified', 'good']);
+  });
+
+  it('ranks a batch-shared frozen index snapshot without mutating it', async () => {
+    const jobs = createCandidateProposalJobIndexSnapshot([
+      listing('good', { skills: ['TypeScript', 'React'] }),
+    ]);
+    const before = JSON.stringify(jobs);
+    const evaluate = vi.fn(async () => ({ status: 'compatible', gaps: [] }));
+    const { proposal: result } = await selectCandidateApplicationProposal({
+      db: null, userId, profileRecord, jobs, jobsNormalized: true, orders: [], nowMs,
+      readCv: async () => profileRecord.profile, evaluate,
+    });
+
+    expect(result).toMatchObject({ jobId: 'good', company: 'Test employer' });
+    expect(evaluate).toHaveBeenCalledOnce();
+    expect(Object.isFrozen(jobs)).toBe(true);
+    expect(Object.isFrozen(jobs[0])).toBe(true);
+    expect(Object.isFrozen(jobs[0].skills)).toBe(true);
+    expect(JSON.stringify(jobs)).toBe(before);
   });
 });
 
