@@ -99,7 +99,7 @@ const NEXT_STEP = {
   'ui-loading-timeout': 'La UI della piattaforma è rimasta in caricamento oltre il limite: la issue viene commentata come errore transitorio e il robot ritenta al giro successivo; non trattarlo come un selettore rotto.',
   'interstitial-unknown': 'Confrontare screenshot e HTML della diagnosi con gli interstitial registrati in `scripts/social-robot/lib/flows.mjs`; aggiungere un’azione esplicitamente sicura e uno scenario E2E prima di riprovare.',
   'upload-unsupported': 'La pagina non accetta foto: verificare il flusso di caricamento dal web della piattaforma.',
-  download: 'Le immagini della coda non sono scaricabili dalla CDN: verificare `images/social/` su R2.',
+  download: 'I file della coda (immagini o video) non sono scaricabili dalla CDN, anche dopo un secondo tentativo: verificare `images/social/` su R2 e la rete del Mac host. Il giro successivo riprova da solo.',
 };
 
 /** `~` instead of the home folder: the issue is public. */
@@ -107,7 +107,19 @@ export function displayPath(p, home = homedir()) {
   return home && String(p).startsWith(home) ? `~${String(p).slice(home.length)}` : String(p);
 }
 
+/**
+ * The frames of an `unexpected` error, without the home directory: the message
+ * alone («The operation was aborted due to timeout», 18-12) does not say which
+ * call gave up.
+ */
+export function compactStack(stack, { home = homedir(), frames = 6 } = {}) {
+  const lines = String(stack || '').split('\n').map((l) => l.trim()).filter((l) => l.startsWith('at '));
+  if (!lines.length) return null;
+  return lines.slice(0, frames).map((l) => (home ? l.split(home).join('~') : l)).join('\n');
+}
+
 export function buildIssueDescription({ channel, error, entry, diagnostics, mode }) {
+  const stack = error.errorClass === 'unexpected' ? compactStack(error.stack) : null;
   return [
     `Il robot Playwright (\`scripts/social-robot/\`) si è fermato su **${PLATFORM_LABEL[channel] || channel}**.`,
     '',
@@ -118,6 +130,7 @@ export function buildIssueDescription({ channel, error, entry, diagnostics, mode
     `- Modalità: \`${mode}\``,
     `- Bottone premuto: ${error.pressed ? `**sì** (${channel === STORY_CHANNEL ? 'la storia' : 'il post'} potrebbe essere online)` : 'no'}`,
     `- Diagnosi sul Mac host: \`${diagnostics ? displayPath(diagnostics) : 'n/d'}\` (screenshot + HTML)`,
+    ...(stack ? ['', 'Stack dell\'errore:', '```text', stack, '```'] : []),
     '',
     `**Prossimo passo:** ${channel === STORY_CHANNEL && error.pressed
       ? STORY_PRESSED_STEP
@@ -125,21 +138,44 @@ export function buildIssueDescription({ channel, error, entry, diagnostics, mode
   ].join('\n');
 }
 
+const DOWNLOAD_ATTEMPTS = 2;
+const DOWNLOAD_RETRY_PAUSE_MS = 5_000;
+
+/**
+ * GET with the timeout covering headers AND body. A transport failure (no
+ * answer, a body that does not arrive in time, a 5xx/429) is retried once
+ * after a pause; anything else is the caller's to judge. Every failure is a
+ * `download` error: before 19-12 the body was read outside the try, and a
+ * slow body surfaced as `unexpected … aborted due to timeout`.
+ */
+export async function fetchMedia(url, { fetchImpl = fetch, timeoutMs, attempts = DOWNLOAD_ATTEMPTS, pause = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  let last = '';
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      const res = await fetchImpl(url, { signal: AbortSignal.timeout(timeoutMs) });
+      if (res.status >= 500 || res.status === 429) {
+        last = `GET ${url} → ${res.status}`;
+      } else {
+        const type = String(res.headers?.get?.('content-type') || '');
+        const buf = res.ok ? Buffer.from(await res.arrayBuffer()) : null;
+        return { res, type, buf };
+      }
+    } catch (err) {
+      last = `GET ${url} failed (${err?.name === 'TimeoutError' ? `no complete answer within ${Math.round(timeoutMs / 1000)} s` : err?.message || err})`;
+    }
+    if (attempt < attempts) await pause(DOWNLOAD_RETRY_PAUSE_MS);
+  }
+  throw new RobotError('download', `${last}${attempts > 1 ? ` — ${attempts} attempts` : ''}`);
+}
+
 /** Download the slides of `entry` into `dir`; only from the site's CDN, only images. */
-export async function downloadImages(entry, dir, { fetchImpl = fetch, timeoutMs = 30_000 } = {}) {
+export async function downloadImages(entry, dir, { fetchImpl = fetch, timeoutMs = 30_000, pause } = {}) {
   mkdirSync(dir, { recursive: true });
   const files = [];
   for (const [i, url] of entry.imageUrls.entries()) {
     if (!isAllowedImageUrl(url)) throw new RobotError('download', `image outside the site's CDN: ${url}`);
-    let res;
-    try {
-      res = await fetchImpl(url, { signal: AbortSignal.timeout(timeoutMs) });
-    } catch (err) {
-      throw new RobotError('download', `GET ${url} failed: ${err.message}`);
-    }
-    const type = String(res.headers?.get?.('content-type') || '');
+    const { res, type, buf } = await fetchMedia(url, { fetchImpl, timeoutMs, pause });
     if (!res.ok || !type.startsWith('image/')) throw new RobotError('download', `GET ${url} → ${res.status} ${type}`);
-    const buf = Buffer.from(await res.arrayBuffer());
     if (buf.length === 0) throw new RobotError('download', `GET ${url} → empty body`);
     const file = path.join(dir, `slide-${i + 1}.jpg`);
     writeFileSync(file, buf);
@@ -155,21 +191,15 @@ function downloadTimeoutForVideo(video, baseMs = 30_000) {
 }
 
 /** Download and verify the MP4 signed by the poster before Playwright sees it. */
-export async function downloadVideo(entry, dir, { fetchImpl = fetch, timeoutMs = 30_000 } = {}) {
+export async function downloadVideo(entry, dir, { fetchImpl = fetch, timeoutMs = 30_000, pause } = {}) {
   const video = entry?.video;
   if (!video || !isAllowedVideoUrl(video.url)) {
     throw new RobotError('download', `video outside the site's CDN: ${video?.url || 'missing'}`);
   }
   mkdirSync(dir, { recursive: true });
-  let res;
-  try {
-    res = await fetchImpl(video.url, { signal: AbortSignal.timeout(downloadTimeoutForVideo(video, timeoutMs)) });
-  } catch (err) {
-    throw new RobotError('download', `GET ${video.url} failed: ${err.message}`);
-  }
-  const type = String(res.headers?.get?.('content-type') || '').split(';', 1)[0].trim().toLowerCase();
+  const { res, type: rawType, buf } = await fetchMedia(video.url, { fetchImpl, timeoutMs: downloadTimeoutForVideo(video, timeoutMs), pause });
+  const type = rawType.split(';', 1)[0].trim().toLowerCase();
   if (!res.ok || type !== TIKTOK_VIDEO_CONTENT_TYPE) throw new RobotError('download', `GET ${video.url} → ${res.status} ${type}`);
-  const buf = Buffer.from(await res.arrayBuffer());
   if (buf.length === 0 || buf.length !== video.bytes) {
     throw new RobotError('download', `GET ${video.url} → byte count ${buf.length}, expected ${video.bytes}`);
   }
@@ -887,6 +917,7 @@ export async function runRobot(deps) {
           }
         }
         const outcome = error.pressed ? 'unconfirmed' : 'error';
+        const stack = error.errorClass === 'unexpected' ? compactStack(error.stack) : null;
         journal.attempts.push({
           channel,
           queueId: entry.id,
@@ -895,11 +926,12 @@ export async function runRobot(deps) {
           errorClass: error.errorClass,
           step: error.step,
           message: String(error.message).slice(0, 300),
+          ...(stack ? { stack } : {}),
           ...(error.pressed ? { ledgerEntries: entry.ledgerEntries, caption: entry.caption } : {}),
         });
         if (BLOCKING_ERROR_CLASSES.includes(error.errorClass)) pauseChannel(journal, channel, now());
         journalStore.save(journal);
-        log.error(`❌ ${channel}: ${error.errorClass} at ${error.step || 'n/a'} — ${error.message}`);
+        log.error(`❌ ${channel}: ${error.errorClass} at ${error.step || 'n/a'} — ${error.message}${stack ? `\n${stack.split('\n').map((l) => `   ${l}`).join('\n')}` : ''}`);
         const needsHuman = BLOCKING_ERROR_CLASSES.includes(error.errorClass) || error.pressed;
         try {
           await reportIssue({
