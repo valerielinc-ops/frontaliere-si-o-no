@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ophtalmique",
-  "assembledAt": "2026-12-15T10:51:42.771Z",
-  "runId": "179731289732883116",
+  "assembledAt": "2026-12-19T01:39:13.870Z",
+  "runId": "179763469029960578",
   "jobs": [
     {
       "id": "ophtalmique-bed96ef0af5c",
@@ -34,7 +34,7 @@
       "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1945",
       "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T10:50:51.576Z",
+      "crawledAt": "2026-12-19T01:38:53.682Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:50:51.576Z",
+      "validThrough": "2027-03-09T01:38:53.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1942",
       "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T10:50:49.762Z",
+      "crawledAt": "2026-12-19T01:38:53.369Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -170,7 +170,263 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:50:49.762Z",
+      "validThrough": "2027-03-09T01:38:53.369Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ophtalmique-6cd4ed91b4f3",
+      "slug": "socio-educazione-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
+      "slugByLocale": {
+        "it": "socio-educazione-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
+        "en": "socio-educational-learning-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
+        "de": "sozialpadagogisches-lernen-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
+        "fr": "apprenti-e-socio-educatif-ophtalmique-lausanne"
+      },
+      "company": "Hôpital ophtalmique Jules-Gonin (Fondation Asile des aveugles)",
+      "companyKey": "ophtalmique",
+      "companyDomain": "ophtalmique.ch",
+      "title": "Apprenti-e socio-éducatif",
+      "titleByLocale": {
+        "it": "Socio-educazione",
+        "en": "Socio-educational learning",
+        "de": "Sozialpädagogisches Lernen",
+        "fr": "Apprenti-e socio-éducatif"
+      },
+      "description": "Fondée à Lausanne en 1843, la Fondation Asile des aveugles inclut l'Hôpital ophtalmique Jules-Gonin, service universitaire d'ophtalmologie, un centre de recherche, le Centre pédagogique pour élèves handicapés de la vue (CPHV), le service social, réadaptation et basse vision et l'établissement médico-social Clair-Soleil.\n\nPlus de 650 collaborateurs se mobilisent chaque jour au service de la santé visuelle pour offrir des prestations de diagnostic, de traitement et d'accompagnement aux personnes atteintes dans leur vision.\n\nNous souhaitons engager notre futur-e apprenti-e socio-éducatif-ve.\n\nApprenti-e socio-éducatif\n\nVotre mission\n\nVous serez formé-e à :\n\n• Soutenir les activités d’animation\n\n• Assurer l’offre et la réalisation des activités d’animation et de loisirs en lien avec le projet d’accompagnement du résident\n\n• Encourager les résidents à participer à la vie sociale et culturelle\n\n• Accompagner les résidents dans les actes de la vie quotidienne\n\n• Promouvoir leur autonomie.\n\nVos atouts\n\n• Intérêt pour la profession et pour les EMS\n\n• Bonnes connaissances du français et capacité de suivre les cours professionnels\n\n• Dynamique, sociable, motivé et orienté service\n\nNous vous offrons\n\nUne formation enrichissante au sein d'un environnement dynamique où vous pourrez acquérir les compétences nécessaires pour obtenir le CFC d'assistant-e socio-éducatif-ve.\n Taux d'activité: 100%\nNature du contrat: Contrat d'apprentissage\nEntrée en fonction: Rentrée d'août 2027\nLieu de travail: EMS Clair Soleil, Ecublens\n\nRenseignements : Madame Céline Néri, 021 694 23 73\n\nMerci de joindre votre dernier bulletin de notes à votre candidature.\n\npostuler\n\nFondation Asile des aveugles — Hôpital ophtalmique Jules-Gonin, Lausanne (VD).",
+      "descriptionByLocale": {
+        "it": "Fondata a Losanna nel 1843, l'Asylum Foundation of the Blind comprende il Jules-Gonin Ophthalmic Hospital, un dipartimento universitario di oftalmologia, un centro di ricerca, il Centre pédagogique pour écoles handicapées de la vue (CPHV), il servizio sociale, riabilitazione e visione bassa e lo stabilimento medico-sociale Clair-Soleil.\n\nPiù di 650 dipendenti lavorano ogni giorno al servizio della salute visiva per offrire servizi di diagnostica, trattamento e accompagnamento a persone con visione.\n\nVogliamo coinvolgere il nostro futuro apprendista socio-educativo.\n\nSocio-educazione\n\nLa tua missione\n\nSarete addestrati a:\n\n• Attività di animazione di supporto\n\n• Assicurare la fornitura e l'attuazione di attività di animazione e svago in relazione al progetto che accompagna il residente\n\n• Incoraggiare i residenti a partecipare alla vita sociale e culturale\n\n• Accompagnamento dei residenti nella vita quotidiana\n\n• Promuovere la loro autonomia.\n\nI vostri beni\n\n• Interessi nella professione e nello SME\n\n• Buona conoscenza del francese e la capacità di prendere corsi professionali\n\n• Dinamica, socievole, motivata e orientata al servizio\n\nVi offriamo\n\nUna formazione arricchente in un ambiente dinamico in cui sarete in grado di acquisire le competenze necessarie per ottenere la SWC come assistente socio-educativo.\nTasso di attività: 100%\nNatura del contratto: contratto di apprendimento\nEntrata in ufficio: Ritorno di agosto 2027\nLuogo di lavoro: EMS Clair Soleil, Ecublens\n\nInformazioni: Ms. Céline Néri, 021 694 23 73\n\nSi prega di allegare la vostra ultima nota alla vostra applicazione.\n\nApplicare\n\nFondazione di asilo per il cieco — Ospedale oftalmico Jules Gonin, Losanna (VD).",
+        "en": "Founded in Lausanne in 1843, the Asylum Foundation of the Blind includes the Jules-Gonin Ophthalmic Hospital, a university department of ophthalmology, a research centre, the Centre pédagogique pour écoles handicapées de la vue (CPHV), the social service, rehabilitation and low vision and the medical-social establishment Clair-Soleil.\n\nMore than 650 employees work every day in the service of visual health to offer diagnostic, treatment and accompaniment services to people with vision.\n\nWe wish to engage our future socio-educational apprentice.\n\nSocio-educational learning\n\nYour Mission\n\nYou will be trained to:\n\n• Support animation activities\n\n• Ensure the provision and implementation of animation and leisure activities in connection with the project accompanying the resident\n\n• Encouraging residents to participate in social and cultural life\n\n• Accompanying residents in everyday life\n\n• Promote their autonomy.\n\nYour assets\n\n• Interest in the profession and EMS\n\n• Good knowledge of French and ability to take professional courses\n\n• Dynamic, sociable, motivated and service oriented\n\nWe offer you\n\nAn enriching training in a dynamic environment where you will be able to acquire the skills needed to obtain the SWC as a socio-educational assistant.\nActivity rate: 100%\nNature of contract: Learning contract\nEntry into office: Return of August 2027\nPlace of work: EMS Clair Soleil, Ecublens\n\nInformation: Ms. Céline Néri, 021 694 23 73\n\nPlease attach your last note to your application.\n\nApply\n\nAsylum Foundation for the Blind — Jules Gonin Ophthalmic Hospital, Lausanne (VD).",
+        "de": "Die 1843 in Lausanne gegründete Asylstiftung der Blinden umfasst das Augenkrankenhaus Jules-Gonin, eine Universitätsabteilung für Augenheilkunde, ein Forschungszentrum, das Centre pédagogique pour écoles handicapées de la vue (CPHV), den Sozialdienst, die Rehabilitation und das Sehvermögen sowie die medizinisch-soziale Einrichtung Clair-Soleil.\n\nMehr als 650 Mitarbeiter arbeiten täglich im Dienste der visuellen Gesundheit, um Diagnostik, Behandlung und Begleitung für Menschen mit Sehvermögen anzubieten.\n\nWir möchten unseren zukünftigen sozialpädagogischen Lehrling engagieren.\n\nSozialpädagogisches Lernen\n\nDeine Mission\n\nSie werden geschult, um:\n\n• Unterstützung von Animationsmaßnahmen\n\n• Gewährleistung der Bereitstellung und Durchführung von Animations- und Freizeitaktivitäten im Zusammenhang mit dem Projekt, das den Bewohner begleitet\n\n• Ermutigung der Bewohner, am sozialen und kulturellen Leben teilzunehmen\n\n• Begleitende Bewohner im Alltag\n\n• Förderung ihrer Autonomie.\n\nIhr Vermögen\n\n• Interesse an Beruf und EMS\n\n• Gute Französischkenntnisse und die Fähigkeit, professionelle Kurse zu belegen\n\n• Dynamisch, sozial, motiviert und serviceorientiert\n\nWir bieten Ihnen\n\nEine bereichernde Ausbildung in einem dynamischen Umfeld, in dem Sie die Fähigkeiten erwerben können, die erforderlich sind, um den SWC als sozialpädagogische Assistentin zu erhalten.\nAktivitätsrate: 100%\nArt des Vertrags: Lernvertrag\nAmtsantritt: Rückkehr vom August 2027\nArbeitsort: EMS Clair Soleil, Ecublens\n\nAngaben: Frau Céline Néri, 021 694 23 73\n\nBitte fügen Sie Ihrem Antrag Ihre letzte Notiz bei.\n\nBeantragen\n\nAsylstiftung für Blinde — Krankenhaus Jules Gonin, Lausanne (VD).",
+        "fr": "Fondée à Lausanne en 1843, la Fondation Asile des aveugles inclut l'Hôpital ophtalmique Jules-Gonin, service universitaire d'ophtalmologie, un centre de recherche, le Centre pédagogique pour élèves handicapés de la vue (CPHV), le service social, réadaptation et basse vision et l'établissement médico-social Clair-Soleil.\n\nPlus de 650 collaborateurs se mobilisent chaque jour au service de la santé visuelle pour offrir des prestations de diagnostic, de traitement et d'accompagnement aux personnes atteintes dans leur vision.\n\nNous souhaitons engager notre futur-e apprenti-e socio-éducatif-ve.\n\nApprenti-e socio-éducatif\n\nVotre mission\n\nVous serez formé-e à :\n\n• Soutenir les activités d’animation\n\n• Assurer l’offre et la réalisation des activités d’animation et de loisirs en lien avec le projet d’accompagnement du résident\n\n• Encourager les résidents à participer à la vie sociale et culturelle\n\n• Accompagner les résidents dans les actes de la vie quotidienne\n\n• Promouvoir leur autonomie.\n\nVos atouts\n\n• Intérêt pour la profession et pour les EMS\n\n• Bonnes connaissances du français et capacité de suivre les cours professionnels\n\n• Dynamique, sociable, motivé et orienté service\n\nNous vous offrons\n\nUne formation enrichissante au sein d'un environnement dynamique où vous pourrez acquérir les compétences nécessaires pour obtenir le CFC d'assistant-e socio-éducatif-ve.\nTaux d'activité: 100%\nNature du contrat: Contrat d'apprentissage\nEntrée en fonction: Rentrée d'août 2027\nLieu de travail: EMS Clair Soleil, Ecublens\n\nRenseignements : Madame Céline Néri, 021 694 23 73\n\nMerci de joindre votre dernier bulletin de notes à votre candidature.\n\npostuler\n\nFondation Asile des aveugles — Hôpital ophtalmique Jules-Gonin, Lausanne (VD)."
+      },
+      "needsRetranslation": false,
+      "location": "Lausanne",
+      "canton": "VD",
+      "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1923",
+      "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-19T01:38:53.059Z",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1003",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "intern",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1923",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "careerSiteUrl": "https://emploi.ophtalmique.ch/",
+      "previousSlugs": [
+        "apprenti-e-socio-educatif-ophtalmique-lausanne"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-socio-educatif-ophtalmique-lausanne"
+        ],
+        "en": [
+          "apprenti-e-socio-educatif-ophtalmique-lausanne"
+        ],
+        "de": [
+          "apprenti-e-socio-educatif-ophtalmique-lausanne"
+        ]
+      },
+      "firstSeenAt": "2026-11-13T09:28:03.602Z",
+      "salaryMin": 86500,
+      "salaryMax": 120500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 86500,
+          "maxValue": 120500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Lausanne",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-12T01:38:53.059Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ophtalmique-337e33db4129",
+      "slug": "assistente-per-la-salute-e-la-cura-della-comunita-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
+      "slugByLocale": {
+        "it": "assistente-per-la-salute-e-la-cura-della-comunita-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
+        "en": "community-health-and-care-assistant-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
+        "de": "assistent-e-en-soins-et-sante-communautaire-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-ophtalmique-lausanne"
+      },
+      "company": "Hôpital ophtalmique Jules-Gonin (Fondation Asile des aveugles)",
+      "companyKey": "ophtalmique",
+      "companyDomain": "ophtalmique.ch",
+      "title": "Assistant-e en soins et santé communautaire",
+      "titleByLocale": {
+        "it": "Assistente di cura e salute comunitaria",
+        "en": "Community healthcare assistant",
+        "de": "Assistent-e en soins et santé communautaire",
+        "fr": "Assistant-e en soins et santé communautaire"
+      },
+      "description": "Fondée à Lausanne en 1843, la Fondation Asile des aveugles inclut l'Hôpital ophtalmique Jules-Gonin, service universitaire d'ophtalmologie, un centre de recherche, le Centre pédagogique pour élèves handicapés de la vue (CPHV), le service social, réadaptation et basse vision et l'établissement médico-social Clair-Soleil.\n\nPlus de 650 collaborateurs se mobilisent chaque jour au service de la santé visuelle pour offrir des prestations de diagnostic, de traitement et d'accompagnement aux personnes atteintes dans leur vision.\n\nAfin de compléter notre équipe, nous recherchons un-e\n\nAssistant-e en soins et santé communautaire\n\nVotre mission\n\n• Assurer le bien-être du résident au travers des activités de la vie quotidienne et proposer des adaptations d'offre en soins issues de votre analyse.\n\n• Etre partie prenante de l'accompagnement social et récréatif du résident.\n\n• Effectuer des actes médico-délégués.\n\nVos atouts\n\n• CFC d'assistant/e en soins et santé communautaire\n\n• Maîtrise de la langue française parlée et écrite\n\n• Maîtrise des outils informatiques usuels\n\n• Intérêt pour le travail en gériatrie et/ou expérience dans ce domaine\n\n• Connaissances et/ou formation à la philosophie Humanitude ® un réel atout\n\n• Aptitude à prodiguer des soins de base personnalisés\n\n• Sens aigu de l'interdisciplinarité et de la pluridisciplinarité\n\n• Capacité de réflexion et d'analyse\n\n• Respect et valorisation du travail en équipe\n\nNous vous offrons\n\nUne activité enrichissante au sein d'un environnement dynamique où vous pouvez mettre en valeur vos talents, une formation spécifique à notre mission, des conditions salariales en rapport avec vos compétences.\n Taux d'activité: 80-100%\nNature du contrat: Contrat de durée indéterminée\nEntrée en fonction: A convenir\nLieu de travail: EMS Clair-Soleil, Ecublens\n\npostuler\n\nFondation Asile des aveugles — Hôpital ophtalmique Jules-Gonin, Lausanne (VD).",
+      "descriptionByLocale": {
+        "it": "Fondata a Losanna nel 1843, l'Asylum Foundation for the Blind comprende il Jules-Gonin Ophthalmic Hospital, un dipartimento universitario di oftalmologia, un centro di ricerca, il Centre pédagogique pour épupils handicapés de la vue (CPHV), il servizio sociale, la riabilitazione e la visione bassa e lo stabilimento medico-sociale Clair-Soleil.\n\nPiù di 650 dipendenti lavorano ogni giorno al servizio della salute visiva per offrire servizi di diagnostica, trattamento e accompagnamento a persone con visione.\n\nPer completare il nostro team, stiamo cercando un\n\nAssistente per la salute e la cura della Comunità\n\nLa tua missione\n\n• Per garantire il benessere del residente attraverso le attività della vita quotidiana e proporre adattamenti di cura offerti dalla vostra analisi.\n\n• Partecipa al sostegno sociale e ricreativo del residente.\n\n• Eseguire atti medico-delegati.\n\nI vostri beni\n\n• SWC Community Health and Care Assistant\n\n• Mastery della lingua francese parlata e scritta\n\n• Mastery di strumenti informatici comuni\n\n• Interessi e/o esperienza nel lavoro geriatrico\n\n• Conoscenza e/o formazione filosofica Humanitude ® un vero e proprio asset\n\n• Capacità di fornire cure di base personalizzate\n\n• Senso di interdisciplinarità e multidisciplinarità\n\n• Riflessione e capacità analitiche\n\n• Rispetto e valore del lavoro di squadra\n\nVi offriamo\n\nUn'attività arricchente all'interno di un ambiente dinamico dove è possibile mostrare i vostri talenti, formazione specifica per la nostra missione, condizioni di stipendio relative alle vostre abilità.\nTasso di attività: 80-100%\nNatura del contratto: Contratto di durata indefinita\nEntrata in ufficio: da concordare\nLuogo di lavoro: EMS Clair-Soleil, Ecublens\n\nApplicare\n\nFondazione di asilo per il cieco — Ospedale oftalmico Jules Gonin, Losanna (VD).",
+        "en": "Founded in Lausanne in 1843, the Asylum Foundation for the Blind includes the Jules-Gonin Ophthalmic Hospital, a university department of ophthalmology, a research centre, the Centre pédagogique pour épupils handicapés de la vue (CPHV), the social service, rehabilitation and low vision and the medical-social establishment Clair-Soleil.\n\nMore than 650 employees work every day in the service of visual health to offer diagnostic, treatment and accompaniment services to people with vision.\n\nTo complement our team, we are looking for a\n\nCommunity Health and Care Assistant\n\nYour Mission\n\n• To ensure the well-being of the resident through the activities of daily life and to propose adaptations of care offered from your analysis.\n\n• Be part of the social and recreational support of the resident.\n\n• Perform medico-delegated acts.\n\nYour assets\n\n• SWC Community Health and Care Assistant\n\n• Mastery of the French language spoken and written\n\n• Mastery of common computer tools\n\n• Interest and/or experience in geriatrics work\n\n• Knowledge and/or philosophy training Humanitude ® a real asset\n\n• Ability to provide personalized basic care\n\n• Acute sense of interdisciplinarity and multidisciplinarity\n\n• Reflection and analytical capacity\n\n• Respect and value of teamwork\n\nWe offer you\n\nAn enriching activity within a dynamic environment where you can showcase your talents, specific training for our mission, salary conditions related to your skills.\nActivity rate: 80-100%\nNature of contract: Contract of indefinite duration\nEntry into office: To be agreed\nPlace of work: EMS Clair-Soleil, Ecublens\n\nApply\n\nAsylum Foundation for the Blind — Jules Gonin Ophthalmic Hospital, Lausanne (VD).",
+        "de": "Die 1843 in Lausanne gegründete Asylstiftung für Blinde umfasst das Augenkrankenhaus Jules-Gonin, eine Universitätsabteilung für Augenheilkunde, ein Forschungszentrum, das Centre pédagogique pour épupils handicapés de la vue (CPHV), den Sozialdienst, die Rehabilitation und das Sehvermögen sowie die medizinisch-soziale Einrichtung Clair-Soleil.\n\nMehr als 650 Mitarbeiter arbeiten täglich im Dienste der visuellen Gesundheit, um Diagnostik, Behandlung und Begleitung für Menschen mit Sehvermögen anzubieten.\n\nUm unser Team zu ergänzen, suchen wir eine\n\nCommunity Health und Care Assistant\n\nDeine Mission\n\n• Um das Wohlbefinden des Bewohners durch die Aktivitäten des täglichen Lebens zu gewährleisten und aus Ihrer Analyse angebotene Anpassungen der Pflege vorzuschlagen.\n\n• Seien Sie Teil der sozialen und Freizeitunterstützung des Bewohners.\n\n• Führen Sie medizinisch delegierte Handlungen durch.\n\nIhre Vermögenswerte\n\n• SWC Community Health und Care Assistant\n\n• Beherrschung der französischen Sprache gesprochen und geschrieben\n\n• Beherrschung gemeinsamer Computer-Tools\n\n• Interesse und / oder Erfahrung in der Geriatrie Arbeit\n\n• Wissen und / oder Philosophie Ausbildung Humanitude ® ein echtes Kapital\n\n• Fähigkeit zur personalisierten Grundversorgung\n\n• Akuter Sinn für Interdisziplinarität und Multidisziplinarität\n\n• Reflexions- und Analysefähigkeit\n\n• Respekt und Wert der Teamarbeit\n\nWir bieten Ihnen\n\nEine bereichernde Aktivität in einem dynamischen Umfeld, in dem Sie Ihre Talente, spezifische Schulungen für unsere Mission und Gehaltsbedingungen in Bezug auf Ihre Fähigkeiten präsentieren können.\nAktivitätsrate: 80-100%\nArt des Vertrags: unbefristeter Vertrag\nAmtsantritt: noch zu vereinbaren\nArbeitsort: EMS Clair-Soleil, Ecublens\n\nBeantragen\n\nAsylstiftung für Blinde — Krankenhaus Jules Gonin, Lausanne (VD).",
+        "fr": "Fondée à Lausanne en 1843, la Fondation Asile des aveugles inclut l'Hôpital ophtalmique Jules-Gonin, service universitaire d'ophtalmologie, un centre de recherche, le Centre pédagogique pour élèves handicapés de la vue (CPHV), le service social, réadaptation et basse vision et l'établissement médico-social Clair-Soleil.\n\nPlus de 650 collaborateurs se mobilisent chaque jour au service de la santé visuelle pour offrir des prestations de diagnostic, de traitement et d'accompagnement aux personnes atteintes dans leur vision.\n\nAfin de compléter notre équipe, nous recherchons un-e\n\nAssistant-e en soins et santé communautaire\n\nVotre mission\n\n• Assurer le bien-être du résident au travers des activités de la vie quotidienne et proposer des adaptations d'offre en soins issues de votre analyse.\n\n• Etre partie prenante de l'accompagnement social et récréatif du résident.\n\n• Effectuer des actes médico-délégués.\n\nVos atouts\n\n• CFC d'assistant/e en soins et santé communautaire\n\n• Maîtrise de la langue française parlée et écrite\n\n• Maîtrise des outils informatiques usuels\n\n• Intérêt pour le travail en gériatrie et/ou expérience dans ce domaine\n\n• Connaissances et/ou formation à la philosophie Humanitude ® un réel atout\n\n• Aptitude à prodiguer des soins de base personnalisés\n\n• Sens aigu de l'interdisciplinarité et de la pluridisciplinarité\n\n• Capacité de réflexion et d'analyse\n\n• Respect et valorisation du travail en équipe\n\nNous vous offrons\n\nUne activité enrichissante au sein d'un environnement dynamique où vous pouvez mettre en valeur vos talents, une formation spécifique à notre mission, des conditions salariales en rapport avec vos compétences.\nTaux d'activité: 80-100%\nNature du contrat: Contrat de durée indéterminée\nEntrée en fonction: A convenir\nLieu de travail: EMS Clair-Soleil, Ecublens\n\npostuler\n\nFondation Asile des aveugles — Hôpital ophtalmique Jules-Gonin, Lausanne (VD)."
+      },
+      "location": "Lausanne",
+      "canton": "VD",
+      "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1888",
+      "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-19T01:38:52.756Z",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1003",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "junior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1888",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "careerSiteUrl": "https://emploi.ophtalmique.ch/",
+      "previousSlugs": [
+        "assistant-e-en-soins-et-sante-communautaire-ophtalmique-lausanne",
+        "assistente-di-cura-e-salute-comunitaria-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
+        "community-healthcare-assistant-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-en-soins-et-sante-communautaire-ophtalmique-lausanne",
+          "assistente-di-cura-e-salute-comunitaria-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne"
+        ],
+        "en": [
+          "community-healthcare-assistant-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne"
+        ],
+        "de": [
+          "assistant-e-en-soins-et-sante-communautaire-ophtalmique-lausanne"
+        ]
+      },
+      "firstSeenAt": "2026-08-11T22:12:19.023Z",
+      "salaryMin": 86500,
+      "salaryMax": 120500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 86500,
+          "maxValue": 120500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Lausanne",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T01:38:52.756Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ophtalmique-906f74c3c81a",
+      "slug": "infermiere-da-piscina-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
+      "slugByLocale": {
+        "it": "infermiere-da-piscina-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
+        "en": "poolist-nurse-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
+        "de": "poolist-krankenschwester-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
+        "fr": "infirmier-ere-pooliste-ophtalmique-lausanne"
+      },
+      "company": "Hôpital ophtalmique Jules-Gonin (Fondation Asile des aveugles)",
+      "companyKey": "ophtalmique",
+      "companyDomain": "ophtalmique.ch",
+      "title": "Infirmier-ère pooliste",
+      "titleByLocale": {
+        "it": "Infermiere da piscina",
+        "en": "Poolist nurse",
+        "de": "Poolist Krankenschwester",
+        "fr": "Infirmier-ère pooliste"
+      },
+      "description": "Fondée à Lausanne en 1843, la Fondation Asile des aveugles inclut l'Hôpital ophtalmique Jules-Gonin, service universitaire d'ophtalmologie, un centre de recherche, le Centre pédagogique pour élèves handicapés de la vue (CPHV), le service social, réadaptation et basse vision et l'établissement médico-social Clair-Soleil.\n\nPlus de 670 collaborateurs se mobilisent chaque jour au service de la santé visuelle pour offrir des prestations de diagnostic, de traitement et d'accompagnement aux personnes atteintes dans leur vision.\n\nAfin de compléter notre équipe (24/24h et 7/7 j), nous recherchons un-e\n\nInfirmier-ère pooliste\n\nVotre mission\n\n• Prendre en soin et assurer l'accompagnement des patients-es et leurs proches, y compris en pédiatrie, en ambulatoire et en hospitalisations\n\n• Contribuer et promouvoir un travail interprofessionnel, des soins intégrés et individualisés\n\n• Développer les soins infirmiers, les soins ophtalmiques et contribuer à la promotion d'une pratique basée sur des preuves\n\n• Valoriser l'évaluation clinique, l'éducation thérapeutique et développer le rôle autonome\n\nVos atouts\n\n• Bachelor of Science HES-SO en soins infirmiers ou titre jugé équivalent (avec reconnaissance Croix-Rouge)\n\n• Expérience professionnelle dans un service de soins aigus, pédiatrie un atout\n\n• Aptitude à travailler de manière autonome et en équipe\n\n• Capacité de décision et d'analyse, bonne gestion du stress\n\n• Sens de l'observation et des relations humaines\n\n• Bonnes connaissances des outils informatiques usuels\n\n• Maîtrise du français, allemand et italien niveau B2, anglais un atout\n\nNous vous offrons\n\nUne activité enrichissante au sein d'un environnement dynamique où vous pouvez mettre en valeur vos talents, une formation spécifique à notre mission, des conditions salariales en rapport avec vos compétences.\n Taux d'activité: remplacements\nNature du contrat: Contrat de durée indéterminée\nEntrée en fonction : à convenir\nLieu de travail: Hôpital ophtalmique Jules-Gonin, Lausanne\n\npostuler\n\nFondation Asile des aveugles — Hôpital ophtalmique Jules-Gonin, Lausanne (VD).",
+      "descriptionByLocale": {
+        "it": "Fondata a Losanna nel 1843, l'Asylum Foundation for the Blind comprende il Jules-Gonin Ophthalmic Hospital, un dipartimento universitario di oftalmologia, un centro di ricerca, il Centre pédagogique pour épupils handicapés de la vue (CPHV), il servizio sociale, la riabilitazione e la visione bassa e lo stabilimento medico-sociale Clair-Soleil.\n\nPiù di 670 dipendenti lavorano quotidianamente nel reparto di salute visiva per fornire servizi di diagnostica, trattamento e supporto alle persone con visione.\n\nPer completare il nostro team (24/24h e 7/7j), stiamo cercando un\n\nInfermiere da piscina\n\nLa tua missione\n\n• Cura e supporto per i pazienti e i loro parenti, tra cui pediatrico, ambulatori e ricovero\n\n• Contribuire e promuovere il lavoro interprofessionale, la cura integrata e individualizzata\n\n• Sviluppare l'allattamento, la cura degli occhi e contribuire a promuovere la pratica basata sulle prove\n\n• Promuovere la valutazione clinica, l'educazione terapeutica e sviluppare il ruolo autonomo\n\nI vostri beni\n\n• Bachelor of Science HES-SO in titolo infermieristico o equivalente (con il riconoscimento della Croce Rossa)\n\n• Esperienza professionale nella cura acuta, pediatrica un bene\n\n• Capacità di lavorare in modo indipendente e come squadra\n\n• Capacità decisionale e di analisi, buona gestione dello stress\n\n• Senso di osservazione e relazioni umane\n\n• Buona conoscenza degli strumenti informatici comuni\n\n• Mastery di francese, tedesco e italiano livello B2, inglese un bene\n\nVi offriamo\n\nUn'attività arricchente all'interno di un ambiente dinamico dove è possibile mostrare i vostri talenti, formazione specifica per la nostra missione, condizioni di stipendio relative alle vostre abilità.\nTassi di attività: sostituzioni\nNatura del contratto: Contratto di durata indefinita\nEntrata in ufficio: da concordare\nLuogo di lavoro: Jules Gonin Ophthalmic Hospital, Losanna\n\nApplicare\n\nFondazione di asilo per il cieco — Ospedale oftalmico Jules Gonin, Losanna (VD).",
+        "en": "Founded in Lausanne in 1843, the Asylum Foundation for the Blind includes the Jules-Gonin Ophthalmic Hospital, a university department of ophthalmology, a research centre, the Centre pédagogique pour épupils handicapés de la vue (CPHV), the social service, rehabilitation and low vision and the medical-social establishment Clair-Soleil.\n\nMore than 670 employees work daily in the visual health department to provide diagnostic, treatment and support services to people with vision.\n\nIn order to complete our team (24/24h and 7/7j), we are looking for a\n\nPoolist nurse\n\nYour Mission\n\n• Care and support for patients and their relatives, including paediatrics, outpatients and hospitalizations\n\n• Contribute and promote interprofessional work, integrated and individualized care\n\n• Develop nursing, eye care and help promote evidence-based practice\n\n• Promote clinical evaluation, therapeutic education and develop the autonomous role\n\nYour assets\n\n• Bachelor of Science HES-SO in Nursing or equivalent title (with Red Cross recognition)\n\n• Professional experience in acute care, pediatrics an asset\n\n• Ability to work independently and as a team\n\n• Decision-making and analysis capacity, good stress management\n\n• Sense of observation and human relations\n\n• Good knowledge of common computer tools\n\n• Mastery of French, German and Italian level B2, English an asset\n\nWe offer you\n\nAn enriching activity within a dynamic environment where you can showcase your talents, specific training for our mission, salary conditions related to your skills.\nActivity rates: replacements\nNature of contract: Contract of indefinite duration\nEntry into office: to be agreed\nWorkplace: Jules Gonin Ophthalmic Hospital, Lausanne\n\nApply\n\nAsylum Foundation for the Blind — Jules Gonin Ophthalmic Hospital, Lausanne (VD).",
+        "de": "Die 1843 in Lausanne gegründete Asylstiftung für Blinde umfasst das Augenkrankenhaus Jules-Gonin, eine Universitätsabteilung für Augenheilkunde, ein Forschungszentrum, das Centre pédagogique pour épupils handicapés de la vue (CPHV), den Sozialdienst, die Rehabilitation und das Sehvermögen sowie die medizinisch-soziale Einrichtung Clair-Soleil.\n\nMehr als 670 Mitarbeiter arbeiten täglich in der Abteilung für visuelle Gesundheit, um Diagnose-, Behandlungs- und Unterstützungsdienste für Menschen mit Sehvermögen bereitzustellen.\n\nUm unser Team (24/24h und 7/7j) zu vervollständigen, suchen wir eine\n\nPoolist Krankenschwester\n\nDeine Mission\n\n• Betreuung und Unterstützung für Patienten und ihre Angehörigen, einschließlich Kinderheilkunde, ambulante Patienten und Krankenhausaufenthalte\n\n• Beitrag und Förderung interprofessioneller Arbeit, integrierter und individueller Betreuung\n\n• Entwicklung von Pflege, Augenpflege und Unterstützung der evidenzbasierten Praxis\n\n• Förderung der klinischen Bewertung, therapeutische Ausbildung und Entwicklung der autonomen Rolle\n\nIhre Vermögenswerte\n\n• Bachelor of Science HES-SO in Pflege oder gleichwertiger Titel (mit Anerkennung des Roten Kreuzes)\n\n• Berufserfahrung in der Akutpflege, Pädiatrie ein Asset\n\n• Fähigkeit, selbstständig und als Team zu arbeiten\n\n• Entscheidungs- und Analysefähigkeit, gutes Stressmanagement\n\n• Sinn für Beobachtung und menschliche Beziehungen\n\n• Gute Kenntnisse der gängigen Computer-Tools\n\n• Beherrschung der französischen, deutschen und italienischen Ebene B2, Englisch ein Asset\n\nWir bieten Ihnen\n\nEine bereichernde Aktivität in einem dynamischen Umfeld, in dem Sie Ihre Talente, spezifische Schulungen für unsere Mission und Gehaltsbedingungen in Bezug auf Ihre Fähigkeiten präsentieren können.\nAktivitätsrate: Ersatz\nArt des Vertrags: unbefristeter Vertrag\nAmtsantritt: noch zu vereinbaren\nArbeitsplatz: Jules Gonin Ophthalmic Hospital, Lausanne\n\nBeantragen\n\nAsylstiftung für Blinde — Krankenhaus Jules Gonin, Lausanne (VD).",
+        "fr": "Fondée à Lausanne en 1843, la Fondation Asile des aveugles inclut l'Hôpital ophtalmique Jules-Gonin, service universitaire d'ophtalmologie, un centre de recherche, le Centre pédagogique pour élèves handicapés de la vue (CPHV), le service social, réadaptation et basse vision et l'établissement médico-social Clair-Soleil.\n\nPlus de 670 collaborateurs se mobilisent chaque jour au service de la santé visuelle pour offrir des prestations de diagnostic, de traitement et d'accompagnement aux personnes atteintes dans leur vision.\n\nAfin de compléter notre équipe (24/24h et 7/7 j), nous recherchons un-e\n\nInfirmier-ère pooliste\n\nVotre mission\n\n• Prendre en soin et assurer l'accompagnement des patients-es et leurs proches, y compris en pédiatrie, en ambulatoire et en hospitalisations\n\n• Contribuer et promouvoir un travail interprofessionnel, des soins intégrés et individualisés\n\n• Développer les soins infirmiers, les soins ophtalmiques et contribuer à la promotion d'une pratique basée sur des preuves\n\n• Valoriser l'évaluation clinique, l'éducation thérapeutique et développer le rôle autonome\n\nVos atouts\n\n• Bachelor of Science HES-SO en soins infirmiers ou titre jugé équivalent (avec reconnaissance Croix-Rouge)\n\n• Expérience professionnelle dans un service de soins aigus, pédiatrie un atout\n\n• Aptitude à travailler de manière autonome et en équipe\n\n• Capacité de décision et d'analyse, bonne gestion du stress\n\n• Sens de l'observation et des relations humaines\n\n• Bonnes connaissances des outils informatiques usuels\n\n• Maîtrise du français, allemand et italien niveau B2, anglais un atout\n\nNous vous offrons\n\nUne activité enrichissante au sein d'un environnement dynamique où vous pouvez mettre en valeur vos talents, une formation spécifique à notre mission, des conditions salariales en rapport avec vos compétences.\nTaux d'activité: remplacements\nNature du contrat: Contrat de durée indéterminée\nEntrée en fonction : à convenir\nLieu de travail: Hôpital ophtalmique Jules-Gonin, Lausanne\n\npostuler\n\nFondation Asile des aveugles — Hôpital ophtalmique Jules-Gonin, Lausanne (VD)."
+      },
+      "location": "Lausanne",
+      "canton": "VD",
+      "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1746",
+      "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-19T01:38:52.372Z",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1003",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1746",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "careerSiteUrl": "https://emploi.ophtalmique.ch/",
+      "previousSlugs": [
+        "infirmier-ere-pooliste-ophtalmique-lausanne"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-pooliste-ophtalmique-lausanne"
+        ],
+        "en": [
+          "infirmier-ere-pooliste-ophtalmique-lausanne"
+        ],
+        "de": [
+          "infirmier-ere-pooliste-ophtalmique-lausanne"
+        ]
+      },
+      "firstSeenAt": "2026-08-13T22:29:23.842Z",
+      "salaryMin": 86500,
+      "salaryMax": 120500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 86500,
+          "maxValue": 120500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Lausanne",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T01:38:52.372Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -259,7 +515,9 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T10:50:47.993Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-19T01:38:53.748Z"
     },
     {
       "id": "ophtalmique-52bb3650db41",
@@ -389,351 +647,9 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T10:50:46.858Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ophtalmique-6cd4ed91b4f3",
-      "slug": "socio-educazione-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-      "slugByLocale": {
-        "it": "socio-educazione-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-        "en": "socio-educational-learning-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-        "de": "sozialpadagogisches-lernen-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-        "fr": "apprenti-e-socio-educatif-ophtalmique-lausanne"
-      },
-      "company": "Hôpital ophtalmique Jules-Gonin (Fondation Asile des aveugles)",
-      "companyKey": "ophtalmique",
-      "companyDomain": "ophtalmique.ch",
-      "title": "Apprenti-e socio-éducatif",
-      "titleByLocale": {
-        "it": "Socio-educazione",
-        "en": "Socio-educational learning",
-        "de": "Sozialpädagogisches Lernen",
-        "fr": "Apprenti-e socio-éducatif"
-      },
-      "description": "Fondée à Lausanne en 1843, la Fondation Asile des aveugles inclut l'Hôpital ophtalmique Jules-Gonin, service universitaire d'ophtalmologie, un centre de recherche, le Centre pédagogique pour élèves handicapés de la vue (CPHV), le service social, réadaptation et basse vision et l'établissement médico-social Clair-Soleil.\n\nPlus de 650 collaborateurs se mobilisent chaque jour au service de la santé visuelle pour offrir des prestations de diagnostic, de traitement et d'accompagnement aux personnes atteintes dans leur vision.\n\nNous souhaitons engager notre futur-e apprenti-e socio-éducatif-ve.\n\nApprenti-e socio-éducatif\n\nVotre mission\n\nVous serez formé-e à :\n\n• Soutenir les activités d’animation\n\n• Assurer l’offre et la réalisation des activités d’animation et de loisirs en lien avec le projet d’accompagnement du résident\n\n• Encourager les résidents à participer à la vie sociale et culturelle\n\n• Accompagner les résidents dans les actes de la vie quotidienne\n\n• Promouvoir leur autonomie.\n\nVos atouts\n\n• Intérêt pour la profession et pour les EMS\n\n• Bonnes connaissances du français et capacité de suivre les cours professionnels\n\n• Dynamique, sociable, motivé et orienté service\n\nNous vous offrons\n\nUne formation enrichissante au sein d'un environnement dynamique où vous pourrez acquérir les compétences nécessaires pour obtenir le CFC d'assistant-e socio-éducatif-ve.\n Taux d'activité: 100%\nNature du contrat: Contrat d'apprentissage\nEntrée en fonction: Rentrée d'août 2027\nLieu de travail: EMS Clair Soleil, Ecublens\n\nRenseignements : Madame Céline Néri, 021 694 23 73\n\nMerci de joindre votre dernier bulletin de notes à votre candidature.\n\npostuler\n\nFondation Asile des aveugles — Hôpital ophtalmique Jules-Gonin, Lausanne (VD).",
-      "descriptionByLocale": {
-        "it": "Fondata a Losanna nel 1843, l'Asylum Foundation of the Blind comprende il Jules-Gonin Ophthalmic Hospital, un dipartimento universitario di oftalmologia, un centro di ricerca, il Centre pédagogique pour écoles handicapées de la vue (CPHV), il servizio sociale, riabilitazione e visione bassa e lo stabilimento medico-sociale Clair-Soleil.\n\nPiù di 650 dipendenti lavorano ogni giorno al servizio della salute visiva per offrire servizi di diagnostica, trattamento e accompagnamento a persone con visione.\n\nVogliamo coinvolgere il nostro futuro apprendista socio-educativo.\n\nSocio-educazione\n\nLa tua missione\n\nSarete addestrati a:\n\n• Attività di animazione di supporto\n\n• Assicurare la fornitura e l'attuazione di attività di animazione e svago in relazione al progetto che accompagna il residente\n\n• Incoraggiare i residenti a partecipare alla vita sociale e culturale\n\n• Accompagnamento dei residenti nella vita quotidiana\n\n• Promuovere la loro autonomia.\n\nI vostri beni\n\n• Interessi nella professione e nello SME\n\n• Buona conoscenza del francese e la capacità di prendere corsi professionali\n\n• Dinamica, socievole, motivata e orientata al servizio\n\nVi offriamo\n\nUna formazione arricchente in un ambiente dinamico in cui sarete in grado di acquisire le competenze necessarie per ottenere la SWC come assistente socio-educativo.\nTasso di attività: 100%\nNatura del contratto: contratto di apprendimento\nEntrata in ufficio: Ritorno di agosto 2027\nLuogo di lavoro: EMS Clair Soleil, Ecublens\n\nInformazioni: Ms. Céline Néri, 021 694 23 73\n\nSi prega di allegare la vostra ultima nota alla vostra applicazione.\n\nApplicare\n\nFondazione di asilo per il cieco — Ospedale oftalmico Jules Gonin, Losanna (VD).",
-        "en": "Founded in Lausanne in 1843, the Asylum Foundation of the Blind includes the Jules-Gonin Ophthalmic Hospital, a university department of ophthalmology, a research centre, the Centre pédagogique pour écoles handicapées de la vue (CPHV), the social service, rehabilitation and low vision and the medical-social establishment Clair-Soleil.\n\nMore than 650 employees work every day in the service of visual health to offer diagnostic, treatment and accompaniment services to people with vision.\n\nWe wish to engage our future socio-educational apprentice.\n\nSocio-educational learning\n\nYour Mission\n\nYou will be trained to:\n\n• Support animation activities\n\n• Ensure the provision and implementation of animation and leisure activities in connection with the project accompanying the resident\n\n• Encouraging residents to participate in social and cultural life\n\n• Accompanying residents in everyday life\n\n• Promote their autonomy.\n\nYour assets\n\n• Interest in the profession and EMS\n\n• Good knowledge of French and ability to take professional courses\n\n• Dynamic, sociable, motivated and service oriented\n\nWe offer you\n\nAn enriching training in a dynamic environment where you will be able to acquire the skills needed to obtain the SWC as a socio-educational assistant.\nActivity rate: 100%\nNature of contract: Learning contract\nEntry into office: Return of August 2027\nPlace of work: EMS Clair Soleil, Ecublens\n\nInformation: Ms. Céline Néri, 021 694 23 73\n\nPlease attach your last note to your application.\n\nApply\n\nAsylum Foundation for the Blind — Jules Gonin Ophthalmic Hospital, Lausanne (VD).",
-        "de": "Die 1843 in Lausanne gegründete Asylstiftung der Blinden umfasst das Augenkrankenhaus Jules-Gonin, eine Universitätsabteilung für Augenheilkunde, ein Forschungszentrum, das Centre pédagogique pour écoles handicapées de la vue (CPHV), den Sozialdienst, die Rehabilitation und das Sehvermögen sowie die medizinisch-soziale Einrichtung Clair-Soleil.\n\nMehr als 650 Mitarbeiter arbeiten täglich im Dienste der visuellen Gesundheit, um Diagnostik, Behandlung und Begleitung für Menschen mit Sehvermögen anzubieten.\n\nWir möchten unseren zukünftigen sozialpädagogischen Lehrling engagieren.\n\nSozialpädagogisches Lernen\n\nDeine Mission\n\nSie werden geschult, um:\n\n• Unterstützung von Animationsmaßnahmen\n\n• Gewährleistung der Bereitstellung und Durchführung von Animations- und Freizeitaktivitäten im Zusammenhang mit dem Projekt, das den Bewohner begleitet\n\n• Ermutigung der Bewohner, am sozialen und kulturellen Leben teilzunehmen\n\n• Begleitende Bewohner im Alltag\n\n• Förderung ihrer Autonomie.\n\nIhr Vermögen\n\n• Interesse an Beruf und EMS\n\n• Gute Französischkenntnisse und die Fähigkeit, professionelle Kurse zu belegen\n\n• Dynamisch, sozial, motiviert und serviceorientiert\n\nWir bieten Ihnen\n\nEine bereichernde Ausbildung in einem dynamischen Umfeld, in dem Sie die Fähigkeiten erwerben können, die erforderlich sind, um den SWC als sozialpädagogische Assistentin zu erhalten.\nAktivitätsrate: 100%\nArt des Vertrags: Lernvertrag\nAmtsantritt: Rückkehr vom August 2027\nArbeitsort: EMS Clair Soleil, Ecublens\n\nAngaben: Frau Céline Néri, 021 694 23 73\n\nBitte fügen Sie Ihrem Antrag Ihre letzte Notiz bei.\n\nBeantragen\n\nAsylstiftung für Blinde — Krankenhaus Jules Gonin, Lausanne (VD).",
-        "fr": "Fondée à Lausanne en 1843, la Fondation Asile des aveugles inclut l'Hôpital ophtalmique Jules-Gonin, service universitaire d'ophtalmologie, un centre de recherche, le Centre pédagogique pour élèves handicapés de la vue (CPHV), le service social, réadaptation et basse vision et l'établissement médico-social Clair-Soleil.\n\nPlus de 650 collaborateurs se mobilisent chaque jour au service de la santé visuelle pour offrir des prestations de diagnostic, de traitement et d'accompagnement aux personnes atteintes dans leur vision.\n\nNous souhaitons engager notre futur-e apprenti-e socio-éducatif-ve.\n\nApprenti-e socio-éducatif\n\nVotre mission\n\nVous serez formé-e à :\n\n• Soutenir les activités d’animation\n\n• Assurer l’offre et la réalisation des activités d’animation et de loisirs en lien avec le projet d’accompagnement du résident\n\n• Encourager les résidents à participer à la vie sociale et culturelle\n\n• Accompagner les résidents dans les actes de la vie quotidienne\n\n• Promouvoir leur autonomie.\n\nVos atouts\n\n• Intérêt pour la profession et pour les EMS\n\n• Bonnes connaissances du français et capacité de suivre les cours professionnels\n\n• Dynamique, sociable, motivé et orienté service\n\nNous vous offrons\n\nUne formation enrichissante au sein d'un environnement dynamique où vous pourrez acquérir les compétences nécessaires pour obtenir le CFC d'assistant-e socio-éducatif-ve.\nTaux d'activité: 100%\nNature du contrat: Contrat d'apprentissage\nEntrée en fonction: Rentrée d'août 2027\nLieu de travail: EMS Clair Soleil, Ecublens\n\nRenseignements : Madame Céline Néri, 021 694 23 73\n\nMerci de joindre votre dernier bulletin de notes à votre candidature.\n\npostuler\n\nFondation Asile des aveugles — Hôpital ophtalmique Jules-Gonin, Lausanne (VD)."
-      },
-      "needsRetranslation": false,
-      "location": "Lausanne",
-      "canton": "VD",
-      "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1923",
-      "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-15T10:50:45.292Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1003",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "intern",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1923",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "careerSiteUrl": "https://emploi.ophtalmique.ch/",
-      "previousSlugs": [
-        "apprenti-e-socio-educatif-ophtalmique-lausanne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-e-socio-educatif-ophtalmique-lausanne"
-        ],
-        "en": [
-          "apprenti-e-socio-educatif-ophtalmique-lausanne"
-        ],
-        "de": [
-          "apprenti-e-socio-educatif-ophtalmique-lausanne"
-        ]
-      },
-      "firstSeenAt": "2026-11-13T09:28:03.602Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Lausanne",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T10:50:45.292Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ophtalmique-337e33db4129",
-      "slug": "assistente-per-la-salute-e-la-cura-della-comunita-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-      "slugByLocale": {
-        "it": "assistente-per-la-salute-e-la-cura-della-comunita-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-        "en": "community-health-and-care-assistant-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-        "de": "assistent-e-en-soins-et-sante-communautaire-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-        "fr": "assistant-e-en-soins-et-sante-communautaire-ophtalmique-lausanne"
-      },
-      "company": "Hôpital ophtalmique Jules-Gonin (Fondation Asile des aveugles)",
-      "companyKey": "ophtalmique",
-      "companyDomain": "ophtalmique.ch",
-      "title": "Assistant-e en soins et santé communautaire",
-      "titleByLocale": {
-        "it": "Assistente di cura e salute comunitaria",
-        "en": "Community healthcare assistant",
-        "de": "Assistent-e en soins et santé communautaire",
-        "fr": "Assistant-e en soins et santé communautaire"
-      },
-      "description": "Fondée à Lausanne en 1843, la Fondation Asile des aveugles inclut l'Hôpital ophtalmique Jules-Gonin, service universitaire d'ophtalmologie, un centre de recherche, le Centre pédagogique pour élèves handicapés de la vue (CPHV), le service social, réadaptation et basse vision et l'établissement médico-social Clair-Soleil.\n\nPlus de 650 collaborateurs se mobilisent chaque jour au service de la santé visuelle pour offrir des prestations de diagnostic, de traitement et d'accompagnement aux personnes atteintes dans leur vision.\n\nAfin de compléter notre équipe, nous recherchons un-e\n\nAssistant-e en soins et santé communautaire\n\nVotre mission\n\n• Assurer le bien-être du résident au travers des activités de la vie quotidienne et proposer des adaptations d'offre en soins issues de votre analyse.\n\n• Etre partie prenante de l'accompagnement social et récréatif du résident.\n\n• Effectuer des actes médico-délégués.\n\nVos atouts\n\n• CFC d'assistant/e en soins et santé communautaire\n\n• Maîtrise de la langue française parlée et écrite\n\n• Maîtrise des outils informatiques usuels\n\n• Intérêt pour le travail en gériatrie et/ou expérience dans ce domaine\n\n• Connaissances et/ou formation à la philosophie Humanitude ® un réel atout\n\n• Aptitude à prodiguer des soins de base personnalisés\n\n• Sens aigu de l'interdisciplinarité et de la pluridisciplinarité\n\n• Capacité de réflexion et d'analyse\n\n• Respect et valorisation du travail en équipe\n\nNous vous offrons\n\nUne activité enrichissante au sein d'un environnement dynamique où vous pouvez mettre en valeur vos talents, une formation spécifique à notre mission, des conditions salariales en rapport avec vos compétences.\n Taux d'activité: 80-100%\nNature du contrat: Contrat de durée indéterminée\nEntrée en fonction: A convenir\nLieu de travail: EMS Clair-Soleil, Ecublens\n\npostuler\n\nFondation Asile des aveugles — Hôpital ophtalmique Jules-Gonin, Lausanne (VD).",
-      "descriptionByLocale": {
-        "it": "Fondata a Losanna nel 1843, l'Asylum Foundation for the Blind comprende il Jules-Gonin Ophthalmic Hospital, un dipartimento universitario di oftalmologia, un centro di ricerca, il Centre pédagogique pour épupils handicapés de la vue (CPHV), il servizio sociale, la riabilitazione e la visione bassa e lo stabilimento medico-sociale Clair-Soleil.\n\nPiù di 650 dipendenti lavorano ogni giorno al servizio della salute visiva per offrire servizi di diagnostica, trattamento e accompagnamento a persone con visione.\n\nPer completare il nostro team, stiamo cercando un\n\nAssistente per la salute e la cura della Comunità\n\nLa tua missione\n\n• Per garantire il benessere del residente attraverso le attività della vita quotidiana e proporre adattamenti di cura offerti dalla vostra analisi.\n\n• Partecipa al sostegno sociale e ricreativo del residente.\n\n• Eseguire atti medico-delegati.\n\nI vostri beni\n\n• SWC Community Health and Care Assistant\n\n• Mastery della lingua francese parlata e scritta\n\n• Mastery di strumenti informatici comuni\n\n• Interessi e/o esperienza nel lavoro geriatrico\n\n• Conoscenza e/o formazione filosofica Humanitude ® un vero e proprio asset\n\n• Capacità di fornire cure di base personalizzate\n\n• Senso di interdisciplinarità e multidisciplinarità\n\n• Riflessione e capacità analitiche\n\n• Rispetto e valore del lavoro di squadra\n\nVi offriamo\n\nUn'attività arricchente all'interno di un ambiente dinamico dove è possibile mostrare i vostri talenti, formazione specifica per la nostra missione, condizioni di stipendio relative alle vostre abilità.\nTasso di attività: 80-100%\nNatura del contratto: Contratto di durata indefinita\nEntrata in ufficio: da concordare\nLuogo di lavoro: EMS Clair-Soleil, Ecublens\n\nApplicare\n\nFondazione di asilo per il cieco — Ospedale oftalmico Jules Gonin, Losanna (VD).",
-        "en": "Founded in Lausanne in 1843, the Asylum Foundation for the Blind includes the Jules-Gonin Ophthalmic Hospital, a university department of ophthalmology, a research centre, the Centre pédagogique pour épupils handicapés de la vue (CPHV), the social service, rehabilitation and low vision and the medical-social establishment Clair-Soleil.\n\nMore than 650 employees work every day in the service of visual health to offer diagnostic, treatment and accompaniment services to people with vision.\n\nTo complement our team, we are looking for a\n\nCommunity Health and Care Assistant\n\nYour Mission\n\n• To ensure the well-being of the resident through the activities of daily life and to propose adaptations of care offered from your analysis.\n\n• Be part of the social and recreational support of the resident.\n\n• Perform medico-delegated acts.\n\nYour assets\n\n• SWC Community Health and Care Assistant\n\n• Mastery of the French language spoken and written\n\n• Mastery of common computer tools\n\n• Interest and/or experience in geriatrics work\n\n• Knowledge and/or philosophy training Humanitude ® a real asset\n\n• Ability to provide personalized basic care\n\n• Acute sense of interdisciplinarity and multidisciplinarity\n\n• Reflection and analytical capacity\n\n• Respect and value of teamwork\n\nWe offer you\n\nAn enriching activity within a dynamic environment where you can showcase your talents, specific training for our mission, salary conditions related to your skills.\nActivity rate: 80-100%\nNature of contract: Contract of indefinite duration\nEntry into office: To be agreed\nPlace of work: EMS Clair-Soleil, Ecublens\n\nApply\n\nAsylum Foundation for the Blind — Jules Gonin Ophthalmic Hospital, Lausanne (VD).",
-        "de": "Die 1843 in Lausanne gegründete Asylstiftung für Blinde umfasst das Augenkrankenhaus Jules-Gonin, eine Universitätsabteilung für Augenheilkunde, ein Forschungszentrum, das Centre pédagogique pour épupils handicapés de la vue (CPHV), den Sozialdienst, die Rehabilitation und das Sehvermögen sowie die medizinisch-soziale Einrichtung Clair-Soleil.\n\nMehr als 650 Mitarbeiter arbeiten täglich im Dienste der visuellen Gesundheit, um Diagnostik, Behandlung und Begleitung für Menschen mit Sehvermögen anzubieten.\n\nUm unser Team zu ergänzen, suchen wir eine\n\nCommunity Health und Care Assistant\n\nDeine Mission\n\n• Um das Wohlbefinden des Bewohners durch die Aktivitäten des täglichen Lebens zu gewährleisten und aus Ihrer Analyse angebotene Anpassungen der Pflege vorzuschlagen.\n\n• Seien Sie Teil der sozialen und Freizeitunterstützung des Bewohners.\n\n• Führen Sie medizinisch delegierte Handlungen durch.\n\nIhre Vermögenswerte\n\n• SWC Community Health und Care Assistant\n\n• Beherrschung der französischen Sprache gesprochen und geschrieben\n\n• Beherrschung gemeinsamer Computer-Tools\n\n• Interesse und / oder Erfahrung in der Geriatrie Arbeit\n\n• Wissen und / oder Philosophie Ausbildung Humanitude ® ein echtes Kapital\n\n• Fähigkeit zur personalisierten Grundversorgung\n\n• Akuter Sinn für Interdisziplinarität und Multidisziplinarität\n\n• Reflexions- und Analysefähigkeit\n\n• Respekt und Wert der Teamarbeit\n\nWir bieten Ihnen\n\nEine bereichernde Aktivität in einem dynamischen Umfeld, in dem Sie Ihre Talente, spezifische Schulungen für unsere Mission und Gehaltsbedingungen in Bezug auf Ihre Fähigkeiten präsentieren können.\nAktivitätsrate: 80-100%\nArt des Vertrags: unbefristeter Vertrag\nAmtsantritt: noch zu vereinbaren\nArbeitsort: EMS Clair-Soleil, Ecublens\n\nBeantragen\n\nAsylstiftung für Blinde — Krankenhaus Jules Gonin, Lausanne (VD).",
-        "fr": "Fondée à Lausanne en 1843, la Fondation Asile des aveugles inclut l'Hôpital ophtalmique Jules-Gonin, service universitaire d'ophtalmologie, un centre de recherche, le Centre pédagogique pour élèves handicapés de la vue (CPHV), le service social, réadaptation et basse vision et l'établissement médico-social Clair-Soleil.\n\nPlus de 650 collaborateurs se mobilisent chaque jour au service de la santé visuelle pour offrir des prestations de diagnostic, de traitement et d'accompagnement aux personnes atteintes dans leur vision.\n\nAfin de compléter notre équipe, nous recherchons un-e\n\nAssistant-e en soins et santé communautaire\n\nVotre mission\n\n• Assurer le bien-être du résident au travers des activités de la vie quotidienne et proposer des adaptations d'offre en soins issues de votre analyse.\n\n• Etre partie prenante de l'accompagnement social et récréatif du résident.\n\n• Effectuer des actes médico-délégués.\n\nVos atouts\n\n• CFC d'assistant/e en soins et santé communautaire\n\n• Maîtrise de la langue française parlée et écrite\n\n• Maîtrise des outils informatiques usuels\n\n• Intérêt pour le travail en gériatrie et/ou expérience dans ce domaine\n\n• Connaissances et/ou formation à la philosophie Humanitude ® un réel atout\n\n• Aptitude à prodiguer des soins de base personnalisés\n\n• Sens aigu de l'interdisciplinarité et de la pluridisciplinarité\n\n• Capacité de réflexion et d'analyse\n\n• Respect et valorisation du travail en équipe\n\nNous vous offrons\n\nUne activité enrichissante au sein d'un environnement dynamique où vous pouvez mettre en valeur vos talents, une formation spécifique à notre mission, des conditions salariales en rapport avec vos compétences.\nTaux d'activité: 80-100%\nNature du contrat: Contrat de durée indéterminée\nEntrée en fonction: A convenir\nLieu de travail: EMS Clair-Soleil, Ecublens\n\npostuler\n\nFondation Asile des aveugles — Hôpital ophtalmique Jules-Gonin, Lausanne (VD)."
-      },
-      "location": "Lausanne",
-      "canton": "VD",
-      "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1888",
-      "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-15T10:50:43.704Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1003",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "junior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1888",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "careerSiteUrl": "https://emploi.ophtalmique.ch/",
-      "previousSlugs": [
-        "assistant-e-en-soins-et-sante-communautaire-ophtalmique-lausanne",
-        "assistente-di-cura-e-salute-comunitaria-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-        "community-healthcare-assistant-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "assistant-e-en-soins-et-sante-communautaire-ophtalmique-lausanne",
-          "assistente-di-cura-e-salute-comunitaria-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne"
-        ],
-        "en": [
-          "community-healthcare-assistant-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne"
-        ],
-        "de": [
-          "assistant-e-en-soins-et-sante-communautaire-ophtalmique-lausanne"
-        ]
-      },
-      "firstSeenAt": "2026-08-11T22:12:19.023Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Lausanne",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T10:50:43.704Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ophtalmique-906f74c3c81a",
-      "slug": "infermiere-da-piscina-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-      "slugByLocale": {
-        "it": "infermiere-da-piscina-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-        "en": "poolist-nurse-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-        "de": "poolist-krankenschwester-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-        "fr": "infirmier-ere-pooliste-ophtalmique-lausanne"
-      },
-      "company": "Hôpital ophtalmique Jules-Gonin (Fondation Asile des aveugles)",
-      "companyKey": "ophtalmique",
-      "companyDomain": "ophtalmique.ch",
-      "title": "Infirmier-ère pooliste",
-      "titleByLocale": {
-        "it": "Infermiere da piscina",
-        "en": "Poolist nurse",
-        "de": "Poolist Krankenschwester",
-        "fr": "Infirmier-ère pooliste"
-      },
-      "description": "Fondée à Lausanne en 1843, la Fondation Asile des aveugles inclut l'Hôpital ophtalmique Jules-Gonin, service universitaire d'ophtalmologie, un centre de recherche, le Centre pédagogique pour élèves handicapés de la vue (CPHV), le service social, réadaptation et basse vision et l'établissement médico-social Clair-Soleil.\n\nPlus de 670 collaborateurs se mobilisent chaque jour au service de la santé visuelle pour offrir des prestations de diagnostic, de traitement et d'accompagnement aux personnes atteintes dans leur vision.\n\nAfin de compléter notre équipe (24/24h et 7/7 j), nous recherchons un-e\n\nInfirmier-ère pooliste\n\nVotre mission\n\n• Prendre en soin et assurer l'accompagnement des patients-es et leurs proches, y compris en pédiatrie, en ambulatoire et en hospitalisations\n\n• Contribuer et promouvoir un travail interprofessionnel, des soins intégrés et individualisés\n\n• Développer les soins infirmiers, les soins ophtalmiques et contribuer à la promotion d'une pratique basée sur des preuves\n\n• Valoriser l'évaluation clinique, l'éducation thérapeutique et développer le rôle autonome\n\nVos atouts\n\n• Bachelor of Science HES-SO en soins infirmiers ou titre jugé équivalent (avec reconnaissance Croix-Rouge)\n\n• Expérience professionnelle dans un service de soins aigus, pédiatrie un atout\n\n• Aptitude à travailler de manière autonome et en équipe\n\n• Capacité de décision et d'analyse, bonne gestion du stress\n\n• Sens de l'observation et des relations humaines\n\n• Bonnes connaissances des outils informatiques usuels\n\n• Maîtrise du français, allemand et italien niveau B2, anglais un atout\n\nNous vous offrons\n\nUne activité enrichissante au sein d'un environnement dynamique où vous pouvez mettre en valeur vos talents, une formation spécifique à notre mission, des conditions salariales en rapport avec vos compétences.\n Taux d'activité: remplacements\nNature du contrat: Contrat de durée indéterminée\nEntrée en fonction : à convenir\nLieu de travail: Hôpital ophtalmique Jules-Gonin, Lausanne\n\npostuler\n\nFondation Asile des aveugles — Hôpital ophtalmique Jules-Gonin, Lausanne (VD).",
-      "descriptionByLocale": {
-        "it": "Fondata a Losanna nel 1843, l'Asylum Foundation for the Blind comprende il Jules-Gonin Ophthalmic Hospital, un dipartimento universitario di oftalmologia, un centro di ricerca, il Centre pédagogique pour épupils handicapés de la vue (CPHV), il servizio sociale, la riabilitazione e la visione bassa e lo stabilimento medico-sociale Clair-Soleil.\n\nPiù di 670 dipendenti lavorano quotidianamente nel reparto di salute visiva per fornire servizi di diagnostica, trattamento e supporto alle persone con visione.\n\nPer completare il nostro team (24/24h e 7/7j), stiamo cercando un\n\nInfermiere da piscina\n\nLa tua missione\n\n• Cura e supporto per i pazienti e i loro parenti, tra cui pediatrico, ambulatori e ricovero\n\n• Contribuire e promuovere il lavoro interprofessionale, la cura integrata e individualizzata\n\n• Sviluppare l'allattamento, la cura degli occhi e contribuire a promuovere la pratica basata sulle prove\n\n• Promuovere la valutazione clinica, l'educazione terapeutica e sviluppare il ruolo autonomo\n\nI vostri beni\n\n• Bachelor of Science HES-SO in titolo infermieristico o equivalente (con il riconoscimento della Croce Rossa)\n\n• Esperienza professionale nella cura acuta, pediatrica un bene\n\n• Capacità di lavorare in modo indipendente e come squadra\n\n• Capacità decisionale e di analisi, buona gestione dello stress\n\n• Senso di osservazione e relazioni umane\n\n• Buona conoscenza degli strumenti informatici comuni\n\n• Mastery di francese, tedesco e italiano livello B2, inglese un bene\n\nVi offriamo\n\nUn'attività arricchente all'interno di un ambiente dinamico dove è possibile mostrare i vostri talenti, formazione specifica per la nostra missione, condizioni di stipendio relative alle vostre abilità.\nTassi di attività: sostituzioni\nNatura del contratto: Contratto di durata indefinita\nEntrata in ufficio: da concordare\nLuogo di lavoro: Jules Gonin Ophthalmic Hospital, Losanna\n\nApplicare\n\nFondazione di asilo per il cieco — Ospedale oftalmico Jules Gonin, Losanna (VD).",
-        "en": "Founded in Lausanne in 1843, the Asylum Foundation for the Blind includes the Jules-Gonin Ophthalmic Hospital, a university department of ophthalmology, a research centre, the Centre pédagogique pour épupils handicapés de la vue (CPHV), the social service, rehabilitation and low vision and the medical-social establishment Clair-Soleil.\n\nMore than 670 employees work daily in the visual health department to provide diagnostic, treatment and support services to people with vision.\n\nIn order to complete our team (24/24h and 7/7j), we are looking for a\n\nPoolist nurse\n\nYour Mission\n\n• Care and support for patients and their relatives, including paediatrics, outpatients and hospitalizations\n\n• Contribute and promote interprofessional work, integrated and individualized care\n\n• Develop nursing, eye care and help promote evidence-based practice\n\n• Promote clinical evaluation, therapeutic education and develop the autonomous role\n\nYour assets\n\n• Bachelor of Science HES-SO in Nursing or equivalent title (with Red Cross recognition)\n\n• Professional experience in acute care, pediatrics an asset\n\n• Ability to work independently and as a team\n\n• Decision-making and analysis capacity, good stress management\n\n• Sense of observation and human relations\n\n• Good knowledge of common computer tools\n\n• Mastery of French, German and Italian level B2, English an asset\n\nWe offer you\n\nAn enriching activity within a dynamic environment where you can showcase your talents, specific training for our mission, salary conditions related to your skills.\nActivity rates: replacements\nNature of contract: Contract of indefinite duration\nEntry into office: to be agreed\nWorkplace: Jules Gonin Ophthalmic Hospital, Lausanne\n\nApply\n\nAsylum Foundation for the Blind — Jules Gonin Ophthalmic Hospital, Lausanne (VD).",
-        "de": "Die 1843 in Lausanne gegründete Asylstiftung für Blinde umfasst das Augenkrankenhaus Jules-Gonin, eine Universitätsabteilung für Augenheilkunde, ein Forschungszentrum, das Centre pédagogique pour épupils handicapés de la vue (CPHV), den Sozialdienst, die Rehabilitation und das Sehvermögen sowie die medizinisch-soziale Einrichtung Clair-Soleil.\n\nMehr als 670 Mitarbeiter arbeiten täglich in der Abteilung für visuelle Gesundheit, um Diagnose-, Behandlungs- und Unterstützungsdienste für Menschen mit Sehvermögen bereitzustellen.\n\nUm unser Team (24/24h und 7/7j) zu vervollständigen, suchen wir eine\n\nPoolist Krankenschwester\n\nDeine Mission\n\n• Betreuung und Unterstützung für Patienten und ihre Angehörigen, einschließlich Kinderheilkunde, ambulante Patienten und Krankenhausaufenthalte\n\n• Beitrag und Förderung interprofessioneller Arbeit, integrierter und individueller Betreuung\n\n• Entwicklung von Pflege, Augenpflege und Unterstützung der evidenzbasierten Praxis\n\n• Förderung der klinischen Bewertung, therapeutische Ausbildung und Entwicklung der autonomen Rolle\n\nIhre Vermögenswerte\n\n• Bachelor of Science HES-SO in Pflege oder gleichwertiger Titel (mit Anerkennung des Roten Kreuzes)\n\n• Berufserfahrung in der Akutpflege, Pädiatrie ein Asset\n\n• Fähigkeit, selbstständig und als Team zu arbeiten\n\n• Entscheidungs- und Analysefähigkeit, gutes Stressmanagement\n\n• Sinn für Beobachtung und menschliche Beziehungen\n\n• Gute Kenntnisse der gängigen Computer-Tools\n\n• Beherrschung der französischen, deutschen und italienischen Ebene B2, Englisch ein Asset\n\nWir bieten Ihnen\n\nEine bereichernde Aktivität in einem dynamischen Umfeld, in dem Sie Ihre Talente, spezifische Schulungen für unsere Mission und Gehaltsbedingungen in Bezug auf Ihre Fähigkeiten präsentieren können.\nAktivitätsrate: Ersatz\nArt des Vertrags: unbefristeter Vertrag\nAmtsantritt: noch zu vereinbaren\nArbeitsplatz: Jules Gonin Ophthalmic Hospital, Lausanne\n\nBeantragen\n\nAsylstiftung für Blinde — Krankenhaus Jules Gonin, Lausanne (VD).",
-        "fr": "Fondée à Lausanne en 1843, la Fondation Asile des aveugles inclut l'Hôpital ophtalmique Jules-Gonin, service universitaire d'ophtalmologie, un centre de recherche, le Centre pédagogique pour élèves handicapés de la vue (CPHV), le service social, réadaptation et basse vision et l'établissement médico-social Clair-Soleil.\n\nPlus de 670 collaborateurs se mobilisent chaque jour au service de la santé visuelle pour offrir des prestations de diagnostic, de traitement et d'accompagnement aux personnes atteintes dans leur vision.\n\nAfin de compléter notre équipe (24/24h et 7/7 j), nous recherchons un-e\n\nInfirmier-ère pooliste\n\nVotre mission\n\n• Prendre en soin et assurer l'accompagnement des patients-es et leurs proches, y compris en pédiatrie, en ambulatoire et en hospitalisations\n\n• Contribuer et promouvoir un travail interprofessionnel, des soins intégrés et individualisés\n\n• Développer les soins infirmiers, les soins ophtalmiques et contribuer à la promotion d'une pratique basée sur des preuves\n\n• Valoriser l'évaluation clinique, l'éducation thérapeutique et développer le rôle autonome\n\nVos atouts\n\n• Bachelor of Science HES-SO en soins infirmiers ou titre jugé équivalent (avec reconnaissance Croix-Rouge)\n\n• Expérience professionnelle dans un service de soins aigus, pédiatrie un atout\n\n• Aptitude à travailler de manière autonome et en équipe\n\n• Capacité de décision et d'analyse, bonne gestion du stress\n\n• Sens de l'observation et des relations humaines\n\n• Bonnes connaissances des outils informatiques usuels\n\n• Maîtrise du français, allemand et italien niveau B2, anglais un atout\n\nNous vous offrons\n\nUne activité enrichissante au sein d'un environnement dynamique où vous pouvez mettre en valeur vos talents, une formation spécifique à notre mission, des conditions salariales en rapport avec vos compétences.\nTaux d'activité: remplacements\nNature du contrat: Contrat de durée indéterminée\nEntrée en fonction : à convenir\nLieu de travail: Hôpital ophtalmique Jules-Gonin, Lausanne\n\npostuler\n\nFondation Asile des aveugles — Hôpital ophtalmique Jules-Gonin, Lausanne (VD)."
-      },
-      "location": "Lausanne",
-      "canton": "VD",
-      "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1746",
-      "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-15T10:50:41.608Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1003",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1746",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "careerSiteUrl": "https://emploi.ophtalmique.ch/",
-      "previousSlugs": [
-        "infirmier-ere-pooliste-ophtalmique-lausanne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-pooliste-ophtalmique-lausanne"
-        ],
-        "en": [
-          "infirmier-ere-pooliste-ophtalmique-lausanne"
-        ],
-        "de": [
-          "infirmier-ere-pooliste-ophtalmique-lausanne"
-        ]
-      },
-      "firstSeenAt": "2026-08-13T22:29:23.842Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Lausanne",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T10:50:41.608Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ophtalmique-0d4dbc86c23b",
-      "slug": "assistente-sanitario-o-caregiver-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-      "slugByLocale": {
-        "it": "assistente-sanitario-o-caregiver-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-        "en": "health-assistant-or-caregiver-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-        "de": "gesundheitsassistent-oder-pfleger-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne",
-        "fr": "auxiliaire-de-sante-ou-aide-soignant-e-ophtalmique-lausanne"
-      },
-      "company": "Hôpital ophtalmique Jules-Gonin (Fondation Asile des aveugles)",
-      "companyKey": "ophtalmique",
-      "companyDomain": "ophtalmique.ch",
-      "title": "Auxiliaire de santé ou aide-soignant-e",
-      "titleByLocale": {
-        "it": "Assistente sanitario o caregiver",
-        "en": "Health assistant or caregiver",
-        "de": "Gesundheitsassistent oder -pfleger",
-        "fr": "Auxiliaire de santé ou aide-soignant-e"
-      },
-      "description": "Fondée à Lausanne en 1843, la Fondation Asile des aveugles inclut l'Hôpital ophtalmique Jules-Gonin, service universitaire d'ophtalmologie, un centre de recherche, le Centre pédagogique pour élèves handicapés de la vue (CPHV), le service social, réadaptation et basse vision et l'établissement médico-social Clair-Soleil.\n\nPlus de 600 collaborateurs se mobilisent chaque jour au service de la santé visuelle pour offrir des prestations de diagnostic, de traitement et d'accompagnement aux personnes atteintes dans leur vision.\n\nAfin de compléter notre équipe, nous recherchons un-e\n\nAuxiliaire de santé ou aide-soignant-e\n\nVotre mission\n\n• Prodiguer des soins de base et accompagner les résidents dans les activités de la vie quotidienne et/ou des actes médico-délégués ;\n\n• Guider les personnes âgées atteintes dans leur santé visuelle ;\n\n• Participer à des projets d'accompagnement en interdisciplinarité ;\n\n• Prendre soin de l'environnement du résident et veiller à son confort.\n\nVos atouts\n\n• Certificat d'auxiliaire de santé de la Croix-Rouge impératif, diplôme d'aide soignant-e ou AFP d'aide en soins et accompagnement\n\n• Une première expérience professionnelle réussie d'au moins 6 mois en EMS\n\n• Qualité d'écoute et bienveillance\n\n• Aptitude à travailler en équipe ainsi que de manière autonome\n\n• Rigueur et fiabilité\n\n• Aisance avec l'informatique\n\n• Bonne maîtrise de la langue française.\n\nNous vous offrons\n\nUne activité enrichissante au sein d'un environnement dynamique où vous pouvez mettre en valeur vos talents, une formation spécifique à notre mission, des conditions salariales en rapport avec vos compétences.\n Nature du contrat: Contrat de durée indéterminée\nTaux d'occupation : 80%-100%\nEntrée en fonction: A convenir\nLieu de travail: EMS Clair Soleil, Ecublens\n\nMerci de postuler exclusivement via notre site internet.\n\npostuler\n\nFondation Asile des aveugles — Hôpital ophtalmique Jules-Gonin, Lausanne (VD).",
-      "descriptionByLocale": {
-        "it": "Fondata a Losanna nel 1843, l'Asylum Foundation for the Blind comprende il Jules-Gonin Ophthalmic Hospital, un dipartimento universitario di oftalmologia, un centro di ricerca, il Centre pédagogique pour épupils handicapés de la vue (CPHV), il servizio sociale, la riabilitazione e la visione bassa e lo stabilimento medico-sociale Clair-Soleil.\n\nPiù di 600 dipendenti lavorano ogni giorno al servizio della salute visiva per offrire servizi di diagnostica, trattamento e supporto alle persone con visione.\n\nPer completare il nostro team, stiamo cercando un\n\nAssistente sanitario o caregiver\n\nLa tua missione\n\n• Fornire assistenza di base e accompagnare i residenti nelle attività di vita quotidiana e/o atti medici-delegati;\n\n• Guidare le persone anziane nella loro salute visiva;\n\n• Partecipazione a progetti di sostegno interdisciplinare;\n\n• Prendere cura dell'ambiente del residente e garantire il suo comfort.\n\nI vostri beni\n\n• Certificato di assistente medico dell'imperativo della Croce Rossa, diploma di assistenza medica o AFP di assistenza in assistenza e accompagnamento\n\n• Una prima esperienza professionale di successo di almeno 6 mesi in EMS\n\n• Ascolto qualità e benevolenza\n\n• Capacità di lavorare come squadra e indipendentemente\n\n• Rigor e affidabilità\n\n• Accesso all'IT\n\n• Buon comando della lingua francese.\n\nVi offriamo\n\nUn'attività arricchente all'interno di un ambiente dinamico dove è possibile mostrare i vostri talenti, formazione specifica per la nostra missione, condizioni di stipendio relative alle vostre abilità.\nNatura del contratto: Contratto di durata indefinita\nTasso di occupazione: 80%-100%\nEntrata in ufficio: da concordare\nLuogo di lavoro: EMS Clair Soleil, Ecublens\n\nSi prega di applicare esclusivamente tramite il nostro sito web.\n\nApplicare\n\nFondazione di asilo per il cieco — Ospedale oftalmico Jules Gonin, Losanna (VD).",
-        "en": "Founded in Lausanne in 1843, the Asylum Foundation for the Blind includes the Jules-Gonin Ophthalmic Hospital, a university department of ophthalmology, a research centre, the Centre pédagogique pour épupils handicapés de la vue (CPHV), the social service, rehabilitation and low vision and the medical-social establishment Clair-Soleil.\n\nMore than 600 employees work every day in the service of visual health to offer diagnostic, treatment and support services to people with vision.\n\nTo complement our team, we are looking for a\n\nHealth assistant or caregiver\n\nYour Mission\n\n• Providing basic care and accompanying residents in the activities of daily life and/or medical-delegated acts;\n\n• To guide elderly people in their visual health;\n\n• Participate in interdisciplinarity support projects;\n\n• Take care of the resident's environment and ensure its comfort.\n\nYour assets\n\n• Certificate of medical assistant of the Red Cross imperative, diploma of medical assistance or AFP of assistance in care and accompaniment\n\n• A first successful professional experience of at least 6 months in EMS\n\n• Listening quality and benevolence\n\n• Ability to work as a team and independently\n\n• Rigor and reliability\n\n• Access to IT\n\n• Good command of the French language.\n\nWe offer you\n\nAn enriching activity within a dynamic environment where you can showcase your talents, specific training for our mission, salary conditions related to your skills.\nNature of contract: Contract of indefinite duration\nOccupancy rate: 80%-100%\nEntry into office: To be agreed\nPlace of work: EMS Clair Soleil, Ecublens\n\nPlease apply exclusively via our website.\n\nApply\n\nAsylum Foundation for the Blind — Jules Gonin Ophthalmic Hospital, Lausanne (VD).",
-        "de": "Die 1843 in Lausanne gegründete Asylstiftung für Blinde umfasst das Augenkrankenhaus Jules-Gonin, eine Universitätsabteilung für Augenheilkunde, ein Forschungszentrum, das Centre pédagogique pour épupils handicapés de la vue (CPHV), den Sozialdienst, die Rehabilitation und das Sehvermögen sowie die medizinisch-soziale Einrichtung Clair-Soleil.\n\nMehr als 600 Mitarbeiter arbeiten täglich im Dienste der visuellen Gesundheit, um Diagnose-, Behandlungs- und Unterstützungsdienste für Menschen mit Sehvermögen anzubieten.\n\nUm unser Team zu ergänzen, suchen wir eine\n\nGesundheitsassistent oder -pfleger\n\nDeine Mission\n\n• Bereitstellung von Grundversorgung und Begleitung der Bewohner in den Aktivitäten des täglichen Lebens und / oder medizinisch delegierte Handlungen;\n\n• Ältere Menschen in ihrer visuellen Gesundheit zu führen;\n\n• Teilnahme an Projekten zur Unterstützung der Interdisziplinarität;\n\n• Achten Sie auf die Umgebung des Bewohners und sorgen Sie für seinen Komfort.\n\nIhre Vermögenswerte\n\n• Bescheinigung des medizinischen Assistenten des Roten Kreuzes, Diplom der medizinischen Hilfe oder AFP der Hilfe in der Pflege und Begleitung\n\n• Erste erfolgreiche Berufserfahrung von mindestens 6 Monaten in EMS\n\n• Qualität und Wohlwollen des Zuhörens\n\n• Fähigkeit, als Team und unabhängig zu arbeiten\n\n• Strenge und Zuverlässigkeit\n\n• Zugang zur IT\n\n• Beherrschung der französischen Sprache.\n\nWir bieten Ihnen\n\nEine bereichernde Aktivität in einem dynamischen Umfeld, in dem Sie Ihre Talente, spezifische Schulungen für unsere Mission und Gehaltsbedingungen in Bezug auf Ihre Fähigkeiten präsentieren können.\nArt des Vertrags: unbefristeter Vertrag\nBelegungsquote: 80%-100%\nAmtsantritt: noch zu vereinbaren\nArbeitsort: EMS Clair Soleil, Ecublens\n\nBitte bewerben Sie sich ausschließlich über unsere Website.\n\nBeantragen\n\nAsylstiftung für Blinde — Krankenhaus Jules Gonin, Lausanne (VD).",
-        "fr": "Fondée à Lausanne en 1843, la Fondation Asile des aveugles inclut l'Hôpital ophtalmique Jules-Gonin, service universitaire d'ophtalmologie, un centre de recherche, le Centre pédagogique pour élèves handicapés de la vue (CPHV), le service social, réadaptation et basse vision et l'établissement médico-social Clair-Soleil.\n\nPlus de 600 collaborateurs se mobilisent chaque jour au service de la santé visuelle pour offrir des prestations de diagnostic, de traitement et d'accompagnement aux personnes atteintes dans leur vision.\n\nAfin de compléter notre équipe, nous recherchons un-e\n\nAuxiliaire de santé ou aide-soignant-e\n\nVotre mission\n\n• Prodiguer des soins de base et accompagner les résidents dans les activités de la vie quotidienne et/ou des actes médico-délégués ;\n\n• Guider les personnes âgées atteintes dans leur santé visuelle ;\n\n• Participer à des projets d'accompagnement en interdisciplinarité ;\n\n• Prendre soin de l'environnement du résident et veiller à son confort.\n\nVos atouts\n\n• Certificat d'auxiliaire de santé de la Croix-Rouge impératif, diplôme d'aide soignant-e ou AFP d'aide en soins et accompagnement\n\n• Une première expérience professionnelle réussie d'au moins 6 mois en EMS\n\n• Qualité d'écoute et bienveillance\n\n• Aptitude à travailler en équipe ainsi que de manière autonome\n\n• Rigueur et fiabilité\n\n• Aisance avec l'informatique\n\n• Bonne maîtrise de la langue française.\n\nNous vous offrons\n\nUne activité enrichissante au sein d'un environnement dynamique où vous pouvez mettre en valeur vos talents, une formation spécifique à notre mission, des conditions salariales en rapport avec vos compétences.\nNature du contrat: Contrat de durée indéterminée\nTaux d'occupation : 80%-100%\nEntrée en fonction: A convenir\nLieu de travail: EMS Clair Soleil, Ecublens\n\nMerci de postuler exclusivement via notre site internet.\n\npostuler\n\nFondation Asile des aveugles — Hôpital ophtalmique Jules-Gonin, Lausanne (VD)."
-      },
-      "location": "Lausanne",
-      "canton": "VD",
-      "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1918",
-      "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:40:03.239Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1003",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1918",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "careerSiteUrl": "https://emploi.ophtalmique.ch/",
-      "previousSlugs": [
-        "auxiliaire-de-sante-ou-aide-soignant-e-ophtalmique-lausanne",
-        "auxiliaire-de-sante-ou-aide-soignant-e-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "auxiliaire-de-sante-ou-aide-soignant-e-ophtalmique-lausanne",
-          "auxiliaire-de-sante-ou-aide-soignant-e-hopital-ophtalmique-jules-gonin-fondation-asile-des-aveugles-lausanne"
-        ],
-        "en": [
-          "auxiliaire-de-sante-ou-aide-soignant-e-ophtalmique-lausanne"
-        ],
-        "de": [
-          "auxiliaire-de-sante-ou-aide-soignant-e-ophtalmique-lausanne"
-        ]
-      },
-      "firstSeenAt": "2026-10-23T09:39:46.389Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Lausanne",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:40:03.239Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-15T10:50:51.583Z"
+      "crawlerMissAt": "2026-12-19T01:38:53.748Z"
     }
   ]
 }

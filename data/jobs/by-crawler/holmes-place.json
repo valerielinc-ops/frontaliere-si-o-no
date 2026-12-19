@@ -1,7 +1,7 @@
 {
   "crawlerKey": "holmes-place",
-  "assembledAt": "2026-12-15T12:00:25.837Z",
-  "runId": "179731289732883116",
+  "assembledAt": "2026-12-19T01:41:03.616Z",
+  "runId": "179763469029960578",
   "jobs": [
     {
       "id": "holmes-place-2936eefd975e",
@@ -34,7 +34,7 @@
       "url": "https://www.holmesplace.ch/jobs/jel-personal-trainer-m-f-d/",
       "source": "Holmes Place Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T12:00:18.287Z",
+      "crawledAt": "2026-12-19T01:40:52.998Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
@@ -76,7 +76,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T12:00:18.287Z",
+      "validThrough": "2027-01-18T01:40:52.998Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -110,7 +110,7 @@
       "url": "https://www.holmesplace.ch/jobs/jel-rezeptionist-m-f-d/",
       "source": "Holmes Place Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T12:00:18.284Z",
+      "crawledAt": "2026-12-19T01:40:52.989Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
@@ -152,7 +152,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T12:00:18.284Z",
+      "validThrough": "2027-01-18T01:40:52.989Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -186,7 +186,7 @@
       "url": "https://www.holmesplace.ch/jobs/jel-gruppenfitness-instruktor-m-f-d/",
       "source": "Holmes Place Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T12:00:18.271Z",
+      "crawledAt": "2026-12-19T01:40:52.963Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
@@ -232,7 +232,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T12:00:18.271Z",
+      "validThrough": "2027-01-18T01:40:52.963Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -266,7 +266,7 @@
       "url": "https://www.holmesplace.ch/jobs/gen-fitness-manager-m-f-d/",
       "source": "Holmes Place Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T12:00:18.245Z",
+      "crawledAt": "2026-12-19T01:40:52.918Z",
       "addressLocality": "Oberrieden",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 97",
@@ -308,7 +308,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-14T12:00:18.245Z",
+      "validThrough": "2027-01-18T01:40:52.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -342,7 +342,7 @@
       "url": "https://www.holmesplace.ch/jobs/see-ernaehrungscoach-m-f-d/",
       "source": "Holmes Place Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T12:00:18.236Z",
+      "crawledAt": "2026-12-19T01:40:52.902Z",
       "addressLocality": "Oberrieden",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 97",
@@ -384,7 +384,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-14T12:00:18.236Z",
+      "validThrough": "2027-01-18T01:40:52.902Z",
       "validThroughSource": "last-observed-window"
     }
   ]

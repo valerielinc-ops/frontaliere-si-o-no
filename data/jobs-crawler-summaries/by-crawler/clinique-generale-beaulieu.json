@@ -1,7 +1,7 @@
 {
   "key": "clinique-generale-beaulieu",
   "label": "Clinique Générale-Beaulieu",
-  "generatedAt": "2026-12-15T11:07:18.282Z",
+  "generatedAt": "2026-12-19T01:40:22.375Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -13,16 +13,17 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 405206,
-  "avgDurationMs": 405206,
+  "durationMs": 26773,
+  "avgDurationMs": 26773,
   "durationHistory": [
-    405206
+    26773
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "clinique-generale-beaulieu-3e05652c5398",
       "slug": "segretario-a-medico-in-oncologia-ambulatoriale-clinique-generale-beaulieu-geneve",
@@ -37,7 +38,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000166387589-secretaire-medical-e-en-oncologie-ambulatoire",
       "source": "Clinique Générale-Beaulieu Dedicated Parser (SMN clinic=CGB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T11:00:33.215Z",
+      "crawledAt": "2026-12-19T01:39:55.195Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -53,24 +54,23 @@
       "datePosted": "2026-12-10T07:56:36.176Z",
       "postedDate": "2026-12-10T07:56:36.176Z",
       "postingDateSource": "reported",
+      "firstSeenAt": "2026-12-15T11:00:33.215Z",
       "salaryMin": 86500,
       "salaryMax": 120500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T11:00:33.215Z",
+      "validThrough": "2027-03-11T01:39:55.195Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T11:00:33.215Z",
-      "_qualityScore": 97,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
-        "richness": 22,
+        "richness": 18,
         "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }
