@@ -197,13 +197,13 @@ async function fetchJobListings() {
 
   const headers = { Accept: 'application/json', 'User-Agent': DESKTOP_UA };
   const listings = [];
+  const seenIds = new Set();
   let total = null;
   let scanned = 0;
   let complete = false;
 
   for (let page = 0; page < ORC_MAX_PAGES; page += 1) {
     const offset = page * ORC_PAGE_SIZE;
-    if (offset >= total) break;
 
     const url = buildOrcUrl(offset);
     let payload;
@@ -243,11 +243,16 @@ async function fetchJobListings() {
 
     for (const req of reqs) {
       scanned += 1;
-      if (!isSwissRequisition(req)) continue;
-
       const id = String(req.Id || '').trim();
+      if (!id) throw new Error(`Hermès Oracle requisition at offset=${offset} has no stable ID.`);
+      if (seenIds.has(id)) {
+        throw new Error(`Hermès Oracle repeated requisition ${id} while paginating at offset=${offset}.`);
+      }
+      seenIds.add(id);
+
+      if (!isSwissRequisition(req)) continue;
       const title = normalizeSpace(req.Title || '');
-      if (!id || !title) continue;
+      if (!title) throw new Error(`Hermès Swiss requisition ${id} has no title.`);
 
       listings.push({
         jobReqId: id,

@@ -273,7 +273,10 @@ async function fetchJobRequisitionDetail(id) {
   const finder = `ById;Id=%22${id}%22,siteNumber=${SITE_NUMBER}`;
   const url = `${ORACLE_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?onlyData=true&expand=all&finder=${finder}`;
   const data = await fetchJson(url, { headers: ORACLE_HEADERS });
-  return data?.items?.[0] || null;
+  if (!Array.isArray(data?.items) || !data.items[0] || typeof data.items[0] !== 'object') {
+    throw new Error(`État de Vaud Oracle detail response for requisition ${id} has no detail record.`);
+  }
+  return data.items[0];
 }
 
 /**
@@ -281,6 +284,7 @@ async function fetchJobRequisitionDetail(id) {
  */
 async function fetchAllRequisitions() {
   const all = [];
+  const seenIds = new Set();
   let offset = 0;
   let totalCount = null;
   for (let page = 0; page < MAX_PAGES; page += 1) {
@@ -295,6 +299,19 @@ async function fetchAllRequisitions() {
         `État de Vaud Oracle page at offset=${offset} returned ${requisitions.length} requisitions; `
         + `expected ${Math.max(0, expectedPageSize)} for TotalJobsCount=${totalCount}.`,
       );
+    }
+    const pageIds = new Set();
+    for (const requisition of requisitions) {
+      const id = String(requisition?.Id || '').trim();
+      const title = normalizeSpace(requisition?.Title || '');
+      if (!id || !title) {
+        throw new Error(`État de Vaud requisition at offset=${offset} is missing its stable ID or title.`);
+      }
+      if (pageIds.has(id) || seenIds.has(id)) {
+        throw new Error(`État de Vaud Oracle repeated requisition ${id} while paginating at offset=${offset}.`);
+      }
+      pageIds.add(id);
+      seenIds.add(id);
     }
     all.push(...requisitions);
     if (all.length === totalCount) return all;
@@ -334,14 +351,11 @@ export async function fetchAllEtatDeVaudJobs() {
   for (const req of requisitions) {
     const id = String(req?.Id || '').trim();
     const title = normalizeSpace(req?.Title || '');
-    if (!id || !title) continue;
-
-    let detail = null;
-    try {
-      detail = await fetchJobRequisitionDetail(id);
-    } catch (err) {
-      console.warn(`   ⚠️ Detail fetch failed for requisition ${id}: ${err?.message || err}`);
+    if (!id || !title) {
+      throw new Error('État de Vaud requisition is missing its stable ID or title.');
     }
+
+    const detail = await fetchJobRequisitionDetail(id);
 
     const descriptionParts = [
       stripHtml(detail?.ExternalDescriptionStr || ''),
