@@ -3,6 +3,7 @@
 // «64 mila» = «64.000» = «64000» = «sessantaquattromila» = «sessantaquattro mila»;
 // «1,1» = «1.1» = «uno virgola uno»; «1,5 milioni» = «uno virgola cinque milioni»; «80%» = «80» (+ «per cento»);
 // «18:00» = «18» = «diciotto»; «18:30» = «diciotto e trenta».
+// «articolo 1, comma 175» (copione): la trascrizione può scrivere «1,175» (il «comma» di legge sentito come virgola): vale per ENTRAMBI i numeri.
 // Il valore è una stringa canonica («64000», «1.1», «18:30»): due grafie sono la stessa se il valore coincide.
 // Nessuna rete e nessuna dipendenza: funzioni pure, provate nei test (andata e ritorno con `numberToWords` di speech-it.mjs).
 
@@ -207,6 +208,15 @@ export function numberMentions(words, { heard = false, ambiguous = false } = {})
     i = j;
   }
 
+  // copione: «N, comma M» / «N comma M» (riferimento di legge): i due numeri sono una coppia, che la trascrizione può fondere in «N,M»
+  if (!heard) {
+    const base = [...out].sort((x, y) => x.first - y.first);
+    for (let k = 0; k + 1 < base.length; k++) {
+      const a = base[k]; const b = base[k + 1];
+      if (b.first === a.last + 2 && cl[a.last + 1] === 'comma' && !a.weak && !b.weak) { a.comma = { role: 'first', other: b.values }; b.comma = { role: 'second', other: a.values }; }
+    }
+  }
+
   // trascrizione: «diciotto e trenta» = ore 18:30 (in più, senza togliere i due numeri)
   if (heard) {
     const base = [...out].sort((x, y) => x.first - y.first); // anche «uno»/«sei» deboli: «uno e trenta» = 1:30
@@ -228,6 +238,13 @@ export function numberMentions(words, { heard = false, ambiguous = false } = {})
       const alts = [canon(Number(`${a[1]}.${b[1]}`)), ...(b[1].length === 3 ? [canon(Number(a[1] + b[1]))] : [])];
       push(scale ? alts.map((v) => mulScale(v, scale)) : alts, i, scale ? i + 2 : i + 1, strong ? {} : { weak: true });
     }
+    // «1,175» scritto per «1, comma 175»: sul numero sentito resta la coppia (`commaPair`), che `matchNumbers` usa SOLO per una coppia
+    // «N comma M» del copione. Il valore decimale «1,175» non cambia e nessun numero in più compare nell'elenco.
+    for (const m of out) {
+      if (m.first !== m.last || m.weak) continue;
+      const p = /^(\d{1,3})[.,](\d{1,4})$/u.exec(cl[m.first]);
+      if (p && !/[\/°ºª]/u.test(toks[m.first])) m.commaPair = { first: [canon(Number(p[1]))], second: [canon(Number(p[2]))] };
+    }
     out.sort((x, y) => x.first - y.first || y.last - x.last);
   }
   return out;
@@ -239,20 +256,28 @@ export function numberMentions(words, { heard = false, ambiguous = false } = {})
  * @returns {number[]} per ogni atteso l'indice del sentito abbinato, -1 se manca
  */
 export function matchNumbers(expected, heard, { tolerance = 2.5 } = {}) {
-  const n = expected.length; const m = heard.length;
+  // un sentito «N,M» (il «comma» di legge sentito come virgola) vale per N e per M solo se il copione dice «N comma M» (stessa coppia, stesso ruolo):
+  // internamente diventa due sentiti con lo stesso tempo, e l'esito resta un indice del sentito originale
+  const hv = [];
+  heard.forEach((h, orig) => {
+    hv.push({ ...h, orig });
+    if (h.commaPair) { hv.push({ values: h.commaPair.first, start: h.start, role: 'first', other: h.commaPair.second, orig }); hv.push({ values: h.commaPair.second, start: h.start, role: 'second', other: h.commaPair.first, orig }); }
+  });
+  const n = expected.length; const m = hv.length;
   // con i tempi (secondi) un numero sentito vale solo vicino a dove il copione lo dice: lo stesso valore detto altrove non lo copre
   const near = (e, h) => !(Number.isFinite(e.start) && Number.isFinite(h.start)) || Math.abs(e.start - h.start) <= tolerance;
-  const same = (e, h) => near(e, h) && e.values.some((v) => h.values.includes(v));
+  const viaCommaOk = (e, h) => !h.role || Boolean(e.comma && e.comma.role === h.role && e.comma.other.some((v) => h.other.includes(v)));
+  const same = (e, h) => near(e, h) && viaCommaOk(e, h) && e.values.some((v) => h.values.includes(v));
   const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
   for (let i = n - 1; i >= 0; i--) {
     for (let j = m - 1; j >= 0; j--) {
-      dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1], same(expected[i], heard[j]) ? dp[i + 1][j + 1] + 1 : 0);
+      dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1], same(expected[i], hv[j]) ? dp[i + 1][j + 1] + 1 : 0);
     }
   }
   const res = new Array(n).fill(-1);
   let i = 0; let j = 0;
   while (i < n && j < m) {
-    if (same(expected[i], heard[j]) && dp[i][j] === dp[i + 1][j + 1] + 1) { res[i] = j; i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
+    if (same(expected[i], hv[j]) && dp[i][j] === dp[i + 1][j + 1] + 1) { res[i] = hv[j].orig; i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
   }
   return res;
 }
