@@ -41,6 +41,11 @@
       "homeGroup": 20,
       "reason": "Il crawler duplicato condivide il dominio lipsuisse.ch con il crawler canonico lipsuisse-ch, che ora pubblica gli annunci correnti; il suo seed di dettaglio storico fallisce no-jobs-parsed e la slice residua resta storica per continuita' di route e dati."
     },
+    "spz": {
+      "retiredAt": "2026-12-19T07:25:25Z",
+      "issue": 22287,
+      "reason": "La PR #6798 ha rimosso il duplicato spz. La bacheca jobs.paraplegie.ch e il tenant Prospective 1001777 sono coperti dal crawler paraplegie."
+    },
     "internezzo-ag": {
       "retiredAt": "2026-11-16T08:49:10Z",
       "issue": 17537,
