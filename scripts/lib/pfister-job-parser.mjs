@@ -89,13 +89,18 @@ function completeElement(html, selector) {
   return element?.complete ? element.inner : null;
 }
 
+const EMPTY_BOARD_NOTICE_RE = /^<div>\s*Zurzeit sind keine Vakanzen verfügbar\.\s*<\/div>$/;
+
 function isEmptyPfisterBoard(html) {
   const body = visibleSnapshotHtml(html);
   const form = completeElement(body, BOARD_FORM_ACTION);
   if (!form || !/<option\s+value=["']pfister["']/i.test(form)
     || !/<option\s+value=["']service["']/i.test(form)
     || /(?:href\s*=\s*["']?[^"'\s>]*\/pub\/|<td\b[^>]*\bclass=["']position["'])/i.test(body)) return false;
-  return completeElement(form, 'id=["\']resultLenght["\']')?.trim() === '';
+  const result = completeElement(form, 'id=["\']resultLenght["\']')?.trim();
+  // The tenant renders either nothing or its own single "no vacancies" notice
+  // (live 2026-12-19). Nothing else may sit in the result container.
+  return result === '' || EMPTY_BOARD_NOTICE_RE.test(result ?? '');
 }
 
 async function fetchSnapshotEvidence(url, accept, timeoutMs) {
