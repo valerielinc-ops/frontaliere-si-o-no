@@ -4,6 +4,8 @@ import { JSDOM } from 'jsdom';
 import {  inferSwissTargetCanton, inferAnyCanton, isTargetSwissLocation, TARGET_CANTONS  } from './target-swiss-locations.mjs';
 import { assertRssChannelItems } from './assert-json-list-shape.mjs';
 import { sourceLangOfBody } from './source-locale-slots.mjs';
+import { classifyCountryValue } from './prospector/country-inventory.mjs';
+import { isExplicitlyForeign } from './prospector/location-evidence.mjs';
 
 function normalizeSpace(value = '') {
   return String(value || '').replace(/\s+/g, ' ').trim();
@@ -122,32 +124,43 @@ export function parseAristonSitemapFeed(xml = '') {
     throw new Error(`Ariston sitemap feed failed to parse as XML: ${err?.message || err}`);
   }
   const normalizedItems = assertRssChannelItems(parsed, { source: 'ariston' });
-  return normalizedItems
-    .map((item, index) => {
-      const itemNumber = index + 1;
-      try {
-        const namespacedLocation = readOptionalRssScalar(item, 'g:location', itemNumber);
-        const fallbackLocation = readOptionalRssScalar(item, 'location', itemNumber);
-        return {
-          title: normalizeSpace(readOptionalRssScalar(item, 'title', itemNumber)),
-          url: normalizeSpace(readOptionalRssScalar(item, 'link', itemNumber)),
-          location: normalizeSpace(namespacedLocation || fallbackLocation),
-          employer: normalizeSpace(readOptionalRssScalar(item, 'g:employer', itemNumber)),
-          category: normalizeSpace(readOptionalRssScalar(item, 'g:job_function', itemNumber)),
-          validThrough: normalizeSpace(readOptionalRssScalar(item, 'g:expiration_date', itemNumber)),
-        };
-      } catch (err) {
-        // Recover only declared leaf-shape failures; unexpected regressions
-        // must propagate to the crawler's existing zero-feed hard guard.
-        if (!(err instanceof AristonRssItemShapeError)) throw err;
-        // Per-item guard: one degenerate leaf (non-scalar/repeated field) must
-        // not zero out the whole ~180-item feed. Feed-shape drift (malformed
-        // XML, missing envelope) still throws above, before this map.
-        console.warn(`⚠️ Ariston RSS item ${itemNumber} skipped: ${err?.message || err}`);
-        return null;
-      }
-    })
-    .filter((item) => item && item.title && item.url && item.location);
+  const targetItems = [];
+  let explicitForeignItems = 0;
+  for (const [index, item] of normalizedItems.entries()) {
+    const itemNumber = index + 1;
+    const namespacedLocation = readOptionalRssScalar(item, 'g:location', itemNumber);
+    const fallbackLocation = readOptionalRssScalar(item, 'location', itemNumber);
+    const location = normalizeSpace(namespacedLocation || fallbackLocation);
+    const countryMatch = location.match(/,\s*([a-z]{2})\s*,\s*(?:\d{4}|x)(?=\s|$)/i);
+    const country = countryMatch?.[1] || '';
+    const countryClass = classifyCountryValue(country);
+    const explicitlyForeign = countryClass === 'foreign' || isExplicitlyForeign(location);
+    if (explicitlyForeign) {
+      explicitForeignItems += 1;
+      continue;
+    }
+    if (countryClass !== 'CH' || !location || !isAristonTargetLocation(location)) {
+      throw new Error(`Ariston RSS item ${itemNumber}/${normalizedItems.length} has unknown or unsupported country/location evidence`);
+    }
+
+    const title = normalizeSpace(readOptionalRssScalar(item, 'title', itemNumber));
+    const url = normalizeSpace(readOptionalRssScalar(item, 'link', itemNumber));
+    if (title.length < 3 || !url) {
+      throw new Error(`Ariston Swiss RSS item ${itemNumber}/${normalizedItems.length} is missing a valid title or detail URL`);
+    }
+    targetItems.push({
+      title,
+      url,
+      location,
+      employer: normalizeSpace(readOptionalRssScalar(item, 'g:employer', itemNumber)),
+      category: normalizeSpace(readOptionalRssScalar(item, 'g:job_function', itemNumber)),
+      validThrough: normalizeSpace(readOptionalRssScalar(item, 'g:expiration_date', itemNumber)),
+    });
+  }
+  if (targetItems.length + explicitForeignItems !== normalizedItems.length) {
+    throw new Error(`Ariston RSS snapshot accounted for ${targetItems.length + explicitForeignItems}/${normalizedItems.length} feed items`);
+  }
+  return targetItems;
 }
 
 function extractDescriptionSections(body) {

@@ -99,18 +99,43 @@ function sourceCountryValues(listing = {}) {
 }
 
 /**
- * Keep only listings whose own Prospective location is Swiss and resolvable.
- * The national medium can contain records without a usable location; those
- * must not inherit the old St. Gallen HQ canton in the shared factory.
+ * Keep Swiss candidates, exclude only source-proven foreign listings, and
+ * throw when the feed does not provide enough country/location evidence to
+ * classify a row. The factory's false result is an authoritative tenant or
+ * geography exclusion, so missing/unknown location data must reach its
+ * fail-closed resolver instead of being counted as an intentional skip.
  */
 export function isSwissRaiffeisenListing(listing = {}) {
   const countries = sourceCountryValues(listing);
-  if (countries.some((country) => !SWISS_COUNTRY_RE.test(country))) return false;
-  return sourceLocationValues(listing).some((value) => (
+  const locations = sourceLocationValues(listing);
+  const swissCountries = countries.filter((country) => SWISS_COUNTRY_RE.test(country));
+  const foreignCountries = countries.filter((country) => isLocationExplicitlyForeign(country));
+  const unknownCountries = countries.filter((country) => (
+    !SWISS_COUNTRY_RE.test(country) && !isLocationExplicitlyForeign(country)
+  ));
+  const swissLocations = locations.filter((value) => (
     !isLocationExplicitlyForeign(value)
     && isSwissLocationText(value)
     && inferAnyCanton(value)
   ));
+  const allCountriesExplicitlyForeign = countries.length > 0 && foreignCountries.length === countries.length;
+  const allLocationsExplicitlyForeign = locations.length > 0
+    && locations.every((value) => isLocationExplicitlyForeign(value));
+
+  if (unknownCountries.length > 0) {
+    throw new Error(`Raiffeisen Prospective listing has an unknown source country: ${unknownCountries.join(', ')}`);
+  }
+  if (foreignCountries.length > 0 && (swissCountries.length > 0 || swissLocations.length > 0)) {
+    throw new Error('Raiffeisen Prospective listing has conflicting Swiss and foreign country/location evidence');
+  }
+  if (swissLocations.length > 0) return true;
+  if (allCountriesExplicitlyForeign || (!countries.length && allLocationsExplicitlyForeign)) return false;
+  if (swissCountries.length > 0) {
+    throw new Error(`Raiffeisen Prospective listing declares Switzerland but has no resolvable Swiss location: ${locations.join(', ') || '(missing)'}`);
+  }
+  if (allLocationsExplicitlyForeign) return false;
+
+  throw new Error(`Raiffeisen Prospective listing has no verifiable Swiss or explicit foreign geography: ${locations.join(', ') || '(missing)'}`);
 }
 
 const parser = createProspectiveChParser({

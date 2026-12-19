@@ -155,6 +155,19 @@ export function parseListingPage(html) {
   return [...out];
 }
 
+function parseLastListingPage(html = '') {
+  if (!/<h1\b[^>]*>[\s\S]*?Freie Stellen[\s\S]*?<\/h1>/i.test(String(html || ''))) {
+    throw new Error('Triaplus listing response is missing its Freie Stellen page heading');
+  }
+  const pages = [...String(html || '').matchAll(/\/freie-stellen\/page\/(\d+)\/?(?:[?#"'])/gi)]
+    .map((match) => Number(match[1]));
+  const lastPage = pages.length ? Math.max(...pages) : 1;
+  if (!Number.isSafeInteger(lastPage) || lastPage < 1) {
+    throw new Error('Triaplus listing page exposed an invalid pagination range');
+  }
+  return lastPage;
+}
+
 /**
  * Extract title + structured description sections from a job detail page.
  */
@@ -218,26 +231,27 @@ export async function fetchAllTriaplusJobs() {
   console.log(`   Listing: ${LISTING_URL}`);
   console.log(`   Public:  ${PUBLIC_CAREER_URL}\n`);
 
-  // Walk pagination until a page returns 0 new URLs.
+  // The WordPress pager exposes the last page. Walk that fixed range so a
+  // repeated or failed page cannot masquerade as normal EOF.
   const allUrls = new Set();
-  for (let page = 1; page <= MAX_PAGES; page += 1) {
+  const firstHtml = await fetchHtml(LISTING_URL);
+  const lastPage = parseLastListingPage(firstHtml);
+  if (lastPage > MAX_PAGES) throw new Error(`Triaplus listing declares ${lastPage} pages beyond the ${MAX_PAGES}-page safety cap`);
+  for (let page = 1; page <= lastPage; page += 1) {
     const url = page === 1 ? LISTING_URL : `${LISTING_URL}page/${page}/`;
-    let html = '';
-    try {
-      html = await fetchHtml(url);
-    } catch (err) {
-      if (page === 1) throw err;
-      break;
-    }
+    const html = page === 1 ? firstHtml : await fetchHtml(url);
+    parseLastListingPage(html);
+    const pageUrls = parseListingPage(html);
+    if (!pageUrls.length) throw new Error(`Triaplus listing page ${page} contains no recognized job URLs`);
     const before = allUrls.size;
-    parseListingPage(html).forEach((u) => allUrls.add(u));
+    pageUrls.forEach((u) => allUrls.add(u));
     const added = allUrls.size - before;
     console.log(`  ✓ page ${page}: ${added} new job URLs (total ${allUrls.size})`);
-    if (added === 0) break;
+    if (added === 0) throw new Error(`Triaplus listing page ${page} repeated only previously seen job URLs`);
   }
 
   const detailUrls = [...allUrls];
-  if (!detailUrls.length) return [];
+  if (!detailUrls.length) throw new Error('Triaplus listing exposed no job URLs and no authoritative empty-state proof');
 
   console.log(`  📄 Fetching ${detailUrls.length} job detail pages...`);
 
@@ -252,12 +266,12 @@ export async function fetchAllTriaplusJobs() {
     let html = '';
     try {
       html = await fetchHtml(detailUrl);
-    } catch {
-      continue;
+    } catch (err) {
+      throw new Error(`Triaplus detail fetch failed for ${detailUrl}`, { cause: err });
     }
 
     const { title, sections } = parseJobDetail(html);
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) throw new Error(`Triaplus detail page ${detailUrl} has no usable job title`);
 
     // Real per-job location (issue #4418) — falls back to the head-clinic
     // default only when this specific job's `<span class="ort">` is

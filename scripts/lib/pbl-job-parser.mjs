@@ -93,24 +93,23 @@ export function isTrustedDomain(rawUrl = '') {
 export function parseJobListHtml(html = '') {
   const out = [];
   const seen = new Set();
-  // Match each `<a class="job-title" href=".../offene-stellen/{slug}/{uuid}"` anchor.
-  // The listing markup is bare HTML; we don't need the surrounding `<div>` because
-  // every job row contains exactly one such anchor.
-  // Accept BOTH absolute (`https://jobs.pbl.ch/offene-stellen/…`) and root-relative
-  // (`/offene-stellen/…`) hrefs — the Swiss Medical Network board can switch between
-  // the two on a template update, and absolute-only pinning would silently drop all
-  // jobs. The trailing detail segment is a UUID today but is relaxed to any slug-like
-  // segment so a non-UUID detail path still resolves. Relative hits are normalized
-  // to absolute below.
-  const rx = /<a\s+class="job-title"\s+href="((?:https?:\/\/jobs\.pbl\.ch)?\/offene-stellen\/([a-z0-9-]+)\/([a-z0-9-]+))"[\s\S]*?title="([^"]*)"[\s\S]*?>([\s\S]*?)<\/a>/g;
+  // Recognize every job-title anchor first, then validate its href and title.
+  // A single malformed card must not disappear because a combined regex failed.
+  const rx = /<a\b(?=[^>]*\bclass="[^"]*\bjob-title\b[^"]*")[^>]*>([\s\S]*?)<\/a>/gi;
   let m;
   while ((m = rx.exec(html))) {
-    const detailUrl = m[1].startsWith('http') ? m[1] : `https://jobs.pbl.ch${m[1]}`;
-    const slug = m[2];
-    const uuid = m[3];
-    const titleAttr = decodeEntities(m[4]).replace(/\s*%\s*$/, '').trim();
-    const inner = m[5];
-    if (seen.has(uuid)) continue;
+    const openingTag = m[0].slice(0, m[0].indexOf('>') + 1);
+    const hrefMatch = openingTag.match(/\bhref="([^"]+)"/i);
+    const href = String(hrefMatch?.[1] || '').trim();
+    const routeMatch = href.match(/^(?:https?:\/\/jobs\.pbl\.ch)?\/offene-stellen\/([a-z0-9-]+)\/([a-z0-9-]+)$/i);
+    if (!routeMatch) throw new Error(`PBL job-title row has no stable detail URL: ${href || '(missing href)'}`);
+    const slug = routeMatch[1];
+    const uuid = routeMatch[2];
+    const detailUrl = href.startsWith('http') ? href : `https://jobs.pbl.ch${href}`;
+    const titleAttrMatch = openingTag.match(/\btitle="([^"]*)"/i);
+    const titleAttr = decodeEntities(titleAttrMatch?.[1] || '').replace(/\s*%\s*$/, '').trim();
+    const inner = m[1];
+    if (seen.has(uuid)) throw new Error(`PBL listing page repeated vacancy UUID ${uuid}`);
     seen.add(uuid);
 
     // Inside the anchor: text node = headline title, `<p class="job-meta">` = workplace.
@@ -118,7 +117,7 @@ export function parseJobListHtml(html = '') {
     const metaText = metaMatch ? normalizeSpace(decodeEntities(metaMatch[1])) : '';
     const headline = normalizeSpace(decodeEntities(inner.replace(/<p\s+class="job-meta">[\s\S]*?<\/p>/i, '').replace(/<[^>]+>/g, ' ')));
     const title = headline || titleAttr;
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) throw new Error(`PBL listing row ${uuid} is missing a usable title`);
 
     out.push({ uuid, slug, detailUrl, title, workplace: metaText, titleAttr });
   }
@@ -193,13 +192,13 @@ export function buildPblDetailDescription(html, { title = '', fallbackTeaser = '
 }
 
 async function fetchDetailData(detailUrl, fallbackTeaser, title = '') {
-  if (!detailUrl) return { description: fallbackTeaser || '', ...sourcePostingDateFields() };
+  if (!detailUrl) throw new Error(`PBL listing row ${title || '(unknown)'} is missing its detail URL`);
   try {
     const html = await fetchHtml(detailUrl);
     return { description: buildPblDetailDescription(html, { title, fallbackTeaser }), ...sourcePostingDateFields(extractJobPostingLd(html)?.datePosted) };
   } catch (err) {
     console.warn(`  ⚠️ PBL detail fetch failed (${detailUrl}): ${err?.message || err}`);
-    return { description: fallbackTeaser || '', ...sourcePostingDateFields() };
+    throw new Error(`PBL detail fetch failed for ${detailUrl}`, { cause: err });
   }
 }
 
@@ -231,11 +230,12 @@ export async function fetchAllPblJobs() {
   console.log(`🏥 Fetching ${PBL_COMPANY_NAME} jobs`);
   console.log(`   Source: ${LISTING_BASE} (SSR career list, paginated by ?offset=)\n`);
 
-  // Collect rows across paginated career-list pages until we see a page that
-  // contains only already-seen UUIDs (Prospective recycles results past the
-  // last real page).
+  // Prospective exposes ten rows per offset page and can recycle the first
+  // page beyond EOF. A short page is terminal; repeated pages and a safety-cap
+  // exit are incomplete snapshots and must fail closed.
   const all = [];
   const seen = new Set();
+  let complete = false;
   for (let page = 0; page < MAX_PAGES; page += 1) {
     const offset = page * PAGE_SIZE;
     const url = offset === 0 ? LISTING_BASE : `${LISTING_BASE}?offset=${offset}`;
@@ -250,19 +250,26 @@ export async function fetchAllPblJobs() {
       throw err;
     }
     const rows = parseJobListHtml(html);
-    const fresh = rows.filter((r) => !seen.has(r.uuid));
-    if (!fresh.length) {
-      console.log(`  ✓ offset=${offset}: no new jobs → stop`);
+    if (!rows.length) {
+      throw new Error(`PBL Prospective page at offset=${offset} contained no rows before a short page proved the end`);
+    }
+    if (rows.length > PAGE_SIZE) throw new Error(`PBL Prospective page at offset=${offset} exceeded its ${PAGE_SIZE}-row page size`);
+    for (const row of rows) {
+      if (seen.has(row.uuid)) throw new Error(`PBL Prospective pagination repeated vacancy UUID ${row.uuid}`);
+      seen.add(row.uuid);
+      all.push(row);
+    }
+    console.log(`  ✓ offset=${offset}: ${rows.length} rows (${all.length} total)`);
+    if (rows.length < PAGE_SIZE) {
+      complete = true;
       break;
     }
-    fresh.forEach((r) => { seen.add(r.uuid); all.push(r); });
-    console.log(`  ✓ offset=${offset}: ${rows.length} rows (${fresh.length} new, ${all.length} total)`);
-    if (rows.length < PAGE_SIZE) break; // last partial page
     if (page > 0) await new Promise((res) => setTimeout(res, 200));
   }
+  if (!complete) throw new Error(`PBL Prospective pagination exceeded its ${MAX_PAGES}-page safety cap`);
 
   console.log(`  ✓ Parsed ${all.length} unique job rows from career list HTML`);
-  if (!all.length) return [];
+  if (!all.length) throw new Error('PBL Prospective listing had no jobs and no authoritative empty-state proof');
 
   const jobs = [];
   let detailHits = 0;

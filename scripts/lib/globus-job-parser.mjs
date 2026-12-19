@@ -16,6 +16,10 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { extractJobPostingNodes } from './jobposting-jsonld.mjs';
+import { classifyCountryValue } from './prospector/country-inventory.mjs';
+import { coerceCountryField } from './ch-country-guard.mjs';
+import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -28,14 +32,6 @@ const CAREER_URL = 'https://jobs.globus.ch/stellenangebote.html';
 // domain as the primary, but kept explicit for clarity / future-proofing).
 const ATS_HOST = 'jobs.globus.ch';
 const SECTOR = 'Retail (department store / luxury)';
-
-// HQ fallback (Impressum: Lintheschergasse 7, CH-8001 Zürich, canton ZH).
-const HQ = {
-  city: 'Zürich',
-  canton: 'ZH',
-  postalCode: '8001',
-  addressRegion: 'Zürich',
-};
 
 const UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 ' +
@@ -137,9 +133,17 @@ function detectEmploymentType(text = '') {
 /** Extract distinct job-detail URLs from the listing HTML. */
 function extractDetailUrls(html = '') {
   const urls = new Set();
-  const re = /href="(https:\/\/jobs\.globus\.ch\/[^"]*-j\d+\.html)"/g;
+  const re = /href="([^"]+)"/g;
   let m;
-  while ((m = re.exec(html)) !== null) urls.add(m[1]);
+  while ((m = re.exec(html)) !== null) {
+    const rawUrl = m[1];
+    if (!/https:\/\/jobs\.globus\.ch\//i.test(rawUrl)) continue;
+    if (/^https:\/\/jobs\.globus\.ch\/(?:stellenangebote\.html)?(?:[?#].*)?$/i.test(rawUrl)) continue;
+    if (!/^https:\/\/jobs\.globus\.ch\/[^"?#]+-j\d+\.html$/i.test(rawUrl)) {
+      throw new Error('Globus listing contains a malformed job-detail URL: ' + rawUrl);
+    }
+    urls.add(rawUrl);
+  }
   return [...urls];
 }
 
@@ -164,31 +168,41 @@ async function fetchJobListings() {
 
   const detailUrls = extractDetailUrls(listingHtml);
   console.log(`   Detail URLs: ${detailUrls.length}`);
+  if (detailUrls.length === 0) {
+    throw new Error('Globus listing has no verifiable job URLs; source zero cannot be distinguished from markup drift');
+  }
 
   const listings = [];
+  let explicitForeignCount = 0;
   for (const url of detailUrls) {
-    let detailHtml = '';
-    try {
-      detailHtml = await fetchHtml(url, { headers: { 'User-Agent': UA } });
-    } catch (err) {
-      console.warn(`  ⚠️ Failed to fetch ${url}: ${err.message}`);
-      await new Promise((r) => setTimeout(r, 300));
-      continue;
-    }
+    const detailHtml = await fetchHtml(url, { headers: { 'User-Agent': UA } });
 
     const posting = extractJobPosting(detailHtml);
-    if (!posting?.title) {
-      await new Promise((r) => setTimeout(r, 300));
-      continue;
-    }
+    if (!posting?.title) throw new Error('Globus detail page has no JobPosting title: ' + url);
 
     const address = posting.jobLocation?.address || {};
     const locality = address.addressLocality || '';
+    const country = coerceCountryField(address.addressCountry);
+    const countryClass = country ? classifyCountryValue(country) : 'unknown';
+    if (countryClass === 'foreign') {
+      explicitForeignCount += 1;
+      await new Promise((r) => setTimeout(r, 300));
+      continue;
+    }
+    const canton = inferSwissTargetCanton(locality || address.addressRegion || '');
+    if ((country && countryClass !== 'CH') || (!country && !canton) || !locality || !canton) {
+      throw new Error('Globus detail page has unknown Swiss geography: ' + url);
+    }
+    const description = stripHtml(posting.description || '');
+    if (!meetsSourceBodyFloor(description)) {
+      throw new Error('Globus detail body is unreadable or below the source body floor: ' + url);
+    }
     listings.push({
       title: posting.title,
       url,
-      location: locality || HQ.city,
-      description: posting.description || '',
+      location: locality,
+      canton,
+      description,
       ...sourcePostingDateFields(posting.datePosted),
       employmentType: posting.employmentType || '',
       streetAddress: address.streetAddress || '',
@@ -200,6 +214,13 @@ async function fetchJobListings() {
     await new Promise((r) => setTimeout(r, 300)); // polite rate limit
   }
 
+  if (listings.length + explicitForeignCount !== detailUrls.length) {
+    throw new Error('Globus read ' + listings.length + ' postings and excluded '
+      + explicitForeignCount + ' explicit foreign rows from ' + detailUrls.length + ' links');
+  }
+  if (listings.length === 0) {
+    return markAuthoritativeEmptySnapshot([], 'Globus checked all current detail pages and found only explicit foreign jobs');
+  }
   return listings;
 }
 
@@ -216,8 +237,8 @@ export async function fetchAllGlobusJobs() {
 
   const listings = await fetchJobListings();
   if (!listings || listings.length === 0) {
-    console.warn('⚠️ No job listings returned.');
-    return [];
+    if (listings?.authoritativeEmptyState === 'authoritative-source-zero') return listings;
+    throw new Error('Globus has no publishable Swiss rows without authoritative-empty evidence');
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
@@ -225,14 +246,19 @@ export async function fetchAllGlobusJobs() {
   const jobs = [];
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3 || !listing.url) {
+      throw new Error('Globus source inventory contains a malformed listing');
+    }
 
-    const location = normalizeSpace(listing.location || HQ.city);
-    // Whole board is CH-only; infer canton from the locality, fall back to HQ.
-    const canton = inferSwissTargetCanton(location) || HQ.canton;
+    const location = normalizeSpace(listing.location || '');
+    const canton = listing.canton || inferSwissTargetCanton(location);
+    if (!location || !canton) throw new Error('Globus job ' + listing.url + ' has unknown source geography');
     const descriptionHtml = listing.description || '';
     const descriptionText = stripHtml(descriptionHtml);
-    const publicUrl = listing.url || CAREER_URL;
+    if (!meetsSourceBodyFloor(descriptionText)) {
+      throw new Error('Globus job ' + listing.url + ' has no publishable source body');
+    }
+    const publicUrl = listing.url;
 
     const sourceLang = detectLang(descriptionText || title, 'de');
     const jobSlug = slugify(`${title} globus ch`);
@@ -258,8 +284,8 @@ export async function fetchAllGlobusJobs() {
       companyDomain: GLOBUS_COMPANY_DOMAIN,
       title,
       titleByLocale: { [sourceLang]: title },
-      description: descriptionText || `${title} — ${GLOBUS_COMPANY_NAME}`,
-      descriptionByLocale: { [sourceLang]: descriptionText || `${title} — ${GLOBUS_COMPANY_NAME}` },
+      description: descriptionText,
+      descriptionByLocale: { [sourceLang]: descriptionText },
       location,
       canton,
       url: publicUrl,
@@ -270,8 +296,8 @@ export async function fetchAllGlobusJobs() {
       // ── Recommended fields ──
       addressLocality: location,
       streetAddress: listing.streetAddress || '',
-      postalCode: listing.postalCode || HQ.postalCode,
-      addressRegion: listing.addressRegion || HQ.addressRegion,
+      postalCode: listing.postalCode || '',
+      addressRegion: listing.addressRegion || canton,
       addressCountry: 'CH',
       country: 'CH',
       category: detectCategory(title),
@@ -291,5 +317,6 @@ export async function fetchAllGlobusJobs() {
   }
 
   console.log(`\n📋 Total Globus jobs discovered: ${jobs.length}`);
+  if (jobs.length !== listings.length) throw new Error('Globus built ' + jobs.length + '/' + listings.length + ' Swiss jobs');
   return jobs;
 }

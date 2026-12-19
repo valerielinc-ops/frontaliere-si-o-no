@@ -63,8 +63,8 @@
  * renders no recognisable block (see `extractPersonioRenderedJob`).
  */
 
-import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { markAuthoritativeEmptySnapshot } from '../authoritative-empty-snapshot.mjs';
+import { parseCompleteXmlFeed } from '../complete-xml-feed.mjs';
 import { sourcePostingDateFields } from '../source-posting-date.mjs';
 import { httpFetchWithRetry } from '../transient-fetch.mjs';
 import {
@@ -345,35 +345,27 @@ export async function fetchPersonioJobs(subdomain, options = {}) {
   }
 
   const xml = await res.text();
-  const parser = new XMLParser({
-    ignoreAttributes: false,
-    attributeNamePrefix: '',
-    parseTagValue: false,
-    trimValues: false,
-  });
-  let parsed;
+  let positions;
   try {
-    parsed = parser.parse(xml);
+    ({ records: positions } = parseCompleteXmlFeed(xml, {
+      source: `Personio feed ${url}`,
+      rootPath: ['workzag-jobs'],
+      containerPath: ['workzag-jobs'],
+      recordsPath: ['workzag-jobs', 'position'],
+    }));
   } catch (err) {
     throw new PersonioApiError(`Personio feed XML parse failed for ${subdomain}: ${err?.message || err}`, null);
   }
 
-  const positions = toArray(parsed?.['workzag-jobs']?.position);
   const jobs = positions.map((p) => normalizePersonioJob(p, { subdomain }));
 
   // A well-formed feed whose `<workzag-jobs>` root holds 0 `<position>` is the
   // tenant saying "no open roles" — a source-proven zero, not a fetch/parse
   // miss. Stamp it so the standard pipeline retires the stored slice instead
-  // of aborting `no-jobs-parsed`. Fail-closed: HTTP errors and XML parse
-  // errors threw above; a document that is not strictly valid XML or lacks
-  // the root node stays a bare `[]` (no proof).
-  if (
-    jobs.length === 0
-    && parsed
-    && typeof parsed === 'object'
-    && Object.prototype.hasOwnProperty.call(parsed, 'workzag-jobs')
-    && XMLValidator.validate(xml) === true
-  ) {
+  // of aborting `no-jobs-parsed`. The shared feed gate has already required
+  // strict XML and the expected root/container; malformed or unrelated
+  // responses throw before they can become an empty snapshot.
+  if (jobs.length === 0) {
     return markAuthoritativeEmptySnapshot(
       [],
       `Personio feed ${url}: HTTP 200, valid XML, <workzag-jobs> root with 0 <position>`,

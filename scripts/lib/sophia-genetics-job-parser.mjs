@@ -42,8 +42,10 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchJson } from './crawler-template.mjs';
 import { inferSwissTargetCanton, inferAnyCanton } from './target-swiss-locations.mjs';
-import { isChCountry } from './ch-country-guard.mjs';
+import { coerceCountryField } from './ch-country-guard.mjs';
+import { classifyCountryValue } from './prospector/country-inventory.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -170,22 +172,48 @@ export function buildSophiaGeneticsApplyUrl(shortcode) {
  * label from the first occurrence.
  */
 export function parseSophiaGeneticsWidgetPayload(payload) {
-  const hasJobsArray = Array.isArray(payload?.jobs);
-  const rawJobs = hasJobsArray ? payload.jobs : [];
+  if (!Array.isArray(payload?.jobs)) {
+    throw new Error('SOPHiA GENETICS Workable widget is missing its jobs array');
+  }
+  const rawJobs = payload.jobs;
   const byShortcode = new Map();
-  for (const raw of rawJobs) {
-    if (!raw || typeof raw !== 'object' || !raw.shortcode) continue;
-    if (byShortcode.has(raw.shortcode)) continue;
-    byShortcode.set(raw.shortcode, {
-      title: raw.title || '',
-      shortcode: raw.shortcode,
-      employmentType: raw.employment_type || '',
-      department: raw.department || '',
-      publishedDate: raw.published_on || '',
-    });
+  for (const [index, raw] of rawJobs.entries()) {
+    const shortcode = String(raw?.shortcode || '').trim();
+    const title = normalizeSpace(raw?.title || '');
+    if (!raw || typeof raw !== 'object' || !shortcode || title.length < 3) {
+      throw new Error(`SOPHiA GENETICS Workable widget row ${index + 1}/${rawJobs.length} is malformed`);
+    }
+    const locations = [
+      ...(Array.isArray(raw.locations) ? raw.locations : []),
+      ...(raw.location && typeof raw.location === 'object' ? [raw.location] : []),
+      ...((raw.country || raw.countryCode || raw.country_code || raw.city || raw.region)
+        ? [{
+          country: raw.country,
+          countryCode: raw.countryCode || raw.country_code,
+          city: raw.city,
+          region: raw.region,
+        }]
+        : []),
+    ];
+    const existing = byShortcode.get(shortcode);
+    if (existing) {
+      if (existing.title !== title) {
+        throw new Error(`SOPHiA GENETICS Workable widget has conflicting titles for ${shortcode}`);
+      }
+      existing.locations.push(...locations);
+    } else {
+      byShortcode.set(shortcode, {
+        title,
+        shortcode,
+        employmentType: raw.employment_type || '',
+        department: raw.department || '',
+        publishedDate: raw.published_on || '',
+        locations,
+      });
+    }
   }
   const listings = Array.from(byShortcode.values());
-  if (hasJobsArray && rawJobs.length === 0) {
+  if (rawJobs.length === 0) {
     return markAuthoritativeEmptySnapshot(
       listings,
       `Workable widget ${WIDGET_API_URL} returned a valid jobs array with zero current listings`,
@@ -201,27 +229,44 @@ export function parseSophiaGeneticsWidgetPayload(payload) {
  * multi-location postings (confirmed live: a UK-primary job also lists a
  * genuine CH row deeper in `locations[]`).
  *
- * Returns { city, region, countryCode: 'CH' } or null when no CH entry
- * exists among the posting's locations.
+ * Returns { city, region, countryCode: 'CH' } or null only when every
+ * advertised location is explicitly foreign. Unclassified locations abort.
  */
-export function resolveSophiaGeneticsSwissLocation(detail) {
-  const candidates = [];
-  if (Array.isArray(detail?.locations) && detail.locations.length > 0) {
-    candidates.push(...detail.locations);
-  } else if (detail?.location) {
-    candidates.push(detail.location);
+export function resolveSophiaGeneticsSwissLocation(detail, listing = {}) {
+  const candidates = [
+    ...(Array.isArray(detail?.locations) ? detail.locations : []),
+    ...(detail?.location && typeof detail.location === 'object' ? [detail.location] : []),
+    ...(Array.isArray(listing?.locations) ? listing.locations : []),
+  ].filter((candidate) => candidate && typeof candidate === 'object');
+  let explicitForeignCount = 0;
+  const swissCandidates = [];
+
+  for (const candidate of candidates) {
+    const country = coerceCountryField(
+      candidate.countryCode || candidate.country_code || candidate.country || candidate.addressCountry,
+    );
+    const city = normalizeSpace(candidate.city || candidate.address?.addressLocality || '');
+    const region = normalizeSpace(candidate.region || candidate.state || candidate.address?.addressRegion || '');
+    if (country) {
+      const countryClass = classifyCountryValue(country);
+      if (countryClass === 'foreign') {
+        explicitForeignCount += 1;
+        continue;
+      }
+      if (countryClass === 'unknown') continue;
+    } else if (!inferSwissTargetCanton(city) && !inferAnyCanton(`${city} ${region}`)) {
+      continue;
+    }
+    swissCandidates.push({ candidate, city, region });
   }
 
-  const visible = candidates.filter((loc) => loc && !loc.hidden && isChCountry(loc.countryCode || loc.country));
-  const hidden = candidates.filter((loc) => loc && loc.hidden && isChCountry(loc.countryCode || loc.country));
-  const match = visible[0] || hidden[0];
-  if (!match) return null;
-
-  return {
-    city: normalizeSpace(match.city || ''),
-    region: normalizeSpace(match.region || ''),
-    countryCode: 'CH',
-  };
+  const match = swissCandidates.find(({ candidate }) => !candidate.hidden) || swissCandidates[0];
+  if (!match) {
+    if (candidates.length > 0 && explicitForeignCount === candidates.length) return null;
+    throw new Error('SOPHiA GENETICS detail and widget have no verifiable Swiss location');
+  }
+  if (!match.city) throw new Error('SOPHiA GENETICS Swiss location has no source city');
+  return { city: match.city, region: match.region, countryCode: 'CH' };
 }
 
 export function isSophiaGeneticsSwissJob(detail) {
@@ -265,36 +310,41 @@ export async function fetchAllSophiaGeneticsJobs() {
   console.log(`  📋 Listings found: ${listings.length}`);
 
   const jobs = [];
+  let explicitForeignCount = 0;
   const seen = new Set();
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3 || !listing.shortcode) {
+      throw new Error(`SOPHiA GENETICS source inventory contains a malformed listing (${listing.shortcode || 'missing shortcode'})`);
+    }
 
-    let detail;
-    try {
-      detail = await fetchJson(buildSophiaGeneticsDetailUrl(listing.shortcode));
-    } catch (err) {
-      console.warn(`  ⚠️  Detail fetch failed for ${listing.shortcode}: ${err?.message || err}`);
+    const detail = await fetchJson(buildSophiaGeneticsDetailUrl(listing.shortcode));
+
+    const swissLocation = resolveSophiaGeneticsSwissLocation(detail, listing);
+    if (!swissLocation) {
+      explicitForeignCount += 1;
       continue;
     }
 
-    const swissLocation = resolveSophiaGeneticsSwissLocation(detail);
-    if (!swissLocation) continue; // not Switzerland-located
-
     const canton =
       inferSwissTargetCanton(swissLocation.city) ||
-      inferAnyCanton(`${swissLocation.city} ${swissLocation.region}`) ||
-      HQ.canton;
+      inferAnyCanton(`${swissLocation.city} ${swissLocation.region}`);
+    if (!canton) {
+      throw new Error(`SOPHiA GENETICS job ${listing.shortcode} has unknown Swiss canton: ${swissLocation.city} ${swissLocation.region}`);
+    }
     const { city, postalCode, streetAddress } = resolveAddress(swissLocation.city, canton);
     const location = normalizeSpace(city);
 
     const descriptionHtml = detail?.description || '';
     const descriptionText = stripHtml(descriptionHtml);
+    if (!meetsSourceBodyFloor(descriptionText)) {
+      throw new Error(`SOPHiA GENETICS detail body for ${listing.shortcode} is unreadable or below the source body floor`);
+    }
     const publicUrl = buildSophiaGeneticsApplyUrl(listing.shortcode);
-    if (seen.has(publicUrl)) continue;
+    if (seen.has(publicUrl)) throw new Error(`SOPHiA GENETICS widget inventory repeats shortcode ${listing.shortcode}`);
     seen.add(publicUrl);
 
-    const description = descriptionText || `${title} — ${SOPHIA_GENETICS_COMPANY_NAME}, ${location}.`;
+    const description = descriptionText;
     const sourceLang = detectLang(descriptionText || title, 'en');
     const jobSlug = slugify(`${title} sophia genetics ${location}`);
     const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);
@@ -343,6 +393,13 @@ export async function fetchAllSophiaGeneticsJobs() {
     };
 
     jobs.push(job);
+  }
+
+  if (jobs.length + explicitForeignCount !== listings.length) {
+    throw new Error(`SOPHiA GENETICS built ${jobs.length} Swiss jobs and excluded ${explicitForeignCount} explicit foreign rows from ${listings.length} listings`);
+  }
+  if (jobs.length === 0 && explicitForeignCount > 0) {
+    return markAuthoritativeEmptySnapshot([], `SOPHiA GENETICS checked all ${explicitForeignCount} current rows and found only explicit foreign jobs`);
   }
 
   console.log(`\n📋 Total ${SOPHIA_GENETICS_COMPANY_NAME} Swiss jobs discovered: ${jobs.length}`);

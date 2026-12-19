@@ -177,7 +177,9 @@ async function fetchJobListings() {
   });
 
   const rows = parseReflineTableListing(html, { listingHost: LISTING_HOST, tenant: REFLINE_TENANT });
-  if (!rows.length) return [];
+  if (!rows.length) {
+    throw new Error('Empa Refline listing returned no recognized jobs and no source-proven empty state');
+  }
 
   const listings = [];
   for (const row of rows) {
@@ -205,8 +207,7 @@ export async function fetchAllEmpaJobs() {
 
   const listings = await fetchJobListings();
   if (!listings || listings.length === 0) {
-    console.warn('⚠️ No job listings returned.');
-    return [];
+    throw new Error('Empa Refline returned no listings and no source-proven empty state');
   }
   console.log(`   📋 Listings found: ${listings.length}`);
 

@@ -306,6 +306,16 @@ function extractPagingToken(html = '') {
   return m ? m[1] : null;
 }
 
+function extractUmantisSourceIds(html = '') {
+  const ids = [...String(html || '').matchAll(/<a\s+[^>]*href="\/Vacancies\/(\d+)\/Description\/\d+"[^>]*>([\s\S]*?)<\/a>/gi)]
+    .map((match) => match[1])
+    .filter((id) => id !== '9999'); // Umantis' known non-vacancy placeholder row.
+  if (new Set(ids).size !== ids.length) {
+    throw new Error('Kanton St. Gallen Umantis page contains duplicate vacancy IDs within one page');
+  }
+  return ids;
+}
+
 /* ── Main Fetch Function ──────────────────────────────────── */
 
 export async function fetchAllKantonStGallenJobs() {
@@ -313,8 +323,8 @@ export async function fetchAllKantonStGallenJobs() {
   console.log(`   Source: ${LISTING_URL}`);
   console.log(`   Public: ${PUBLIC_CAREER_URL}\n`);
 
-  const seenIds = new Set();
   const allEntries = [];
+  const seenSourceIds = new Set();
 
   let html;
   try {
@@ -328,35 +338,57 @@ export async function fetchAllKantonStGallenJobs() {
   }
 
   const collectPage = (pageHtml) => {
+    const spontaneousIds = [];
     const { entries } = parseUmantisListing(pageHtml, {
       // Dropped from the vacancies as before; kept apart as the employer's own channel.
-      onSpontaneous: ({ id, title }) => recordSpontaneousChannel({
-        company: KANTON_ST_GALLEN_COMPANY_NAME,
-        companyKey: KANTON_ST_GALLEN_KEY,
-        title,
-        url: `${BASE_URL}/Vacancies/${id}/Description/1`,
-        canton: 'SG',
-        sourceCrawler: KANTON_ST_GALLEN_KEY,
-      }),
+      onSpontaneous: ({ id, title }) => {
+        recordSpontaneousChannel({
+          company: KANTON_ST_GALLEN_COMPANY_NAME,
+          companyKey: KANTON_ST_GALLEN_KEY,
+          title,
+          url: `${BASE_URL}/Vacancies/${id}/Description/1`,
+          canton: 'SG',
+          sourceCrawler: KANTON_ST_GALLEN_KEY,
+        });
+        spontaneousIds.push(String(id));
+      },
     });
+    const sourceIds = extractUmantisSourceIds(pageHtml);
+    const accountedIds = new Set([...entries.map((entry) => String(entry.id)), ...spontaneousIds]);
+    const unparsedIds = sourceIds.filter((id) => !accountedIds.has(id));
+    if (unparsedIds.length) {
+      throw new Error(`Kanton St. Gallen Umantis page silently omitted recognized vacancy IDs: ${unparsedIds.join(', ')}`);
+    }
+    if (sourceIds.length === 0) throw new Error('Kanton St. Gallen Umantis page contains no recognized vacancy rows');
+
+    for (const entry of entries) {
+      if (seenSourceIds.has(String(entry.id))) throw new Error(`Kanton St. Gallen Umantis pagination repeated vacancy ${entry.id}`);
+    }
+    for (const id of spontaneousIds) {
+      if (seenSourceIds.has(id)) throw new Error(`Kanton St. Gallen Umantis pagination repeated spontaneous-channel row ${id}`);
+    }
+    for (const id of sourceIds) seenSourceIds.add(id);
+
     let added = 0;
     for (const entry of entries) {
-      if (seenIds.has(entry.id)) continue;
       if (isTestOrPlaceholderListing(entry.title)) continue;
-      seenIds.add(entry.id);
       allEntries.push(entry);
       added++;
     }
-    return added;
+    return { added, sourceCount: sourceIds.length, filteredCount: entries.length - added + spontaneousIds.length };
   };
 
-  collectPage(html);
+  const firstPage = collectPage(html);
   console.log(`  📄 page 1: ${allEntries.length} jobs`);
 
-  const searchToken = extractPagingToken(html);
-  if (searchToken) {
-    for (let pageNum = 2; pageNum <= MAX_PAGES; pageNum++) {
-      const pageUrl = `${LISTING_URL}&tc1152481=p${pageNum}&_search_token1152481=${searchToken}`;
+  let searchToken = extractPagingToken(html);
+  let pageNum = 1;
+  let complete = !searchToken;
+  if (searchToken && firstPage.sourceCount === 0) throw new Error('Kanton St. Gallen Umantis page 1 advertises more pages but contains no vacancy rows');
+  while (searchToken) {
+    if (pageNum >= MAX_PAGES) throw new Error(`Kanton St. Gallen Umantis pagination exceeded its ${MAX_PAGES}-page safety cap`);
+    pageNum += 1;
+    const pageUrl = `${LISTING_URL}&tc1152481=p${pageNum}&_search_token1152481=${searchToken}`;
       let pageHtml;
       try {
         pageHtml = await fetchPage(pageUrl);
@@ -367,12 +399,16 @@ export async function fetchAllKantonStGallenJobs() {
         // publishing a partial or cause-less empty result.
         throw err;
       }
-      const added = collectPage(pageHtml);
-      if (added === 0) break;
+      const page = collectPage(pageHtml);
       console.log(`  📄 page ${pageNum}: ${allEntries.length} jobs so far`);
-      await new Promise((r) => setTimeout(r, 250));
-    }
+      searchToken = extractPagingToken(pageHtml);
+      complete = !searchToken;
+      if (page.sourceCount > 0 && page.filteredCount === page.sourceCount && !page.added) {
+        console.log(`  · page ${pageNum} contained only known spontaneous/test rows; continuing by its source pager`);
+      }
+      if (searchToken) await new Promise((r) => setTimeout(r, 250));
   }
+  if (!complete) throw new Error('Kanton St. Gallen Umantis pagination did not expose a terminal page');
 
   console.log(`  ✓ ${allEntries.length} unique jobs across pagination\n`);
   if (!allEntries.length) return [];
@@ -382,7 +418,7 @@ export async function fetchAllKantonStGallenJobs() {
   for (const entry of allEntries) {
     const { id: vacancyId, title: rawTitle, datum } = entry;
     const title = decodeEntities(rawTitle);
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) throw new Error(`Kanton St. Gallen Umantis vacancy ${vacancyId} has no usable title`);
 
     const detailUrl = `${BASE_URL}/Vacancies/${vacancyId}/Description/1`;
     const applyUrl = `${BASE_URL}/Vacancies/${vacancyId}/Application/CheckLogin/1`;
@@ -391,7 +427,7 @@ export async function fetchAllKantonStGallenJobs() {
     try {
       detailHtml = await fetchPage(detailUrl);
     } catch (err) {
-      console.warn(`  ⚠️  Detail fetch failed for ${vacancyId}: ${err?.message || err}`);
+      throw new Error(`Kanton St. Gallen detail fetch failed for vacancy ${vacancyId}`, { cause: err });
     }
     await new Promise((r) => setTimeout(r, 200));
 

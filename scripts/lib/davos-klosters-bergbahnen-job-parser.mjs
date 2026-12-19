@@ -14,12 +14,14 @@ import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 import { getCompanyDefaults } from './crawler-location-config.mjs';
 import { readAttr } from './html-attr.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
 
 const HQ = getCompanyDefaults('davos-klosters-bergbahnen');
 
 const CAREERS_URL = 'https://www.davosklostersmountains.ch/de/mountains/stellenangebote/jobs-berge';
 const CAREERS_BASE = 'https://www.davosklostersmountains.ch';
 const UA = 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)';
+const MAX_LISTING_PAGES = 20;
 
 export function normalizeDavosKlostersBergbahnenJobUrl(rawUrl = '') {
   try {
@@ -219,6 +221,39 @@ export function parseDavosKlostersBergbahnenListingHtml(html) {
   return jobs;
 }
 
+function parseDavosKlostersListingEvidence(html) {
+  const source = String(html || '');
+  const countMatches = [...source.matchAll(/\b(\d+)\s*(?:jobs?|job\(s\))(?=$|[^\p{L}\p{N}_])/giu)]
+    .map((match) => Number(match[1]));
+  if (countMatches.length === 0 || countMatches.some((count) => count !== countMatches[0])) {
+    throw new Error('Davos Klosters listing has no consistent source job count');
+  }
+
+  const base = new URL(CAREERS_URL);
+  const pageNumbers = new Set([1]);
+  for (const anchor of source.match(/<a\b[^>]*>/gi) || []) {
+    const href = readAttr(anchor, 'href');
+    if (!href) continue;
+    let url;
+    try {
+      url = new URL(href, base);
+    } catch {
+      continue;
+    }
+    if (url.origin !== CAREERS_BASE || url.pathname !== base.pathname) continue;
+    const rawPage = url.searchParams.get('page');
+    if (rawPage === null) continue;
+    if (!/^\d+$/.test(rawPage)) throw new Error('Davos Klosters listing has an invalid page link');
+    const page = Number(rawPage);
+    if (!Number.isSafeInteger(page) || page < 1 || page > MAX_LISTING_PAGES) {
+      throw new Error('Davos Klosters listing exceeds the supported pagination bound');
+    }
+    pageNumbers.add(page);
+  }
+
+  return { expectedCount: countMatches[0], pageNumbers };
+}
+
 // ── detail parsing ────────────────────────────────────────────────────
 
 /**
@@ -321,42 +356,109 @@ export function parseDavosKlostersBergbahnenDetailHtml(html) {
 
 // ── fetch helpers ─────────────────────────────────────────────────────
 
-export async function fetchDavosKlostersBergbahnenJobUrls(timeoutMs = 15_000) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(CAREERS_URL, {
-      headers: { 'User-Agent': UA },
-      signal: controller.signal,
-    });
-    if (!res.ok) {
-      const error = new Error(`HTTP ${res.status} for ${CAREERS_URL}`);
-      error.status = res.status;
-      throw error;
-    }
-    const html = await res.text();
-    return parseDavosKlostersBergbahnenListingHtml(html);
-  } finally {
-    clearTimeout(timeout);
+function terminalHttpError(error, suffix = ' (after retries)') {
+  if (!Number.isFinite(error?.status)) return error;
+  const terminal = new Error(`${error.message}${suffix}`, { cause: error });
+  for (const marker of [
+    'status',
+    'retryable',
+    'retryBudgetExhausted',
+    'retryExhausted',
+    'feedEndpointUnavailable',
+    'antiBotExhausted',
+    'code',
+  ]) {
+    if (error?.[marker] !== undefined) terminal[marker] = error[marker];
   }
+  if (error?.name) terminal.name = error.name;
+  return terminal;
+}
+
+export async function fetchDavosKlostersBergbahnenJobUrls(timeoutMs = 15_000) {
+  const fetchPage = async (page) => {
+    const pageUrl = new URL(CAREERS_URL);
+    if (page > 1) pageUrl.searchParams.set('page', String(page));
+    return fetchWithRetry(async () => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(pageUrl, {
+          headers: { 'User-Agent': UA },
+          signal: controller.signal,
+        });
+        if (!res.ok) {
+          const error = new Error(`HTTP ${res.status} for ${pageUrl}`);
+          error.status = res.status;
+          error.retryable = RETRYABLE_STATUS.has(res.status);
+          error.response = res;
+          throw error;
+        }
+        const html = await res.text();
+        return { res, html };
+      } finally {
+        clearTimeout(timeout);
+      }
+    }, { retries: 2, label: `Davos Klosters listing page ${page}` });
+  };
+
+  const first = await fetchPage(1);
+  const firstEvidence = parseDavosKlostersListingEvidence(first.html);
+  const lastPage = Math.max(...firstEvidence.pageNumbers);
+  if (lastPage > MAX_LISTING_PAGES) throw new Error('Davos Klosters listing exceeds the supported pagination bound');
+
+  const allJobs = [];
+  for (let page = 1; page <= lastPage; page += 1) {
+    // eslint-disable-next-line no-await-in-loop
+    const response = page === 1 ? first : await fetchPage(page);
+    const evidence = page === 1 ? firstEvidence : parseDavosKlostersListingEvidence(response.html);
+    if (evidence.expectedCount !== firstEvidence.expectedCount) {
+      throw new Error(`Davos Klosters listing count changed while paging (${firstEvidence.expectedCount} -> ${evidence.expectedCount})`);
+    }
+    if (page > 1) {
+      const finalUrl = new URL(response.res.url);
+      if (finalUrl.origin !== CAREERS_BASE
+          || finalUrl.pathname !== new URL(CAREERS_URL).pathname
+          || Number(finalUrl.searchParams.get('page')) !== page) {
+        throw new Error(`Davos Klosters listing page ${page} resolved to an unexpected URL`);
+      }
+    }
+    allJobs.push(...parseDavosKlostersBergbahnenListingHtml(response.html));
+  }
+
+  const byUrl = new Map(allJobs.map((job) => [job.url, job]));
+  if (byUrl.size !== firstEvidence.expectedCount) {
+    throw new Error(`Davos Klosters listing coverage mismatch: source=${firstEvidence.expectedCount}, parsed=${byUrl.size}`);
+  }
+  return [...byUrl.values()];
 }
 
 export async function fetchDavosKlostersBergbahnenDetailPage(url, timeoutMs = 15_000) {
   const safeUrl = normalizeDavosKlostersBergbahnenJobUrl(url);
-  if (!safeUrl) return null;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  if (!safeUrl) throw new Error(`Davos Klosters detail URL is not canonical: ${String(url || '')}`);
   try {
-    const res = await fetch(safeUrl, {
-      headers: { 'User-Agent': UA },
-      signal: controller.signal,
-    });
-    if (!res.ok) return null;
-    const html = await res.text();
-    return parseDavosKlostersBergbahnenDetailHtml(html);
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timeout);
+    return await fetchWithRetry(async () => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(safeUrl, {
+          headers: { 'User-Agent': UA },
+          signal: controller.signal,
+        });
+        if (!res.ok) {
+          const error = new Error(`HTTP ${res.status} for ${safeUrl}`);
+          error.status = res.status;
+          error.response = res;
+          throw error;
+        }
+        const html = await res.text();
+        const detail = parseDavosKlostersBergbahnenDetailHtml(html);
+        if (!detail) throw new Error(`Davos Klosters detail page had no recognized content: ${safeUrl}`);
+        return detail;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }, { label: `Davos Klosters detail ${safeUrl}` });
+  } catch (error) {
+    throw terminalHttpError(error);
   }
 }

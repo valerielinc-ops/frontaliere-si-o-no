@@ -75,6 +75,8 @@ import { getCantonPostalFallback, getDefaultCantonLocationFallback } from './can
 import { officialLocalityPostalCode } from './swiss-locality-directory.mjs';
 import { launchStealthOrChromium } from './stealth-browser.mjs';
 import { extractJobPostingNodes } from './jobposting-jsonld.mjs';
+import { classifyCountryValue } from './prospector/country-inventory.mjs';
+import { isExplicitlyForeign } from './prospector/location-evidence.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -280,9 +282,7 @@ export function parseMigrolinoDetail(html = '', url = '') {
 
   return {
     title,
-    description: description || (title
-      ? `${title} — ${MIGROLINO_COMPANY_NAME}${city ? ` (${city})` : ''}.`
-      : ''),
+    description,
     city: outputCity,
     canton: outputCanton,
     postalCode: outputPostalCode,
@@ -431,6 +431,7 @@ export async function fetchAllMigrolinoJobs() {
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
   const jobs = [];
   const seen = new Set();
+  let explicitForeignRows = 0;
 
   for (const href of hrefs) {
     const publicUrl = new URL(href, DETAIL_BASE).toString();
@@ -441,31 +442,34 @@ export async function fetchAllMigrolinoJobs() {
     try {
       detailHtml = await fetchHtml(publicUrl, { timeoutMs });
     } catch (err) {
-      console.warn(`  ⚠️ Detail fetch failed for ${publicUrl}: ${err?.message || err}`);
-      await new Promise((r) => setTimeout(r, 200));
-      continue;
+      throw new Error(`migrolino detail fetch failed for ${publicUrl}: ${err?.message || err}`, { cause: err });
     }
 
     const parsed = parseMigrolinoDetail(detailHtml, publicUrl);
     if (!parsed.title) {
-      console.warn(`  ⚠️ Could not parse JobPosting JSON-LD for ${publicUrl} — skipping.`);
-      await new Promise((r) => setTimeout(r, 200));
-      continue;
+      throw new Error(`migrolino detail page has no valid JobPosting title (${publicUrl})`);
     }
     const country = normalize(parsed.country).toUpperCase();
     const locationSignal = [parsed.city, parsed.sourceRegion].filter(Boolean).join(' ');
-    if (
-      (country && !SWISS_COUNTRY_VALUES.has(country)) ||
-      !parsed.city ||
-      !parsed.canton ||
-      !isTargetSwissLocation(locationSignal)
-    ) {
-      const reason = country && !SWISS_COUNTRY_VALUES.has(country)
-        ? `foreign country: ${parsed.country}`
-        : 'unresolved Swiss locality';
-      console.warn(`  ⏭️ Skipped ${reason} for ${publicUrl}`);
+    const countryClass = classifyCountryValue(country);
+    const explicitlyForeign = countryClass === 'foreign' || isExplicitlyForeign(locationSignal, country);
+    if (countryClass === 'CH' && explicitlyForeign) {
+      throw new Error(`migrolino detail page has conflicting Swiss/foreign geography (${publicUrl})`);
+    }
+    if (explicitlyForeign) {
+      explicitForeignRows += 1;
+      console.log(`  ⏭️ Excluding migrolino detail explicitly located outside Switzerland: ${publicUrl}`);
       await new Promise((r) => setTimeout(r, 200));
       continue;
+    }
+    if ((country && !SWISS_COUNTRY_VALUES.has(country))
+      || !parsed.city
+      || !parsed.canton
+      || !isTargetSwissLocation(locationSignal)) {
+      throw new Error(`migrolino detail geography is unknown or unresolved for ${publicUrl}`);
+    }
+    if (!parsed.description) {
+      throw new Error(`migrolino detail body is missing for ${publicUrl}`);
     }
 
     const sourceLang = detectLang(parsed.description || parsed.title, 'de');
@@ -514,6 +518,9 @@ export async function fetchAllMigrolinoJobs() {
     await new Promise((r) => setTimeout(r, 200));
   }
 
+  if (jobs.length + explicitForeignRows !== hrefs.length) {
+    throw new Error(`migrolino detail snapshot accounted for ${jobs.length + explicitForeignRows}/${hrefs.length} listing URLs`);
+  }
   console.log(`\n📋 Total ${MIGROLINO_COMPANY_NAME} jobs discovered: ${jobs.length}`);
   return jobs;
 }

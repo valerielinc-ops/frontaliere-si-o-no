@@ -21,6 +21,7 @@ import { dropStaleLocaleDescriptions, sourceLangOfBody } from './lib/source-loca
 import { inferAnyCanton, isKnownSwissMunicipalityInCanton } from './lib/target-swiss-locations.mjs';
 import { fetchHilconaJobUrls, fetchHilconaDetailPage, slugify, inferEmploymentType } from './lib/hilcona-job-parser.mjs';
 import { archiveRemovedJobsToSlice } from './lib/expired-jobs-archive.mjs';
+import { isAuthoritativeEmptySnapshot } from './lib/authoritative-empty-snapshot.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
@@ -65,6 +66,21 @@ function mergeCompanyJobs(parsedJobs) {
   for (const job of parsedJobs) { const key = String(job?.url || '').trim().replace(/\/+$/, ''); if (!key) continue; byUrl.set(key, job); }
   const deduped = [...byUrl.values()];
   const sourceBodyJobs = keepStoredSourceBodiesByKey(deduped, companyExisting, jobMatchKey);
+  const reusableSourceBodyKeys = new Set(
+    sourceBodyJobs
+      .filter((job) => meetsSourceBodyFloor(sourceBodyForJob(job)))
+      .map(jobMatchKey)
+      .filter(Boolean),
+  );
+  const liveJobsWithoutPublishableBody = deduped.filter((job) => !reusableSourceBodyKeys.has(jobMatchKey(job)));
+  if (liveJobsWithoutPublishableBody.length > 0) {
+    const examples = liveJobsWithoutPublishableBody.slice(0, 5).map(jobMatchKey).filter(Boolean).join(', ');
+    throw new Error(
+      `Hilcona listing is incomplete for publication: ${liveJobsWithoutPublishableBody.length} live Swiss job(s) `
+      + 'have no fresh or reusable stored source body meeting the 50-word floor; preserving the current slice'
+      + (examples ? ` (source IDs: ${examples}).` : '.'),
+    );
+  }
   const merged = mergePreserveLocaleData(companyExisting, sourceBodyJobs);
   // Non-source slots the merge kept that are not in their own language go
   // back to the translation pipeline.
@@ -114,32 +130,105 @@ export function resolveHilconaSwissLocation(detail = {}) {
   return { location, canton, postalCode };
 }
 
+function classifyHilconaDetailLocation(detail = {}) {
+  const addressCountry = String(detail?.addressCountry ?? '').trim().toUpperCase();
+  if (!addressCountry) {
+    return { kind: 'unknown', reason: 'detail page has no source-backed country' };
+  }
+  if (addressCountry !== 'CH') {
+    return { kind: 'foreign', country: addressCountry };
+  }
+  const swissLocation = resolveHilconaSwissLocation(detail);
+  if (!swissLocation) {
+    return { kind: 'unknown', reason: `Swiss detail has no verified municipality (${detail?.location || 'empty'})` };
+  }
+  return { kind: 'swiss', location: swissLocation };
+}
+
+async function publishAuthoritativeEmptySnapshot(priorJobs, beforeSnapshot, evidence, discovered) {
+  const emptyDiff = computeCrawlDiff(beforeSnapshot, snapshotJobSlugs([]));
+  const archived = archiveRemovedJobsToSlice(priorJobs, COMPANY_KEY);
+  printCrawlChangeSummary(emptyDiff, 'Hilcona');
+  await writeJobsCrawlerSliceVerified(COMPANY_KEY, [], {
+    isTargetJob: isCompanyJob,
+    skipShrinkGuard: true,
+  });
+  writeCrawlChangeSummaryToGH(emptyDiff, 'Hilcona');
+  const durationMs = getCrawlerElapsedMs();
+  writeSummaryCrawlerSlice({
+    key: COMPANY_KEY,
+    label: 'Hilcona',
+    generatedAt: new Date().toISOString(),
+    total: 0,
+    discovered,
+    parsed: 0,
+    written: 0,
+    sourceProvenEmpty: true,
+    authoritativeEmptySnapshot: true,
+    authoritativeSnapshotVerified: true,
+    newCount: 0,
+    updatedCount: 0,
+    removedCount: emptyDiff.removedJobs.length,
+    unchangedCount: 0,
+    durationMs,
+    avgDurationMs: durationMs,
+    durationHistory: [durationMs],
+    newJobs: [],
+    updatedJobs: [],
+    removedJobs: emptyDiff.removedJobs.slice(0, 30),
+    unchangedJobs: [],
+  });
+  await assembleJobsDataset();
+  console.log(`ℹ️ Persisted authoritative Hilcona zero (${evidence}); archived ${archived} previous route(s).`);
+}
+
 async function main() {
   setCrawlerStartTime();
   registerCrawlerSummaryGuard(COMPANY_KEY, 'Hilcona');
   console.log('🥗 Running dedicated Hilcona crawler...');
-  const _beforeSnapshot = snapshotJobSlugs(readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob));
+  const priorCompanyJobs = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob);
+  const _beforeSnapshot = snapshotJobSlugs(priorCompanyJobs);
   const rawJobs = await fetchHilconaJobUrls();
   if (rawJobs.length === 0) {
-    console.log('⚠️ No jobs found. Keeping existing publishable jobs and quarantining thin-source rows.');
-    await rewriteStoredJobsWithoutThinSource(readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob));
+    if (isAuthoritativeEmptySnapshot(rawJobs)) {
+      await publishAuthoritativeEmptySnapshot(
+        priorCompanyJobs,
+        _beforeSnapshot,
+        'validated sitemap sourceEntryCount=0',
+        rawJobs.discoveredCount || 0,
+      );
+    } else {
+      console.log('⚠️ No jobs found. Keeping existing publishable jobs and quarantining thin-source rows.');
+      await rewriteStoredJobsWithoutThinSource(priorCompanyJobs);
+    }
     return;
   }
   console.log(`🧩 Found ${rawJobs.length} job links. Fetching details...`);
 
   const parsedJobs = [];
+  let explicitForeignJobs = 0;
+  let classifiedDetailCount = 0;
   for (const raw of rawJobs) {
     const detail = await fetchHilconaDetailPage(raw.url);
-    const description = detail?.description || '';
+    if (!detail) {
+      throw new Error(`Hilcona detail coverage is incomplete: no parsed detail for ${raw.url}`);
+    }
+    classifiedDetailCount += 1;
+    const description = detail.description;
     // The Bell Food sitemap is international. A real Swiss municipality is
-    // therefore required before this job can enter a canton slice; falling
-    // back to the Landquart HQ silently relabelled foreign workplaces as Swiss.
-    const resolvedLocation = resolveHilconaSwissLocation(detail);
-    if (!resolvedLocation) {
-      console.log(`  ⚠️  Non-Swiss/unresolved location (${detail?.location || 'empty'}) — skipping: ${raw.title}`);
+    // therefore required before this job can enter a canton slice. Only an
+    // explicit foreign country is an intentional exclusion; missing or
+    // unresolvable country/location evidence invalidates this source snapshot.
+    const locationClassification = classifyHilconaDetailLocation(detail);
+    if (locationClassification.kind === 'foreign') {
+      explicitForeignJobs += 1;
+      console.log(`  🌍 Explicit foreign country ${locationClassification.country} — skipping: ${raw.title}`);
       continue;
     }
-    const { location: loc, canton, postalCode } = resolvedLocation;
+    if (locationClassification.kind === 'unknown') {
+      throw new Error(`Hilcona detail coverage is incomplete for ${raw.url}: ${locationClassification.reason}`);
+    }
+    const { location: loc, canton, postalCode } = locationClassification.location;
     const company = detail?.company || COMPANY_NAME;
     const urlHash = createHash('sha1').update(raw.url).digest('hex').slice(0, 12);
     const jobSlug = slugify(`${raw.title}-hilcona-${loc}`);
@@ -165,9 +254,29 @@ async function main() {
     else console.log(`  ⚠️  ${raw.title}: source body below 50 words — quarantining`);
   }
 
+  if (classifiedDetailCount !== rawJobs.length || parsedJobs.length + explicitForeignJobs !== rawJobs.length) {
+    throw new Error(
+      `Hilcona detail coverage is incomplete: listing=${rawJobs.length}, classified=${classifiedDetailCount}, `
+      + `Swiss=${parsedJobs.length}, explicitForeign=${explicitForeignJobs}.`,
+    );
+  }
+  console.log(
+    `✅ Hilcona detail coverage complete: ${classifiedDetailCount}/${rawJobs.length} classified, `
+    + `${parsedJobs.length} Swiss jobs, ${explicitForeignJobs} explicitly foreign jobs.`,
+  );
+
   if (parsedJobs.length === 0) {
+    if (rawJobs.length > 0 && explicitForeignJobs === rawJobs.length) {
+      await publishAuthoritativeEmptySnapshot(
+        priorCompanyJobs,
+        _beforeSnapshot,
+        'complete sitemap with every vacancy explicitly outside Switzerland',
+        rawJobs.length,
+      );
+      return;
+    }
     console.log('⚠️ No valid jobs parsed.');
-    await rewriteStoredJobsWithoutThinSource(readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob));
+    await rewriteStoredJobsWithoutThinSource(priorCompanyJobs);
     return;
   }
   const stats = mergeCompanyJobs(parsedJobs);

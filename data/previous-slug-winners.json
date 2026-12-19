@@ -183,7 +183,7 @@
     "winnerJobIdentifier": "ksa-ca1b2cd14571",
     "winnerCanonical": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthdo",
     "decidedAt": "2026-12-17T00:00:00.000Z",
-    "lastSeenAt": "2026-12-17T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.8333,
     "candidatesCount": 1,
     "canton": "AG"
@@ -1169,6 +1169,15 @@
     "candidatesCount": 1,
     "canton": "AG"
   },
+  "AG::en::radiologiefachfrau-mann-leuggern-80-100-ksb-ch": {
+    "winnerJobIdentifier": "ksb-2d9d5fa22bf7",
+    "winnerCanonical": "radiology-specialist-mann-leuggern-80-100-kantonsspital-baden-ksb-baden",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.4545,
+    "candidatesCount": 2,
+    "canton": "AG"
+  },
   "AG::en::rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch": {
     "winnerJobIdentifier": "kanton-aargau-55833a076c98",
     "winnerCanonical": "legal-intern-legal-intern-100-kanton-aargau-aarau",
@@ -1815,6 +1824,15 @@
     "lastSeenAt": "2026-11-27T00:00:00.000Z",
     "score": 0.4375,
     "candidatesCount": 1,
+    "canton": "AG"
+  },
+  "AG::fr::radiologiefachfrau-mann-leuggern-80-100-ksb-ch": {
+    "winnerJobIdentifier": "ksb-2d9d5fa22bf7",
+    "winnerCanonical": "specialiste-en-radiologie-mann-leuggern-80-100-kantonsspital-baden-ksb-baden",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.4167,
+    "candidatesCount": 2,
     "canton": "AG"
   },
   "AG::fr::rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch": {
@@ -2574,11 +2592,11 @@
     "canton": "AG"
   },
   "AG::it::dipl-pflegefachfrau-pflegefachmann-ksa-ch": {
-    "winnerJobIdentifier": "ksa-4a3dfe29c57c",
-    "winnerCanonical": "dipl-infermieristica-professionale-infermieristica-kantonsspital-aarau-ksa-aarau",
-    "decidedAt": "2026-12-18T00:00:00.000Z",
+    "winnerJobIdentifier": "ksa-ca1b2cd14571",
+    "winnerCanonical": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-238cbd22c5",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.2222,
+    "score": 0.5,
     "candidatesCount": 1,
     "canton": "AG"
   },
@@ -2696,6 +2714,15 @@
     "decidedAt": "2026-10-27T00:00:00.000Z",
     "lastSeenAt": "2026-11-24T00:00:00.000Z",
     "score": 0.3125,
+    "candidatesCount": 2,
+    "canton": "AG"
+  },
+  "AG::it::fachexpertin-experte-pflege-chirurgie-100-ksb-ch": {
+    "winnerJobIdentifier": "ksb-3fe86ee8bd81",
+    "winnerCanonical": "chirurgia-100-kantonsspital-baden-ksb-baden",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.2,
     "candidatesCount": 2,
     "canton": "AG"
   },
@@ -3219,6 +3246,15 @@
     "lastSeenAt": "2026-12-09T00:00:00.000Z",
     "score": 0.1538,
     "candidatesCount": 1,
+    "canton": "AG"
+  },
+  "AG::it::logistiker-in-fur-festanstellung-lenzburg-aargau-fachkraft-ch": {
+    "winnerJobIdentifier": "fachkraft-f4a5a27650d1",
+    "winnerCanonical": "addetto-a-alla-logistica-per-assunzione-a-tempo-indeterminato-fachkraft-ch-gmbh-lenzburg-aargau",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.2353,
+    "candidatesCount": 2,
     "canton": "AG"
   },
   "AG::it::logistiker-in-fur-festanstellung-lenzburg-aargau-sta-ch": {
@@ -3932,6 +3968,15 @@
     "candidatesCount": 1,
     "canton": "AG"
   },
+  "AG::it::radiologiefachfrau-mann-leuggern-80-100-ksb-ch": {
+    "winnerJobIdentifier": "ksb-2d9d5fa22bf7",
+    "winnerCanonical": "specialista-in-radiologia-mann-leuggern-80-100-kantonsspital-baden-ksb-baden",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.4167,
+    "candidatesCount": 2,
+    "canton": "AG"
+  },
   "AG::it::rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch": {
     "winnerJobIdentifier": "kanton-aargau-55833a076c98",
     "winnerCanonical": "interno-legale-interno-legale-100-kanton-aargau-aarau",
@@ -4149,12 +4194,12 @@
     "canton": "AG"
   },
   "AG::it::technology-transfer-lead-80-100-lonza-ch": {
-    "winnerJobIdentifier": "lonza-2e04f0b438d1",
-    "winnerCanonical": "trasferimento-di-tecnologia-piombo-80-100-lonza-ch",
-    "decidedAt": "2026-10-12T00:00:00.000Z",
+    "winnerJobIdentifier": "lonza-c1eae19e187e",
+    "winnerCanonical": "trasferimento-di-tecnologia-piombo-80-100-lonza-stein",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.3636,
-    "candidatesCount": 2,
+    "score": 0.25,
+    "candidatesCount": 1,
     "canton": "AG"
   },
   "AG::it::telematico-a-delle-trasmissioni-swiss-armed-forces-vtg-othmarsingen": {
@@ -4401,12 +4446,12 @@
     "canton": "AG"
   },
   "AG::it::zusteller-in-briefe-und-pakete-post-3": {
-    "winnerJobIdentifier": "posta-svizzera-centro-regionale-6f5b8829b3bf",
-    "winnerCanonical": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-buchs-ag",
-    "decidedAt": "2026-11-21T00:00:00.000Z",
+    "winnerJobIdentifier": "posta-svizzera-centro-regionale-e8ba4bebf157",
+    "winnerCanonical": "addetto-a-alla-consegna-di-lettere-e-pacchi-die-schweizerische-post-schoftland",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.2143,
-    "candidatesCount": 2,
+    "score": 0.0556,
+    "candidatesCount": 1,
     "canton": "AG"
   },
   "AG::it::zusteller-in-pakete-post": {
@@ -4856,6 +4901,15 @@
     "decidedAt": "2026-08-07T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.7,
+    "candidatesCount": 2,
+    "canton": "BASILEA"
+  },
+  "BASILEA::de::dipl-pflegefachfrau-pflegefachmann-kardiologie-lunge-a-ksbl-liestal": {
+    "winnerJobIdentifier": "ksbl-ce7e4d869412",
+    "winnerCanonical": "dipl-pflegefachfrau-pflegefachmann-zentrum-herz-gefass-thorax-a-ksbl-liestal",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.5,
     "candidatesCount": 2,
     "canton": "BASILEA"
   },
@@ -6362,6 +6416,15 @@
     "candidatesCount": 2,
     "canton": "BASILEA"
   },
+  "BASILEA::it::dipl-pflegefachfrau-pflegefachmann-kardiologie-lunge-a-ksbl-liestal": {
+    "winnerJobIdentifier": "ksbl-ce7e4d869412",
+    "winnerCanonical": "dipl-infermieristica-centro-cuore-vessel-thorax-a-kantonsspital-baselland-ksbl-liestal",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.2667,
+    "candidatesCount": 2,
+    "canton": "BASILEA"
+  },
   "BASILEA::it::dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal": {
     "winnerJobIdentifier": "ksbl-2783d9c24e6f",
     "winnerCanonical": "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal",
@@ -7586,13 +7649,22 @@
     "candidatesCount": 1,
     "canton": "BASILEA"
   },
-  "BASILEA::it::verkaufer-in-frischprodukte-coop-basel-2": {
-    "winnerJobIdentifier": "company-1ygozz",
-    "winnerCanonical": "vendita-prodotti-freschi-coop-genossenschaft-basel-eab1a9",
-    "decidedAt": "2026-11-22T00:00:00.000Z",
+  "BASILEA::it::verkaufer-in-frischprodukte-coop-basel": {
+    "winnerJobIdentifier": "company-y7hn4e",
+    "winnerCanonical": "verkaufer-in-frischprodukte-coop-genossenschaft-basel",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.1818,
+    "score": 0.8333,
     "candidatesCount": 2,
+    "canton": "BASILEA"
+  },
+  "BASILEA::it::verkaufer-in-frischprodukte-coop-basel-2": {
+    "winnerJobIdentifier": "company-9lgwyv",
+    "winnerCanonical": "vendita-prodotti-freschi-coop-genossenschaft-basel",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.2,
+    "candidatesCount": 1,
     "canton": "BASILEA"
   },
   "BASILEA::it::verkaufer-in-frischprodukte-coop-genossenschaft-basel": {
@@ -12095,6 +12167,15 @@
     "candidatesCount": 2,
     "canton": "BE"
   },
+  "BE::it::chauffeur-in-kat-ce-coop-bern": {
+    "winnerJobIdentifier": "company-jfo33n",
+    "winnerCanonical": "chauffeur-in-kat-ce-coop-bern-jfo33n",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.8571,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
   "BE::it::chef-chef-m-f-d-coop-genossenschaft-biel": {
     "winnerJobIdentifier": "company-d10qbp",
     "winnerCanonical": "kochin-koch-m-w-d-coop-ristorante-biel-d10qbp",
@@ -12159,12 +12240,12 @@
     "canton": "BE"
   },
   "BE::it::collaboratore-trice-gastronomie-coop-genossenschaft-biel": {
-    "winnerJobIdentifier": "company-vul50c",
-    "winnerCanonical": "collaboratore-trice-gastronomie-coop-genossenschaft-biel-0330e1a3fe",
-    "decidedAt": "2026-12-07T00:00:00.000Z",
+    "winnerJobIdentifier": "company-14uwrn",
+    "winnerCanonical": "collaboratore-trice-gastronomie-coop-genossenschaft-biel-2115f1ca83",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.8571,
-    "candidatesCount": 1,
+    "candidatesCount": 4,
     "canton": "BE"
   },
   "BE::it::collaboratore-trice-in-gebaudebetrieb-swiss-armed-forces-vtg-thun-4skau8": {
@@ -12609,11 +12690,11 @@
     "canton": "BE"
   },
   "BE::it::dipl-fachperson-operationstechnik-hf-oder-toa-80-100-sro-langenthal": {
-    "winnerJobIdentifier": "sro-52ed7db0fcb9",
-    "winnerCanonical": "dipl-tecnologia-chirurgica-specialistica-hf-o-toa-80-100-sro-ag-spital-region-oberaargau-langenthal",
-    "decidedAt": "2026-11-20T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.3889,
+    "winnerJobIdentifier": "sro-ec74043b2cf4",
+    "winnerCanonical": "dipl-tecnologia-chirurgica-specialistica-hf-o-toa-80-100-sro-ag-spital-region-oberaargau-langenthal-42217d2eab",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.3684,
     "candidatesCount": 1,
     "canton": "BE"
   },
@@ -12762,20 +12843,20 @@
     "canton": "BE"
   },
   "BE::it::dipl-pflegefachperson-hf-fh-70-100-allg-chirurgie-sro-langenthal": {
-    "winnerJobIdentifier": "sro-75ca3cc525bc",
-    "winnerCanonical": "infermiere-a-diplomato-a-sss-sup-70-100-chirurgia-generale-sro-ag-spital-region-oberaargau-langenthal-bef804f892",
-    "decidedAt": "2026-11-16T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.1818,
+    "winnerJobIdentifier": "sro-071a247b17d4",
+    "winnerCanonical": "infermiere-a-diplomato-a-sss-sup-70-100-chirurgia-generale-sro-ag-spital-region-oberaargau-langenthal",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.1905,
     "candidatesCount": 1,
     "canton": "BE"
   },
   "BE::it::dipl-pflegefachperson-hf-fh-70-100-allg-medizin-sro-langenthal": {
-    "winnerJobIdentifier": "sro-f4704a86d0cf",
-    "winnerCanonical": "infermiere-a-diplomato-a-sss-sup-70-100-medicina-generale-sro-ag-spital-region-oberaargau-langenthal-80b8482c56",
-    "decidedAt": "2026-11-16T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.1818,
+    "winnerJobIdentifier": "sro-02575026644e",
+    "winnerCanonical": "infermiere-a-diplomato-a-sss-sup-70-100-medicina-generale-sro-ag-spital-region-oberaargau-langenthal",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.1905,
     "candidatesCount": 1,
     "canton": "BE"
   },
@@ -12834,11 +12915,11 @@
     "canton": "BE"
   },
   "BE::it::dipl-radiologiefachperson-hf-50-100-sro-langenthal": {
-    "winnerJobIdentifier": "sro-82c709408514",
-    "winnerCanonical": "dipl-specialista-di-radiologia-hf-50-100-sro-ag-spital-region-oberaargau-langenthal",
-    "decidedAt": "2026-11-20T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.4286,
+    "winnerJobIdentifier": "sro-68760ce76634",
+    "winnerCanonical": "dipl-specialista-di-radiologia-hf-50-100-sro-ag-spital-region-oberaargau-langenthal-c5a02a7c32",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.4,
     "candidatesCount": 1,
     "canton": "BE"
   },
@@ -12978,11 +13059,11 @@
     "canton": "BE"
   },
   "BE::it::facharztin-facharzt-allgemeine-innere-medizin-notfallpraxis-50-100-sro-langenthal": {
-    "winnerJobIdentifier": "sro-86ef5fbf1d2d",
-    "winnerCanonical": "medico-specialista-generale-medicina-interna-emergenza-pratica-50-100-sro-ag-spital-region-oberaargau-langenthal",
-    "decidedAt": "2026-11-16T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.1905,
+    "winnerJobIdentifier": "sro-c078dd94443c",
+    "winnerCanonical": "medico-specialista-generale-medicina-interna-emergenza-pratica-50-100-sro-ag-spital-region-oberaargau-langenthal-2d5f677bc8",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.1818,
     "candidatesCount": 1,
     "canton": "BE"
   },
@@ -13446,12 +13527,12 @@
     "canton": "BE"
   },
   "BE::it::kochin-koch-m-w-d-coop-ristorante-biel": {
-    "winnerJobIdentifier": "company-y46him",
-    "winnerCanonical": "kochin-koch-m-w-d-coop-ristorante-biel-y46him",
-    "decidedAt": "2026-11-26T00:00:00.000Z",
+    "winnerJobIdentifier": "company-l14zku",
+    "winnerCanonical": "kochin-koch-m-w-d-coop-ristorante-biel-l14zku",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.8889,
-    "candidatesCount": 1,
+    "candidatesCount": 3,
     "canton": "BE"
   },
   "BE::it::kochin-koch-m-w-d-coop-ristorante-biel-2": {
@@ -14454,18 +14535,18 @@
     "canton": "BE"
   },
   "BE::it::mitarbeiter-in-gastronomie-coop-ristorante-biel-2": {
-    "winnerJobIdentifier": "company-vul50c",
-    "winnerCanonical": "collaboratore-trice-gastronomie-coop-genossenschaft-biel-0330e1a3fe",
-    "decidedAt": "2026-12-07T00:00:00.000Z",
+    "winnerJobIdentifier": "company-14uwrn",
+    "winnerCanonical": "collaboratore-trice-gastronomie-coop-genossenschaft-biel-2115f1ca83",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.2727,
-    "candidatesCount": 1,
+    "candidatesCount": 2,
     "canton": "BE"
   },
   "BE::it::mitarbeiter-in-gastronomie-coop-ristorante-biel-3": {
-    "winnerJobIdentifier": "company-vul50c",
-    "winnerCanonical": "collaboratore-trice-gastronomie-coop-genossenschaft-biel-0330e1a3fe",
-    "decidedAt": "2026-12-08T00:00:00.000Z",
+    "winnerJobIdentifier": "company-6orzzy",
+    "winnerCanonical": "collaboratore-trice-gastronomie-coop-genossenschaft-biel-8e7496d590",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.2727,
     "candidatesCount": 1,
@@ -14841,11 +14922,11 @@
     "canton": "BE"
   },
   "BE::it::nachdiplomstudium-nds-dipl-expertin-experte-notfallpflege-nds-hf-80-100-sro-langenthal": {
-    "winnerJobIdentifier": "sro-5004dbbeddd1",
-    "winnerCanonical": "studi-post-laurea-nds-dipl-emergenza-esperto-nds-hf-80-100-sro-ag-spital-region-oberaargau-langenthal",
-    "decidedAt": "2026-11-20T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.35,
+    "winnerJobIdentifier": "sro-aa098f7ab00c",
+    "winnerCanonical": "studi-post-laurea-nds-dipl-emergenza-esperto-nds-hf-80-100-sro-ag-spital-region-oberaargau-langenthal-edf848653e",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.3333,
     "candidatesCount": 1,
     "canton": "BE"
   },
@@ -16668,12 +16749,12 @@
     "canton": "BE"
   },
   "BE::it::verkaufer-in-food-coop-bern-6": {
-    "winnerJobIdentifier": "company-iodwp7",
-    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-bern-0c8695",
-    "decidedAt": "2026-11-20T00:00:00.000Z",
+    "winnerJobIdentifier": "company-1rys01",
+    "winnerCanonical": "verkaufer-in-food-coop-genossenschaft-bern-7789e9284d",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.1818,
-    "candidatesCount": 3,
+    "score": 0.625,
+    "candidatesCount": 2,
     "canton": "BE"
   },
   "BE::it::verkaufer-in-food-coop-bern-7": {
@@ -16686,12 +16767,12 @@
     "canton": "BE"
   },
   "BE::it::verkaufer-in-food-coop-bern-8": {
-    "winnerJobIdentifier": "company-pnz1sc",
-    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-bern-cf1067",
-    "decidedAt": "2026-11-20T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.1818,
-    "candidatesCount": 3,
+    "winnerJobIdentifier": "company-27qodz",
+    "winnerCanonical": "verkaufer-in-food-coop-genossenschaft-bern-03d04d2686",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.625,
+    "candidatesCount": 2,
     "canton": "BE"
   },
   "BE::it::verkaufer-in-food-coop-bern-9": {
@@ -17252,6 +17333,15 @@
     "candidatesCount": 1,
     "canton": "FR"
   },
+  "FR::de::chauffeur-poids-lourd-grue-a-100-f-h-d-bms-building-ch": {
+    "winnerJobIdentifier": "bms-building-19b0ec709c30",
+    "winnerCanonical": "fahrergewicht-schwerer-kran-100-m-w-d-bms-building-materials-bulle",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.2105,
+    "candidatesCount": 2,
+    "canton": "FR"
+  },
   "FR::de::chef-fe-de-clinique-adjoint-e-hfr-hopital-fribourgeois-fribourg": {
     "winnerJobIdentifier": "hfr-hopital-fribourgeois-c7afaf5ded4c",
     "winnerCanonical": "stellvertretender-leiter-der-klinik-hopital-fribourgeois-hfr-fribourg-switzerland",
@@ -17376,6 +17466,15 @@
     "lastSeenAt": "2026-12-09T00:00:00.000Z",
     "score": 0.3333,
     "candidatesCount": 1,
+    "canton": "FR"
+  },
+  "FR::en::chauffeur-poids-lourd-grue-a-100-f-h-d-bms-building-ch": {
+    "winnerJobIdentifier": "bms-building-19b0ec709c30",
+    "winnerCanonical": "driver-weight-heavy-crane-100-m-f-d-bms-building-materials-bulle",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.2632,
+    "candidatesCount": 2,
     "canton": "FR"
   },
   "FR::en::chef-fe-de-clinique-adjoint-e-hfr-hopital-fribourgeois-fribourg": {
@@ -17727,6 +17826,15 @@
     "lastSeenAt": "2026-12-09T00:00:00.000Z",
     "score": 0.2857,
     "candidatesCount": 1,
+    "canton": "FR"
+  },
+  "FR::it::chauffeur-poids-lourd-grue-a-100-f-h-d-bms-building-ch": {
+    "winnerJobIdentifier": "bms-building-19b0ec709c30",
+    "winnerCanonical": "autista-di-mezzi-pesanti-con-gru-al-100-m-f-d-bms-building-materials-givisiez",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.2273,
+    "candidatesCount": 2,
     "canton": "FR"
   },
   "FR::it::chef-fe-de-clinique-adjoint-e-hfr-hopital-fribourgeois-fribourg": {
@@ -21473,6 +21581,15 @@
     "candidatesCount": 1,
     "canton": "GR"
   },
+  "GR::it::fachpsychologe-in-pdgr-ch": {
+    "winnerJobIdentifier": "pdgr-4f88a64e2238",
+    "winnerCanonical": "psicologo-specializzato-psychiatrische-dienste-graubunden-chur",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0,
+    "candidatesCount": 2,
+    "canton": "GR"
+  },
   "GR::it::famulatur-stelle-cseb-ch": {
     "winnerJobIdentifier": "cseb-be71dc9f1257",
     "winnerCanonical": "famulatore-center-da-sanadad-engiadina-bassa-scuol",
@@ -22671,10 +22788,10 @@
     "canton": "LU"
   },
   "LU::de::betriebselektriker-a-galliker-transport-ag-altishofen": {
-    "winnerJobIdentifier": "galliker-d4ae36ec6cf3",
+    "winnerJobIdentifier": "galliker-9fca91410700",
     "winnerCanonical": "betriebselektriker-a-galliker-altishofen",
-    "decidedAt": "2026-12-04T00:00:00.000Z",
-    "lastSeenAt": "2026-12-17T00:00:00.000Z",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.6667,
     "candidatesCount": 1,
     "canton": "LU"
@@ -25437,7 +25554,7 @@
     "winnerJobIdentifier": "paraplegie-9e4f3a3c0386",
     "winnerCanonical": "apprendistato-assistent-in-gesundheit-e-soziales-afp-schweizer-paraplegiker-zentrum-spz-nottwil",
     "decidedAt": "2026-10-09T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.4286,
     "candidatesCount": 1,
     "canton": "LU"
@@ -25560,11 +25677,11 @@
     "canton": "LU"
   },
   "LU::it::automobilfachmann-mechatroniker-nfz-spatdienst-a-galliker-altishofen": {
-    "winnerJobIdentifier": "galliker-2857634dc99d",
-    "winnerCanonical": "specialista-automotive-ingegnere-meccatronico-nfz-servizio-tardivo-a-galliker-transport-ag-altishofen",
-    "decidedAt": "2026-12-02T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.2667,
+    "winnerJobIdentifier": "galliker-67b1cbd462b5",
+    "winnerCanonical": "specialista-automotive-ingegnere-meccatronico-nfz-servizio-tardivo-a-galliker-transport-ag-altishofen-bcacb3df5e",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.25,
     "candidatesCount": 2,
     "canton": "LU"
   },
@@ -25587,11 +25704,11 @@
     "canton": "LU"
   },
   "LU::it::betriebselektriker-a-galliker-altishofen": {
-    "winnerJobIdentifier": "galliker-d4ae36ec6cf3",
-    "winnerCanonical": "elettricisti-commerciali-a-galliker-transport-ag-altishofen",
-    "decidedAt": "2026-12-02T00:00:00.000Z",
-    "lastSeenAt": "2026-12-17T00:00:00.000Z",
-    "score": 0.375,
+    "winnerJobIdentifier": "galliker-9fca91410700",
+    "winnerCanonical": "elettricisti-commerciali-a-galliker-transport-ag-altishofen-de04baaec6",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.3333,
     "candidatesCount": 1,
     "canton": "LU"
   },
@@ -25641,11 +25758,11 @@
     "canton": "LU"
   },
   "LU::it::carrosserielackierer-nfz-a-galliker-altishofen": {
-    "winnerJobIdentifier": "galliker-d6da51ca448a",
-    "winnerCanonical": "carrosserie-pittore-pw-a-galliker-transport-ag-altishofen-3f39ba49b8",
-    "decidedAt": "2026-10-31T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.2727,
+    "winnerJobIdentifier": "galliker-ae053879c13a",
+    "winnerCanonical": "carrosserie-pittore-pw-a-galliker-transport-ag-altishofen",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.3,
     "candidatesCount": 1,
     "canton": "LU"
   },
@@ -25983,11 +26100,11 @@
     "canton": "LU"
   },
   "LU::it::elettricisti-commerciali-a-galliker-transport-ag-altishofen": {
-    "winnerJobIdentifier": "galliker-597051e5cccd",
-    "winnerCanonical": "rim-pittore-a-galliker-transport-ag-altishofen",
-    "decidedAt": "2026-10-31T00:00:00.000Z",
-    "lastSeenAt": "2026-11-25T00:00:00.000Z",
-    "score": 0.5556,
+    "winnerJobIdentifier": "galliker-9fca91410700",
+    "winnerCanonical": "elettricisti-commerciali-a-galliker-transport-ag-altishofen-de04baaec6",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.875,
     "candidatesCount": 1,
     "canton": "LU"
   },
@@ -26127,11 +26244,11 @@
     "canton": "LU"
   },
   "LU::it::fahrzeugschlosser-a-galliker-altishofen": {
-    "winnerJobIdentifier": "galliker-3d654ebdd74a",
-    "winnerCanonical": "veicolo-piu-vicino-a-galliker-transport-ag-altishofen",
-    "decidedAt": "2026-12-02T00:00:00.000Z",
-    "lastSeenAt": "2026-12-17T00:00:00.000Z",
-    "score": 0.3333,
+    "winnerJobIdentifier": "galliker-5f214b3a8fd1",
+    "winnerCanonical": "veicolo-piu-vicino-a-galliker-transport-ag-altishofen-88a985d67e",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.3,
     "candidatesCount": 1,
     "canton": "LU"
   },
@@ -26508,7 +26625,7 @@
     "winnerJobIdentifier": "paraplegie-9e4f3a3c0386",
     "winnerCanonical": "apprendistato-assistent-in-gesundheit-e-soziales-afp-schweizer-paraplegiker-zentrum-spz-nottwil",
     "decidedAt": "2026-11-16T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.125,
     "candidatesCount": 2,
     "canton": "LU"
@@ -27486,12 +27603,12 @@
     "canton": "LU"
   },
   "LU::it::specialista-automotive-ingegnere-meccatronico-nfz-servizio-tardivo-a-galliker-transport-ag-altishofen": {
-    "winnerJobIdentifier": "galliker-2d9b31b16271",
-    "winnerCanonical": "specialista-automobilistico-meccatronica-specialista-pw-a-galliker-transport-ag-altishofen-8f7cc8aad9",
-    "decidedAt": "2026-12-02T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.375,
-    "candidatesCount": 1,
+    "winnerJobIdentifier": "galliker-67b1cbd462b5",
+    "winnerCanonical": "specialista-automotive-ingegnere-meccatronico-nfz-servizio-tardivo-a-galliker-transport-ag-altishofen-bcacb3df5e",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.9231,
+    "candidatesCount": 2,
     "canton": "LU"
   },
   "LU::it::springer-in-bikemechaniker-in-ottos-sursee": {
@@ -27513,11 +27630,11 @@
     "canton": "LU"
   },
   "LU::it::studierende-r-expert-in-in-anasthesiepflege-nds-hf-paraplegie-nottwil": {
-    "winnerJobIdentifier": "paraplegie-2422a8d3cc04",
-    "winnerCanonical": "esperto-studente-in-anestesia-care-nds-hf-schweizer-paraplegiker-gruppe-nottwil-ee4075413a",
-    "decidedAt": "2026-11-16T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.2353,
+    "winnerJobIdentifier": "paraplegie-3abdbf38e0e6",
+    "winnerCanonical": "esperto-studente-in-anestesia-care-nds-hf-schweizer-paraplegiker-gruppe-nottwil",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.25,
     "candidatesCount": 1,
     "canton": "LU"
   },
@@ -27657,10 +27774,10 @@
     "canton": "LU"
   },
   "LU::it::veicolo-piu-vicino-a-galliker-transport-ag-altishofen": {
-    "winnerJobIdentifier": "galliker-e6ae1fedbc41",
-    "winnerCanonical": "veicolo-piu-vicino-a-galliker-transport-ag-altishofen-5c2d4d5063",
-    "decidedAt": "2026-11-20T00:00:00.000Z",
-    "lastSeenAt": "2026-12-01T00:00:00.000Z",
+    "winnerJobIdentifier": "galliker-5f214b3a8fd1",
+    "winnerCanonical": "veicolo-piu-vicino-a-galliker-transport-ag-altishofen-88a985d67e",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.8889,
     "candidatesCount": 1,
     "canton": "LU"
@@ -28512,12 +28629,12 @@
     "canton": "LU"
   },
   "LU::it::zusteller-in-briefe-und-pakete-post": {
-    "winnerJobIdentifier": "posta-svizzera-centro-regionale-b0375ec6b90f",
-    "winnerCanonical": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ruswil",
-    "decidedAt": "2026-11-21T00:00:00.000Z",
+    "winnerJobIdentifier": "posta-svizzera-centro-regionale-a0e55f10767f",
+    "winnerCanonical": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-emmenbrucke-16bfc6",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.25,
-    "candidatesCount": 5,
+    "score": 0.2308,
+    "candidatesCount": 4,
     "canton": "LU"
   },
   "NE::de::data-center-technician-switzerland-la-chaux-de-fonds-on-site-reboot-monkey-la-chaux-de-fon-2": {
@@ -30798,10 +30915,10 @@
     "canton": "SG"
   },
   "SG::en::mitarbeitende-n-strassenunterhaltsdienst-m-w-d-kanton-st-gallen-ch": {
-    "winnerJobIdentifier": "kanton-st-gallen-1e4efada67fb",
+    "winnerJobIdentifier": "kanton-st-gallen-9a0a98311e76",
     "winnerCanonical": "road-maintenance-service-employee-m-f-d-kanton-st-gallen-st-gallen",
-    "decidedAt": "2026-10-05T00:00:00.000Z",
-    "lastSeenAt": "2026-12-06T00:00:00.000Z",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.3333,
     "candidatesCount": 1,
     "canton": "SG"
@@ -31509,11 +31626,11 @@
     "canton": "SG"
   },
   "SG::fr::mitarbeitende-n-strassenunterhaltsdienst-m-w-d-kanton-st-gallen-ch": {
-    "winnerJobIdentifier": "kanton-st-gallen-1e4efada67fb",
-    "winnerCanonical": "employe-du-service-d-entretien-routier-h-f-d-kanton-st-gallen-st-gallen",
-    "decidedAt": "2026-10-05T00:00:00.000Z",
-    "lastSeenAt": "2026-12-06T00:00:00.000Z",
-    "score": 0.2353,
+    "winnerJobIdentifier": "kanton-st-gallen-9a0a98311e76",
+    "winnerCanonical": "collaborateur-trice-au-service-d-entretien-routier-h-f-d-kanton-st-gallen-st-gallen",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.2222,
     "candidatesCount": 1,
     "canton": "SG"
   },
@@ -33363,12 +33480,12 @@
     "canton": "SG"
   },
   "SG::it::lehrstelle-als-fachperson-hotellerie-hauswirtschaft-efz-hoch-health-st-gallen": {
-    "winnerJobIdentifier": "hoch-health-aa211def1f26",
-    "winnerCanonical": "apprendistato-come-fachperson-hotellerie-hauswirtschaft-cfc-hoch-health-ostschweiz-st-gallen",
-    "decidedAt": "2026-11-20T00:00:00.000Z",
+    "winnerJobIdentifier": "hoch-health-8239ecf0cf81",
+    "winnerCanonical": "apprendistato-come-fachperson-hotellerie-hauswirtschaft-cfc-hoch-health-ostschweiz-uznach",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.5,
-    "candidatesCount": 2,
+    "score": 0.3333,
+    "candidatesCount": 1,
     "canton": "SG"
   },
   "SG::it::lehrstelle-als-kochin-koch-efz-kssg-ch": {
@@ -34482,7 +34599,7 @@
     "winnerJobIdentifier": "posta-svizzera-centro-regionale-e90468efcd7b",
     "winnerCanonical": "addetto-a-alla-consegna-di-lettere-e-pacchi-die-schweizerische-post-sargans",
     "decidedAt": "2026-12-02T00:00:00.000Z",
-    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.0588,
     "candidatesCount": 1,
     "canton": "SG"
@@ -34647,6 +34764,15 @@
     "lastSeenAt": "2026-12-17T00:00:00.000Z",
     "score": 0.0556,
     "candidatesCount": 1,
+    "canton": "SH"
+  },
+  "SH::en::elektroinstallateur-in-fur-produktionsanlagen-und-instandhaltung-schaffhausen-schaffhausen": {
+    "winnerJobIdentifier": "fachkraft-716cdc112410",
+    "winnerCanonical": "electrical-installer-fur-produktionsanlagen-und-instandhaltung-fachkraft-ch-gmbh-schaffhausen-schaffhausen",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.4167,
+    "candidatesCount": 2,
     "canton": "SH"
   },
   "SH::en::elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-schaffhausen-schaffhausen": {
@@ -35043,6 +35169,15 @@
     "lastSeenAt": "2026-12-17T00:00:00.000Z",
     "score": 0.0455,
     "candidatesCount": 1,
+    "canton": "SH"
+  },
+  "SH::fr::elektroinstallateur-in-fur-produktionsanlagen-und-instandhaltung-schaffhausen-schaffhausen": {
+    "winnerJobIdentifier": "fachkraft-716cdc112410",
+    "winnerCanonical": "installateur-trice-electricien-ne-fur-produktionsanlagen-und-instandhaltung-fachkraft-ch-gmbh-schaffhausen-schaffhausen",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.3571,
+    "candidatesCount": 2,
     "canton": "SH"
   },
   "SH::fr::elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-schaffhausen-schaffhausen": {
@@ -35556,6 +35691,15 @@
     "lastSeenAt": "2026-12-17T00:00:00.000Z",
     "score": 0.25,
     "candidatesCount": 1,
+    "canton": "SH"
+  },
+  "SH::it::elektroinstallateur-in-fur-produktionsanlagen-und-instandhaltung-schaffhausen-schaffhausen": {
+    "winnerJobIdentifier": "fachkraft-716cdc112410",
+    "winnerCanonical": "installatore-trice-elettrico-a-in-per-produktionsanlagen-e-instandhaltung-fachkraft-ch-gmbh-schaffhausen",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.25,
+    "candidatesCount": 2,
     "canton": "SH"
   },
   "SH::it::elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-schaffhausen-schaffhausen": {
@@ -38880,11 +39024,11 @@
     "canton": "SO"
   },
   "SO::it::verkaufer-in-food-coop-solothurn": {
-    "winnerJobIdentifier": "company-97kbik",
-    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-solothurn",
-    "decidedAt": "2026-11-23T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.2222,
+    "winnerJobIdentifier": "company-5gi7n9",
+    "winnerCanonical": "verkaufer-in-food-coop-genossenschaft-solothurn",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.8333,
     "candidatesCount": 1,
     "canton": "SO"
   },
@@ -46377,39 +46521,39 @@
     "canton": "VD"
   },
   "VD::it::assistant-e-social-e-100-cdd-evam-vaud-ch": {
-    "winnerJobIdentifier": "evam-vaud-7926440",
-    "winnerCanonical": "assistente-sociale-100-csd-evam-fechy",
-    "decidedAt": "2026-07-07T00:00:00.000Z",
+    "winnerJobIdentifier": "evam-vaud-8634438",
+    "winnerCanonical": "assistente-sociale-100-csd-evam-crissier",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.1667,
     "candidatesCount": 1,
     "canton": "VD"
   },
   "VD::it::assistant-e-social-e-100-cdd-evam-vaud-ch-2": {
-    "winnerJobIdentifier": "evam-vaud-7926440",
-    "winnerCanonical": "assistente-sociale-100-csd-evam-fechy",
-    "decidedAt": "2026-10-31T00:00:00.000Z",
+    "winnerJobIdentifier": "evam-vaud-8634438",
+    "winnerCanonical": "assistente-sociale-100-csd-evam-crissier",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.1538,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "VD"
   },
   "VD::it::assistant-e-social-e-100-cdi-evam-vaud-ch": {
-    "winnerJobIdentifier": "evam-vaud-8532556",
-    "winnerCanonical": "assistente-sociale-100-cdi-evam-vevey",
-    "decidedAt": "2026-12-18T00:00:00.000Z",
+    "winnerJobIdentifier": "evam-vaud-8746892",
+    "winnerCanonical": "assistente-sociale-100-csd-1-anno-evam-yverdon-les-bains",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.2727,
-    "candidatesCount": 2,
+    "score": 0.125,
+    "candidatesCount": 1,
     "canton": "VD"
   },
   "VD::it::assistant-e-social-e-100-cdi-evam-vaud-ch-2": {
-    "winnerJobIdentifier": "evam-vaud-8779902",
-    "winnerCanonical": "assistente-sociale-100-cdi-evam-lausanne",
-    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "winnerJobIdentifier": "evam-vaud-8746892",
+    "winnerCanonical": "assistente-sociale-100-csd-1-anno-evam-yverdon-les-bains",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.25,
-    "candidatesCount": 2,
+    "score": 0.1176,
+    "candidatesCount": 1,
     "canton": "VD"
   },
   "VD::it::assistant-e-social-e-80-cdi-evam-vaud-ch": {
@@ -46934,6 +47078,15 @@
     "candidatesCount": 2,
     "canton": "VD"
   },
+  "VD::it::infirmier-ere-en-readaptation-cdd-60-remplacement-conge-maternite-hopital-de-lavaux-bourg": {
+    "winnerJobIdentifier": "hopital-de-lavaux-488a1a041dcb",
+    "winnerCanonical": "infermiera-di-riabilitazione-cdd-90-sostituzione-del-congedo-di-maternita-hopital-de-lavaux-bourg-en-lavaux",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.2857,
+    "candidatesCount": 2,
+    "canton": "VD"
+  },
   "VD::it::infirmier-ere-pour-le-pool-a-100-hib-broye-payerne": {
     "winnerJobIdentifier": "hib-broye-31010e4bcc60",
     "winnerCanonical": "infermiera-al-100-in-piscina-hopital-intercantonal-de-la-broye-hib-payerne",
@@ -47340,12 +47493,12 @@
     "canton": "VS"
   },
   "VS::en::koch-kochin-swiss-armed-forces-vtg-sion-js8pbv": {
-    "winnerJobIdentifier": "confederazione-ticino-734069744eeb",
-    "winnerCanonical": "cook-swiss-armed-forces-vtg-sion-js8pbv",
+    "winnerJobIdentifier": "company-js8pbv",
+    "winnerCanonical": "cook-swiss-armed-forces-vtg-sion",
     "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.6667,
-    "candidatesCount": 2,
+    "score": 0.5556,
+    "candidatesCount": 1,
     "canton": "VS"
   },
   "VS::en::manor-boulanger-ere-100-monthey": {
@@ -47430,12 +47583,12 @@
     "canton": "VS"
   },
   "VS::fr::koch-kochin-swiss-armed-forces-vtg-sion-js8pbv": {
-    "winnerJobIdentifier": "confederazione-ticino-734069744eeb",
-    "winnerCanonical": "cuisinier-cuisiniere-swiss-armed-forces-vtg-sion-js8pbv",
+    "winnerJobIdentifier": "company-js8pbv",
+    "winnerCanonical": "cuisinier-cuisiniere-swiss-armed-forces-vtg-sion",
     "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.6,
-    "candidatesCount": 2,
+    "score": 0.5,
+    "candidatesCount": 1,
     "canton": "VS"
   },
   "VS::fr::logistics-specialist-biolog-80-100-m-w-d-lonza-ch": {
@@ -47844,11 +47997,11 @@
     "canton": "VS"
   },
   "VS::it::logistics-specialist-biolog-80-100-m-w-d-lonza-ch": {
-    "winnerJobIdentifier": "lonza-deace07d6cc2",
-    "winnerCanonical": "logistica-specialista-biolog-80-100-m-w-d-lonza-visp",
-    "decidedAt": "2026-11-16T00:00:00.000Z",
+    "winnerJobIdentifier": "lonza-8d1b04ed0023",
+    "winnerCanonical": "logistica-specialista-biolog-80-100-m-w-d-lonza-visp-c0809f700b",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.5385,
+    "score": 0.5,
     "candidatesCount": 1,
     "canton": "VS"
   },
@@ -47880,11 +48033,11 @@
     "canton": "VS"
   },
   "VS::it::mitarbeiter-in-support-produktion-m-w-d-lonza-ch": {
-    "winnerJobIdentifier": "lonza-98e839387d56",
-    "winnerCanonical": "collaboratore-trice-in-support-produktion-m-w-d-lonza-visp",
-    "decidedAt": "2026-11-16T00:00:00.000Z",
+    "winnerJobIdentifier": "lonza-7fa80e5f1cae",
+    "winnerCanonical": "collaboratore-trice-in-support-produktion-m-w-d-lonza-visp-d68bcedf68",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.5833,
+    "score": 0.5385,
     "candidatesCount": 1,
     "canton": "VS"
   },
@@ -50337,12 +50490,12 @@
     "canton": "ZH"
   },
   "ZH::de::montage-elektriker-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich": {
-    "winnerJobIdentifier": "stellenpartner-edc0b63c9c46",
-    "winnerCanonical": "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-stellenpartner-ag-winterthur",
-    "decidedAt": "2026-11-27T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
+    "winnerJobIdentifier": "stellentreff-be615315e2db",
+    "winnerCanonical": "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.7273,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::de::optician-w-m-d-fielmann-group-wadenswil": {
@@ -52143,6 +52296,15 @@
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.3571,
     "candidatesCount": 1,
+    "canton": "ZH"
+  },
+  "ZH::en::elektroinstallateur-in-fur-unterhalt-und-service-mit-flexiblen-arbeitszeiten-zurich-zurich": {
+    "winnerJobIdentifier": "fachkraft-1bdd3736b038",
+    "winnerCanonical": "electrical-installer-fur-unterhalt-und-service-mit-flexiblen-arbeitszeiten-fachkraft-ch-gmbh-zurich",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.5333,
+    "candidatesCount": 2,
     "canton": "ZH"
   },
   "ZH::en::elektroinstallateur-in-hilfsarbeiter-in-fur-vielseitige-bauprojekte-affoltern-am-albis": {
@@ -54449,6 +54611,15 @@
     "candidatesCount": 2,
     "canton": "ZH"
   },
+  "ZH::fr::associate-consultant-relationship-manager-w-m-d-100-swiss-life-ch": {
+    "winnerJobIdentifier": "swiss-life-292ab82c952d",
+    "winnerCanonical": "consultant-associe-et-gestionnaire-de-relations-h-f-d-100-swiss-life-zurich",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.2632,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
   "ZH::fr::augenoptiker-w-m-d-fielmann-ch-12": {
     "winnerJobIdentifier": "fielmann-0f27052f1a48",
     "winnerCanonical": "augenoptiker-w-m-d-fielmann-ch-25",
@@ -55202,6 +55373,15 @@
     "decidedAt": "2026-12-01T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.25,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
+  "ZH::fr::elektroinstallateur-in-fur-unterhalt-und-service-mit-flexiblen-arbeitszeiten-zurich-zurich": {
+    "winnerJobIdentifier": "fachkraft-1bdd3736b038",
+    "winnerCanonical": "installateur-trice-electricien-ne-fur-unterhalt-und-service-mit-flexiblen-arbeitszeiten-fachkraft-ch-gmbh-zurich",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.4706,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -57978,11 +58158,11 @@
     "canton": "ZH"
   },
   "ZH::it::ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch": {
-    "winnerJobIdentifier": "ksw-33cbbb6333ca",
-    "winnerCanonical": "infermiere-di-formazione-infermiere-specialista-hf-kantonsspital-winterthur-ksw-winterthur",
-    "decidedAt": "2026-10-30T00:00:00.000Z",
+    "winnerJobIdentifier": "ksw-78adfaec8946",
+    "winnerCanonical": "infermiere-di-formazione-infermiere-specialista-hf-kantonsspital-winterthur-ksw-winterthur-be48451b74",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.1667,
+    "score": 0.1538,
     "candidatesCount": 1,
     "canton": "ZH"
   },
@@ -58148,6 +58328,15 @@
     "candidatesCount": 1,
     "canton": "ZH"
   },
+  "ZH::it::bar-mitarbeiter-in-studentische-aushilfe-zfv-unternehmungen-zurich": {
+    "winnerJobIdentifier": "zfv-unternehmungen-c16742f55ae7",
+    "winnerCanonical": "bar-collaboratore-trice-studentische-aushilfe-zfv-unternehmungen-zurich",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.6,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
   "ZH::it::bauleiter-in-elektro-alle-bkw-ch": {
     "winnerJobIdentifier": "bkw-9220d37db26b",
     "winnerCanonical": "responsabile-lavori-elettrici-tutti-bkw-zurich",
@@ -58230,11 +58419,11 @@
     "canton": "ZH"
   },
   "ZH::it::betreuungspersonal-fur-unsere-wohngruppe-zugang-zum-park-60-90-pigna-kloten": {
-    "winnerJobIdentifier": "pigna-9f5da40455a3",
-    "winnerCanonical": "personale-di-assistenza-per-il-nostro-gruppo-residenziale-accesso-al-parco-60-90-stiftung-pigna-kloten",
-    "decidedAt": "2026-10-27T00:00:00.000Z",
-    "lastSeenAt": "2026-11-27T00:00:00.000Z",
-    "score": 0.1739,
+    "winnerJobIdentifier": "pigna-4ee09e628dbd",
+    "winnerCanonical": "betreuungspersonal-per-unsere-wohngruppe-zugang-zum-park-60-90-stiftung-pigna-kloten",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.7692,
     "candidatesCount": 1,
     "canton": "ZH"
   },
@@ -59976,9 +60165,9 @@
     "canton": "ZH"
   },
   "ZH::it::elektroinstallateur-in-als-servicetechniker-in-zurich-zurich-fachkraft-ch": {
-    "winnerJobIdentifier": "fachkraft-919da8f3ecc1",
+    "winnerJobIdentifier": "fachkraft-1f79b540f2ea",
     "winnerCanonical": "installatore-trice-elettrico-a-in-come-tecnico-a-di-servizio-fachkraft-ch-gmbh-zurich",
-    "decidedAt": "2026-12-17T00:00:00.000Z",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.25,
     "candidatesCount": 1,
@@ -60018,6 +60207,15 @@
     "lastSeenAt": "2026-12-09T00:00:00.000Z",
     "score": 0.2353,
     "candidatesCount": 3,
+    "canton": "ZH"
+  },
+  "ZH::it::elektroinstallateur-in-fur-unterhalt-und-service-mit-flexiblen-arbeitszeiten-zurich-zurich": {
+    "winnerJobIdentifier": "fachkraft-1bdd3736b038",
+    "winnerCanonical": "installatore-trice-elettrico-a-in-per-unterhalt-e-service-con-flexiblen-arbeitszeiten-fachkraft-ch-gmbh-zurich",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.3,
+    "candidatesCount": 2,
     "canton": "ZH"
   },
   "ZH::it::elektroinstallateur-in-hilfsarbeiter-in-fur-vielseitige-bauprojekte-affoltern-am-albis": {
@@ -62118,12 +62316,12 @@
     "canton": "ZH"
   },
   "ZH::it::macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-zurich": {
-    "winnerJobIdentifier": "company-9vucoo",
-    "winnerCanonical": "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-zurich-5998d15f4e",
-    "decidedAt": "2026-11-27T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
+    "winnerJobIdentifier": "company-40up5e",
+    "winnerCanonical": "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-zurich-ad59749128",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.875,
-    "candidatesCount": 2,
+    "candidatesCount": 3,
     "canton": "ZH"
   },
   "ZH::it::magaziner-in-verkauf-coop-zurich": {
@@ -62423,6 +62621,15 @@
     "candidatesCount": 1,
     "canton": "ZH"
   },
+  "ZH::it::metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-schlieren": {
+    "winnerJobIdentifier": "company-drohwg",
+    "winnerCanonical": "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-schlieren-6e74bb0070",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.875,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
   "ZH::it::metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-winterthur": {
     "winnerJobIdentifier": "company-jmxt24",
     "winnerCanonical": "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-winterthur-0d6b2fbe04",
@@ -62505,12 +62712,12 @@
     "canton": "ZH"
   },
   "ZH::it::metzger-in-fleischfachfrau-fleischfachmann-coop-zurich-3": {
-    "winnerJobIdentifier": "company-11y3w1",
-    "winnerCanonical": "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-zurich-398765e660",
-    "decidedAt": "2026-12-09T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.1538,
-    "candidatesCount": 5,
+    "winnerJobIdentifier": "company-sogg7h",
+    "winnerCanonical": "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-zurich",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.1667,
+    "candidatesCount": 3,
     "canton": "ZH"
   },
   "ZH::it::metzger-in-fleischfachfrau-fleischfachmann-coop-zurich-4": {
@@ -62523,12 +62730,12 @@
     "canton": "ZH"
   },
   "ZH::it::metzger-in-fleischfachfrau-fleischfachmann-coop-zurich-5": {
-    "winnerJobIdentifier": "company-11y3w1",
-    "winnerCanonical": "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-zurich-398765e660",
-    "decidedAt": "2026-12-09T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
+    "winnerJobIdentifier": "company-eishs5",
+    "winnerCanonical": "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-zurich-eb9442aa27",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.1538,
-    "candidatesCount": 4,
+    "candidatesCount": 3,
     "canton": "ZH"
   },
   "ZH::it::metzger-in-fleischfachfrau-fleischfachmann-coop-zurich-6": {
@@ -63000,12 +63207,12 @@
     "canton": "ZH"
   },
   "ZH::it::montage-elektriker-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich": {
-    "winnerJobIdentifier": "stellenpartner-edc0b63c9c46",
-    "winnerCanonical": "elettricista-di-montaggio-per-installazioni-a-corrente-forte-e-bassa-stellenpartner-ag-winterthur-zurich",
-    "decidedAt": "2026-11-27T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.0952,
-    "candidatesCount": 2,
+    "winnerJobIdentifier": "stellentreff-be615315e2db",
+    "winnerCanonical": "elettricista-installatore-per-installazioni-ad-alta-e-bassa-tensione-stellentreff-ag-winterthur",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.05,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::it::montage-elektriker-in-mit-verantwortung-fur-offentliche-beleuchtung-meilen-zurich": {
@@ -65367,12 +65574,12 @@
     "canton": "ZH"
   },
   "ZH::it::vendita-prodotti-alimentari-coop-genossenschaft-zurich": {
-    "winnerJobIdentifier": "company-60geia",
-    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-ced4f7ac3b",
-    "decidedAt": "2026-11-27T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
+    "winnerJobIdentifier": "company-k0d0tx",
+    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-c1e0fb61d7",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.8571,
-    "candidatesCount": 3,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::it::vendita-prodotti-alimentari-fresh-coop-genossenschaft-zurich": {
@@ -65745,12 +65952,12 @@
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-food-coop-zurich": {
-    "winnerJobIdentifier": "company-93ke67",
-    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-a372a6",
-    "decidedAt": "2026-12-03T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.2,
-    "candidatesCount": 4,
+    "winnerJobIdentifier": "company-5znkib",
+    "winnerCanonical": "verkaufer-in-food-coop-genossenschaft-zurich",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.8333,
+    "candidatesCount": 2,
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-food-coop-zurich-10": {
@@ -65862,30 +66069,30 @@
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-food-coop-zurich-3": {
-    "winnerJobIdentifier": "company-2vkebc",
-    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-e1771a",
-    "decidedAt": "2026-12-17T00:00:00.000Z",
+    "winnerJobIdentifier": "company-6952mc",
+    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-7bbda7",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.1818,
-    "candidatesCount": 5,
+    "candidatesCount": 3,
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-food-coop-zurich-4": {
-    "winnerJobIdentifier": "company-2vkebc",
-    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-e1771a",
-    "decidedAt": "2026-12-17T00:00:00.000Z",
+    "winnerJobIdentifier": "company-90gxwv",
+    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-zurich",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.1818,
-    "candidatesCount": 5,
+    "score": 0.2,
+    "candidatesCount": 3,
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-food-coop-zurich-5": {
-    "winnerJobIdentifier": "company-1nmigk",
-    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-bd50ac",
-    "decidedAt": "2026-12-17T00:00:00.000Z",
+    "winnerJobIdentifier": "company-6952mc",
+    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-7bbda7",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.1818,
-    "candidatesCount": 4,
+    "candidatesCount": 2,
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-food-coop-zurich-6": {
@@ -65898,30 +66105,30 @@
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-food-coop-zurich-7": {
-    "winnerJobIdentifier": "company-djdgrc",
-    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-3505d33aa2",
-    "decidedAt": "2026-12-03T00:00:00.000Z",
+    "winnerJobIdentifier": "company-6952mc",
+    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-7bbda7",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.1818,
-    "candidatesCount": 5,
+    "candidatesCount": 2,
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-food-coop-zurich-8": {
-    "winnerJobIdentifier": "company-2vkebc",
-    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-e1771a",
-    "decidedAt": "2026-12-17T00:00:00.000Z",
+    "winnerJobIdentifier": "company-6952mc",
+    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-7bbda7",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.1818,
-    "candidatesCount": 3,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-food-coop-zurich-9": {
-    "winnerJobIdentifier": "company-2vkebc",
-    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-e1771a",
-    "decidedAt": "2026-12-18T00:00:00.000Z",
+    "winnerJobIdentifier": "company-6952mc",
+    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-7bbda7",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.1818,
-    "candidatesCount": 3,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-food-frischprodukte-coop-genossenschaft-zurich": {
@@ -66033,21 +66240,21 @@
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-frischprodukte-coop-winterthur": {
-    "winnerJobIdentifier": "company-9evpml",
-    "winnerCanonical": "vendita-prodotti-freschi-coop-genossenschaft-winterthur-af5a13921b",
-    "decidedAt": "2026-12-05T00:00:00.000Z",
+    "winnerJobIdentifier": "company-c7pfi4",
+    "winnerCanonical": "verkaufer-in-frischprodukte-coop-genossenschaft-winterthur",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.2,
+    "score": 0.8333,
     "candidatesCount": 2,
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-frischprodukte-coop-winterthur-2": {
-    "winnerJobIdentifier": "company-9evpml",
-    "winnerCanonical": "vendita-prodotti-freschi-coop-genossenschaft-winterthur-af5a13921b",
-    "decidedAt": "2026-12-05T00:00:00.000Z",
+    "winnerJobIdentifier": "company-b1fvvr",
+    "winnerCanonical": "vendita-prodotti-freschi-coop-genossenschaft-winterthur",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-19T00:00:00.000Z",
-    "score": 0.1818,
-    "candidatesCount": 2,
+    "score": 0.2,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-frischprodukte-coop-winterthur-3": {
@@ -66078,20 +66285,20 @@
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-frischprodukte-coop-zurich": {
-    "winnerJobIdentifier": "company-8lp45e",
-    "winnerCanonical": "vendita-prodotti-freschi-coop-genossenschaft-zurich-bb6109",
-    "decidedAt": "2026-12-03T00:00:00.000Z",
-    "lastSeenAt": "2026-12-17T00:00:00.000Z",
-    "score": 0.2,
-    "candidatesCount": 2,
+    "winnerJobIdentifier": "company-ae9kcb",
+    "winnerCanonical": "verkaufer-in-frischprodukte-coop-genossenschaft-zurich",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.8333,
+    "candidatesCount": 3,
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-frischprodukte-coop-zurich-2": {
-    "winnerJobIdentifier": "company-garqsg",
-    "winnerCanonical": "vendita-prodotti-freschi-coop-genossenschaft-zurich",
-    "decidedAt": "2026-12-03T00:00:00.000Z",
-    "lastSeenAt": "2026-12-17T00:00:00.000Z",
-    "score": 0.2,
+    "winnerJobIdentifier": "company-w2c30z",
+    "winnerCanonical": "vendita-prodotti-freschi-coop-genossenschaft-zurich-9674da",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "score": 0.1818,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -66294,12 +66501,12 @@
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-kassen-services-coop-zurich-2": {
-    "winnerJobIdentifier": "company-at6nxb",
-    "winnerCanonical": "vendita-cassetti-servizi-coop-genossenschaft-zurich-22adc3",
-    "decidedAt": "2026-12-03T00:00:00.000Z",
-    "lastSeenAt": "2026-12-15T00:00:00.000Z",
+    "winnerJobIdentifier": "company-kei0b0",
+    "winnerCanonical": "vendita-cassa-servizi-coop-genossenschaft-zurich-1d2e19",
+    "decidedAt": "2026-12-19T00:00:00.000Z",
+    "lastSeenAt": "2026-12-19T00:00:00.000Z",
     "score": 0.1667,
-    "candidatesCount": 5,
+    "candidatesCount": 3,
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-kassen-services-coop-zurich-3": {
