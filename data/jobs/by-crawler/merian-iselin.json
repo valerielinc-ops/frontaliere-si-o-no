@@ -1,7 +1,7 @@
 {
   "crawlerKey": "merian-iselin",
-  "assembledAt": "2026-12-18T23:05:55.795Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:47:28.782Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "merian-iselin-52d03a167b2e",
@@ -35,7 +35,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/401228e0-5ee3-4c16-876c-f18973bd50d9",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:05:37.945Z",
+      "crawledAt": "2026-12-19T21:47:19.637Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -63,6 +63,9 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:44:18.316Z",
+      "classifierHints": {
+        "crossBorder": "unfit"
+      },
       "salaryMin": 88000,
       "salaryMax": 123000,
       "salarySource": "estimated",
@@ -78,7 +81,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:05:37.945Z",
+      "validThrough": "2027-01-18T21:47:19.637Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -113,7 +116,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/1fb69e6f-9fd3-4c61-aff7-2631130fa56e",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:05:37.654Z",
+      "crawledAt": "2026-12-19T21:47:19.371Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -178,7 +181,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:05:37.654Z",
+      "validThrough": "2027-01-18T21:47:19.371Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -213,7 +216,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/74755859-0050-4da1-90db-bb63252d6c07",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:05:37.374Z",
+      "crawledAt": "2026-12-19T21:47:19.105Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -255,7 +258,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:05:37.374Z",
+      "validThrough": "2027-01-18T21:47:19.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -290,7 +293,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/bb76da43-bb2a-49ad-98d3-d1892c5010eb",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:05:37.090Z",
+      "crawledAt": "2026-12-19T21:47:18.839Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -352,7 +355,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:05:37.090Z",
+      "validThrough": "2027-01-18T21:47:18.839Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -387,7 +390,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/d687eceb-02eb-4a73-8ef5-7991e5ef399f",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:05:36.793Z",
+      "crawledAt": "2026-12-19T21:47:18.575Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -436,7 +439,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:05:36.793Z",
+      "validThrough": "2027-01-18T21:47:18.575Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -471,7 +474,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/076626d0-c516-4f18-8715-03d928335df6",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:05:36.495Z",
+      "crawledAt": "2026-12-19T21:47:18.313Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -532,7 +535,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:05:36.495Z",
+      "validThrough": "2027-01-18T21:47:18.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -567,7 +570,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/f2c3aeaa-ac29-475c-9c33-ee0c15a6f25a",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:05:36.196Z",
+      "crawledAt": "2026-12-19T21:47:18.051Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -616,7 +619,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:05:36.196Z",
+      "validThrough": "2027-01-18T21:47:18.051Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -650,7 +653,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/922775df-b7e7-4d4c-99b4-655da8b3dcb0",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:05:35.893Z",
+      "crawledAt": "2026-12-19T21:47:17.794Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -693,7 +696,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:05:35.893Z",
+      "validThrough": "2027-01-18T21:47:17.794Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -728,7 +731,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/51b7f93d-1922-4cca-914b-6639977d096a",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:05:35.548Z",
+      "crawledAt": "2026-12-19T21:47:17.530Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -777,7 +780,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:05:35.548Z",
+      "validThrough": "2027-02-23T21:47:17.530Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -812,7 +815,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/83b169bf-5c89-4c28-93d7-440e91e93fcb",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:05:35.254Z",
+      "crawledAt": "2026-12-19T21:47:17.254Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -863,7 +866,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:05:35.254Z",
+      "validThrough": "2027-03-02T21:47:17.254Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -898,7 +901,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/3a875c27-3516-45c1-b7d4-07a26db0f188",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:05:34.934Z",
+      "crawledAt": "2026-12-19T21:47:16.991Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -953,7 +956,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:05:34.934Z",
+      "validThrough": "2027-01-18T21:47:16.991Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -988,7 +991,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/844a61fa-12f0-4786-9f7d-c13a9a4b8ed4",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:05:34.604Z",
+      "crawledAt": "2026-12-19T21:47:16.717Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1037,7 +1040,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:05:34.604Z",
+      "validThrough": "2027-03-03T21:47:16.717Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1071,7 +1074,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/9470e4cc-9515-4bf0-b554-a4a99e888a7c",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:05:34.293Z",
+      "crawledAt": "2026-12-19T21:47:16.447Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1114,7 +1117,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:05:34.293Z",
+      "validThrough": "2027-01-18T21:47:16.447Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1148,7 +1151,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/55a849fd-d747-4a03-affd-cbb0ab30b391",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:05:33.999Z",
+      "crawledAt": "2026-12-19T21:47:16.172Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1191,7 +1194,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:05:33.999Z",
+      "validThrough": "2027-01-18T21:47:16.172Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1225,7 +1228,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/4ab4126d-aebe-49b4-8032-a8f989c58e62",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:05:33.676Z",
+      "crawledAt": "2026-12-19T21:47:15.900Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1278,7 +1281,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:05:33.676Z",
+      "validThrough": "2027-01-18T21:47:15.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1313,7 +1316,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/f15a8b86-a39f-4b17-b779-33de34c85a4b",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:05:33.390Z",
+      "crawledAt": "2026-12-19T21:47:15.635Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1381,87 +1384,8 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:05:33.390Z",
+      "validThrough": "2027-01-18T21:47:15.635Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "merian-iselin-a34bb1810b2c",
-      "slug": "contabile-finanziario-eta-del-libro-finanziario-merian-iselin-klinik-basel",
-      "slugByLocale": {
-        "it": "contabile-finanziario-eta-del-libro-finanziario-merian-iselin-klinik-basel",
-        "en": "financial-accountant-financial-book-age-merian-iselin-klinik-basel",
-        "de": "finanzbuchhalterin-finanzbuchalter-merian-iselin-basel",
-        "fr": "comptable-financier-age-du-livre-financier-merian-iselin-klinik-basel"
-      },
-      "company": "Merian Iselin Klinik",
-      "companyKey": "merian-iselin",
-      "companyDomain": "merianiselin.ch",
-      "title": "Finanzbuchhalterin / Finanzbuchalter",
-      "titleByLocale": {
-        "it": "Contabile finanziario / Età del libro finanziario",
-        "en": "Financial accountant / financial book age",
-        "de": "Finanzbuchhalterin / Finanzbuchalter",
-        "fr": "Comptable financier / âge du livre financier"
-      },
-      "description": "Zur Verstärkung unseres Finanzbuchhaltung-Teams suchen wir nach Vereinbarung eine / einen\n\nFinanzbuchhalterin / Finanzbuchalter\nDie Merian Iselin Klinik ist eine hochmoderne Privatklinik mit öffentlichem Leistungsauftrag in Basel. Unsere Schwerpunkte liegen in den Fachbereichen Orthopädie, Chirurgie und Urologie. Bei uns finden Sie eine sinnhafte Tätigkeit in einem familiären Umfeld, in dem die Menschen im Zentrum stehen.\n\nIhre Hauptaufgaben\n• Führen des Hauptbuches der Mutter- sowie Tochtergesellschaften, inkl. Vornahme der IC-Abstimmungen\n• Erstellung der Monats-, Quartals- und Jahresabschlüsse nach Swiss GAAP FER, inkl. Finanzbericht, Kennzahlen und diverser Reportings, Konzern MIS und Tochtergesellschaften\n• Führen der Anlagebuchhaltung nach REKOLE und Swiss GAAP FER\n• Erstellen der quartalsweisen MWST-Abrechnung, inkl. Jahresabstimmung\n• Prüfung von Investitions- und Projektbudgets sowie Mithilfe beim Gesamtbudget\n• Mitarbeit bei der Durchführung und Prüfung des internen Kontrollsystems (IKS)\n• Administrative Unterstützung sowie Mitarbeit in Projekten\n• Stellvertretung/Unterstützung der Kreditoren- und Debitorenbewirtschaftung (ca. 30%)\nIhr Profil\n• Abgeschlossene kaufmännische Ausbildung mit einer Weiterbildung im Finanz- und Rechnungswesen bzw. BWL-Studium (z.B. Fachfrau/-mann Finanz- und Rechnungswesen/Experte für Rechnungslegung und Controlling, dipl. Wirtschaftsprüfer oder gleichwertiges)\n• Mehrjährige Berufserfahrung im Bereich Finanz- und Rechnungswesen, von Vorteil im Gesundheitswesen\n• Sehr gute Anwenderkenntnisse der gängigen MS Office-Programmen (insbesondere Excel)\n• Sie überzeugen durch selbstständige, engagierte und exakte Arbeitsweise, rasche Auffassungsgabe, Belastbarkeit auch in hektischen Zeiten und sind zudem eine teamfähige Persönlichkeit\n• Strukturierte Arbeitsweise und vernetztes Denken\n• Offen, kommunikativ, schätzen den Kontakt mit unterschiedlichen Anspruchsgruppen\nUnser Angebot\nWir bieten Ihnen eine interessante, vielseitige und abwechslungsreiche Tätigkeit in einem dynamischen Umfeld und einem motivierten Team, ein angenehmes Arbeitsklima sowie attraktive Anstellungsbedingungen (u.a. 40 Stunden-Woche, 5 Wochen Ferien, Möglichkeit für Homeoffice).\nIhre direkte Ansprechperson\nDaniela Ebner, Leiterin Finanzbuchhaltung, Tel. +41 61 305 12 28 freut sich auf Ihren Anruf und steht Ihnen für allfällige Fragen gerne zur Verfügung.\n\nAnstellungsart: Festanstellung\n\nBeschäftigungsgrad: 80-100%",
-      "descriptionByLocale": {
-        "it": "Per rafforzare il nostro team di contabilità finanziaria, stiamo cercando un accordo\n\nContabile finanziario / Età del libro finanziario\nMerian Iselin Klinik è una clinica privata all'avanguardia con un mandato di servizio pubblico a Basilea. Il nostro focus è su ortopedia, chirurgia e urologia. Con noi troverete un'attività significativa in un ambiente familiare in cui le persone sono al centro.\n\nI loro compiti principali\n• Mantenere il registro generale dei genitori e delle società controllate, compreso il voto IC\n• Preparazione dei conti mensili, trimestrali e annuali secondo la Swiss GAAP FER, compresi i rapporti finanziari, i dati chiave e i vari rapporti, Gruppo MIS e filiali\n• Gestione della contabilità patrimoniale secondo REKOLE e Swiss GAAP FER\n• Preparazione della fatturazione IVA trimestrale, incl. Votazione annuale\n• Esame dei bilanci di investimento e di progetto e assistenza al bilancio generale\n• Cooperazione nell'attuazione e nell'audit del sistema di controllo interno (ICS)\n• Sostegno amministrativo e partecipazione a progetti\n• Deputato/sostegno alla gestione del creditore e del debitore (circa il 30%)\nIl tuo profilo\n• Formazione commerciale completata con ulteriore formazione in finanza e contabilità laurea in Business Administration (ad esempio specialista in finanza e contabilità / esperto in contabilità e controllo, dipl. revisore o equivalente)\n• Diversi anni di esperienza professionale in finanza e contabilità, benefico nella sanità\n• Conoscenza utente molto buona dei programmi comuni di MS Office (soprattutto Excel)\n• Convincono attraverso metodi di lavoro indipendenti, impegnati ed esatti, comprensione rapida, resilienza anche in tempi frenetici e sono anche un team capace personalità\n• Metodi di lavoro strutturati e pensiero in rete\n• Aperto, comunicativo, apprezzi il contatto con diversi stakeholder\nLa nostra offerta\nVi offriamo un lavoro interessante, versatile e vario in un ambiente dinamico e un team motivato, una piacevole atmosfera di lavoro e condizioni di lavoro attraenti (tra cui 40 ore alla settimana, 5 settimane vacanze, opportunità per l'ufficio domestico).\nIl tuo contatto diretto\nDaniela Ebner, Responsabile Contabilità Finanziaria, Tel. +41 61 305 12 28 non vede l'ora della vostra chiamata ed è a vostra disposizione per qualsiasi domanda.\n\nTipo di occupazione: occupazione permanente\n\nLivello di occupazione: 80-100 %",
-        "en": "To strengthen our financial accounting team, we are looking for an agreement\n\nFinancial accountant / financial book age\nMerian Iselin Klinik is a state-of-the-art private clinic with a public service mandate in Basel. Our focus is on orthopaedics, surgery and urology. With us you will find a meaningful activity in a family environment in which the people are at the center.\n\nTheir main tasks\n• Maintaining the general ledger of parent and subsidiaries, including IC voting\n• Preparation of monthly, quarterly and annual accounts according to Swiss GAAP FER, including financial report, key figures and various reporting, Group MIS and subsidiaries\n• Management of asset accounting in accordance with REKOLE and Swiss GAAP FER\n• Preparation of quarterly VAT billing, incl. Annual vote\n• Examination of investment and project budgets and assistance with the overall budget\n• Cooperation in the implementation and audit of the internal control system (ICS)\n• Administrative support and participation in projects\n• Deputy/support of creditor and debtor management (about 30%)\nYour profile\n• Completed commercial training with further training in finance and accounting Business Administration degree (e.g. specialist in finance and accounting / expert in accounting and controlling, dipl. auditor or equivalent)\n• Several years of professional experience in finance and accounting, beneficial in healthcare\n• Very good user knowledge of the common MS Office programs (especially Excel)\n• They convince through independent, committed and exact working methods, rapid comprehension, resilience even in hectic times and are also a team capable personality\n• Structured working methods and networked thinking\n• Open, communicative, appreciate contact with different stakeholders\nOur offer\nWe offer you an interesting, versatile and varied job in a dynamic environment and a motivated team, a pleasant working atmosphere and attractive employment conditions (including 40 hours a week, 5 weeks holidays, opportunity for home office).\nYour direct contact person\nDaniela Ebner, Head of Financial Accounting, Tel. +41 61 305 12 28 is looking forward to your call and is at your disposal for any questions.\n\nType of employment: permanent employment\n\nEmployment level: 80-100 %",
-        "de": "Zur Verstärkung unseres Finanzbuchhaltung-Teams suchen wir nach Vereinbarung eine / einen\n\nFinanzbuchhalterin / Finanzbuchalter\nDie Merian Iselin Klinik ist eine hochmoderne Privatklinik mit öffentlichem Leistungsauftrag in Basel. Unsere Schwerpunkte liegen in den Fachbereichen Orthopädie, Chirurgie und Urologie. Bei uns finden Sie eine sinnhafte Tätigkeit in einem familiären Umfeld, in dem die Menschen im Zentrum stehen.\n\nIhre Hauptaufgaben\n• Führen des Hauptbuches der Mutter- sowie Tochtergesellschaften, inkl. Vornahme der IC-Abstimmungen\n• Erstellung der Monats-, Quartals- und Jahresabschlüsse nach Swiss GAAP FER, inkl. Finanzbericht, Kennzahlen und diverser Reportings, Konzern MIS und Tochtergesellschaften\n• Führen der Anlagebuchhaltung nach REKOLE und Swiss GAAP FER\n• Erstellen der quartalsweisen MWST-Abrechnung, inkl. Jahresabstimmung\n• Prüfung von Investitions- und Projektbudgets sowie Mithilfe beim Gesamtbudget\n• Mitarbeit bei der Durchführung und Prüfung des internen Kontrollsystems (IKS)\n• Administrative Unterstützung sowie Mitarbeit in Projekten\n• Stellvertretung/Unterstützung der Kreditoren- und Debitorenbewirtschaftung (ca. 30%)\nIhr Profil\n• Abgeschlossene kaufmännische Ausbildung mit einer Weiterbildung im Finanz- und Rechnungswesen bzw. BWL-Studium (z.B. Fachfrau/-mann Finanz- und Rechnungswesen/Experte für Rechnungslegung und Controlling, dipl. Wirtschaftsprüfer oder gleichwertiges)\n• Mehrjährige Berufserfahrung im Bereich Finanz- und Rechnungswesen, von Vorteil im Gesundheitswesen\n• Sehr gute Anwenderkenntnisse der gängigen MS Office-Programmen (insbesondere Excel)\n• Sie überzeugen durch selbstständige, engagierte und exakte Arbeitsweise, rasche Auffassungsgabe, Belastbarkeit auch in hektischen Zeiten und sind zudem eine teamfähige Persönlichkeit\n• Strukturierte Arbeitsweise und vernetztes Denken\n• Offen, kommunikativ, schätzen den Kontakt mit unterschiedlichen Anspruchsgruppen\nUnser Angebot\nWir bieten Ihnen eine interessante, vielseitige und abwechslungsreiche Tätigkeit in einem dynamischen Umfeld und einem motivierten Team, ein angenehmes Arbeitsklima sowie attraktive Anstellungsbedingungen (u.a. 40 Stunden-Woche, 5 Wochen Ferien, Möglichkeit für Homeoffice).\nIhre direkte Ansprechperson\nDaniela Ebner, Leiterin Finanzbuchhaltung, Tel. +41 61 305 12 28 freut sich auf Ihren Anruf und steht Ihnen für allfällige Fragen gerne zur Verfügung.\n\nAnstellungsart: Festanstellung\n\nBeschäftigungsgrad: 80-100%",
-        "fr": "Pour renforcer notre équipe de comptabilité financière, nous cherchons un accord\n\nComptable financier / âge du livre financier\nMerian Iselin Klinik est une clinique privée de pointe ayant un mandat de service public à Bâle. Nous nous concentrons sur l'orthopédie, la chirurgie et l'urologie. Avec nous vous trouverez une activité significative dans un environnement familial dans lequel les gens sont au centre.\n\nLeurs principales tâches\n• Maintien du grand livre général des sociétés mères et filiales, y compris le vote d'IC\n• Préparation des comptes mensuels, trimestriels et annuels selon la FER des GAAP suisses, y compris le rapport financier, les chiffres clés et divers rapports, le groupe MIS et les filiales\n• Gestion de la comptabilité d'actifs conformément à REKOLE et Swiss GAAP FER\n• Préparation de la facturation trimestrielle de la TVA, y compris Vote annuel\n• Examen des budgets des investissements et des projets et assistance au budget global\n• Coopération dans la mise en œuvre et l ' audit du système de contrôle interne (SCI)\n• Appui administratif et participation aux projets\n• Adjoint/appui à la gestion des créanciers et des débiteurs (environ 30 %)\nVotre profil\n• Achevé une formation commerciale avec une formation continue en finance et comptabilité. auditeur ou équivalent)\n• Plusieurs années d'expérience professionnelle en finance et comptabilité, bénéfique dans les soins de santé\n• Très bonne connaissance utilisateur des programmes communs de MS Office (surtout Excel)\n• Ils convainquent par des méthodes de travail indépendantes, engagées et exactes, une compréhension rapide, une résilience même en période agitée et sont aussi une personnalité capable d'équipe\n• Méthodes de travail structurées et pensée en réseau\n• Ouverte, communicative, apprécie le contact avec les différentes parties prenantes\nNotre offre\nNous vous proposons un travail intéressant, polyvalent et varié dans un environnement dynamique et une équipe motivée, une atmosphère de travail agréable et des conditions d'emploi attrayantes (dont 40 heures par semaine, 5 semaines de vacances, possibilité de bureau à domicile).\nVotre personne de contact directe\nDaniela Ebner, responsable de la comptabilité financière, Tél. +41 61 305 12 28 vous attend avec impatience et est à votre disposition pour toute question.\n\nType d'emploi: emploi permanent\n\nNiveau d'emploi: 80-100 %"
-      },
-      "location": "Basel",
-      "canton": "BS",
-      "url": "https://merianiselin.ch/klinik/jobs/jobs/46715913-cc87-45dc-a987-4088239232ac",
-      "source": "Merian Iselin Dedicated Parser (custom HTML)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:05:25.543Z",
-      "addressLocality": "Basel",
-      "addressRegion": "BS",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4001",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-02",
-      "postedDate": "2026-10-02",
-      "postingDateSource": "reported",
-      "applyUrl": "https://merianiselin.ch/klinik/jobs/jobs/46715913-cc87-45dc-a987-4088239232ac",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "finanzbuchhalterin-finanzbuchalter-merian-iselin-basel"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "finanzbuchhalterin-finanzbuchalter-merian-iselin-basel"
-        ]
-      },
-      "firstSeenAt": "2026-10-06T09:12:02.193Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Basel",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T02:05:25.543Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T23:05:38.021Z"
     }
   ]
 }

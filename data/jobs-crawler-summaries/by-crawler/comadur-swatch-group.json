@@ -1,19 +1,65 @@
 {
   "key": "comadur-swatch-group",
   "label": "comadur-swatch-group",
-  "generatedAt": "2026-12-18T23:12:17.958Z",
+  "generatedAt": "2026-12-19T21:52:55.200Z",
   "total": 1,
   "authoritativeEmptySnapshot": false,
   "newCount": 1,
   "updatedCount": 0,
   "removedCount": 1,
   "unchangedCount": 0,
-  "durationMs": 405101,
-  "avgDurationMs": 405101,
+  "durationMs": 339901,
+  "avgDurationMs": 339901,
   "durationHistory": [
-    405101
+    339901
   ],
   "newJobs": [
+    {
+      "id": "company-7udfv5",
+      "slug": "contabile-comadur-sa-le-locle",
+      "company": "Comadur SA",
+      "title": "Comptable",
+      "location": "Le Locle",
+      "canton": "NE",
+      "category": "finance",
+      "contract": "full-time",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://swatchgroup.com/fr/job/35901",
+      "applyUrl": "https://swatchgroup.com/fr/job/35901",
+      "source": "Company Careers Crawler",
+      "companyKey": "comadur-swatch-group",
+      "companyDomain": "swatchgroup.com",
+      "crawledAt": "2026-12-19T21:51:27.323Z",
+      "firstSeenAt": "2026-12-18T02:09:53.308Z",
+      "needsRetranslation": true,
+      "sourceLang": "fr",
+      "salaryMin": 104000,
+      "salaryMax": 183000,
+      "salarySource": "estimated",
+      "employmentType": "FULL_TIME",
+      "postalCode": "2400",
+      "addressLocality": "Le Locle",
+      "addressRegion": "NE",
+      "streetAddress": "Le Locle",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T21:51:27.323Z",
+      "validThroughSource": "last-observed-window",
+      "experienceLevel": "mid",
+      "_qualityScore": 87,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 18,
+        "translation": 21,
+        "completeness": 23
+      }
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [
     {
       "id": "company-7udfv5",
       "slug": "contabile-comadur-sa-le-locle",
@@ -57,51 +103,6 @@
       }
     }
   ],
-  "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "company-7udfv5",
-      "slug": "contabile-comadur-sa-le-locle",
-      "company": "Comadur SA",
-      "title": "Comptable",
-      "location": "Le Locle",
-      "canton": "NE",
-      "category": "finance",
-      "contract": "full-time",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://swatchgroup.com/fr/job/35901",
-      "applyUrl": "https://swatchgroup.com/fr/job/35901",
-      "source": "Company Careers Crawler",
-      "companyKey": "comadur-swatch-group",
-      "companyDomain": "swatchgroup.com",
-      "crawledAt": "2026-12-18T02:09:53.308Z",
-      "firstSeenAt": "2026-12-18T02:09:53.308Z",
-      "needsRetranslation": true,
-      "sourceLang": "fr",
-      "salaryMin": 104000,
-      "salaryMax": 183000,
-      "salarySource": "estimated",
-      "employmentType": "FULL_TIME",
-      "postalCode": "2400",
-      "addressLocality": "Le Locle",
-      "addressRegion": "NE",
-      "streetAddress": "Le Locle",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T02:09:53.308Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 87,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 21,
-        "completeness": 23
-      }
-    }
-  ],
   "unchangedJobs": [],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }

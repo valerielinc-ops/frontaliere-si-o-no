@@ -242,12 +242,19 @@
     "expiredAt": "2026-11-12T09:18:15.220Z",
     "previousSlugsByLocale": {
       "it": [
-        "finanzbuchhalterin-finanzbuchalter-merian-iselin-basel-512987a4"
-      ],
-      "en": [
+        "finanzbuchhalterin-finanzbuchalter-merian-iselin-basel-512987a4",
+        "contabile-finanziario-eta-del-libro-finanziario-merian-iselin-klinik-basel",
         "finanzbuchhalterin-finanzbuchalter-merian-iselin-basel"
       ],
+      "en": [
+        "finanzbuchhalterin-finanzbuchalter-merian-iselin-basel",
+        "financial-accountant-financial-book-age-merian-iselin-klinik-basel"
+      ],
       "fr": [
+        "finanzbuchhalterin-finanzbuchalter-merian-iselin-basel",
+        "comptable-financier-age-du-livre-financier-merian-iselin-klinik-basel"
+      ],
+      "de": [
         "finanzbuchhalterin-finanzbuchalter-merian-iselin-basel"
       ]
     },
@@ -260,7 +267,10 @@
     "sourceIdentity": "url:https://merianiselin.ch/klinik/offene-stellen/jobs/46715913-cc87-45dc-a987-4088239232ac",
     "firstSeenAt": "2026-10-06T09:12:02.193Z",
     "previousSlugs": [
-      "finanzbuchhalterin-finanzbuchalter-merian-iselin-basel"
+      "finanzbuchhalterin-finanzbuchalter-merian-iselin-basel",
+      "contabile-finanziario-eta-del-libro-finanziario-merian-iselin-klinik-basel",
+      "financial-accountant-financial-book-age-merian-iselin-klinik-basel",
+      "comptable-financier-age-du-livre-financier-merian-iselin-klinik-basel"
     ],
     "sourceIdentityHistory": [
       {
@@ -278,7 +288,22 @@
         "firstSeenAt": "2026-10-06T09:12:02.193Z",
         "title": "Finanzbuchhalterin / Finanzbuchalter"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "contabile-finanziario-eta-del-libro-finanziario-merian-iselin-klinik-basel": "BS",
+        "finanzbuchhalterin-finanzbuchalter-merian-iselin-basel": "BS"
+      },
+      "en": {
+        "financial-accountant-financial-book-age-merian-iselin-klinik-basel": "BS"
+      },
+      "de": {
+        "finanzbuchhalterin-finanzbuchalter-merian-iselin-basel": "BS"
+      },
+      "fr": {
+        "comptable-financier-age-du-livre-financier-merian-iselin-klinik-basel": "BS"
+      }
+    }
   },
   {
     "slug": "dipl-ingegneria-operativa-professionale-specialistica-hf-merian-iselin-klinik-basel-64146296",

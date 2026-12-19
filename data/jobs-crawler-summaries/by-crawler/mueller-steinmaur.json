@@ -1,7 +1,7 @@
 {
   "key": "mueller-steinmaur",
   "label": "mueller-steinmaur",
-  "generatedAt": "2026-12-18T23:16:49.155Z",
+  "generatedAt": "2026-12-19T21:55:54.763Z",
   "total": 1,
   "discovered": 2,
   "parsed": 1,
@@ -43,18 +43,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 9885,
-  "avgDurationMs": 9885,
+  "unchangedCount": 0,
+  "durationMs": 11573,
+  "avgDurationMs": 11573,
   "durationHistory": [
-    9885
+    11573
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "mueller-steinmaur-510b014742eb",
       "slug": "meccanico-operativo-meccanica-agricola-50-100-mueller-steinmaur-steinmaur-zurich",
@@ -67,14 +65,14 @@
       "url": "https://www.mueller-steinmaur.ch/job/betriebsmechanikerin-landmaschinenmechanikerin-50-100/",
       "source": "mueller-steinmaur Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:16:43.998Z",
+      "crawledAt": "2026-12-19T21:55:46.286Z",
       "addressLocality": "Steinmaur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8162",
       "streetAddress": "Salenstrasse",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -86,11 +84,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.mueller-steinmaur.ch/job/betriebsmechanikerin-landmaschinenmechanikerin-50-100/",
       "firstSeenAt": "2026-09-21T15:58:11.754Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:16:43.998Z",
+      "validThrough": "2027-01-18T21:55:46.286Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 89,
       "_qualityBreakdown": {
@@ -101,5 +99,7 @@
       }
     }
   ],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }

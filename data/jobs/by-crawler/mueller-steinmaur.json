@@ -1,7 +1,7 @@
 {
   "crawlerKey": "mueller-steinmaur",
-  "assembledAt": "2026-12-18T23:16:48.816Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:55:54.127Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "mueller-steinmaur-510b014742eb",
@@ -34,14 +34,14 @@
       "url": "https://www.mueller-steinmaur.ch/job/betriebsmechanikerin-landmaschinenmechanikerin-50-100/",
       "source": "mueller-steinmaur Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:16:43.998Z",
+      "crawledAt": "2026-12-19T21:55:46.286Z",
       "addressLocality": "Steinmaur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8162",
       "streetAddress": "Salenstrasse",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -63,21 +63,21 @@
         ]
       },
       "firstSeenAt": "2026-09-21T15:58:11.754Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 83000,
+          "maxValue": 126000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:16:43.998Z",
+      "validThrough": "2027-01-18T21:55:46.286Z",
       "validThroughSource": "last-observed-window"
     }
   ]
