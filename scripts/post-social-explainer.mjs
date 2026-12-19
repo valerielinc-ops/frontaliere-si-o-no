@@ -22,7 +22,7 @@
  * connects it to GA4, the corpus API, the model router, the video kit, R2 and
  * the queue files.
  */
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -277,7 +277,13 @@ export function createManifestStore({ dir, keepDays = 60 }) {
   };
 }
 
-/** The robot's alarm channel: one deduplicated GitHub issue with a stable title. */
+/**
+ * The robot's alarm channel: one deduplicated GitHub issue with a stable title.
+ * An issue really written is told to the workflow as the step output
+ * `alarm=raised`: the last step of the workflow raises the same alarm for any
+ * failed live run that did not get here (a crash before the alarm, a lost
+ * queue push), and stays quiet when this one did.
+ */
 export function createAlarm({ env = process.env, log = console.log, load = () => import('./lib/github-issue-creator.mjs') } = {}) {
   const runUrl = env.GITHUB_SERVER_URL && env.GITHUB_REPOSITORY && env.GITHUB_RUN_ID
     ? `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}`
@@ -297,7 +303,8 @@ export function createAlarm({ env = process.env, log = console.log, load = () =>
       ].filter((l) => l !== '').join('\n');
       try {
         const { createGithubIssue } = await load();
-        await createGithubIssue({ title, description, priority: 2, labels: ['Bug'], workflow: WORKFLOW_NAME, exactTitle: true });
+        const written = await createGithubIssue({ title, description, priority: 2, labels: ['Bug'], workflow: WORKFLOW_NAME, exactTitle: true });
+        if (written?.persisted === true && env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, 'alarm=raised\n');
       } catch (error) {
         log(`⚠️  allarme non inviato: ${String(error.message).slice(0, 200)}`);
       }
