@@ -93,6 +93,7 @@ function careerLinksFromPage(body, baseUrl) {
  * @property {string} platform            registrable domain of the ATS, '' when self-hosted
  * @property {'jsonld'|'microdata'|'template'|'known-template'|'free-text'} mode
  * @property {string[]} seedUrls
+ * @property {'rss'} [listingFormat] Official RSS listing with job details on the feed origin
  * @property {string[]} [transportFallbackSeedUrls] Listing seeds tried only after a primary seed fails without receiving an HTTP response
  * @property {string[]} [allowedDetailOrigins] Exact extra origins reviewed for cross-origin ATS/CDN detail URLs
  * @property {string | string[]} [detailTemplate]    URL template(s) shared by the vacancy links
