@@ -80,6 +80,8 @@ import { inferSwissTargetCanton, normalizeCantonCode } from './target-swiss-loca
 import { jobUrlHost } from './job-url-host.mjs';
 import { fetchHtml, decodeEntities, normalizeSpace as normalizeSpaceRaw } from './hospital-custom-html-helpers.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { isExplicitlyForeign } from './prospector/location-evidence.mjs';
 
 export const BREITLING_KEY = 'breitling';
 export const BREITLING_COMPANY_NAME = 'Breitling';
@@ -89,6 +91,7 @@ const CAREER_URL = 'https://careers.breitling.com/';
 const SEARCH_API_URL = 'https://careers.breitling.com/services/recruiting/v1/jobs';
 const LOCALE = 'en_GB';
 const PAGE_SIZE = 10;
+const MAX_SEARCH_PAGES = 50;
 
 const SECTOR = 'Orologeria di lusso (manifattura svizzera)';
 
@@ -240,10 +243,10 @@ export function parseLocation(raw = '') {
   const isBareCantonCode = !cityRaw
     || (!!normalizeCantonCode(cityRaw) && cityRaw.toUpperCase() === canton);
   const city = (!cityRaw || isBareCantonCode)
-    ? (CANTON_CITY_FALLBACK[canton] || cityRaw || HQ.city)
+    ? (CANTON_CITY_FALLBACK[canton] || cityRaw)
     : cityRaw;
 
-  return { city, canton: canton || HQ.canton, postalCode };
+  return { city, canton: canton || '', postalCode };
 }
 
 /**
@@ -252,7 +255,7 @@ export function parseLocation(raw = '') {
  * other cities where the source genuinely omits the field).
  */
 function resolveAddress({ city, canton, postalCode }) {
-  const isGrenchen = /grenchen/i.test(city) || canton === HQ.canton;
+  const isGrenchen = /grenchen/i.test(city);
   return {
     city,
     canton,
@@ -300,8 +303,9 @@ async function fetchJobListings() {
   const listings = [];
   const seenIds = new Set();
   let pageNumber = 0;
+  let totalJobs = null;
 
-  for (;;) {
+  while (pageNumber < MAX_SEARCH_PAGES) {
     const payload = await postJobsSearch({
       keywords: '',
       locale: LOCALE,
@@ -309,24 +313,58 @@ async function fetchJobListings() {
       pageNumber,
       sortBy: 'recent',
     });
-    const results = Array.isArray(payload?.jobSearchResult) ? payload.jobSearchResult : [];
-    if (results.length === 0) break;
+    const pageTotal = Number(payload?.totalJobs);
+    if (!Number.isSafeInteger(pageTotal) || pageTotal < 0 || !Array.isArray(payload?.jobSearchResult)) {
+      throw new Error(`Breitling search page ${pageNumber} has malformed count or result metadata`);
+    }
+    if (totalJobs !== null && pageTotal !== totalJobs) {
+      throw new Error(`Breitling search total changed between pages (${totalJobs} → ${pageTotal})`);
+    }
+    totalJobs = pageTotal;
+    const results = payload.jobSearchResult;
+    if (results.length > PAGE_SIZE) {
+      throw new Error(`Breitling search page ${pageNumber} returned ${results.length} rows; expected at most ${PAGE_SIZE}`);
+    }
+    if (results.length === 0) {
+      if (listings.length !== totalJobs) {
+        throw new Error(`Breitling search ended at ${listings.length}/${totalJobs} advertised jobs`);
+      }
+      break;
+    }
 
-    let newCount = 0;
-    for (const entry of results) {
-      const r = entry?.response || {};
+    for (const [index, entry] of results.entries()) {
+      const r = entry?.response;
+      if (!r || typeof r !== 'object') {
+        throw new Error(`Breitling search page ${pageNumber} row ${index + 1} has no response object`);
+      }
       const id = String(r.id || '').trim();
-      if (!id || seenIds.has(id)) continue;
+      const title = normalizeSpace(decodeEntities(r.unifiedStandardTitle || ''));
+      if (!id || title.length < 3) {
+        throw new Error(`Breitling search page ${pageNumber} contains a listing without a valid ID/title`);
+      }
+      if (seenIds.has(id)) throw new Error(`Breitling search inventory repeats job ID ${id}`);
       seenIds.add(id);
-      newCount += 1;
       listings.push(r);
     }
 
-    if (newCount === 0) break;
+    if (listings.length > totalJobs) {
+      throw new Error(`Breitling collected ${listings.length} rows above the advertised total ${totalJobs}`);
+    }
+    if (results.length < PAGE_SIZE && listings.length < totalJobs) {
+      throw new Error(`Breitling short page ${pageNumber} ended at ${listings.length}/${totalJobs} jobs`);
+    }
+    if (listings.length === totalJobs) break;
     pageNumber += 1;
-    if (pageNumber > 50) break; // safety cap against infinite loop
+    await sleep(250);
   }
 
+  if (totalJobs === null) throw new Error('Breitling search returned no pagination metadata');
+  if (listings.length !== totalJobs) {
+    throw new Error(`Breitling search pagination limit reached at ${listings.length}/${totalJobs} jobs`);
+  }
+  if (listings.length === 0) {
+    return markAuthoritativeEmptySnapshot([], 'Breitling search API reports totalJobs=0 for Switzerland');
+  }
   return listings;
 }
 
@@ -337,21 +375,17 @@ async function fetchJobListings() {
  * single-match extraction would silently drop most of the content).
  */
 async function fetchJobDescription(url) {
-  try {
-    const html = await fetchHtml(url, { timeoutMs: 20000 });
-    if (!html) return '';
-    const blocks = [];
-    const rx = /<span[^>]*itemprop="description"[^>]*>([\s\S]*?)<\/span>/gi;
-    let m;
-    while ((m = rx.exec(html)) !== null) {
-      const text = normalizeSpace(decodeEntities(stripHtml(m[1] || '')));
-      if (text) blocks.push(text);
-    }
-    return blocks.join('\n\n').trim();
-  } catch (err) {
-    console.warn(`⚠️ Breitling detail fetch failed for ${url}: ${err?.message || err}`);
-    return '';
+  const html = await fetchHtml(url, { timeoutMs: 20000 });
+  if (!html) throw new Error(`Breitling detail page was empty: ${url}`);
+  const blocks = [];
+  const rx = /<span[^>]*itemprop="description"[^>]*>([\s\S]*?)<\/span>/gi;
+  let m;
+  while ((m = rx.exec(html)) !== null) {
+    const text = normalizeSpace(decodeEntities(stripHtml(m[1] || '')));
+    if (text) blocks.push(text);
   }
+  if (blocks.length === 0) throw new Error(`Breitling detail page has no vacancy body: ${url}`);
+  return blocks.join('\n\n').trim();
 }
 
 /**
@@ -367,33 +401,50 @@ export async function fetchAllBreitlingJobs() {
 
   const listings = await fetchJobListings();
   if (!listings || listings.length === 0) {
-    console.warn('⚠️ No job listings returned.');
-    return [];
+    if (listings?.authoritativeEmptyState === 'authoritative-source-zero') return listings;
+    throw new Error('Breitling search returned no jobs without authoritative-empty evidence');
   }
   console.log(`   📋 Listings found: ${listings.length}`);
 
   const jobs = [];
+  let explicitForeignCount = 0;
   const seenUrls = new Set();
-  let withoutBody = 0;
 
   for (const r of listings) {
     const id = String(r.id || '').trim();
     const title = normalizeSpace(decodeEntities(r.unifiedStandardTitle || ''));
-    if (!id || !title || title.length < 3) continue;
+    if (!id || !title || title.length < 3) {
+      throw new Error('Breitling source inventory contains a listing without a valid ID/title');
+    }
 
     // Skip generic talent-pool / spontaneous-application placeholders.
     if (isSpontaneousApplicationTitle(title, { company: BREITLING_COMPANY_NAME })) {
-      continue;
+      throw new Error(`Breitling search inventory contains a non-vacancy placeholder: ${title}`);
     }
 
     const rawLocations = Array.isArray(r.jobLocationShort) ? r.jobLocationShort : [];
-    const parsedLoc = resolveAddress(parseLocation(rawLocations[0] || ''));
+    if (rawLocations.length !== 1) {
+      throw new Error(`Breitling job ${id} has ${rawLocations.length} location rows; expected one source location`);
+    }
+    const rawLocation = normalizeSpace(decodeEntities(rawLocations[0] || ''));
+    if (isExplicitlyForeign(rawLocation)) {
+      explicitForeignCount += 1;
+      continue;
+    }
+    if (!/(?:^|[,\s])CHE(?:$|[,\s])/i.test(rawLocation)) {
+      throw new Error(`Breitling job ${id} has unknown country evidence: ${rawLocation || '(missing location)'}`);
+    }
+    const parsed = parseLocation(rawLocation);
+    const parsedLoc = resolveAddress(parsed);
+    if (!parsedLoc.city || !parsedLoc.canton) {
+      throw new Error(`Breitling job ${id} has unknown Swiss geography: ${rawLocation}`);
+    }
     const location = `${parsedLoc.city}, ${parsedLoc.canton}`;
-    const canton = inferSwissTargetCanton(location) || parsedLoc.canton || HQ.canton;
+    const canton = inferSwissTargetCanton(location) || parsedLoc.canton;
 
     const slugPath = slugify(title);
     const publicUrl = `${CAREER_URL}job/${slugPath}/${id}-${LOCALE}`;
-    if (seenUrls.has(publicUrl)) continue;
+    if (seenUrls.has(publicUrl)) throw new Error(`Breitling inventory repeats job ID ${id}`);
     seenUrls.add(publicUrl);
 
     // Only the posting's own text is published (issue 5253): a body under
@@ -403,9 +454,7 @@ export async function fetchAllBreitlingJobs() {
     // shared 50-word floor (source-body-floor.mjs) is not published.
     const descriptionText = await fetchJobDescription(publicUrl);
     if (!meetsSourceBodyFloor(descriptionText)) {
-      console.log(`   ⏭️ no vacancy text on the detail page, not published: ${title}`);
-      withoutBody += 1;
-      continue;
+      throw new Error(`Breitling detail body for job ${id} is below the source body floor`);
     }
 
     const sourceLang = detectLang(descriptionText || title, 'en');
@@ -459,8 +508,8 @@ export async function fetchAllBreitlingJobs() {
     jobs.push(job);
   }
 
-  if (withoutBody > 0) {
-    console.log(`   ⏭️ ${withoutBody} posting(s) without vacancy text — not published.`);
+  if (jobs.length + explicitForeignCount !== listings.length) {
+    throw new Error(`Breitling built ${jobs.length} jobs and excluded ${explicitForeignCount} explicit foreign rows from ${listings.length} listings`);
   }
   console.log(`\n📋 Total ${BREITLING_COMPANY_NAME} jobs discovered: ${jobs.length}`);
   return jobs;
