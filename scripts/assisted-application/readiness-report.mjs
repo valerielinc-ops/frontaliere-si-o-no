@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { DECISION_SHADOW_COLLECTION, decisionThreshold } from '../../functions/src/lib/decisionModel.js';
 import { submissionRefFor } from '../../functions/src/assistedApplicationSubmissionGuard.js';
 import { verifySubmissionReceipt } from '../../functions/src/lib/submissionReceiptContract.js';
 import { getFirestoreDb } from '../lib/firestore-admin.mjs';
+import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 import { decryptedFile, runKey } from './decision-bench-collect.mjs';
 import { decryptJson } from './lib/secure-run.mjs';
 
@@ -152,7 +152,7 @@ async function main() {
   if (process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT, `all_on=${allOn}\n`, { flag: 'a' });
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isInvokedDirectly(import.meta.url)) {
   main().catch(() => {
     console.error('Lettura o generazione del rapporto fallita.');
     process.exitCode = 1;
