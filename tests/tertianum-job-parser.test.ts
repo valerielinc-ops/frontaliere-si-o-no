@@ -31,6 +31,7 @@ import { buildJobPostingFacts } from '../build-plugins/shared/jobPostingSchema';
 import { runStandardCrawlerPipeline } from '../scripts/lib/crawler-template.mjs';
 import {
   fetchAllTertianumJobs,
+  parseTertianumDetailPage,
   parseTertianumUrlMetadata,
 } from '../scripts/lib/tertianum-job-parser.mjs';
 
@@ -92,6 +93,35 @@ describe('Tertianum route locality stays bound to the detail title and official 
       'https://jobs.tertianum.ch/job/Horgen-Infirmier%C2%B7%C3%A8re-ZH-8810/1234567/',
       'Infirmier·ère',
     )).toMatchObject({ city: 'Horgen', canton: 'ZH', postalCode: '8810' });
+  });
+
+  it('accepts the source-owned Bern route label and exact 3000 city postal alias', () => {
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Bern-Pflegefachfrau-Bern-3000/123456/',
+      'Pflegefachfrau',
+    )).toMatchObject({ city: 'Bern', canton: 'BE', postalCode: '3000' });
+  });
+
+  it('preserves internal title hyphens when the detail title falls back without og:title', async () => {
+    const url = 'https://jobs.tertianum.ch/job/Bern-Pflegefachfrau-Nachtwache-BE-3000/1234567/';
+    const html = `<html lang="de"><title>Pflegefachfrau-Nachtwache | Tertianum</title><div class="joblayouttoken displayDTM">${'Source description text. '.repeat(30)}</div></div></div></div></html>`;
+    const detail = parseTertianumDetailPage(html);
+    expect(detail?.title).toBe('Pflegefachfrau-Nachtwache');
+    expect(parseTertianumUrlMetadata(url, detail?.title)).toMatchObject({
+      city: 'Bern', canton: 'BE', postalCode: '3000',
+    });
+
+    const sitemap = `<urlset><url><loc>${url}</loc></url></urlset>`;
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, { [url]: html })));
+    const jobs = await fetchAllTertianumJobs();
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0]).toMatchObject({
+      title: 'Pflegefachfrau-Nachtwache',
+      location: 'Bern',
+      addressLocality: 'Bern',
+      canton: 'BE',
+      postalCode: '3000',
+    });
   });
 
   it('rejects title mismatch, unresolved and ambiguous city/postal tuples, and encoded path separators', () => {

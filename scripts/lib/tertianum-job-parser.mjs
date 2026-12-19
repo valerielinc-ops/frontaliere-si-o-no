@@ -116,6 +116,7 @@ const routeRegionCanton = new Map(
   [...SWISS_CANTONS].map((code) => [code.toLowerCase(), code]),
 );
 for (const [label, code] of [
+  ['bern', 'BE'],
   ['zuri', 'ZH'],
   ['st_', 'SG'],
   ['luze', 'LU'],
@@ -147,6 +148,14 @@ for (const [canton, localities] of Object.entries(SWISS_LOCALITY_POSTAL_CODES.ca
     }
 
   }
+}
+
+// Tertianum uses the Swiss Post city-wide postal alias 3000 for Bern in some
+// career routes; the locality registry's municipality entry starts at 3004.
+// Keep this exact source pair explicit rather than inferring from a 30xx prefix.
+const bernPostalCodes = localityPostalsByKey.get(normalizeLocationKey('Bern'));
+if (bernPostalCodes) {
+  bernPostalCodes.set('3000', new Set([...(bernPostalCodes.get('3000') || []), 'BE']));
 }
 
 function parseTertianumRoute(url = '') {
@@ -234,7 +243,12 @@ export function parseTertianumDetailPage(html = '') {
   if (ogt) title = decodeEntities(ogt).trim();
   if (!title) {
     const t = stripScriptsAndStyles(html).match(/<title>([^<]+)<\/title>/i);
-    if (t) title = decodeEntities(t[1]).split(/[|–-]/)[0].trim();
+    if (t) {
+      title = decodeEntities(t[1])
+        .trim()
+        .replace(/\s+\|\s+Tertianum\s*$/i, '')
+        .trim();
+    }
   }
 
   // Description: the .joblayouttoken / .displayDTM block carries the full
