@@ -1,7 +1,7 @@
 {
   "crawlerKey": "dxt-commodities",
-  "assembledAt": "2026-12-15T07:23:56.952Z",
-  "runId": "179731289732883116",
+  "assembledAt": "2026-12-19T00:08:56.458Z",
+  "runId": "179763469029960578",
   "jobs": [
     {
       "url": "https://dxt.com/careers/?panel=24059_1#offset_24059_1",
@@ -36,7 +36,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-15T07:23:56.531Z",
+      "crawledAt": "2026-12-19T00:08:55.359Z",
       "source": "dxt-careers-crawler",
       "sourceLang": "en",
       "employmentType": "FULL_TIME",
@@ -81,7 +81,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T07:23:56.531Z",
+      "validThrough": "2027-03-03T00:08:55.359Z",
       "validThroughSource": "last-observed-window"
     }
   ]
