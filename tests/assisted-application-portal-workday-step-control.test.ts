@@ -22,10 +22,11 @@ function setup({ pageUrl = url, frameUrl = pageUrl }: { pageUrl?: string; frameU
   const form = window.document.querySelector('form')!;
   const button = window.document.querySelector('button')!;
   const acknowledgements: Array<Record<string, unknown>> = [];
-  Object.defineProperty(window.document, '__frontalierePortalDocumentInstance', { value: 'document-1' });
-  window.__frontalierePortalControlIdentity = {
+  const controlIdentity: { nodes: WeakMap<Element, string> } = {
     nodes: new WeakMap([[form, 'control-form-1'], [button, 'control-button-1']]),
   };
+  Object.defineProperty(window.document, '__frontalierePortalDocumentInstance', { value: 'document-1' });
+  Object.defineProperty(window, '__frontalierePortalControlIdentity', { value: controlIdentity });
   const args = {
     token: 'dispatch-test',
     acknowledgementBindingName: '__dispatchAck',
@@ -48,7 +49,7 @@ function setup({ pageUrl = url, frameUrl = pageUrl }: { pageUrl?: string; frameU
     return Promise.resolve(true);
   };
   Object.defineProperty(window, args.acknowledgementBindingName, { value: acknowledgement });
-  return { window, parentWindow, form, button, args, acknowledgements, acknowledgement };
+  return { window, parentWindow, form, button, controlIdentity, args, acknowledgements, acknowledgement };
 }
 
 function dispatch(window: Window, target: Element, type: string) {
@@ -172,7 +173,7 @@ describe('Workday Next dispatch guard', () => {
   });
 
   it('blocks a replacement node with the same data-aa-id and a different control instance', () => {
-    const { window, form, button, args } = setup();
+    const { window, form, button, controlIdentity, args } = setup();
     let pageClicks = 0;
     button.addEventListener('click', () => { pageClicks += 1; });
     expect(armWorkdayStepDispatchGuardInPage(button, args)).toMatchObject({ ok: true });
@@ -182,7 +183,7 @@ describe('Workday Next dispatch guard', () => {
     replacement.dataset.aaId = args.expectedButtonId;
     replacement.textContent = 'Continue';
     form.replaceChild(replacement, button);
-    window.__frontalierePortalControlIdentity.nodes.set(replacement, 'control-button-replacement');
+    controlIdentity.nodes.set(replacement, 'control-button-replacement');
     replacement.addEventListener('click', () => { pageClicks += 1; });
     dispatch(window, replacement, 'pointerdown');
     dispatch(window, replacement, 'mousedown');
@@ -194,7 +195,7 @@ describe('Workday Next dispatch guard', () => {
   });
 
   it('blocks a replacement node with a different data-aa-id after the pointerdown starts', () => {
-    const { window, form, button, args, acknowledgements } = setup();
+    const { window, form, button, controlIdentity, args, acknowledgements } = setup();
     let pageClicks = 0;
     button.addEventListener('pointerdown', () => {
       const replacement = window.document.createElement('button');
@@ -202,7 +203,7 @@ describe('Workday Next dispatch guard', () => {
       replacement.dataset.aaId = 'button-new';
       replacement.textContent = 'Submit application';
       form.replaceChild(replacement, button);
-      window.__frontalierePortalControlIdentity.nodes.set(replacement, 'control-button-new');
+      controlIdentity.nodes.set(replacement, 'control-button-new');
       replacement.addEventListener('click', () => { pageClicks += 1; });
     });
 
