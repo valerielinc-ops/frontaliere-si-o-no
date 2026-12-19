@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bobst",
-  "assembledAt": "2026-12-18T23:48:54.450Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:29:38.935Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "bobst-f254d67b8a12",
@@ -34,7 +34,7 @@
       "url": "https://jobs.bobst.com/Vacancies/7706/Description/2",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:43.918Z",
+      "crawledAt": "2026-12-19T22:29:22.849Z",
       "addressLocality": "Switzerland (Grenchen)",
       "addressCountry": "CH",
       "country": "CH",
@@ -120,7 +120,7 @@
       "addressRegion": "SO",
       "streetAddress": "Switzerland (Grenchen)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:43.918Z",
+      "validThrough": "2027-01-18T22:29:22.849Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -155,11 +155,11 @@
       "url": "https://jobs.bobst.com/Vacancies/8868/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-18T23:48:43.189Z",
+      "crawledAt": "2026-12-19T22:29:22.018Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -188,16 +188,16 @@
         ]
       },
       "firstSeenAt": "2026-06-30T21:55:49.875Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 71000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 71000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -205,7 +205,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:43.189Z",
+      "validThrough": "2027-01-18T22:29:22.018Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -239,11 +239,11 @@
       "url": "https://jobs.bobst.com/Vacancies/9073/Description/2",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:48:42.490Z",
+      "crawledAt": "2026-12-19T22:29:21.299Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
@@ -274,16 +274,16 @@
         ]
       },
       "firstSeenAt": "2026-07-03T21:32:40.522Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 97500,
+      "salaryMax": 165500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 97500,
+          "maxValue": 165500,
           "unitText": "YEAR"
         }
       },
@@ -291,7 +291,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:42.490Z",
+      "validThrough": "2027-01-18T22:29:21.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -326,11 +326,11 @@
       "url": "https://jobs.bobst.com/Vacancies/9221/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-18T23:48:41.734Z",
+      "crawledAt": "2026-12-19T22:29:20.526Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "intern",
@@ -363,16 +363,16 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:34:29.136Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 71000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 71000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -380,7 +380,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:41.734Z",
+      "validThrough": "2027-01-18T22:29:20.526Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -415,11 +415,11 @@
       "url": "https://jobs.bobst.com/Vacancies/9222/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-18T23:48:41.065Z",
+      "crawledAt": "2026-12-19T22:29:19.724Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "intern",
@@ -452,16 +452,16 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:34:27.665Z",
-      "salaryMin": 51000,
-      "salaryMax": 77500,
+      "salaryMin": 49000,
+      "salaryMax": 74500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 77500,
+          "minValue": 49000,
+          "maxValue": 74500,
           "unitText": "YEAR"
         }
       },
@@ -469,7 +469,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:41.065Z",
+      "validThrough": "2027-01-18T22:29:19.724Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -504,11 +504,11 @@
       "url": "https://jobs.bobst.com/Vacancies/9223/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-18T23:48:40.341Z",
+      "crawledAt": "2026-12-19T22:29:18.948Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "intern",
@@ -541,16 +541,16 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:34:26.889Z",
-      "salaryMin": 51000,
-      "salaryMax": 77500,
+      "salaryMin": 49000,
+      "salaryMax": 74500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 77500,
+          "minValue": 49000,
+          "maxValue": 74500,
           "unitText": "YEAR"
         }
       },
@@ -558,7 +558,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:40.341Z",
+      "validThrough": "2027-01-18T22:29:18.948Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -593,11 +593,11 @@
       "url": "https://jobs.bobst.com/Vacancies/9225/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-18T23:48:39.609Z",
+      "crawledAt": "2026-12-19T22:29:18.213Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "intern",
@@ -626,16 +626,16 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:34:26.118Z",
-      "salaryMin": 51000,
-      "salaryMax": 77500,
+      "salaryMin": 49000,
+      "salaryMax": 74500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 77500,
+          "minValue": 49000,
+          "maxValue": 74500,
           "unitText": "YEAR"
         }
       },
@@ -643,7 +643,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:39.609Z",
+      "validThrough": "2027-01-18T22:29:18.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -677,11 +677,11 @@
       "url": "https://jobs.bobst.com/Vacancies/9228/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-18T23:48:38.849Z",
+      "crawledAt": "2026-12-19T22:29:17.440Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "intern",
@@ -710,16 +710,16 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:34:24.551Z",
-      "salaryMin": 51000,
-      "salaryMax": 77500,
+      "salaryMin": 49000,
+      "salaryMax": 74500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 77500,
+          "minValue": 49000,
+          "maxValue": 74500,
           "unitText": "YEAR"
         }
       },
@@ -727,7 +727,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:38.849Z",
+      "validThrough": "2027-01-18T22:29:17.440Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -762,7 +762,7 @@
       "url": "https://jobs.bobst.com/Vacancies/8728/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-18T23:48:38.045Z",
+      "crawledAt": "2026-12-19T22:29:16.421Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -809,94 +809,8 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T23:48:38.045Z",
+      "validThrough": "2027-02-24T22:29:16.421Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bobst-856013abe03e",
-      "slug": "technical-service-coordinatore-bobst-switzerland-mex",
-      "slugByLocale": {
-        "it": "technical-service-coordinatore-bobst-switzerland-mex",
-        "en": "technical-services-coordinator-bobst-switzerland-mex",
-        "de": "technical-service-koordinator-bobst-switzerland-mex",
-        "fr": "technical-service-coordinator-bobst-ch"
-      },
-      "company": "Bobst",
-      "companyKey": "bobst",
-      "companyDomain": "bobst.com",
-      "title": "Technical Service Coordinator",
-      "titleByLocale": {
-        "it": "Technical Service Coordinatore",
-        "en": "Technical Services Coordinator",
-        "de": "Technical Service Koordinator",
-        "fr": "Technical Service Coordinator"
-      },
-      "description": "Technical Service Coordinator\n• Assurer la coordination quotidienne des activités de maintenance des installations techniques du site et organiser les interventions des équipes internes et des prestataires externes.\n• Garantir la disponibilité, la fiabilité et la performance des infrastructures techniques (électricité, CVC, automatismes, sécurité, réseaux techniques, etc.).\n• Participer à la définition et à l'amélioration continue de la stratégie de maintenance préventive et curative.\n• Administrer et développer l'utilisation de la GMAO afin d'optimiser la planification, le suivi des interventions et la gestion des équipements.\n• Superviser les contrats de maintenance, les appels d'offres, les demandes d'achat et le suivi des prestataires de services.\n• Assurer le suivi des dépannages, analyser les incidents techniques et coordonner la mise en œuvre des actions correctives.\n• Contribuer aux projets d'amélioration, de rénovation et de modernisation des installations techniques du site.\n• Garantir le respect des exigences en matière de sécurité, santé, environnement et conformité réglementaire.\n• CFC dans un métier technique du bâtiment (électricité, CVC, froid, ventilation ou domaine similaire), complété idéalement par une formation supérieure ou une spécialisation en maintenance.\n• 10 ans d'expérience confirmée dans la maintenance des installations techniques de bâtiments industriels ou tertiaires, avec une expérience en coordination ou management d'équipe.\n• Très bonnes connaissances des infrastructures techniques du bâtiment (électricité, CVC, sanitaire, automatisation, sécurité des bâtiments).\n• Expérience dans l'utilisation et l'administration d'une GMAO ainsi que dans la planification des activités de maintenance.\n• Capacité à analyser rapidement les situations, identifier les causes de dysfonctionnement et coordonner des solutions durables.\n• Aisance avec les outils informatiques (MS Office, SAP PM, GMAO).\n• Français courant ; l'anglais constitue un atout.\n• Personne autonome, organisée et pragmatique, reconnue pour son sens du service, des responsabilités et sa capacité à collaborer avec de multiples interlocuteurs.\n• Disponibilité pour participer au service de piquet.",
-      "descriptionByLocale": {
-        "it": "Coordinatore del Servizio Tecnico\n• Assicurare il coordinamento quotidiano delle attività di manutenzione delle strutture tecniche del sito e organizzare gli interventi di team interni ed esterni.\n• Assicurare la disponibilità, l'affidabilità e le prestazioni delle infrastrutture tecniche (elettricità, CVC, automazione, sicurezza, reti tecniche, ecc.).\n• Partecipa alla definizione e al miglioramento continuo della strategia di manutenzione preventiva e curativa.\n• Amministrare e sviluppare l'uso di GMAO per ottimizzare la pianificazione, il follow-up e la gestione delle attrezzature.\n• Supervisione dei contratti di manutenzione, delle offerte, delle richieste di approvvigionamento e del follow-up dei fornitori di servizi.\n• Seguire la risoluzione dei problemi, analizzare gli incidenti tecnici e coordinare l'attuazione di azioni correttive.\n• Contribuire a progetti per aggiornare, rinnovare e modernizzare le strutture tecniche del sito.\n• Assicurare il rispetto dei requisiti di sicurezza, salute, ambiente e conformità normativa.\n• SWC in un settore tecnico (elettricità, CVC, freddo, ventilazione o simili), idealmente completato da formazione avanzata o specializzazione in manutenzione.\n• 10 anni di esperienza confermata nel mantenimento di impianti tecnici di edifici industriali o terziari, con esperienza nel coordinamento o nella gestione del team.\n• Ottima conoscenza dell'infrastruttura tecnica dell'edificio (elettricità, HVAC, sanitari, automazione, sicurezza dell'edificio).\n• Esperienza nell'uso e nell'amministrazione di un GMAO e nella pianificazione delle attività di manutenzione.\n• Capacità di analizzare rapidamente le situazioni, identificare le cause di malfunzionamento e coordinare soluzioni durevoli.\n• Accesso con strumenti IT (MS Office, SAP PM, GMAO).\n• Francese attuale; Inglese è un bene.\n• Una persona autonoma, organizzata e pragmatica, riconosciuta per il suo senso di servizio, responsabilità e capacità di collaborare con più interlocutori.\n• Disponibilità per partecipare al servizio picket.",
-        "en": "Technical Service Coordinator\n• Ensure daily coordination of the maintenance activities of the site's technical facilities and organize the interventions of internal and external teams.\n• Ensure availability, reliability and performance of technical infrastructures (electricity, CVC, automation, security, technical networks, etc.).\n• Participate in the definition and continuous improvement of the preventive and curative maintenance strategy.\n• Administer and develop the use of GMAO to optimize planning, follow-up and equipment management.\n• Supervise maintenance contracts, tenders, procurement requests and follow-up of service providers.\n• Follow up on troubleshooting, analyse technical incidents and coordinate the implementation of corrective actions.\n• Contribute to projects to upgrade, renovate and modernize the site's technical facilities.\n• Ensure compliance with safety, health, environment and regulatory compliance requirements.\n• SWC in a technical building trade (electricity, CVC, cold, ventilation or similar), ideally complemented by advanced training or specialization in maintenance.\n• 10 years of experience confirmed in the maintenance of technical installations of industrial or tertiary buildings, with experience in coordination or team management.\n• Very good knowledge of the technical infrastructure of the building (electricity, HVAC, sanitary, automation, building safety).\n• Experience in the use and administration of a GMAO and in the planning of maintenance activities.\n• Ability to quickly analyze situations, identify causes of malfunction and coordinate durable solutions.\n• Access with IT tools (MS Office, SAP PM, GMAO).\n• Current French; English is an asset.\n• An autonomous, organized and pragmatic person, recognized for his sense of service, responsibility and ability to collaborate with multiple interlocutors.\n• Availability to participate in picket service.",
-        "de": "Technischer Dienstkoordinator\n• Gewährleistung der täglichen Koordination der Wartungsaktivitäten der technischen Einrichtungen des Standorts und Organisation der Interventionen interner und externer Teams.\n• Gewährleistung der Verfügbarkeit, Zuverlässigkeit und Leistung der technischen Infrastrukturen (Strom, CVC, Automatisierung, Sicherheit, technische Netze usw.).\n• Beteiligen Sie sich an der Definition und kontinuierlichen Verbesserung der präventiven und kurativen Instandhaltungsstrategie.\n• Verwalten und entwickeln Sie den Einsatz von GMAO zur Optimierung von Planung, Nachverfolgung und Gerätemanagement.\n• Überwachung von Instandhaltungsverträgen, Ausschreibungen, Auftragsvergabeanfragen und der Nachverfolgung von Dienstleistern.\n• Nachverfolgung der Fehlerbehebung, Analyse technischer Vorfälle und Koordinierung der Durchführung von Korrekturmaßnahmen.\n• Beitrag zu Projekten zur Modernisierung, Renovierung und Modernisierung der technischen Anlagen des Standorts.\n• Gewährleistung der Einhaltung der Sicherheits-, Gesundheits-, Umwelt- und regulatorischen Compliance-Anforderungen.\n• SWC in einem technischen Baugewerbe (Strom, CVC, Kälte, Lüftung oder ähnliches), ideal ergänzt durch Weiterbildung oder Spezialisierung in der Instandhaltung.\n• 10 Jahre Erfahrung bestätigt in der Wartung von technischen Installationen von Industrie- oder Tertiärgebäuden, mit Erfahrung in Koordination oder Teammanagement.\n• Sehr gute Kenntnisse der technischen Infrastruktur des Gebäudes (Strom, HVAC, Sanitär, Automatisierung, Gebäudesicherheit).\n• Erfahrung in der Nutzung und Verwaltung eines GMAO und in der Planung von Wartungsaktivitäten.\n• Fähigkeit, Situationen schnell zu analysieren, Ursachen von Fehlfunktionen zu identifizieren und dauerhafte Lösungen zu koordinieren.\n• Zugriff mit IT-Tools (MS Office, SAP PM, GMAO).\n• Aktuelles Französisch; Englisch ist ein Asset.\n• Eine autonome, organisierte und pragmatische Person, die für ihren Sinn für Service, Verantwortung und die Fähigkeit zur Zusammenarbeit mit mehreren Gesprächspartnern anerkannt ist.\n• Verfügbarkeit zur Teilnahme am Picket-Service.",
-        "fr": "Technical Service Coordinator\n• Assurer la coordination quotidienne des activités de maintenance des installations techniques du site et organiser les interventions des équipes internes et des prestataires externes.\n• Garantir la disponibilité, la fiabilité et la performance des infrastructures techniques (électricité, CVC, automatismes, sécurité, réseaux techniques, etc.).\n• Participer à la définition et à l'amélioration continue de la stratégie de maintenance préventive et curative.\n• Administrer et développer l'utilisation de la GMAO afin d'optimiser la planification, le suivi des interventions et la gestion des équipements.\n• Superviser les contrats de maintenance, les appels d'offres, les demandes d'achat et le suivi des prestataires de services.\n• Assurer le suivi des dépannages, analyser les incidents techniques et coordonner la mise en œuvre des actions correctives.\n• Contribuer aux projets d'amélioration, de rénovation et de modernisation des installations techniques du site.\n• Garantir le respect des exigences en matière de sécurité, santé, environnement et conformité réglementaire.\n• CFC dans un métier technique du bâtiment (électricité, CVC, froid, ventilation ou domaine similaire), complété idéalement par une formation supérieure ou une spécialisation en maintenance.\n• 10 ans d'expérience confirmée dans la maintenance des installations techniques de bâtiments industriels ou tertiaires, avec une expérience en coordination ou management d'équipe.\n• Très bonnes connaissances des infrastructures techniques du bâtiment (électricité, CVC, sanitaire, automatisation, sécurité des bâtiments).\n• Expérience dans l'utilisation et l'administration d'une GMAO ainsi que dans la planification des activités de maintenance.\n• Capacité à analyser rapidement les situations, identifier les causes de dysfonctionnement et coordonner des solutions durables.\n• Aisance avec les outils informatiques (MS Office, SAP PM, GMAO).\n• Français courant ; l'anglais constitue un atout.\n• Personne autonome, organisée et pragmatique, reconnue pour son sens du service, des responsabilités et sa capacité à collaborer avec de multiples interlocuteurs.\n• Disponibilité pour participer au service de piquet."
-      },
-      "location": "Switzerland (Mex)",
-      "canton": "VD",
-      "url": "https://jobs.bobst.com/Vacancies/9412/Description/2",
-      "source": "Bobst Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-15T13:08:51.049Z",
-      "addressLocality": "Switzerland (Mex)",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Industria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-02",
-      "postedDate": "2026-12-02",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.bobst.com/Vacancies/9412/Description/2",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "General Services",
-      "previousSlugs": [
-        "technical-service-coordinator-bobst-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "technical-service-coordinator-bobst-ch"
-        ],
-        "en": [
-          "technical-service-coordinator-bobst-ch"
-        ],
-        "de": [
-          "technical-service-coordinator-bobst-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-02T15:20:21.276Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1003",
-      "addressRegion": "VD",
-      "streetAddress": "Switzerland (Mex)",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T13:08:51.049Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T23:48:44.036Z"
     }
   ]
 }

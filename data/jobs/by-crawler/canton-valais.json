@@ -1,7 +1,7 @@
 {
   "crawlerKey": "canton-valais",
-  "assembledAt": "2026-12-18T23:47:26.979Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:26:29.937Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "canton-valais-a963c6bf18d8",
@@ -34,7 +34,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=111351&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-18T23:47:14.907Z",
+      "crawledAt": "2026-12-19T22:26:20.518Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -53,6 +53,9 @@
       "applyUrl": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=111351&publication=2650",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "un-agent-ou-une-agente-en-information-documentaire-80-canton-valais-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "un-agent-ou-une-agente-en-information-documentaire-80-canton-valais-ch"
@@ -64,9 +67,6 @@
           "un-agent-ou-une-agente-en-information-documentaire-80-canton-valais-ch"
         ]
       },
-      "previousSlugs": [
-        "un-agent-ou-une-agente-en-information-documentaire-80-canton-valais-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:26:06.833Z",
       "salaryMin": 48400,
@@ -84,7 +84,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:47:14.907Z",
+      "validThrough": "2027-03-18T22:26:20.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=100927&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-18T23:47:14.387Z",
+      "crawledAt": "2026-12-19T22:26:20.041Z",
       "addressLocality": "Sierre",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -137,6 +137,9 @@
       "applyUrl": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=100927&publication=2650",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "un-collaborateur-administratif-ou-une-collaboratrice-administrative-50-canton-valais-ch"
+      ],
       "previousSlugsByLocale": {
         "en": [
           "un-collaborateur-administratif-ou-une-collaboratrice-administrative-50-canton-valais-ch"
@@ -145,9 +148,6 @@
           "un-collaborateur-administratif-ou-une-collaboratrice-administrative-50-canton-valais-ch"
         ]
       },
-      "previousSlugs": [
-        "un-collaborateur-administratif-ou-une-collaboratrice-administrative-50-canton-valais-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:26:06.246Z",
       "salaryMin": 30300,
@@ -165,7 +165,7 @@
       },
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:47:14.387Z",
+      "validThrough": "2027-03-18T22:26:20.041Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +199,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=103755&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-18T23:47:13.850Z",
+      "crawledAt": "2026-12-19T22:26:19.567Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -218,6 +218,9 @@
       "applyUrl": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=103755&publication=2650",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "un-traducteur-ou-une-traductrice-40-canton-valais-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "un-traducteur-ou-une-traductrice-40-canton-valais-ch"
@@ -229,9 +232,6 @@
           "un-traducteur-ou-une-traductrice-40-canton-valais-ch"
         ]
       },
-      "previousSlugs": [
-        "un-traducteur-ou-une-traductrice-40-canton-valais-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:26:05.623Z",
       "salaryMin": 24200,
@@ -249,7 +249,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:47:13.850Z",
+      "validThrough": "2027-03-18T22:26:19.567Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,13 +283,13 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=114677&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-18T23:47:13.352Z",
+      "crawledAt": "2026-12-19T22:26:19.093Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1950",
-      "category": "Altro",
+      "category": "admin",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "intern",
@@ -302,6 +302,9 @@
       "applyUrl": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=114677&publication=2650",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "un-ou-une-stagiaire-academique-100-engagement-de-duree-determinee-d-un-an-canton-valais-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "un-ou-une-stagiaire-academique-100-engagement-de-duree-determinee-d-un-an-canton-valais-ch"
@@ -313,9 +316,6 @@
           "un-ou-une-stagiaire-academique-100-engagement-de-duree-determinee-d-un-an-canton-valais-ch"
         ]
       },
-      "previousSlugs": [
-        "un-ou-une-stagiaire-academique-100-engagement-de-duree-determinee-d-un-an-canton-valais-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:26:05.092Z",
       "salaryMin": 51000,
@@ -333,7 +333,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:47:13.352Z",
+      "validThrough": "2027-03-18T22:26:19.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -367,13 +367,13 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=112922&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-18T23:47:12.700Z",
+      "crawledAt": "2026-12-19T22:26:18.623Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1950",
-      "category": "Altro",
+      "category": "admin",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "intern",
@@ -386,6 +386,9 @@
       "applyUrl": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=112922&publication=2650",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "un-ou-une-stagiaire-hes-ou-universitaire-50-pour-une-duree-de-6-mois-canton-valais-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "un-ou-une-stagiaire-hes-ou-universitaire-50-pour-une-duree-de-6-mois-canton-valais-ch"
@@ -397,9 +400,6 @@
           "un-ou-une-stagiaire-hes-ou-universitaire-50-pour-une-duree-de-6-mois-canton-valais-ch"
         ]
       },
-      "previousSlugs": [
-        "un-ou-une-stagiaire-hes-ou-universitaire-50-pour-une-duree-de-6-mois-canton-valais-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:26:04.480Z",
       "salaryMin": 25500,
@@ -417,7 +417,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:47:12.700Z",
+      "validThrough": "2027-03-18T22:26:18.623Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -451,7 +451,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=100009&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-18T23:47:12.226Z",
+      "crawledAt": "2026-12-19T22:26:18.160Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -470,6 +470,9 @@
       "applyUrl": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=100009&publication=2650",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "un-instructeur-professionnel-ou-une-instructrice-professionnelle-de-la-protection-civile"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "un-instructeur-professionnel-ou-une-instructrice-professionnelle-de-la-protection-civile"
@@ -481,9 +484,6 @@
           "un-instructeur-professionnel-ou-une-instructrice-professionnelle-de-la-protection-civile"
         ]
       },
-      "previousSlugs": [
-        "un-instructeur-professionnel-ou-une-instructrice-professionnelle-de-la-protection-civile"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:26:03.937Z",
       "salaryMin": 60500,
@@ -501,7 +501,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:47:12.226Z",
+      "validThrough": "2027-03-18T22:26:18.160Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -535,13 +535,13 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=110253&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-18T23:47:11.714Z",
+      "crawledAt": "2026-12-19T22:26:17.635Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1950",
-      "category": "Altro",
+      "category": "admin",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -554,6 +554,9 @@
       "applyUrl": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=110253&publication=2650",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "un-secretaire-assistant-ou-une-secretaire-assistante-100-canton-valais-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "un-secretaire-assistant-ou-une-secretaire-assistante-100-canton-valais-ch"
@@ -562,9 +565,6 @@
           "un-secretaire-assistant-ou-une-secretaire-assistante-100-canton-valais-ch"
         ]
       },
-      "previousSlugs": [
-        "un-secretaire-assistant-ou-une-secretaire-assistante-100-canton-valais-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:26:03.358Z",
       "salaryMin": 60500,
@@ -582,7 +582,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:47:11.714Z",
+      "validThrough": "2027-03-18T22:26:17.635Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -616,7 +616,7 @@
       "url": "https://otb.apps.vs.ch/svc/api/joboffersdocument/21035?language=fr",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:47:11.191Z",
+      "crawledAt": "2026-12-19T22:26:17.095Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -635,6 +635,9 @@
       "applyUrl": "https://otb.apps.vs.ch/svc/api/joboffersdocument/21035?language=fr",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "ubersetzer-in-30-canton-valais-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "ubersetzer-in-30-canton-valais-ch"
@@ -646,9 +649,6 @@
           "ubersetzer-in-30-canton-valais-ch"
         ]
       },
-      "previousSlugs": [
-        "ubersetzer-in-30-canton-valais-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:26:02.736Z",
       "salaryMin": 18200,
@@ -666,47 +666,47 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:47:11.191Z",
+      "validThrough": "2027-03-18T22:26:17.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "canton-valais-897ded2db268",
       "slug": "uno-a-specialista-in-indennita-di-disoccupazione-100-canton-du-valais-sion",
       "slugByLocale": {
-        "fr": "un-ou-une-specialiste-d-indemnites-de-chomage-100-canton-valais-ch",
         "it": "uno-a-specialista-in-indennita-di-disoccupazione-100-canton-du-valais-sion",
         "en": "unemployment-benefit-specialist-100-canton-du-valais-sion",
-        "de": "ein-e-spezialist-in-fur-arbeitslosenentschadigung-100-canton-du-valais-sion"
+        "de": "ein-e-spezialist-in-fur-arbeitslosenentschadigung-100-canton-du-valais-sion",
+        "fr": "un-ou-une-specialiste-d-indemnites-de-chomage-100-canton-valais-ch"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
       "companyDomain": "vs.ch",
       "title": "Un ou une spécialiste d'indemnités de chômage (100%)",
       "titleByLocale": {
-        "fr": "Un ou une spécialiste d'indemnités de chômage (100%)",
         "it": "Uno/a specialista in indennità di disoccupazione (100%)",
         "en": "Unemployment Benefit Specialist (100%)",
-        "de": "Ein/e Spezialist/in für Arbeitslosenentschädigung (100 %)"
+        "de": "Ein/e Spezialist/in für Arbeitslosenentschädigung (100 %)",
+        "fr": "Un ou une spécialiste d'indemnités de chômage (100%)"
       },
       "description": "• Caisse cantonale de chômage\n• Place du Midi 40, CP 313, 1951 Sion\n• E-mail : cch@admin.vs.ch\n• Tél. 027 606 15 70\n• www.vs.ch/cch La caisse cantonale de chômage est un établissement autonome de droit public certifié Valais excellence. Elle emploie une soixantaine de collaborateurs exerçant leur activité à l’administration centrale de Sion et dans les 5 succursales de Monthey, Martigny, Sion, Sierre et Brigue. Nous recrutons : un(e) spécialiste d'indemnités de chômage à 100%.\n\nVos tâches:\n▪ Conseiller et soutenir les demandeurs d’emploi pour toutes les questions relatives à l’indemnité\n\n• de chômage. ▪ En application des dispositions légales : vérification du droit aux prestations, calcul des\n• prestations, établissement des décisions et paiement des indemnités journalières. ▪ Collaboration avec d'autres institutions et autorités\n\nVotre profil:\n▪ Être obligatoirement titulaire d’un CFC d’employé(e) de commerce ou formation de niveau\n\n• supérieur jugée équivalente (Maturité commerciale ou HES). ▪ Vous disposez d’une expérience professionnelle avérée dans le domaine administratif et faites\n• preuve de rigueur, d’organisation et d’autonomie dans votre travail. ▪ Vous manifestez un intérêt marqué pour les chiffres, les questions juridiques et l’application de\n• dispositions légales. ▪ Vous possédez de bonnes capacités d’analyse, de compréhension et d’assimilation de nouvelles\n• connaissances. ▪ Vous êtes disposé(e) à suivre une formation initiale exigeante d’une durée de 12 mois, nécessitant\n• un investissement personnel important. ▪ Vous faites preuve d’esprit d’équipe, de flexibilité et d’une bonne résistance au stress. ▪ Vous possédez d’excellentes aptitudes à la communication et un sens développé des relations\n• humaines. ▪ Des connaissances ou une expérience dans le domaine des assurances sociales constituent un\n• atout. Nous offrons ▪ Une formation approfondie pour devenir spécialiste en assurance chômage. ▪ Un travail varié et à responsabilité au sein d'une équipe motivée. ▪ Un environnement de travail moderne et des formations continues. ▪ Des conditions d’engagement attrayantes et de très bonnes prestations sociales. ▪ Un encadrement orienté qualité et amélioration continue. Entrée en fonction : à convenir. Si vous vous identifiez au profil recherché, faites-nous parvenir votre dossier de candidature complet via l’annonce Jobup (https://www.jobup.ch/fr/societes/17859), jusqu'au 8 janvier 2027. Pour toute autre information contactez-nous au 027 606 15 61 ou à l’adresse cch@admin.vs.ch. Caisse cantonale de chômage Direction www.vs.ch/cch",
       "descriptionByLocale": {
-        "fr": "• Caisse cantonale de chômage\n• Place du Midi 40, CP 313, 1951 Sion\n• E-mail : cch@admin.vs.ch\n• Tél. 027 606 15 70\n• www.vs.ch/cch La caisse cantonale de chômage est un établissement autonome de droit public certifié Valais excellence. Elle emploie une soixantaine de collaborateurs exerçant leur activité à l’administration centrale de Sion et dans les 5 succursales de Monthey, Martigny, Sion, Sierre et Brigue. Nous recrutons : un(e) spécialiste d'indemnités de chômage à 100%.\n\nVos tâches:\n▪ Conseiller et soutenir les demandeurs d’emploi pour toutes les questions relatives à l’indemnité\n\n• de chômage. ▪ En application des dispositions légales : vérification du droit aux prestations, calcul des\n• prestations, établissement des décisions et paiement des indemnités journalières. ▪ Collaboration avec d'autres institutions et autorités\n\nVotre profil:\n▪ Être obligatoirement titulaire d’un CFC d’employé(e) de commerce ou formation de niveau\n\n• supérieur jugée équivalente (Maturité commerciale ou HES). ▪ Vous disposez d’une expérience professionnelle avérée dans le domaine administratif et faites\n• preuve de rigueur, d’organisation et d’autonomie dans votre travail. ▪ Vous manifestez un intérêt marqué pour les chiffres, les questions juridiques et l’application de\n• dispositions légales. ▪ Vous possédez de bonnes capacités d’analyse, de compréhension et d’assimilation de nouvelles\n• connaissances. ▪ Vous êtes disposé(e) à suivre une formation initiale exigeante d’une durée de 12 mois, nécessitant\n• un investissement personnel important. ▪ Vous faites preuve d’esprit d’équipe, de flexibilité et d’une bonne résistance au stress. ▪ Vous possédez d’excellentes aptitudes à la communication et un sens développé des relations\n• humaines. ▪ Des connaissances ou une expérience dans le domaine des assurances sociales constituent un\n• atout. Nous offrons ▪ Une formation approfondie pour devenir spécialiste en assurance chômage. ▪ Un travail varié et à responsabilité au sein d'une équipe motivée. ▪ Un environnement de travail moderne et des formations continues. ▪ Des conditions d’engagement attrayantes et de très bonnes prestations sociales. ▪ Un encadrement orienté qualité et amélioration continue. Entrée en fonction : à convenir. Si vous vous identifiez au profil recherché, faites-nous parvenir votre dossier de candidature complet via l’annonce Jobup (https://www.jobup.ch/fr/societes/17859), jusqu'au 8 janvier 2027. Pour toute autre information contactez-nous au 027 606 15 61 ou à l’adresse cch@admin.vs.ch. Caisse cantonale de chômage Direction www.vs.ch/cch",
         "it": "• Caisse cantonale de chômage\n• Place du Midi 40, CP 313, 1951 Sion\n• E-mail : cch@admin.vs.ch\n• Tél. 027 606 15 70\n• www.vs.ch/cch La caisse cantonale de chômage est un établissement autonome de droit public certifié Valais excellence. Elle emploie une soixantaine de collaborateurs exerçant leur activité à l’administration centrale de Sion et dans les 5 succursales de Monthey, Martigny, Sion, Sierre et Brigue. Nous recrutons : un(e) spécialiste d'indemnités de chômage à 100%.\n\nVos tâches:\n▪ Conseiller et soutenir les demandeurs d’emploi pour toutes les questions relatives à l’indemnité\n\n• de chômage. ▪ En application des dispositions légales : vérification du droit aux prestations, calcul des\n• prestations, établissement des décisions et paiement des indemnités journalières. ▪ Collaboration avec d'autres institutions et autorités\n\nVotre profil:\n▪ Être obligatoirement titulaire d’un CFC d’employé(e) de commerce ou formation de niveau\n\n• supérieur jugée équivalente (Maturité commerciale ou HES). ▪ Vous disposez d’une expérience professionnelle avérée dans le domaine administratif et faites\n• preuve de rigueur, d’organisation et d’autonomie dans votre travail. ▪ Vous manifestez un intérêt marqué pour les chiffres, les questions juridiques et l’application de\n• dispositions légales. ▪ Vous possédez de bonnes capacités d’analyse, de compréhension et d’assimilation de nouvelles\n• connaissances. ▪ Vous êtes disposé(e) à suivre une formation initiale exigeante d’une durée de 12 mois, nécessitant\n• un investissement personnel important. ▪ Vous faites preuve d’esprit d’équipe, de flexibilité et d’une bonne résistance au stress. ▪ Vous possédez d’excellentes aptitudes à la communication et un sens développé des relations\n• humaines. ▪ Des connaissances ou une expérience dans le domaine des assurances sociales constituent un\n• atout. Nous offrons ▪ Une formation approfondie pour devenir spécialiste en assurance chômage. ▪ Un travail varié et à responsabilité au sein d'une équipe motivée. ▪ Un environnement de travail moderne et des formations continues. ▪ Des conditions d’engagement attrayantes et de très bonnes prestations sociales. ▪ Un encadrement orienté qualité et amélioration continue. Entrée en fonction : à convenir. Si vous vous identifiez au profil recherché, faites-nous parvenir votre dossier de candidature complet via l’annonce Jobup (https://www.jobup.ch/fr/societes/17859), jusqu'au 8 janvier 2027. Pour toute autre information contactez-nous au 027 606 15 61 ou à l’adresse cch@admin.vs.ch. Caisse cantonale de chômage Direction www.vs.ch/cch",
         "en": "• Caisse cantonale de chômage\n• Place du Midi 40, CP 313, 1951 Sion\n• E-mail : cch@admin.vs.ch\n• Tél. 027 606 15 70\n• www.vs.ch/cch La caisse cantonale de chômage est un établissement autonome de droit public certifié Valais excellence. Elle emploie une soixantaine de collaborateurs exerçant leur activité à l’administration centrale de Sion et dans les 5 succursales de Monthey, Martigny, Sion, Sierre et Brigue. Nous recrutons : un(e) spécialiste d'indemnités de chômage à 100%.\n\nVos tâches:\n▪ Conseiller et soutenir les demandeurs d’emploi pour toutes les questions relatives à l’indemnité\n\n• de chômage. ▪ En application des dispositions légales : vérification du droit aux prestations, calcul des\n• prestations, établissement des décisions et paiement des indemnités journalières. ▪ Collaboration avec d'autres institutions et autorités\n\nVotre profil:\n▪ Être obligatoirement titulaire d’un CFC d’employé(e) de commerce ou formation de niveau\n\n• supérieur jugée équivalente (Maturité commerciale ou HES). ▪ Vous disposez d’une expérience professionnelle avérée dans le domaine administratif et faites\n• preuve de rigueur, d’organisation et d’autonomie dans votre travail. ▪ Vous manifestez un intérêt marqué pour les chiffres, les questions juridiques et l’application de\n• dispositions légales. ▪ Vous possédez de bonnes capacités d’analyse, de compréhension et d’assimilation de nouvelles\n• connaissances. ▪ Vous êtes disposé(e) à suivre une formation initiale exigeante d’une durée de 12 mois, nécessitant\n• un investissement personnel important. ▪ Vous faites preuve d’esprit d’équipe, de flexibilité et d’une bonne résistance au stress. ▪ Vous possédez d’excellentes aptitudes à la communication et un sens développé des relations\n• humaines. ▪ Des connaissances ou une expérience dans le domaine des assurances sociales constituent un\n• atout. Nous offrons ▪ Une formation approfondie pour devenir spécialiste en assurance chômage. ▪ Un travail varié et à responsabilité au sein d'une équipe motivée. ▪ Un environnement de travail moderne et des formations continues. ▪ Des conditions d’engagement attrayantes et de très bonnes prestations sociales. ▪ Un encadrement orienté qualité et amélioration continue. Entrée en fonction : à convenir. Si vous vous identifiez au profil recherché, faites-nous parvenir votre dossier de candidature complet via l’annonce Jobup (https://www.jobup.ch/fr/societes/17859), jusqu'au 8 janvier 2027. Pour toute autre information contactez-nous au 027 606 15 61 ou à l’adresse cch@admin.vs.ch. Caisse cantonale de chômage Direction www.vs.ch/cch",
-        "de": "• Caisse cantonale de chômage\n• Place du Midi 40, CP 313, 1951 Sion\n• E-mail : cch@admin.vs.ch\n• Tél. 027 606 15 70\n• www.vs.ch/cch La caisse cantonale de chômage est un établissement autonome de droit public certifié Valais excellence. Elle emploie une soixantaine de collaborateurs exerçant leur activité à l’administration centrale de Sion et dans les 5 succursales de Monthey, Martigny, Sion, Sierre et Brigue. Nous recrutons : un(e) spécialiste d'indemnités de chômage à 100%.\n\nVos tâches:\n▪ Conseiller et soutenir les demandeurs d’emploi pour toutes les questions relatives à l’indemnité\n\n• de chômage. ▪ En application des dispositions légales : vérification du droit aux prestations, calcul des\n• prestations, établissement des décisions et paiement des indemnités journalières. ▪ Collaboration avec d'autres institutions et autorités\n\nVotre profil:\n▪ Être obligatoirement titulaire d’un CFC d’employé(e) de commerce ou formation de niveau\n\n• supérieur jugée équivalente (Maturité commerciale ou HES). ▪ Vous disposez d’une expérience professionnelle avérée dans le domaine administratif et faites\n• preuve de rigueur, d’organisation et d’autonomie dans votre travail. ▪ Vous manifestez un intérêt marqué pour les chiffres, les questions juridiques et l’application de\n• dispositions légales. ▪ Vous possédez de bonnes capacités d’analyse, de compréhension et d’assimilation de nouvelles\n• connaissances. ▪ Vous êtes disposé(e) à suivre une formation initiale exigeante d’une durée de 12 mois, nécessitant\n• un investissement personnel important. ▪ Vous faites preuve d’esprit d’équipe, de flexibilité et d’une bonne résistance au stress. ▪ Vous possédez d’excellentes aptitudes à la communication et un sens développé des relations\n• humaines. ▪ Des connaissances ou une expérience dans le domaine des assurances sociales constituent un\n• atout. Nous offrons ▪ Une formation approfondie pour devenir spécialiste en assurance chômage. ▪ Un travail varié et à responsabilité au sein d'une équipe motivée. ▪ Un environnement de travail moderne et des formations continues. ▪ Des conditions d’engagement attrayantes et de très bonnes prestations sociales. ▪ Un encadrement orienté qualité et amélioration continue. Entrée en fonction : à convenir. Si vous vous identifiez au profil recherché, faites-nous parvenir votre dossier de candidature complet via l’annonce Jobup (https://www.jobup.ch/fr/societes/17859), jusqu'au 8 janvier 2027. Pour toute autre information contactez-nous au 027 606 15 61 ou à l’adresse cch@admin.vs.ch. Caisse cantonale de chômage Direction www.vs.ch/cch"
+        "de": "• Caisse cantonale de chômage\n• Place du Midi 40, CP 313, 1951 Sion\n• E-mail : cch@admin.vs.ch\n• Tél. 027 606 15 70\n• www.vs.ch/cch La caisse cantonale de chômage est un établissement autonome de droit public certifié Valais excellence. Elle emploie une soixantaine de collaborateurs exerçant leur activité à l’administration centrale de Sion et dans les 5 succursales de Monthey, Martigny, Sion, Sierre et Brigue. Nous recrutons : un(e) spécialiste d'indemnités de chômage à 100%.\n\nVos tâches:\n▪ Conseiller et soutenir les demandeurs d’emploi pour toutes les questions relatives à l’indemnité\n\n• de chômage. ▪ En application des dispositions légales : vérification du droit aux prestations, calcul des\n• prestations, établissement des décisions et paiement des indemnités journalières. ▪ Collaboration avec d'autres institutions et autorités\n\nVotre profil:\n▪ Être obligatoirement titulaire d’un CFC d’employé(e) de commerce ou formation de niveau\n\n• supérieur jugée équivalente (Maturité commerciale ou HES). ▪ Vous disposez d’une expérience professionnelle avérée dans le domaine administratif et faites\n• preuve de rigueur, d’organisation et d’autonomie dans votre travail. ▪ Vous manifestez un intérêt marqué pour les chiffres, les questions juridiques et l’application de\n• dispositions légales. ▪ Vous possédez de bonnes capacités d’analyse, de compréhension et d’assimilation de nouvelles\n• connaissances. ▪ Vous êtes disposé(e) à suivre une formation initiale exigeante d’une durée de 12 mois, nécessitant\n• un investissement personnel important. ▪ Vous faites preuve d’esprit d’équipe, de flexibilité et d’une bonne résistance au stress. ▪ Vous possédez d’excellentes aptitudes à la communication et un sens développé des relations\n• humaines. ▪ Des connaissances ou une expérience dans le domaine des assurances sociales constituent un\n• atout. Nous offrons ▪ Une formation approfondie pour devenir spécialiste en assurance chômage. ▪ Un travail varié et à responsabilité au sein d'une équipe motivée. ▪ Un environnement de travail moderne et des formations continues. ▪ Des conditions d’engagement attrayantes et de très bonnes prestations sociales. ▪ Un encadrement orienté qualité et amélioration continue. Entrée en fonction : à convenir. Si vous vous identifiez au profil recherché, faites-nous parvenir votre dossier de candidature complet via l’annonce Jobup (https://www.jobup.ch/fr/societes/17859), jusqu'au 8 janvier 2027. Pour toute autre information contactez-nous au 027 606 15 61 ou à l’adresse cch@admin.vs.ch. Caisse cantonale de chômage Direction www.vs.ch/cch",
+        "fr": "• Caisse cantonale de chômage\n• Place du Midi 40, CP 313, 1951 Sion\n• E-mail : cch@admin.vs.ch\n• Tél. 027 606 15 70\n• www.vs.ch/cch La caisse cantonale de chômage est un établissement autonome de droit public certifié Valais excellence. Elle emploie une soixantaine de collaborateurs exerçant leur activité à l’administration centrale de Sion et dans les 5 succursales de Monthey, Martigny, Sion, Sierre et Brigue. Nous recrutons : un(e) spécialiste d'indemnités de chômage à 100%.\n\nVos tâches:\n▪ Conseiller et soutenir les demandeurs d’emploi pour toutes les questions relatives à l’indemnité\n\n• de chômage. ▪ En application des dispositions légales : vérification du droit aux prestations, calcul des\n• prestations, établissement des décisions et paiement des indemnités journalières. ▪ Collaboration avec d'autres institutions et autorités\n\nVotre profil:\n▪ Être obligatoirement titulaire d’un CFC d’employé(e) de commerce ou formation de niveau\n\n• supérieur jugée équivalente (Maturité commerciale ou HES). ▪ Vous disposez d’une expérience professionnelle avérée dans le domaine administratif et faites\n• preuve de rigueur, d’organisation et d’autonomie dans votre travail. ▪ Vous manifestez un intérêt marqué pour les chiffres, les questions juridiques et l’application de\n• dispositions légales. ▪ Vous possédez de bonnes capacités d’analyse, de compréhension et d’assimilation de nouvelles\n• connaissances. ▪ Vous êtes disposé(e) à suivre une formation initiale exigeante d’une durée de 12 mois, nécessitant\n• un investissement personnel important. ▪ Vous faites preuve d’esprit d’équipe, de flexibilité et d’une bonne résistance au stress. ▪ Vous possédez d’excellentes aptitudes à la communication et un sens développé des relations\n• humaines. ▪ Des connaissances ou une expérience dans le domaine des assurances sociales constituent un\n• atout. Nous offrons ▪ Une formation approfondie pour devenir spécialiste en assurance chômage. ▪ Un travail varié et à responsabilité au sein d'une équipe motivée. ▪ Un environnement de travail moderne et des formations continues. ▪ Des conditions d’engagement attrayantes et de très bonnes prestations sociales. ▪ Un encadrement orienté qualité et amélioration continue. Entrée en fonction : à convenir. Si vous vous identifiez au profil recherché, faites-nous parvenir votre dossier de candidature complet via l’annonce Jobup (https://www.jobup.ch/fr/societes/17859), jusqu'au 8 janvier 2027. Pour toute autre information contactez-nous au 027 606 15 61 ou à l’adresse cch@admin.vs.ch. Caisse cantonale de chômage Direction www.vs.ch/cch"
       },
       "location": "Sion",
       "canton": "VS",
       "url": "https://otb.apps.vs.ch/svc/api/joboffersdocument/21075?language=fr",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-18T23:47:10.768Z",
+      "crawledAt": "2026-12-19T22:26:16.666Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1950",
-      "category": "Altro",
+      "category": "finance",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -718,28 +718,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://otb.apps.vs.ch/svc/api/joboffersdocument/21075?language=fr",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
-      "needsRetranslation": true,
-      "salaryMin": 60500,
-      "salaryMax": 91500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Sion",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:47:10.768Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:47:10.768Z",
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "un-ou-une-specialiste-d-indemnites-de-chomage-100-canton-valais-ch"
@@ -750,7 +729,29 @@
         "de": [
           "un-ou-une-specialiste-d-indemnites-de-chomage-100-canton-valais-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "un-ou-une-specialiste-d-indemnites-de-chomage-100-canton-valais-ch"
+      ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-18T23:47:10.768Z",
+      "salaryMin": 104500,
+      "salaryMax": 183500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 104500,
+          "maxValue": 183500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Sion",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-19T22:26:16.666Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "canton-valais-53e5b235a1ec",
@@ -783,13 +784,13 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=113332&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:47:10.207Z",
+      "crawledAt": "2026-12-19T22:26:16.135Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1950",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -818,22 +819,22 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:26:02.282Z",
-      "salaryMin": 51000,
-      "salaryMax": 77500,
+      "salaryMin": 49000,
+      "salaryMax": 74500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 77500,
+          "minValue": 49000,
+          "maxValue": 74500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:47:10.207Z",
+      "validThrough": "2027-03-18T22:26:16.135Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -867,13 +868,13 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108663&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:47:09.638Z",
+      "crawledAt": "2026-12-19T22:26:15.230Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3900",
-      "category": "Altro",
+      "category": "hospitality",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -902,22 +903,22 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-07-30T22:25:25.136Z",
-      "salaryMin": 51000,
-      "salaryMax": 77500,
+      "salaryMin": 52500,
+      "salaryMax": 66000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 77500,
+          "minValue": 52500,
+          "maxValue": 66000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:47:09.638Z",
+      "validThrough": "2027-01-18T22:26:15.230Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -951,13 +952,13 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108351&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:47:09.003Z",
+      "crawledAt": "2026-12-19T22:26:14.762Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3900",
-      "category": "Altro",
+      "category": "admin",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1001,7 +1002,7 @@
       },
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:47:09.003Z",
+      "validThrough": "2027-03-18T22:26:14.762Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1035,7 +1036,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108924&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:47:07.557Z",
+      "crawledAt": "2026-12-19T22:26:13.320Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -1085,7 +1086,7 @@
       },
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:47:07.557Z",
+      "validThrough": "2027-03-18T22:26:13.320Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1119,13 +1120,13 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108395&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:47:06.912Z",
+      "crawledAt": "2026-12-19T22:26:12.823Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3900",
-      "category": "Altro",
+      "category": "admin",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "intern",
@@ -1169,260 +1170,8 @@
       },
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:47:06.912Z",
+      "validThrough": "2027-03-18T22:26:12.823Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "canton-valais-231a07a49d71",
-      "slug": "un-riscaldatore-operaio-o-un-riscaldatore-operaio-100-canton-du-valais-sion",
-      "slugByLocale": {
-        "it": "un-riscaldatore-operaio-o-un-riscaldatore-operaio-100-canton-du-valais-sion",
-        "en": "a-worker-heater-or-a-worker-heater-100-canton-du-valais-sion",
-        "de": "arbeiter-heizung-oder-arbeiter-heizung-100-canton-du-valais-sion",
-        "fr": "un-ouvrier-chauffeur-ou-une-ouvriere-chauffeur-100-canton-valais-ch"
-      },
-      "company": "Canton du Valais",
-      "companyKey": "canton-valais",
-      "companyDomain": "vs.ch",
-      "title": "Un ouvrier-chauffeur ou une ouvrière-chauffeur (100%)",
-      "titleByLocale": {
-        "it": "Un riscaldatore operaio o un riscaldatore operaio (100%)",
-        "en": "A worker-heater or a worker-heater (100%)",
-        "de": "Arbeiter-Heizung oder Arbeiter-Heizung (100%)",
-        "fr": "Un ouvrier-chauffeur ou une ouvrière-chauffeur (100%)"
-      },
-      "description": "Un ouvrier-chauffeur ou une ouvrièrechauffeur (100%) auprès du Département de la mobilité, du territoire et de l’environnement, Service Unité Territoriale III (SUTIII), à Charrat/Indivis\n\nVos tâches:\n• Vous exécutez les divers travaux d’entretien des routes nationales (travaux de génie civil, travaux agricoles, déneigements, etc.) Vous utilisez et conduisez des véhicules lourds et des engins de chantier divers Vous effectuez la pose réglementaire de la signalisation pour toutes les interventions sur les routes nationales\n\nVotre profil:\n• CFC dans le domaine de la construction routière et du génie civil ou formation jugée équivalente Expérience pratique dans les travaux routiers souhaitée Permis de poids lourd et remorque exigé, cours OACP à jour Bonne condition physique, résistant au stress et esprit d‘équipe Flexibilité (horaires irréguliers avec service d’appel et service de piquet) Intérêt pour le travail en plein air Langue maternelle française avec des connaissances de base de la langue allemande Domicile Dans un périmètre de +/- 20 km du lieu de travail\n\nEntrée en fonction:\nDe suite ou à convenir\n\nInformations:\nRenseignements sur le poste : Service de l’Unité Territoriale III (027 606 61 51) Postulation en ligne souhaitée : www.vs.ch/jobs ou envoi des offres : Service des ressources humaines, Place St-Théodule 15, 1951 Sion Délai de postulation : 18 décembre 2026 / Numéro de référence : 101547",
-      "descriptionByLocale": {
-        "it": "Un riscaldatore di lavoratori o un riscaldatore di lavoratori (100%) presso il Dipartimento di Mobilità, Territorio e Ambiente, Servizio Unità Territoriale III (SUTIII), Charrat/Index\n\nI vostri compiti:\n• Eseguire i vari lavori di manutenzione sulle strade nazionali (lavori di ingegneria civile, lavori agricoli, depilazioni di neve, ecc.) Si utilizza e guidare veicoli pesanti e varie attrezzature di costruzione Effettuate la regolazione dei segni per tutti gli interventi sulle strade nazionali\n\nIl tuo profilo:\n• SWC nel campo della costruzione stradale e dell'ingegneria civile o della formazione considerata equivalente Esperienza pratica nelle opere stradali desiderate Permesso di peso e rimorchio richiesto, corso OACP corrente Buone condizioni fisiche, resistente allo stress e spirito di squadra Flessibilità (piani irregolari con servizio di chiamata e servizio picket) Interessi nel lavoro all'aperto Lingua madre francese con conoscenza di base della lingua tedesca Home Entro +/- 20 km del posto di lavoro\n\nEntrata in ufficio:\nImmediatamente o da concordare\n\nInformazioni:\nDati di posizione: Servizio Territoriale Unità III (027 606 61 51) Posto di lavoro online richiesto: www.vs.ch/jobs or mailing offers: Human Resources Service, Place St-Theodoule 15, 1951 Sion Deadline for application: 18 dicembre 2026 / Numero di riferimento: 101547",
-        "en": "A worker-heater or a worker-heater (100%) at the Department of Mobility, Territory and Environment, Territorial Unit III Service (SUTIII), Charrat/Index\n\nYour tasks:\n• You perform the various maintenance work on national roads (civil engineering works, agricultural works, snow removals, etc.) You use and drive heavy vehicles and various construction equipment You carry out the regulatory laying of signs for all interventions on national roads\n\nYour profile:\n• SWC in the field of road construction and civil engineering or training deemed equivalent Practical experience in the desired road works Heavyweight permit and required trailer, current OACP course Good physical condition, stress resistant and team spirit Flexibility (irregular schedules with call service and picket service) Interest in open-air work French mother tongue with basic knowledge of German language Home Within +/- 20 km of the workplace\n\nEntry into office:\nImmediately or to be agreed\n\nInformation:\nPosition Information: Territorial Unit III Service (027 606 61 51) Requested online job posting: www.vs.ch/jobs or mailing offers: Human Resources Service, Place St-Theodoule 15, 1951 Sion Deadline for application: December 18, 2026 / Reference Number: 101547",
-        "de": "Eine Arbeiter-Heizung oder eine Arbeiter-Heizung (100%) im Department of Mobility, Territory and Environment, Territorial Unit III Service (SUTIII), Charrat / Index\n\nIhre Aufgaben:\n• Sie führen die verschiedenen Wartungsarbeiten auf Landesstraßen durch (Ziviltechnikarbeiten, landwirtschaftliche Arbeiten, Schneeräumungen usw.) Sie verwenden und fahren schwere Fahrzeuge und verschiedene Baumaschinen Sie führen die regulatorische Verlegung von Schildern für alle Eingriffe auf Nationalstraßen durch\n\nIhr Profil:\n• SWC im Bereich Straßenbau und Tiefbau oder Ausbildung als gleichwertig Praktische Erfahrung in den gewünschten Straßenarbeiten Schwergewicht Genehmigung und erforderlichen Anhänger, aktuelle OACP-Kurs Gute körperliche Verfassung, Stressresistenz und Teamgeist Flexibilität (irreguläre Fahrpläne mit Call-Service und Picket-Service) Interesse an Open-Air-Arbeit Französische Muttersprache mit Grundkenntnissen der deutschen Sprache Home In +/- 20 km vom Arbeitsplatz\n\nAmtsantritt:\nSofort oder zu vereinbaren\n\nInformationen:\nPositionsinformation: Territorial Unit III Service (027 606 61 51) Gefragte Online-Stellenausschreibung: www.vs.ch/Stellenangebote oder Mailingangebote: Personaldienst, Place St-Theodoule 15, 1951 Sion Bewerbungsfrist: 18. Dezember 2026 / Referenznummer: 101547",
-        "fr": "Un ouvrier-chauffeur ou une ouvrièrechauffeur (100%) auprès du Département de la mobilité, du territoire et de l’environnement, Service Unité Territoriale III (SUTIII), à Charrat/Indivis\n\nVos tâches:\n• Vous exécutez les divers travaux d’entretien des routes nationales (travaux de génie civil, travaux agricoles, déneigements, etc.) Vous utilisez et conduisez des véhicules lourds et des engins de chantier divers Vous effectuez la pose réglementaire de la signalisation pour toutes les interventions sur les routes nationales\n\nVotre profil:\n• CFC dans le domaine de la construction routière et du génie civil ou formation jugée équivalente Expérience pratique dans les travaux routiers souhaitée Permis de poids lourd et remorque exigé, cours OACP à jour Bonne condition physique, résistant au stress et esprit d‘équipe Flexibilité (horaires irréguliers avec service d’appel et service de piquet) Intérêt pour le travail en plein air Langue maternelle française avec des connaissances de base de la langue allemande Domicile Dans un périmètre de +/- 20 km du lieu de travail\n\nEntrée en fonction:\nDe suite ou à convenir\n\nInformations:\nRenseignements sur le poste : Service de l’Unité Territoriale III (027 606 61 51) Postulation en ligne souhaitée : www.vs.ch/jobs ou envoi des offres : Service des ressources humaines, Place St-Théodule 15, 1951 Sion Délai de postulation : 18 décembre 2026 / Numéro de référence : 101547"
-      },
-      "location": "Sion",
-      "canton": "VS",
-      "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=101547&publication=2649",
-      "source": "Canton du Valais Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-18T01:26:08.624Z",
-      "addressLocality": "Sion",
-      "addressRegion": "VS",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1950",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Administration publique / Service public",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=101547&publication=2649",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "un-ouvrier-chauffeur-ou-une-ouvriere-chauffeur-100-canton-valais-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "un-ouvrier-chauffeur-ou-une-ouvriere-chauffeur-100-canton-valais-ch"
-        ],
-        "en": [
-          "un-ouvrier-chauffeur-ou-une-ouvriere-chauffeur-100-canton-valais-ch"
-        ],
-        "de": [
-          "un-ouvrier-chauffeur-ou-une-ouvriere-chauffeur-100-canton-valais-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-04T09:44:26.104Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Sion",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T01:26:08.624Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T23:47:15.225Z"
-    },
-    {
-      "id": "canton-valais-83d012a5ebb0",
-      "slug": "un-ingegnere-dei-miglioramenti-strutturali-80-canton-du-valais-sion",
-      "slugByLocale": {
-        "it": "un-ingegnere-dei-miglioramenti-strutturali-80-canton-du-valais-sion",
-        "en": "an-engineer-in-structural-improvements-80-canton-du-valais-sion",
-        "de": "ein-ingenieur-in-strukturellen-verbesserungen-80-canton-du-valais-sion",
-        "fr": "un-ingenieur-ou-une-ingenieure-en-ameliorations-structurelles-80-canton-valais-ch"
-      },
-      "company": "Canton du Valais",
-      "companyKey": "canton-valais",
-      "companyDomain": "vs.ch",
-      "title": "Un ingénieur ou une ingénieure en améliorations structurelles (80%)",
-      "titleByLocale": {
-        "it": "Un ingegnere dei miglioramenti strutturali (80%)",
-        "en": "An engineer in structural improvements (80%)",
-        "de": "Ein Ingenieur in strukturellen Verbesserungen (80%)",
-        "fr": "Un ingénieur ou une ingénieure en améliorations structurelles (80%)"
-      },
-      "description": "Un ingénieur ou une ingénieure en améliorations structurelles (80%) auprès du Service de l’agriculture, Office des améliorations structurelles, à Châteauneuf (Sion)\n\nVos tâches:\n• Vous accompagnez les collectivités publiques, les corporations, les communes et les\n• exploitants agricoles dans la planification, la modernisation et la réalisation des projets\n• d’améliorations structurelles, prioritairement ceux se référant aux ressources en eau\n• Vous assurez le suivi technique, administratif et financier des projets, ainsi que les\n• procédures d'approbation et d'octroi des aides financières cantonales et fédérales\n• Vous conseillez les porteurs de projet et coordonnez les interventions avec les\n• autorités, les services compétents et les partenaires concernés Vous contribuez au\n• développement des politiques publiques en faveur d’une gestion durable et résiliente\n• des ressources en eau dans les espaces ruraux, ainsi qu’à l’évolution des pratiques et\n• des outils de l’Office (numérisation, SIG, gestion des données)\n\nVotre profil:\n• Diplôme d'ingénieur HES ou EPF en génie rural, génie civil, hydrologie, géomatique,\n• environnement ou formation jugée équivalente Intérêt marqué pour la gestion durable\n• des ressources en eau, les améliorations structurelles et le développement des\n• territoires ruraux Connaissances des améliorations structurelles agricoles, de la\n• gestion des ressources en eau, de l'hydraulique, de l'irrigation, un atout Expérience\n• ou aptitude à conduire des projets et à coordonner de multiples partenaires Esprit\n• d'analyse, sens des responsabilités, autonomie et capacité à proposer des solutions\n• pragmatiques et innovantes Maîtrise des outils SIG (ArcGIS ou équivalent) et intérêt\n• pour les outils numériques Excellentes capacités de communication, sens de\n• l'organisation et aptitude à travailler en équipe comme sur le terrain Langue maternelle\n• française avec de bonnes connaissances de la deuxième langue officielle\n\nEntrée en fonction:\n1\n\n• er\n• février 2027 ou à convenir\n\nInformations:\nRenseignements sur le poste : Service cantonal de l'agriculture (027 606 75 00) Postulation en ligne souhaitée : www.vs.ch/jobs ou envoi des offres : Service des ressources humaines, Place St-Théodule 15, 1951 Sion Délai de postulation : 18 décembre 2026 / Numéro de référence : 111679",
-      "descriptionByLocale": {
-        "it": "Ingegnere dei miglioramenti strutturali (80%) con il Servizio agricolo, Ufficio per i miglioramenti strutturali, a Châteauneuf (Sion)\n\nI vostri compiti:\n• Accompagnate le autorità pubbliche, le società, i comuni e\n• agricoltori nella progettazione, modernizzazione e realizzazione di progetti\n• miglioramenti strutturali, in particolare quelli relativi alle risorse idriche\n• Garantisci il monitoraggio tecnico, amministrativo e finanziario dei progetti, nonché il\n• procedure di approvazione e concessione di aiuti finanziari cantonali e federali\n• Si consiglia ai promotori del progetto e coordinare gli interventi con i\n• autorità, servizi pertinenti e partner pertinenti Contribuisci a\n• sviluppo delle politiche pubbliche per una gestione sostenibile e resiliente\n• risorse idriche nelle zone rurali, nonché cambiamenti nelle pratiche e\n• Strumenti di ufficio (numerizzazione, GIS, gestione dei dati)\n\nIl tuo profilo:\n• Diploma di ingegnere HES o EPF in ingegneria rurale, ingegneria civile, idrologia, geomatica,\n• ambiente o formazione ritenuto equivalente\n• delle risorse idriche, dei miglioramenti strutturali e dello sviluppo\n• regioni rurali Conoscenza dei miglioramenti strutturali agricoli,\n• gestione delle risorse idriche, idraulica, irrigazione, asset\n• o capacità di guidare progetti e coordinare più partner Esprit\n• analisi, senso di responsabilità, autonomia e capacità di proporre soluzioni\n• conoscenza degli strumenti GIS (ArcGIS o equivalente) e interesse\n• capacità di comunicazione eccellenti, senso di\n• organizzazione e capacità di lavorare in team e nel campo Lingua madre\n• Francese con buona conoscenza della seconda lingua ufficiale\n\nEntrata in ufficio:\n1\n\n• e\n• Febbraio 2027 o concordato\n\nInformazioni:\nDati postali: Servizio agricolo cantonale (027 606 75 00) Postazione desiderata online: www.vs.ch/jobs o offerta di invio: Servizio risorse umane, Luogo St-Théodule 15, 1951 Sion Deadline per l'applicazione: 18 dicembre 2026 / Numero di riferimento: 111679",
-        "en": "An engineer in structural improvements (80%) with the Agricultural Service, Office for Structural Improvements, in Châteauneuf (Sion)\n\nYour tasks:\n• You accompany public authorities, corporations, municipalities and the\n• farmers in the planning, modernization and implementation of projects\n• structural improvements, primarily those referring to water resources\n• You ensure the technical, administrative and financial monitoring of the projects, as well as the\n• procedures for approving and granting cantonal and federal financial aid\n• You advise project promoters and coordinate the interventions with the\n• authorities, relevant services and relevant partners You contribute to\n• development of public policies for sustainable and resilient management\n• water resources in rural areas, as well as changes in practices and\n• Office tools (numerization, GIS, data management)\n\nYour profile:\n• Diploma of engineer HES or EPF in rural engineering, civil engineering, hydrology, geomatics,\n• environment or training deemed equivalent\n• of water resources, structural improvements and the development of\n• rural areas Knowledge of agricultural structural improvements,\n• management of water resources, hydraulics, irrigation, an asset\n• or ability to lead projects and coordinate multiple Esprit partners\n• analysis, sense of responsibility, autonomy and ability to propose solutions\n• knowledge of GIS tools (ArcGIS or equivalent) and interest\n• for digital tools Excellent communication capabilities, sense of\n• organization and ability to work in teams and in the field Mother tongue\n• French with good knowledge of the second official language\n\nEntry into office:\n1\n\n• and\n• February 2027 or to be agreed\n\nInformation:\nPost information: Cantonal Agricultural Service (027 606 75 00) Posting desired online: www.vs.ch/jobs or sending offers: Human Resources Service, Place St-Théodule 15, 1951 Sion Deadline for application: 18 December 2026 / Reference Number: 111679",
-        "de": "Ingenieur für Strukturverbesserungen (80%) beim Landwirtschaftsdienst, Büro für Strukturverbesserungen, in Châteauneuf (Sion)\n\nIhre Aufgaben:\n• Sie begleiten Behörden, Unternehmen, Gemeinden und\n• Landwirte bei der Planung, Modernisierung und Umsetzung von Projekten\n• strukturelle Verbesserungen, vor allem in Bezug auf Wasserressourcen\n• Sie gewährleisten die technische, administrative und finanzielle Begleitung der Projekte sowie die\n• Verfahren zur Bewilligung und Gewährung kantonaler und bundesstaatlicher Finanzhilfen\n• Sie beraten Projektträger und koordinieren die Interventionen mit der\n• Behörden, relevante Dienste und relevante Partner Sie tragen dazu bei\n• Entwicklung öffentlicher Strategien für nachhaltiges und widerstandsfähiges Management\n• Wasserressourcen in ländlichen Gebieten sowie Veränderungen in Praktiken und\n• Office Tools (Numerisierung, GIS, Datenmanagement)\n\nIhr Profil:\n• Diplom des Ingenieurs HES oder EPF in Landtechnik, Tiefbau, Hydrologie, Geomatik,\n• Umwelt oder Ausbildung als gleichwertig angesehen\n• der Wasserressourcen, strukturelle Verbesserungen und die Entwicklung von\n• ländliche Gebiete Kenntnis der landwirtschaftlichen Strukturverbesserungen,\n• Management von Wasserressourcen, Hydraulik, Bewässerung, ein Asset\n• oder Fähigkeit, Projekte zu leiten und mehrere Esprit-Partner zu koordinieren\n• Analyse, Verantwortungsbewusstsein, Autonomie und Fähigkeit, Lösungen vorzuschlagen\n• Kenntnis der GIS-Tools (ArcGIS oder gleichwertig) und Interesse\n• für digitale Werkzeuge Ausgezeichnete Kommunikationsfähigkeiten, Sinn für\n• Organisation und Fähigkeit, in Teams und im Bereich Muttersprache zu arbeiten\n• Französisch mit guten Kenntnissen der zweiten Amtssprache\n\nAmtsantritt:\n1\n\n• und\n• Februar 2027 oder zu vereinbaren\n\nInformationen:\nPostinformationen: Kantonaler Landwirtschaftsdienst (027 606 75 00) Online-Posting gewünscht: www.vs.ch/jobs oder Versandangebote: Personaldienst, Place St-Théodule 15, 1951 Sion Bewerbungsfrist: 18. Dezember 2026 / Referenznummer: 111679",
-        "fr": "Un ingénieur ou une ingénieure en améliorations structurelles (80%) auprès du Service de l’agriculture, Office des améliorations structurelles, à Châteauneuf (Sion)\n\nVos tâches:\n• Vous accompagnez les collectivités publiques, les corporations, les communes et les\n• exploitants agricoles dans la planification, la modernisation et la réalisation des projets\n• d’améliorations structurelles, prioritairement ceux se référant aux ressources en eau\n• Vous assurez le suivi technique, administratif et financier des projets, ainsi que les\n• procédures d'approbation et d'octroi des aides financières cantonales et fédérales\n• Vous conseillez les porteurs de projet et coordonnez les interventions avec les\n• autorités, les services compétents et les partenaires concernés Vous contribuez au\n• développement des politiques publiques en faveur d’une gestion durable et résiliente\n• des ressources en eau dans les espaces ruraux, ainsi qu’à l’évolution des pratiques et\n• des outils de l’Office (numérisation, SIG, gestion des données)\n\nVotre profil:\n• Diplôme d'ingénieur HES ou EPF en génie rural, génie civil, hydrologie, géomatique,\n• environnement ou formation jugée équivalente Intérêt marqué pour la gestion durable\n• des ressources en eau, les améliorations structurelles et le développement des\n• territoires ruraux Connaissances des améliorations structurelles agricoles, de la\n• gestion des ressources en eau, de l'hydraulique, de l'irrigation, un atout Expérience\n• ou aptitude à conduire des projets et à coordonner de multiples partenaires Esprit\n• d'analyse, sens des responsabilités, autonomie et capacité à proposer des solutions\n• pragmatiques et innovantes Maîtrise des outils SIG (ArcGIS ou équivalent) et intérêt\n• pour les outils numériques Excellentes capacités de communication, sens de\n• l'organisation et aptitude à travailler en équipe comme sur le terrain Langue maternelle\n• française avec de bonnes connaissances de la deuxième langue officielle\n\nEntrée en fonction:\n1\n\n• er\n• février 2027 ou à convenir\n\nInformations:\nRenseignements sur le poste : Service cantonal de l'agriculture (027 606 75 00) Postulation en ligne souhaitée : www.vs.ch/jobs ou envoi des offres : Service des ressources humaines, Place St-Théodule 15, 1951 Sion Délai de postulation : 18 décembre 2026 / Numéro de référence : 111679"
-      },
-      "location": "Sion",
-      "canton": "VS",
-      "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=111679&publication=2649",
-      "source": "Canton du Valais Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-18T01:26:07.993Z",
-      "addressLocality": "Sion",
-      "addressRegion": "VS",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1950",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Administration publique / Service public",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=111679&publication=2649",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "un-ingenieur-ou-une-ingenieure-en-ameliorations-structurelles-80-canton-valais-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "un-ingenieur-ou-une-ingenieure-en-ameliorations-structurelles-80-canton-valais-ch"
-        ],
-        "en": [
-          "un-ingenieur-ou-une-ingenieure-en-ameliorations-structurelles-80-canton-valais-ch"
-        ],
-        "de": [
-          "un-ingenieur-ou-une-ingenieure-en-ameliorations-structurelles-80-canton-valais-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-03T23:26:02.483Z",
-      "salaryMin": 48400,
-      "salaryMax": 73200,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 48400,
-          "maxValue": 73200,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Sion",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T01:26:07.993Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T23:47:15.225Z"
-    },
-    {
-      "id": "canton-valais-cb13b7b83c9f",
-      "slug": "un-collaborateur-ou-une-collaboratrice-scientifique-chef-ou-cheffe-de-projet-partiel-80",
-      "slugByLocale": {
-        "fr": "un-collaborateur-ou-une-collaboratrice-scientifique-chef-ou-cheffe-de-projet-partiel-80",
-        "it": "un-collaborateur-ou-une-collaboratrice-scientifique-chef-ou-cheffe-de-projet-partiel-80",
-        "en": "a-research-associate-part-time-project-manager-80-for-a-fixed-term-canton-du-valais-sion",
-        "de": "ein-wissenschaftlicher-mitarbeiter-oder-eine-wissenschaftliche-mitarbeiterin-teilprojektleiter-oder-teilprojektleiterin"
-      },
-      "company": "Canton du Valais",
-      "companyKey": "canton-valais",
-      "companyDomain": "vs.ch",
-      "title": "Un collaborateur ou une collaboratrice scientifique - chef ou cheffe de projet partiel (80% - pour une durée déterminée)",
-      "titleByLocale": {
-        "fr": "Un collaborateur ou une collaboratrice scientifique - chef ou cheffe de projet partiel (80% - pour une durée déterminée)",
-        "it": "Un collaborateur ou une collaboratrice scientifique - chef ou cheffe de projet partiel (80% - pour une durée déterminée)",
-        "en": "A research associate – part-time project manager (80% - for a fixed term)",
-        "de": "Ein wissenschaftlicher Mitarbeiter oder eine wissenschaftliche Mitarbeiterin – Teilprojektleiter oder Teilprojektleiterin (80% – befristet)"
-      },
-      "description": "Un collaborateur ou une collaboratrice scientifique - chef ou cheffe de projet partiel (80% - pour une durée déterminée) auprès du Service de protection des travailleurs et des relations du travail, à Sion\n\nVos tâches:\n• Vous assurez le pilotage opérationnel des volets des projets eBadges qui vous sont confiés Vous secondez le chef de projet dans ses activités de gouvernance, de coordination et de suivi du projet Vous assurez la coordination entre les parties prenantes internes et externes ainsi qu’entre les besoins métier et les contraintes techniques Vous assurez l’analyse des besoins fonctionnels et des processus métier en tenant compte des dispositions légales applicables Vous assurez le suivi des développements, en coordination avec le Service cantonal de l’informatique, la gestion des livrables, des tests et des anomalies Vous organisez et conduisez les activités de déploiement et de gestion du changement Vous assurez le reporting de l’avancement des sous-projets auprès des instances décisionnelles (CoPil, CoPro, etc.)\n\nVotre profil:\n• Formation informatique, économique ou administrative de niveau universitaire, HES ou formation jugée équivalente Expérience avérée dans la conduite et la structuration de projets informatiques de développement ou métiers complexes Expérience démontrée en qualité de business analyste fonctionnel, d’analyse des processus ainsi que dans la gestion des livrables et des tests Sens des responsabilités et esprit d’analyse développé Sens de l'organisation avec une approche structurée Bonne connaissance du fonctionnement de l’Administration cantonale et des dispositions légales en lien avec les domaines d’activité du Service et la protection des données Expérience du projet eBadges ou de projets similaires souhaitée Maîtrise des méthodologies Hermes 5.1 et agiles Maîtrise certifiée des outils IA souhaitée Aisance dans le contact, la communication et faculté à accompagner le changement Très bonnes connaissances du français parlé et écrit, avec de bonnes connaissances de la deuxième langue officielle\n\nEntrée en fonction:\n1\n\n• er\n• janvier 2027\n\nInformations:\nRenseignements sur le poste : Service de protection des travailleurs et des relations du travail (027 606 74 40 / sabine.lavado@admin.vs.ch) Postulation en ligne souhaitée : www.vs.ch/jobs ou envoi des offres : Service des ressources humaines, Place St-Théodule 15, 1951 Sion Délai de postulation : 18 décembre 2026 / Numéro de référence : 112623",
-      "descriptionByLocale": {
-        "fr": "Un collaborateur ou une collaboratrice scientifique - chef ou cheffe de projet partiel (80% - pour une durée déterminée) auprès du Service de protection des travailleurs et des relations du travail, à Sion\n\nVos tâches:\n• Vous assurez le pilotage opérationnel des volets des projets eBadges qui vous sont confiés Vous secondez le chef de projet dans ses activités de gouvernance, de coordination et de suivi du projet Vous assurez la coordination entre les parties prenantes internes et externes ainsi qu’entre les besoins métier et les contraintes techniques Vous assurez l’analyse des besoins fonctionnels et des processus métier en tenant compte des dispositions légales applicables Vous assurez le suivi des développements, en coordination avec le Service cantonal de l’informatique, la gestion des livrables, des tests et des anomalies Vous organisez et conduisez les activités de déploiement et de gestion du changement Vous assurez le reporting de l’avancement des sous-projets auprès des instances décisionnelles (CoPil, CoPro, etc.)\n\nVotre profil:\n• Formation informatique, économique ou administrative de niveau universitaire, HES ou formation jugée équivalente Expérience avérée dans la conduite et la structuration de projets informatiques de développement ou métiers complexes Expérience démontrée en qualité de business analyste fonctionnel, d’analyse des processus ainsi que dans la gestion des livrables et des tests Sens des responsabilités et esprit d’analyse développé Sens de l'organisation avec une approche structurée Bonne connaissance du fonctionnement de l’Administration cantonale et des dispositions légales en lien avec les domaines d’activité du Service et la protection des données Expérience du projet eBadges ou de projets similaires souhaitée Maîtrise des méthodologies Hermes 5.1 et agiles Maîtrise certifiée des outils IA souhaitée Aisance dans le contact, la communication et faculté à accompagner le changement Très bonnes connaissances du français parlé et écrit, avec de bonnes connaissances de la deuxième langue officielle\n\nEntrée en fonction:\n1\n\n• er\n• janvier 2027\n\nInformations:\nRenseignements sur le poste : Service de protection des travailleurs et des relations du travail (027 606 74 40 / sabine.lavado@admin.vs.ch) Postulation en ligne souhaitée : www.vs.ch/jobs ou envoi des offres : Service des ressources humaines, Place St-Théodule 15, 1951 Sion Délai de postulation : 18 décembre 2026 / Numéro de référence : 112623",
-        "it": "Un collaborateur ou une collaboratrice scientifique - chef ou cheffe de projet partiel (80% - pour une durée déterminée) auprès du Service de protection des travailleurs et des relations du travail, à Sion\n\nVos tâches:\n• Vous assurez le pilotage opérationnel des volets des projets eBadges qui vous sont confiés Vous secondez le chef de projet dans ses activités de gouvernance, de coordination et de suivi du projet Vous assurez la coordination entre les parties prenantes internes et externes ainsi qu’entre les besoins métier et les contraintes techniques Vous assurez l’analyse des besoins fonctionnels et des processus métier en tenant compte des dispositions légales applicables Vous assurez le suivi des développements, en coordination avec le Service cantonal de l’informatique, la gestion des livrables, des tests et des anomalies Vous organisez et conduisez les activités de déploiement et de gestion du changement Vous assurez le reporting de l’avancement des sous-projets auprès des instances décisionnelles (CoPil, CoPro, etc.)\n\nVotre profil:\n• Formation informatique, économique ou administrative de niveau universitaire, HES ou formation jugée équivalente Expérience avérée dans la conduite et la structuration de projets informatiques de développement ou métiers complexes Expérience démontrée en qualité de business analyste fonctionnel, d’analyse des processus ainsi que dans la gestion des livrables et des tests Sens des responsabilités et esprit d’analyse développé Sens de l'organisation avec une approche structurée Bonne connaissance du fonctionnement de l’Administration cantonale et des dispositions légales en lien avec les domaines d’activité du Service et la protection des données Expérience du projet eBadges ou de projets similaires souhaitée Maîtrise des méthodologies Hermes 5.1 et agiles Maîtrise certifiée des outils IA souhaitée Aisance dans le contact, la communication et faculté à accompagner le changement Très bonnes connaissances du français parlé et écrit, avec de bonnes connaissances de la deuxième langue officielle\n\nEntrée en fonction:\n1\n\n• er\n• janvier 2027\n\nInformations:\nRenseignements sur le poste : Service de protection des travailleurs et des relations du travail (027 606 74 40 / sabine.lavado@admin.vs.ch) Postulation en ligne souhaitée : www.vs.ch/jobs ou envoi des offres : Service des ressources humaines, Place St-Théodule 15, 1951 Sion Délai de postulation : 18 décembre 2026 / Numéro de référence : 112623",
-        "en": "Un collaborateur ou une collaboratrice scientifique - chef ou cheffe de projet partiel (80% - pour une durée déterminée) auprès du Service de protection des travailleurs et des relations du travail, à Sion\n\nVos tâches:\n• Vous assurez le pilotage opérationnel des volets des projets eBadges qui vous sont confiés Vous secondez le chef de projet dans ses activités de gouvernance, de coordination et de suivi du projet Vous assurez la coordination entre les parties prenantes internes et externes ainsi qu’entre les besoins métier et les contraintes techniques Vous assurez l’analyse des besoins fonctionnels et des processus métier en tenant compte des dispositions légales applicables Vous assurez le suivi des développements, en coordination avec le Service cantonal de l’informatique, la gestion des livrables, des tests et des anomalies Vous organisez et conduisez les activités de déploiement et de gestion du changement Vous assurez le reporting de l’avancement des sous-projets auprès des instances décisionnelles (CoPil, CoPro, etc.)\n\nVotre profil:\n• Formation informatique, économique ou administrative de niveau universitaire, HES ou formation jugée équivalente Expérience avérée dans la conduite et la structuration de projets informatiques de développement ou métiers complexes Expérience démontrée en qualité de business analyste fonctionnel, d’analyse des processus ainsi que dans la gestion des livrables et des tests Sens des responsabilités et esprit d’analyse développé Sens de l'organisation avec une approche structurée Bonne connaissance du fonctionnement de l’Administration cantonale et des dispositions légales en lien avec les domaines d’activité du Service et la protection des données Expérience du projet eBadges ou de projets similaires souhaitée Maîtrise des méthodologies Hermes 5.1 et agiles Maîtrise certifiée des outils IA souhaitée Aisance dans le contact, la communication et faculté à accompagner le changement Très bonnes connaissances du français parlé et écrit, avec de bonnes connaissances de la deuxième langue officielle\n\nEntrée en fonction:\n1\n\n• er\n• janvier 2027\n\nInformations:\nRenseignements sur le poste : Service de protection des travailleurs et des relations du travail (027 606 74 40 / sabine.lavado@admin.vs.ch) Postulation en ligne souhaitée : www.vs.ch/jobs ou envoi des offres : Service des ressources humaines, Place St-Théodule 15, 1951 Sion Délai de postulation : 18 décembre 2026 / Numéro de référence : 112623",
-        "de": "Un collaborateur ou une collaboratrice scientifique - chef ou cheffe de projet partiel (80% - pour une durée déterminée) auprès du Service de protection des travailleurs et des relations du travail, à Sion\n\nVos tâches:\n• Vous assurez le pilotage opérationnel des volets des projets eBadges qui vous sont confiés Vous secondez le chef de projet dans ses activités de gouvernance, de coordination et de suivi du projet Vous assurez la coordination entre les parties prenantes internes et externes ainsi qu’entre les besoins métier et les contraintes techniques Vous assurez l’analyse des besoins fonctionnels et des processus métier en tenant compte des dispositions légales applicables Vous assurez le suivi des développements, en coordination avec le Service cantonal de l’informatique, la gestion des livrables, des tests et des anomalies Vous organisez et conduisez les activités de déploiement et de gestion du changement Vous assurez le reporting de l’avancement des sous-projets auprès des instances décisionnelles (CoPil, CoPro, etc.)\n\nVotre profil:\n• Formation informatique, économique ou administrative de niveau universitaire, HES ou formation jugée équivalente Expérience avérée dans la conduite et la structuration de projets informatiques de développement ou métiers complexes Expérience démontrée en qualité de business analyste fonctionnel, d’analyse des processus ainsi que dans la gestion des livrables et des tests Sens des responsabilités et esprit d’analyse développé Sens de l'organisation avec une approche structurée Bonne connaissance du fonctionnement de l’Administration cantonale et des dispositions légales en lien avec les domaines d’activité du Service et la protection des données Expérience du projet eBadges ou de projets similaires souhaitée Maîtrise des méthodologies Hermes 5.1 et agiles Maîtrise certifiée des outils IA souhaitée Aisance dans le contact, la communication et faculté à accompagner le changement Très bonnes connaissances du français parlé et écrit, avec de bonnes connaissances de la deuxième langue officielle\n\nEntrée en fonction:\n1\n\n• er\n• janvier 2027\n\nInformations:\nRenseignements sur le poste : Service de protection des travailleurs et des relations du travail (027 606 74 40 / sabine.lavado@admin.vs.ch) Postulation en ligne souhaitée : www.vs.ch/jobs ou envoi des offres : Service des ressources humaines, Place St-Théodule 15, 1951 Sion Délai de postulation : 18 décembre 2026 / Numéro de référence : 112623"
-      },
-      "location": "Sion",
-      "canton": "VS",
-      "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=112623&publication=2650",
-      "source": "Canton du Valais Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-18T01:26:07.402Z",
-      "addressLocality": "Sion",
-      "addressRegion": "VS",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1950",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Administration publique / Service public",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=112623&publication=2650",
-      "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
-      "needsRetranslation": true,
-      "salaryMin": 48400,
-      "salaryMax": 73200,
-      "salarySource": "reported",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 48400,
-          "maxValue": 73200,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Sion",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T01:26:07.402Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:26:07.402Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "un-collaborateur-ou-une-collaboratrice-scientifique-chef-ou-cheffe-de-projet-partiel-80"
-        ],
-        "de": [
-          "un-collaborateur-ou-une-collaboratrice-scientifique-chef-ou-cheffe-de-projet-partiel-80"
-        ]
-      },
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T23:47:15.225Z"
     }
   ]
 }
