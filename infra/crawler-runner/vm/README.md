@@ -111,6 +111,7 @@ Scheduler `crawler-vm-start`/`crawler-vm-retry` restano spenti/in pausa finche' 
 Scheduler `crawler-wave-daily` (Cloud Run) deve restare in pausa: due ondate al giorno sono vietate.
 `config.json` (digest, `mode` `shadow|commit`, `groupConcurrency`, `memory`, limiti) si pubblica con `deploy.sh` e la VM
 lo rilegge a ogni boot. Cambiare digest o modo = PR su questo file + `deploy.sh`.
+Prima del deploy su una VM di tipo diverso, `provision.sh` la migra a `e2-highmem-8` solo da `TERMINATED` ed esce con errore negli altri stati.
 
 ### Runbook: la prima ondata completa in `commit`, a mano
 Tutti i comandi con `CLOUDSDK_CONFIG` dedicata e il SA attivato; zona `europe-west6-a`, bucket `frontaliere-ticino-crawler`.
