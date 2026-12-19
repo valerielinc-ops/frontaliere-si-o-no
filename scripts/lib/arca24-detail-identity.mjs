@@ -14,6 +14,24 @@ export function extractArca24DetailId(html = '', expectedHost = '') {
   const hostname = String(expectedHost || '').trim().toLowerCase();
   if (!hostname || typeof html !== 'string' || !html) return '';
 
+  let expectedOrigin = '';
+  try {
+    const expectedUrl = new URL(`https://${hostname}/`);
+    if (
+      expectedUrl.protocol !== 'https:' ||
+      expectedUrl.hostname !== hostname ||
+      expectedUrl.username ||
+      expectedUrl.password ||
+      expectedUrl.port ||
+      expectedUrl.pathname !== '/' ||
+      expectedUrl.search ||
+      expectedUrl.hash
+    ) return '';
+    expectedOrigin = expectedUrl.origin;
+  } catch {
+    return '';
+  }
+
   const { meta = [], link = [] } = scanMarkupStartTagGroups(html, ['meta', 'link']);
   const attestedUrls = [];
   for (const tag of meta) {
@@ -35,13 +53,18 @@ export function extractArca24DetailId(html = '', expectedHost = '') {
     try {
       const url = new URL(
         decodeHTML(String(rawUrl || '')).trim(),
-        `https://${hostname}/`,
+        `${expectedOrigin}/`,
       );
-      if (url.protocol !== 'https:' || url.hostname.toLowerCase() !== hostname) return '';
+      if (
+        url.protocol !== 'https:' ||
+        url.origin !== expectedOrigin ||
+        url.username ||
+        url.password
+      ) return '';
       if (!/\/job\/view-job\.php$/i.test(url.pathname)) return '';
-      const match = String(url.searchParams.get('id') || '').trim().match(/^(\d+)/);
-      if (!match) return '';
-      ids.push(match[1]);
+      const sourceIds = url.searchParams.getAll('id');
+      if (sourceIds.length !== 1 || !/^\d+$/.test(sourceIds[0])) return '';
+      ids.push(sourceIds[0]);
     } catch {
       return '';
     }
