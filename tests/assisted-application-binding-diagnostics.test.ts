@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bindingDiagnosticInputs, formPostingMatch, stopReportFrom } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { bindingDiagnosticInputs, formPostingMatch, portalStopDiagnosticsFrom, stopReportFrom } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { redactStopReport, sanitizePortalStopDiagnostics, stopIssue } from '../scripts/assisted-application/lib/portal/stop-report.mjs';
 
 // Synthetic SuccessFactors session form of a city posting (public posting data, no candidate data).
@@ -73,6 +73,49 @@ describe('binding diagnostics of a form mismatch', () => {
 
 describe('public stop report', () => {
   const seen = { buttons: [{ text: 'Bewerben' }], fields: [], errors: [] };
+
+  it('keeps stale posting matches unknown when the current application route is not source-bound', () => {
+    const unrelatedUrl = 'https://career2.successfactors.eu/portalcareer?section=profile';
+    const snapshot = { url: unrelatedUrl, title: '', heading: '', text: '', fields: [], buttons: [], links: [], errors: [] };
+    const diagnostics = portalStopDiagnosticsFrom({
+      url: unrelatedUrl,
+      reason: 'application_stage_unknown',
+      snapshot,
+      evidence: { postingMatch: 'match' },
+      applyUrl,
+      postingUrl,
+      applicationEntryUrl: applyUrl,
+      sourceProtocol: 'successfactors',
+      postingEntryProven: true,
+      applicationEntryProven: true,
+      cta: { postClickObserved: true },
+    });
+
+    expect(diagnostics).toMatchObject({
+      routeClass: 'other', postingOwnership: 'unknown', postClickTarget: 'unknown', postClickObserved: true,
+    });
+  });
+
+  it('binds diagnostics to an exact selected apply route', () => {
+    const snapshot = { url: applyUrl, title: '', heading: '', text: '', fields: [], buttons: [], links: [], errors: [] };
+    const diagnostics = portalStopDiagnosticsFrom({
+      url: applyUrl,
+      reason: 'application_stage_unknown',
+      snapshot,
+      evidence: { postingMatch: 'match' },
+      applyUrl,
+      postingUrl,
+      applicationEntryUrl: applyUrl,
+      sourceProtocol: 'successfactors',
+      postingEntryProven: true,
+      applicationEntryProven: true,
+      cta: { postClickObserved: true },
+    });
+
+    expect(diagnostics).toMatchObject({
+      routeClass: 'application', postingOwnership: 'bound', postClickTarget: 'bound_application', postClickObserved: true,
+    });
+  });
 
   it('carries only the stable guard name', () => {
     const report = stopReportFrom({ url: pageUrl, reason: 'posting_unbound', step: 4, seen, bindingGuard: 'heading_conflict' });

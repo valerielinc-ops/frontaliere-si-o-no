@@ -1830,7 +1830,7 @@ const STOP_REPORT_PAGE_CLASS_BY_STAGE = Object.freeze({
 });
 
 /** Candidate-free snapshot of classifiers already used by the portal runner. */
-function portalStopDiagnosticsFrom({
+export function portalStopDiagnosticsFrom({
   url = '', reason = '', snapshot = null, evidence = {}, applyUrl = '', postingUrl = '', applicationEntryUrl = '', sourceProtocol = null,
   postingEntryProven = false, applicationEntryProven = false, workdayApplicationEntryProven = false,
   finalClickAttempted = false, cta = {},
@@ -1853,11 +1853,24 @@ function portalStopDiagnosticsFrom({
   } catch {
     // A diagnostic read must not change a portal handoff.
   }
+  const currentPostingRoute = Boolean(postingUrl && samePostingAddress(url, postingUrl));
+  const currentApplyRoute = Boolean(applyUrl && samePostingAddress(url, applyUrl));
+  const currentEntryRoute = Boolean(applicationEntryProven && applicationEntryUrl
+    && (samePostingAddress(url, applicationEntryUrl) || sameBrassRingPostingAddress(url, applicationEntryUrl)));
+  let currentWorkdayApplicationRoute = false;
+  if (workdayApplicationEntryProven) {
+    try {
+      currentWorkdayApplicationRoute = isWorkdayApplicationRouteBound(url, applyUrl);
+    } catch {
+      currentWorkdayApplicationRoute = false;
+    }
+  }
+  const currentApplicationRouteBound = currentApplyRoute || currentEntryRoute || currentWorkdayApplicationRoute;
   try {
     if (authPageKind(snapshot) !== 'none') routeClass = 'account';
     else if (isNonApplicationJobSearchSurface(snapshot)) routeClass = 'search';
-    else if (isApplicationRouteBound(url, applyUrl, sourceProtocol, workdayApplicationEntryProven)) routeClass = 'application';
-    else if (postingUrl && samePostingAddress(url, postingUrl)) routeClass = 'posting';
+    else if (currentApplicationRouteBound) routeClass = 'application';
+    else if (currentPostingRoute) routeClass = 'posting';
     else if (url) routeClass = 'other';
   } catch {
     routeClass = 'unknown';
@@ -1867,18 +1880,8 @@ function portalStopDiagnosticsFrom({
     else if (routeClass === 'search') pageClass = 'search';
     else if (routeClass === 'posting') pageClass = 'posting';
   }
-  let currentRouteBoundToSelection = false;
-  try {
-    currentRouteBoundToSelection = Boolean(
-      (postingUrl && samePostingAddress(url, postingUrl))
-      || (applyUrl && samePostingAddress(url, applyUrl))
-      || isApplicationRouteBound(url, applyUrl, sourceProtocol, workdayApplicationEntryProven)
-      || (applicationEntryProven && cta?.postClickObserved === true && applicationEntryUrl
-        && (samePostingAddress(url, applicationEntryUrl) || sameBrassRingPostingAddress(url, applicationEntryUrl)))
-    );
-  } catch {
-    currentRouteBoundToSelection = false;
-  }
+  const currentRouteBoundToSelection = currentPostingRoute || currentApplyRoute
+    || currentEntryRoute || currentWorkdayApplicationRoute;
   const postingOwnership = evidence?.postingMatch === 'mismatch' || reason === 'posting_mismatch' || stageKind === 'posting_mismatch'
     ? 'mismatch'
     : reason === 'posting_unbound' ? 'unbound'
@@ -1897,10 +1900,8 @@ function portalStopDiagnosticsFrom({
   let postClickTarget = 'unknown';
   if (postClickObserved === true) {
     if (reason === 'posting_mismatch' || stageKind === 'posting_mismatch') postClickTarget = 'mismatch';
-    else if (postingUrl && samePostingAddress(url, postingUrl)) postClickTarget = 'selected_posting';
-    else if (isApplicationRouteBound(url, applyUrl, sourceProtocol, workdayApplicationEntryProven)
-      || (currentRouteBoundToSelection && applicationEntryProven && applicationEntryUrl
-        && (samePostingAddress(url, applicationEntryUrl) || sameBrassRingPostingAddress(url, applicationEntryUrl)))) postClickTarget = 'bound_application';
+    else if (currentPostingRoute) postClickTarget = 'selected_posting';
+    else if (currentApplyRoute || currentEntryRoute || currentWorkdayApplicationRoute) postClickTarget = 'bound_application';
   }
   let applicationSurface;
   if (snapshot && typeof snapshot === 'object') {
@@ -4096,15 +4097,17 @@ export async function clickButton(page, button, { allowCookieRecovery = true } =
  * locator can re-resolve the link, and its href gives us a safe navigation
  * fallback when the click still times out.
  */
-export async function clickPortalLink(page, link, { context = null } = {}) {
+async function clickPortalLinkWithOutcome(page, link, { context = null } = {}) {
   // Start this before reading href or clicking: an ATS can re-render the
   // locator for several seconds before dispatching a target="_blank" popup.
   const popup = context?.waitForEvent('page', { timeout: POPUP_WAIT_TIMEOUT_MS }).catch(() => null);
   const href = await link.getAttribute('href', { timeout: 6_000 }).catch(() => null);
   const before = page.url();
   let clickError = null;
+  let outcome = 'ambiguous';
   try {
     await link.click({ timeout: 6_000 });
+    outcome = 'click_resolved';
   } catch (error) {
     clickError = error;
   }
@@ -4118,8 +4121,11 @@ export async function clickPortalLink(page, link, { context = null } = {}) {
       resolve(opened);
     });
   }) : null;
-  if (opened) return adoptOpenedPage(page, opened, { href, baseUrl: before });
-  if (page.url() !== before) return null;
+  if (opened) {
+    const adoptedPage = await adoptOpenedPage(page, opened, { href, baseUrl: before });
+    return { page: adoptedPage, outcome: clickError ? 'ambiguous' : outcome };
+  }
+  if (page.url() !== before) return { page: null, outcome: clickError ? 'ambiguous' : outcome };
   if (clickError) {
     if (!href || /^(?:#|javascript:|mailto:|tel:)/i.test(String(href).trim())) throw clickError;
     let target;
@@ -4129,9 +4135,9 @@ export async function clickPortalLink(page, link, { context = null } = {}) {
       throw clickError;
     }
     await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-    return null;
+    return { page: null, outcome: 'page_goto_fallback' };
   }
-  if (!popup) return null;
+  if (!popup) return { page: null, outcome };
   // The browser announces a new window only once its address has answered. A
   // link that opens another window (target="_blank") and left none, with this
   // page where it was, has no answer from its address yet: ECAM's DocuWare
@@ -4140,11 +4146,16 @@ export async function clickPortalLink(page, link, { context = null } = {}) {
   // as the application form (posting_mismatch). The address is opened in this
   // page, where it loads or fails as a navigation (net::ERR_*, timeout:
   // navigation_unavailable in submit.mjs, retried by the transport ladder).
-  if (page.url() !== before) return null;
+  if (page.url() !== before) return { page: null, outcome };
   const linkTarget = await link.getAttribute('target', { timeout: 2_000 }).catch(() => null);
   const target = opensAnotherWindow(linkTarget) ? linkNavigationTarget(href, before) : '';
   if (target && target !== before) await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-  return null;
+  return { page: null, outcome };
+}
+
+export async function clickPortalLink(page, link, options = {}) {
+  const result = await clickPortalLinkWithOutcome(page, link, options);
+  return result.page;
 }
 
 /**
@@ -5628,8 +5639,9 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
       } else if ((customSuccessFactorsEntry
         || (!(manual || apply)?.formId && (manual || apply)?.popup !== true && (manual || apply)?.menuItem !== true))
         && (manual || apply)?.href) {
-        page = (await clickPortalLink(page, locatorFor(page, manual || apply), { context })) || page;
-        navigationDiagnostics.postClickObserved = true;
+        const clickOutcome = await clickPortalLinkWithOutcome(page, locatorFor(page, manual || apply), { context });
+        page = clickOutcome.page || page;
+        if (clickOutcome.outcome === 'click_resolved') navigationDiagnostics.postClickObserved = true;
       } else {
         const popup = context.waitForEvent('page', { timeout: POPUP_GRACE_MS }).catch(() => null);
         const urlBeforeClick = page.url();
@@ -5640,8 +5652,9 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     } else {
       followedApplicationEntryThisHop = true;
       customSuccessFactorsEntryClicked = customSuccessFactorsEntryClicked || customSuccessFactorsEntry;
-      page = (await clickPortalLink(page, link, { context })) || page;
-      navigationDiagnostics.postClickObserved = true;
+      const clickOutcome = await clickPortalLinkWithOutcome(page, link, { context });
+      page = clickOutcome.page || page;
+      if (clickOutcome.outcome === 'click_resolved') navigationDiagnostics.postClickObserved = true;
     }
     await settle(page);
     if (customSuccessFactorsEntry
