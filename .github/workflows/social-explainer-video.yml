@@ -318,6 +318,25 @@ jobs:
           echo "::error::At least one explainer video was not built (see the build step). The recovery pass retries it."
           exit 1
 
+      # Closing half of the alarm below (same exact title, so the two cannot
+      # drift apart; tests/failure-issue-closers.test.ts checks the pairing).
+      # A live run that reached the end green (every video built, queue
+      # committed and pushed) closes the open issue. Best-effort: the build
+      # step already resolves it in-process when it can.
+      - name: Resolve the alarm when the run is green
+        if: success() && steps.build.outcome == 'success' && env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_LIVE == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          node scripts/lib/github-issue-creator.mjs --resolve \
+            --title "Robot social: video explainer non generato" \
+            --exact-title \
+            --reason completed \
+            --workflow "Social Explainer Video" \
+            --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
       # The build step raises the alarm itself, with the contents and the failed
       # checks, and says so in its output `alarm=raised`. A live run that breaks
       # ANYWHERE ELSE (kit or ffmpeg install, the jobs dataset, a crash of the build
