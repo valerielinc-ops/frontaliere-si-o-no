@@ -156,8 +156,9 @@ export const UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE = exactIssueTitle('Datase
 export const CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE = /^Cloud Function error: /;
 export const CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE = /^Crawler Failure: Run [^\s]+$/;
 export const PORTAL_STOP_MONITOR_CLOSE_TITLE_RE = /^\[portal-stop\] \[recovery-key:[a-f0-9]{64}\] (?![\s\S]*\[recovery-key:)/iu;
+export const LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE = /^Live-data test rosso: tests\/(?!\.\.\/)(?![^\r\n]*\/\.\.\/)[^\r\n]+\.test\.(?:ts|tsx|js|jsx|mjs|cjs)$/;
 export const MONITOR_OWNED_CLOSE_TITLE_RE = new RegExp(
-  `^(?:${TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ADSENSE_HOURLY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ARTICLE_HUB_LANDING_WATCHDOG_CLOSE_TITLE_RE.source.slice(1)}|${BORDER_LIVE_DATA_WATCHDOG_CLOSE_TITLE_RE.source.slice(1)}|${BUILD_JOB_EMAIL_AFFINITY_CLOSE_TITLE_RE.source.slice(1)}|${DEPLOY_SKEW_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${GLOSSARIO_DEFINITIONS_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${HYDRATED_ARTICLE_PARITY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PLATE_AUCTION_READINESS_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SOCIAL_INSTAGRAM_SETUP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SOCIAL_READINESS_CRASH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
+  `^(?:${TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ADSENSE_HOURLY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ARTICLE_HUB_LANDING_WATCHDOG_CLOSE_TITLE_RE.source.slice(1)}|${BORDER_LIVE_DATA_WATCHDOG_CLOSE_TITLE_RE.source.slice(1)}|${BUILD_JOB_EMAIL_AFFINITY_CLOSE_TITLE_RE.source.slice(1)}|${DEPLOY_SKEW_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${GLOSSARIO_DEFINITIONS_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${HYDRATED_ARTICLE_PARITY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PLATE_AUCTION_READINESS_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SOCIAL_INSTAGRAM_SETUP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SOCIAL_READINESS_CRASH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
 );
 
 const PORTAL_STOP_LEGACY_MANUAL_TITLE_RE = /^\[portal-stop\] [^\s:]+: /u;
@@ -223,6 +224,7 @@ export function closingRefFor(issue) {
   }
 
   if (isTrackingHealthMonitorIssue || isRevenueSignalMonitorIssue
+    || LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE.test(title)
     || (!hasExactTrackingMonitorTitle && !hasExactRevenueMonitorTitle && MONITOR_OWNED_CLOSE_TITLE_RE.test(title))) {
     return {
       line: `Addresses #${num}`,
@@ -231,7 +233,7 @@ export function closingRefFor(issue) {
       aggregate: false,
       reason:
         'issue di un monitor che la chiude da sé dopo una misura pulita '
-        + '(tracking/revenue/AdSense/pharmacy, article-hub, deploy-skew, glossario, hydrated-article, plate-auction, social-readiness, fuel-price, job-email-affinity, border-live-data, crawler-health, Cloud Function Errors Monitor, crawler site-health/ledger reconciler oppure portal-stop recovery): '
+        + '(tracking/revenue/AdSense/pharmacy, article-hub, deploy-skew, glossario, hydrated-article, plate-auction, social-readiness, fuel-price, job-email-affinity, border-live-data, crawler-health, Cloud Function Errors Monitor, crawler site-health/ledger reconciler, live-data test per-file oppure portal-stop recovery): '
         + '`Closes` la chiuderebbe al merge, prima che il monitor abbia misurato il codice corretto.',
     };
   }

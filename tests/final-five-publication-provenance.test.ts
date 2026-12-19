@@ -61,7 +61,7 @@ for (const kind of ['valid', 'missing', 'invalid-calendar', 'future'] as const) 
     it('Tertianum keeps the complete explicit timestamp and rejects invalid source', async () => {
       const raw = value();
       vi.stubGlobal('fetch', vi.fn(async (input) => new Response(String(input).endsWith('sitemap.xml')
-        ? '<urlset><url><loc>https://jobs.tertianum.ch/job/Zurich-Engineer-ZH-8000/1234567/</loc></url></urlset>'
+        ? '<urlset><url><loc>https://jobs.tertianum.ch/job/Horgen-Engineer-ZH-8810/1234567/</loc></url></urlset>'
         : `<html lang="de"><meta property="og:title" content="Engineer"><meta itemprop="datePosted" content="${raw}"><div class="joblayouttoken displayDTM">${body}</div></div></div></div></html>`, { status: 200 })));
       const jobs = await fetchAllTertianumJobs();
       expect(jobs).toHaveLength(1);

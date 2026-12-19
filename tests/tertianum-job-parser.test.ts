@@ -1,0 +1,159 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+const mocks = vi.hoisted(() => ({
+  readExisting: vi.fn(() => [] as object[]),
+  writeSlice: vi.fn(async () => ({ written: true, shrinkAccepted: false })),
+  writeSummary: vi.fn(),
+  registerSummaryGuard: vi.fn(),
+  assemble: vi.fn(async () => undefined),
+  archiveRemoved: vi.fn(() => 0),
+}));
+
+vi.mock('../scripts/assemble-jobs-dataset.mjs', () => ({
+  writeJobsCrawlerSlice: vi.fn(),
+  writeJobsCrawlerSliceVerified: mocks.writeSlice,
+  writeSummaryCrawlerSlice: mocks.writeSummary,
+  registerCrawlerSummaryGuard: mocks.registerSummaryGuard,
+  markCrawlerSummaryAbortKind: vi.fn(),
+  assembleJobsDataset: mocks.assemble,
+  readExistingCrawlerJobs: mocks.readExisting,
+}));
+
+vi.mock('../scripts/lib/expired-jobs-archive.mjs', () => ({
+  archiveRemovedJobsToSlice: mocks.archiveRemoved,
+  readExpiredSlice: vi.fn(() => []),
+}));
+
+import { buildJobPostingFacts } from '../build-plugins/shared/jobPostingSchema';
+import { runStandardCrawlerPipeline } from '../scripts/lib/crawler-template.mjs';
+import {
+  fetchAllTertianumJobs,
+  parseTertianumUrlMetadata,
+} from '../scripts/lib/tertianum-job-parser.mjs';
+
+const detailHtml = (title: string) =>
+  `<html lang="de"><meta property="og:title" content="${title}"><div class="joblayouttoken displayDTM">${'Source description text. '.repeat(30)}</div></div></div></div></html>`;
+
+function sourceResponse(input: RequestInfo | URL, sitemap: string, details: Record<string, string>) {
+  const url = String(input);
+  if (url.endsWith('/sitemap.xml')) return new Response(sitemap, { status: 200, headers: { 'content-type': 'application/xml' } });
+  const html = details[url];
+  if (!html) throw new Error(`unexpected fake source URL: ${url}`);
+  return new Response(html, { status: 200, headers: { 'content-type': 'text/html' } });
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  mocks.readExisting.mockReset();
+  mocks.readExisting.mockImplementation(() => []);
+  mocks.writeSlice.mockClear();
+  mocks.writeSummary.mockClear();
+  mocks.registerSummaryGuard.mockClear();
+  mocks.assemble.mockClear();
+  mocks.archiveRemoved.mockClear();
+});
+
+describe('Tertianum route locality stays bound to the detail title and official address registry', () => {
+  it('reconstructs St-Imier from the complete source slug in crawler output and JobPosting facts', async () => {
+    const title = 'Infirmier·ère diplômé·e à 80%';
+    const url = 'https://jobs.tertianum.ch/job/St_-Imier-Infirmier%C2%B7%C3%A8re-dipl%C3%B4m%C3%A9%C2%B7e-%C3%A0-80-BE-2610/1153869501/';
+    const sitemap = `<urlset><url><loc>${url}</loc></url></urlset>`;
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, {
+      [url]: detailHtml(title),
+    })));
+    const jobs = await fetchAllTertianumJobs();
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0]).toMatchObject({
+      location: 'Saint-Imier', addressLocality: 'Saint-Imier', canton: 'BE', postalCode: '2610',
+    });
+    const facts = buildJobPostingFacts(jobs[0], 'fr');
+    expect(facts.jobLocation.address).toMatchObject({
+      addressLocality: 'Saint-Imier', addressRegion: 'BE', addressCountry: 'CH', postalCode: '2610',
+    });
+  });
+
+  it('matches the exact multi-hyphen detail title before choosing the city boundary', () => {
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Horgen-Directeur-de-projet-clinique-ZH-8810/1234567/',
+      'Directeur de projet clinique',
+    )).toMatchObject({ city: 'Horgen', canton: 'ZH', postalCode: '8810' });
+  });
+
+  it('keeps the simple city control and an encoded title separator', () => {
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Horgen-Engineer-ZH-8810/1234567/',
+      'Engineer',
+    )).toMatchObject({ city: 'Horgen', canton: 'ZH', postalCode: '8810' });
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Horgen-Infirmier%C2%B7%C3%A8re-ZH-8810/1234567/',
+      'Infirmier·ère',
+    )).toMatchObject({ city: 'Horgen', canton: 'ZH', postalCode: '8810' });
+  });
+
+  it('rejects title mismatch, unresolved and ambiguous city/postal tuples, and encoded path separators', () => {
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Horgen-Engineer-ZH-8810/1234567/',
+      'Another vacancy',
+    )).toBeNull();
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Unknownville-Engineer-ZH-8810/1234567/',
+      'Engineer',
+    )).toBeNull();
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Aarburg-Engineer-Base-4663/1234567/',
+      'Engineer',
+    )).toBeNull();
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Horgen%2FUnknown-Engineer-ZH-8810/1234567/',
+      'Engineer',
+    )).toBeNull();
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Horgen-Engineer-BE-8810/1234567/',
+      'Engineer',
+    )).toBeNull();
+    // A postal prefix can identify a canton, but cannot prove that this
+    // particular municipality owns the postal code.
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Horgen-Engineer-ZH-8001/1234567/',
+      'Engineer',
+    )).toBeNull();
+  });
+});
+
+describe('Tertianum snapshot publication', () => {
+  it('rejects a mixed snapshot at a mismatched detail title and leaves the previous slice untouched', async () => {
+    const firstUrl = 'https://jobs.tertianum.ch/job/Horgen-Engineer-ZH-8810/1234567/';
+    const secondUrl = 'https://jobs.tertianum.ch/job/Zurich-Manager-ZH-8001/7654321/';
+    const sitemap = `<urlset><url><loc>${firstUrl}</loc></url><url><loc>${secondUrl}</loc></url></urlset>`;
+    const existing = [{ id: 'tertianum-old', companyKey: 'tertianum', url: 'https://jobs.tertianum.ch/job/Horgen-Old-ZH-8810/1234000/', slug: 'old-tertianum' }];
+    mocks.readExisting.mockImplementation(() => existing);
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, {
+      [firstUrl]: detailHtml('Engineer'),
+      [secondUrl]: detailHtml('Another vacancy'),
+    })));
+
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'tertianum-locality-'));
+    try {
+      await expect(runStandardCrawlerPipeline({
+        companyKey: 'tertianum',
+        companyLabel: 'Tertianum',
+        root,
+        fetchJobs: fetchAllTertianumJobs,
+        isCompanyJob: (job: { companyKey?: string }) => job.companyKey === 'tertianum',
+        isTrustedDomain: () => true,
+      })).rejects.toThrow(/could not be reconciled/i);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+
+    expect(mocks.readExisting).toHaveBeenCalled();
+    expect(mocks.writeSlice).not.toHaveBeenCalled();
+    expect(mocks.writeSummary).not.toHaveBeenCalled();
+    expect(mocks.archiveRemoved).not.toHaveBeenCalled();
+    expect(mocks.assemble).not.toHaveBeenCalled();
+  });
+});
