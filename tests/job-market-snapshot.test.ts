@@ -381,6 +381,69 @@ describe('bucketHistoryByWeek / bucketHistoryByMonth', () => {
   });
 });
 
+describe('bucketHistoryByWeek: the window does not depend on the assemble cache (publish 50471103355)', () => {
+  // Invented history shaped like the failing publish: weeks 49 and 50 complete,
+  // week 51 of 2026 (Mon 14 Dec .. Sun 20 Dec) filled up to the Friday. The
+  // entry of the build day is written by the assemble step on a cache MISS and
+  // never on a cache HIT.
+  const daysOfWeek = (week: number, count: number) =>
+    Array.from({ length: count }, (_, d) => {
+      const day = new Date(mondayOfIsoWeek(2026, week).getTime());
+      day.setUTCDate(day.getUTCDate() + d);
+      return makeEntry(day.toISOString().slice(0, 10), { totalJobs: 1000 + d });
+    });
+  // weeks 49 and 50 complete, week 51 with Monday..Friday (Mon 14 .. Fri 18 Dec)
+  const throughFriday = [...daysOfWeek(49, 7), ...daysOfWeek(50, 7), ...daysOfWeek(51, 5)];
+  const withSaturday = [...throughFriday, ...daysOfWeek(51, 6).slice(5)];
+  const weeksOf = (entries: any[], todayIso?: string) =>
+    bucketHistoryByWeek(entries, { requireComplete: true, todayIso }).map((b) => b.isoWeek);
+
+  it('keeps the week of a MISS build (Saturday entry) in a HIT build of the same day (history up to Friday)', () => {
+    const miss = weeksOf(withSaturday, '2026-12-19');
+    const hit = weeksOf(throughFriday, '2026-12-19');
+    expect(miss).toEqual([49, 50, 51]);
+    expect(hit).toEqual(miss);
+  });
+
+  it('gives the same window at any hour of the same build date', () => {
+    const generate = (hour: string) => Object.keys(generateJobMarketSnapshotPages({
+      history: { version: 1, generatedAt: '2026-12-19T00:00:00.000Z', entries: throughFriday },
+      jobs: [] as any,
+      today: new Date(`2026-12-19T${hour}:00.000Z`),
+    }).pages).filter((page) => page.includes('51-2026')).sort();
+    const early = generate('00:39');
+    expect(early.length).toBe(4);
+    expect(generate('04:52')).toEqual(early);
+    expect(generate('13:00')).toEqual(early);
+  });
+
+  it('does not drop the week on the following days with the same history', () => {
+    for (const day of ['2026-12-20', '2026-12-21', '2026-12-28']) {
+      expect(weeksOf(throughFriday, day)).toContain(51);
+    }
+  });
+
+  it('is never narrower than the previous rule for the same history and date', () => {
+    for (const entries of [throughFriday, withSaturday, [...daysOfWeek(50, 7), ...daysOfWeek(51, 4)]]) {
+      for (const day of ['2026-12-17', '2026-12-19', '2026-12-20', '2026-12-22']) {
+        const withDate = weeksOf(entries, day);
+        const withoutDate = weeksOf(entries);
+        for (const week of withoutDate) expect(withDate).toContain(week);
+      }
+    }
+  });
+
+  it('still waits for the Saturday on the calendar and for the Friday in the history', () => {
+    // build on Friday 18 Dec: the week is not over, whatever the history says
+    expect(weeksOf(throughFriday, '2026-12-18')).not.toContain(51);
+    // build on Saturday with history only up to Thursday: the history lags by two days
+    const throughThursday = [...daysOfWeek(49, 7), ...daysOfWeek(50, 7), ...daysOfWeek(51, 4)];
+    expect(weeksOf(throughThursday, '2026-12-19')).not.toContain(51);
+    // fewer than 4 entries never completes a week
+    expect(weeksOf([...daysOfWeek(50, 7), ...daysOfWeek(51, 3)], '2026-12-19')).not.toContain(51);
+  });
+});
+
 describe('buildWeeklyTrendSeries', () => {
   it('caps the series at 12 entries', () => {
     const entries = buildMultiWeekHistory();

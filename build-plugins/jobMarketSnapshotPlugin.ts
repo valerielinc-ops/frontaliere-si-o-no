@@ -609,12 +609,25 @@ interface MonthBucket {
  * outside the Monday–Sunday window are skipped. Only complete weeks (every
  * weekday represented OR at least 4 days present, whichever happens first)
  * are returned so the aggregate is meaningful.
+ *
+ * A week is complete when it has at least 4 entries AND either its latest
+ * entry reaches the Saturday, or the build date (`todayIso`) has reached the
+ * Saturday and the latest entry reaches the Friday. The second leg exists
+ * because the entry of the build day is not always there: it is written by
+ * `generateJobBoardStats`, which the assemble step runs only on a cache MISS.
+ * A build on the same day that hits the cache has history up to yesterday, and
+ * without that leg the week published a few hours earlier by a MISS build
+ * (publish 50471103355: week 51 of 2026) dropped out of the window and its
+ * four pages left the dist. The rule only widens the old one (same history,
+ * same date: every week the old rule accepted is still accepted) and depends
+ * on the history and the build date alone, never on the cache.
  */
 export function bucketHistoryByWeek(
   entries: ReadonlyArray<HistoryEntry>,
-  opts: { requireComplete?: boolean } = {},
+  opts: { requireComplete?: boolean; todayIso?: string } = {},
 ): WeekBucket[] {
   const requireComplete = opts.requireComplete ?? true;
+  const todayIso = typeof opts.todayIso === 'string' ? opts.todayIso : '';
   const map = new Map<string, WeekBucket>();
   for (const entry of entries) {
     if (!entry || typeof entry.date !== 'string') continue;
@@ -644,14 +657,16 @@ export function bucketHistoryByWeek(
 
   if (!requireComplete) return buckets;
 
-  // Drop buckets whose latest entry pre-dates the ISO Sunday → week not
+  // Drop buckets whose latest entry pre-dates the ISO Saturday → week not
   // complete yet. ≥4 entries is our soft proxy for "enough data to trust".
+  const dayBefore = (sunday: Date, days: number): string =>
+    new Date(sunday.getTime() - days * 24 * 3600 * 1000).toISOString().slice(0, 10);
   return buckets.filter((b) => {
     if (b.entries.length < 4) return false;
     const latest = b.entries[b.entries.length - 1].date;
-    return latest >= b.sunday.toISOString().slice(0, 10)
-      ? true
-      : latest >= new Date(b.sunday.getTime() - 24 * 3600 * 1000).toISOString().slice(0, 10);
+    const saturday = dayBefore(b.sunday, 1);
+    if (latest >= saturday) return true;
+    return todayIso !== '' && todayIso >= saturday && latest >= dayBefore(b.sunday, 2);
   });
 }
 
@@ -2167,7 +2182,7 @@ export function generateJobMarketSnapshotPages(opts: GeneratorInputs): Generator
   const rootDir = opts.rootDir;
   const todayIso = today.toISOString().slice(0, 10);
   const entries = opts.history?.entries ?? [];
-  const completedWeeks = bucketHistoryByWeek(entries, { requireComplete: true });
+  const completedWeeks = bucketHistoryByWeek(entries, { requireComplete: true, todayIso });
   const allWeekBuckets = bucketHistoryByWeek(entries, { requireComplete: false });
   const completedMonths = bucketHistoryByMonth(entries).filter((m) => {
     // Skip the current (in-progress) month
@@ -3143,7 +3158,7 @@ export function generateSectorSnapshotPages(
   const today = opts.today ?? new Date();
   const todayIso = today.toISOString().slice(0, 10);
   const entries = opts.history?.entries ?? [];
-  const completedWeeks = bucketHistoryByWeek(entries, { requireComplete: true });
+  const completedWeeks = bucketHistoryByWeek(entries, { requireComplete: true, todayIso });
   const completedMonths = bucketHistoryByMonth(entries).filter((m) => {
     const currentMonthKey = `${today.getUTCFullYear()}-${String(today.getUTCMonth() + 1).padStart(2, '0')}`;
     const bucketKey = `${m.year}-${String(m.month).padStart(2, '0')}`;
