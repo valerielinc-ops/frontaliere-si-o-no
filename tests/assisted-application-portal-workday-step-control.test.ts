@@ -53,7 +53,8 @@ function setup({ pageUrl = url, frameUrl = pageUrl }: { pageUrl?: string; frameU
 }
 
 function dispatch(window: Window, target: Element, type: string) {
-  const event = new window.Event(type, { bubbles: true, cancelable: true });
+  const event = window.document.createEvent('Event');
+  event.initEvent(type, true, true);
   target.dispatchEvent(event);
   return event;
 }
