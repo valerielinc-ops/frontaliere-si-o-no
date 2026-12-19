@@ -6,6 +6,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { resolveActiveJobPostingDeadline } from '@/scripts/lib/jobposting-field-enrichment.mjs';
+import { competitionDocumentFromDetail } from '@/scripts/lib/citta-di-lugano-competition-source.mjs';
 
 import {
   parseListingPage,
@@ -134,6 +135,34 @@ describe('parseListingPage', () => {
         </li>
       </ul>`;
     expect(parseListingPage(html)).toHaveLength(0);
+  });
+
+  it('recognizes official competition detail links and detects an incomplete count', () => {
+    const path = '/concorsi/0123456789ABCDEF0123456789ABCDEF/operatore.html';
+    const html = `<main><div class="accordion concorsi">
+      <p>sono presenti 2 concorsi</p>
+      <div id="Posti_di_lavoro"><ul>
+        <li><strong>Operatore di prova</strong>
+          <table><tr><th>Scadenza</th><td>4 gennaio ${new Date().getFullYear() + 1}</td></tr></table>
+          <a href="${path}">Scopri di più</a><a href="${path}">Scopri di più</a>
+        </li>
+      </ul></div></div></main>`;
+    const incomplete = parseListingPage(html);
+    expect(incomplete).toMatchObject({ length: 1, discoveredCount: 2, fetchOutcome: 'selector_miss' });
+    const complete = parseListingPage(html.replace('2 concorsi', '1 concorso'));
+    expect(complete).toMatchObject({ length: 1, discoveredCount: 1, fetchOutcome: 'ok' });
+    expect(complete[0]).toMatchObject({ detailUrl: `https://www.lugano.ch${path}`, pdfUrl: '' });
+  });
+
+  it('uses only the official PDF that belongs to the detail identifier', () => {
+    const id = '0123456789ABCDEF0123456789ABCDEF';
+    const detailUrl = `https://www.lugano.ch/concorsi/${id}/operatore.html`;
+    const unrelated = '<a href="/downloadConcorsi?name=Allegato1.pdf&amp;unid=ALTRO">Altro</a>';
+    const matching = `<a href="/downloadConcorsi?name=Allegato2.pdf&amp;unid=${id}">Capitolato</a>`;
+
+    expect(competitionDocumentFromDetail(unrelated, detailUrl)).toBe('');
+    expect(competitionDocumentFromDetail(unrelated + matching, detailUrl))
+      .toBe(`https://www.lugano.ch/downloadConcorsi?name=Allegato2.pdf&unid=${id}`);
   });
 
   it('distinguishes navigation-only HTML from an explicitly empty competition board', () => {
