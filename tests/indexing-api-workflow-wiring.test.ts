@@ -198,3 +198,19 @@ describe('the indexing job reads the active-job dataset', () => {
     expect(read('scripts/submit-google-indexing-jobs.js')).toContain('loadDatasetJobEntries');
   });
 });
+
+describe('Indexing API quota pacing', () => {
+  const fastPublishJobs = parse(read('.github/workflows/jobs-fast-publish.yml'));
+  const submit = (steps: Step[]) => steps.find((s) => /submit-google-indexing-jobs\.js/.test(s.run || ''));
+
+  it('post-publish top-ups of both workflows pace themselves on the unspent quota', () => {
+    expect(submit(monitor.jobs.indexing.steps)?.run).toContain('--pace-remainder');
+    expect(submit(fastPublishJobs.jobs['indexing-top-up'].steps)?.run).toContain('--pace-remainder');
+  });
+
+  it('an explicit indexing_max on dispatch stays a hard cap: no pacing', () => {
+    const run = submit(monitor.jobs.indexing.steps)?.run || '';
+    const explicit = run.slice(run.indexOf('else\n'), run.indexOf('case "$INPUT_MAX"'));
+    expect(explicit).toContain('PACE=()');
+  });
+});

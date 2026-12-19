@@ -44,7 +44,7 @@ import { createCantonResolvers } from '../../build-plugins/shared/cantonResolver
 import { CDN_ASSET_ORIGIN } from '../../build-plugins/shared/cdnAssetOffloadRx.mjs';
 import { jobSitemapLastmodDay } from './job-sitemap-lastmod.mjs';
 import { extractJobPostingNodes } from './jobposting-jsonld.mjs';
-import { isJobDetailCandidate, judgeLive } from './indexing-jobs-planner.mjs';
+import { decodeHtmlText, isJobDetailCandidate, judgeLive } from './indexing-jobs-planner.mjs';
 
 export const DATASET_LOCALES = Object.freeze(['it', 'en', 'de', 'fr']);
 export const DATASET_INDEX_URL = `${CDN_ASSET_ORIGIN}/data/jobs-it-index.json`;
@@ -178,6 +178,32 @@ export function parseJobSeed(html) {
   }
 }
 
+/**
+ * href of the first `<link rel=canonical>` of the page, or null. The published
+ * HTML is minified and drops the quotes (`<link rel=canonical href="...">`),
+ * so the tag is read attribute by attribute, quoted or not.
+ */
+export function pageCanonicalHref(html) {
+  for (const [tag] of String(html).matchAll(/<link\b[^>]*>/gi)) {
+    const attr = (name) => {
+      const m = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i').exec(tag);
+      return m ? decodeHtmlText(m[1] ?? m[2] ?? m[3] ?? '') : null;
+    };
+    const rel = attr('rel');
+    if (rel && rel.toLowerCase().split(/\s+/).includes('canonical')) return attr('href');
+  }
+  return null;
+}
+
+function sameCanonical(a, b) {
+  try {
+    const norm = (u) => { const x = new URL(u, SITE_ORIGIN); return `${x.origin}${x.pathname.replace(/\/+$/, '')}${x.search}`; };
+    return norm(a) === norm(b);
+  } catch {
+    return false;
+  }
+}
+
 function jobPostingValidThroughDays(html) {
   return [...html.matchAll(/"validThrough"\s*:\s*"([^"]+)"/g)].map((m) => m[1]);
 }
@@ -219,6 +245,12 @@ export function inspectPublishedJob(res, now = new Date()) {
   if (res.url) {
     const postings = extractJobPostingNodes(html).filter(posting => posting['@type'] === 'JobPosting');
     if (postings.length !== 1 || postings[0].url !== res.url) return { verdict: 'not-job' };
+    // Only a self-canonical page is eligible (isActiveJobLocaleSitemapEligible):
+    // a page whose canonical points elsewhere is not the page to notify. A page
+    // with no canonical link says nothing, and the JobPosting url above already
+    // ties it to this URL.
+    const canonical = pageCanonicalHref(html);
+    if (canonical && !sameCanonical(canonical, res.url)) return { verdict: 'not-job' };
   }
   const nowMs = now.getTime();
   if (jobPostingValidThroughDays(html).some((v) => Number.isFinite(Date.parse(v)) && Date.parse(v) < nowMs)) {
