@@ -445,10 +445,13 @@ describe('bridge evidence and the low-yield removals of a retention family', () 
     const result = evaluateSitemapFamilyCoverage(previousSnapshot, currentSnapshot, { version: 1, decreases: [] }, bridge);
     expect(result.churn.map(({ family }: { family: string }) => family)).toContain('orphan-landings');
     expect(result.regressions.map(({ family }: { family: string }) => family)).not.toContain('orphan-landings');
-    // and without the change the same scenario had no usable bridge evidence at all
+    // without the receipts the profession-cantons pages the rule left out are `missing`, so that family
+    // regresses; orphan-landings, whose bridges are all in dist, no longer shares its fate (the receipt is
+    // read per family: one family's missing page does not void the others)
     const withoutReceipts = buildSitemapFamilyBridgeEvidence({ previousSnapshot, currentSnapshot, distDir });
     const broken = evaluateSitemapFamilyCoverage(previousSnapshot, currentSnapshot, { version: 1, decreases: [] }, withoutReceipts);
-    expect(broken.regressions.map(({ family }: { family: string }) => family)).toContain('orphan-landings');
+    expect(broken.regressions.map(({ family }: { family: string }) => family)).toEqual(['profession-cantons']);
+    expect(broken.churn.map(({ family }: { family: string }) => family)).toContain('orphan-landings');
   });
 });
 

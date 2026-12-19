@@ -1,8 +1,9 @@
 // Harness for the locale-router equivalence + subrequest-budget tests (F16).
 //
-// It drives two instances of the Worker (the pre-F16 snapshot kept under
-// tests/fixtures/locale-router-baseline-pre-f16 and the live module) against the
-// SAME deterministic fake network, and returns what a client could observe:
+// It drives instances of the Worker (the live module; the frozen pre-F16
+// snapshot it used to compare against was removed, see
+// tests/locale-router-f16-memo-equivalence.test.ts) against a
+// deterministic fake network, and returns what a client could observe:
 // status, every header and a SHA-256 of the body, plus the list of `fetch`
 // calls the Worker made. Runnable with plain node (no vitest needed).
 //

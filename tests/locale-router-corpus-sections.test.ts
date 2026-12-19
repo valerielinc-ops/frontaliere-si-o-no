@@ -272,8 +272,9 @@ describe('FAIL-CLOSED: nothing changes until the registry declares a section liv
       const res = await get(p);
       expect(res.status).toBe(404);
       expect(await answeredBy(res)).toBe(host);
-      // Same 404 Cache-Control the locale shard always stamped.
-      expect(res.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=7200');
+      // Same 404 Cache-Control the locale shard always stamped (5 min since
+      // the job negative TTL; see locale-router-job-negative-ttl.test.ts).
+      expect(res.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=300');
     }
   });
 

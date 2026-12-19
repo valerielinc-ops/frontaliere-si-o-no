@@ -1,30 +1,15 @@
 /**
  * F16: per-request memo of the locale-router 404 recovery chain.
  *
- * The pre-F16 Worker (frozen under tests/fixtures/locale-router-baseline-pre-f16)
- * and the live module run against the same fake network. For a fixed set of
- * requests the client-visible answer must be identical: status, every header and
- * the body hash, errors included, and the structured logs of the failure paths.
- * A second table pins the number of `fetch` subrequests per scenario with a
- * ceiling, before (frozen) and after. The shared harness is
+ * The one-off old-versus-new comparison against the frozen pre-F16 Worker was
+ * removed when a PR changed the Cache-Control of the job 404 chain on purpose
+ * (job negative TTL, see tests/locale-router-job-negative-ttl.test.ts), as its
+ * own header prescribed. What stays in force is the `fetch` ceiling per
+ * scenario against the live Worker, and the memo and request-profile tests at
+ * the bottom of this file. The shared harness is
  * tests/helpers/locale-router-equivalence.mjs.
- *
- * LIFETIME OF THE OLD-VERSUS-NEW COMPARISON. The snapshot proves ONCE that the F16
- * refactor changed no response. It is not a standing contract. When a future PR
- * changes a response of the 404 chain ON PURPOSE (a status, a header, a redirect
- * target, the body), the first describe block below and the whole snapshot
- * directory are expected to fail: DELETE them (this describe block, the
- * `baseline` import, the directory tests/fixtures/locale-router-baseline-pre-f16
- * and the old-Worker assertions of the budget table), do not update the snapshot
- * to match the new behaviour. What stays in force afterwards is the `fetch`
- * ceilings of the budget table (against the live Worker alone) and the memo and
- * request-profile tests at the bottom of this file, which do not depend on the
- * snapshot.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore — plain JS Worker snapshot, no type declarations.
-import * as baseline from './fixtures/locale-router-baseline-pre-f16/locale-router.js';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain JS Worker module, no type declarations.
 import * as live from '../infra/cloudflare-worker/locale-router.js';
@@ -40,31 +25,10 @@ afterEach(() => {
   while (sessions.length) sessions.pop()?.close();
 });
 
-describe('F16 equivalence: pre-F16 Worker vs live Worker', () => {
-  // Public config has its own response contract in public-config-edge-cache.test.ts.
-  const equivalentScenarios = SCENARIOS.filter(([name]: [string]) => name !== 'public config');
-  it.each(equivalentScenarios.map((scenario: [string]) => [scenario[0], scenario]))(
-    '%s: same status, headers, body and failure logs (cold, repeated, warm isolate)',
-    async (_name: string, scenario: unknown) => {
-      const before = await runScenario(baseline, scenario, { repeat: 2 });
-      const after = await runScenario(live, scenario, { repeat: 2 });
-      for (const attempt of [0, 1]) {
-        expect(after.results[attempt].observed).toEqual(before.results[attempt].observed);
-        expect(after.results[attempt].logs).toEqual(before.results[attempt].logs);
-      }
-      const beforeWarm = await runScenario(baseline, scenario, { warmupPath: WARMUP_PATH });
-      const afterWarm = await runScenario(live, scenario, { warmupPath: WARMUP_PATH });
-      expect(afterWarm.results[0].observed).toEqual(beforeWarm.results[0].observed);
-      expect(afterWarm.results[0].logs).toEqual(beforeWarm.results[0].logs);
-    },
-  );
-});
-
 // [scenario, before cold, ceiling cold, before warm, ceiling warm]. "Before"
-// counts are what the frozen Worker does today (asserted exactly, so the table
-// cannot drift from the snapshot); the ceilings are the budget of the live
-// Worker. "Warm" = the same isolate has already served another URL of the
-// same 404 chain.
+// counts are what the pre-F16 Worker did (historic upper bound, no longer
+// measured); the ceilings are the budget of the live Worker. "Warm" = the same
+// isolate has already served another URL of the same 404 chain.
 const FETCH_BUDGET: Array<[string, number, number, number, number]> = [
   ['active job, Zurich en', 2, 2, 1, 1],
   ['active job, Ticino it', 2, 2, 1, 1],
@@ -113,7 +77,7 @@ describe('F16 subrequest budget per scenario', () => {
     );
   });
 
-  it.each(FETCH_BUDGET)('%s: before %i/%i, live at most %i cold and %i warm', async (
+  it.each(FETCH_BUDGET)('%s: historic %i/%i, live at most %i cold and %i warm', async (
     name: string,
     beforeCold: number,
     ceilingCold: number,
@@ -121,10 +85,6 @@ describe('F16 subrequest budget per scenario', () => {
     ceilingWarm: number,
   ) => {
     const scenario = SCENARIOS.find((candidate: [string]) => candidate[0] === name);
-    const frozenCold = (await runScenario(baseline, scenario)).results[0].fetches.length;
-    const frozenWarm = (await runScenario(baseline, scenario, { warmupPath: WARMUP_PATH })).results[0].fetches.length;
-    expect([frozenCold, frozenWarm]).toEqual([beforeCold, beforeWarm]);
-
     const liveCold = (await runScenario(live, scenario)).results[0].fetches.length;
     const liveWarm = (await runScenario(live, scenario, { warmupPath: WARMUP_PATH })).results[0].fetches.length;
     expect(liveCold).toBeLessThanOrEqual(ceilingCold);
@@ -142,7 +102,6 @@ describe('F16 subrequest budget per scenario', () => {
       sessions.pop();
       return fetches.filter((call: string) => call.includes('/job-canon/releases/')).length;
     };
-    expect(await mapReads(baseline)).toBe(2);
     expect(await mapReads(live)).toBe(1);
   });
 
