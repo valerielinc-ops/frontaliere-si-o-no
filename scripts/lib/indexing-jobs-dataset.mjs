@@ -185,12 +185,16 @@ export function parseJobSeed(html) {
  */
 export function pageCanonicalHref(html) {
   for (const [tag] of String(html).matchAll(/<link\b[^>]*>/gi)) {
-    const attr = (name) => {
-      const m = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i').exec(tag);
-      return m ? decodeHtmlText(m[1] ?? m[2] ?? m[3] ?? '') : null;
-    };
-    const rel = attr('rel');
-    if (rel && rel.toLowerCase().split(/\s+/).includes('canonical')) return attr('href');
+    // Whole attribute names, first occurrence wins (as in an HTML parser):
+    // `data-rel` / `data-href` are other attributes, and a value that contains
+    // ` rel=` is not one.
+    const attrs = new Map();
+    for (const m of tag.slice(5).matchAll(/([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) {
+      const name = m[1].toLowerCase();
+      if (!attrs.has(name)) attrs.set(name, decodeHtmlText(m[2] ?? m[3] ?? m[4] ?? ''));
+    }
+    const rel = attrs.get('rel');
+    if (rel && rel.toLowerCase().split(/\s+/).includes('canonical')) return attrs.get('href') ?? null;
   }
   return null;
 }

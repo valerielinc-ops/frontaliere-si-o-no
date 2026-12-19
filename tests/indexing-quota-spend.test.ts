@@ -217,6 +217,11 @@ describe('the page to notify is self-canonical', () => {
     expect(pageCanonicalHref(`<link href=${url} rel="canonical">`)).toBe(url);
     expect(pageCanonicalHref(`<link rel=alternate hreflang=de href="${url}">`)).toBeNull();
     expect(pageCanonicalHref('<head></head>')).toBeNull();
+    // Other attributes that merely end in `rel`/`href` are not the canonical link.
+    expect(pageCanonicalHref(`<link data-rel="canonical" data-href="https://evil.example/"><link rel="canonical" href="${url}">`)).toBe(url);
+    expect(pageCanonicalHref(`<link title="x rel=canonical" href="https://evil.example/"><link rel=canonical href="${url}">`)).toBe(url);
+    expect(pageCanonicalHref(`<link rel=canonical data-href="https://evil.example/" href=${url}>`)).toBe(url);
+    expect(pageCanonicalHref(`<link rel="alternate canonical" href="${url}" />`)).toBe(url);
   });
 
   it('accepts a self-canonical page, also when the canonical differs only by the trailing slash', () => {
