@@ -9,6 +9,33 @@ import YAML from 'yaml';
 // sparse checkout of the publisher workflows carries a bounded retry.
 const WORKFLOWS = ['deploy-publish.yml', 'post-deploy-validate-dist.yml'];
 
+// Worst case of one sparse checkout: the 300 s the action can hang, the wait of 10 s,
+// a round of 60 s fetch + 90 s checkout, the wait of 30 s and a second round.
+const CHECKOUT_WORST_CASE_SECONDS = 300 + 10 + (60 + 90) + 30 + (60 + 90);
+
+// Longest measured time (s) of everything except the checkout steps, per job, over
+// the last seven publish runs 50381675712 .. 50517999901 (19-12-2026, three of them red).
+// `recover-legacy-publish-contract` was skipped in all seven: 300 s is an assumption for
+// its single node call, not a measurement.
+const MEASURED_WORK_SECONDS: Record<string, number> = {
+  'validate-source-build': 200,
+  'resolve-publish-plan': 242,
+  'recover-legacy-publish-contract': 300,
+  'resolve-publish-receipts': 31,
+  'preflight-section-tree-layouts': 25,
+  'push-it-shard-groups': 814,
+  'publish-nonit-shards': 6222,
+  'commit-it-dist-history': 197,
+  'resolve-nonit-publish': 18,
+  deploy: 67,
+  'report-failure': 15,
+  'fast-gate': 82,
+  'validate-dist-report': 20,
+};
+
+// timeout >= retry budget of every sparse checkout + twice the longest measured work + 300 s.
+const requiredSeconds = (checkouts: number, measured: number) => checkouts * CHECKOUT_WORST_CASE_SECONDS + 2 * measured + 300;
+
 function sparseCheckouts(file: string) {
   const workflow = YAML.parse(readFileSync(resolve(import.meta.dirname, '../.github/workflows', file), 'utf8')) as any;
   const rows: Array<{ job: string; step: any; next: any; minutes: number }> = [];
@@ -48,9 +75,17 @@ describe.each(WORKFLOWS)('%s: sparse checkouts survive a hung partial-clone fetc
     // the end of the retry is a failure, never a pass
     expect(run.trim().endsWith('exit 1')).toBe(true);
     expect(next['continue-on-error']).toBeUndefined();
-    // the job outlives the whole budget: the 300 s the action can hang, both waits,
-    // both rounds (60 s fetch + 90 s checkout each) and two minutes of remaining work
-    expect(minutes * 60).toBeGreaterThanOrEqual(300 + 10 + (60 + 90) + 30 + (60 + 90) + 120);
+  });
+
+  it('gives every job with sparse checkouts a timeout above the retry budget plus the measured work', () => {
+    const perJob = new Map<string, number>();
+    for (const { job } of rows) perJob.set(job, (perJob.get(job) ?? 0) + 1);
+    for (const [job, checkouts] of perJob) {
+      const measured = MEASURED_WORK_SECONDS[job];
+      expect(measured, `${job}: measure the steps after the checkout on the latest green runs and add them to MEASURED_WORK_SECONDS`).toBeTypeOf('number');
+      const minutes = rows.find((row) => row.job === job)!.minutes;
+      expect(minutes * 60, job).toBeGreaterThanOrEqual(requiredSeconds(checkouts, measured));
+    }
   });
 
   it('keeps the checkout ids unique inside each job', () => {
