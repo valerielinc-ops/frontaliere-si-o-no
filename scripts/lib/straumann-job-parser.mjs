@@ -19,6 +19,7 @@ import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { fetchPostWidgetWithAntiBotHardening } from './pastahr-widget-client.mjs';
 import { extractJsonLd, selectDetailStructuredRecords } from './prospector/extract.mjs';
 import { isExplicitlyForeign } from './prospector/location-evidence.mjs';
+import { classifyCountryValue } from './prospector/country-inventory.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -168,8 +169,10 @@ async function fetchJobListings() {
 
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
   const listings = [];
+  const seenJobIds = new Set();
   const PAGE = 10;
-  const MAX_PAGES = 50; // safety cap (Switzerland count ~10; total global ~216)
+  const MAX_PAGES = 50;
+  let totalHits = null;
 
   for (let page = 0; page < MAX_PAGES; page++) {
     const from = page * PAGE;
@@ -187,16 +190,50 @@ async function fetchJobListings() {
       },
     );
 
-    const jobs = data?.refineSearch?.data?.jobs;
-    if (!Array.isArray(jobs) || jobs.length === 0) break;
+    const refine = data?.refineSearch;
+    const jobs = refine?.data?.jobs;
+    const parsedTotal = Number(refine?.totalHits);
+    if (!Array.isArray(jobs)
+      || refine?.totalHits == null
+      || String(refine.totalHits).trim() === ''
+      || !Number.isSafeInteger(parsedTotal)
+      || parsedTotal < 0) {
+      throw new Error('Straumann widget returned an incomplete jobs/totalHits response');
+    }
+    if (totalHits === null) {
+      totalHits = parsedTotal;
+      if (Math.ceil(totalHits / PAGE) > MAX_PAGES) {
+        throw new Error(`Straumann widget totalHits=${totalHits} exceeds the complete snapshot limit of ${MAX_PAGES * PAGE}`);
+      }
+    } else if (parsedTotal !== totalHits) {
+      throw new Error(`Straumann widget totalHits changed during pagination (${totalHits} -> ${parsedTotal})`);
+    }
+    const expectedPageSize = Math.min(PAGE, Math.max(0, totalHits - from));
+    if (jobs.length !== expectedPageSize) {
+      throw new Error(`Straumann widget page ${page + 1} returned ${jobs.length} rows; expected ${expectedPageSize} to cover totalHits=${totalHits}`);
+    }
+    if (expectedPageSize === 0) break;
 
     for (const job of jobs) {
-      // Post-filter: a multi-location job can leak a foreign country into the set.
-      const country = job.country || '';
+      const country = normalizeSpace(job.country || '');
       const cityStateCountry = job.cityStateCountry || '';
-      const isCh =
-        country === 'Switzerland' || /Switzerland\s*$/i.test(cityStateCountry);
-      if (!isCh) continue;
+      const countryClass = classifyCountryValue(country);
+      const isCh = countryClass === 'CH' || /(?:^|[,;|])\s*Switzerland\s*$/i.test(cityStateCountry);
+      const explicitlyForeign = countryClass === 'foreign' || isExplicitlyForeign(cityStateCountry, country);
+      if (isCh && explicitlyForeign) {
+        throw new Error(`Straumann widget row has conflicting Swiss/foreign country evidence (${job.jobId || job.reqId || 'missing ID'})`);
+      }
+      if (explicitlyForeign) continue;
+      if (!isCh) {
+        throw new Error(`Straumann widget row has unknown country evidence (${job.jobId || job.reqId || 'missing ID'})`);
+      }
+      const jobId = String(job.jobId || job.reqId || '').trim();
+      const title = normalizeSpace(job.title || '');
+      if (!jobId || title.length < 3) {
+        throw new Error('Straumann widget returned a Swiss row without a stable job ID or valid title');
+      }
+      if (seenJobIds.has(jobId)) throw new Error(`Straumann widget duplicated job ID ${jobId} across pages`);
+      seenJobIds.add(jobId);
 
       const location =
         job.city ||
@@ -205,11 +242,11 @@ async function fetchJobListings() {
         '';
 
       listings.push({
-        title: job.title || '',
+        title,
         location,
         city: job.city || '',
         state: job.state || '',
-        url: buildJobUrl(job),
+        url: buildJobUrl({ ...job, jobId }),
         postedAt: job.postedDate || '',
         description: job.descriptionTeaser || '',
         category: job.category || '',
@@ -218,7 +255,10 @@ async function fetchJobListings() {
       });
     }
 
-    if (jobs.length < PAGE) break;
+    if (from + jobs.length >= totalHits) return listings;
+    if (page === MAX_PAGES - 1) {
+      throw new Error(`Straumann widget pagination stopped at ${from + jobs.length}/${totalHits} rows`);
+    }
   }
 
   return listings;
@@ -253,14 +293,15 @@ export function parseStraumannDetailHtml(html = '', pageUrl = '', recordTitle = 
 
 async function fetchStraumannDetail(url, recordTitle) {
   if (!url || !/^https?:\/\//.test(url)) {
-    return { description: '', location: '', postalCode: '', explicitlyForeign: false };
+    throw new Error(`Straumann listing "${recordTitle}" has no valid detail URL`);
   }
   try {
     const html = await fetchHtml(url, { timeoutMs: 15000 });
-    if (!html) return { description: '', location: '', postalCode: '', explicitlyForeign: false };
+    if (!html) throw new Error('empty detail response');
     return parseStraumannDetailHtml(html, url, recordTitle);
-  } catch { /* network/timeout → caller falls back to the teaser */ }
-  return { description: '', location: '', postalCode: '', explicitlyForeign: false };
+  } catch (error) {
+    throw new Error(`Straumann detail fetch failed for "${recordTitle}" (${url}): ${error?.message || error}`, { cause: error });
+  }
 }
 
 /**
@@ -283,11 +324,14 @@ export async function fetchAllStraumannJobs() {
   console.log(`  📋 Listings found: ${listings.length}`);
 
   const jobs = [];
+  let explicitForeignDetails = 0;
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3 || !listing.url) {
+      throw new Error(`Straumann source snapshot contains a listing without a valid title/detail URL (${listing.url || '(missing URL)'})`);
+    }
 
-    const publicUrl = listing.url || CAREER_URL;
+    const publicUrl = listing.url;
     // The Phenom listing only carries a short `descriptionTeaser`; fetch the FULL
     // schema.org JobPosting description from the detail page (verified ~400 words)
     // so jobs aren't thin → boilerplate-padded → boilerplate-guard failures.
@@ -297,15 +341,22 @@ export async function fetchAllStraumannJobs() {
     // authoritative record: never turn an explicit Madrid/Spain vacancy into
     // Basel through the employer-HQ fallback.
     if (detail.explicitlyForeign) {
-      console.warn(`  ⚠️ Skipping foreign detail leaked by the Switzerland facet: ${publicUrl}`);
+      explicitForeignDetails += 1;
+      console.log(`  ⏭️ Excluding detail explicitly located outside Switzerland: ${publicUrl}`);
       continue;
     }
-    const location = detail.location || normalizeSpace(listing.location || listing.city || '') || HQ.city;
-    const canton = inferSwissTargetCanton(location) || HQ.canton;
-    const descriptionHtml = detail.description || listing.description || '';
+    const location = detail.location || normalizeSpace(listing.location || listing.city || '');
+    const canton = inferSwissTargetCanton(location);
+    if (!location || !canton) {
+      throw new Error(`Straumann detail has no source-backed Swiss canton for "${title}" (${publicUrl})`);
+    }
+    const descriptionHtml = detail.description || '';
     const descriptionText = normalizeSpace(stripHtml(descriptionHtml));
+    if (!meetsSourceBodyFloor(descriptionText)) {
+      throw new Error(`Straumann detail body is missing or incomplete for "${title}" (${publicUrl})`);
+    }
 
-    const sourceLang = detectLang(descriptionText || title, 'en');
+    const sourceLang = detectLang(descriptionText, 'en');
     const jobSlug = slugify(`${title} straumann ch`);
     const idSeed = listing.jobReqId ? `straumann-${listing.jobReqId}` : publicUrl;
     const urlHash = createHash('sha1').update(idSeed).digest('hex').slice(0, 12);
@@ -314,7 +365,7 @@ export async function fetchAllStraumannJobs() {
     // <place> (CH)." line in place of a missing body. A body under the common
     // 50-word floor gives no description (the shared pipeline's thin-source
     // path).
-    const description = meetsSourceBodyFloor(descriptionText) ? descriptionText : '';
+    const description = descriptionText;
 
     const job = {
       // ── Required fields ──
@@ -357,6 +408,9 @@ export async function fetchAllStraumannJobs() {
     jobs.push(job);
   }
 
+  if (jobs.length + explicitForeignDetails !== listings.length) {
+    throw new Error(`Straumann detail snapshot accounted for ${jobs.length + explicitForeignDetails}/${listings.length} Swiss facet listings`);
+  }
   console.log(`\n📋 Total Straumann jobs discovered: ${jobs.length}`);
   return jobs;
 }
