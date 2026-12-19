@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bindingDiagnosticInputs, formPostingMatch, portalStopDiagnosticsFrom, stopReportFrom } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { bindingDiagnosticInputs, formPostingMatch, portalCtaDiagnosticCounts, portalStopDiagnosticsFrom, retainPortalNavigationDiagnostics, stopReportFrom } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { redactStopReport, sanitizePortalStopDiagnostics, stopIssue } from '../scripts/assisted-application/lib/portal/stop-report.mjs';
 
 // Synthetic SuccessFactors session form of a city posting (public posting data, no candidate data).
@@ -74,6 +74,27 @@ describe('binding diagnostics of a form mismatch', () => {
 describe('public stop report', () => {
   const seen = { buttons: [{ text: 'Bewerben' }], fields: [], errors: [] };
 
+  it('retains the last CTA diagnostics when reopening stops before another navigation report', () => {
+    const previous = { ctaHop: 3, ctaPhase: 'entry_selection', ctaCandidateCount: 2 };
+    const next = { ctaHop: 4, ctaPhase: 'after_click', ctaCandidateCount: 1 };
+
+    expect(retainPortalNavigationDiagnostics(undefined, previous)).toBe(previous);
+    expect(retainPortalNavigationDiagnostics(null, previous)).toBe(previous);
+    expect(retainPortalNavigationDiagnostics(next, previous)).toBe(next);
+  });
+
+  it('partitions overlapping owned and employer-conflict CTAs without double subtraction', () => {
+    const conflictedOwned = { id: 'route-bound-conflict' };
+    const owned = { id: 'route-bound' };
+    const ambiguous = { id: 'unknown' };
+
+    expect(portalCtaDiagnosticCounts({
+      controls: [conflictedOwned, owned, ambiguous],
+      ownedEntries: [conflictedOwned, owned],
+      conflictingEntries: new Set([conflictedOwned]),
+    })).toEqual({ candidateCount: 3, ownedCount: 1, conflictCount: 1, ambiguousCount: 1 });
+  });
+
   it('keeps stale posting matches unknown when the current application route is not source-bound', () => {
     const unrelatedUrl = 'https://career2.successfactors.eu/portalcareer?section=profile';
     const snapshot = { url: unrelatedUrl, title: '', heading: '', text: '', fields: [], buttons: [], links: [], errors: [] };
@@ -106,6 +127,29 @@ describe('public stop report', () => {
       applyUrl,
       postingUrl,
       applicationEntryUrl: applyUrl,
+      sourceProtocol: 'successfactors',
+      postingEntryProven: true,
+      applicationEntryProven: true,
+      cta: { postClickObserved: true },
+    });
+
+    expect(diagnostics).toMatchObject({
+      routeClass: 'application', postingOwnership: 'bound', postClickTarget: 'bound_application', postClickObserved: true,
+    });
+  });
+
+  it('binds a proven non-Workday entry when its route differs from applyUrl', () => {
+    const applicationEntryUrl = 'https://career2.successfactors.eu/portalcareer?session=synthetic';
+    expect(applicationEntryUrl).not.toBe(applyUrl);
+    const snapshot = { url: applicationEntryUrl, title: '', heading: '', text: '', fields: [], buttons: [], links: [], errors: [] };
+    const diagnostics = portalStopDiagnosticsFrom({
+      url: applicationEntryUrl,
+      reason: 'application_stage_unknown',
+      snapshot,
+      evidence: { postingMatch: 'match' },
+      applyUrl,
+      postingUrl,
+      applicationEntryUrl,
       sourceProtocol: 'successfactors',
       postingEntryProven: true,
       applicationEntryProven: true,
