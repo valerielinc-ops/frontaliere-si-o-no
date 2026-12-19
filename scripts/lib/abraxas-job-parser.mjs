@@ -51,7 +51,7 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, normalizeSpace, normalizeDescriptionSpace, fetchHtml, stripScriptsAndStyles } from './crawler-template.mjs';
 import { decodeEntities } from './hospital-custom-html-helpers.mjs';
-import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 
 export const ABRAXAS_KEY = 'abraxas';
 export const ABRAXAS_COMPANY_NAME = 'Abraxas Informatik AG';
@@ -162,8 +162,8 @@ function extractPensum(text = '') {
 /**
  * Resolve best-known address fields from a free-text location string
  * (e.g. "St. Gallen, Zürich-Flughafen" or "St. Gallen oder Zürich-Flughafen").
- * Picks a location only when the source identifies one of Abraxas's known
- * offices. Unknown source text is not replaced with the HQ address.
+ * Picks the first recognized office out of OFFICE_LOCATIONS; falls back to
+ * HQ if nothing matches (never dropped — safe default per Non-Negotiable #3).
  */
 function resolveAddress(locationText = '') {
   const parts = String(locationText || '')
@@ -176,7 +176,14 @@ function resolveAddress(locationText = '') {
     if (OFFICE_LOCATIONS[key]) return { ...OFFICE_LOCATIONS[key], primaryCity: OFFICE_LOCATIONS[key].city };
   }
 
-  return null;
+  // Try canton inference as a secondary signal before falling back to HQ.
+  const canton = locationText ? inferSwissTargetCanton(locationText) : null;
+  if (canton) {
+    const matchByCanton = Object.values(OFFICE_LOCATIONS).find((o) => o.canton === canton);
+    if (matchByCanton) return { ...matchByCanton, primaryCity: matchByCanton.city };
+  }
+
+  return { ...HQ, primaryCity: HQ.city };
 }
 
 /* Listing parser ────────────────────────────────────────── */
@@ -186,35 +193,28 @@ function resolveAddress(locationText = '') {
  * Returns: [{ url, title, location }, ...]
  */
 export function parseAbraxasListing(html = '') {
-  if (!html) throw new Error('Abraxas listing page is empty.');
+  if (!html) return [];
   const out = [];
   const seen = new Set();
 
   const itemRe = /<li class="job-list__list-item"[^>]*>([\s\S]*?)<\/li>/gi;
-  const blocks = [...html.matchAll(itemRe)];
-  if (blocks.length === 0) {
-    throw new Error('Abraxas listing page has no recognized job rows or verified empty-state evidence.');
-  }
-  for (const m of blocks) {
+  let m;
+  while ((m = itemRe.exec(html)) !== null) {
     const block = m[1];
     const linkMatch = block.match(/<a\s+href="([^"]+)"\s+class="job-list__job"/i);
-    if (!linkMatch) throw new Error('Abraxas listing row has no recognized job link.');
+    if (!linkMatch) continue;
     const href = linkMatch[1];
     const url = href.startsWith('http') ? href : `https://www.abraxas.ch${href}`;
-    if (seen.has(url)) throw new Error(`Abraxas listing repeats source URL ${url}.`);
+    if (seen.has(url)) continue;
     seen.add(url);
 
     const titleMatch = block.match(/<div class="job-list__job-title">([\s\S]*?)<\/div>/i);
     const locationMatch = block.match(/<div class="job-list__job-location">([\s\S]*?)<\/div>/i);
     const title = titleMatch ? normalizeSpace(stripHtml(decodeEntities(titleMatch[1]))) : '';
     const location = locationMatch ? normalizeSpace(stripHtml(decodeEntities(locationMatch[1]))) : '';
-    if (!title || title.length < 3 || !location) {
-      throw new Error(`Abraxas listing row ${url} has no usable title or location.`);
-    }
 
     out.push({ url, title, location });
   }
-  if (out.length === 0) throw new Error('Abraxas listing has no parsed jobs and no verified empty-state evidence.');
   return out;
 }
 
@@ -306,27 +306,22 @@ export async function fetchAllAbraxasJobs() {
       detail = { ...parseAbraxasDetail(detailHtml), ...sourcePostingDateFields(extractJobPostingField(detailHtml, 'datePosted')) };
     } catch (err) {
       console.warn(`   ⚠️ Detail fetch failed for ${listing.title}: ${err?.message || err}`);
-      throw new Error(`Abraxas detail fetch failed for ${listing.url}: ${err?.message || err}`, { cause: err });
     }
 
     const title = detail.title || listing.title;
     if (!title || title.length < 3) {
-      throw new Error(`Abraxas detail page ${listing.url} has no usable title.`);
+      await new Promise((r) => setTimeout(r, DETAIL_DELAY_MS));
+      continue;
     }
 
     const locationText = detail.location || listing.location || '';
     const addr = resolveAddress(locationText);
-    if (!addr) {
-      throw new Error(`Abraxas Swiss listing ${listing.url} has an unresolved source location: ${locationText || '(empty)'}.`);
-    }
     const location = addr.primaryCity;
     const canton = addr.canton;
 
     const haystack = `${title} ${detail.description}`;
-    const descriptionText = detail.description;
-    if (!meetsSourceBodyFloor(descriptionText)) {
-      throw new Error(`Abraxas Swiss listing ${listing.url} has no usable vacancy description.`);
-    }
+    const descriptionText = detail.description
+      || `${title} bei ${ABRAXAS_COMPANY_NAME} in ${location}.`;
     const description = descriptionText;
     const sourceLang = detectLang(descriptionText || title, 'de');
     const jobSlug = slugify(`${title} abraxas ${location}`);

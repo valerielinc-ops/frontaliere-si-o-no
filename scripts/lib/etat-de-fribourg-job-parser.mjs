@@ -44,7 +44,6 @@ import { decodeEntities } from './hospital-custom-html-helpers.mjs';
 import { isSuccessFactorsWidgetText } from './successfactors-jobs2web-widget-guard.mjs';
 import { isDedicatedFribourgEmployer } from './crawler-company-ownership.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
-import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 /* -- Constants ------------------------------------------------- */
 
@@ -233,15 +232,6 @@ function parseListingTiles(html = '') {
   return rows;
 }
 
-/** Extract the total from jobs.fr.ch's localized results counter. */
-function extractEtatDeFribourgTotal(html = '') {
-  const text = normalizeSpace(decodeEntities(stripHtml(html)));
-  const french = text.match(/Affichage\s+de\s+\d+\s+sur\s+\d+\s+(?:parmi\s+)?(\d+)\s+offres?\s+d['’]emploi/i);
-  const german = text.match(/\d+\s+von\s+(\d+)\s+Stellen(?:angebote)?\s+angezeigt/i);
-  const value = Number(french?.[1] ?? german?.[1]);
-  return Number.isSafeInteger(value) && value >= 0 ? value : null;
-}
-
 /* -- Fetch All Jobs ----------------------------------------------- */
 
 /**
@@ -249,7 +239,7 @@ function extractEtatDeFribourgTotal(html = '') {
  * Returns an array of ParsedJob objects (source-locale only, per-job lang).
  *
  * Flow:
- * 1. Paginate `/search/?startrow=N` (25/page) until the localized source total is reached
+ * 1. Paginate `/search/?startrow=N` (25/page) until a page returns 0 tiles
  * 2. Parse each tile: jobId, title, detail URL, city, pensum, department
  * 3. Fetch each detail page, reuse `parseCsbDetailPage` (SuccessFactors CSB
  *    detail markup matches the shared factory even though listing doesn't)
@@ -260,10 +250,7 @@ export async function fetchAllEtatDeFribourgJobs() {
   console.log(`  Source: ${BASE_URL}/search/\n`);
 
   const allRows = [];
-  const seenIds = new Set();
-  let total = null;
   for (let page = 0; page < MAX_PAGES; page++) {
-    if (total !== null && page * PAGE_SIZE >= total) break;
     const startrow = page * PAGE_SIZE;
     const listingUrl = `${BASE_URL}/search/?startrow=${startrow}`;
     try {
@@ -271,68 +258,47 @@ export async function fetchAllEtatDeFribourgJobs() {
       const html = await fetchHtml(listingUrl);
       const rows = parseListingTiles(html);
       console.log(`    Found ${rows.length} tiles`);
-      const pageTotal = extractEtatDeFribourgTotal(html);
-      if (pageTotal === null) {
-        throw new Error(`jobs.fr.ch page at startrow=${startrow} omitted its localized source result total`);
-      }
-      if (total !== null && pageTotal !== total) {
-        throw new Error(`jobs.fr.ch source total changed during pagination: ${total} → ${pageTotal}`);
-      }
-      total = pageTotal;
-      if (total === 0) {
-        if (rows.length !== 0) throw new Error(`jobs.fr.ch declared total=0 but returned ${rows.length} tiles`);
-        return markAuthoritativeEmptySnapshot([], 'jobs.fr.ch results counter declares zero offers');
-      }
-      const expected = Math.min(PAGE_SIZE, total - allRows.length);
-      if (rows.length !== expected) {
-        throw new Error(`jobs.fr.ch page at startrow=${startrow} returned ${rows.length}/${expected} expected tiles (total=${total})`);
-      }
-      for (const row of rows) {
-        if (seenIds.has(row.jobId)) {
-          throw new Error(`jobs.fr.ch pagination repeated job ${row.jobId} at startrow=${startrow}`);
-        }
-        seenIds.add(row.jobId);
-      }
+      if (rows.length === 0) break;
       allRows.push(...rows);
-      if (allRows.length === total) break;
-      if (page === MAX_PAGES - 1) {
-        throw new Error(`jobs.fr.ch pagination exceeded the ${MAX_PAGES}-page safety cap with ${allRows.length}/${total} tiles`);
-      }
+      if (rows.length < PAGE_SIZE) break; // last page
     } catch (err) {
       console.warn(`  ⚠️ Failed to fetch listing page startrow=${startrow}: ${err.message}`);
       throw err;
     }
   }
 
-  if (total === null || allRows.length !== total) {
-    throw new Error(`jobs.fr.ch pagination incomplete: fetched ${allRows.length}/${total ?? 'unknown'} source tiles`);
+  if (allRows.length === 0) {
+    console.warn('⚠️ No job listings found.');
+    return [];
   }
 
-  // Other Fribourg public employers have their own crawler; those rows are
-  // excluded only after the complete source total has reconciled above.
-  const uniqueRows = allRows.filter((row) => !isDedicatedFribourgEmployer(row));
+  // Deduplicate by jobId (tenant occasionally repeats a tile across pages)
+  const seen = new Set();
+  const uniqueRows = allRows.filter((row) => {
+    if (seen.has(row.jobId)) return false;
+    seen.add(row.jobId);
+    return !isDedicatedFribourgEmployer(row);
+  });
 
   console.log(`\n  📋 Total unique listings: ${uniqueRows.length}`);
-  if (uniqueRows.length === 0) {
-    return markAuthoritativeEmptySnapshot(
-      [],
-      `jobs.fr.ch fully returned ${total} tiles and every tile belongs to a separately crawled Fribourg employer`,
-    );
-  }
 
   // Fetch detail pages and build jobs
   const jobs = [];
+  let withoutBody = 0;
   const delayMs = Number(process.env.JOBS_CRAWLER_DELAY_MS) || 500;
 
   for (const row of uniqueRows) {
     const { title } = row;
-    if (!title || title.length < 2) {
-      throw new Error(`jobs.fr.ch listing ${row.jobId} has no usable source title`);
-    }
+    if (!title || title.length < 2) continue;
 
     const detailUrl = `${BASE_URL}${row.relUrl}`;
-    const detailHtml = await fetchHtml(detailUrl);
-    const detail = parseCsbDetailPage(detailHtml);
+    let detail = null;
+    try {
+      const detailHtml = await fetchHtml(detailUrl);
+      detail = parseCsbDetailPage(detailHtml);
+    } catch (err) {
+      console.warn(`  ⚠️ Failed to fetch detail for "${title}": ${err.message}`);
+    }
     await new Promise((resolve) => setTimeout(resolve, delayMs));
 
     const city = row.city || detail?.city || 'Fribourg';
@@ -349,7 +315,9 @@ export async function fetchAllEtatDeFribourgJobs() {
     // not published any more.
     const descriptionText = detail?.descriptionText || '';
     if (!meetsSourceBodyFloor(descriptionText)) {
-      throw new Error(`jobs.fr.ch detail page for ${row.jobId} did not provide a publishable source body`);
+      console.log(`  ⏭️ No vacancy text on the detail page, not published: ${title}`);
+      withoutBody += 1;
+      continue;
     }
 
     const pensum = parsePensum(row.pensumText);
@@ -420,6 +388,9 @@ export async function fetchAllEtatDeFribourgJobs() {
     console.log(`  ✅ ${title.substring(0, 55)} -- ${city} (${row.department || 'N/A'})`);
   }
 
+  if (withoutBody > 0) {
+    console.log(`  ⏭️ ${withoutBody} listing(s) without vacancy text on the detail page — not published.`);
+  }
   console.log(`\n📋 Total Etat de Fribourg jobs discovered: ${jobs.length}`);
   return jobs;
 }

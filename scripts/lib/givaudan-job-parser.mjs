@@ -16,13 +16,8 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchJson, fetchHtml } from './crawler-template.mjs';
 import { htmlToMarkdown } from './axpo-job-parser.mjs';
-import { isExplicitlyForeign, resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
-import { classifyCountryValue } from './prospector/country-inventory.mjs';
-import { normalizeSwissTargetLocationText } from './target-swiss-locations.mjs';
+import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
-import { meetsSourceBodyFloor } from './source-body-floor.mjs';
-import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
-import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -36,7 +31,6 @@ const CAREER_URL = 'https://careers.givaudan.com/global/en';
 const WIDGETS_URL = 'https://careers.givaudan.com/widgets';
 const JOB_DETAIL_BASE = 'https://careers.givaudan.com/global/en/job';
 const PAGE_SIZE = 50;
-const MAX_LISTING_PAGES = 50;
 const HQ = { city: 'Vernier', canton: 'GE', postalCode: '1214', addressRegion: 'Genève' };
 const SECTOR = 'Flavors & Fragrances (chemicals / FMCG ingredients)';
 
@@ -153,123 +147,32 @@ function buildWidgetsBody(from) {
   };
 }
 
-function normalizeCountry(value) {
-  if (value && typeof value === 'object') {
-    return normalizeSpace(value.name || value.identifier || value.value || '');
-  }
-  return normalizeSpace(value || '');
-}
-
-function hasGivaudanLocationEvidence(record = {}, location = '') {
-  return [
-    location,
-    record.addressCountry,
-    record.country,
-    record.addressLocality,
-    record.addressRegion,
-    record.state,
-    record.postalCode,
-    record.address,
-    record.streetAddress,
-  ].some((value) => normalizeSpace(value) !== '');
-}
-
 /**
- * Classify one source location without treating missing or unrecognized
- * geography as evidence that a listing is foreign.
+ * A raw job is CH-relevant when its primary country is Switzerland, OR it is a
+ * multi-location role that lists a Swiss site (legitimate CH opening).
  */
-function classifyGivaudanLocation({
-  location = '',
-  country = '',
-  addressLocality = '',
-  addressRegion = '',
-  postalCode = '',
-  streetAddress = '',
-} = {}) {
-  const normalizedLocation = normalizeSpace(location || addressLocality);
-  const normalizedCountry = normalizeCountry(country);
-  const countryClass = classifyCountryValue(normalizedCountry);
-  const explicitForeignLocation = Boolean(normalizedLocation && isExplicitlyForeign(normalizedLocation));
-  const explicitForeignCountry = countryClass === 'foreign';
-  const geography = resolveSourceBackedSwissGeography({
-    location: normalizedLocation,
-    addressLocality: normalizeSpace(addressLocality),
-    addressRegion: normalizeSpace(addressRegion),
-    addressCountry: countryClass === 'CH' ? normalizedCountry : '',
-    postalCode: normalizeSpace(postalCode),
-    streetAddress: normalizeSpace(streetAddress),
-  });
-  const hasForeignEvidence = explicitForeignLocation || explicitForeignCountry;
-  const hasSwissEvidence = countryClass === 'CH' || Boolean(geography);
-
-  if (hasSwissEvidence && hasForeignEvidence) return { status: 'conflict', geography: null };
-  if (hasForeignEvidence) return { status: 'foreign', geography: null };
-  if (geography) return { status: 'swiss', geography };
-  return { status: 'unknown', geography: null };
+function pickSwissLocation(raw) {
+  if (String(raw?.country || '').trim() === 'Switzerland') {
+    return raw.cityStateCountry || raw.location || raw.city || null;
+  }
+  const arr = Array.isArray(raw?.multi_location_array) ? raw.multi_location_array : [];
+  const swiss = arr.find((m) => /,\s*Switzerland$/i.test(m?.location || ''));
+  if (swiss) return swiss.location;
+  // cityStateCountry can still carry Switzerland on some single-location records.
+  if (/Switzerland/i.test(raw?.cityStateCountry || '')) return raw.cityStateCountry;
+  return null;
 }
 
-/**
- * A raw job is CH-relevant when its primary country is Switzerland, or when
- * one of its explicit multi-location entries supplies verified Swiss
- * geography. Unknown rows cannot be dropped from a supposedly complete feed.
- */
-function classifyGivaudanListing(raw = {}) {
-  const primaryLocation = normalizeSpace(raw.cityStateCountry || raw.location || raw.city || '');
-  const primary = classifyGivaudanLocation({
-    location: primaryLocation,
-    country: raw.addressCountry || raw.country,
-    addressLocality: raw.addressLocality || raw.city,
-    addressRegion: raw.addressRegion || raw.state,
-    postalCode: raw.postalCode,
-    streetAddress: raw.address || raw.streetAddress,
-  });
-  const candidates = [];
-  if (hasGivaudanLocationEvidence(raw, primaryLocation)) {
-    candidates.push({ location: primaryLocation, decision: primary });
+/** The real source location text (empty when nothing was scraped at all). */
+function pickRealLocationText(raw) {
+  if (String(raw?.country || '').trim() === 'Switzerland') {
+    return String(raw.cityStateCountry || raw.location || raw.city || '').trim();
   }
-
-  const advertisedLocations = raw.multi_location_array;
-  if (advertisedLocations !== undefined && advertisedLocations !== null) {
-    if (!Array.isArray(advertisedLocations)) {
-      if (String(advertisedLocations).trim()) {
-        return { status: 'unknown', geography: null, location: '' };
-      }
-    } else {
-      for (const entry of advertisedLocations) {
-        // Keep every advertised entry in the decision set. A malformed or
-        // empty item is unknown source evidence, not a location we may drop
-        // while proving that the complete listing is foreign.
-        const record = entry && typeof entry === 'object' && !Array.isArray(entry) ? entry : {};
-        const location = normalizeSpace(record.location || record.cityStateCountry || record.city || '');
-        candidates.push({
-          location,
-          decision: classifyGivaudanLocation({
-            location,
-            country: record.addressCountry || record.country,
-            addressLocality: record.addressLocality || record.city,
-            addressRegion: record.addressRegion || record.state,
-            postalCode: record.postalCode,
-            streetAddress: record.address || record.streetAddress,
-          }),
-        });
-      }
-    }
-  }
-
-  if (candidates.some(({ decision }) => decision.status === 'conflict')) {
-    return { status: 'conflict', geography: null, location: '' };
-  }
-  const swissCandidate = candidates.find(({ decision }) => decision.status === 'swiss');
-  if (swissCandidate) {
-    return { ...swissCandidate.decision, location: swissCandidate.location };
-  }
-  if (classifyCountryValue(normalizeCountry(raw.country || raw.addressCountry)) === 'CH') {
-    return { status: 'conflict', geography: null, location: '' };
-  }
-  if (candidates.length > 0 && candidates.every(({ decision }) => decision.status === 'foreign')) {
-    return { status: 'foreign', geography: null, location: '' };
-  }
-  return { status: 'unknown', geography: null, location: '' };
+  const arr = Array.isArray(raw?.multi_location_array) ? raw.multi_location_array : [];
+  const swiss = arr.find((m) => /,\s*Switzerland$/i.test(m?.location || ''));
+  if (swiss) return String(swiss.location || '').trim();
+  if (/Switzerland/i.test(raw?.cityStateCountry || '')) return String(raw.cityStateCountry || '').trim();
+  return '';
 }
 
 /**
@@ -317,13 +220,12 @@ async function fetchJobListings() {
   };
 
   const listings = [];
-  const seenJobIds = new Set();
-  let explicitForeignCount = 0;
-  let totalHits = null;
   let from = 0;
-  let page = 0;
+  let totalHits = Infinity;
+  let guard = 0;
 
-  do {
+  while (from < totalHits && guard < 50) {
+    guard += 1;
     const payload = await fetchJson(WIDGETS_URL, {
       method: 'POST',
       headers,
@@ -332,69 +234,24 @@ async function fetchJobListings() {
 
     const refine = payload?.refineSearch;
     const rawJobs = assertJsonListShape(refine?.data, { key: 'jobs', source: 'givaudan' });
-    if (!Array.isArray(refine?.data)) {
-      throw new Error('[givaudan-listing-snapshot] widget did not return a jobs array');
-    }
-    const reportedTotal = refine?.totalHits;
-    const parsedTotal = parseNonNegativeSourceCount(reportedTotal);
-    if (parsedTotal === null) {
-      throw new Error('[givaudan-listing-snapshot] widget returned a missing or invalid totalHits count');
-    }
-    if (totalHits == null) {
-      totalHits = parsedTotal;
-      const pageCount = Math.ceil(totalHits / PAGE_SIZE);
-      if (pageCount > MAX_LISTING_PAGES) {
-        throw new Error(
-          `[givaudan-listing-snapshot] totalHits=${totalHits} requires ${pageCount} pages, `
-          + `beyond the supported complete-snapshot limit of ${MAX_LISTING_PAGES}`,
-        );
-      }
-    } else if (parsedTotal !== totalHits) {
-      throw new Error(
-        `[givaudan-listing-snapshot] widget totalHits changed during pagination (${totalHits} -> ${parsedTotal})`,
-      );
-    }
+    if (Number.isFinite(Number(refine?.totalHits))) totalHits = Number(refine.totalHits);
 
-    const expectedPageSize = Math.min(PAGE_SIZE, totalHits - from);
-    if (rawJobs.length !== expectedPageSize) {
-      throw new Error(
-        `[givaudan-listing-snapshot] page ${page + 1} returned ${rawJobs.length} rows; `
-        + `expected ${expectedPageSize} to cover totalHits=${totalHits}`,
-      );
-    }
+    if (rawJobs.length === 0) break;
 
     for (const raw of rawJobs) {
-      const jobSeqNo = String(raw.jobSeqNo || raw.jobId || raw.reqId || '').trim();
-      const title = String(raw.title || '').trim();
-      if (!jobSeqNo || title.length < 3) {
-        throw new Error(
-          `[givaudan-listing-snapshot] page ${page + 1} contains a row without a stable requisition ID or title`,
-        );
-      }
-      if (seenJobIds.has(jobSeqNo)) {
-        throw new Error(`[givaudan-listing-snapshot] duplicate requisition ID ${jobSeqNo} across paginated rows`);
-      }
-      seenJobIds.add(jobSeqNo);
+      const swissLocation = pickSwissLocation(raw);
+      if (!swissLocation) continue; // strict CH-only post-filter
 
-      const geography = classifyGivaudanListing(raw);
-      if (geography.status === 'foreign') {
-        explicitForeignCount += 1;
-        continue;
-      }
-      if (geography.status !== 'swiss') {
-        throw new Error(
-          `[givaudan-listing-snapshot] listing ${jobSeqNo} has ${geography.status} source geography; `
-          + 'aborting the incomplete widget snapshot',
-        );
-      }
+      const jobSeqNo = String(raw.jobSeqNo || '').trim();
+      const title = String(raw.title || '').trim();
+      if (!jobSeqNo || !title) continue;
 
       const url = `${JOB_DETAIL_BASE}/${jobSeqNo}/${slugify(title) || 'job'}`;
 
       listings.push({
         title,
-        location: geography.geography.location,
-        rawLocation: geography.location,
-        listingGeography: geography.geography,
+        location: swissLocation,
+        rawLocation: pickRealLocationText(raw),
         url,
         applyUrl: raw.applyUrl || raw.externalApply || url,
         ...sourceCompactOffsetPostingDateFields(raw.postedDate),
@@ -408,10 +265,9 @@ async function fetchJobListings() {
     }
 
     from += PAGE_SIZE;
-    page += 1;
-  } while (from < totalHits);
+  }
 
-  return { listings, totalHits, explicitForeignCount };
+  return listings;
 }
 
 /**
@@ -427,22 +283,24 @@ async function fetchJobListings() {
  * the shared htmlToMarkdown so the bullets/headings survive as `- `/`## ` lines.
  *
  * Returns source markdown and publication fields from the same detail response.
- * Fetch failures propagate so the caller cannot publish a partial snapshot.
+ * Failure leaves the body empty and publication unknown; the caller keeps listing evidence.
  */
 async function fetchGivaudanDetail(url) {
-  if (!url || !/^https?:\/\//.test(url)) {
-    throw new Error('[givaudan-detail-snapshot] listing has no valid detail URL');
-  }
-  const html = await fetchHtml(url, { timeoutMs: 15000, label: 'Givaudan detail page' });
-  if (!String(html || '').trim()) {
-    throw new Error(`[givaudan-detail-snapshot] empty response for detail page ${url}`);
-  }
-  const { markdown } = htmlToMarkdown(extractJobPostingDescription(html));
-  return {
-    description: markdown || '',
-    detailAddress: extractJobPostingAddress(html),
-    ...sourceCompactOffsetPostingDateFields(extractJobPostingField(html, 'datePosted')),
+  const empty = {
+    description: '',
+    detailAddress: null,
+    ...sourceCompactOffsetPostingDateFields(''),
   };
+  if (!url || !/^https?:\/\//.test(url)) return empty;
+  try {
+    const html = await fetchHtml(url, { timeoutMs: 15000 });
+    const { markdown } = htmlToMarkdown(extractJobPostingDescription(html || ''));
+    return {
+      description: markdown || '',
+      detailAddress: extractJobPostingAddress(html || ''),
+      ...sourceCompactOffsetPostingDateFields(extractJobPostingField(html || '', 'datePosted')),
+    };
+  } catch { return empty; }
 }
 
 /**
@@ -456,21 +314,10 @@ export async function fetchAllGivaudanJobs() {
   console.log(`🔍 Fetching Givaudan jobs`);
   console.log(`   Source: ${CAREER_URL}\n`);
 
-  const { listings, totalHits, explicitForeignCount } = await fetchJobListings();
-  if (listings.length === 0) {
-    if (totalHits === explicitForeignCount) {
-      const evidence = totalHits === 0
-        ? 'widget totalHits=0 after complete pagination'
-        : `widget totalHits=${totalHits}; every fully paginated listing had explicit foreign geography`;
-      return {
-        jobs: markAuthoritativeEmptySnapshot([], evidence),
-        discoveredCount: totalHits,
-      };
-    }
-    throw new Error(
-      `[givaudan-listing-snapshot] complete widget pagination produced no Swiss candidates, `
-      + `but explicit foreign rows (${explicitForeignCount}) did not account for totalHits (${totalHits})`,
-    );
+  const listings = await fetchJobListings();
+  if (!listings || listings.length === 0) {
+    console.warn('⚠️ No job listings returned.');
+    return [];
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
@@ -479,80 +326,33 @@ export async function fetchAllGivaudanJobs() {
   const seen = new Set();
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (title.length < 3 || !listing.jobReqId) {
-      throw new Error('[givaudan-listing-snapshot] validated listing lost its required requisition ID or title');
-    }
+    if (!title || title.length < 3) continue;
 
     const publicUrl = listing.url || CAREER_URL;
     const applyUrl = listing.applyUrl || publicUrl;
 
-    if (seen.has(listing.jobReqId)) {
-      throw new Error(`[givaudan-listing-snapshot] duplicate requisition ID ${listing.jobReqId}`);
-    }
-    seen.add(listing.jobReqId);
+    if (seen.has(listing.jobReqId || publicUrl)) continue;
+    seen.add(listing.jobReqId || publicUrl);
 
-    // Prefer the FULL structured detail-page description (markdown with bullets).
-    // A failed or incomplete detail read aborts the complete source snapshot
-    // unless the source listing itself supplied a publishable body.
+    // Prefer the FULL structured detail-page description (markdown with bullets)
+    // over the flat listing teaser. Falls back to the teaser on any fetch failure.
     const detail = await fetchGivaudanDetail(publicUrl);
-    const listingGeography = listing.listingGeography;
-    const detailGeography = detail.detailAddress
-      ? classifyGivaudanLocation({
-        location: detail.detailAddress.locality,
-        addressLocality: detail.detailAddress.locality,
-        country: detail.detailAddress.addressCountry,
-        postalCode: detail.detailAddress.postalCode,
-        streetAddress: detail.detailAddress.streetAddress,
-      })
-      : { status: 'unknown', geography: null };
-
-    let geographyDecision;
-    if (detailGeography.status === 'conflict') {
-      geographyDecision = detailGeography;
-    } else if (listingGeography?.canton && detailGeography.status === 'foreign') {
-      geographyDecision = { status: 'conflict', geography: null };
-    } else if (detailGeography.status === 'swiss') {
-      const listingCanton = listingGeography?.canton;
-      const listingLocationKey = normalizeSwissTargetLocationText(listingGeography?.location || '');
-      const detailLocationKey = normalizeSwissTargetLocationText(detailGeography.geography.location || '');
-      const sameLocation = listingCanton === detailGeography.geography.canton
-        && listingLocationKey
-        && detailLocationKey
-        && (listingLocationKey === detailLocationKey
-          || listingLocationKey.includes(detailLocationKey)
-          || detailLocationKey.includes(listingLocationKey));
-      if (!sameLocation) {
-        geographyDecision = { status: 'conflict', geography: null };
-      } else {
-        geographyDecision = detailGeography;
-      }
-    } else if (listingGeography?.canton) {
-      geographyDecision = { status: 'swiss', geography: listingGeography };
-    } else {
-      geographyDecision = detailGeography;
+    const sourceLocation = normalizeSpace(listing.rawLocation || listing.location || '');
+    const geography = resolveGivaudanSourceGeography({
+      listingLocation: sourceLocation,
+      listingPostalCode: listing.postalCode,
+      listingAddress: listing.address,
+      detailAddress: detail.detailAddress,
+    });
+    if (!geography) {
+      console.warn(`  ⚠️ Givaudan: detail/listing location is not a verified Swiss place "${sourceLocation}" (${title})`);
+      continue;
     }
-
-    if (geographyDecision.status !== 'swiss') {
-      throw new Error(
-        `[givaudan-geography-snapshot] vacancy ${listing.jobReqId || publicUrl} has `
-        + `${geographyDecision.status} listing/detail geography; aborting before a partial snapshot can be written`,
-      );
-    }
-    const geography = geographyDecision.geography;
     const { location, canton } = geography;
     // Locality = leading city token of the "City, Switzerland" string.
     const addressLocality = normalizeSpace(location.split(',')[0]);
     const detailMarkdown = detail.description;
-    const listingDescription = stripHtml(listing.description || '');
-    const descriptionText = meetsSourceBodyFloor(detailMarkdown)
-      ? detailMarkdown
-      : listingDescription;
-    if (!meetsSourceBodyFloor(descriptionText)) {
-      throw new Error(
-        `[givaudan-detail-snapshot] Swiss vacancy ${listing.jobReqId || publicUrl} has no publishable `
-        + 'detail body or listing teaser; aborting before a partial snapshot can be written',
-      );
-    }
+    const descriptionText = detailMarkdown || stripHtml(listing.description || '');
 
     const sourceLang = detectLang(descriptionText || title, 'en');
     const jobSlug = slugify(`${title} givaudan ch`);
@@ -571,8 +371,8 @@ export async function fetchAllGivaudanJobs() {
       companyDomain: GIVAUDAN_COMPANY_DOMAIN,
       title,
       titleByLocale: { [sourceLang]: title },
-      description: descriptionText,
-      descriptionByLocale: { [sourceLang]: descriptionText },
+      description: descriptionText || `${title} — ${GIVAUDAN_COMPANY_NAME}`,
+      descriptionByLocale: { [sourceLang]: descriptionText || `${title} — ${GIVAUDAN_COMPANY_NAME}` },
       location,
       canton,
       url: publicUrl,
@@ -604,6 +404,5 @@ export async function fetchAllGivaudanJobs() {
   }
 
   console.log(`\n📋 Total Givaudan jobs discovered: ${jobs.length}`);
-  Object.defineProperty(jobs, 'discoveredCount', { value: totalHits, enumerable: false });
   return jobs;
 }

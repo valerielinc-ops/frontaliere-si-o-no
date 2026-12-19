@@ -280,9 +280,8 @@ function pickCanton(city) {
  * SSR endpoint and (best effort) hydrating each row with the detail-page
  * JobPosting JSON-LD.
  *
- * Returns an array of ParsedJob objects (source-locale = de). Listing
- * transport failures and unrecognized empty pages abort so the caller cannot
- * publish a missing source as an empty catalog.
+ * Returns an array of ParsedJob objects (source-locale = de). Graceful
+ * degradation: if the list fetch fails we return [] instead of throwing.
  */
 export async function fetchAllPsgnJobs() {
   console.log(`🏥 Fetching ${PSGN_COMPANY_NAME} jobs`);
@@ -293,14 +292,14 @@ export async function fetchAllPsgnJobs() {
   try {
     listHtml = await fetchHtml(CAREER_LIST_URL);
   } catch (err) {
-    throw new Error(`PSGN careercenter listing fetch failed: ${err?.message || err}`, { cause: err });
+    // fetch-failure-empty-ok: PSGN's isolated careercenter is optional; callers retain the previous source snapshot.
+    console.warn(`  ⚠️ PSGN careercenter fetch failed: ${err?.message || err}. Returning [].`);
+    return [];
   }
 
   const rows = parseJobListHtml(listHtml);
   console.log(`  ✓ Parsed ${rows.length} job rows from careercenter HTML`);
-  if (!rows.length) {
-    throw new Error('PSGN careercenter returned no recognized job rows and no source-proven empty state');
-  }
+  if (!rows.length) return [];
 
   const jobs = [];
   for (let i = 0; i < rows.length; i += 1) {

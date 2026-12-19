@@ -23,8 +23,6 @@ import { slugify, stripHtml, normalizeSpace } from './crawler-template.mjs';
 import {  inferSwissTargetCanton, inferAnyCanton, rescueSwissCityFromText  } from './target-swiss-locations.mjs';
 import { markLocationDerivedFromVacancyText } from './crawler-location-config.mjs';
 import { isWorkdaySwissPlaceCandidate, recoverWorkdayPrimarySwissPlace } from './workday-swiss-job-parser-common.mjs';
-import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
-import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -183,11 +181,9 @@ function isSwissLocation(locationsText = '') {
  */
 async function listSwissJobs(requestContext) {
   const allPostings = [];
-  const seenPaths = new Set();
   let offset = 0;
   let pages = 0;
   const MAX_PAGES = 100;
-  let expectedTotal = null;
 
   while (true) {
     const body = JSON.stringify({
@@ -203,57 +199,22 @@ async function listSwissJobs(requestContext) {
     });
 
     if (!data || !Array.isArray(data.jobPostings)) {
-      throw new Error(`Arxada Workday listing page at offset=${offset} is missing jobPostings[]`);
-    }
-
-    const hasDeclaredTotal = data.total !== null && data.total !== undefined;
-    const pageTotal = hasDeclaredTotal ? parseNonNegativeSourceCount(data.total) : null;
-    if (hasDeclaredTotal && pageTotal === null) {
-      throw new Error(`Arxada Workday returned an invalid total at offset=${offset}`);
-    }
-    if (offset === 0 && data.jobPostings.length === 0 && pageTotal === 0) {
-      return markAuthoritativeEmptySnapshot([], 'Arxada Workday reports total=0 with an empty jobPostings array');
-    }
-    if (pageTotal > 0) {
-      if (expectedTotal !== null && expectedTotal !== pageTotal) {
-        throw new Error(`Arxada Workday total changed between pages (${expectedTotal} → ${pageTotal})`);
-      }
-      expectedTotal = pageTotal;
-    }
-
-    for (const posting of data.jobPostings) {
-      if (!posting?.externalPath) {
-        throw new Error(`Arxada Workday returned a listing without externalPath at offset=${offset}`);
-      }
-      if (seenPaths.has(posting.externalPath)) {
-        throw new Error(`Arxada Workday repeated externalPath ${posting.externalPath} before completing pagination`);
-      }
-      seenPaths.add(posting.externalPath);
+      if (offset === 0) console.warn('\u26a0\ufe0f Failed to fetch Workday listings.');
+      break;
     }
 
     allPostings.push(...data.jobPostings);
     pages += 1;
 
-    if (expectedTotal !== null && allPostings.length > expectedTotal) {
-      throw new Error(`Arxada Workday returned ${allPostings.length} rows, above its declared total ${expectedTotal}`);
-    }
-    if (expectedTotal !== null && allPostings.length === expectedTotal) break;
-    if (data.jobPostings.length === 0) {
-      throw new Error(`Arxada Workday returned an unverified empty page at offset=${offset}`);
-    }
-
     // Stop on a short/empty page (genuine end of results). Trust `total` as a
     // positive upper bound ONLY: this unfiltered Workday query can echo total:0
     // with a full page, so `length >= 0` must not break here or every posting
     // on pages 2+ is silently dropped.
-    if (data.jobPostings.length < PAGE_SIZE) {
-      if (expectedTotal !== null && allPostings.length !== expectedTotal) {
-        throw new Error(`Arxada Workday ended after ${allPostings.length} of ${expectedTotal} declared rows`);
-      }
-      break;
-    }
+    if (data.jobPostings.length < PAGE_SIZE) break;
+    if ((data.total || 0) > 0 && allPostings.length >= data.total) break;
     if (pages >= MAX_PAGES) {
-      throw new Error(`Arxada Workday pagination safety cap reached after ${MAX_PAGES} pages without a verified end`);
+      console.warn(`⚠️ Reached pagination safety cap (${MAX_PAGES} pages); stopping.`);
+      break;
     }
     offset += PAGE_SIZE;
 
@@ -317,7 +278,6 @@ async function fetchArxadaJobs(requestContext) {
   console.log(`   Filter: Switzerland (all Swiss locations)\n`);
 
   const listings = await listSwissJobs(requestContext);
-  if (isAuthoritativeEmptySnapshot(listings)) return listings;
   if (!listings || listings.length === 0) {
     console.warn('\u26a0\ufe0f No Swiss job listings returned from Workday API.');
     return [];

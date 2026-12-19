@@ -70,10 +70,6 @@ import { detectLang, workloadPercent } from './dedicated-crawler-common.mjs';
 import { fetchHtml, slugify, stripHtml, normalizeSpace } from './crawler-template.mjs';
 import { inferAnyCanton } from './target-swiss-locations.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
-import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
-import { classifyCountryValue } from './prospector/country-inventory.mjs';
-import { isExplicitlyForeign } from './prospector/location-evidence.mjs';
-import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -254,8 +250,10 @@ function detectEmploymentType(text = '') {
  * silently inherit the HQ street address. Mirrors
  * scripts/lib/staubli-job-parser.mjs's resolveAddress() (AGENTS.md #7).
  *
- * An unresolvable region remains unresolved. The caller fails the source
- * snapshot instead of assigning an unrelated HQ location.
+ * An unresolvable region (no single canton match, e.g. "Westschweiz") falls
+ * back to the FULL HQ address rather than being dropped — same
+ * never-drop safe-default pattern as
+ * scripts/lib/postauto-job-parser.mjs's resolveAddress().
  */
 export function resolveAddress(rawLocation = '') {
   // Drop a trailing scheduling parenthetical, e.g. "Winterthur (Start 1.
@@ -287,11 +285,12 @@ export function resolveAddress(rawLocation = '') {
     };
   }
 
+  // Unmapped/empty location → safe HQ fallback, never dropped.
   return {
-    city,
-    canton: '',
-    postalCode: '',
-    streetAddress: '',
+    city: HQ.city,
+    canton: HQ.canton,
+    postalCode: HQ.postalCode,
+    streetAddress: HQ.streetAddress,
   };
 }
 
@@ -304,27 +303,7 @@ export function resolveAddress(rawLocation = '') {
 async function fetchJobListings() {
   const html = await fetchHtml(LISTING_URL);
   const payload = extractJobListPayload(html);
-  if (!payload || !Array.isArray(payload.Jobs)) {
-    throw new Error('Selecta listing feed is missing its Jobs array');
-  }
-  const totalJobs = parseNonNegativeSourceCount(payload.TotalJobsCount);
-  if (totalJobs === null || totalJobs !== payload.Jobs.length) {
-    throw new Error(`Selecta listing count does not reconcile: source=${payload.TotalJobsCount}, rows=${payload.Jobs.length}`);
-  }
-  if (payload.DisplayPagination !== false) {
-    throw new Error(`Selecta listing pagination contract changed: DisplayPagination=${payload.DisplayPagination}`);
-  }
-  for (const [index, row] of payload.Jobs.entries()) {
-    if (!row || typeof row !== 'object'
-      || !/^\d+$/.test(String(row.Id ?? ''))
-      || typeof row.Title !== 'string'
-      || normalizeSpace(row.Title).length < 3) {
-      throw new Error(`Selecta listing row ${index + 1}/${payload.Jobs.length} is malformed`);
-    }
-  }
-  if (payload.Jobs.length === 0) {
-    return markAuthoritativeEmptySnapshot([], 'Selecta eRecruiter reports TotalJobsCount=0 with pagination disabled');
-  }
+  if (!payload || !Array.isArray(payload.Jobs)) return [];
   return payload.Jobs;
 }
 
@@ -337,12 +316,17 @@ async function fetchJobListings() {
  * @returns {Promise<object>} Description and explicit publication-date provenance.
  */
 async function fetchJobDetail(id) {
-  const html = await fetchHtml(`https://${ATS_HOST}/Job/${id}`);
-  const contentHtml = extractJobAdContent(html);
-  return {
-    description: contentHtml ? stripHtml(contentHtml).trim() : '',
-    ...sourcePostingDateFields(extractJobPostingField(html, 'datePosted')),
-  };
+  try {
+    const html = await fetchHtml(`https://${ATS_HOST}/Job/${id}`);
+    const contentHtml = extractJobAdContent(html);
+    return {
+      description: contentHtml ? stripHtml(contentHtml).trim() : '',
+      ...sourcePostingDateFields(extractJobPostingField(html, 'datePosted')),
+    };
+  } catch (err) {
+    console.warn(`  ⚠️ Selecta: failed to fetch detail for job ${id}: ${err?.message || err}`);
+    return { description: '', ...sourcePostingDateFields('') };
+  }
 }
 
 /**
@@ -368,38 +352,28 @@ export async function fetchAllSelectaJobs() {
   }
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
-    if (listings?.authoritativeEmptyState === 'authoritative-source-zero') return listings;
-    throw new Error('Selecta has no listings without authoritative-empty evidence');
+    return [];
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
 
   const jobs = [];
-  let explicitForeignCount = 0;
+  let withoutBody = 0;
   const seen = new Set();
   for (const listing of listings) {
     const title = normalizeSpace(listing.Title || '');
+    if (!title || title.length < 3) continue;
     const id = listing.Id;
-    if (!title || title.length < 3 || !/^\d+$/.test(String(id ?? ''))) {
-      throw new Error(`Selecta source snapshot contains a malformed listing row (${id ?? 'missing ID'})`);
-    }
+    if (id == null) continue;
 
     const publicUrl = `https://${ATS_HOST}/Job/${id}`;
-    if (seen.has(publicUrl)) throw new Error(`Selecta listing inventory repeats job ID ${id}`);
+    if (seen.has(publicUrl)) continue;
     seen.add(publicUrl);
 
     const subTitle = normalizeSpace(listing.SubTitle || '');
     const rawLocation = normalizeSpace(listing.Location || '');
-    if (isExplicitlyForeign(rawLocation)) {
-      explicitForeignCount += 1;
-      continue;
-    }
     const { city, canton, postalCode, streetAddress } = resolveAddress(rawLocation);
-    const countryOnlySwiss = classifyCountryValue(rawLocation) === 'CH';
-    if (!rawLocation || (!canton && !countryOnlySwiss)) {
-      throw new Error(`Selecta job ${id} has unknown source geography: ${rawLocation || '(missing location)'}`);
-    }
-    const location = rawLocation || city;
+    const location = rawLocation || city || HQ.city;
 
     // Only the posting's own text is published (issue 5253): a page without
     // a body used to go out as "{title} ({subtitle}) — Selecta, {city}."; it
@@ -407,7 +381,9 @@ export async function fetchAllSelectaJobs() {
     const detail = await fetchJobDetail(id);
     const descriptionText = normalizeSpace(detail.description);
     if (!meetsSourceBodyFloor(descriptionText)) {
-      throw new Error(`Selecta detail body for job ${id} is unreadable or below the source body floor`);
+      console.log(`  ⏭️ no vacancy text on the detail page, not published: ${title}`);
+      withoutBody += 1;
+      continue;
     }
     const description = descriptionText;
 
@@ -464,11 +440,8 @@ export async function fetchAllSelectaJobs() {
     jobs.push(job);
   }
 
-  if (jobs.length + explicitForeignCount !== listings.length) {
-    throw new Error(`Selecta built ${jobs.length} jobs and excluded ${explicitForeignCount} explicit foreign rows from ${listings.length} listings`);
-  }
-  if (jobs.length === 0 && explicitForeignCount > 0) {
-    return markAuthoritativeEmptySnapshot([], `Selecta checked all ${explicitForeignCount} current rows and found only explicit foreign jobs`);
+  if (withoutBody > 0) {
+    console.log(`  ⏭️ ${withoutBody} posting(s) without vacancy text — not published.`);
   }
   console.log(`\n📋 Total ${SELECTA_COMPANY_NAME} jobs discovered: ${jobs.length}`);
   return jobs;

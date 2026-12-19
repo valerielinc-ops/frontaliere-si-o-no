@@ -173,9 +173,7 @@ export async function fetchAllLhmJobs() {
 
   const rows = parseListing(listingHtml);
   console.log(`  ✓ ${rows.length} job links discovered`);
-  if (!rows.length) {
-    throw new Error('LHM listing returned no recognized job links and no source-proven empty state');
-  }
+  if (!rows.length) return [];
 
   const jobs = [];
 

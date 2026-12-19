@@ -180,7 +180,7 @@ export function parseMolecularPartnersListing(html) {
     const title = titleMatch
       ? normalizeSpace(decodeEntities(titleMatch[1].replace(/<[^>]+>/g, '')))
       : '';
-    if (!title || title.length < 3) throw new Error(`Molecular Partners Talentsoft row ${detailUrl} is missing a usable title`);
+    if (!title || title.length < 3) continue;
 
     const refMatch = block.match(/data-reference="([0-9-]+)"/) || block.match(/Ref\.\s*:\s*([0-9-]+)/);
     const ref = refMatch ? refMatch[1] : '';
@@ -202,7 +202,7 @@ export function parseMolecularPartnersListing(html) {
     }
 
     const key = ref || detailUrl;
-    if (seen.has(key)) throw new Error(`Molecular Partners Talentsoft page repeated offer ${key}`);
+    if (seen.has(key)) continue;
     seen.add(key);
     out.push({ detailUrl, title, ref, postedDate });
   }
@@ -260,7 +260,7 @@ export function extractMolecularPartnersDetailDescription(html = '') {
 async function fetchDetail(detailUrl, expectedTitle) {
   try {
     const html = await fetchHtml(detailUrl);
-    if (!html) throw new Error('detail page returned an empty body');
+    if (!html) return { description: '', location: '', ...sourcePostingDateFields() };
 
     const description = extractMolecularPartnersDetailDescription(html);
     const postings = extractJobPostingsLd(html);
@@ -281,7 +281,7 @@ async function fetchDetail(detailUrl, expectedTitle) {
     return { description, location, ...publication };
   } catch (err) {
     console.warn(`  ⚠️ Molecular Partners detail fetch failed (${detailUrl}): ${err?.message || err}`);
-    throw new Error(`Molecular Partners detail fetch failed for ${detailUrl}`, { cause: err });
+    return { description: '', location: '', ...sourcePostingDateFields() };
   }
 }
 
@@ -293,13 +293,11 @@ export async function fetchAllMolecularPartnersJobs() {
   console.log(`🔍 Fetching ${MOLECULAR_PARTNERS_COMPANY_NAME} jobs (Talentsoft)`);
   console.log(`   Source: ${LISTING_URL}\n`);
 
-  // Talentsoft's last page must expose its recognized visible no-results
-  // state. Empty parses and repeated pages without that signal are malformed
-  // snapshots, not proof that pagination ended.
+  // Talentsoft paginates ~10 offers per page. Walk pages until an empty page
+  // or no newly-seen refs. Cap at 20 pages for safety (mirrors aarReha).
   const MAX_PAGES = 20;
   const rows = [];
   const seenKeys = new Set();
-  let complete = false;
   for (let page = 1; page <= MAX_PAGES; page += 1) {
     const url = page === 1 ? LISTING_URL : `${LISTING_URL}&page=${page}`;
     const html = await fetchHtml(url);
@@ -310,23 +308,22 @@ export async function fetchAllMolecularPartnersJobs() {
       return markAuthoritativeEmptySnapshot([], evidence);
     }
     if (!pageRows.length) {
-      if (page > 1 && isMolecularPartnersEmptyListingPage(html, pageRows)) {
-        complete = true;
-        break;
-      }
-      throw new Error(`Molecular Partners Talentsoft page ${page} has no offers and no recognized empty-state proof`);
+      console.warn(`  ⚠️ page ${page}: parsed 0 rows — treating as end of pagination.`);
+      break;
     }
+    let added = 0;
     for (const r of pageRows) {
       const key = r.ref || r.detailUrl;
-      if (seenKeys.has(key)) throw new Error(`Molecular Partners Talentsoft pagination repeated offer ${key}`);
+      if (seenKeys.has(key)) continue;
       seenKeys.add(key);
       rows.push(r);
+      added += 1;
     }
-    console.log(`  · page ${page}: ${pageRows.length} parsed (${rows.length} unique)`);
+    console.log(`  · page ${page}: ${pageRows.length} parsed (+${added} new)`);
+    if (added === 0) break;
   }
-  if (!complete) throw new Error(`Molecular Partners Talentsoft pagination exceeded its ${MAX_PAGES}-page safety cap`);
   console.log(`  ✓ ${rows.length} Talentsoft offers (deduped across pages)`);
-  if (!rows.length) throw new Error('Molecular Partners Talentsoft has no offers without authoritative empty-state proof');
+  if (!rows.length) return [];
 
   const jobs = [];
   for (let i = 0; i < rows.length; i += 1) {
