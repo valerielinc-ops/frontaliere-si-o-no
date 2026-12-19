@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T15:05:37.155Z",
+  "generatedAt": "2026-12-19T15:41:21.666Z",
   "totalEvents": 21277,
   "events": [
     {
@@ -832417,7 +832417,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La conferenza esamina la decima satira di Boileau, rivolta contro le donne. È organizzata dalla Bibliothèque cantonale et universitaire a Friburgo.",
+      "descriptionByLocale": {
+        "it": "La conferenza esamina la decima satira di Boileau, rivolta contro le donne. È organizzata dalla Bibliothèque cantonale et universitaire a Friburgo.",
+        "en": "The conference examines Boileau’s tenth satire, directed against women. It is organized by the Bibliothèque cantonale et universitaire in Fribourg.",
+        "de": "Die Konferenz behandelt Boileaus zehnte Satire, die sich gegen Frauen richtet. Sie wird von der Bibliothèque cantonale et universitaire in Fribourg organisiert.",
+        "fr": "La conférence examine la dixième satire de Boileau, dirigée contre les femmes. Elle est organisée par la Bibliothèque cantonale et universitaire à Fribourg."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AnfrRJ8",
@@ -839966,7 +839974,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’incontro di basket vede affrontarsi GC Zürich e Fribourg Olympic. La partita si svolge presso Im Birch Zürich, nella città di Zurigo.",
+      "descriptionByLocale": {
+        "it": "L’incontro di basket vede affrontarsi GC Zürich e Fribourg Olympic. La partita si svolge presso Im Birch Zürich, nella città di Zurigo.",
+        "en": "GC Zürich and Friborg Olympic meet in a basketball game. The match takes place at Im Birch Zürich in Zürich.",
+        "de": "Im Basketball treffen GC Zürich und Friburg Olympic aufeinander. Die Partie wird in Im Birch Zürich in Zürich ausgetragen.",
+        "fr": "GC Zürich affronte Fribourg Olympic lors d’un match de basket. La rencontre se déroule à Im Birch Zürich, dans la commune de Zurich."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AkNvwtC",
@@ -919537,7 +919553,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’uscita guidata in mountain bike elettrica attraversa Basilea seguendo il Reno e prosegue verso l’Alsazia. È una tappa del tour Grenzflow; la sede indicata è Rheinufer Kleinbasel, a Basilea.",
+      "descriptionByLocale": {
+        "it": "L’uscita guidata in mountain bike elettrica attraversa Basilea seguendo il Reno e prosegue verso l’Alsazia. È una tappa del tour Grenzflow; la sede indicata è Rheinufer Kleinbasel, a Basilea.",
+        "en": "A guided electric mountain-bike ride travels through Basel along the Rhine and continues toward Alsace. It forms part of the Grenzflow tour, with Rheinufer Kleinbasel in Basel listed as the venue.",
+        "de": "Die geführte E-Mountainbike-Ausfahrt führt entlang des Rheins durch Basel und weiter ins Elsass. Sie ist eine Etappe des Grenzflow-Tours; als Veranstaltungsort ist das Rheinufer Kleinbasel in Basel angegeben.",
+        "fr": "Cette sortie guidée en VTT électrique traverse Bâle en longeant le Rhin, puis se poursuit vers l’Alsace. Elle constitue une étape du tour Grenzflow, et le lieu indiqué est Rheinufer Kleinbasel, à Bâle."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Ai842ug",
@@ -928223,7 +928247,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’incontro di Qi Gong presso Harmonische Drachen – Tao-Zentrum approfondisce il lavoro con le mani attraverso tecniche yin-yang e pratiche di attenzione meditativa. Tratta anche la biologia del contatto ed è pertinente per chi è interessato al massaggio o alle terapie corporee.",
+      "descriptionByLocale": {
+        "it": "L’incontro di Qi Gong presso Harmonische Drachen – Tao-Zentrum approfondisce il lavoro con le mani attraverso tecniche yin-yang e pratiche di attenzione meditativa. Tratta anche la biologia del contatto ed è pertinente per chi è interessato al massaggio o alle terapie corporee.",
+        "en": "The Qi Gong session at Harmonische Drachen – Tao-Zentrum explores hand-based practice through yin-yang techniques and meditative attention. It also addresses the biology of touch and is relevant to people interested in massage or body therapies.",
+        "de": "Die Qi-Gong-Einheit bei Harmonische Drachen – Tao-Zentrum widmet sich der Arbeit mit den Händen, darunter Yin-Yang-Techniken und meditative Wahrnehmung. Auch die Biologie der Berührung wird behandelt; die Inhalte sind für Menschen mit Interesse an Massage und Körpertherapie geeignet.",
+        "fr": "La séance de qi gong à Harmonische Drachen – Tao-Zentrum aborde le travail des mains à travers des techniques yin-yang et des exercices d’attention méditative. Elle traite aussi de la biologie du toucher et s’adresse également aux personnes intéressées par le massage ou les thérapies corporelles."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ATewsiP",
