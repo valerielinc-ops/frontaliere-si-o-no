@@ -203,6 +203,10 @@ function makeHilconaHttpError(url, status) {
  * Returns array of { id, jobId, title, url }.
  */
 export function parseHilconaSitemapXml(xml) {
+  // A null/empty argument is "no input", not a sitemap response: keep the
+  // documented [] contract here. The fetch path (fetchHilconaJobUrls) calls
+  // parseHilconaSitemap() directly, so an empty HTTP body still fails closed.
+  if (!xml || typeof xml !== 'string' || !xml.trim()) return [];
   return parseHilconaSitemap(xml).jobs;
 }
 
