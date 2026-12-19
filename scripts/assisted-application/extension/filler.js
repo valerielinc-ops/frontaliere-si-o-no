@@ -33,7 +33,7 @@
   const WORK_SCHEDULE_ONLY_RE = /^(full[ -]?time|part[ -]?time|full[ -]?time\/part[ -]?time|tempo pieno|tempo parziale|a tempo pieno|a tempo parziale|vollzeit|teilzeit|temps plein|temps partiel)$/i;
   const CONFIRM_RE = /(thank you (very much |so much )?for (your )?(?:application|applying)\b|many thanks for (your )?(?:application|applying)\b|thanks for applying|application (has been )?(received|submitted|sent)|we have received your application\b|you have successfully (?:applied|submitted (?:your )?application|sent (?:your )?application)|vielen dank für (ihre|deine) bewerbung|wir haben (ihre|deine) unterlagen erhalten|(ihre|deine) bewerbung (?:auf das stellenangebot (?:(?!\bwurde\b)[^.!?\r\n]){1,240} )?(ist )?(eingegangen|erhalten|wurde (erfolgreich )?(übermittelt|gesendet|eingereicht))|(?<=(?:^|[\n.!?✓✔✅])[\s"'«»“”‘’✓✔✅\uD800-\uDFFF,|·•›-]*(?:(?:home(?:page)?|pagina iniziale|pagina principale|(?:vai|passa|salta) al contenuto(?: principale)?|startseite|zum (?:haupt)?inhalt(?: springen)?|candidatura|bewerbung)(?:[\s,|·•›-]+(?:home(?:page)?|pagina iniziale|pagina principale|(?:vai|passa|salta) al contenuto(?: principale)?|startseite|zum (?:haupt)?inhalt(?: springen)?|candidatura|bewerbung)){0,2}|(?:grazie|perfetto|complimenti|congratulazioni|fatto|ottimo|danke|vielen dank|herzlichen glückwunsch|gratulation)(?:\s+[A-Za-zÀ-ÖØ-öø-ÿ]+){0,2}\s*[,.!])?[\s"'«»“”‘’✓✔✅\uD800-\uDFFF,|·•›-]*)(?:ihre|deine) bewerbung wurde (?:erfolgreich )?(?:abgeschickt|abgesendet|versendet)\b(?![^.!?\n]*\?)|\b(sie haben sich|du hast dich) erfolgreich (auf [^.]{0,80} )?beworben|\bdu hast deine bewerbung erfolgreich (?:abgesendet|abgeschickt|gesendet|eingereicht|übermittelt)|grazie per (?:(?:la tua|la sua) candidatura\b|aver inviato (?:(?:la|la tua|la sua) )?candidatura\b|esserti candidat[oa]\b)|(?:la|ti|vi) ringraziamo per (?:la|l['’])\s*(?:(?:sua|tua|vostra)\s+)?candidatur\w*|candidatura (è stata )?(inviata|ricevuta)|abbiamo ricevuto (?:la )?(?:tua|sua|vostra) candidatura\b|(?:la|l['’])\s*(?:tua|sua|vostra) candidatura (?:è stata )?(?:correttamente )?(?:inoltrata|ricevuta|inviata)|(?<=(?:^|[\n.!?✓✔✅])[\s"'«»“”‘’✓✔✅\uD800-\uDFFF,|·•›-]*(?:(?:home(?:page)?|pagina iniziale|pagina principale|(?:vai|passa|salta) al contenuto(?: principale)?|startseite|zum (?:haupt)?inhalt(?: springen)?|candidatura|bewerbung)(?:[\s,|·•›-]+(?:home(?:page)?|pagina iniziale|pagina principale|(?:vai|passa|salta) al contenuto(?: principale)?|startseite|zum (?:haupt)?inhalt(?: springen)?|candidatura|bewerbung)){0,2}|(?:grazie|perfetto|complimenti|congratulazioni|fatto|ottimo|danke|vielen dank|herzlichen glückwunsch|gratulation)(?:\s+[A-Za-zÀ-ÖØ-öø-ÿ]+){0,2}\s*[,.!])?[\s"'«»“”‘’✓✔✅\uD800-\uDFFF,|·•›-]*)la (?:tua|sua|vostra) domanda (?:è|e['’]) stata (?:correttamente |con successo )?(?:inviata|inoltrata|ricevuta|trasmessa)\b(?![^.!?\n]*\?)|ti sei candidat[oa] con successo|(?:hai|avete) inviato con successo (?:la )?(?:tua |vostra )?candidatura|merci pour votre candidature|votre candidature a (bien )?été (envoyée|reçue|transmise)|vous avez postulé avec succès|vous avez envoyé (?:votre )?candidature avec succès)/i;
   const REFUSED_RE = /(non siamo riusciti a inviare la (tua|sua) candidatura|impossibile inviare la candidatura|we (couldn['’]?t|could not|were unable to) (submit|send) your application|your application could not be (submitted|sent)|(ihre|deine) bewerbung konnte nicht (gesendet|übermittelt|abgeschickt) werden|wir konnten (ihre|deine) bewerbung nicht (senden|übermitteln)|nous n['’]avons pas pu (envoyer|transmettre) votre candidature|votre candidature n['’]a pas pu être (envoyée|transmise))/i;
-  const { APPLY_RE, APPLY_LATER_RE, startsApplication, preferredDocumentControls, isNonCvDocumentLabel, residenceFieldRole, mentionsResidenceFieldRole, isIdentityEmailCaption, hasResidencePurpose, hasTelephonePurpose, hasAddressContextOwnership, hasConsentContradiction, isApplicationDataProcessingConsent, minimumDataRetentionOption, isPrivacyReviewAcknowledgment, privacyReviewAcknowledgmentShape, privacySemanticIdentifiers, isOptionalPurpose } = root.AssistedApplyControls;
+  const { APPLY_RE, APPLY_LATER_RE, startsApplication, preferredDocumentControls, isNonCvDocumentLabel, residenceFieldRole, isOtherPartyCaption, isPhoneSecondaryCaption, mentionsResidenceFieldRole, isIdentityEmailCaption, hasResidencePurpose, hasTelephonePurpose, hasAddressContextOwnership, hasConsentContradiction, isApplicationDataProcessingConsent, minimumDataRetentionOption, isPrivacyReviewAcknowledgment, privacyReviewAcknowledgmentShape, privacySemanticIdentifiers, isOptionalPurpose } = root.AssistedApplyControls;
   const NOT_ADVANCE_RE = /(\bback\b|zurück|indietro|précédent|retour|cancel|abbrechen|annulla|annuler|\bclose\b|\bschlie(ß|ss)en\b|\bchiudi\b|\bfermer\b|\bsign (in|up|out)\b|\bsign\b|log ?in|log ?out|anmeld|abmeld|accedi|\besci\b|connexion|regist|konto|account|delete|löschen|elimina|supprimer)/i;
   const COOKIE_REJECT_RE = /^(ablehnen|alle( cookies)? ablehnen|nur (notwendige|erforderliche|essentielle)( cookies)?|reject( all| optional)?( cookies)?|decline( all| optional)?( cookies)?|(?:only\s+(?:necessary|essential)(?:\s+cookies?)?|(?:necessary|essential)(?:\s+cookies?)?\s+only|(?:strictly\s+)?(?:necessary|essential)\s+cookies?)|rifiuta( tutti| tutto)?( (?:i )?cookie)?|solo (?:i )?(?:cookie )?(?:necessari|essenziali)|refuser( tout| (?:les|tous les) cookies)?|tout refuser|uniquement (?:les cookies )?essentiels|continuer sans accepter)$/i;
   const COOKIE_CUSTOMIZE_RE = /^(?:customi[sz]e cookies|cookie[- ](?:settings|preferences|options)|manage cookies|modify cookie preferences|cookie[- ]einstellungen(?: (?:ändern|bearbeiten))?|einstellungen (?:für )?cookies?|cookies? (?:anpassen|verwalten)|(?:impostazioni|preferenze) (?:dei )?cookies?|gestisci (?:le )?(?:impostazioni|preferenze) (?:dei )?cookies?|personalizza (?:i )?cookies?|(?:paramètres?|préférences?) (?:des )?cookies?|gérer (?:les )?cookies?|modifier (?:les )?(?:paramètres?|préférences?) (?:des )?cookies?|cookie[- ]?(?:instellingen|voorkeuren)|cookies? beheren)$/i;
@@ -114,6 +114,8 @@
   const PLACE_RE = /(luogo|geburtsort|lieu de|place of|birthplace)/;
   const BIRTHPLACE_RE = /\b(?:luogo di nascita|geburtsort|lieu de naissance|place of birth|birthplace)\b/;
   const NOT_PERSON_RE = /\b(azienda|company|firma|unternehmen|entreprise|utente|user|benutzer|referenz|reference|riferimento)/;
+  // The shared list of third parties (apply-control.js) as well: whoever referred the candidate, a referee, a manager, a school.
+  const isNotPerson = (label) => NOT_PERSON_RE.test(label) || isOtherPartyCaption(label);
   const ADDRESS_FAMILIES = new Set(['postalCode', 'city', 'street', 'country']);
   const COUNTRY_WORD_RE = /\b(paese|country|land|pays|nazione)\b/;
   const PHONE_COUNTRY_CODE_RE = /\b(?:(?:country(?:\/region)?|paese|nazione|pays|land)\s*(?:phone\s*|calling\s*)?(?:code|codice|indicativo|vorwahl|prefix|prefisso)|prefisso\s+(?:internazionale|telefonico|telefono)|indicatif\s+(?:telephonique|international)|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|land(?:es)?vorwahl|telefonvorwahl)\b/;
@@ -1333,7 +1335,7 @@
       // A browser autocomplete token describes a type, not its owner. An
       // explicit birthplace or another person's/company's label vetoes even
       // a genuine personal section before the autocomplete branch below.
-      && !labels.some(name => NOT_PERSON_RE.test(normalize(name)) || BIRTHPLACE_RE.test(normalize(name)));
+      && !labels.some(name => isNotPerson(normalize(name)) || BIRTHPLACE_RE.test(normalize(name)));
     if (addressRole) {
       const family = { city: 'city', country: 'country', postalCode: 'postalCode', street: 'street', address: 'street' }[addressRole];
       return candidateAddress && family ? family : null;
@@ -1342,11 +1344,12 @@
     // geographic question into another personal fact such as date of birth.
     if (addressEntryNeedsOwnership({ ...entry, labels: [entry.label || labels.find(Boolean) || ''] })) return null;
     if (entry.type === 'email') return 'email';
-    if (entry.type === 'tel') return 'phone';
+    if (entry.type === 'tel') return labels.some(name => isPhoneSecondaryCaption(normalize(name))) ? null : 'phone';
     if (autoFamily) {
       // `postal-code`, `address-level2`, etc. identify a value type, not
       // whose address it is. Require explicit candidate-residence context.
       if (ADDRESS_FAMILIES.has(autoFamily)) return candidateAddress ? autoFamily : null;
+      if (autoFamily === 'phone' && labels.some(name => isPhoneSecondaryCaption(normalize(name)))) return null;
       return autoFamily;
     }
     // The strongest name decides; a sign that it is no personal field («Name
@@ -1354,8 +1357,10 @@
     for (const name of labels) {
       const label = normalize(name);
       if (!label) continue;
-      if (NOT_PERSON_RE.test(label) || PLACE_RE.test(label)) return null;
+      if (isNotPerson(label) || PLACE_RE.test(label)) return null;
       const family = FAMILIES.find(([, pattern]) => pattern.test(label))?.[0] || null;
+      // «Phone Extension», «Phone Device Type»: a telephone caption that does not take the number.
+      if (family === 'phone' && isPhoneSecondaryCaption(label)) return null;
       if (family) return ADDRESS_FAMILIES.has(family) ? (candidateAddress ? family : null) : family;
     }
     return null;

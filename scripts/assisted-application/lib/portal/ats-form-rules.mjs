@@ -15,6 +15,7 @@
  * and the caller (stages.mjs applicationReceipt) still requires the same origin, the same posting, no form left and
  * no error. Everything here defaults to «not proven».
  */
+import '../../extension/apply-control.js';
 import { recognizeAts } from './ats-recognize.mjs';
 export { refineRecognition } from './ats-recognize-refine.mjs';
 
@@ -48,15 +49,15 @@ const ROLE_CAPTIONS = [
 const FULL_NAME_PROVIDERS = new Set(['ashby', 'recruitee', 'lever']);
 const FULL_NAME_CAPTION = /^(?:name|full name|your name|vollst[äa]ndiger name|nom complet|nome completo)$/u;
 
-// Another person or a company: a referee, an emergency contact, a manager, an employer, a school (stems, so «Vorgesetzten»
-// and «Arbeitgebers» are read). «Family name», «Nom de famille» and «Nome» are the candidate's own and are not here.
-const OTHER_PARTY_RE = /(?<![\p{L}\p{N}])(?:referee|reference|referenz|referent|referral|empfehl|raccomand|recommand|r[ée]f[ée]rence|riferiment|manager|supervisor|vorgesetzt|responsabl|superiore|emergen|notfall|urgence|spouse|ehepartner|conjoint|coniuge|partner|parent|eltern|mother|father|mutter|vater|guardian|erziehungsberechtigt|employer|arbeitgeber|employeur|datore|company|firma|unternehmen|entreprise|azienda|organi[sz]ation|organisation|organizzazione|recruiter|interviewer|colleague|kolleg|coll[èe]gue|collega|friend|freund|amico|relative|angeh[öo]rig|contact person|ansprechpartner|kontaktperson|personne de contact|persona di contatto|persona da contattare|school|schule|scuola|[ée]cole|university|universit|institution|sponsor)/iu;
+// Another person or a company (a referee, whoever referred the candidate, an emergency contact, a manager, an employer, a school): the ONE
+// list lives in the shared control helpers (extension/apply-control.js), so the planner, these rules and the fill extension cannot drift.
+const { isOtherPartyCaption } = globalThis.AssistedApplyControls;
 
 /** True when the label, the section or the technical name of a field speaks of somebody else or of a company. */
 function citesAnotherParty(field) {
   const parts = [field.label, field.section, field.context, field.ariaLabel, field.title, field.description, field.name, field.autocomplete]
     .map((part) => String(part ?? '').replace(/[_[\].-]+/gu, ' ')).filter(Boolean);
-  return parts.some((part) => OTHER_PARTY_RE.test(part));
+  return parts.some((part) => isOtherPartyCaption(part));
 }
 
 /** `first_name` of the standard form field of the provider, or ''. A caption is matched whole, never a fragment. */
