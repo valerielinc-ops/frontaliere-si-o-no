@@ -2492,26 +2492,7 @@
         "pensumMin": 100,
         "pensumMax": 100
       },
-      "previousSlugsByLocale": {
-        "en": [
-          "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp"
-        ],
-        "de": [
-          "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp"
-        ],
-        "fr": [
-          "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp"
-        ],
-        "it": [
-          "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-scienze-rsi-srg-ssr-lugano"
-        ]
-      },
-      "previousSlugs": [
-        "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp",
-        "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-scienze-rsi-srg-ssr-lugano"
-      ],
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-18T02:05:50.645Z",
       "salaryMin": 50500,
       "salaryMax": 89000,
       "salarySource": "estimated",
@@ -2528,7 +2509,27 @@
       "addressRegion": "TI",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:06:15.557Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-18T02:05:50.645Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp"
+        ],
+        "de": [
+          "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp"
+        ],
+        "fr": [
+          "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp"
+        ],
+        "it": [
+          "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-scienze-rsi-srg-ssr-lugano"
+        ]
+      },
+      "retranslationAttempts": 2,
+      "previousSlugs": [
+        "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp",
+        "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-scienze-rsi-srg-ssr-lugano"
+      ]
     },
     {
       "id": "srg-ssr-e7eb91052521",
