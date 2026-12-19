@@ -196,9 +196,14 @@ function detectEmploymentType(text = '') {
  */
 async function fetchJobListings() {
   const spec = loadSpec(MEDIMEO_CH_KEY);
-  return runSpecInProduction(spec, {
+  const listings = await runSpecInProduction(spec, {
     isExpectedDetailFilter: isMedimeoChExpectedDetailFilter,
   });
+  const detailDrop = listings?.detailDrop;
+  if (listings.length > 0 && (!detailDrop || detailDrop.dropped !== 0)) {
+    throw new Error(`Medimeo CH source snapshot is incomplete: ${JSON.stringify(detailDrop || { missing: true })}`);
+  }
+  return listings;
 }
 
 /**
@@ -225,7 +230,9 @@ export async function fetchAllMedimeoChJobs() {
     // TODO: Extract fields from each listing.
     // Adapt these field names to match the actual API response.
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) {
+      throw new Error(`Medimeo CH detail snapshot contains a vacancy without a valid title (${listing.url || '(missing URL)'})`);
+    }
 
     const sourceGeographyEvidence = {
       location: listing.location,
@@ -243,7 +250,9 @@ export async function fetchAllMedimeoChJobs() {
         : resolvedGeography);
     // Required structured-data geography must come from the vacancy source.
     // Missing, foreign or non-specific values are not replaced with an HQ.
-    if (!geography) continue;
+    if (!geography) {
+      throw new Error(`Medimeo CH detail snapshot contains an unclassified or incomplete Swiss location for "${title}" (${listing.url || '(missing URL)'})`);
+    }
     const {
       location,
       canton,
@@ -255,10 +264,14 @@ export async function fetchAllMedimeoChJobs() {
     } = geography;
     const descriptionHtml = listing.description || '';
     const descriptionText = stripHtml(descriptionHtml);
-    if (!descriptionText) continue;
+    if (!descriptionText) {
+      throw new Error(`Medimeo CH detail body is missing for "${title}" (${listing.url || '(missing URL)'})`);
+    }
     // The detail URL is the vacancy identity: falling back to the listing page
     // would give every posting the same `url`, `applyUrl` and `id` hash.
-    if (!listing.url) continue;
+    if (!listing.url) {
+      throw new Error(`Medimeo CH vacancy "${title}" has no canonical detail URL`);
+    }
     const publicUrl = listing.url;
     const employmentType = detectEmploymentType(listing.timeType || title);
 
@@ -313,6 +326,9 @@ export async function fetchAllMedimeoChJobs() {
     jobs.push(job);
   }
 
+  if (jobs.length !== listings.length) {
+    throw new Error(`Medimeo CH snapshot contains ${listings.length} resolved listings but only ${jobs.length} publishable jobs`);
+  }
   console.log(`\n📋 Total Medimeo AG jobs discovered: ${jobs.length}`);
   return copySpecFetchMetadata(jobs, listings || []);
 }

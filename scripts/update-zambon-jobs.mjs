@@ -362,6 +362,12 @@ async function readZambonBodies(rows, { archivedJobs = [], summaryCounts = null 
     summaryCounts.sourceBodyFailures = sourceBodyFailures;
     summaryCounts.abortKind = null;
   }
+  if (sourceBodyFailures.length > 0) {
+    if (summaryCounts) summaryCounts.abortKind = 'source-extraction-failed';
+    throw new Error(
+      `Zambon detail snapshot is incomplete: ${sourceBodyFailures.length}/${rows.length} advertised vacancy bodies were unreadable`,
+    );
+  }
   // Not one page readable is a source-level failure (e.g. a WAF in front of
   // NcorePlat), not "every vacancy lost its text": return nothing only when
   // the source-backed archive cannot safely recover any current row. When it
@@ -383,6 +389,8 @@ async function fetchJobs(summaryCounts = null) {
   console.log(`🔍 Fetching Zambon jobs from API: ${CAREERS_API}`);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 20000);
+  let apiBody;
+  let apiReadSucceeded = false;
   try {
     const res = await fetch(CAREERS_API, {
       signal: controller.signal,
@@ -393,8 +401,19 @@ async function fetchJobs(summaryCounts = null) {
       },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const body = await res.json();
-    const allJobs = parseZambonApiPayload(body);
+    apiBody = await res.json();
+    apiReadSucceeded = true;
+  } catch (err) {
+    console.warn(`⚠️ API fetch failed: ${err.message} — falling back to HTML parsing`);
+  } finally {
+    clearTimeout(timer);
+  }
+
+  if (apiReadSucceeded) {
+    // Envelope, row-classification, and detail failures are parser/source
+    // failures. Keep them outside the transport fallback so another surface
+    // cannot silently replace a partial API snapshot.
+    const allJobs = parseZambonApiPayload(apiBody);
     if (summaryCounts) {
       summaryCounts.discovered = allJobs.length;
       summaryCounts.lastFetchOutcome = 'ok';
@@ -434,10 +453,6 @@ async function fetchJobs(summaryCounts = null) {
       archivedJobs: readZambonExpiredJobs(),
       summaryCounts,
     });
-  } catch (err) {
-    console.warn(`⚠️ API fetch failed: ${err.message} — falling back to HTML parsing`);
-  } finally {
-    clearTimeout(timer);
   }
 
   // Fallback: HTML parsing (unlikely to work for Vue.js rendered pages)
