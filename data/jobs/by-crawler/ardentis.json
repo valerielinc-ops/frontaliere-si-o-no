@@ -3825,10 +3825,10 @@
     },
     {
       "id": "ardentis-316dd0a8b0ec",
-      "slug": "assistant-e-dentaire-80-la-tour-de-peilz-ardentis-la-tour-de-peilz",
+      "slug": "assistente-dentale-80-la-tour-de-peilz-ardentis-la-tour-de-peilz",
       "slugByLocale": {
         "fr": "assistant-e-dentaire-80-la-tour-de-peilz-ardentis-la-tour-de-peilz",
-        "it": "assistant-e-dentaire-80-la-tour-de-peilz-ardentis-la-tour-de-peilz",
+        "it": "assistente-dentale-80-la-tour-de-peilz-ardentis-la-tour-de-peilz",
         "en": "assistant-e-dentaire-80-la-tour-de-peilz-ardentis-la-tour-de-peilz",
         "de": "assistant-e-dentaire-80-la-tour-de-peilz-ardentis-la-tour-de-peilz"
       },
@@ -3894,7 +3894,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T01:43:58.017Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:43:58.017Z"
+      "firstSeenAt": "2026-12-19T01:43:58.017Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-dentaire-80-la-tour-de-peilz-ardentis-la-tour-de-peilz"
+        ]
+      }
     }
   ]
 }

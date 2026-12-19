@@ -26,10 +26,14 @@
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
-import { slugify, stripHtml, fetchHtml, warnIfListingAtCap } from './crawler-template.mjs';
+import { slugify, stripHtml, fetchHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
-import { dropRepostedListings, selectProspectiveDetailDescription } from './prospective-ch-job-parser-common.mjs';
+import { selectProspectiveDetailDescription } from './prospective-ch-job-parser-common.mjs';
 import { extractJobPostingNodes } from './jobposting-jsonld.mjs';
+import { classifyCountryValue } from './prospector/country-inventory.mjs';
+import { coerceCountryField } from './ch-country-guard.mjs';
+import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -41,7 +45,6 @@ const CAREER_URL = 'https://job.bkw.com/?lang=en';
 // The careercenter self-POST endpoint (same URL, POST form). limit=2000
 // returns all open positions in a single response.
 const LISTING_URL = 'https://job.bkw.com/?lang=en';
-const LISTING_HOST = 'job.bkw.com';
 const LISTING_PAGE_CAP = 2000;
 const SECTOR = 'Energy / Buildings / Infrastructure (utilities & engineering services)';
 
@@ -49,9 +52,6 @@ const SECTOR = 'Energy / Buildings / Infrastructure (utilities & engineering ser
 // generic agents; the careercenter accepts a Safari UA.
 const UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
-
-// HQ fallback (BKW Energie AG, Bern) when a detail page omits an address field.
-const HQ = { city: 'Bern', canton: 'BE', postalCode: '3013', region: 'Bern' };
 
 /* ── Helpers ───────────────────────────────────────────────── */
 
@@ -210,13 +210,18 @@ function parseListingRows(html) {
     const tag = m[0];
     const url = attr(tag, 'href');
     if (!/^https:\/\/job\.bkw\.com\/offene-stellen\/[a-z0-9-]+\/[0-9a-f-]{36}$/.test(url)) {
-      continue;
+      throw new Error(`BKW listing row has an invalid detail URL: ${url || '(missing href)'}`);
     }
-    if (seen.has(url)) continue; // stable UUID dedup
+    if (seen.has(url)) throw new Error(`BKW listing inventory repeats detail URL ${url}`);
     seen.add(url);
+    const title = attr(tag, 'title');
+    const location = attr(tag, 'data-location');
+    if (!title || title.trim().length < 3 || !location.trim()) {
+      throw new Error(`BKW listing row ${url} is missing title or source location`);
+    }
     rows.push({
-      title: attr(tag, 'title'),
-      location: attr(tag, 'data-location'),
+      title,
+      location,
       workload: attr(tag, 'data-workload'),
       url,
     });
@@ -236,22 +241,42 @@ function extractJobPostingJsonLd(html) {
  * detail page can't be read.
  */
 async function enrichListing(row) {
-  let html;
-  try {
-    html = await fetchHtml(row.url, { headers: { 'User-Agent': UA } });
-  } catch (err) {
-    console.warn(`   ⚠️ detail fetch failed (${err.status || err.code || 'err'}): ${row.url}`);
-    return null;
-  }
+  const html = await fetchHtml(row.url, { headers: { 'User-Agent': UA } });
   const jp = extractJobPostingJsonLd(html);
-  if (!jp) return null;
+  if (!jp) throw new Error(`BKW detail page has no JobPosting JSON-LD: ${row.url}`);
 
-  const addr = (jp.jobLocation && jp.jobLocation.address) || {};
-  const country = String(addr.addressCountry || '').trim();
-  // Authoritative Switzerland-only filter.
-  if (country && !/\b(switzerland|schweiz|suisse|svizzera)\b/i.test(country)) return null;
-  // No country in JSON-LD → fall back to the list-anchor canton inference.
-  if (!country && !inferSwissTargetCanton(row.location)) return null;
+  const listingCanton = inferSwissTargetCanton(row.location);
+  const addressLocations = (Array.isArray(jp.jobLocation) ? jp.jobLocation : [jp.jobLocation]).filter(Boolean);
+  const swissAddresses = [];
+  let explicitForeignCount = 0;
+  for (const jobLocation of addressLocations.filter(Boolean)) {
+    const address = jobLocation?.address || {};
+    const country = coerceCountryField(address.addressCountry || jobLocation.addressCountry);
+    if (country) {
+      const classification = classifyCountryValue(country);
+      if (classification === 'foreign') {
+        explicitForeignCount += 1;
+        continue;
+      }
+      if (classification !== 'CH') continue;
+    } else if (!inferSwissTargetCanton(address.addressLocality || row.location)) {
+      continue;
+    }
+    swissAddresses.push(address);
+  }
+  if (addressLocations.length === 0 && inferSwissTargetCanton(row.location)) {
+    swissAddresses.push({ addressLocality: row.location });
+  }
+  if (swissAddresses.length === 0) {
+    if (addressLocations.length > 0 && explicitForeignCount === addressLocations.length) {
+      if (listingCanton) {
+        throw new Error(`BKW Swiss listing location conflicts with foreign-only detail locations: ${row.url}`);
+      }
+      return { explicitForeign: true, url: row.url };
+    }
+    throw new Error(`BKW detail page has no verifiable Swiss geography: ${row.url}`);
+  }
+  const addr = swissAddresses.find((address) => address.addressLocality) || swissAddresses[0];
 
   // The JSON-LD body is only part of the rendered vacancy (28 % on the audit
   // sample of 2026-09-29): "Vos perspectives/Deine Perspektiven", the
@@ -263,14 +288,18 @@ async function enrichListing(row) {
     title: row.title,
     listingText,
   });
+  const description = pageDescription || listingText;
+  if (!meetsSourceBodyFloor(description)) {
+    throw new Error(`BKW detail body is unreadable or below the source body floor: ${row.url}`);
+  }
 
   return {
     title: row.title,
     location: addr.addressLocality || row.location,
     workload: row.workload,
     url: row.url,
-    description: jp.description || '',
-    pageDescription,
+    description: description,
+    pageDescription: pageDescription || '',
     postedDate: jp.datePosted || '',
     employmentType: jp.employmentType || '',
     addressLocality: addr.addressLocality || '',
@@ -290,20 +319,26 @@ async function fetchJobListings() {
   const html = await fetchListingHtml();
   const rows = parseListingRows(html);
   console.log(`  📋 Listing rows: ${rows.length}`);
-  warnIfListingAtCap({ label: 'BKW Career Center listing', count: rows.length, cap: LISTING_PAGE_CAP });
-
-  // Cheap pre-filter: drop the obvious German/Austrian cities before we pay
-  // for a detail-page fetch. inferSwissTargetCanton returns null for them.
-  // (Ambiguous names like "Baden-Baden" survive here but are caught by the
-  // authoritative JSON-LD addressCountry check inside enrichListing.)
-  const candidates = rows.filter((r) => inferSwissTargetCanton(r.location));
-  console.log(`  🇨🇭 Swiss-candidate rows (pre-filter): ${candidates.length}`);
+  if (rows.length === 0) {
+    throw new Error('BKW listing contains no verifiable job rows; source zero cannot be distinguished from markup drift');
+  }
+  if (rows.length >= LISTING_PAGE_CAP) {
+    throw new Error(`BKW listing reached the ${LISTING_PAGE_CAP}-row response cap; full inventory is unverified`);
+  }
 
   const enriched = [];
-  for (const row of candidates) {
+  let explicitForeignCount = 0;
+  for (const row of rows) {
     const job = await enrichListing(row);
-    if (job) enriched.push(job);
+    if (job?.explicitForeign === true) explicitForeignCount += 1;
+    else if (job) enriched.push(job);
     await new Promise((r) => setTimeout(r, 250)); // rate limiting
+  }
+  if (enriched.length + explicitForeignCount !== rows.length) {
+    throw new Error(`BKW enriched ${enriched.length} jobs and excluded ${explicitForeignCount} explicit foreign rows from ${rows.length} listings`);
+  }
+  if (enriched.length === 0 && explicitForeignCount > 0) {
+    return markAuthoritativeEmptySnapshot([], `BKW checked all ${explicitForeignCount} current rows and found only explicit foreign jobs`);
   }
   console.log(`  ✅ Switzerland-confirmed jobs: ${enriched.length}`);
   return enriched;
@@ -322,23 +357,29 @@ export async function fetchAllBkwJobs() {
 
   const listings = await fetchJobListings();
   if (!listings || listings.length === 0) {
-    console.warn('⚠️ No job listings returned.');
-    return [];
+    if (listings?.authoritativeEmptyState === 'authoritative-source-zero') return listings;
+    throw new Error('BKW has no Swiss listings without authoritative-empty evidence');
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
 
   const jobs = [];
-  const pageDescribed = new Set();
+  const seenUrls = new Set();
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3 || !listing.url) {
+      throw new Error('BKW enriched source inventory contains a malformed listing');
+    }
 
-    const location = normalizeSpace(listing.location || '') || HQ.city;
-    const canton = inferSwissTargetCanton(location) || HQ.canton;
+    const location = normalizeSpace(listing.location || '');
+    const canton = inferSwissTargetCanton(location);
+    if (!location || !canton) throw new Error(`BKW job ${listing.url} has unknown Swiss geography: ${location || '(missing location)'}`);
     const descriptionHtml = listing.description || '';
     const descriptionText = listing.pageDescription || stripHtml(descriptionHtml);
-    const publicUrl = listing.url || CAREER_URL;
+    if (!meetsSourceBodyFloor(descriptionText)) throw new Error(`BKW job ${listing.url} has no publishable source body`);
+    const publicUrl = listing.url;
+    if (seenUrls.has(publicUrl)) throw new Error(`BKW enriched inventory repeats detail URL ${publicUrl}`);
+    seenUrls.add(publicUrl);
 
     // Language of the vacancy body (JSON-LD), not of the page template.
     const sourceLang = detectLang(stripHtml(descriptionHtml) || title, 'de');
@@ -358,8 +399,8 @@ export async function fetchAllBkwJobs() {
       companyDomain: BKW_COMPANY_DOMAIN,
       title,
       titleByLocale: { [sourceLang]: title },
-      description: descriptionText || `${title} — ${BKW_COMPANY_NAME}`,
-      descriptionByLocale: { [sourceLang]: descriptionText || `${title} — ${BKW_COMPANY_NAME}` },
+      description: descriptionText,
+      descriptionByLocale: { [sourceLang]: descriptionText },
       location,
       canton,
       url: publicUrl,
@@ -369,8 +410,8 @@ export async function fetchAllBkwJobs() {
 
       // ── Recommended fields ──
       addressLocality: listing.addressLocality || location,
-      postalCode: listing.postalCode || HQ.postalCode,
-      addressRegion: listing.addressRegion || HQ.region,
+      postalCode: listing.postalCode || '',
+      addressRegion: listing.addressRegion || canton,
       streetAddress: listing.streetAddress || undefined,
       addressCountry: 'CH',
       country: 'CH',
@@ -388,10 +429,9 @@ export async function fetchAllBkwJobs() {
     };
 
     jobs.push(job);
-    if (listing.pageDescription) pageDescribed.add(job);
   }
 
-  const unique = dropRepostedListings(jobs, BKW_COMPANY_NAME, { pageDescribed });
-  console.log(`\n📋 Total ${BKW_COMPANY_NAME} jobs discovered: ${unique.length}`);
-  return unique;
+  if (jobs.length !== listings.length) throw new Error(`BKW built ${jobs.length}/${listings.length} Swiss listings`);
+  console.log(`\n📋 Total ${BKW_COMPANY_NAME} jobs discovered: ${jobs.length}`);
+  return jobs;
 }

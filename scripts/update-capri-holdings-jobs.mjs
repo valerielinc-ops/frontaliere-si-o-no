@@ -47,6 +47,7 @@ import {
   normalize,
   normalizeKey,
   mergePreserveLocaleData,
+  isLocationExplicitlyForeign,
 } from './lib/dedicated-crawler-common.mjs';
 import { dropFabricatedLocaleText, sourceLocaleDescription } from './lib/source-locale-description.mjs';
 import { dropStaleLocaleDescriptions, sourceSlotTitleAndSlug } from './lib/source-locale-slots.mjs';
@@ -208,10 +209,13 @@ function hasWorkdaySwissCountry(posting = {}, signal = '') {
 }
 
 export function isSwissWorkdayListing(posting = {}) {
+  // Candidate predicate only: unclassified rows must reach detail parsing so
+  // their primary country is proved before publication.
   const signal = getWorkdayListingLocationSignal(posting);
   return isSwissLocation(signal)
     || hasWorkdaySwissCountry(posting, signal)
-    || isWorkdayMultiLocation(signal);
+    || isWorkdayMultiLocation(signal)
+    || !isLocationExplicitlyForeign(signal);
 }
 
 export function resolveWorkdayLocation(listing = {}, detail = {}) {
@@ -399,9 +403,8 @@ async function listSwissJobsWithContext(site, brand, requestContext) {
           if (queryExpectedTotal === undefined) queryExpectedTotal = declaredTotal;
           const pageLength = jobPostings.length;
           // Workday's declared total and page length are the pagination
-          // contract. A malformed row without an externalPath cannot be
-          // detail-fetched, but must not abort the whole snapshot: count it
-          // for pagination and keep only fetchable rows for publication.
+          // contract. Every counted row must also retain the identity needed
+          // for its detail lookup, otherwise the Swiss subset is unknowable.
           const identifiablePostings = filterIdentifiableWorkdayPostings(jobPostings, {
             brand,
             searchText,
@@ -587,19 +590,14 @@ export function filterIdentifiableWorkdayPostings(
   { brand = 'Capri Holdings', searchText = '', offset = 0 } = {},
 ) {
   const identifiablePostings = [];
-  let skipped = 0;
-  for (const posting of jobPostings) {
+  for (const [index, posting] of jobPostings.entries()) {
     if (!workdayPostingIdentity(posting)) {
-      skipped += 1;
-      continue;
+      throw new Error(
+        `Workday ${brand} ${searchText || 'empty'} search row ${index} at offset ${offset} `
+        + 'has no externalPath identity required to fetch and classify its detail.',
+      );
     }
     identifiablePostings.push(posting);
-  }
-  if (skipped > 0) {
-    console.warn(
-      `⚠️ Workday ${brand} ${searchText || 'empty'} search skipped ${skipped} `
-      + `posting(s) without an identity at offset ${offset}`,
-    );
   }
   return identifiablePostings;
 }
@@ -665,13 +663,15 @@ async function fetchCapriHoldingsJobsWithContexts(contexts) {
   const jobs = [];
   for (const listing of allSwissListings) {
     const externalPath = listing.externalPath;
-    if (!externalPath) continue;
+    if (!externalPath) throw new Error(`Capri Holdings Workday Swiss listing is missing externalPath ID (${listing.brand || 'unknown brand'}).`);
 
     console.log(`  📄 Fetching detail: ${listing.title} [${listing.brand}]`);
     const detail = await fetchJobDetail(listing._site, externalPath, contexts.get(listing._site));
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) {
+      throw new Error(`Capri Holdings Workday candidate ${externalPath} has no usable title (${listing.brand || 'unknown brand'}).`);
+    }
 
     const listingLocationSignal = getWorkdayListingLocationSignal(listing);
     const resolved = resolveWorkdayLocation(listing, info);
@@ -687,16 +687,21 @@ async function fetchCapriHoldingsJobsWithContexts(contexts) {
     // Double-check this is actually a Swiss job using authoritative country
     // data when present, otherwise the location-only all-canton matcher.
     if (countryDesc && !countryIsSwiss) {
-      console.log(`     ⏭️  Skipped — not Swiss (country: ${countryDesc})`);
+      if (isLocationExplicitlyForeign(countryDesc)) {
+        console.log(`     ⏭️  Skipped — explicit foreign country (${countryDesc})`);
+        continue;
+      }
+      throw new Error(`Capri Holdings Workday candidate ${externalPath} has an unrecognized country signal: ${countryDesc}.`);
+    }
+    if (locationRaw && isLocationExplicitlyForeign(locationRaw)) {
+      console.log(`     ⏭️  Skipped — explicit foreign location (${locationRaw})`);
       continue;
     }
     if (!resolvedSwissSignal || !canton) {
-      console.log(`     ⏭️  Skipped — no concrete Swiss canton resolved: ${locationRaw || countryDesc || 'n/a'}`);
-      continue;
+      throw new Error(`Capri Holdings Workday candidate ${externalPath} has no verifiable Swiss locality/canton: ${locationRaw || countryDesc || 'n/a'}.`);
     }
     if (!city) {
-      console.log(`     ⏭️  Skipped — no concrete Swiss city resolved: ${locationRaw || countryDesc || 'n/a'}`);
-      continue;
+      throw new Error(`Capri Holdings Workday candidate ${externalPath} has no concrete Swiss city: ${locationRaw || countryDesc || 'n/a'}.`);
     }
 
     const descriptionHtml = info.jobDescription || '';

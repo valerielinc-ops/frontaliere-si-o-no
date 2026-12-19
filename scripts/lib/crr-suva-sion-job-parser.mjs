@@ -206,7 +206,9 @@ export async function fetchAllCrrJobs({
   }
   const rows = parseListing(html);
   console.log(`  ✓ ${rows.length} Jobup openings discovered`);
-  if (!rows.length) return [];
+  if (!rows.length) {
+    throw new Error('CRR Suva Sion Jobup listing returned no recognized openings and no source-proven empty state');
+  }
 
   const jobs = [];
   for (let i = 0; i < rows.length; i += 1) {

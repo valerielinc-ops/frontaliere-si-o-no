@@ -38,11 +38,14 @@
  * - slugify() / stripHtml() — Re-exported from crawler-template.mjs
  */
 import { createHash } from 'node:crypto';
-import { detectLang } from './dedicated-crawler-common.mjs';
+import { detectLang, isLocationExplicitlyForeign } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { sourcePostingDateFields, withLegacyPostingDay } from './source-posting-date.mjs';
 import { fetchCsodJobs } from './ats-clients/csod-client.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { isChCountry } from './ch-country-guard.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -58,14 +61,12 @@ const CSOD_CULTURE_NAME = 'en-US';
 
 const CAREER_URL = `https://${CSOD_TENANT_HOST}/ux/ats/careersite/${CSOD_CAREER_SITE_ID}/home?c=${CSOD_COMPANY_PARAM}&lang=${CSOD_CULTURE_NAME}`;
 
-/* ── HQ fallback (Rte de Veyrot 8, C.P. 85, 1217 Meyrin, GE) ─── */
+/* ── HQ address (used only when source location is Meyrin) ─── */
 
 const HQ = {
-  city: 'Meyrin',
   canton: 'GE',
   postalCode: '1217',
   streetAddress: 'Route de Veyrot 8',
-  region: 'Genève',
 };
 
 const SECTOR = 'Orologeria / Gioielleria';
@@ -150,8 +151,8 @@ function detectEmploymentType(text = '') {
 }
 
 /* ── Address resolution ───────────────────────────────────────
- * Only fall back to the HQ street/postal code when the resolved city
- * itself is empty or genuinely Meyrin — NEVER gate on canton equality.
+ * Use the HQ street/postal code only when the source names Meyrin — NEVER
+ * gate on canton equality or replace a missing source city with the HQ.
  * See scripts/lib/staubli-job-parser.mjs `resolveAddress()` for the
  * canonical pattern this mirrors (canton-gating was a production bug
  * class: it stamps HQ's exact street address onto every job anywhere in
@@ -159,12 +160,15 @@ function detectEmploymentType(text = '') {
  * ────────────────────────────────────────────────────────────── */
 export function resolveAddress(city = '') {
   const cleanCity = normalizeSpace(city);
-  const isHqCity = !cleanCity || /meyrin/i.test(cleanCity);
+  if (!cleanCity) throw new Error('Chopard Swiss requisition has no source city.');
+  const canton = inferSwissTargetCanton(cleanCity);
+  if (!canton) throw new Error(`Chopard Swiss requisition has an unresolved source city: ${cleanCity}.`);
+  const isHqCity = canton === HQ.canton && /^meyrin(?:\b|$)/i.test(cleanCity);
   return {
-    city: cleanCity || HQ.city,
+    city: cleanCity,
     postalCode: isHqCity ? HQ.postalCode : '',
     streetAddress: isHqCity ? HQ.streetAddress : '',
-    region: HQ.region,
+    region: canton === 'GE' ? 'Genève' : canton,
   };
 }
 
@@ -207,38 +211,56 @@ export async function fetchAllChopardJobs() {
 
   const requisitions = await fetchChopardRequisitions();
   if (!requisitions || requisitions.length === 0) {
-    console.warn('⚠️ No job listings returned.');
-    return [];
+    if (isAuthoritativeEmptySnapshot(requisitions)) return requisitions;
+    throw new Error('Chopard CSOD returned no requisitions without exact zero-total evidence.');
   }
 
   console.log(`   📋 Requisitions found (worldwide): ${requisitions.length}`);
 
   const jobs = [];
   const seen = new Set();
+  let explicitlyForeignCount = 0;
 
   for (const raw of requisitions) {
     const locations = Array.isArray(raw?.locations) ? raw.locations : [];
-    const isSwiss = locations.some((l) => normalize(l?.country) === 'ch');
-    if (!isSwiss) continue;
+    const swissLocations = locations.filter((location) => isChCountry(location?.country));
+    if (swissLocations.length === 0) {
+      const allCountriesExplicitlyForeign = locations.length > 0
+        && locations.every((location) => (
+          typeof location?.country === 'string'
+          && location.country.trim()
+          && isLocationExplicitlyForeign(location.country)
+        ));
+      if (allCountriesExplicitlyForeign) {
+        explicitlyForeignCount += 1;
+        continue;
+      }
+      throw new Error(`Chopard CSOD requisition ${raw?.requisitionId || '(missing ID)'} has no classifiable Swiss/foreign location.`);
+    }
 
     const title = normalizeSpace(raw?.displayJobTitle || raw?.title || raw?.requisitionTitle || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) {
+      throw new Error(`Chopard CSOD Swiss requisition ${raw?.requisitionId || '(missing ID)'} has no usable title.`);
+    }
 
     const requisitionId = raw?.requisitionId;
-    if (!requisitionId) continue;
+    if (!requisitionId) throw new Error(`Chopard CSOD Swiss requisition "${title}" has no stable requisitionId.`);
 
     const publicUrl = buildPublicUrl(requisitionId);
-    if (seen.has(publicUrl)) continue;
+    if (seen.has(publicUrl)) throw new Error(`Chopard CSOD repeated requisition URL ${publicUrl}.`);
     seen.add(publicUrl);
 
-    const rawCity = locations.find((l) => normalize(l?.country) === 'ch')?.city || '';
+    const rawCity = swissLocations.find((location) => typeof location?.city === 'string' && location.city.trim())?.city || '';
     const { city, postalCode, streetAddress, region } = resolveAddress(rawCity);
-    const location = city || HQ.city;
-    const canton = inferSwissTargetCanton(location) || inferSwissTargetCanton(region) || HQ.canton;
+    const location = city;
+    const canton = region;
 
     const descriptionRaw = raw?.externalDescription || raw?.internalDescription || '';
     const descriptionText = normalizeSpace(stripHtml(descriptionRaw));
-    const description = descriptionText || `${title} presso ${CHOPARD_COMPANY_NAME} a ${location}.`;
+    if (!meetsSourceBodyFloor(descriptionText)) {
+      throw new Error(`Chopard CSOD Swiss requisition ${requisitionId} has no usable source description.`);
+    }
+    const description = descriptionText;
     const sourceLang = detectLang(descriptionText || title, 'fr');
 
     const jobSlug = slugify(`${title} chopard ${location}`);
@@ -289,6 +311,11 @@ export async function fetchAllChopardJobs() {
 
     jobs.push(job);
   }
+
+  if (jobs.length === 0 && explicitlyForeignCount === requisitions.length) {
+    return markAuthoritativeEmptySnapshot([], `Chopard completed ${requisitions.length} requisitions and every location explicitly declared a non-CH country`);
+  }
+  if (jobs.length === 0) throw new Error('Chopard CSOD returned no Swiss jobs without explicit foreign-only evidence.');
 
   console.log(`\n📋 Total ${CHOPARD_COMPANY_NAME} Swiss jobs discovered: ${jobs.length}`);
   return jobs;

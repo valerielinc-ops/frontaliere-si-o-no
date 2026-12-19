@@ -3943,7 +3943,6 @@
       "pensumMin": 40,
       "pensumMax": 100,
       "pensum": "40 - 100%",
-      "needsRetranslation": true,
       "salaryMin": 81500,
       "salaryMax": 114000,
       "salarySource": "estimated",
@@ -3977,12 +3976,12 @@
     },
     {
       "id": "pdgr-806fa6da9742",
-      "slug": "allrounder-in-pdgr-ch",
+      "slug": "tuttofare-psychiatrische-dienste-graubunden-rothenbrunnen",
       "slugByLocale": {
         "de": "allrounder-in-pdgr-ch",
-        "it": "allrounder-in-pdgr-ch",
-        "en": "allrounder-in-pdgr-ch",
-        "fr": "allrounder-in-pdgr-ch"
+        "it": "tuttofare-psychiatrische-dienste-graubunden-rothenbrunnen",
+        "en": "all-rounder-psychiatrische-dienste-graubunden-rothenbrunnen",
+        "fr": "personne-polyvalente-psychiatrische-dienste-graubunden-rothenbrunnen"
       },
       "company": "Psychiatrische Dienste Graubünden",
       "companyKey": "pdgr",
@@ -4050,7 +4049,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:38:03.791Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:38:03.791Z"
+      "firstSeenAt": "2026-12-19T01:38:03.791Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "allrounder-in-pdgr-ch"
+        ],
+        "en": [
+          "allrounder-in-pdgr-ch"
+        ],
+        "fr": [
+          "allrounder-in-pdgr-ch"
+        ]
+      }
     }
   ]
 }

@@ -1300,10 +1300,10 @@
     },
     {
       "id": "liebherr-d261dc146b2b",
-      "slug": "quality-technician-h-f-x-qm-liebherr-bulle",
+      "slug": "tecnico-della-qualita-m-f-x-qm-liebherr-bulle",
       "slugByLocale": {
         "fr": "quality-technician-h-f-x-qm-liebherr-bulle",
-        "it": "quality-technician-h-f-x-qm-liebherr-bulle",
+        "it": "tecnico-della-qualita-m-f-x-qm-liebherr-bulle",
         "en": "quality-technician-h-f-x-qm-liebherr-bulle",
         "de": "qualitat-techniker-h-f-x-qm-liebherr-bulle"
       },
@@ -1374,6 +1374,9 @@
       "firstSeenAt": "2026-12-18T23:59:43.264Z",
       "previousSlugsByLocale": {
         "de": [
+          "quality-technician-h-f-x-qm-liebherr-bulle"
+        ],
+        "it": [
           "quality-technician-h-f-x-qm-liebherr-bulle"
         ]
       }
@@ -2554,10 +2557,10 @@
     },
     {
       "id": "liebherr-9d9f7837e2c3",
-      "slug": "young-talent-assistant-e-de-departement-h-f-x-liebherr-bulle",
+      "slug": "young-talent-assistente-di-dipartimento-m-f-x-liebherr-bulle",
       "slugByLocale": {
         "fr": "young-talent-assistant-e-de-departement-h-f-x-liebherr-bulle",
-        "it": "young-talent-assistant-e-de-departement-h-f-x-liebherr-bulle",
+        "it": "young-talent-assistente-di-dipartimento-m-f-x-liebherr-bulle",
         "en": "young-talent-assistant-e-de-departement-h-f-x-liebherr-bulle",
         "de": "young-talent-assistant-e-de-departement-h-f-x-liebherr-bulle"
       },
@@ -2625,7 +2628,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:59:40.434Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:59:40.434Z"
+      "firstSeenAt": "2026-12-18T23:59:40.434Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "young-talent-assistant-e-de-departement-h-f-x-liebherr-bulle"
+        ]
+      }
     },
     {
       "id": "liebherr-a180b8651936",

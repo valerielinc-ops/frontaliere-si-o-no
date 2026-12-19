@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "asanti-ch-d0946d085598",
-      "slug": "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch",
+      "slug": "coordinatore-coordinatrice-logistica-supply-chain-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch",
-        "it": "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch",
-        "en": "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch",
-        "fr": "koordinator-in-logistik-chaine-d-approvisionnement-100-asanti-ag-8000-zurich"
+        "it": "coordinatore-coordinatrice-logistica-supply-chain-100-asanti-ag-8000-zurich",
+        "en": "logistics-supply-chain-coordinator-100-asanti-ag-8000-zurich",
+        "fr": "coordinateur-coordinatrice-logistique-chaine-d-approvisionnement-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -76,9 +76,19 @@
       "firstSeenAt": "2026-12-19T01:11:04.056Z",
       "previousSlugsByLocale": {
         "fr": [
+          "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch",
+          "koordinator-in-logistik-chaine-d-approvisionnement-100-asanti-ag-8000-zurich"
+        ],
+        "it": [
+          "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
           "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "koordinator-in-logistik-chaine-d-approvisionnement-100-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-2028be208e3f",
@@ -154,12 +164,12 @@
     },
     {
       "id": "asanti-ch-9bd3f3212b77",
-      "slug": "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch",
+      "slug": "tuttofare-d-ufficio-addetto-a-alle-vendite-tecniche-100-tutti-asanti-ag-8953-bezirk-dietikon",
       "slugByLocale": {
         "de": "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch",
-        "it": "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch",
-        "en": "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch",
-        "fr": "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch"
+        "it": "tuttofare-d-ufficio-addetto-a-alle-vendite-tecniche-100-tutti-asanti-ag-8953-bezirk-dietikon",
+        "en": "office-all-rounder-technical-sales-support-100-all-asanti-ag-8953-bezirk-dietikon",
+        "fr": "employe-e-de-bureau-polyvalent-e-service-commercial-interne-technique-100-tous-asanti-ag-8953-bezirk-dietikon"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -222,7 +232,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T01:11:04.053Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:11:04.053Z"
+      "firstSeenAt": "2026-12-19T01:11:04.053Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch"
+        ],
+        "en": [
+          "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch"
+        ],
+        "fr": [
+          "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-d534f441ce53",

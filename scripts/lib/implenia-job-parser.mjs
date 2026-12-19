@@ -20,8 +20,16 @@ import {
 } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchHtml } from './crawler-template.mjs';
 import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
+import { classifyCountryValue } from './prospector/country-inventory.mjs';
+import {
+  isCantonOnlyLabel,
+  isKnownSwissMunicipalityInCanton,
+  normalizeSwissCantonCode,
+} from './target-swiss-locations.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { extractMicrodataDescription, extractJobPostingField } from './jobposting-jsonld.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -357,10 +365,11 @@ async function fetchJobListings() {
   };
 
   const listings = [];
-  let pageNumber = 0;
-  let totalJobs = Infinity;
+  const seenRequestIds = new Set();
+  let totalJobs;
+  let pageCount;
 
-  while (pageNumber * PAGE_SIZE < totalJobs) {
+  for (let pageNumber = 0; pageNumber < (pageCount ?? 1); pageNumber += 1) {
     const body = JSON.stringify({
       locale: 'de_DE',
       pageNumber, // 0-based
@@ -379,21 +388,70 @@ async function fetchJobListings() {
     if (!res.ok) throw new Error(`HTTP ${res.status} from jobs API (page ${pageNumber})`);
 
     const data = await res.json();
-    if (Number.isFinite(data.totalJobs)) totalJobs = data.totalJobs;
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      throw new Error(`Implenia jobs API returned an invalid response envelope on page ${pageNumber}`);
+    }
+    if (!Number.isSafeInteger(data.totalJobs) || data.totalJobs < 0) {
+      throw new Error(`Implenia jobs API returned an invalid totalJobs on page ${pageNumber}`);
+    }
+    if (totalJobs === undefined) {
+      totalJobs = data.totalJobs;
+      pageCount = Math.ceil(totalJobs / PAGE_SIZE);
+      if (pageCount > 50) {
+        throw new Error(`Implenia jobs API advertises ${totalJobs} jobs, exceeding the ${50 * PAGE_SIZE}-job pagination safety cap`);
+      }
+    } else if (data.totalJobs !== totalJobs) {
+      throw new Error(`Implenia jobs API totalJobs changed from ${totalJobs} to ${data.totalJobs} on page ${pageNumber}`);
+    }
 
     const results = assertJsonListShape(data, { key: 'jobSearchResult', source: 'implenia' });
-    if (results.length === 0) break;
+    if (!Array.isArray(data.jobSearchResult)) {
+      throw new Error(`Implenia jobs API omitted jobSearchResult on page ${pageNumber}`);
+    }
+    const expectedCount = Math.min(PAGE_SIZE, totalJobs - pageNumber * PAGE_SIZE);
+    if (results.length !== expectedCount) {
+      throw new Error(`Implenia jobs API page ${pageNumber} returned ${results.length} of ${expectedCount} expected rows`);
+    }
+    if (totalJobs === 0) {
+      return markAuthoritativeEmptySnapshot([], 'Implenia jobs API reports totalJobs=0 and returned an empty jobSearchResult');
+    }
 
-    for (const item of results) {
-      const r = item?.response || {};
-      const id = String(r.id || '');
+    for (let rowIndex = 0; rowIndex < results.length; rowIndex += 1) {
+      const item = results[rowIndex];
+      const r = item?.response;
+      if (!r || typeof r !== 'object' || Array.isArray(r)) {
+        throw new Error(`Implenia jobs API page ${pageNumber} row ${rowIndex} has no response object`);
+      }
+      const id = String(r.id ?? '').trim();
       const title = normalizeSpace(r.unifiedStandardTitle || '');
-      if (!id || !title) continue;
+      if (!/^\d+$/.test(id) || !title) {
+        throw new Error(`Implenia jobs API page ${pageNumber} row ${rowIndex} is missing a stable requisition id or title`);
+      }
+      if (seenRequestIds.has(id)) {
+        throw new Error(`Implenia jobs API returned duplicate requisition id ${id}`);
+      }
+      seenRequestIds.add(id);
 
       const urlTitle = r.unifiedUrlTitle || r.urlTitle || '';
       const url = buildImpleniaJobUrl(urlTitle, id);
+      if (!impleniaJobMatchKey(url)) {
+        throw new Error(`Implenia jobs API row ${id} has no stable detail URL`);
+      }
 
-      const { location, postalCode, streetAddress } = parseLocation(r.jobLocationShort);
+      const locationCandidates = parseLocationCandidates(r.jobLocationShort, r);
+      if (locationCandidates.length === 0) {
+        throw new Error(`Implenia jobs API row ${id} has no workplace location evidence`);
+      }
+      const swissCandidate = locationCandidates.find((candidate) => candidate.location
+        && !candidate.unresolvedCountryCollision
+        && resolveImpleniaSourceGeography(candidate));
+      if (!swissCandidate) {
+        throw new Error(
+          `Implenia jobs API row ${id} has no verified Swiss location despite the jobLocationCountry=Schweiz facet; `
+          + `source values: ${JSON.stringify(r.jobLocationShort)}`,
+        );
+      }
+      const { location, postalCode, streetAddress, addressRegion, addressCountry } = swissCandidate;
       const jobFunction = Array.isArray(r.cust_JobFunction) ? r.cust_JobFunction[0] : '';
       const contractType = Array.isArray(r.cust_contractType) ? r.cust_contractType[0] : '';
 
@@ -402,6 +460,9 @@ async function fetchJobListings() {
         title,
         url,
         location,
+        sourceLocality: swissCandidate.sourceLocality,
+        addressRegion,
+        addressCountry, // Explicit source evidence wins; the Schweiz facet fills only an absent country.
         postalCode,
         streetAddress,
         jobFunction: normalizeSpace(jobFunction || ''),
@@ -410,16 +471,19 @@ async function fetchJobListings() {
       });
     }
 
-    pageNumber += 1;
-    if (pageNumber > 50) break; // hard safety cap
-    await new Promise((resolve) => setTimeout(resolve, 200));
+    if (pageNumber + 1 < pageCount) await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+
+  if (listings.length !== totalJobs) {
+    throw new Error(`Implenia jobs API pagination consumed ${listings.length} of ${totalJobs} advertised jobs`);
   }
 
   return listings;
 }
 
 /**
- * Parse the RMK jobLocationShort field into a clean city + postalCode.
+ * Parse every RMK jobLocationShort entry and keep country evidence attached
+ * to the exact location that supplied it.
  * Observed formats (all CH):
  *   "Gisikon, CHE, 6038<br/>"                              → city, plz
  *   "Glattpark (Opfikon), CHE, 8152<br/>"                  → city, plz
@@ -428,12 +492,239 @@ async function fetchJobListings() {
  *   "Thurgauerstrasse 101A "                               → street only (no plz/city)
  *   "Zihlmattweg 46 Postfach-6002 Luzern "                 → street pobox city (no real plz)
  *   "CHE, " / ""                                            → empty
- * Multiple locations may be present (array); take the first.
+ * Multiple source locations may be present; preserve every entry so the
+ * Schweiz facet can be checked against all of them before the row is used.
  */
-function parseLocation(jobLocationShort) {
-  const arr = Array.isArray(jobLocationShort) ? jobLocationShort : [jobLocationShort];
-  const raw = normalizeSpace(stripHtml(String(arr[0] || '')));
-  if (!raw || /^CHE,?\s*$/i.test(raw)) return { location: '', postalCode: '', streetAddress: '' };
+const COUNTRY_FIELDS = Object.freeze([
+  'addressCountry',
+  'country',
+  'countryCode',
+  'countryName',
+  'jobLocationCountry',
+  'locationCountry',
+  'addressCountryCode',
+  'countryIsoCode',
+  'isoCountryCode',
+  'country_code',
+]);
+
+const REGION_FIELDS = Object.freeze([
+  'addressRegion',
+  'region',
+  'state',
+  'stateProvince',
+  'canton',
+]);
+
+function countryValues(value) {
+  if (value === null || value === undefined) return [];
+  if (Array.isArray(value)) return value.flatMap(countryValues);
+  if (typeof value === 'object') {
+    return [
+      value.addressCountry,
+      value.country,
+      value.countryCode,
+      value.countryName,
+      value.jobLocationCountry,
+      value.locationCountry,
+      value.name,
+      value.label,
+      value.identifier,
+      value.value,
+      value.code,
+      value.id,
+      value.isoCode,
+      value.alpha2,
+      value.alpha3,
+      value['#text'],
+    ].flatMap(countryValues);
+  }
+  const text = normalizeSpace(value);
+  return text ? [text] : [];
+}
+
+function structuredCountryEvidence(source) {
+  if (!source || typeof source !== 'object' || Array.isArray(source)) return [];
+  const evidence = COUNTRY_FIELDS.flatMap((field) => countryValues(source[field]));
+  for (const container of [source.jobLocation, source.jobLocationShort, source.address, source.location]) {
+    if (container && typeof container === 'object') {
+      evidence.push(...COUNTRY_FIELDS.flatMap((field) => countryValues(container[field])));
+    }
+  }
+  return evidence.map((value) => ({ value, classification: classifyCountryValue(value), source: 'structured' }));
+}
+
+function structuredRegion(source) {
+  if (!source || typeof source !== 'object' || Array.isArray(source)) return '';
+  const values = REGION_FIELDS.flatMap((field) => countryValues(source[field]));
+  for (const container of [source.jobLocation, source.jobLocationShort, source.address, source.location]) {
+    if (container && typeof container === 'object') {
+      values.push(...REGION_FIELDS.flatMap((field) => countryValues(container[field])));
+    }
+  }
+  return values.map((value) => normalizeSwissCantonCode(value)).find(Boolean) || '';
+}
+
+function isAmbiguousCountryCantonCode(value) {
+  const token = normalizeSpace(value);
+  return /^[A-Z]{2}$/i.test(token)
+    && classifyCountryValue(token) === 'foreign'
+    && Boolean(normalizeSwissCantonCode(token));
+}
+
+function hasAmbiguousStructuredRegion(source) {
+  if (!source || typeof source !== 'object' || Array.isArray(source)) return false;
+  const values = REGION_FIELDS.flatMap((field) => countryValues(source[field]));
+  for (const container of [source.jobLocation, source.jobLocationShort, source.address, source.location]) {
+    if (container && typeof container === 'object') {
+      values.push(...REGION_FIELDS.flatMap((field) => countryValues(container[field])));
+    }
+  }
+  return values.some(isAmbiguousCountryCantonCode);
+}
+
+function textCountryEvidence(raw) {
+  return String(raw || '')
+    .split(/[,|;/()]+/)
+    .map(normalizeSpace)
+    .filter(Boolean)
+    .flatMap((value) => {
+      const classification = classifyCountryValue(value);
+      if (classification === 'unknown') return [];
+      // ISO country codes overlap with Swiss cantons (AG, BE, GE, LU, NE,
+      // BS, and others). Preserve that ambiguity as a region candidate; the
+      // resolver must corroborate it against the locality before accepting
+      // the facet-derived CH evidence.
+      const cantonCode = /^[A-Z]{2}$/i.test(value) ? normalizeSwissCantonCode(value) : '';
+      return [{
+        value,
+        classification: cantonCode ? 'ambiguous-canton-country' : classification,
+        source: 'location-text',
+      }];
+    });
+}
+
+function countryForGeography(evidence) {
+  const foreign = evidence.find((item) => item.classification === 'foreign');
+  if (foreign) return foreign.value;
+  const swiss = evidence.find((item) => item.classification === 'CH');
+  // `CH` is justified by the API facet only when the source candidate carries
+  // no explicit foreign country marker.
+  return swiss?.value || 'CH';
+}
+
+function locationEntryText(entry) {
+  if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
+    const jobLocation = entry.jobLocationShort && typeof entry.jobLocationShort === 'object'
+      ? entry.jobLocationShort
+      : null;
+    return [
+      typeof entry.jobLocationShort === 'string' ? entry.jobLocationShort : null,
+      entry.location,
+      entry.addressLocality,
+      entry.city,
+      jobLocation?.location,
+      jobLocation?.addressLocality,
+      jobLocation?.city,
+      entry.address?.addressLocality,
+      entry.address?.city,
+      entry.label,
+      entry.displayName,
+      entry.value,
+    ].find((value) => typeof value === 'string' && value.trim()) || '';
+  }
+  return entry;
+}
+
+function structuredSourceLocality(source) {
+  if (!source || typeof source !== 'object' || Array.isArray(source)) return '';
+  const jobLocation = source.jobLocation && typeof source.jobLocation === 'object'
+    ? source.jobLocation
+    : source.jobLocationShort && typeof source.jobLocationShort === 'object'
+      ? source.jobLocationShort
+      : null;
+  const values = [
+    source.addressLocality,
+    source.city,
+    jobLocation?.addressLocality,
+    jobLocation?.city,
+    source.address?.addressLocality,
+    source.address?.city,
+  ];
+  const value = values.find((candidate) => typeof candidate === 'string' && candidate.trim());
+  return value ? normalizeSpace(value) : '';
+}
+
+function sourceLocalityFor(entry, row, location, allowRowCountryEvidence) {
+  const explicitLocality = structuredSourceLocality(entry)
+    || (allowRowCountryEvidence ? structuredSourceLocality(row) : '');
+  const sourceLocalityEvidence = explicitLocality || location;
+  // Preserve a canton-only label for contradiction checks, but do not
+  // promote it to the structured city/locality field.
+  const sourceLocality = isCantonOnlyLabel(sourceLocalityEvidence) ? '' : sourceLocalityEvidence;
+  return { sourceLocality, sourceLocalityEvidence };
+}
+
+function sourcePlaceMatchesCanton(value, canton) {
+  if (!value) return true;
+  if (isCantonOnlyLabel(value)) {
+    return normalizeSwissCantonCode(value) === normalizeSwissCantonCode(canton);
+  }
+  return isKnownSwissMunicipalityInCanton(value, canton, { allowOfficialLocality: true });
+}
+
+function resolveImpleniaSourceGeography(source) {
+  // Resolve from the workplace string and its structured region first. The
+  // locality must not choose the canton that will later be used to validate
+  // that same locality.
+  const geography = resolveSourceBackedSwissGeography({
+    location: source.location,
+    addressRegion: source.addressRegion,
+    postalCode: source.postalCode,
+    streetAddress: source.streetAddress,
+    addressCountry: source.addressCountry,
+  });
+  if (!geography) return null;
+  return sourcePlaceMatchesCanton(source.location, geography.canton)
+    && sourcePlaceMatchesCanton(source.sourceLocalityEvidence, geography.canton)
+    ? geography
+    : null;
+}
+
+function parseLocationCandidates(jobLocationShort, row = {}) {
+  const entries = Array.isArray(jobLocationShort) ? jobLocationShort : [jobLocationShort];
+  return entries.map((entry) => parseLocation(entry, row, { allowRowCountryEvidence: entries.length <= 1 }));
+}
+
+function parseLocation(entry, row = {}, { allowRowCountryEvidence = true } = {}) {
+  const raw = normalizeSpace(stripHtml(String(locationEntryText(entry) || '')));
+  const rowCountryEvidence = structuredCountryEvidence(row);
+  const entryCountryEvidence = [...structuredCountryEvidence(entry), ...textCountryEvidence(raw)];
+  const sourceCountryEvidence = [...rowCountryEvidence, ...entryCountryEvidence];
+  const hasExplicitSwissCountry = entryCountryEvidence.some((item) => item.classification === 'CH')
+    || (allowRowCountryEvidence && rowCountryEvidence.some((item) => item.classification === 'CH'));
+  const hasAmbiguousCountryCantonCode = entryCountryEvidence.some(
+    (item) => item.classification === 'ambiguous-canton-country',
+  ) || hasAmbiguousStructuredRegion(entry)
+    || (allowRowCountryEvidence && hasAmbiguousStructuredRegion(row));
+  const unresolvedCountryCollision = hasAmbiguousCountryCantonCode && !hasExplicitSwissCountry;
+  const segments = raw.split(/[,|;/]+/).map((segment) => normalizeSpace(segment)).filter(Boolean);
+  const textRegion = segments.map((segment) => normalizeSwissCantonCode(segment)).find(Boolean) || '';
+  const addressRegion = unresolvedCountryCollision
+    ? ''
+    : structuredRegion(entry) || (allowRowCountryEvidence ? structuredRegion(row) : '') || textRegion;
+  const addressCountry = countryForGeography(sourceCountryEvidence);
+  if (!raw || /^CHE,?\s*$/i.test(raw)) {
+    return {
+      location: '', postalCode: '', streetAddress: '', addressRegion, addressCountry,
+      sourceLocality: '', sourceLocalityEvidence: '', sourceCountryEvidence, unresolvedCountryCollision,
+    };
+  }
+
+  const countryTokenKeys = new Set(sourceCountryEvidence
+    .filter((item) => item.classification !== 'unknown')
+    .map((item) => normalizeSpace(item.value).toLowerCase()));
+  const isCountryToken = (segment) => countryTokenKeys.has(normalizeSpace(segment).toLowerCase());
 
   // Comma-delimited form: "City[, REGION], CHE[, PLZ]". The first segment is the
   // city; CHE / 2-letter region codes are noise; a trailing 4-digit group is the plz.
@@ -441,8 +732,22 @@ function parseLocation(jobLocationShort) {
   if (raw.includes(',')) {
     const segs = raw.split(',').map((s) => normalizeSpace(s)).filter(Boolean);
     const plz = (raw.match(/\b(\d{4})\b/) || [])[1] || '';
-    const city = segs.find((s) => !/^CHE$/i.test(s) && !/^[A-Z]{2}$/.test(s) && !/^\d{4}$/.test(s)) || '';
-    if (city) return { location: city, postalCode: plz, streetAddress: '' };
+    const city = segs.find((s) => !isCountryToken(s)
+      && !/^[A-Z]{2}$/.test(s)
+      && !/^\d{4}$/.test(s)) || '';
+    if (city) {
+      const locality = sourceLocalityFor(entry, row, city, allowRowCountryEvidence);
+      return {
+        location: city,
+        ...locality,
+        postalCode: plz,
+        streetAddress: '',
+        addressRegion,
+        addressCountry,
+        sourceCountryEvidence,
+        unresolvedCountryCollision,
+      };
+    }
   }
 
   // Address form: "Street 8152 City" — a 4-digit postal code followed by the city
@@ -451,12 +756,33 @@ function parseLocation(jobLocationShort) {
   const inline = raw.match(/(?:^|\s)(\d{4})\s+([^\d].*?)\s*$/);
   if (inline) {
     const streetAddress = normalizeSpace(raw.slice(0, inline.index));
-    return { location: normalizeSpace(inline[2]), postalCode: inline[1], streetAddress };
+    const location = normalizeSpace(inline[2]);
+    const locality = sourceLocalityFor(entry, row, location, allowRowCountryEvidence);
+    return {
+      location,
+      ...locality,
+      postalCode: inline[1],
+      streetAddress,
+      addressRegion,
+      addressCountry,
+      sourceCountryEvidence,
+      unresolvedCountryCollision,
+    };
   }
 
   // Bare 4-digit postal code anywhere, city unknown → keep raw as location.
   const plzOnly = raw.match(/(?:^|\s)(\d{4})(?:\s|$)/);
-  return { location: raw, postalCode: plzOnly ? plzOnly[1] : '', streetAddress: '' };
+  const locality = sourceLocalityFor(entry, row, raw, allowRowCountryEvidence);
+  return {
+    location: raw,
+    ...locality,
+    postalCode: plzOnly ? plzOnly[1] : '',
+    streetAddress: '',
+    addressRegion,
+    addressCountry,
+    sourceCountryEvidence,
+    unresolvedCountryCollision,
+  };
 }
 
 /**
@@ -489,19 +815,17 @@ export function impleniaDetailText(html = '') {
  * RMK unifiedStandardStart is not used: its publication semantics are unverified.
  */
 async function fetchImpleniaDetail(url) {
-  if (!url || !/^https?:\/\//.test(url)) return { description: '', ...sourcePostingDateFields('') };
-  try {
-    const html = await fetchHtml(url, {
-      timeoutMs: 15000,
-      headers: { 'User-Agent': BROWSER_UA },
-    });
-    return {
-      description: extractMicrodataDescription(html),
-      ...sourcePostingDateFields(extractJobPostingField(html, 'datePosted')),
-    };
-  } catch {
-    return { description: '', ...sourcePostingDateFields('') }; // network/timeout → metadata lede only
+  if (!url || !/^https?:\/\//.test(url)) {
+    throw new Error('Implenia detail URL is missing or invalid');
   }
+  const html = await fetchHtml(url, {
+    timeoutMs: 15000,
+    headers: { 'User-Agent': BROWSER_UA },
+  });
+  return {
+    description: extractMicrodataDescription(html),
+    ...sourcePostingDateFields(extractJobPostingField(html, 'datePosted')),
+  };
 }
 
 /**
@@ -516,28 +840,34 @@ export async function fetchAllImpleniaJobs() {
   console.log(`   Source: ${CAREER_URL}\n`);
 
   const listings = await fetchJobListings();
-  if (!listings || listings.length === 0) {
+  if (!Array.isArray(listings)) {
+    throw new Error('Implenia listing parser did not return an array');
+  }
+  if (listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
-    return [];
+    // Preserve the source proof attached to totalJobs=0 for the standard
+    // pipeline's authoritative-empty decision.
+    return listings;
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
 
   const jobs = [];
-  const seen = new Set();
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title) throw new Error(`Implenia row ${listing.jobReqId} has no title`);
 
-    const publicUrl = listing.url || CAREER_URL;
-    // Un URL fuori dal formato delle posizioni non ha chiave: resta distinto
-    // per URL, come prima, invece di collassare su una chiave vuota.
-    const matchKey = impleniaJobMatchKey(publicUrl) || publicUrl;
-    if (seen.has(matchKey)) continue;
-    seen.add(matchKey);
+    const publicUrl = listing.url;
+    const matchKey = impleniaJobMatchKey(publicUrl);
+    if (!matchKey) throw new Error(`Implenia row ${listing.jobReqId} has no stable detail URL`);
 
-    const geography = resolveSourceBackedSwissGeography(listing.location);
-    if (!geography) continue;
+    const geography = resolveImpleniaSourceGeography(listing);
+    if (!geography) {
+      throw new Error(
+        `Implenia row ${listing.jobReqId} has no resolvable Swiss workplace evidence matching `
+        + `the jobLocationCountry=Schweiz facet: ${listing.location}`,
+      );
+    }
     const { location, canton } = geography;
     const postalCode = listing.postalCode || (location === HQ.city ? HQ.postalCode : '');
     const streetAddress = listing.streetAddress || (location === HQ.city ? HQ.streetAddress : '');
@@ -546,18 +876,17 @@ export async function fetchAllImpleniaJobs() {
     // The RMK listing API carries no description body. Fetch the REAL job body
     // from the server-rendered detail page's itemprop="description" microdata
     // so jobs aren't thin → boilerplate-padded → boilerplate-guard failure
-    // (#1723). Fall back to a concise metadata lede on any fetch failure
-    // (fail-per-record, never fake content).
+    // (#1723). A failed or incomplete detail aborts the listing snapshot: the
+    // RMK metadata is not a substitute for the source posting body.
     const detail = await fetchImpleniaDetail(publicUrl);
     const detailDescHtml = detail.description;
     const detailDescText = detailDescHtml
       ? impleniaDetailText(detailDescHtml)
       : '';
-    const descParts = [title];
-    if (listing.jobFunction) descParts.push(listing.jobFunction);
-    if (location) descParts.push(location);
-    const descriptionText = detailDescText
-      || `${descParts.join(' — ')}. ${IMPLENIA_COMPANY_NAME}, ${SECTOR.split('(')[0].trim()}.`;
+    if (!meetsSourceBodyFloor(detailDescText)) {
+      throw new Error(`Implenia detail for ${listing.jobReqId} has no complete source description`);
+    }
+    const descriptionText = detailDescText;
 
     const sourceLang = detectLang(descriptionText || title, 'de');
     const jobSlug = slugify(`${title} implenia ch`);
@@ -583,7 +912,7 @@ export async function fetchAllImpleniaJobs() {
       crawledAt: new Date().toISOString(),
 
       // ── Recommended fields ──
-      addressLocality: location,
+      addressLocality: listing.sourceLocality,
       postalCode,
       streetAddress,
       addressRegion,

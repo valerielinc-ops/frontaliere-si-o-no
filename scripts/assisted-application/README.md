@@ -134,6 +134,16 @@ node scripts/assisted-application/form-bench.mjs anonymize saved-snapshot.json -
   --redact "Employer,Role title" --blocklist "$(git rev-parse --git-path info/pii-blocklist.txt)" --out tests/fixtures/form-bench
 ```
 
+Real forms come from the runner's report: `evidence.formStructures` keeps every distinct page with fields (at most 8 pages,
+240 KiB in all, `formStructuresDropped` counts what did not fit), `evidence.formStructure` the last of them and
+`evidence.formStructureLastButtons` the buttons of the last page seen. With a report already decrypted to JSON
+(`decrypt-run.mjs`), `from-report` writes one case per distinct page, after `assertAnonymous` and the blocklist have looked again:
+
+```bash
+node scripts/assisted-application/form-bench.mjs from-report report.json --out /tmp/cases \
+  --blocklist "$(git rev-parse --git-path info/pii-blocklist.txt)"
+```
+
 The report counts, per case, the fields **right**, **empty** (left blank or asked when the candidate's data answers
 them), **wrong** (an answer where the case expects none, or another value) and **blocked** (what the model proposed and
 a guard dropped). `anonymize` writes a case without `expect`; whoever reviews it adds, per field, `identity:<fact>`,

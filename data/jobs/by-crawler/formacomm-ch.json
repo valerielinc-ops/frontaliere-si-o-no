@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "formacomm-ch-2bd323f83c95",
-      "slug": "formateur-en-comptabilite-lausanne-vd-formacomm-ch-ch",
+      "slug": "formatore-in-contabilita-formacomm-sarl-lausanne-vd",
       "slugByLocale": {
         "fr": "formateur-en-comptabilite-lausanne-vd-formacomm-ch-ch",
-        "it": "formateur-en-comptabilite-lausanne-vd-formacomm-ch-ch",
-        "en": "formateur-en-comptabilite-lausanne-vd-formacomm-ch-ch",
-        "de": "formateur-en-comptabilite-lausanne-vd-formacomm-ch-ch"
+        "it": "formatore-in-contabilita-formacomm-sarl-lausanne-vd",
+        "en": "accounting-trainer-formacomm-sarl-lausanne-vd",
+        "de": "dozent-dozentin-fur-buchhaltung-formacomm-sarl-lausanne-vd"
       },
       "company": "formacomm Sàrl",
       "companyKey": "formacomm-ch",
@@ -73,7 +73,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T01:46:04.521Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:46:04.521Z"
+      "firstSeenAt": "2026-12-19T01:46:04.521Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "formateur-en-comptabilite-lausanne-vd-formacomm-ch-ch"
+        ],
+        "en": [
+          "formateur-en-comptabilite-lausanne-vd-formacomm-ch-ch"
+        ],
+        "de": [
+          "formateur-en-comptabilite-lausanne-vd-formacomm-ch-ch"
+        ]
+      }
     }
   ]
 }

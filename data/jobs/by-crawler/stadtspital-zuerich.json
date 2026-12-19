@@ -4779,7 +4779,7 @@
       "id": "stadtspital-zuerich-53d18d59894f",
       "slug": "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich",
       "slugByLocale": {
-        "it": "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich",
+        "it": "infermiere-a-diplomato-a-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-632dc92ccf",
         "en": "dipl-nursing-specialist-heart-surgery-and-traumatology-triemli-stadtspital-zurich-zurich",
         "de": "dipl-pflegefachperson-herzchirurgie-und-traumatologie-triemli-stadtspital-zuerich-51306",
         "fr": "dipl-specialiste-des-soins-infirmiers-chirurgie-cardiaque-et-traumatologie-triemli-stadtspital-zurich-zurich"
@@ -4855,15 +4855,12 @@
       "referenceNumber": "51306",
       "previousSlugs": [
         "dipl-pflegefachperson-herzchirurgie-und-traumatologie-triemli-stadtspital-zuerich-51306",
-        "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-dwaowz",
-        "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich",
-        "infermiere-a-diplomato-a-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-632dc92ccf"
+        "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-dwaowz"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-herzchirurgie-und-traumatologie-triemli-stadtspital-zuerich-51306",
           "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-dwaowz",
-          "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich",
           "infermiere-a-diplomato-a-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-632dc92ccf"
         ]
       },
@@ -7716,7 +7713,6 @@
         "infermiere-a-diplomato-a-chirurgia-cardiaca-e-traumatologia-triemli-stadtspital-zurich-zurich-e516337fce",
         "dipl-infermieristica-specialista-in-chirurgia-cardiaca-e-traumatologia-triemli-stadtspital-zurich-zurich-d34c1b05bc",
         "infermiera-infermiere-diplomata-o-di-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-569088a532",
-        "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich",
         "infermiere-a-diplomato-a-in-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-6ecbbab767"
       ],
       "previousSlugsByLocale": {
@@ -7730,7 +7726,6 @@
           "infermiere-a-diplomato-a-chirurgia-cardiaca-e-traumatologia-triemli-stadtspital-zurich-zurich-e516337fce",
           "dipl-infermieristica-specialista-in-chirurgia-cardiaca-e-traumatologia-triemli-stadtspital-zurich-zurich-d34c1b05bc",
           "infermiera-infermiere-diplomata-o-di-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-569088a532",
-          "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich",
           "infermiere-a-diplomato-a-in-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-6ecbbab767"
         ],
         "de": [
@@ -9295,12 +9290,12 @@
     },
     {
       "id": "stadtspital-zuerich-30a3e0779874",
-      "slug": "fachperson-gesundheit-per-la-stationskoordination-stadtspital-zurich",
+      "slug": "professionista-sanitario-per-il-coordinamento-del-reparto-stadtspital-zurich-zurich",
       "slugByLocale": {
         "de": "fachperson-gesundheit-fur-die-stationskoordination-stadtspital-zuerich-52665",
-        "it": "fachperson-gesundheit-per-la-stationskoordination-stadtspital-zurich",
-        "en": "fachperson-gesundheit-fur-die-stationskoordination-stadtspital-zurich-zurich",
-        "fr": "fachperson-gesundheit-fur-die-stationskoordination-stadtspital-zurich-zurich"
+        "it": "professionista-sanitario-per-il-coordinamento-del-reparto-stadtspital-zurich-zurich",
+        "en": "healthcare-professional-for-ward-coordination-stadtspital-zurich-zurich",
+        "fr": "professionnel-le-de-sante-pour-la-coordination-de-l-unite-de-soins-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
       "companyKey": "stadtspital-zuerich",
@@ -9352,11 +9347,20 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "fachperson-gesundheit-fur-die-stationskoordination-stadtspital-zuerich-52665"
+          "fachperson-gesundheit-fur-die-stationskoordination-stadtspital-zuerich-52665",
+          "fachperson-gesundheit-per-la-stationskoordination-stadtspital-zurich"
+        ],
+        "en": [
+          "fachperson-gesundheit-fur-die-stationskoordination-stadtspital-zurich-zurich"
+        ],
+        "fr": [
+          "fachperson-gesundheit-fur-die-stationskoordination-stadtspital-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "fachperson-gesundheit-fur-die-stationskoordination-stadtspital-zuerich-52665"
+        "fachperson-gesundheit-fur-die-stationskoordination-stadtspital-zuerich-52665",
+        "fachperson-gesundheit-per-la-stationskoordination-stadtspital-zurich",
+        "fachperson-gesundheit-fur-die-stationskoordination-stadtspital-zurich-zurich"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -9378,12 +9382,12 @@
     },
     {
       "id": "stadtspital-zuerich-de963b4d5508",
-      "slug": "gruppenleiter-in-patientenhotellerie-stadtspital-zurich-zurich",
+      "slug": "responsabile-di-gruppo-del-servizio-alberghiero-per-pazienti-stadtspital-zurich-zurich",
       "slugByLocale": {
         "de": "gruppenleiter-in-patientenhotellerie-stadtspital-zuerich-52648",
-        "it": "gruppenleiter-in-patientenhotellerie-stadtspital-zurich-zurich",
-        "en": "gruppenleiter-in-patientenhotellerie-stadtspital-zurich-zurich",
-        "fr": "gruppenleiter-in-patientenhotellerie-stadtspital-zurich-zurich"
+        "it": "responsabile-di-gruppo-del-servizio-alberghiero-per-pazienti-stadtspital-zurich-zurich",
+        "en": "group-leader-patient-hospitality-services-stadtspital-zurich-zurich",
+        "fr": "responsable-de-groupe-en-hotellerie-hospitaliere-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
       "companyKey": "stadtspital-zuerich",
@@ -9435,11 +9439,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "gruppenleiter-in-patientenhotellerie-stadtspital-zuerich-52648"
+          "gruppenleiter-in-patientenhotellerie-stadtspital-zuerich-52648",
+          "gruppenleiter-in-patientenhotellerie-stadtspital-zurich-zurich"
+        ],
+        "en": [
+          "gruppenleiter-in-patientenhotellerie-stadtspital-zurich-zurich"
+        ],
+        "fr": [
+          "gruppenleiter-in-patientenhotellerie-stadtspital-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "gruppenleiter-in-patientenhotellerie-stadtspital-zuerich-52648"
+        "gruppenleiter-in-patientenhotellerie-stadtspital-zuerich-52648",
+        "gruppenleiter-in-patientenhotellerie-stadtspital-zurich-zurich"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,

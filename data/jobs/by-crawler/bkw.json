@@ -2728,7 +2728,6 @@
         "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-d3a7557363",
         "electrical-installer-efz-all-genders-bkw-urdorf",
         "installateur-rice-electricien-ne-cfc-tous-bkw-urdorf",
-        "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf",
         "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-96a6fea43a"
       ],
       "previousSlugsByLocale": {
@@ -2736,7 +2735,6 @@
           "elektroinstallateur-in-efz-alle-bkw-ch",
           "elektroinstallateur-in-efz-alle-bkw-ch-iesrb3",
           "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-d3a7557363",
-          "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf",
           "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-96a6fea43a"
         ],
         "en": [
@@ -27041,7 +27039,7 @@
         "de": "business-support-administration-finance-alle-bkw-ch",
         "it": "business-support-administration-finance-alle-bkw-ch",
         "en": "business-support-administration-finance-alle-bkw-ch",
-        "fr": "business-support-administration-finance-alle-bkw-ch"
+        "fr": "business-support-administration-et-finances-tous-bkw-bern"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27104,7 +27102,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T01:12:57.299Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:12:57.299Z"
+      "firstSeenAt": "2026-12-19T01:12:57.299Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "business-support-administration-finance-alle-bkw-ch"
+        ]
+      }
     },
     {
       "id": "bkw-8539ffdd28be",
@@ -27201,7 +27204,7 @@
         "de": "business-support-organisation-coordination-alle-bkw-ch",
         "it": "business-support-organisation-coordination-alle-bkw-ch",
         "en": "business-support-organisation-coordination-alle-bkw-ch",
-        "fr": "business-support-organisation-coordination-alle-bkw-ch"
+        "fr": "organisation-et-coordination-du-support-aux-entreprises-tous-bkw-bern"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27264,16 +27267,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T01:12:57.251Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:12:57.251Z"
+      "firstSeenAt": "2026-12-19T01:12:57.251Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "business-support-organisation-coordination-alle-bkw-ch"
+        ]
+      }
     },
     {
       "id": "bkw-290de88b4f4f",
-      "slug": "servicetechniker-in-alle-bkw-uster",
+      "slug": "tecnico-a-dell-assistenza-tutti-bkw-uster",
       "slugByLocale": {
         "de": "servicetechniker-in-alle-bkw-ch",
-        "it": "servicetechniker-in-alle-bkw-uster",
-        "en": "servicetechniker-in-alle-bkw-uster",
-        "fr": "servicetechniker-in-alle-bkw-uster"
+        "it": "tecnico-a-dell-assistenza-tutti-bkw-uster",
+        "en": "service-technician-all-bkw-uster",
+        "fr": "technicien-technicienne-de-maintenance-tous-bkw-uster"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27321,11 +27329,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "servicetechniker-in-alle-bkw-ch"
+          "servicetechniker-in-alle-bkw-ch",
+          "servicetechniker-in-alle-bkw-uster"
+        ],
+        "en": [
+          "servicetechniker-in-alle-bkw-uster"
+        ],
+        "fr": [
+          "servicetechniker-in-alle-bkw-uster"
         ]
       },
       "previousSlugs": [
-        "servicetechniker-in-alle-bkw-ch"
+        "servicetechniker-in-alle-bkw-ch",
+        "servicetechniker-in-alle-bkw-uster"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -27348,12 +27364,12 @@
     },
     {
       "id": "bkw-843438da8a0c",
-      "slug": "chefmonteur-bkw-ch",
+      "slug": "capo-montatore-bkw-kerns",
       "slugByLocale": {
         "de": "chefmonteur-bkw-ch",
-        "it": "chefmonteur-bkw-ch",
-        "en": "chefmonteur-bkw-ch",
-        "fr": "chefmonteur-bkw-ch"
+        "it": "capo-montatore-bkw-kerns",
+        "en": "head-fitter-bkw-kerns",
+        "fr": "chef-monteur-bkw-kerns"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27416,7 +27432,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T01:12:57.243Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:12:57.243Z"
+      "firstSeenAt": "2026-12-19T01:12:57.243Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chefmonteur-bkw-ch"
+        ],
+        "en": [
+          "chefmonteur-bkw-ch"
+        ],
+        "fr": [
+          "chefmonteur-bkw-ch"
+        ]
+      }
     }
   ]
 }

@@ -197,7 +197,9 @@ export async function fetchAllKlinikBarmelweidJobs() {
   const html = await fetchHtml(LISTING_URL);
   const rows = parseListing(html);
   console.log(`  ✓ ${rows.length} jobs from listing page`);
-  if (!rows.length) return [];
+  if (!rows.length) {
+    throw new Error('Klinik Barmelweid listing returned no recognized jobs and no source-proven empty state');
+  }
 
   const jobs = [];
   for (let i = 0; i < rows.length; i += 1) {

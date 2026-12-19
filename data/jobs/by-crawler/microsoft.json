@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "microsoft-200064325",
-      "slug": "senior-researcher-engineer-ai-for-biomolecular-modelling-and-simulation-microsoft-zurich",
+      "slug": "ricercatore-ingegnere-senior-ia-per-la-modellazione-e-la-simulazione-biomolecolare-microsoft-zurich",
       "slugByLocale": {
         "en": "senior-researcher-engineer-ai-for-biomolecular-modelling-and-simulation-microsoft-zurich",
-        "it": "senior-researcher-engineer-ai-for-biomolecular-modelling-and-simulation-microsoft-zurich",
-        "de": "senior-researcher-engineer-ai-for-biomolecular-modelling-and-simulation-microsoft-zurich",
-        "fr": "senior-researcher-engineer-ai-for-biomolecular-modelling-and-simulation-microsoft-zurich"
+        "it": "ricercatore-ingegnere-senior-ia-per-la-modellazione-e-la-simulazione-biomolecolare-microsoft-zurich",
+        "de": "senior-wissenschaftler-in-bzw-ingenieur-in-ki-fur-biomolekulare-modellierung-und-simulation-microsoft-zurich",
+        "fr": "chercheur-ingenieur-senior-ia-pour-la-modelisation-et-la-simulation-biomoleculaires-microsoft-zurich"
       },
       "company": "Microsoft",
       "companyKey": "microsoft",
@@ -73,7 +73,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-12T00:59:31.248Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:59:31.248Z"
+      "firstSeenAt": "2026-12-19T00:59:31.248Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-researcher-engineer-ai-for-biomolecular-modelling-and-simulation-microsoft-zurich"
+        ],
+        "de": [
+          "senior-researcher-engineer-ai-for-biomolecular-modelling-and-simulation-microsoft-zurich"
+        ],
+        "fr": [
+          "senior-researcher-engineer-ai-for-biomolecular-modelling-and-simulation-microsoft-zurich"
+        ]
+      }
     },
     {
       "id": "microsoft-200055947",

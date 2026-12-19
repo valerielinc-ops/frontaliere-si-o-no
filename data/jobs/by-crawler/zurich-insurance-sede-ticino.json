@@ -2940,12 +2940,12 @@
     },
     {
       "id": "zurich-insurance-sede-ticino-1380564757",
-      "slug": "senior-financial-controller-2-year-contract-80-100-zurich-insurance-sede-ticino-zurich",
+      "slug": "controllore-finanziario-senior-contratto-di-2-anni-80-100-zurich-insurance-zurich-1380564757",
       "slugByLocale": {
         "en": "senior-financial-controller-2-year-contract-80-100-zurich-insurance-sede-ticino-zurich",
-        "it": "senior-financial-controller-2-year-contract-80-100-zurich-insurance-sede-ticino-zurich",
-        "de": "senior-financial-controller-2-year-contract-80-100-zurich-insurance-sede-ticino-zurich",
-        "fr": "senior-financial-controller-2-year-contract-80-100-zurich-insurance-sede-ticino-zurich"
+        "it": "controllore-finanziario-senior-contratto-di-2-anni-80-100-zurich-insurance-zurich-1380564757",
+        "de": "senior-financial-controller-2-jahres-vertrag-80-100-zurich-insurance-zurich-1380564757",
+        "fr": "controleur-financier-senior-contrat-de-2-ans-80-100-zurich-insurance-zurich-1380564757"
       },
       "slugDisambiguator": "1380564757",
       "company": "Zurich Insurance",
@@ -3009,16 +3009,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:33:39.605Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:33:39.605Z"
+      "firstSeenAt": "2026-12-19T01:33:39.605Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-financial-controller-2-year-contract-80-100-zurich-insurance-sede-ticino-zurich"
+        ],
+        "de": [
+          "senior-financial-controller-2-year-contract-80-100-zurich-insurance-sede-ticino-zurich"
+        ],
+        "fr": [
+          "senior-financial-controller-2-year-contract-80-100-zurich-insurance-sede-ticino-zurich"
+        ]
+      }
     },
     {
       "id": "zurich-insurance-sede-ticino-1380557257",
-      "slug": "spezialist-bvg-mahnwesen-de-it-fr-m-w-d-zurich-insurance-sede-ticino-zurich",
+      "slug": "specialista-solleciti-lpp-de-it-fr-m-f-d-zurich-insurance-zurich-1380557257",
       "slugByLocale": {
         "de": "spezialist-bvg-mahnwesen-de-it-fr-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "it": "spezialist-bvg-mahnwesen-de-it-fr-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "en": "spezialist-bvg-mahnwesen-de-it-fr-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "fr": "spezialist-bvg-mahnwesen-de-it-fr-m-w-d-zurich-insurance-sede-ticino-zurich"
+        "it": "specialista-solleciti-lpp-de-it-fr-m-f-d-zurich-insurance-zurich-1380557257",
+        "en": "specialist-for-bvg-dunning-de-it-fr-m-f-d-zurich-insurance-zurich-1380557257",
+        "fr": "specialiste-lpp-relances-de-it-fr-h-f-d-zurich-insurance-zurich-1380557257"
       },
       "slugDisambiguator": "1380557257",
       "company": "Zurich Insurance",
@@ -3082,16 +3093,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T01:33:39.605Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:33:39.605Z"
+      "firstSeenAt": "2026-12-19T01:33:39.605Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialist-bvg-mahnwesen-de-it-fr-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "en": [
+          "spezialist-bvg-mahnwesen-de-it-fr-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "fr": [
+          "spezialist-bvg-mahnwesen-de-it-fr-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ]
+      }
     },
     {
       "id": "zurich-insurance-sede-ticino-1380569557",
-      "slug": "aushilfe-risorse-umane-services-professional-m-w-d-befristet-von-februar-bis-november-2027-zurich-insurance-zurich",
+      "slug": "collaboratore-temporaneo-hr-services-professional-m-f-d-a-tempo-determinato-da-febbraio-a-novembre-2027-1380569557",
       "slugByLocale": {
         "de": "aushilfe-hr-services-professional-m-w-d-befristet-von-februar-bis-november-2027-zurich",
-        "it": "aushilfe-risorse-umane-services-professional-m-w-d-befristet-von-februar-bis-november-2027-zurich-insurance-zurich",
-        "en": "aushilfe-hr-services-professional-m-w-d-befristet-von-februar-bis-november-2027-zurich",
-        "fr": "aushilfe-hr-services-professional-m-w-d-befristet-von-februar-bis-november-2027-zurich"
+        "it": "collaboratore-temporaneo-hr-services-professional-m-f-d-a-tempo-determinato-da-febbraio-a-novembre-2027-1380569557",
+        "en": "temporary-hr-services-professional-m-f-d-fixed-term-from-february-to-november-2027-zurich-insurance-zurich-1380569557",
+        "fr": "interimaire-hr-services-professional-h-f-d-pour-une-duree-limitee-de-fevrier-a-novembre-2027-zurich-insurance-1380569557"
       },
       "slugDisambiguator": "1380569557",
       "company": "Zurich Insurance",
@@ -3141,11 +3163,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "aushilfe-hr-services-professional-m-w-d-befristet-von-februar-bis-november-2027-zurich",
+          "aushilfe-risorse-umane-services-professional-m-w-d-befristet-von-februar-bis-november-2027-zurich-insurance-zurich"
+        ],
+        "en": [
+          "aushilfe-hr-services-professional-m-w-d-befristet-von-februar-bis-november-2027-zurich"
+        ],
+        "fr": [
           "aushilfe-hr-services-professional-m-w-d-befristet-von-februar-bis-november-2027-zurich"
         ]
       },
       "previousSlugs": [
-        "aushilfe-hr-services-professional-m-w-d-befristet-von-februar-bis-november-2027-zurich"
+        "aushilfe-hr-services-professional-m-w-d-befristet-von-februar-bis-november-2027-zurich",
+        "aushilfe-risorse-umane-services-professional-m-w-d-befristet-von-februar-bis-november-2027-zurich-insurance-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -3167,12 +3197,12 @@
     },
     {
       "id": "zurich-insurance-sede-ticino-1380575457",
-      "slug": "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich",
+      "slug": "responsabile-della-gestione-del-progetto-dili-m-f-d-zurich-insurance-zurich-1380575457",
       "slugByLocale": {
         "de": "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "it": "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich",
+        "it": "responsabile-della-gestione-del-progetto-dili-m-f-d-zurich-insurance-zurich-1380575457",
         "en": "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "fr": "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich"
+        "fr": "responsable-de-la-gestion-de-projet-dili-h-f-d-zurich-insurance-zurich-1380575457"
       },
       "slugDisambiguator": "1380575457",
       "company": "Zurich Insurance",
@@ -3236,7 +3266,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:33:39.605Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:33:39.605Z"
+      "firstSeenAt": "2026-12-19T01:33:39.605Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "fr": [
+          "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ]
+      }
     },
     {
       "id": "zurich-insurance-sede-ticino-1379320157",

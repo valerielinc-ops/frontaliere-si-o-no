@@ -135,7 +135,9 @@ export async function fetchAllKlinikSchuetzenJobs() {
   const html = await fetchHtml(PUBLIC_CAREER_URL);
   const rows = parseListing(html);
   console.log(`  ✓ ${rows.length} jobs from server-rendered career page`);
-  if (!rows.length) return [];
+  if (!rows.length) {
+    throw new Error('Klinik Schützen career page returned no recognized jobs and no source-proven empty state');
+  }
 
   const jobs = [];
   for (const r of rows) {

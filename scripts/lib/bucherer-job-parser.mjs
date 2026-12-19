@@ -43,11 +43,13 @@
  */
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
-import { detectLang } from './dedicated-crawler-common.mjs';
+import { detectLang, isLocationExplicitlyForeign } from './dedicated-crawler-common.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
-import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 import { inferAnyCanton, normalizeCantonCode } from './target-swiss-locations.mjs';
+import { isChCountry } from './ch-country-guard.mjs';
 import {
   createBrowser,
   createPoliteContext,
@@ -92,11 +94,8 @@ const BROWSER_UA =
 /* ── HQ fallback (Langensandstrasse 27, 6005 Luzern, LU) ─────── */
 
 const HQ = {
-  city: 'Luzern',
-  canton: 'LU',
   postalCode: '6005',
   streetAddress: 'Langensandstrasse 27',
-  region: 'Luzern',
 };
 
 const SECTOR = 'Lusso / Orologeria e Gioielleria';
@@ -208,12 +207,9 @@ function parseFormattedAddress(formattedAddress = '') {
 }
 
 /**
- * Pick the best city / postal code / street / region from a raw Dayforce
- * posting location. No HQ fallback is applied here — that happens exactly
- * once, at final job-object assembly, gated on the resolved canton matching
- * HQ.canton (Bucherer is a multi-location retailer, so blindly attaching
- * the Lucerne HQ street address to every job would be wrong for postings
- * in other cantons).
+ * Pick the city / postal code / street / region from the source's Dayforce
+ * location. The caller may fill the HQ street and postal code only when the
+ * resolved source city is Luzern.
  */
 function resolveAddress(rawLoc = {}) {
   const parsed = parseFormattedAddress(rawLoc.formattedAddress || '');
@@ -262,7 +258,8 @@ export function mergeCulturePostings(captured = []) {
     const cultureCode = entry?.cultureCode || DEFAULT_CULTURE;
     for (const posting of entry?.body?.jobPostings || []) {
       const id = String(posting?.jobPostingId || posting?.jobReqId || '');
-      if (!id || seenIds.has(id)) continue;
+      if (!id) throw new Error(`Bucherer Workday ${cultureCode} listing contains a posting without jobPostingId/jobReqId.`);
+      if (seenIds.has(id)) continue;
       seenIds.add(id);
       postings.push({ ...posting, _cultureCode: cultureCode });
     }
@@ -281,9 +278,7 @@ function cultureOfSearchRequest(request) {
 }
 
 function nonNegativeInteger(value) {
-  if (value === null || value === undefined || value === '') return null;
-  const number = Number(value);
-  return Number.isSafeInteger(number) && number >= 0 ? number : null;
+  return parseNonNegativeSourceCount(value);
 }
 
 function postingIdentity(posting) {
@@ -517,34 +512,52 @@ function attachFetchMetadata(jobs, metadata) {
 export function parsePostings(postings = []) {
   const jobs = [];
   const seenUrls = new Set();
+  let explicitlyForeignCount = 0;
   for (const posting of postings) {
     const title = normalizeSpace(posting.jobTitle || '');
-    if (!title || title.length < 3) continue;
-
     const locations = Array.isArray(posting.postingLocations) ? posting.postingLocations : [];
-    const swissLocations = locations.filter(
-      (l) => normalize(l.isoCountryCode || l.countryCode || '') === 'ch',
-    );
-    // Foreign-office-only postings (e.g. group corporate roles outside CH) are
-    // out of scope for this funnel.
-    if (locations.length > 0 && swissLocations.length === 0) continue;
+    const swissLocations = locations.filter((location) => (
+      isChCountry(location.isoCountryCode || location.countryCode || location.country || '')
+    ));
+    if (swissLocations.length === 0) {
+      const allCountriesExplicitlyForeign = locations.length > 0
+        && locations.every((location) => {
+          const country = location.isoCountryCode || location.countryCode || location.country || '';
+          return typeof country === 'string' && country.trim() && isLocationExplicitlyForeign(country);
+        });
+      if (allCountriesExplicitlyForeign) {
+        explicitlyForeignCount += 1;
+        continue;
+      }
+      throw new Error(`Bucherer Dayforce requisition ${posting.jobPostingId || posting.jobReqId || '(missing ID)'} has no classifiable Swiss/foreign location.`);
+    }
+    if (!title || title.length < 3) {
+      throw new Error(`Bucherer Dayforce Swiss requisition ${posting.jobPostingId || posting.jobReqId || '(missing ID)'} has no usable title.`);
+    }
 
-    const rawLoc = swissLocations[0] || locations[0] || {};
-    const { city, postalCode, streetAddress, region } = resolveAddress(rawLoc);
-    const location = normalizeSpace(city || HQ.city);
-    const canton =
-      // Romandie locations come back as `CH-VS` rather than `VS`.
-      normalizeCantonCode(String(rawLoc.stateCode || '').replace(/^CH-/i, '')) ||
-      inferAnyCanton(location) ||
-      inferAnyCanton(`${location} ${region}`) ||
-      HQ.canton;
+    const resolvedLocation = swissLocations
+      .map((rawLoc) => ({ rawLoc, address: resolveAddress(rawLoc) }))
+      .find(({ address }) => Boolean(address.city));
+    if (!resolvedLocation) {
+      throw new Error(`Bucherer Dayforce Swiss requisition ${posting.jobPostingId || posting.jobReqId || '(missing ID)'} has no concrete Swiss city.`);
+    }
+    const { rawLoc, address } = resolvedLocation;
+    const { city, postalCode, streetAddress, region } = address;
+    const location = normalizeSpace(city);
+    const canton = normalizeCantonCode(String(rawLoc.stateCode || '').replace(/^CH-/i, ''))
+      || inferAnyCanton(location)
+      || inferAnyCanton(`${location} ${region}`);
+    if (!canton) {
+      throw new Error(`Bucherer Dayforce Swiss requisition ${posting.jobPostingId || posting.jobReqId || '(missing ID)'} has no inferable canton for ${location}.`);
+    }
 
     const culture = posting._cultureCode || DEFAULT_CULTURE;
     const jobPostingId = String(posting.jobPostingId || posting.jobReqId || '');
     const publicUrl = jobPostingId
       ? buchererJobUrl(jobPostingId, culture)
       : buchererListingUrl(culture);
-    if (seenUrls.has(publicUrl)) continue;
+    if (!jobPostingId) throw new Error(`Bucherer Dayforce Swiss requisition "${title}" has no stable jobPostingId/jobReqId.`);
+    if (seenUrls.has(publicUrl)) throw new Error(`Bucherer Dayforce repeated requisition URL ${publicUrl}.`);
     seenUrls.add(publicUrl);
 
     const description = resolveDescription(posting.jobDescription);
@@ -598,6 +611,10 @@ export function parsePostings(postings = []) {
     jobs.push(job);
   }
 
+  if (jobs.length === 0 && postings.length > 0 && explicitlyForeignCount === postings.length) {
+    return markAuthoritativeEmptySnapshot([], `Bucherer completed ${postings.length} postings and all locations explicitly declared non-CH countries`);
+  }
+  if (jobs.length === 0) throw new Error('Bucherer Dayforce returned no Swiss jobs without explicit foreign-only evidence.');
   return jobs;
 }
 
@@ -651,6 +668,7 @@ export async function fetchAllBuchererJobs() {
   console.log(`  📋 Listings found: ${postings.length}`);
 
   const jobs = parsePostings(postings);
+  if (isAuthoritativeEmptySnapshot(jobs)) return jobs;
 
   console.log(`\n📋 Total ${BUCHERER_COMPANY_NAME} jobs discovered: ${jobs.length}`);
   return attachFetchMetadata(jobs, { discoveredCount: postings.length });

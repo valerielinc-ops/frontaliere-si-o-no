@@ -1,4 +1,5 @@
-import { transportErrorKind } from './transient-fetch.mjs';
+import { fetchWithRetry, RETRYABLE_STATUS, transportErrorKind } from './transient-fetch.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 /**
  * Hilcona AG (Bell Food Group) job parser.
@@ -19,6 +20,7 @@ import { decode as decodeHTML } from 'html-entities';
 
 const SITEMAP_URL = 'https://career.bellfoodgroup.com/sitemap.job.xml';
 const CAREERS_BASE = 'https://career.bellfoodgroup.com';
+const CAREERS_HOST = new URL(CAREERS_BASE).hostname;
 const UA = 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)';
 
 export function normalizeHilconaJobUrl(rawUrl = '') {
@@ -32,6 +34,12 @@ export function normalizeHilconaJobUrl(rawUrl = '') {
   } catch {
     return null;
   }
+}
+
+function extractHilconaJobId(rawUrl = '') {
+  const safeUrl = normalizeHilconaJobUrl(rawUrl);
+  if (!safeUrl) return null;
+  return new URL(safeUrl).pathname.match(/\/de\/stelle\/[^/]+-(\d+)\/?$/i)?.[1] || null;
 }
 
 // ── shared utilities ──────────────────────────────────────────────────
@@ -66,49 +74,136 @@ export function inferEmploymentType(title = '', description = '', percentage = '
 
 // ── sitemap parsing ───────────────────────────────────────────────────
 
-/**
- * Parse Bell Food Group job sitemap XML.
- * Extracts all <loc> URLs and filters to German (/de/stelle/) to avoid duplicates.
- * Returns array of { id, jobId, title, url }.
- */
-export function parseHilconaSitemapXml(xml) {
-  if (!xml || typeof xml !== 'string') return [];
+function sitemapEntriesFromXml(xml) {
+  if (!xml || typeof xml !== 'string' || !xml.trim()) {
+    throw new Error('Hilcona job sitemap response is empty.');
+  }
+
+  const urlsetOpen = [...xml.matchAll(/<(?:[\w.-]+:)?urlset\b[^>]*>/gi)];
+  const urlsetClose = [...xml.matchAll(/<\/(?:[\w.-]+:)?urlset\s*>/gi)];
+  if (urlsetOpen.length !== 1 || urlsetClose.length !== 1 || urlsetClose[0].index < urlsetOpen[0].index) {
+    throw new Error('Hilcona job sitemap is incomplete: expected one closed <urlset>.');
+  }
+
+  const contentStart = urlsetOpen[0].index + urlsetOpen[0][0].length;
+  const content = xml.slice(contentStart, urlsetClose[0].index);
+  const urlOpenCount = [...content.matchAll(/<(?:[\w.-]+:)?url\b[^>]*>/gi)].length;
+  const urlCloseCount = [...content.matchAll(/<\/(?:[\w.-]+:)?url\s*>/gi)].length;
+  const urlNodes = [...content.matchAll(/<(?:[\w.-]+:)?url\b[^>]*>([\s\S]*?)<\/(?:[\w.-]+:)?url\s*>/gi)];
+  if (urlOpenCount !== urlCloseCount || urlNodes.length !== urlOpenCount) {
+    throw new Error(
+      `Hilcona job sitemap is incomplete: ${urlOpenCount} <url> entries opened, `
+      + `${urlCloseCount} closed, ${urlNodes.length} complete.`,
+    );
+  }
+
+  const entries = [];
+  for (const [index, node] of urlNodes.entries()) {
+    const entry = node[1];
+    const locOpenCount = [...entry.matchAll(/<(?:[\w.-]+:)?loc\b[^>]*>/gi)].length;
+    const locCloseCount = [...entry.matchAll(/<\/(?:[\w.-]+:)?loc\s*>/gi)].length;
+    const locNodes = [...entry.matchAll(/<(?:[\w.-]+:)?loc\b[^>]*>([\s\S]*?)<\/(?:[\w.-]+:)?loc\s*>/gi)];
+    if (locOpenCount !== 1 || locCloseCount !== 1 || locNodes.length !== 1 || !locNodes[0][1].trim()) {
+      throw new Error(`Hilcona job sitemap entry ${index + 1} has no single complete <loc>.`);
+    }
+    entries.push(locNodes[0][1].trim());
+  }
+
+  const totalLocCount = [...content.matchAll(/<(?:[\w.-]+:)?loc\b[^>]*>/gi)].length;
+  const totalLocCloseCount = [...content.matchAll(/<\/(?:[\w.-]+:)?loc\s*>/gi)].length;
+  if (totalLocCount !== entries.length || totalLocCloseCount !== entries.length) {
+    throw new Error(
+      `Hilcona job sitemap has ${totalLocCount} <loc> openings and ${totalLocCloseCount} closings `
+      + `for ${entries.length} complete <url> entries.`,
+    );
+  }
+  return entries;
+}
+
+function parseHilconaSitemap(xml) {
+  const entries = sitemapEntriesFromXml(xml);
   const seen = new Set();
   const jobs = [];
+  let otherLocaleCount = 0;
+  let offOriginCount = 0;
 
-  // Extract all <loc> URLs from the sitemap
-  const locPattern = /<loc>([^<]+)<\/loc>/gi;
-  let m;
-  while ((m = locPattern.exec(xml)) !== null) {
-    const url = normalizeHilconaJobUrl(m[1]);
-    if (!url) continue;
+  for (const [index, rawUrl] of entries.entries()) {
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(rawUrl);
+    } catch {
+      throw new Error(`Hilcona job sitemap entry ${index + 1} is not an absolute URL.`);
+    }
+    if (parsedUrl.hostname !== CAREERS_HOST) {
+      // Keep the existing same-origin boundary: off-origin sitemap entries are
+      // rejected from publication while valid Bell Food Group entries remain usable.
+      offOriginCount += 1;
+      continue;
+    }
+    if (parsedUrl.protocol !== 'https:' || parsedUrl.port || parsedUrl.username || parsedUrl.password) {
+      throw new Error(`Hilcona job sitemap entry ${index + 1} uses an unsafe source URL.`);
+    }
+
+    const url = normalizeHilconaJobUrl(parsedUrl.href);
+    if (!url) {
+      const locale = parsedUrl.pathname.match(/^\/([a-z]{2})(?:\/|$)/i)?.[1]?.toLowerCase();
+      if (locale && locale !== 'de') {
+        // The sitemap includes translated copies; only the German route is a
+        // discovery identity, and its translated siblings are an explicit exclusion.
+        otherLocaleCount += 1;
+        continue;
+      }
+      throw new Error(`Hilcona job sitemap entry ${index + 1} is an unclassified Bell Food Group URL.`);
+    }
     if (seen.has(url)) continue;
     seen.add(url);
 
-    // Extract slug and numeric ID from URL: /de/stelle/{slug}-{numericId}
     const pathMatch = url.match(/\/de\/stelle\/(.+?)$/);
-    if (!pathMatch) continue;
-    const fullSlug = pathMatch[1];
-
-    // The numeric ID is the last segment after the final hyphen
-    const idMatch = fullSlug.match(/-(\d+)$/);
-    const jobId = idMatch ? idMatch[1] : '';
-    const slugPart = idMatch ? fullSlug.slice(0, idMatch.index) : fullSlug;
-
-    // Prettify slug into a readable title (e.g. "lehrling-mechatronik-m-w-d" → "Lehrling Mechatronik M W D")
+    const fullSlug = pathMatch?.[1]?.replace(/\/$/, '');
+    const idMatch = fullSlug?.match(/-(\d+)$/);
+    if (!fullSlug || !idMatch) {
+      throw new Error(`Hilcona German job URL has no stable numeric source ID: ${url}`);
+    }
+    const jobId = idMatch[1];
+    const slugPart = fullSlug.slice(0, idMatch.index);
     const title = slugPart
       .replace(/-/g, ' ')
       .replace(/\b\w/g, (c) => c.toUpperCase())
       .trim();
-
-    jobs.push({
-      id: fullSlug,
-      jobId,
-      title,
-      url,
-    });
+    jobs.push({ id: fullSlug, jobId, title, url });
   }
-  return jobs;
+
+  return { jobs, sourceEntryCount: entries.length, otherLocaleCount, offOriginCount };
+}
+
+function describeCauseChain(error) {
+  const seen = new Set();
+  const parts = [];
+  for (let current = error; current && (typeof current === 'object' || typeof current === 'function') && !seen.has(current); current = current.cause) {
+    seen.add(current);
+    const name = String(current.name || 'Error');
+    const code = String(current.code || (Number.isFinite(current.status) ? `HTTP_${current.status}` : ''));
+    const message = String(current.message || '').replace(/\s+/g, ' ').slice(0, 240);
+    parts.push(`${name}${code ? `(${code})` : ''}${message ? `: ${message}` : ''}`);
+  }
+  return parts.join(' <- ') || String(error || 'unknown error');
+}
+
+function makeHilconaHttpError(url, status) {
+  const error = new Error(`HTTP ${status} from ${url}`);
+  error.status = status;
+  error.retryable = RETRYABLE_STATUS.has(status);
+  return error;
+}
+
+/**
+ * Parse Bell Food Group job sitemap XML.
+ * Validates the sitemap structure, then filters translated copies to German
+ * (/de/stelle/) URLs so an incomplete response cannot look like a smaller listing.
+ * Returns array of { id, jobId, title, url }.
+ */
+export function parseHilconaSitemapXml(xml) {
+  return parseHilconaSitemap(xml).jobs;
 }
 
 // ── detail parsing ────────────────────────────────────────────────────
@@ -300,27 +395,45 @@ export function parseHilconaDetailHtml(html) {
  * Returns parsed German job entries.
  */
 export async function fetchHilconaJobUrls(timeoutMs = 15000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let xml;
   try {
-    const res = await fetch(SITEMAP_URL, {
-      headers: { 'User-Agent': UA, Accept: 'application/xml, text/xml' },
-      signal: controller.signal,
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const xml = await res.text();
-    return parseHilconaSitemapXml(xml);
+    // Retry the source over the runner's ordinary egress. Do not route this
+    // request through a proxy: a persistent connection failure must remain
+    // visible with its original cause rather than being masked by alternate
+    // egress. The XML body remains raw for the strict completeness parser.
+    xml = await fetchWithRetry(async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(SITEMAP_URL, {
+          headers: { 'User-Agent': UA, Accept: 'application/xml, text/xml' },
+          signal: controller.signal,
+        });
+        if (!response.ok) throw makeHilconaHttpError(SITEMAP_URL, response.status);
+        return await response.text();
+      } finally {
+        clearTimeout(timer);
+      }
+    }, { label: 'Hilcona job sitemap' });
   } catch (err) {
     const kind = transportErrorKind(err);
-    const diagnostic = kind === 'other' ? '' : ` [${kind}]`;
-    console.warn(`⚠️ Failed to fetch Bell Food Group job sitemap${diagnostic}: ${err.message}`);
+    console.warn(`⚠️ Failed to fetch Bell Food Group job sitemap [${kind}]: ${describeCauseChain(err)}`);
     // A fetch failure is not an empty listing: let the crawler pipeline
     // classify it (connection-level soft exit or HTTP error) instead of
     // publishing a cause-less no-jobs-parsed abort.
     throw err;
-  } finally {
-    clearTimeout(timer);
   }
+
+  const listing = parseHilconaSitemap(xml);
+  console.log(
+    `🧾 Hilcona sitemap complete: ${listing.sourceEntryCount} source entries, `
+    + `${listing.jobs.length} unique German jobs, ${listing.otherLocaleCount} translated entries, `
+    + `${listing.offOriginCount} off-origin entries rejected.`,
+  );
+  if (listing.sourceEntryCount === 0) {
+    return markAuthoritativeEmptySnapshot([], 'validated Bell Food Group sitemap contains zero source entries');
+  }
+  return listing.jobs;
 }
 
 /**
@@ -329,19 +442,39 @@ export async function fetchHilconaJobUrls(timeoutMs = 15000) {
 export async function fetchHilconaDetailPage(url, timeoutMs = 15000) {
   const safeUrl = normalizeHilconaJobUrl(url);
   if (!safeUrl) return null;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const requestedId = extractHilconaJobId(safeUrl);
+  if (!requestedId) throw new Error(`Hilcona detail URL has no stable numeric source ID: ${safeUrl}`);
   try {
-    const res = await fetch(safeUrl, {
-      headers: { 'User-Agent': UA, Accept: 'text/html' },
-      signal: controller.signal,
+    return await fetchWithRetry(async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(safeUrl, {
+          headers: { 'User-Agent': UA, Accept: 'text/html' },
+          signal: controller.signal,
+        });
+        if (!res.ok) throw makeHilconaHttpError(safeUrl, res.status);
+        const responseUrl = String(res.url || '').trim();
+        const responseId = extractHilconaJobId(responseUrl);
+        if (!responseId || responseId !== requestedId) {
+          throw new Error(
+            `Hilcona detail redirect identity mismatch: requested source ID ${requestedId}, `
+            + `final URL ${responseUrl || '(missing)'}.`,
+          );
+        }
+        const html = await res.text();
+        const detail = parseHilconaDetailHtml(html);
+        if (!detail) throw new Error(`Hilcona detail page could not be parsed: ${safeUrl}`);
+        return detail;
+      } finally {
+        clearTimeout(timer);
+      }
+    }, {
+      label: `Hilcona detail ${safeUrl}`,
     });
-    if (!res.ok) return null;
-    const html = await res.text();
-    return parseHilconaDetailHtml(html);
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
+  } catch (error) {
+    const kind = transportErrorKind(error);
+    console.warn(`⚠️ Hilcona detail fetch/parse failed [${kind}]: ${describeCauseChain(error)}`);
+    throw error;
   }
 }

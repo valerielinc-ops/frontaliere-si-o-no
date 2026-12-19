@@ -9,8 +9,8 @@
       "slugByLocale": {
         "de": "teamleitung-fur-die-chirurgisch-orthopadische-bettenstation-m-w-d-svar-spitalverbund-ar",
         "it": "teamleitung-per-la-chirurgisch-orthopadische-bettenstation-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "en": "teamleitung-fur-die-chirurgisch-orthopadische-bettenstation-m-w-d-svar-spitalverbund-ar",
-        "fr": "teamleitung-fur-die-chirurgisch-orthopadische-bettenstation-m-w-d-svar-spitalverbund-ar"
+        "en": "team-lead-for-the-surgical-and-orthopedic-inpatient-ward-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "fr": "responsable-d-equipe-pour-l-unite-d-hospitalisation-de-chirurgie-et-d-orthopedie-h-f-d-spitalverbund-appenzell"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -59,6 +59,12 @@
       "externalId": "4117156",
       "previousSlugsByLocale": {
         "it": [
+          "teamleitung-fur-die-chirurgisch-orthopadische-bettenstation-m-w-d-svar-spitalverbund-ar"
+        ],
+        "en": [
+          "teamleitung-fur-die-chirurgisch-orthopadische-bettenstation-m-w-d-svar-spitalverbund-ar"
+        ],
+        "fr": [
           "teamleitung-fur-die-chirurgisch-orthopadische-bettenstation-m-w-d-svar-spitalverbund-ar"
         ]
       },
@@ -200,8 +206,8 @@
       "slugByLocale": {
         "de": "fachperson-gesundheit-efz-fur-akutstation-svar-spitalverbund-ar-herisau",
         "it": "fachperson-gesundheit-cfc-per-akutstation-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "en": "fachperson-gesundheit-efz-fur-akutstation-svar-spitalverbund-ar-herisau",
-        "fr": "fachperson-gesundheit-efz-fur-akutstation-svar-spitalverbund-ar-herisau"
+        "en": "healthcare-professional-efz-for-acute-care-ward-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "fr": "assistant-assistante-en-soins-et-sante-communautaire-cfc-pour-une-unite-de-soins-aigus-spitalverbund-appenzell"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -250,6 +256,12 @@
       "externalId": "4117724",
       "previousSlugsByLocale": {
         "it": [
+          "fachperson-gesundheit-efz-fur-akutstation-svar-spitalverbund-ar-herisau"
+        ],
+        "en": [
+          "fachperson-gesundheit-efz-fur-akutstation-svar-spitalverbund-ar-herisau"
+        ],
+        "fr": [
           "fachperson-gesundheit-efz-fur-akutstation-svar-spitalverbund-ar-herisau"
         ]
       },
@@ -355,10 +367,10 @@
     },
     {
       "id": "svar-spitalverbund-ar-663b033963d4",
-      "slug": "dipl-experte-expertin-notfallpflege-nds-m-w-d-svar-spitalverbund-ar-herisau",
+      "slug": "esperto-a-diplomato-a-in-cure-d-emergenza-nds-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "dipl-experte-expertin-notfallpflege-nds-m-w-d-svar-spitalverbund-ar-herisau",
-        "it": "dipl-experte-expertin-notfallpflege-nds-m-w-d-svar-spitalverbund-ar-herisau",
+        "it": "esperto-a-diplomato-a-in-cure-d-emergenza-nds-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "en": "dipl-experte-expertin-notfallpflege-nds-m-w-d-svar-spitalverbund-ar-herisau",
         "fr": "dipl-experte-expertin-notfallpflege-nds-m-w-d-svar-spitalverbund-ar-herisau"
       },
@@ -423,7 +435,12 @@
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:01:54.629Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-experte-expertin-notfallpflege-nds-m-w-d-svar-spitalverbund-ar-herisau"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-3be2c9e6ccc2",
@@ -431,8 +448,8 @@
       "slugByLocale": {
         "de": "stv-chefarzt-chefarztin-fur-stationare-psychiatrie-und-psychotherapie-m-w-d-svar",
         "it": "stv-chefarzt-chefarztin-per-stationare-psychiatrie-e-psychotherapie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "en": "stv-chefarzt-chefarztin-fur-stationare-psychiatrie-und-psychotherapie-m-w-d-svar",
-        "fr": "stv-chefarzt-chefarztin-fur-stationare-psychiatrie-und-psychotherapie-m-w-d-svar"
+        "en": "deputy-chief-physician-for-inpatient-psychiatry-and-psychotherapy-m-f-d-spitalverbund-appenzell-ausserrhoden-svar",
+        "fr": "medecin-chef-adjoint-medecin-cheffe-adjointe-en-psychiatrie-et-psychotherapie-en-milieu-hospitalier-h-f-d-spitalverbund"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -482,6 +499,12 @@
       "previousSlugsByLocale": {
         "it": [
           "stv-chefarzt-chefarztin-fur-stationare-psychiatrie-und-psychotherapie-m-w-d-svar"
+        ],
+        "en": [
+          "stv-chefarzt-chefarztin-fur-stationare-psychiatrie-und-psychotherapie-m-w-d-svar"
+        ],
+        "fr": [
+          "stv-chefarzt-chefarztin-fur-stationare-psychiatrie-und-psychotherapie-m-w-d-svar"
         ]
       },
       "previousSlugs": [
@@ -507,12 +530,12 @@
     },
     {
       "id": "svar-spitalverbund-ar-0af210fc940b",
-      "slug": "fachspezialist-in-unternehmenskommunikation-svar-spitalverbund-ar-herisau",
+      "slug": "specialista-in-comunicazione-aziendale-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "fachspezialist-in-unternehmenskommunikation-svar-spitalverbund-ar-herisau",
-        "it": "fachspezialist-in-unternehmenskommunikation-svar-spitalverbund-ar-herisau",
-        "en": "fachspezialist-in-unternehmenskommunikation-svar-spitalverbund-ar-herisau",
-        "fr": "fachspezialist-in-unternehmenskommunikation-svar-spitalverbund-ar-herisau"
+        "it": "specialista-in-comunicazione-aziendale-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "en": "corporate-communications-specialist-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "fr": "specialiste-en-communication-d-entreprise-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -576,16 +599,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:01:53.775Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:01:53.775Z"
+      "firstSeenAt": "2026-12-19T00:01:53.775Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-unternehmenskommunikation-svar-spitalverbund-ar-herisau"
+        ],
+        "en": [
+          "fachspezialist-in-unternehmenskommunikation-svar-spitalverbund-ar-herisau"
+        ],
+        "fr": [
+          "fachspezialist-in-unternehmenskommunikation-svar-spitalverbund-ar-herisau"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-455cd870b23c",
-      "slug": "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau",
+      "slug": "ergoterapista-diplomato-a-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau",
-        "it": "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau",
+        "it": "ergoterapista-diplomato-a-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "en": "dipl-ergotherapeut-in-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "fr": "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau"
+        "fr": "ergotherapeute-diplome-e-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -652,6 +686,12 @@
       "firstSeenAt": "2026-12-19T00:01:53.382Z",
       "previousSlugsByLocale": {
         "en": [
+          "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau"
+        ],
+        "it": [
+          "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau"
+        ],
+        "fr": [
           "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau"
         ]
       }
@@ -736,12 +776,12 @@
     },
     {
       "id": "svar-spitalverbund-ar-b0dca2dacd7d",
-      "slug": "mpa-service-center-planung-radiologie-svar-spitalverbund-ar-herisau",
+      "slug": "mpa-centro-servizi-pianificazione-radiologia-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "mpa-service-center-planung-radiologie-svar-spitalverbund-ar-herisau",
-        "it": "mpa-service-center-planung-radiologie-svar-spitalverbund-ar-herisau",
-        "en": "mpa-service-center-planung-radiologie-svar-spitalverbund-ar-herisau",
-        "fr": "mpa-service-center-planung-radiologie-svar-spitalverbund-ar-herisau"
+        "it": "mpa-centro-servizi-pianificazione-radiologia-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "en": "mpa-service-center-radiology-planning-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "fr": "assistant-medical-centre-de-services-planification-en-radiologie-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -805,7 +845,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:01:52.419Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:01:52.419Z"
+      "firstSeenAt": "2026-12-19T00:01:52.419Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mpa-service-center-planung-radiologie-svar-spitalverbund-ar-herisau"
+        ],
+        "en": [
+          "mpa-service-center-planung-radiologie-svar-spitalverbund-ar-herisau"
+        ],
+        "fr": [
+          "mpa-service-center-planung-radiologie-svar-spitalverbund-ar-herisau"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-bfa4ce531fd3",

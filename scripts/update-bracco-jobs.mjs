@@ -13,7 +13,7 @@ import { readJsonFile } from './lib/read-large-json.mjs';
  *   - Detail:  GET  /wday/cxs/bracco/BraccoCareers/job/{externalPath}
  *
  * Discovery flow:
- *   1. Query Workday API for all postings and keep concrete Swiss locations
+ *   1. Query Workday API for all postings and keep everything not proven foreign
  *   2. Fetch full job detail for each listing
  *   3. Build job objects with canonical Workday URLs
  *   4. Merge into data/jobs.json (add new, update existing, prune stale)
@@ -35,7 +35,12 @@ import {
   readExistingCrawlerJobs,
 } from './assemble-jobs-dataset.mjs';
 import { validateJobUrls } from './lib/validate-job-url.mjs';
-import { runDedicatedBaseCrawler, validateDedicatedLocaleCoverage, mergePreserveLocaleData,
+import { parseNonNegativeSourceCount } from './lib/source-count.mjs';
+import {
+  runDedicatedBaseCrawler,
+  validateDedicatedLocaleCoverage,
+  mergePreserveLocaleData,
+  isLocationExplicitlyForeign,
 } from './lib/dedicated-crawler-common.mjs';
 import { isRetryBudgetExhausted } from './lib/transient-fetch.mjs';
 import { WORKDAY_COOLDOWN_ABORT_KIND, isWorkdayCooldownError } from './lib/crawler-fetch-outcome.mjs';
@@ -58,7 +63,10 @@ import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
 import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, firstLocationSegment, WorkdayRateLimitError, workdayPostingDateFields } from './lib/ats-clients/workday-client.mjs';
-import { isWorkdaySwissPlaceCandidate, recoverWorkdayPrimarySwissPlace } from './lib/workday-swiss-job-parser-common.mjs';
+import {
+  recoverWorkdayPrimarySwissPlace,
+  workdayStructuredForeignPrimaryCountry,
+} from './lib/workday-swiss-job-parser-common.mjs';
 import { meetsSourceBodyFloor } from './lib/source-body-floor.mjs';
 import { keepStoredSourceBodies } from './lib/stored-source-body.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
@@ -226,23 +234,25 @@ async function listSwissJobs(requestContext) {
       throw new Error('Bracco Workday listing response has no jobPostings array');
     }
 
-    if (total === null) {
-      const declaredTotal = Number(data.total);
-      total = Number.isFinite(declaredTotal) && declaredTotal > 0 ? declaredTotal : 0;
+    const hasDeclaredTotal = data.total !== null && data.total !== undefined;
+    const declaredTotal = hasDeclaredTotal ? parseNonNegativeSourceCount(data.total) : null;
+    if (hasDeclaredTotal && declaredTotal === null) {
+      throw new Error(`Bracco Workday pagination returned an invalid declared total at offset ${offset}`);
+    }
+    if (declaredTotal > 0) {
+      if (total !== null && total !== declaredTotal) {
+        throw new Error(`Bracco Workday pagination total changed from ${total} to ${declaredTotal}`);
+      }
+      total = declaredTotal;
     }
     pages += 1;
     scanned += data.jobPostings.length;
 
     for (const posting of data.jobPostings) {
       const locText = posting.locationsText || '';
-      // Multi-location postings ("N Locations") hide individual sites — keep as
-      // candidate and let fetchBraccoJobs() confirm via the detail page.
-      // A row named after a Swiss locality outside the commune gazetteer is
-      // kept for its detail, whose structured country decides.
-      if (/^\s*\d+\s+location/i.test(locText) || isSwissLocationText(locText)
-        || isWorkdaySwissPlaceCandidate(locText)) {
-        candidates.push(posting);
-      }
+      // Exclude only source rows that are explicitly foreign. A missing or
+      // unclassified listing location may still resolve to Switzerland in its detail.
+      if (!isLocationExplicitlyForeign(locText)) candidates.push(posting);
     }
 
     offset += data.jobPostings.length;
@@ -261,7 +271,7 @@ async function listSwissJobs(requestContext) {
     }
   }
 
-  console.log(`  📚 Scanned ${scanned} Workday listing record(s) across ${pages} page(s) (declared total: ${total || 'not provided'}).`);
+  console.log(`  📚 Scanned ${scanned} Workday listing record(s) across ${pages} page(s) (declared total: ${total ?? 'not provided'}).`);
   return candidates;
 }
 
@@ -384,7 +394,7 @@ export async function fetchBraccoJobs({ browserFallback } = {}) {
 async function fetchBraccoJobsWithContext(requestContext) {
   console.log(`🔍 Fetching Bracco Suisse S.A. jobs from Workday API`);
   console.log(`   API: ${BRACCO_API_BASE}/jobs`);
-  console.log(`   Keeping concrete Swiss locations across all 26 cantons by location text\n`);
+  console.log(`   Classifying Swiss and unverified locations across all 26 cantons\n`);
 
   const listings = await listSwissJobs(requestContext);
   if (!listings || listings.length === 0) {
@@ -400,7 +410,7 @@ async function fetchBraccoJobsWithContext(requestContext) {
   const jobs = [];
   for (const listing of listings) {
     const externalPath = listing.externalPath;
-    if (!externalPath) continue;
+    if (!externalPath) throw new Error('Bracco Workday Swiss listing is missing externalPath ID.');
 
     console.log(`  📄 Fetching detail: ${listing.title}`);
     const detail = await fetchJobDetail(externalPath, requestContext);
@@ -408,8 +418,7 @@ async function fetchBraccoJobsWithContext(requestContext) {
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');
     if (!title || title.length < 3) {
-      console.log(`  ⏭️  Skipped — empty title`);
-      continue;
+      throw new Error(`Bracco Workday Swiss candidate ${externalPath} has no usable title.`);
     }
 
     // Resolve the Swiss city. Multi-location postings ("N Locations") only
@@ -432,8 +441,14 @@ async function fetchBraccoJobsWithContext(requestContext) {
     // only on the req's structured Swiss country (workday-swiss-job-parser-common).
     const recovered = parsedConcrete && inferCanton(parsedCity) ? null : recoverWorkdayPrimarySwissPlace(info);
     if (!swissLoc && !recovered) {
-      console.log(`  ⏭️  Skipped — not a Swiss location (${parseWorkdayLocation(info.location || listing.locationsText || '') || 'unknown'})`);
-      continue;
+      const primaryLocation = info.location || listing.locationsText || '';
+      const foreignEvidence = workdayStructuredForeignPrimaryCountry(info)
+        || (isLocationExplicitlyForeign(primaryLocation) ? primaryLocation : '');
+      if (foreignEvidence) {
+        console.log(`  ⏭️  Skipped — explicit foreign primary location (${foreignEvidence})`);
+        continue;
+      }
+      throw new Error(`Bracco Workday candidate ${externalPath} has no verifiable Swiss or explicit foreign location: ${primaryLocation || '(empty)'}.`);
     }
 
     const city = recovered ? recovered.location : parsedCity;
@@ -441,13 +456,11 @@ async function fetchBraccoJobsWithContext(requestContext) {
     // vacancy's locality. Never turn that incomplete source data into a fixed
     // Cadempino address.
     if (!recovered && !parsedConcrete) {
-      console.log(`  ⏭️  Skipped — no concrete Swiss locality (${city || 'unknown'})`);
-      continue;
+      throw new Error(`Bracco Workday Swiss candidate ${externalPath} has no concrete locality: ${city || 'unknown'}.`);
     }
     const canton = recovered ? recovered.canton : inferCanton(city);
     if (!canton) {
-      console.log(`  ⏭️  Skipped — Swiss locality has no inferable canton (${city})`);
-      continue;
+      throw new Error(`Bracco Workday Swiss candidate ${externalPath} has no inferable canton for ${city}.`);
     }
     const country = 'CH';
 

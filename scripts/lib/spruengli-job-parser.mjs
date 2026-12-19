@@ -264,7 +264,9 @@ async function fetchJobListings() {
   });
 
   const rows = parseSpruengliListing(html);
-  if (!rows.length) return [];
+  if (!rows.length) {
+    throw new Error('Sprüngli Refline listing returned no recognized jobs and no source-proven empty state');
+  }
 
   const listings = [];
   for (const row of rows) {
@@ -292,8 +294,7 @@ export async function fetchAllSpruengliJobs() {
 
   const listings = await fetchJobListings();
   if (!listings || listings.length === 0) {
-    console.warn('⚠️ No job listings returned.');
-    return [];
+    throw new Error('Sprüngli Refline returned no listings and no source-proven empty state');
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);

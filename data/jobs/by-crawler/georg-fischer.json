@@ -545,12 +545,12 @@
     },
     {
       "id": "georg-fischer-03da3b8b6797",
-      "slug": "it-systemadministrator-werk-subingen-m-w-d-100-georg-fischer-ch",
+      "slug": "amministratore-di-sistema-it-stabilimento-di-subingen-m-f-d-100-georg-fischer-subingen",
       "slugByLocale": {
         "de": "it-systemadministrator-werk-subingen-m-w-d-100-georg-fischer-ch",
-        "it": "it-systemadministrator-werk-subingen-m-w-d-100-georg-fischer-ch",
-        "en": "it-systemadministrator-werk-subingen-m-w-d-100-georg-fischer-ch",
-        "fr": "it-systemadministrator-werk-subingen-m-w-d-100-georg-fischer-ch"
+        "it": "amministratore-di-sistema-it-stabilimento-di-subingen-m-f-d-100-georg-fischer-subingen",
+        "en": "it-system-administrator-subingen-plant-m-f-d-100-georg-fischer-subingen",
+        "fr": "administrateur-systeme-informatique-usine-de-subingen-h-f-d-100-georg-fischer-subingen"
       },
       "company": "Georg Fischer",
       "companyKey": "georg-fischer",
@@ -614,7 +614,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T01:39:39.309Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:39.309Z"
+      "firstSeenAt": "2026-12-19T01:39:39.309Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-systemadministrator-werk-subingen-m-w-d-100-georg-fischer-ch"
+        ],
+        "en": [
+          "it-systemadministrator-werk-subingen-m-w-d-100-georg-fischer-ch"
+        ],
+        "fr": [
+          "it-systemadministrator-werk-subingen-m-w-d-100-georg-fischer-ch"
+        ]
+      }
     },
     {
       "id": "georg-fischer-2f431d759600",
@@ -622,8 +633,8 @@
       "slugByLocale": {
         "de": "diplomand-m-w-d-fur-masterthesis-digitale-fertigungssimulation-werk-sissach-georg-fischer",
         "it": "diplomand-m-w-d-per-masterthesis-digitale-fertigungssimulation-werk-sissach-georg-fischer-sissach",
-        "en": "diplomand-m-w-d-fur-masterthesis-digitale-fertigungssimulation-werk-sissach-georg-fischer",
-        "fr": "diplomand-m-w-d-fur-masterthesis-digitale-fertigungssimulation-werk-sissach-georg-fischer"
+        "en": "graduate-student-m-f-d-for-master-s-thesis-digital-production-simulation-sissach-plant-georg-fischer-sissach",
+        "fr": "etudiant-en-fin-d-etudes-h-f-d-pour-memoire-de-master-simulation-de-production-numerique-usine-de-sissach-georg-fischer"
       },
       "company": "Georg Fischer",
       "companyKey": "georg-fischer",
@@ -671,6 +682,12 @@
       "jobReqId": "JR11856",
       "previousSlugsByLocale": {
         "it": [
+          "diplomand-m-w-d-fur-masterthesis-digitale-fertigungssimulation-werk-sissach-georg-fischer"
+        ],
+        "en": [
+          "diplomand-m-w-d-fur-masterthesis-digitale-fertigungssimulation-werk-sissach-georg-fischer"
+        ],
+        "fr": [
           "diplomand-m-w-d-fur-masterthesis-digitale-fertigungssimulation-werk-sissach-georg-fischer"
         ]
       },
@@ -794,8 +811,8 @@
       "slugByLocale": {
         "fr": "conseiller-de-vente-h-f-d-georg-fischer-ch",
         "it": "conseiller-de-vente-h-f-d-georg-fischer-ch",
-        "en": "conseiller-de-vente-h-f-d-georg-fischer-ch",
-        "de": "conseiller-de-vente-h-f-d-georg-fischer-ch"
+        "en": "sales-advisor-m-f-d-georg-fischer-renens",
+        "de": "verkaufsberater-m-w-d-georg-fischer-renens"
       },
       "company": "Georg Fischer",
       "companyKey": "georg-fischer",
@@ -859,16 +876,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T01:39:38.155Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:38.155Z"
+      "firstSeenAt": "2026-12-19T01:39:38.155Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "conseiller-de-vente-h-f-d-georg-fischer-ch"
+        ],
+        "de": [
+          "conseiller-de-vente-h-f-d-georg-fischer-ch"
+        ]
+      }
     },
     {
       "id": "georg-fischer-ac8c5fcdad04",
-      "slug": "product-manager-tooling-portfolio-m-f-d-georg-fischer-ch",
+      "slug": "responsabile-di-prodotto-per-il-portafoglio-utensili-m-f-d-georg-fischer-schaffhausen",
       "slugByLocale": {
         "en": "product-manager-tooling-portfolio-m-f-d-georg-fischer-ch",
-        "it": "product-manager-tooling-portfolio-m-f-d-georg-fischer-ch",
-        "de": "product-manager-tooling-portfolio-m-f-d-georg-fischer-ch",
-        "fr": "product-manager-tooling-portfolio-m-f-d-georg-fischer-ch"
+        "it": "responsabile-di-prodotto-per-il-portafoglio-utensili-m-f-d-georg-fischer-schaffhausen",
+        "de": "produktmanager-werkzeugportfolio-m-w-d-georg-fischer-schaffhausen",
+        "fr": "chef-de-produit-portefeuille-outillage-h-f-d-georg-fischer-schaffhausen"
       },
       "company": "Georg Fischer",
       "companyKey": "georg-fischer",
@@ -943,16 +968,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-11T01:39:37.756Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:37.756Z"
+      "firstSeenAt": "2026-12-19T01:39:37.756Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-manager-tooling-portfolio-m-f-d-georg-fischer-ch"
+        ],
+        "de": [
+          "product-manager-tooling-portfolio-m-f-d-georg-fischer-ch"
+        ],
+        "fr": [
+          "product-manager-tooling-portfolio-m-f-d-georg-fischer-ch"
+        ]
+      }
     },
     {
       "id": "georg-fischer-46b6f1f2e571",
-      "slug": "product-manager-plumbing-systems-m-f-d-georg-fischer-ch",
+      "slug": "responsabile-di-prodotto-per-i-sistemi-idraulici-m-f-d-georg-fischer-schaffhausen",
       "slugByLocale": {
         "en": "product-manager-plumbing-systems-m-f-d-georg-fischer-ch",
-        "it": "product-manager-plumbing-systems-m-f-d-georg-fischer-ch",
-        "de": "product-manager-plumbing-systems-m-f-d-georg-fischer-ch",
-        "fr": "product-manager-plumbing-systems-m-f-d-georg-fischer-ch"
+        "it": "responsabile-di-prodotto-per-i-sistemi-idraulici-m-f-d-georg-fischer-schaffhausen",
+        "de": "produktmanager-sanitarsysteme-m-w-d-georg-fischer-schaffhausen",
+        "fr": "chef-de-produit-systemes-de-plomberie-h-f-d-georg-fischer-schaffhausen"
       },
       "company": "Georg Fischer",
       "companyKey": "georg-fischer",
@@ -1027,7 +1063,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-11T01:39:37.363Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:37.363Z"
+      "firstSeenAt": "2026-12-19T01:39:37.363Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-manager-plumbing-systems-m-f-d-georg-fischer-ch"
+        ],
+        "de": [
+          "product-manager-plumbing-systems-m-f-d-georg-fischer-ch"
+        ],
+        "fr": [
+          "product-manager-plumbing-systems-m-f-d-georg-fischer-ch"
+        ]
+      }
     },
     {
       "id": "georg-fischer-9b708d616376",
@@ -1192,8 +1239,8 @@
       "slugByLocale": {
         "de": "logistiker-efz-mit-verantwortung-berufsbildung-100-m-w-d-georg-fischer-ch",
         "it": "logistiker-cfc-con-verantwortung-berufsbildung-100-m-w-d-georg-fischer-seewis",
-        "en": "logistiker-efz-mit-verantwortung-berufsbildung-100-m-w-d-georg-fischer-ch",
-        "fr": "logistiker-efz-mit-verantwortung-berufsbildung-100-m-w-d-georg-fischer-ch"
+        "en": "logistics-specialist-with-a-federal-certificate-of-proficiency-efz-with-responsibility-for-vocational-training-100-m-f-d",
+        "fr": "logisticien-cfc-avec-responsabilite-de-la-formation-professionnelle-100-h-f-d-georg-fischer-seewis"
       },
       "company": "Georg Fischer",
       "companyKey": "georg-fischer",
@@ -1242,6 +1289,12 @@
       "previousSlugsByLocale": {
         "it": [
           "logistiker-efz-mit-verantwortung-berufsbildung-100-m-w-d-georg-fischer-ch"
+        ],
+        "en": [
+          "logistiker-efz-mit-verantwortung-berufsbildung-100-m-w-d-georg-fischer-ch"
+        ],
+        "fr": [
+          "logistiker-efz-mit-verantwortung-berufsbildung-100-m-w-d-georg-fischer-ch"
         ]
       },
       "previousSlugs": [
@@ -1273,8 +1326,8 @@
       "slugByLocale": {
         "de": "verfahrenstechniker-spritzguss-mit-verantwortung-fur-berufsbildung-100-m-w-d-georg-fischer",
         "it": "verfahrenstechniker-spritzguss-con-verantwortung-per-berufsbildung-100-m-w-d-georg-fischer-seewis",
-        "en": "verfahrenstechniker-spritzguss-mit-verantwortung-fur-berufsbildung-100-m-w-d-georg-fischer",
-        "fr": "verfahrenstechniker-spritzguss-mit-verantwortung-fur-berufsbildung-100-m-w-d-georg-fischer"
+        "en": "injection-moulding-process-engineer-with-responsibility-for-vocational-training-100-m-f-d-georg-fischer-seewis",
+        "fr": "ingenieur-de-procedes-en-moulage-par-injection-avec-responsabilite-en-matiere-de-formation-professionnelle-100-h-f-d"
       },
       "company": "Georg Fischer",
       "companyKey": "georg-fischer",
@@ -1323,6 +1376,12 @@
       "previousSlugsByLocale": {
         "it": [
           "verfahrenstechniker-spritzguss-mit-verantwortung-fur-berufsbildung-100-m-w-d-georg-fischer"
+        ],
+        "en": [
+          "verfahrenstechniker-spritzguss-mit-verantwortung-fur-berufsbildung-100-m-w-d-georg-fischer"
+        ],
+        "fr": [
+          "verfahrenstechniker-spritzguss-mit-verantwortung-fur-berufsbildung-100-m-w-d-georg-fischer"
         ]
       },
       "previousSlugs": [
@@ -1350,12 +1409,12 @@
     },
     {
       "id": "georg-fischer-a7b8ede20377",
-      "slug": "ehs-spezialist-m-w-d-georg-fischer-ch",
+      "slug": "specialista-ehs-m-f-d-georg-fischer-schaffhausen",
       "slugByLocale": {
         "de": "ehs-spezialist-m-w-d-georg-fischer-ch",
-        "it": "ehs-spezialist-m-w-d-georg-fischer-ch",
-        "en": "ehs-spezialist-m-w-d-georg-fischer-ch",
-        "fr": "ehs-spezialist-m-w-d-georg-fischer-ch"
+        "it": "specialista-ehs-m-f-d-georg-fischer-schaffhausen",
+        "en": "ehs-specialist-m-f-d-georg-fischer-schaffhausen",
+        "fr": "specialiste-ehs-h-f-d-georg-fischer-schaffhausen"
       },
       "company": "Georg Fischer",
       "companyKey": "georg-fischer",
@@ -1430,16 +1489,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-17T01:39:35.297Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:35.297Z"
+      "firstSeenAt": "2026-12-19T01:39:35.297Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ehs-spezialist-m-w-d-georg-fischer-ch"
+        ],
+        "en": [
+          "ehs-spezialist-m-w-d-georg-fischer-ch"
+        ],
+        "fr": [
+          "ehs-spezialist-m-w-d-georg-fischer-ch"
+        ]
+      }
     },
     {
       "id": "georg-fischer-1a4d82d32c1d",
-      "slug": "technische-r-beraterin-haustechnik-heizung-m-w-d-georg-fischer-ch",
+      "slug": "consulente-tecnico-tecnica-per-impianti-tecnici-edlizi-e-di-riscaldamento-m-f-d-georg-fischer-schaffhausen",
       "slugByLocale": {
         "de": "technische-r-beraterin-haustechnik-heizung-m-w-d-georg-fischer-ch",
-        "it": "technische-r-beraterin-haustechnik-heizung-m-w-d-georg-fischer-ch",
-        "en": "technische-r-beraterin-haustechnik-heizung-m-w-d-georg-fischer-ch",
-        "fr": "technische-r-beraterin-haustechnik-heizung-m-w-d-georg-fischer-ch"
+        "it": "consulente-tecnico-tecnica-per-impianti-tecnici-edlizi-e-di-riscaldamento-m-f-d-georg-fischer-schaffhausen",
+        "en": "technical-adviser-for-building-services-heating-m-f-d-georg-fischer-schaffhausen",
+        "fr": "conseiller-conseillere-technique-en-domotique-et-chauffage-h-f-d-georg-fischer-schaffhausen"
       },
       "company": "Georg Fischer",
       "companyKey": "georg-fischer",
@@ -1514,7 +1584,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-17T01:39:34.890Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:34.890Z"
+      "firstSeenAt": "2026-12-19T01:39:34.890Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technische-r-beraterin-haustechnik-heizung-m-w-d-georg-fischer-ch"
+        ],
+        "en": [
+          "technische-r-beraterin-haustechnik-heizung-m-w-d-georg-fischer-ch"
+        ],
+        "fr": [
+          "technische-r-beraterin-haustechnik-heizung-m-w-d-georg-fischer-ch"
+        ]
+      }
     },
     {
       "id": "georg-fischer-12b2871e8228",
