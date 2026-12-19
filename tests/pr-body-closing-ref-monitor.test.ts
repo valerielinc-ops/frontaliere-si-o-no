@@ -55,6 +55,7 @@ import {
 import { ISSUE_FAMILY_LABEL as REVENUE_SIGNAL_ISSUE_FAMILY_LABEL, ISSUE_TITLE as REVENUE_SIGNAL_ISSUE_TITLE } from '../scripts/lib/revenue-signals.mjs';
 import { ISSUE_FAMILY_LABEL as TRACKING_HEALTH_ISSUE_FAMILY_LABEL, ISSUE_TITLE as TRACKING_HEALTH_ISSUE_TITLE } from '../scripts/lib/tracking-health.mjs';
 import { ISSUE_TITLE_PREFIX as LIVE_DATA_TEST_ISSUE_TITLE_PREFIX, issueTitleFor as liveDataTestIssueTitleFor } from '../scripts/ci/report-live-data-test-files.mjs';
+import { listLiveDataMonitorTests } from '../scripts/ci/live-data-test-guard.mjs';
 import {
   API_ISSUE_TITLE,
   JOB_ALERT_API_ISSUE_TITLE,
@@ -175,6 +176,14 @@ describe('closingRefFor sulle issue di un monitor', () => {
       expect(LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE.test(unrelatedTitle)).toBe(false);
       expect(closingRefFor({ number: 22319, title: unrelatedTitle, body: '', labels: [] })?.keyword).toBe('Closes');
     }
+
+    const liveDataInventory = listLiveDataMonitorTests();
+    expect(liveDataInventory.length).toBeGreaterThan(0);
+    expect(liveDataInventory.every((path) => LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE.test(
+      liveDataTestIssueTitleFor(path),
+    ))).toBe(true);
+    expect(liveDataInventory.some((path) => /\.test\.(?:mts|cts)$/i.test(path))).toBe(false);
+    expect(liveDataInventory.some((path) => /[A-Z]/.test(path.slice('tests/'.length, path.lastIndexOf('.test.'))))).toBe(true);
 
     const reporter = await fs.readFile(path.join(REPO, 'scripts/ci/report-live-data-test-files.mjs'), 'utf8');
     expect(reporter).toContain('title: issueTitleFor(file)');
