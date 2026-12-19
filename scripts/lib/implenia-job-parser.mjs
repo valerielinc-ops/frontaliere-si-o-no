@@ -19,7 +19,7 @@ import {
   promotePreviousSlugToLegacy,
 } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchHtml } from './crawler-template.mjs';
-import { isExplicitlyForeign, resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
+import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { extractMicrodataDescription, extractJobPostingField } from './jobposting-jsonld.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
@@ -432,10 +432,24 @@ async function fetchJobListings() {
         throw new Error(`Implenia jobs API row ${id} has no stable detail URL`);
       }
 
-      const { location, postalCode, streetAddress } = parseLocation(r.jobLocationShort);
-      if (!location) {
+      const locationCandidates = parseLocationCandidates(r.jobLocationShort);
+      if (locationCandidates.length === 0) {
         throw new Error(`Implenia jobs API row ${id} has no workplace location evidence`);
       }
+      const swissCandidate = locationCandidates.find((candidate) => candidate.location
+        && resolveSourceBackedSwissGeography({
+          location: candidate.location,
+          postalCode: candidate.postalCode,
+          streetAddress: candidate.streetAddress,
+          addressCountry: 'CH',
+        }));
+      if (!swissCandidate) {
+        throw new Error(
+          `Implenia jobs API row ${id} has no verified Swiss location despite the jobLocationCountry=Schweiz facet; `
+          + `source values: ${JSON.stringify(r.jobLocationShort)}`,
+        );
+      }
+      const { location, postalCode, streetAddress } = swissCandidate;
       const jobFunction = Array.isArray(r.cust_JobFunction) ? r.cust_JobFunction[0] : '';
       const contractType = Array.isArray(r.cust_contractType) ? r.cust_contractType[0] : '';
 
@@ -473,11 +487,16 @@ async function fetchJobListings() {
  *   "Thurgauerstrasse 101A "                               → street only (no plz/city)
  *   "Zihlmattweg 46 Postfach-6002 Luzern "                 → street pobox city (no real plz)
  *   "CHE, " / ""                                            → empty
- * Multiple locations may be present (array); take the first.
+ * Multiple source locations may be present; preserve every entry so the
+ * Schweiz facet can be checked against all of them before the row is used.
  */
+function parseLocationCandidates(jobLocationShort) {
+  const entries = Array.isArray(jobLocationShort) ? jobLocationShort : [jobLocationShort];
+  return entries.map((entry) => parseLocation(entry));
+}
+
 function parseLocation(jobLocationShort) {
-  const arr = Array.isArray(jobLocationShort) ? jobLocationShort : [jobLocationShort];
-  const raw = normalizeSpace(stripHtml(String(arr[0] || '')));
+  const raw = normalizeSpace(stripHtml(String(jobLocationShort || '')));
   if (!raw || /^CHE,?\s*$/i.test(raw)) return { location: '', postalCode: '', streetAddress: '' };
 
   // Comma-delimited form: "City[, REGION], CHE[, PLZ]". The first segment is the
@@ -572,7 +591,6 @@ export async function fetchAllImpleniaJobs() {
   console.log(`  📋 Listings found: ${listings.length}`);
 
   const jobs = [];
-  let explicitlyForeignCount = 0;
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
     if (!title) throw new Error(`Implenia row ${listing.jobReqId} has no title`);
@@ -587,11 +605,10 @@ export async function fetchAllImpleniaJobs() {
       addressCountry: listing.addressCountry,
     });
     if (!geography) {
-      if (isExplicitlyForeign(listing.location, listing.addressCountry)) {
-        explicitlyForeignCount += 1;
-        continue;
-      }
-      throw new Error(`Implenia row ${listing.jobReqId} has no resolvable Swiss workplace evidence: ${listing.location}`);
+      throw new Error(
+        `Implenia row ${listing.jobReqId} has no resolvable Swiss workplace evidence matching `
+        + `the jobLocationCountry=Schweiz facet: ${listing.location}`,
+      );
     }
     const { location, canton } = geography;
     const postalCode = listing.postalCode || (location === HQ.city ? HQ.postalCode : '');
@@ -657,13 +674,6 @@ export async function fetchAllImpleniaJobs() {
     };
 
     jobs.push(job);
-  }
-
-  if (jobs.length === 0 && explicitlyForeignCount === listings.length) {
-    return markAuthoritativeEmptySnapshot(
-      [],
-      `Implenia returned ${listings.length} complete listings and every workplace was explicitly non-Swiss`,
-    );
   }
 
   console.log(`\n📋 Total Implenia jobs discovered: ${jobs.length}`);
