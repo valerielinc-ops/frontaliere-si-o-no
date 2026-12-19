@@ -11,6 +11,7 @@ import {
   filterExternallyServedUrlsFromSitemapCoverage,
   isExpiredJobSitemapKey,
   SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION,
+  isKnownSitemapFamily,
   SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND,
   SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION,
   loadSitemapLeftOutReceipts,
@@ -639,7 +640,7 @@ function evidenceFileExplainsItself(evidence, { schemaVersion, kind }) {
   if (evidence?.schemaVersion !== schemaVersion || evidence?.kind !== kind) return false;
   if (evidence.complete === true) return true;
   const missing = Array.isArray(evidence.missing) ? evidence.missing : [];
-  return missing.length > 0 && missing.every((item) => typeof item?.family === 'string' && item.family !== '');
+  return missing.length > 0 && missing.every((item) => isKnownSitemapFamily(item?.family));
 }
 
 function mergeSitemapFamilyEvidence(evidenceFiles, { schemaVersion, kind, missingKey }) {

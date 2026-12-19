@@ -340,6 +340,11 @@ export function diffSitemapFamilyUrls(previousSnapshot, currentSnapshot, family)
  * that family with no bridge file in dist). Items without a family are build
  * failures of the receipt itself and belong to no family in particular.
  */
+/** A `missing` item may be attributed only to a family the coverage check knows. */
+export function isKnownSitemapFamily(family) {
+  return typeof family === 'string' && SITEMAP_FAMILY_COVERAGE_KEYS.includes(family);
+}
+
 export function sitemapFamilyBridgeEvidenceMissingForFamily(bridgeEvidence, family) {
   const missing = Array.isArray(bridgeEvidence?.missing) ? bridgeEvidence.missing : [];
   return missing.filter((item) => item?.family === family);
@@ -359,7 +364,7 @@ function bridgeEvidenceCompleteForFamily(bridgeEvidence, family) {
   if (bridgeEvidence.complete === true) return true;
   const missing = Array.isArray(bridgeEvidence.missing) ? bridgeEvidence.missing : [];
   if (missing.length === 0) return false;
-  return missing.every((item) => typeof item?.family === 'string' && item.family !== '' && item.family !== family);
+  return missing.every((item) => isKnownSitemapFamily(item?.family) && item.family !== family);
 }
 
 /**
@@ -374,7 +379,7 @@ function bridgeEvidenceUnusableForAll(bridgeEvidence) {
   if (bridgeEvidence.complete === true) return false;
   const missing = Array.isArray(bridgeEvidence.missing) ? bridgeEvidence.missing : [];
   return missing.length === 0
-    || missing.some((item) => typeof item?.family !== 'string' || item.family === '');
+    || missing.some((item) => !isKnownSitemapFamily(item?.family));
 }
 
 function bridgeEvidenceEntriesForFamily(bridgeEvidence, family) {

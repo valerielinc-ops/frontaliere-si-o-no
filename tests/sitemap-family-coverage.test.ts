@@ -234,6 +234,7 @@ describe('sitemap family URL coverage ratchet', () => {
       ['an incomplete receipt that names nothing', []],
       ['a receipt that could not be built (item without a family)', [{ reason: 'cannot build bridge evidence: tar unreadable' }]],
       ['a missing item whose family is blank', [{ family: '', url: lostWeek, reason: 'bridge file is absent from dist' }]],
+      ['a missing item attributed to an unknown family', [{ family: 'unexpected-family', url: lostWeek, reason: 'bridge file is absent from dist' }]],
     ])('fails closed for every family on %s', (_name, missing) => {
       const result = evaluateSitemapFamilyCoverage(orphanPrevious, orphanCurrent, NO_DECLARATIONS, withMissing(missing as unknown[]));
 
@@ -267,6 +268,7 @@ describe('sitemap family URL coverage ratchet', () => {
       ['an unreadable file marker', [{ reason: 'evidence file sitemap-family-bridge-evidence-en.json is incomplete, unreadable or has an unsupported schema' }]],
       ['a receipt that could not be built', [{ reason: 'cannot build bridge evidence: tar unreadable' }]],
       ['an incomplete receipt that names nothing', []],
+      ['a missing item attributed to an unknown family', [{ family: 'unexpected-family', url: 'https://frontaliereticino.ch/mercato-fittizio/settimana-50-2099/', reason: 'bridge file is absent from dist' }]],
     ])('refuses a count-neutral loss when the receipt is unusable for every family (%s)', (_name, missing) => {
       const week = (n: number) => `https://frontaliereticino.ch/mercato-fittizio/settimana-${n}-2099/`;
       const previous = snapshot({ 'sitemap-job-market.xml': [week(50)] });
