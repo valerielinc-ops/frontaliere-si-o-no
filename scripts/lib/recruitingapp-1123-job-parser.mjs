@@ -42,6 +42,7 @@ const AUTHORITATIVE_NON_SWISS_LOCATIONS = new Set([
   'feldkirch',
   'graz',
   'innsbruck',
+  'klagenfurt',
   'linz',
   'salzburg',
   'st polten',
