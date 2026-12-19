@@ -414,7 +414,18 @@ describe('Job-Room external advertisement link', () => {
       },
       allowSingleExternalApplicationEntry: true,
     };
-    const snapshot = { url: currentUrl, text: 'Selected role', fields: [], buttons: [], links: [external] };
+    const snapshot = {
+      url: currentUrl,
+      text: 'Selected role',
+      fields: [],
+      buttons: [
+        { text: 'Tornare ai risultati della ricerca', disabled: false },
+        { text: 'Informazioni sul posto', disabled: false },
+        { text: 'Copiare il link', disabled: false },
+        { text: 'Stampare', disabled: false },
+      ],
+      links: [external],
+    };
     expect(applicationEntryControls(snapshot, context)).toEqual([external]);
     expect(applicationEntryControls(snapshot, { ...context, jobRoomAdvertisementId: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee' })).toEqual([]);
   });
