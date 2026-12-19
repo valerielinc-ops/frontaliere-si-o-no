@@ -2927,7 +2927,7 @@ describe('portal agentic fallback: the candidate’s Swiss status and nationalit
     let clicks = 0;
     let round = 0;
     const locator = {
-      evaluate: async (operation: any) => operation.name === 'allowAgentApplicationEntryClickInPage'
+      evaluate: async (operation: { name: string }) => operation.name === 'allowAgentApplicationEntryClickInPage'
         ? true
         : {
           name: label, button: true, tag: 'button', inputType: '', editable: false,
