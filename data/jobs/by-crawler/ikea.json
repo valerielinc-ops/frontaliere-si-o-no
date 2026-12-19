@@ -2769,12 +2769,12 @@
     },
     {
       "id": "ikea-7adff37e8e79",
-      "slug": "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch",
+      "slug": "specialista-in-manutenzione-aziendale-generalista-di-workplace-operations-ikea-basel-pratteln-kanton-basel-landschaft",
       "slugByLocale": {
         "de": "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch",
-        "it": "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch",
-        "en": "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch",
-        "fr": "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch"
+        "it": "specialista-in-manutenzione-aziendale-generalista-di-workplace-operations-ikea-basel-pratteln-kanton-basel-landschaft",
+        "en": "facility-maintenance-specialist-workplace-operations-generalist-ikea-basel-pratteln-kanton-basel-landschaft",
+        "fr": "specialiste-de-la-maintenance-d-exploitation-generaliste-des-operations-en-milieu-de-travail-ikea-basel-pratteln-kanton"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -2837,16 +2837,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:00:05.948Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:00:05.948Z"
+      "firstSeenAt": "2026-12-19T01:00:05.948Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch"
+        ],
+        "en": [
+          "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch"
+        ],
+        "fr": [
+          "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch"
+        ]
+      }
     },
     {
       "id": "ikea-d7eed08195d4",
-      "slug": "collaboratore-trice-kundenservice-con-handwerklichem-geschick-80-90-ikea-rothenburg",
+      "slug": "addetto-a-al-servizio-clienti-con-abilita-manuali-80-90-ikea-rothenburg-luzern",
       "slugByLocale": {
         "de": "mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90-ikea-ch",
-        "it": "collaboratore-trice-kundenservice-con-handwerklichem-geschick-80-90-ikea-rothenburg",
-        "en": "mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90-ikea-ch",
-        "fr": "mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90-ikea-ch"
+        "it": "addetto-a-al-servizio-clienti-con-abilita-manuali-80-90-ikea-rothenburg-luzern",
+        "en": "customer-service-employee-with-manual-skills-80-90-ikea-rothenburg-luzern",
+        "fr": "collaborateur-rice-au-service-clientele-ayant-des-competences-manuelles-80-90-ikea-rothenburg-luzern"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -2894,11 +2905,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90-ikea-ch",
+          "collaboratore-trice-kundenservice-con-handwerklichem-geschick-80-90-ikea-rothenburg"
+        ],
+        "en": [
+          "mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90-ikea-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90-ikea-ch"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90-ikea-ch"
+        "mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90-ikea-ch",
+        "collaboratore-trice-kundenservice-con-handwerklichem-geschick-80-90-ikea-rothenburg"
       ],
       "salaryMin": 62600,
       "salaryMax": 95400,

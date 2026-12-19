@@ -176,7 +176,7 @@
       "slugByLocale": {
         "fr": "data-engineer-developpeur-datawarehouse-talan-geneva-ge-switzerland",
         "it": "data-engineer-developpeur-datawarehouse-talan-geneva-ge-switzerland",
-        "en": "data-engineer-developpeur-datawarehouse-talan-geneva-ge-switzerland",
+        "en": "data-engineer-data-warehouse-developer-talan-geneva-ge-switzerland",
         "de": "data-engineer-developpeur-datawarehouse-talan-geneva-ge-switzerland"
       },
       "company": "Talan",
@@ -241,7 +241,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T01:37:57.026Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:37:57.026Z"
+      "firstSeenAt": "2026-12-19T01:37:57.026Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "data-engineer-developpeur-datawarehouse-talan-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "talan-74ebb6ef5b23",

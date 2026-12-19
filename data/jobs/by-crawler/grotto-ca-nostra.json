@@ -8,9 +8,9 @@
       "slug": "barista-cameriere-grotto-ca-nostra-brione-sopra-minusio-magadino",
       "slugByLocale": {
         "it": "barista-cameriere-grotto-ca-nostra-brione-sopra-minusio-magadino",
-        "en": "barista-cameriere-grotto-ca-nostra-brione-sopra-minusio-magadino",
-        "de": "barista-cameriere-grotto-ca-nostra-brione-sopra-minusio-magadino",
-        "fr": "barista-cameriere-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        "en": "barista-waiter-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino",
+        "de": "barkeeper-und-kellner-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino",
+        "fr": "barman-serveur-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino"
       },
       "company": "Grotto Ca’ Nostra / Ristorante Cento",
       "companyKey": "grotto-ca-nostra",
@@ -66,16 +66,27 @@
       "streetAddress": "Brione sopra Minusio / Magadino",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T09:15:16.151Z"
+      "firstSeenAt": "2026-12-19T09:15:16.151Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "barista-cameriere-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ],
+        "de": [
+          "barista-cameriere-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ],
+        "fr": [
+          "barista-cameriere-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ]
+      }
     },
     {
       "id": "grotto-ca-nostra-baa6343c2037286d",
       "slug": "runner-servizio-piatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino",
       "slugByLocale": {
         "it": "runner-servizio-piatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino",
-        "en": "runner-servizio-piatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino",
+        "en": "runner-dish-service-part-time-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino",
         "de": "runner-servizio-piatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino",
-        "fr": "runner-servizio-piatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        "fr": "runner-servizio-piatti-temps-partiel-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino"
       },
       "company": "Grotto Ca’ Nostra / Ristorante Cento",
       "companyKey": "grotto-ca-nostra",
@@ -131,7 +142,15 @@
       "streetAddress": "Brione sopra Minusio / Magadino",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T09:15:16.151Z"
+      "firstSeenAt": "2026-12-19T09:15:16.151Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "runner-servizio-piatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ],
+        "fr": [
+          "runner-servizio-piatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ]
+      }
     },
     {
       "id": "grotto-ca-nostra-b15fb03e8ca4e128",
@@ -139,8 +158,8 @@
       "slugByLocale": {
         "it": "chef-garde-manger-grotto-ca-nostra-brione-sopra-minusio-magadino",
         "en": "chef-garde-manger-grotto-ca-nostra-brione-sopra-minusio-magadino",
-        "de": "chef-garde-manger-grotto-ca-nostra-brione-sopra-minusio-magadino",
-        "fr": "chef-garde-manger-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        "de": "gardemangerin-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino",
+        "fr": "chef-de-cuisine-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino"
       },
       "company": "Grotto Ca’ Nostra / Ristorante Cento",
       "companyKey": "grotto-ca-nostra",
@@ -196,15 +215,23 @@
       "streetAddress": "Brione sopra Minusio / Magadino",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T09:15:16.151Z"
+      "firstSeenAt": "2026-12-19T09:15:16.151Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "chef-garde-manger-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ],
+        "fr": [
+          "chef-garde-manger-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ]
+      }
     },
     {
       "id": "grotto-ca-nostra-613e7d4d4ac0db56",
       "slug": "pizzaiolo-grotto-ca-nostra-brione-sopra-minusio-magadino",
       "slugByLocale": {
         "it": "pizzaiolo-grotto-ca-nostra-brione-sopra-minusio-magadino",
-        "en": "pizzaiolo-grotto-ca-nostra-brione-sopra-minusio-magadino",
-        "de": "pizzaiolo-grotto-ca-nostra-brione-sopra-minusio-magadino",
+        "en": "pizza-maker-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino",
+        "de": "pizzabacker-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino",
         "fr": "pizzaiolo-grotto-ca-nostra-brione-sopra-minusio-magadino"
       },
       "company": "Grotto Ca’ Nostra / Ristorante Cento",
@@ -261,7 +288,15 @@
       "streetAddress": "Brione sopra Minusio / Magadino",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T09:15:16.151Z"
+      "firstSeenAt": "2026-12-19T09:15:16.151Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "pizzaiolo-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ],
+        "de": [
+          "pizzaiolo-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ]
+      }
     },
     {
       "id": "grotto-ca-nostra-bb2bc18dd8d58521",
@@ -269,8 +304,8 @@
       "slugByLocale": {
         "it": "lavapiatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino",
         "en": "lavapiatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino",
-        "de": "lavapiatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino",
-        "fr": "lavapiatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        "de": "lavapiatti-teilzeit-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino",
+        "fr": "lavapiatti-temps-partiel-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino"
       },
       "company": "Grotto Ca’ Nostra / Ristorante Cento",
       "companyKey": "grotto-ca-nostra",
@@ -326,16 +361,24 @@
       "streetAddress": "Brione sopra Minusio / Magadino",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T09:15:16.151Z"
+      "firstSeenAt": "2026-12-19T09:15:16.151Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "lavapiatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ],
+        "fr": [
+          "lavapiatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ]
+      }
     },
     {
       "id": "grotto-ca-nostra-cdd1c4d24862de6e",
       "slug": "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino",
       "slugByLocale": {
         "it": "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino",
-        "en": "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino",
-        "de": "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino",
-        "fr": "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        "en": "rank-chief-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino",
+        "de": "rangchef-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino",
+        "fr": "grade-chief-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino"
       },
       "company": "Grotto Ca’ Nostra / Ristorante Cento",
       "companyKey": "grotto-ca-nostra",
@@ -391,7 +434,18 @@
       "streetAddress": "Brione sopra Minusio / Magadino",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T09:15:16.150Z"
+      "firstSeenAt": "2026-12-19T09:15:16.150Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ],
+        "de": [
+          "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ],
+        "fr": [
+          "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ]
+      }
     }
   ]
 }

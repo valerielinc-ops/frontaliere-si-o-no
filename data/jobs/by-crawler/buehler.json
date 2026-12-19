@@ -1612,7 +1612,7 @@
       "slugByLocale": {
         "en": "senior-team-coach-scrum-master-buehler-uzwil",
         "it": "senior-team-coach-scrum-master-buehler-uzwil",
-        "de": "senior-team-coach-scrum-master-buehler-uzwil",
+        "de": "senior-teamcoach-scrum-master-buhler-group-uzwil",
         "fr": "senior-team-coach-scrum-master-buehler-uzwil"
       },
       "company": "Bühler Group",
@@ -1676,7 +1676,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-19T01:09:37.859Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:09:37.859Z"
+      "firstSeenAt": "2026-12-19T01:09:37.859Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "senior-team-coach-scrum-master-buehler-uzwil"
+        ]
+      }
     },
     {
       "id": "buehler-abab9910b3b9",
@@ -1684,7 +1689,7 @@
       "slugByLocale": {
         "en": "team-architect-net-c-amp-angular-buehler-uzwil",
         "it": "team-architect-net-c-amp-angular-buehler-uzwil",
-        "de": "team-architect-net-c-amp-angular-buehler-uzwil",
+        "de": "teamarchitekt-net-c-angular-buhler-group-uzwil",
         "fr": "team-architect-net-c-amp-angular-buehler-uzwil"
       },
       "company": "Bühler Group",
@@ -1748,7 +1753,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-19T01:09:37.849Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:09:37.849Z"
+      "firstSeenAt": "2026-12-19T01:09:37.849Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "team-architect-net-c-amp-angular-buehler-uzwil"
+        ]
+      }
     },
     {
       "id": "buehler-18096bf301f2",

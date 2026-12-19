@@ -611,12 +611,12 @@
     },
     {
       "id": "victorinox-8d27ae19898d",
-      "slug": "repair-process-manager-m-w-d-victorinox-ibach-schwyz",
+      "slug": "responsabile-del-processo-di-riparazione-m-f-d-victorinox-ibach-schwyz",
       "slugByLocale": {
         "de": "repair-process-manager-m-w-d-victorinox-ibach-schwyz",
-        "it": "repair-process-manager-m-w-d-victorinox-ibach-schwyz",
+        "it": "responsabile-del-processo-di-riparazione-m-f-d-victorinox-ibach-schwyz",
         "en": "repair-process-manager-m-w-d-victorinox-ibach-schwyz",
-        "fr": "repair-process-manager-m-w-d-victorinox-ibach-schwyz"
+        "fr": "responsable-du-processus-de-reparation-h-f-d-victorinox-ibach-schwyz"
       },
       "company": "Victorinox",
       "companyKey": "victorinox",
@@ -680,7 +680,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-19T00:06:27.136Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:06:27.136Z"
+      "firstSeenAt": "2026-12-19T00:06:27.136Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "repair-process-manager-m-w-d-victorinox-ibach-schwyz"
+        ],
+        "fr": [
+          "repair-process-manager-m-w-d-victorinox-ibach-schwyz"
+        ]
+      }
     },
     {
       "id": "victorinox-c7aef374aecd",
@@ -856,10 +864,10 @@
     },
     {
       "id": "victorinox-620060e3ec44",
-      "slug": "assistant-store-manager-m-w-d-victorinox-luzern",
+      "slug": "vice-responsabile-di-negozio-m-f-d-victorinox-luzern",
       "slugByLocale": {
         "de": "assistant-store-manager-m-w-d-victorinox-luzern",
-        "it": "assistant-store-manager-m-w-d-victorinox-luzern",
+        "it": "vice-responsabile-di-negozio-m-f-d-victorinox-luzern",
         "en": "assistant-store-manager-m-w-d-victorinox-luzern",
         "fr": "assistant-store-manager-m-w-d-victorinox-luzern"
       },
@@ -925,7 +933,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:06:25.596Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:06:25.596Z"
+      "firstSeenAt": "2026-12-19T00:06:25.596Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-store-manager-m-w-d-victorinox-luzern"
+        ]
+      }
     },
     {
       "id": "victorinox-62b8336880dd",

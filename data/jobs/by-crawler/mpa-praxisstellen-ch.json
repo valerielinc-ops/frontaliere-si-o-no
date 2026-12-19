@@ -90,12 +90,12 @@
     },
     {
       "id": "mpa-praxisstellen-ch-1f1b548514ce",
-      "slug": "speditionskaufmann-frau-seefracht-export-100-container-statt-koffer-packen-dann-sind-sie-richtig-mpa-praxisstellen-binningen",
+      "slug": "impiegato-a-commerciale-spedizioni-export-via-mare-100-invece-di-fare-le-valigie-preferisce-occuparsi-di-container",
       "slugByLocale": {
         "de": "speditionskaufmann-frau-seefracht-export-100-container-statt-koffer-packen-dann-sind-sie",
-        "it": "speditionskaufmann-frau-seefracht-export-100-container-statt-koffer-packen-dann-sind-sie-richtig-mpa-praxisstellen-binningen",
-        "en": "speditionskaufmann-frau-seefracht-export-100-container-statt-koffer-packen-dann-sind-sie",
-        "fr": "speditionskaufmann-frau-seefracht-export-100-container-statt-koffer-packen-dann-sind-sie"
+        "it": "impiegato-a-commerciale-spedizioni-export-via-mare-100-invece-di-fare-le-valigie-preferisce-occuparsi-di-container",
+        "en": "shipping-and-freight-forwarding-clerk-sea-freight-export-100-packing-containers-instead-of-suitcases-then-you-re-in-the",
+        "fr": "agent-e-de-transit-maritime-export-100-des-conteneurs-plutot-que-des-valises-a-faire-alors-vous-etes-au-bon-endroit-mpa"
       },
       "company": "mpa-praxisstellen",
       "companyKey": "mpa-praxisstellen-ch",
@@ -143,11 +143,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "speditionskaufmann-frau-seefracht-export-100-container-statt-koffer-packen-dann-sind-sie",
+          "speditionskaufmann-frau-seefracht-export-100-container-statt-koffer-packen-dann-sind-sie-richtig-mpa-praxisstellen-binningen"
+        ],
+        "en": [
+          "speditionskaufmann-frau-seefracht-export-100-container-statt-koffer-packen-dann-sind-sie"
+        ],
+        "fr": [
           "speditionskaufmann-frau-seefracht-export-100-container-statt-koffer-packen-dann-sind-sie"
         ]
       },
       "previousSlugs": [
-        "speditionskaufmann-frau-seefracht-export-100-container-statt-koffer-packen-dann-sind-sie"
+        "speditionskaufmann-frau-seefracht-export-100-container-statt-koffer-packen-dann-sind-sie",
+        "speditionskaufmann-frau-seefracht-export-100-container-statt-koffer-packen-dann-sind-sie-richtig-mpa-praxisstellen-binningen"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,

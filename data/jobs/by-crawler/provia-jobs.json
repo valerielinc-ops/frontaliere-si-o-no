@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "provia-jobs-96dea9ba5fc0",
-      "slug": "abteilungsleiter-luftung-m-w-d-provia-executive-gmbh-zurich",
+      "slug": "responsabile-del-reparto-ventilazione-m-f-d-provia-executive-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "abteilungsleiter-luftung-m-w-d-zurich-zurich-provia-jobs-ch",
-        "it": "abteilungsleiter-luftung-m-w-d-provia-executive-gmbh-zurich",
-        "en": "abteilungsleiter-luftung-m-w-d-provia-executive-gmbh-zurich",
-        "fr": "abteilungsleiter-luftung-m-w-d-provia-executive-gmbh-zurich"
+        "it": "responsabile-del-reparto-ventilazione-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "en": "head-of-ventilation-department-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "fr": "responsable-du-departement-ventilation-h-f-d-provia-executive-gmbh-zurich-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -59,11 +59,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "abteilungsleiter-luftung-m-w-d-zurich-zurich-provia-jobs-ch"
+          "abteilungsleiter-luftung-m-w-d-zurich-zurich-provia-jobs-ch",
+          "abteilungsleiter-luftung-m-w-d-provia-executive-gmbh-zurich"
+        ],
+        "en": [
+          "abteilungsleiter-luftung-m-w-d-provia-executive-gmbh-zurich"
+        ],
+        "fr": [
+          "abteilungsleiter-luftung-m-w-d-provia-executive-gmbh-zurich"
         ]
       },
       "previousSlugs": [
-        "abteilungsleiter-luftung-m-w-d-zurich-zurich-provia-jobs-ch"
+        "abteilungsleiter-luftung-m-w-d-zurich-zurich-provia-jobs-ch",
+        "abteilungsleiter-luftung-m-w-d-provia-executive-gmbh-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -85,12 +93,12 @@
     },
     {
       "id": "provia-jobs-03011333a082",
-      "slug": "gebaudetechnikplaner-in-im-hlks-bereich-mit-projektleitungsfunktion-m-w-d-zurich-zurich",
+      "slug": "progettista-di-impianti-tecnici-per-edifici-nel-settore-hvac-e-degli-impianti-sanitari-con-funzione-di-responsabile-di",
       "slugByLocale": {
         "de": "gebaudetechnikplaner-in-im-hlks-bereich-mit-projektleitungsfunktion-m-w-d-zurich-zurich",
-        "it": "gebaudetechnikplaner-in-im-hlks-bereich-mit-projektleitungsfunktion-m-w-d-zurich-zurich",
-        "en": "gebaudetechnikplaner-in-im-hlks-bereich-mit-projektleitungsfunktion-m-w-d-zurich-zurich",
-        "fr": "gebaudetechnikplaner-in-im-hlks-bereich-mit-projektleitungsfunktion-m-w-d-zurich-zurich"
+        "it": "progettista-di-impianti-tecnici-per-edifici-nel-settore-hvac-e-degli-impianti-sanitari-con-funzione-di-responsabile-di",
+        "en": "building-services-planner-in-the-hvac-sector-with-project-management-responsibilities-m-f-d-provia-executive-gmbh-zurich",
+        "fr": "planificateur-trice-en-technique-du-batiment-dans-le-domaine-cvcs-avec-fonction-de-chef-fe-de-projet-h-f-d-provia"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -153,16 +161,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:09:04.791Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:09:04.791Z"
+      "firstSeenAt": "2026-12-19T00:09:04.791Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gebaudetechnikplaner-in-im-hlks-bereich-mit-projektleitungsfunktion-m-w-d-zurich-zurich"
+        ],
+        "en": [
+          "gebaudetechnikplaner-in-im-hlks-bereich-mit-projektleitungsfunktion-m-w-d-zurich-zurich"
+        ],
+        "fr": [
+          "gebaudetechnikplaner-in-im-hlks-bereich-mit-projektleitungsfunktion-m-w-d-zurich-zurich"
+        ]
+      }
     },
     {
       "id": "provia-jobs-3db5a6d472d8",
-      "slug": "teamleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-winterthur",
+      "slug": "responsabile-del-team-di-automazione-degli-edifici-m-f-d-provia-executive-gmbh-winterthur-zurich",
       "slugByLocale": {
         "de": "teamleiter-gebaudeautomation-m-w-d-winterthur-zurich-provia-jobs-ch",
-        "it": "teamleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-winterthur",
-        "en": "teamleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-winterthur",
-        "fr": "teamleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-winterthur"
+        "it": "responsabile-del-team-di-automazione-degli-edifici-m-f-d-provia-executive-gmbh-winterthur-zurich",
+        "en": "team-leader-building-automation-m-f-d-provia-executive-gmbh-winterthur-zurich",
+        "fr": "chef-d-equipe-en-automatisation-des-batiments-h-f-d-provia-executive-gmbh-winterthur-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -211,11 +230,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "teamleiter-gebaudeautomation-m-w-d-winterthur-zurich-provia-jobs-ch"
+          "teamleiter-gebaudeautomation-m-w-d-winterthur-zurich-provia-jobs-ch",
+          "teamleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-winterthur"
+        ],
+        "en": [
+          "teamleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-winterthur"
+        ],
+        "fr": [
+          "teamleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-winterthur"
         ]
       },
       "previousSlugs": [
-        "teamleiter-gebaudeautomation-m-w-d-winterthur-zurich-provia-jobs-ch"
+        "teamleiter-gebaudeautomation-m-w-d-winterthur-zurich-provia-jobs-ch",
+        "teamleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -237,12 +264,12 @@
     },
     {
       "id": "provia-jobs-69feae7bd69a",
-      "slug": "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-winterthur",
+      "slug": "responsabile-di-progetto-per-l-automazione-degli-edifici-m-f-d-provia-executive-gmbh-winterthur-zurich",
       "slugByLocale": {
         "de": "projektleiter-gebaudeautomation-m-w-d-winterthur-zurich-provia-jobs-ch",
-        "it": "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-winterthur",
-        "en": "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-winterthur",
-        "fr": "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-winterthur"
+        "it": "responsabile-di-progetto-per-l-automazione-degli-edifici-m-f-d-provia-executive-gmbh-winterthur-zurich",
+        "en": "project-manager-building-automation-m-f-d-provia-executive-gmbh-winterthur-zurich",
+        "fr": "chef-de-projet-en-automatisation-des-batiments-h-f-d-provia-executive-gmbh-winterthur-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -291,11 +318,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-gebaudeautomation-m-w-d-winterthur-zurich-provia-jobs-ch"
+          "projektleiter-gebaudeautomation-m-w-d-winterthur-zurich-provia-jobs-ch",
+          "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-winterthur"
+        ],
+        "en": [
+          "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-winterthur"
+        ],
+        "fr": [
+          "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-winterthur"
         ]
       },
       "previousSlugs": [
-        "projektleiter-gebaudeautomation-m-w-d-winterthur-zurich-provia-jobs-ch"
+        "projektleiter-gebaudeautomation-m-w-d-winterthur-zurich-provia-jobs-ch",
+        "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -317,12 +352,12 @@
     },
     {
       "id": "provia-jobs-c884d3b5ccce",
-      "slug": "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-st-gallen",
+      "slug": "responsabile-di-progetto-per-l-automazione-degli-edifici-m-f-d-provia-executive-gmbh-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "projektleiter-gebaudeautomation-m-w-d-st-gallen-st-gallen-provia-jobs-ch",
-        "it": "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-st-gallen",
-        "en": "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-st-gallen",
-        "fr": "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-st-gallen"
+        "it": "responsabile-di-progetto-per-l-automazione-degli-edifici-m-f-d-provia-executive-gmbh-st-gallen-st-gallen",
+        "en": "project-manager-building-automation-m-f-d-provia-executive-gmbh-st-gallen-st-gallen",
+        "fr": "chef-de-projet-en-automatisation-des-batiments-h-f-d-provia-executive-gmbh-st-gallen-st-gallen"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -371,11 +406,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-gebaudeautomation-m-w-d-st-gallen-st-gallen-provia-jobs-ch"
+          "projektleiter-gebaudeautomation-m-w-d-st-gallen-st-gallen-provia-jobs-ch",
+          "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-st-gallen"
+        ],
+        "en": [
+          "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-st-gallen"
+        ],
+        "fr": [
+          "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-st-gallen"
         ]
       },
       "previousSlugs": [
-        "projektleiter-gebaudeautomation-m-w-d-st-gallen-st-gallen-provia-jobs-ch"
+        "projektleiter-gebaudeautomation-m-w-d-st-gallen-st-gallen-provia-jobs-ch",
+        "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-st-gallen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -397,12 +440,12 @@
     },
     {
       "id": "provia-jobs-9f3932bed753",
-      "slug": "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-zurich",
+      "slug": "responsabile-di-progetto-per-l-automazione-degli-edifici-m-f-d-provia-executive-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "projektleiter-gebaudeautomation-m-w-d-zurich-zurich-provia-jobs-ch",
-        "it": "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-zurich",
-        "en": "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-zurich",
-        "fr": "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-zurich"
+        "it": "responsabile-di-progetto-per-l-automazione-degli-edifici-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "en": "project-manager-building-automation-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "fr": "chef-de-projet-en-automatisation-des-batiments-h-f-d-provia-executive-gmbh-zurich-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -451,11 +494,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-gebaudeautomation-m-w-d-zurich-zurich-provia-jobs-ch"
+          "projektleiter-gebaudeautomation-m-w-d-zurich-zurich-provia-jobs-ch",
+          "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-zurich"
+        ],
+        "en": [
+          "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-zurich"
+        ],
+        "fr": [
+          "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-zurich"
         ]
       },
       "previousSlugs": [
-        "projektleiter-gebaudeautomation-m-w-d-zurich-zurich-provia-jobs-ch"
+        "projektleiter-gebaudeautomation-m-w-d-zurich-zurich-provia-jobs-ch",
+        "projektleiter-gebaudeautomation-m-w-d-provia-executive-gmbh-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -477,12 +528,12 @@
     },
     {
       "id": "provia-jobs-72b22fa89866",
-      "slug": "projektleiter-gebaudeautomation-msrl-bms-m-w-d-provia-executive-gmbh-zurich",
+      "slug": "responsabile-di-progetto-per-l-automazione-degli-edifici-msrl-bms-m-f-d-provia-executive-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "projektleiter-gebaudeautomation-msrl-bms-m-w-d-zurich-zurich-provia-jobs-ch",
-        "it": "projektleiter-gebaudeautomation-msrl-bms-m-w-d-provia-executive-gmbh-zurich",
-        "en": "projektleiter-gebaudeautomation-msrl-bms-m-w-d-provia-executive-gmbh-zurich",
-        "fr": "projektleiter-gebaudeautomation-msrl-bms-m-w-d-provia-executive-gmbh-zurich"
+        "it": "responsabile-di-progetto-per-l-automazione-degli-edifici-msrl-bms-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "en": "project-manager-building-automation-msrl-bms-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "fr": "chef-de-projet-en-automatisation-des-batiments-msrl-bms-h-f-d-provia-executive-gmbh-zurich-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -531,11 +582,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-gebaudeautomation-msrl-bms-m-w-d-zurich-zurich-provia-jobs-ch"
+          "projektleiter-gebaudeautomation-msrl-bms-m-w-d-zurich-zurich-provia-jobs-ch",
+          "projektleiter-gebaudeautomation-msrl-bms-m-w-d-provia-executive-gmbh-zurich"
+        ],
+        "en": [
+          "projektleiter-gebaudeautomation-msrl-bms-m-w-d-provia-executive-gmbh-zurich"
+        ],
+        "fr": [
+          "projektleiter-gebaudeautomation-msrl-bms-m-w-d-provia-executive-gmbh-zurich"
         ]
       },
       "previousSlugs": [
-        "projektleiter-gebaudeautomation-msrl-bms-m-w-d-zurich-zurich-provia-jobs-ch"
+        "projektleiter-gebaudeautomation-msrl-bms-m-w-d-zurich-zurich-provia-jobs-ch",
+        "projektleiter-gebaudeautomation-msrl-bms-m-w-d-provia-executive-gmbh-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -706,12 +765,12 @@
     },
     {
       "id": "provia-jobs-94c29939f37a",
-      "slug": "fachperson-gesundheit-fage-m-w-d-zurich-zurich-provia-jobs-ch",
+      "slug": "operatore-sociosanitario-fage-m-f-d-provia-executive-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "fachperson-gesundheit-fage-m-w-d-zurich-zurich-provia-jobs-ch",
-        "it": "fachperson-gesundheit-fage-m-w-d-zurich-zurich-provia-jobs-ch",
-        "en": "fachperson-gesundheit-fage-m-w-d-zurich-zurich-provia-jobs-ch",
-        "fr": "fachperson-gesundheit-fage-m-w-d-zurich-zurich-provia-jobs-ch"
+        "it": "operatore-sociosanitario-fage-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "en": "healthcare-specialist-fage-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "fr": "assistant-en-soins-et-sante-communautaire-assc-h-f-d-provia-executive-gmbh-zurich-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -774,16 +833,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:09:04.776Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:09:04.776Z"
+      "firstSeenAt": "2026-12-19T00:09:04.776Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-fage-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "en": [
+          "fachperson-gesundheit-fage-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "fr": [
+          "fachperson-gesundheit-fage-m-w-d-zurich-zurich-provia-jobs-ch"
+        ]
+      }
     },
     {
       "id": "provia-jobs-7f418bc4bf29",
-      "slug": "fachperson-betreuung-fabe-m-w-d-zurich-zurich-provia-jobs-ch",
+      "slug": "operatore-socioassistenziale-fabe-m-f-d-provia-executive-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "fachperson-betreuung-fabe-m-w-d-zurich-zurich-provia-jobs-ch",
-        "it": "fachperson-betreuung-fabe-m-w-d-zurich-zurich-provia-jobs-ch",
-        "en": "fachperson-betreuung-fabe-m-w-d-zurich-zurich-provia-jobs-ch",
-        "fr": "fachperson-betreuung-fabe-m-w-d-zurich-zurich-provia-jobs-ch"
+        "it": "operatore-socioassistenziale-fabe-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "en": "social-care-specialist-fabe-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "fr": "assistant-socio-educatif-ase-h-f-d-provia-executive-gmbh-zurich-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -846,16 +916,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:09:04.772Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:09:04.772Z"
+      "firstSeenAt": "2026-12-19T00:09:04.772Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-betreuung-fabe-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "en": [
+          "fachperson-betreuung-fabe-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "fr": [
+          "fachperson-betreuung-fabe-m-w-d-zurich-zurich-provia-jobs-ch"
+        ]
+      }
     },
     {
       "id": "provia-jobs-ef8bed5a9b20",
-      "slug": "dipl-pflegefachperson-hf-fh-m-w-d-provia-executive-gmbh-zurich",
+      "slug": "infermiere-a-diplomato-a-sss-sup-m-f-d-provia-executive-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-m-w-d-zurich-zurich-provia-jobs-ch",
-        "it": "dipl-pflegefachperson-hf-fh-m-w-d-provia-executive-gmbh-zurich",
-        "en": "dipl-pflegefachperson-hf-fh-m-w-d-provia-executive-gmbh-zurich",
-        "fr": "dipl-pflegefachperson-hf-fh-m-w-d-provia-executive-gmbh-zurich"
+        "it": "infermiere-a-diplomato-a-sss-sup-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "en": "qualified-nursing-professional-hf-fh-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "fr": "infirmier-diplome-es-hes-h-f-d-provia-executive-gmbh-zurich-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -904,11 +985,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachperson-hf-fh-m-w-d-zurich-zurich-provia-jobs-ch"
+          "dipl-pflegefachperson-hf-fh-m-w-d-zurich-zurich-provia-jobs-ch",
+          "dipl-pflegefachperson-hf-fh-m-w-d-provia-executive-gmbh-zurich"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-m-w-d-provia-executive-gmbh-zurich"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-m-w-d-provia-executive-gmbh-zurich"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-m-w-d-zurich-zurich-provia-jobs-ch"
+        "dipl-pflegefachperson-hf-fh-m-w-d-zurich-zurich-provia-jobs-ch",
+        "dipl-pflegefachperson-hf-fh-m-w-d-provia-executive-gmbh-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -930,12 +1019,12 @@
     },
     {
       "id": "provia-jobs-a5765f5e8b58",
-      "slug": "leitung-pflege-e-betreuung-m-w-d-provia-executive-gmbh-zurich",
+      "slug": "responsabile-delle-cure-e-dell-assistenza-m-f-d-provia-executive-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "leitung-pflege-und-betreuung-m-w-d-zurich-zurich-provia-jobs-ch",
-        "it": "leitung-pflege-e-betreuung-m-w-d-provia-executive-gmbh-zurich",
-        "en": "leitung-pflege-und-betreuung-m-w-d-zurich-zurich-provia-jobs-ch",
-        "fr": "leitung-pflege-und-betreuung-m-w-d-zurich-zurich-provia-jobs-ch"
+        "it": "responsabile-delle-cure-e-dell-assistenza-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "en": "head-of-nursing-and-care-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "fr": "responsable-des-soins-et-de-l-accompagnement-h-f-d-provia-executive-gmbh-zurich-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -984,11 +1073,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "leitung-pflege-und-betreuung-m-w-d-zurich-zurich-provia-jobs-ch",
+          "leitung-pflege-e-betreuung-m-w-d-provia-executive-gmbh-zurich"
+        ],
+        "en": [
+          "leitung-pflege-und-betreuung-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "fr": [
           "leitung-pflege-und-betreuung-m-w-d-zurich-zurich-provia-jobs-ch"
         ]
       },
       "previousSlugs": [
-        "leitung-pflege-und-betreuung-m-w-d-zurich-zurich-provia-jobs-ch"
+        "leitung-pflege-und-betreuung-m-w-d-zurich-zurich-provia-jobs-ch",
+        "leitung-pflege-e-betreuung-m-w-d-provia-executive-gmbh-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -1010,12 +1107,12 @@
     },
     {
       "id": "provia-jobs-f9b3b441d57b",
-      "slug": "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch",
+      "slug": "medico-specialista-medica-specialista-m-f-d-provia-executive-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch",
-        "it": "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch",
-        "en": "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch",
-        "fr": "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        "it": "medico-specialista-medica-specialista-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "en": "specialist-physician-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "fr": "medecin-specialiste-h-f-d-provia-executive-gmbh-zurich-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -1078,16 +1175,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:09:04.768Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:09:04.768Z"
+      "firstSeenAt": "2026-12-19T00:09:04.768Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "en": [
+          "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "fr": [
+          "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ]
+      }
     },
     {
       "id": "provia-jobs-07289794eea7",
-      "slug": "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch",
+      "slug": "medico-primario-medica-primaria-m-f-d-provia-executive-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch",
-        "it": "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch",
-        "en": "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch",
-        "fr": "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        "it": "medico-primario-medica-primaria-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "en": "chief-physician-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "fr": "medecin-chef-medecin-cheffe-h-f-d-provia-executive-gmbh-zurich-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -1150,16 +1258,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:09:04.767Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:09:04.767Z"
+      "firstSeenAt": "2026-12-19T00:09:04.767Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "en": [
+          "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "fr": [
+          "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ]
+      }
     },
     {
       "id": "provia-jobs-f25e37afbb69",
-      "slug": "oberarzt-oberarztin-m-w-d-zurich-zurich-provia-jobs-ch",
+      "slug": "medico-capoclinica-medica-capoclinica-m-f-d-provia-executive-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "oberarzt-oberarztin-m-w-d-zurich-zurich-provia-jobs-ch",
-        "it": "oberarzt-oberarztin-m-w-d-zurich-zurich-provia-jobs-ch",
-        "en": "oberarzt-oberarztin-m-w-d-zurich-zurich-provia-jobs-ch",
-        "fr": "oberarzt-oberarztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        "it": "medico-capoclinica-medica-capoclinica-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "en": "senior-physician-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "fr": "medecin-adjoint-medecin-adjointe-h-f-d-provia-executive-gmbh-zurich-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -1222,16 +1341,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:09:04.765Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:09:04.765Z"
+      "firstSeenAt": "2026-12-19T00:09:04.765Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarzt-oberarztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "en": [
+          "oberarzt-oberarztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "fr": [
+          "oberarzt-oberarztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ]
+      }
     },
     {
       "id": "provia-jobs-d7f5acd5483e",
-      "slug": "fachspezialist-personenversicherungen-inkl-bvg-80-100-m-w-d-provia-executive-gmbh-winterthur",
+      "slug": "specialista-in-assicurazioni-di-persone-inclusa-lpp-80-100-m-f-d-provia-executive-gmbh-winterthur-zurich",
       "slugByLocale": {
         "de": "fachspezialist-personenversicherungen-inkl-bvg-80-100-m-w-d-winterthur-zurich-provia-jobs",
-        "it": "fachspezialist-personenversicherungen-inkl-bvg-80-100-m-w-d-provia-executive-gmbh-winterthur",
-        "en": "fachspezialist-personenversicherungen-inkl-bvg-80-100-m-w-d-provia-executive-gmbh-winterthur",
-        "fr": "fachspezialist-personenversicherungen-inkl-bvg-80-100-m-w-d-provia-executive-gmbh-winterthur"
+        "it": "specialista-in-assicurazioni-di-persone-inclusa-lpp-80-100-m-f-d-provia-executive-gmbh-winterthur-zurich",
+        "en": "personal-insurance-specialist-incl-occupational-pension-scheme-bvg-80-100-m-f-d-provia-executive-gmbh-winterthur-zurich",
+        "fr": "specialiste-en-assurances-de-personnes-y-compris-lpp-80-100-h-f-d-provia-executive-gmbh-winterthur-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -1280,11 +1410,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "fachspezialist-personenversicherungen-inkl-bvg-80-100-m-w-d-winterthur-zurich-provia-jobs"
+          "fachspezialist-personenversicherungen-inkl-bvg-80-100-m-w-d-winterthur-zurich-provia-jobs",
+          "fachspezialist-personenversicherungen-inkl-bvg-80-100-m-w-d-provia-executive-gmbh-winterthur"
+        ],
+        "en": [
+          "fachspezialist-personenversicherungen-inkl-bvg-80-100-m-w-d-provia-executive-gmbh-winterthur"
+        ],
+        "fr": [
+          "fachspezialist-personenversicherungen-inkl-bvg-80-100-m-w-d-provia-executive-gmbh-winterthur"
         ]
       },
       "previousSlugs": [
-        "fachspezialist-personenversicherungen-inkl-bvg-80-100-m-w-d-winterthur-zurich-provia-jobs"
+        "fachspezialist-personenversicherungen-inkl-bvg-80-100-m-w-d-winterthur-zurich-provia-jobs",
+        "fachspezialist-personenversicherungen-inkl-bvg-80-100-m-w-d-provia-executive-gmbh-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -1306,12 +1444,12 @@
     },
     {
       "id": "provia-jobs-d80a4fa53726",
-      "slug": "fachspezialist-personenversicherungen-80-100-m-w-d-provia-executive-gmbh-zurich",
+      "slug": "specialista-in-assicurazioni-di-persone-80-100-m-f-d-provia-executive-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "fachspezialist-personenversicherungen-80-100-m-w-d-zurich-zurich-provia-jobs-ch",
-        "it": "fachspezialist-personenversicherungen-80-100-m-w-d-provia-executive-gmbh-zurich",
-        "en": "fachspezialist-personenversicherungen-80-100-m-w-d-provia-executive-gmbh-zurich",
-        "fr": "fachspezialist-personenversicherungen-80-100-m-w-d-provia-executive-gmbh-zurich"
+        "it": "specialista-in-assicurazioni-di-persone-80-100-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "en": "personal-insurance-specialist-80-100-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "fr": "specialiste-en-assurances-de-personnes-80-100-h-f-d-provia-executive-gmbh-zurich-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -1360,11 +1498,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "fachspezialist-personenversicherungen-80-100-m-w-d-zurich-zurich-provia-jobs-ch"
+          "fachspezialist-personenversicherungen-80-100-m-w-d-zurich-zurich-provia-jobs-ch",
+          "fachspezialist-personenversicherungen-80-100-m-w-d-provia-executive-gmbh-zurich"
+        ],
+        "en": [
+          "fachspezialist-personenversicherungen-80-100-m-w-d-provia-executive-gmbh-zurich"
+        ],
+        "fr": [
+          "fachspezialist-personenversicherungen-80-100-m-w-d-provia-executive-gmbh-zurich"
         ]
       },
       "previousSlugs": [
-        "fachspezialist-personenversicherungen-80-100-m-w-d-zurich-zurich-provia-jobs-ch"
+        "fachspezialist-personenversicherungen-80-100-m-w-d-zurich-zurich-provia-jobs-ch",
+        "fachspezialist-personenversicherungen-80-100-m-w-d-provia-executive-gmbh-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -1386,12 +1532,12 @@
     },
     {
       "id": "provia-jobs-2e4dd2bbd16b",
-      "slug": "fachspezialist-leistungsmanagement-care-management-80-100-m-w-d-provia-executive-gmbh-luzern",
+      "slug": "specialista-in-gestione-delle-prestazioni-e-care-management-80-100-m-f-d-provia-executive-gmbh-luzern-luzern",
       "slugByLocale": {
         "de": "fachspezialist-leistungsmanagement-care-management-80-100-m-w-d-luzern-luzern-provia-jobs",
-        "it": "fachspezialist-leistungsmanagement-care-management-80-100-m-w-d-provia-executive-gmbh-luzern",
-        "en": "fachspezialist-leistungsmanagement-care-management-80-100-m-w-d-provia-executive-gmbh-luzern",
-        "fr": "fachspezialist-leistungsmanagement-care-management-80-100-m-w-d-provia-executive-gmbh-luzern"
+        "it": "specialista-in-gestione-delle-prestazioni-e-care-management-80-100-m-f-d-provia-executive-gmbh-luzern-luzern",
+        "en": "benefits-management-care-management-specialist-80-100-m-f-d-provia-executive-gmbh-luzern-luzern",
+        "fr": "specialiste-en-gestion-des-prestations-et-en-gestion-des-soins-80-100-h-f-d-provia-executive-gmbh-luzern-luzern"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -1440,11 +1586,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "fachspezialist-leistungsmanagement-care-management-80-100-m-w-d-luzern-luzern-provia-jobs"
+          "fachspezialist-leistungsmanagement-care-management-80-100-m-w-d-luzern-luzern-provia-jobs",
+          "fachspezialist-leistungsmanagement-care-management-80-100-m-w-d-provia-executive-gmbh-luzern"
+        ],
+        "en": [
+          "fachspezialist-leistungsmanagement-care-management-80-100-m-w-d-provia-executive-gmbh-luzern"
+        ],
+        "fr": [
+          "fachspezialist-leistungsmanagement-care-management-80-100-m-w-d-provia-executive-gmbh-luzern"
         ]
       },
       "previousSlugs": [
-        "fachspezialist-leistungsmanagement-care-management-80-100-m-w-d-luzern-luzern-provia-jobs"
+        "fachspezialist-leistungsmanagement-care-management-80-100-m-w-d-luzern-luzern-provia-jobs",
+        "fachspezialist-leistungsmanagement-care-management-80-100-m-w-d-provia-executive-gmbh-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -1466,12 +1620,12 @@
     },
     {
       "id": "provia-jobs-b2b5e660264d",
-      "slug": "specialiste-gestion-des-prestations-care-management-80-100-h-f-d-lausanne-waadt-provia",
+      "slug": "specialista-in-gestione-delle-prestazioni-care-management-80-100-m-f-d-provia-executive-gmbh-lausanne-waadt",
       "slugByLocale": {
         "fr": "specialiste-gestion-des-prestations-care-management-80-100-h-f-d-lausanne-waadt-provia",
-        "it": "specialiste-gestion-des-prestations-care-management-80-100-h-f-d-lausanne-waadt-provia",
-        "en": "specialiste-gestion-des-prestations-care-management-80-100-h-f-d-lausanne-waadt-provia",
-        "de": "specialiste-gestion-des-prestations-care-management-80-100-h-f-d-lausanne-waadt-provia"
+        "it": "specialista-in-gestione-delle-prestazioni-care-management-80-100-m-f-d-provia-executive-gmbh-lausanne-waadt",
+        "en": "benefits-management-care-management-specialist-80-100-m-f-d-provia-executive-gmbh-lausanne-waadt",
+        "de": "spezialist-in-leistungsmanagement-care-management-80-100-m-w-d-provia-executive-gmbh-lausanne-waadt"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -1534,16 +1688,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:09:04.748Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:09:04.748Z"
+      "firstSeenAt": "2026-12-19T00:09:04.748Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "specialiste-gestion-des-prestations-care-management-80-100-h-f-d-lausanne-waadt-provia"
+        ],
+        "en": [
+          "specialiste-gestion-des-prestations-care-management-80-100-h-f-d-lausanne-waadt-provia"
+        ],
+        "de": [
+          "specialiste-gestion-des-prestations-care-management-80-100-h-f-d-lausanne-waadt-provia"
+        ]
+      }
     },
     {
       "id": "provia-jobs-539ef203cc14",
-      "slug": "inspektor-in-per-elektroinstallationen-m-w-d-provia-executive-gmbh-bern",
+      "slug": "ispettore-trice-degli-impianti-elettrici-m-f-d-provia-executive-gmbh-bern-bern",
       "slugByLocale": {
         "de": "inspektor-in-fur-elektroinstallationen-m-w-d-bern-bern-provia-jobs-ch",
-        "it": "inspektor-in-per-elektroinstallationen-m-w-d-provia-executive-gmbh-bern",
-        "en": "inspektor-in-fur-elektroinstallationen-m-w-d-provia-executive-gmbh-bern",
-        "fr": "inspektor-in-fur-elektroinstallationen-m-w-d-provia-executive-gmbh-bern"
+        "it": "ispettore-trice-degli-impianti-elettrici-m-f-d-provia-executive-gmbh-bern-bern",
+        "en": "inspector-for-electrical-installations-m-f-d-provia-executive-gmbh-bern-bern",
+        "fr": "inspecteur-rice-des-installations-electriques-h-f-d-provia-executive-gmbh-bern-bern"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -1592,11 +1757,20 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "inspektor-in-fur-elektroinstallationen-m-w-d-bern-bern-provia-jobs-ch"
+          "inspektor-in-fur-elektroinstallationen-m-w-d-bern-bern-provia-jobs-ch",
+          "inspektor-in-per-elektroinstallationen-m-w-d-provia-executive-gmbh-bern"
+        ],
+        "en": [
+          "inspektor-in-fur-elektroinstallationen-m-w-d-provia-executive-gmbh-bern"
+        ],
+        "fr": [
+          "inspektor-in-fur-elektroinstallationen-m-w-d-provia-executive-gmbh-bern"
         ]
       },
       "previousSlugs": [
-        "inspektor-in-fur-elektroinstallationen-m-w-d-bern-bern-provia-jobs-ch"
+        "inspektor-in-fur-elektroinstallationen-m-w-d-bern-bern-provia-jobs-ch",
+        "inspektor-in-per-elektroinstallationen-m-w-d-provia-executive-gmbh-bern",
+        "inspektor-in-fur-elektroinstallationen-m-w-d-provia-executive-gmbh-bern"
       ],
       "salaryMin": 77000,
       "salaryMax": 116500,
@@ -1618,12 +1792,12 @@
     },
     {
       "id": "provia-jobs-b6c812384b04",
-      "slug": "bauleiter-hochbau-m-w-d-provia-executive-gmbh-zumikon",
+      "slug": "direttore-dei-lavori-nell-edilizia-m-f-d-provia-executive-gmbh-zumikon-zurich",
       "slugByLocale": {
         "de": "bauleiter-hochbau-m-w-d-zumikon-zurich-provia-jobs-ch",
-        "it": "bauleiter-hochbau-m-w-d-provia-executive-gmbh-zumikon",
-        "en": "bauleiter-hochbau-m-w-d-zumikon-zurich-provia-jobs-ch",
-        "fr": "bauleiter-hochbau-m-w-d-zumikon-zurich-provia-jobs-ch"
+        "it": "direttore-dei-lavori-nell-edilizia-m-f-d-provia-executive-gmbh-zumikon-zurich",
+        "en": "construction-manager-building-construction-m-f-d-provia-executive-gmbh-zumikon-zurich",
+        "fr": "conducteur-de-travaux-en-batiment-h-f-d-provia-executive-gmbh-zumikon-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -1672,11 +1846,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "bauleiter-hochbau-m-w-d-zumikon-zurich-provia-jobs-ch",
+          "bauleiter-hochbau-m-w-d-provia-executive-gmbh-zumikon"
+        ],
+        "en": [
+          "bauleiter-hochbau-m-w-d-zumikon-zurich-provia-jobs-ch"
+        ],
+        "fr": [
           "bauleiter-hochbau-m-w-d-zumikon-zurich-provia-jobs-ch"
         ]
       },
       "previousSlugs": [
-        "bauleiter-hochbau-m-w-d-zumikon-zurich-provia-jobs-ch"
+        "bauleiter-hochbau-m-w-d-zumikon-zurich-provia-jobs-ch",
+        "bauleiter-hochbau-m-w-d-provia-executive-gmbh-zumikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -1698,12 +1880,12 @@
     },
     {
       "id": "provia-jobs-7b22a901f5bf",
-      "slug": "bau-projektleiter-hochbau-m-w-d-provia-executive-gmbh-zumikon",
+      "slug": "direttore-dei-lavori-responsabile-di-progetto-nell-edilizia-m-f-d-provia-executive-gmbh-zumikon-zurich",
       "slugByLocale": {
         "de": "bau-projektleiter-hochbau-m-w-d-zumikon-zurich-provia-jobs-ch",
-        "it": "bau-projektleiter-hochbau-m-w-d-provia-executive-gmbh-zumikon",
-        "en": "bau-projektleiter-hochbau-m-w-d-zumikon-zurich-provia-jobs-ch",
-        "fr": "bau-projektleiter-hochbau-m-w-d-zumikon-zurich-provia-jobs-ch"
+        "it": "direttore-dei-lavori-responsabile-di-progetto-nell-edilizia-m-f-d-provia-executive-gmbh-zumikon-zurich",
+        "en": "construction-project-manager-building-construction-m-f-d-provia-executive-gmbh-zumikon-zurich",
+        "fr": "conducteur-de-travaux-chef-de-projet-en-batiment-h-f-d-provia-executive-gmbh-zumikon-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -1752,11 +1934,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "bau-projektleiter-hochbau-m-w-d-zumikon-zurich-provia-jobs-ch",
+          "bau-projektleiter-hochbau-m-w-d-provia-executive-gmbh-zumikon"
+        ],
+        "en": [
+          "bau-projektleiter-hochbau-m-w-d-zumikon-zurich-provia-jobs-ch"
+        ],
+        "fr": [
           "bau-projektleiter-hochbau-m-w-d-zumikon-zurich-provia-jobs-ch"
         ]
       },
       "previousSlugs": [
-        "bau-projektleiter-hochbau-m-w-d-zumikon-zurich-provia-jobs-ch"
+        "bau-projektleiter-hochbau-m-w-d-zumikon-zurich-provia-jobs-ch",
+        "bau-projektleiter-hochbau-m-w-d-provia-executive-gmbh-zumikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -1778,12 +1968,12 @@
     },
     {
       "id": "provia-jobs-6fb0b4af7f5e",
-      "slug": "leitung-administration-e-marketing-m-w-d-provia-executive-gmbh-winterthur",
+      "slug": "responsabile-amministrazione-e-marketing-m-f-d-provia-executive-gmbh-winterthur-zurich",
       "slugByLocale": {
         "de": "leitung-administration-und-marketing-m-w-d-winterthur-zurich-provia-jobs-ch",
-        "it": "leitung-administration-e-marketing-m-w-d-provia-executive-gmbh-winterthur",
-        "en": "leitung-administration-und-marketing-m-w-d-winterthur-zurich-provia-jobs-ch",
-        "fr": "leitung-administration-und-marketing-m-w-d-winterthur-zurich-provia-jobs-ch"
+        "it": "responsabile-amministrazione-e-marketing-m-f-d-provia-executive-gmbh-winterthur-zurich",
+        "en": "head-of-administration-and-marketing-m-f-d-provia-executive-gmbh-winterthur-zurich",
+        "fr": "responsable-de-l-administration-et-du-marketing-h-f-d-provia-executive-gmbh-winterthur-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -1832,11 +2022,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "leitung-administration-und-marketing-m-w-d-winterthur-zurich-provia-jobs-ch",
+          "leitung-administration-e-marketing-m-w-d-provia-executive-gmbh-winterthur"
+        ],
+        "en": [
+          "leitung-administration-und-marketing-m-w-d-winterthur-zurich-provia-jobs-ch"
+        ],
+        "fr": [
           "leitung-administration-und-marketing-m-w-d-winterthur-zurich-provia-jobs-ch"
         ]
       },
       "previousSlugs": [
-        "leitung-administration-und-marketing-m-w-d-winterthur-zurich-provia-jobs-ch"
+        "leitung-administration-und-marketing-m-w-d-winterthur-zurich-provia-jobs-ch",
+        "leitung-administration-e-marketing-m-w-d-provia-executive-gmbh-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -1858,12 +2056,12 @@
     },
     {
       "id": "provia-jobs-767e2dc89585",
-      "slug": "responsabile-di-progetto-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen",
+      "slug": "responsabile-di-progetto-per-la-pulizia-degli-impianti-di-ventilazione-m-f-d-provia-executive-gmbh-wettingen-aargau",
       "slugByLocale": {
         "de": "projektleiter-in-luftungsreinigung-m-w-d-wettingen-aargau-provia-jobs-ch",
-        "it": "responsabile-di-progetto-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen",
-        "en": "project-manager-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen-aargau",
-        "fr": "chef-de-projet-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen-aargau"
+        "it": "responsabile-di-progetto-per-la-pulizia-degli-impianti-di-ventilazione-m-f-d-provia-executive-gmbh-wettingen-aargau",
+        "en": "project-manager-ventilation-cleaning-m-f-d-provia-executive-gmbh-wettingen-aargau",
+        "fr": "responsable-de-projet-en-nettoyage-des-systemes-de-ventilation-h-f-d-provia-executive-gmbh-wettingen-aargau"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -1912,18 +2110,24 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-in-luftungsreinigung-m-w-d-wettingen-aargau-provia-jobs-ch"
+          "projektleiter-in-luftungsreinigung-m-w-d-wettingen-aargau-provia-jobs-ch",
+          "responsabile-di-progetto-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen"
         ],
         "en": [
-          "projektleiter-in-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen"
+          "projektleiter-in-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen",
+          "project-manager-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen-aargau"
         ],
         "fr": [
-          "projektleiter-in-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen"
+          "projektleiter-in-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen",
+          "chef-de-projet-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen-aargau"
         ]
       },
       "previousSlugs": [
         "projektleiter-in-luftungsreinigung-m-w-d-wettingen-aargau-provia-jobs-ch",
-        "projektleiter-in-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen"
+        "projektleiter-in-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen",
+        "responsabile-di-progetto-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen",
+        "project-manager-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen-aargau",
+        "chef-de-projet-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen-aargau"
       ],
       "salaryMin": 85500,
       "salaryMax": 129500,
@@ -1945,12 +2149,12 @@
     },
     {
       "id": "provia-jobs-d5adb26e7205",
-      "slug": "versicherungs-finanzberater-in-m-w-d-schindellegi-schwyz-provia-jobs-ch",
+      "slug": "consulente-assicurativo-a-e-finanziario-a-m-f-d-provia-executive-gmbh-schindellegi-schwyz",
       "slugByLocale": {
         "de": "versicherungs-finanzberater-in-m-w-d-schindellegi-schwyz-provia-jobs-ch",
-        "it": "versicherungs-finanzberater-in-m-w-d-schindellegi-schwyz-provia-jobs-ch",
-        "en": "versicherungs-finanzberater-in-m-w-d-schindellegi-schwyz-provia-jobs-ch",
-        "fr": "versicherungs-finanzberater-in-m-w-d-schindellegi-schwyz-provia-jobs-ch"
+        "it": "consulente-assicurativo-a-e-finanziario-a-m-f-d-provia-executive-gmbh-schindellegi-schwyz",
+        "en": "insurance-financial-advisor-m-f-d-provia-executive-gmbh-schindellegi-schwyz",
+        "fr": "conseiller-ere-en-assurances-et-en-finances-h-f-d-provia-executive-gmbh-schindellegi-schwyz"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -2013,16 +2217,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:09:04.735Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:09:04.735Z"
+      "firstSeenAt": "2026-12-19T00:09:04.735Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "versicherungs-finanzberater-in-m-w-d-schindellegi-schwyz-provia-jobs-ch"
+        ],
+        "en": [
+          "versicherungs-finanzberater-in-m-w-d-schindellegi-schwyz-provia-jobs-ch"
+        ],
+        "fr": [
+          "versicherungs-finanzberater-in-m-w-d-schindellegi-schwyz-provia-jobs-ch"
+        ]
+      }
     },
     {
       "id": "provia-jobs-9358588fbc31",
-      "slug": "projektleiter-sanitar-m-w-d-provia-executive-gmbh-zurich",
+      "slug": "responsabile-di-progetto-per-impianti-idraulici-m-f-d-provia-executive-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch",
-        "it": "projektleiter-sanitar-m-w-d-provia-executive-gmbh-zurich",
-        "en": "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch",
-        "fr": "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch"
+        "it": "responsabile-di-progetto-per-impianti-idraulici-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "en": "plumbing-project-manager-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "fr": "responsable-de-projet-en-installations-sanitaires-h-f-d-provia-executive-gmbh-zurich-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -2071,11 +2286,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch",
+          "projektleiter-sanitar-m-w-d-provia-executive-gmbh-zurich"
+        ],
+        "en": [
+          "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "fr": [
           "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch"
         ]
       },
       "previousSlugs": [
-        "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch"
+        "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch",
+        "projektleiter-sanitar-m-w-d-provia-executive-gmbh-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -2097,12 +2320,12 @@
     },
     {
       "id": "provia-jobs-626f40bdf3fe",
-      "slug": "sachbearbeiter-in-rechnungswesen-m-w-d-provia-executive-gmbh-zurich",
+      "slug": "addetto-a-alla-contabilita-m-f-d-provia-executive-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-rechnungswesen-m-w-d-zurich-zurich-provia-jobs-ch",
-        "it": "sachbearbeiter-in-rechnungswesen-m-w-d-provia-executive-gmbh-zurich",
-        "en": "sachbearbeiter-in-rechnungswesen-m-w-d-provia-executive-gmbh-zurich",
-        "fr": "sachbearbeiter-in-rechnungswesen-m-w-d-provia-executive-gmbh-zurich"
+        "it": "addetto-a-alla-contabilita-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "en": "accounting-assistant-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "fr": "gestionnaire-comptable-h-f-d-provia-executive-gmbh-zurich-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -2151,11 +2374,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-rechnungswesen-m-w-d-zurich-zurich-provia-jobs-ch"
+          "sachbearbeiter-in-rechnungswesen-m-w-d-zurich-zurich-provia-jobs-ch",
+          "sachbearbeiter-in-rechnungswesen-m-w-d-provia-executive-gmbh-zurich"
+        ],
+        "en": [
+          "sachbearbeiter-in-rechnungswesen-m-w-d-provia-executive-gmbh-zurich"
+        ],
+        "fr": [
+          "sachbearbeiter-in-rechnungswesen-m-w-d-provia-executive-gmbh-zurich"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-in-rechnungswesen-m-w-d-zurich-zurich-provia-jobs-ch"
+        "sachbearbeiter-in-rechnungswesen-m-w-d-zurich-zurich-provia-jobs-ch",
+        "sachbearbeiter-in-rechnungswesen-m-w-d-provia-executive-gmbh-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -2177,12 +2408,12 @@
     },
     {
       "id": "provia-jobs-03e98cf514d2",
-      "slug": "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch",
+      "slug": "responsabile-mandati-pmi-assicurazioni-m-f-provia-executive-gmbh-rotkreuz-zug",
       "slugByLocale": {
         "de": "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch",
-        "it": "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch",
-        "en": "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch",
-        "fr": "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch"
+        "it": "responsabile-mandati-pmi-assicurazioni-m-f-provia-executive-gmbh-rotkreuz-zug",
+        "en": "sme-client-manager-insurance-m-f-provia-executive-gmbh-rotkreuz-zug",
+        "fr": "responsable-de-mandats-pme-assurances-h-f-provia-executive-gmbh-rotkreuz-zug"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -2245,16 +2476,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:09:04.716Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:09:04.716Z"
+      "firstSeenAt": "2026-12-19T00:09:04.716Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch"
+        ],
+        "en": [
+          "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch"
+        ],
+        "fr": [
+          "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch"
+        ]
+      }
     },
     {
       "id": "provia-jobs-6f4500d40272",
-      "slug": "mandatsleiter-kmu-versicherungen-m-w-zumikon-zurich-provia-jobs-ch",
+      "slug": "responsabile-mandati-pmi-assicurazioni-m-f-provia-executive-gmbh-zumikon-zurich",
       "slugByLocale": {
         "de": "mandatsleiter-kmu-versicherungen-m-w-zumikon-zurich-provia-jobs-ch",
-        "it": "mandatsleiter-kmu-versicherungen-m-w-zumikon-zurich-provia-jobs-ch",
-        "en": "mandatsleiter-kmu-versicherungen-m-w-zumikon-zurich-provia-jobs-ch",
-        "fr": "mandatsleiter-kmu-versicherungen-m-w-zumikon-zurich-provia-jobs-ch"
+        "it": "responsabile-mandati-pmi-assicurazioni-m-f-provia-executive-gmbh-zumikon-zurich",
+        "en": "sme-client-manager-insurance-m-f-provia-executive-gmbh-zumikon-zurich",
+        "fr": "responsable-de-mandats-pme-assurances-h-f-provia-executive-gmbh-zumikon-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -2317,16 +2559,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:09:04.711Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:09:04.711Z"
+      "firstSeenAt": "2026-12-19T00:09:04.711Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mandatsleiter-kmu-versicherungen-m-w-zumikon-zurich-provia-jobs-ch"
+        ],
+        "en": [
+          "mandatsleiter-kmu-versicherungen-m-w-zumikon-zurich-provia-jobs-ch"
+        ],
+        "fr": [
+          "mandatsleiter-kmu-versicherungen-m-w-zumikon-zurich-provia-jobs-ch"
+        ]
+      }
     },
     {
       "id": "provia-jobs-7ca7e020cadb",
-      "slug": "operativer-einkaufer-100-m-w-d-wurenlingen-aargau-provia-jobs-ch",
+      "slug": "buyer-operativo-100-m-f-d-provia-executive-gmbh-wurenlingen-aargau",
       "slugByLocale": {
         "de": "operativer-einkaufer-100-m-w-d-wurenlingen-aargau-provia-jobs-ch",
-        "it": "operativer-einkaufer-100-m-w-d-wurenlingen-aargau-provia-jobs-ch",
-        "en": "operativer-einkaufer-100-m-w-d-wurenlingen-aargau-provia-jobs-ch",
-        "fr": "operativer-einkaufer-100-m-w-d-wurenlingen-aargau-provia-jobs-ch"
+        "it": "buyer-operativo-100-m-f-d-provia-executive-gmbh-wurenlingen-aargau",
+        "en": "operational-buyer-100-m-f-d-provia-executive-gmbh-wurenlingen-aargau",
+        "fr": "acheteur-operationnel-100-h-f-d-provia-executive-gmbh-wurenlingen-aargau"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -2389,16 +2642,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:09:04.708Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:09:04.708Z"
+      "firstSeenAt": "2026-12-19T00:09:04.708Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operativer-einkaufer-100-m-w-d-wurenlingen-aargau-provia-jobs-ch"
+        ],
+        "en": [
+          "operativer-einkaufer-100-m-w-d-wurenlingen-aargau-provia-jobs-ch"
+        ],
+        "fr": [
+          "operativer-einkaufer-100-m-w-d-wurenlingen-aargau-provia-jobs-ch"
+        ]
+      }
     },
     {
       "id": "provia-jobs-bc9b14426be0",
-      "slug": "qualitatsprufer-collaboratore-trice-qualitatskontrolle-100-m-w-d-provia-executive-gmbh-wurenlingen",
+      "slug": "controllore-qualita-addetto-al-controllo-qualita-100-m-f-d-provia-executive-gmbh-wurenlingen-aargau",
       "slugByLocale": {
         "de": "qualitatsprufer-mitarbeiter-qualitatskontrolle-100-m-w-d-wurenlingen-aargau-provia-jobs-ch",
-        "it": "qualitatsprufer-collaboratore-trice-qualitatskontrolle-100-m-w-d-provia-executive-gmbh-wurenlingen",
-        "en": "qualitatsprufer-mitarbeiter-qualitatskontrolle-100-m-w-d-provia-executive-gmbh-wurenlingen",
-        "fr": "qualitatsprufer-mitarbeiter-qualitatskontrolle-100-m-w-d-provia-executive-gmbh-wurenlingen"
+        "it": "controllore-qualita-addetto-al-controllo-qualita-100-m-f-d-provia-executive-gmbh-wurenlingen-aargau",
+        "en": "quality-inspector-quality-control-employee-100-m-f-d-provia-executive-gmbh-wurenlingen-aargau",
+        "fr": "controleur-qualite-collaborateur-au-controle-qualite-100-h-f-d-provia-executive-gmbh-wurenlingen-aargau"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -2447,11 +2711,20 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "qualitatsprufer-mitarbeiter-qualitatskontrolle-100-m-w-d-wurenlingen-aargau-provia-jobs-ch"
+          "qualitatsprufer-mitarbeiter-qualitatskontrolle-100-m-w-d-wurenlingen-aargau-provia-jobs-ch",
+          "qualitatsprufer-collaboratore-trice-qualitatskontrolle-100-m-w-d-provia-executive-gmbh-wurenlingen"
+        ],
+        "en": [
+          "qualitatsprufer-mitarbeiter-qualitatskontrolle-100-m-w-d-provia-executive-gmbh-wurenlingen"
+        ],
+        "fr": [
+          "qualitatsprufer-mitarbeiter-qualitatskontrolle-100-m-w-d-provia-executive-gmbh-wurenlingen"
         ]
       },
       "previousSlugs": [
-        "qualitatsprufer-mitarbeiter-qualitatskontrolle-100-m-w-d-wurenlingen-aargau-provia-jobs-ch"
+        "qualitatsprufer-mitarbeiter-qualitatskontrolle-100-m-w-d-wurenlingen-aargau-provia-jobs-ch",
+        "qualitatsprufer-collaboratore-trice-qualitatskontrolle-100-m-w-d-provia-executive-gmbh-wurenlingen",
+        "qualitatsprufer-mitarbeiter-qualitatskontrolle-100-m-w-d-provia-executive-gmbh-wurenlingen"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -2473,12 +2746,12 @@
     },
     {
       "id": "provia-jobs-89d9f0d7aaa0",
-      "slug": "cnc-abkanter-bediener-abkantpressen-100-m-w-d-wurenlingen-aargau-provia-jobs-ch",
+      "slug": "addetto-alla-piegatura-cnc-operatore-di-presse-piegatrici-100-m-f-d-provia-executive-gmbh-wurenlingen-aargau",
       "slugByLocale": {
         "de": "cnc-abkanter-bediener-abkantpressen-100-m-w-d-wurenlingen-aargau-provia-jobs-ch",
-        "it": "cnc-abkanter-bediener-abkantpressen-100-m-w-d-wurenlingen-aargau-provia-jobs-ch",
-        "en": "cnc-abkanter-bediener-abkantpressen-100-m-w-d-wurenlingen-aargau-provia-jobs-ch",
-        "fr": "cnc-abkanter-bediener-abkantpressen-100-m-w-d-wurenlingen-aargau-provia-jobs-ch"
+        "it": "addetto-alla-piegatura-cnc-operatore-di-presse-piegatrici-100-m-f-d-provia-executive-gmbh-wurenlingen-aargau",
+        "en": "cnc-press-brake-operator-press-brake-operator-100-m-f-d-provia-executive-gmbh-wurenlingen-aargau",
+        "fr": "plieur-cnc-operateur-de-presses-plieuses-100-h-f-d-provia-executive-gmbh-wurenlingen-aargau"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -2541,16 +2814,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:09:04.683Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:09:04.683Z"
+      "firstSeenAt": "2026-12-19T00:09:04.683Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cnc-abkanter-bediener-abkantpressen-100-m-w-d-wurenlingen-aargau-provia-jobs-ch"
+        ],
+        "en": [
+          "cnc-abkanter-bediener-abkantpressen-100-m-w-d-wurenlingen-aargau-provia-jobs-ch"
+        ],
+        "fr": [
+          "cnc-abkanter-bediener-abkantpressen-100-m-w-d-wurenlingen-aargau-provia-jobs-ch"
+        ]
+      }
     },
     {
       "id": "provia-jobs-6ae56cb4abe5",
-      "slug": "fachfrau-fachmann-finanz-e-rechnungswesen-m-w-d-provia-executive-gmbh-wurenlingen",
+      "slug": "esperta-esperto-in-finanza-e-contabilita-m-f-d-provia-executive-gmbh-wurenlingen-aargau",
       "slugByLocale": {
         "de": "fachfrau-fachmann-finanz-und-rechnungswesen-m-w-d-wurenlingen-aargau-provia-jobs-ch",
-        "it": "fachfrau-fachmann-finanz-e-rechnungswesen-m-w-d-provia-executive-gmbh-wurenlingen",
-        "en": "fachfrau-fachmann-finanz-und-rechnungswesen-m-w-d-wurenlingen-aargau-provia-jobs-ch",
-        "fr": "fachfrau-fachmann-finanz-und-rechnungswesen-m-w-d-wurenlingen-aargau-provia-jobs-ch"
+        "it": "esperta-esperto-in-finanza-e-contabilita-m-f-d-provia-executive-gmbh-wurenlingen-aargau",
+        "en": "finance-and-accounting-specialist-m-f-d-provia-executive-gmbh-wurenlingen-aargau",
+        "fr": "specialiste-en-finance-et-comptabilite-h-f-d-provia-executive-gmbh-wurenlingen-aargau"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -2599,11 +2883,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-fachmann-finanz-und-rechnungswesen-m-w-d-wurenlingen-aargau-provia-jobs-ch",
+          "fachfrau-fachmann-finanz-e-rechnungswesen-m-w-d-provia-executive-gmbh-wurenlingen"
+        ],
+        "en": [
+          "fachfrau-fachmann-finanz-und-rechnungswesen-m-w-d-wurenlingen-aargau-provia-jobs-ch"
+        ],
+        "fr": [
           "fachfrau-fachmann-finanz-und-rechnungswesen-m-w-d-wurenlingen-aargau-provia-jobs-ch"
         ]
       },
       "previousSlugs": [
-        "fachfrau-fachmann-finanz-und-rechnungswesen-m-w-d-wurenlingen-aargau-provia-jobs-ch"
+        "fachfrau-fachmann-finanz-und-rechnungswesen-m-w-d-wurenlingen-aargau-provia-jobs-ch",
+        "fachfrau-fachmann-finanz-e-rechnungswesen-m-w-d-provia-executive-gmbh-wurenlingen"
       ],
       "salaryMin": 107000,
       "salaryMax": 187500,

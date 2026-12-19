@@ -119,12 +119,12 @@
     },
     {
       "id": "therapiezentrum-meggen-stellenausschreibung-sozialarbeit-ab-februar-2027-3d77e822fb23",
-      "slug": "sozialarbeiter-in-60-80-therapiezentrum-meggen-meggen",
+      "slug": "assistente-sociale-60-80-therapiezentrum-meggen-meggen",
       "slugByLocale": {
         "de": "sozialarbeiter-in-60-80-therapiezentrum-meggen-meggen",
-        "it": "sozialarbeiter-in-60-80-therapiezentrum-meggen-meggen",
-        "en": "sozialarbeiter-in-60-80-therapiezentrum-meggen-meggen",
-        "fr": "sozialarbeiter-in-60-80-therapiezentrum-meggen-meggen"
+        "it": "assistente-sociale-60-80-therapiezentrum-meggen-meggen",
+        "en": "social-worker-60-80-therapiezentrum-meggen-meggen",
+        "fr": "assistant-e-social-e-60-80-therapiezentrum-meggen-meggen"
       },
       "company": "Therapiezentrum Meggen",
       "companyKey": "therapiezentrum-meggen",
@@ -187,7 +187,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:04:27.704Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:04:27.704Z"
+      "firstSeenAt": "2026-12-19T00:04:27.704Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sozialarbeiter-in-60-80-therapiezentrum-meggen-meggen"
+        ],
+        "en": [
+          "sozialarbeiter-in-60-80-therapiezentrum-meggen-meggen"
+        ],
+        "fr": [
+          "sozialarbeiter-in-60-80-therapiezentrum-meggen-meggen"
+        ]
+      }
     }
   ]
 }

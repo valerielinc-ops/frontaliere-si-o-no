@@ -1431,12 +1431,12 @@
     },
     {
       "id": "spitex-ch-69fc408bd9b1",
-      "slug": "dipl-pflegefachfrau-hf-dipl-pflegefachmann-hf-60-80-spitex-spitex-ch-bulach",
+      "slug": "infermiera-diplomata-sss-infermiere-diplomato-sss-infermiere-diplomato-sss-60-80-spitex-spitex-region-bulach-bulach",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-hf-dipl-pflegefachmann-hf-60-80-spitex-spitex-ch-bulach",
-        "it": "dipl-pflegefachfrau-hf-dipl-pflegefachmann-hf-60-80-spitex-spitex-ch-bulach",
-        "en": "dipl-pflegefachfrau-hf-dipl-pflegefachmann-hf-60-80-spitex-spitex-ch-bulach",
-        "fr": "dipl-pflegefachfrau-hf-dipl-pflegefachmann-hf-60-80-spitex-spitex-ch-bulach"
+        "it": "infermiera-diplomata-sss-infermiere-diplomato-sss-infermiere-diplomato-sss-60-80-spitex-spitex-region-bulach-bulach",
+        "en": "certified-nurse-hf-certified-registered-nurse-60-80-spitex-spitex-region-bulach-bulach",
+        "fr": "infirmiere-diplomee-es-infirmier-diplome-es-infirmier-diplome-es-60-80-spitex-spitex-region-bulach-bulach"
       },
       "company": "Spitex Region Bülach",
       "companyKey": "spitex-ch",
@@ -1499,7 +1499,18 @@
       "streetAddress": "Bülach",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-19T01:33:11.580Z"
+      "firstSeenAt": "2026-12-19T01:33:11.580Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-hf-dipl-pflegefachmann-hf-60-80-spitex-spitex-ch-bulach"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-hf-dipl-pflegefachmann-hf-60-80-spitex-spitex-ch-bulach"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-hf-dipl-pflegefachmann-hf-60-80-spitex-spitex-ch-bulach"
+        ]
+      }
     },
     {
       "id": "spitex-ch-53169a665385",
@@ -1507,8 +1518,8 @@
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-hf-fh-dipl-pflegefachfrau-hf-fh-oder-fachfrau-fachmann-gesundheit-efz",
         "it": "dipl-pflegefachfrau-hf-fh-o-fachfrau-fachmann-gesundheit-cfc-come-berufsbildner-in-spitex-60-100-spitex-baretswil",
-        "en": "dipl-pflegefachfrau-hf-fh-dipl-pflegefachfrau-hf-fh-oder-fachfrau-fachmann-gesundheit-efz",
-        "fr": "dipl-pflegefachfrau-hf-fh-dipl-pflegefachfrau-hf-fh-oder-fachfrau-fachmann-gesundheit-efz"
+        "en": "qualified-nurse-hf-fh-qualified-registered-nurse-hf-fh-or-healthcare-assistant-efz-as-a-vocational-trainer-at-spitex-60",
+        "fr": "infirmiere-diplomee-es-hes-infirmiere-infirmiere-diplomee-es-hes-ou-auxiliaire-de-sante-cfc-en-tant-que-formateur"
       },
       "company": "Spitex Bäretswil",
       "companyKey": "spitex-ch",
@@ -1558,6 +1569,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-hf-fh-dipl-pflegefachfrau-hf-fh-oder-fachfrau-fachmann-gesundheit-efz"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-hf-fh-dipl-pflegefachfrau-hf-fh-oder-fachfrau-fachmann-gesundheit-efz"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-hf-fh-dipl-pflegefachfrau-hf-fh-oder-fachfrau-fachmann-gesundheit-efz"
         ]
       },
       "previousSlugs": [
@@ -1583,12 +1600,12 @@
     },
     {
       "id": "spitex-ch-97ee6ac40767",
-      "slug": "dipl-pflegefachperson-hf-fh-psychiatrie-pensum-50-70-spitex-ch-sirnach",
+      "slug": "infermiere-a-diplomato-a-sss-supsi-in-psichiatria-carico-di-lavoro-50-70-spitex-regio-tannzapfenland-sirnach",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-psychiatrie-pensum-50-70-spitex-ch-sirnach",
-        "it": "dipl-pflegefachperson-hf-fh-psychiatrie-pensum-50-70-spitex-ch-sirnach",
-        "en": "dipl-pflegefachperson-hf-fh-psychiatrie-pensum-50-70-spitex-ch-sirnach",
-        "fr": "dipl-pflegefachperson-hf-fh-psychiatrie-pensum-50-70-spitex-ch-sirnach"
+        "it": "infermiere-a-diplomato-a-sss-supsi-in-psichiatria-carico-di-lavoro-50-70-spitex-regio-tannzapfenland-sirnach",
+        "en": "qualified-nurse-hf-fh-in-psychiatry-50-70-workload-spitex-regio-tannzapfenland-sirnach",
+        "fr": "infirmier-infirmiere-diplome-e-hes-es-en-psychiatrie-taux-d-occupation-50-a-70-spitex-regio-tannzapfenland-sirnach"
       },
       "company": "Spitex Regio Tannzapfenland",
       "companyKey": "spitex-ch",
@@ -1665,7 +1682,18 @@
       "streetAddress": "Winterthurerstrasse 14",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-19T01:33:10.243Z"
+      "firstSeenAt": "2026-12-19T01:33:10.243Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-fh-psychiatrie-pensum-50-70-spitex-ch-sirnach"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-psychiatrie-pensum-50-70-spitex-ch-sirnach"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-psychiatrie-pensum-50-70-spitex-ch-sirnach"
+        ]
+      }
     },
     {
       "id": "spitex-ch-9b86d63a3c48",
@@ -1673,8 +1701,8 @@
       "slugByLocale": {
         "de": "ausbildungsplatz-als-diplomierte-pflegefachfrau-diplomierter-pflegefachmann-hf-spitex-ch",
         "it": "ausbildungsplatz-come-diplomierte-pflegefachfrau-diplomierter-pflegefachmann-hf-spitex-regio-tannzapfenland-sirnach",
-        "en": "ausbildungsplatz-als-diplomierte-pflegefachfrau-diplomierter-pflegefachmann-hf-spitex-ch",
-        "fr": "ausbildungsplatz-als-diplomierte-pflegefachfrau-diplomierter-pflegefachmann-hf-spitex-ch"
+        "en": "traineeship-as-a-qualified-nurse-hf-spitex-regio-tannzapfenland-sirnach",
+        "fr": "poste-de-formation-d-infirmiere-diplomee-d-infirmier-diplome-es-spitex-regio-tannzapfenland-sirnach"
       },
       "company": "Spitex Regio Tannzapfenland",
       "companyKey": "spitex-ch",
@@ -1723,6 +1751,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "ausbildungsplatz-als-diplomierte-pflegefachfrau-diplomierter-pflegefachmann-hf-spitex-ch"
+        ],
+        "en": [
+          "ausbildungsplatz-als-diplomierte-pflegefachfrau-diplomierter-pflegefachmann-hf-spitex-ch"
+        ],
+        "fr": [
           "ausbildungsplatz-als-diplomierte-pflegefachfrau-diplomierter-pflegefachmann-hf-spitex-ch"
         ]
       },

@@ -208,12 +208,12 @@
     },
     {
       "id": "recruitingapp-2677-63bacefcb175",
-      "slug": "kundenberater-in-firmenkunden-sargans-e-recruiting-llb-gruppe-stellen-sargans",
+      "slug": "consulente-per-la-clientela-aziendale-sargans-e-recruiting-llb-gruppe-stellen-sargans",
       "slugByLocale": {
         "de": "kundenberater-in-firmenkunden-sargans-recruitingapp-2677-ch",
-        "it": "kundenberater-in-firmenkunden-sargans-e-recruiting-llb-gruppe-stellen-sargans",
-        "en": "kundenberater-in-firmenkunden-sargans-e-recruiting-llb-gruppe-stellen-sargans",
-        "fr": "kundenberater-in-firmenkunden-sargans-e-recruiting-llb-gruppe-stellen-sargans"
+        "it": "consulente-per-la-clientela-aziendale-sargans-e-recruiting-llb-gruppe-stellen-sargans",
+        "en": "customer-advisor-corporate-clients-sargans-e-recruiting-llb-gruppe-stellen-sargans",
+        "fr": "conseiller-conseillere-clientele-entreprises-a-sargans-e-recruiting-llb-gruppe-stellen-sargans"
       },
       "company": "E-Recruiting LLB-Gruppe Stellen",
       "companyKey": "recruitingapp-2677",
@@ -260,11 +260,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "kundenberater-in-firmenkunden-sargans-recruitingapp-2677-ch"
+          "kundenberater-in-firmenkunden-sargans-recruitingapp-2677-ch",
+          "kundenberater-in-firmenkunden-sargans-e-recruiting-llb-gruppe-stellen-sargans"
+        ],
+        "en": [
+          "kundenberater-in-firmenkunden-sargans-e-recruiting-llb-gruppe-stellen-sargans"
+        ],
+        "fr": [
+          "kundenberater-in-firmenkunden-sargans-e-recruiting-llb-gruppe-stellen-sargans"
         ]
       },
       "previousSlugs": [
-        "kundenberater-in-firmenkunden-sargans-recruitingapp-2677-ch"
+        "kundenberater-in-firmenkunden-sargans-recruitingapp-2677-ch",
+        "kundenberater-in-firmenkunden-sargans-e-recruiting-llb-gruppe-stellen-sargans"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,

@@ -264,12 +264,12 @@
     },
     {
       "id": "bcv-78b06aa6a031",
-      "slug": "conseillere-ou-conseiller-bancaire-region-lavaux-bcv-pully",
+      "slug": "consulente-bancaria-o-consulente-bancario-regione-lavaux-banque-cantonale-vaudoise-pully",
       "slugByLocale": {
         "fr": "conseillere-ou-conseiller-bancaire-region-lavaux-bcv-pully",
-        "it": "conseillere-ou-conseiller-bancaire-region-lavaux-bcv-pully",
-        "en": "conseillere-ou-conseiller-bancaire-region-lavaux-bcv-pully",
-        "de": "conseillere-ou-conseiller-bancaire-region-lavaux-bcv-pully"
+        "it": "consulente-bancaria-o-consulente-bancario-regione-lavaux-banque-cantonale-vaudoise-pully",
+        "en": "banking-advisor-lavaux-region-banque-cantonale-vaudoise-pully",
+        "de": "bankberaterin-oder-bankberater-region-lavaux-banque-cantonale-vaudoise-pully"
       },
       "company": "Banque Cantonale Vaudoise",
       "companyKey": "bcv",
@@ -333,7 +333,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:15:43.224Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:15:43.224Z"
+      "firstSeenAt": "2026-12-19T00:15:43.224Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseillere-ou-conseiller-bancaire-region-lavaux-bcv-pully"
+        ],
+        "en": [
+          "conseillere-ou-conseiller-bancaire-region-lavaux-bcv-pully"
+        ],
+        "de": [
+          "conseillere-ou-conseiller-bancaire-region-lavaux-bcv-pully"
+        ]
+      }
     },
     {
       "id": "bcv-8cec40759fa7",

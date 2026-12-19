@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "thermo-fisher-scientific-20041ec4cd6e",
-      "slug": "enterprise-project-manager-thermo-fisher-scientific-ch",
+      "slug": "responsabile-di-progetto-aziendale-thermo-fisher-scientific-schweiz-ag-allschwil-switzerland",
       "slugByLocale": {
         "en": "enterprise-project-manager-thermo-fisher-scientific-ch",
-        "it": "enterprise-project-manager-thermo-fisher-scientific-ch",
-        "de": "enterprise-project-manager-thermo-fisher-scientific-ch",
-        "fr": "enterprise-project-manager-thermo-fisher-scientific-ch"
+        "it": "responsabile-di-progetto-aziendale-thermo-fisher-scientific-schweiz-ag-allschwil-switzerland",
+        "de": "unternehmensprojektmanager-in-thermo-fisher-scientific-schweiz-ag-allschwil-switzerland",
+        "fr": "chef-fe-de-projet-d-entreprise-thermo-fisher-scientific-schweiz-ag-allschwil-switzerland"
       },
       "company": "Thermo Fisher Scientific (Schweiz) AG",
       "companyKey": "thermo-fisher-scientific",
@@ -73,7 +73,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T01:59:07.341Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:59:07.341Z"
+      "firstSeenAt": "2026-12-19T01:59:07.341Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "enterprise-project-manager-thermo-fisher-scientific-ch"
+        ],
+        "de": [
+          "enterprise-project-manager-thermo-fisher-scientific-ch"
+        ],
+        "fr": [
+          "enterprise-project-manager-thermo-fisher-scientific-ch"
+        ]
+      }
     },
     {
       "id": "thermo-fisher-scientific-30653d8eec1b",

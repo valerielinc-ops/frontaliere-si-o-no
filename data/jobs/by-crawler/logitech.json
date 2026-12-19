@@ -488,12 +488,12 @@
     },
     {
       "id": "logitech-b80e12df781c",
-      "slug": "retail-business-development-manager-logitech-ch",
+      "slug": "responsabile-dello-sviluppo-commerciale-retail-logitech-lausanne",
       "slugByLocale": {
         "en": "retail-business-development-manager-logitech-ch",
-        "it": "retail-business-development-manager-logitech-ch",
-        "de": "retail-business-development-manager-logitech-ch",
-        "fr": "retail-business-development-manager-logitech-ch"
+        "it": "responsabile-dello-sviluppo-commerciale-retail-logitech-lausanne",
+        "de": "manager-fur-geschaftsentwicklung-im-einzelhandel-logitech-lausanne",
+        "fr": "responsable-du-developpement-commercial-dans-le-commerce-de-detail-logitech-lausanne"
       },
       "company": "Logitech",
       "companyKey": "logitech",
@@ -556,7 +556,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T23:55:09.172Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:55:09.172Z"
+      "firstSeenAt": "2026-12-18T23:55:09.172Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "retail-business-development-manager-logitech-ch"
+        ],
+        "de": [
+          "retail-business-development-manager-logitech-ch"
+        ],
+        "fr": [
+          "retail-business-development-manager-logitech-ch"
+        ]
+      }
     },
     {
       "id": "logitech-748ebb0d807b",

@@ -2343,12 +2343,12 @@
     },
     {
       "id": "c-and-a-schweiz-b9f0a78044d7",
-      "slug": "store-leader-assistant-m-w-d-100-in-solothurn-c-and-a-schweiz-ch",
+      "slug": "assistente-del-responsabile-del-punto-vendita-m-f-d-100-a-soletta-c-a-schweiz-solothurn-ch",
       "slugByLocale": {
         "de": "store-leader-assistant-m-w-d-100-in-solothurn-c-and-a-schweiz-ch",
-        "it": "store-leader-assistant-m-w-d-100-in-solothurn-c-and-a-schweiz-ch",
+        "it": "assistente-del-responsabile-del-punto-vendita-m-f-d-100-a-soletta-c-a-schweiz-solothurn-ch",
         "en": "store-leader-assistant-m-w-d-100-in-solothurn-c-and-a-schweiz-ch",
-        "fr": "store-leader-assistant-m-w-d-100-in-solothurn-c-and-a-schweiz-ch"
+        "fr": "assistant-responsable-de-magasin-h-f-d-100-a-soleure-c-a-schweiz-solothurn-ch"
       },
       "company": "C&A Schweiz",
       "companyKey": "c-and-a-schweiz",
@@ -2411,7 +2411,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:10:51.954Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:10:51.954Z"
+      "firstSeenAt": "2026-12-19T00:10:51.954Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "store-leader-assistant-m-w-d-100-in-solothurn-c-and-a-schweiz-ch"
+        ],
+        "fr": [
+          "store-leader-assistant-m-w-d-100-in-solothurn-c-and-a-schweiz-ch"
+        ]
+      }
     },
     {
       "id": "c-and-a-schweiz-86c7923ff675",

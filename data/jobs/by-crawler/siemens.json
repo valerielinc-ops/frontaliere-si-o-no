@@ -3362,12 +3362,12 @@
     },
     {
       "id": "siemens-20fc4f5a03cd",
-      "slug": "werkstudent-in-industrialisierung-40-60-siemens-zug",
+      "slug": "studente-ssa-lavoratore-trice-nell-industrializzazione-40-60-siemens-zug",
       "slugByLocale": {
         "de": "werkstudent-in-industrialisierung-40-60-siemens-zug",
-        "it": "werkstudent-in-industrialisierung-40-60-siemens-zug",
-        "en": "werkstudent-in-industrialisierung-40-60-siemens-zug",
-        "fr": "werkstudent-in-industrialisierung-40-60-siemens-zug"
+        "it": "studente-ssa-lavoratore-trice-nell-industrializzazione-40-60-siemens-zug",
+        "en": "working-student-industrialization-40-60-siemens-zug",
+        "fr": "etudiant-e-salarie-e-en-industrialisation-40-60-siemens-zug"
       },
       "company": "Siemens",
       "companyKey": "siemens",
@@ -3432,16 +3432,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:02:29.322Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:02:29.322Z"
+      "firstSeenAt": "2026-12-19T01:02:29.322Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "werkstudent-in-industrialisierung-40-60-siemens-zug"
+        ],
+        "en": [
+          "werkstudent-in-industrialisierung-40-60-siemens-zug"
+        ],
+        "fr": [
+          "werkstudent-in-industrialisierung-40-60-siemens-zug"
+        ]
+      }
     },
     {
       "id": "siemens-14af71788279",
-      "slug": "werkstudent-in-software-im-digital-service-center-projekt-e-servicesupport-40-60-siemens-zuerich",
+      "slug": "studente-ssa-lavoratore-trice-in-software-presso-il-digital-service-center-supporto-a-progetti-e-servizi-40-60-siemens",
       "slugByLocale": {
         "de": "werkstudent-in-software-im-digital-service-center-projekt-und-servicesupport-40-60-siemens",
-        "it": "werkstudent-in-software-im-digital-service-center-projekt-e-servicesupport-40-60-siemens-zuerich",
-        "en": "werkstudent-in-software-im-digital-service-center-projekt-und-servicesupport-40-60-siemens",
-        "fr": "werkstudent-in-software-im-digital-service-center-projekt-und-servicesupport-40-60-siemens"
+        "it": "studente-ssa-lavoratore-trice-in-software-presso-il-digital-service-center-supporto-a-progetti-e-servizi-40-60-siemens",
+        "en": "working-student-software-in-digital-service-center-project-and-service-support-40-60-siemens-zuerich",
+        "fr": "etudiant-e-salarie-e-en-logiciel-au-digital-service-center-support-de-projets-et-de-services-40-60-siemens-zuerich"
       },
       "company": "Siemens",
       "companyKey": "siemens",
@@ -3492,11 +3503,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "werkstudent-in-software-im-digital-service-center-projekt-und-servicesupport-40-60-siemens",
+          "werkstudent-in-software-im-digital-service-center-projekt-e-servicesupport-40-60-siemens-zuerich"
+        ],
+        "en": [
+          "werkstudent-in-software-im-digital-service-center-projekt-und-servicesupport-40-60-siemens"
+        ],
+        "fr": [
           "werkstudent-in-software-im-digital-service-center-projekt-und-servicesupport-40-60-siemens"
         ]
       },
       "previousSlugs": [
-        "werkstudent-in-software-im-digital-service-center-projekt-und-servicesupport-40-60-siemens"
+        "werkstudent-in-software-im-digital-service-center-projekt-und-servicesupport-40-60-siemens",
+        "werkstudent-in-software-im-digital-service-center-projekt-e-servicesupport-40-60-siemens-zuerich"
       ],
       "salaryMin": 44100,
       "salaryMax": 66900,
@@ -3518,12 +3537,12 @@
     },
     {
       "id": "siemens-5b22de9cd238",
-      "slug": "werkstudent-in-administration-prozessoptimierung-40-60-siemens-zuerich",
+      "slug": "studente-ssa-lavoratore-trice-in-amministrazione-e-ottimizzazione-dei-processi-40-60-siemens-zuerich",
       "slugByLocale": {
         "de": "werkstudent-in-administration-prozessoptimierung-40-60-siemens-zuerich",
-        "it": "werkstudent-in-administration-prozessoptimierung-40-60-siemens-zuerich",
-        "en": "werkstudent-in-administration-prozessoptimierung-40-60-siemens-zuerich",
-        "fr": "werkstudent-in-administration-prozessoptimierung-40-60-siemens-zuerich"
+        "it": "studente-ssa-lavoratore-trice-in-amministrazione-e-ottimizzazione-dei-processi-40-60-siemens-zuerich",
+        "en": "working-student-administration-process-optimization-40-60-siemens-zuerich",
+        "fr": "etudiant-e-salarie-e-en-administration-et-optimisation-des-processus-40-60-siemens-zuerich"
       },
       "company": "Siemens",
       "companyKey": "siemens",
@@ -3588,7 +3607,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:02:25.713Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:02:25.713Z"
+      "firstSeenAt": "2026-12-19T01:02:25.713Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "werkstudent-in-administration-prozessoptimierung-40-60-siemens-zuerich"
+        ],
+        "en": [
+          "werkstudent-in-administration-prozessoptimierung-40-60-siemens-zuerich"
+        ],
+        "fr": [
+          "werkstudent-in-administration-prozessoptimierung-40-60-siemens-zuerich"
+        ]
+      }
     },
     {
       "id": "siemens-5e2e2325343c",

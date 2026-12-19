@@ -5205,12 +5205,12 @@
     },
     {
       "id": "spital-emmental-edc560ceeed7",
-      "slug": "stellvertretende-abteilungsleitung-a-spital-emmental-burgdorf",
+      "slug": "vice-responsabile-di-reparto-a-spital-emmental-burgdorf",
       "slugByLocale": {
         "de": "stellvertretende-abteilungsleitung-a-spital-emmental-burgdorf",
-        "it": "stellvertretende-abteilungsleitung-a-spital-emmental-burgdorf",
-        "en": "stellvertretende-abteilungsleitung-a-spital-emmental-burgdorf",
-        "fr": "stellvertretende-abteilungsleitung-a-spital-emmental-burgdorf"
+        "it": "vice-responsabile-di-reparto-a-spital-emmental-burgdorf",
+        "en": "deputy-department-head-a-spital-emmental-burgdorf",
+        "fr": "responsable-adjoint-e-de-departement-a-spital-emmental-burgdorf"
       },
       "company": "Spital Emmental",
       "companyKey": "spital-emmental",
@@ -5293,16 +5293,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-19T00:01:40.439Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:01:40.439Z"
+      "firstSeenAt": "2026-12-19T00:01:40.439Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellvertretende-abteilungsleitung-a-spital-emmental-burgdorf"
+        ],
+        "en": [
+          "stellvertretende-abteilungsleitung-a-spital-emmental-burgdorf"
+        ],
+        "fr": [
+          "stellvertretende-abteilungsleitung-a-spital-emmental-burgdorf"
+        ]
+      }
     },
     {
       "id": "spital-emmental-ba91cd74c1b2",
-      "slug": "medizinische-n-praxisassistentin-praxisassistenten-a-pneumologie-spital-emmental-langnau",
+      "slug": "assistente-di-studio-medico-a-a-pneumologia-spital-emmental-langnau",
       "slugByLocale": {
         "de": "medizinische-n-praxisassistentin-praxisassistenten-a-pneumologie-spital-emmental-langnau",
-        "it": "medizinische-n-praxisassistentin-praxisassistenten-a-pneumologie-spital-emmental-langnau",
-        "en": "medizinische-n-praxisassistentin-praxisassistenten-a-pneumologie-spital-emmental-langnau",
-        "fr": "medizinische-n-praxisassistentin-praxisassistenten-a-pneumologie-spital-emmental-langnau"
+        "it": "assistente-di-studio-medico-a-a-pneumologia-spital-emmental-langnau",
+        "en": "medical-practice-assistant-a-pulmonology-spital-emmental-langnau",
+        "fr": "assistant-medical-assistante-medicale-a-en-pneumologie-spital-emmental-langnau"
       },
       "company": "Spital Emmental",
       "companyKey": "spital-emmental",
@@ -5371,7 +5382,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:01:40.026Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:01:40.026Z"
+      "firstSeenAt": "2026-12-19T00:01:40.026Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-n-praxisassistentin-praxisassistenten-a-pneumologie-spital-emmental-langnau"
+        ],
+        "en": [
+          "medizinische-n-praxisassistentin-praxisassistenten-a-pneumologie-spital-emmental-langnau"
+        ],
+        "fr": [
+          "medizinische-n-praxisassistentin-praxisassistenten-a-pneumologie-spital-emmental-langnau"
+        ]
+      }
     },
     {
       "id": "spital-emmental-0ea4ec8393d9",

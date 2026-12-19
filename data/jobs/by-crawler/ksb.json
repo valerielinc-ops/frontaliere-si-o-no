@@ -5802,12 +5802,12 @@
     },
     {
       "id": "ksb-9801c4d00eb3",
-      "slug": "arztsekretar-in-pathologie-80-100-ksb-ch",
+      "slug": "segretario-a-medico-a-in-patologia-80-100-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "arztsekretar-in-pathologie-80-100-ksb-ch",
-        "it": "arztsekretar-in-pathologie-80-100-ksb-ch",
-        "en": "arztsekretar-in-pathologie-80-100-ksb-ch",
-        "fr": "arztsekretar-in-pathologie-80-100-ksb-ch"
+        "it": "segretario-a-medico-a-in-patologia-80-100-kantonsspital-baden-ksb-baden",
+        "en": "medical-secretary-in-pathology-80-100-kantonsspital-baden-ksb-baden",
+        "fr": "secretaire-medical-e-en-pathologie-80-100-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -5870,7 +5870,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T01:39:32.208Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:32.208Z"
+      "firstSeenAt": "2026-12-19T01:39:32.208Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretar-in-pathologie-80-100-ksb-ch"
+        ],
+        "en": [
+          "arztsekretar-in-pathologie-80-100-ksb-ch"
+        ],
+        "fr": [
+          "arztsekretar-in-pathologie-80-100-ksb-ch"
+        ]
+      }
     },
     {
       "id": "ksb-b97c7ed4e600",
@@ -6069,12 +6080,12 @@
     },
     {
       "id": "ksb-33f51adc29af",
-      "slug": "leiter-in-pflege-frauen-e-kinder-80-100-kantonsspital-baden-ksb-baden",
+      "slug": "responsabile-dell-assistenza-infermieristica-per-donne-e-bambini-80-100-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "leiter-in-pflege-frauen-und-kinder-80-100-ksb-ch",
-        "it": "leiter-in-pflege-frauen-e-kinder-80-100-kantonsspital-baden-ksb-baden",
-        "en": "leiter-in-pflege-frauen-und-kinder-80-100-ksb-ch",
-        "fr": "leiter-in-pflege-frauen-und-kinder-80-100-ksb-ch"
+        "it": "responsabile-dell-assistenza-infermieristica-per-donne-e-bambini-80-100-kantonsspital-baden-ksb-baden",
+        "en": "head-of-nursing-for-women-and-children-80-100-kantonsspital-baden-ksb-baden",
+        "fr": "responsable-des-soins-aux-femmes-et-aux-enfants-80-100-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -6122,11 +6133,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-pflege-frauen-und-kinder-80-100-ksb-ch",
+          "leiter-in-pflege-frauen-e-kinder-80-100-kantonsspital-baden-ksb-baden"
+        ],
+        "en": [
+          "leiter-in-pflege-frauen-und-kinder-80-100-ksb-ch"
+        ],
+        "fr": [
           "leiter-in-pflege-frauen-und-kinder-80-100-ksb-ch"
         ]
       },
       "previousSlugs": [
-        "leiter-in-pflege-frauen-und-kinder-80-100-ksb-ch"
+        "leiter-in-pflege-frauen-und-kinder-80-100-ksb-ch",
+        "leiter-in-pflege-frauen-e-kinder-80-100-kantonsspital-baden-ksb-baden"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -6397,12 +6416,12 @@
     },
     {
       "id": "ksb-e8c843853958",
-      "slug": "pharmaassistent-in-80-100-kantonsspital-baden-ksb-baden",
+      "slug": "assistente-di-farmacia-80-100-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "pharmaassistent-in-80-100-kantonsspital-baden-ksb-baden",
-        "it": "pharmaassistent-in-80-100-kantonsspital-baden-ksb-baden",
-        "en": "pharmaassistent-in-80-100-kantonsspital-baden-ksb-baden",
-        "fr": "pharmaassistent-in-80-100-kantonsspital-baden-ksb-baden"
+        "it": "assistente-di-farmacia-80-100-kantonsspital-baden-ksb-baden",
+        "en": "pharmacy-assistant-80-100-kantonsspital-baden-ksb-baden",
+        "fr": "assistant-e-en-pharmacie-80-100-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -6450,10 +6469,17 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "pharmaassistent-in-80-100-ksb-ch"
+          "pharmaassistent-in-80-100-ksb-ch",
+          "pharmaassistent-in-80-100-kantonsspital-baden-ksb-baden"
         ],
         "de": [
           "pharmaassistent-in-80-100-ksb-ch"
+        ],
+        "en": [
+          "pharmaassistent-in-80-100-kantonsspital-baden-ksb-baden"
+        ],
+        "fr": [
+          "pharmaassistent-in-80-100-kantonsspital-baden-ksb-baden"
         ]
       },
       "previousSlugs": [
@@ -6479,12 +6505,12 @@
     },
     {
       "id": "ksb-0a11341d3aa1",
-      "slug": "koch-kochin-cfc-100-befristet-3-monate-kantonsspital-baden-ksb-baden",
+      "slug": "cuoco-cuoca-afc-100-a-tempo-determinato-per-3-mesi-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "koch-kochin-efz-100-befristet-3-monate-ksb-ch",
-        "it": "koch-kochin-cfc-100-befristet-3-monate-kantonsspital-baden-ksb-baden",
-        "en": "koch-kochin-efz-100-befristet-3-monate-ksb-ch",
-        "fr": "koch-kochin-efz-100-befristet-3-monate-ksb-ch"
+        "it": "cuoco-cuoca-afc-100-a-tempo-determinato-per-3-mesi-kantonsspital-baden-ksb-baden",
+        "en": "chef-with-federal-certificate-of-proficiency-efz-100-fixed-term-of-3-months-kantonsspital-baden-ksb-baden",
+        "fr": "cuisinier-cuisiniere-cfc-100-cdd-de-3-mois-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -6532,11 +6558,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "koch-kochin-efz-100-befristet-3-monate-ksb-ch",
+          "koch-kochin-cfc-100-befristet-3-monate-kantonsspital-baden-ksb-baden"
+        ],
+        "en": [
+          "koch-kochin-efz-100-befristet-3-monate-ksb-ch"
+        ],
+        "fr": [
           "koch-kochin-efz-100-befristet-3-monate-ksb-ch"
         ]
       },
       "previousSlugs": [
-        "koch-kochin-efz-100-befristet-3-monate-ksb-ch"
+        "koch-kochin-efz-100-befristet-3-monate-ksb-ch",
+        "koch-kochin-cfc-100-befristet-3-monate-kantonsspital-baden-ksb-baden"
       ],
       "salaryMin": 67500,
       "salaryMax": 84500,
@@ -6730,12 +6764,12 @@
     },
     {
       "id": "ksb-638108e87bb9",
-      "slug": "fachexpert-in-palliative-care-onkologie-100-ksb-ch",
+      "slug": "specialista-in-cure-palliative-e-oncologia-100-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "fachexpert-in-palliative-care-onkologie-100-ksb-ch",
-        "it": "fachexpert-in-palliative-care-onkologie-100-ksb-ch",
-        "en": "fachexpert-in-palliative-care-onkologie-100-ksb-ch",
-        "fr": "fachexpert-in-palliative-care-onkologie-100-ksb-ch"
+        "it": "specialista-in-cure-palliative-e-oncologia-100-kantonsspital-baden-ksb-baden",
+        "en": "specialist-in-palliative-care-oncology-100-kantonsspital-baden-ksb-baden",
+        "fr": "specialiste-en-soins-palliatifs-et-en-oncologie-100-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -6798,7 +6832,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T01:39:27.665Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:27.665Z"
+      "firstSeenAt": "2026-12-19T01:39:27.665Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachexpert-in-palliative-care-onkologie-100-ksb-ch"
+        ],
+        "en": [
+          "fachexpert-in-palliative-care-onkologie-100-ksb-ch"
+        ],
+        "fr": [
+          "fachexpert-in-palliative-care-onkologie-100-ksb-ch"
+        ]
+      }
     },
     {
       "id": "ksb-fc1552e85f04",
@@ -6887,7 +6932,7 @@
         "de": "category-manager-in-medizinprodukte-direct-spend-80-100-ksb-ch",
         "it": "category-manager-in-medizinprodukte-direct-spend-80-100-ksb-ch",
         "en": "category-manager-in-medizinprodukte-direct-spend-80-100-ksb-ch",
-        "fr": "category-manager-in-medizinprodukte-direct-spend-80-100-ksb-ch"
+        "fr": "responsable-de-categorie-dispositifs-medicaux-depenses-directes-80-100-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -6950,16 +6995,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T01:39:26.841Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:26.841Z"
+      "firstSeenAt": "2026-12-19T01:39:26.841Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "category-manager-in-medizinprodukte-direct-spend-80-100-ksb-ch"
+        ]
+      }
     },
     {
       "id": "ksb-2be7288b30bb",
-      "slug": "dipl-pflegefachfrau-mann-hf-ambulatorium-innere-medizin-50-70-kantonsspital-baden-ksb-baden",
+      "slug": "infermiere-a-diplomato-a-sss-ambulatorio-di-medicina-interna-50-70-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-hf-ambulatorium-innere-medizin-50-70-ksb-ch",
-        "it": "dipl-pflegefachfrau-mann-hf-ambulatorium-innere-medizin-50-70-kantonsspital-baden-ksb-baden",
-        "en": "dipl-pflegefachfrau-mann-hf-ambulatorium-innere-medizin-50-70-ksb-ch",
-        "fr": "dipl-pflegefachfrau-mann-hf-ambulatorium-innere-medizin-50-70-ksb-ch"
+        "it": "infermiere-a-diplomato-a-sss-ambulatorio-di-medicina-interna-50-70-kantonsspital-baden-ksb-baden",
+        "en": "qualified-nurse-hf-outpatient-clinic-internal-medicine-50-70-kantonsspital-baden-ksb-baden",
+        "fr": "infirmier-infirmiere-diplome-e-es-ambulatoire-de-medecine-interne-50-70-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -7007,11 +7057,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachfrau-mann-hf-ambulatorium-innere-medizin-50-70-ksb-ch",
+          "dipl-pflegefachfrau-mann-hf-ambulatorium-innere-medizin-50-70-kantonsspital-baden-ksb-baden"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-hf-ambulatorium-innere-medizin-50-70-ksb-ch"
+        ],
+        "fr": [
           "dipl-pflegefachfrau-mann-hf-ambulatorium-innere-medizin-50-70-ksb-ch"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachfrau-mann-hf-ambulatorium-innere-medizin-50-70-ksb-ch"
+        "dipl-pflegefachfrau-mann-hf-ambulatorium-innere-medizin-50-70-ksb-ch",
+        "dipl-pflegefachfrau-mann-hf-ambulatorium-innere-medizin-50-70-kantonsspital-baden-ksb-baden"
       ],
       "salaryMin": 61600,
       "salaryMax": 86100,
@@ -7129,12 +7187,12 @@
     },
     {
       "id": "ksb-a8520a429d80",
-      "slug": "mpa-ambulante-schmerztherapie-80-100-ksb-ch",
+      "slug": "assistente-medico-per-terapia-del-dolore-ambulatoriale-80-100-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "mpa-ambulante-schmerztherapie-80-100-ksb-ch",
-        "it": "mpa-ambulante-schmerztherapie-80-100-ksb-ch",
-        "en": "mpa-ambulante-schmerztherapie-80-100-ksb-ch",
-        "fr": "mpa-ambulante-schmerztherapie-80-100-ksb-ch"
+        "it": "assistente-medico-per-terapia-del-dolore-ambulatoriale-80-100-kantonsspital-baden-ksb-baden",
+        "en": "medical-practice-assistant-for-outpatient-pain-therapy-80-100-kantonsspital-baden-ksb-baden",
+        "fr": "ampa-therapie-de-la-douleur-ambulatoire-80-100-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -7197,16 +7255,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T01:39:25.592Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:25.592Z"
+      "firstSeenAt": "2026-12-19T01:39:25.592Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mpa-ambulante-schmerztherapie-80-100-ksb-ch"
+        ],
+        "en": [
+          "mpa-ambulante-schmerztherapie-80-100-ksb-ch"
+        ],
+        "fr": [
+          "mpa-ambulante-schmerztherapie-80-100-ksb-ch"
+        ]
+      }
     },
     {
       "id": "ksb-dd6d0075159f",
-      "slug": "fachmann-frau-betriebsunterhalt-werkdienst-100-kantonsspital-baden-ksb-baden",
+      "slug": "specialista-in-manutenzione-aziendale-servizio-tecnico-100-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "fachmann-frau-betriebsunterhalt-werkdienst-100-ksb-ch",
-        "it": "fachmann-frau-betriebsunterhalt-werkdienst-100-kantonsspital-baden-ksb-baden",
-        "en": "fachmann-frau-betriebsunterhalt-werkdienst-100-ksb-ch",
-        "fr": "fachmann-frau-betriebsunterhalt-werkdienst-100-ksb-ch"
+        "it": "specialista-in-manutenzione-aziendale-servizio-tecnico-100-kantonsspital-baden-ksb-baden",
+        "en": "maintenance-technician-works-department-100-kantonsspital-baden-ksb-baden",
+        "fr": "specialiste-en-entretien-des-batiments-service-technique-100-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -7254,11 +7323,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachmann-frau-betriebsunterhalt-werkdienst-100-ksb-ch",
+          "fachmann-frau-betriebsunterhalt-werkdienst-100-kantonsspital-baden-ksb-baden"
+        ],
+        "en": [
+          "fachmann-frau-betriebsunterhalt-werkdienst-100-ksb-ch"
+        ],
+        "fr": [
           "fachmann-frau-betriebsunterhalt-werkdienst-100-ksb-ch"
         ]
       },
       "previousSlugs": [
-        "fachmann-frau-betriebsunterhalt-werkdienst-100-ksb-ch"
+        "fachmann-frau-betriebsunterhalt-werkdienst-100-ksb-ch",
+        "fachmann-frau-betriebsunterhalt-werkdienst-100-kantonsspital-baden-ksb-baden"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -7281,12 +7358,12 @@
     },
     {
       "id": "ksb-c4dba10f1c45",
-      "slug": "mpa-fage-ambulante-sprechstunde-chirurgie-60-100-ksb-ch",
+      "slug": "assistente-medico-assistente-socio-sanitario-per-ambulatorio-di-chirurgia-60-100-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "mpa-fage-ambulante-sprechstunde-chirurgie-60-100-ksb-ch",
-        "it": "mpa-fage-ambulante-sprechstunde-chirurgie-60-100-ksb-ch",
-        "en": "mpa-fage-ambulante-sprechstunde-chirurgie-60-100-ksb-ch",
-        "fr": "mpa-fage-ambulante-sprechstunde-chirurgie-60-100-ksb-ch"
+        "it": "assistente-medico-assistente-socio-sanitario-per-ambulatorio-di-chirurgia-60-100-kantonsspital-baden-ksb-baden",
+        "en": "medical-assistant-healthcare-assistant-outpatient-surgery-clinic-60-100-kantonsspital-baden-ksb-baden",
+        "fr": "am-ascs-consultation-ambulatoire-en-chirurgie-60-100-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -7349,7 +7426,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T01:39:24.759Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:24.759Z"
+      "firstSeenAt": "2026-12-19T01:39:24.759Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mpa-fage-ambulante-sprechstunde-chirurgie-60-100-ksb-ch"
+        ],
+        "en": [
+          "mpa-fage-ambulante-sprechstunde-chirurgie-60-100-ksb-ch"
+        ],
+        "fr": [
+          "mpa-fage-ambulante-sprechstunde-chirurgie-60-100-ksb-ch"
+        ]
+      }
     },
     {
       "id": "ksb-ccea1e0e7503",
@@ -7637,12 +7725,12 @@
     },
     {
       "id": "ksb-597b6b53625a",
-      "slug": "arztsekretar-in-urologie-100-ksb-ch",
+      "slug": "segretario-a-medico-a-in-urologia-100-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "arztsekretar-in-urologie-100-ksb-ch",
-        "it": "arztsekretar-in-urologie-100-ksb-ch",
-        "en": "arztsekretar-in-urologie-100-ksb-ch",
-        "fr": "arztsekretar-in-urologie-100-ksb-ch"
+        "it": "segretario-a-medico-a-in-urologia-100-kantonsspital-baden-ksb-baden",
+        "en": "medical-secretary-in-urology-100-kantonsspital-baden-ksb-baden",
+        "fr": "secretaire-medical-e-en-urologie-100-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -7705,7 +7793,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T01:39:23.095Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:23.095Z"
+      "firstSeenAt": "2026-12-19T01:39:23.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretar-in-urologie-100-ksb-ch"
+        ],
+        "en": [
+          "arztsekretar-in-urologie-100-ksb-ch"
+        ],
+        "fr": [
+          "arztsekretar-in-urologie-100-ksb-ch"
+        ]
+      }
     },
     {
       "id": "ksb-5c082f4a10ab",
@@ -7792,12 +7891,12 @@
     },
     {
       "id": "ksb-d91bc57a7865",
-      "slug": "oberarztin-arzt-anasthesie-60-100-con-moglichkeit-zur-rotation-auf-imc-o-ips-kantonsspital-baden-ksb-baden",
+      "slug": "aiuto-primario-a-in-anestesia-60-100-con-possibilita-di-rotazione-su-imc-o-utic-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "oberarztin-arzt-anasthesie-60-100-mit-moglichkeit-zur-rotation-auf-imc-oder-ips-ksb-ch",
-        "it": "oberarztin-arzt-anasthesie-60-100-con-moglichkeit-zur-rotation-auf-imc-o-ips-kantonsspital-baden-ksb-baden",
-        "en": "oberarztin-arzt-anasthesie-60-100-mit-moglichkeit-zur-rotation-auf-imc-oder-ips-ksb-ch",
-        "fr": "oberarztin-arzt-anasthesie-60-100-mit-moglichkeit-zur-rotation-auf-imc-oder-ips-ksb-ch"
+        "it": "aiuto-primario-a-in-anestesia-60-100-con-possibilita-di-rotazione-su-imc-o-utic-kantonsspital-baden-ksb-baden",
+        "en": "senior-physician-in-anaesthesia-60-100-with-the-option-of-rotating-to-imc-or-icu-kantonsspital-baden-ksb-baden",
+        "fr": "medecin-chef-cheffe-en-anesthesie-60-100-avec-possibilite-de-rotation-en-usi-ou-en-usip-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -7845,11 +7944,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "oberarztin-arzt-anasthesie-60-100-mit-moglichkeit-zur-rotation-auf-imc-oder-ips-ksb-ch",
+          "oberarztin-arzt-anasthesie-60-100-con-moglichkeit-zur-rotation-auf-imc-o-ips-kantonsspital-baden-ksb-baden"
+        ],
+        "en": [
+          "oberarztin-arzt-anasthesie-60-100-mit-moglichkeit-zur-rotation-auf-imc-oder-ips-ksb-ch"
+        ],
+        "fr": [
           "oberarztin-arzt-anasthesie-60-100-mit-moglichkeit-zur-rotation-auf-imc-oder-ips-ksb-ch"
         ]
       },
       "previousSlugs": [
-        "oberarztin-arzt-anasthesie-60-100-mit-moglichkeit-zur-rotation-auf-imc-oder-ips-ksb-ch"
+        "oberarztin-arzt-anasthesie-60-100-mit-moglichkeit-zur-rotation-auf-imc-oder-ips-ksb-ch",
+        "oberarztin-arzt-anasthesie-60-100-con-moglichkeit-zur-rotation-auf-imc-o-ips-kantonsspital-baden-ksb-baden"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -7955,12 +8062,12 @@
     },
     {
       "id": "ksb-dd0e5e247f80",
-      "slug": "dipl-expert-in-anasthesiepflege-nds-hf-100-im-nachdiplomstudiengang-ksb-ch",
+      "slug": "infermiere-a-esperto-a-diplomato-a-in-anestesia-nds-hf-100-nel-corso-di-perfezionamento-post-diploma-kantonsspital-baden",
       "slugByLocale": {
         "de": "dipl-expert-in-anasthesiepflege-nds-hf-100-im-nachdiplomstudiengang-ksb-ch",
-        "it": "dipl-expert-in-anasthesiepflege-nds-hf-100-im-nachdiplomstudiengang-ksb-ch",
-        "en": "dipl-expert-in-anasthesiepflege-nds-hf-100-im-nachdiplomstudiengang-ksb-ch",
-        "fr": "dipl-expert-in-anasthesiepflege-nds-hf-100-im-nachdiplomstudiengang-ksb-ch"
+        "it": "infermiere-a-esperto-a-diplomato-a-in-anestesia-nds-hf-100-nel-corso-di-perfezionamento-post-diploma-kantonsspital-baden",
+        "en": "certified-specialist-in-anaesthesia-nursing-nds-hf-100-in-the-postgraduate-programme-kantonsspital-baden-ksb-baden",
+        "fr": "expert-e-diplome-e-en-soins-infirmiers-en-anesthesie-nds-hf-100-dans-le-cadre-du-cursus-de-postgrade-kantonsspital-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -8023,16 +8130,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:39:21.424Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:21.424Z"
+      "firstSeenAt": "2026-12-19T01:39:21.424Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-expert-in-anasthesiepflege-nds-hf-100-im-nachdiplomstudiengang-ksb-ch"
+        ],
+        "en": [
+          "dipl-expert-in-anasthesiepflege-nds-hf-100-im-nachdiplomstudiengang-ksb-ch"
+        ],
+        "fr": [
+          "dipl-expert-in-anasthesiepflege-nds-hf-100-im-nachdiplomstudiengang-ksb-ch"
+        ]
+      }
     },
     {
       "id": "ksb-93c171cbe0d8",
-      "slug": "departementsmanager-in-medizinische-dienste-80-100-ksb-ch",
+      "slug": "responsabile-di-dipartimento-servizi-medici-80-100-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "departementsmanager-in-medizinische-dienste-80-100-ksb-ch",
-        "it": "departementsmanager-in-medizinische-dienste-80-100-ksb-ch",
-        "en": "departementsmanager-in-medizinische-dienste-80-100-ksb-ch",
-        "fr": "departementsmanager-in-medizinische-dienste-80-100-ksb-ch"
+        "it": "responsabile-di-dipartimento-servizi-medici-80-100-kantonsspital-baden-ksb-baden",
+        "en": "department-manager-for-medical-services-80-100-kantonsspital-baden-ksb-baden",
+        "fr": "responsable-de-departement-e-des-services-medicaux-80-100-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -8095,16 +8213,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:39:21.011Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:21.011Z"
+      "firstSeenAt": "2026-12-19T01:39:21.011Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "departementsmanager-in-medizinische-dienste-80-100-ksb-ch"
+        ],
+        "en": [
+          "departementsmanager-in-medizinische-dienste-80-100-ksb-ch"
+        ],
+        "fr": [
+          "departementsmanager-in-medizinische-dienste-80-100-ksb-ch"
+        ]
+      }
     },
     {
       "id": "ksb-1eb208f51e23",
-      "slug": "arztsekretar-in-radiologie-100-ksb-ch",
+      "slug": "segretario-a-medico-a-in-radiologia-100-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "arztsekretar-in-radiologie-100-ksb-ch",
-        "it": "arztsekretar-in-radiologie-100-ksb-ch",
-        "en": "arztsekretar-in-radiologie-100-ksb-ch",
-        "fr": "arztsekretar-in-radiologie-100-ksb-ch"
+        "it": "segretario-a-medico-a-in-radiologia-100-kantonsspital-baden-ksb-baden",
+        "en": "medical-secretary-in-radiology-100-kantonsspital-baden-ksb-baden",
+        "fr": "secretaire-medical-e-en-radiologie-100-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -8167,16 +8296,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:39:20.598Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:20.598Z"
+      "firstSeenAt": "2026-12-19T01:39:20.598Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretar-in-radiologie-100-ksb-ch"
+        ],
+        "en": [
+          "arztsekretar-in-radiologie-100-ksb-ch"
+        ],
+        "fr": [
+          "arztsekretar-in-radiologie-100-ksb-ch"
+        ]
+      }
     },
     {
       "id": "ksb-bccfbecf4aa0",
-      "slug": "mitarbeiter-in-service-hotellerie-privatstation-70-80-kantonsspital-baden-ksb-baden",
+      "slug": "addetto-a-al-servizio-in-ambito-alberghiero-reparto-privato-70-80-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "mitarbeiter-in-service-hotellerie-privatstation-70-80-ksb-ch",
-        "it": "mitarbeiter-in-service-hotellerie-privatstation-70-80-kantonsspital-baden-ksb-baden",
-        "en": "mitarbeiter-in-service-hotellerie-privatstation-70-80-ksb-ch",
-        "fr": "mitarbeiter-in-service-hotellerie-privatstation-70-80-ksb-ch"
+        "it": "addetto-a-al-servizio-in-ambito-alberghiero-reparto-privato-70-80-kantonsspital-baden-ksb-baden",
+        "en": "hospitality-service-employee-private-ward-70-80-kantonsspital-baden-ksb-baden",
+        "fr": "employe-e-de-service-en-hotellerie-unite-de-soins-privee-70-80-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -8224,11 +8364,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-service-hotellerie-privatstation-70-80-ksb-ch",
+          "mitarbeiter-in-service-hotellerie-privatstation-70-80-kantonsspital-baden-ksb-baden"
+        ],
+        "en": [
+          "mitarbeiter-in-service-hotellerie-privatstation-70-80-ksb-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-service-hotellerie-privatstation-70-80-ksb-ch"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-service-hotellerie-privatstation-70-80-ksb-ch"
+        "mitarbeiter-in-service-hotellerie-privatstation-70-80-ksb-ch",
+        "mitarbeiter-in-service-hotellerie-privatstation-70-80-kantonsspital-baden-ksb-baden"
       ],
       "salaryMin": 54000,
       "salaryMax": 67600,
