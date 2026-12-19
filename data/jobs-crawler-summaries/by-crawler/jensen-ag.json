@@ -1,7 +1,7 @@
 {
   "key": "jensen-ag",
   "label": "Jensen AG",
-  "generatedAt": "2026-12-18T23:51:39.034Z",
+  "generatedAt": "2026-12-19T22:35:00.833Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -35,18 +35,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 73549,
-  "avgDurationMs": 73549,
+  "unchangedCount": 0,
+  "durationMs": 83400,
+  "avgDurationMs": 83400,
   "durationHistory": [
-    73549
+    83400
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "jensen-ag-53ceb2b99456",
       "slug": "meccatronico-a-d-automobili-o-specialista-automobilistico-a-jensen-ag-rumlang",
@@ -59,14 +57,14 @@
       "url": "https://link.ostendis.com/publication/automobil-mechatroniker-in/rvhlwspkvepl05h2dsc558dmy7o4j2ok7w8z2x6r4wtm818j6fyfkbb3ajb2lq18",
       "source": "Jensen AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:50:26.114Z",
+      "crawledAt": "2026-12-19T22:33:38.001Z",
       "addressLocality": "Rümlang",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8153",
       "streetAddress": "Ifangstrasse 11",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -78,11 +76,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://link.ostendis.com/publication/automobil-mechatroniker-in/rvhlwspkvepl05h2dsc558dmy7o4j2ok7w8z2x6r4wtm818j6fyfkbb3ajb2lq18",
       "firstSeenAt": "2026-12-06T21:16:07.466Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:50:26.114Z",
+      "validThrough": "2027-01-18T22:33:38.001Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -93,5 +91,7 @@
       }
     }
   ],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }

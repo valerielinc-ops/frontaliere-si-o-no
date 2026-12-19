@@ -1,7 +1,7 @@
 {
   "crawlerKey": "jensen-ag",
-  "assembledAt": "2026-12-18T23:51:38.685Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:35:00.425Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "jensen-ag-53ceb2b99456",
@@ -34,14 +34,14 @@
       "url": "https://link.ostendis.com/publication/automobil-mechatroniker-in/rvhlwspkvepl05h2dsc558dmy7o4j2ok7w8z2x6r4wtm818j6fyfkbb3ajb2lq18",
       "source": "Jensen AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:50:26.114Z",
+      "crawledAt": "2026-12-19T22:33:38.001Z",
       "addressLocality": "Rümlang",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8153",
       "streetAddress": "Ifangstrasse 11",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -65,21 +65,21 @@
         ]
       },
       "firstSeenAt": "2026-12-06T21:16:07.466Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 83000,
+          "maxValue": 126000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:50:26.114Z",
+      "validThrough": "2027-01-18T22:33:38.001Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "parmag",
-  "assembledAt": "2026-12-18T23:48:25.234Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:33:03.161Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "parmag-da6a774782e1",
@@ -34,7 +34,7 @@
       "url": "https://parmag.ch/stellen/303?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.679Z",
+      "crawledAt": "2026-12-19T22:32:54.338Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -88,7 +88,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.679Z",
+      "validThrough": "2027-01-18T22:32:54.338Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,12 +122,12 @@
       "url": "https://parmag.ch/stellen/311?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.675Z",
+      "crawledAt": "2026-12-19T22:32:54.335Z",
       "addressLocality": "Region Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -149,23 +149,23 @@
         ]
       },
       "firstSeenAt": "2026-09-21T15:58:24.812Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 73000,
+      "salaryMax": 124500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 73000,
+          "maxValue": 124500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "3001",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.675Z",
+      "validThrough": "2027-01-18T22:32:54.335Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +199,7 @@
       "url": "https://parmag.ch/stellen/317?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.673Z",
+      "crawledAt": "2026-12-19T22:32:54.333Z",
       "addressLocality": "Bern oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -245,7 +245,7 @@
       "postalCode": "8001",
       "streetAddress": "Bern oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.673Z",
+      "validThrough": "2027-01-18T22:32:54.333Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -279,7 +279,7 @@
       "url": "https://parmag.ch/stellen/322?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.670Z",
+      "crawledAt": "2026-12-19T22:32:54.331Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -333,7 +333,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.670Z",
+      "validThrough": "2027-01-18T22:32:54.331Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -367,7 +367,7 @@
       "url": "https://parmag.ch/stellen/345?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.669Z",
+      "crawledAt": "2026-12-19T22:32:54.329Z",
       "addressLocality": "Region Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -410,7 +410,7 @@
       "postalCode": "3001",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.669Z",
+      "validThrough": "2027-01-18T22:32:54.329Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -444,7 +444,7 @@
       "url": "https://parmag.ch/stellen/352?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.667Z",
+      "crawledAt": "2026-12-19T22:32:54.327Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -487,7 +487,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.667Z",
+      "validThrough": "2027-01-18T22:32:54.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -521,12 +521,12 @@
       "url": "https://parmag.ch/stellen/353?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.665Z",
+      "crawledAt": "2026-12-19T22:32:54.325Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -548,23 +548,23 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:58.310Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 73000,
+      "salaryMax": 124500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 73000,
+          "maxValue": 124500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.665Z",
+      "validThrough": "2027-01-18T22:32:54.325Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -598,7 +598,7 @@
       "url": "https://parmag.ch/stellen/360?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.663Z",
+      "crawledAt": "2026-12-19T22:32:54.319Z",
       "addressLocality": "Bern oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -644,7 +644,7 @@
       "postalCode": "8001",
       "streetAddress": "Bern oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.663Z",
+      "validThrough": "2027-01-18T22:32:54.319Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -678,12 +678,12 @@
       "url": "https://parmag.ch/stellen/365?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.660Z",
+      "crawledAt": "2026-12-19T22:32:54.315Z",
       "addressLocality": "Region Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -705,23 +705,23 @@
         ]
       },
       "firstSeenAt": "2026-09-21T15:58:24.806Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 79000,
+      "salaryMax": 134500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 79000,
+          "maxValue": 134500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Region Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.660Z",
+      "validThrough": "2027-01-18T22:32:54.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -755,12 +755,12 @@
       "url": "https://parmag.ch/stellen/370?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.657Z",
+      "crawledAt": "2026-12-19T22:32:54.305Z",
       "addressLocality": "Region Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -786,23 +786,23 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:58.306Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 73000,
+      "salaryMax": 124500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 73000,
+          "maxValue": 124500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "3001",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.657Z",
+      "validThrough": "2027-01-18T22:32:54.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -836,7 +836,7 @@
       "url": "https://parmag.ch/stellen/371?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.655Z",
+      "crawledAt": "2026-12-19T22:32:54.300Z",
       "addressLocality": "Zürich oder Bern",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -882,7 +882,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich oder Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.655Z",
+      "validThrough": "2027-01-18T22:32:54.300Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -916,7 +916,7 @@
       "url": "https://parmag.ch/stellen/373?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.648Z",
+      "crawledAt": "2026-12-19T22:32:54.297Z",
       "addressLocality": "Zürich oder Bern",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -962,7 +962,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich oder Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.648Z",
+      "validThrough": "2027-01-18T22:32:54.297Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -996,7 +996,7 @@
       "url": "https://parmag.ch/stellen/377?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.642Z",
+      "crawledAt": "2026-12-19T22:32:54.292Z",
       "addressLocality": "Stadt Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1050,7 +1050,7 @@
       "postalCode": "8001",
       "streetAddress": "Stadt Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.642Z",
+      "validThrough": "2027-01-18T22:32:54.292Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1084,12 +1084,12 @@
       "url": "https://parmag.ch/stellen/384?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.640Z",
+      "crawledAt": "2026-12-19T22:32:54.289Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "finance",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1111,23 +1111,23 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:58.302Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 105500,
+      "salaryMax": 185000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 105500,
+          "maxValue": 185000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.640Z",
+      "validThrough": "2027-01-18T22:32:54.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1161,7 +1161,7 @@
       "url": "https://parmag.ch/stellen/385?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.638Z",
+      "crawledAt": "2026-12-19T22:32:54.287Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1204,7 +1204,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.638Z",
+      "validThrough": "2027-01-18T22:32:54.287Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1238,12 +1238,12 @@
       "url": "https://parmag.ch/stellen/386?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.635Z",
+      "crawledAt": "2026-12-19T22:32:54.284Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "finance",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1276,22 +1276,22 @@
         ]
       },
       "firstSeenAt": "2026-09-21T15:58:24.800Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 104000,
+      "salaryMax": 183000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 104000,
+          "maxValue": 183000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.635Z",
+      "validThrough": "2027-01-18T22:32:54.284Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1325,12 +1325,12 @@
       "url": "https://parmag.ch/stellen/387?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:48:15.630Z",
+      "crawledAt": "2026-12-19T22:32:54.280Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "finance",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1363,23 +1363,23 @@
         ]
       },
       "firstSeenAt": "2026-09-21T15:58:24.797Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 107000,
+      "salaryMax": 187500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 107000,
+          "maxValue": 187500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:48:15.630Z",
+      "validThrough": "2027-01-18T22:32:54.280Z",
       "validThroughSource": "last-observed-window"
     }
   ]
