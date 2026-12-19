@@ -40,6 +40,7 @@ import {
   DEPLOY_SKEW_MONITOR_CLOSE_TITLE_RE,
   GLOSSARIO_DEFINITIONS_MONITOR_CLOSE_TITLE_RE,
   HYDRATED_ARTICLE_PARITY_MONITOR_CLOSE_TITLE_RE,
+  LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE,
   MONITOR_OWNED_CLOSE_TITLE_RE,
   PORTAL_STOP_MONITOR_CLOSE_TITLE_RE,
   PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE,
@@ -53,6 +54,7 @@ import {
 } from '../scripts/lib/pr-body-generator-contract.mjs';
 import { ISSUE_FAMILY_LABEL as REVENUE_SIGNAL_ISSUE_FAMILY_LABEL, ISSUE_TITLE as REVENUE_SIGNAL_ISSUE_TITLE } from '../scripts/lib/revenue-signals.mjs';
 import { ISSUE_FAMILY_LABEL as TRACKING_HEALTH_ISSUE_FAMILY_LABEL, ISSUE_TITLE as TRACKING_HEALTH_ISSUE_TITLE } from '../scripts/lib/tracking-health.mjs';
+import { ISSUE_TITLE_PREFIX as LIVE_DATA_TEST_ISSUE_TITLE_PREFIX, issueTitleFor as liveDataTestIssueTitleFor } from '../scripts/ci/report-live-data-test-files.mjs';
 import {
   API_ISSUE_TITLE,
   JOB_ALERT_API_ISSUE_TITLE,
@@ -153,6 +155,37 @@ function closerTitleRegexSource(run: string): string | null {
 
 describe('closingRefFor sulle issue di un monitor', () => {
   const crawlerHealth = [{ name: 'crawler-health' }];
+
+  it('usa Addresses per le issue per-file del monitor live-data, solo sul titolo/path esatto', async () => {
+    const file = 'tests/crawler-regression-quality-guards.test.ts';
+    const title = liveDataTestIssueTitleFor(file);
+    expect(title).toBe(`${LIVE_DATA_TEST_ISSUE_TITLE_PREFIX}${file}`);
+    expect(LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(closingRefFor({ number: 22319, title, body: '', labels: [] })).toMatchObject({
+      line: 'Addresses #22319', keyword: 'Addresses', aggregate: false,
+    });
+
+    for (const unrelatedTitle of [
+      `${title} (duplicate)`,
+      'Live-data test rosso: tests/../crawler-regression-quality-guards.test.ts',
+      'Live-data test rosso: scripts/crawler-regression-quality-guards.test.ts',
+      'Live-data test rosso: tests/crawler-regression-quality-guards.ts',
+    ]) {
+      expect(LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE.test(unrelatedTitle)).toBe(false);
+      expect(closingRefFor({ number: 22319, title: unrelatedTitle, body: '', labels: [] })?.keyword).toBe('Closes');
+    }
+
+    const reporter = await fs.readFile(path.join(REPO, 'scripts/ci/report-live-data-test-files.mjs'), 'utf8');
+    expect(reporter).toContain('title: issueTitleFor(file)');
+    expect(reporter).toContain("if (result?.status === 'passed')");
+    expect(reporter).toContain('resolveByNumber');
+    const workflow = YAML.parse(await fs.readFile(path.join(REPO, '.github/workflows/live-data-gates.yml'), 'utf8')) as Workflow;
+    const steps = Object.values(workflow.jobs ?? {}).flatMap((job) => job.steps ?? []);
+    const perFileReporter = steps.find((step) => step.run?.includes('scripts/ci/report-live-data-test-files.mjs'));
+    expect(perFileReporter?.if).toContain("steps.vitest.outcome == 'success'");
+    expect(perFileReporter?.if).toContain("steps.vitest.outcome == 'failure'");
+  });
 
   it('usa Addresses solo per il titolo tracking esatto risolto dopo recovered', async () => {
     expect(TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.test(TRACKING_HEALTH_ISSUE_TITLE)).toBe(true);
