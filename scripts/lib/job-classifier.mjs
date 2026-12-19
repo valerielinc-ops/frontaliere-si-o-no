@@ -51,6 +51,7 @@
  * Everything fails open: any error leaves the crawler as it was.
  */
 import { createHash } from 'node:crypto';
+import { parse } from 'parse5';
 import { detectLanguageWithConfidence } from './detect-language.mjs';
 import { isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
 
@@ -514,14 +515,50 @@ export async function classifyJobs(jobs, options = {}) {
 // The closing check
 // ---------------------------------------------------------------------------
 
-/** The readable text of a page: no scripts, styles or tags. */
+const NON_RENDERED_TAGS = new Set(['head', 'script', 'style', 'noscript', 'template']);
+
+/** Read the rendered body text, dropping subtrees hidden by HTML or inline CSS. */
 export function pageText(html) {
-  return clean(String(html ?? '')
-    .replace(/<(script|style|noscript|template)\b[\s\S]*?<\/\1>/giu, ' ')
-    .replace(/<!--[\s\S]*?-->/gu, ' ')
-    .replace(/<[^>]+>/gu, ' ')
-    .replace(/&nbsp;/gu, ' ')
-    .replace(/&amp;/gu, '&'));
+  const document = parse(String(html ?? ''));
+  const parts = [];
+  const stack = [{ node: document, visible: true }];
+  while (stack.length) {
+    const { node, visible } = stack.pop();
+    if (node.nodeName === '#text') {
+      if (visible) parts.push(node.value);
+      continue;
+    }
+    if (NON_RENDERED_TAGS.has(node.tagName)) continue;
+    const attrs = node.attrs ?? [];
+    if (attrs.some(({ name, value }) =>
+      name === 'hidden' || (name === 'aria-hidden' && value.trim().toLowerCase() === 'true'))) continue;
+
+    const classes = attrs.find(({ name }) => name === 'class')?.value.split(/\s+/u) ?? [];
+    // Phenom toggles page-state sections and reveals the body after startup.
+    if (classes.includes('hide') && attrs.some(({ name }) => name === 'ph-page-state')) continue;
+    const phenomBody = node.tagName === 'body' && classes.includes('job-page')
+      && attrs.some(({ name }) => name === 'data-ph-id');
+
+    const style = attrs.find(({ name }) => name === 'style')?.value ?? '';
+    const declarations = new Map();
+    for (const declaration of style.replace(/\/\*[\s\S]*?\*\//g, '').split(';')) {
+      const match = /^\s*(display|visibility)\s*:\s*([a-z-]+)\s*(!\s*important)?\s*$/i.exec(declaration);
+      if (!match) continue;
+      const [, property, value, important] = match;
+      const key = property.toLowerCase();
+      if (important || !declarations.get(key)?.important) {
+        declarations.set(key, { value: value.toLowerCase(), important });
+      }
+    }
+    if (declarations.get('display')?.value === 'none') continue;
+    const visibility = phenomBody ? undefined : declarations.get('visibility')?.value;
+    const childVisible = visibility === 'visible' || (visibility !== 'hidden' && visible);
+    const children = node.childNodes ?? [];
+    for (let i = children.length - 1; i >= 0; i--) {
+      stack.push({ node: children[i], visible: childVisible });
+    }
+  }
+  return clean(parts.join(' '));
 }
 
 /**
