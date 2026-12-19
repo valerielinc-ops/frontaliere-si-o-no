@@ -2129,6 +2129,12 @@ export function pruneNewsSitemapToWindow(xml, nowMs) {
   });
 }
 
+// A truncated upload must never reach Google as a 200 sitemap: the document has
+// to open a <urlset> and, once trimmed, end with its closing tag.
+export function isCompleteSitemapDocument(xml) {
+  return /<urlset[\s>]/.test(xml) && xml.trimEnd().endsWith('</urlset>');
+}
+
 // Returns a 200 Response served from the R2-pushed copy of `pathname`, or
 // null when the path is not in EDGE_PUSHED_FILES, the object hasn't been
 // published yet (R2 miss), or the subrequest fails/times out. Mirrors
@@ -2144,8 +2150,9 @@ async function servePushedEdgeFile(pathname) {
   const isNews = pathname === NEWS_SITEMAP_PATH;
   // The news sitemap tries the corpus candidates first (see NEWS_CANDIDATES_CDN_KEY),
   // then the pushed copy. A candidates document is accepted only if it is a
-  // sitemap: an empty <urlset> is a valid quiet day, any other body is a broken
-  // publish and falls through to the next source.
+  // complete sitemap (opened and closed <urlset>): an empty <urlset></urlset> is
+  // a valid quiet day, any other body — a JSON error, a file cut mid-<url> — is
+  // a broken publish and falls through to the next source.
   const cdnKeys = isNews ? [NEWS_CANDIDATES_CDN_KEY, entry.cdnKey] : [entry.cdnKey];
 
   const controller = new AbortController();
@@ -2168,7 +2175,7 @@ async function servePushedEdgeFile(pathname) {
       let body;
       if (isNews) {
         const text = await resp.text();
-        if (!text.includes('<urlset')) continue;
+        if (!isCompleteSitemapDocument(text)) continue;
         body = pruneNewsSitemapToWindow(text, Date.now());
       } else {
         body = pathname === NEW_JOBS_SITEMAP_PATH

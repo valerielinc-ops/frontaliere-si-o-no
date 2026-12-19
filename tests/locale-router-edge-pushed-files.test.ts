@@ -17,6 +17,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker, {
   EDGE_PUSHED_FILES,
   NEWS_CANDIDATES_CDN_KEY,
+  isCompleteSitemapDocument,
   NEWS_SITEMAP_WINDOW_HOURS,
   pruneNewsSitemapToWindow,
   resolveEdgePushedFileEntry,
@@ -861,7 +862,19 @@ describe('sitemap-news.xml is served from the corpus candidates (corpus left Git
   });
 
   it('falls back to the pushed copy when the candidates are missing or are not a sitemap', async () => {
-    for (const candidates of [{ status: 404 }, { status: 503 }, { status: 200, body: '{"error":"truncated"}' }]) {
+    const complete = sitemap(block('https://frontaliereticino.ch/articoli-frontaliere/c/', ago(1 * H)));
+    const cases = [
+      { status: 404 },
+      { status: 503 },
+      { status: 200, body: '{"error":"truncated"}' },
+      { status: 200, body: '<?xml version="1.0"?>\n<urlset' },
+      { status: 200, body: '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' },
+      // cut in the middle of a <url> block
+      { status: 200, body: complete.slice(0, complete.indexOf('<news:publication_date>') + 10) },
+      // every block intact but the closing tag lost
+      { status: 200, body: complete.replace('</urlset>\n', '') },
+    ];
+    for (const candidates of cases) {
       vi.restoreAllMocks();
       const asked = mockSources({
         candidates,
@@ -873,6 +886,29 @@ describe('sitemap-news.xml is served from the corpus candidates (corpus left Git
       expect(locs(xml)).toEqual(['https://frontaliereticino.ch/articoli-frontaliere/p/']);
       expect(asked).toEqual(['candidates', 'pushed']);
     }
+  });
+
+  it('accepts only an opened and closed urlset: a quiet-day document passes, a truncated one does not', () => {
+    expect(isCompleteSitemapDocument('<urlset></urlset>')).toBe(true);
+    expect(isCompleteSitemapDocument(sitemap())).toBe(true);
+    expect(isCompleteSitemapDocument(`${sitemap(block('https://x/a/', ago(H)))}\n  \n`)).toBe(true);
+    expect(isCompleteSitemapDocument('<urlset')).toBe(false);
+    expect(isCompleteSitemapDocument('<urlset xmlns="x">\n<url><loc>https://x/a/</loc>')).toBe(false);
+    expect(isCompleteSitemapDocument('</urlset>')).toBe(false);
+    expect(isCompleteSitemapDocument('')).toBe(false);
+  });
+
+  it('serves an empty <urlset></urlset> candidate as a quiet day without touching the pushed copy', async () => {
+    const asked = mockSources({
+      candidates: { status: 200, body: '<urlset></urlset>' },
+      pushed: { status: 200, body: sitemap(block('https://frontaliereticino.ch/articoli-frontaliere/stale/', ago(1 * H))) },
+    });
+
+    const res = await worker.fetch(new Request(`${APEX}${PATH}`), {}, ctx);
+
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe('<urlset></urlset>');
+    expect(asked).toEqual(['candidates']);
   });
 
   it('falls open to the origin passthrough when neither source can be read', async () => {
