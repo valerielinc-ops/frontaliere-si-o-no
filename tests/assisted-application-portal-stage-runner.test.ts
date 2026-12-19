@@ -2782,7 +2782,8 @@ describe('Job-Room resolved employer-site detail route entry', () => {
     });
     fWrong.codex.mockResolvedValue({ status: 'PARKED', reason: 'PARKED: stop', actions: [], questions: [] });
     const wrongCompany = await fWrong.run();
-    expect(wrongCompany.evidence.entryClicked).toBe(false);
+    expect(wrongCompany.event).toMatchObject({ type: 'submit_handoff', reason: 'posting_unbound' });
+    expect(wrongCompany.evidence.steps).toEqual([]);
     expect(fWrong.openClick).not.toHaveBeenCalled();
   });
 
