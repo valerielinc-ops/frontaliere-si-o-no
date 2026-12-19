@@ -2,12 +2,30 @@ import { describe, it, expect } from 'vitest';
 import {
   BUERSTEN_TECHNIK_KEY,
   BUERSTEN_TECHNIK_COMPANY_NAME,
+  extractBuerstenTechnikProfile,
   isBuerstenTechnikJob,
   isTrustedDomain,
 } from '../scripts/lib/buersten-technik-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
 
 describe('buersten-technik crawler parser', () => {
+  it('discovers the owned Yousty seed from the native apprenticeship profile', () => {
+    const url = 'https://www.yousty.ch/de-CH/lehrstellen/profile/12473242-produktionsmechaniker-in-efz-wattwil-sg-a-b-buersten-technik-ag';
+    const title = 'Lehrstelle bei A+B Bürsten-Technik AG in Wattwil als Fachkraft';
+    const description = 'Wir zeigen dir das Einrichten von Maschinen, die Prüfung von Bauteilen und die Dokumentation der Produktionsschritte in der Werkstatt.';
+    const html = `<noscript><h1>${title}</h1>
+      <h2>Lehrstellenbeschreibung</h2><p>${description}</p>
+      <h2>Dein Arbeitsort</h2><p>9630 Wattwil</p></noscript>`;
+
+    expect(extractBuerstenTechnikProfile(html, url)).toEqual([
+      expect.objectContaining({ title, url, locationCandidates: [
+        expect.objectContaining({ postalCode: '9630', addressLocality: 'Wattwil' }),
+      ] }),
+    ]);
+    expect(extractBuerstenTechnikProfile(html.replace('9630 Wattwil', ''), url)).toEqual([]);
+    expect(extractBuerstenTechnikProfile(html.replace('A+B Bürsten-Technik AG', 'Beispiel AG'), url)).toEqual([]);
+  });
+
   // ── Constants ──
   it('exports valid company key and name', () => {
     expect(BUERSTEN_TECHNIK_KEY).toBe('buersten-technik');
