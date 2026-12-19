@@ -22,11 +22,11 @@ gcloud iam roles describe $ROLE --project=$P >/dev/null 2>&1 \
   || gcloud iam roles create $ROLE --project=$P --title="Crawler VM starter" \
        --description="Solo compute.instances.start; si lega all'istanza crawler-vm" --permissions=compute.instances.start --stage=GA
 
-# 2. La VM: spot, STOP all'interruzione, e2-highmem-4 (32 GB: 3 gruppi da 7g a parallelismo 8), COS,
+# 2. La VM: spot, STOP all'interruzione, e2-highmem-8 (64 GB: 5 gruppi da 9g con CAP 4), COS,
 #    disco balanced 50 GB, IP esterno effimero. Scelta motivata nel README (misure del 15-12).
 gcloud compute instances describe $VM --zone=$Z --project=$P >/dev/null 2>&1 || \
 gcloud compute instances create $VM --project=$P --zone=$Z \
-  --machine-type=e2-highmem-4 --provisioning-model=SPOT --instance-termination-action=STOP --maintenance-policy=TERMINATE \
+  --machine-type=e2-highmem-8 --provisioning-model=SPOT --instance-termination-action=STOP --maintenance-policy=TERMINATE \
   --image-family=cos-stable --image-project=cos-cloud --boot-disk-size=50GB --boot-disk-type=pd-balanced \
   --service-account="$RUNNER_SA" --scopes=cloud-platform \
   --metadata=google-logging-enabled=true,block-project-ssh-keys=true \

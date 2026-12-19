@@ -18,7 +18,7 @@ Cloud Run Jobs a 2 vCPU / 8Gi: 0,187/h. A parita' di risorse la VM costa circa 5
    DENTRO l'immagine, col socket di docker (Engine API, nessun CLI).
 3. `run-wave.mjs` decide (`decideWave`): nuova ondata (finestra 20-23 UTC, nessuna ondata negli ultimi 12 h),
    ripresa di un'ondata incompleta piu' giovane di 8 h (retry), oppure niente. Poi lancia i gruppi con
-   concorrenza K (`groupConcurrency`, default 3), piu' lunghi per primi (durate dell'ultima ondata in
+   concorrenza K (`groupConcurrency`, 5 in `config.json`), piu' lunghi per primi (durate dell'ultima ondata in
    `vm/stats.json`), ciascuno `--memory` (9g da `config.json`, senza swap), timeout 21000 s, parallelismo dei membri 6
    (`CRAWLER_RUNNER_MAX_PARALLEL_CAP`, come il job Cloud Run; con 8 membri e 7g il gruppo 23 del 15-12 e' andato in OOM) e `JOBS_AI_LOCALIZATION_TIME_BUDGET_MS=300000` come sul job.
 4. Finito l'ultimo gruppo (o a orchestratore uscito per qualunque motivo) `boot.sh` esegue `shutdown -h now`.
@@ -57,7 +57,13 @@ Il link `Run:` dell'issue punta alla pagina della VM e al log del gruppo in `vm/
 Residuo: le issue aperte dal launcher dentro il container hanno ancora il link alla console di Cloud Run
 (`executionUrl`): da correggere in `crawler-wave-report.mjs` (filone F2).
 
-## Dimensionamento (misurato il 15-12, shadow, gruppi in parallelo)
+## Dimensionamento
+
+Il 19-12 il proprietario ha scelto come regime **e2-highmem-8 spot (64 GB) a 0,1841 CHF/h**, con cinque gruppi
+in parallelo da 9g e `CRAWLER_RUNNER_MAX_PARALLEL_CAP=4`. Il 18-12 l'ondata `crawler-wave-hu5qa` ha completato
+25/25 gruppi in 12.474 s di VM, con un picco di 7,78 GiB per gruppo. Il 17-12 con CAP 6 si erano verificati OOM.
+
+Misure storiche del 15-12 (shadow, gruppi in parallelo):
 | gruppo | parallelismo membri | durata | picco cgroup | macchina |
 |---|---|---|---|---|
 | 25 | 4 | 70 s | 0,93 GB | e2-standard-4, K=3 |
@@ -70,7 +76,7 @@ Su Cloud Run gli stessi gruppi hanno picchi molto piu' alti (07: 4,47 GB a 4 mem
 del task e' in memoria; sulla VM i dati stanno sul disco. La CPU e' sotto il 10% (media 5 minuti): il vincolo e' la
 memoria, non i core. Prezzi spot E2 a Zurigo: core 0,011114 CHF/h, RAM 0,001487 CHF/GiB·h.
 - e2-standard-4 (16 GB) 0,0683 CHF/h: con picchi fino a 4,95 GB (gruppo 01) e limite 9g entra 1 gruppo (2 x 9g = 18 GB > 16 GB).
-- **e2-highmem-4 (32 GB) 0,0920 CHF/h: 3 gruppi da 9g (27 GiB) + 2 GB dell'orchestratore entro i 32 GB; il limite era 7g finche' il gruppo 23 del 15-12 (picco cgroup 7,52 GB) non ha fatto uccidere 6 membri. Scelta**: costo per slot 0,031 CHF/h contro 0,034.
+- e2-highmem-4 (32 GB) 0,0920 CHF/h: 3 gruppi da 9g (27 GiB) + 2 GB dell'orchestratore entro i 32 GB; il limite era 7g finche' il gruppo 23 del 15-12 (picco cgroup 7,52 GB) non ha fatto uccidere 6 membri. Costo per slot 0,031 CHF/h contro 0,034.
 - e2-standard-8 0,1365 CHF/h: i core in piu' non servono.
 Stima iniziale (721 membri, fasce 1/2/4 giorni, parallelismo 8: 7-8 ore di VM, circa 20 CHF al mese piu' 5 di disco). Rimisurata il
 17-12 (CRF_STIMA, simulatore validato a -2,5% su hu3f0): 728 membri tutti giornalieri = ondata di 4,7 h (range 3,9-5,8),
@@ -90,7 +96,7 @@ circa 0,43 CHF al giorno, 18,3 CHF al mese con il disco; con le fasce erano 14,6
   Per capirlo l'orchestratore salva ora ogni 10 minuti la coda dei log del container in `vm/waves/<WAVE_ID>/logs/NN.live.log`.
 
 ## Risorse GCP (create da `provision.sh`)
-- VM `crawler-vm`, europe-west6-a, e2-highmem-4 (4 vCPU, 32 GB), SPOT, `instance-termination-action=STOP`, Container-Optimized OS
+- VM `crawler-vm`, europe-west6-a, e2-highmem-8 (8 vCPU, 64 GB), SPOT, `instance-termination-action=STOP`, Container-Optimized OS
   stabile, disco balanced 50 GB, IP esterno effimero (nessun Cloud NAT), SA `crawler-runner@` (stessi ruoli del
   job), `block-project-ssh-keys=true`. Il disco persistente tiene immagini docker e `/var/lib/docker/crawler-work`.
 - SA `crawler-vm-starter@` col ruolo custom `projects/frontaliere-ticino/roles/crawlerVmStarter`
@@ -121,15 +127,16 @@ Tutti i comandi con `CLOUDSDK_CONFIG` dedicata e il SA attivato; zona `europe-we
 2. **Avviare un'ondata completa**: scrivere `/tmp/wo.json` con `{"forceNew":true,"registerCurrent":true}` ed eseguire
    `gcloud compute instances add-metadata crawler-vm --zone europe-west6-a --metadata-from-file wave-overrides=/tmp/wo.json`
    poi `gcloud compute instances start crawler-vm --zone europe-west6-a`.
-   - Senza `groups` partono tutti i 25 gruppi (default); `mode` e `image` vengono da `config.json` (non mettere `mode` nell'override:
-     un override di `mode` o `groups` lo rende un'ondata di prova). `siteCodeCommit` omesso = lo SHA di `origin/main` fissato dal
-     primo task. `forceNew` ignora finestra e gap di 12 h; `registerCurrent` scrive `vm/current.json` (vedi punto 5).
+   - Senza `groups` partono tutti i gruppi configurati (25 per default). `mode` e `image` vengono da `config.json`.
+     `siteCodeCommit` omesso = lo SHA di `origin/main` fissato dal primo task. `forceNew` ignora finestra e gap di 12 h.
+     `registerCurrent` scrive `vm/current.json` solo se l'ondata copre tutti i gruppi configurati e usa la stessa modalita'
+     di `config.json` (vedi punto 5).
    - **Togliere subito l'override**: appena nei log compare l'evento `piano` (Cloud Logging o `vm/waves/<WAVE_ID>.json`), eseguire
      `gcloud compute instances remove-metadata crawler-vm --zone europe-west6-a --keys wave-overrides`. L'attributo e' letto solo
      all'avvio; se resta, OGNI avvio successivo (anche lo Scheduler delle 21:00 o il retry) aprirebbe un'altra ondata `forceNew`.
    - Spot interrotto: la VM resta `TERMINATED`; riprendere con `{"resumeWaveId":"<WAVE_ID>"}` come override (o, avendo usato
      `registerCurrent`, basta il retry/uno `start` entro 8 h: `decideWave` la vede incompleta e la riprende).
-3. **Osservare senza SSH**: `<WAVE_ID>` e' in `vm/current.json` (con `registerCurrent`) o `gcloud storage ls gs://.../vm/waves/`.
+3. **Osservare senza SSH**: `<WAVE_ID>` e' in `vm/current.json` (ondata completa con `registerCurrent`) o `gcloud storage ls gs://.../vm/waves/`.
    - Stato: `gcloud storage cat gs://.../vm/waves/<WAVE_ID>.json`. Per gruppo: `status` (`pending|running|done|failed|interrupted|deferred`),
      `attempts`, `exit`, `seconds` (durata), `cgroupPeakBytes`/`maxRssKb` (picco di memoria), `membersDue` (dovuti/totali), `http429`,
      `cloneSeconds`, `code`, `failure`, `report` (issue aperta o no). A fine ondata `complete`, `completedAt`, `vmSeconds`.
@@ -153,17 +160,19 @@ Tutti i comandi con `CLOUDSDK_CONFIG` dedicata e il SA attivato; zona `europe-we
    --format="table(operationType,startTime,endTime)" --sort-by=startTime`: inizio = `endTime` di `start`, fine = `startTime` di
    `guestTerminate` (lo spegnimento di `boot.sh`) o di `stop`; gli orari escono nel fuso locale, convertirli. Controprova: `vmSeconds`
    dello stato dell'ondata (somma dei boot) e `lastStartTimestamp`/`lastStopTimestamp` dell'istanza (solo l'ultimo ciclo).
-   Costo = ore x 0,0920 CHF/h (e2-highmem-4 spot, calcolo al secondo) + disco 50 GB balanced = 5,4 CHF/mese (0,18 CHF/giorno, fisso: il disco
-   costa anche a VM spenta) + IP esterno effimero (non misurato). Esempio misurato: ciclo del 15-12 07:12:36-07:17:48 = 312 s = 0,008 CHF.
+   Costo = ore x 0,1841 CHF/h (e2-highmem-8 spot, calcolo al secondo) + disco 50 GB balanced = 5,4 CHF/mese (0,18 CHF/giorno, fisso: il disco
+   costa anche a VM spenta) + IP esterno effimero (non misurato). Esempio misurato: `crawler-wave-hu5qa` (18-12), 12.474 s di VM, circa 0,64 CHF di calcolo.
    Regime mensile: dal 17-12 tutti i membri sono giornalieri (slack 8 h: un gruppo che chiude fino alle 05:00Z e' di nuovo dovuto
    alle 21:00Z). Il regime e' la media dei `vmSeconds` di almeno 3 ondate pianificate consecutive con tutti i membri dovuti (escluse
-   le manuali di prova) x 30 x 0,0920/3600 + 5,4. Soglia del proprietario: 45 CHF/mese.
-5. **Interazione con gli Scheduler**: un'ondata manuale NON scrive `vm/current.json` (pensata per prove su pochi gruppi), quindi
-   `decideWave` non la vede: lo start delle 21:00 dello stesso giorno aprirebbe una seconda ondata. Con `registerCurrent:true` la
-   registra: lo start delle 21:00 vede `createdAt` < 12 h (`minWaveGapHours`) e non fa niente (`ondata-recente-gia-presente`); se
+   le manuali di prova) x 30 x 0,1841/3600 + 5,4. Soglia del proprietario: 45 CHF/mese.
+5. **Interazione con gli Scheduler**. Per registrare un'ondata manuale in `vm/current.json` servono `registerCurrent:true`,
+   tutti i gruppi configurati e la stessa modalita' di `config.json`. Se mancano gruppi o cambia la modalita', l'ondata
+   resta fuori dalla pianificazione e la VM registra il motivo nell'evento `registerCurrent-ignorato` e in
+   `vm/boots/` (`registerCurrentIgnoredReason`). Per un'ondata manuale completa registrata, lo Scheduler
+   delle 21:00 vede `createdAt` < 12 h (`minWaveGapHours`) e non fa niente (`ondata-recente-gia-presente`); se
    e' piu' vecchia di 12 h apre la nuova ondata del giorno (ammesso: sono solo i membri dovuti). Se l'ondata manuale e' incompleta
    (spot, gruppi `deferred`) e ha meno di 8 h, il retry delle 01:00 la riprende; piu' vecchia: resta incompleta e la riprende solo
-   `resumeWaveId`. Per non avere due ondate nello stesso giorno ne' un giorno saltato: avviare l'ondata manuale con `registerCurrent:true` tra le 09:01 e le 20:59
+   `resumeWaveId`. Per non avere due ondate nello stesso giorno ne' un giorno saltato: avviare l'ondata manuale completa con `registerCurrent:true` tra le 09:01 e le 20:59
    UTC (cosi' le 21:00 dello stesso giorno distano meno di 12 h e restano `idle`) e riprendere gli Scheduler anche subito: la prima
    ondata pianificata sara' quella delle 21:00 del giorno dopo. Avviata prima delle 09:00 UTC, le 21:00 ne aprirebbero una seconda.
 6. **Lease dei gruppi** (`ci_leases/crawler-group-live-NN`, TTL 6 h, proprietario `cloud-run:crawler-wave:<WAVE_ID>:<NN>`): `acquire`
@@ -174,8 +183,8 @@ Tutti i comandi con `CLOUDSDK_CONFIG` dedicata e il SA attivato; zona `europe-we
    spot) si rinnova.
 
 ## Prove a mano
-L'attributo di istanza `wave-overrides` (JSON) sovrascrive la configurazione e apre un'ondata manuale (non scrive
-`vm/current.json`, salvo `"registerCurrent":true`): `{"forceNew":true,"mode":"shadow","groups":["25","24","07"],"siteCodeCommit":"<sha>"}`.
+L'attributo di istanza `wave-overrides` (JSON) sovrascrive la configurazione e apre un'ondata manuale. Un esempio di
+ondata parziale che lascia intatto `vm/current.json`: `{"forceNew":true,"mode":"shadow","groups":["25","24","07"],"siteCodeCommit":"<sha>"}`.
 `{"resumeWaveId":"crawler-wave-xxxxx"}` riprende un'ondata. `no-shutdown=1` lascia la VM accesa. Poi
 `gcloud compute instances start crawler-vm --zone europe-west6-a`. Log: Cloud Logging (`cos_journal`, `docker`)
 e `gs://.../vm/waves/<WAVE_ID>/logs/NN.log`; le uscite shadow dell'entry in `gs://.../shadow/<WAVE_ID>/NN/`.
