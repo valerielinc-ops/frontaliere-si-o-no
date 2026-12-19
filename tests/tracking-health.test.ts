@@ -162,6 +162,8 @@ describe('tracking decision', () => {
   it('does not reuse an earlier clean streak when later targets lack baselines', () => {
     const t = days();
     t.ga4Hours['2026101506'] = { sessions: 20, events: 100 };
+    t.ga4Hours['2026101515'] = { sessions: 200, events: 1500 };
+    t.ga4Hours['2026101516'] = { sessions: 200, events: 1500 };
     for (const target of ['2026101513', '2026101514']) {
       for (const daysBack of [1, 2]) {
         const baseline = shiftDateHour(target, -24 * daysBack);
