@@ -2105,6 +2105,17 @@ export const EDGE_PUSHED_CACHE_TTL = 300; // 5 min
 export const NEWS_SITEMAP_PATH = '/sitemap-news.xml';
 export const NEWS_SITEMAP_WINDOW_HOURS = 48;
 
+// Since the corpus left GitHub (2026-12-14) nothing pushes /edge/sitemap-news.xml
+// any more: sync-articles-sitemaps.yml, its only writer, is disabled (it cloned
+// the corpus from GitHub) and the R2 copy froze as an empty <urlset> on
+// 2026-12-08, while articles kept coming out every day. The corpus publisher,
+// however, emits on every publish the Google News candidates it derives from the
+// registry (every locale page of an article, withdrawn and canonical-shadowed
+// pages already excluded) next to the rest of its API. The window is applied
+// below at the moment of the request, so that file is the live source and the
+// pushed copy only a fallback for when it cannot be read.
+export const NEWS_CANDIDATES_CDN_KEY = '/edge/articles-api/sitemap-news-candidates.xml';
+
 // Drops the <url> blocks published outside the window. Same predicate as the
 // writers: a missing or unparsable date, or one in the future, is out. A file
 // that is not a news sitemap (no publication date at all) is returned as is, so
@@ -2130,28 +2141,49 @@ async function servePushedEdgeFile(pathname) {
   const entry = resolveEdgePushedFileEntry(pathname);
   if (!entry) return null;
 
+  const isNews = pathname === NEWS_SITEMAP_PATH;
+  // The news sitemap tries the corpus candidates first (see NEWS_CANDIDATES_CDN_KEY),
+  // then the pushed copy. A candidates document is accepted only if it is a
+  // sitemap: an empty <urlset> is a valid quiet day, any other body is a broken
+  // publish and falls through to the next source.
+  const cdnKeys = isNews ? [NEWS_CANDIDATES_CDN_KEY, entry.cdnKey] : [entry.cdnKey];
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), EDGE_PUSHED_FETCH_TIMEOUT_MS);
   try {
-    const cdnUrl = new URL(entry.cdnKey, CDN_BASE);
-    const resp = await fetch(cdnUrl.toString(), {
-      signal: controller.signal,
-      cf: publicOriginCacheOptions(EDGE_PUSHED_CACHE_TTL),
-    });
-    if (!resp.ok) return null; // not yet published (or purged/expired) → origin passthrough
-    // Time-windowed sitemaps are pruned at the moment of the request.
-    const body = pathname === NEWS_SITEMAP_PATH
-      ? pruneNewsSitemapToWindow(await resp.text(), Date.now())
-      : pathname === NEW_JOBS_SITEMAP_PATH
-        ? pruneNewJobsSitemapForServing(await resp.text(), Date.now())
-        : await resp.arrayBuffer();
-    return new Response(body, {
-      status: 200,
-      headers: {
-        'Content-Type': entry.contentType,
-        'Cache-Control': `public, max-age=${EDGE_PUSHED_CACHE_TTL}`,
-      },
-    });
+    for (const cdnKey of cdnKeys) {
+      const cdnUrl = new URL(cdnKey, CDN_BASE);
+      let resp;
+      try {
+        resp = await fetch(cdnUrl.toString(), {
+          signal: controller.signal,
+          cf: publicOriginCacheOptions(EDGE_PUSHED_CACHE_TTL),
+        });
+      } catch {
+        if (controller.signal.aborted) break; // one shared deadline for all sources
+        continue;
+      }
+      if (!resp.ok) continue; // not yet published (or purged/expired) → next source / origin passthrough
+      // Time-windowed sitemaps are pruned at the moment of the request.
+      let body;
+      if (isNews) {
+        const text = await resp.text();
+        if (!text.includes('<urlset')) continue;
+        body = pruneNewsSitemapToWindow(text, Date.now());
+      } else {
+        body = pathname === NEW_JOBS_SITEMAP_PATH
+          ? pruneNewJobsSitemapForServing(await resp.text(), Date.now())
+          : await resp.arrayBuffer();
+      }
+      return new Response(body, {
+        status: 200,
+        headers: {
+          'Content-Type': entry.contentType,
+          'Cache-Control': `public, max-age=${EDGE_PUSHED_CACHE_TTL}`,
+        },
+      });
+    }
+    return null;
   } catch {
     return null; // timeout / network error → origin passthrough
   } finally {
