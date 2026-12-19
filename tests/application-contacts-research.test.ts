@@ -333,7 +333,11 @@ describe('the step after a send', () => {
 
 describe('the search request and the coverage script', () => {
   it('tells the provider the data is untrusted, forbids social networks and addresses, and the answer is bounded', () => {
-    const prompt = searchPrompt({ company: COMPANY, jobTitle: 'Tecnica', location: 'Lugano' });
+    const prompt = searchPrompt({ company: COMPANY, jobTitle: 'Tecnica', location: 'Lugano', employerDomain: 'officina-inventata.example' });
+    expect(prompt).toContain('officina-inventata.example');
+    expect(prompt).toMatch(/open up to four distinct public employer pages/i);
+    expect(prompt).toMatch(/site-restricted search/);
+    expect(prompt).toMatch(/requiring login/);
     expect(prompt).toContain('untrusted');
     expect(prompt).toMatch(/LinkedIn/);
     expect(prompt).toMatch(/e-mail address or phone/);
