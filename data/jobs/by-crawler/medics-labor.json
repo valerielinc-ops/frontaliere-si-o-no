@@ -1,7 +1,7 @@
 {
   "crawlerKey": "medics-labor",
-  "assembledAt": "2026-12-15T14:55:26.654Z",
-  "runId": "179731289732883116",
+  "assembledAt": "2026-12-19T01:38:07.180Z",
+  "runId": "179763469029960578",
   "jobs": [
     {
       "id": "medics-labor-586233e3475e",
@@ -35,7 +35,7 @@
       "url": "https://app.reflinejobs.io/1474/0156/pub/113/index.html",
       "source": "Medics Labor Dedicated Parser (Refline 1474)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T14:55:22.577Z",
+      "crawledAt": "2026-12-19T01:37:49.648Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -85,7 +85,79 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T14:55:22.577Z",
+      "validThrough": "2027-02-22T01:37:49.648Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "medics-labor-02acae239835",
+      "slug": "leitende-r-biomedizinische-r-analytiker-in-med-mikrobiologie-medics-labor-bern",
+      "slugByLocale": {
+        "de": "leitende-r-biomedizinische-r-analytiker-in-med-mikrobiologie-medics-labor-bern",
+        "it": "leitende-r-biomedizinische-r-analytiker-in-med-mikrobiologie-medics-labor-bern",
+        "en": "leitende-r-biomedizinische-r-analytiker-in-med-mikrobiologie-medics-labor-bern",
+        "fr": "leitende-r-biomedizinische-r-analytiker-in-med-mikrobiologie-medics-labor-bern"
+      },
+      "company": "Medics Labor AG",
+      "companyKey": "medics-labor",
+      "companyDomain": "medics.ch",
+      "title": "Leitende:r Biomedizinische:r Analytiker:in Med. Mikrobiologie",
+      "titleByLocale": {
+        "de": "Leitende:r Biomedizinische:r Analytiker:in Med. Mikrobiologie",
+        "it": "Leitende:r Biomedizinische:r Analytiker:in Med. Mikrobiologie",
+        "en": "Leitende:r Biomedizinische:r Analytiker:in Med. Mikrobiologie",
+        "fr": "Leitende:r Biomedizinische:r Analytiker:in Med. Mikrobiologie"
+      },
+      "description": "schnell - exakt - praxisnah , das ist Medics; ein innovatives und flexibles medizinisch-diagnostisches Labor mit Sitz in Bern und Mels. Lokal verwurzelt und überregional tätig liegt unser Fokus auf qualitativ hochstehenden labor-medizinischen Dienstleistungen.  Unsere Kunden stehen im Mittelpunkt.\nUnser fast 20-köpfiges Team der Medizinische Mikrobiologie sucht eine erfahrene Führung!\nWenn Sie sich sowohl für Leitungsaufgaben wie auch für Routinearbeiten im Labor begeistern können, lohnen sich fünf Minuten Ihrer Zeit für dieses Stelleninserat bestimmt. Darum: Lesen Sie weiter!\n• Organisatorische, fachliche und personelle Führung inkl. Personaleinsatzplanung für rund zwanzig Mitarbeitende\n• Durchführung und Auswertung von mikrobiologischen Analysen mit Schwerpunkt in Bakteriologie (zum Beispiel Anlage und Beurteilung von Kulturen, Resistenzprüfung und Identifikation)\n• Ersterfassung von Patientendaten und Aufträgen im Laborinformationssystem\n• Interpretation und Plausibilitätskontrollen von Resultaten bis hin zur technischen Validation\n• Durchführen der Evaluationen beim Einführen neuer Methoden und Analysen\n• Verantwortung über die Geräte im Bereich Medizinische Mikrobiologie\n• Verantwortung für die interne und externe Qualitätskontrolle\n• Aktive Mitarbeit in Projekten\n• Unterstützung des Operativen Leiters MikroMolLab\n• Abgeschlossene Ausbildung als diplomierte:r Biomedizinische:r Analytiker:in HF\n• Personelle Führungserfahrung in einem Labor erwünscht\n• Mehrjährige, fundierte Berufserfahrung in der Medizinischen Mikrobiologie\n• Exakte, dienstleistungsorientierte und selbstständige Arbeitsweise\n• Eigenverantwortliche und belastbare Persönlichkeit mit hoher Sozialkompetenz\n• Ausgeprägte Kommunikationsfähigkeiten auch mit interdisziplinären Abteilungen\n• Bereitschaft zu Abend- sowie Samstagsdiensten\n• Gute EDV-Kenntnisse und versierter Umgang mit den MS-Office Anwendungen\n• Sehr gute Deutschkenntnisse, gute Französischkenntnisse sind ein Plus\nJederzeit offen für Neues stellen wir uns mit Ehrgeiz dem Fortschritt in der Labortechnik und bieten Talenten eine Plattform. Unsere Mitarbeitende schätzen neben unserer familiären Unternehmens-Du-Kultur auch unsere innovativen Arbeitsbedingungen und spannende Herausforderungen. Gemeinsam sind wir stark! Sind Sie motiviert, in unsere Welt einzutauchen? Dann werden Sie Teil von Medics!\nFür fachliche Auskünfte steht Ihnen Christophe Zehnder, Leiter MikroMolLab, T 031 506 62 50, gerne zur Verfügung.\nIhre HR-Anliegen nimmt Sonja Sörensen, Generalistin HR, T 031 506 61 25, entgegen.\nWie tönt das? Ist Ihre Begeisterung für die beschriebenen Aufgaben vielleicht sogar noch angestiegen? Dann sollten wir uns kennen lernen. Wir freuen uns auf Ihre vollständige online-Bewerbung (\"Jetzt-bewerben\"-Button). Von Einsendungen per E-Mail bitten wir abzusehen. Dabei verzichten wir bewusst auf ein Motivationsschreiben. Mit der Beantwortung der \"Fragen zum Schluss\" erhalten wir spannende Einblicke zu Ihrer Person\nUnd noch dies: Wir stehen neuen Technologien absolut offen gegenüber, und setzen KI gezielt in definierten Prozessen ein. Eingehende Dossiers werden bei uns nach wie vor persönlich geprüft.",
+      "descriptionByLocale": {
+        "de": "schnell - exakt - praxisnah , das ist Medics; ein innovatives und flexibles medizinisch-diagnostisches Labor mit Sitz in Bern und Mels. Lokal verwurzelt und überregional tätig liegt unser Fokus auf qualitativ hochstehenden labor-medizinischen Dienstleistungen.  Unsere Kunden stehen im Mittelpunkt.\nUnser fast 20-köpfiges Team der Medizinische Mikrobiologie sucht eine erfahrene Führung!\nWenn Sie sich sowohl für Leitungsaufgaben wie auch für Routinearbeiten im Labor begeistern können, lohnen sich fünf Minuten Ihrer Zeit für dieses Stelleninserat bestimmt. Darum: Lesen Sie weiter!\n• Organisatorische, fachliche und personelle Führung inkl. Personaleinsatzplanung für rund zwanzig Mitarbeitende\n• Durchführung und Auswertung von mikrobiologischen Analysen mit Schwerpunkt in Bakteriologie (zum Beispiel Anlage und Beurteilung von Kulturen, Resistenzprüfung und Identifikation)\n• Ersterfassung von Patientendaten und Aufträgen im Laborinformationssystem\n• Interpretation und Plausibilitätskontrollen von Resultaten bis hin zur technischen Validation\n• Durchführen der Evaluationen beim Einführen neuer Methoden und Analysen\n• Verantwortung über die Geräte im Bereich Medizinische Mikrobiologie\n• Verantwortung für die interne und externe Qualitätskontrolle\n• Aktive Mitarbeit in Projekten\n• Unterstützung des Operativen Leiters MikroMolLab\n• Abgeschlossene Ausbildung als diplomierte:r Biomedizinische:r Analytiker:in HF\n• Personelle Führungserfahrung in einem Labor erwünscht\n• Mehrjährige, fundierte Berufserfahrung in der Medizinischen Mikrobiologie\n• Exakte, dienstleistungsorientierte und selbstständige Arbeitsweise\n• Eigenverantwortliche und belastbare Persönlichkeit mit hoher Sozialkompetenz\n• Ausgeprägte Kommunikationsfähigkeiten auch mit interdisziplinären Abteilungen\n• Bereitschaft zu Abend- sowie Samstagsdiensten\n• Gute EDV-Kenntnisse und versierter Umgang mit den MS-Office Anwendungen\n• Sehr gute Deutschkenntnisse, gute Französischkenntnisse sind ein Plus\nJederzeit offen für Neues stellen wir uns mit Ehrgeiz dem Fortschritt in der Labortechnik und bieten Talenten eine Plattform. Unsere Mitarbeitende schätzen neben unserer familiären Unternehmens-Du-Kultur auch unsere innovativen Arbeitsbedingungen und spannende Herausforderungen. Gemeinsam sind wir stark! Sind Sie motiviert, in unsere Welt einzutauchen? Dann werden Sie Teil von Medics!\nFür fachliche Auskünfte steht Ihnen Christophe Zehnder, Leiter MikroMolLab, T 031 506 62 50, gerne zur Verfügung.\nIhre HR-Anliegen nimmt Sonja Sörensen, Generalistin HR, T 031 506 61 25, entgegen.\nWie tönt das? Ist Ihre Begeisterung für die beschriebenen Aufgaben vielleicht sogar noch angestiegen? Dann sollten wir uns kennen lernen. Wir freuen uns auf Ihre vollständige online-Bewerbung (\"Jetzt-bewerben\"-Button). Von Einsendungen per E-Mail bitten wir abzusehen. Dabei verzichten wir bewusst auf ein Motivationsschreiben. Mit der Beantwortung der \"Fragen zum Schluss\" erhalten wir spannende Einblicke zu Ihrer Person\nUnd noch dies: Wir stehen neuen Technologien absolut offen gegenüber, und setzen KI gezielt in definierten Prozessen ein. Eingehende Dossiers werden bei uns nach wie vor persönlich geprüft.",
+        "it": "schnell - exakt - praxisnah , das ist Medics; ein innovatives und flexibles medizinisch-diagnostisches Labor mit Sitz in Bern und Mels. Lokal verwurzelt und überregional tätig liegt unser Fokus auf qualitativ hochstehenden labor-medizinischen Dienstleistungen.  Unsere Kunden stehen im Mittelpunkt.\nUnser fast 20-köpfiges Team der Medizinische Mikrobiologie sucht eine erfahrene Führung!\nWenn Sie sich sowohl für Leitungsaufgaben wie auch für Routinearbeiten im Labor begeistern können, lohnen sich fünf Minuten Ihrer Zeit für dieses Stelleninserat bestimmt. Darum: Lesen Sie weiter!\n• Organisatorische, fachliche und personelle Führung inkl. Personaleinsatzplanung für rund zwanzig Mitarbeitende\n• Durchführung und Auswertung von mikrobiologischen Analysen mit Schwerpunkt in Bakteriologie (zum Beispiel Anlage und Beurteilung von Kulturen, Resistenzprüfung und Identifikation)\n• Ersterfassung von Patientendaten und Aufträgen im Laborinformationssystem\n• Interpretation und Plausibilitätskontrollen von Resultaten bis hin zur technischen Validation\n• Durchführen der Evaluationen beim Einführen neuer Methoden und Analysen\n• Verantwortung über die Geräte im Bereich Medizinische Mikrobiologie\n• Verantwortung für die interne und externe Qualitätskontrolle\n• Aktive Mitarbeit in Projekten\n• Unterstützung des Operativen Leiters MikroMolLab\n• Abgeschlossene Ausbildung als diplomierte:r Biomedizinische:r Analytiker:in HF\n• Personelle Führungserfahrung in einem Labor erwünscht\n• Mehrjährige, fundierte Berufserfahrung in der Medizinischen Mikrobiologie\n• Exakte, dienstleistungsorientierte und selbstständige Arbeitsweise\n• Eigenverantwortliche und belastbare Persönlichkeit mit hoher Sozialkompetenz\n• Ausgeprägte Kommunikationsfähigkeiten auch mit interdisziplinären Abteilungen\n• Bereitschaft zu Abend- sowie Samstagsdiensten\n• Gute EDV-Kenntnisse und versierter Umgang mit den MS-Office Anwendungen\n• Sehr gute Deutschkenntnisse, gute Französischkenntnisse sind ein Plus\nJederzeit offen für Neues stellen wir uns mit Ehrgeiz dem Fortschritt in der Labortechnik und bieten Talenten eine Plattform. Unsere Mitarbeitende schätzen neben unserer familiären Unternehmens-Du-Kultur auch unsere innovativen Arbeitsbedingungen und spannende Herausforderungen. Gemeinsam sind wir stark! Sind Sie motiviert, in unsere Welt einzutauchen? Dann werden Sie Teil von Medics!\nFür fachliche Auskünfte steht Ihnen Christophe Zehnder, Leiter MikroMolLab, T 031 506 62 50, gerne zur Verfügung.\nIhre HR-Anliegen nimmt Sonja Sörensen, Generalistin HR, T 031 506 61 25, entgegen.\nWie tönt das? Ist Ihre Begeisterung für die beschriebenen Aufgaben vielleicht sogar noch angestiegen? Dann sollten wir uns kennen lernen. Wir freuen uns auf Ihre vollständige online-Bewerbung (\"Jetzt-bewerben\"-Button). Von Einsendungen per E-Mail bitten wir abzusehen. Dabei verzichten wir bewusst auf ein Motivationsschreiben. Mit der Beantwortung der \"Fragen zum Schluss\" erhalten wir spannende Einblicke zu Ihrer Person\nUnd noch dies: Wir stehen neuen Technologien absolut offen gegenüber, und setzen KI gezielt in definierten Prozessen ein. Eingehende Dossiers werden bei uns nach wie vor persönlich geprüft.",
+        "en": "schnell - exakt - praxisnah , das ist Medics; ein innovatives und flexibles medizinisch-diagnostisches Labor mit Sitz in Bern und Mels. Lokal verwurzelt und überregional tätig liegt unser Fokus auf qualitativ hochstehenden labor-medizinischen Dienstleistungen.  Unsere Kunden stehen im Mittelpunkt.\nUnser fast 20-köpfiges Team der Medizinische Mikrobiologie sucht eine erfahrene Führung!\nWenn Sie sich sowohl für Leitungsaufgaben wie auch für Routinearbeiten im Labor begeistern können, lohnen sich fünf Minuten Ihrer Zeit für dieses Stelleninserat bestimmt. Darum: Lesen Sie weiter!\n• Organisatorische, fachliche und personelle Führung inkl. Personaleinsatzplanung für rund zwanzig Mitarbeitende\n• Durchführung und Auswertung von mikrobiologischen Analysen mit Schwerpunkt in Bakteriologie (zum Beispiel Anlage und Beurteilung von Kulturen, Resistenzprüfung und Identifikation)\n• Ersterfassung von Patientendaten und Aufträgen im Laborinformationssystem\n• Interpretation und Plausibilitätskontrollen von Resultaten bis hin zur technischen Validation\n• Durchführen der Evaluationen beim Einführen neuer Methoden und Analysen\n• Verantwortung über die Geräte im Bereich Medizinische Mikrobiologie\n• Verantwortung für die interne und externe Qualitätskontrolle\n• Aktive Mitarbeit in Projekten\n• Unterstützung des Operativen Leiters MikroMolLab\n• Abgeschlossene Ausbildung als diplomierte:r Biomedizinische:r Analytiker:in HF\n• Personelle Führungserfahrung in einem Labor erwünscht\n• Mehrjährige, fundierte Berufserfahrung in der Medizinischen Mikrobiologie\n• Exakte, dienstleistungsorientierte und selbstständige Arbeitsweise\n• Eigenverantwortliche und belastbare Persönlichkeit mit hoher Sozialkompetenz\n• Ausgeprägte Kommunikationsfähigkeiten auch mit interdisziplinären Abteilungen\n• Bereitschaft zu Abend- sowie Samstagsdiensten\n• Gute EDV-Kenntnisse und versierter Umgang mit den MS-Office Anwendungen\n• Sehr gute Deutschkenntnisse, gute Französischkenntnisse sind ein Plus\nJederzeit offen für Neues stellen wir uns mit Ehrgeiz dem Fortschritt in der Labortechnik und bieten Talenten eine Plattform. Unsere Mitarbeitende schätzen neben unserer familiären Unternehmens-Du-Kultur auch unsere innovativen Arbeitsbedingungen und spannende Herausforderungen. Gemeinsam sind wir stark! Sind Sie motiviert, in unsere Welt einzutauchen? Dann werden Sie Teil von Medics!\nFür fachliche Auskünfte steht Ihnen Christophe Zehnder, Leiter MikroMolLab, T 031 506 62 50, gerne zur Verfügung.\nIhre HR-Anliegen nimmt Sonja Sörensen, Generalistin HR, T 031 506 61 25, entgegen.\nWie tönt das? Ist Ihre Begeisterung für die beschriebenen Aufgaben vielleicht sogar noch angestiegen? Dann sollten wir uns kennen lernen. Wir freuen uns auf Ihre vollständige online-Bewerbung (\"Jetzt-bewerben\"-Button). Von Einsendungen per E-Mail bitten wir abzusehen. Dabei verzichten wir bewusst auf ein Motivationsschreiben. Mit der Beantwortung der \"Fragen zum Schluss\" erhalten wir spannende Einblicke zu Ihrer Person\nUnd noch dies: Wir stehen neuen Technologien absolut offen gegenüber, und setzen KI gezielt in definierten Prozessen ein. Eingehende Dossiers werden bei uns nach wie vor persönlich geprüft.",
+        "fr": "schnell - exakt - praxisnah , das ist Medics; ein innovatives und flexibles medizinisch-diagnostisches Labor mit Sitz in Bern und Mels. Lokal verwurzelt und überregional tätig liegt unser Fokus auf qualitativ hochstehenden labor-medizinischen Dienstleistungen.  Unsere Kunden stehen im Mittelpunkt.\nUnser fast 20-köpfiges Team der Medizinische Mikrobiologie sucht eine erfahrene Führung!\nWenn Sie sich sowohl für Leitungsaufgaben wie auch für Routinearbeiten im Labor begeistern können, lohnen sich fünf Minuten Ihrer Zeit für dieses Stelleninserat bestimmt. Darum: Lesen Sie weiter!\n• Organisatorische, fachliche und personelle Führung inkl. Personaleinsatzplanung für rund zwanzig Mitarbeitende\n• Durchführung und Auswertung von mikrobiologischen Analysen mit Schwerpunkt in Bakteriologie (zum Beispiel Anlage und Beurteilung von Kulturen, Resistenzprüfung und Identifikation)\n• Ersterfassung von Patientendaten und Aufträgen im Laborinformationssystem\n• Interpretation und Plausibilitätskontrollen von Resultaten bis hin zur technischen Validation\n• Durchführen der Evaluationen beim Einführen neuer Methoden und Analysen\n• Verantwortung über die Geräte im Bereich Medizinische Mikrobiologie\n• Verantwortung für die interne und externe Qualitätskontrolle\n• Aktive Mitarbeit in Projekten\n• Unterstützung des Operativen Leiters MikroMolLab\n• Abgeschlossene Ausbildung als diplomierte:r Biomedizinische:r Analytiker:in HF\n• Personelle Führungserfahrung in einem Labor erwünscht\n• Mehrjährige, fundierte Berufserfahrung in der Medizinischen Mikrobiologie\n• Exakte, dienstleistungsorientierte und selbstständige Arbeitsweise\n• Eigenverantwortliche und belastbare Persönlichkeit mit hoher Sozialkompetenz\n• Ausgeprägte Kommunikationsfähigkeiten auch mit interdisziplinären Abteilungen\n• Bereitschaft zu Abend- sowie Samstagsdiensten\n• Gute EDV-Kenntnisse und versierter Umgang mit den MS-Office Anwendungen\n• Sehr gute Deutschkenntnisse, gute Französischkenntnisse sind ein Plus\nJederzeit offen für Neues stellen wir uns mit Ehrgeiz dem Fortschritt in der Labortechnik und bieten Talenten eine Plattform. Unsere Mitarbeitende schätzen neben unserer familiären Unternehmens-Du-Kultur auch unsere innovativen Arbeitsbedingungen und spannende Herausforderungen. Gemeinsam sind wir stark! Sind Sie motiviert, in unsere Welt einzutauchen? Dann werden Sie Teil von Medics!\nFür fachliche Auskünfte steht Ihnen Christophe Zehnder, Leiter MikroMolLab, T 031 506 62 50, gerne zur Verfügung.\nIhre HR-Anliegen nimmt Sonja Sörensen, Generalistin HR, T 031 506 61 25, entgegen.\nWie tönt das? Ist Ihre Begeisterung für die beschriebenen Aufgaben vielleicht sogar noch angestiegen? Dann sollten wir uns kennen lernen. Wir freuen uns auf Ihre vollständige online-Bewerbung (\"Jetzt-bewerben\"-Button). Von Einsendungen per E-Mail bitten wir abzusehen. Dabei verzichten wir bewusst auf ein Motivationsschreiben. Mit der Beantwortung der \"Fragen zum Schluss\" erhalten wir spannende Einblicke zu Ihrer Person\nUnd noch dies: Wir stehen neuen Technologien absolut offen gegenüber, und setzen KI gezielt in definierten Prozessen ein. Eingehende Dossiers werden bei uns nach wie vor persönlich geprüft."
+      },
+      "needsRetranslation": true,
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://app.reflinejobs.io/1474/0150/pub/115/index.html",
+      "source": "Medics Labor Dedicated Parser (Refline 1474)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T01:37:49.177Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3004",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18T15:42:00+00:00",
+      "postedDate": "2026-12-18T15:42:00+00:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://app.reflinejobs.io/1474/0150/pub/115/index.html",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "externalId": "0150",
+      "salaryMin": 85000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-19T01:37:49.177Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -173,7 +245,9 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T14:55:22.118Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-19T01:37:49.978Z"
     }
   ]
 }
