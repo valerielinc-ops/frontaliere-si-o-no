@@ -2453,8 +2453,13 @@ export const sweepApplicationConciergeLifecycle = onSchedule(
   },
 );
 
+// Fixed-time cron, not `every 24 hours` / `every 60 minutes`: Cloud Scheduler counts an
+// `every N` interval from the job's last update, and each Cloud Functions deploy re-upserts
+// the job. With deploys more often than N (60 runs in 7 days, median gap 47 min) the daily
+// purges did not fire for 114 h (2026-12-14 -> 12-19). Same fix as refreshPlateAuctions.
+// tests/functions-scheduler-fixed-cron.test.ts keeps every `every N hours` / `every 60 minutes` out.
 export const sweepApplicationConciergeServices = onSchedule(
-  { region: 'europe-west6', schedule: 'every 24 hours', timeZone: 'Europe/Zurich', memory: '256MiB' },
+  { region: 'europe-west6', schedule: '45 0 * * *', timeZone: 'Europe/Zurich', memory: '256MiB' },
   async () => {
     try {
       const summary = await expireApplicationConciergeServices({ db: getAdminDb() });
@@ -2468,7 +2473,7 @@ export const sweepApplicationConciergeServices = onSchedule(
 export const sweepApplicationConciergePaymentReminders = onSchedule(
   {
     region: 'europe-west6',
-    schedule: 'every 60 minutes',
+    schedule: '58 * * * *',
     timeZone: 'Europe/Zurich',
     memory: '512MiB',
     timeoutSeconds: 540,
@@ -2802,7 +2807,7 @@ export const notifyConsultingDetailsSubmitted = onDocumentWritten(
 // Backstop for the paid-consultation notice above: retries a notice that
 // failed in the last 72 h (the trigger fires only once per write).
 export const sweepConsultingPaidNotices = onSchedule(
-  { region: 'europe-west6', schedule: 'every 60 minutes', timeZone: 'Europe/Zurich', memory: '256MiB' },
+  { region: 'europe-west6', schedule: '46 * * * *', timeZone: 'Europe/Zurich', memory: '256MiB' },
   async () => {
     try {
       const summary = await runConsultingPaidNoticeSweep({ db: getAdminDb() });
@@ -3155,7 +3160,7 @@ export const downloadBilingualCv = onRequest(
 
 // GDPR retention: purge applications older than the retention window, daily.
 export const purgePublisherApplications = onSchedule(
- { region: 'europe-west6', schedule: 'every 24 hours', timeZone: 'Europe/Zurich' },
+ { region: 'europe-west6', schedule: '50 0 * * *', timeZone: 'Europe/Zurich' },
  async () => {
  try {
  const deleted = await purgeOldApplications();
@@ -3326,7 +3331,7 @@ export const sendApplicationConciergeMetaPurchase = onDocumentWritten(
 
 export const purgeExpiredApplicationConciergeMetaAttribution = onSchedule(
   {
-    schedule: 'every 60 minutes',
+    schedule: '41 * * * *',
     timeZone: 'Europe/Zurich',
     region: 'europe-west6',
     memory: '256MiB',
@@ -3757,7 +3762,7 @@ export const dispatchCandidateProposalRefreshOutbox = onSchedule(
 );
 
 export const sweepApplicationConciergeEligibility = onSchedule(
-  { region: 'europe-west6', schedule: 'every 24 hours', memory: '256MiB', timeoutSeconds: 300 },
+  { region: 'europe-west6', schedule: '52 23 * * *', timeZone: 'Europe/Zurich', memory: '256MiB', timeoutSeconds: 300 },
   async () => { await purgeConciergeEligibility({ db: getAdminDb() }); },
 );
 
@@ -4134,7 +4139,7 @@ export const prepareAssistedApplicationInterview = onDocumentWritten(
 // Backstop for the trigger above (intro missed in the last 72 h) plus the
 // single 48 h "I still need your CV" reminder.
 export const sweepAssistedApplicationNotifications = onSchedule(
-  { region: 'europe-west6', schedule: 'every 60 minutes', timeZone: 'Europe/Zurich', memory: '256MiB' },
+  { region: 'europe-west6', schedule: '54 * * * *', timeZone: 'Europe/Zurich', memory: '256MiB' },
   async () => {
     try {
       const summary = await runAssistedApplicationNotificationSweep({ db: getAdminDb() });
@@ -4157,7 +4162,7 @@ export const sweepAssistedApplicationNotifications = onSchedule(
 export const sweepAssistedApplicationPaymentRecovery = onSchedule(
   {
     region: 'europe-west6',
-    schedule: 'every 60 minutes',
+    schedule: '51 * * * *',
     timeZone: 'Europe/Zurich',
     memory: '512MiB',
     timeoutSeconds: 540,
@@ -4182,7 +4187,7 @@ export const sweepAssistedApplicationPaymentRecovery = onSchedule(
 // the same application-retention window already stated in the site's privacy
 // policy; an explicit future talent-pool consent is preserved by the core job.
 export const purgeAssistedApplicationFiles = onSchedule(
-  { region: 'europe-west6', schedule: 'every 24 hours', timeZone: 'Europe/Zurich' },
+  { region: 'europe-west6', schedule: '0 1 * * *', timeZone: 'Europe/Zurich' },
   async () => {
     try {
       const result = await purgeExpiredAssistedApplicationFiles();
@@ -4202,7 +4207,7 @@ export const purgeAssistedApplicationFiles = onSchedule(
 // written by the server; this daily job only deletes records whose explicit
 // expiry is already demonstrably reached and remains retry-safe.
 export const purgeApplicationIntents = onSchedule(
-  { region: 'europe-west6', schedule: 'every 24 hours', timeZone: 'Europe/Zurich' },
+  { region: 'europe-west6', schedule: '55 0 * * *', timeZone: 'Europe/Zurich' },
   async () => {
     try {
       const result = await purgeExpiredApplicationIntents();
@@ -4222,7 +4227,7 @@ export const purgeApplicationIntents = onSchedule(
 // Retention: remind publishers whose paid ad renews within 3 days, daily.
 // Idempotent (renewalReminderSentAt) → one email per publisher per renewal.
 export const sendPublisherRenewalReminders = onSchedule(
- { region: 'europe-west6', schedule: 'every 24 hours', timeZone: 'Europe/Zurich' },
+ { region: 'europe-west6', schedule: '5 1 * * *', timeZone: 'Europe/Zurich' },
  async () => {
  try {
  const sent = await sendRenewalReminders();
@@ -4237,7 +4242,7 @@ export const sendPublisherRenewalReminders = onSchedule(
 // checkout) back to 'draft', daily. Backstop for a missed checkout.session.expired
 // webhook. Guarded + idempotent (only touches docs still pending_payment).
 export const reapPublisherPendingPayments = onSchedule(
- { region: 'europe-west6', schedule: 'every 24 hours', timeZone: 'Europe/Zurich' },
+ { region: 'europe-west6', schedule: '10 1 * * *', timeZone: 'Europe/Zurich' },
  async () => {
  try {
  const reverted = await reapStalePendingPayments();
