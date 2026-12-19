@@ -864,6 +864,20 @@ describe('failures raise one alarm and never fall back to slides', () => {
     await alarm.raise({ results: [{ kind: 'article', slotDay: '2026-12-16', reason: 'copione: x', errors: ['e1'] }] });
     expect(created).toEqual([expect.objectContaining({ title: 'Robot social: video explainer non generato', exactTitle: true })]);
   });
+
+  it('tells the workflow alarm=raised only for an issue really written', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-output-'));
+    const output = path.join(dir, 'out');
+    const raise = async (persisted: boolean) => createAlarm({
+      env: { GITHUB_OUTPUT: output } as never,
+      log: () => {},
+      load: async () => ({ createGithubIssue: async () => ({ persisted }), resolveGithubIssue: vi.fn() }),
+    }).raise({ results: [{ kind: 'job', slotDay: '2026-12-18', reason: 'video: x', errors: [] }] });
+    await raise(false);
+    expect(fs.existsSync(output) ? fs.readFileSync(output, 'utf8') : '').toBe('');
+    await raise(true);
+    expect(fs.readFileSync(output, 'utf8')).toBe('alarm=raised\n');
+  });
 });
 
 describe('invocation and kit loading', () => {

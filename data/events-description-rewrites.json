@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-19T17:35:52.689Z",
+  "generatedAt": "2026-12-19T18:29:14.669Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -972,6 +972,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-04T07:32:31.451Z"
     },
+    "fr-agenda:concert-annuel-de-la-fanfare-de-la-police-cantonale::03e2456892d2f283e3cd9994e5a44f530a160938281bbd08e9fad327b7d2b23e": {
+      "id": "fr-agenda:concert-annuel-de-la-fanfare-de-la-police-cantonale",
+      "sourceDescriptionHash": "03e2456892d2f283e3cd9994e5a44f530a160938281bbd08e9fad327b7d2b23e",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Riaz; cantone: FR; categoria: Spectacle - concert; organizzatore: Fanfare de la Police cantonale Fribourg; data: 2027-01-17; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Riaz; cantone: FR; categoria: Spectacle - concert; organizzatore: Fanfare de la Police cantonale Fribourg; data: 2027-01-17; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Riaz; canton: FR; category: Spectacle - concert; organiser: Fanfare de la Police cantonale Fribourg; date: 2027-01-17; time: 17:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Riaz; kanton: FR; kategorie: Spectacle - concert; veranstalter: Fanfare de la Police cantonale Fribourg; datum: 2027-01-17; uhrzeit: 17:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Riaz; canton: FR; catégorie: Spectacle - concert; organisateur: Fanfare de la Police cantonale Fribourg; date: 2027-01-17; heure: 17:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T18:16:25.001Z"
+    },
     "fr-agenda:concert-de-noel-de-la-petite-bande-1::00f09d89228a3442d97ba0d40200c34d0e5df795d9e3c7498dbc43e0498cab9f": {
       "id": "fr-agenda:concert-de-noel-de-la-petite-bande-1",
       "sourceDescriptionHash": "00f09d89228a3442d97ba0d40200c34d0e5df795d9e3c7498dbc43e0498cab9f",
@@ -1839,6 +1853,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-19T12:45:08.795Z"
+    },
+    "fr-agenda:lunch-concert-opale-trio-0::79d4326e6c04b9cc4bc66814f4aba9b577e39176457632eddbc1b46309438052": {
+      "id": "fr-agenda:lunch-concert-opale-trio-0",
+      "sourceDescriptionHash": "79d4326e6c04b9cc4bc66814f4aba9b577e39176457632eddbc1b46309438052",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Fribourg; cantone: FR; categoria: Spectacle - concert; organizzatore: Bibliothèque cantonale et universitaire; data: 2027-02-13; ora: 11:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Fribourg; cantone: FR; categoria: Spectacle - concert; organizzatore: Bibliothèque cantonale et universitaire; data: 2027-02-13; ora: 11:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Fribourg; canton: FR; category: Spectacle - concert; organiser: Bibliothèque cantonale et universitaire; date: 2027-02-13; time: 11:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Fribourg; kanton: FR; kategorie: Spectacle - concert; veranstalter: Bibliothèque cantonale et universitaire; datum: 2027-02-13; uhrzeit: 11:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Fribourg; canton: FR; catégorie: Spectacle - concert; organisateur: Bibliothèque cantonale et universitaire; date: 2027-02-13; heure: 11:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T18:16:25.021Z"
     },
     "fr-agenda:lunch-concert-opale-trio::79d4326e6c04b9cc4bc66814f4aba9b577e39176457632eddbc1b46309438052": {
       "id": "fr-agenda:lunch-concert-opale-trio",
@@ -22420,6 +22448,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-09T23:15:06.673Z"
     },
+    "ge-agenda:rencontre-louise-desnos::2661c68e89159acf6351bdd8cdcfee073bd66af16ac9c50f5acec33e999364de": {
+      "id": "ge-agenda:rencontre-louise-desnos",
+      "sourceDescriptionHash": "2661c68e89159acf6351bdd8cdcfee073bd66af16ac9c50f5acec33e999364de",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Genève; cantone: GE; categoria: Conférence - Rencontre; data: 2027-01-08. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Genève; cantone: GE; categoria: Conférence - Rencontre; data: 2027-01-08. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: municipality: Genève; canton: GE; category: Conférence - Rencontre; date: 2027-01-08. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: gemeinde: Genève; kanton: GE; kategorie: Conférence - Rencontre; datum: 2027-01-08. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : commune: Genève; canton: GE; catégorie: Conférence - Rencontre; date: 2027-01-08. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T18:16:24.992Z"
+    },
     "ge-agenda:rencontre-monde-velo-film-bernard::51b2ca6073718fdd6dd74ea7549143812b81c809332fdab7b19a3941a1a3218d": {
       "id": "ge-agenda:rencontre-monde-velo-film-bernard",
       "sourceDescriptionHash": "51b2ca6073718fdd6dd74ea7549143812b81c809332fdab7b19a3941a1a3218d",
@@ -30427,6 +30469,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T17:24:54.559Z"
+    },
+    "guidle:A2MA8Fg::29329dcc731c54d0d099c2771eab35a165761f3a270789ac1dbf631769034a49": {
+      "id": "guidle:A2MA8Fg",
+      "sourceDescriptionHash": "29329dcc731c54d0d099c2771eab35a165761f3a270789ac1dbf631769034a49",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Halle Omnisport Saint-Léonard; comune: Fribourg; cantone: FR; categoria: Basket; data: 2027-03-20; ora: 19:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Halle Omnisport Saint-Léonard; comune: Fribourg; cantone: FR; categoria: Basket; data: 2027-03-20; ora: 19:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Halle Omnisport Saint-Léonard; municipality: Fribourg; canton: FR; category: Basket; date: 2027-03-20; time: 19:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Halle Omnisport Saint-Léonard; gemeinde: Fribourg; kanton: FR; kategorie: Basket; datum: 2027-03-20; uhrzeit: 19:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Halle Omnisport Saint-Léonard; commune: Fribourg; canton: FR; catégorie: Basket; date: 2027-03-20; heure: 19:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T18:16:25.053Z"
     },
     "guidle:A2ma8sR::a3609222d84e81e0f84c340632e51325ab9ae563f6c471ab401d9ead05c0f58b": {
       "id": "guidle:A2ma8sR",
@@ -44259,6 +44315,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-27T17:38:38.615Z"
+    },
+    "guidle:Ac7U14t::773d48e85d38cdff49d05702a82b329997dbf0565c99a203c4ea41c333e46f5e": {
+      "id": "guidle:Ac7U14t",
+      "sourceDescriptionHash": "773d48e85d38cdff49d05702a82b329997dbf0565c99a203c4ea41c333e46f5e",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: cantone: GL; categoria: Fitness danza / ritmo; data: 2027-03-06; ora: 09:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: cantone: GL; categoria: Fitness danza / ritmo; data: 2027-03-06; ora: 09:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: canton: GL; category: Fitness danza / ritmo; date: 2027-03-06; time: 09:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: kanton: GL; kategorie: Fitness danza / ritmo; datum: 2027-03-06; uhrzeit: 09:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : canton: GL; catégorie: Fitness danza / ritmo; date: 2027-03-06; heure: 09:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T18:16:25.045Z"
     },
     "guidle:AC8ATi5::b5fc408bc64beb943857a0f8c001669ff4347ef4cf8b102bb345a1ec0c5bbee5": {
       "id": "guidle:AC8ATi5",
@@ -64532,6 +64602,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T07:19:13.712Z"
     },
+    "guidle:AkNvwtC::bddd913ea83115560366168213dd9476c424d7fdcd8a24aeb284855bd34a163c": {
+      "id": "guidle:AkNvwtC",
+      "sourceDescriptionHash": "bddd913ea83115560366168213dd9476c424d7fdcd8a24aeb284855bd34a163c",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Centre sportif de la Vallée de; comune: Lausanne; cantone: VD; categoria: Basket; data: 2027-04-13; ora: 19:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Centre sportif de la Vallée de; comune: Lausanne; cantone: VD; categoria: Basket; data: 2027-04-13; ora: 19:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Centre sportif de la Vallée de; municipality: Lausanne; canton: VD; category: Basket; date: 2027-04-13; time: 19:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Centre sportif de la Vallée de; gemeinde: Lausanne; kanton: VD; kategorie: Basket; datum: 2027-04-13; uhrzeit: 19:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Centre sportif de la Vallée de; commune: Lausanne; canton: VD; catégorie: Basket; date: 2027-04-13; heure: 19:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T18:16:46.800Z"
+    },
     "guidle:Akp47SS::fd8f4395ae646a004ea361f563b7df56266eb69e4e2e6f0ce47bade7ed94c053": {
       "id": "guidle:Akp47SS",
       "sourceDescriptionHash": "fd8f4395ae646a004ea361f563b7df56266eb69e4e2e6f0ce47bade7ed94c053",
@@ -76796,6 +76880,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T00:15:10.685Z"
     },
+    "guidle:Arc8dUF::f99ba859f0f79d86a7ddba708830e210ece43bca3c0f19070f46b1bb5dc85621": {
+      "id": "guidle:Arc8dUF",
+      "sourceDescriptionHash": "f99ba859f0f79d86a7ddba708830e210ece43bca3c0f19070f46b1bb5dc85621",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Halle Omnisport Saint-Léonard; comune: Fribourg; cantone: FR; categoria: Basket; data: 2027-03-06; ora: 19:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Halle Omnisport Saint-Léonard; comune: Fribourg; cantone: FR; categoria: Basket; data: 2027-03-06; ora: 19:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Halle Omnisport Saint-Léonard; municipality: Fribourg; canton: FR; category: Basket; date: 2027-03-06; time: 19:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Halle Omnisport Saint-Léonard; gemeinde: Fribourg; kanton: FR; kategorie: Basket; datum: 2027-03-06; uhrzeit: 19:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Halle Omnisport Saint-Léonard; commune: Fribourg; canton: FR; catégorie: Basket; date: 2027-03-06; heure: 19:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T18:16:46.778Z"
+    },
     "guidle:ArCBAeA::33240beb8030e56a8287a0b77a08db6c0d6ce7cf26822ae96ad367f2e2f226de": {
       "id": "guidle:ArCBAeA",
       "sourceDescriptionHash": "33240beb8030e56a8287a0b77a08db6c0d6ce7cf26822ae96ad367f2e2f226de",
@@ -77005,6 +77103,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-28T18:28:56.980Z"
+    },
+    "guidle:ARE8vAf::fe7ebafca31e18adb7082fc63ca2d5cbd70c37b8ba312478699a75e93cfe8684": {
+      "id": "guidle:ARE8vAf",
+      "sourceDescriptionHash": "fe7ebafca31e18adb7082fc63ca2d5cbd70c37b8ba312478699a75e93cfe8684",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Salle du Midi; comune: Martigny; cantone: VS; categoria: Basket; data: 2027-02-27; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Salle du Midi; comune: Martigny; cantone: VS; categoria: Basket; data: 2027-02-27; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Salle du Midi; municipality: Martigny; canton: VS; category: Basket; date: 2027-02-27; time: 17:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Salle du Midi; gemeinde: Martigny; kanton: VS; kategorie: Basket; datum: 2027-02-27; uhrzeit: 17:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Salle du Midi; commune: Martigny; canton: VS; catégorie: Basket; date: 2027-02-27; heure: 17:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T18:16:53.760Z"
     },
     "guidle:AreBuFv::677bdf98f57fbc5fa2cd8825b10fe5238ee1f5c121b5587e9ae4ba2c36f34983": {
       "id": "guidle:AreBuFv",
@@ -87408,6 +87520,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T08:31:08.109Z"
     },
+    "guidle:AVH4ipC::b936deb3d240e17e7078eed2fb94b5c720596994ae2ca564df9aabf11c391867": {
+      "id": "guidle:AVH4ipC",
+      "sourceDescriptionHash": "b936deb3d240e17e7078eed2fb94b5c720596994ae2ca564df9aabf11c391867",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Sporthalle; comune: Birsfelden; cantone: BL; categoria: Basket; data: 2027-04-14; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Sporthalle; comune: Birsfelden; cantone: BL; categoria: Basket; data: 2027-04-14; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Sporthalle; municipality: Birsfelden; canton: BL; category: Basket; date: 2027-04-14; time: 20:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Sporthalle; gemeinde: Birsfelden; kanton: BL; kategorie: Basket; datum: 2027-04-14; uhrzeit: 20:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Sporthalle; commune: Birsfelden; canton: BL; catégorie: Basket; date: 2027-04-14; heure: 20:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T18:16:46.810Z"
+    },
     "guidle:AvHCWS9::3f9c497146a5f57bbe796a96c532adf4c51edab3a362b0f85e12cf2c8bd77f42": {
       "id": "guidle:AvHCWS9",
       "sourceDescriptionHash": "3f9c497146a5f57bbe796a96c532adf4c51edab3a362b0f85e12cf2c8bd77f42",
@@ -87799,6 +87925,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-08T18:17:31.363Z"
+    },
+    "guidle:AVmPLeM::acd8e6a7fe078ddc7a567ca230e8a62d30d831e6c5a76dad506fae1a63c4859b": {
+      "id": "guidle:AVmPLeM",
+      "sourceDescriptionHash": "acd8e6a7fe078ddc7a567ca230e8a62d30d831e6c5a76dad506fae1a63c4859b",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Salle du Midi; comune: Martigny; cantone: VS; categoria: Basket; data: 2027-03-13; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Salle du Midi; comune: Martigny; cantone: VS; categoria: Basket; data: 2027-03-13; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Salle du Midi; municipality: Martigny; canton: VS; category: Basket; date: 2027-03-13; time: 17:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Salle du Midi; gemeinde: Martigny; kanton: VS; kategorie: Basket; datum: 2027-03-13; uhrzeit: 17:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Salle du Midi; commune: Martigny; canton: VS; catégorie: Basket; date: 2027-03-13; heure: 17:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T18:16:46.789Z"
     },
     "guidle:AVmUpy5::5bea323ac8276ff58032f33d1d1302c10220128e174c80f31af5116b8cedbf8d": {
       "id": "guidle:AVmUpy5",
@@ -90991,6 +91131,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T07:34:13.714Z"
+    },
+    "guidle:AwXmTVr::61ccec0bef2c1339ecf523ffd9c66e6874c5d562ecb3e1b017613a1895ff12c2": {
+      "id": "guidle:AwXmTVr",
+      "sourceDescriptionHash": "61ccec0bef2c1339ecf523ffd9c66e6874c5d562ecb3e1b017613a1895ff12c2",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Berufsfachschule; comune: Uster; cantone: ZH; categoria: Basket; data: 2027-03-07; ora: 14:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Berufsfachschule; comune: Uster; cantone: ZH; categoria: Basket; data: 2027-03-07; ora: 14:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Berufsfachschule; municipality: Uster; canton: ZH; category: Basket; date: 2027-03-07; time: 14:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Berufsfachschule; gemeinde: Uster; kanton: ZH; kategorie: Basket; datum: 2027-03-07; uhrzeit: 14:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Berufsfachschule; commune: Uster; canton: ZH; catégorie: Basket; date: 2027-03-07; heure: 14:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T18:16:53.777Z"
     },
     "guidle:AWYVPBu::9f842ad37c103ab7c5d9628926eb49cb40f939742b94595010dc999cfd3bb5fe": {
       "id": "guidle:AWYVPBu",
@@ -97334,6 +97488,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-25T22:07:03.998Z"
     },
+    "guidle:AZvXkdP::2b04ac082baf285315f0f8453ed7391958762db7de598f31927562a113157e6b": {
+      "id": "guidle:AZvXkdP",
+      "sourceDescriptionHash": "2b04ac082baf285315f0f8453ed7391958762db7de598f31927562a113157e6b",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Ebnet Saal; comune: Martigny; cantone: VS; categoria: Basket; data: 2027-03-06; ora: 14:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Ebnet Saal; comune: Martigny; cantone: VS; categoria: Basket; data: 2027-03-06; ora: 14:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Ebnet Saal; municipality: Martigny; canton: VS; category: Basket; date: 2027-03-06; time: 14:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Ebnet Saal; gemeinde: Martigny; kanton: VS; kategorie: Basket; datum: 2027-03-06; uhrzeit: 14:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Ebnet Saal; commune: Martigny; canton: VS; catégorie: Basket; date: 2027-03-06; heure: 14:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T18:16:25.029Z"
+    },
     "guidle:AZWtQay::04fae7338c2d28fe139b1fdaa733b5cbff0737c1cedf2b5197a9708f259d2c64": {
       "id": "guidle:AZWtQay",
       "sourceDescriptionHash": "04fae7338c2d28fe139b1fdaa733b5cbff0737c1cedf2b5197a9708f259d2c64",
@@ -98594,6 +98762,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-13T04:18:03.546Z"
     },
+    "lu-stadt-agenda:7694329::b6133a698317df676e7b25bd0ae9f00cf9a7aef222171fe5566253d8165837f0": {
+      "id": "lu-stadt-agenda:7694329",
+      "sourceDescriptionHash": "b6133a698317df676e7b25bd0ae9f00cf9a7aef222171fe5566253d8165837f0",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Sursee; cantone: LU; data: 2027-01-22; ora: 08:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Sursee; cantone: LU; data: 2027-01-22; ora: 08:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: municipality: Sursee; canton: LU; date: 2027-01-22; time: 08:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: gemeinde: Sursee; kanton: LU; datum: 2027-01-22; uhrzeit: 08:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : commune: Sursee; canton: LU; date: 2027-01-22; heure: 08:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T18:16:25.013Z"
+    },
     "lu-stadt-agenda:7723786::0dd322ce64875aebb2f97f6df01a19efe2faef9c28d1bbf062d8fda0e367fd11": {
       "id": "lu-stadt-agenda:7723786",
       "sourceDescriptionHash": "0dd322ce64875aebb2f97f6df01a19efe2faef9c28d1bbf062d8fda0e367fd11",
@@ -98761,6 +98943,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-17T22:16:19.175Z"
+    },
+    "lu-stadt-agenda:7827472::a42ef2607441b62439653908d4d78e17c6199cb11808d07582ee06a58efa7224": {
+      "id": "lu-stadt-agenda:7827472",
+      "sourceDescriptionHash": "a42ef2607441b62439653908d4d78e17c6199cb11808d07582ee06a58efa7224",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: cantone: LU; data: 2027-01-19; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: cantone: LU; data: 2027-01-19; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: canton: LU; date: 2027-01-19; time: 18:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: kanton: LU; datum: 2027-01-19; uhrzeit: 18:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : canton: LU; date: 2027-01-19; heure: 18:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T18:16:25.007Z"
     },
     "lu-stadt-agenda:7835062::56be13617f05169a3f02babde433c1aabb867ef2efc0ad53c3bae243d8099fc5": {
       "id": "lu-stadt-agenda:7835062",
@@ -236452,6 +236648,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-16T08:18:15.880Z"
     },
+    "tio-agenda:65439::7707e6dd624e649b789427c8318e8eaa04da4fccc849d844a48b282862d656b0": {
+      "id": "tio-agenda:65439",
+      "sourceDescriptionHash": "7707e6dd624e649b789427c8318e8eaa04da4fccc849d844a48b282862d656b0",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: GranRex; comune: Locarno; cantone: TI; categoria: cinema; data: 2027-01-08; ora: 20:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: GranRex; comune: Locarno; cantone: TI; categoria: cinema; data: 2027-01-08; ora: 20:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: GranRex; municipality: Locarno; canton: TI; category: cinema; date: 2027-01-08; time: 20:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: GranRex; gemeinde: Locarno; kanton: TI; kategorie: cinema; datum: 2027-01-08; uhrzeit: 20:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: GranRex; commune: Locarno; canton: TI; catégorie: cinema; date: 2027-01-08; heure: 20:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T18:16:53.721Z"
+    },
     "tio-agenda:65447::a6dd75fb53aaf2605db95880dd01de38a716f61d742505477d9298a76ad75a0f": {
       "id": "tio-agenda:65447",
       "sourceDescriptionHash": "a6dd75fb53aaf2605db95880dd01de38a716f61d742505477d9298a76ad75a0f",
@@ -236694,15 +236904,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "fr-agenda:concert-annuel-de-la-fanfare-de-la-police-cantonale::03e2456892d2f283e3cd9994e5a44f530a160938281bbd08e9fad327b7d2b23e": {
-      "id": "fr-agenda:concert-annuel-de-la-fanfare-de-la-police-cantonale",
-      "sourceDescriptionHash": "03e2456892d2f283e3cd9994e5a44f530a160938281bbd08e9fad327b7d2b23e",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:22:38.123Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "fr-agenda:des-vides-a-remplir-atelier-creatif-avec-marinka-limat-et-denis-roueche::3d41787b1b09239dc09b147a8e53fb8792bdfe749ee1bd820942fa6240aa7431": {
       "id": "fr-agenda:des-vides-a-remplir-atelier-creatif-avec-marinka-limat-et-denis-roueche",
       "sourceDescriptionHash": "3d41787b1b09239dc09b147a8e53fb8792bdfe749ee1bd820942fa6240aa7431",
@@ -236733,9 +236934,9 @@
     "fr-agenda:giuliano-musio-literarische-begegnung::89ee5d0ae3830ecec3120f084747371ff393c7aa2f0aee2572d3ed4e0a98facd": {
       "id": "fr-agenda:giuliano-musio-literarische-begegnung",
       "sourceDescriptionHash": "89ee5d0ae3830ecec3120f084747371ff393c7aa2f0aee2572d3ed4e0a98facd",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T15:22:08.775Z",
+      "code": "sentence-count",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T18:23:22.424Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -236743,8 +236944,8 @@
       "id": "fr-agenda:la-memoire-paysanne-en-image",
       "sourceDescriptionHash": "111d3d83b0fb64cf10bd1583b7bd26049bc239c811992076a6deae2a9b127212",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T15:20:15.660Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T18:18:23.603Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -236817,15 +237018,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T13:37:55.885Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "fr-agenda:lunch-concert-opale-trio-0::79d4326e6c04b9cc4bc66814f4aba9b577e39176457632eddbc1b46309438052": {
-      "id": "fr-agenda:lunch-concert-opale-trio-0",
-      "sourceDescriptionHash": "79d4326e6c04b9cc4bc66814f4aba9b577e39176457632eddbc1b46309438052",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:29:18.563Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237342,15 +237534,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:rencontre-louise-desnos::2661c68e89159acf6351bdd8cdcfee073bd66af16ac9c50f5acec33e999364de": {
-      "id": "ge-agenda:rencontre-louise-desnos",
-      "sourceDescriptionHash": "2661c68e89159acf6351bdd8cdcfee073bd66af16ac9c50f5acec33e999364de",
-      "code": "source-ngram-8",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:23:41.062Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:requiem-mozart-orchestre-concertus-dirige-matthieu-schweyer-alida-barbasini-young-daniel-duri-seong::7baeeb9e8d73357a1d84c3cf6f6d5d0aac45e2a40719168089daa4ed88f4c543": {
       "id": "ge-agenda:requiem-mozart-orchestre-concertus-dirige-matthieu-schweyer-alida-barbasini-young-daniel-duri-seong",
       "sourceDescriptionHash": "7baeeb9e8d73357a1d84c3cf6f6d5d0aac45e2a40719168089daa4ed88f4c543",
@@ -237618,15 +237801,6 @@
       "code": "source-ngram-8",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-23T18:21:05.155Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:A2MA8Fg::29329dcc731c54d0d099c2771eab35a165761f3a270789ac1dbf631769034a49": {
-      "id": "guidle:A2MA8Fg",
-      "sourceDescriptionHash": "29329dcc731c54d0d099c2771eab35a165761f3a270789ac1dbf631769034a49",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:26:39.738Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238287,15 +238461,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:Ac7U14t::773d48e85d38cdff49d05702a82b329997dbf0565c99a203c4ea41c333e46f5e": {
-      "id": "guidle:Ac7U14t",
-      "sourceDescriptionHash": "773d48e85d38cdff49d05702a82b329997dbf0565c99a203c4ea41c333e46f5e",
-      "code": "new-number",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:27:39.022Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:Ac9rKrA::c974b8cea24978b732867dbe0456ddf51db05b80119f139f9d2642822b9a92f5": {
       "id": "guidle:Ac9rKrA",
       "sourceDescriptionHash": "c974b8cea24978b732867dbe0456ddf51db05b80119f139f9d2642822b9a92f5",
@@ -238470,9 +238635,9 @@
     "guidle:ADhEWGQ::f4767f4f4518c1b8d199f37a81461346f849a78a74bb3666e1f67fd1b865daa1": {
       "id": "guidle:ADhEWGQ",
       "sourceDescriptionHash": "f4767f4f4518c1b8d199f37a81461346f849a78a74bb3666e1f67fd1b865daa1",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T15:21:04.983Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T18:19:09.497Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -239232,15 +239397,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AkNvwtC::bddd913ea83115560366168213dd9476c424d7fdcd8a24aeb284855bd34a163c": {
-      "id": "guidle:AkNvwtC",
-      "sourceDescriptionHash": "bddd913ea83115560366168213dd9476c424d7fdcd8a24aeb284855bd34a163c",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:29:25.534Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AKq156H::f3e9b16e3359538c6478fa4adbfea51bebc7cf90bac16058b6ee5eb599d7b0a8": {
       "id": "guidle:AKq156H",
       "sourceDescriptionHash": "f3e9b16e3359538c6478fa4adbfea51bebc7cf90bac16058b6ee5eb599d7b0a8",
@@ -239875,8 +240031,8 @@
       "id": "guidle:ApyK5K3",
       "sourceDescriptionHash": "58d3a814e44ded959b861912c32989909dd8fe2caa7057a61fc1aa953d123526",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T15:23:14.746Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T18:24:04.518Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240021,24 +240177,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-10T13:45:46.930Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:Arc8dUF::f99ba859f0f79d86a7ddba708830e210ece43bca3c0f19070f46b1bb5dc85621": {
-      "id": "guidle:Arc8dUF",
-      "sourceDescriptionHash": "f99ba859f0f79d86a7ddba708830e210ece43bca3c0f19070f46b1bb5dc85621",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:24:20.438Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:ARE8vAf::fe7ebafca31e18adb7082fc63ca2d5cbd70c37b8ba312478699a75e93cfe8684": {
-      "id": "guidle:ARE8vAf",
-      "sourceDescriptionHash": "fe7ebafca31e18adb7082fc63ca2d5cbd70c37b8ba312478699a75e93cfe8684",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:26:43.412Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240325,8 +240463,8 @@
       "id": "guidle:AtGkgmX",
       "sourceDescriptionHash": "205501b359c451f248367d0c4964d19b790ec3da3765600b86f1c92b11b3c6d9",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T15:20:05.770Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T18:20:34.086Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240609,30 +240747,12 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AVH4ipC::b936deb3d240e17e7078eed2fb94b5c720596994ae2ca564df9aabf11c391867": {
-      "id": "guidle:AVH4ipC",
-      "sourceDescriptionHash": "b936deb3d240e17e7078eed2fb94b5c720596994ae2ca564df9aabf11c391867",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:28:42.828Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AvjfgKJ::d95edaa1d05ab3454c0b99cb82c00c2f3bf59ea12064e1dbb7e53a49394f42e6": {
       "id": "guidle:AvjfgKJ",
       "sourceDescriptionHash": "d95edaa1d05ab3454c0b99cb82c00c2f3bf59ea12064e1dbb7e53a49394f42e6",
       "code": "new-number",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-14T01:19:30.594Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AVmPLeM::acd8e6a7fe078ddc7a567ca230e8a62d30d831e6c5a76dad506fae1a63c4859b": {
-      "id": "guidle:AVmPLeM",
-      "sourceDescriptionHash": "acd8e6a7fe078ddc7a567ca230e8a62d30d831e6c5a76dad506fae1a63c4859b",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:23:45.263Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240813,15 +240933,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-19T23:21:20.483Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AwXmTVr::61ccec0bef2c1339ecf523ffd9c66e6874c5d562ecb3e1b017613a1895ff12c2": {
-      "id": "guidle:AwXmTVr",
-      "sourceDescriptionHash": "61ccec0bef2c1339ecf523ffd9c66e6874c5d562ecb3e1b017613a1895ff12c2",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:25:38.961Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241171,8 +241282,8 @@
       "id": "guidle:AYrnVXy",
       "sourceDescriptionHash": "71b0ebd2776e3a15758ebfd385290e98e9bb8210ff4453e12e28da7c6f5a5d54",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T15:19:19.368Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T18:19:43.379Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241239,15 +241350,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AZvXkdP::2b04ac082baf285315f0f8453ed7391958762db7de598f31927562a113157e6b": {
-      "id": "guidle:AZvXkdP",
-      "sourceDescriptionHash": "2b04ac082baf285315f0f8453ed7391958762db7de598f31927562a113157e6b",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:28:26.073Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AZWNMNU::59d443f1650af638242bbbcac01c4b7edca10ee478d143175cac2f9fe09b8177": {
       "id": "guidle:AZWNMNU",
       "sourceDescriptionHash": "59d443f1650af638242bbbcac01c4b7edca10ee478d143175cac2f9fe09b8177",
@@ -241293,30 +241395,12 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "lu-stadt-agenda:7694329::b6133a698317df676e7b25bd0ae9f00cf9a7aef222171fe5566253d8165837f0": {
-      "id": "lu-stadt-agenda:7694329",
-      "sourceDescriptionHash": "b6133a698317df676e7b25bd0ae9f00cf9a7aef222171fe5566253d8165837f0",
-      "code": "new-number",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:20:29.583Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "lu-stadt-agenda:7723786::b577b6c95f71dc25098879098cdb7b7fcc858615f229c388a332c0b0cdb49630": {
       "id": "lu-stadt-agenda:7723786",
       "sourceDescriptionHash": "b577b6c95f71dc25098879098cdb7b7fcc858615f229c388a332c0b0cdb49630",
       "code": "new-date-or-price",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-10T11:32:28.817Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "lu-stadt-agenda:7827472::a42ef2607441b62439653908d4d78e17c6199cb11808d07582ee06a58efa7224": {
-      "id": "lu-stadt-agenda:7827472",
-      "sourceDescriptionHash": "a42ef2607441b62439653908d4d78e17c6199cb11808d07582ee06a58efa7224",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:21:30.781Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246609,15 +246693,6 @@
       "code": "new-number",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-26T09:47:41.496Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65439::7707e6dd624e649b789427c8318e8eaa04da4fccc849d844a48b282862d656b0": {
-      "id": "tio-agenda:65439",
-      "sourceDescriptionHash": "7707e6dd624e649b789427c8318e8eaa04da4fccc849d844a48b282862d656b0",
-      "code": "new-number",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:23:38.959Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }

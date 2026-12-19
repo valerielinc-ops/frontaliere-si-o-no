@@ -290,6 +290,41 @@ export function planCadence(events, { from, to, gap = 3.2 }) {
   return { worstGapSec: round(worst, 2), ok: worst <= gap, majorEvents: t.length, perMajorSec: round((to - from) / Math.max(1, t.length), 2) };
 }
 
+/**
+ * One line with the measure and the limit of every blocking check that has a number, passed or not: the
+ * log of a green run says how close each check came to its limit (19-12: the job video passed its hook
+ * check at 1.00 s with a limit of 1, after failing it at 1.07 s in the morning). Information only: no
+ * limit is read from here.
+ */
+export function qaMargins(checks) {
+  const by = new Map(checks.map((c) => [c.name, c]));
+  const parts = [];
+  const hook = by.get('gancio: movimento nei primi 6 s');
+  if (hook) parts.push(`gancio ${hook.maxStaticSec}/${LIMITS.hookStaticMaxSec} s`);
+  const card = by.get('card: movimento e riempimento');
+  if (card) parts.push(`card ${card.maxStaticSec}/${LIMITS.cardStaticMaxSec} s (vuota ${card.maxBlankSec}/${LIMITS.cardBlankMaxSec} s)`);
+  const asr = by.get('ritrascrizione');
+  if (asr && Number.isFinite(asr.coverage)) {
+    const primary = Number.isFinite(asr.coveragePrimary) && asr.coverageSecond !== undefined ? `, primo motore ${round(asr.coveragePrimary * 100, 1)}%` : '';
+    parts.push(`ritrascrizione ${round(asr.coverage * 100, 1)}%/${LIMITS.asrMinCoverage * 100}%${primary}`);
+  }
+  const numbers = by.get('numeri parlati = copione (trascrizione)');
+  if (numbers && Number.isFinite(numbers.expected)) {
+    const missed = numbers.failed?.length ?? 0;
+    parts.push(`numeri ${numbers.expected - missed}/${numbers.expected}${numbers.recovered ? ` (${numbers.recovered} alla seconda trascrizione)` : ''}`);
+  }
+  const loud = by.get('loudness');
+  if (loud && Number.isFinite(loud.integratedLufs)) parts.push(`loudness ${round(loud.integratedLufs, 1)} LUFS (${LIMITS.lufs.target} ±${LIMITS.lufs.tolerance})`);
+  if (loud && Number.isFinite(loud.truePeakDb)) parts.push(`picco ${round(loud.truePeakDb, 1)}/${LIMITS.truePeakMaxDb} dBTP`);
+  const uniform = by.get('fotogrammi neri/uniformi');
+  if (uniform && Number.isFinite(uniform.worstSec)) parts.push(`uniformi ${round(uniform.worstSec, 2)}/${LIMITS.uniformFrameMaxSec} s`);
+  const flashes = by.get('lampeggi');
+  if (flashes && Number.isFinite(flashes.worst)) parts.push(`lampeggi ${flashes.worst}/${LIMITS.flashesPerSecMax * 2}`);
+  const duration = by.get('durata');
+  if (duration && Number.isFinite(duration.value)) parts.push(`durata ${round(duration.value, 2)} s (${LIMITS.durationSec.min}-${LIMITS.durationSec.max})`);
+  return parts.join(', ');
+}
+
 export function summarize(checks) {
   const failed = checks.filter((c) => !c.ok && !c.advisory);
   return { ok: failed.length === 0, failed: failed.map((c) => c.name), checks };

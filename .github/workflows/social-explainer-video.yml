@@ -9,7 +9,9 @@ run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.loop_clock != '
 #
 # CADENCE — the external loop clock entry site-social-video-cadence runs
 # daily at 08:25 UTC: border + article on Monday, article + job otherwise.
-# The entry site-social-video-recover retries missed content at 12:40 UTC.
+# The entry site-social-video-before-window retries missed content at 09:30
+# UTC, before the robot's 11:30 Zurich window, and site-social-video-recover
+# once more at 12:40 UTC, before the 18:30 window.
 # The three native crons remain an idempotent safety net. The Monday 07:05
 # cron builds only the border, and each pass skips queued or published content.
 #
@@ -268,6 +270,18 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+      # The QA report of every video (each check with its measure), live runs
+      # included: a check that passes close to its limit is visible after the fact.
+      - name: Upload the QA reports
+        if: always() && env.SOCIAL_EXPLAINER_RUN == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: social-explainer-qa-${{ github.run_id }}
+          path: ${{ runner.temp }}/social-explainer/*/*-qa.json
+          retention-days: 30
+          if-no-files-found: ignore
+
       # The queue entries are written by the build step; this commit is the
       # only publication point. Both platforms' queues travel in ONE commit.
       - name: Commit the queue entries
@@ -305,11 +319,15 @@ jobs:
           exit 1
 
       # The build step raises the alarm itself, with the contents and the failed
-      # checks. A live run that breaks ANYWHERE ELSE (kit or ffmpeg install, the jobs
-      # dataset, the queue commit and push) never reaches that code, or reaches it
-      # and then loses the queue entries: same stable title, so one issue, deduplicated.
+      # checks, and says so in its output `alarm=raised`. A live run that breaks
+      # ANYWHERE ELSE (kit or ffmpeg install, the jobs dataset, a crash of the build
+      # before its alarm, the queue commit and push) never reaches that code, or
+      # reaches it and then loses the queue entries: same stable title, so one
+      # issue, deduplicated. `steps.build.outcome == 'failure'` on its own too:
+      # under continue-on-error a failed build leaves the job green until the
+      # "Fail the run" step, and this condition must not depend on that order.
       - name: Raise the alarm when the run failed outside the build
-        if: failure() && env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_LIVE == 'true' && steps.build.outcome != 'failure'
+        if: (failure() || steps.build.outcome == 'failure') && env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_LIVE == 'true' && steps.build.outputs.alarm != 'raised'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

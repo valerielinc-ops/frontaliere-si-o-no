@@ -181,7 +181,7 @@ beforeEach(() => {
 describe('purgeExpiredAssistedApplicationFiles', () => {
   it('is wired to a daily Cloud Scheduler function', () => {
     expect(functionsIndexSource).toContain("export const purgeAssistedApplicationFiles = onSchedule(");
-    expect(functionsIndexSource).toContain("schedule: 'every 24 hours'");
+    expect(functionsIndexSource).toMatch(/export const purgeAssistedApplicationFiles = onSchedule\(\s*\{[^}]*schedule: '\d+ \d+ \* \* \*'/);
     expect(functionsIndexSource).toContain('purgeExpiredAssistedApplicationFiles()');
   });
 
