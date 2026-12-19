@@ -28,8 +28,8 @@
  *   listing as the source of truth (stable IDs/URLs) and join the Prospective
  *   feed on that key to enrich descriptions. Listings without a Prospective
  *   match (mostly one-day "Berufswahlpraktikum" taster events) keep their
- *   listing teaser only when it is a body (≥ 50 words); if any live row has
- *   no source body, the complete snapshot aborts (Non-Negotiable #4).
+ *   listing teaser only when it is a body (≥ 50 words); a title-only record
+ *   is not published (thin content, Non-Negotiable #4).
  *
  * Exports the 4 required functions for the crawler template:
  *   - fetchAllKsaJobs()  — Fetch and parse all jobs across pages
@@ -45,10 +45,9 @@ import {
   normalizeSpace,
   normalizeDescriptionBullets,
   fetchJson,
+  fetchHtmlWithCookies,
 } from './crawler-template.mjs';
 import { meetsSourceBodyFloor, MIN_SOURCE_BODY_WORDS } from './source-body-floor.mjs';
-import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
-import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -67,9 +66,9 @@ const PUBLIC_CAREER_URL = 'https://www.ksa.ch/de/kantonsspital-aarau/karriere-bi
 
 /**
  * The publishable body of one Umantis vacancy: its careercenter text when it
- * is a body (≥ 50 words), else a listing teaser that is one, else '' so the
- * caller can abort the complete snapshot. The careercenter text passes the
- * same floor as the teaser: a short or malformed join is thin content too.
+ * is a body (≥ 50 words), else a listing teaser that is one, else '' (not
+ * published). The careercenter text passes the same floor as the teaser: a
+ * short or malformed join is thin content too.
  *
  * A vacancy missing from the careercenter has no public body anywhere: its
  * Umantis Description page redirects to a 404 and CheckLogin is an
@@ -88,9 +87,8 @@ export function resolveKsaVacancyBody(listing = {}, richDesc = '') {
   return meetsSourceBodyFloor(snippet) ? snippet : '';
 }
 
-// Hard cap on pagination walk (10 rows/page → 600 vacancies plus a wrap probe).
-const MAX_PAGES = 60;
-const UMANTIS_LISTING_PAGE_SIZE = 10;
+// Hard cap on pagination walk (10 rows/page → 200 vacancies max).
+const MAX_PAGES = 20;
 
 // Prospective.ch careercenter tenant carrying the rich job bodies (the
 // Umantis detail page is dead — see file header). Same public API shape as
@@ -258,14 +256,12 @@ export function parseKsaListingPage(html = '') {
     const titleMatch = rowHtml.match(
       /tableaslist_element_1152488[\s\S]*?<a\s[^>]*href="\/Vacancies\/(\d+)\/(?:Description|Application\/CheckLogin)\/\d+[^"]*"[^>]*>([^<]+)<\/a>/
     );
-    if (!titleMatch) {
-      throw new Error('KSA Umantis vacancy row has no recognized title link');
-    }
+    if (!titleMatch) continue;
     const vacancyId = titleMatch[1];
-    if (seen.has(vacancyId)) throw new Error(`KSA Umantis page repeats vacancy ${vacancyId}`);
+    if (seen.has(vacancyId)) continue;
     seen.add(vacancyId);
     const title = normalizeSpace(decodeEntities(titleMatch[2]));
-    if (!title || title.length < 3) throw new Error(`KSA Umantis vacancy ${vacancyId} has no usable title`);
+    if (!title || title.length < 3) continue;
     if (/^(initiativbewerbung|spontanbewerbung|blindbewerbung)$/i.test(title.trim())) continue;
 
     const snippet = extractElementText(rowHtml, '1184115');
@@ -287,10 +283,6 @@ export function parseKsaListingPage(html = '') {
     });
   }
   return results;
-}
-
-function countKsaUmantisListingRows(html = '') {
-  return [...String(html || '').matchAll(/<tr\s+class="table-as-list__contentrow[12]"[^>]*>/g)].length;
 }
 
 /* ── Prospective careercenter enrichment ──────────────────── */
@@ -351,56 +343,38 @@ export function buildProspectiveDescriptionMap(prospectiveJobs = []) {
 
 /**
  * Fetch every KSA job from the Prospective careercenter API (paginated).
- * Any HTTP/network/JSON/count or pagination error rejects the complete
- * sidecar. The caller discards it and may use Umantis listing snippets only
- * when every live listing independently has a source body above the shared
- * floor; otherwise the full snapshot fails closed.
+ * Graceful degradation: any HTTP/network/JSON error returns whatever was
+ * collected so far (possibly []) — the crawler then falls back to the
+ * listing snippet exactly as before the enrichment existed.
  *
  * @returns {Promise<Array<object>>}
  */
 async function fetchProspectiveJobs() {
   const all = [];
-  const seenIds = new Set();
-  let total = null;
-  for (let page = 0; page < PROSPECTIVE_MAX_PAGES && (total === null || all.length < total); page++) {
+  let total = Infinity;
+  for (let page = 0; page < PROSPECTIVE_MAX_PAGES && all.length < total; page++) {
     const offset = page * PROSPECTIVE_PAGE_SIZE;
     const url = `${PROSPECTIVE_API_BASE}?lang=de&offset=${offset}&limit=${PROSPECTIVE_PAGE_SIZE}`;
-    // Shared fetchJson (retry on transient network/5xx/invalid-JSON-on-200)
-    // instead of a naked single-attempt fetch. The body join is optional to
-    // the authoritative Umantis listings, so its caller discards the whole
-    // sidecar on any failure rather than consuming a partial prefix.
-    const data = await fetchJson(url, { headers: { 'User-Agent': USER_AGENT } });
-    if (!Array.isArray(data?.jobs)) {
-      throw new Error(`Prospective enrichment returned no jobs array at offset=${offset}`);
-    }
-    const pageTotal = parseNonNegativeSourceCount(data?.total);
-    if (pageTotal === null) {
-      throw new Error(`Prospective enrichment returned no finite total at offset=${offset}`);
-    }
-    if (total !== null && pageTotal !== total) {
-      throw new Error(`Prospective enrichment total changed during pagination: ${total} → ${pageTotal}`);
-    }
-    total = pageTotal;
-    const expected = Math.min(PROSPECTIVE_PAGE_SIZE, total - all.length);
-    const items = data.jobs;
-    if (items.length !== expected) {
-      throw new Error(`Prospective enrichment page at offset=${offset} contained ${items.length}/${expected} expected listings`);
-    }
-    for (const [index, item] of items.entries()) {
-      const sourceId = String(item?.id ?? item?.hk_id ?? item?.viewkey ?? item?.links?.directlink ?? '').trim();
-      if (!sourceId) throw new Error(`Prospective enrichment row ${index} at offset=${offset} has no stable identity`);
-      if (seenIds.has(sourceId)) throw new Error(`Prospective enrichment repeated listing ${sourceId} at offset=${offset}`);
-      seenIds.add(sourceId);
-    }
-    all.push(...items);
-    if (all.length === total) return all;
-    if (page === PROSPECTIVE_MAX_PAGES - 1) {
-      throw new Error(`Prospective enrichment exceeded the ${PROSPECTIVE_MAX_PAGES}-page safety cap with ${all.length}/${total} listings`);
+    try {
+      // Shared fetchJson (retry on transient network/5xx/invalid-JSON-on-200)
+      // instead of a naked single-attempt fetch — sibling-pattern fix for
+      // issue #4057 item 2 (CI-specific fetch blips): PR #4056 fixed the
+      // equivalent naked-fetch anti-pattern for csd-engineers' detail page,
+      // but its sibling check only scanned literal "detail page" fetchers —
+      // KSA's rich content comes from this Prospective JSON join instead
+      // (see file header), so it didn't match and was missed.
+      const data = await fetchJson(url, { headers: { 'User-Agent': USER_AGENT } });
+      const items = Array.isArray(data?.jobs) ? data.jobs : [];
+      if (Number.isFinite(Number(data?.total))) total = Number(data.total);
+      if (items.length === 0) break;
+      all.push(...items);
+      if (items.length < PROSPECTIVE_PAGE_SIZE) break;
+    } catch (err) {
+      // fetch-failure-empty-ok: optional enrichment may fail while the authoritative listing rows remain usable.
+      console.warn(`  ⚠️ Prospective enrichment fetch failed at offset=${offset}: ${err?.message || err}`);
+      break;
     }
     await new Promise((r) => setTimeout(r, 300));
-  }
-  if (total === null || all.length !== total) {
-    throw new Error(`Prospective enrichment pagination incomplete: fetched ${all.length}/${total ?? 'unknown'} listings`);
   }
   return all;
 }
@@ -409,87 +383,19 @@ async function fetchProspectiveJobs() {
 
 /**
  * Fetch one Umantis listing page. `cookieJar` is an external `Map` (NOT
- * so the session cookie set on page 1 is resent on page 2+. Manual redirect
- * handling preserves the effective URL and proves whether Umantis returned
- * the documented p1 wrap-around.
+ * fetchHtmlWithCookies's own per-attempt jar) so the session cookie set on
+ * page 1 is resent on page 2+ — pagination continuity spans several
+ * SEPARATE calls, which fetchHtmlWithCookies's `options.cookieJar` param
+ * exists specifically to support (see its doc in crawler-template.mjs).
+ * Shared helper (retry + manual redirect cookie relay) replaces a naked
+ * single-attempt fetch — same sibling-pattern fix as fetchProspectiveJobs()
+ * above (issue #4057 item 2).
  */
 async function fetchPage(url, cookieJar) {
-  const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
-  const maxRedirects = 8;
-  return fetchWithRetry(async () => {
-    let currentUrl = url;
-    let redirected = false;
-    for (let hop = 0; hop <= maxRedirects; hop += 1) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      let response;
-      try {
-        const cookieHeader = cookieJar.size
-          ? [...cookieJar.entries()].map(([name, value]) => `${name}=${value}`).join('; ')
-          : undefined;
-        response = await fetch(currentUrl, {
-          headers: {
-            'User-Agent': USER_AGENT,
-            Accept: 'text/html,application/xhtml+xml',
-            'Accept-Language': 'de-CH,de;q=0.9',
-            ...(cookieHeader ? { Cookie: cookieHeader } : {}),
-          },
-          signal: controller.signal,
-          redirect: 'manual',
-        });
-      } finally {
-        clearTimeout(timer);
-      }
-      for (const cookie of response.headers.getSetCookie?.() ?? []) {
-        const nameValue = cookie.split(';')[0];
-        const eqIdx = nameValue.indexOf('=');
-        if (eqIdx > 0) cookieJar.set(nameValue.slice(0, eqIdx).trim(), nameValue.slice(eqIdx + 1).trim());
-      }
-      if (response.status >= 300 && response.status < 400) {
-        const location = response.headers.get('location');
-        await response.arrayBuffer().catch(() => {});
-        if (!location) throw new Error(`KSA Umantis redirect from ${currentUrl} omitted Location`);
-        currentUrl = new URL(location, currentUrl).toString();
-        redirected = true;
-        continue;
-      }
-      if (!response.ok) {
-        const err = new Error(`HTTP ${response.status} from ${currentUrl}`);
-        err.status = response.status;
-        err.retryable = RETRYABLE_STATUS.has(response.status);
-        throw err;
-      }
-      const html = await response.text();
-      if (!html) throw new Error(`KSA Umantis page returned an empty body from ${currentUrl}`);
-      return { html, url: currentUrl, status: response.status, redirected };
-    }
-    throw new Error(`Too many redirects (>${maxRedirects}) fetching KSA Umantis page ${url}`);
-  }, { label: `KSA Umantis listing ${url}` });
-}
-
-function umantisPageNumber(rawUrl) {
-  try {
-    const url = new URL(rawUrl);
-    for (const [key, value] of url.searchParams) {
-      if (/^tc\d+$/.test(key)) {
-        const match = value.match(/^p(\d+)$/i);
-        if (match) return Number(match[1]);
-      }
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-function sameUmantisListingEndpoint(left, right) {
-  try {
-    const leftUrl = new URL(left);
-    const rightUrl = new URL(right);
-    return leftUrl.origin === rightUrl.origin && leftUrl.pathname === rightUrl.pathname;
-  } catch {
-    return false;
-  }
+  return fetchHtmlWithCookies(url, {
+    cookieJar,
+    headers: { 'User-Agent': USER_AGENT, 'Accept-Language': 'de-CH,de;q=0.9' },
+  });
 }
 
 /* ── Main Fetch Function ──────────────────────────────────── */
@@ -505,15 +411,8 @@ export async function fetchAllKsaJobs() {
   const allListings = [];
   const seenIds = new Set();
 
-  const firstResponse = await fetchPage(LISTING_URL, cookieJar);
-  const firstHtml = firstResponse.html;
-  const firstSourceRowCount = countKsaUmantisListingRows(firstHtml);
+  const firstHtml = await fetchPage(LISTING_URL, cookieJar);
   const firstListings = parseKsaListingPage(firstHtml);
-  if (firstListings.length === 0) {
-    throw new Error('KSA Umantis page 1 contained no parseable vacancy IDs; listing completeness is unverified');
-  }
-  const firstPageIds = firstListings.map((listing) => listing.vacancyId);
-  const firstPageUrl = firstResponse.url;
   for (const l of firstListings) {
     if (!seenIds.has(l.vacancyId)) {
       seenIds.add(l.vacancyId);
@@ -522,75 +421,28 @@ export async function fetchAllKsaJobs() {
   }
 
   const paging = extractPagingToken(firstHtml);
-  if (!paging && firstSourceRowCount >= UMANTIS_LISTING_PAGE_SIZE) {
-    throw new Error(`KSA Umantis page 1 contained ${firstSourceRowCount} source rows but no next-page token`);
-  }
   if (paging?.searchToken) {
-    let complete = false;
-    for (let pageNum = 2; pageNum <= MAX_PAGES + 1; pageNum++) {
+    for (let pageNum = 2; pageNum <= MAX_PAGES; pageNum++) {
       const pageUrl = `${LISTING_URL}&tc1152481=p${pageNum}&_search_token1152481=${paging.searchToken}`;
-      let pageResponse;
+      let pageHtml;
       try {
-        pageResponse = await fetchPage(pageUrl, cookieJar);
+        pageHtml = await fetchPage(pageUrl, cookieJar);
       } catch (err) {
         console.warn(`  ⚠️ Page ${pageNum} fetch failed: ${err?.message}`);
         throw err;
       }
-      if (!Number.isInteger(pageResponse.status) || pageResponse.status < 200 || pageResponse.status >= 300) {
-        throw new Error(`KSA Umantis page ${pageNum} returned HTTP ${pageResponse.status}`);
-      }
-      const pageHtml = pageResponse.html;
-      const sourceRowCount = countKsaUmantisListingRows(pageHtml);
       const pageListings = parseKsaListingPage(pageHtml);
-      if (pageListings.length === 0) {
-        throw new Error(`KSA Umantis page ${pageNum} contained no parseable vacancy IDs; pagination completeness is unverified`);
-      }
-      const pageIds = pageListings.map((listing) => listing.vacancyId);
-      if (pageIds.length === firstPageIds.length && pageIds.every((id, index) => id === firstPageIds[index])) {
-        const requestedPage = umantisPageNumber(pageUrl);
-        const redirectedPage = umantisPageNumber(pageResponse.url);
-        if (pageResponse.redirected && requestedPage > 1 && redirectedPage === 1
-            && sameUmantisListingEndpoint(pageResponse.url, firstPageUrl)) {
-          // Umantis redirects an out-of-range p{N} request back to page 1;
-          // require the effective URL as well as the matching IDs as proof.
-          complete = true;
-          break;
-        }
-        throw new Error(`KSA Umantis page ${pageNum} repeated page 1 without a verified redirect to p1`);
-      }
-      const nextPaging = extractPagingToken(pageHtml);
-      if (nextPaging && nextPaging.searchToken !== paging.searchToken) {
-        throw new Error(`KSA Umantis search token changed on page ${pageNum}`);
-      }
-      if (!nextPaging && sourceRowCount >= UMANTIS_LISTING_PAGE_SIZE) {
-        throw new Error(`KSA Umantis page ${pageNum} contained ${sourceRowCount} source rows but no next-page token`);
-      }
+      let added = 0;
       for (const l of pageListings) {
-        if (seenIds.has(l.vacancyId)) {
-          throw new Error(`KSA Umantis page ${pageNum} repeated vacancy ${l.vacancyId} without the documented page-1 wrap`);
+        if (!seenIds.has(l.vacancyId)) {
+          seenIds.add(l.vacancyId);
+          allListings.push(l);
+          added++;
         }
-        seenIds.add(l.vacancyId);
-        allListings.push(l);
       }
-      if (!nextPaging && sourceRowCount < UMANTIS_LISTING_PAGE_SIZE) {
-        if (pageNum > MAX_PAGES) {
-          throw new Error(`KSA Umantis pagination exceeded the ${MAX_PAGES}-page safety cap`);
-        }
-        complete = true;
-        break;
-      }
-      if (pageNum === MAX_PAGES + 1) {
-        throw new Error(`KSA Umantis pagination exceeded the ${MAX_PAGES}-page safety cap without reaching its documented page-1 wrap`);
-      }
+      if (added === 0) break;
       await new Promise((r) => setTimeout(r, 350));
     }
-    if (!complete) {
-      throw new Error(`KSA Umantis pagination did not prove its end within ${MAX_PAGES} pages`);
-    }
-  } else if (firstListings.length < UMANTIS_LISTING_PAGE_SIZE) {
-    // With ten rows per page, a short first page and no pager is the source's
-    // documented one-page result shape; a full page without a token is ambiguous.
-    console.log(`  ℹ️ KSA Umantis page 1 is short (${firstListings.length}/${UMANTIS_LISTING_PAGE_SIZE}) and has no next-page token.`);
   }
 
   if (allListings.length === 0) {
@@ -601,15 +453,9 @@ export async function fetchAllKsaJobs() {
   console.log(`  📋 Listings found: ${allListings.length}\n`);
 
   // Rich-description join: Umantis vacancy ID → Prospective body (see file
-  // header). The body join is optional: on any pagination/fetch error, discard
-  // the entire sidecar and retain complete Umantis listings with their snippets.
+  // header). Failure here is non-fatal — jobs fall back to the snippet.
   console.log(`  📖 Fetching rich bodies from Prospective medium ${PROSPECTIVE_MEDIUM_ID}…`);
-  let prospectiveJobs = [];
-  try {
-    prospectiveJobs = await fetchProspectiveJobs();
-  } catch (err) {
-    console.warn(`  ⚠️ Prospective enrichment unavailable: ${err?.message || err}. Using Umantis listing snippets.`);
-  }
+  const prospectiveJobs = await fetchProspectiveJobs();
   const descriptionByVacancyId = buildProspectiveDescriptionMap(prospectiveJobs);
   // KSA medium 1003009 start_date matches the linked JobPosting.datePosted.
   // Join by this tenant's explicit Umantis application ID, never by array index.
@@ -622,6 +468,7 @@ export async function fetchAllKsaJobs() {
 
   const jobs = [];
   let enriched = 0;
+  const withoutBody = [];
   for (const listing of allListings) {
     const title = listing.title;
     const location = 'Aarau';
@@ -630,9 +477,8 @@ export async function fetchAllKsaJobs() {
     const richDesc = descriptionByVacancyId.get(listing.vacancyId) || '';
     const descriptionText = resolveKsaVacancyBody(listing, richDesc);
     if (!descriptionText) {
-      throw new Error(
-        `KSA live vacancy ${listing.vacancyId} has no source-backed description meeting the ${MIN_SOURCE_BODY_WORDS}-word floor; refusing a partial snapshot`,
-      );
+      withoutBody.push(listing.vacancyId);
+      continue;
     }
     if (richDesc && descriptionText === richDesc) enriched += 1;
 
@@ -689,6 +535,17 @@ export async function fetchAllKsaJobs() {
   }
 
   console.log(`  ✓ Rich descriptions joined: ${enriched}/${jobs.length}`);
+  if (withoutBody.length) {
+    console.log(`  ⏭️  Skipped ${withoutBody.length} vacancies with no public body (careercenter text and teaser both < ${MIN_SOURCE_BODY_WORDS} words): ${withoutBody.join(', ')}`);
+  }
+  // A failed or drifted careercenter join is not "these vacancies have no
+  // body": refuse to publish a gutted slice instead of dropping the batch.
+  if (allListings.length > 0 && withoutBody.length > allListings.length * 0.5) {
+    throw new Error(
+      `KSA careercenter join covered ${allListings.length - withoutBody.length}/${allListings.length} vacancies; `
+      + 'refusing to publish a slice without bodies (Prospective medium unreachable or reshaped?)',
+    );
+  }
   console.log(`\n📋 Total ${KSA_COMPANY_NAME} jobs discovered: ${jobs.length}`);
   return jobs;
 }

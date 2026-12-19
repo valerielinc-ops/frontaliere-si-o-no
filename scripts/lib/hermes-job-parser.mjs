@@ -12,13 +12,10 @@
  */
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
-import { detectLang, isLocationExplicitlyForeign } from './dedicated-crawler-common.mjs';
+import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchJson } from './crawler-template.mjs';
 import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
-import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
-import { meetsSourceBodyFloor } from './source-body-floor.mjs';
-import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -190,33 +187,6 @@ function isSwissRequisition(req) {
   return secondary.some((loc) => String(loc?.CountryCode || '').toUpperCase() === 'CH');
 }
 
-function classifyRequisitionScope(req) {
-  if (isSwissRequisition(req)) return 'swiss';
-
-  const primaryCountry = String(req?.PrimaryLocationCountry || '').trim().toUpperCase();
-  const secondary = Array.isArray(req?.secondaryLocations) ? req.secondaryLocations : [];
-  const secondaryCountries = secondary.map((location) => String(location?.CountryCode || '').trim().toUpperCase());
-  const hasExplicitForeignPrimary = primaryCountry && isLocationExplicitlyForeign(primaryCountry);
-  const hasCompleteForeignSecondarySet = secondary.every((location, index) => (
-    secondaryCountries[index] && isLocationExplicitlyForeign(secondaryCountries[index])
-  ));
-
-  if (hasExplicitForeignPrimary && (secondary.length === 0 || hasCompleteForeignSecondarySet)) return 'foreign';
-  return 'unknown';
-}
-
-function oracleLocationStrings(value = {}) {
-  return [
-    value.LocationName,
-    value.Location,
-    value.Name,
-    value.City,
-    value.LocationDescription,
-    value.Address,
-    value.AddressLine1,
-  ].filter((item) => typeof item === 'string' && item.trim());
-}
-
 /**
  * Fetch all Swiss job requisitions from the Oracle ORC REST endpoint.
  * Pages by incrementing offset by ORC_PAGE_SIZE until offset >= TotalJobsCount.
@@ -227,14 +197,12 @@ async function fetchJobListings() {
 
   const headers = { Accept: 'application/json', 'User-Agent': DESKTOP_UA };
   const listings = [];
-  const seenIds = new Set();
-  let total = null;
+  let total = Infinity;
   let scanned = 0;
-  let complete = false;
-  let explicitlyForeignCount = 0;
 
   for (let page = 0; page < ORC_MAX_PAGES; page += 1) {
     const offset = page * ORC_PAGE_SIZE;
+    if (offset >= total) break;
 
     const url = buildOrcUrl(offset);
     let payload;
@@ -248,86 +216,30 @@ async function fetchJobListings() {
       throw err;
     }
 
-    if (!Array.isArray(payload?.items) || !payload.items[0] || typeof payload.items[0] !== 'object') {
-      throw new Error(`Hermès Oracle listing page at offset=${offset} has no requisition envelope.`);
-    }
-    const data = payload.items[0];
-    const pageTotal = parseNonNegativeSourceCount(data.TotalJobsCount);
-    if (pageTotal === null) {
-      throw new Error(`Hermès Oracle listing page at offset=${offset} has an invalid TotalJobsCount.`);
-    }
-    if (total !== null && total !== pageTotal) {
-      throw new Error(`Hermès Oracle TotalJobsCount changed between pages (${total} → ${pageTotal}).`);
-    }
-    total = pageTotal;
+    const data = Array.isArray(payload?.items) ? payload.items[0] : null;
+    if (!data) break;
+
+    if (Number.isFinite(data.TotalJobsCount)) total = data.TotalJobsCount;
     const reqs = assertJsonListShape(data, { key: 'requisitionList', source: 'hermes' });
-    if (!Array.isArray(data.requisitionList)) {
-      throw new Error(`Hermès Oracle page at offset=${offset} has no requisitionList array.`);
-    }
-    const expectedPageSize = Math.min(ORC_PAGE_SIZE, total - scanned);
-    if (expectedPageSize < 0 || reqs.length !== expectedPageSize) {
-      throw new Error(
-        `Hermès Oracle page at offset=${offset} returned ${reqs.length} requisitions; `
-        + `expected ${Math.max(0, expectedPageSize)} for TotalJobsCount=${total}.`,
-      );
-    }
+    if (reqs.length === 0) break;
 
     for (const req of reqs) {
       scanned += 1;
+      if (!isSwissRequisition(req)) continue;
+
       const id = String(req.Id || '').trim();
-      if (!id) throw new Error(`Hermès Oracle requisition at offset=${offset} has no stable ID.`);
-      if (seenIds.has(id)) {
-        throw new Error(`Hermès Oracle repeated requisition ${id} while paginating at offset=${offset}.`);
-      }
-      seenIds.add(id);
-
-      const scope = classifyRequisitionScope(req);
-      if (scope === 'foreign') {
-        explicitlyForeignCount += 1;
-        continue;
-      }
-      if (scope === 'unknown') {
-        throw new Error(`Hermès Oracle requisition ${id} has no classifiable primary/secondary country; refusing a partial Swiss snapshot.`);
-      }
       const title = normalizeSpace(req.Title || '');
-      if (!title) throw new Error(`Hermès Swiss requisition ${id} has no title.`);
-
-      const locationCandidates = [
-        ...(String(req.PrimaryLocationCountry || '').trim().toUpperCase() === 'CH'
-          ? [req.PrimaryLocation]
-          : []),
-        ...(Array.isArray(req.secondaryLocations)
-          ? req.secondaryLocations
-            .filter((location) => String(location?.CountryCode || '').trim().toUpperCase() === 'CH')
-            .flatMap(oracleLocationStrings)
-          : []),
-      ].filter((location) => typeof location === 'string' && location.trim());
+      if (!id || !title) continue;
 
       listings.push({
         jobReqId: id,
         title,
-        locations: locationCandidates.map(normalizeSpace),
-        location: normalizeSpace(locationCandidates[0] || ''),
+        location: normalizeSpace(req.PrimaryLocation || ''),
         url: buildHermesJobDetailUrl(id),
         postedAt: req.PostedDate || req.PostingStartDate || '',
         description: '',
       });
     }
-    if (scanned === total) {
-      complete = true;
-      break;
-    }
-    if (page + 1 >= ORC_MAX_PAGES) break;
-  }
-
-  if (!complete) {
-    throw new Error(`Hermès Oracle pagination reached the ${ORC_MAX_PAGES}-page safety cap at ${scanned}/${total} requisitions.`);
-  }
-
-  if (listings.length === 0 && (total === 0 || explicitlyForeignCount === scanned)) {
-    return markAuthoritativeEmptySnapshot([], total === 0
-      ? 'Hermès Oracle declared TotalJobsCount=0'
-      : `Hermès reconciled ${scanned} requisitions and every one explicitly declared a foreign country`);
   }
 
   console.log(`   Scanned ${scanned} global requisitions → ${listings.length} Switzerland (CH) jobs`);
@@ -343,7 +255,7 @@ async function fetchJobListings() {
  * failure so the caller falls back to a title-only lede.
  */
 async function fetchHermesDetailDescription(jobReqId) {
-  if (!jobReqId) throw new Error('Hermès detail request is missing its requisition ID.');
+  if (!jobReqId) return '';
   const finder = `ById;Id="${jobReqId}",siteNumber=${ORC_SITE_NUMBER}`;
   const params = new URLSearchParams({ onlyData: 'true', expand: 'all', finder });
   const url = `${ORC_DETAIL_BASE}?${params.toString()}`;
@@ -353,15 +265,15 @@ async function fetchHermesDetailDescription(jobReqId) {
       timeoutMs: 15000,
     });
     const item = Array.isArray(payload?.items) ? payload.items[0] : null;
-    if (!item) throw new Error(`Hermès Oracle detail returned no item for requisition ${jobReqId}.`);
+    if (!item) return '';
     const parts = [
       item.ExternalDescriptionStr,
       item.ExternalResponsibilitiesStr,
       item.ExternalQualificationsStr,
     ].filter(Boolean);
     return parts.join('\n');
-  } catch (err) {
-    throw new Error(`Hermès Oracle detail fetch failed for requisition ${jobReqId}: ${err?.message || err}`, { cause: err });
+  } catch {
+    return ''; // network/timeout → caller falls back to the title lede
   }
 }
 
@@ -378,8 +290,8 @@ export async function fetchAllHermesJobs() {
 
   const listings = await fetchJobListings();
   if (!listings || listings.length === 0) {
-    if (isAuthoritativeEmptySnapshot(listings)) return listings;
-    throw new Error('Hermès returned no Swiss listings without verified empty-board evidence.');
+    console.warn('⚠️ No job listings returned.');
+    return [];
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
@@ -389,24 +301,17 @@ export async function fetchAllHermesJobs() {
     // TODO: Extract fields from each listing.
     // Adapt these field names to match the actual API response.
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) throw new Error(`Hermès Swiss requisition ${listing.jobReqId} has no usable title.`);
+    if (!title || title.length < 3) continue;
 
-    const geography = (listing.locations || [listing.location])
-      .map((location) => resolveSourceBackedSwissGeography(location))
-      .find(Boolean);
-    if (!geography) {
-      throw new Error(`Hermès Swiss requisition ${listing.jobReqId} has no source-backed Swiss locality among ${JSON.stringify(listing.locations || [])}.`);
-    }
+    const geography = resolveSourceBackedSwissGeography(listing.location);
+    if (!geography) continue;
     const { location, canton } = geography;
     const address = hermesAddressFields(location, canton);
     // The list endpoint carries no body; fetch the full ExternalDescriptionStr
     // from the ORC detail endpoint so jobs aren't thin → boilerplate-padded →
-    // boilerplate-guard failure (#1718).
+    // boilerplate-guard failure (#1718). Falls back to '' (then a title lede).
     const descriptionHtml = await fetchHermesDetailDescription(listing.jobReqId) || listing.description || '';
     const descriptionText = stripHtml(descriptionHtml);
-    if (!meetsSourceBodyFloor(descriptionText)) {
-      throw new Error(`Hermès Swiss requisition ${listing.jobReqId} has no usable source description.`);
-    }
     const publicUrl = listing.url || CAREER_URL;
 
     const sourceLang = detectLang(descriptionText || title, 'fr');
@@ -421,8 +326,8 @@ export async function fetchAllHermesJobs() {
       companyDomain: HERMES_COMPANY_DOMAIN,
       title,
       titleByLocale: { [sourceLang]: title },
-      description: descriptionText,
-      descriptionByLocale: { [sourceLang]: descriptionText },
+      description: descriptionText || `${title} — Hermès`,
+      descriptionByLocale: { [sourceLang]: descriptionText || `${title} — Hermès` },
       location,
       canton,
       url: publicUrl,

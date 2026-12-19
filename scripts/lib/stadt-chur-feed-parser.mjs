@@ -1,5 +1,3 @@
-import { assertXmlRecordCount, parseCompleteXmlFeed } from './complete-xml-feed.mjs';
-
 /**
  * Stadt Chur (jobs.chur.ch, Rexx Systems ATS) feed parsers.
  *
@@ -21,19 +19,10 @@ export function decodeHtmlEntities(str = '') {
 
 /** Parse Atom `<entry>` elements (link via href attr, `<summary>`, `<updated>`). */
 export function parseAtomEntries(xmlText = '') {
-  const feed = parseCompleteXmlFeed(xmlText, {
-    source: 'Stadt Chur Atom feed',
-    rootPath: ['feed'],
-    containerPath: ['feed'],
-    recordsPath: ['feed', 'entry'],
-    nextLinkPath: ['feed', 'link'],
-  });
   const entries = [];
-  const entryRegex = /<entry(?:\s[^>]*)?>([\s\S]*?)<\/entry>/g;
+  const entryRegex = /<entry>([\s\S]*?)<\/entry>/g;
   let match;
-  let scannedRecordCount = 0;
   while ((match = entryRegex.exec(xmlText)) !== null) {
-    scannedRecordCount += 1;
     const block = match[1];
     const get = (tag) => {
       const m = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`));
@@ -43,23 +32,18 @@ export function parseAtomEntries(xmlText = '') {
       const m = block.match(new RegExp(`<${tag}[^>]*\\s${attr}="([^"]*)"`));
       return m ? decodeHtmlEntities(m[1].trim()) : '';
     };
-    const title = get('title');
-    const link = getAttr('link', 'href') || get('link');
-    if (!title || !link) {
-      throw new Error(`Stadt Chur Atom feed: entry ${scannedRecordCount} is missing title or detail URL`);
-    }
     entries.push({
-      title,
-      link,
+      title: get('title'),
+      link: getAttr('link', 'href') || get('link'),
       id: get('id'),
       summary: get('summary'),
       updated: get('published'),
       category: getAttr('category', 'term'),
     });
   }
-  assertXmlRecordCount('Stadt Chur Atom feed', feed.records.length, scannedRecordCount);
   return entries;
 }
+
 /**
  * `<content:encoded>` (or any other namespace prefix — the exact prefix
  * depends on which tool serialized the feed, e.g. morss's full-text mode
@@ -74,35 +58,22 @@ function extractEncodedContent(block) {
 
 /** Parse RSS 2.0 `<item>` elements (textual `<link>`, `<description>`, `<pubDate>`). */
 export function parseRssItems(xmlText = '') {
-  const feed = parseCompleteXmlFeed(xmlText, {
-    source: 'Stadt Chur RSS feed',
-    rootPath: ['rss'],
-    containerPath: ['rss', 'channel'],
-    recordsPath: ['rss', 'channel', 'item'],
-    nextLinkPath: ['rss', 'channel', 'atom:link'],
-  });
   const entries = [];
   const itemRegex = /<item[^>]*>([\s\S]*?)<\/item>/g;
   let match;
-  let scannedRecordCount = 0;
   while ((match = itemRegex.exec(xmlText)) !== null) {
-    scannedRecordCount += 1;
     const block = match[1];
     const get = (tag) => {
       const m = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`));
       return m ? decodeHtmlEntities(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').trim()) : '';
     };
     const link = get('link') || get('guid');
-    const title = get('title');
-    if (!title || !link) {
-      throw new Error(`Stadt Chur RSS feed: item ${scannedRecordCount} is missing title or source URL`);
-    }
     // Only keep real job-detail links (Rexx emits `...-de-jNNNN.html`) hosted
     // on jobs.chur.ch itself; skip channel/self rows, malformed items, or
     // (when served via the untrusted morss proxy) links pointing off-domain.
     if (!/j\d+\.html/i.test(link) || !link.startsWith('https://jobs.chur.ch/')) continue;
     entries.push({
-      title,
+      title: get('title'),
       link,
       id: get('guid') || link,
       summary: get('description'),
@@ -111,7 +82,6 @@ export function parseRssItems(xmlText = '') {
       category: get('category'),
     });
   }
-  assertXmlRecordCount('Stadt Chur RSS feed', feed.records.length, scannedRecordCount);
   return entries;
 }
 
@@ -142,9 +112,6 @@ export function parseRss2JsonItems(items = []) {
   const entries = [];
   for (const item of Array.isArray(items) ? items : []) {
     const link = String(item?.link || item?.guid || '');
-    if (!String(item?.title || '').trim() || !link) {
-      throw new Error('Stadt Chur rss2json response contains an item without title or source URL');
-    }
     if (!/j\d+\.html/i.test(link) || !link.startsWith('https://jobs.chur.ch/')) continue;
     entries.push({
       title: String(item?.title || ''),

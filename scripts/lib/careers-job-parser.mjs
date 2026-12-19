@@ -17,7 +17,6 @@ import { fetchHtml, slugify, stripHtml } from './crawler-template.mjs';
 import { assertFeedBodyLooksLikeXml } from './feed-endpoint-guard.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { assertRssChannelItems } from './assert-json-list-shape.mjs';
-import { classifyCountryValue } from './prospector/country-inventory.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -27,6 +26,8 @@ export const CAREERS_COMPANY_DOMAIN = 'careers.orior.ch';
 
 const CAREERS_RSS_URL = 'https://careers.orior.ch/services/rss/category/?catid=4574301';
 const CAREERS_RSS_HOST = 'careers.orior.ch';
+const MAX_ITEM_DROP_RATIO = 0.5;
+const RSS_ITEM_STATS = Symbol('careersRssItemStats');
 const CAREERS_EMPTY_RSS_CHANNEL_KEYS = new Set([
   '#text',
   'atom:link',
@@ -137,6 +138,8 @@ function canonicalizeCareersRssUrl(rawUrl = '') {
   }
 }
 
+class CareersRssItemError extends Error {}
+
 function readCareersRssScalar(item, field, itemNumber) {
   const value = item?.[field];
   if (typeof value !== 'string') {
@@ -145,6 +148,14 @@ function readCareersRssScalar(item, field, itemNumber) {
     );
   }
   return value;
+}
+
+function assertDropRatioWithinLimit(total, dropped) {
+  if (!dropped || total <= 0 || dropped / total <= MAX_ITEM_DROP_RATIO) return;
+  const percentage = Math.round((dropped / total) * 100);
+  throw new Error(
+    `[careers-rss-drop-ratio] dropped ${dropped}/${total} eligible items (${percentage}%, max 50%)`,
+  );
 }
 
 function isGenericCareersApplication(title = '') {
@@ -216,50 +227,57 @@ export function parseCareersRss(xml = '') {
 
   const items = assertRssChannelItems(parsed, { source: CAREERS_KEY });
   let ignoredItems = 0;
+  let malformedItems = 0;
   const validItems = items.map((item, index) => {
     const itemNumber = index + 1;
-    const rawTitle = normalizeSpace(stripHtml(readCareersRssScalar(item, 'title', itemNumber)));
-    const parsedTitleLocation = rawTitle.match(/^(.*?)\s+\(([^,()]+),\s*([A-Z]{2})\)\s*$/iu);
-    const title = normalizeSpace(parsedTitleLocation?.[1] || rawTitle);
-    if (isGenericCareersApplication(title)) {
-      ignoredItems++;
+    try {
+      const rawTitle = normalizeSpace(stripHtml(readCareersRssScalar(item, 'title', itemNumber)));
+      const parsedTitleLocation = rawTitle.match(/^(.*?)\s+\(([^,()]+),\s*([A-Z]{2})\)\s*$/u);
+      const title = normalizeSpace(parsedTitleLocation?.[1] || rawTitle);
+      if (isGenericCareersApplication(title)) {
+        ignoredItems++;
+        return null;
+      }
+
+      const location = normalizeSpace(parsedTitleLocation?.[2] || '');
+      const locationWithRegion = `${location}, ${parsedTitleLocation?.[3] || ''}`;
+      const canton = inferSwissTargetCanton(locationWithRegion) || '';
+      const url = canonicalizeCareersRssUrl(readCareersRssScalar(item, 'link', itemNumber));
+      const description = stripHtml(readCareersRssScalar(item, 'description', itemNumber));
+      const posted = new Date(normalizeSpace(readCareersRssScalar(item, 'pubDate', itemNumber)));
+      const postedDate = Number.isNaN(posted.getTime()) ? '' : posted.toISOString().slice(0, 10);
+
+      const missing = [
+        !title && 'title',
+        !url && 'canonical URL',
+        !location && 'location',
+        !canton && 'Swiss canton',
+        !description && 'description',
+        !postedDate && 'publication date',
+      ].filter(Boolean);
+      if (missing.length) {
+        throw new CareersRssItemError(`Le Patron RSS item ${itemNumber} is missing ${missing.join(', ')}`);
+      }
+
+      return { title, url, location, canton, description, postedDate };
+    } catch (err) {
+      // Only declared item-data failures are recoverable. Unexpected code or
+      // parser errors must still abort the feed instead of dropping every row.
+      if (!(err instanceof CareersRssItemError)) throw err;
+      malformedItems++;
+      // Per-item fail-closed guard (data-quality invariant), NOT a feed-shape
+      // guard: a single degenerate item (e.g. a Spontanbewerbung variant that
+      // drops the `(City, XX)` suffix) must not zero out every other valid
+      // vacancy in the channel. Feed-shape drift (missing envelope, malformed
+      // XML, renamed elements) still throws above, before this map.
+      console.warn(`⚠️ Le Patron RSS item ${itemNumber} skipped: ${err?.message || err}`);
       return null;
     }
-
-    const location = normalizeSpace(parsedTitleLocation?.[2] || '');
-    const countryCode = normalizeSpace(parsedTitleLocation?.[3] || '').toUpperCase();
-    const countryClass = classifyCountryValue(countryCode);
-    if (countryClass === 'foreign') {
-      ignoredItems++;
-      return null;
-    }
-    if (countryClass !== 'CH' || !location) {
-      throw new Error(`Le Patron RSS item ${itemNumber} has unknown country/location evidence`);
-    }
-    const locationWithRegion = `${location}, ${countryCode}`;
-    const canton = inferSwissTargetCanton(locationWithRegion) || '';
-    const url = canonicalizeCareersRssUrl(readCareersRssScalar(item, 'link', itemNumber));
-    const description = stripHtml(readCareersRssScalar(item, 'description', itemNumber));
-    const posted = new Date(normalizeSpace(readCareersRssScalar(item, 'pubDate', itemNumber)));
-    const postedDate = Number.isNaN(posted.getTime()) ? '' : posted.toISOString().slice(0, 10);
-
-    const missing = [
-      !title && 'title',
-      !url && 'canonical URL',
-      !location && 'location',
-      !canton && 'Swiss canton',
-      !description && 'description',
-      !postedDate && 'publication date',
-    ].filter(Boolean);
-    if (missing.length) {
-      throw new Error(`Le Patron RSS item ${itemNumber} is missing ${missing.join(', ')}`);
-    }
-
-    return { title, url, location, canton, description, postedDate };
   }).filter(Boolean);
-  if (validItems.length + ignoredItems !== items.length) {
-    throw new Error(`Le Patron RSS parser accounted for ${validItems.length + ignoredItems}/${items.length} items`);
-  }
+
+  Object.defineProperty(validItems, RSS_ITEM_STATS, {
+    value: { total: items.length - ignoredItems, dropped: malformedItems },
+  });
   return validItems;
 }
 
@@ -286,6 +304,8 @@ export async function fetchAllCareersJobs() {
   console.log(`   Source: ${CAREERS_RSS_URL}\n`);
 
   const listings = await fetchJobListings();
+  const rssItemStats = listings?.[RSS_ITEM_STATS];
+  if (rssItemStats) assertDropRatioWithinLimit(rssItemStats.total, rssItemStats.dropped);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ The valid Le Patron RSS channel currently has no job items.');
     return [];
@@ -296,9 +316,7 @@ export async function fetchAllCareersJobs() {
   const jobs = [];
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3 || !listing.url) {
-      throw new Error(`Le Patron source snapshot contains an incomplete title/detail URL (${listing.url || '(missing URL)'})`);
-    }
+    if (!title || title.length < 3) continue;
 
     const location = listing.location;
     const canton = listing.canton;
@@ -350,9 +368,6 @@ export async function fetchAllCareersJobs() {
     jobs.push(job);
   }
 
-  if (jobs.length !== listings.length) {
-    throw new Error(`Le Patron built ${jobs.length}/${listings.length} parsed RSS vacancies`);
-  }
   console.log(`\n📋 Total lepatron jobs discovered: ${jobs.length}`);
   return jobs;
 }

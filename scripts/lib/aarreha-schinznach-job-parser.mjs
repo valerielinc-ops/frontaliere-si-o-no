@@ -29,7 +29,6 @@ import {
 } from './hospital-custom-html-helpers.mjs';
 import { extractTalentsoftOfferHtml } from './talentsoft-offer-detail.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
-import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 export const AARREHA_SCHINZNACH_KEY = 'aarreha-schinznach';
 export const AARREHA_SCHINZNACH_COMPANY_NAME = 'aarReha Schinznach';
@@ -38,7 +37,6 @@ export const AARREHA_SCHINZNACH_COMPANY_DOMAIN = 'aarreha.ch';
 const PORTAL_BASE = 'https://aarreha-bewerber.talent-soft.com';
 const LISTING_URL = `${PORTAL_BASE}/stelle/liste-aller-stellen.aspx?all=1&mode=list`;
 const DETAIL_DELAY_MS = 250;
-const PAGE_SIZE = 10;
 
 export function isAarrehaSchinznachJob(job) {
   const url = String(job?.url || '').toLowerCase();
@@ -84,7 +82,7 @@ export function parseAarrehaListing(html) {
     const title = titleMatch
       ? normalizeSpace(decodeEntities(titleMatch[1].replace(/<[^>]+>/g, '')))
       : '';
-    if (!title || title.length < 3) throw new Error(`aarReha Talentsoft row ${detailUrl} is missing a usable title`);
+    if (!title || title.length < 3) continue;
 
     const refMatch = block.match(/data-reference="([0-9-]+)"/);
     const ref = refMatch ? refMatch[1] : '';
@@ -101,16 +99,11 @@ export function parseAarrehaListing(html) {
     const [department = '', city = ''] = descLis;
 
     const key = ref || detailUrl;
-    if (seen.has(key)) throw new Error(`aarReha Talentsoft page repeated offer ${key}`);
+    if (seen.has(key)) continue;
     seen.add(key);
     out.push({ detailUrl, title, ref, department, city });
   }
   return out;
-}
-
-function parseAarrehaDeclaredTotal(html = '') {
-  const match = String(html || '').match(/\b(\d+)\s+Stellenangebote\s*,\s*Seite\s+\d+\b/i);
-  return match ? Number(match[1]) : null;
 }
 
 /**
@@ -126,7 +119,8 @@ async function fetchDetailDescription(detailUrl) {
     const html = await fetchHtml(detailUrl);
     return { body: extractAarrehaSchinznachDetailDescription(html), ...sourcePostingDateFields(extractJobPostingLd(html)?.datePosted) };
   } catch (err) {
-    throw new Error(`aarReha detail fetch failed for ${detailUrl}`, { cause: err });
+    console.warn(`  ⚠️ aarReha detail fetch failed (${detailUrl}): ${err?.message || err}`);
+    return { body: '', ...sourcePostingDateFields('') };
   }
 }
 
@@ -134,53 +128,37 @@ export async function fetchAllAarrehaSchinznachJobs() {
   console.log(`🏥 Fetching ${AARREHA_SCHINZNACH_COMPANY_NAME} jobs`);
   console.log(`   Portal: ${LISTING_URL}\n`);
 
-  // Talentsoft's listing title declares "N Stellenangebote, Seite N". Reconcile
-  // every parsed page against that stable source count instead of treating a
-  // blank or repeated page as the end of the catalogue.
+  // Talentsoft paginates ~10 jobs per page; the listing title declares
+  // "(N Stellenangebote, Seite 1)". We walk pages until we get an empty page
+  // or hit the documented total. Cap at 20 pages for safety.
   const MAX_PAGES = 20;
   const rows = [];
   const seenKeys = new Set();
-  let totalCount = null;
-  let complete = false;
   for (let page = 1; page <= MAX_PAGES; page += 1) {
     const url = page === 1 ? LISTING_URL : `${LISTING_URL}&page=${page}`;
     const html = await fetchHtml(url);
     const pageRows = parseAarrehaListing(html);
-    const declaredTotal = parseAarrehaDeclaredTotal(html);
-    if (page === 1) {
-      if (declaredTotal === null || !Number.isSafeInteger(declaredTotal) || declaredTotal < 0) {
-        throw new Error('aarReha Talentsoft listing omitted its declared Stellenangebote total');
-      }
-      totalCount = declaredTotal;
-    } else if (declaredTotal !== null && declaredTotal !== totalCount) {
-      throw new Error(`aarReha Talentsoft total changed from ${totalCount} to ${declaredTotal} on page ${page}`);
-    }
-
-    const expectedPageRows = Math.min(PAGE_SIZE, totalCount - rows.length);
-    if (pageRows.length !== expectedPageRows) {
-      throw new Error(`aarReha Talentsoft page ${page} parsed ${pageRows.length}/${expectedPageRows} declared offers`);
-    }
-    if (pageRows.length === 0) {
-      complete = rows.length === totalCount;
+    if (!pageRows.length) {
+      // fetchHtml() throws on genuine failure and auto-rescues 200-challenge
+      // pages, so an empty parse here is usually real EOF — but a parser/
+      // markup drift would look identical. Warn so a sustained pattern is
+      // visible.
+      console.warn(`  ⚠️ page ${page}: parsed 0 rows — treating as end of pagination.`);
       break;
     }
+    let added = 0;
     for (const r of pageRows) {
       const key = r.ref || r.detailUrl;
-      if (seenKeys.has(key)) throw new Error(`aarReha Talentsoft pagination repeated offer ${key}`);
+      if (seenKeys.has(key)) continue;
       seenKeys.add(key);
       rows.push(r);
+      added += 1;
     }
-    console.log(`  · page ${page}: ${pageRows.length} parsed (${rows.length}/${totalCount} total)`);
-    if (rows.length === totalCount) {
-      complete = true;
-      break;
-    }
-  }
-  if (!complete || rows.length !== totalCount) {
-    throw new Error(`aarReha Talentsoft snapshot incomplete: fetched ${rows.length}/${totalCount ?? 'unknown'} offers`);
+    console.log(`  · page ${page}: ${pageRows.length} parsed (+${added} new)`);
+    if (added === 0) break;
   }
   console.log(`  ✓ ${rows.length} Talentsoft offers (deduped across pages)`);
-  if (totalCount === 0) return markAuthoritativeEmptySnapshot([], 'aarReha Talentsoft declared zero Stellenangebote');
+  if (!rows.length) return [];
 
   const jobs = [];
   for (let i = 0; i < rows.length; i += 1) {

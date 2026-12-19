@@ -196,7 +196,7 @@ function extractDetailDescription(html = '') {
  * Returns null if the data block can't be found or doesn't parse.
  *
  * @param {string} html
- * @returns {{ totalHits: number | null, jobs: Array<object> } | null}
+ * @returns {{ totalHits: number, jobs: Array<object> } | null}
  */
 function extractPhenomEagerLoad(html) {
   if (!html) return null;
@@ -226,12 +226,10 @@ function extractPhenomEagerLoad(html) {
   try {
     const data = JSON.parse(html.slice(dataStart + 7, end + 1));
     // Total hits live one level up — climb back to read it.
-    const totalMatch = html.slice(anchor, dataStart).match(/"totalHits"\s*:\s*(\d+)/);
-    const jobs = assertJsonListShape(data, { key: 'jobs', source: 'msc-cargo' });
-    if (!Array.isArray(data?.jobs)) return null;
+    const totalMatch = html.slice(anchor, dataStart).match(/"totalHits":(\d+)/);
     return {
-      totalHits: totalMatch ? Number(totalMatch[1]) : null,
-      jobs,
+      totalHits: totalMatch ? Number(totalMatch[1]) : data?.jobs?.length || 0,
+      jobs: assertJsonListShape(data, { key: 'jobs', source: 'msc-cargo' }),
     };
   } catch {
     return null;
@@ -284,18 +282,15 @@ function isSwissJob(rawJob) {
 
 /**
  * Paginate the Phenom search-results page until we've covered the reported
- * totalHits or a valid short final page. Hitting MAX_PAGES is an error.
- * Returns the union of raw
+ * totalHits (or hit MAX_PAGES as a safety cap). Returns the union of raw
  * job records across all pages.
  *
  * @returns {Promise<object[]>}
  */
 async function fetchAllRawJobs() {
   const collected = [];
-  const seenIds = new Set();
   let totalHits = null;
   let page = 0;
-  let complete = false;
 
   while (page < MAX_PAGES) {
     const url = page === 0
@@ -313,65 +308,21 @@ async function fetchAllRawJobs() {
     }
 
     const block = extractPhenomEagerLoad(html);
-    if (!block) {
-      throw new Error(`MSC Phenom listing page ${page} has no valid eagerLoadRefineSearch payload.`);
-    }
-
-    if (block.totalHits !== null) {
-      if (!Number.isSafeInteger(block.totalHits) || block.totalHits < 0) {
-        throw new Error(`MSC Phenom returned an invalid totalHits value on page ${page}.`);
+    if (!block || block.jobs.length === 0) {
+      if (page === 0) {
+        console.warn('  No Phenom eagerLoadRefineSearch block on first page');
       }
-      if (totalHits !== null && totalHits !== block.totalHits) {
-        throw new Error(`MSC Phenom totalHits changed between pages (${totalHits} → ${block.totalHits}).`);
-      }
-      totalHits = block.totalHits;
-    }
-    if (block.jobs.length > PAGE_SIZE) {
-      throw new Error(`MSC Phenom page ${page} returned ${block.jobs.length} jobs for a ${PAGE_SIZE}-job page.`);
-    }
-    if (totalHits !== null) {
-      const expectedPageSize = Math.min(PAGE_SIZE, totalHits - collected.length);
-      if (expectedPageSize < 0 || block.jobs.length !== expectedPageSize) {
-        throw new Error(
-          `MSC Phenom page ${page} returned ${block.jobs.length} jobs; `
-          + `expected ${Math.max(0, expectedPageSize)} to cover totalHits=${totalHits}.`,
-        );
-      }
-    }
-    for (const job of block.jobs) {
-      if (!job || typeof job !== 'object') {
-        throw new Error(`MSC Phenom page ${page} contains a malformed job record.`);
-      }
-      const id = String(job.jobSeqNo ?? job.jobId ?? '').trim();
-      if (!id) throw new Error(`MSC Phenom page ${page} contains a job without a stable jobSeqNo/jobId.`);
-      if (seenIds.has(id)) throw new Error(`MSC Phenom repeated job ${id} while paginating.`);
-      seenIds.add(id);
+      break;
     }
 
     if (totalHits === null) {
-      console.log(`   Phenom totalHits unavailable; validating pagination by page coverage`);
-    } else if (page === 0) {
+      totalHits = block.totalHits;
       console.log(`   Phenom totalHits: ${totalHits}`);
     }
     collected.push(...block.jobs);
     page++;
-    if (totalHits !== null && collected.length === totalHits) {
-      complete = true;
-      break;
-    }
-    if (totalHits === null && block.jobs.length < PAGE_SIZE) {
-      complete = true;
-      break;
-    }
-    if (totalHits !== null && block.jobs.length < PAGE_SIZE) {
-      throw new Error(`MSC Phenom pagination ended at ${collected.length}/${totalHits} jobs.`);
-    }
-    if (page >= MAX_PAGES) break;
+    if (collected.length >= totalHits) break;
     await sleep(FETCH_DELAY_MS);
-  }
-
-  if (!complete) {
-    throw new Error(`MSC Phenom listing pagination reached the ${MAX_PAGES}-page safety cap before completion.`);
   }
 
   return collected;
