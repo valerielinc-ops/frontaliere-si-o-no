@@ -653,22 +653,29 @@ export function dropCapriFabricatedText(job) {
 const CAPRI_COUNTRY_FACET = 'locationHierarchy1';
 const SWISS_COUNTRY_LABEL_RE = /\b(?:switzerland|schweiz|suisse|svizzera)\b/i;
 
-function capriCountryFacetLeaves(facets) {
-  let found = null;
+/**
+ * Every country-facet node, at any depth. A board answers with exactly one:
+ * a duplicate (even an agreeing one) is ambiguous and refuses the proof.
+ */
+function capriCountryFacetNodes(facets) {
+  const found = [];
   const walk = (nodes) => {
     for (const node of Array.isArray(nodes) ? nodes : []) {
       if (!node || typeof node !== 'object') continue;
-      if (node.facetParameter === CAPRI_COUNTRY_FACET && Array.isArray(node.values)) {
-        found = node.values;
-        return;
-      }
-      if (Array.isArray(node.values)) walk(node.values);
-      if (found) return;
+      if (node.facetParameter === CAPRI_COUNTRY_FACET && Array.isArray(node.values)) found.push(node);
+      else if (Array.isArray(node.values)) walk(node.values);
     }
   };
   walk(facets);
-  return found && found.length > 0 && found.every((v) => v && typeof v === 'object' && !Array.isArray(v.values))
-    ? found
+  return found;
+}
+
+function capriCountryFacetLeaves(facets) {
+  const nodes = capriCountryFacetNodes(facets);
+  if (nodes.length !== 1) return null;
+  const values = nodes[0].values;
+  return values.length > 0 && values.every((v) => v && typeof v === 'object' && !Array.isArray(v.values))
+    ? values
     : null;
 }
 
@@ -696,18 +703,10 @@ function multiLocationExtra(signal) {
   return Number.isSafeInteger(n) && n > 1 ? n - 1 : 0;
 }
 
-/** The country facet node itself (its `values` may be empty), or null. */
+/** The one country facet node (its `values` may be empty), or null when absent or duplicated. */
 function capriCountryFacetNode(facets) {
-  let found = null;
-  const walk = (nodes) => {
-    for (const node of Array.isArray(nodes) ? nodes : []) {
-      if (found || !node || typeof node !== 'object') continue;
-      if (node.facetParameter === CAPRI_COUNTRY_FACET && Array.isArray(node.values)) found = node;
-      else if (Array.isArray(node.values)) walk(node.values);
-    }
-  };
-  walk(facets);
-  return found;
+  const nodes = capriCountryFacetNodes(facets);
+  return nodes.length === 1 ? nodes[0] : null;
 }
 
 /**

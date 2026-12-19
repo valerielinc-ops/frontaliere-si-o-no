@@ -751,6 +751,26 @@ describe('Capri Swiss zero proof', () => {
     expect(isAuthoritativeEmptySnapshot(await fetchCapriHoldingsJobs())).toBe(true);
   });
 
+  it('refuses a duplicated country facet, even when the first node is clean', () => {
+    const dup = (values: unknown[]) => ({ facetParameter: 'locationHierarchy1', values });
+    expect(provesCapriBoardHasNoSwissPosting({
+      declaredTotal: 1, fetched: 1, identifiable: 1, rows: [{}],
+      facets: [dup([{ descriptor: 'Italy', count: 1 }]), dup([{ descriptor: 'Switzerland', count: 1 }])],
+    } as never)).toBe(false);
+    expect(provesCapriBoardHasNoSwissPosting({
+      declaredTotal: 0, fetched: 0, identifiable: 0, rows: [],
+      facets: [dup([]), dup([{ descriptor: 'Switzerland', count: 1 }])],
+    } as never)).toBe(false);
+    // Nested under different groups counts as a duplicate too.
+    expect(provesCapriBoardHasNoSwissPosting({
+      declaredTotal: 1, fetched: 1, identifiable: 1, rows: [{}],
+      facets: [
+        { facetParameter: 'locationMainGroup', values: [dup([{ descriptor: 'Italy', count: 1 }])] },
+        { facetParameter: 'otherGroup', values: [dup([{ descriptor: 'Italy', count: 1 }])] },
+      ],
+    } as never)).toBe(false);
+  });
+
   it('accepts an empty facets array on later pages and a roll-up that explains the overrun', () => {
     expect(provesCapriBoardHasNoSwissPosting(board({ laterFacets: [[], []] }))).toBe(true);
     expect(provesCapriBoardHasNoSwissPosting(board({
