@@ -445,6 +445,60 @@ async function enrichAlpiqJobDescription(job, timeoutMs) {
   return { ...job, _alpiqDetailIncomplete: true };
 }
 
+function collectAlpiqPageJobIds(html, page) {
+  const source = String(html || '');
+  const hasJobItemClass = /<li\b[^>]*\bclass=["'][^"']*\bjob-item\b[^"']*["'][^>]*>/i.test(source);
+  const rawIds = [];
+  const recordIds = [];
+  const listStack = [];
+  const ungroupedIds = [];
+  const tokenRe = /<\/li\s*>|<li\b[^>]*>|<a\b[^>]*href=["']\/career\/open-jobs\/your-application\/(\d+)(?:[/?#][^"']*)?["'][^>]*>/gi;
+  let token;
+  while ((token = tokenRe.exec(source)) !== null) {
+    if (/^<\//.test(token[0])) {
+      const listItem = listStack.pop();
+      if (!listItem) throw new Error(`Alpiq listing page ${page} has an unmatched </li> tag.`);
+      if (listItem.isRecord && listItem.ids.size > 0) {
+        if (listItem.ids.size !== 1) {
+          throw new Error(`Alpiq listing page ${page} has multiple requisitions inside one job card.`);
+        }
+        recordIds.push([...listItem.ids][0]);
+      }
+      continue;
+    }
+    if (/^<li\b/i.test(token[0])) {
+      const className = token[0].match(/\bclass=["']([^"']*)["']/i)?.[1] || '';
+      const isJobItem = /(?:^|\s)job-item(?:\s|$)/i.test(className);
+      const hasRecordAncestor = listStack.some((entry) => entry.isRecord);
+      listStack.push({
+        isRecord: !hasRecordAncestor && (hasJobItemClass ? isJobItem : listStack.length === 0),
+        ids: new Set(),
+      });
+      continue;
+    }
+
+    const id = token[1];
+    rawIds.push(id);
+    const record = listStack.find((entry) => entry.isRecord);
+    if (record) record.ids.add(id);
+    else ungroupedIds.push(id);
+  }
+  if (listStack.some((entry) => entry.isRecord)) {
+    throw new Error(`Alpiq listing page ${page} has an unclosed job card.`);
+  }
+  if (ungroupedIds.length > 0) {
+    throw new Error(`Alpiq listing page ${page} has requisition links outside identifiable job cards.`);
+  }
+  if (new Set(recordIds).size !== recordIds.length) {
+    throw new Error(`Alpiq listing page ${page} repeats a requisition across distinct job cards.`);
+  }
+  const uniqueRawIds = new Set(rawIds);
+  if (uniqueRawIds.size !== recordIds.length || recordIds.some((id) => !uniqueRawIds.has(id))) {
+    throw new Error(`Alpiq listing page ${page} has ${uniqueRawIds.size} raw requisitions across ${recordIds.length} job cards.`);
+  }
+  return { rawIds, recordIds };
+}
+
 /**
  * Fetch all pages of Alpiq job listings.
  */
@@ -478,13 +532,13 @@ export async function fetchAlpiqListingPages(maxPages = 10, timeoutMs = 15000) {
       // zero Swiss jobs (e.g. page 1 = Praha/Madrid/Milano) must NOT stop the
       // crawl before later pages that do carry Swiss jobs.
       const pageJobs = parseAlpiqListingHtml(html, { swissOnly: false });
-      const sourceIds = [...new Set(
-        [...html.matchAll(/<a\s+[^>]*href="\/career\/open-jobs\/your-application\/(\d+)/gi)]
-          .map((match) => match[1]),
-      )];
-      const parsedIds = new Set(pageJobs.map((job) => String(job.jobId)));
-      if (sourceIds.length !== parsedIds.size || sourceIds.some((id) => !parsedIds.has(id))) {
-        throw new Error(`Alpiq listing page ${page} has ${sourceIds.length} source IDs but ${pageJobs.length} parsed job records.`);
+      const { rawIds, recordIds } = collectAlpiqPageJobIds(html, page);
+      const parsedIdList = pageJobs.map((job) => String(job.jobId));
+      const parsedIds = new Set(parsedIdList);
+      if (parsedIdList.length !== parsedIds.size
+        || recordIds.length !== parsedIds.size
+        || recordIds.some((id) => !parsedIds.has(id))) {
+        throw new Error(`Alpiq listing page ${page} has ${rawIds.length} raw links across ${recordIds.length} job cards but ${pageJobs.length} parsed job records.`);
       }
       if (pageJobs.length === 0) {
         const emptyState = /\b(?:no\s+(?:open\s+)?(?:jobs?|positions?|vacancies?)|keine\s+(?:offenen\s+)?(?:stellen|jobs)|aucun\s+(?:poste|emploi)|aucune\s+(?:offre|vacance))\b/i
@@ -497,12 +551,12 @@ export async function fetchAlpiqListingPages(maxPages = 10, timeoutMs = 15000) {
       // The Sitecore route clamps out-of-range page numbers to the last page.
       // An exact repeat of the preceding page is therefore the source's EOF
       // signal; partial overlap or a repeated earlier page is ambiguous.
-      const pageSignature = sourceIds.join(',');
+      const pageSignature = recordIds.join(',');
       if (pageSignature === previousPageSignature) {
         complete = true;
         break;
       }
-      const duplicateId = sourceIds.find((id) => seen.has(id));
+      const duplicateId = recordIds.find((id) => seen.has(id));
       if (duplicateId) {
         throw new Error(`Alpiq listing page ${page} repeats job ${duplicateId} without being an exact final-page repeat.`);
       }

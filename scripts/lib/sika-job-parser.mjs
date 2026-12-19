@@ -161,9 +161,11 @@ async function fetchJobListings() {
     if (items.length > PAGE_STEP) {
       throw new Error(`Sika returned ${items.length} listings for a ${PAGE_STEP}-item page.`);
     }
-    for (const item of items) {
+    for (const [itemIndex, item] of items.entries()) {
       const jobUrl = String(item?.url || '').trim();
-      if (!jobUrl || !isTrustedDomain(jobUrl)) continue;
+      if (!jobUrl || !isTrustedDomain(jobUrl)) {
+        throw new Error(`Sika listing item ${itemIndex} at offset=${offset} has no trusted detail URL.`);
+      }
       if (seen.has(jobUrl)) throw new Error(`Sika repeated listing URL ${jobUrl} while paginating.`);
       seen.add(jobUrl);
       listings.push({
@@ -265,44 +267,49 @@ function balancedDivEnd(src, from) {
 
 /**
  * Fetch a job-detail page and extract the schema.org JobPosting JSON-LD.
- * Returns { datePosted, employmentType, addressLocality, postalCode,
- * streetAddress, addressRegion } or {} on any failure (safe defaults applied
- * in the assembly loop — never drop the structured-data check per Non-Neg #3).
+ * A detail must yield either the role body or a JobPosting record; otherwise
+ * the listing cannot be classified and the snapshot must fail closed.
  */
 async function fetchJobDetail(url) {
+  let html;
   try {
-    const html = await fetchHtml(url, { headers: { 'User-Agent': UA } });
-    const bodyText = parseSikaJobPostingDetails(html);
-    const blocks = html.match(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi) || [];
-    for (const block of blocks) {
-      const json = block.replace(/^<script[^>]*>/i, '').replace(/<\/script>$/i, '').trim();
-      let parsed;
-      try {
-        parsed = JSON.parse(json);
-      } catch {
-        continue;
-      }
-      const [node] = extractJobPostingNodesFromJson(parsed);
-      if (!node) continue;
-      const locationCandidates = schemaJobLocationCandidates(node.jobLocation);
-      const primaryLocation = locationCandidates[0];
-      return {
-        bodyText,
-        datePosted: node.datePosted || '',
-        employmentType: node.employmentType || '',
-        addressLocality: primaryLocation?.addressLocality || '',
-        addressCountry: primaryLocation?.addressCountry || '',
-        postalCode: primaryLocation?.postalCode || '',
-        streetAddress: primaryLocation?.streetAddress || '',
-        addressRegion: primaryLocation?.addressRegion || '',
-        locationCandidates,
-      };
-    }
-    if (bodyText) return { bodyText };
+    html = await fetchHtml(url, { headers: { 'User-Agent': UA } });
   } catch (err) {
     console.warn(`   ⚠️ Detail fetch failed for ${url}: ${err?.message || err}`);
+    throw err;
   }
-  return {};
+  if (typeof html !== 'string' || !html.trim()) {
+    throw new Error(`Sika detail page ${url} returned no readable HTML.`);
+  }
+
+  const bodyText = parseSikaJobPostingDetails(html);
+  const blocks = html.match(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi) || [];
+  for (const block of blocks) {
+    const json = block.replace(/^<script[^>]*>/i, '').replace(/<\/script>$/i, '').trim();
+    let parsed;
+    try {
+      parsed = JSON.parse(json);
+    } catch {
+      continue;
+    }
+    const [node] = extractJobPostingNodesFromJson(parsed);
+    if (!node) continue;
+    const locationCandidates = schemaJobLocationCandidates(node.jobLocation);
+    const primaryLocation = locationCandidates[0];
+    return {
+      bodyText,
+      datePosted: node.datePosted || '',
+      employmentType: node.employmentType || '',
+      addressLocality: primaryLocation?.addressLocality || '',
+      addressCountry: primaryLocation?.addressCountry || '',
+      postalCode: primaryLocation?.postalCode || '',
+      streetAddress: primaryLocation?.streetAddress || '',
+      addressRegion: primaryLocation?.addressRegion || '',
+      locationCandidates,
+    };
+  }
+  if (bodyText) return { bodyText };
+  throw new Error(`Sika detail page ${url} has no readable vacancy body or JobPosting record.`);
 }
 
 export function resolveSikaListingGeography(listing = {}, detail = {}) {
@@ -336,24 +343,45 @@ export async function fetchAllSikaJobs() {
   console.log(`  📋 Listings found: ${listings.length}`);
 
   const jobs = [];
+  let explicitlyForeignCount = 0;
   for (const listing of listings) {
+    if (typeof listing?.title !== 'string') {
+      throw new Error(`Sika listing ${listing?.url || '(unknown URL)'} has a non-text title.`);
+    }
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) {
+      throw new Error(`Sika listing ${listing?.url || '(unknown URL)'} has no publishable title.`);
+    }
 
     const descriptionHtml = listing.description || '';
     const publicUrl = listing.url || CAREER_URL;
 
+    const listingDecision = resolveSikaListingGeography(listing, {});
+    if (listingDecision.explicitlyForeign) {
+      explicitlyForeignCount += 1;
+      console.log(`   ⏭️ Explicitly foreign Sika listing excluded: ${title} (${listing.location || 'location declared'})`);
+      continue;
+    }
+
     // Enrich from the detail page: full vacancy body + JSON-LD (datePosted,
-    // employmentType, address). The listing snippet is only the fallback when
-    // the detail component cannot be read.
+    // employmentType, address). If the detail cannot be read, the snapshot
+    // cannot establish the vacancy's geography or body and must abort.
     const detail = await fetchJobDetail(publicUrl);
     const descriptionText = detail.bodyText
       || normalizeDescriptionSpace(decodeEntities(stripHtml(descriptionHtml)));
     const decision = resolveSikaListingGeography(listing, detail);
-    const geography = decision.geography;
-    if (!geography) {
+    if (decision.explicitlyForeign) {
+      explicitlyForeignCount += 1;
+      console.log(`   ⏭️ Explicitly foreign Sika listing excluded: ${title} (${listing.location || detail.addressLocality || detail.addressCountry || 'foreign detail evidence'})`);
       await new Promise((r) => setTimeout(r, 200));
       continue;
+    }
+    const geography = decision.geography;
+    if (!geography) {
+      throw new Error(`Sika listing ${publicUrl} has no source-backed Swiss or explicit foreign geography.`);
+    }
+    if (!descriptionText.trim()) {
+      throw new Error(`Sika listing ${publicUrl} has no readable vacancy description.`);
     }
     const { location, canton } = geography;
     const evidence = decision.candidate;
@@ -417,6 +445,9 @@ export async function fetchAllSikaJobs() {
     await new Promise((r) => setTimeout(r, 200)); // Rate limiting
   }
 
+  if (jobs.length + explicitlyForeignCount !== listings.length) {
+    throw new Error(`Sika reconciled ${jobs.length} published jobs and ${explicitlyForeignCount} explicit foreign exclusions against ${listings.length} source listings.`);
+  }
   console.log(`\n📋 Total Sika jobs discovered: ${jobs.length}`);
   return jobs;
 }
