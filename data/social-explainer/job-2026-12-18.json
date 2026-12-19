@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "kind": "job",
+  "slotDay": "2026-12-18",
+  "builtAt": "2026-12-19T12:48:05.358Z",
+  "script": {
+    "version": 1,
+    "id": "job-2026-12-18",
+    "kind": "job",
+    "day": "2026-12-18",
+    "sourceUrl": "https://frontaliereticino.ch/cerca-lavoro-ticino/addetto-alle-vendite-al-dettaglio-il-forno-di-teo-sagl-locarno-07bab800/",
+    "sourceLabel": "frontaliereticino.ch · offerte di lavoro",
+    "scenes": [
+      {
+        "type": "hook",
+        "say": "Vuoi sapere che lavoro cercano gli altri frontalieri? Ecco le 5 offerte più viste ieri.",
+        "show": {
+          "kicker": "LAVORO IN SVIZZERA",
+          "title": "Cosa cercano gli altri frontalieri?"
+        }
+      },
+      {
+        "type": "ranking",
+        "say": "Il conto alla rovescia, dal quinto posto. Quinto: educatore sociale, a Muralto. Quarto: assistente al dettaglio EBA, a Poschiavo. Terzo: Junior Accountant di cantiere, a Lugano. Secondo: microbiologia QC tecnico del laboratorio, a Visp. Primo: impiegato del commercio al dettaglio, a Locarno.",
+        "show": {
+          "title": "Le più viste di ieri",
+          "items": [
+            {
+              "rank": 1,
+              "title": "Impiegato del commercio",
+              "subtitle": "Il forno di Teo · Locarno"
+            },
+            {
+              "rank": 2,
+              "title": "Microbiologia QC tecnico",
+              "subtitle": "Lonza Group · Visp"
+            },
+            {
+              "rank": 3,
+              "title": "Junior Accountant di cantiere",
+              "subtitle": "CSC Costruzioni · Lugano"
+            },
+            {
+              "rank": 4,
+              "title": "Assistente al dettaglio EBA",
+              "subtitle": "Coop · Poschiavo"
+            },
+            {
+              "rank": 5,
+              "title": "Educatore sociale",
+              "subtitle": "Casa Santa Elisabetta · Muralto"
+            }
+          ]
+        }
+      },
+      {
+        "type": "document",
+        "say": "In cima c'è questo annuncio. Il forno di Teo cerca un impiegato del commercio al dettaglio a Locarno. È il più visto ieri.",
+        "show": {
+          "title": "Impiegato del commercio al dettaglio",
+          "lines": [
+            "Il forno di Teo",
+            "a Locarno"
+          ],
+          "stamp": "1° posto"
+        }
+      },
+      {
+        "type": "number",
+        "say": "Il primo posto ha avuto 33 visite ieri.",
+        "show": {
+          "label": "Visite ieri al primo posto",
+          "value": 33,
+          "unit": "visite"
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Domani ne arrivano altre: segui il profilo e non perdi nessuna offerta.",
+        "show": {
+          "text": "Ogni giorno le offerte più viste"
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve, ecco il podio da ricordare.",
+        "show": {
+          "title": "Il podio",
+          "rows": [
+            {
+              "badge": "1",
+              "text": "Impiegato del commercio"
+            },
+            {
+              "badge": "2",
+              "text": "Microbiologia QC tecnico"
+            },
+            {
+              "badge": "3",
+              "text": "Junior Accountant di cantiere"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Quale posto ti ha sorpreso di più? Dimmelo nei commenti. Le offerte complete sono sul sito, link in bio.",
+        "show": {
+          "question": "Quale posto ti ha sorpreso?",
+          "cta": "Tutte le offerte: link in bio"
+        }
+      }
+    ],
+    "summary": "Le 5 offerte di lavoro più viste ieri."
+  },
+  "ledgerItems": [
+    {
+      "id": "addetto-alle-vendite-al-dettaglio-il-forno-di-teo-sagl-locarno-07bab800",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/addetto-alle-vendite-al-dettaglio-il-forno-di-teo-sagl-locarno-07bab800/",
+      "views": 33
+    },
+    {
+      "id": "microbiologia-qc-tecnico-del-laboratorio-m-f-d-100-lonza-group-visp-9b0a8b05",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-vallese/microbiologia-qc-tecnico-del-laboratorio-m-f-d-100-lonza-group-visp-9b0a8b05/",
+      "views": 24
+    },
+    {
+      "id": "junior-accountant-di-cantiere-csc-costruzioni-sa-lugano-sja65e",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/junior-accountant-di-cantiere-csc-costruzioni-sa-lugano-sja65e/",
+      "views": 21
+    },
+    {
+      "id": "detailhandelsassistent-in-afp-coop-gossau-5xnwll",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-grigioni/detailhandelsassistent-in-afp-coop-gossau-5xnwll/",
+      "views": 18
+    },
+    {
+      "id": "educatore-sociale-casa-santa-elisabetta-muralto-b75167c3",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/educatore-sociale-casa-santa-elisabetta-muralto-b75167c3/",
+      "views": 18
+    }
+  ],
+  "lines": [
+    "1. Impiegato del commercio — Il forno di Teo",
+    "2. Microbiologia QC tecnico — Lonza Group",
+    "3. Junior Accountant di cantiere — CSC Costruzioni",
+    "4. Assistente al dettaglio EBA — Coop",
+    "5. Educatore sociale — Casa Santa Elisabetta"
+  ],
+  "video": {
+    "bytes": 11693938,
+    "sha256": "2d908d0c61226aea2bf12f53ef24267c4f99e14bdef4657329d69fc86b18a2f9",
+    "durationMs": 48466,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+d7354c92",
+    "voiceId": "supertonic-3/M4/molto-espressiva",
+    "voiceDirection": "supertonic-direction-2/molto-espressiva",
+    "hookMotif": "jobs",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 16/16 superati",
+    "aiDisclosureInVideo": true
+  },
+  "story": true,
+  "aiDisclosureInVideo": true,
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-18.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-18-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2026-12-18.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2026-12-18-0.jpg"
+    }
+  }
+}
