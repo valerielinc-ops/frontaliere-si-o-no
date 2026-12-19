@@ -9,7 +9,7 @@ import { crawlArca24Direct } from '../scripts/update-lis-jobs.mjs';
 
 const url = 'https://lavoraconnoi.lugano-lis.ch/job/view-job.php?id=25-capireparto&language=it';
 const body = 'I professionisti assicurano cure qualificate alle persone ospitate nella struttura. '.repeat(20);
-const listing = `<div class="singleResult"><a href="${url}"><h3>Capireparto</h3></a></div>`;
+const listing = `<div id="totalResultsCount">1</div><div class="singleResult"><a href="${url}"><h3>Capireparto</h3></a></div>`;
 const page = (date: string) => `<h1 itemprop="title">Capireparto</h1><strong itemprop="datePosted">${date}</strong><div itemprop="description">${body}</div>`;
 function transport(date: string, partial = false, allFailed = false) {
   vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
@@ -45,7 +45,7 @@ describe('LIS custom runner persistence boundary', () => {
     storage.previous = [retained];
     transport('', true);
     const result = await crawlArca24Direct();
-    expect(result).toMatchObject({ merged: 1, preservedExisting: 1 });
+    expect(result).toMatchObject({ merged: 1, preservedExisting: 1, snapshotComplete: false });
     expect(storage.writes[0]).toEqual([expect.objectContaining({ url, postingDateSource: 'unknown' }), retained]);
   });
   it('does not write when both listing pages fail', async () => {

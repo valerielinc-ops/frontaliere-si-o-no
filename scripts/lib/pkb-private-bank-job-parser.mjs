@@ -88,6 +88,26 @@ export function normalizeSpace(value = '') {
   return String(value || '').replace(/\s+/g, ' ').trim();
 }
 
+export function extractPkbJobId(rawUrl = '') {
+  try {
+    const rawId = String(new URL(rawUrl).searchParams.get('id') || '').trim();
+    const match = rawId.match(/^(\d+)/);
+    return match ? match[1] : '';
+  } catch {
+    return '';
+  }
+}
+
+function extractArca24DeclaredTotal(html = '') {
+  if (typeof html !== 'string' || !html) return null;
+  const matches = [...html.matchAll(/<div\b(?=[^>]*\bid\s*=\s*(["'])totalResultsCount\1)[^>]*>([\s\S]*?)<\/div\s*>/gi)];
+  if (matches.length !== 1) return null;
+  const rawCount = normalizeSpace(stripHtml(matches[0][2]));
+  if (!/^\d+$/.test(rawCount)) return null;
+  const total = Number(rawCount);
+  return Number.isSafeInteger(total) && total >= 0 ? total : null;
+}
+
 export function slugify(value = '') {
   return truncateSlugAtWordBoundary(String(value || '')
     .toLowerCase()
@@ -327,6 +347,7 @@ export async function fetchPkbJobUrls({ userAgent = DEFAULT_UA, timeoutMs = 1500
   const failedUrls = [];
   const failedOutcomes = [];
   const emptyListingEvidence = [];
+  const pageEvidence = [];
 
   for (const listingUrl of LISTING_URLS) {
     const { html, fetchOutcome } = await fetchPage(listingUrl, { userAgent, timeoutMs });
@@ -334,23 +355,64 @@ export async function fetchPkbJobUrls({ userAgent = DEFAULT_UA, timeoutMs = 1500
       console.warn(`  ⚠️ Failed to fetch listing page: ${listingUrl}`);
       failedUrls.push(listingUrl);
       failedOutcomes.push(fetchOutcome);
+      pageEvidence.push({ url: listingUrl, fetched: false, declaredTotal: null, parsedUrls: 0 });
       continue;
     }
+    const declaredTotal = extractArca24DeclaredTotal(html);
     const jobs = parsePkbListingPage(html, PKB_BASE);
-    emptyListingEvidence.push(isPkbAuthoritativeEmptyListing(html));
+    const authoritativeEmptyPage = isPkbAuthoritativeEmptyListing(html);
+    emptyListingEvidence.push(authoritativeEmptyPage);
+    pageEvidence.push({
+      url: listingUrl,
+      fetched: true,
+      declaredTotal,
+      parsedUrls: jobs.length,
+      authoritativeEmpty: authoritativeEmptyPage,
+    });
     for (const job of jobs) {
       const dedupKey = job.url.replace(/[&?]language=[^&]*/g, '').toLowerCase();
       if (seenUrls.has(dedupKey)) continue;
       seenUrls.add(dedupKey);
-      allJobs.push(job);
+      allJobs.push({ ...job, id: extractPkbJobId(job.url) });
     }
   }
 
+  const pageCounts = pageEvidence.map((page) => page.declaredTotal);
+  const hasDeclaredTotalOnEveryPage = pageCounts.length === LISTING_URLS.length
+    && pageCounts.every((count) => Number.isSafeInteger(count) && count >= 0);
+  const declaredTotal = hasDeclaredTotalOnEveryPage && pageCounts.every((count) => count === pageCounts[0])
+    ? pageCounts[0]
+    : null;
+  const uniqueIds = new Set(allJobs.map((job) => job.id).filter(Boolean));
+  const allListingsHaveIds = allJobs.every((job) => Boolean(job.id));
+  const coverageReasons = [];
+  if (failedUrls.length > 0) coverageReasons.push('listing-page-fetch-failed');
+  if (!hasDeclaredTotalOnEveryPage) coverageReasons.push('declared-total-missing-or-invalid');
+  else if (declaredTotal === null) coverageReasons.push('declared-total-mismatch');
+  if (!allListingsHaveIds) coverageReasons.push('listing-id-missing');
+  if (uniqueIds.size !== allJobs.length) coverageReasons.push('duplicate-listing-id');
+  if (declaredTotal !== null && (allJobs.length !== declaredTotal || uniqueIds.size !== declaredTotal)) {
+    coverageReasons.push('listing-count-mismatch');
+  }
+  const explicitEmptyComplete = declaredTotal !== 0
+    || (emptyListingEvidence.length === LISTING_URLS.length && emptyListingEvidence.every(Boolean));
+  if (declaredTotal === 0 && !explicitEmptyComplete) coverageReasons.push('explicit-empty-marker-missing');
+  const coverageComplete = coverageReasons.length === 0 && declaredTotal !== null && explicitEmptyComplete;
   const authoritativeEmptySnapshot =
-    failedUrls.length === 0
+    coverageComplete
     && allJobs.length === 0
     && emptyListingEvidence.length === LISTING_URLS.length
     && emptyListingEvidence.every(Boolean);
+  const coverage = {
+    pagesAttempted: LISTING_URLS.length,
+    pagesSucceeded: LISTING_URLS.length - failedUrls.length,
+    declaredTotal,
+    declaredTotals: pageCounts,
+    uniqueUrls: allJobs.length,
+    uniqueIds: uniqueIds.size,
+    complete: coverageComplete,
+    reasons: coverageReasons,
+  };
 
   return {
     jobs: allJobs,
@@ -358,6 +420,10 @@ export async function fetchPkbJobUrls({ userAgent = DEFAULT_UA, timeoutMs = 1500
     succeeded: LISTING_URLS.length - failedUrls.length,
     failed: failedUrls.length,
     failedUrls,
+    declaredTotal,
+    coverageComplete,
+    coverage,
+    pageEvidence,
     authoritativeEmptySnapshot,
     authoritativeEmptyEvidence: authoritativeEmptySnapshot
       ? 'PKB Arca24 listing returned its explicit no-results marker with totalResultsCount=0'
@@ -368,7 +434,7 @@ export async function fetchPkbJobUrls({ userAgent = DEFAULT_UA, timeoutMs = 1500
     // A partial listing fetch is not a healthy snapshot: preserve the jobs
     // found on reachable pages, but expose the failed source observation.
     fetchOutcome: failedOutcomes[0]
-      || (authoritativeEmptySnapshot ? 'filtered_empty' : allJobs.length > 0 ? 'ok' : 'selector_miss'),
+      || (!coverageComplete ? 'selector_miss' : authoritativeEmptySnapshot ? 'filtered_empty' : 'ok'),
   };
 }
 
@@ -427,13 +493,27 @@ export function buildPkbJob(url, parsed) {
  * Returns an array of ParsedJob objects ready for the shared crawler pipeline.
  */
 export async function fetchPkbJobs({ userAgent = DEFAULT_UA, timeoutMs = 15000 } = {}) {
-  const { jobs: listingJobs } = await fetchPkbJobUrls({ userAgent, timeoutMs });
+  const discovery = await fetchPkbJobUrls({ userAgent, timeoutMs });
+  const { jobs: listingJobs, declaredTotal, coverageComplete, authoritativeEmptySnapshot } = discovery;
+  if (!coverageComplete) {
+    throw new Error(
+      `PKB Arca24 listing coverage is incomplete (${discovery.coverage?.reasons?.join(', ') || 'unknown'}).`,
+    );
+  }
+  if (authoritativeEmptySnapshot) return [];
+
   const results = [];
   for (const listingJob of listingJobs) {
     const detail = await fetchPkbDetailPage(listingJob.url, { userAgent, timeoutMs });
-    const merged = detail || { title: listingJob.title, location: listingJob.location, url: listingJob.url, description: listingJob.snippet };
-    const job = buildPkbJob(listingJob.url, merged);
-    if (job) results.push(job);
+    if (!detail) throw new Error(`PKB Arca24 detail page failed to parse: ${listingJob.url}`);
+    const job = buildPkbJob(listingJob.url, detail);
+    if (!job || extractPkbJobId(job.url) !== listingJob.id) {
+      throw new Error(`PKB Arca24 detail page did not produce a job with its source ID: ${listingJob.url}`);
+    }
+    results.push(job);
+  }
+  if (results.length !== declaredTotal || new Set(results.map((job) => extractPkbJobId(job.url))).size !== declaredTotal) {
+    throw new Error(`PKB Arca24 built ${results.length} details for ${declaredTotal} declared postings.`);
   }
   return results;
 }

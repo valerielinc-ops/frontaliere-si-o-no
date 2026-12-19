@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { printPublishedJobUrls, writeJobsSummary, snapshotJobSlugs, computeCrawlDiff, printCrawlChangeSummary, writeCrawlChangeSummaryToGH, setCrawlerStartTime, getCrawlerElapsedMs } from './jobs-url-helper.mjs';
 import {
-  writeJobsCrawlerSlice,
+  writeJobsCrawlerSliceVerified,
   writeSummaryCrawlerSlice,
   registerCrawlerSummaryGuard,
   assembleJobsDataset,
@@ -42,6 +42,7 @@ import {
   fetchLisJobUrls,
   fetchLisDetailPage,
   buildLisJob,
+  extractLisJobId,
 } from './lib/lis-lugano-istituti-sociali-job-parser.mjs';
 import { getCompanyDefaults } from './lib/crawler-location-config.mjs';
 import { detectLanguage } from './lib/detect-language.mjs';
@@ -150,16 +151,6 @@ function deriveLocalizedSlug(job, locale) {
   const explicit = String(job?.slugByLocale?.[locale] || '').trim();
   if (explicit) return explicit;
   return String(job?.slug || '').trim();
-}
-
-function extractLisJobId(rawUrl = '') {
-  try {
-    const idParam = String(new URL(rawUrl).searchParams.get('id') || '').trim();
-    const match = idParam.match(/^(\d+)/);
-    return match ? match[1] : '';
-  } catch {
-    return '';
-  }
 }
 
 function normalizeLisUrlForDedup(rawUrl = '') {
@@ -1000,38 +991,71 @@ export async function crawlArca24Direct(summaryCounts = null) {
   });
   const listingJobs = discovery.jobs;
   const partialDiscovery = discovery.failed > 0;
+  const coverage = {
+    ...discovery.coverage,
+    detailsParsed: 0,
+    detailsBuilt: 0,
+    complete: false,
+    reasons: [...(discovery.coverage?.reasons || [])],
+  };
   if (summaryCounts) {
     summaryCounts.discovered = listingJobs.length;
     summaryCounts.lastFetchOutcome = discovery.fetchOutcome;
+    summaryCounts.sourceCoverage = coverage;
   }
-  console.log(`📋 Found ${listingJobs.length} job URLs on Arca24 listing pages (listings: ${discovery.succeeded}/${discovery.attempted} ok)`);
+  console.log(
+    `📋 Arca24 coverage: pages=${discovery.succeeded}/${discovery.attempted}, ` +
+    `declared=${discovery.declaredTotal ?? 'unknown'}, urls=${discovery.coverage?.uniqueUrls ?? listingJobs.length}, ` +
+    `ids=${discovery.coverage?.uniqueIds ?? 0}, complete=${discovery.coverageComplete}`,
+  );
 
-  // Bail out completely when every listing page failed — writing nothing
-  // preserves the prior slice intact. Without this guard a transient outage
-  // (run 26422783451, 2026-05-25) silently truncates the slice and the
-  // build emits expired soft-landings for jobs still live on the ATS.
+  // A snapshot with no successful listing page has no usable source evidence.
   if (discovery.succeeded === 0) {
     if (summaryCounts) {
       summaryCounts.parsed = 0;
       summaryCounts.abortKind = 'connection-level-fetch';
     }
     console.warn('⚠️  All listing pages failed to fetch — leaving existing LIS jobs untouched.');
-    return { discovered: 0, parsed: 0, merged: 0, preservedExisting: 0, aborted: 'all_listings_failed' };
+    return {
+      discovered: 0,
+      parsed: 0,
+      merged: 0,
+      preservedExisting: 0,
+      snapshotComplete: false,
+      coverage,
+      aborted: 'all_listings_failed',
+    };
   }
 
-  if (listingJobs.length === 0) {
+  // A reachable page can still be an incomplete observation: require the
+  // source's declared total and the IDs/URLs gathered across every configured
+  // page to agree before detail fetches can make it authoritative.
+  if (!discovery.coverageComplete && !partialDiscovery) {
     if (summaryCounts) {
       summaryCounts.parsed = 0;
-      summaryCounts.abortKind = discovery.failed > 0 ? 'connection-level-fetch' : 'no-jobs-parsed';
+      summaryCounts.abortKind = 'incomplete-source-coverage';
     }
-    console.warn('⚠️  No job URLs found on Arca24 listing pages — the ATS may be down or structure changed');
-    return { discovered: 0, parsed: 0, merged: 0 };
+    console.warn(
+      `⚠️  Arca24 listing coverage is incomplete (${coverage.reasons.join(', ') || 'unknown'}); ` +
+      'leaving the published LIS slice untouched.',
+    );
+    return {
+      discovered: listingJobs.length,
+      parsed: 0,
+      merged: 0,
+      preservedExisting: 0,
+      snapshotComplete: false,
+      coverage,
+      aborted: 'incomplete_listing_coverage',
+    };
   }
 
   // Fetch and parse each detail page
   console.log('\n📄 Fetching Arca24 detail pages...');
   const parsedJobs = [];
   const detailFailedUrls = new Set();
+  const builtIds = new Set();
+  let parsedDetailCount = 0;
   const DETAIL_DELAY_MS = 800;
   for (const listing of listingJobs) {
     const detail = await fetchLisDetailPage(listing.url, {
@@ -1039,14 +1063,17 @@ export async function crawlArca24Direct(summaryCounts = null) {
       timeoutMs: 15000,
     });
     if (detail) {
+      parsedDetailCount += 1;
       // The detail response is the source observation for this job. Keep the
       // clock capture in the runner, never inside buildLisJob's pure builder.
       const job = buildLisJob(listing.url, detail, new Date());
-      if (job) {
+      const builtId = job ? extractLisJobId(job.url) : '';
+      if (job && listing.id && builtId === listing.id && !builtIds.has(builtId)) {
         console.log(`  ✅ ${detail.title} → ${detail.location || 'unknown'} [${(detail.description || '').length} chars]`);
         parsedJobs.push(job);
+        builtIds.add(builtId);
       } else {
-        console.log(`  ⏭️  ${listing.title} → could not build job object`);
+        console.log(`  ⏭️  ${listing.title} → could not build a unique job with its Arca24 ID`);
         detailFailedUrls.add(listing.url);
       }
     } else {
@@ -1060,29 +1087,42 @@ export async function crawlArca24Direct(summaryCounts = null) {
   }
 
   console.log(`\n🏛️ Parsed LIS jobs: ${parsedJobs.length} / ${listingJobs.length}`);
+  coverage.detailsParsed = parsedDetailCount;
+  coverage.detailsBuilt = parsedJobs.length;
+  if (detailFailedUrls.size > 0) coverage.reasons.push('detail-parse-or-build-failed');
+  if (builtIds.size !== discovery.declaredTotal || parsedJobs.length !== discovery.declaredTotal) {
+    coverage.reasons.push('detail-count-mismatch');
+  }
+  const detailsComplete = discovery.coverageComplete
+    && detailFailedUrls.size === 0
+    && builtIds.size === discovery.declaredTotal
+    && parsedJobs.length === discovery.declaredTotal;
+  coverage.complete = detailsComplete;
   if (summaryCounts) {
     summaryCounts.parsed = parsedJobs.length;
-    summaryCounts.abortKind = parsedJobs.length === 0 && !partialDiscovery ? 'no-jobs-parsed' : null;
-    if (parsedJobs.length === 0 && !partialDiscovery) summaryCounts.lastFetchOutcome = 'selector_miss';
+    summaryCounts.sourceCoverage = coverage;
+    summaryCounts.abortKind = detailsComplete ? null : 'incomplete-source-coverage';
+    if (!detailsComplete && !partialDiscovery) summaryCounts.lastFetchOutcome = 'selector_miss';
   }
-  if (parsedJobs.length === 0 && !partialDiscovery) {
-    console.warn('⚠️  All detail pages failed to parse — Arca24 structure may have changed; leaving existing LIS jobs untouched.');
-    return { discovered: listingJobs.length, parsed: 0, merged: 0, aborted: 'all_details_failed' };
+  if (!detailsComplete && !partialDiscovery) {
+    console.warn(
+      `⚠️  Arca24 detail coverage is incomplete (${coverage.reasons.join(', ') || 'unknown'}); ` +
+      'leaving the published LIS slice untouched.',
+    );
+    return {
+      discovered: listingJobs.length,
+      parsed: parsedJobs.length,
+      merged: 0,
+      preservedExisting: 0,
+      snapshotComplete: false,
+      coverage,
+      aborted: 'incomplete_detail_coverage',
+    };
   }
 
-  // Deduplicate by title+location
-  const seenKeys = new Set();
-  const deduplicated = [];
-  for (const job of parsedJobs) {
-    const key = `${normalize(job.title)}|${normalize(job.location)}`;
-    if (!seenKeys.has(key)) {
-      seenKeys.add(key);
-      deduplicated.push(job);
-    }
-  }
-  if (deduplicated.length < parsedJobs.length) {
-    console.log(`🔄 Deduplicated: ${parsedJobs.length} → ${deduplicated.length} unique`);
-  }
+  // The numeric source identity is authoritative: distinct offers may share
+  // a title and location, so content-based deduplication can hide live jobs.
+  const deduplicated = parsedJobs;
 
   // Merge into jobs.json
   const existing = readExistingCrawlerJobs(LIS_KEY, DATA_JOBS);
@@ -1120,22 +1160,16 @@ export async function crawlArca24Direct(summaryCounts = null) {
     return merged;
   });
 
-  // Preserve existing LIS jobs that aren't in this crawl whenever the crawl
-  // was partial — either listing-page fetch failed, or some detail pages
-  // failed to parse. Without this guard, a single transient listing/detail
-  // failure drops the affected job from the slice; that job's URL then
-  // emits a thin expired soft-landing on the next build (run 26422783451).
-  // Detail-only failures are tolerated even on a complete listing crawl,
-  // because the detail page may have been temporarily unavailable for an
-  // otherwise still-active job.
+  // Keep scratch data conservative for a partial discovery. The main flow
+  // refuses to publish this observation; preserving prior records here also
+  // keeps local diagnostics and subsequent localization passes non-destructive.
   const preservedExisting = [];
   if (partialDiscovery || detailFailedUrls.size > 0) {
     for (const prev of lisExisting) {
       const key = lisMergeMatchKey(prev.url);
       if (!key || seenUrlKeys.has(key)) continue;
-      // Always preserve when listing was partial (job may exist on the
-      // unfetched listing page). When listing was complete, preserve only
-      // jobs whose detail page failed in this run.
+      // A failed listing page may contain this job; a detail failure means its
+      // listing row is live even though the detail response was incomplete.
       if (partialDiscovery || detailFailedUrls.has(prev.url)) {
         preservedExisting.push(prev);
       }
@@ -1152,7 +1186,17 @@ export async function crawlArca24Direct(summaryCounts = null) {
   }
 
   console.log(`\n📊 Merge result: ${mergedLis.length} LIS jobs (${added} added, ${updated} updated, ${preservedExisting.length} preserved from prior slice)`);
-  return { discovered: listingJobs.length, parsed: deduplicated.length, merged: mergedLis.length, preservedExisting: preservedExisting.length };
+  return {
+    discovered: listingJobs.length,
+    parsed: deduplicated.length,
+    merged: mergedLis.length,
+    preservedExisting: preservedExisting.length,
+    snapshotComplete: detailsComplete,
+    declaredTotal: discovery.declaredTotal,
+    activeIds: [...builtIds],
+    authoritativeEmptySnapshot: discovery.authoritativeEmptySnapshot,
+    coverage,
+  };
 }
 
 // ──────────────────────────────────────────────────────────────
@@ -1187,7 +1231,6 @@ function logLisJobStats(beforeSnapshot = new Map()) {
   const afterSnapshot = snapshotJobSlugs(lisJobs);
   const crawlDiff = computeCrawlDiff(beforeSnapshot, afterSnapshot);
   printCrawlChangeSummary(crawlDiff, 'LIS');
-  writeCrawlChangeSummaryToGH(crawlDiff, 'LIS');
 
   return { total: lisJobs.length, ticino: ticinoJobs.length, crawlDiff };
 
@@ -1217,8 +1260,13 @@ function validateLisLocaleCoverage() {
 
 async function main() {
   setCrawlerStartTime();
-  const summaryCounts = { discovered: null, parsed: null, lastFetchOutcome: null, abortKind: null };
-  registerCrawlerSummaryGuard(LIS_KEY, 'LIS', summaryCounts);
+  const summaryCounts = {
+    discovered: null,
+    parsed: null,
+    lastFetchOutcome: null,
+    abortKind: null,
+    sourceCoverage: null,
+  };
   console.log('🏛️ Running dedicated LIS – Lugano Istituti Sociali jobs crawler...');
 
   // Ensure the adapter has the correct Arca24 seed URLs
@@ -1234,16 +1282,20 @@ async function main() {
   // The shared pipeline cannot discover Arca24 jobs due to host-matching
   // limitations (see parser module for details). Scrape directly first.
   const arca24Result = await crawlArca24Direct(summaryCounts);
+  if (!arca24Result.snapshotComplete) {
+    console.warn(
+      `⚠️  LIS source snapshot is incomplete (${arca24Result.aborted || 'coverage-not-proven'}); ` +
+      'published jobs and crawler freshness remain unchanged.',
+    );
+    process.exitCode = 1;
+    return;
+  }
 
   // ── Step 2: Run shared pipeline for AI localization of discovered jobs ──
   // If we found jobs via direct scraping, run the base crawler in
   // localize-existing-only mode to handle AI translation.
-  if (arca24Result.merged > 0) {
+  if (arca24Result.declaredTotal > 0 && arca24Result.merged > 0) {
     console.log('\n🌐 Running shared pipeline for AI localization...');
-    await runBaseCrawler();
-  } else {
-    // Still try the base crawler as a fallback in case Arca24 direct scraping fails
-    console.log('\n🔄 Direct scraping found 0 jobs — trying shared pipeline as fallback...');
     await runBaseCrawler();
   }
 
@@ -1253,7 +1305,7 @@ async function main() {
   // Log stats
   const stats = logLisJobStats(_beforeSnapshot);
   const crawlDiff = stats.crawlDiff;
-  if (stats.total === 0) {
+  if (stats.total === 0 && arca24Result.declaredTotal !== 0) {
     console.warn('⚠️  WARNING: No LIS jobs found after both direct Arca24 scraping and shared pipeline.');
     console.warn('⚠️  This likely indicates the Arca24 ATS structure has changed or the site is down.');
     console.warn(`⚠️  Direct scraping discovered ${arca24Result.discovered} URLs, parsed ${arca24Result.parsed} jobs.`);
@@ -1261,14 +1313,60 @@ async function main() {
     return;
   }
 
-  validateLisLocaleCoverage();
+  if (stats.total > 0) validateLisLocaleCoverage();
   await flushScores();
 
   // Write per-crawler slice and reassemble global dataset
   const _durationMs = getCrawlerElapsedMs();
   const _sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
   const _sliceJobs = Array.isArray(_sliceRaw) ? _sliceRaw.filter(isLisJob) : [];
-  writeJobsCrawlerSlice(LIS_KEY, _sliceJobs);
+  const expectedSourceIds = new Set(arca24Result.activeIds);
+  const persistedSourceIds = _sliceJobs.map((job) => extractLisJobId(job.url));
+  const persistedUniqueSourceIds = new Set(persistedSourceIds.filter(Boolean));
+  const finalSliceMatchesSource =
+    persistedSourceIds.length === arca24Result.declaredTotal
+    && persistedUniqueSourceIds.size === arca24Result.declaredTotal
+    && [...expectedSourceIds].every((id) => persistedUniqueSourceIds.has(id));
+  if (!finalSliceMatchesSource) {
+    throw new Error(
+      `LIS post-processing changed the complete Arca24 source coverage: ` +
+      `declared=${arca24Result.declaredTotal}, persisted=${persistedSourceIds.length}, ` +
+      `uniqueIds=${persistedUniqueSourceIds.size}`,
+    );
+  }
+
+  const activeSourceIds = new Set(arca24Result.activeIds);
+  const sliceWrite = await writeJobsCrawlerSliceVerified(LIS_KEY, _sliceJobs, {
+    isTargetJob: isLisJob,
+    validate: async (candidates) => candidates.map((candidate) => {
+      const sourceId = extractLisJobId(candidate.url);
+      if (!sourceId) {
+        return {
+          id: candidate.id,
+          valid: true,
+          reason: 'prior-lis-source-id-unverifiable',
+        };
+      }
+      const present = activeSourceIds.has(sourceId);
+      return {
+        id: candidate.id,
+        valid: present,
+        definitive: !present,
+        reason: present
+          ? 'present-in-complete-arca24-snapshot'
+          : 'absent-from-complete-arca24-snapshot',
+      };
+    }),
+  });
+  console.log(
+    `📦 Verified LIS slice persistence: ${_sliceJobs.length}/${arca24Result.declaredTotal} jobs, ` +
+    `shrinkAccepted=${sliceWrite.shrinkAccepted === true}`,
+  );
+  writeCrawlChangeSummaryToGH(crawlDiff, 'LIS');
+
+  // Register the early-exit writer only after the verified slice exists. A
+  // rejected shrink must not publish a new summary timestamp on process exit.
+  registerCrawlerSummaryGuard(LIS_KEY, 'LIS', summaryCounts);
   writeSummaryCrawlerSlice({
     key: LIS_KEY,
     label: 'LIS',
@@ -1278,6 +1376,12 @@ async function main() {
     parsed: summaryCounts.parsed,
     lastFetchOutcome: summaryCounts.lastFetchOutcome,
     abortKind: summaryCounts.abortKind,
+    sourceCoverage: arca24Result.coverage,
+    authoritativeSnapshotVerified: true,
+    authoritativeEmptySnapshot: arca24Result.authoritativeEmptySnapshot === true,
+    authoritativeEmptyEvidence: arca24Result.authoritativeEmptySnapshot
+      ? 'All configured Arca24 pages declared zero results and returned the explicit no-results marker.'
+      : null,
     newCount: crawlDiff.newJobs.length,
     updatedCount: crawlDiff.updatedJobs.length,
     removedCount: crawlDiff.removedJobs.length,

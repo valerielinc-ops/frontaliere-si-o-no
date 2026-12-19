@@ -456,18 +456,17 @@ async function main() {
 
   const enrichedListings = await enrichWithDetails(listings);
 
-  // Deduplicate by title+location
+  // Deduplicate by AMAG jobId, not shared title/location text
   const seenKeys = new Map();
   const deduplicated = [];
   for (const listing of enrichedListings) {
-    const key = normalize(listing.title) + '|' + normalize(listing.location);
-    if (!seenKeys.has(key)) {
-      seenKeys.set(key, listing);
-      deduplicated.push(listing);
-    }
+    const key = String(listing.jobId ?? '').trim() || extractStableJobId(listing.detailUrl);
+    if (key && seenKeys.has(key)) continue;
+    if (key) seenKeys.set(key, listing);
+    deduplicated.push(listing);
   }
   if (deduplicated.length < enrichedListings.length) {
-    console.log(`🔄 Deduplicated: ${enrichedListings.length} → ${deduplicated.length} unique title+location combinations`);
+    console.log(`🔄 Deduplicated by AMAG jobId: ${enrichedListings.length} → ${deduplicated.length} unique postings`);
   }
 
   const jobs = deduplicated.map(buildAmagJob);
