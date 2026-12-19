@@ -1456,6 +1456,9 @@ describe('runner final guard across three application stages', () => {
     expect(result.event).toMatchObject({ type: 'submit_handoff' });
     expect(result.event.reason).not.toBe('application_stage_unknown');
     expect(state.snapshot.url).toBe(signInUrl);
+    expect(result.evidence.stopReport.diagnostics.ctaHop).toBeGreaterThan(1);
+    expect(result.evidence.stopReport.diagnostics).not.toHaveProperty('postClickObserved');
+    expect(result.evidence.stopReport.diagnostics.postClickTarget).toBe('unknown');
     expect(f.guard).not.toHaveBeenCalled();
     expect(f.click).not.toHaveBeenCalled();
   });

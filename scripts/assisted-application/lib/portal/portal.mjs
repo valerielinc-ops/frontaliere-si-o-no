@@ -5280,6 +5280,11 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     const candidateCount = boundedCount(controls.length, 30);
     const ownedCount = boundedCount(ownedEntries.length, 30);
     const conflictCount = boundedCount(entryResolution?.vacancyEmployerConflictCount, 20);
+    if (['cookie_check', 'entry_selection', 'direct_route'].includes(phase)) {
+      navigationDiagnostics.selectedActionEvaluated = false;
+      navigationDiagnostics.selectedActionMatchesOwnedEntry = false;
+      navigationDiagnostics.postClickObserved = null;
+    }
     navigationDiagnostics.hop = boundedCount(hop, 4);
     navigationDiagnostics.phase = ['cookie_check', 'entry_selection', 'after_click', 'direct_route'].includes(phase) ? phase : 'unknown';
     if (phase === 'direct_route') {
@@ -5301,10 +5306,8 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     }
     if (typeof selectedActionMatchesOwnedEntry === 'boolean') {
       navigationDiagnostics.selectedActionEvaluated = true;
-      navigationDiagnostics.selectedActionMatchesOwnedEntry = navigationDiagnostics.selectedActionMatchesOwnedEntry
-        || selectedActionMatchesOwnedEntry;
+      navigationDiagnostics.selectedActionMatchesOwnedEntry = selectedActionMatchesOwnedEntry;
     }
-    if (phase === 'after_click') navigationDiagnostics.postClickObserved = true;
     if (typeof stageContext?.onPortalNavigationDiagnostic !== 'function') return;
     let location = null;
     try {
@@ -5622,7 +5625,6 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
         workdayApplicationEntryProven = isWorkdayApplicationRouteBound(workdayManualTarget, stageContext?.applyUrl)
           || workdayApplicationEntryProven;
         await page.goto(workdayManualTarget, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-        navigationDiagnostics.postClickObserved = true;
       } else if ((customSuccessFactorsEntry
         || (!(manual || apply)?.formId && (manual || apply)?.popup !== true && (manual || apply)?.menuItem !== true))
         && (manual || apply)?.href) {
