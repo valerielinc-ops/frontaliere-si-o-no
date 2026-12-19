@@ -553,19 +553,46 @@ function salaryText(baseSalary) {
   return '';
 }
 
-function jobRoomAdvertisementId(order = {}) {
-  const fromJobId = JOB_ROOM_JOB_ID_RE.exec(String(order?.jobId || '').trim())?.[1];
-  if (fromJobId) return fromJobId.toLowerCase();
-
+export function jobRoomAdvertisementIdentity(order = {}) {
+  const rawJobIdValue = order?.jobId;
+  const rawJobId = typeof rawJobIdValue === 'string' ? rawJobIdValue.trim() : '';
+  const jobIdMatch = JOB_ROOM_JOB_ID_RE.exec(rawJobId)?.[1]?.toLowerCase() || '';
+  const jobIdClaimsJobRoom = /^seco-jobroom-/i.test(rawJobId);
+  const rawJobUrlValue = order?.jobUrl;
+  const rawJobUrl = typeof rawJobUrlValue === 'string' ? rawJobUrlValue.trim() : '';
+  const malformedJobId = rawJobIdValue != null && rawJobIdValue !== '' && typeof rawJobIdValue !== 'string';
+  const malformedJobUrl = rawJobUrlValue != null && rawJobUrlValue !== '' && typeof rawJobUrlValue !== 'string';
+  let jobUrlClaimsJobRoom = false;
+  let jobUrlId = '';
   try {
-    const url = new URL(String(order?.jobUrl || ''));
-    if (url.protocol !== 'https:' || url.username || url.password) return '';
-    if (!isJobRoomHost(url.hostname)) return '';
-    const pathId = url.pathname.match(/^\/job-search\/([^/]+)\/?$/i)?.[1] || '';
-    return JOB_ROOM_UUID_RE.test(pathId) ? pathId.toLowerCase() : '';
+    const url = new URL(rawJobUrl);
+    jobUrlClaimsJobRoom = isJobRoomHost(url.hostname);
+    if (url.protocol === 'https:' && !url.port && !url.username && !url.password && !url.hash && jobUrlClaimsJobRoom) {
+      const pathId = url.pathname.match(/^\/job-search\/([^/]+)\/?$/i)?.[1] || '';
+      if (JOB_ROOM_UUID_RE.test(pathId)) jobUrlId = pathId.toLowerCase();
+    }
   } catch {
-    return '';
+    // The jobId can still be the only valid source when the optional URL is absent.
   }
+
+  if (!jobIdClaimsJobRoom && !jobUrlClaimsJobRoom) return { status: 'not_job_room', id: '' };
+  if (malformedJobId || malformedJobUrl) return { status: 'unknown', id: '' };
+  if (jobIdMatch && jobUrlId && jobIdMatch !== jobUrlId) return { status: 'conflict', id: '' };
+  if ((jobIdClaimsJobRoom && !jobIdMatch) || (jobUrlClaimsJobRoom && !jobUrlId)) {
+    return { status: 'unknown', id: '' };
+  }
+  if (jobIdMatch && rawJobUrl && !jobUrlId) return { status: 'unknown', id: '' };
+  // A non-prefixed `jobId` is an application-record key, not a Job-Room ID.
+  // The official Job-Room host + `/job-search/<uuid>` route owns that identity;
+  // a `seco-jobroom-` key instead claims the same namespace and must match it.
+  const id = jobIdMatch || jobUrlId;
+  if (id) return { status: 'verified', id };
+  return { status: 'not_job_room', id: '' };
+}
+
+function jobRoomAdvertisementId(order = {}) {
+  const identity = jobRoomAdvertisementIdentity(order);
+  return identity.status === 'verified' ? identity.id : '';
 }
 
 /**
@@ -693,7 +720,7 @@ function postingFromDetail(detail, maxPostingChars = MAX_POSTING_CHARS) {
 }
 
 /**
- * @returns {Promise<{source:'job_detail'|'job_page'|'none', text:string, postingUrl:string, publishedPostingUrl:string, applyUrl:string, jobRoomChannelResolved?:boolean, jobRoomApplyUrl?:string, jobRoomFormUrl?:string, jobRoomExternalUrl?:string, sourceTitle:string, sourceLang:string, titles:object,
+ * @returns {Promise<{source:'job_detail'|'job_page'|'none', text:string, postingUrl:string, publishedPostingUrl:string, applyUrl:string, jobRoomAdvertisementId?:string, jobRoomAdvertisementIdentityStatus?:'verified'|'conflict'|'unknown', jobRoomChannelResolved?:boolean, jobRoomApplyUrl?:string, jobRoomFormUrl?:string, jobRoomExternalUrl?:string, sourceTitle:string, sourceLang:string, titles:object,
  *   location:string, postalCode:string, streetAddress:string, contactPerson:string, contactPhone:string,
  *   salary:string, employmentType:string, datePosted:string, postedDate:string, postingDateSource:string, firstSeenAt:string, validThrough:string,
  *   postingGuardVerdict?:string, postingGuardClean?:boolean, postingGuardFindings?:object}>}
@@ -707,6 +734,8 @@ export async function fetchJobPosting(order, { fetchImpl = fetch, resolve = look
     };
   }
   maxPostingChars = Math.min(60_000, Math.max(MAX_POSTING_CHARS, Number(maxPostingChars) || MAX_POSTING_CHARS));
+  const jobRoomIdentity = jobRoomAdvertisementIdentity(order);
+  const jobRoomOrder = jobRoomIdentity.status !== 'not_job_room';
   const empty = {
     source: 'none', text: '', postingUrl: clean(order?.jobUrl, 1000), publishedPostingUrl: '', applyUrl: clean(order?.jobUrl, 1000),
     sourceTitle: '', sourceLang: '', titles: {}, location: '', postalCode: '',
@@ -714,14 +743,16 @@ export async function fetchJobPosting(order, { fetchImpl = fetch, resolve = look
     postingGuardVerdict: 'posting_guard: uninspected', postingGuardClean: true, postingGuardFindings: {},
   };
   const jobId = String(order?.jobId || '');
-  const jobRoomOrder = Boolean(jobRoomAdvertisementId(order));
   if (jobRoomOrder) Object.assign(empty, {
     publishedPostingUrl: empty.postingUrl,
+    jobRoomAdvertisementIdentityStatus: jobRoomIdentity.status,
+    ...(jobRoomIdentity.status === 'verified' ? { jobRoomAdvertisementId: jobRoomIdentity.id } : {}),
     jobRoomChannelResolved: false,
     jobRoomApplyUrl: '',
     jobRoomFormUrl: '',
     jobRoomExternalUrl: '',
   });
+  if (jobRoomOrder && jobRoomIdentity.status !== 'verified') return empty;
   let jobRoomChannelPromise;
   const jobRoomChannel = () => {
     jobRoomChannelPromise ??= fetchJobRoomApplicationChannel(order, { fetchImpl, resolve }).then((channel) => {
@@ -880,29 +911,49 @@ export async function refreshApplicationChannel(draft, order, {
   resolve = lookup,
 } = {}) {
   const current = draft && typeof draft === 'object' ? draft : {};
-  if (!jobRoomAdvertisementId(order)) return current;
+  const identity = jobRoomAdvertisementIdentity(order);
+  if (identity.status === 'not_job_room') return current;
+  const currentJob = current.job && typeof current.job === 'object' ? current.job : {};
+  const currentIdentityMatches = identity.status === 'verified'
+    && currentJob.jobRoomAdvertisementIdentityStatus === 'verified'
+    && currentJob.jobRoomAdvertisementId === identity.id;
+  const withoutUnboundChannel = (status) => ({
+    ...current,
+    job: {
+      ...currentJob,
+      jobRoomAdvertisementIdentityStatus: status,
+      jobRoomAdvertisementId: '',
+      jobRoomChannelResolved: false,
+      jobRoomApplyUrl: '',
+      jobRoomFormUrl: '',
+      jobRoomExternalUrl: '',
+    },
+  });
+  if (identity.status !== 'verified') return withoutUnboundChannel(identity.status);
   let posting;
   try {
     posting = await fetchPosting(order, { fetchImpl, resolve });
   } catch {
-    return current;
+    return currentIdentityMatches ? current : withoutUnboundChannel('unknown');
   }
-  if (!posting || (posting.source === 'none' && posting.jobRoomChannelResolved !== true)) return current;
-  if (posting.jobRoomChannelResolved !== true) return current;
+  const postingIdentityMatches = posting?.jobRoomAdvertisementIdentityStatus === 'verified'
+    && posting.jobRoomAdvertisementId === identity.id;
+  if (!postingIdentityMatches || posting.jobRoomChannelResolved !== true) {
+    return currentIdentityMatches ? current : withoutUnboundChannel('unknown');
+  }
 
-  const currentJob = current.job && typeof current.job === 'object' ? current.job : {};
   const liveApplyUrl = String(posting.applyUrl || '').trim();
-  if (!liveApplyUrl) return current;
+  if (!liveApplyUrl) return currentIdentityMatches ? current : withoutUnboundChannel('unknown');
   // A failed Job-Room API lookup leaves fetchJobPosting's apply URL at the
   // order's posting URL. That is not evidence of a changed channel.
-  if (liveApplyUrl === String(order?.jobUrl || '').trim()) return current;
+  if (liveApplyUrl === String(order?.jobUrl || '').trim()) return currentIdentityMatches ? current : withoutUnboundChannel('unknown');
   let channel;
   try {
     channel = classifyApplicationChannel({ applyUrl: liveApplyUrl, postingText: posting.text });
   } catch {
-    return current;
+    return currentIdentityMatches ? current : withoutUnboundChannel('unknown');
   }
-  if (channel.type === 'unknown') return current;
+  if (channel.type === 'unknown') return currentIdentityMatches ? current : withoutUnboundChannel('unknown');
 
   const jobApplyUrl = channel.type === 'email'
     ? posting.postingUrl || currentJob.applyUrl || order?.jobUrl || ''
@@ -917,11 +968,14 @@ export async function refreshApplicationChannel(draft, order, {
     ...current,
     job: {
       ...currentJob,
+      ...(posting.publishedPostingUrl ? { publishedPostingUrl: posting.publishedPostingUrl } : {}),
       ...(posting.postingUrl ? { postingUrl: posting.postingUrl } : {}),
       ...(posting.sourceTitle ? { sourceTitle: posting.sourceTitle, postingTitle: posting.sourceTitle } : {}),
       ...(posting.sourceLang ? { sourceLang: posting.sourceLang } : {}),
       ...(Object.keys(liveTitles).length ? { titleByLocale: { ...currentTitles, ...liveTitles } } : {}),
-      ...(posting.jobRoomChannelResolved === true ? {
+      ...(postingIdentityMatches ? {
+        jobRoomAdvertisementIdentityStatus: 'verified',
+        jobRoomAdvertisementId: identity.id,
         jobRoomChannelResolved: true,
         jobRoomApplyUrl: posting.jobRoomApplyUrl || liveApplyUrl,
         jobRoomFormUrl: posting.jobRoomFormUrl || '',
