@@ -19,7 +19,7 @@ import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { classifyCountryValue } from './prospector/country-inventory.mjs';
 import { coerceCountryField } from './ch-country-guard.mjs';
 import { isExplicitlyForeign } from './prospector/location-evidence.mjs';
-import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -376,8 +376,9 @@ export async function fetchAllAppleRetailSwitzerlandJobs() {
 
   const listings = await fetchJobListings();
   if (!listings || listings.length === 0) {
+    if (isAuthoritativeEmptySnapshot(listings)) return listings;
     console.warn('⚠️ No job listings returned.');
-    return [];
+    throw new Error('Apple search returned no jobs without authoritative-empty evidence');
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
