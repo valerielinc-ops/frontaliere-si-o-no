@@ -1,0 +1,13 @@
+{
+  "companyKey": "filippini-partner",
+  "companyName": "Filippini & Partner",
+  "companyHost": "filippini-ing.ch",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://filippini-ing.ch/lavora-con-noi/"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}

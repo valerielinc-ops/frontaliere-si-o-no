@@ -1,0 +1,13 @@
+{
+  "companyKey": "energy-vault",
+  "companyName": "Energy Vault",
+  "companyHost": "jobs.lever.co",
+  "enabled": false,
+  "crawlerModes": [
+    "lever"
+  ],
+  "seedUrls": [
+    "https://jobs.lever.co/EnergyVault"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}

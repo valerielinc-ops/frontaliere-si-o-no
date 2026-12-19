@@ -1,0 +1,13 @@
+{
+  "companyKey": "fondazione-otaf",
+  "companyName": "Fondazione OTAF",
+  "companyHost": "www.otaf.ch",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://www.otaf.ch/index.php/info-contatti/offerte-di-lavoro"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}

@@ -1,0 +1,13 @@
+{
+  "companyKey": "info-centro",
+  "companyName": "Info Centro",
+  "companyHost": "ic-ti.ch",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://ic-ti.ch/lavora-con-noi"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}

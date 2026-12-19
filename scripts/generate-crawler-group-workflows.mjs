@@ -528,6 +528,7 @@ export const CRAWLER_GROUP_PARALLEL_CAPS = Object.freeze({
 export const CRAWLER_GROUP_ROSTER_CAPS = Object.freeze({
   15: 30,
   16: 30,
+  24: 32, // Eight slots, at most four waves of the fallback watchdog.
 });
 
 export function crawlerGroupMaxParallel(groupIndex) {
