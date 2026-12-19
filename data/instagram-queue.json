@@ -2,65 +2,6 @@
   "schemaVersion": 1,
   "pending": [
     {
-      "id": "article-2026-12-18",
-      "channel": "instagram",
-      "kind": "article",
-      "day": "2026-12-18",
-      "caption": "Il datore svizzero trattiene l'imposta, non l'Italia.\n\nCome funziona la ritenuta svizzera, la soglia di 10000 euro e il credito d’imposta nel 730.\n\n💬 Quale voce controllerai?\n🔎 Per dettagli e fonti: link in bio.\nVoce sintetica.\n\n#frontalieri #ticino #svizzera #italia #lavoro",
-      "imageUrls": [
-        "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-18-0.jpg"
-      ],
-      "video": {
-        "url": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-18.mp4",
-        "bytes": 11720060,
-        "sha256": "b2092948b95b2e9ffdb90ecb524e843092ed5cc7f0c960db5cc75cd838539540",
-        "durationMs": 55267,
-        "width": 1080,
-        "height": 1920,
-        "creativeVariant": "explainer-v1",
-        "explainer": {
-          "kitVersion": "2.0.0+d7354c92",
-          "voiceId": "supertonic-3/M4/molto-espressiva",
-          "voiceDirection": "supertonic-direction-2/molto-espressiva",
-          "hookMotif": "money",
-          "hookType": "titolo",
-          "qaOutcome": "ok · 16/16 superati",
-          "aiDisclosureInVideo": true
-        }
-      },
-      "ledgerEntries": [
-        {
-          "id": "calcolare-imposta-fonte-ticino",
-          "kind": "article",
-          "url": "https://frontaliereticino.ch/articoli-frontaliere/calcolare-imposta-fonte-ticino/?utm_source=instagram&utm_medium=social&utm_campaign=instagram_daily_article&utm_content=explainer-v1--calcolare-imposta-fonte-ticino",
-          "day": "2026-12-18",
-          "views": 7,
-          "creativeId": "explainer-v1",
-          "creativeBaseId": "explainer",
-          "creativeVariant": "explainer-v1",
-          "creativeLabel": "Video explainer con voce",
-          "kitVersion": "2.0.0+d7354c92",
-          "voiceId": "supertonic-3/M4/molto-espressiva",
-          "voiceDirection": "supertonic-direction-2/molto-espressiva",
-          "hookMotif": "money",
-          "hookType": "titolo",
-          "qaOutcome": "ok · 16/16 superati",
-          "aiDisclosureInVideo": true,
-          "creativeObjective": "follow",
-          "primaryMetric": "follows",
-          "engagementMechanic": "profile-follow",
-          "attentionMechanic": "animated-explainer",
-          "engagementLoop": "follow-then-comment",
-          "followUpFormat": "none",
-          "creativeFormat": "reel"
-        }
-      ],
-      "createdAt": "2026-12-19T12:48:05.358Z",
-      "expiresAt": "2026-12-21T00:48:05.358Z",
-      "story": true,
-      "aiDisclosureInVideo": true
-    },
-    {
       "id": "job-2026-12-18",
       "channel": "instagram",
       "kind": "job",
