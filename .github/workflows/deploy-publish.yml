@@ -487,6 +487,9 @@ jobs:
           echo "::error::checkout of $CHECKOUT_REF failed after 3 attempts (the action plus 2 retries)"
           exit 1
       - name: Enqueue one current build for the legacy source contract
+        # Hard cap on the only work of this job (four `gh api` calls): the job
+        # is bounded by construction (tests/publish-checkout-retry.test.ts).
+        timeout-minutes: 5
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SOURCE_RUN_ID: ${{ inputs.source_run_id }}

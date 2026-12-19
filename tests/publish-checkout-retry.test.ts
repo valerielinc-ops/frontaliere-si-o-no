@@ -15,8 +15,9 @@ const CHECKOUT_WORST_CASE_SECONDS = 300 + 10 + (60 + 90) + 30 + (60 + 90);
 
 // Longest measured time (s) of everything except the checkout steps, per job, over
 // the last seven publish runs 50381675712 .. 50517999901 (19-12-2026, three of them red).
-// `recover-legacy-publish-contract` was skipped in all seven: 300 s is an assumption for
-// its single node call, not a measurement.
+// `recover-legacy-publish-contract` was skipped in all seven, so it has no measurement:
+// its 300 s is the hard cap of its only work step (HARD_CAPPED_STEPS), which bounds the job
+// by construction.
 const MEASURED_WORK_SECONDS: Record<string, number> = {
   'validate-source-build': 200,
   'resolve-publish-plan': 242,
@@ -31,6 +32,11 @@ const MEASURED_WORK_SECONDS: Record<string, number> = {
   'report-failure': 15,
   'fast-gate': 82,
   'validate-dist-report': 20,
+};
+
+// Jobs whose non-checkout work is bounded by a `timeout-minutes` on the step itself.
+const HARD_CAPPED_STEPS: Record<string, { step: string; seconds: number }> = {
+  'recover-legacy-publish-contract': { step: 'Enqueue one current build for the legacy source contract', seconds: 300 },
 };
 
 // timeout >= retry budget of every sparse checkout + twice the longest measured work + 300 s.
@@ -85,6 +91,17 @@ describe.each(WORKFLOWS)('%s: sparse checkouts survive a hung partial-clone fetc
       expect(measured, `${job}: measure the steps after the checkout on the latest green runs and add them to MEASURED_WORK_SECONDS`).toBeTypeOf('number');
       const minutes = rows.find((row) => row.job === job)!.minutes;
       expect(minutes * 60, job).toBeGreaterThanOrEqual(requiredSeconds(checkouts, measured));
+    }
+  });
+
+  it('bounds by construction the jobs that have no measurement', () => {
+    const workflow = YAML.parse(readFileSync(resolve(import.meta.dirname, '../.github/workflows', file), 'utf8')) as any;
+    for (const [job, { step, seconds }] of Object.entries(HARD_CAPPED_STEPS)) {
+      if (!workflow.jobs[job]) continue;
+      const found = (workflow.jobs[job].steps as any[]).filter((candidate) => candidate.name === step);
+      expect(found.length, `${job}: step "${step}"`).toBe(1);
+      expect(found[0]['timeout-minutes'] * 60, job).toBeLessThanOrEqual(seconds);
+      expect(MEASURED_WORK_SECONDS[job], job).toBe(seconds);
     }
   });
 
