@@ -1,0 +1,51 @@
+import { decode as decodeHTML } from 'html-entities';
+import { readAttr, scanMarkupStartTagGroups } from './html-attr.mjs';
+
+/**
+ * Read the posting identity attested by Arca24 detail-page metadata.
+ * The URL requested by a crawler is deliberately not used as evidence: a
+ * listing URL only identifies what we asked for, not what the response contains.
+ *
+ * Arca24 currently publishes both `og:url` and a canonical link. Their slugs
+ * may differ, so compare the numeric source ID while requiring every present
+ * attestation to agree and point back to this tenant's detail endpoint.
+ */
+export function extractArca24DetailId(html = '', expectedHost = '') {
+  const hostname = String(expectedHost || '').trim().toLowerCase();
+  if (!hostname || typeof html !== 'string' || !html) return '';
+
+  const { meta = [], link = [] } = scanMarkupStartTagGroups(html, ['meta', 'link']);
+  const attestedUrls = [];
+  for (const tag of meta) {
+    const property = readAttr(tag.raw, 'property').trim().toLowerCase();
+    const name = readAttr(tag.raw, 'name').trim().toLowerCase();
+    if (property === 'og:url' || name === 'og:url') {
+      attestedUrls.push(readAttr(tag.raw, 'content'));
+    }
+  }
+  for (const tag of link) {
+    const rel = readAttr(tag.raw, 'rel').trim().toLowerCase().split(/\s+/);
+    if (rel.includes('canonical')) attestedUrls.push(readAttr(tag.raw, 'href'));
+  }
+
+  if (attestedUrls.length === 0) return '';
+
+  const ids = [];
+  for (const rawUrl of attestedUrls) {
+    try {
+      const url = new URL(
+        decodeHTML(String(rawUrl || '')).trim(),
+        `https://${hostname}/`,
+      );
+      if (url.protocol !== 'https:' || url.hostname.toLowerCase() !== hostname) return '';
+      if (!/\/job\/view-job\.php$/i.test(url.pathname)) return '';
+      const match = String(url.searchParams.get('id') || '').trim().match(/^(\d+)/);
+      if (!match) return '';
+      ids.push(match[1]);
+    } catch {
+      return '';
+    }
+  }
+
+  return ids.length > 0 && ids.every((id) => id === ids[0]) ? ids[0] : '';
+}
