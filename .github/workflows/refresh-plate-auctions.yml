@@ -105,6 +105,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs \
             --title "Plate-auction readiness probe crashed: blocked sources unwatched" \
+            --exact-title \
             --description "scripts/plate-auctions/discover-sources.mjs failed before producing a verdict in refresh-plate-auctions.yml, so a GE list, a ZG reopening or a JU/NE feed would no longer be detected. Re-run it locally with: node scripts/plate-auctions/discover-sources.mjs --blocked-only --ge-sitemap" \
             --priority 3 \
             --workflow "Refresh Plate Auctions" \
@@ -119,6 +120,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs --resolve \
             --title "Plate-auction readiness probe crashed: blocked sources unwatched" \
+            --exact-title \
             --workflow "Refresh Plate Auctions" \
             --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 

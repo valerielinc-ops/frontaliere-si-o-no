@@ -30,11 +30,13 @@ import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 
 import {
+  ADSENSE_HOURLY_MONITOR_CLOSE_TITLE_RE,
   CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE,
   CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE,
   CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE,
   MONITOR_OWNED_CLOSE_TITLE_RE,
   PORTAL_STOP_MONITOR_CLOSE_TITLE_RE,
+  PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE,
   REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE,
   TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE,
   closingRefFor,
@@ -67,6 +69,8 @@ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MONITOR_WORKFLOW = '.github/workflows/crawler-health-monitor.yml';
 const REVENUE_SIGNAL_WORKFLOW = '.github/workflows/revenue-signal-monitor.yml';
 const TRACKING_HEALTH_WORKFLOW = '.github/workflows/tracking-health-monitor.yml';
+const ADSENSE_HOURLY_WORKFLOW = '.github/workflows/adsense-hourly-monitor.yml';
+const PHARMACY_DATA_HEALTH_WORKFLOW = '.github/workflows/pharmacy-data-health-monitor.yml';
 const CRAWLER_FAILURE_CLOSER_WORKFLOW = '.github/workflows/close-recovered-failure-issues.yml';
 const PORTAL_STOP_WORKFLOW = '.github/workflows/assisted-application-agent.yml';
 const ORCHESTRATOR_HEARTBEAT_SOURCE = 'scripts/ci/orchestrator-heartbeat.mjs';
@@ -190,6 +194,43 @@ describe('closingRefFor sulle issue di un monitor', () => {
     const closer = steps.find((step) => step.run?.includes('--resolve') && step.run.includes(titleArg));
     expect(opener?.if).toContain("steps.monitor.outputs.status == 'alarm'");
     expect(closer?.if).toContain("steps.monitor.outputs.status == 'recovered'");
+  });
+
+  it('usa Addresses solo per i titoli AdSense e pharmacy esatti, con opener e resolver accoppiati', async () => {
+    const monitorCases = [
+      {
+        number: 16396,
+        title: 'Revenue AdSense: calo oltre il 20% sulla settimana precedente',
+        matcher: ADSENSE_HOURLY_MONITOR_CLOSE_TITLE_RE,
+        workflowPath: ADSENSE_HOURLY_WORKFLOW,
+      },
+      {
+        number: 21313,
+        title: '[pharmacy-data-health] dato farmacie degradato (copertura/freschezza/fetch/conflitti)',
+        matcher: PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE,
+        workflowPath: PHARMACY_DATA_HEALTH_WORKFLOW,
+      },
+    ];
+
+    for (const monitorCase of monitorCases) {
+      expect(monitorCase.matcher.test(monitorCase.title)).toBe(true);
+      expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(monitorCase.title)).toBe(true);
+      expect(monitorCase.matcher.test(`${monitorCase.title} (duplicate)`)).toBe(false);
+      expect(closingRefFor({ number: monitorCase.number, title: monitorCase.title, body: '', labels: [] })).toMatchObject({
+        line: `Addresses #${monitorCase.number}`,
+        keyword: 'Addresses',
+        aggregate: false,
+      });
+      expect(closingRefFor({ number: monitorCase.number, title: `${monitorCase.title} (duplicate)`, body: '', labels: [] })?.keyword).toBe('Closes');
+
+      const workflow = YAML.parse(await fs.readFile(path.join(REPO, monitorCase.workflowPath), 'utf8')) as Workflow;
+      const steps = Object.values(workflow.jobs ?? {}).flatMap((job) => job.steps ?? []);
+      const titleArg = `--title "${monitorCase.title}"`;
+      const opener = steps.find((step) => step.run?.includes(titleArg) && !step.run.includes('--resolve'));
+      const closer = steps.find((step) => step.run?.includes(titleArg) && step.run.includes('--resolve'));
+      expect(opener?.run).toContain('--exact-title');
+      expect(closer?.run).toContain('--exact-title');
+    }
   });
 
   it('usa Addresses solo per i titoli esatti che il watchdog apre e risolve', async () => {

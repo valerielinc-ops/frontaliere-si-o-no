@@ -110,9 +110,9 @@ function labelNames(labels) {
 
 /**
  * Titoli delle issue che un monitor chiude da sé sulla misura, e che quindi un
- * merge non deve chiudere. Le famiglie attive sono gli esatti titoli tracking
- * e revenue, risolti per titolo (le label instradano l'apertura ma non sono
- * necessarie al resolver), `[crawler-health] <slug>: …`,
+ * merge non deve chiudere. Le famiglie attive sono gli esatti titoli tracking,
+ * revenue, AdSense-hourly e pharmacy-data-health, risolti per titolo (le label
+ * instradano l'apertura ma non sono necessarie al resolver), `[crawler-health] <slug>: …`,
  * risolta da `crawler-health-monitor.yml`; `Cloud Function error: <name>`,
  * risolta da `cloud-function-error-issue-sync.mjs` dopo una lettura completa e
  * pulita; `Crawler Failure: Run <slug>`, risolta dal reconciler dopo aver
@@ -137,11 +137,13 @@ export const TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE = new RegExp(
 export const REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE = new RegExp(
   `^${escapeRegExp(REVENUE_SIGNAL_ISSUE_TITLE)}$`,
 );
+export const ADSENSE_HOURLY_MONITOR_CLOSE_TITLE_RE = /^Revenue AdSense: calo oltre il 20% sulla settimana precedente$/;
+export const PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE = /^\[pharmacy-data-health\] dato farmacie degradato \(copertura\/freschezza\/fetch\/conflitti\)$/;
 export const CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE = /^Cloud Function error: /;
 export const CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE = /^Crawler Failure: Run [^\s]+$/;
 export const PORTAL_STOP_MONITOR_CLOSE_TITLE_RE = /^\[portal-stop\] \[recovery-key:[a-f0-9]{64}\] (?![\s\S]*\[recovery-key:)/iu;
 export const MONITOR_OWNED_CLOSE_TITLE_RE = new RegExp(
-  `^(?:${TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
+  `^(?:${TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ADSENSE_HOURLY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
 );
 
 const PORTAL_STOP_LEGACY_MANUAL_TITLE_RE = /^\[portal-stop\] [^\s:]+: /u;
@@ -215,7 +217,7 @@ export function closingRefFor(issue) {
       aggregate: false,
       reason:
         'issue di un monitor che la chiude da sé dopo una misura pulita '
-        + '(tracking-health, revenue-signal, crawler-health, Cloud Function Errors Monitor, crawler site-health/ledger reconciler oppure portal-stop recovery): '
+        + '(tracking-health, revenue-signal, AdSense-hourly, pharmacy-data-health, crawler-health, Cloud Function Errors Monitor, crawler site-health/ledger reconciler oppure portal-stop recovery): '
         + '`Closes` la chiuderebbe al merge, prima che il monitor abbia misurato il codice corretto.',
     };
   }

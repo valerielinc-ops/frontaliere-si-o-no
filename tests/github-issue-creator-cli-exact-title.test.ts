@@ -10,6 +10,23 @@ const TITLE = 'Tracking GA4: calo di sessioni o eventi con traffico edge stabile
 const SUFFIXED_TITLE = `${TITLE} (duplicate)`;
 const dirs: string[] = [];
 
+const EXACT_TITLE_WORKFLOW_CALLERS = [
+  { path: '.github/workflows/adsense-hourly-monitor.yml', title: 'Revenue AdSense: calo oltre il 20% sulla settimana precedente', occurrences: 2 },
+  { path: '.github/workflows/article-hub-landing-watchdog.yml', title: 'Article hub landing degraded: missing grid or stale article set', occurrences: 3 },
+  { path: '.github/workflows/border-live-data-watchdog.yml', title: 'Border live-data degraded: stale wait-times or broken webcams', occurrences: 2 },
+  { path: '.github/workflows/build-job-email-affinity.yml', title: 'job_email_affinity: profilo di affinità dai clic non costruito', occurrences: 2 },
+  { path: '.github/workflows/deploy-skew-monitor.yml', title: 'Deploy skew IT+CH: moduli JS incoerenti visti da utenti reali', occurrences: 2 },
+  { path: '.github/workflows/glossario-definitions-monitor.yml', title: '[glossario-definitions] term pages shipping placeholder DefinedTerm.description', occurrences: 2 },
+  { path: '.github/workflows/hydrated-article-parity.yml', title: 'Hydrated article parity: the hub renders articles the client does not have', occurrences: 2 },
+  { path: '.github/workflows/pharmacy-data-health-monitor.yml', title: '[pharmacy-data-health] dato farmacie degradato (copertura/freschezza/fetch/conflitti)', occurrences: 2 },
+  { path: '.github/workflows/refresh-plate-auctions.yml', title: 'Plate-auction readiness probe crashed: blocked sources unwatched', occurrences: 2 },
+  { path: '.github/workflows/social-publish-readiness-watch.yml', title: '$CH publishing setup requires owner action — Meta identity or credentials', occurrences: 1 },
+  { path: '.github/workflows/social-publish-readiness-watch.yml', title: 'instagram publishing setup requires owner action — Meta identity or credentials', occurrences: 1 },
+  { path: '.github/workflows/social-publish-readiness-watch.yml', title: 'Social readiness monitor crashed: social-publish-readiness-watch failing', occurrences: 2 },
+  { path: '.github/workflows/tracking-health-monitor.yml', title: TITLE, occurrences: 2 },
+  { path: '.github/workflows/update-fuel-prices.yml', title: 'Dataset carburanti per cantone rifiutato (update-fuel-prices)', occurrences: 2 },
+];
+
 afterEach(() => {
   while (dirs.length) rmSync(dirs.pop()!, { recursive: true, force: true });
 });
@@ -102,5 +119,18 @@ describe('github-issue-creator CLI exact-title mode for the tracking monitor', (
     expect(result.status).toBe(0);
     expect(calls.some((args) => args[0] === 'issue' && args[1] === 'close')).toBe(false);
     expect(calls.some((args) => args[0] === 'issue' && args[1] === 'comment')).toBe(false);
+  });
+});
+
+describe('long-title CLI owners opt into exact title identity', () => {
+  it.each(EXACT_TITLE_WORKFLOW_CALLERS)('$path uses exact identity for $title', ({ path, title, occurrences }) => {
+    const lines = readFileSync(join(ROOT, path), 'utf8').split(/\r?\n/);
+    const titleLineIndexes = lines
+      .map((line, index) => ({ line, index }))
+      .filter(({ line }) => line.includes(`--title "${title}"`))
+      .map(({ index }) => index);
+
+    expect(titleLineIndexes).toHaveLength(occurrences);
+    for (const index of titleLineIndexes) expect(lines[index + 1]).toContain('--exact-title');
   });
 });
