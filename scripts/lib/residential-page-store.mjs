@@ -104,15 +104,16 @@ export function canonicalBody(body) {
 /**
  * Chiave della richiesta: `<METODO> <url normalizzato>` e, se c'e' un corpo,
  * ` #<sha256 del corpo canonico>`. Un GET e un POST dello stesso URL non si confondono;
- * due POST con gli stessi campi in ordine diverso si'.
+ * due POST con gli stessi campi in ordine diverso si'. La variante opzionale
+ * distingue due letture della stessa richiesta in fasi diverse del crawl.
  *
- * @param {{ method?: string, url: string, body?: unknown }} request
+ * @param {{ method?: string, url: string, body?: unknown, storeVariant?: string }} request
  */
-export function pageStoreKey({ method = 'GET', url, body } = {}) {
+export function pageStoreKey({ method = 'GET', url, body, storeVariant } = {}) {
   const verb = String(method || 'GET').toUpperCase();
   const canonical = canonicalBody(body);
   const suffix = canonical ? ` #${sha256Hex(canonical).slice(0, 32)}` : '';
-  return `${verb} ${normalizeRequestUrl(url)}${suffix}`;
+  return `${verb} ${normalizeRequestUrl(url)}${suffix}${storeVariant ? ` @${storeVariant}` : ''}`;
 }
 
 // ---- costruzione (lato fetcher) ---------------------------------------------------
@@ -122,13 +123,14 @@ export function pageStoreKey({ method = 'GET', url, body } = {}) {
  *
  * `location` e' l'header dei redirect (3xx): chi legge con `redirect: 'manual'` ne ha bisogno.
  *
- * @param {{ method?: string, url: string, body?: unknown, status: number, contentType?: string, location?: string, text: string }} input
+ * @param {{ method?: string, url: string, body?: unknown, storeVariant?: string, status: number, contentType?: string, location?: string, text: string }} input
  */
-export function buildPageStoreEntry({ method = 'GET', url, body, status, contentType = '', location = '', text }) {
+export function buildPageStoreEntry({ method = 'GET', url, body, storeVariant, status, contentType = '', location = '', text }) {
   const buffer = Buffer.from(String(text), 'utf8');
   const canonical = canonicalBody(body);
   return {
-    key: pageStoreKey({ method, url, body }),
+    key: pageStoreKey({ method, url, body, storeVariant }),
+    ...(storeVariant ? { storeVariant } : {}),
     method: String(method || 'GET').toUpperCase(),
     url: normalizeRequestUrl(url),
     ...(canonical ? { body: canonical } : {}),
@@ -312,7 +314,7 @@ export async function readResidentialPageStore(options = {}) {
     if (sha256Hex(Buffer.from(entry.text, 'utf8')) !== entry.sha256) {
       throw fail('store_corrupt', `entry ${entry.key.slice(0, 80)} does not match its sha256`);
     }
-    if (pageStoreKey({ method: entry.method, url: entry.url, body: entry.body }) !== entry.key) {
+    if (pageStoreKey({ method: entry.method, url: entry.url, body: entry.body, storeVariant: entry.storeVariant }) !== entry.key) {
       throw fail('store_corrupt', `entry ${entry.key.slice(0, 80)} does not match its request`);
     }
     entries.set(entry.key, entry);

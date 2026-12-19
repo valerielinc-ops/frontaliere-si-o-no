@@ -1,10 +1,10 @@
 {
   "key": "mpa-praxisstellen-ch",
   "label": "mpa-praxisstellen",
-  "generatedAt": "2026-12-15T05:53:43.120Z",
-  "total": 1,
-  "discovered": 1,
-  "parsed": 1,
+  "generatedAt": "2026-12-19T00:07:50.955Z",
+  "total": 2,
+  "discovered": 2,
+  "parsed": 2,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "mpa-praxisstellen-ch",
@@ -12,11 +12,15 @@
       "https://www.pks-personal.ch/pks/bewerber/stellen-kaufmaennisch.php"
     ],
     "phase": "detail",
-    "pages": 2,
+    "pages": 3,
     "httpStatuses": [
       {
         "status": 200,
         "url": "https://www.pks-personal.ch/pks/bewerber/stellen-kaufmaennisch.php"
+      },
+      {
+        "status": 200,
+        "url": "https://www.pks-personal.ch/stellen/speditionskaufmann-frau-seefracht-export-100/basel/logistik-spedition/6f5b7dfc"
       },
       {
         "status": 200,
@@ -31,23 +35,70 @@
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 1,
-  "detailCandidates": 1,
+  "written": 2,
+  "detailCandidates": 2,
   "detailGone": 0,
   "detailRejected": 0,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 0,
+  "newCount": 1,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 5472,
-  "avgDurationMs": 5472,
+  "durationMs": 11274,
+  "avgDurationMs": 11274,
   "durationHistory": [
-    5472
+    11274
   ],
-  "newJobs": [],
+  "newJobs": [
+    {
+      "id": "mpa-praxisstellen-ch-1f1b548514ce",
+      "slug": "speditionskaufmann-frau-seefracht-export-100-container-statt-koffer-packen-dann-sind-sie-richtig-mpa-praxisstellen-binningen",
+      "company": "mpa-praxisstellen",
+      "companyKey": "mpa-praxisstellen-ch",
+      "companyDomain": "pks-personal.ch",
+      "title": "Speditionskaufmann/-frau Seefracht Export 100% - Container statt Koffer packen? Dann sind Sie richtig!",
+      "location": "4102 Binningen",
+      "canton": "BL",
+      "url": "https://www.pks-personal.ch/stellen/speditionskaufmann-frau-seefracht-export-100/basel/logistik-spedition/6f5b7dfc",
+      "source": "mpa-praxisstellen Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T00:07:42.670Z",
+      "addressLocality": "Binningen",
+      "addressRegion": "BL",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4102",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.pks-personal.ch/stellen/speditionskaufmann-frau-seefracht-export-100/basel/logistik-spedition/6f5b7dfc",
+      "needsRetranslation": true,
+      "salaryMin": 62000,
+      "salaryMax": 94000,
+      "salarySource": "estimated",
+      "streetAddress": "Binningen",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-19T00:07:42.670Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T00:07:42.670Z",
+      "_qualityScore": 86,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 16,
+        "completeness": 23
+      }
+    }
+  ],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
@@ -63,7 +114,7 @@
       "url": "https://www.pks-personal.ch/stellen/disponent-internationale-landverkehre-100-basel/basel/logistik-spedition/90afef0b",
       "source": "mpa-praxisstellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T05:53:39.851Z",
+      "crawledAt": "2026-12-19T00:07:42.675Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -86,7 +137,7 @@
       "salarySource": "estimated",
       "streetAddress": "Binningen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T05:53:39.851Z",
+      "validThrough": "2027-01-27T00:07:42.675Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -97,5 +148,5 @@
       }
     }
   ],
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }

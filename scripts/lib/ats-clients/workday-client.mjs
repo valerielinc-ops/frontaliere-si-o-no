@@ -458,6 +458,7 @@ async function fetchJsonWithRetry(url, options = {}) {
     body,
     userAgent = DEFAULT_USER_AGENT,
     timeoutMs = DEFAULT_TIMEOUT_MS,
+    storeVariant,
     retries,
     retryBaseMs,
     fallbackCooldownMs = DEFAULT_RATE_LIMIT_COOLDOWN_MS,
@@ -489,6 +490,7 @@ async function fetchJsonWithRetry(url, options = {}) {
               method,
               body,
               signal: controller.signal,
+              ...(storeVariant ? { storeVariant } : {}),
               headers: {
                 'Content-Type': 'application/json',
                 Accept: 'application/json',
@@ -1219,7 +1221,13 @@ export function createWorkdayRequestContext(apiBase, options = {}) {
     const gate = getWorkdayStoreGate();
     if (!gate.enabled()) return enqueue(url, requestOptions);
     const tenant = tenantKey(apiBase);
-    return gate.lookup({ tenant, method: requestOptions.method || 'GET', url, body: requestOptions.body })
+    return gate.lookup({
+      tenant,
+      method: requestOptions.method || 'GET',
+      url,
+      body: requestOptions.body,
+      storeVariant: requestOptions.storeVariant,
+    })
       .then((served) => {
         if (!served.hit) return enqueue(url, requestOptions);
         if (served.complete) noteWorkdayRequestSucceeded(tenant);
@@ -1516,13 +1524,14 @@ export async function* fetchWorkdayJobs(apiBase, options = {}) {
  * errors (404 for a renamed or retired site) → `WorkdayApiError`.
  *
  * @param {string} apiBase Output of `buildWorkdayApiBase`.
- * @param {{ appliedFacets?: Record<string, string[]>, userAgent?: string, timeoutMs?: number, requestContext?: { request: Function }, browserFallback?: Function|null, retryAfterCapMs?: number, fallbackCooldownMs?: number, rateLimitCircuitThreshold?: number }} [options]
+ * @param {{ appliedFacets?: Record<string, string[]>, storeVariant?: string, userAgent?: string, timeoutMs?: number, requestContext?: { request: Function }, browserFallback?: Function|null, retryAfterCapMs?: number, fallbackCooldownMs?: number, rateLimitCircuitThreshold?: number }} [options]
  * @returns {Promise<WorkdayBoardSummary>}
  */
 export async function fetchWorkdayBoardSummary(apiBase, options = {}) {
   if (!apiBase) throw new TypeError('fetchWorkdayBoardSummary: apiBase is required');
   const {
     appliedFacets = {},
+    storeVariant,
     userAgent = DEFAULT_USER_AGENT,
     timeoutMs = DEFAULT_TIMEOUT_MS,
     publicUrl,
@@ -1539,6 +1548,7 @@ export async function fetchWorkdayBoardSummary(apiBase, options = {}) {
   try {
     const data = await fetchWorkdayJsonWithRetry(apiBase, endpoint, {
       method: 'POST',
+      storeVariant,
       body: JSON.stringify({ appliedFacets, limit: DEFAULT_PAGE_SIZE, offset: 0, searchText: '' }),
       userAgent,
       timeoutMs,

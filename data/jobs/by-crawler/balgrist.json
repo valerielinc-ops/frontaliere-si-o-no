@@ -2966,9 +2966,9 @@
       "companyDomain": "balgrist.ch",
       "title": "Mitarbeiterin/Mitarbeiter Hauswirtschaft am Abend (w/m/d) 60 % befristet für 2 Monate",
       "titleByLocale": {
+        "de": "Mitarbeiterin/Mitarbeiter Hauswirtschaft am Abend (w/m/d) 60 % befristet für 2 Monate",
         "it": "Addetta/Addetto ai servizi domestici serali (m/f/d) 60 % a tempo determinato per 2 mesi",
         "en": "Evening housekeeping staff (m/f/d) 60 % temporary for 2 months",
-        "de": "Mitarbeiterin/Mitarbeiter Hauswirtschaft am Abend (w/m/d) 60 % befristet für 2 Monate",
         "fr": "Collaboratrice/collaborateur en économie domestique en soirée (h/f/d) à 60 % pour 2 mois"
       },
       "description": "Die Universitätsklinik Balgrist ist eine der renommiertesten orthopädischen Kliniken der Schweiz mit angegliedertem Zentrum für Paraplegie sowie internationaler Anerkennung.<br/><br/>Für unser kompetentes Team suchen wir per sofort oder nach Vereinbarung - für einen befristeten Einsatz - eine erfahrene Fachkraft als\n\nAufgaben:\n• Reinigungsaufgaben in folgenden Räumen (MRI, Röntgen, Untersuchungsräume, Garderoben, sanitäre Anlagen, etc.)\n\n• Unterhalts- und gründliche Reinigungen, mit den entsprechenden Maschinen und Geräten\n\n• Abfallentsorgung gemässe den internen Richtlinien\n\n• Arbeitseinsätze täglich am Abend von Montag bis Freitag 17.00 Uhr bis 22.00 Uhr\n\nAnforderungen:\n• Einige Jahre Erfahrung in der Reinigung, mit Vorteil im Spitalwesen\n\n• Sehr gute mündliche Deutschkenntnisse\n\n• Gepflegtes Auftreten sowie hohe Zuverlässigkeit\n• Gute körperliche Konstitution\n\n• Freude an der Arbeit im Team mit unterschiedlichsten Nationalitäten zusammen\n\nWir bieten:\n• Möglichkeit, in einer angesehenen orthopädischen Klinik mit ausgezeichnetem Ruf mitzuwirken\n• Motivierte Mitarbeitende mit grossem Engagement\n\n• Umfassende Einführung\n\n• 20 % Rabatt in den Balgrist Apotheken sowie diverse Einkaufsvergünstigungen\n Weitere Vorteile sind nur einen Klick entfernt: Attraktive Angebote für unsere Mitarbeitenden",
@@ -3004,9 +3004,6 @@
       "applyUrl": "https://apply.refline.ch/245893/1245/index.html?cid=101&lang=de",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-hauswirtschaft-am-abend-w-m-d-60-befristet-fur-2-monate-balgrist"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiterin-mitarbeiter-hauswirtschaft-am-abend-w-m-d-60-befristet-fur-2-monate-balgrist"
@@ -3018,7 +3015,9 @@
           "mitarbeiterin-mitarbeiter-hauswirtschaft-am-abend-w-m-d-60-befristet-fur-2-monate-balgrist"
         ]
       },
-      "firstSeenAt": "2026-12-17T22:27:31.157Z",
+      "previousSlugs": [
+        "mitarbeiterin-mitarbeiter-hauswirtschaft-am-abend-w-m-d-60-befristet-fur-2-monate-balgrist"
+      ],
       "salaryMin": 43800,
       "salaryMax": 54900,
       "salarySource": "estimated",
@@ -3034,7 +3033,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:40:51.322Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-17T22:27:31.157Z"
     },
     {
       "id": "balgrist-b9deb9db20cd",

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-sts",
-  "assembledAt": "2026-12-18T02:07:21.146Z",
-  "runId": "179754131029959021",
+  "assembledAt": "2026-12-19T00:12:05.164Z",
+  "runId": "179763469029960578",
   "jobs": [
     {
       "id": "spital-sts-ee37d7bd09b9",
@@ -35,7 +35,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/43f4cef6-299d-4922-a968-3fd843f3a012/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.656Z",
+      "crawledAt": "2026-12-19T00:10:12.459Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -100,7 +100,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T02:04:26.656Z",
+      "validThrough": "2027-02-05T00:10:12.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,7 +134,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/531dde33-b953-483d-8419-1fa5a60bbc05/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.650Z",
+      "crawledAt": "2026-12-19T00:10:12.456Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -197,7 +197,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T02:04:26.650Z",
+      "validThrough": "2027-02-05T00:10:12.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -231,7 +231,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/378060bb-b4c1-483a-801f-a3711725abef/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.642Z",
+      "crawledAt": "2026-12-19T00:10:12.454Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -294,7 +294,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T02:04:26.642Z",
+      "validThrough": "2027-02-05T00:10:12.454Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -329,7 +329,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/b37b60da-f65b-4f9f-9a91-49ce0b76c63b/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.630Z",
+      "crawledAt": "2026-12-19T00:10:12.452Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -380,7 +380,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T02:04:26.630Z",
+      "validThrough": "2027-02-05T00:10:12.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -414,7 +414,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/e22e1546-8c72-48ce-afe8-bc23580d8427/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.615Z",
+      "crawledAt": "2026-12-19T00:10:12.448Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -463,7 +463,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T02:04:26.615Z",
+      "validThrough": "2027-02-05T00:10:12.448Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -498,7 +498,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/49c2a281-7ae0-41a5-9261-323eeeaa711e/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.598Z",
+      "crawledAt": "2026-12-19T00:10:12.444Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -561,7 +561,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T02:04:26.598Z",
+      "validThrough": "2027-02-05T00:10:12.444Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -596,7 +596,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/4a0297de-91aa-441d-a87e-01612de5acdb/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.586Z",
+      "crawledAt": "2026-12-19T00:10:12.442Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -645,7 +645,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T02:04:26.586Z",
+      "validThrough": "2027-02-05T00:10:12.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -680,7 +680,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/82c8ec39-41da-4195-ae6d-5001412b5370/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.570Z",
+      "crawledAt": "2026-12-19T00:10:12.438Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -737,7 +737,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T02:04:26.570Z",
+      "validThrough": "2027-02-05T00:10:12.438Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -772,7 +772,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/076eda00-354b-44e7-b82b-2914f17ddbf6/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.550Z",
+      "crawledAt": "2026-12-19T00:10:12.435Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -821,7 +821,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T02:04:26.550Z",
+      "validThrough": "2027-02-05T00:10:12.435Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -856,7 +856,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/81ea82a8-c1e2-4457-b2f0-df42b3380f38/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.536Z",
+      "crawledAt": "2026-12-19T00:10:12.431Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -919,7 +919,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T02:04:26.536Z",
+      "validThrough": "2027-02-05T00:10:12.431Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -954,7 +954,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/880b1759-8120-49f5-9263-e953dfabb93a/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.534Z",
+      "crawledAt": "2026-12-19T00:10:12.429Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1017,7 +1017,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T02:04:26.534Z",
+      "validThrough": "2027-02-05T00:10:12.429Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1052,7 +1052,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/380b908c-a076-443d-8a65-fed84c0ee2f2/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.523Z",
+      "crawledAt": "2026-12-19T00:10:12.427Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1115,7 +1115,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T02:04:26.523Z",
+      "validThrough": "2027-02-05T00:10:12.427Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1150,7 +1150,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/95252b5f-58ac-4425-9874-5c790799e825/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.508Z",
+      "crawledAt": "2026-12-19T00:10:12.424Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1207,7 +1207,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T02:04:26.508Z",
+      "validThrough": "2027-02-05T00:10:12.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1242,7 +1242,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/00b786b8-0467-484f-9a29-33c720ac94d7/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.506Z",
+      "crawledAt": "2026-12-19T00:10:12.421Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1291,7 +1291,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T02:04:26.506Z",
+      "validThrough": "2027-02-05T00:10:12.421Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1325,7 +1325,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/c489bcc3-de44-4c9b-b870-5b04c922ca6a/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.477Z",
+      "crawledAt": "2026-12-19T00:10:12.417Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1376,7 +1376,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T02:04:26.477Z",
+      "validThrough": "2027-02-05T00:10:12.417Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1411,7 +1411,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/467a56f5-cfc8-4b8f-90d3-621e8f0dd9ff/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.464Z",
+      "crawledAt": "2026-12-19T00:10:12.388Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1474,7 +1474,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T02:04:26.464Z",
+      "validThrough": "2027-02-05T00:10:12.388Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1509,7 +1509,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/b69b1a5d-bd15-4fa8-8ba3-779fe662c0d8/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.432Z",
+      "crawledAt": "2026-12-19T00:10:12.386Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1566,7 +1566,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T02:04:26.432Z",
+      "validThrough": "2027-02-20T00:10:12.386Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1601,7 +1601,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/7af25d74-121c-4534-9677-cab6a836fef8/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.422Z",
+      "crawledAt": "2026-12-19T00:10:12.383Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1668,7 +1668,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T02:04:26.422Z",
+      "validThrough": "2027-02-20T00:10:12.383Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1702,7 +1702,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/1953d39c-d8f1-45c3-9cd2-ad7010521204/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.409Z",
+      "crawledAt": "2026-12-19T00:10:12.381Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1759,7 +1759,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T02:04:26.409Z",
+      "validThrough": "2027-02-05T00:10:12.381Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1794,7 +1794,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/07785e64-e98f-4d56-8999-bec611240880/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.407Z",
+      "crawledAt": "2026-12-19T00:10:12.378Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1843,7 +1843,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T02:04:26.407Z",
+      "validThrough": "2027-02-20T00:10:12.378Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1877,7 +1877,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/92b6b8f4-f853-4391-87cb-c4902774cb5f/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.377Z",
+      "crawledAt": "2026-12-19T00:10:12.374Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1936,7 +1936,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T02:04:26.377Z",
+      "validThrough": "2027-03-19T00:10:12.374Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1971,7 +1971,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/4833763b-5802-496b-b347-b665d08a2efe/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.375Z",
+      "crawledAt": "2026-12-19T00:10:12.372Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2028,7 +2028,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T02:04:26.375Z",
+      "validThrough": "2027-02-20T00:10:12.372Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2063,7 +2063,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/3d5168e5-f274-4305-9009-bbbd126b8833/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.366Z",
+      "crawledAt": "2026-12-19T00:10:12.369Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2136,7 +2136,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T02:04:26.366Z",
+      "validThrough": "2027-02-20T00:10:12.369Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2171,7 +2171,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/03724723-1150-4ddd-80c4-0d433565a74e/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.365Z",
+      "crawledAt": "2026-12-19T00:10:12.367Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2237,7 +2237,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T02:04:26.365Z",
+      "validThrough": "2027-02-20T00:10:12.367Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2272,7 +2272,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/dd98eeeb-12e0-4b44-9f9e-4ace58014df9/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.360Z",
+      "crawledAt": "2026-12-19T00:10:12.364Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2321,7 +2321,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "radiology-specialist-radiology-specialist-hf-spital-sts-zweisimmen",
           "specialiste-en-radiologie-specialiste-en-radiologie-hf-spital-sts-zweisimmen",
           "radiology-specialist-radiology-specialist-hf-spital-sts-zweisimmen-b3c40675",
           "dipl-specialiste-de-radiologie-hf-spital-sts-thun",
@@ -2340,7 +2339,8 @@
           "radiologiefachfrau-radiologiefachmann-hf-spital-sts-zweisimmen-c3140a48",
           "dipl-radiology-specialist-radiology-specialist-hf-spital-sts-thun-402d141d",
           "dipl-specialiste-en-radiologie-specialiste-en-radiologie-hf-spital-sts-thun-862ba5aa",
-          "specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-zweisimmen-c8b2e75b"
+          "specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-zweisimmen-c8b2e75b",
+          "radiology-specialist-radiology-specialist-hf-spital-sts-zweisimmen"
         ],
         "en": [
           "dipl-radiologiefachfrau-radiologiefachmann-hf-spital-sts-thun"
@@ -2378,7 +2378,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T02:04:26.360Z",
+      "validThrough": "2027-02-10T00:10:12.364Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2413,7 +2413,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/e3b9ec4f-9c75-49f9-a2ae-95eed3456ca7/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.356Z",
+      "crawledAt": "2026-12-19T00:10:12.361Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2476,7 +2476,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-17T02:04:26.356Z",
+      "validThrough": "2027-01-18T00:10:12.361Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2510,7 +2510,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/45ab28a8-55ed-4e1f-b55c-d66a4e6476cc/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.354Z",
+      "crawledAt": "2026-12-19T00:10:12.359Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2559,7 +2559,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T02:04:26.354Z",
+      "validThrough": "2027-01-18T00:10:12.359Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2594,7 +2594,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/1f53cea8-175e-41d0-96f6-a3b33cc59cb5/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.348Z",
+      "crawledAt": "2026-12-19T00:10:12.354Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2657,7 +2657,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-17T02:04:26.348Z",
+      "validThrough": "2027-01-18T00:10:12.354Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2692,7 +2692,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/2d87aba8-03a5-4d9e-a9ac-09488ee5f8bc/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.343Z",
+      "crawledAt": "2026-12-19T00:10:12.352Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2755,7 +2755,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-17T02:04:26.343Z",
+      "validThrough": "2027-01-18T00:10:12.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2790,7 +2790,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/933e431f-6eef-4f55-9c1f-32a157b02780/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.341Z",
+      "crawledAt": "2026-12-19T00:10:12.349Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2855,7 +2855,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T02:04:26.341Z",
+      "validThrough": "2027-01-18T00:10:12.349Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2889,7 +2889,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/43b3d697-4c2f-4060-9aaf-c973a4a2d803/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.336Z",
+      "crawledAt": "2026-12-19T00:10:12.346Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2952,7 +2952,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T02:04:26.336Z",
+      "validThrough": "2027-01-28T00:10:12.346Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2987,7 +2987,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/66d66fe3-f709-43bc-b56d-5982c1a09302/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.332Z",
+      "crawledAt": "2026-12-19T00:10:12.344Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3069,7 +3069,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T02:04:26.332Z",
+      "validThrough": "2027-02-05T00:10:12.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3104,7 +3104,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/0b66dafa-3433-43c8-9f28-a37bea06401e/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.326Z",
+      "crawledAt": "2026-12-19T00:10:12.342Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3161,7 +3161,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-08T02:04:26.326Z",
+      "validThrough": "2027-02-08T00:10:12.342Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3196,7 +3196,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/e7d0152a-618d-4573-a4eb-f99042334eb7/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.324Z",
+      "crawledAt": "2026-12-19T00:10:12.339Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3242,7 +3242,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-thun-a1f331e7",
           "dipl-radiologiefachfrau-radiologiefachmann-hf-spital-sts-thun-39ee819f",
           "dipl-radiology-specialist-radiology-specialist-hf-spital-sts-thun",
           "dipl-specialiste-en-radiologie-specialiste-en-radiologie-hf-spital-sts-thun",
@@ -3261,7 +3260,8 @@
           "dipl-specialista-hf-fh-oncologia-spital-sts-thun",
           "dipl-nursing-specialist-hf-fh-oncology-spital-sts-thun",
           "dipl-pflegefachfrau-pflegefachmann-hf-fh-onkologie-spital-sts-thun",
-          "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun"
+          "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun",
+          "dipl-specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-thun-a1f331e7"
         ],
         "en": [
           "radiologiefachfrau-radiologiefachmann-hf-spital-sts-zweisimmen"
@@ -3288,7 +3288,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T02:04:26.324Z",
+      "validThrough": "2027-02-05T00:10:12.339Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3323,7 +3323,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/767b9a10-8616-4b56-ab2a-044396780cf0/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.309Z",
+      "crawledAt": "2026-12-19T00:10:12.335Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3399,7 +3399,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T02:04:26.309Z",
+      "validThrough": "2027-02-05T00:10:12.335Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3433,7 +3433,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/77263077-8c86-4c11-8496-5d1bedbcc0f3/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.307Z",
+      "crawledAt": "2026-12-19T00:10:12.333Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3496,7 +3496,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-16T02:04:26.307Z",
+      "validThrough": "2027-02-16T00:10:12.333Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3530,7 +3530,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/0a356152-135a-4299-ab73-0a05775d032c/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.296Z",
+      "crawledAt": "2026-12-19T00:10:12.329Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3595,7 +3595,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-17T02:04:26.296Z",
+      "validThrough": "2027-02-17T00:10:12.329Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3629,7 +3629,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/11c6262b-4378-42c2-9586-4b9d98e25d8d/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.286Z",
+      "crawledAt": "2026-12-19T00:10:12.324Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3688,7 +3688,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-17T02:04:26.286Z",
+      "validThrough": "2027-01-18T00:10:12.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3723,7 +3723,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/315707bd-4c68-43d6-8e1d-01008524198e/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.280Z",
+      "crawledAt": "2026-12-19T00:10:12.318Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3772,7 +3772,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T02:04:26.280Z",
+      "validThrough": "2027-02-25T00:10:12.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3807,7 +3807,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/a8d61d89-1bf5-44d0-a817-d2223606e15e/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.276Z",
+      "crawledAt": "2026-12-19T00:10:12.313Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3856,7 +3856,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T02:04:26.276Z",
+      "validThrough": "2027-02-25T00:10:12.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3891,7 +3891,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/25fc0842-8bb2-4baa-a317-1ca383801de0/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.264Z",
+      "crawledAt": "2026-12-19T00:10:12.303Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3958,7 +3958,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T02:04:26.264Z",
+      "validThrough": "2027-02-05T00:10:12.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3993,7 +3993,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/8e2a91b4-2fdd-4135-abc7-132557a913bb/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.261Z",
+      "crawledAt": "2026-12-19T00:10:12.299Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4056,7 +4056,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T02:04:26.261Z",
+      "validThrough": "2027-03-04T00:10:12.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4085,12 +4085,13 @@
         "de": "Du magst ein lebendiges Arbeitsumfeld, behältst auch in hektischen Situationen den Überblick und schätzt den direkten Kontakt mit Menschen? Dann bist du bei uns genau richtig!<br/><br/>In unserer Walk-in-Notfallpraxis am Bahnhof Thun erwartet dich ein abwechslungsreicher Arbeitsalltag, in dem kein Tag dem anderen gleicht. Du arbeitest in einem dynamischen Umfeld, übernimmst Verantwortung und bist ein wichtiger Teil der kompetenten medizinischen Versorgung unserer Patient:innen.<br/><br/>Zu deinen Hauptaufgaben gehören:<br/><ul><li>Empfang, Triage und Betreuung unserer Patient:innen</li><li>Sprechstundenassistenz bei internistischen und chirurgischen Behandlungen sowie in Notfallsituationen</li><li>Durchführung von Laborarbeiten und verschiedenen diagnostischen Untersuchungen</li><li>Verabreichen von Impfungen und Infusionen</li><li>Anfertigung digitaler Röntgenbilder</li><li>Durchführung von EKGs und Spirometrien</li><li>Unterstützung des Praxisteams bei einem reibungslosen Praxisablauf</li></ul>\n\nAufgaben:\n• Geregelte Arbeitszeiten (keine Wochenend-, Feiertags- oder Pikettdienste)\n\n• Ein moderner und zentral gelegener Arbeitsplatz, gut erreichbar direkt am Bahnhof Thun\n\n• Ein motiviertes Team, das sich gegenseitig unterstützt\n\n• Eine vielseitige und spannende Tätigkeit mit viel Abwechslung und Eigenverantwortung\n\n• Die Möglichkeit deine medizinischen Fachkenntnisse vielseitig einzusetzen und dich fachlich und persönlich weiterzuentwickeln\n\n• 5 Wochen Ferien und wählbares Ferien-Flex Modell für die Möglichkeit zusätzlicher Ferien\n\n• Ein zukunftsorientiertes medizinisches Unternehmen\n\n• Kurze Entscheidungswege und eine Zusammenarbeit auf Augenhöhe\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Medizinische:r Praxisassistent:in (MPA) EFZ\n\n• Empathischer und wertschätzender Umgang mit Patient:innen\n\n• Fähigkeit, auch in hektischen Situationen und Notfällen den Überblick zu behalten\n\n• Selbstständige, zuverlässige und teamorientierte Arbeitsweise\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
         "fr": "Appréciez-vous un environnement de travail animé, maintenez-vous une vue d’ensemble même dans les situations mouvementées, et appréciez-vous le contact direct avec les gens ? Alors vous avez exactement raison avec nous !\n\nDans notre cabinet d’urgence sans rendez-vous à la gare de Thun, vous pouvez vous attendre à une journée de travail variée où aucune journée n’est pareille. Vous travaillez dans un environnement dynamique, assumez vos responsabilités et êtes un élément important des soins médicaux compétents de nos patients.\n\nVos principales tâches comprennent :\n\n- Accueil, triage et soins de nos patients\n\n- Assistance de consultation pour la médecine interne et les traitements chirurgicaux ainsi qu’en cas d’urgence\n\n- Réalisation de travaux de laboratoire et divers examens diagnostiques\n\n- Administration des vaccinations et des perfusions\n\n- Création d’images numériques aux rayons X\n\n- Réalisation d’ECG et de spirométries\n\n- Accompagner l’équipe de cabinet pour garantir un flux de travail de pratique fluide\n\nTâches :\n• Horaires de travail réguliers (pas de tâches de week-end, de jours fériés ou de garde)\n\n• Un lieu de travail moderne et centralé, facilement accessible directement à la gare de Thun\n\n• Une équipe motivée qui se soutient mutuellement\n\n• Un travail polyvalent et passionnant, avec beaucoup de variété et de responsabilité personnelle\n\n• L’opportunité d’appliquer votre expertise médicale de multiples façons et de vous développer tant professionnellement que personnellement\n\n• 5 semaines de vacances et modèle flexible de vacances sélectionnable pour la possibilité de vacances supplémentaires\n\n• Une entreprise médicale tournée vers l’avenir\n\n• Des parcours de prise de décision courts et une collaboration équitable\n\nExigences :\n• Formation terminée en tant qu’assistant en pratique médicale (MPA) EFZ\n\n• Traitement empathique et appréciatif des patients\n\n• Capacité à suivre le suivi même dans des situations mouvementées et des urgences\n\n• Mode de travail indépendant, fiable et axé sur l’équipe\n\nUn emploi avec des perspectives : à l’hôpital de Thun, en plus d’infrastructures de pointe et d’une variété d’activités familiales, vous avez également la possibilité d’activités de loisirs flexibles dans la nature environnante et la région lacustre. Cherchez-vous quelque chose de significatif mais aussi équitable ? Alors vous êtes au bon endroit."
       },
+      "needsRetranslation": false,
       "location": "Thun",
       "canton": "BE",
       "url": "https://ohws.prospective.ch/public/v1/redirect/6790c406-6417-493f-930c-f342aedc15e3/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.259Z",
+      "crawledAt": "2026-12-19T00:10:12.296Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4176,7 +4177,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T02:04:26.259Z",
+      "validThrough": "2027-03-04T00:10:12.296Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4210,7 +4211,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/01f544ba-ab5a-4701-834a-68b79115c005/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.256Z",
+      "crawledAt": "2026-12-19T00:10:12.293Z",
       "addressLocality": "Steffisburg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4259,7 +4260,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T02:04:26.256Z",
+      "validThrough": "2027-03-05T00:10:12.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4294,7 +4295,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/ac4bc3d0-f550-4c06-99c5-4ca993cdf227/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.239Z",
+      "crawledAt": "2026-12-19T00:10:12.282Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4359,7 +4360,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-05T02:04:26.239Z",
+      "validThrough": "2027-03-05T00:10:12.282Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4394,7 +4395,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/df7c0744-a8bf-4a65-ba39-9c80762b1b00/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.225Z",
+      "crawledAt": "2026-12-19T00:10:12.278Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4453,7 +4454,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T02:04:26.225Z",
+      "validThrough": "2027-02-05T00:10:12.278Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4482,12 +4483,13 @@
         "de": "Es erwartet dich ein spannendes, vielseitiges und anspruchsvolles Arbeitsgebiet im medizinischen Ambulatorium. Der Arbeitsalltag ist gespickt mit vielseitigen Therapien, Blutentnahmen, Überwachungen, Punktionen und vielem mehr. Unsere Zuweiser reichen von den internen Stationen und Fachbereichen über Hausärzte und Spezialisten zu anderen Kliniken. Das Fachgebiet ist breit, interessant und abwechslungsreich.<br/><br/>Eintritt per sofort oder nach Vereinbarung\n\nAufgaben:\n• Sehr vielseitige und interessante Arbeit mit Zuweisungen aus den verschiedensten Bereichen\n\n• Verabreichung von verschiedenen Therapien, Blutentnahmen, Überwachungen, Impfungen, Mithilfe bei Punktionen, etc.\n\n• Geregelte Arbeitszeiten\n\n• Ein aufgestelltes Team in einer freundlichen Arbeitsatmosphäre\n\n• Enge Zusammenarbeit mit dem ärztlichen Dienst\n\n• Gute Fort- und Weiterbildungsmöglichkeiten\n\n• Wählbares Ferien- und Pensionskassenmodell\n\nAnforderungen:\n• Du bist eine Dipl. Pflegefachperson HF/FH mit Berufserfahrung\n\n• Du bist motiviert, aufgestellt und arbeiten gerne im Team\n\n• Du bist eine zuverlässige, speditive und lösungsorientierte Persönlichkeit\n\n• Du bist belastbar & flexibel\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
         "fr": "Vous pouvez vous attendre à un domaine de travail passionnant, polyvalent et exigeant dans la clinique médicale ambulatoire. La journée de travail est riche en thérapies variées, prélèvements sanguins, suivi, ponctions et bien plus encore. Nos référents vont des services internes et spécialités aux médecins généralistes et spécialistes, en passant par d’autres cliniques. Le domaine est vaste, intéressant et varié.\n\nAdmission immédiate ou sur rendez-vous\n\nTâches :\n• Un travail très polyvalent et intéressant avec des missions dans un large éventail de domaines\n\n• Administration de diverses thérapies, prélèvement sanguin, surveillance, vaccinations, assistance aux ponctions, etc.\n\n• Horaires de travail réglementés\n\n• Une équipe bien organisée dans une atmosphère de travail conviviale\n\n• Coopération étroite avec le service médical\n\n• Bonnes opportunités pour la formation continue et la formation\n\n• Modèle de congés et de fonds de pension sélectionnables\n\nExigences :\n• Vous êtes infirmière certifiée HF/FH avec une expérience professionnelle\n\n• Vous êtes motivé, motivé, et vous aimez travailler en équipe\n\n• Vous êtes une personnalité fiable, efficace et orientée vers les solutions\n\n• Vous êtes résilient et flexible\n\nUn emploi avec des perspectives : à l’hôpital de Thun, en plus d’infrastructures de pointe et d’une variété d’activités familiales, vous avez également la possibilité d’activités de loisirs flexibles dans la nature environnante et la région lacustre. Cherchez-vous quelque chose de significatif mais aussi équitable ? Alors vous êtes au bon endroit."
       },
+      "needsRetranslation": false,
       "location": "Thun",
       "canton": "BE",
       "url": "https://ohws.prospective.ch/public/v1/redirect/96f3bacd-764a-4d04-a52f-df2c41f7a79c/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.165Z",
+      "crawledAt": "2026-12-19T00:10:12.257Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4553,7 +4555,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T02:04:26.165Z",
+      "validThrough": "2027-03-16T00:10:12.257Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4587,7 +4589,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/f6982a10-d81f-41ed-873b-074f9c9ea3e0/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.159Z",
+      "crawledAt": "2026-12-19T00:10:12.253Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4663,7 +4665,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T02:04:26.159Z",
+      "validThrough": "2027-03-16T00:10:12.253Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4692,12 +4694,13 @@
         "de": "In der Funktion als Leitende Ärztin/Leitender Arzt sind Sie Ansprechpartner:in für ein interprofessionelles Team aus Psycholog:innen, Ärzt:innen, Pflegefachpersonen und Sozialarbeiter:innen bei psychiatrischen Fragestellungen in unserem psychiatrischen Ambulatorium und in der Tagesklinik an unserem Standort Steffisburg. Außerdem betreuen und behandeln Sie ambulante Patientinnen und Patienten innerhalb des Leistungsangebots. Nach außen sind Sie ebenfalls Ansprechpartner:in für unsere Patient:innen, Zuweiser:innen und Angehörigen. Als Mitglied des Kaderarzt-Teams beteiligen Sie sich an der Weiterentwicklung unserer Angebote in der regionalen Versorgungsstruktur sowie an den Notfalldiensten gemäß unserem Dienstreglement.<br/><br/>Eintritt per 1. Mai 2027 oder nach Vereinbarung.\n\nAufgaben:\n• Engagiertes Team mit interprofessioneller Zusammenarbeit\n• Kollegiale Arbeitsatmosphäre mit flachen Hierarchien\n• Eigenverantwortung in definiertem Bereich\n• Freizeit- und Naturerlebnisse in nächster Umgebung\n• Sehr gutes Ferien- und Ferienflexmodell\n\nAnforderungen:\n• Fachärztin / Facharzt Psychiatrie und Psychotherapie (Schweiz oder EU/EFTA)\n• Führungserfahrung\n• Breite Kenntnisse und Berufserfahrung in der Psychiatrischen Akut- und Grundversorgung\n• Fachliche und soziale Kompetenz für eine gute interprofessionelle Zusammenarbeit\n• Strukturierte und selbständige Arbeitsweise\n• Sehr gute Deutschkenntnisse in Wort und Schrift, weitere Sprachkenntnisse sind von Vorteil\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
         "fr": "Dans votre rôle de médecin en chef, vous êtes la personne de contact d’une équipe interprofessionnelle composée de psychologues, médecins, professionnels infirmiers et travailleurs sociaux pour les questions psychiatriques dans notre clinique psychiatrique ambulatoire et dans la clinique de jour de notre établissement de Steffisburg. Vous prenez également soin des patients ambulatoires dans la gamme des services. En externe, vous êtes également la personne de contact pour nos patients, référents et proches. En tant que membre de l’équipe de médecins exécutifs, vous participez au développement ultérieur de nos services au sein de la structure régionale de soins ainsi qu’aux services d’urgence conformément à notre règlement de service.\n\nEntrée à partir du 1er mai 2027 ou sur rendez-vous.\n\nTâches :\n• Équipe dédiée avec collaboration interprofessionnelle\n• Atmosphère de travail collégiale avec hiérarchies plates\n• Responsabilité personnelle dans un domaine défini\n• Loisirs et expériences en nature à proximité immédiate\n• Très bon modèle de vacances et de flex pour les vacances\n\nExigences :\n• Spécialiste en psychiatrie et psychothérapie (Suisse ou UE/AELE)\n• Expérience en leadership\n• Connaissances étendues et expérience professionnelle en soins psychiatriques aigus et de base\n• Compétence professionnelle et sociale pour une bonne collaboration interprofessionnelle\n• Méthode de travail structurée et indépendante\n• D’excellentes compétences en allemand, tant à l’oral qu’à l’écrit, et des compétences linguistiques supplémentaires sont un atout\n\nUn emploi avec des perspectives : à l’hôpital de Thun, en plus d’infrastructures de pointe et d’un environnement familial diversifié, vous avez également la possibilité d’activités de loisirs flexibles dans la nature environnante et la région lacustre. Cherchez-vous du sens, mais aussi de l’équité ? Alors vous êtes au bon endroit."
       },
+      "needsRetranslation": false,
       "location": "Steffisburg",
       "canton": "BE",
       "url": "https://ohws.prospective.ch/public/v1/redirect/76bc772f-bf42-494d-80a2-3537ae68a545/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.153Z",
+      "crawledAt": "2026-12-19T00:10:12.249Z",
       "addressLocality": "Steffisburg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4769,16 +4772,16 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T02:04:26.153Z",
+      "validThrough": "2027-03-16T00:10:12.249Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "spital-sts-55b6df6626cf",
       "slug": "segretario-a-medico-a-di-cardiologia-spital-sts-thun",
       "slugByLocale": {
-        "de": "med-sekretar-in-kardiologie-spital-sts-thun",
         "it": "segretario-a-medico-a-di-cardiologia-spital-sts-thun",
         "en": "medical-secretary-cardiology-spital-sts-thun",
+        "de": "med-sekretar-in-kardiologie-spital-sts-thun",
         "fr": "secretaire-medical-e-en-cardiologie-spital-sts-thun"
       },
       "company": "Spital STS",
@@ -4786,16 +4789,16 @@
       "companyDomain": "spitalstsag.ch",
       "title": "Med. Sekretär:in Kardiologie",
       "titleByLocale": {
-        "de": "Med. Sekretär:in Kardiologie",
         "it": "Segretario/a medico/a di cardiologia",
         "en": "Medical Secretary, Cardiology",
+        "de": "Med. Sekretär:in Kardiologie",
         "fr": "Secrétaire médical·e en cardiologie"
       },
       "description": "Nach einer sorgfältigen Einarbeitungsphase übernehmen Sie eine wichtige Rolle im Sekretariat Kardiologie. Ihr Schwerpunkt liegt auf der schriftlichen Verarbeitung medizinischer Befunde: Mit Sorgfalt, Sprachgefühl und einem Blick fürs Detail erstellen und bearbeiten Sie Arztberichte und sorgen dafür, dass medizinische Befunde verständlich dokumentiert werden.<br/><br/>Zu Ihren weiteren Aufgaben gehören:<ul><li>Schreiben und Bearbeiten von Arztberichten und medizinischer Korrespondenz</li><li>Erfassen und Archivieren von Dokumenten in der elektronischen Krankengeschichte</li><li>Erledigen allgemeiner administrativer und organisatorischer Sekretariatsaufgaben</li></ul>\n\nAufgaben:\n• Abwechslungsreiche administrative Aufgaben\n\n• Attraktive Arbeitszeiten\n\n• Kollegiales und wertschätzendes Arbeitsklima\n\n• Wählbares Ferien- und Pensionskassenmodell\n\n• Sehr gute Sozialleistungen\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Medizinische:r Sekretär:in oder gleichwertige Ausbildung\n\n• Einige Jahre Berufserfahrung in einer ähnlichen Funktion, idealerweise in einem medizinischen Sekretariat\n\n• Fundierte IT-Anwenderkenntnisse\n\n• Gute Kenntnisse der medizinischen Terminologie\n\n• Stilsicherheit und sehr gute Kenntnisse der deutschen Rechtschreibung\n\n• Eine sorgfältige, selbstständige und zuverlässige Arbeitsweise\n\nSie schreiben gerne, arbeiten präzise und behalten auch bei vielfältigen Aufgaben den Überblick? Dann freuen wir uns darauf, Sie kennenzulernen!\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
       "descriptionByLocale": {
-        "de": "Nach einer sorgfältigen Einarbeitungsphase übernehmen Sie eine wichtige Rolle im Sekretariat Kardiologie. Ihr Schwerpunkt liegt auf der schriftlichen Verarbeitung medizinischer Befunde: Mit Sorgfalt, Sprachgefühl und einem Blick fürs Detail erstellen und bearbeiten Sie Arztberichte und sorgen dafür, dass medizinische Befunde verständlich dokumentiert werden.<br/><br/>Zu Ihren weiteren Aufgaben gehören:<ul><li>Schreiben und Bearbeiten von Arztberichten und medizinischer Korrespondenz</li><li>Erfassen und Archivieren von Dokumenten in der elektronischen Krankengeschichte</li><li>Erledigen allgemeiner administrativer und organisatorischer Sekretariatsaufgaben</li></ul>\n\nAufgaben:\n• Abwechslungsreiche administrative Aufgaben\n\n• Attraktive Arbeitszeiten\n\n• Kollegiales und wertschätzendes Arbeitsklima\n\n• Wählbares Ferien- und Pensionskassenmodell\n\n• Sehr gute Sozialleistungen\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Medizinische:r Sekretär:in oder gleichwertige Ausbildung\n\n• Einige Jahre Berufserfahrung in einer ähnlichen Funktion, idealerweise in einem medizinischen Sekretariat\n\n• Fundierte IT-Anwenderkenntnisse\n\n• Gute Kenntnisse der medizinischen Terminologie\n\n• Stilsicherheit und sehr gute Kenntnisse der deutschen Rechtschreibung\n\n• Eine sorgfältige, selbstständige und zuverlässige Arbeitsweise\n\nSie schreiben gerne, arbeiten präzise und behalten auch bei vielfältigen Aufgaben den Überblick? Dann freuen wir uns darauf, Sie kennenzulernen!\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
         "it": "Nach einer sorgfältigen Einarbeitungsphase übernehmen Sie eine wichtige Rolle im Sekretariat Kardiologie. Ihr Schwerpunkt liegt auf der schriftlichen Verarbeitung medizinischer Befunde: Mit Sorgfalt, Sprachgefühl und einem Blick fürs Detail erstellen und bearbeiten Sie Arztberichte und sorgen dafür, dass medizinische Befunde verständlich dokumentiert werden.<br/><br/>Zu Ihren weiteren Aufgaben gehören:<ul><li>Schreiben und Bearbeiten von Arztberichten und medizinischer Korrespondenz</li><li>Erfassen und Archivieren von Dokumenten in der elektronischen Krankengeschichte</li><li>Erledigen allgemeiner administrativer und organisatorischer Sekretariatsaufgaben</li></ul>\n\nAufgaben:\n• Abwechslungsreiche administrative Aufgaben\n\n• Attraktive Arbeitszeiten\n\n• Kollegiales und wertschätzendes Arbeitsklima\n\n• Wählbares Ferien- und Pensionskassenmodell\n\n• Sehr gute Sozialleistungen\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Medizinische:r Sekretär:in oder gleichwertige Ausbildung\n\n• Einige Jahre Berufserfahrung in einer ähnlichen Funktion, idealerweise in einem medizinischen Sekretariat\n\n• Fundierte IT-Anwenderkenntnisse\n\n• Gute Kenntnisse der medizinischen Terminologie\n\n• Stilsicherheit und sehr gute Kenntnisse der deutschen Rechtschreibung\n\n• Eine sorgfältige, selbstständige und zuverlässige Arbeitsweise\n\nSie schreiben gerne, arbeiten präzise und behalten auch bei vielfältigen Aufgaben den Überblick? Dann freuen wir uns darauf, Sie kennenzulernen!\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
         "en": "Nach einer sorgfältigen Einarbeitungsphase übernehmen Sie eine wichtige Rolle im Sekretariat Kardiologie. Ihr Schwerpunkt liegt auf der schriftlichen Verarbeitung medizinischer Befunde: Mit Sorgfalt, Sprachgefühl und einem Blick fürs Detail erstellen und bearbeiten Sie Arztberichte und sorgen dafür, dass medizinische Befunde verständlich dokumentiert werden.<br/><br/>Zu Ihren weiteren Aufgaben gehören:<ul><li>Schreiben und Bearbeiten von Arztberichten und medizinischer Korrespondenz</li><li>Erfassen und Archivieren von Dokumenten in der elektronischen Krankengeschichte</li><li>Erledigen allgemeiner administrativer und organisatorischer Sekretariatsaufgaben</li></ul>\n\nAufgaben:\n• Abwechslungsreiche administrative Aufgaben\n\n• Attraktive Arbeitszeiten\n\n• Kollegiales und wertschätzendes Arbeitsklima\n\n• Wählbares Ferien- und Pensionskassenmodell\n\n• Sehr gute Sozialleistungen\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Medizinische:r Sekretär:in oder gleichwertige Ausbildung\n\n• Einige Jahre Berufserfahrung in einer ähnlichen Funktion, idealerweise in einem medizinischen Sekretariat\n\n• Fundierte IT-Anwenderkenntnisse\n\n• Gute Kenntnisse der medizinischen Terminologie\n\n• Stilsicherheit und sehr gute Kenntnisse der deutschen Rechtschreibung\n\n• Eine sorgfältige, selbstständige und zuverlässige Arbeitsweise\n\nSie schreiben gerne, arbeiten präzise und behalten auch bei vielfältigen Aufgaben den Überblick? Dann freuen wir uns darauf, Sie kennenzulernen!\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
+        "de": "Nach einer sorgfältigen Einarbeitungsphase übernehmen Sie eine wichtige Rolle im Sekretariat Kardiologie. Ihr Schwerpunkt liegt auf der schriftlichen Verarbeitung medizinischer Befunde: Mit Sorgfalt, Sprachgefühl und einem Blick fürs Detail erstellen und bearbeiten Sie Arztberichte und sorgen dafür, dass medizinische Befunde verständlich dokumentiert werden.<br/><br/>Zu Ihren weiteren Aufgaben gehören:<ul><li>Schreiben und Bearbeiten von Arztberichten und medizinischer Korrespondenz</li><li>Erfassen und Archivieren von Dokumenten in der elektronischen Krankengeschichte</li><li>Erledigen allgemeiner administrativer und organisatorischer Sekretariatsaufgaben</li></ul>\n\nAufgaben:\n• Abwechslungsreiche administrative Aufgaben\n\n• Attraktive Arbeitszeiten\n\n• Kollegiales und wertschätzendes Arbeitsklima\n\n• Wählbares Ferien- und Pensionskassenmodell\n\n• Sehr gute Sozialleistungen\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Medizinische:r Sekretär:in oder gleichwertige Ausbildung\n\n• Einige Jahre Berufserfahrung in einer ähnlichen Funktion, idealerweise in einem medizinischen Sekretariat\n\n• Fundierte IT-Anwenderkenntnisse\n\n• Gute Kenntnisse der medizinischen Terminologie\n\n• Stilsicherheit und sehr gute Kenntnisse der deutschen Rechtschreibung\n\n• Eine sorgfältige, selbstständige und zuverlässige Arbeitsweise\n\nSie schreiben gerne, arbeiten präzise und behalten auch bei vielfältigen Aufgaben den Überblick? Dann freuen wir uns darauf, Sie kennenzulernen!\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
         "fr": "Nach einer sorgfältigen Einarbeitungsphase übernehmen Sie eine wichtige Rolle im Sekretariat Kardiologie. Ihr Schwerpunkt liegt auf der schriftlichen Verarbeitung medizinischer Befunde: Mit Sorgfalt, Sprachgefühl und einem Blick fürs Detail erstellen und bearbeiten Sie Arztberichte und sorgen dafür, dass medizinische Befunde verständlich dokumentiert werden.<br/><br/>Zu Ihren weiteren Aufgaben gehören:<ul><li>Schreiben und Bearbeiten von Arztberichten und medizinischer Korrespondenz</li><li>Erfassen und Archivieren von Dokumenten in der elektronischen Krankengeschichte</li><li>Erledigen allgemeiner administrativer und organisatorischer Sekretariatsaufgaben</li></ul>\n\nAufgaben:\n• Abwechslungsreiche administrative Aufgaben\n\n• Attraktive Arbeitszeiten\n\n• Kollegiales und wertschätzendes Arbeitsklima\n\n• Wählbares Ferien- und Pensionskassenmodell\n\n• Sehr gute Sozialleistungen\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Medizinische:r Sekretär:in oder gleichwertige Ausbildung\n\n• Einige Jahre Berufserfahrung in einer ähnlichen Funktion, idealerweise in einem medizinischen Sekretariat\n\n• Fundierte IT-Anwenderkenntnisse\n\n• Gute Kenntnisse der medizinischen Terminologie\n\n• Stilsicherheit und sehr gute Kenntnisse der deutschen Rechtschreibung\n\n• Eine sorgfältige, selbstständige und zuverlässige Arbeitsweise\n\nSie schreiben gerne, arbeiten präzise und behalten auch bei vielfältigen Aufgaben den Überblick? Dann freuen wir uns darauf, Sie kennenzulernen!\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig."
       },
       "needsRetranslation": true,
@@ -4804,7 +4807,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/aa66f8de-fefe-48b0-8f1f-fc2be0b8d43d/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.122Z",
+      "crawledAt": "2026-12-19T00:10:12.227Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4823,9 +4826,22 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://ohws.prospective.ch/public/v1/redirect/aa66f8de-fefe-48b0-8f1f-fc2be0b8d43d/ats/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "med-sekretar-in-kardiologie-spital-sts-thun"
+        ],
+        "en": [
+          "med-sekretar-in-kardiologie-spital-sts-thun"
+        ],
+        "fr": [
+          "med-sekretar-in-kardiologie-spital-sts-thun"
+        ]
       },
+      "previousSlugs": [
+        "med-sekretar-in-kardiologie-spital-sts-thun"
+      ],
+      "firstSeenAt": "2026-12-18T02:04:26.122Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -4854,28 +4870,16 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T02:04:26.122Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:04:26.122Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "med-sekretar-in-kardiologie-spital-sts-thun"
-        ],
-        "en": [
-          "med-sekretar-in-kardiologie-spital-sts-thun"
-        ],
-        "fr": [
-          "med-sekretar-in-kardiologie-spital-sts-thun"
-        ]
-      }
+      "validThrough": "2027-03-19T00:10:12.227Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "spital-sts-fc955c9eb38d",
       "slug": "medica-specialista-medico-specialista-del-centro-di-emergenza-a-tempo-parziale-o-a-tempo-pieno-spital-sts-thun",
       "slugByLocale": {
-        "de": "facharztin-facharzt-notfallzentrum-teil-oder-vollzeit-spital-sts-thun",
         "it": "medica-specialista-medico-specialista-del-centro-di-emergenza-a-tempo-parziale-o-a-tempo-pieno-spital-sts-thun",
         "en": "specialist-physician-emergency-center-part-time-or-full-time-spital-sts-thun",
+        "de": "facharztin-facharzt-notfallzentrum-teil-oder-vollzeit-spital-sts-thun",
         "fr": "medecin-specialiste-du-centre-des-urgences-a-temps-partiel-ou-a-plein-temps-spital-sts-thun"
       },
       "company": "Spital STS",
@@ -4883,17 +4887,17 @@
       "companyDomain": "spitalstsag.ch",
       "title": "Fachärztin / Facharzt Notfallzentrum (Teil- oder Vollzeit)",
       "titleByLocale": {
-        "de": "Fachärztin / Facharzt Notfallzentrum (Teil- oder Vollzeit)",
         "it": "Medica specialista / Medico specialista del centro di emergenza (a tempo parziale o a tempo pieno)",
         "en": "Specialist Physician, Emergency Center (part-time or full-time)",
+        "de": "Fachärztin / Facharzt Notfallzentrum (Teil- oder Vollzeit)",
         "fr": "Médecin spécialiste du centre des urgences (à temps partiel ou à plein temps)"
       },
       "description": "Das Notfallzentrum des Spitals Thun ist eine zentrale Anlaufstelle für die medizinische Akutversorgung der Bevölkerung der Region. Wir bieten ein vielseitiges und dynamisches Arbeitsumfeld mit einem breiten Spektrum an notfallmedizinischen Krankheitsbildern und Verletzungen.<br/>Zur Verstärkung unseres engagierten Teams suchen wir per sofort oder nach Vereinbarung eine initiative und teamorientierte Persönlichkeit als Fachärztin / Facharzt für unser Notfallzentrum.\n\nAufgaben:\n•\tEigenständige Betreuung und Behandlung von Patientinnen und Patienten mit akuten medizinischen und chirurgischen Krankheitsbildern im FastTrack und im Kern-Notfall\n•\tSicherstellung einer qualitativ hochwertigen und patientenorientierten Notfallversorgung\n•\tInterdisziplinäre Zusammenarbeit mit den verschiedenen Fachdisziplinen und Berufsgruppen des Spitals\n•\tMitgestaltung und Weiterentwicklung klinischer Prozesse und Behandlungsstandards\n•\tSupervision und Unterstützung von Assistenzärztinnen und Assistenzärzten\n•\tAktive Beteiligung an der Aus- und Weiterbildung sowie an internen Fortbildungen\n•\tÜbernahme von Verantwortung im klinischen Alltag und im interprofessionellen Team\n\nDas bieten wir Ihnen\n•\tEine abwechslungsreiche und verantwortungsvolle Tätigkeit in einem modernen Notfallzentrum\n•\tEin kollegiales, motiviertes und interprofessionelles Team\n•\tEnge Zusammenarbeit mit einem breiten Spektrum medizinischer Fachdisziplinen\n•\tAttraktive Möglichkeiten zur fachlichen und persönlichen Weiterentwicklung\n•\tUnterstützung bei Fort- und Weiterbildungen\n•\tZeitgemässe Anstellungsbedingungen und attraktive Sozialleistungen\n•\tEin Arbeitsort in Thun mit hoher Lebensqualität und unmittelbarer Nähe zu den Bergen und zum Thunersee\n\nAnforderungen:\n•\tAnerkannter Facharzttitel in Allgemeiner Innerer Medizin oder einer anderen für die Notfallmedizin relevanten Fachrichtung\n•\tErfahrung in der klinischen Notfallmedizin\n•\tFreude an einem abwechslungsreichen, dynamischen und interdisziplinären Arbeitsumfeld\n•\tHohe Sozialkompetenz, Kommunikationsfähigkeit und Teamorientierung\n•\tSelbstständige, strukturierte und lösungsorientierte Arbeitsweise\n•\tBelastbarkeit und Entscheidungsfreude auch in anspruchsvollen Situationen\n•\tEngagement für die Weiterentwicklung der Notfallmedizin und die Förderung jüngerer Kolleginnen und Kollegen\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
       "descriptionByLocale": {
-        "de": "Das Notfallzentrum des Spitals Thun ist eine zentrale Anlaufstelle für die medizinische Akutversorgung der Bevölkerung der Region. Wir bieten ein vielseitiges und dynamisches Arbeitsumfeld mit einem breiten Spektrum an notfallmedizinischen Krankheitsbildern und Verletzungen.<br/>Zur Verstärkung unseres engagierten Teams suchen wir per sofort oder nach Vereinbarung eine initiative und teamorientierte Persönlichkeit als Fachärztin / Facharzt für unser Notfallzentrum.\n\nAufgaben:\n•\tEigenständige Betreuung und Behandlung von Patientinnen und Patienten mit akuten medizinischen und chirurgischen Krankheitsbildern im FastTrack und im Kern-Notfall\n•\tSicherstellung einer qualitativ hochwertigen und patientenorientierten Notfallversorgung\n•\tInterdisziplinäre Zusammenarbeit mit den verschiedenen Fachdisziplinen und Berufsgruppen des Spitals\n•\tMitgestaltung und Weiterentwicklung klinischer Prozesse und Behandlungsstandards\n•\tSupervision und Unterstützung von Assistenzärztinnen und Assistenzärzten\n•\tAktive Beteiligung an der Aus- und Weiterbildung sowie an internen Fortbildungen\n•\tÜbernahme von Verantwortung im klinischen Alltag und im interprofessionellen Team\n\nDas bieten wir Ihnen\n•\tEine abwechslungsreiche und verantwortungsvolle Tätigkeit in einem modernen Notfallzentrum\n•\tEin kollegiales, motiviertes und interprofessionelles Team\n•\tEnge Zusammenarbeit mit einem breiten Spektrum medizinischer Fachdisziplinen\n•\tAttraktive Möglichkeiten zur fachlichen und persönlichen Weiterentwicklung\n•\tUnterstützung bei Fort- und Weiterbildungen\n•\tZeitgemässe Anstellungsbedingungen und attraktive Sozialleistungen\n•\tEin Arbeitsort in Thun mit hoher Lebensqualität und unmittelbarer Nähe zu den Bergen und zum Thunersee\n\nAnforderungen:\n•\tAnerkannter Facharzttitel in Allgemeiner Innerer Medizin oder einer anderen für die Notfallmedizin relevanten Fachrichtung\n•\tErfahrung in der klinischen Notfallmedizin\n•\tFreude an einem abwechslungsreichen, dynamischen und interdisziplinären Arbeitsumfeld\n•\tHohe Sozialkompetenz, Kommunikationsfähigkeit und Teamorientierung\n•\tSelbstständige, strukturierte und lösungsorientierte Arbeitsweise\n•\tBelastbarkeit und Entscheidungsfreude auch in anspruchsvollen Situationen\n•\tEngagement für die Weiterentwicklung der Notfallmedizin und die Förderung jüngerer Kolleginnen und Kollegen\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
-        "it": "Das Notfallzentrum des Spitals Thun ist eine zentrale Anlaufstelle für die medizinische Akutversorgung der Bevölkerung der Region. Wir bieten ein vielseitiges und dynamisches Arbeitsumfeld mit einem breiten Spektrum an notfallmedizinischen Krankheitsbildern und Verletzungen.<br/>Zur Verstärkung unseres engagierten Teams suchen wir per sofort oder nach Vereinbarung eine initiative und teamorientierte Persönlichkeit als Fachärztin / Facharzt für unser Notfallzentrum.\n\nAufgaben:\n•\tEigenständige Betreuung und Behandlung von Patientinnen und Patienten mit akuten medizinischen und chirurgischen Krankheitsbildern im FastTrack und im Kern-Notfall\n•\tSicherstellung einer qualitativ hochwertigen und patientenorientierten Notfallversorgung\n•\tInterdisziplinäre Zusammenarbeit mit den verschiedenen Fachdisziplinen und Berufsgruppen des Spitals\n•\tMitgestaltung und Weiterentwicklung klinischer Prozesse und Behandlungsstandards\n•\tSupervision und Unterstützung von Assistenzärztinnen und Assistenzärzten\n•\tAktive Beteiligung an der Aus- und Weiterbildung sowie an internen Fortbildungen\n•\tÜbernahme von Verantwortung im klinischen Alltag und im interprofessionellen Team\n\nDas bieten wir Ihnen\n•\tEine abwechslungsreiche und verantwortungsvolle Tätigkeit in einem modernen Notfallzentrum\n•\tEin kollegiales, motiviertes und interprofessionelles Team\n•\tEnge Zusammenarbeit mit einem breiten Spektrum medizinischer Fachdisziplinen\n•\tAttraktive Möglichkeiten zur fachlichen und persönlichen Weiterentwicklung\n•\tUnterstützung bei Fort- und Weiterbildungen\n•\tZeitgemässe Anstellungsbedingungen und attraktive Sozialleistungen\n•\tEin Arbeitsort in Thun mit hoher Lebensqualität und unmittelbarer Nähe zu den Bergen und zum Thunersee\n\nAnforderungen:\n•\tAnerkannter Facharzttitel in Allgemeiner Innerer Medizin oder einer anderen für die Notfallmedizin relevanten Fachrichtung\n•\tErfahrung in der klinischen Notfallmedizin\n•\tFreude an einem abwechslungsreichen, dynamischen und interdisziplinären Arbeitsumfeld\n•\tHohe Sozialkompetenz, Kommunikationsfähigkeit und Teamorientierung\n•\tSelbstständige, strukturierte und lösungsorientierte Arbeitsweise\n•\tBelastbarkeit und Entscheidungsfreude auch in anspruchsvollen Situationen\n•\tEngagement für die Weiterentwicklung der Notfallmedizin und die Förderung jüngerer Kolleginnen und Kollegen\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
-        "en": "Das Notfallzentrum des Spitals Thun ist eine zentrale Anlaufstelle für die medizinische Akutversorgung der Bevölkerung der Region. Wir bieten ein vielseitiges und dynamisches Arbeitsumfeld mit einem breiten Spektrum an notfallmedizinischen Krankheitsbildern und Verletzungen.<br/>Zur Verstärkung unseres engagierten Teams suchen wir per sofort oder nach Vereinbarung eine initiative und teamorientierte Persönlichkeit als Fachärztin / Facharzt für unser Notfallzentrum.\n\nAufgaben:\n•\tEigenständige Betreuung und Behandlung von Patientinnen und Patienten mit akuten medizinischen und chirurgischen Krankheitsbildern im FastTrack und im Kern-Notfall\n•\tSicherstellung einer qualitativ hochwertigen und patientenorientierten Notfallversorgung\n•\tInterdisziplinäre Zusammenarbeit mit den verschiedenen Fachdisziplinen und Berufsgruppen des Spitals\n•\tMitgestaltung und Weiterentwicklung klinischer Prozesse und Behandlungsstandards\n•\tSupervision und Unterstützung von Assistenzärztinnen und Assistenzärzten\n•\tAktive Beteiligung an der Aus- und Weiterbildung sowie an internen Fortbildungen\n•\tÜbernahme von Verantwortung im klinischen Alltag und im interprofessionellen Team\n\nDas bieten wir Ihnen\n•\tEine abwechslungsreiche und verantwortungsvolle Tätigkeit in einem modernen Notfallzentrum\n•\tEin kollegiales, motiviertes und interprofessionelles Team\n•\tEnge Zusammenarbeit mit einem breiten Spektrum medizinischer Fachdisziplinen\n•\tAttraktive Möglichkeiten zur fachlichen und persönlichen Weiterentwicklung\n•\tUnterstützung bei Fort- und Weiterbildungen\n•\tZeitgemässe Anstellungsbedingungen und attraktive Sozialleistungen\n•\tEin Arbeitsort in Thun mit hoher Lebensqualität und unmittelbarer Nähe zu den Bergen und zum Thunersee\n\nAnforderungen:\n•\tAnerkannter Facharzttitel in Allgemeiner Innerer Medizin oder einer anderen für die Notfallmedizin relevanten Fachrichtung\n•\tErfahrung in der klinischen Notfallmedizin\n•\tFreude an einem abwechslungsreichen, dynamischen und interdisziplinären Arbeitsumfeld\n•\tHohe Sozialkompetenz, Kommunikationsfähigkeit und Teamorientierung\n•\tSelbstständige, strukturierte und lösungsorientierte Arbeitsweise\n•\tBelastbarkeit und Entscheidungsfreude auch in anspruchsvollen Situationen\n•\tEngagement für die Weiterentwicklung der Notfallmedizin und die Förderung jüngerer Kolleginnen und Kollegen\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
-        "fr": "Das Notfallzentrum des Spitals Thun ist eine zentrale Anlaufstelle für die medizinische Akutversorgung der Bevölkerung der Region. Wir bieten ein vielseitiges und dynamisches Arbeitsumfeld mit einem breiten Spektrum an notfallmedizinischen Krankheitsbildern und Verletzungen.<br/>Zur Verstärkung unseres engagierten Teams suchen wir per sofort oder nach Vereinbarung eine initiative und teamorientierte Persönlichkeit als Fachärztin / Facharzt für unser Notfallzentrum.\n\nAufgaben:\n•\tEigenständige Betreuung und Behandlung von Patientinnen und Patienten mit akuten medizinischen und chirurgischen Krankheitsbildern im FastTrack und im Kern-Notfall\n•\tSicherstellung einer qualitativ hochwertigen und patientenorientierten Notfallversorgung\n•\tInterdisziplinäre Zusammenarbeit mit den verschiedenen Fachdisziplinen und Berufsgruppen des Spitals\n•\tMitgestaltung und Weiterentwicklung klinischer Prozesse und Behandlungsstandards\n•\tSupervision und Unterstützung von Assistenzärztinnen und Assistenzärzten\n•\tAktive Beteiligung an der Aus- und Weiterbildung sowie an internen Fortbildungen\n•\tÜbernahme von Verantwortung im klinischen Alltag und im interprofessionellen Team\n\nDas bieten wir Ihnen\n•\tEine abwechslungsreiche und verantwortungsvolle Tätigkeit in einem modernen Notfallzentrum\n•\tEin kollegiales, motiviertes und interprofessionelles Team\n•\tEnge Zusammenarbeit mit einem breiten Spektrum medizinischer Fachdisziplinen\n•\tAttraktive Möglichkeiten zur fachlichen und persönlichen Weiterentwicklung\n•\tUnterstützung bei Fort- und Weiterbildungen\n•\tZeitgemässe Anstellungsbedingungen und attraktive Sozialleistungen\n•\tEin Arbeitsort in Thun mit hoher Lebensqualität und unmittelbarer Nähe zu den Bergen und zum Thunersee\n\nAnforderungen:\n•\tAnerkannter Facharzttitel in Allgemeiner Innerer Medizin oder einer anderen für die Notfallmedizin relevanten Fachrichtung\n•\tErfahrung in der klinischen Notfallmedizin\n•\tFreude an einem abwechslungsreichen, dynamischen und interdisziplinären Arbeitsumfeld\n•\tHohe Sozialkompetenz, Kommunikationsfähigkeit und Teamorientierung\n•\tSelbstständige, strukturierte und lösungsorientierte Arbeitsweise\n•\tBelastbarkeit und Entscheidungsfreude auch in anspruchsvollen Situationen\n•\tEngagement für die Weiterentwicklung der Notfallmedizin und die Förderung jüngerer Kolleginnen und Kollegen\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig."
+        "it": "Das Notfallzentrum des Spitals Thun ist eine zentrale Anlaufstelle für die medizinische Akutversorgung der Bevölkerung der Region. Wir bieten ein vielseitiges und dynamisches Arbeitsumfeld mit einem breiten Spektrum an notfallmedizinischen Krankheitsbildern und Verletzungen.<br/>Zur Verstärkung unseres engagierten Teams suchen wir per sofort oder nach Vereinbarung eine initiative und teamorientierte Persönlichkeit als Fachärztin / Facharzt für unser Notfallzentrum.\n\nAufgaben:\n• Eigenständige Betreuung und Behandlung von Patientinnen und Patienten mit akuten medizinischen und chirurgischen Krankheitsbildern im FastTrack und im Kern-Notfall\n• Sicherstellung einer qualitativ hochwertigen und patientenorientierten Notfallversorgung\n• Interdisziplinäre Zusammenarbeit mit den verschiedenen Fachdisziplinen und Berufsgruppen des Spitals\n• Mitgestaltung und Weiterentwicklung klinischer Prozesse und Behandlungsstandards\n• Supervision und Unterstützung von Assistenzärztinnen und Assistenzärzten\n• Aktive Beteiligung an der Aus- und Weiterbildung sowie an internen Fortbildungen\n• Übernahme von Verantwortung im klinischen Alltag und im interprofessionellen Team\n\nDas bieten wir Ihnen\n• Eine abwechslungsreiche und verantwortungsvolle Tätigkeit in einem modernen Notfallzentrum\n• Ein kollegiales, motiviertes und interprofessionelles Team\n• Enge Zusammenarbeit mit einem breiten Spektrum medizinischer Fachdisziplinen\n• Attraktive Möglichkeiten zur fachlichen und persönlichen Weiterentwicklung\n• Unterstützung bei Fort- und Weiterbildungen\n• Zeitgemässe Anstellungsbedingungen und attraktive Sozialleistungen\n• Ein Arbeitsort in Thun mit hoher Lebensqualität und unmittelbarer Nähe zu den Bergen und zum Thunersee\n\nAnforderungen:\n• Anerkannter Facharzttitel in Allgemeiner Innerer Medizin oder einer anderen für die Notfallmedizin relevanten Fachrichtung\n• Erfahrung in der klinischen Notfallmedizin\n• Freude an einem abwechslungsreichen, dynamischen und interdisziplinären Arbeitsumfeld\n• Hohe Sozialkompetenz, Kommunikationsfähigkeit und Teamorientierung\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Belastbarkeit und Entscheidungsfreude auch in anspruchsvollen Situationen\n• Engagement für die Weiterentwicklung der Notfallmedizin und die Förderung jüngerer Kolleginnen und Kollegen\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
+        "en": "Das Notfallzentrum des Spitals Thun ist eine zentrale Anlaufstelle für die medizinische Akutversorgung der Bevölkerung der Region. Wir bieten ein vielseitiges und dynamisches Arbeitsumfeld mit einem breiten Spektrum an notfallmedizinischen Krankheitsbildern und Verletzungen.<br/>Zur Verstärkung unseres engagierten Teams suchen wir per sofort oder nach Vereinbarung eine initiative und teamorientierte Persönlichkeit als Fachärztin / Facharzt für unser Notfallzentrum.\n\nAufgaben:\n• Eigenständige Betreuung und Behandlung von Patientinnen und Patienten mit akuten medizinischen und chirurgischen Krankheitsbildern im FastTrack und im Kern-Notfall\n• Sicherstellung einer qualitativ hochwertigen und patientenorientierten Notfallversorgung\n• Interdisziplinäre Zusammenarbeit mit den verschiedenen Fachdisziplinen und Berufsgruppen des Spitals\n• Mitgestaltung und Weiterentwicklung klinischer Prozesse und Behandlungsstandards\n• Supervision und Unterstützung von Assistenzärztinnen und Assistenzärzten\n• Aktive Beteiligung an der Aus- und Weiterbildung sowie an internen Fortbildungen\n• Übernahme von Verantwortung im klinischen Alltag und im interprofessionellen Team\n\nDas bieten wir Ihnen\n• Eine abwechslungsreiche und verantwortungsvolle Tätigkeit in einem modernen Notfallzentrum\n• Ein kollegiales, motiviertes und interprofessionelles Team\n• Enge Zusammenarbeit mit einem breiten Spektrum medizinischer Fachdisziplinen\n• Attraktive Möglichkeiten zur fachlichen und persönlichen Weiterentwicklung\n• Unterstützung bei Fort- und Weiterbildungen\n• Zeitgemässe Anstellungsbedingungen und attraktive Sozialleistungen\n• Ein Arbeitsort in Thun mit hoher Lebensqualität und unmittelbarer Nähe zu den Bergen und zum Thunersee\n\nAnforderungen:\n• Anerkannter Facharzttitel in Allgemeiner Innerer Medizin oder einer anderen für die Notfallmedizin relevanten Fachrichtung\n• Erfahrung in der klinischen Notfallmedizin\n• Freude an einem abwechslungsreichen, dynamischen und interdisziplinären Arbeitsumfeld\n• Hohe Sozialkompetenz, Kommunikationsfähigkeit und Teamorientierung\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Belastbarkeit und Entscheidungsfreude auch in anspruchsvollen Situationen\n• Engagement für die Weiterentwicklung der Notfallmedizin und die Förderung jüngerer Kolleginnen und Kollegen\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
+        "de": "Das Notfallzentrum des Spitals Thun ist eine zentrale Anlaufstelle für die medizinische Akutversorgung der Bevölkerung der Region. Wir bieten ein vielseitiges und dynamisches Arbeitsumfeld mit einem breiten Spektrum an notfallmedizinischen Krankheitsbildern und Verletzungen.<br/>Zur Verstärkung unseres engagierten Teams suchen wir per sofort oder nach Vereinbarung eine initiative und teamorientierte Persönlichkeit als Fachärztin / Facharzt für unser Notfallzentrum.\n\nAufgaben:\n• Eigenständige Betreuung und Behandlung von Patientinnen und Patienten mit akuten medizinischen und chirurgischen Krankheitsbildern im FastTrack und im Kern-Notfall\n• Sicherstellung einer qualitativ hochwertigen und patientenorientierten Notfallversorgung\n• Interdisziplinäre Zusammenarbeit mit den verschiedenen Fachdisziplinen und Berufsgruppen des Spitals\n• Mitgestaltung und Weiterentwicklung klinischer Prozesse und Behandlungsstandards\n• Supervision und Unterstützung von Assistenzärztinnen und Assistenzärzten\n• Aktive Beteiligung an der Aus- und Weiterbildung sowie an internen Fortbildungen\n• Übernahme von Verantwortung im klinischen Alltag und im interprofessionellen Team\n\nDas bieten wir Ihnen\n• Eine abwechslungsreiche und verantwortungsvolle Tätigkeit in einem modernen Notfallzentrum\n• Ein kollegiales, motiviertes und interprofessionelles Team\n• Enge Zusammenarbeit mit einem breiten Spektrum medizinischer Fachdisziplinen\n• Attraktive Möglichkeiten zur fachlichen und persönlichen Weiterentwicklung\n• Unterstützung bei Fort- und Weiterbildungen\n• Zeitgemässe Anstellungsbedingungen und attraktive Sozialleistungen\n• Ein Arbeitsort in Thun mit hoher Lebensqualität und unmittelbarer Nähe zu den Bergen und zum Thunersee\n\nAnforderungen:\n• Anerkannter Facharzttitel in Allgemeiner Innerer Medizin oder einer anderen für die Notfallmedizin relevanten Fachrichtung\n• Erfahrung in der klinischen Notfallmedizin\n• Freude an einem abwechslungsreichen, dynamischen und interdisziplinären Arbeitsumfeld\n• Hohe Sozialkompetenz, Kommunikationsfähigkeit und Teamorientierung\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Belastbarkeit und Entscheidungsfreude auch in anspruchsvollen Situationen\n• Engagement für die Weiterentwicklung der Notfallmedizin und die Förderung jüngerer Kolleginnen und Kollegen\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
+        "fr": "Das Notfallzentrum des Spitals Thun ist eine zentrale Anlaufstelle für die medizinische Akutversorgung der Bevölkerung der Region. Wir bieten ein vielseitiges und dynamisches Arbeitsumfeld mit einem breiten Spektrum an notfallmedizinischen Krankheitsbildern und Verletzungen.<br/>Zur Verstärkung unseres engagierten Teams suchen wir per sofort oder nach Vereinbarung eine initiative und teamorientierte Persönlichkeit als Fachärztin / Facharzt für unser Notfallzentrum.\n\nAufgaben:\n• Eigenständige Betreuung und Behandlung von Patientinnen und Patienten mit akuten medizinischen und chirurgischen Krankheitsbildern im FastTrack und im Kern-Notfall\n• Sicherstellung einer qualitativ hochwertigen und patientenorientierten Notfallversorgung\n• Interdisziplinäre Zusammenarbeit mit den verschiedenen Fachdisziplinen und Berufsgruppen des Spitals\n• Mitgestaltung und Weiterentwicklung klinischer Prozesse und Behandlungsstandards\n• Supervision und Unterstützung von Assistenzärztinnen und Assistenzärzten\n• Aktive Beteiligung an der Aus- und Weiterbildung sowie an internen Fortbildungen\n• Übernahme von Verantwortung im klinischen Alltag und im interprofessionellen Team\n\nDas bieten wir Ihnen\n• Eine abwechslungsreiche und verantwortungsvolle Tätigkeit in einem modernen Notfallzentrum\n• Ein kollegiales, motiviertes und interprofessionelles Team\n• Enge Zusammenarbeit mit einem breiten Spektrum medizinischer Fachdisziplinen\n• Attraktive Möglichkeiten zur fachlichen und persönlichen Weiterentwicklung\n• Unterstützung bei Fort- und Weiterbildungen\n• Zeitgemässe Anstellungsbedingungen und attraktive Sozialleistungen\n• Ein Arbeitsort in Thun mit hoher Lebensqualität und unmittelbarer Nähe zu den Bergen und zum Thunersee\n\nAnforderungen:\n• Anerkannter Facharzttitel in Allgemeiner Innerer Medizin oder einer anderen für die Notfallmedizin relevanten Fachrichtung\n• Erfahrung in der klinischen Notfallmedizin\n• Freude an einem abwechslungsreichen, dynamischen und interdisziplinären Arbeitsumfeld\n• Hohe Sozialkompetenz, Kommunikationsfähigkeit und Teamorientierung\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Belastbarkeit und Entscheidungsfreude auch in anspruchsvollen Situationen\n• Engagement für die Weiterentwicklung der Notfallmedizin und die Förderung jüngerer Kolleginnen und Kollegen\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig."
       },
       "needsRetranslation": true,
       "location": "Thun",
@@ -4901,7 +4905,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/0223f391-15c8-4323-bc69-8fc0d02ad1bb/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T02:04:26.069Z",
+      "crawledAt": "2026-12-19T00:10:12.222Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4920,9 +4924,11 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://ohws.prospective.ch/public/v1/redirect/0223f391-15c8-4323-bc69-8fc0d02ad1bb/ats/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "facharztin-facharzt-notfallzentrum-teil-oder-vollzeit-spital-sts-thun",
+        "facharztin-facharzt-notfallzentrum-teil-o-vollzeit-spital-sts-thun"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "facharztin-facharzt-notfallzentrum-teil-oder-vollzeit-spital-sts-thun",
@@ -4935,10 +4941,7 @@
           "facharztin-facharzt-notfallzentrum-teil-oder-vollzeit-spital-sts-thun"
         ]
       },
-      "previousSlugs": [
-        "facharztin-facharzt-notfallzentrum-teil-oder-vollzeit-spital-sts-thun",
-        "facharztin-facharzt-notfallzentrum-teil-o-vollzeit-spital-sts-thun"
-      ],
+      "firstSeenAt": "2026-12-18T02:04:26.069Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -4967,139 +4970,42 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T02:04:26.069Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:04:26.069Z"
+      "validThrough": "2027-03-19T00:10:12.222Z",
+      "validThroughSource": "last-observed-window"
     },
     {
-      "id": "spital-sts-41366f25fdfb",
-      "slug": "medico-r-assistente-pratico-in-angiologia-spital-sts-thun",
+      "id": "spital-sts-3c6f7f0e95ad",
+      "slug": "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-e-hamatologiezentrum-spital-sts-thun",
       "slugByLocale": {
-        "it": "medico-r-assistente-pratico-in-angiologia-spital-sts-thun",
-        "en": "medical-r-practical-assistant-in-angiology-spital-sts-thun",
-        "de": "medizinische-r-praxisassistent-in-angiologie-spital-sts-thun",
-        "fr": "assistante-pratique-medicale-en-angiologie-spital-sts-thun"
+        "de": "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und",
+        "it": "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-e-hamatologiezentrum-spital-sts-thun",
+        "en": "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und",
+        "fr": "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und"
       },
       "company": "Spital STS",
       "companyKey": "spital-sts",
       "companyDomain": "spitalstsag.ch",
-      "title": "Medizinische:r Praxisassistent:in Angiologie",
+      "title": "Medizinische:r Praxisassistent:in / Medizinische:r Sekretär:in Onkologie- und Hämatologiezentrum",
       "titleByLocale": {
-        "it": "Assistente medico ambulatoriale in angiologia",
-        "en": "Medical Practice Assistant Angiology",
-        "de": "Medizinische:r Praxisassistent:in Angiologie",
-        "fr": "Assistant (e) médical (e) en angiologie"
+        "de": "Medizinische:r Praxisassistent:in / Medizinische:r Sekretär:in Onkologie- und Hämatologiezentrum",
+        "it": "Medizinische:r Praxisassistent:in / Medizinische:r Sekretär:in Onkologie- e Hämatologiezentrum",
+        "en": "Medizinische:r Praxisassistent:in / Medizinische:r Sekretär:in Onkologie- und Hämatologiezentrum",
+        "fr": "Medizinische:r Praxisassistent:in / Medizinische:r Sekretär:in Onkologie- und Hämatologiezentrum"
       },
-      "description": "<ul><li>Abwechslungsreiche Tätigkeit in einer modernen Arbeitsumgebung</li><li>Enge Zusammenarbeit mit dem Team der Angiologie, Medizinischen Sekretariaten und verschiedenen Fachbereichen des Spitals Thun</li><li>Attraktive Anstellungsbedingungen mit sehr guten Sozialleistungen und der Option auf zusätzliche Ferientage</li><li>Motiviertes, gut eingespieltes Team</li></ul>\n\nAufgaben:\nDeine Aufgaben umfassen die Organisation der angiologischen Sprechstunde, der minimalinvasiven Kathetereingriffe sowie des Wundzentrums. Zudem bist du verantwortlich für das Schreiben sämtlicher medizinischer Berichte und Korrespondenz, der Erledigung allgemeiner Sekretariatsaufgaben sowie den Telefondienst.\n\nEintritt per 1. November oder nach Vereinbarung.\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Medizinische:r Praxisassistent:in oder gleichwertige Ausbildung\n\n• Umfassende Kenntnisse als PC-Anwender:in sowie gute Kenntnisse der medizinischen Terminologie und der deutschen Rechtschreibung\n\n• Du bist flexibel, hast eine selbständige Arbeitsweise und ein organisatorisches Talent.\n\n• Du bist engagiert, belastbar und behältst den Überblick.\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
+      "description": "Dich erwartet ein abwechslungsreicher Alltag im Sekretariat und an der Disposition wie auch Arbeitseinsätze in der onkologischen und hämatologischen Praxis in Spiez, inklusive Durchführung von Laboranalysen. An der Disposition übernimmst du in einer Drehscheibenfunktion den Empfang der Patient:innen, die Telefontriage sowie das Terminieren von Sprechstunden, Therapien und internen wie externen Untersuchungen. Zudem arbeitest du im Sekretariat mit, schreibst Berichte ab Diktaphon, bereitest das Tumorboard vor und erledigst sonstige administrative Arbeiten.<br/>Eintritt per 01.01.2027 oder nach Vereinbarung.\n\nAufgaben:\n• Kollegiales Team, welches einander gegenseitig unterstützt\n\n• Familiäre Zusammenarbeit in einem spezialisierten und interdisziplinären Umfeld\n\n• Abwechslungsreiche Herausforderung in einer dynamischen Umgebung\n\n• Flexibel wählbares Ferien- und Pensionskassenmodell\n\n• Attraktive Freizeitmöglichkeiten in See- und Bergregion\n\nAnforderungen:\n• Ausbildung als Medizinische:r Praxisassistent:in oder Arzt-/Spitalsekretär:in\n\n• Freude am Patient:innenkontakt\n\n• Erfahrung im Schreiben, Bearbeiten und Versenden von Arztberichten via Diktaphon\n\n• Fundierte Kenntnisse der medizinischen Terminologie\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\n• Ausgeprägte Fähigkeiten in der Selbstorganisation und Prioritätensetzung\n\n• Teamfähigkeit, Kommunikationsstärke und Freude, Verantwortung zu übernehmen\n\n• Freundliches, empathisches und dienstleistungsorientiertes Auftreten\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
       "descriptionByLocale": {
-        "it": "<ul><li>Lavoro vario in un ambiente di lavoro moderno </li><li>Stretta collaborazione con il team di angiologia, le segreterie mediche e diversi reparti dell'ospedale di Thun </li><li>Condizioni di lavoro interessanti con ottime prestazioni sociali e la possibilità di giorni di ferie aggiuntivi </li><li>Team motivato e ben coordinato </li></ul>\n\nCompiti:\nI tuoi compiti includono l'organizzazione della consulenza angiologica, le procedure di catetere minimamente invasive e il centro delle ferite. Sarai inoltre responsabile della stesura di tutti i referti medici e della corrispondenza, del completamento dei compiti generali di segreteria e della risposta al telefono.\n\nIngresso il 1 novembre o su appuntamento.\n\nRequisiti:\n• Completamento della formazione come assistente di studio medico o formazione equivalente\n\n• Conoscenza approfondita come utente di PC nonché buona conoscenza della terminologia medica e dell'ortografia tedesca\n\n• Sei flessibile, hai un modo di lavorare indipendente e talento organizzativo.\n\n• Sei impegnato, resiliente e mantieni una visione d'insieme.\n\nUn lavoro con prospettive: oltre alle infrastrutture più moderne e alle molteplici attività in un ambiente familiare, l'Ospedale di Thun vi offre anche la possibilità di trascorrere il tempo libero in modo flessibile nella circostante regione naturale e lacustre. Cerchi qualcosa di sensato ma anche giusto? Allora sei nel posto giusto.",
-        "en": "<ul><li>Various work in a modern working environment</li><li>Close cooperation with the team of angiology, medical secretariats and various departments of the hospital Thun</li><li>Attractive employment conditions with very good social benefits and the option of additional holidays</li><li>Motivated, well-worked team</li></ul>\n\nTasks:\nYour tasks include the organization of the angiological consultation, the minimally invasive catheter procedures and the wound center. You will also be responsible for writing all medical reports and correspondence, performing general secretarial duties and telephone service.\n\nEntry as of 1 November or by arrangement.\n\nRequirements\n• Completed training as medical:r practice assistant:in or equivalent training\n\n• Comprehensive knowledge as a PC user: in as well as good knowledge of medical terminology and German spelling\n\n• You are flexible, have an independent working method and an organizational talent.\n\n• You are committed, resilient and keep track.\n\nA job with prospects: In addition to the state-of-the-art infrastructure and a versatile activity in the family environment, the Thun Hospital also offers you the opportunity for flexible leisure in the surrounding natural and lake region. Are you looking meaningful, but also fair? Then you're right here.",
-        "de": "<ul><li>Abwechslungsreiche Tätigkeit in einer modernen Arbeitsumgebung</li><li>Enge Zusammenarbeit mit dem Team der Angiologie, Medizinischen Sekretariaten und verschiedenen Fachbereichen des Spitals Thun</li><li>Attraktive Anstellungsbedingungen mit sehr guten Sozialleistungen und der Option auf zusätzliche Ferientage</li><li>Motiviertes, gut eingespieltes Team</li></ul>\n\nAufgaben:\nDeine Aufgaben umfassen die Organisation der angiologischen Sprechstunde, der minimalinvasiven Kathetereingriffe sowie des Wundzentrums. Zudem bist du verantwortlich für das Schreiben sämtlicher medizinischer Berichte und Korrespondenz, der Erledigung allgemeiner Sekretariatsaufgaben sowie den Telefondienst.\n\nEintritt per 1. November oder nach Vereinbarung.\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Medizinische:r Praxisassistent:in oder gleichwertige Ausbildung\n\n• Umfassende Kenntnisse als PC-Anwender:in sowie gute Kenntnisse der medizinischen Terminologie und der deutschen Rechtschreibung\n\n• Du bist flexibel, hast eine selbständige Arbeitsweise und ein organisatorisches Talent.\n\n• Du bist engagiert, belastbar und behältst den Überblick.\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
-        "fr": "<ul><li>Travaux divers dans un environnement de travail moderne</li><li> Collaboration étroite avec l'équipe d'angiologie, les secrétariats médicaux et divers départements de l'hôpital Thun</li><li> Conditions d'emploi attrayantes avec de très bonnes prestations sociales et possibilité de jours fériés supplémentaires</li><li>Équipe animée et bien travaillée</li></ul>\n\nTâches :\nVos tâches incluent l'organisation de la consultation angiologique, les procédures de cathéter minimal et le centre de blessure. Vous serez également responsable de la rédaction de tous les rapports médicaux et de la correspondance, de l'exécution des tâches générales de secrétariat et du service téléphonique.\n\nEntrée au 1er novembre ou par arrangement.\n\nExigences\n• Accomplissement de la formation en tant qu'assistant à la pratique médicale:en formation ou formation équivalente\n\n• Connaissance approfondie en tant qu'utilisateur de PC: ainsi que bonne connaissance de la terminologie médicale et de l'orthographe allemande\n\n• Vous êtes flexible, avez une méthode de travail indépendante et un talent organisationnel.\n\n• Vous êtes engagé, résilient et gardez la trace.\n\nUn emploi avec des perspectives: En plus de l'infrastructure de pointe et d'une activité polyvalente dans l'environnement familial, l'hôpital de Thun vous offre également la possibilité de loisirs flexibles dans la région naturelle et lacustre environnante. Avez-vous l'air significatif, mais aussi juste? Alors vous êtes là."
+        "de": "Dich erwartet ein abwechslungsreicher Alltag im Sekretariat und an der Disposition wie auch Arbeitseinsätze in der onkologischen und hämatologischen Praxis in Spiez, inklusive Durchführung von Laboranalysen. An der Disposition übernimmst du in einer Drehscheibenfunktion den Empfang der Patient:innen, die Telefontriage sowie das Terminieren von Sprechstunden, Therapien und internen wie externen Untersuchungen. Zudem arbeitest du im Sekretariat mit, schreibst Berichte ab Diktaphon, bereitest das Tumorboard vor und erledigst sonstige administrative Arbeiten.<br/>Eintritt per 01.01.2027 oder nach Vereinbarung.\n\nAufgaben:\n• Kollegiales Team, welches einander gegenseitig unterstützt\n\n• Familiäre Zusammenarbeit in einem spezialisierten und interdisziplinären Umfeld\n\n• Abwechslungsreiche Herausforderung in einer dynamischen Umgebung\n\n• Flexibel wählbares Ferien- und Pensionskassenmodell\n\n• Attraktive Freizeitmöglichkeiten in See- und Bergregion\n\nAnforderungen:\n• Ausbildung als Medizinische:r Praxisassistent:in oder Arzt-/Spitalsekretär:in\n\n• Freude am Patient:innenkontakt\n\n• Erfahrung im Schreiben, Bearbeiten und Versenden von Arztberichten via Diktaphon\n\n• Fundierte Kenntnisse der medizinischen Terminologie\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\n• Ausgeprägte Fähigkeiten in der Selbstorganisation und Prioritätensetzung\n\n• Teamfähigkeit, Kommunikationsstärke und Freude, Verantwortung zu übernehmen\n\n• Freundliches, empathisches und dienstleistungsorientiertes Auftreten\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
+        "it": "Dich erwartet ein abwechslungsreicher Alltag im Sekretariat und an der Disposition wie auch Arbeitseinsätze in der onkologischen und hämatologischen Praxis in Spiez, inklusive Durchführung von Laboranalysen. An der Disposition übernimmst du in einer Drehscheibenfunktion den Empfang der Patient:innen, die Telefontriage sowie das Terminieren von Sprechstunden, Therapien und internen wie externen Untersuchungen. Zudem arbeitest du im Sekretariat mit, schreibst Berichte ab Diktaphon, bereitest das Tumorboard vor und erledigst sonstige administrative Arbeiten.<br/>Eintritt per 01.01.2027 oder nach Vereinbarung.\n\nAufgaben:\n• Kollegiales Team, welches einander gegenseitig unterstützt\n\n• Familiäre Zusammenarbeit in einem spezialisierten und interdisziplinären Umfeld\n\n• Abwechslungsreiche Herausforderung in einer dynamischen Umgebung\n\n• Flexibel wählbares Ferien- und Pensionskassenmodell\n\n• Attraktive Freizeitmöglichkeiten in See- und Bergregion\n\nAnforderungen:\n• Ausbildung als Medizinische:r Praxisassistent:in oder Arzt-/Spitalsekretär:in\n\n• Freude am Patient:innenkontakt\n\n• Erfahrung im Schreiben, Bearbeiten und Versenden von Arztberichten via Diktaphon\n\n• Fundierte Kenntnisse der medizinischen Terminologie\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\n• Ausgeprägte Fähigkeiten in der Selbstorganisation und Prioritätensetzung\n\n• Teamfähigkeit, Kommunikationsstärke und Freude, Verantwortung zu übernehmen\n\n• Freundliches, empathisches und dienstleistungsorientiertes Auftreten\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
+        "en": "Dich erwartet ein abwechslungsreicher Alltag im Sekretariat und an der Disposition wie auch Arbeitseinsätze in der onkologischen und hämatologischen Praxis in Spiez, inklusive Durchführung von Laboranalysen. An der Disposition übernimmst du in einer Drehscheibenfunktion den Empfang der Patient:innen, die Telefontriage sowie das Terminieren von Sprechstunden, Therapien und internen wie externen Untersuchungen. Zudem arbeitest du im Sekretariat mit, schreibst Berichte ab Diktaphon, bereitest das Tumorboard vor und erledigst sonstige administrative Arbeiten.<br/>Eintritt per 01.01.2027 oder nach Vereinbarung.\n\nAufgaben:\n• Kollegiales Team, welches einander gegenseitig unterstützt\n\n• Familiäre Zusammenarbeit in einem spezialisierten und interdisziplinären Umfeld\n\n• Abwechslungsreiche Herausforderung in einer dynamischen Umgebung\n\n• Flexibel wählbares Ferien- und Pensionskassenmodell\n\n• Attraktive Freizeitmöglichkeiten in See- und Bergregion\n\nAnforderungen:\n• Ausbildung als Medizinische:r Praxisassistent:in oder Arzt-/Spitalsekretär:in\n\n• Freude am Patient:innenkontakt\n\n• Erfahrung im Schreiben, Bearbeiten und Versenden von Arztberichten via Diktaphon\n\n• Fundierte Kenntnisse der medizinischen Terminologie\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\n• Ausgeprägte Fähigkeiten in der Selbstorganisation und Prioritätensetzung\n\n• Teamfähigkeit, Kommunikationsstärke und Freude, Verantwortung zu übernehmen\n\n• Freundliches, empathisches und dienstleistungsorientiertes Auftreten\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
+        "fr": "Dich erwartet ein abwechslungsreicher Alltag im Sekretariat und an der Disposition wie auch Arbeitseinsätze in der onkologischen und hämatologischen Praxis in Spiez, inklusive Durchführung von Laboranalysen. An der Disposition übernimmst du in einer Drehscheibenfunktion den Empfang der Patient:innen, die Telefontriage sowie das Terminieren von Sprechstunden, Therapien und internen wie externen Untersuchungen. Zudem arbeitest du im Sekretariat mit, schreibst Berichte ab Diktaphon, bereitest das Tumorboard vor und erledigst sonstige administrative Arbeiten.<br/>Eintritt per 01.01.2027 oder nach Vereinbarung.\n\nAufgaben:\n• Kollegiales Team, welches einander gegenseitig unterstützt\n\n• Familiäre Zusammenarbeit in einem spezialisierten und interdisziplinären Umfeld\n\n• Abwechslungsreiche Herausforderung in einer dynamischen Umgebung\n\n• Flexibel wählbares Ferien- und Pensionskassenmodell\n\n• Attraktive Freizeitmöglichkeiten in See- und Bergregion\n\nAnforderungen:\n• Ausbildung als Medizinische:r Praxisassistent:in oder Arzt-/Spitalsekretär:in\n\n• Freude am Patient:innenkontakt\n\n• Erfahrung im Schreiben, Bearbeiten und Versenden von Arztberichten via Diktaphon\n\n• Fundierte Kenntnisse der medizinischen Terminologie\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\n• Ausgeprägte Fähigkeiten in der Selbstorganisation und Prioritätensetzung\n\n• Teamfähigkeit, Kommunikationsstärke und Freude, Verantwortung zu übernehmen\n\n• Freundliches, empathisches und dienstleistungsorientiertes Auftreten\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig."
       },
+      "needsRetranslation": true,
       "location": "Thun",
       "canton": "BE",
-      "url": "https://ohws.prospective.ch/public/v1/redirect/8ceb3598-123e-4a0f-8ef3-8dbfc9c20299/ats/",
+      "url": "https://ohws.prospective.ch/public/v1/redirect/7d15e070-ef3a-4317-9da7-f12b28d2a0f2/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T05:50:19.238Z",
-      "addressLocality": "Thun",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3600",
-      "streetAddress": "Krankenhausstrasse 12",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://ohws.prospective.ch/public/v1/redirect/8ceb3598-123e-4a0f-8ef3-8dbfc9c20299/ats/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "medizinische-r-praxisassistent-in-angiologie-spital-sts-thun"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "medizinische-r-praxisassistent-in-angiologie-spital-sts-thun"
-        ],
-        "en": [
-          "medizinische-r-praxisassistent-in-angiologie-spital-sts-thun"
-        ]
-      },
-      "firstSeenAt": "2026-11-21T21:29:27.747Z",
-      "salaryMin": 85000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Spital STS",
-        "streetAddress": "Krankenhausstrasse 12",
-        "postalCode": "3600",
-        "registeredName": "Spital STS AG",
-        "matchType": "exact",
-        "streetAddressSource": "zefix-registry",
-        "jobPostalCode": "3600",
-        "addressLocality": "Thun",
-        "addressRegion": "BE",
-        "checkedAt": "2026-11-09T15:42:50.739Z"
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-20T05:50:19.238Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T02:04:26.732Z"
-    },
-    {
-      "id": "spital-sts-16556a0f6a53",
-      "slug": "responsabile-kardiologie-spital-sts-thun",
-      "slugByLocale": {
-        "it": "responsabile-kardiologie-spital-sts-thun",
-        "en": "head-of-cardiology-spital-sts-thun",
-        "de": "leiter-in-kardiologie-spital-sts-thun",
-        "fr": "responsable-de-cardiologie-spital-sts-thun"
-      },
-      "company": "Spital STS",
-      "companyKey": "spital-sts",
-      "companyDomain": "spitalstsag.ch",
-      "title": "Leiter:in Kardiologie",
-      "titleByLocale": {
-        "it": "Responsabile Kardiologie",
-        "en": "Head of Cardiology",
-        "de": "Leiter:in Kardiologie",
-        "fr": "Responsable de cardiologie"
-      },
-      "description": "Die Kardiologie im Spital Thun ist eine anerkannte Weiterbildungsstätte und gehört als eigener Fachbereich zur Medizinischen Klinik. Es werden Patienten/-innen aus dem ganzen Spektrum des Fachgebiets betreut, im Bereich der interventionellen Kardiologie besteht eine enge Zusammenarbeit mit dem Zentrumspital. Als Leiter:in verantworten Sie die fachliche, personelle und organisatorische Führung des Fachbereichs Kardiologie. Sie gestalten die strategische Weiterentwicklung der Abteilung, arbeiten aktiv in der Patientenversorgung mit, führen Konsiliardienste durch und engagieren sich in der Weiterbildung der Assistenzärztinnen und -ärzte innerhalb der Kardiologie und der Medizinischen Klinik\n\nAufgaben:\n• Modernes Kardiologie-Zentrum mit sehr guter Infrastruktur\n\n• Breites und spannendes kardiologisches Patientenspektrum aus einem grossen Einzugsgebiet\n\n• Enge Einbettung in eine breit aufgestellte Medizinische Klink\n\n• Spannendes strategisches Umfeld mit der Möglichkeit, die Weiterentwicklung des Fachbereichs aktiv mitzugestalten\n\n• Engagiertes, interprofessionelles Team mit kollegialer Kultur und sehr guter interdisziplinärer Zusammenarbeit\n\n• Attraktiver Arbeitsplatz in landschaftlich und kulturell reizvoller Umgebung\n\nAnforderungen:\n• Facharzttitel Kardiologie\n\n• Breite Fachkompetenzen als Generalist im Fachgebiet, verbunden mit langjähriger Berufs- und Führungserfahrung\n\n• Teamfähigkeit, Kommunikationsstärke und Engagement in der Interdisziplinären und interprofessionellen Zusammenarbeit\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
-      "descriptionByLocale": {
-        "it": "Un lavoro con prospettive: oltre all'infrastruttura all'avanguardia e ad una vasta gamma di attività nell'ambiente familiare, ci si può anche aspettare la possibilità di svago flessibile nella regione naturale e lacustre circostante. Siete alla ricerca di significato, ma anche di correttezza? Allora sei proprio qui.\n\nCardiologia a Spital Thun è un istituto di formazione riconosciuto e appartiene come un dipartimento separato per la clinica medica. I pazienti di tutto lo spettro del campo sono curati, nel campo della cardiologia interventistica c'è una stretta collaborazione con l'Ospedale Centro. Come capo: siete responsabili per la gestione professionale, personale e organizzativa del Dipartimento di Cardiologia. Formano lo sviluppo strategico del dipartimento, lavorano attivamente nella cura dei pazienti, effettuano servizi di consulenza e sono coinvolti nell'ulteriore formazione di medici assistenti all'interno della cardiologia e della clinica medica.\n\nTi sta aspettando.\n\n• Moderno centro cardiologia con ottime infrastrutture\n\n• spettro ampio ed emozionante di pazienti cardiologici da una grande area di cattura\n\n• Chiudere l'integrazione in un Klink Medico\n\n• Ambiente strategico emozionante con l'opportunità di plasmare attivamente l'ulteriore sviluppo del dipartimento\n\n• Engaged, team interprofessionale con una cultura collegiale e una buona cooperazione interdisciplinare\n\n• Posto di lavoro attraente in un ambiente panoramico e culturalmente attraente\n\nDiventa parte del nostro team\n\n• Titolo specialistico Cardiologia\n\n• Ampia esperienza come generalista nel campo, combinato con molti anni di esperienza professionale e manageriale\n\n• Lavoro di squadra, forza di comunicazione e impegno nella collaborazione interdisciplinare e interprofessionale",
-        "en": "A job with prospects: In addition to the state-of-the-art infrastructure and a wide range of activities in the family environment, you can also expect the possibility of flexible leisure in the surrounding natural and lake region. Are you looking for meaningfulness, but also fairness? Then you are right here.\n\nCardiology at Spital Thun is a recognized training institution and belongs as a separate department to the medical clinic. Patients from the whole spectrum of the field are looked after, in the field of interventional cardiology there is a close cooperation with the Center Hospital. As head: you are responsible for the professional, personnel and organizational management of the Department of Cardiology. They shape the strategic development of the department, work actively in patient care, carry out consultancy services and are involved in the further training of assistant doctors within cardiology and the medical clinic.\n\nThis is waiting for you\n\n• Modern cardiology center with very good infrastructure\n\n• Broad and exciting spectrum of cardiological patients from a large catchment area\n\n• Close embedding in a broad-based Medical Klink\n\n• Exciting strategic environment with the opportunity to actively shape the further development of the department\n\n• Engaged, interprofessional team with a collegial culture and very good interdisciplinary cooperation\n\n• Attractive workplace in a scenic and culturally attractive environment\n\nBecome part of our team\n\n• Specialist title Cardiology\n\n• Broad expertise as a generalist in the field, combined with many years of professional and managerial experience\n\n• Teamwork, communication strength and commitment in interdisciplinary and interprofessional collaboration",
-        "de": "Die Kardiologie im Spital Thun ist eine anerkannte Weiterbildungsstätte und gehört als eigener Fachbereich zur Medizinischen Klinik. Es werden Patienten/-innen aus dem ganzen Spektrum des Fachgebiets betreut, im Bereich der interventionellen Kardiologie besteht eine enge Zusammenarbeit mit dem Zentrumspital. Als Leiter:in verantworten Sie die fachliche, personelle und organisatorische Führung des Fachbereichs Kardiologie. Sie gestalten die strategische Weiterentwicklung der Abteilung, arbeiten aktiv in der Patientenversorgung mit, führen Konsiliardienste durch und engagieren sich in der Weiterbildung der Assistenzärztinnen und -ärzte innerhalb der Kardiologie und der Medizinischen Klinik\n\nAufgaben:\n• Modernes Kardiologie-Zentrum mit sehr guter Infrastruktur\n\n• Breites und spannendes kardiologisches Patientenspektrum aus einem grossen Einzugsgebiet\n\n• Enge Einbettung in eine breit aufgestellte Medizinische Klink\n\n• Spannendes strategisches Umfeld mit der Möglichkeit, die Weiterentwicklung des Fachbereichs aktiv mitzugestalten\n\n• Engagiertes, interprofessionelles Team mit kollegialer Kultur und sehr guter interdisziplinärer Zusammenarbeit\n\n• Attraktiver Arbeitsplatz in landschaftlich und kulturell reizvoller Umgebung\n\nAnforderungen:\n• Facharzttitel Kardiologie\n\n• Breite Fachkompetenzen als Generalist im Fachgebiet, verbunden mit langjähriger Berufs- und Führungserfahrung\n\n• Teamfähigkeit, Kommunikationsstärke und Engagement in der Interdisziplinären und interprofessionellen Zusammenarbeit\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
-        "fr": "Un emploi avec des perspectives: En plus de l'infrastructure de pointe et d'un large éventail d'activités en milieu familial, vous pouvez également vous attendre à la possibilité de loisirs flexibles dans la région naturelle et lacustre environnante. Cherchez-vous le sens, mais aussi l'équité? Alors vous êtes là.\n\nCardiologie chez Spital Thun est un établissement de formation reconnu et fait partie d'un département distinct de la clinique médicale. Les patients de toute la gamme du domaine sont pris en charge, dans le domaine de la cardiologie interventionnelle il y a une coopération étroite avec l'hôpital du Centre. En tant que chef : vous êtes responsable de la gestion professionnelle, du personnel et organisationnelle du Département de cardiologie. Ils façonnent le développement stratégique du département, travaillent activement dans les soins aux patients, assurent des services de conseil et participent à la formation continue des médecins adjoints au sein de la cardiologie et de la clinique médicale.\n\nÇa vous attend.\n\n• Centre de cardiologie moderne avec très bonne infrastructure\n\n• Large et passionnant spectre de patients cardiologiques provenant d'un vaste bassin versant\n\n• Fermer l'intégration dans un Klink médical large\n\n• Un environnement stratégique passionnant avec la possibilité de façonner activement le développement du Ministère\n\n• Équipe interprofessionnelle engagée avec une culture collégiale et une très bonne coopération interdisciplinaire\n\n• Un milieu de travail attrayant dans un environnement pittoresque et culturellement attrayant\n\nDevenez membre de notre équipe\n\n• Titre du spécialiste Cardiologie\n\n• Grande expertise en tant que généraliste sur le terrain, associée à de nombreuses années d'expérience professionnelle et de gestion\n\n• Travail d'équipe, force de communication et engagement dans la collaboration interdisciplinaire et interprofessionnelle"
-      },
-      "needsRetranslation": false,
-      "location": "Thun",
-      "canton": "BE",
-      "url": "https://ohws.prospective.ch/public/v1/redirect/7c5e571c-823b-467d-8386-a2a8e2947e3e/ats/",
-      "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-15T05:50:19.228Z",
+      "crawledAt": "2026-12-19T00:10:12.198Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5109,100 +5015,6 @@
       "category": "Sanità / Ospedali",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://ohws.prospective.ch/public/v1/redirect/7c5e571c-823b-467d-8386-a2a8e2947e3e/ats/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "leiter-in-kardiologie-spital-sts-thun"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "leiter-in-kardiologie-spital-sts-thun"
-        ]
-      },
-      "firstSeenAt": "2026-10-06T09:17:59.002Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
-          "unitText": "YEAR"
-        }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Spital STS",
-        "streetAddress": "Krankenhausstrasse 12",
-        "postalCode": "3600",
-        "registeredName": "Spital STS AG",
-        "matchType": "exact",
-        "streetAddressSource": "zefix-registry",
-        "jobPostalCode": "3600",
-        "addressLocality": "Thun",
-        "addressRegion": "BE",
-        "checkedAt": "2026-11-09T15:42:50.739Z"
-      },
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-14T05:50:19.228Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T02:04:26.732Z"
-    },
-    {
-      "id": "spital-sts-38f707f51ca3",
-      "slug": "guardia-di-sicurezza-spital-sts-thun",
-      "slugByLocale": {
-        "it": "guardia-di-sicurezza-spital-sts-thun",
-        "en": "seat-guard-spital-sts-thun",
-        "de": "sitzwache-spital-sts-thun",
-        "fr": "garde-de-siege-spital-sts-thun"
-      },
-      "company": "Spital STS",
-      "companyKey": "spital-sts",
-      "companyDomain": "spitalstsag.ch",
-      "title": "Sitzwache",
-      "titleByLocale": {
-        "it": "Guardia di sicurezza",
-        "en": "Seat guard",
-        "de": "Sitzwache",
-        "fr": "Garde de siège"
-      },
-      "description": "Diese Stelle richtet sich an fitte Senior:innen, die gerne einer sinnvollen Nebenbeschäftigung nachgehen möchten.<br/><br/>Als Sitzwachen Mitarbeiter:in leistest du einen grossen Beitrag zur Patientensicherheit und zur Entlastung der Pflegefachpersonen, in dem du Patient:innen 1:1 betreust. Zum Beispiel bei Verwirrtheit, Sturzgefahr, nach Operationen oder in Krisensituationen der Patient:innen. Die Arbeit erfolgt in Absprache mit den diplomierten Pflegefachpersonen und dem Stationsteam.<br/><br/>Eintritt per sofort oder nach Vereinbarung\n\nAufgaben:\n• Eine abwechslungsreiche und sinnvolle Tätigkeit\n\n• Klare Zuständigkeiten und geregelte Abläufe\n\n• Arbeit im Nachtdienst\n\n• Einsätze sind flexibel planbar\n\n• Arbeit im Stundenlohn\n\n• Ein spannendes Arbeitsumfeld\n\n• Weiterbildungsmöglichkeiten\n\nAnforderungen:\n• Erfahrung in der Pflege von Vorteil\n\n• Freude am Umgang mit kranken Menschen\n\n• Gesunder Menschenverstand\n\n• Empathie und Einfühlungsvermögen\n\n• Positives Menschenbild\n\n• Bereitschaft zu Nachtdienst-Einsätzen\n\n• Selbstständige, aufmerksame und verantwortungsbewusste Arbeitsweise\n\n• Ruhe und Sicherheit auch in anspruchsvollen Situationen\n\n• Gute Deutschkenntnisse\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
-      "descriptionByLocale": {
-        "it": "Questa posizione è mirata a soddisfare gli anziani: le donne che vogliono perseguire una linea laterale significativa. <br/> <br/ > Come dipendente della guardia del sedile: si dà un grande contributo alla sicurezza del paziente e al sollievo dei professionisti della cura occupandosi dei pazienti: in 1:1. Ad esempio, in caso di confusione, il rischio di cadere, dopo operazioni o in situazioni di crisi del paziente: dentro. Il lavoro è svolto in consultazione con le infermiere qualificate e la squadra di stazione. > > Ammissione immediata o di accordo\n\nCompiti:\n• Un'attività varia e significativa\n\n• Libera responsabilità e processi regolamentati\n\n• Lavoro di notte\n\n• Le operazioni sono pianificazione flessibile\n\n• Ore lavorative\n\n• Un ambiente di lavoro emozionante\n\n• Opportunità di formazione\n\nRequisiti\n• L'esperienza nella cura è benefica\n\n• La gioia nel trattare i malati\n\n• Senso comune\n\n• Empatia ed empatia\n\n• Immagine umana positiva\n\n• Prontezza per le operazioni di servizio notturno\n\n• Lavoro autonomo, attento e responsabile\n\n• Riposo e sicurezza anche in situazioni difficili\n\n• Buona conoscenza del tedesco\n\nUn lavoro con prospettive: Oltre all'infrastruttura all'avanguardia e ad un'attività versatile nell'ambiente familiare, il Thun Hospital offre anche l'opportunità di svago flessibile nella regione naturale e lacustre circostante. Stai cercando qualcosa di significativo, ma anche giusto? Allora sei qui.",
-        "en": "This position is aimed at fit seniors: women who would like to pursue a meaningful sideline. <br/><br/ >As a seat guard employee: you make a big contribution to patient safety and to the relief of care professionals by looking after patients:in 1:1. For example, in the event of confusion, risk of falling, after operations or in crisis situations of the patient: inside. The work is done in consultation with the qualified nurses and the station team. <br/><br/>Admission immediately or by agreement\n\nTasks:\n• A varied and meaningful activity\n\n• Clear responsibilities and regulated processes\n\n• Work at night\n\n• Operations are flexible planning\n\n• Working hours\n\n• An exciting working environment\n\n• Training opportunities\n\nRequirements\n• Experience in care is beneficial\n\n• Joy in dealing with sick people\n\n• Common sense\n\n• Empathy and empathy\n\n• Positive human image\n\n• Readiness for night service operations\n\n• Self-employed, attentive and responsible work\n\n• Rest and safety even in demanding situations\n\n• Good knowledge of German\n\nA job with prospects: In addition to the state-of-the-art infrastructure and a versatile activity in the family environment, the Thun Hospital also offers you the opportunity for flexible leisure in the surrounding natural and lake region. Are you looking for meaningful, but also fair? Then you're right here.",
-        "de": "Diese Stelle richtet sich an fitte Senior:innen, die gerne einer sinnvollen Nebenbeschäftigung nachgehen möchten.<br/><br/>Als Sitzwachen Mitarbeiter:in leistest du einen grossen Beitrag zur Patientensicherheit und zur Entlastung der Pflegefachpersonen, in dem du Patient:innen 1:1 betreust. Zum Beispiel bei Verwirrtheit, Sturzgefahr, nach Operationen oder in Krisensituationen der Patient:innen. Die Arbeit erfolgt in Absprache mit den diplomierten Pflegefachpersonen und dem Stationsteam.<br/><br/>Eintritt per sofort oder nach Vereinbarung\n\nAufgaben:\n• Eine abwechslungsreiche und sinnvolle Tätigkeit\n\n• Klare Zuständigkeiten und geregelte Abläufe\n\n• Arbeit im Nachtdienst\n\n• Einsätze sind flexibel planbar\n\n• Arbeit im Stundenlohn\n\n• Ein spannendes Arbeitsumfeld\n\n• Weiterbildungsmöglichkeiten\n\nAnforderungen:\n• Erfahrung in der Pflege von Vorteil\n\n• Freude am Umgang mit kranken Menschen\n\n• Gesunder Menschenverstand\n\n• Empathie und Einfühlungsvermögen\n\n• Positives Menschenbild\n\n• Bereitschaft zu Nachtdienst-Einsätzen\n\n• Selbstständige, aufmerksame und verantwortungsbewusste Arbeitsweise\n\n• Ruhe und Sicherheit auch in anspruchsvollen Situationen\n\n• Gute Deutschkenntnisse\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
-        "fr": "Ce poste vise à répondre aux besoins des aînés : les femmes qui aimeraient poursuivre une démarche positive. <br/><br/ > En tant qu'employé de garde de siège : vous contribuez grandement à la sécurité des patients et au soulagement des professionnels de soins en prenant soin des patients: en 1:1. Par exemple, en cas de confusion, risque de chute, après les opérations ou en situation de crise du patient : à l'intérieur. Le travail se fait en consultation avec les infirmières qualifiées et l'équipe du poste. <br/><br/> Admission immédiate ou conventionnelle\n\nTâches :\n• Une activité variée et significative\n\n• Responsabilités claires et processus réglementés\n\n• Travail de nuit\n\n• La planification des opérations est souple\n\n• Heures de travail\n\n• Un environnement de travail passionnant\n\n• Possibilités de formation\n\nExigences\n• L'expérience des soins est bénéfique\n\n• La joie de traiter avec les malades\n\n• Bon sens\n\n• Empathie et empathie\n\n• Image humaine positive\n\n• Préparation aux opérations de service de nuit\n\n• Travail indépendant, attentionné et responsable\n\n• Repos et sécurité même dans des situations exigeantes\n\n• Bonne connaissance de l'allemand\n\nUn travail avec des perspectives: En plus de l'infrastructure de pointe et d'une activité polyvalente dans l'environnement familial, l'hôpital de Thun vous offre également la possibilité de loisirs flexibles dans la région naturelle et lacustre environnante. Êtes-vous à la recherche de sens, mais aussi juste? Alors vous êtes là."
-      },
-      "needsRetranslation": false,
-      "location": "Thun",
-      "canton": "BE",
-      "url": "https://ohws.prospective.ch/public/v1/redirect/bcb3d7dd-8a8f-427f-97de-259c9132657f/ats/",
-      "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-15T05:50:19.218Z",
-      "addressLocality": "Thun",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3600",
-      "streetAddress": "Krankenhausstrasse 12",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
       "experienceLevel": "mid",
       "sector": "Sanità / Ospedali",
       "currency": "CHF",
@@ -5210,24 +5022,19 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://ohws.prospective.ch/public/v1/redirect/bcb3d7dd-8a8f-427f-97de-259c9132657f/ats/",
+      "applyUrl": "https://ohws.prospective.ch/public/v1/redirect/7d15e070-ef3a-4317-9da7-f12b28d2a0f2/ats/",
       "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "sitzwache-spital-sts-thun"
-      ],
+      "requirementsByLocale": {
+        "de": []
+      },
       "previousSlugsByLocale": {
         "it": [
-          "sitzwache-spital-sts-thun"
-        ],
-        "en": [
-          "sitzwache-spital-sts-thun"
-        ],
-        "fr": [
-          "sitzwache-spital-sts-thun"
+          "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und"
         ]
       },
-      "firstSeenAt": "2026-11-16T21:26:51.994Z",
+      "previousSlugs": [
+        "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und"
+      ],
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -5256,10 +5063,8 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-15T05:50:19.218Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T02:04:26.732Z"
+      "validThrough": "2027-03-19T00:10:12.198Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

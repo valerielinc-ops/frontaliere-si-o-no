@@ -86,37 +86,46 @@
     "slugByLocale": {
       "it": "applicazione-responsabile-applicazione-m-f-d-solothurner-spitaler-ag-soh-solothurn",
       "en": "application-responsible-application-responsible-m-f-d-solothurner-spitaler-ag-soh-solothurn",
-      "de": "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler",
+      "de": "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler-582d2d67",
       "fr": "application-responsable-application-responsable-h-f-d-solothurner-spitaler-ag-soh-solothurn"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-18T01:11:32.454Z",
     "previousSlugs": [
-      "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler",
-      "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+      "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn",
+      "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler",
-        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler-582d2d67",
+        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn",
+        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler"
       ],
       "en": [
-        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn",
+        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler"
       ],
       "fr": [
-        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn",
+        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler"
+      ],
+      "de": [
+        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler-582d2d67"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler": "SO",
-        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn": "SO"
+        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn": "SO",
+        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler-582d2d67": "SO"
       },
       "en": {
         "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn": "SO"
       },
       "fr": {
         "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn": "SO"
+      },
+      "de": {
+        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler-582d2d67": "SO"
       }
     },
     "postalCode": "4500",
@@ -2455,6 +2464,7 @@
       "de": [
         "dipl-pflegefachfrau-pflegefachmann-dialyse-w-m-d-soh-ch-c32cd9af",
         "dipl-infermiera-infermiera-dialisi-f-m-d-solothurner-spitaler-soh-olten-75a9468e",
+        "dipl-pflegefachfrau-pflegefachmann-dialyse-w-m-d-soh-solothurner-spitaeler-olten-9568897b",
         "dipl-pflegefachfrau-pflegefachmann-dialyse-w-m-d-soh-solothurner-spitaeler-olten",
         "dipl-pflegefachfrau-pflegefachmann-dialyse-w-m-d-soh-ch"
       ],
@@ -15448,6 +15458,7 @@
       ],
       "de": [
         "berufsbildnerin-berufsbildner-mpa-stoffwechselzentrum-w-m-d-soh-ch",
+        "berufsbildnerin-berufsbildner-mpa-stoffwechselzentrum-w-m-d-soh-solothurner-spitaeler-79346f31",
         "berufsbildnerin-berufsbildner-mpa-stoffwechselzentrum-w-m-d-solothurner-spitaler-ag-soh-olten"
       ],
       "fr": [
@@ -16092,11 +16103,11 @@
       "berufsbildnerin-berufsbildner-fachfrau-fachmann-operationstechnik-w-m-d-soh-solothurner-f2345e4a",
       "berufsbildnerin-berufsbildner-fachfrau-fachmann-operationstechnik-w-m-d-soh-solothurner-dad6937b",
       "berufsbildnerin-berufsbildner-fachfrau-fachmann-operationstechnik-w-m-d-soh-solothurner-ca2c25b6",
-      "berufsbildnerin-berufsbildner-fachfrau-fachmann-operationstechnik-w-m-d-soh-solothurner",
       "formazione-professionale-formazione-professionale-specialista-specialista-tecnica-operativa-m-f-d-solothurner-spitaler-ag-soh-71939ebc7f",
       "formazione-professionale-formazione-professionale-specialista-specialista-tecnica-operativa-m-f-d-solothurner-a63a114f",
       "vocational-trainer-vocational-trainer-specialist-operating-technique-specialist-m-f-d-solothurner-spitaler-ag-c751ee4f",
-      "entraineur-professionnel-entraineur-professionnel-specialiste-specialiste-technique-d-exploitation-h-f-d-ace67c25"
+      "entraineur-professionnel-entraineur-professionnel-specialiste-specialiste-technique-d-exploitation-h-f-d-ace67c25",
+      "berufsbildnerin-berufsbildner-fachfrau-fachmann-operationstechnik-w-m-d-soh-solothurner"
     ],
     "previousSlugsByLocale": {
       "it": [

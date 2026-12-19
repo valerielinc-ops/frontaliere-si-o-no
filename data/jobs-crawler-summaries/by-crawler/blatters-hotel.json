@@ -1,57 +1,30 @@
 {
   "key": "blatters-hotel",
   "label": "Blatter",
-  "generatedAt": "2026-12-15T07:24:32.616Z",
-  "total": 1,
-  "discovered": 1,
-  "parsed": 1,
+  "generatedAt": "2026-12-19T00:10:02.128Z",
+  "total": 0,
+  "discovered": 0,
+  "parsed": 0,
   "lastFetchOutcome": null,
-  "fetchReceipt": {
-    "specKey": "blatters-hotel",
-    "seedUrls": [
-      "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340?intcid=autosuggest-company-4340"
-    ],
-    "phase": "detail",
-    "pages": 4,
-    "httpStatuses": [
-      {
-        "status": 200,
-        "url": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340?intcid=autosuggest-company-4340",
-        "proxiedBy": "browser"
-      },
-      {
-        "status": 200,
-        "url": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/commis-de-rang-f%C3%BCr-die-wintersaison-4037731?rltr=comp",
-        "proxiedBy": "browser"
-      }
-    ],
-    "listingTerminalStatus": 200,
-    "listingCompletion": "complete",
-    "proxiedBy": [
-      "browser"
-    ],
-    "fetchOutcome": null,
-    "fetchDetail": null
-  },
+  "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 1,
-  "detailCandidates": 1,
-  "detailGone": 0,
-  "detailRejected": 0,
+  "written": 0,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
-  "authoritativeEmptySnapshot": false,
-  "newCount": 1,
+  "authoritativeEmptySnapshot": true,
+  "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 0,
+  "removedCount": 1,
   "unchangedCount": 0,
-  "durationMs": 773902,
-  "avgDurationMs": 773902,
+  "durationMs": 2605,
+  "avgDurationMs": 2605,
   "durationHistory": [
-    773902
+    2605
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [],
+  "removedJobs": [
     {
       "id": "blatters-hotel-d039008de76a",
       "slug": "cameriere-di-sala-m-f-per-la-stagione-invernale-blatter-arosa",
@@ -80,7 +53,6 @@
       "postedDate": "2026-12-10",
       "postingDateSource": "reported",
       "applyUrl": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/commis-de-rang-f%C3%BCr-die-wintersaison-4037731?rltr=comp",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -99,8 +71,6 @@
       }
     }
   ],
-  "updatedJobs": [],
-  "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }
