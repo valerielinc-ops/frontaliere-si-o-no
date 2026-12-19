@@ -666,7 +666,10 @@ export function bucketHistoryByWeek(
     const latest = b.entries[b.entries.length - 1].date;
     const saturday = dayBefore(b.sunday, 1);
     if (latest >= saturday) return true;
-    return todayIso !== '' && todayIso >= saturday && latest >= dayBefore(b.sunday, 2);
+    if (todayIso === '' || todayIso < saturday || latest < dayBefore(b.sunday, 2)) return false;
+    // The build-date fallback must rest on four distinct days of data, not on
+    // four records that all carry the same day.
+    return new Set(b.entries.map((e) => e.date)).size >= 4;
   });
 }
 

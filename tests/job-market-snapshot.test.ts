@@ -442,6 +442,23 @@ describe('bucketHistoryByWeek: the window does not depend on the assemble cache 
     // fewer than 4 entries never completes a week
     expect(weeksOf([...daysOfWeek(50, 7), ...daysOfWeek(51, 3)], '2026-12-19')).not.toContain(51);
   });
+
+  it('counts distinct days, not records, for the Friday fallback', () => {
+    // four valid records that all carry the same Friday are one day of data
+    const sameDay = Array.from({ length: 4 }, (_, i) => makeEntry('2026-12-18', { totalJobs: 1000 + i }));
+    expect(weeksOf(sameDay, '2026-12-19')).toEqual([]);
+    // three distinct days repeated up to four records are still too few
+    const threeDays = [
+      makeEntry('2026-12-16', { totalJobs: 1 }),
+      makeEntry('2026-12-17', { totalJobs: 2 }),
+      makeEntry('2026-12-18', { totalJobs: 3 }),
+      makeEntry('2026-12-18', { totalJobs: 4 }),
+    ];
+    expect(weeksOf(threeDays, '2026-12-19')).toEqual([]);
+    // four distinct days through Friday are enough
+    const fourDays = ['2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18'].map((d, i) => makeEntry(d, { totalJobs: 10 + i }));
+    expect(weeksOf(fourDays, '2026-12-19')).toEqual([51]);
+  });
 });
 
 describe('buildWeeklyTrendSeries', () => {
