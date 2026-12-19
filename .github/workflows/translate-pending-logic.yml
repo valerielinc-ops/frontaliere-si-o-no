@@ -288,7 +288,7 @@ jobs:
         continue-on-error: true
         run: |
           python3 -m pip install --quiet --upgrade pip==26.2.1
-          python3 -m pip install --quiet argostranslate==1.11.0
+          python3 -m pip install --quiet -c scripts/local-mt-constraints.txt argostranslate==1.11.0
           python3 scripts/local-mt-translate.py --install
 
       # Seed the clock in a non-optional step. Phase 2a/2b/2c may continue on

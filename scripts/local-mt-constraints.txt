@@ -1,0 +1,86 @@
+# Vincoli pip per il motore locale Argos Translate (scripts/local-mt-translate.py).
+#
+# PERCHE'. `argostranslate==1.11.0` fissa solo `stanza==1.10.1`: torch e le altre
+# dipendenze arrivavano sempre all'ultima versione. torch 2.16.0 e' uscito su PyPI
+# il 2026-12-17 alle 15:29Z (la run del 2026-12-17 06:45Z usava ancora torch 2.15.0)
+# e fa fallire il caricamento dei modelli stanza dei pacchetti Argos
+# (`.../stanza/<lingua>/tokenize/combined.pt`, checkpoint non zip):
+# `UnpicklingError: Cannot use weights_only=True ...`. Dal 2026-12-18 ogni
+# traduzione Argos falliva (`0 ok, 8638 failed`) con la run verde.
+# Provato in locale: stessa frase de->it, torch 2.16.0 -> `0 ok, 1 failed`;
+# torch 2.15.0 con questo insieme -> `3 ok, 0 failed`.
+#
+# COME SI USA. `python3 -m pip install -c scripts/local-mt-constraints.txt argostranslate==1.11.0`.
+# E' l'insieme completo (65 pacchetti) risolto per cp312 manylinux x86_64, con
+# ogni versione precedente al 2026-12-17 06:54Z (ctranslate2, filelock, protobuf,
+# regex, typer e torch erano usciti dopo).
+# PER AGGIORNARLO: crea un venv, installa senza vincoli, traduci una frase de->it
+# con `scripts/local-mt-translate.py` (deve dare `1 ok, 0 failed`) e solo allora
+# rigenera con `pip freeze`. Non spostare torch senza questa prova, e non toccare
+# la chiave di cache dei modelli (`argos-translate-models-v1`): i modelli non sono
+# cambiati, e' la libreria che li carica.
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+argostranslate==1.11.0
+blis==1.3.4
+catalogue==2.0.10
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+cloudpathlib==0.26.0
+cloudpickle==3.1.3
+confection==1.3.4
+ctranslate2==4.9.3
+cymem==2.0.16
+emoji==2.16.0
+filelock==4.6.1
+flatbuffers==26.12.11
+fsspec==2026.9.0
+h11==0.16.0
+httpcore2==2.18.1
+httpx2==2.18.1
+idna==3.22
+Jinja2==3.1.6
+joblib==1.6.0
+markdown-it-py==4.4.0
+MarkupSafe==3.0.4
+mdurl==0.1.2
+minisbd==0.9.5
+mpmath==1.3.0
+murmurhash==1.0.16
+networkx==3.7
+numpy==2.5.5
+onnxruntime==1.32.0
+packaging==26.4
+preshed==3.0.16
+protobuf==7.37.0
+pydantic_core==2.50.5
+pydantic==2.14.4
+Pygments==2.21.0
+PyYAML==6.0.5
+regex==2026.12.10
+requests==2.34.2
+rich==15.0.0
+sacremoses==0.1.1
+sentencepiece==0.2.3
+setuptools==84.2.1
+shellingham==1.5.4
+smart_open==10.0.5
+spacy-legacy==3.0.12
+spacy-loggers==1.0.5
+spacy==3.8.21
+srsly==2.5.6
+stanza==1.10.1
+sympy==1.14.0
+thinc==10.0.0
+torch==2.15.0
+tqdm==4.70.2
+truststore==0.10.5
+typer==0.29.4
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+urllib3==2.8.1
+wasabi==1.1.3
+weasel==1.1.0
+wrapt==2.5.2
