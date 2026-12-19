@@ -416,6 +416,7 @@ it('keeps profiles pending and releases the batch lease when the shared index fe
       scheduledAt: now - 100, attempts: 1, status: 'pending',
     });
     expect(db.read('user_cv_profiles', userId)?.proposalRefresh).not.toHaveProperty('leaseId');
+    expect(db.read('user_cv_profiles', userId)?.proposalRefresh).not.toHaveProperty('leaseUntil');
   }
 
   await expect(dispatchCandidateProposalRefreshBatch({ db, now: now + 5 * 60_000, fetchIndex, select })).resolves.toMatchObject({
