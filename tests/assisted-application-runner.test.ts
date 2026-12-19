@@ -14,6 +14,7 @@ import { CV_TEXT_VERSION } from '../scripts/assisted-application/lib/cv-text.mjs
 import { buildDraft, DraftAbort } from '../scripts/assisted-application/lib/draft.mjs';
 import { classifyLiveness, classifyWorkdayLiveness, isHardClosed, resolvePublishedPostingAddressOf } from '../scripts/assisted-application/lib/liveness.mjs';
 import { checkPostingLiveness } from '../scripts/assisted-application/lib/posting-liveness.mjs';
+import { readPortalRequirements as readPortalRequirementsImpl } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { decryptJson, encryptJson, maskValues } from '../scripts/assisted-application/lib/secure-run.mjs';
 import { openRequiredQuestions, portalNeedsPlanner, submitApplication as submitApplicationImpl } from '../scripts/assisted-application/lib/submit.mjs';
 import { submissionGuard } from '../functions/src/assistedApplicationSubmissionGuard.js';
@@ -346,7 +347,19 @@ describe('draft mode', () => {
       if (url === JOB_ACTIVE_IDS_URL) return new Response('', { status: 404 });
       return new Response('', { status: 404 });
     });
-    const readPortalRequirements = vi.fn(async () => ({ questions: [], documents: [] }));
+    const prereadLaunch = vi.fn(async () => {
+      throw new Error('verified Job-Room pre-read reached browser launch');
+    });
+    let actualPreread: Awaited<ReturnType<typeof readPortalRequirementsImpl>> | null = null;
+    const readPortalRequirements = vi.fn(async (ctx: any) => {
+      actualPreread = await readPortalRequirementsImpl({
+        ...ctx,
+        launch: prereadLaunch,
+        portalReplay: true,
+        resolvePublicHost: async () => true,
+      });
+      return actualPreread;
+    });
     const draft = await buildDraft({
       order: { ...order, jobId, jobUrl, jobTitle: 'Infermiera', companyName: 'Ospedale' },
       orderId: ORDER_ID,
@@ -378,6 +391,8 @@ describe('draft mode', () => {
         jobRoomChannelResolved: true,
       }),
     }));
+    expect(actualPreread).not.toMatchObject({ handoff: 'posting_unbound' });
+    expect(prereadLaunch).toHaveBeenCalledOnce();
     expect(fetchImpl).toHaveBeenCalledWith(apiUrl, expect.anything());
     expect(fetchImpl).not.toHaveBeenCalledWith(externalUrl, expect.anything());
   });
