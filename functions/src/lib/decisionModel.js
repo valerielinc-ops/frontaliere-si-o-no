@@ -394,7 +394,8 @@ function shadowRecords({ use, locale, questions, rules, outcome, textHash, ms, n
  * @param {string} [input.ref] an opaque reference of the caller (the order id) kept in the shadow record, to join the outcome later
  * @param {Record<string, unknown>} [input.rules] what the caller's current rules answered, per question (shadow record)
  * @param {object} [deps] overrides for tests and tools: `mode`, `threshold` (answers below it are null), `config`,
- *   `env`, `readRemote`, `fetchImpl`, `timeoutMs`, `shadowSink`, `now`
+ *   `env`, `readRemote`, `fetchImpl`, `timeoutMs`, `shadowSink`, `now`,
+ *   `shadowQuestions` (optional set of question names in shadow when the use is enabled)
  */
 export async function decide(input = {}, deps = {}) {
   try {
@@ -453,22 +454,29 @@ async function decideChecked(input, deps) {
   const ms = Math.max(0, now() - started);
   const normalizedLocale = normalizeLocale(locale);
 
-  if (mode === 'shadow') {
+  const shadowQuestions = deps.shadowQuestions ?? new Set(mode === 'shadow' ? questions.map(({ name }) => name) : []);
+  const shadow = questions.filter(({ name }) => shadowQuestions.has(name));
+  if (shadow.length) {
     const textHash = createHash('sha256').update(cleaned).digest('hex').slice(0, 24);
     try {
       await (deps.shadowSink || defaultShadowSink)(
-        shadowRecords({ use, locale: normalizedLocale, questions, rules, outcome, textHash, ms, now, ref: input.ref }),
+        shadowRecords({ use, locale: normalizedLocale, questions: shadow, rules, outcome, textHash, ms, now, ref: input.ref }),
       );
     } catch {
       // The record is a measurement: losing one changes nothing for the caller.
     }
-    return nullAnswers(questions, 'shadow');
   }
-
-  if (!outcome.answers) return nullAnswers(questions, 'provider_unavailable');
   const threshold = deps.threshold ?? decisionThreshold(use, normalizedLocale);
   const out = {};
   for (const question of questions) {
+    if (shadowQuestions.has(question.name)) {
+      out[question.name] = { answer: null, reason: 'shadow' };
+      continue;
+    }
+    if (!outcome.answers) {
+      out[question.name] = { answer: null, reason: 'provider_unavailable' };
+      continue;
+    }
     const { answer, confidence } = outcome.answers[question.name];
     out[question.name] = confidence >= threshold
       ? { answer, confidence, provider: outcome.provider }

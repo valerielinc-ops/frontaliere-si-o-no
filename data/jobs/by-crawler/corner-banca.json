@@ -398,7 +398,7 @@
       "slugByLocale": {
         "it": "fi-amministrazione-e-supporto-aziendale-100-ref-1116-corner-banca-lugano",
         "en": "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano",
-        "de": "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano",
+        "de": "fi-verwaltung-unternehmensunterstutzung-100-ref-1116-corner-banca-lugano",
         "fr": "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano"
       },
       "company": "Cornèr Banca",
@@ -461,16 +461,7 @@
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "en",
       "crawledAt": "2026-12-18T23:10:22.928Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano"
-        ]
-      },
-      "previousSlugs": [
-        "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano"
-      ],
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-17T22:25:15.069Z",
       "salaryMin": 49500,
       "salaryMax": 75000,
       "salarySource": "estimated",
@@ -491,7 +482,19 @@
       "applyUrl": "https://jobs.corner.ch/o/fi-administration-business-support-100-ref-1116",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T23:10:22.928Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-17T22:25:15.069Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano"
+        ],
+        "de": [
+          "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano"
+        ]
+      },
+      "previousSlugs": [
+        "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano"
+      ]
     },
     {
       "id": "corner-banca-d340d5737202",
@@ -1393,7 +1396,7 @@
       "slugByLocale": {
         "it": "fi-amministrazione-e-supporto-alle-imprese-100-ref-1136-corner-banca-lugano",
         "en": "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano",
-        "de": "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano",
+        "de": "fi-verwaltung-unternehmensunterstutzung-100-ref-1136-corner-banca-lugano",
         "fr": "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano"
       },
       "company": "Cornèr Banca",
@@ -1456,16 +1459,7 @@
       "source": "Corner Dedicated Parser (Recruitee API)",
       "sourceLang": "en",
       "crawledAt": "2026-12-18T23:10:22.862Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano"
-        ]
-      },
-      "previousSlugs": [
-        "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano"
-      ],
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-17T22:25:15.003Z",
       "salaryMin": 49500,
       "salaryMax": 75000,
       "salarySource": "estimated",
@@ -1486,7 +1480,19 @@
       "applyUrl": "https://jobs.corner.ch/o/fi-administration-business-support-100-ref-1136",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T23:10:22.862Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-17T22:25:15.003Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano"
+        ],
+        "de": [
+          "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano"
+        ]
+      },
+      "previousSlugs": [
+        "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano"
+      ]
     }
   ]
 }

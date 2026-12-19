@@ -1077,9 +1077,9 @@
       "id": "opus-personal-b2713d5c0029",
       "slug": "konstrukteur-in-technische-r-disegnatore-trice-opus-personal-ag-zweigniederlassung-altdorf-luzern",
       "slugByLocale": {
+        "de": "konstrukteur-in-technische-r-zeichner-in-lu-luzern-opus-personal-ch",
         "it": "konstrukteur-in-technische-r-disegnatore-trice-opus-personal-ag-zweigniederlassung-altdorf-luzern",
         "en": "konstrukteur-in-technische-r-disegnatore-trice-opus-personal-ag-zweigniederlassung-altdorf-luzern",
-        "de": "konstrukteur-in-technische-r-zeichner-in-lu-luzern-opus-personal-ch",
         "fr": "konstrukteur-in-technische-r-disegnatore-trice-opus-personal-ag-zweigniederlassung-altdorf-luzern"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
@@ -1124,6 +1124,7 @@
       "applyUrl": "https://opus-personal.ch/aktuelle-jobs/job.aspx/v-106713/f-op/",
       "requirements": [],
       "requirementsByLocale": {},
+      "needsRetranslation": true,
       "previousSlugs": [
         "constructeur-trice-industriel-le-dessinateur-trice-technique-opus-personal-ag-zweigniederlassung-altdorf-region-lu",
         "progettista-disegnatrice-disegnatrice-tecnica-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern",
@@ -1185,8 +1186,6 @@
           "constructeur-trice-dessinateur-trice-technique-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-10-14T09:35:35.426Z",
       "salaryMin": 78500,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -1202,7 +1201,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T23:56:44.776Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-14T09:35:35.426Z"
     },
     {
       "id": "opus-personal-11dfc4912456",
@@ -6169,9 +6169,9 @@
       "id": "opus-personal-414ce6a5eb41",
       "slug": "baupraktiker-in-afp-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern",
       "slugByLocale": {
+        "de": "baupraktiker-in-eba-region-lu-luzern-opus-personal-ch",
         "it": "baupraktiker-in-afp-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern",
         "en": "construction-practitioner-eba-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern",
-        "de": "baupraktiker-in-eba-region-lu-luzern-opus-personal-ch",
         "fr": "aide-macon-ne-afp-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
@@ -6216,6 +6216,7 @@
       "applyUrl": "https://opus-personal.ch/aktuelle-jobs/job.aspx/v-159059/f-op/",
       "requirements": [],
       "requirementsByLocale": {},
+      "needsRetranslation": true,
       "previousSlugs": [
         "praticante-edile-eba-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern",
         "addetto-a-edile-cfp-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern",
@@ -6255,8 +6256,6 @@
           "baupraktiker-in-afp-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-10-14T09:35:35.391Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -6272,7 +6271,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T23:56:44.730Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-14T09:35:35.391Z"
     },
     {
       "id": "opus-personal-26db81f55771",

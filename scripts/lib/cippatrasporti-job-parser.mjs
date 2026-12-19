@@ -89,6 +89,18 @@ async function fetchCippatrasportiPage(url, {
   const expected = assertCippatrasportiSourceUrl(url);
   return fetchPage(expected.href, {
     timeoutMs,
+    ...(expected.pathname === '/' ? {
+      fetchImpl: async (requestUrl, options) => {
+        const response = await fetch(requestUrl, options);
+        if (response.ok && response.status !== 200) {
+          throw Object.assign(new Error(`HTTP ${response.status} from ${expected.href}`), {
+            status: response.status,
+            retryable: false,
+          });
+        }
+        return response;
+      },
+    } : {}),
     validateRedirectUrl: (redirectUrl) => assertCippatrasportiSourceUrl(redirectUrl, expected.pathname),
   });
 }
@@ -146,9 +158,9 @@ export function assertCompleteCippatrasportiSnapshot(jobs) {
 }
 
 /**
- * Parse only the authoritative Altamira grid. A valid, branded grid with no
- * data rows proves source zero; missing headers or malformed rows are parser
- * errors and must preserve the existing slice.
+ * Parse the authoritative Altamira report. A valid grid with no data rows
+ * or the native no-records notice proves source zero. Missing headers or
+ * malformed rows are parser errors and must preserve the existing slice.
  */
 export function parseCippatrasportiListingPage(html = '', pageUrl = CIPPATRASPORTI_CAREER_URL) {
   assertCippatrasportiSourceUrl(pageUrl, '/');
@@ -158,14 +170,24 @@ export function parseCippatrasportiListingPage(html = '', pageUrl = CIPPATRASPOR
     const title = normalizeSpace(document.title || '');
     const heading = normalizeSpace(document.querySelector('.adtitle h1')?.textContent || '');
     const table = document.querySelector('table.GRID');
+    const brandedListing = SOURCE_IDENTITY_RE.test(title)
+      && normalizeIdentity(heading) === 'posizioni aperte';
+    const emptyMessages = document.querySelectorAll(
+      'section.content #VM8_TableView_SCViewReport_divtable.SceltaCampiContent > div.NoRecordsMessage',
+    );
+    if (brandedListing && normalizeIdentity(title) === 'cippa trasporti s a lavora con noi'
+      && !table && emptyMessages.length === 1
+      && normalizeSpace(emptyMessages[0].textContent) === 'Nessun annuncio trovato') {
+      return [];
+    }
+
     const headers = table
       ? [...table.querySelectorAll('tr.GRID_HDR_ROW [data-title]')]
         .map((node) => normalizeIdentity(node.getAttribute('data-title') || node.textContent || ''))
       : [];
     const requiredHeaders = ['titolo', 'data di pubblicazione', 'sedi', 'business unit'];
     if (
-      !SOURCE_IDENTITY_RE.test(title)
-      || normalizeIdentity(heading) !== 'posizioni aperte'
+      !brandedListing
       || !table
       || requiredHeaders.some((header) => !headers.includes(header))
     ) {
@@ -396,7 +418,7 @@ export async function fetchAllCippatrasportiJobs({
   });
   const listings = parseCippatrasportiListingPage(listingHtml, CIPPATRASPORTI_CAREER_URL);
   if (listings.length === 0) {
-    console.log('  ✅ Authoritative Altamira grid reports zero open positions.');
+    console.log('  ✅ Authoritative Altamira report confirms zero open positions.');
     return markCompleteSnapshot([], 0);
   }
 
