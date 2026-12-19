@@ -525,17 +525,37 @@ export async function fetchPradaDetailPage(url, timeoutMs = 15000) {
   if (!safeUrl) return null;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const detailPath = new URL(safeUrl).pathname;
   try {
-    const res = await fetch(safeUrl, {
-      signal: controller.signal,
-      headers: { Accept: 'text/html', 'User-Agent': UA },
-      redirect: 'follow',
-    });
-    if (!res.ok) return null;
-    const html = await res.text();
+    let res;
+    try {
+      res = await fetch(safeUrl, {
+        signal: controller.signal,
+        headers: { Accept: 'text/html', 'User-Agent': UA },
+        redirect: 'follow',
+      });
+    } catch (error) {
+      throw new Error(
+        `[prada-detail-fetch] request failed for ${detailPath}: ${error?.message || error}`,
+        { cause: error },
+      );
+    }
+    if (!res.ok) {
+      throw new Error(`[prada-detail-fetch] HTTP ${res.status} for ${detailPath}`);
+    }
+    let html;
+    try {
+      html = await res.text();
+    } catch (error) {
+      throw new Error(
+        `[prada-detail-fetch] response body could not be read for ${detailPath}: ${error?.message || error}`,
+        { cause: error },
+      );
+    }
+    if (!html.trim()) {
+      throw new Error(`[prada-detail-fetch] empty response for ${detailPath}`);
+    }
     return parsePradaDetailHtml(html);
-  } catch {
-    return null;
   } finally {
     clearTimeout(timer);
   }

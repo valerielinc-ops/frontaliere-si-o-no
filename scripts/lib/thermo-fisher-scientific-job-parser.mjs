@@ -243,21 +243,20 @@ async function fetchJobListings() {
  * htmlToMarkdown helper (same pattern used by the Givaudan parser).
  */
 async function fetchThermoFisherDetail(detailUrl) {
-  const empty = { description: '', detailAddress: null, ...sourcePostingDateFields('') };
-  try {
-    const res = await fetch(detailUrl, { headers: { 'User-Agent': UA, Accept: 'text/html' } });
-    if (!res.ok) return empty;
-    const html = await res.text();
-    const { markdown } = htmlToMarkdown(extractJobPostingDescription(html));
-    return {
-      description: markdown,
-      detailAddress: extractJobPostingAddress(html),
-      ...sourcePostingDateFields(extractJobPostingField(html, 'datePosted')),
-    };
-  } catch {
-    /* network/timeout → caller falls back to teaser */
+  const res = await fetch(detailUrl, { headers: { 'User-Agent': UA, Accept: 'text/html' } });
+  if (!res.ok) {
+    throw new Error(`[thermo-fisher-detail-fetch] HTTP ${res.status} for the listing detail page`);
   }
-  return empty;
+  const html = await res.text();
+  if (!html.trim()) {
+    throw new Error('[thermo-fisher-detail-fetch] empty response for the listing detail page');
+  }
+  const { markdown } = htmlToMarkdown(extractJobPostingDescription(html));
+  return {
+    description: markdown,
+    detailAddress: extractJobPostingAddress(html),
+    ...sourcePostingDateFields(extractJobPostingField(html, 'datePosted')),
+  };
 }
 
 /**
@@ -320,7 +319,8 @@ export async function fetchAllThermoFisherScientificJobs() {
     seen.add(listing.jobReqId || publicUrl);
 
     // Prefer FULL structured detail-page description (markdown bullets)
-    // over the flat listing teaser. Falls back to teaser on any fetch failure.
+    // over the flat listing teaser. A failed required detail fetch aborts this
+    // snapshot instead of turning that known listing into a silent omission.
     const detail = await fetchThermoFisherDetail(publicUrl);
     const sourceLocation = normalizeSpace(listing.rawLocation || listing.location || '');
     const geography = resolveThermoFisherSourceGeography({

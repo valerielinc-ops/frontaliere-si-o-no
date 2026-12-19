@@ -336,31 +336,32 @@ async function fetchNordAngliaSearchListings() {
 }
 
 async function fetchNordAngliaDetail(url) {
+  let html;
   try {
-    const html = await fetchNordAngliaHtml(url, 'detail');
-    return parseCsbDetailPage(html);
+    html = await fetchNordAngliaHtml(url, 'detail');
   } catch (error) {
-    // A detail URL is an individual vacancy, not proof that the whole ATS
-    // endpoint is unavailable. Return a tagged per-listing failure so the
-    // caller can retain successful siblings; fetchAllNordAngliaJobs() promotes
-    // the error only when every requested detail failed, which is endpoint-wide
-    // evidence and keeps the indexed slice instead of de-indexing it.
-    if (error?.feedEndpointUnavailable) {
-      return { detailEndpointUnavailable: true, error };
-    }
-    if (Number.isFinite(error?.status) || isConnectionLevelFetchError(error)) {
-      const unavailable = new FeedEndpointUnavailableError(
-        `[nord-anglia] SuccessFactors detail endpoint unavailable for ${jobUrlForDiagnostic(url)}`
-          + (Number.isFinite(error?.status) ? ` (HTTP ${error.status})` : '')
-          + ' — keeping the indexed slice',
-      );
-      if (Number.isFinite(error?.status)) unavailable.status = error.status;
-      if (error.retryBudgetExhausted === true) unavailable.retryBudgetExhausted = true;
-      return { detailEndpointUnavailable: true, error: unavailable };
-    }
-    console.warn(`⚠️ Nord Anglia detail fetch failed for ${jobUrlForDiagnostic(url)}: ${error?.message || error}`);
-    return null;
+    // Every HTML-listing row requires a source-bound detail page. Returning a
+    // tagged null lets the caller publish only its successful siblings, which
+    // turns an unobserved known vacancy into a later miss. Propagate a plain
+    // error so the standard pipeline leaves the previous slice untouched.
+    const status = Number.isFinite(error?.status) ? ` (HTTP ${error.status})` : '';
+    throw new Error(
+      `[nord-anglia-detail-snapshot] required detail fetch failed for ${jobUrlForDiagnostic(url)}${status}`,
+      { cause: error },
+    );
   }
+  const detail = parseCsbDetailPage(html);
+  if (!detail || typeof detail !== 'object') {
+    throw new Error(
+      `[nord-anglia-detail-snapshot] required detail page could not be parsed for ${jobUrlForDiagnostic(url)}`,
+    );
+  }
+  if (!detail.title && !detail.descriptionText && !detail.location) {
+    throw new Error(
+      `[nord-anglia-detail-snapshot] required detail page had no recognized job fields for ${jobUrlForDiagnostic(url)}`,
+    );
+  }
+  return detail;
 }
 
 /* ── Company Matchers ──────────────────────────────────────── */
@@ -653,7 +654,6 @@ export async function fetchAllNordAngliaJobs() {
   let swissSignalCandidates = 0;
   let swissScopeDrops = 0;
   let detailFetches = 0;
-  const detailEndpointFailures = [];
   for (const item of listings) {
     const isHtmlListing = item.sourceFormat === 'html';
     const rawTitle = normalizeSpace(item.title || '');
@@ -744,17 +744,7 @@ export async function fetchAllNordAngliaJobs() {
     if (isHtmlListing) {
       if (detailFetches > 0) await new Promise((resolve) => setTimeout(resolve, DETAIL_DELAY_MS));
       detailFetches += 1;
-      const detailResult = await fetchNordAngliaDetail(publicUrl);
-      if (detailResult?.detailEndpointUnavailable) {
-        detailEndpointFailures.push(detailResult.error);
-        swissScopeDrops++;
-        console.warn(
-          `[nord-anglia-detail-unavailable] Skipped "${title}" at `
-          + `${jobUrlForDiagnostic(publicUrl)}; retaining successful sibling listings`,
-        );
-        continue;
-      }
-      detail = detailResult;
+      detail = await fetchNordAngliaDetail(publicUrl);
     }
     const detailDescriptionText = normalizeSpace(detail?.descriptionText || '');
     if (isHtmlListing && detailDescriptionText.split(/\s+/).filter(Boolean).length < 50) {
@@ -840,10 +830,6 @@ export async function fetchAllNordAngliaJobs() {
     };
 
     jobs.push(job);
-  }
-
-  if (detailFetches > 0 && detailEndpointFailures.length === detailFetches) {
-    throw detailEndpointFailures[0];
   }
 
   // A non-empty relevant feed with zero Swiss signals is an explicit hard

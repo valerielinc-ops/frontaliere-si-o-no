@@ -1052,8 +1052,15 @@ export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCu
   const sourceLang = 'de';
   const jobs = [];
   const publicationByRef = new Map();
+  const rowsWithoutReference = rows.filter((row) => !String(row.ref ?? '').trim());
+  if (rowsWithoutReference.length > 0) {
+    throw new Error(
+      `[stadt-zuerich-detail-snapshot] ${rowsWithoutReference.length} current listing(s) have no source reference number`,
+    );
+  }
+  const wantedRefs = new Set(rows.map((row) => String(row.ref)));
   const officialTexts = await fetchOfficialAdTexts(
-    new Set(rows.map((r) => r.ref).filter(Boolean)),
+    wantedRefs,
     Math.min(delayMs, 300),
     {
       publicationByRef,
@@ -1062,6 +1069,12 @@ export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCu
       fetchCurrentOfficialIndexPage,
     },
   );
+  const missingTextCount = [...wantedRefs].filter((ref) => !officialTexts?.has(ref)).length;
+  if (missingTextCount > 0) {
+    throw new Error(
+      `[stadt-zuerich-detail-snapshot] official vacancy text missing for ${missingTextCount}/${wantedRefs.size} current listing reference(s)`,
+    );
+  }
   let withoutText = 0;
 
   for (const row of rows) {
