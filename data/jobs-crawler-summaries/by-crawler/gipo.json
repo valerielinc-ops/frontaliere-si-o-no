@@ -1,7 +1,7 @@
 {
   "key": "gipo",
   "label": "GIPO GISLER POWER AG",
-  "generatedAt": "2026-12-15T11:51:07.053Z",
+  "generatedAt": "2026-12-18T23:14:42.397Z",
   "total": 1,
   "discovered": 15,
   "parsed": 1,
@@ -20,11 +20,15 @@
       },
       {
         "status": 200,
-        "url": "https://gipo.ch/de/offene_stellen/stv-abteilungsleiter-in-metallverarbeitung-f3877613/"
+        "url": "https://gipo.ch/de/offene_stellen/abteilungsleiter-gebaeudetechnik-unterhalt-7ce65565/"
       },
       {
         "status": 200,
-        "url": "https://gipo.ch/de/offene_stellen/leiter-in-fachbereich-infrastruktur-90f4cbda/"
+        "url": "https://gipo.ch/de/offene_stellen/stv-abteilungsleiter-in-oberflaechenbehandlung-916db354/"
+      },
+      {
+        "status": 200,
+        "url": "https://gipo.ch/de/offene_stellen/stv-abteilungsleiter-in-metallverarbeitung-f3877613/"
       },
       {
         "status": 200,
@@ -37,10 +41,6 @@
       {
         "status": 200,
         "url": "https://gipo.ch/de/offene_stellen/teamleiter-bandschlosserei-3606b68d/"
-      },
-      {
-        "status": 200,
-        "url": "https://gipo.ch/de/offene_stellen/stv-abteilungsleiter-schlosserei-2edb5fed/"
       },
       {
         "status": 200,
@@ -98,10 +98,10 @@
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 1247126,
-  "avgDurationMs": 1247126,
+  "durationMs": 26138,
+  "avgDurationMs": 26138,
   "durationHistory": [
-    1247126
+    26138
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -118,7 +118,7 @@
       "url": "https://gipo.ch/de/offene_stellen/projektleiter-elektro-5b377502/",
       "source": "GIPO GISLER POWER AG Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T11:30:37.747Z",
+      "crawledAt": "2026-12-18T23:14:33.496Z",
       "addressLocality": "Seedorf",
       "addressRegion": "UR",
       "addressCountry": "CH",
@@ -142,12 +142,12 @@
       "salaryMax": 162500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-14T11:30:37.747Z",
+      "validThrough": "2027-01-17T23:14:33.496Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 97,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
-        "richness": 22,
+        "richness": 18,
         "translation": 25,
         "completeness": 25
       }
@@ -155,5 +155,5 @@
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }

@@ -310,3 +310,42 @@ describe('Cippà Trasporti SA crawler parser', () => {
     });
   });
 });
+
+
+describe('Cippà Trasporti official empty message', () => {
+  const html = fs.readFileSync(new URL('listing-empty.html', FIXTURES), 'utf8');
+
+  it('validates an empty snapshot from the branded Altamira report', async () => {
+    const fetchMock = vi.fn(async () => new Response(html, { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      const jobs = await fetchAllCippatrasportiJobs();
+      expect(jobs).toEqual([]);
+      expect(assertCompleteCippatrasportiSnapshot(jobs)).toBe(true);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('rejects the message outside the branded report or alongside a malformed grid', () => {
+    for (const invalid of [
+      html.replace('Cipp&#224; Trasporti', 'Altra azienda'),
+      html.replace('VM8_TableView_SCViewReport_divtable', 'other'),
+      html.replace('Nessun annuncio trovato', 'Caricamento in corso'),
+      html.replace('</section>', '<table class="GRID"></table></section>'),
+    ]) {
+      expect(() => parseCippatrasportiListingPage(invalid)).toThrow(/listing boundary/);
+    }
+    expect(() => parseCippatrasportiListingPage(html, 'https://example.com/')).toThrow(/approved boundary/);
+  });
+
+  it('rejects a partial HTTP response even with the native empty message', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(html, { status: 206 })));
+    try {
+      await expect(fetchAllCippatrasportiJobs()).rejects.toThrow(/HTTP 206/);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
