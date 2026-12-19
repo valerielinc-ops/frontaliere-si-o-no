@@ -38,7 +38,7 @@ import { fachkraftApplicationFromPosting, fachkraftApplicationUrl, fachkraftPost
 import { challengeState, passChallenge } from '../../../lib/challenge-pass.mjs';
 import { inPageConfirmation, inPageConfirmationText } from './in-page-confirmation.mjs';
 import { isSpontaneousOrder as isSpontaneousJob } from '../../../../functions/src/lib/spontaneousApplication.js';
-import { EXPAND_ALL_RE, applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, gravityFormsSubmissionOutcome, inPageApplicationOpeners, isApplicationRegionUnsupported, isApplicationRouteBound, isDesignatedGenericApplicationForm, portalJobKey } from './stages.mjs';
+import { EXPAND_ALL_RE, applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, gravityFormsSubmissionOutcome, inPageApplicationOpeners, isApplicationRegionUnsupported, isApplicationRouteBound, isDesignatedGenericApplicationForm, portalJobKey, workdayApplicationStepProof, workdayRouteContinuityKey, workdayStepControlIntent } from './stages.mjs';
 import { BRASSRING_HOME_WITH_PRELOAD_RE, brassRingActiveFields, isBrassRingPrivacyGateText, sameBrassRingPostingAddress } from './brass-ring-route.mjs';
 import { COVER_LETTER_DOCUMENT_CONTEXT_RE, COVER_LETTER_DOCUMENT_TERMS, CV_DOCUMENT_CONTEXT_RE, CV_DOCUMENT_TERMS } from './document-labels.mjs';
 import { advancedToFinalReview } from './final-review.mjs';
@@ -75,6 +75,7 @@ export { hasNewValidationText } from './fill.mjs';
 import { detectLanguageWithConfidence } from '../../../lib/detect-language.mjs';
 import { classifyLiveness, isHardClosed } from '../liveness.mjs';
 import { armFinalFormClickGuardInPage, clearFinalFormGuardInPage, installFinalFormGuardCaptureInPage, readFinalFormGuardStatusInPage } from './form-contract.mjs';
+import { armWorkdayStepDispatchGuardInPage, clearWorkdayStepDispatchGuardInPage, readWorkdayStepDispatchGuardInPage } from './workday-step-control.mjs';
 import { isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenantAccountRoute, isWorkdayTenantUrl, sameWorkdayJobRoute, workdayBareLocaleFallbackUrl, workdayJobRoute, workdayManualApplicationUrl } from './workday-route.mjs';
 import { POSTING_BINDING_STATUS, resolvePostingBinding } from './posting-binding.mjs';
 import { installPortalReplayFence } from './replay-fence.mjs';
@@ -4109,6 +4110,176 @@ function unresolvedPreDispatchControlClick() {
   const error = new Error('portal_control_click_unresolved');
   error.code = 'portal_control_click_unresolved';
   return error;
+}
+
+const WORKDAY_STEP_DISPATCH_ACK_BINDING = '__frontaliereWorkdayStepDispatchAckV1';
+const workdayStepDispatchBindingStates = new WeakMap();
+
+async function workdayStepDispatchBinding(page) {
+  let state = workdayStepDispatchBindingStates.get(page);
+  if (state) {
+    await state.ready;
+    return state;
+  }
+  if (typeof page?.exposeBinding !== 'function') throw unresolvedPreDispatchControlClick();
+  state = { pending: new Map(), ready: null };
+  workdayStepDispatchBindingStates.set(page, state);
+  state.ready = page.exposeBinding(WORKDAY_STEP_DISPATCH_ACK_BINDING, (source, receipt) => {
+    const pending = state.pending.get(receipt?.token);
+    if (!pending || pending.acknowledged || source?.page !== page || source?.frame !== pending.frame
+      || receipt?.secret !== pending.secret
+      || receipt?.buttonId !== pending.buttonId
+      || receipt?.documentInstance !== pending.documentInstance
+      || receipt?.controlInstance !== pending.controlInstance
+      || receipt?.formId !== pending.formId
+      || receipt?.formInstance !== pending.formInstance
+      || receipt?.dispatchCount !== 1) return false;
+    // This is a receipt for the already-guarded capture event, not a second
+    // authorization decision. The in-frame capture listener synchronously
+    // validates P and F before target handlers run; checking URLs here would
+    // reject a valid Next after its handler navigates the page.
+    pending.acknowledged = true;
+    pending.resolve(true);
+    state.pending.delete(receipt.token);
+    return true;
+  });
+  try {
+    await state.ready;
+    return state;
+  } catch (error) {
+    workdayStepDispatchBindingStates.delete(page);
+    throw error;
+  }
+}
+
+async function awaitWorkdayStepDispatchAcknowledgement(promise, timeoutMs = 6_000) {
+  let timer;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise(resolve => { timer = setTimeout(() => resolve(false), timeoutMs); }),
+    ]) === true;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** Dispatch a Workday Next only while the exact snapshot node still proves that intent. */
+async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, continuity } = {}) {
+  const frameNumber = button?.frame;
+  const currentUrl = typeof page?.url === 'function' ? page.url() : '';
+  const expectedUrl = String(button?.pageUrl || '');
+  const frameKey = Number.isSafeInteger(frameNumber) && frameNumber >= 0 ? `${frameNumber}\u0000${String(button?.formId || '')}` : '';
+  const routeKey = workdayRouteContinuityKey(currentUrl);
+  const applyRouteKey = workdayRouteContinuityKey(applyUrl);
+  const postingRouteKey = workdayRouteContinuityKey(postingUrl);
+  if (!expectedUrl || currentUrl !== expectedUrl || !frameKey || !button?.id || !button?.documentInstance || !button?.controlInstance
+    || !button?.formId || !button?.formInstance || workdayStepControlIntent(button) !== 'next'
+    || !continuity || continuity.version !== 1 || continuity.formKey !== frameKey
+    || !routeKey || routeKey !== continuity.routeKey || routeKey !== applyRouteKey
+    || !postingRouteKey || postingRouteKey !== continuity.postingRouteKey
+    || !sameWorkdayJobRoute(workdayJobRoute(currentUrl), workdayJobRoute(postingUrl))) {
+    throw unresolvedPreDispatchControlClick();
+  }
+  const frames = typeof page.frames === 'function' ? page.frames() : [];
+  const frame = frames[frameNumber];
+  if (!frame || typeof frame.locator !== 'function' || typeof frame.evaluate !== 'function') {
+    throw unresolvedPreDispatchControlClick();
+  }
+  const expectedFrameUrl = String(button.frameUrl || '');
+  if (!expectedFrameUrl) throw unresolvedPreDispatchControlClick();
+  try {
+    if (new URL(expectedUrl).origin !== new URL(expectedFrameUrl).origin) {
+      throw unresolvedPreDispatchControlClick();
+    }
+  } catch {
+    throw unresolvedPreDispatchControlClick();
+  }
+  try {
+    if (String(page.url() || '') !== expectedUrl || String(frame.url() || '') !== expectedFrameUrl) {
+      throw unresolvedPreDispatchControlClick();
+    }
+  } catch {
+    throw unresolvedPreDispatchControlClick();
+  }
+  const id = String(button.id);
+  if (!/^[\w-]{1,80}$/u.test(id) || !/^[\w-]{1,80}$/u.test(String(button.formId))) {
+    throw unresolvedPreDispatchControlClick();
+  }
+  const locator = frame.locator(`[data-aa-id="${id}"]`);
+  if (await locator.count().catch(() => 0) !== 1) throw unresolvedPreDispatchControlClick();
+  try {
+    if (String(page.url() || '') !== expectedUrl || String(frame.url() || '') !== expectedFrameUrl) {
+      throw unresolvedPreDispatchControlClick();
+    }
+  } catch {
+    throw unresolvedPreDispatchControlClick();
+  }
+  const token = randomUUID();
+  const secret = randomUUID();
+  const binding = await workdayStepDispatchBinding(page);
+  let acknowledge;
+  const acknowledgement = new Promise(resolve => { acknowledge = resolve; });
+  const pending = {
+    frame,
+    secret,
+    buttonId: id,
+    documentInstance: String(button.documentInstance),
+    controlInstance: String(button.controlInstance),
+    formId: String(button.formId),
+    formInstance: String(button.formInstance),
+    url: expectedUrl,
+    acknowledged: false,
+    resolve: acknowledge,
+  };
+  if (binding.pending.size !== 0) throw unresolvedPreDispatchControlClick();
+  binding.pending.set(token, pending);
+  try {
+    const armedResult = await locator.evaluate(armWorkdayStepDispatchGuardInPage, {
+      token,
+      acknowledgementBindingName: WORKDAY_STEP_DISPATCH_ACK_BINDING,
+      acknowledgementSecret: secret,
+      expectedButtonId: id,
+      expectedDocumentInstance: pending.documentInstance,
+      expectedControlInstance: pending.controlInstance,
+      expectedFormId: pending.formId,
+      expectedFormInstance: pending.formInstance,
+      expectedPageUrl: pending.url,
+      expectedFrameUrl,
+      nextPattern: NEXT_RE.source,
+      nextFlags: NEXT_RE.flags,
+      submitPattern: SUBMIT_RE.source,
+      submitFlags: SUBMIT_RE.flags,
+    }).catch(() => null);
+    if (!armedResult?.ok) throw unresolvedPreDispatchControlClick();
+    try {
+      if (String(page.url() || '') !== expectedUrl || String(frame.url() || '') !== expectedFrameUrl) {
+        throw unresolvedPreDispatchControlClick();
+      }
+    } catch {
+      throw unresolvedPreDispatchControlClick();
+    }
+    try {
+      await locator.click({ timeout: 6_000 });
+    } catch { /* A capture-time acknowledgement decides whether dispatch occurred. */ }
+    const status = await frame.evaluate(readWorkdayStepDispatchGuardInPage, token).catch(() => ({ status: 'missing' }));
+    const acknowledged = pending.acknowledged || await awaitWorkdayStepDispatchAcknowledgement(acknowledgement);
+    const liveDispatch = status?.status === 'dispatched' && status?.dispatchCount === 1;
+    const documentNavigated = status?.status === 'missing';
+    if (!acknowledged || (status?.status !== 'blocked' && !liveDispatch && !documentNavigated)) {
+      throw unresolvedPreDispatchControlClick();
+    }
+    // The old frame's guard disappears on a document replacement. In that
+    // case only the one-shot Node acknowledgement, emitted at capture-click
+    // after the exact binding/intent checks, can attest that this click ran.
+    // A Playwright error after that attestation is never retried.
+    return 'workday-guarded';
+  } finally {
+    binding.pending.delete(token);
+    // A timed-out evaluate can have installed the listener without returning
+    // its result, so always attempt token cleanup while the original frame lives.
+    await frame.evaluate(clearWorkdayStepDispatchGuardInPage, token).catch(() => false);
+  }
 }
 
 async function clickUniqueNamedControlAfterTimeout(frame, button) {
@@ -13766,6 +13937,10 @@ export function pageControls(buttons, known, url, context = null) {
   const stage = context ? applicationStage(context.snapshot, { ...context, url }) : null;
   if (stage) {
     if (stage.kind === 'account') return { submit: null, next: null, stage };
+    if (stage.workdayStepContinuityFailed) return { submit: null, next: null, stage };
+    if (stage.workdayStepContinuation === true) return { submit: null, next: stage.control, stage };
+    if (stage.workdayStepFinalSubmission === true) return { submit: stage.control, next: null, stage };
+    if (stage.workdayStepFinalReviewSubmission === true) return { submit: stage.control, next: null, stage };
     if (stage.kind === 'application_start') return { submit: null, next: stage.control, stage };
     if (stage.kind === 'review_navigation') return { submit: null, next: stage.control, stage };
     if (['receipt', 'unknown_apply', 'posting_mismatch'].includes(stage.kind)) return { submit: null, next: null, stage };
@@ -15404,6 +15579,7 @@ export async function submitViaPortal(ctx) {
   };
   // What each portal taught earlier runs (level 2), read once per host.
   const knowledge = new Map();
+  let workdayStepContinuity = null;
   const knownFor = async (url) => {
     let host = '';
     try {
@@ -15420,7 +15596,10 @@ export async function submitViaPortal(ctx) {
       || earlierCvHeld(current.buttons, cvFileNames, keptCvUrls.has(page.url()));
     const snapshot = { ...current, text: await pageText(page), uploadedCv };
     const controls = pageControls(current.buttons, known, page.url(), {
-      snapshot, applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl, sourceProtocol, postingEntry: enteredFromMatchingPosting,
+      snapshot, applyUrl: ctx.applyUrl,
+      postingUrl: ctx.postingUrl || ctx.job?.jobRoomExternalUrl || ctx.job?.postingUrl || ctx.applyUrl,
+      sourceProtocol, postingEntry: enteredFromMatchingPosting,
+      workdayStepContinuity,
       applicationEntryUrl, applicationEntryProven: enteredThroughApplicationEntry,
       ...stageEntryProvenance(page.url()), job: ctx.job,
     });
@@ -15431,6 +15610,17 @@ export async function submitViaPortal(ctx) {
       else evidence.steps.push({ url: page.url(), applicationStage: stageEvidence });
     }
     return controls;
+  };
+  const workdayContinuityFailure = (stage) => {
+    if (!workdayStepContinuity) return '';
+    if (stage?.kind === 'posting_mismatch') return 'posting_mismatch';
+    const verifiedWorkdayAction = stage?.kind === 'form'
+      && (stage?.workdayStepContinuation === true || stage?.workdayStepFinalSubmission === true)
+      || stage?.kind === 'final_review' && stage?.workdayStepFinalReviewSubmission === true;
+    if (stage?.workdayStepContinuityFailed || !verifiedWorkdayAction) {
+      return 'application_stage_unknown';
+    }
+    return '';
   };
   const confirmedReceipt = async (current) => {
     const snapshot = { ...current, text: await pageText(page) };
@@ -16680,10 +16870,30 @@ export async function submitViaPortal(ctx) {
       }
       const existingReceipt = await confirmedReceipt(snapshot);
       if (existingReceipt) return existingReceipt;
-      let currentStage = applicationStage({ ...snapshot, text: await pageText(page) }, {
-        applyUrl: ctx.applyUrl, sourceProtocol, postingEntry: enteredFromMatchingPosting,
+      const stageSnapshot = { ...snapshot, text: await pageText(page) };
+      let currentStage = applicationStage(stageSnapshot, {
+        applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl || postingUrl, sourceProtocol,
+        postingEntry: enteredFromMatchingPosting, workdayStepContinuity,
         ...stageEntryProvenance(page.url()), job: ctx.job, url: page.url(),
       });
+      const hasWorkdayStepControl = isWorkdayTenantUrl(ctx.applyUrl)
+        && (snapshot.buttons || []).some(button => !button?.chrome
+          && NEXT_RE.test(String(button?.text || button?.label || button?.ariaLabel || '')));
+      if (!workdayStepContinuity && hasWorkdayStepControl) {
+        workdayStepContinuity = currentStage.kind === 'form'
+          ? workdayApplicationStepProof(snapshot, {
+            url: page.url(), applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl || postingUrl,
+          })
+          : null;
+        if (!workdayStepContinuity) return await handoff('application_stage_unknown');
+        currentStage = applicationStage(stageSnapshot, {
+          applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl || postingUrl, sourceProtocol,
+          postingEntry: enteredFromMatchingPosting, workdayStepContinuity,
+          ...stageEntryProvenance(page.url()), job: ctx.job, url: page.url(),
+        });
+      }
+      const currentWorkdayContinuityFailure = workdayContinuityFailure(currentStage);
+      if (currentWorkdayContinuityFailure) return await handoff(currentWorkdayContinuityFailure);
       evidence.steps.push({ step, url: page.url(), fields: snapshot.fields.length, errors: snapshot.errors || [] });
       recordFormStructure(evidence, snapshot, ctx);
       log(`portal step ${step}: ${snapshot.fields.length} fields`);
@@ -17582,6 +17792,8 @@ export async function submitViaPortal(ctx) {
       let { submit, next, stage } = await controlsFor(after, known);
       const receiptResult = await confirmedReceipt(after);
       if (receiptResult) return receiptResult;
+      const initialControlsContinuityFailure = workdayContinuityFailure(stage);
+      if (initialControlsContinuityFailure) return await handoff(initialControlsContinuityFailure);
       if (stage?.kind === 'posting_mismatch') {
         if (!autonomousNavigation) return await handoff('posting_mismatch');
         agentHint = 'posting_mismatch';
@@ -17652,6 +17864,8 @@ export async function submitViaPortal(ctx) {
           ({ submit, next, stage } = await controlsFor(after, known));
           const receiptResult = await confirmedReceipt(after);
           if (receiptResult) return receiptResult;
+          const agentControlsContinuityFailure = workdayContinuityFailure(stage);
+          if (agentControlsContinuityFailure) return await handoff(agentControlsContinuityFailure);
           if ((stage?.kind === 'posting_mismatch' || stage?.kind === 'unknown_apply') && !autonomousNavigation) {
             return await handoff(stage.kind === 'posting_mismatch' ? 'posting_mismatch' : 'application_stage_unknown');
           }
@@ -17692,6 +17906,8 @@ export async function submitViaPortal(ctx) {
           ({ submit, next, stage } = await controlsFor(after, known));
           const receiptResult = await confirmedReceipt(after);
           if (receiptResult) return receiptResult;
+          const privacyControlsContinuityFailure = workdayContinuityFailure(stage);
+          if (privacyControlsContinuityFailure) return await handoff(privacyControlsContinuityFailure);
           if (stage?.kind === 'posting_mismatch' || stage?.kind === 'unknown_apply') {
             if (!autonomousNavigation) return await handoff(stage.kind === 'posting_mismatch' ? 'posting_mismatch' : 'application_stage_unknown');
             const recovery = await runNavigationRecovery(after, stage.kind === 'posting_mismatch' ? 'posting_mismatch' : 'application_stage_unknown');
@@ -17720,6 +17936,12 @@ export async function submitViaPortal(ctx) {
           // Follow the owned review href with GET; an onclick handler cannot
           // turn this navigation into a hidden application commit.
           await page.goto(stage.destination, { waitUntil: 'domcontentloaded' });
+        } else if (next && stage?.workdayStepContinuation === true) {
+          await clickWorkdayStepNext(page, next, {
+            applyUrl: ctx.applyUrl,
+            postingUrl: ctx.postingUrl || ctx.job?.jobRoomExternalUrl || ctx.job?.postingUrl || ctx.applyUrl,
+            continuity: workdayStepContinuity,
+          });
         } else if (next) await clickButton(page, next);
         else {
           const from = anonymizePath(page.url());
@@ -17959,6 +18181,8 @@ export async function submitViaPortal(ctx) {
         const repairedControls = await controlsFor(after, known);
         const receiptResult = await confirmedReceipt(after);
         if (receiptResult) return receiptResult;
+        const repairedContinuityFailure = workdayContinuityFailure(repairedControls.stage);
+        if (repairedContinuityFailure) return await handoff(repairedContinuityFailure);
         if (repairedControls.stage?.kind === 'posting_mismatch' || repairedControls.stage?.kind === 'unknown_apply') {
           if (!autonomousNavigation) return await handoff(repairedControls.stage.kind === 'posting_mismatch' ? 'posting_mismatch' : 'application_stage_unknown');
           const recovery = await runNavigationRecovery(after, repairedControls.stage.kind === 'posting_mismatch' ? 'posting_mismatch' : 'application_stage_unknown');
