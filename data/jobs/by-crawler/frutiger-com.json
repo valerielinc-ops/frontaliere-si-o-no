@@ -1,7 +1,7 @@
 {
   "crawlerKey": "frutiger-com",
-  "assembledAt": "2026-12-18T23:18:14.000Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:41:41.161Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "frutiger-com-5e07574878c2",
@@ -34,14 +34,14 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/zimmermann-zimmerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:18:06.831Z",
+      "crawledAt": "2026-12-19T22:41:32.654Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3600",
       "streetAddress": "Thun",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -84,21 +84,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.037Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:18:06.831Z",
+      "validThrough": "2027-02-19T22:41:32.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -132,14 +132,14 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/strassenbauerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:18:06.830Z",
+      "crawledAt": "2026-12-19T22:41:32.653Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3600",
       "streetAddress": "Thun",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -183,21 +183,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.037Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:18:06.830Z",
+      "validThrough": "2027-02-19T22:41:32.653Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -231,14 +231,14 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/metallbauerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:18:06.828Z",
+      "crawledAt": "2026-12-19T22:41:32.651Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3600",
       "streetAddress": "Thun",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -286,21 +286,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.036Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:18:06.828Z",
+      "validThrough": "2027-02-19T22:41:32.651Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -334,14 +334,14 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/maurerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:18:06.827Z",
+      "crawledAt": "2026-12-19T22:41:32.648Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3600",
       "streetAddress": "Thun",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -389,21 +389,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.036Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:18:06.827Z",
+      "validThrough": "2027-02-19T22:41:32.648Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -437,14 +437,14 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/malerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:18:06.826Z",
+      "crawledAt": "2026-12-19T22:41:32.646Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3600",
       "streetAddress": "Thun",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -494,21 +494,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.035Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:18:06.826Z",
+      "validThrough": "2027-02-19T22:41:32.646Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -542,7 +542,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/logistikerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:18:06.825Z",
+      "crawledAt": "2026-12-19T22:41:32.644Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -609,7 +609,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:18:06.825Z",
+      "validThrough": "2027-02-19T22:41:32.644Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -643,14 +643,14 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/kauffrau-kaufmann",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:18:06.823Z",
+      "crawledAt": "2026-12-19T22:41:32.641Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3600",
       "streetAddress": "Thun",
-      "category": "Altro",
+      "category": "admin",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -712,7 +712,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:18:06.823Z",
+      "validThrough": "2027-02-19T22:41:32.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -746,14 +746,14 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/informatikerin-plattformentwicklung",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:18:06.822Z",
+      "crawledAt": "2026-12-19T22:41:32.639Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3600",
       "streetAddress": "Thun",
-      "category": "Altro",
+      "category": "tech",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -797,21 +797,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.033Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 73000,
+      "salaryMax": 124500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 73000,
+          "maxValue": 124500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:18:06.822Z",
+      "validThrough": "2027-02-19T22:41:32.639Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -845,14 +845,14 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/industrie-unterlagsbodenbauerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:18:06.820Z",
+      "crawledAt": "2026-12-19T22:41:32.636Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3600",
       "streetAddress": "Thun",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -892,21 +892,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.033Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:18:06.820Z",
+      "validThrough": "2027-02-19T22:41:32.636Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -940,14 +940,14 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/grundbauerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:18:06.819Z",
+      "crawledAt": "2026-12-19T22:41:32.634Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3600",
       "streetAddress": "Thun",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -993,21 +993,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.031Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:18:06.819Z",
+      "validThrough": "2027-02-19T22:41:32.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1041,14 +1041,14 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/gipserin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:18:06.817Z",
+      "crawledAt": "2026-12-19T22:41:32.631Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3600",
       "streetAddress": "Thun",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1092,21 +1092,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.030Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:18:06.817Z",
+      "validThrough": "2027-02-19T22:41:32.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1140,14 +1140,14 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/bauwerktrennerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:18:06.815Z",
+      "crawledAt": "2026-12-19T22:41:32.628Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3600",
       "streetAddress": "Thun",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1191,21 +1191,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.029Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:18:06.815Z",
+      "validThrough": "2027-02-19T22:41:32.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1239,14 +1239,14 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/baumaschinenmechanikerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:18:06.812Z",
+      "crawledAt": "2026-12-19T22:41:32.624Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3600",
       "streetAddress": "Thun",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1290,21 +1290,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.028Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:18:06.812Z",
+      "validThrough": "2027-02-19T22:41:32.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1338,14 +1338,14 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/abdichterin-abdichter",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:18:06.808Z",
+      "crawledAt": "2026-12-19T22:41:32.620Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3600",
       "streetAddress": "Thun",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1389,21 +1389,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.024Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:18:06.808Z",
+      "validThrough": "2027-02-19T22:41:32.620Z",
       "validThroughSource": "last-observed-window"
     }
   ]

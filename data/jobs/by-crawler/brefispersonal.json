@@ -1,85 +1,1691 @@
 {
   "crawlerKey": "brefispersonal",
-  "assembledAt": "2026-12-06T14:20:12.710Z",
+  "assembledAt": "2026-12-19T22:36:19.031Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
-      "id": "brefispersonal-c97c198a6dcd",
-      "slug": "installatore-installatrice-di-impianti-sanitari-afc-brefis-personal-ag-zurich",
+      "id": "brefispersonal-cf4b00e892ef",
+      "slug": "sanitarinstallateur-in-efz-brefis-personal-ag-zurich",
       "slugByLocale": {
-        "it": "installatore-installatrice-di-impianti-sanitari-afc-brefis-personal-ag-zurich",
-        "en": "plumbing-installer-efz-brefis-personal-ag-zurich",
-        "de": "sanitarinstallateur-in-efz-brefis-personal-ag-zurich",
-        "fr": "installateur-trice-sanitaire-cfc-brefis-personal-ag-zurich"
+        "de": "sanitarinstallateur-in-efz-zurich-brefispersonal-ch",
+        "it": "sanitarinstallateur-in-efz-brefis-personal-ag-zurich",
+        "en": "sanitarinstallateur-in-efz-brefis-personal-ag-zurich",
+        "fr": "sanitarinstallateur-in-efz-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
       "companyKey": "brefispersonal",
       "companyDomain": "brefis.ch",
       "title": "Sanitärinstallateur/in EFZ",
       "titleByLocale": {
-        "it": "Installatore/installatrice di impianti sanitari AFC",
-        "en": "Plumbing installer EFZ",
         "de": "Sanitärinstallateur/in EFZ",
-        "fr": "Installateur/trice sanitaire CFC"
+        "it": "Sanitärinstallateur/in CFC",
+        "en": "Sanitärinstallateur/in EFZ",
+        "fr": "Sanitärinstallateur/in EFZ"
       },
-      "description": "Wir planen und präsentieren, erörtern und umsetzen. Auf eine vertrauensvolle Zusammenarbeit und ein attraktives Arbeitsumfeld für unsere Kandidaten legen wir grossen Wert. Die Bauunternehmung im Raum Zürich möchte sich durch eine fleissige Persönlichkeit verstärken.\nWas Sie tun dürfen:\n- Servicearbeiten an sanitären Anlagen\n- kleine, vorwiegend einfachere Servicearbeiten an Heizungsinstallationen\n- Selbstständiges Durchführen von Sanitärinstallationen auf Umbauten\n- Das Wahrnehmen von bauleitenden Funktionen auf kleineren Neubauten\nDenken Sie, dass Sie die richtige Person für den Job sind? Wir finden es für Sie heraus. Einfach Ihre Unterlagen und Zeugnisse an uns senden und dann kann nichts mehr schiefgehen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "description": "Wir planen und präsentieren, erörtern und umsetzen. Auf eine vertrauensvolle Zusammenarbeit und ein attraktives Arbeitsumfeld für unsere Kandidaten legen wir grossen Wert. Die Bauunternehmung im Raum Zürich möchte sich durch eine fleissige Persönlichkeit verstärken.\nWas Sie tun dürfen:\n- Servicearbeiten an sanitären Anlagen\n- kleine, vorwiegend einfachere Servicearbeiten an Heizungsinstallationen\n- Selbstständiges Durchführen von Sanitärinstallationen auf Umbauten\n- Das Wahrnehmen von bauleitenden Funktionen auf kleineren Neubauten\nWir freuen uns, Sie professionell und tatkräftig bei Ihrer Stellensuche zu unterstützen. Bitte senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
       "descriptionByLocale": {
-        "it": "Organizziamo e presenti, discutiamo e realizziamo. Noi attribuiamo grande importanza ad una cooperazione fiduciosa e ad un ambiente di lavoro attraente per i nostri candidati. La società di costruzione della zona di Zurigo vuole rafforzarsi attraverso una personalità diligente.\nCosa puoi fare:\n- Lavori di servizio su impianti sanitari\n- piccolo, principalmente più semplice lavoro di servizio sugli impianti di riscaldamento\n- Realizzazione indipendente di impianti sanitari sulle conversioni\n- Perceiving funzioni di gestione della costruzione di edifici più piccoli\nPensi di essere la persona giusta per il lavoro? Troveremo una soluzione. Basta inviare i vostri documenti e testimonianze a noi e poi nulla può andare storto.\nNota: Si prega di notare che le domande vengono elaborate per posta, ma non vengono restituite per motivi amministrativi.",
-        "en": "We plan and present, discuss and implement. We attach great importance to a trusting cooperation and an attractive working environment for our candidates. The construction company in the Zurich area wants to strengthen itself through a diligent personality.\nWhat you can do:\n- Service work on sanitary facilities\n- small, mainly simpler service work on heating installations\n- Independent implementation of sanitary installations on conversions\n- Perceiving building management functions on smaller new buildings\nDo you think you are the right person for the job? We'll figure it out for you. Simply send your documents and testimonials to us and then nothing can go wrong.\nNote: Please note that applications are processed by post, but are not returned for administrative reasons.",
-        "de": "Wir planen und präsentieren, erörtern und umsetzen. Auf eine vertrauensvolle Zusammenarbeit und ein attraktives Arbeitsumfeld für unsere Kandidaten legen wir grossen Wert. Die Bauunternehmung im Raum Zürich möchte sich durch eine fleissige Persönlichkeit verstärken.\nWas Sie tun dürfen:\n- Servicearbeiten an sanitären Anlagen\n- kleine, vorwiegend einfachere Servicearbeiten an Heizungsinstallationen\n- Selbstständiges Durchführen von Sanitärinstallationen auf Umbauten\n- Das Wahrnehmen von bauleitenden Funktionen auf kleineren Neubauten\nDenken Sie, dass Sie die richtige Person für den Job sind? Wir finden es für Sie heraus. Einfach Ihre Unterlagen und Zeugnisse an uns senden und dann kann nichts mehr schiefgehen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
-        "fr": "Nous planifions et présentons, discutons et mettons en œuvre. Nous attachons une grande importance à une coopération confiante et à un environnement de travail attrayant pour nos candidats. La société de construction de la région de Zurich veut se renforcer par une personnalité diligente.\nCe que vous pouvez faire:\n- Travaux de services relatifs aux installations sanitaires\n- petits travaux de service principalement plus simples sur les installations de chauffage\n- Mise en œuvre indépendante des installations sanitaires sur les conversions\n- Percevoir les fonctions de gestion des bâtiments sur les nouveaux bâtiments plus petits\nPensez-vous que vous êtes la bonne personne pour le travail? Nous allons le trouver pour vous. Il suffit de nous envoyer vos documents et témoignages et alors rien ne peut se passer mal.\nRemarque : Veuillez noter que les demandes sont traitées par la poste, mais ne sont pas retournées pour des raisons administratives."
+        "de": "Wir planen und präsentieren, erörtern und umsetzen. Auf eine vertrauensvolle Zusammenarbeit und ein attraktives Arbeitsumfeld für unsere Kandidaten legen wir grossen Wert. Die Bauunternehmung im Raum Zürich möchte sich durch eine fleissige Persönlichkeit verstärken.\nWas Sie tun dürfen:\n- Servicearbeiten an sanitären Anlagen\n- kleine, vorwiegend einfachere Servicearbeiten an Heizungsinstallationen\n- Selbstständiges Durchführen von Sanitärinstallationen auf Umbauten\n- Das Wahrnehmen von bauleitenden Funktionen auf kleineren Neubauten\nWir freuen uns, Sie professionell und tatkräftig bei Ihrer Stellensuche zu unterstützen. Bitte senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Wir planen und präsentieren, erörtern und umsetzen. Auf eine vertrauensvolle Zusammenarbeit und ein attraktives Arbeitsumfeld für unsere Kandidaten legen wir grossen Wert. Die Bauunternehmung im Raum Zürich möchte sich durch eine fleissige Persönlichkeit verstärken.\nWas Sie tun dürfen:\n- Servicearbeiten an sanitären Anlagen\n- kleine, vorwiegend einfachere Servicearbeiten an Heizungsinstallationen\n- Selbstständiges Durchführen von Sanitärinstallationen auf Umbauten\n- Das Wahrnehmen von bauleitenden Funktionen auf kleineren Neubauten\nWir freuen uns, Sie professionell und tatkräftig bei Ihrer Stellensuche zu unterstützen. Bitte senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Wir planen und präsentieren, erörtern und umsetzen. Auf eine vertrauensvolle Zusammenarbeit und ein attraktives Arbeitsumfeld für unsere Kandidaten legen wir grossen Wert. Die Bauunternehmung im Raum Zürich möchte sich durch eine fleissige Persönlichkeit verstärken.\nWas Sie tun dürfen:\n- Servicearbeiten an sanitären Anlagen\n- kleine, vorwiegend einfachere Servicearbeiten an Heizungsinstallationen\n- Selbstständiges Durchführen von Sanitärinstallationen auf Umbauten\n- Das Wahrnehmen von bauleitenden Funktionen auf kleineren Neubauten\nWir freuen uns, Sie professionell und tatkräftig bei Ihrer Stellensuche zu unterstützen. Bitte senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Wir planen und präsentieren, erörtern und umsetzen. Auf eine vertrauensvolle Zusammenarbeit und ein attraktives Arbeitsumfeld für unsere Kandidaten legen wir grossen Wert. Die Bauunternehmung im Raum Zürich möchte sich durch eine fleissige Persönlichkeit verstärken.\nWas Sie tun dürfen:\n- Servicearbeiten an sanitären Anlagen\n- kleine, vorwiegend einfachere Servicearbeiten an Heizungsinstallationen\n- Selbstständiges Durchführen von Sanitärinstallationen auf Umbauten\n- Das Wahrnehmen von bauleitenden Funktionen auf kleineren Neubauten\nWir freuen uns, Sie professionell und tatkräftig bei Ihrer Stellensuche zu unterstützen. Bitte senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
       },
       "location": "Zürich",
       "canton": "ZH",
-      "url": "https://brefis.ch/Vacancyboard/Detail/46132",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46037",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-10-20T09:36:25.650Z",
+      "crawledAt": "2026-12-19T22:35:09.355Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8001",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
       "sector": "Altro",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-07-12",
-      "postedDate": "2026-07-12",
+      "datePosted": "2026-05-04",
+      "postedDate": "2026-05-04",
       "postingDateSource": "reported",
-      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46132",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46037",
       "requirements": [],
-      "requirementsByLocale": {},
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
       "previousSlugs": [
         "installatore-sanitario-edc-brefis-personal-ag-zurich",
         "edc-sanitary-installer-brefis-personal-ag-zurich",
         "edc-installateur-sanitaire-brefis-personal-ag-zurich",
-        "sanitarinstallateur-in-efz-zurich-brefispersonal-ch",
         "sanitarinstallateur-in-efz-brefis-personal-ag-zurich",
-        "sanitarinstallateur-in-cfc-brefis-personal-ag-zurich"
+        "sanitarinstallateur-in-cfc-brefis-personal-ag-zurich",
+        "installatore-installatrice-di-impianti-sanitari-afc-brefis-personal-ag-zurich",
+        "plumbing-installer-efz-brefis-personal-ag-zurich",
+        "installateur-trice-sanitaire-cfc-brefis-personal-ag-zurich",
+        "sanitarinstallateur-in-efz-zurich-brefispersonal-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "installatore-sanitario-edc-brefis-personal-ag-zurich",
-          "sanitarinstallateur-in-efz-zurich-brefispersonal-ch",
-          "sanitarinstallateur-in-efz-brefis-personal-ag-zurich",
-          "sanitarinstallateur-in-cfc-brefis-personal-ag-zurich"
+          "sanitarinstallateur-in-cfc-brefis-personal-ag-zurich",
+          "installatore-installatrice-di-impianti-sanitari-afc-brefis-personal-ag-zurich",
+          "sanitarinstallateur-in-efz-zurich-brefispersonal-ch"
         ],
         "en": [
           "edc-sanitary-installer-brefis-personal-ag-zurich",
+          "plumbing-installer-efz-brefis-personal-ag-zurich"
+        ],
+        "de": [
           "sanitarinstallateur-in-efz-brefis-personal-ag-zurich"
         ],
         "fr": [
           "edc-installateur-sanitaire-brefis-personal-ag-zurich",
-          "sanitarinstallateur-in-efz-brefis-personal-ag-zurich"
-        ],
-        "de": [
-          "sanitarinstallateur-in-efz-zurich-brefispersonal-ch"
+          "installateur-trice-sanitaire-cfc-brefis-personal-ag-zurich"
         ]
       },
-      "firstSeenAt": "2026-09-27T05:22:20.051Z",
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.355Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-27T05:22:20.051Z"
+    },
+    {
+      "id": "brefispersonal-82665d3df7a7",
+      "slug": "sanitarmonteur-in-gelernt-zh-brefispersonal-ch",
+      "slugByLocale": {
+        "de": "sanitarmonteur-in-gelernt-zh-brefispersonal-ch",
+        "it": "sanitarmonteur-in-gelernt-zh-brefispersonal-ch",
+        "en": "sanitarmonteur-in-gelernt-zh-brefispersonal-ch",
+        "fr": "sanitarmonteur-in-gelernt-zh-brefispersonal-ch"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Sanitärmonteur/in gelernt",
+      "titleByLocale": {
+        "de": "Sanitärmonteur/in gelernt",
+        "it": "Sanitärmonteur/in gelernt",
+        "en": "Sanitärmonteur/in gelernt",
+        "fr": "Sanitärmonteur/in gelernt"
+      },
+      "description": "Es ist unser Ziel, jeden Tag noch besser zu werden. Besser für unsere Auftraggeber, für Mitarbeitende – und natürlich für Sie. Für die Region Zürich suchen wir ab sofort eine/n engagierte/n Sanitärmonteur/in gelernt Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in rund um die Sanitärinstallationen, Beheizung und Klimatisierung in Gebäuden aller Art\n- Sie sorgen für moderne Technik im Heizungs- und Lüftungssystem, eine funktionale Badgestaltung und die optimale Trinkwasserversorgung\n- Vor der eigentlichen Ausführung planen Sie einzelne Arbeitsschritte\n- Sie verschaffen sich vor Ort bei den Kunden einen Überblick über die notwendigen Arbeiten, bevor Sie anfangen\nBitte rufen Sie uns unverbindlich an oder senden Sie uns Ihr CV per E-Mail.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Es ist unser Ziel, jeden Tag noch besser zu werden. Besser für unsere Auftraggeber, für Mitarbeitende – und natürlich für Sie. Für die Region Zürich suchen wir ab sofort eine/n engagierte/n Sanitärmonteur/in gelernt Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in rund um die Sanitärinstallationen, Beheizung und Klimatisierung in Gebäuden aller Art\n- Sie sorgen für moderne Technik im Heizungs- und Lüftungssystem, eine funktionale Badgestaltung und die optimale Trinkwasserversorgung\n- Vor der eigentlichen Ausführung planen Sie einzelne Arbeitsschritte\n- Sie verschaffen sich vor Ort bei den Kunden einen Überblick über die notwendigen Arbeiten, bevor Sie anfangen\nBitte rufen Sie uns unverbindlich an oder senden Sie uns Ihr CV per E-Mail.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Es ist unser Ziel, jeden Tag noch besser zu werden. Besser für unsere Auftraggeber, für Mitarbeitende – und natürlich für Sie. Für die Region Zürich suchen wir ab sofort eine/n engagierte/n Sanitärmonteur/in gelernt Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in rund um die Sanitärinstallationen, Beheizung und Klimatisierung in Gebäuden aller Art\n- Sie sorgen für moderne Technik im Heizungs- und Lüftungssystem, eine funktionale Badgestaltung und die optimale Trinkwasserversorgung\n- Vor der eigentlichen Ausführung planen Sie einzelne Arbeitsschritte\n- Sie verschaffen sich vor Ort bei den Kunden einen Überblick über die notwendigen Arbeiten, bevor Sie anfangen\nBitte rufen Sie uns unverbindlich an oder senden Sie uns Ihr CV per E-Mail.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Es ist unser Ziel, jeden Tag noch besser zu werden. Besser für unsere Auftraggeber, für Mitarbeitende – und natürlich für Sie. Für die Region Zürich suchen wir ab sofort eine/n engagierte/n Sanitärmonteur/in gelernt Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in rund um die Sanitärinstallationen, Beheizung und Klimatisierung in Gebäuden aller Art\n- Sie sorgen für moderne Technik im Heizungs- und Lüftungssystem, eine funktionale Badgestaltung und die optimale Trinkwasserversorgung\n- Vor der eigentlichen Ausführung planen Sie einzelne Arbeitsschritte\n- Sie verschaffen sich vor Ort bei den Kunden einen Überblick über die notwendigen Arbeiten, bevor Sie anfangen\nBitte rufen Sie uns unverbindlich an oder senden Sie uns Ihr CV per E-Mail.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Es ist unser Ziel, jeden Tag noch besser zu werden. Besser für unsere Auftraggeber, für Mitarbeitende – und natürlich für Sie. Für die Region Zürich suchen wir ab sofort eine/n engagierte/n Sanitärmonteur/in gelernt Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in rund um die Sanitärinstallationen, Beheizung und Klimatisierung in Gebäuden aller Art\n- Sie sorgen für moderne Technik im Heizungs- und Lüftungssystem, eine funktionale Badgestaltung und die optimale Trinkwasserversorgung\n- Vor der eigentlichen Ausführung planen Sie einzelne Arbeitsschritte\n- Sie verschaffen sich vor Ort bei den Kunden einen Überblick über die notwendigen Arbeiten, bevor Sie anfangen\nBitte rufen Sie uns unverbindlich an oder senden Sie uns Ihr CV per E-Mail.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "ZH",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46038",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.354Z",
+      "addressLocality": "ZH",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8902",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-04-27",
+      "postedDate": "2026-04-27",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46038",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "ZH",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.354Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T22:35:09.354Z"
+    },
+    {
+      "id": "brefispersonal-befdb12788c6",
+      "slug": "heizungsmonteur-in-gelernt-brefis-personal-ag-zh",
+      "slugByLocale": {
+        "de": "heizungsmonteur-in-gelernt-zh-brefispersonal-ch",
+        "it": "heizungsmonteur-in-gelernt-brefis-personal-ag-zh",
+        "en": "heizungsmonteur-in-gelernt-brefis-personal-ag-zh",
+        "fr": "heizungsmonteur-in-gelernt-brefis-personal-ag-zh"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Heizungsmonteur/in gelernt",
+      "titleByLocale": {
+        "de": "Heizungsmonteur/in gelernt",
+        "it": "Heizungsmonteur/in gelernt",
+        "en": "Heizungsmonteur/in gelernt",
+        "fr": "Heizungsmonteur/in gelernt"
+      },
+      "description": "Unser Klient ist von Erfolg gekrönt, weil er stets mit der Zeit geht. Bei ihm haben Sie die Möglichkeit, sich als Heizungsmonteur/in gelernt zu positionieren. Die Temporäranstellung ist ab sofort zu besetzen.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in, wenn es um die Beheizung und Klimatisierung in Gebäuden aller Art geht\n- Mit handgeführten und stationären Maschinen und Werkzeugen sägen Sie die Rohre aus Metall und Kunststoff gemäss den Skizzen zu\n- Damit ein geschlossener Kreislauf entstehen kann, schweissen Sie die einzelnen Rohrteile zusammen\n- Die Absperr- und Druckregler-Armaturen bauen Sie auch ein\n- Am Schluss wird die Funktion der gesamten Anlage kontrolliert\nWenn Sie unser Stellenangebot anspricht, freuen wir uns auf Ihre vollständige Bewerbung. Eine rasche Zusendung Ihres Lebenslaufes via E-Mail ist erwünscht.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Unser Klient ist von Erfolg gekrönt, weil er stets mit der Zeit geht. Bei ihm haben Sie die Möglichkeit, sich als Heizungsmonteur/in gelernt zu positionieren. Die Temporäranstellung ist ab sofort zu besetzen.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in, wenn es um die Beheizung und Klimatisierung in Gebäuden aller Art geht\n- Mit handgeführten und stationären Maschinen und Werkzeugen sägen Sie die Rohre aus Metall und Kunststoff gemäss den Skizzen zu\n- Damit ein geschlossener Kreislauf entstehen kann, schweissen Sie die einzelnen Rohrteile zusammen\n- Die Absperr- und Druckregler-Armaturen bauen Sie auch ein\n- Am Schluss wird die Funktion der gesamten Anlage kontrolliert\nWenn Sie unser Stellenangebot anspricht, freuen wir uns auf Ihre vollständige Bewerbung. Eine rasche Zusendung Ihres Lebenslaufes via E-Mail ist erwünscht.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Unser Klient ist von Erfolg gekrönt, weil er stets mit der Zeit geht. Bei ihm haben Sie die Möglichkeit, sich als Heizungsmonteur/in gelernt zu positionieren. Die Temporäranstellung ist ab sofort zu besetzen.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in, wenn es um die Beheizung und Klimatisierung in Gebäuden aller Art geht\n- Mit handgeführten und stationären Maschinen und Werkzeugen sägen Sie die Rohre aus Metall und Kunststoff gemäss den Skizzen zu\n- Damit ein geschlossener Kreislauf entstehen kann, schweissen Sie die einzelnen Rohrteile zusammen\n- Die Absperr- und Druckregler-Armaturen bauen Sie auch ein\n- Am Schluss wird die Funktion der gesamten Anlage kontrolliert\nWenn Sie unser Stellenangebot anspricht, freuen wir uns auf Ihre vollständige Bewerbung. Eine rasche Zusendung Ihres Lebenslaufes via E-Mail ist erwünscht.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Unser Klient ist von Erfolg gekrönt, weil er stets mit der Zeit geht. Bei ihm haben Sie die Möglichkeit, sich als Heizungsmonteur/in gelernt zu positionieren. Die Temporäranstellung ist ab sofort zu besetzen.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in, wenn es um die Beheizung und Klimatisierung in Gebäuden aller Art geht\n- Mit handgeführten und stationären Maschinen und Werkzeugen sägen Sie die Rohre aus Metall und Kunststoff gemäss den Skizzen zu\n- Damit ein geschlossener Kreislauf entstehen kann, schweissen Sie die einzelnen Rohrteile zusammen\n- Die Absperr- und Druckregler-Armaturen bauen Sie auch ein\n- Am Schluss wird die Funktion der gesamten Anlage kontrolliert\nWenn Sie unser Stellenangebot anspricht, freuen wir uns auf Ihre vollständige Bewerbung. Eine rasche Zusendung Ihres Lebenslaufes via E-Mail ist erwünscht.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Unser Klient ist von Erfolg gekrönt, weil er stets mit der Zeit geht. Bei ihm haben Sie die Möglichkeit, sich als Heizungsmonteur/in gelernt zu positionieren. Die Temporäranstellung ist ab sofort zu besetzen.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in, wenn es um die Beheizung und Klimatisierung in Gebäuden aller Art geht\n- Mit handgeführten und stationären Maschinen und Werkzeugen sägen Sie die Rohre aus Metall und Kunststoff gemäss den Skizzen zu\n- Damit ein geschlossener Kreislauf entstehen kann, schweissen Sie die einzelnen Rohrteile zusammen\n- Die Absperr- und Druckregler-Armaturen bauen Sie auch ein\n- Am Schluss wird die Funktion der gesamten Anlage kontrolliert\nWenn Sie unser Stellenangebot anspricht, freuen wir uns auf Ihre vollständige Bewerbung. Eine rasche Zusendung Ihres Lebenslaufes via E-Mail ist erwünscht.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "ZH",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46040",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.353Z",
+      "addressLocality": "ZH",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8902",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-05-14",
+      "postedDate": "2026-05-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46040",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "heizungsmonteur-in-gelernt-zh-brefispersonal-ch"
+        ]
+      },
+      "previousSlugs": [
+        "heizungsmonteur-in-gelernt-zh-brefispersonal-ch"
+      ],
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "ZH",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.353Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T22:35:09.353Z"
+    },
+    {
+      "id": "brefispersonal-ecfb349f8b4a",
+      "slug": "sanitarinstallateur-in-efz-brefis-personal-ag-zh",
+      "slugByLocale": {
+        "de": "sanitarinstallateur-in-efz-zh-brefispersonal-ch",
+        "it": "sanitarinstallateur-in-efz-brefis-personal-ag-zh",
+        "en": "sanitarinstallateur-in-efz-brefis-personal-ag-zh",
+        "fr": "sanitarinstallateur-in-efz-brefis-personal-ag-zh"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Sanitärinstallateur/in EFZ",
+      "titleByLocale": {
+        "de": "Sanitärinstallateur/in EFZ",
+        "it": "Sanitärinstallateur/in CFC",
+        "en": "Sanitärinstallateur/in EFZ",
+        "fr": "Sanitärinstallateur/in EFZ"
+      },
+      "description": "Wollen Sie als ambitionierte dynamische Persönlichkeit weiterkommen? Hier haben Sie die Chance dazu! Unser Kunde ist ein sehr erfolgreiches und führendes Unternehmen auf dem Platz Bau und Industrie. Er überzeugt durch seine unabhängige Transparenz und Nachhaltigkeit – ein verlässlicher langfristiger Partner! Zur Verstärkung suchen wir deshalb ab sofort eine/n offene/n und gewinnende/n Sanitärinstallateur/in EFZ zur Temporäranstellung.\nWas Sie tun dürfen:\n- Servicearbeiten an sanitären Anlagen\n- kleine, vorwiegend einfachere Servicearbeiten an Heizungsinstallationen\n- Selbstständiges Durchführen von Sanitärinstallationen auf Umbauten\n- Das Wahrnehmen von bauleitenden Funktionen auf kleineren Neubauten\nDenken Sie, dass Sie die richtige Person für den Job sind? Wir finden es für Sie heraus. Einfach Ihre Unterlagen und Zeugnisse an uns senden und dann kann nichts mehr schiefgehen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Wollen Sie als ambitionierte dynamische Persönlichkeit weiterkommen? Hier haben Sie die Chance dazu! Unser Kunde ist ein sehr erfolgreiches und führendes Unternehmen auf dem Platz Bau und Industrie. Er überzeugt durch seine unabhängige Transparenz und Nachhaltigkeit – ein verlässlicher langfristiger Partner! Zur Verstärkung suchen wir deshalb ab sofort eine/n offene/n und gewinnende/n Sanitärinstallateur/in EFZ zur Temporäranstellung.\nWas Sie tun dürfen:\n- Servicearbeiten an sanitären Anlagen\n- kleine, vorwiegend einfachere Servicearbeiten an Heizungsinstallationen\n- Selbstständiges Durchführen von Sanitärinstallationen auf Umbauten\n- Das Wahrnehmen von bauleitenden Funktionen auf kleineren Neubauten\nDenken Sie, dass Sie die richtige Person für den Job sind? Wir finden es für Sie heraus. Einfach Ihre Unterlagen und Zeugnisse an uns senden und dann kann nichts mehr schiefgehen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Wollen Sie als ambitionierte dynamische Persönlichkeit weiterkommen? Hier haben Sie die Chance dazu! Unser Kunde ist ein sehr erfolgreiches und führendes Unternehmen auf dem Platz Bau und Industrie. Er überzeugt durch seine unabhängige Transparenz und Nachhaltigkeit – ein verlässlicher langfristiger Partner! Zur Verstärkung suchen wir deshalb ab sofort eine/n offene/n und gewinnende/n Sanitärinstallateur/in EFZ zur Temporäranstellung.\nWas Sie tun dürfen:\n- Servicearbeiten an sanitären Anlagen\n- kleine, vorwiegend einfachere Servicearbeiten an Heizungsinstallationen\n- Selbstständiges Durchführen von Sanitärinstallationen auf Umbauten\n- Das Wahrnehmen von bauleitenden Funktionen auf kleineren Neubauten\nDenken Sie, dass Sie die richtige Person für den Job sind? Wir finden es für Sie heraus. Einfach Ihre Unterlagen und Zeugnisse an uns senden und dann kann nichts mehr schiefgehen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Wollen Sie als ambitionierte dynamische Persönlichkeit weiterkommen? Hier haben Sie die Chance dazu! Unser Kunde ist ein sehr erfolgreiches und führendes Unternehmen auf dem Platz Bau und Industrie. Er überzeugt durch seine unabhängige Transparenz und Nachhaltigkeit – ein verlässlicher langfristiger Partner! Zur Verstärkung suchen wir deshalb ab sofort eine/n offene/n und gewinnende/n Sanitärinstallateur/in EFZ zur Temporäranstellung.\nWas Sie tun dürfen:\n- Servicearbeiten an sanitären Anlagen\n- kleine, vorwiegend einfachere Servicearbeiten an Heizungsinstallationen\n- Selbstständiges Durchführen von Sanitärinstallationen auf Umbauten\n- Das Wahrnehmen von bauleitenden Funktionen auf kleineren Neubauten\nDenken Sie, dass Sie die richtige Person für den Job sind? Wir finden es für Sie heraus. Einfach Ihre Unterlagen und Zeugnisse an uns senden und dann kann nichts mehr schiefgehen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Wollen Sie als ambitionierte dynamische Persönlichkeit weiterkommen? Hier haben Sie die Chance dazu! Unser Kunde ist ein sehr erfolgreiches und führendes Unternehmen auf dem Platz Bau und Industrie. Er überzeugt durch seine unabhängige Transparenz und Nachhaltigkeit – ein verlässlicher langfristiger Partner! Zur Verstärkung suchen wir deshalb ab sofort eine/n offene/n und gewinnende/n Sanitärinstallateur/in EFZ zur Temporäranstellung.\nWas Sie tun dürfen:\n- Servicearbeiten an sanitären Anlagen\n- kleine, vorwiegend einfachere Servicearbeiten an Heizungsinstallationen\n- Selbstständiges Durchführen von Sanitärinstallationen auf Umbauten\n- Das Wahrnehmen von bauleitenden Funktionen auf kleineren Neubauten\nDenken Sie, dass Sie die richtige Person für den Job sind? Wir finden es für Sie heraus. Einfach Ihre Unterlagen und Zeugnisse an uns senden und dann kann nichts mehr schiefgehen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "ZH",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46041",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.352Z",
+      "addressLocality": "ZH",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8207",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-05-03",
+      "postedDate": "2026-05-03",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46041",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "sanitarinstallateur-in-efz-zh-brefispersonal-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sanitarinstallateur-in-efz-zh-brefispersonal-ch"
+      ],
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "ZH",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.352Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-27T05:22:20.064Z"
+    },
+    {
+      "id": "brefispersonal-c7fd7a6fc047",
+      "slug": "heizungsinstallateur-in-efz-brefis-personal-ag-zh",
+      "slugByLocale": {
+        "de": "heizungsinstallateur-in-efz-zh-brefispersonal-ch",
+        "it": "heizungsinstallateur-in-efz-brefis-personal-ag-zh",
+        "en": "heizungsinstallateur-in-efz-brefis-personal-ag-zh",
+        "fr": "heizungsinstallateur-in-efz-brefis-personal-ag-zh"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Heizungsinstallateur/in EFZ",
+      "titleByLocale": {
+        "de": "Heizungsinstallateur/in EFZ",
+        "it": "Heizungsinstallateur/in CFC",
+        "en": "Heizungsinstallateur/in EFZ",
+        "fr": "Heizungsinstallateur/in EFZ"
+      },
+      "description": "Unsere Mitarbeiter engagieren sich voll und mit grosser Leidenschaft dafür, dass unser Erfolg auch Ihr Erfolg ist. Wollen Sie auch in diesem Umfeld von menschlichen und fachlichen Spitzenleistungen mitwirken? In einem eingespielten Team als kompetente/r Heizungsinstallateur/in EFZ tragen Sie grosse Verantwortung.\nIhre Aufgaben umfassen:\n- Montierung der verschiedenen Arten von Heizsystemen\n- Verlegung der Leitungen für Warm- oder Kühlwasser direkt auf der Baustelle\n- Dämmung des Leitungssystems gegen Wärmeverlust\n- Wartung, Reparatur und Sanierung von allen Anlagen\n- Administrative Arbeiten\nSie sind genau die richtige Person, die wir suchen. Lassen Sie uns am Erfolg teilhaben, den Sie für uns leisten. Bewerben Sie sich am besten schon jetzt. Dafür benötigen wir aber Ihre kompletten Unterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Unsere Mitarbeiter engagieren sich voll und mit grosser Leidenschaft dafür, dass unser Erfolg auch Ihr Erfolg ist. Wollen Sie auch in diesem Umfeld von menschlichen und fachlichen Spitzenleistungen mitwirken? In einem eingespielten Team als kompetente/r Heizungsinstallateur/in EFZ tragen Sie grosse Verantwortung.\nIhre Aufgaben umfassen:\n- Montierung der verschiedenen Arten von Heizsystemen\n- Verlegung der Leitungen für Warm- oder Kühlwasser direkt auf der Baustelle\n- Dämmung des Leitungssystems gegen Wärmeverlust\n- Wartung, Reparatur und Sanierung von allen Anlagen\n- Administrative Arbeiten\nSie sind genau die richtige Person, die wir suchen. Lassen Sie uns am Erfolg teilhaben, den Sie für uns leisten. Bewerben Sie sich am besten schon jetzt. Dafür benötigen wir aber Ihre kompletten Unterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Unsere Mitarbeiter engagieren sich voll und mit grosser Leidenschaft dafür, dass unser Erfolg auch Ihr Erfolg ist. Wollen Sie auch in diesem Umfeld von menschlichen und fachlichen Spitzenleistungen mitwirken? In einem eingespielten Team als kompetente/r Heizungsinstallateur/in EFZ tragen Sie grosse Verantwortung.\nIhre Aufgaben umfassen:\n- Montierung der verschiedenen Arten von Heizsystemen\n- Verlegung der Leitungen für Warm- oder Kühlwasser direkt auf der Baustelle\n- Dämmung des Leitungssystems gegen Wärmeverlust\n- Wartung, Reparatur und Sanierung von allen Anlagen\n- Administrative Arbeiten\nSie sind genau die richtige Person, die wir suchen. Lassen Sie uns am Erfolg teilhaben, den Sie für uns leisten. Bewerben Sie sich am besten schon jetzt. Dafür benötigen wir aber Ihre kompletten Unterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Unsere Mitarbeiter engagieren sich voll und mit grosser Leidenschaft dafür, dass unser Erfolg auch Ihr Erfolg ist. Wollen Sie auch in diesem Umfeld von menschlichen und fachlichen Spitzenleistungen mitwirken? In einem eingespielten Team als kompetente/r Heizungsinstallateur/in EFZ tragen Sie grosse Verantwortung.\nIhre Aufgaben umfassen:\n- Montierung der verschiedenen Arten von Heizsystemen\n- Verlegung der Leitungen für Warm- oder Kühlwasser direkt auf der Baustelle\n- Dämmung des Leitungssystems gegen Wärmeverlust\n- Wartung, Reparatur und Sanierung von allen Anlagen\n- Administrative Arbeiten\nSie sind genau die richtige Person, die wir suchen. Lassen Sie uns am Erfolg teilhaben, den Sie für uns leisten. Bewerben Sie sich am besten schon jetzt. Dafür benötigen wir aber Ihre kompletten Unterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Unsere Mitarbeiter engagieren sich voll und mit grosser Leidenschaft dafür, dass unser Erfolg auch Ihr Erfolg ist. Wollen Sie auch in diesem Umfeld von menschlichen und fachlichen Spitzenleistungen mitwirken? In einem eingespielten Team als kompetente/r Heizungsinstallateur/in EFZ tragen Sie grosse Verantwortung.\nIhre Aufgaben umfassen:\n- Montierung der verschiedenen Arten von Heizsystemen\n- Verlegung der Leitungen für Warm- oder Kühlwasser direkt auf der Baustelle\n- Dämmung des Leitungssystems gegen Wärmeverlust\n- Wartung, Reparatur und Sanierung von allen Anlagen\n- Administrative Arbeiten\nSie sind genau die richtige Person, die wir suchen. Lassen Sie uns am Erfolg teilhaben, den Sie für uns leisten. Bewerben Sie sich am besten schon jetzt. Dafür benötigen wir aber Ihre kompletten Unterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "ZH",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46047",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.346Z",
+      "addressLocality": "ZH",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8488",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-05-03",
+      "postedDate": "2026-05-03",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46047",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "heizungsinstallateur-in-efz-zh-brefispersonal-ch"
+        ]
+      },
+      "previousSlugs": [
+        "heizungsinstallateur-in-efz-zh-brefispersonal-ch"
+      ],
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "ZH",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.346Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T22:35:09.346Z"
+    },
+    {
+      "id": "brefispersonal-02a60fea8ebb",
+      "slug": "heizungsinstallateur-in-efz-brefis-personal-ag-zurich",
+      "slugByLocale": {
+        "de": "heizungsinstallateur-in-efz-zurich-brefispersonal-ch",
+        "it": "heizungsinstallateur-in-efz-brefis-personal-ag-zurich",
+        "en": "heizungsinstallateur-in-efz-brefis-personal-ag-zurich",
+        "fr": "heizungsinstallateur-in-efz-brefis-personal-ag-zurich"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Heizungsinstallateur/in EFZ",
+      "titleByLocale": {
+        "de": "Heizungsinstallateur/in EFZ",
+        "it": "Heizungsinstallateur/in CFC",
+        "en": "Heizungsinstallateur/in EFZ",
+        "fr": "Heizungsinstallateur/in EFZ"
+      },
+      "description": "Wenn Sie eine Arbeit suchen oder einfach mit Ihrem Arbeitsumfeld unzufrieden sind, dann melden Sie sich doch bei uns. Wir suchen für unseren Auftraggeber im Grossraum Zürich eine/n gelernte/n Heizungsinstallateur/in EFZ zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in, wenn es um die Beheizung und Klimatisierung in Gebäuden aller Art geht\n- Mit handgeführten und stationären Maschinen und Werkzeugen sägen Sie die Rohre aus Metall und Kunststoff gemäss den Skizzen zu\n- Damit ein geschlossener Kreislauf entstehen kann, schweissen Sie die einzelnen Rohrteile zusammen\n- Die Absperr- und Druckregler-Armaturen bauen Sie auch ein\n- Am Schluss wird die Funktion der gesamten Anlage kontrolliert\nWir helfen dort, wo es am meisten benötigt wird. Wir sind die unterstützende Kraft. Nehmen Sie einfach den Kontakt mit uns auf und lassen Sie sich von uns beraten. Wir freuen uns auf Ihre Bewerbung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Wenn Sie eine Arbeit suchen oder einfach mit Ihrem Arbeitsumfeld unzufrieden sind, dann melden Sie sich doch bei uns. Wir suchen für unseren Auftraggeber im Grossraum Zürich eine/n gelernte/n Heizungsinstallateur/in EFZ zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in, wenn es um die Beheizung und Klimatisierung in Gebäuden aller Art geht\n- Mit handgeführten und stationären Maschinen und Werkzeugen sägen Sie die Rohre aus Metall und Kunststoff gemäss den Skizzen zu\n- Damit ein geschlossener Kreislauf entstehen kann, schweissen Sie die einzelnen Rohrteile zusammen\n- Die Absperr- und Druckregler-Armaturen bauen Sie auch ein\n- Am Schluss wird die Funktion der gesamten Anlage kontrolliert\nWir helfen dort, wo es am meisten benötigt wird. Wir sind die unterstützende Kraft. Nehmen Sie einfach den Kontakt mit uns auf und lassen Sie sich von uns beraten. Wir freuen uns auf Ihre Bewerbung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Wenn Sie eine Arbeit suchen oder einfach mit Ihrem Arbeitsumfeld unzufrieden sind, dann melden Sie sich doch bei uns. Wir suchen für unseren Auftraggeber im Grossraum Zürich eine/n gelernte/n Heizungsinstallateur/in EFZ zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in, wenn es um die Beheizung und Klimatisierung in Gebäuden aller Art geht\n- Mit handgeführten und stationären Maschinen und Werkzeugen sägen Sie die Rohre aus Metall und Kunststoff gemäss den Skizzen zu\n- Damit ein geschlossener Kreislauf entstehen kann, schweissen Sie die einzelnen Rohrteile zusammen\n- Die Absperr- und Druckregler-Armaturen bauen Sie auch ein\n- Am Schluss wird die Funktion der gesamten Anlage kontrolliert\nWir helfen dort, wo es am meisten benötigt wird. Wir sind die unterstützende Kraft. Nehmen Sie einfach den Kontakt mit uns auf und lassen Sie sich von uns beraten. Wir freuen uns auf Ihre Bewerbung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Wenn Sie eine Arbeit suchen oder einfach mit Ihrem Arbeitsumfeld unzufrieden sind, dann melden Sie sich doch bei uns. Wir suchen für unseren Auftraggeber im Grossraum Zürich eine/n gelernte/n Heizungsinstallateur/in EFZ zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in, wenn es um die Beheizung und Klimatisierung in Gebäuden aller Art geht\n- Mit handgeführten und stationären Maschinen und Werkzeugen sägen Sie die Rohre aus Metall und Kunststoff gemäss den Skizzen zu\n- Damit ein geschlossener Kreislauf entstehen kann, schweissen Sie die einzelnen Rohrteile zusammen\n- Die Absperr- und Druckregler-Armaturen bauen Sie auch ein\n- Am Schluss wird die Funktion der gesamten Anlage kontrolliert\nWir helfen dort, wo es am meisten benötigt wird. Wir sind die unterstützende Kraft. Nehmen Sie einfach den Kontakt mit uns auf und lassen Sie sich von uns beraten. Wir freuen uns auf Ihre Bewerbung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Wenn Sie eine Arbeit suchen oder einfach mit Ihrem Arbeitsumfeld unzufrieden sind, dann melden Sie sich doch bei uns. Wir suchen für unseren Auftraggeber im Grossraum Zürich eine/n gelernte/n Heizungsinstallateur/in EFZ zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie sind der/die Expert/in, wenn es um die Beheizung und Klimatisierung in Gebäuden aller Art geht\n- Mit handgeführten und stationären Maschinen und Werkzeugen sägen Sie die Rohre aus Metall und Kunststoff gemäss den Skizzen zu\n- Damit ein geschlossener Kreislauf entstehen kann, schweissen Sie die einzelnen Rohrteile zusammen\n- Die Absperr- und Druckregler-Armaturen bauen Sie auch ein\n- Am Schluss wird die Funktion der gesamten Anlage kontrolliert\nWir helfen dort, wo es am meisten benötigt wird. Wir sind die unterstützende Kraft. Nehmen Sie einfach den Kontakt mit uns auf und lassen Sie sich von uns beraten. Wir freuen uns auf Ihre Bewerbung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46048",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.345Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-05-04",
+      "postedDate": "2026-05-04",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46048",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "heizungsinstallateur-in-efz-zurich-brefispersonal-ch"
+        ]
+      },
+      "previousSlugs": [
+        "heizungsinstallateur-in-efz-zurich-brefispersonal-ch"
+      ],
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.345Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-27T05:22:20.063Z"
+    },
+    {
+      "id": "brefispersonal-56933f19239e",
+      "slug": "elektromonteur-in-gelernt-zh-brefispersonal-ch",
+      "slugByLocale": {
+        "de": "elektromonteur-in-gelernt-zh-brefispersonal-ch",
+        "it": "elektromonteur-in-gelernt-zh-brefispersonal-ch",
+        "en": "elektromonteur-in-gelernt-zh-brefispersonal-ch",
+        "fr": "elektromonteur-in-gelernt-zh-brefispersonal-ch"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Elektromonteur/in gelernt",
+      "titleByLocale": {
+        "de": "Elektromonteur/in gelernt",
+        "it": "Elektromonteur/in gelernt",
+        "en": "Elektromonteur/in gelernt",
+        "fr": "Elektromonteur/in gelernt"
+      },
+      "description": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Elektromonteur/in gelernt Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie programmieren, bedienen und unterhalten selbständig verschiedene Anlagen und Maschinen, helfen bei der Entwicklung von Steuerungen mit und führen elektrische Prüfungen und Reparaturen an Hightech-Geräten durch\n- Montagearbeiten an Verkehrsregelungsanlagen, Verkehrszählstellen, Parkleitsystemen oder Tunnelanlagen\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Elektromonteur/in gelernt Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie programmieren, bedienen und unterhalten selbständig verschiedene Anlagen und Maschinen, helfen bei der Entwicklung von Steuerungen mit und führen elektrische Prüfungen und Reparaturen an Hightech-Geräten durch\n- Montagearbeiten an Verkehrsregelungsanlagen, Verkehrszählstellen, Parkleitsystemen oder Tunnelanlagen\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Elektromonteur/in gelernt Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie programmieren, bedienen und unterhalten selbständig verschiedene Anlagen und Maschinen, helfen bei der Entwicklung von Steuerungen mit und führen elektrische Prüfungen und Reparaturen an Hightech-Geräten durch\n- Montagearbeiten an Verkehrsregelungsanlagen, Verkehrszählstellen, Parkleitsystemen oder Tunnelanlagen\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Elektromonteur/in gelernt Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie programmieren, bedienen und unterhalten selbständig verschiedene Anlagen und Maschinen, helfen bei der Entwicklung von Steuerungen mit und führen elektrische Prüfungen und Reparaturen an Hightech-Geräten durch\n- Montagearbeiten an Verkehrsregelungsanlagen, Verkehrszählstellen, Parkleitsystemen oder Tunnelanlagen\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Elektromonteur/in gelernt Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie programmieren, bedienen und unterhalten selbständig verschiedene Anlagen und Maschinen, helfen bei der Entwicklung von Steuerungen mit und führen elektrische Prüfungen und Reparaturen an Hightech-Geräten durch\n- Montagearbeiten an Verkehrsregelungsanlagen, Verkehrszählstellen, Parkleitsystemen oder Tunnelanlagen\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "ZH",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46054",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.339Z",
+      "addressLocality": "ZH",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8153",
+      "category": "Tecnica",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-05-14",
+      "postedDate": "2026-05-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46054",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "ZH",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.339Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-27T05:22:20.056Z"
+    },
+    {
+      "id": "brefispersonal-758f15469a54",
+      "slug": "montageelektriker-in-gelernt-brefis-personal-ag-zh",
+      "slugByLocale": {
+        "de": "montageelektriker-in-gelernt-zh-brefispersonal-ch",
+        "it": "montageelektriker-in-gelernt-brefis-personal-ag-zh",
+        "en": "montageelektriker-in-gelernt-brefis-personal-ag-zh",
+        "fr": "montageelektriker-in-gelernt-brefis-personal-ag-zh"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Montageelektriker/in gelernt",
+      "titleByLocale": {
+        "de": "Montageelektriker/in gelernt",
+        "it": "Montageelektriker/in gelernt",
+        "en": "Montageelektriker/in gelernt",
+        "fr": "Montageelektriker/in gelernt"
+      },
+      "description": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Montageelektriker/in gelernt Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie installieren Elektroanlagen in Wohnhäusern, Werkstätten und Industriebetrieben\n- Von der Planung über die Installation von Leitungen, Schaltern und Sicherungen bis zur Inbetriebnahme führen Sie alle Arbeiten durch\n- Sie übernehmen die elektrotechnischen Einbauarbeiten\n- Dabei achten Sie auf die Sicherheitsvorschriften und die Funktionsfähigkeit der Anlagen\nEs ist Zeit für eine Veränderung. Wir legen Ihnen mit Sicherheit keine Steine in den Weg. Ganz im Gegenteil. Wir unterstützen Sie dabei, sich beruflich weiterzuentwickeln. Deshalb senden Sie uns so schnell wie möglich Ihre Unterlagen und Zeugnisse zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Montageelektriker/in gelernt Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie installieren Elektroanlagen in Wohnhäusern, Werkstätten und Industriebetrieben\n- Von der Planung über die Installation von Leitungen, Schaltern und Sicherungen bis zur Inbetriebnahme führen Sie alle Arbeiten durch\n- Sie übernehmen die elektrotechnischen Einbauarbeiten\n- Dabei achten Sie auf die Sicherheitsvorschriften und die Funktionsfähigkeit der Anlagen\nEs ist Zeit für eine Veränderung. Wir legen Ihnen mit Sicherheit keine Steine in den Weg. Ganz im Gegenteil. Wir unterstützen Sie dabei, sich beruflich weiterzuentwickeln. Deshalb senden Sie uns so schnell wie möglich Ihre Unterlagen und Zeugnisse zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Montageelektriker/in gelernt Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie installieren Elektroanlagen in Wohnhäusern, Werkstätten und Industriebetrieben\n- Von der Planung über die Installation von Leitungen, Schaltern und Sicherungen bis zur Inbetriebnahme führen Sie alle Arbeiten durch\n- Sie übernehmen die elektrotechnischen Einbauarbeiten\n- Dabei achten Sie auf die Sicherheitsvorschriften und die Funktionsfähigkeit der Anlagen\nEs ist Zeit für eine Veränderung. Wir legen Ihnen mit Sicherheit keine Steine in den Weg. Ganz im Gegenteil. Wir unterstützen Sie dabei, sich beruflich weiterzuentwickeln. Deshalb senden Sie uns so schnell wie möglich Ihre Unterlagen und Zeugnisse zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Montageelektriker/in gelernt Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie installieren Elektroanlagen in Wohnhäusern, Werkstätten und Industriebetrieben\n- Von der Planung über die Installation von Leitungen, Schaltern und Sicherungen bis zur Inbetriebnahme führen Sie alle Arbeiten durch\n- Sie übernehmen die elektrotechnischen Einbauarbeiten\n- Dabei achten Sie auf die Sicherheitsvorschriften und die Funktionsfähigkeit der Anlagen\nEs ist Zeit für eine Veränderung. Wir legen Ihnen mit Sicherheit keine Steine in den Weg. Ganz im Gegenteil. Wir unterstützen Sie dabei, sich beruflich weiterzuentwickeln. Deshalb senden Sie uns so schnell wie möglich Ihre Unterlagen und Zeugnisse zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Montageelektriker/in gelernt Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie installieren Elektroanlagen in Wohnhäusern, Werkstätten und Industriebetrieben\n- Von der Planung über die Installation von Leitungen, Schaltern und Sicherungen bis zur Inbetriebnahme führen Sie alle Arbeiten durch\n- Sie übernehmen die elektrotechnischen Einbauarbeiten\n- Dabei achten Sie auf die Sicherheitsvorschriften und die Funktionsfähigkeit der Anlagen\nEs ist Zeit für eine Veränderung. Wir legen Ihnen mit Sicherheit keine Steine in den Weg. Ganz im Gegenteil. Wir unterstützen Sie dabei, sich beruflich weiterzuentwickeln. Deshalb senden Sie uns so schnell wie möglich Ihre Unterlagen und Zeugnisse zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "ZH",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46055",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.338Z",
+      "addressLocality": "ZH",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8153",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-06-11",
+      "postedDate": "2026-06-11",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46055",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "montageelektriker-in-gelernt-zh-brefispersonal-ch"
+        ]
+      },
+      "previousSlugs": [
+        "montageelektriker-in-gelernt-zh-brefispersonal-ch"
+      ],
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "ZH",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.338Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T22:35:09.338Z"
+    },
+    {
+      "id": "brefispersonal-f9952cfdf7b3",
+      "slug": "installatore-trice-elettrico-a-in-cfc-brefis-personal-ag-zurich",
+      "slugByLocale": {
+        "de": "elektroinstallateur-in-efz-zurich-brefispersonal-ch",
+        "it": "installatore-trice-elettrico-a-in-cfc-brefis-personal-ag-zurich",
+        "en": "elektroinstallateur-in-efz-brefis-personal-ag-zurich",
+        "fr": "elektroinstallateur-in-efz-brefis-personal-ag-zurich"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Elektroinstallateur/in EFZ",
+      "titleByLocale": {
+        "de": "Elektroinstallateur/in EFZ",
+        "it": "Installatore/trice elettrico/a/in CFC",
+        "en": "Electrical Installer EFZ",
+        "fr": "Installateur/trice électricien/ne EFZ"
+      },
+      "description": "Wir sind ein lebhafter Dienstleistungsbetrieb und suchen ab sofort für unseren Auftraggeber im Raum Zürich eine/n erfahrene/n Elektroinstallateur/in EFZ.\nIhre Aufgaben umfassen:\n- Sie sind die Kompetenz, die für die Installation und Reparatur elektrischer Anlagen zuständig ist\n- Sie arbeiten hauptsächlich auf Baustellen, bei der Instandhaltung in den Betriebsanlagen\n- Schliesslich montieren, warten und reparieren Sie alle elektrischen Betriebsmittel, beispielsweise die Schaltanlagen\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Wir sind ein lebhafter Dienstleistungsbetrieb und suchen ab sofort für unseren Auftraggeber im Raum Zürich eine/n erfahrene/n Elektroinstallateur/in EFZ.\nIhre Aufgaben umfassen:\n- Sie sind die Kompetenz, die für die Installation und Reparatur elektrischer Anlagen zuständig ist\n- Sie arbeiten hauptsächlich auf Baustellen, bei der Instandhaltung in den Betriebsanlagen\n- Schliesslich montieren, warten und reparieren Sie alle elektrischen Betriebsmittel, beispielsweise die Schaltanlagen\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Wir sind ein lebhafter Dienstleistungsbetrieb und suchen ab sofort für unseren Auftraggeber im Raum Zürich eine/n erfahrene/n Elektroinstallateur/in EFZ.\nIhre Aufgaben umfassen:\n- Sie sind die Kompetenz, die für die Installation und Reparatur elektrischer Anlagen zuständig ist\n- Sie arbeiten hauptsächlich auf Baustellen, bei der Instandhaltung in den Betriebsanlagen\n- Schliesslich montieren, warten und reparieren Sie alle elektrischen Betriebsmittel, beispielsweise die Schaltanlagen\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Wir sind ein lebhafter Dienstleistungsbetrieb und suchen ab sofort für unseren Auftraggeber im Raum Zürich eine/n erfahrene/n Elektroinstallateur/in EFZ.\nIhre Aufgaben umfassen:\n- Sie sind die Kompetenz, die für die Installation und Reparatur elektrischer Anlagen zuständig ist\n- Sie arbeiten hauptsächlich auf Baustellen, bei der Instandhaltung in den Betriebsanlagen\n- Schliesslich montieren, warten und reparieren Sie alle elektrischen Betriebsmittel, beispielsweise die Schaltanlagen\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Wir sind ein lebhafter Dienstleistungsbetrieb und suchen ab sofort für unseren Auftraggeber im Raum Zürich eine/n erfahrene/n Elektroinstallateur/in EFZ.\nIhre Aufgaben umfassen:\n- Sie sind die Kompetenz, die für die Installation und Reparatur elektrischer Anlagen zuständig ist\n- Sie arbeiten hauptsächlich auf Baustellen, bei der Instandhaltung in den Betriebsanlagen\n- Schliesslich montieren, warten und reparieren Sie alle elektrischen Betriebsmittel, beispielsweise die Schaltanlagen\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46057",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.337Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Tecnica",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-05-14",
+      "postedDate": "2026-05-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46057",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "elektroinstallateur-in-efz-zurich-brefispersonal-ch"
+        ]
+      },
+      "previousSlugs": [
+        "elektroinstallateur-in-efz-zurich-brefispersonal-ch"
+      ],
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.337Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-27T05:22:20.058Z"
+    },
+    {
+      "id": "brefispersonal-3d5352d4682b",
+      "slug": "heizungsmonteur-in-gelernt-brefis-personal-ag-zurich",
+      "slugByLocale": {
+        "de": "heizungsmonteur-in-gelernt-zurich-brefispersonal-ch",
+        "it": "heizungsmonteur-in-gelernt-brefis-personal-ag-zurich",
+        "en": "heizungsmonteur-in-gelernt-brefis-personal-ag-zurich",
+        "fr": "heizungsmonteur-in-gelernt-brefis-personal-ag-zurich"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Heizungsmonteur/in gelernt",
+      "titleByLocale": {
+        "de": "Heizungsmonteur/in gelernt",
+        "it": "Heizungsmonteur/in gelernt",
+        "en": "Heizungsmonteur/in gelernt",
+        "fr": "Heizungsmonteur/in gelernt"
+      },
+      "description": "Mit uns bewegen Sie Gewichtiges! Wir sind die Spezialisten, die bereits am längeren Hebel sitzen. Für den weiteren Ausbau der Marktstellung von unserem Mandanten aus dem Grossraum Zürich suchen wir eine/n kundenorientierte/n Heizungsmonteur/in gelernt. Die Temporäranstellung ist ab sofort zu besetzen.\nIhre Aufgaben umfassen:\n- Ihr langjähriges Know-How und die Freude an der Installierung, Reparatur und Montierung von Heizungen garantiert dem Kunden die Qualität, auf die er zählt\n- Diese abwechslungsreiche und vielschichtige Tätigkeit verlangt Ihr ganzes Können\n- Sie führen sämtliche Aufgaben präzise und professionell, von Hand oder maschinell, aus\n- Die sichere und zuverlässige Handhabung sämtlicher Werkzeuge und Maschinen sowie deren Instandhaltung sind für Sie selbstverständlich\nWir begleiten und fördern Sie aktiv in Ihrer neuen Funktion. Senden Sie uns einfach Ihre Bewerbungsunterlagen und wir nehmen so bald wie möglich Kontakt mit Ihnen auf.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Mit uns bewegen Sie Gewichtiges! Wir sind die Spezialisten, die bereits am längeren Hebel sitzen. Für den weiteren Ausbau der Marktstellung von unserem Mandanten aus dem Grossraum Zürich suchen wir eine/n kundenorientierte/n Heizungsmonteur/in gelernt. Die Temporäranstellung ist ab sofort zu besetzen.\nIhre Aufgaben umfassen:\n- Ihr langjähriges Know-How und die Freude an der Installierung, Reparatur und Montierung von Heizungen garantiert dem Kunden die Qualität, auf die er zählt\n- Diese abwechslungsreiche und vielschichtige Tätigkeit verlangt Ihr ganzes Können\n- Sie führen sämtliche Aufgaben präzise und professionell, von Hand oder maschinell, aus\n- Die sichere und zuverlässige Handhabung sämtlicher Werkzeuge und Maschinen sowie deren Instandhaltung sind für Sie selbstverständlich\nWir begleiten und fördern Sie aktiv in Ihrer neuen Funktion. Senden Sie uns einfach Ihre Bewerbungsunterlagen und wir nehmen so bald wie möglich Kontakt mit Ihnen auf.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Mit uns bewegen Sie Gewichtiges! Wir sind die Spezialisten, die bereits am längeren Hebel sitzen. Für den weiteren Ausbau der Marktstellung von unserem Mandanten aus dem Grossraum Zürich suchen wir eine/n kundenorientierte/n Heizungsmonteur/in gelernt. Die Temporäranstellung ist ab sofort zu besetzen.\nIhre Aufgaben umfassen:\n- Ihr langjähriges Know-How und die Freude an der Installierung, Reparatur und Montierung von Heizungen garantiert dem Kunden die Qualität, auf die er zählt\n- Diese abwechslungsreiche und vielschichtige Tätigkeit verlangt Ihr ganzes Können\n- Sie führen sämtliche Aufgaben präzise und professionell, von Hand oder maschinell, aus\n- Die sichere und zuverlässige Handhabung sämtlicher Werkzeuge und Maschinen sowie deren Instandhaltung sind für Sie selbstverständlich\nWir begleiten und fördern Sie aktiv in Ihrer neuen Funktion. Senden Sie uns einfach Ihre Bewerbungsunterlagen und wir nehmen so bald wie möglich Kontakt mit Ihnen auf.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Mit uns bewegen Sie Gewichtiges! Wir sind die Spezialisten, die bereits am längeren Hebel sitzen. Für den weiteren Ausbau der Marktstellung von unserem Mandanten aus dem Grossraum Zürich suchen wir eine/n kundenorientierte/n Heizungsmonteur/in gelernt. Die Temporäranstellung ist ab sofort zu besetzen.\nIhre Aufgaben umfassen:\n- Ihr langjähriges Know-How und die Freude an der Installierung, Reparatur und Montierung von Heizungen garantiert dem Kunden die Qualität, auf die er zählt\n- Diese abwechslungsreiche und vielschichtige Tätigkeit verlangt Ihr ganzes Können\n- Sie führen sämtliche Aufgaben präzise und professionell, von Hand oder maschinell, aus\n- Die sichere und zuverlässige Handhabung sämtlicher Werkzeuge und Maschinen sowie deren Instandhaltung sind für Sie selbstverständlich\nWir begleiten und fördern Sie aktiv in Ihrer neuen Funktion. Senden Sie uns einfach Ihre Bewerbungsunterlagen und wir nehmen so bald wie möglich Kontakt mit Ihnen auf.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Mit uns bewegen Sie Gewichtiges! Wir sind die Spezialisten, die bereits am längeren Hebel sitzen. Für den weiteren Ausbau der Marktstellung von unserem Mandanten aus dem Grossraum Zürich suchen wir eine/n kundenorientierte/n Heizungsmonteur/in gelernt. Die Temporäranstellung ist ab sofort zu besetzen.\nIhre Aufgaben umfassen:\n- Ihr langjähriges Know-How und die Freude an der Installierung, Reparatur und Montierung von Heizungen garantiert dem Kunden die Qualität, auf die er zählt\n- Diese abwechslungsreiche und vielschichtige Tätigkeit verlangt Ihr ganzes Können\n- Sie führen sämtliche Aufgaben präzise und professionell, von Hand oder maschinell, aus\n- Die sichere und zuverlässige Handhabung sämtlicher Werkzeuge und Maschinen sowie deren Instandhaltung sind für Sie selbstverständlich\nWir begleiten und fördern Sie aktiv in Ihrer neuen Funktion. Senden Sie uns einfach Ihre Bewerbungsunterlagen und wir nehmen so bald wie möglich Kontakt mit Ihnen auf.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46058",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.336Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-05-04",
+      "postedDate": "2026-05-04",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46058",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "heizungsmonteur-in-gelernt-zurich-brefispersonal-ch"
+        ]
+      },
+      "previousSlugs": [
+        "heizungsmonteur-in-gelernt-zurich-brefispersonal-ch"
+      ],
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.336Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T22:35:09.336Z"
+    },
+    {
+      "id": "brefispersonal-215d1df2cb4e",
+      "slug": "installatore-trice-elettrico-a-in-cfc-brefis-personal-ag-zh",
+      "slugByLocale": {
+        "de": "elektroinstallateur-in-efz-zh-brefispersonal-ch",
+        "it": "installatore-trice-elettrico-a-in-cfc-brefis-personal-ag-zh",
+        "en": "elektroinstallateur-in-efz-brefis-personal-ag-zh",
+        "fr": "elektroinstallateur-in-efz-brefis-personal-ag-zh"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Elektroinstallateur/in EFZ",
+      "titleByLocale": {
+        "de": "Elektroinstallateur/in EFZ",
+        "it": "Installatore/trice elettrico/a/in CFC",
+        "en": "Electrical Installer EFZ",
+        "fr": "Installateur/trice électricien/ne EFZ"
+      },
+      "description": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Elektroinstallateur/in EFZ Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie warten und erneuern elektrische Anlagen, Maschinen, elektrische Geräte und Stromleitungen, die der Erzeugung vom elektrischen Strom dienen\n- Zudem beraten Sie Ihre Kunden und entwerfen entsprechend den Ablauf der auszuführenden Arbeiten\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Elektroinstallateur/in EFZ Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie warten und erneuern elektrische Anlagen, Maschinen, elektrische Geräte und Stromleitungen, die der Erzeugung vom elektrischen Strom dienen\n- Zudem beraten Sie Ihre Kunden und entwerfen entsprechend den Ablauf der auszuführenden Arbeiten\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Elektroinstallateur/in EFZ Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie warten und erneuern elektrische Anlagen, Maschinen, elektrische Geräte und Stromleitungen, die der Erzeugung vom elektrischen Strom dienen\n- Zudem beraten Sie Ihre Kunden und entwerfen entsprechend den Ablauf der auszuführenden Arbeiten\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Elektroinstallateur/in EFZ Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie warten und erneuern elektrische Anlagen, Maschinen, elektrische Geräte und Stromleitungen, die der Erzeugung vom elektrischen Strom dienen\n- Zudem beraten Sie Ihre Kunden und entwerfen entsprechend den Ablauf der auszuführenden Arbeiten\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Elektroinstallateur/in EFZ Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie warten und erneuern elektrische Anlagen, Maschinen, elektrische Geräte und Stromleitungen, die der Erzeugung vom elektrischen Strom dienen\n- Zudem beraten Sie Ihre Kunden und entwerfen entsprechend den Ablauf der auszuführenden Arbeiten\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "ZH",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46060",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.334Z",
+      "addressLocality": "ZH",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4852",
+      "category": "Tecnica",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-06-11",
+      "postedDate": "2026-06-11",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46060",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "elektroinstallateur-in-efz-zh-brefispersonal-ch"
+        ]
+      },
+      "previousSlugs": [
+        "elektroinstallateur-in-efz-zh-brefispersonal-ch"
+      ],
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "ZH",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.334Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T22:35:09.334Z"
+    },
+    {
+      "id": "brefispersonal-0316b337c8f1",
+      "slug": "metallbauer-in-efz-zurich-brefispersonal-ch",
+      "slugByLocale": {
+        "de": "metallbauer-in-efz-zurich-brefispersonal-ch",
+        "it": "metallbauer-in-efz-zurich-brefispersonal-ch",
+        "en": "metallbauer-in-efz-zurich-brefispersonal-ch",
+        "fr": "metallbauer-in-efz-zurich-brefispersonal-ch"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Metallbauer/in EFZ",
+      "titleByLocale": {
+        "de": "Metallbauer/in EFZ",
+        "it": "Metallbauer/in CFC",
+        "en": "Metallbauer/in EFZ",
+        "fr": "Metallbauer/in EFZ"
+      },
+      "description": "Haben Sie sich bereits entschieden? Haben Sie das Ziel schon vor Augen? Unser Kunde hilft Ihnen, die richtige Entscheidung zu treffen, denn er ist ab sofort auf der Suche im Raum Zürich nach einem/einer zuverlässigen und fleissigen Metallbauer/in EFZ in Temporäranstellung.\nIhre Aufgaben umfassen:\n- Durchführung von Schlosserarbeiten bei Neuanfertigungen und Reparaturen\n- Selbständige Arbeit nach Planvorlagen\n- Bohren, Schneiden und Biegen von Maschinen und Geräten\n- Werkstattarbeiten, auch am Wochenende\nSchalten Sie Ihre Laufbahnsignale auf Grün und senden Sie uns Ihre Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Haben Sie sich bereits entschieden? Haben Sie das Ziel schon vor Augen? Unser Kunde hilft Ihnen, die richtige Entscheidung zu treffen, denn er ist ab sofort auf der Suche im Raum Zürich nach einem/einer zuverlässigen und fleissigen Metallbauer/in EFZ in Temporäranstellung.\nIhre Aufgaben umfassen:\n- Durchführung von Schlosserarbeiten bei Neuanfertigungen und Reparaturen\n- Selbständige Arbeit nach Planvorlagen\n- Bohren, Schneiden und Biegen von Maschinen und Geräten\n- Werkstattarbeiten, auch am Wochenende\nSchalten Sie Ihre Laufbahnsignale auf Grün und senden Sie uns Ihre Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Haben Sie sich bereits entschieden? Haben Sie das Ziel schon vor Augen? Unser Kunde hilft Ihnen, die richtige Entscheidung zu treffen, denn er ist ab sofort auf der Suche im Raum Zürich nach einem/einer zuverlässigen und fleissigen Metallbauer/in EFZ in Temporäranstellung.\nIhre Aufgaben umfassen:\n- Durchführung von Schlosserarbeiten bei Neuanfertigungen und Reparaturen\n- Selbständige Arbeit nach Planvorlagen\n- Bohren, Schneiden und Biegen von Maschinen und Geräten\n- Werkstattarbeiten, auch am Wochenende\nSchalten Sie Ihre Laufbahnsignale auf Grün und senden Sie uns Ihre Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Haben Sie sich bereits entschieden? Haben Sie das Ziel schon vor Augen? Unser Kunde hilft Ihnen, die richtige Entscheidung zu treffen, denn er ist ab sofort auf der Suche im Raum Zürich nach einem/einer zuverlässigen und fleissigen Metallbauer/in EFZ in Temporäranstellung.\nIhre Aufgaben umfassen:\n- Durchführung von Schlosserarbeiten bei Neuanfertigungen und Reparaturen\n- Selbständige Arbeit nach Planvorlagen\n- Bohren, Schneiden und Biegen von Maschinen und Geräten\n- Werkstattarbeiten, auch am Wochenende\nSchalten Sie Ihre Laufbahnsignale auf Grün und senden Sie uns Ihre Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Haben Sie sich bereits entschieden? Haben Sie das Ziel schon vor Augen? Unser Kunde hilft Ihnen, die richtige Entscheidung zu treffen, denn er ist ab sofort auf der Suche im Raum Zürich nach einem/einer zuverlässigen und fleissigen Metallbauer/in EFZ in Temporäranstellung.\nIhre Aufgaben umfassen:\n- Durchführung von Schlosserarbeiten bei Neuanfertigungen und Reparaturen\n- Selbständige Arbeit nach Planvorlagen\n- Bohren, Schneiden und Biegen von Maschinen und Geräten\n- Werkstattarbeiten, auch am Wochenende\nSchalten Sie Ihre Laufbahnsignale auf Grün und senden Sie uns Ihre Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46062",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.332Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-06-11",
+      "postedDate": "2026-06-11",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46062",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.332Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-27T05:22:20.043Z"
+    },
+    {
+      "id": "brefispersonal-22c9f19d8d13",
+      "slug": "luftungsmonteur-in-gelernt-brefis-personal-ag-zurich",
+      "slugByLocale": {
+        "de": "luftungsmonteur-in-gelernt-zurich-brefispersonal-ch",
+        "it": "luftungsmonteur-in-gelernt-brefis-personal-ag-zurich",
+        "en": "luftungsmonteur-in-gelernt-brefis-personal-ag-zurich",
+        "fr": "luftungsmonteur-in-gelernt-brefis-personal-ag-zurich"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Lüftungsmonteur/in gelernt",
+      "titleByLocale": {
+        "de": "Lüftungsmonteur/in gelernt",
+        "it": "Lüftungsmonteur/in gelernt",
+        "en": "Lüftungsmonteur/in gelernt",
+        "fr": "Lüftungsmonteur/in gelernt"
+      },
+      "description": "Als eines der führenden Dienstleistungsunternehmen suchen wir ab sofort für einen kleinen Betrieb im Grossraum Zürich eine/n zuverlässige/n Lüftungsmonteur/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie reglementieren den Luftdruck und die Luftfeuchtigkeit in geschlossenen Räumen\n- Als Lüftungsmonteur/in befassen Sie sich mit der Montage von Anlagen\n- Anhand von Plänen fertigen Sie Bauteile an\n- Sie installieren, reparieren und säubern Motoren und Ventilatoren\nSie sind genau die richtige Person, die wir suchen. Lassen Sie uns am Erfolg teilhaben, den Sie für uns leisten. Bewerben Sie sich am besten schon jetzt. Dafür benötigen wir aber Ihre kompletten Unterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Als eines der führenden Dienstleistungsunternehmen suchen wir ab sofort für einen kleinen Betrieb im Grossraum Zürich eine/n zuverlässige/n Lüftungsmonteur/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie reglementieren den Luftdruck und die Luftfeuchtigkeit in geschlossenen Räumen\n- Als Lüftungsmonteur/in befassen Sie sich mit der Montage von Anlagen\n- Anhand von Plänen fertigen Sie Bauteile an\n- Sie installieren, reparieren und säubern Motoren und Ventilatoren\nSie sind genau die richtige Person, die wir suchen. Lassen Sie uns am Erfolg teilhaben, den Sie für uns leisten. Bewerben Sie sich am besten schon jetzt. Dafür benötigen wir aber Ihre kompletten Unterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Als eines der führenden Dienstleistungsunternehmen suchen wir ab sofort für einen kleinen Betrieb im Grossraum Zürich eine/n zuverlässige/n Lüftungsmonteur/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie reglementieren den Luftdruck und die Luftfeuchtigkeit in geschlossenen Räumen\n- Als Lüftungsmonteur/in befassen Sie sich mit der Montage von Anlagen\n- Anhand von Plänen fertigen Sie Bauteile an\n- Sie installieren, reparieren und säubern Motoren und Ventilatoren\nSie sind genau die richtige Person, die wir suchen. Lassen Sie uns am Erfolg teilhaben, den Sie für uns leisten. Bewerben Sie sich am besten schon jetzt. Dafür benötigen wir aber Ihre kompletten Unterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Als eines der führenden Dienstleistungsunternehmen suchen wir ab sofort für einen kleinen Betrieb im Grossraum Zürich eine/n zuverlässige/n Lüftungsmonteur/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie reglementieren den Luftdruck und die Luftfeuchtigkeit in geschlossenen Räumen\n- Als Lüftungsmonteur/in befassen Sie sich mit der Montage von Anlagen\n- Anhand von Plänen fertigen Sie Bauteile an\n- Sie installieren, reparieren und säubern Motoren und Ventilatoren\nSie sind genau die richtige Person, die wir suchen. Lassen Sie uns am Erfolg teilhaben, den Sie für uns leisten. Bewerben Sie sich am besten schon jetzt. Dafür benötigen wir aber Ihre kompletten Unterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Als eines der führenden Dienstleistungsunternehmen suchen wir ab sofort für einen kleinen Betrieb im Grossraum Zürich eine/n zuverlässige/n Lüftungsmonteur/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie reglementieren den Luftdruck und die Luftfeuchtigkeit in geschlossenen Räumen\n- Als Lüftungsmonteur/in befassen Sie sich mit der Montage von Anlagen\n- Anhand von Plänen fertigen Sie Bauteile an\n- Sie installieren, reparieren und säubern Motoren und Ventilatoren\nSie sind genau die richtige Person, die wir suchen. Lassen Sie uns am Erfolg teilhaben, den Sie für uns leisten. Bewerben Sie sich am besten schon jetzt. Dafür benötigen wir aber Ihre kompletten Unterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46069",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.324Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-06-14",
+      "postedDate": "2026-06-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46069",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "luftungsmonteur-in-gelernt-zurich-brefispersonal-ch"
+        ]
+      },
+      "previousSlugs": [
+        "luftungsmonteur-in-gelernt-zurich-brefispersonal-ch"
+      ],
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.324Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-27T05:22:20.049Z"
+    },
+    {
+      "id": "brefispersonal-48099845613c",
+      "slug": "sanitarmonteur-in-gelernt-zurich-brefispersonal-ch",
+      "slugByLocale": {
+        "de": "sanitarmonteur-in-gelernt-zurich-brefispersonal-ch",
+        "it": "sanitarmonteur-in-gelernt-zurich-brefispersonal-ch",
+        "en": "sanitarmonteur-in-gelernt-zurich-brefispersonal-ch",
+        "fr": "sanitarmonteur-in-gelernt-zurich-brefispersonal-ch"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Sanitärmonteur/in gelernt",
+      "titleByLocale": {
+        "de": "Sanitärmonteur/in gelernt",
+        "it": "Sanitärmonteur/in gelernt",
+        "en": "Sanitärmonteur/in gelernt",
+        "fr": "Sanitärmonteur/in gelernt"
+      },
+      "description": "Wenn Sie eine Arbeit suchen oder einfach mit Ihrem Arbeitsumfeld unzufrieden sind, dann melden Sie sich doch bei uns. Wir suchen für unseren Auftraggeber im Grossraum Zürich eine/n gelernte/n Sanitärmonteur/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Im Rohbau installieren Sie computergesteuerte Heizungsanlage, die auch für das notwendige Warmwasser sorgt\n- Zuständig sind Sie auch für die Beladung und den Transport der Materialien für die Baustelle\n- Zudem sind Sie für die Installation der Ver- und Entsorgungsleitungen für den Heiz- und Wasserkreislauf verantwortlich\n- Ihre Leistungen protokollieren Sie regelmässig\n- Sie warten und reinigen Maschinen sowie Werkzeuge, denn diese müssen für den nächsten Tag einsatzbereit sein\nWir helfen dort, wo es am meisten benötigt wird. Wir sind die unterstützende Kraft. Nehmen Sie einfach den Kontakt mit uns auf und lassen Sie sich von uns beraten. Wir freuen uns auf Ihre Bewerbung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Wenn Sie eine Arbeit suchen oder einfach mit Ihrem Arbeitsumfeld unzufrieden sind, dann melden Sie sich doch bei uns. Wir suchen für unseren Auftraggeber im Grossraum Zürich eine/n gelernte/n Sanitärmonteur/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Im Rohbau installieren Sie computergesteuerte Heizungsanlage, die auch für das notwendige Warmwasser sorgt\n- Zuständig sind Sie auch für die Beladung und den Transport der Materialien für die Baustelle\n- Zudem sind Sie für die Installation der Ver- und Entsorgungsleitungen für den Heiz- und Wasserkreislauf verantwortlich\n- Ihre Leistungen protokollieren Sie regelmässig\n- Sie warten und reinigen Maschinen sowie Werkzeuge, denn diese müssen für den nächsten Tag einsatzbereit sein\nWir helfen dort, wo es am meisten benötigt wird. Wir sind die unterstützende Kraft. Nehmen Sie einfach den Kontakt mit uns auf und lassen Sie sich von uns beraten. Wir freuen uns auf Ihre Bewerbung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Wenn Sie eine Arbeit suchen oder einfach mit Ihrem Arbeitsumfeld unzufrieden sind, dann melden Sie sich doch bei uns. Wir suchen für unseren Auftraggeber im Grossraum Zürich eine/n gelernte/n Sanitärmonteur/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Im Rohbau installieren Sie computergesteuerte Heizungsanlage, die auch für das notwendige Warmwasser sorgt\n- Zuständig sind Sie auch für die Beladung und den Transport der Materialien für die Baustelle\n- Zudem sind Sie für die Installation der Ver- und Entsorgungsleitungen für den Heiz- und Wasserkreislauf verantwortlich\n- Ihre Leistungen protokollieren Sie regelmässig\n- Sie warten und reinigen Maschinen sowie Werkzeuge, denn diese müssen für den nächsten Tag einsatzbereit sein\nWir helfen dort, wo es am meisten benötigt wird. Wir sind die unterstützende Kraft. Nehmen Sie einfach den Kontakt mit uns auf und lassen Sie sich von uns beraten. Wir freuen uns auf Ihre Bewerbung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Wenn Sie eine Arbeit suchen oder einfach mit Ihrem Arbeitsumfeld unzufrieden sind, dann melden Sie sich doch bei uns. Wir suchen für unseren Auftraggeber im Grossraum Zürich eine/n gelernte/n Sanitärmonteur/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Im Rohbau installieren Sie computergesteuerte Heizungsanlage, die auch für das notwendige Warmwasser sorgt\n- Zuständig sind Sie auch für die Beladung und den Transport der Materialien für die Baustelle\n- Zudem sind Sie für die Installation der Ver- und Entsorgungsleitungen für den Heiz- und Wasserkreislauf verantwortlich\n- Ihre Leistungen protokollieren Sie regelmässig\n- Sie warten und reinigen Maschinen sowie Werkzeuge, denn diese müssen für den nächsten Tag einsatzbereit sein\nWir helfen dort, wo es am meisten benötigt wird. Wir sind die unterstützende Kraft. Nehmen Sie einfach den Kontakt mit uns auf und lassen Sie sich von uns beraten. Wir freuen uns auf Ihre Bewerbung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Wenn Sie eine Arbeit suchen oder einfach mit Ihrem Arbeitsumfeld unzufrieden sind, dann melden Sie sich doch bei uns. Wir suchen für unseren Auftraggeber im Grossraum Zürich eine/n gelernte/n Sanitärmonteur/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Im Rohbau installieren Sie computergesteuerte Heizungsanlage, die auch für das notwendige Warmwasser sorgt\n- Zuständig sind Sie auch für die Beladung und den Transport der Materialien für die Baustelle\n- Zudem sind Sie für die Installation der Ver- und Entsorgungsleitungen für den Heiz- und Wasserkreislauf verantwortlich\n- Ihre Leistungen protokollieren Sie regelmässig\n- Sie warten und reinigen Maschinen sowie Werkzeuge, denn diese müssen für den nächsten Tag einsatzbereit sein\nWir helfen dort, wo es am meisten benötigt wird. Wir sind die unterstützende Kraft. Nehmen Sie einfach den Kontakt mit uns auf und lassen Sie sich von uns beraten. Wir freuen uns auf Ihre Bewerbung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46071",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.323Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-06-14",
+      "postedDate": "2026-06-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46071",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.323Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-27T05:22:20.059Z"
+    },
+    {
+      "id": "brefispersonal-08601a830b12",
+      "slug": "schreiner-in-gelernt-zh-brefispersonal-ch",
+      "slugByLocale": {
+        "de": "schreiner-in-gelernt-zh-brefispersonal-ch",
+        "it": "schreiner-in-gelernt-zh-brefispersonal-ch",
+        "en": "schreiner-in-gelernt-zh-brefispersonal-ch",
+        "fr": "schreiner-in-gelernt-zh-brefispersonal-ch"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Schreiner/in gelernt",
+      "titleByLocale": {
+        "de": "Schreiner/in gelernt",
+        "it": "Schreiner/in gelernt",
+        "en": "Schreiner/in gelernt",
+        "fr": "Schreiner/in gelernt"
+      },
+      "description": "Sie sind die unterstützende Kraft! Auf der Suche nach einer neuen Herausforderung? Wir können Ihnen den passenden Arbeitsplatz anbieten. Unser Kunde im Kanton Zürich sucht ab sofort eine/n flexible/n Schreiner/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie arbeiten mit Holz (Rohholz, Holzwerkstoffe, Beschichtungsmaterialien)\n- Sie prüfen das Rohmaterial hinsichtlich Qualität und Beschaffenheit\n- Zuständig sind Sie auch für die fachgerechte Lagerung und Sortierung der Hölzer\n- Ausserdem verarbeiten Sie oft Spannplatten oder Sperrholz\nWenn Sie jetzt das Gefühl haben, auf diese Herausforderung schon lange gewartet zu haben, dann zögern Sie nicht und senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Sie sind die unterstützende Kraft! Auf der Suche nach einer neuen Herausforderung? Wir können Ihnen den passenden Arbeitsplatz anbieten. Unser Kunde im Kanton Zürich sucht ab sofort eine/n flexible/n Schreiner/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie arbeiten mit Holz (Rohholz, Holzwerkstoffe, Beschichtungsmaterialien)\n- Sie prüfen das Rohmaterial hinsichtlich Qualität und Beschaffenheit\n- Zuständig sind Sie auch für die fachgerechte Lagerung und Sortierung der Hölzer\n- Ausserdem verarbeiten Sie oft Spannplatten oder Sperrholz\nWenn Sie jetzt das Gefühl haben, auf diese Herausforderung schon lange gewartet zu haben, dann zögern Sie nicht und senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Sie sind die unterstützende Kraft! Auf der Suche nach einer neuen Herausforderung? Wir können Ihnen den passenden Arbeitsplatz anbieten. Unser Kunde im Kanton Zürich sucht ab sofort eine/n flexible/n Schreiner/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie arbeiten mit Holz (Rohholz, Holzwerkstoffe, Beschichtungsmaterialien)\n- Sie prüfen das Rohmaterial hinsichtlich Qualität und Beschaffenheit\n- Zuständig sind Sie auch für die fachgerechte Lagerung und Sortierung der Hölzer\n- Ausserdem verarbeiten Sie oft Spannplatten oder Sperrholz\nWenn Sie jetzt das Gefühl haben, auf diese Herausforderung schon lange gewartet zu haben, dann zögern Sie nicht und senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Sie sind die unterstützende Kraft! Auf der Suche nach einer neuen Herausforderung? Wir können Ihnen den passenden Arbeitsplatz anbieten. Unser Kunde im Kanton Zürich sucht ab sofort eine/n flexible/n Schreiner/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie arbeiten mit Holz (Rohholz, Holzwerkstoffe, Beschichtungsmaterialien)\n- Sie prüfen das Rohmaterial hinsichtlich Qualität und Beschaffenheit\n- Zuständig sind Sie auch für die fachgerechte Lagerung und Sortierung der Hölzer\n- Ausserdem verarbeiten Sie oft Spannplatten oder Sperrholz\nWenn Sie jetzt das Gefühl haben, auf diese Herausforderung schon lange gewartet zu haben, dann zögern Sie nicht und senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Sie sind die unterstützende Kraft! Auf der Suche nach einer neuen Herausforderung? Wir können Ihnen den passenden Arbeitsplatz anbieten. Unser Kunde im Kanton Zürich sucht ab sofort eine/n flexible/n Schreiner/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie arbeiten mit Holz (Rohholz, Holzwerkstoffe, Beschichtungsmaterialien)\n- Sie prüfen das Rohmaterial hinsichtlich Qualität und Beschaffenheit\n- Zuständig sind Sie auch für die fachgerechte Lagerung und Sortierung der Hölzer\n- Ausserdem verarbeiten Sie oft Spannplatten oder Sperrholz\nWenn Sie jetzt das Gefühl haben, auf diese Herausforderung schon lange gewartet zu haben, dann zögern Sie nicht und senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "ZH",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46070",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.323Z",
+      "addressLocality": "ZH",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8008",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-06-14",
+      "postedDate": "2026-06-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46070",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "ZH",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.323Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-27T05:22:20.060Z"
+    },
+    {
+      "id": "brefispersonal-2e4aeed1be0b",
+      "slug": "dachdecker-in-gelernt-zurich-brefispersonal-ch",
+      "slugByLocale": {
+        "de": "dachdecker-in-gelernt-zurich-brefispersonal-ch",
+        "it": "dachdecker-in-gelernt-zurich-brefispersonal-ch",
+        "en": "dachdecker-in-gelernt-zurich-brefispersonal-ch",
+        "fr": "dachdecker-in-gelernt-zurich-brefispersonal-ch"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Dachdecker/in gelernt",
+      "titleByLocale": {
+        "de": "Dachdecker/in gelernt",
+        "it": "Dachdecker/in gelernt",
+        "en": "Dachdecker/in gelernt",
+        "fr": "Dachdecker/in gelernt"
+      },
+      "description": "Wir stellen uns der Zukunft! Für unsere langjährige und erfolgreiche Mandantin im Grossraum Zürich suchen wir ab sofort Sie, eine/n Dachdecker/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie richten die Baustelle ein und sichern sie ab (mit Warntafeln, Absperren von Gehwegen)\n- Sie kleiden das Dach mit Netzen und Dachgerüsten ein\n- Verantwortlich sind Sie auch für die Aufstellung von Maschinen\n- Reparatur-, Wartungs- und Sanierungsarbeiten an Dächern führen Sie ohne Probleme aus\nWir begleiten und fördern Sie aktiv in Ihrer neuen Funktion. Senden Sie uns einfach Ihre Bewerbungsunterlagen und wir nehmen so bald wie möglich Kontakt mit Ihnen auf.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Wir stellen uns der Zukunft! Für unsere langjährige und erfolgreiche Mandantin im Grossraum Zürich suchen wir ab sofort Sie, eine/n Dachdecker/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie richten die Baustelle ein und sichern sie ab (mit Warntafeln, Absperren von Gehwegen)\n- Sie kleiden das Dach mit Netzen und Dachgerüsten ein\n- Verantwortlich sind Sie auch für die Aufstellung von Maschinen\n- Reparatur-, Wartungs- und Sanierungsarbeiten an Dächern führen Sie ohne Probleme aus\nWir begleiten und fördern Sie aktiv in Ihrer neuen Funktion. Senden Sie uns einfach Ihre Bewerbungsunterlagen und wir nehmen so bald wie möglich Kontakt mit Ihnen auf.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Wir stellen uns der Zukunft! Für unsere langjährige und erfolgreiche Mandantin im Grossraum Zürich suchen wir ab sofort Sie, eine/n Dachdecker/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie richten die Baustelle ein und sichern sie ab (mit Warntafeln, Absperren von Gehwegen)\n- Sie kleiden das Dach mit Netzen und Dachgerüsten ein\n- Verantwortlich sind Sie auch für die Aufstellung von Maschinen\n- Reparatur-, Wartungs- und Sanierungsarbeiten an Dächern führen Sie ohne Probleme aus\nWir begleiten und fördern Sie aktiv in Ihrer neuen Funktion. Senden Sie uns einfach Ihre Bewerbungsunterlagen und wir nehmen so bald wie möglich Kontakt mit Ihnen auf.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Wir stellen uns der Zukunft! Für unsere langjährige und erfolgreiche Mandantin im Grossraum Zürich suchen wir ab sofort Sie, eine/n Dachdecker/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie richten die Baustelle ein und sichern sie ab (mit Warntafeln, Absperren von Gehwegen)\n- Sie kleiden das Dach mit Netzen und Dachgerüsten ein\n- Verantwortlich sind Sie auch für die Aufstellung von Maschinen\n- Reparatur-, Wartungs- und Sanierungsarbeiten an Dächern führen Sie ohne Probleme aus\nWir begleiten und fördern Sie aktiv in Ihrer neuen Funktion. Senden Sie uns einfach Ihre Bewerbungsunterlagen und wir nehmen so bald wie möglich Kontakt mit Ihnen auf.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Wir stellen uns der Zukunft! Für unsere langjährige und erfolgreiche Mandantin im Grossraum Zürich suchen wir ab sofort Sie, eine/n Dachdecker/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Sie richten die Baustelle ein und sichern sie ab (mit Warntafeln, Absperren von Gehwegen)\n- Sie kleiden das Dach mit Netzen und Dachgerüsten ein\n- Verantwortlich sind Sie auch für die Aufstellung von Maschinen\n- Reparatur-, Wartungs- und Sanierungsarbeiten an Dächern führen Sie ohne Probleme aus\nWir begleiten und fördern Sie aktiv in Ihrer neuen Funktion. Senden Sie uns einfach Ihre Bewerbungsunterlagen und wir nehmen so bald wie möglich Kontakt mit Ihnen auf.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46072",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.321Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-06-14",
+      "postedDate": "2026-06-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46072",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.321Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T22:35:09.321Z"
+    },
+    {
+      "id": "brefispersonal-61c05afd436f",
+      "slug": "elektromonteur-in-gelernt-zurich-brefispersonal-ch",
+      "slugByLocale": {
+        "de": "elektromonteur-in-gelernt-zurich-brefispersonal-ch",
+        "it": "elektromonteur-in-gelernt-zurich-brefispersonal-ch",
+        "en": "elektromonteur-in-gelernt-zurich-brefispersonal-ch",
+        "fr": "elektromonteur-in-gelernt-zurich-brefispersonal-ch"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Elektromonteur/in gelernt",
+      "titleByLocale": {
+        "de": "Elektromonteur/in gelernt",
+        "it": "Elektromonteur/in gelernt",
+        "en": "Elektromonteur/in gelernt",
+        "fr": "Elektromonteur/in gelernt"
+      },
+      "description": "Wir sind ein lebhafter Dienstleistungsbetrieb und suchen ab sofort für unseren Auftraggeber im Raum Zürich eine/n erfahrene/n Elektromonteur/in gelernt.\nIhre Aufgaben umfassen:\n- Sie sind es gewohnt, beim Umgang mit Strom verantwortungsbewusst vorzugehen\n- Sie sind ein Profi mit anspruchsvollen elektrotechnischen Kenntnissen und Fingerspitzengefühl, denn Sie werden bei uns abwechslungsreiche Tage erleben\n- Zur Verfügung steht Ihnen eine ganze Palette von verschiedenen Materialien und zahlreichen elektronischen Bestandteilen, für deren Unterhalt Sie bestens sorgen\nEs ist Zeit für eine Veränderung. Wir legen Ihnen mit Sicherheit keine Steine in den Weg. Ganz im Gegenteil. Wir unterstützen Sie dabei, sich beruflich weiterzuentwickeln. Deshalb senden Sie uns so schnell wie möglich Ihre Unterlagen und Zeugnisse zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Wir sind ein lebhafter Dienstleistungsbetrieb und suchen ab sofort für unseren Auftraggeber im Raum Zürich eine/n erfahrene/n Elektromonteur/in gelernt.\nIhre Aufgaben umfassen:\n- Sie sind es gewohnt, beim Umgang mit Strom verantwortungsbewusst vorzugehen\n- Sie sind ein Profi mit anspruchsvollen elektrotechnischen Kenntnissen und Fingerspitzengefühl, denn Sie werden bei uns abwechslungsreiche Tage erleben\n- Zur Verfügung steht Ihnen eine ganze Palette von verschiedenen Materialien und zahlreichen elektronischen Bestandteilen, für deren Unterhalt Sie bestens sorgen\nEs ist Zeit für eine Veränderung. Wir legen Ihnen mit Sicherheit keine Steine in den Weg. Ganz im Gegenteil. Wir unterstützen Sie dabei, sich beruflich weiterzuentwickeln. Deshalb senden Sie uns so schnell wie möglich Ihre Unterlagen und Zeugnisse zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Wir sind ein lebhafter Dienstleistungsbetrieb und suchen ab sofort für unseren Auftraggeber im Raum Zürich eine/n erfahrene/n Elektromonteur/in gelernt.\nIhre Aufgaben umfassen:\n- Sie sind es gewohnt, beim Umgang mit Strom verantwortungsbewusst vorzugehen\n- Sie sind ein Profi mit anspruchsvollen elektrotechnischen Kenntnissen und Fingerspitzengefühl, denn Sie werden bei uns abwechslungsreiche Tage erleben\n- Zur Verfügung steht Ihnen eine ganze Palette von verschiedenen Materialien und zahlreichen elektronischen Bestandteilen, für deren Unterhalt Sie bestens sorgen\nEs ist Zeit für eine Veränderung. Wir legen Ihnen mit Sicherheit keine Steine in den Weg. Ganz im Gegenteil. Wir unterstützen Sie dabei, sich beruflich weiterzuentwickeln. Deshalb senden Sie uns so schnell wie möglich Ihre Unterlagen und Zeugnisse zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Wir sind ein lebhafter Dienstleistungsbetrieb und suchen ab sofort für unseren Auftraggeber im Raum Zürich eine/n erfahrene/n Elektromonteur/in gelernt.\nIhre Aufgaben umfassen:\n- Sie sind es gewohnt, beim Umgang mit Strom verantwortungsbewusst vorzugehen\n- Sie sind ein Profi mit anspruchsvollen elektrotechnischen Kenntnissen und Fingerspitzengefühl, denn Sie werden bei uns abwechslungsreiche Tage erleben\n- Zur Verfügung steht Ihnen eine ganze Palette von verschiedenen Materialien und zahlreichen elektronischen Bestandteilen, für deren Unterhalt Sie bestens sorgen\nEs ist Zeit für eine Veränderung. Wir legen Ihnen mit Sicherheit keine Steine in den Weg. Ganz im Gegenteil. Wir unterstützen Sie dabei, sich beruflich weiterzuentwickeln. Deshalb senden Sie uns so schnell wie möglich Ihre Unterlagen und Zeugnisse zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Wir sind ein lebhafter Dienstleistungsbetrieb und suchen ab sofort für unseren Auftraggeber im Raum Zürich eine/n erfahrene/n Elektromonteur/in gelernt.\nIhre Aufgaben umfassen:\n- Sie sind es gewohnt, beim Umgang mit Strom verantwortungsbewusst vorzugehen\n- Sie sind ein Profi mit anspruchsvollen elektrotechnischen Kenntnissen und Fingerspitzengefühl, denn Sie werden bei uns abwechslungsreiche Tage erleben\n- Zur Verfügung steht Ihnen eine ganze Palette von verschiedenen Materialien und zahlreichen elektronischen Bestandteilen, für deren Unterhalt Sie bestens sorgen\nEs ist Zeit für eine Veränderung. Wir legen Ihnen mit Sicherheit keine Steine in den Weg. Ganz im Gegenteil. Wir unterstützen Sie dabei, sich beruflich weiterzuentwickeln. Deshalb senden Sie uns so schnell wie möglich Ihre Unterlagen und Zeugnisse zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46073",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.320Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Tecnica",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-06-14",
+      "postedDate": "2026-06-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46073",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.320Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T22:35:09.320Z"
+    },
+    {
+      "id": "brefispersonal-4b8e7b3ecceb",
+      "slug": "schreiner-in-gelernt-zurich-brefispersonal-ch",
+      "slugByLocale": {
+        "de": "schreiner-in-gelernt-zurich-brefispersonal-ch",
+        "it": "schreiner-in-gelernt-zurich-brefispersonal-ch",
+        "en": "schreiner-in-gelernt-zurich-brefispersonal-ch",
+        "fr": "schreiner-in-gelernt-zurich-brefispersonal-ch"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Schreiner/in gelernt",
+      "titleByLocale": {
+        "de": "Schreiner/in gelernt",
+        "it": "Schreiner/in gelernt",
+        "en": "Schreiner/in gelernt",
+        "fr": "Schreiner/in gelernt"
+      },
+      "description": "Wir bauen auf Sie! Schön, dass Sie dieses Stellenangebot lesen. Denn vielleicht ist dies der Beginn unserer Zusammenarbeit. Unser Kunde aus dem Grossraum Zürich sucht ab sofort eine/n Schreiner/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Übernahme der eigenverantwortlichen Leitungsfunktionen\n- Entwicklung und Festlegung der künftigen Betriebsstrategien\n- Bereitstellung der geeigneten Betriebsmittel wie Maschinen und Geräte\n- Übernahme der Kalkulation bei der Erstellung von Aufträgen\nFachfragen beantwortet Ihnen gerne Vassallo Giovanni . Ihre vollständigen Bewerbungsunterlagen senden Sie bitte an die angegebene E-Mail-Adresse.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Wir bauen auf Sie! Schön, dass Sie dieses Stellenangebot lesen. Denn vielleicht ist dies der Beginn unserer Zusammenarbeit. Unser Kunde aus dem Grossraum Zürich sucht ab sofort eine/n Schreiner/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Übernahme der eigenverantwortlichen Leitungsfunktionen\n- Entwicklung und Festlegung der künftigen Betriebsstrategien\n- Bereitstellung der geeigneten Betriebsmittel wie Maschinen und Geräte\n- Übernahme der Kalkulation bei der Erstellung von Aufträgen\nFachfragen beantwortet Ihnen gerne Vassallo Giovanni . Ihre vollständigen Bewerbungsunterlagen senden Sie bitte an die angegebene E-Mail-Adresse.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Wir bauen auf Sie! Schön, dass Sie dieses Stellenangebot lesen. Denn vielleicht ist dies der Beginn unserer Zusammenarbeit. Unser Kunde aus dem Grossraum Zürich sucht ab sofort eine/n Schreiner/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Übernahme der eigenverantwortlichen Leitungsfunktionen\n- Entwicklung und Festlegung der künftigen Betriebsstrategien\n- Bereitstellung der geeigneten Betriebsmittel wie Maschinen und Geräte\n- Übernahme der Kalkulation bei der Erstellung von Aufträgen\nFachfragen beantwortet Ihnen gerne Vassallo Giovanni . Ihre vollständigen Bewerbungsunterlagen senden Sie bitte an die angegebene E-Mail-Adresse.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Wir bauen auf Sie! Schön, dass Sie dieses Stellenangebot lesen. Denn vielleicht ist dies der Beginn unserer Zusammenarbeit. Unser Kunde aus dem Grossraum Zürich sucht ab sofort eine/n Schreiner/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Übernahme der eigenverantwortlichen Leitungsfunktionen\n- Entwicklung und Festlegung der künftigen Betriebsstrategien\n- Bereitstellung der geeigneten Betriebsmittel wie Maschinen und Geräte\n- Übernahme der Kalkulation bei der Erstellung von Aufträgen\nFachfragen beantwortet Ihnen gerne Vassallo Giovanni . Ihre vollständigen Bewerbungsunterlagen senden Sie bitte an die angegebene E-Mail-Adresse.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Wir bauen auf Sie! Schön, dass Sie dieses Stellenangebot lesen. Denn vielleicht ist dies der Beginn unserer Zusammenarbeit. Unser Kunde aus dem Grossraum Zürich sucht ab sofort eine/n Schreiner/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Übernahme der eigenverantwortlichen Leitungsfunktionen\n- Entwicklung und Festlegung der künftigen Betriebsstrategien\n- Bereitstellung der geeigneten Betriebsmittel wie Maschinen und Geräte\n- Übernahme der Kalkulation bei der Erstellung von Aufträgen\nFachfragen beantwortet Ihnen gerne Vassallo Giovanni . Ihre vollständigen Bewerbungsunterlagen senden Sie bitte an die angegebene E-Mail-Adresse.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46076",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.316Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-06-15",
+      "postedDate": "2026-06-15",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46076",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.316Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-27T05:22:20.044Z"
+    },
+    {
+      "id": "brefispersonal-596a2310891b",
+      "slug": "elektromonteur-in-zh-brefispersonal-ch",
+      "slugByLocale": {
+        "de": "elektromonteur-in-zh-brefispersonal-ch",
+        "it": "elektromonteur-in-zh-brefispersonal-ch",
+        "en": "elektromonteur-in-zh-brefispersonal-ch",
+        "fr": "elektromonteur-in-zh-brefispersonal-ch"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Elektromonteur/in",
+      "titleByLocale": {
+        "de": "Elektromonteur/in",
+        "it": "Elektromonteur/in",
+        "en": "Elektromonteur/in",
+        "fr": "Elektromonteur/in"
+      },
+      "description": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Elektromonteur/in Temporäranstellung.\nIhre Aufgaben umfassen:\n- Durchführung von Montageeinsätzen\n- Führung von kleinen Montageteams\n- Erstellung von Ausmassen und Zeitwirtschaftsdaten\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Elektromonteur/in Temporäranstellung.\nIhre Aufgaben umfassen:\n- Durchführung von Montageeinsätzen\n- Führung von kleinen Montageteams\n- Erstellung von Ausmassen und Zeitwirtschaftsdaten\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Elektromonteur/in Temporäranstellung.\nIhre Aufgaben umfassen:\n- Durchführung von Montageeinsätzen\n- Führung von kleinen Montageteams\n- Erstellung von Ausmassen und Zeitwirtschaftsdaten\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Elektromonteur/in Temporäranstellung.\nIhre Aufgaben umfassen:\n- Durchführung von Montageeinsätzen\n- Führung von kleinen Montageteams\n- Erstellung von Ausmassen und Zeitwirtschaftsdaten\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Zur Vergrösserung des verantwortlichen Teams suchen wir ab sofort eine/n erfahrene/n Elektromonteur/in Temporäranstellung.\nIhre Aufgaben umfassen:\n- Durchführung von Montageeinsätzen\n- Führung von kleinen Montageteams\n- Erstellung von Ausmassen und Zeitwirtschaftsdaten\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "ZH",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46097",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.298Z",
+      "addressLocality": "ZH",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7250",
+      "category": "Tecnica",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-06-21",
+      "postedDate": "2026-06-21",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46097",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "ZH",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.298Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T22:35:09.298Z"
+    },
+    {
+      "id": "brefispersonal-9d052fa9944e",
+      "slug": "luftungsmonteur-in-gelernt-brefis-personal-ag-zh",
+      "slugByLocale": {
+        "de": "luftungsmonteur-in-gelernt-zh-brefispersonal-ch",
+        "it": "luftungsmonteur-in-gelernt-brefis-personal-ag-zh",
+        "en": "luftungsmonteur-in-gelernt-brefis-personal-ag-zh",
+        "fr": "luftungsmonteur-in-gelernt-brefis-personal-ag-zh"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Lüftungsmonteur/in gelernt",
+      "titleByLocale": {
+        "de": "Lüftungsmonteur/in gelernt",
+        "it": "Lüftungsmonteur/in gelernt",
+        "en": "Lüftungsmonteur/in gelernt",
+        "fr": "Lüftungsmonteur/in gelernt"
+      },
+      "description": "Suchen Sie eine passende Stelle? Wir helfen Ihnen dabei! Für unseren Kunden, eine top organisierte Unternehmung im Bereich Bau und Industrie, suchen wir ab sofort eine zuverlässige und arbeitswillige Persönlichkeit als Lüftungsmonteur/in gelernt.\nIhre Aufgaben umfassen:\n- Sie reglementieren den Luftdruck und die Luftfeuchtigkeit in geschlossenen Räumen\n- Als Lüftungsmonteur/in befassen Sie sich mit der Montage von Anlagen\n- Anhand von Plänen fertigen Sie Bauteile an\n- Sie installieren, reparieren und säubern Motoren und Ventilatoren\nSie sind genau die richtige Person, die wir suchen. Lassen Sie uns am Erfolg teilhaben, den Sie für uns leisten. Bewerben Sie sich am besten schon jetzt. Dafür benötigen wir aber Ihre kompletten Unterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Suchen Sie eine passende Stelle? Wir helfen Ihnen dabei! Für unseren Kunden, eine top organisierte Unternehmung im Bereich Bau und Industrie, suchen wir ab sofort eine zuverlässige und arbeitswillige Persönlichkeit als Lüftungsmonteur/in gelernt.\nIhre Aufgaben umfassen:\n- Sie reglementieren den Luftdruck und die Luftfeuchtigkeit in geschlossenen Räumen\n- Als Lüftungsmonteur/in befassen Sie sich mit der Montage von Anlagen\n- Anhand von Plänen fertigen Sie Bauteile an\n- Sie installieren, reparieren und säubern Motoren und Ventilatoren\nSie sind genau die richtige Person, die wir suchen. Lassen Sie uns am Erfolg teilhaben, den Sie für uns leisten. Bewerben Sie sich am besten schon jetzt. Dafür benötigen wir aber Ihre kompletten Unterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Suchen Sie eine passende Stelle? Wir helfen Ihnen dabei! Für unseren Kunden, eine top organisierte Unternehmung im Bereich Bau und Industrie, suchen wir ab sofort eine zuverlässige und arbeitswillige Persönlichkeit als Lüftungsmonteur/in gelernt.\nIhre Aufgaben umfassen:\n- Sie reglementieren den Luftdruck und die Luftfeuchtigkeit in geschlossenen Räumen\n- Als Lüftungsmonteur/in befassen Sie sich mit der Montage von Anlagen\n- Anhand von Plänen fertigen Sie Bauteile an\n- Sie installieren, reparieren und säubern Motoren und Ventilatoren\nSie sind genau die richtige Person, die wir suchen. Lassen Sie uns am Erfolg teilhaben, den Sie für uns leisten. Bewerben Sie sich am besten schon jetzt. Dafür benötigen wir aber Ihre kompletten Unterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Suchen Sie eine passende Stelle? Wir helfen Ihnen dabei! Für unseren Kunden, eine top organisierte Unternehmung im Bereich Bau und Industrie, suchen wir ab sofort eine zuverlässige und arbeitswillige Persönlichkeit als Lüftungsmonteur/in gelernt.\nIhre Aufgaben umfassen:\n- Sie reglementieren den Luftdruck und die Luftfeuchtigkeit in geschlossenen Räumen\n- Als Lüftungsmonteur/in befassen Sie sich mit der Montage von Anlagen\n- Anhand von Plänen fertigen Sie Bauteile an\n- Sie installieren, reparieren und säubern Motoren und Ventilatoren\nSie sind genau die richtige Person, die wir suchen. Lassen Sie uns am Erfolg teilhaben, den Sie für uns leisten. Bewerben Sie sich am besten schon jetzt. Dafür benötigen wir aber Ihre kompletten Unterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Suchen Sie eine passende Stelle? Wir helfen Ihnen dabei! Für unseren Kunden, eine top organisierte Unternehmung im Bereich Bau und Industrie, suchen wir ab sofort eine zuverlässige und arbeitswillige Persönlichkeit als Lüftungsmonteur/in gelernt.\nIhre Aufgaben umfassen:\n- Sie reglementieren den Luftdruck und die Luftfeuchtigkeit in geschlossenen Räumen\n- Als Lüftungsmonteur/in befassen Sie sich mit der Montage von Anlagen\n- Anhand von Plänen fertigen Sie Bauteile an\n- Sie installieren, reparieren und säubern Motoren und Ventilatoren\nSie sind genau die richtige Person, die wir suchen. Lassen Sie uns am Erfolg teilhaben, den Sie für uns leisten. Bewerben Sie sich am besten schon jetzt. Dafür benötigen wir aber Ihre kompletten Unterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "ZH",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46114",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.289Z",
+      "addressLocality": "ZH",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8048",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-05-14",
+      "postedDate": "2026-05-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46114",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "luftungsmonteur-in-gelernt-zh-brefispersonal-ch"
+        ]
+      },
+      "previousSlugs": [
+        "luftungsmonteur-in-gelernt-zh-brefispersonal-ch"
+      ],
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "ZH",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.289Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T22:35:09.289Z"
+    },
+    {
+      "id": "brefispersonal-37daee64b30d",
+      "slug": "storenmonteur-in-gelernt-zurich-brefispersonal-ch",
+      "slugByLocale": {
+        "de": "storenmonteur-in-gelernt-zurich-brefispersonal-ch",
+        "it": "storenmonteur-in-gelernt-zurich-brefispersonal-ch",
+        "en": "storenmonteur-in-gelernt-zurich-brefispersonal-ch",
+        "fr": "storenmonteur-in-gelernt-zurich-brefispersonal-ch"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Storenmonteur/in gelernt",
+      "titleByLocale": {
+        "de": "Storenmonteur/in gelernt",
+        "it": "Storenmonteur/in gelernt",
+        "en": "Storenmonteur/in gelernt",
+        "fr": "Storenmonteur/in gelernt"
+      },
+      "description": "Wir sind ein lebhafter Dienstleistungsbetrieb und suchen ab sofort für unseren Auftraggeber im Raum Zürich eine/n erfahrene/n Storenmonteur/in gelernt.\nIhre Aufgaben umfassen:\n- Herstellung der Rollladensysteme, Fensterkombinationen, Verdunklungs- und Sonnenschutzeinrichtungen\n- Konstruierung des gewünschten Systems\n- Be- und Verarbeitung von Metallen, Kunststoffen, Hölzern sowie Textilien\n- Behandlung der Oberflächen, falls notwendig\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Wir sind ein lebhafter Dienstleistungsbetrieb und suchen ab sofort für unseren Auftraggeber im Raum Zürich eine/n erfahrene/n Storenmonteur/in gelernt.\nIhre Aufgaben umfassen:\n- Herstellung der Rollladensysteme, Fensterkombinationen, Verdunklungs- und Sonnenschutzeinrichtungen\n- Konstruierung des gewünschten Systems\n- Be- und Verarbeitung von Metallen, Kunststoffen, Hölzern sowie Textilien\n- Behandlung der Oberflächen, falls notwendig\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Wir sind ein lebhafter Dienstleistungsbetrieb und suchen ab sofort für unseren Auftraggeber im Raum Zürich eine/n erfahrene/n Storenmonteur/in gelernt.\nIhre Aufgaben umfassen:\n- Herstellung der Rollladensysteme, Fensterkombinationen, Verdunklungs- und Sonnenschutzeinrichtungen\n- Konstruierung des gewünschten Systems\n- Be- und Verarbeitung von Metallen, Kunststoffen, Hölzern sowie Textilien\n- Behandlung der Oberflächen, falls notwendig\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Wir sind ein lebhafter Dienstleistungsbetrieb und suchen ab sofort für unseren Auftraggeber im Raum Zürich eine/n erfahrene/n Storenmonteur/in gelernt.\nIhre Aufgaben umfassen:\n- Herstellung der Rollladensysteme, Fensterkombinationen, Verdunklungs- und Sonnenschutzeinrichtungen\n- Konstruierung des gewünschten Systems\n- Be- und Verarbeitung von Metallen, Kunststoffen, Hölzern sowie Textilien\n- Behandlung der Oberflächen, falls notwendig\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Wir sind ein lebhafter Dienstleistungsbetrieb und suchen ab sofort für unseren Auftraggeber im Raum Zürich eine/n erfahrene/n Storenmonteur/in gelernt.\nIhre Aufgaben umfassen:\n- Herstellung der Rollladensysteme, Fensterkombinationen, Verdunklungs- und Sonnenschutzeinrichtungen\n- Konstruierung des gewünschten Systems\n- Be- und Verarbeitung von Metallen, Kunststoffen, Hölzern sowie Textilien\n- Behandlung der Oberflächen, falls notwendig\nBitte legen Sie Ihrer Bewerbung einen kurzen Lebenslauf und Unterlagen Ihrer fachlichen Qualifikationen bei und senden Sie diese an uns zu.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46851",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.265Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-04-27",
+      "postedDate": "2026-04-27",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46851",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.265Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T22:35:09.265Z"
+    },
+    {
+      "id": "brefispersonal-6d640ce7f572",
+      "slug": "geschaftsfuhrer-in-brefis-personal-ag-zh",
+      "slugByLocale": {
+        "de": "geschaftsfuhrer-in-zh-brefispersonal-ch",
+        "it": "geschaftsfuhrer-in-brefis-personal-ag-zh",
+        "en": "geschaftsfuhrer-in-brefis-personal-ag-zh",
+        "fr": "geschaftsfuhrer-in-brefis-personal-ag-zh"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Geschäftsführer/in",
+      "titleByLocale": {
+        "de": "Geschäftsführer/in",
+        "it": "Geschäftsführer/in",
+        "en": "Geschäftsführer/in",
+        "fr": "Geschäftsführer/in"
+      },
+      "description": "Unser vorhaben\nDafür suchen wir eine geeignete Führungsperson!\nDies können wir bieten:\n- Chance, eine neue Firma von Grund auf aufzubauen\n- Einfacher Start ins Operative, alle administrativen Schritte (Gründung, Aufsetzen Buchhaltung, IT-Struktur, ...) übernimmt die Mutterfirma.\n- Grundstock an finanziell lukrativen Aufträgen (Fokus am Anfang auf Ausführung und Bildung des Teams, nicht auf Akquise)\n- Möglichkeiten zur Weiterbildung und persönlichen Weiterentwicklung\n- flexible Arbeitszeiten dank Jahresarbeitszeitmodell, Überstunden können kompensiert werden oder werden ausbezahlt\n- Beteiligung am finanziellen Erfolg des neuen Unternehmens\nDiese Aufgaben warten auf dich\nDu…\n- … bist motiviert für den Aufbau einer neuen Heizungsfirma zusammen mit dem Team\n- ... führst Installierende und bildest diese aus\n- ... übernimmst die Leitung von Projekten\n- ... bist verantwortlich für Budgetkontrolle und Controlling\n- ... kümmerst dich um die Offertenstellung und Projektakquise\n- ... koordinierst Subunternehmen\nGerne nehmen wir Ihre kompletten Bewerbungsunterlagen entgegen und freuen uns auf Ihre Bewerbung. Für weitere Fragen stehen wir Ihnen gerne zur Verfügung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Unser vorhaben\nDafür suchen wir eine geeignete Führungsperson!\nDies können wir bieten:\n- Chance, eine neue Firma von Grund auf aufzubauen\n- Einfacher Start ins Operative, alle administrativen Schritte (Gründung, Aufsetzen Buchhaltung, IT-Struktur, ...) übernimmt die Mutterfirma.\n- Grundstock an finanziell lukrativen Aufträgen (Fokus am Anfang auf Ausführung und Bildung des Teams, nicht auf Akquise)\n- Möglichkeiten zur Weiterbildung und persönlichen Weiterentwicklung\n- flexible Arbeitszeiten dank Jahresarbeitszeitmodell, Überstunden können kompensiert werden oder werden ausbezahlt\n- Beteiligung am finanziellen Erfolg des neuen Unternehmens\nDiese Aufgaben warten auf dich\nDu…\n- … bist motiviert für den Aufbau einer neuen Heizungsfirma zusammen mit dem Team\n- ... führst Installierende und bildest diese aus\n- ... übernimmst die Leitung von Projekten\n- ... bist verantwortlich für Budgetkontrolle und Controlling\n- ... kümmerst dich um die Offertenstellung und Projektakquise\n- ... koordinierst Subunternehmen\nGerne nehmen wir Ihre kompletten Bewerbungsunterlagen entgegen und freuen uns auf Ihre Bewerbung. Für weitere Fragen stehen wir Ihnen gerne zur Verfügung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Unser vorhaben\nDafür suchen wir eine geeignete Führungsperson!\nDies können wir bieten:\n- Chance, eine neue Firma von Grund auf aufzubauen\n- Einfacher Start ins Operative, alle administrativen Schritte (Gründung, Aufsetzen Buchhaltung, IT-Struktur, ...) übernimmt die Mutterfirma.\n- Grundstock an finanziell lukrativen Aufträgen (Fokus am Anfang auf Ausführung und Bildung des Teams, nicht auf Akquise)\n- Möglichkeiten zur Weiterbildung und persönlichen Weiterentwicklung\n- flexible Arbeitszeiten dank Jahresarbeitszeitmodell, Überstunden können kompensiert werden oder werden ausbezahlt\n- Beteiligung am finanziellen Erfolg des neuen Unternehmens\nDiese Aufgaben warten auf dich\nDu…\n- … bist motiviert für den Aufbau einer neuen Heizungsfirma zusammen mit dem Team\n- ... führst Installierende und bildest diese aus\n- ... übernimmst die Leitung von Projekten\n- ... bist verantwortlich für Budgetkontrolle und Controlling\n- ... kümmerst dich um die Offertenstellung und Projektakquise\n- ... koordinierst Subunternehmen\nGerne nehmen wir Ihre kompletten Bewerbungsunterlagen entgegen und freuen uns auf Ihre Bewerbung. Für weitere Fragen stehen wir Ihnen gerne zur Verfügung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Unser vorhaben\nDafür suchen wir eine geeignete Führungsperson!\nDies können wir bieten:\n- Chance, eine neue Firma von Grund auf aufzubauen\n- Einfacher Start ins Operative, alle administrativen Schritte (Gründung, Aufsetzen Buchhaltung, IT-Struktur, ...) übernimmt die Mutterfirma.\n- Grundstock an finanziell lukrativen Aufträgen (Fokus am Anfang auf Ausführung und Bildung des Teams, nicht auf Akquise)\n- Möglichkeiten zur Weiterbildung und persönlichen Weiterentwicklung\n- flexible Arbeitszeiten dank Jahresarbeitszeitmodell, Überstunden können kompensiert werden oder werden ausbezahlt\n- Beteiligung am finanziellen Erfolg des neuen Unternehmens\nDiese Aufgaben warten auf dich\nDu…\n- … bist motiviert für den Aufbau einer neuen Heizungsfirma zusammen mit dem Team\n- ... führst Installierende und bildest diese aus\n- ... übernimmst die Leitung von Projekten\n- ... bist verantwortlich für Budgetkontrolle und Controlling\n- ... kümmerst dich um die Offertenstellung und Projektakquise\n- ... koordinierst Subunternehmen\nGerne nehmen wir Ihre kompletten Bewerbungsunterlagen entgegen und freuen uns auf Ihre Bewerbung. Für weitere Fragen stehen wir Ihnen gerne zur Verfügung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Unser vorhaben\nDafür suchen wir eine geeignete Führungsperson!\nDies können wir bieten:\n- Chance, eine neue Firma von Grund auf aufzubauen\n- Einfacher Start ins Operative, alle administrativen Schritte (Gründung, Aufsetzen Buchhaltung, IT-Struktur, ...) übernimmt die Mutterfirma.\n- Grundstock an finanziell lukrativen Aufträgen (Fokus am Anfang auf Ausführung und Bildung des Teams, nicht auf Akquise)\n- Möglichkeiten zur Weiterbildung und persönlichen Weiterentwicklung\n- flexible Arbeitszeiten dank Jahresarbeitszeitmodell, Überstunden können kompensiert werden oder werden ausbezahlt\n- Beteiligung am finanziellen Erfolg des neuen Unternehmens\nDiese Aufgaben warten auf dich\nDu…\n- … bist motiviert für den Aufbau einer neuen Heizungsfirma zusammen mit dem Team\n- ... führst Installierende und bildest diese aus\n- ... übernimmst die Leitung von Projekten\n- ... bist verantwortlich für Budgetkontrolle und Controlling\n- ... kümmerst dich um die Offertenstellung und Projektakquise\n- ... koordinierst Subunternehmen\nGerne nehmen wir Ihre kompletten Bewerbungsunterlagen entgegen und freuen uns auf Ihre Bewerbung. Für weitere Fragen stehen wir Ihnen gerne zur Verfügung.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "ZH",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46860",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.256Z",
+      "addressLocality": "ZH",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8600",
+      "category": "Risorse Umane",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-05-04",
+      "postedDate": "2026-05-04",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46860",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "geschaftsfuhrer-in-zh-brefispersonal-ch"
+        ]
+      },
+      "previousSlugs": [
+        "geschaftsfuhrer-in-zh-brefispersonal-ch"
+      ],
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -93,7 +1699,155 @@
           "unitText": "YEAR"
         }
       },
-      "sourceIdentity": "url:https://brefis.ch/vacancyboard/detail/46132"
+      "streetAddress": "ZH",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.256Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T22:35:09.256Z"
+    },
+    {
+      "id": "brefispersonal-cb7f8b29c36a",
+      "slug": "flachdachbauer-in-gelernt-zh-brefispersonal-ch",
+      "slugByLocale": {
+        "de": "flachdachbauer-in-gelernt-zh-brefispersonal-ch",
+        "it": "flachdachbauer-in-gelernt-zh-brefispersonal-ch",
+        "en": "flachdachbauer-in-gelernt-zh-brefispersonal-ch",
+        "fr": "flachdachbauer-in-gelernt-zh-brefispersonal-ch"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Flachdachbauer/in gelernt",
+      "titleByLocale": {
+        "de": "Flachdachbauer/in gelernt",
+        "it": "Flachdachbauer/in gelernt",
+        "en": "Flachdachbauer/in gelernt",
+        "fr": "Flachdachbauer/in gelernt"
+      },
+      "description": "Sie sind die unterstützende Kraft! Auf der Suche nach einer neuen Herausforderung? Wir können Ihnen den passenden Arbeitsplatz anbieten. Unser Kunde im Kanton Zürich sucht ab sofort eine/n flexible/n Flachdachbauer/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Egal, ob Turm- oder Flachdach, ob mit Ziegeln aus Ton oder Schiefer: Das Dach schützt und passt zum Stil des Hauses\n- Dafür sind Sie mit Ihrer Fachkenntnis da! Sie werden auf immer wieder anderen Dächern tätig sein\n- Ausserdem verkleiden Sie auch Aussenwände, beispielsweise mit Natursteinplatten oder Holzschindeln\nWenn Sie jetzt das Gefühl haben, auf diese Herausforderung schon lange gewartet zu haben, dann zögern Sie nicht und senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Sie sind die unterstützende Kraft! Auf der Suche nach einer neuen Herausforderung? Wir können Ihnen den passenden Arbeitsplatz anbieten. Unser Kunde im Kanton Zürich sucht ab sofort eine/n flexible/n Flachdachbauer/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Egal, ob Turm- oder Flachdach, ob mit Ziegeln aus Ton oder Schiefer: Das Dach schützt und passt zum Stil des Hauses\n- Dafür sind Sie mit Ihrer Fachkenntnis da! Sie werden auf immer wieder anderen Dächern tätig sein\n- Ausserdem verkleiden Sie auch Aussenwände, beispielsweise mit Natursteinplatten oder Holzschindeln\nWenn Sie jetzt das Gefühl haben, auf diese Herausforderung schon lange gewartet zu haben, dann zögern Sie nicht und senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Sie sind die unterstützende Kraft! Auf der Suche nach einer neuen Herausforderung? Wir können Ihnen den passenden Arbeitsplatz anbieten. Unser Kunde im Kanton Zürich sucht ab sofort eine/n flexible/n Flachdachbauer/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Egal, ob Turm- oder Flachdach, ob mit Ziegeln aus Ton oder Schiefer: Das Dach schützt und passt zum Stil des Hauses\n- Dafür sind Sie mit Ihrer Fachkenntnis da! Sie werden auf immer wieder anderen Dächern tätig sein\n- Ausserdem verkleiden Sie auch Aussenwände, beispielsweise mit Natursteinplatten oder Holzschindeln\nWenn Sie jetzt das Gefühl haben, auf diese Herausforderung schon lange gewartet zu haben, dann zögern Sie nicht und senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Sie sind die unterstützende Kraft! Auf der Suche nach einer neuen Herausforderung? Wir können Ihnen den passenden Arbeitsplatz anbieten. Unser Kunde im Kanton Zürich sucht ab sofort eine/n flexible/n Flachdachbauer/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Egal, ob Turm- oder Flachdach, ob mit Ziegeln aus Ton oder Schiefer: Das Dach schützt und passt zum Stil des Hauses\n- Dafür sind Sie mit Ihrer Fachkenntnis da! Sie werden auf immer wieder anderen Dächern tätig sein\n- Ausserdem verkleiden Sie auch Aussenwände, beispielsweise mit Natursteinplatten oder Holzschindeln\nWenn Sie jetzt das Gefühl haben, auf diese Herausforderung schon lange gewartet zu haben, dann zögern Sie nicht und senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Sie sind die unterstützende Kraft! Auf der Suche nach einer neuen Herausforderung? Wir können Ihnen den passenden Arbeitsplatz anbieten. Unser Kunde im Kanton Zürich sucht ab sofort eine/n flexible/n Flachdachbauer/in gelernt zur Temporäranstellung.\nIhre Aufgaben umfassen:\n- Egal, ob Turm- oder Flachdach, ob mit Ziegeln aus Ton oder Schiefer: Das Dach schützt und passt zum Stil des Hauses\n- Dafür sind Sie mit Ihrer Fachkenntnis da! Sie werden auf immer wieder anderen Dächern tätig sein\n- Ausserdem verkleiden Sie auch Aussenwände, beispielsweise mit Natursteinplatten oder Holzschindeln\nWenn Sie jetzt das Gefühl haben, auf diese Herausforderung schon lange gewartet zu haben, dann zögern Sie nicht und senden Sie uns Ihre kompletten Bewerbungsunterlagen.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "ZH",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46870",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.247Z",
+      "addressLocality": "ZH",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8003",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-05-07",
+      "postedDate": "2026-05-07",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46870",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "ZH",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.247Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T22:35:09.247Z"
+    },
+    {
+      "id": "brefispersonal-90d8c4c5fabe",
+      "slug": "flachdachbauer-in-gelernt-zurich-brefispersonal-ch",
+      "slugByLocale": {
+        "de": "flachdachbauer-in-gelernt-zurich-brefispersonal-ch",
+        "it": "flachdachbauer-in-gelernt-zurich-brefispersonal-ch",
+        "en": "flachdachbauer-in-gelernt-zurich-brefispersonal-ch",
+        "fr": "flachdachbauer-in-gelernt-zurich-brefispersonal-ch"
+      },
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Flachdachbauer/in gelernt",
+      "titleByLocale": {
+        "de": "Flachdachbauer/in gelernt",
+        "it": "Flachdachbauer/in gelernt",
+        "en": "Flachdachbauer/in gelernt",
+        "fr": "Flachdachbauer/in gelernt"
+      },
+      "description": "Im Zentrum unseres Handelns steht immer der Mensch und seine Sicherheit. Wir wollen unseren Auftrag nach bestem Wissen und Gewissen und mit hohem Engagement erfüllen. Deshalb suchen wir für unseren Mandanten aus dem Raum Zürich eine/n pragmatische/n Flachdachbauer/in gelernt in Temporäranstellung.\nIhre Aufgaben umfassen:\n- Egal, ob Turm- oder Flachdach, ob mit Ziegeln aus Ton oder Schiefer: Das Dach schützt und passt zum Stil des Hauses\n- Dafür sind Sie mit Ihrer Fachkenntnis da! Sie werden auf immer wieder anderen Dächern tätig sein\n- Ausserdem verkleiden Sie auch Aussenwände, beispielsweise mit Natursteinplatten oder Holzschindeln\nFachfragen beantwortet Ihnen gerne Vassallo Giovanni . Ihre vollständigen Bewerbungsunterlagen senden Sie bitte an die angegebene E-Mail-Adresse.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+      "descriptionByLocale": {
+        "de": "Im Zentrum unseres Handelns steht immer der Mensch und seine Sicherheit. Wir wollen unseren Auftrag nach bestem Wissen und Gewissen und mit hohem Engagement erfüllen. Deshalb suchen wir für unseren Mandanten aus dem Raum Zürich eine/n pragmatische/n Flachdachbauer/in gelernt in Temporäranstellung.\nIhre Aufgaben umfassen:\n- Egal, ob Turm- oder Flachdach, ob mit Ziegeln aus Ton oder Schiefer: Das Dach schützt und passt zum Stil des Hauses\n- Dafür sind Sie mit Ihrer Fachkenntnis da! Sie werden auf immer wieder anderen Dächern tätig sein\n- Ausserdem verkleiden Sie auch Aussenwände, beispielsweise mit Natursteinplatten oder Holzschindeln\nFachfragen beantwortet Ihnen gerne Vassallo Giovanni . Ihre vollständigen Bewerbungsunterlagen senden Sie bitte an die angegebene E-Mail-Adresse.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "it": "Im Zentrum unseres Handelns steht immer der Mensch und seine Sicherheit. Wir wollen unseren Auftrag nach bestem Wissen und Gewissen und mit hohem Engagement erfüllen. Deshalb suchen wir für unseren Mandanten aus dem Raum Zürich eine/n pragmatische/n Flachdachbauer/in gelernt in Temporäranstellung.\nIhre Aufgaben umfassen:\n- Egal, ob Turm- oder Flachdach, ob mit Ziegeln aus Ton oder Schiefer: Das Dach schützt und passt zum Stil des Hauses\n- Dafür sind Sie mit Ihrer Fachkenntnis da! Sie werden auf immer wieder anderen Dächern tätig sein\n- Ausserdem verkleiden Sie auch Aussenwände, beispielsweise mit Natursteinplatten oder Holzschindeln\nFachfragen beantwortet Ihnen gerne Vassallo Giovanni . Ihre vollständigen Bewerbungsunterlagen senden Sie bitte an die angegebene E-Mail-Adresse.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "en": "Im Zentrum unseres Handelns steht immer der Mensch und seine Sicherheit. Wir wollen unseren Auftrag nach bestem Wissen und Gewissen und mit hohem Engagement erfüllen. Deshalb suchen wir für unseren Mandanten aus dem Raum Zürich eine/n pragmatische/n Flachdachbauer/in gelernt in Temporäranstellung.\nIhre Aufgaben umfassen:\n- Egal, ob Turm- oder Flachdach, ob mit Ziegeln aus Ton oder Schiefer: Das Dach schützt und passt zum Stil des Hauses\n- Dafür sind Sie mit Ihrer Fachkenntnis da! Sie werden auf immer wieder anderen Dächern tätig sein\n- Ausserdem verkleiden Sie auch Aussenwände, beispielsweise mit Natursteinplatten oder Holzschindeln\nFachfragen beantwortet Ihnen gerne Vassallo Giovanni . Ihre vollständigen Bewerbungsunterlagen senden Sie bitte an die angegebene E-Mail-Adresse.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden.",
+        "fr": "Im Zentrum unseres Handelns steht immer der Mensch und seine Sicherheit. Wir wollen unseren Auftrag nach bestem Wissen und Gewissen und mit hohem Engagement erfüllen. Deshalb suchen wir für unseren Mandanten aus dem Raum Zürich eine/n pragmatische/n Flachdachbauer/in gelernt in Temporäranstellung.\nIhre Aufgaben umfassen:\n- Egal, ob Turm- oder Flachdach, ob mit Ziegeln aus Ton oder Schiefer: Das Dach schützt und passt zum Stil des Hauses\n- Dafür sind Sie mit Ihrer Fachkenntnis da! Sie werden auf immer wieder anderen Dächern tätig sein\n- Ausserdem verkleiden Sie auch Aussenwände, beispielsweise mit Natursteinplatten oder Holzschindeln\nFachfragen beantwortet Ihnen gerne Vassallo Giovanni . Ihre vollständigen Bewerbungsunterlagen senden Sie bitte an die angegebene E-Mail-Adresse.\nHinweis: Bitte beachten Sie, dass Bewerbungen per Post gerne bearbeitet, jedoch aus administrativen Gründen nicht retourniert werden."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46878",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T22:35:09.237Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-05-14",
+      "postedDate": "2026-05-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46878",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-18T22:35:09.237Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-19T22:35:09.237Z"
     }
   ]
 }

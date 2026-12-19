@@ -1,7 +1,7 @@
 {
   "crawlerKey": "pantr-ch",
-  "assembledAt": "2026-12-18T23:15:54.967Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:39:41.237Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "pantr-ch-8be2a12f1474",
@@ -35,14 +35,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-treuhand-33/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.604Z",
+      "crawledAt": "2026-12-19T22:38:15.958Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "9000",
       "streetAddress": "Schlachthofstrasse 12",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -70,21 +70,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.462Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 99000,
+      "salaryMax": 174000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 99000,
+          "maxValue": 174000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.604Z",
+      "validThrough": "2027-01-18T22:38:15.958Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,14 +119,14 @@
       "url": "https://pantr.ch/jobs/mandatsleiter-in-treuhand-55/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.603Z",
+      "crawledAt": "2026-12-19T22:38:15.957Z",
       "addressLocality": "Horgen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8810",
       "streetAddress": "Oberdorfstrasse 33",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -154,21 +154,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.462Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMin": 189000,
+      "salaryMax": 331500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
+          "minValue": 189000,
+          "maxValue": 331500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.603Z",
+      "validThrough": "2027-01-18T22:38:15.957Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,14 +203,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-treuhand-59/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.601Z",
+      "crawledAt": "2026-12-19T22:38:15.956Z",
       "addressLocality": "Steinhausen",
       "addressRegion": "ZG",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6312",
       "streetAddress": "Hinterbergstrasse 18",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -244,21 +244,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.461Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 107500,
+      "salaryMax": 188500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 107500,
+          "maxValue": 188500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.601Z",
+      "validThrough": "2027-01-18T22:38:15.956Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -293,14 +293,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-treuhand-71/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.600Z",
+      "crawledAt": "2026-12-19T22:38:15.955Z",
       "addressLocality": "Muri",
       "addressRegion": "AG",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "5630",
       "streetAddress": "Luzernerstrasse 35",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -328,21 +328,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.461Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 107000,
+      "salaryMax": 187500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 107000,
+          "maxValue": 187500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.600Z",
+      "validThrough": "2027-01-18T22:38:15.955Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -377,14 +377,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-treuhand-73/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.599Z",
+      "crawledAt": "2026-12-19T22:38:15.954Z",
       "addressLocality": "Stansstad",
       "addressRegion": "NW",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6362",
       "streetAddress": "Achereggstrasse 10",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -412,21 +412,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.461Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 107500,
+      "salaryMax": 188500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 107500,
+          "maxValue": 188500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.599Z",
+      "validThrough": "2027-01-18T22:38:15.954Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -461,14 +461,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-treuhand-69/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.598Z",
+      "crawledAt": "2026-12-19T22:38:15.953Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6300",
       "streetAddress": "Bahnhofstrasse 7",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -496,21 +496,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.460Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 107500,
+      "salaryMax": 188500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 107500,
+          "maxValue": 188500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.598Z",
+      "validThrough": "2027-01-18T22:38:15.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -545,12 +545,12 @@
       "url": "https://pantr.ch/jobs/leiter-in-controlling-63/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.597Z",
+      "crawledAt": "2026-12-19T22:38:15.952Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -578,23 +578,23 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.460Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMin": 175000,
+      "salaryMax": 307500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
+          "minValue": 175000,
+          "maxValue": 307500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4600",
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:13:48.597Z",
+      "validThrough": "2027-01-18T22:38:15.952Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -629,14 +629,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-treuhand-57/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.595Z",
+      "crawledAt": "2026-12-19T22:38:15.950Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6300",
       "streetAddress": "Chamerstrasse 172",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -664,21 +664,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.459Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 107500,
+      "salaryMax": 188500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 107500,
+          "maxValue": 188500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.595Z",
+      "validThrough": "2027-01-18T22:38:15.950Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -713,14 +713,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-rechnungswesen-treuhand-49/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.594Z",
+      "crawledAt": "2026-12-19T22:38:15.949Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6300",
       "streetAddress": "Bahnhofstrasse 21",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -754,21 +754,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.459Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 107500,
+      "salaryMax": 188500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 107500,
+          "maxValue": 188500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.594Z",
+      "validThrough": "2027-01-18T22:38:15.949Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -803,14 +803,14 @@
       "url": "https://pantr.ch/jobs/mandatsleiter-in-treuhand-47/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.593Z",
+      "crawledAt": "2026-12-19T22:38:15.948Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8001",
       "streetAddress": "Stettbachstrasse 177",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -838,21 +838,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.459Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMin": 189000,
+      "salaryMax": 331500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
+          "minValue": 189000,
+          "maxValue": 331500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.593Z",
+      "validThrough": "2027-01-18T22:38:15.948Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -887,14 +887,14 @@
       "url": "https://pantr.ch/jobs/mandatsleiter-in-treuhand-43/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.592Z",
+      "crawledAt": "2026-12-19T22:38:15.947Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8001",
       "streetAddress": "Münsterhof 5",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -927,21 +927,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.458Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMin": 189000,
+      "salaryMax": 331500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
+          "minValue": 189000,
+          "maxValue": 331500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.592Z",
+      "validThrough": "2027-01-18T22:38:15.947Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -976,14 +976,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-treuhand-75/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.589Z",
+      "crawledAt": "2026-12-19T22:38:15.946Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6300",
       "streetAddress": "Industriestrasse 47",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1022,21 +1022,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.458Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 107500,
+      "salaryMax": 188500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 107500,
+          "maxValue": 188500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.589Z",
+      "validThrough": "2027-01-18T22:38:15.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1071,12 +1071,12 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-treuhand-77/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.588Z",
+      "crawledAt": "2026-12-19T22:38:15.943Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1104,23 +1104,23 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.457Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 107500,
+      "salaryMax": 188500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 107500,
+          "maxValue": 188500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6010",
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:13:48.588Z",
+      "validThrough": "2027-01-18T22:38:15.943Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1155,14 +1155,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-treuhand-79/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.587Z",
+      "crawledAt": "2026-12-19T22:38:15.942Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8001",
       "streetAddress": "Schaffhauserstrasse 432",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1190,21 +1190,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.457Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 113000,
+      "salaryMax": 198500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 113000,
+          "maxValue": 198500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.587Z",
+      "validThrough": "2027-01-18T22:38:15.942Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1239,14 +1239,14 @@
       "url": "https://pantr.ch/jobs/junior-sachbearbeiter-treuhand-81/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.585Z",
+      "crawledAt": "2026-12-19T22:38:15.940Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8001",
       "streetAddress": "Waffenplatzstrasse 64",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "junior",
@@ -1274,21 +1274,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.457Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 79000,
+      "salaryMax": 138500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 79000,
+          "maxValue": 138500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.585Z",
+      "validThrough": "2027-01-18T22:38:15.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1323,14 +1323,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-treuhand-94/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.584Z",
+      "crawledAt": "2026-12-19T22:38:15.938Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8600",
       "streetAddress": "Stettbachstrasse 6",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1364,21 +1364,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.456Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 113000,
+      "salaryMax": 198500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 113000,
+          "maxValue": 198500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.584Z",
+      "validThrough": "2027-01-18T22:38:15.938Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1413,7 +1413,7 @@
       "url": "https://pantr.ch/jobs/senior-accountant-96/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.583Z",
+      "crawledAt": "2026-12-19T22:38:15.937Z",
       "addressLocality": "Glattbrugg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1466,7 +1466,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.583Z",
+      "validThrough": "2027-01-18T22:38:15.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1501,7 +1501,7 @@
       "url": "https://pantr.ch/jobs/corporate-accountant-98/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.582Z",
+      "crawledAt": "2026-12-19T22:38:15.935Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1552,7 +1552,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.582Z",
+      "validThrough": "2027-01-18T22:38:15.935Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1587,7 +1587,7 @@
       "url": "https://pantr.ch/jobs/erfarhene-r-buchhalter-in-100/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.580Z",
+      "crawledAt": "2026-12-19T22:38:15.934Z",
       "addressLocality": "Oberwil-Lieli",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1642,7 +1642,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.580Z",
+      "validThrough": "2027-01-18T22:38:15.934Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1677,7 +1677,7 @@
       "url": "https://pantr.ch/jobs/assistent-wirtschaftspruefung-financial-services-88/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.579Z",
+      "crawledAt": "2026-12-19T22:38:15.932Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1726,7 +1726,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.579Z",
+      "validThrough": "2027-01-18T22:38:15.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1761,14 +1761,14 @@
       "url": "https://pantr.ch/jobs/junior-sachbearbeiter-in-treuhand-92/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.577Z",
+      "crawledAt": "2026-12-19T22:38:15.931Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8001",
       "streetAddress": "Wilfriedstrasse 12",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "junior",
@@ -1796,21 +1796,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.454Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 79000,
+      "salaryMax": 138500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 79000,
+          "maxValue": 138500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.577Z",
+      "validThrough": "2027-01-18T22:38:15.931Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1845,14 +1845,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-treuhand-51/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.576Z",
+      "crawledAt": "2026-12-19T22:38:15.930Z",
       "addressLocality": "Thal",
       "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "9425",
       "streetAddress": "Wiesentalstrasse 6",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1886,21 +1886,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.453Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 99000,
+      "salaryMax": 174000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 99000,
+          "maxValue": 174000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.576Z",
+      "validThrough": "2027-01-18T22:38:15.930Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1935,12 +1935,12 @@
       "url": "https://pantr.ch/jobs/treuhand-sachbearbeiter-in-101/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.575Z",
+      "crawledAt": "2026-12-19T22:38:15.928Z",
       "addressLocality": "Risch",
       "addressRegion": "ZG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1968,23 +1968,23 @@
         ]
       },
       "firstSeenAt": "2026-10-24T09:39:35.218Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 107500,
+      "salaryMax": 188500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 107500,
+          "maxValue": 188500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6343",
       "streetAddress": "Risch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:13:48.575Z",
+      "validThrough": "2027-01-18T22:38:15.928Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2019,14 +2019,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-treuhand-103/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.573Z",
+      "crawledAt": "2026-12-19T22:38:15.927Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7000",
       "streetAddress": "Quaderstrasse 7",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -2079,21 +2079,21 @@
         ]
       },
       "firstSeenAt": "2026-10-14T21:45:54.851Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 99000,
+      "salaryMax": 174000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 99000,
+          "maxValue": 174000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.573Z",
+      "validThrough": "2027-01-18T22:38:15.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2128,7 +2128,7 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-treuhand-finanzen-mit-it-affinitaet-104/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.571Z",
+      "crawledAt": "2026-12-19T22:38:15.924Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -2183,7 +2183,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.571Z",
+      "validThrough": "2027-01-18T22:38:15.924Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2218,14 +2218,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-treuhand-105/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.569Z",
+      "crawledAt": "2026-12-19T22:38:15.923Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3098",
       "streetAddress": "Schwarzenburgstrasse 265",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -2253,21 +2253,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.451Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 105500,
+      "salaryMax": 185000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 105500,
+          "maxValue": 185000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.569Z",
+      "validThrough": "2027-01-18T22:38:15.923Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2302,7 +2302,7 @@
       "url": "https://pantr.ch/jobs/leiter-in-buchhaltung-108/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.568Z",
+      "crawledAt": "2026-12-19T22:38:15.922Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2357,7 +2357,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.568Z",
+      "validThrough": "2027-01-18T22:38:15.922Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2392,14 +2392,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-treuhand-110/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.566Z",
+      "crawledAt": "2026-12-19T22:38:15.920Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8001",
       "streetAddress": "Aegertenstrasse 56",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -2438,21 +2438,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.451Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 113000,
+      "salaryMax": 198500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 113000,
+          "maxValue": 198500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.566Z",
+      "validThrough": "2027-01-18T22:38:15.920Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2487,14 +2487,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-treuhand-114/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.564Z",
+      "crawledAt": "2026-12-19T22:38:15.918Z",
       "addressLocality": "Richterswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8805",
       "streetAddress": "Zugerstrasse 5",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -2528,21 +2528,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.450Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 113000,
+      "salaryMax": 198500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 113000,
+          "maxValue": 198500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.564Z",
+      "validThrough": "2027-01-18T22:38:15.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2577,7 +2577,7 @@
       "url": "https://pantr.ch/jobs/fachperson-finanz-und-rechnungswesen-118/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.562Z",
+      "crawledAt": "2026-12-19T22:38:15.917Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2628,7 +2628,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.562Z",
+      "validThrough": "2027-01-18T22:38:15.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2663,14 +2663,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-treuhand-rechnungswesen-120/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.561Z",
+      "crawledAt": "2026-12-19T22:38:15.915Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3004",
       "streetAddress": "Schosshaldenstrasse 85",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -2704,21 +2704,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:46:15.449Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 105500,
+      "salaryMax": 185000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 105500,
+          "maxValue": 185000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.561Z",
+      "validThrough": "2027-01-18T22:38:15.915Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2753,7 +2753,7 @@
       "url": "https://pantr.ch/jobs/leitung-finanzen-services-mitglied-der-gl-124/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.559Z",
+      "crawledAt": "2026-12-19T22:38:15.914Z",
       "addressLocality": "Thalwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2802,7 +2802,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.559Z",
+      "validThrough": "2027-01-18T22:38:15.914Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2837,7 +2837,7 @@
       "url": "https://pantr.ch/jobs/senior-buchhalter-in-126/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.558Z",
+      "crawledAt": "2026-12-19T22:38:15.913Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2886,7 +2886,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.558Z",
+      "validThrough": "2027-01-18T22:38:15.913Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2921,7 +2921,7 @@
       "url": "https://pantr.ch/jobs/leiter-in-finanz-und-rechnungswesen-128/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.556Z",
+      "crawledAt": "2026-12-19T22:38:15.911Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2976,7 +2976,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.556Z",
+      "validThrough": "2027-01-18T22:38:15.911Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3011,12 +3011,12 @@
       "url": "https://pantr.ch/jobs/business-controller-132/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.554Z",
+      "crawledAt": "2026-12-19T22:38:15.910Z",
       "addressLocality": "Münchenstein",
       "addressRegion": "BL",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -3048,23 +3048,23 @@
         ]
       },
       "firstSeenAt": "2026-10-07T21:52:19.213Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 107000,
+      "salaryMax": 187500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 107000,
+          "maxValue": 187500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4142",
       "streetAddress": "Münchenstein",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:13:48.554Z",
+      "validThrough": "2027-01-18T22:38:15.910Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3099,7 +3099,7 @@
       "url": "https://pantr.ch/jobs/leiter-in-finanzen-controlling-134/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.552Z",
+      "crawledAt": "2026-12-19T22:38:15.908Z",
       "addressLocality": "Gümligen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3152,7 +3152,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.552Z",
+      "validThrough": "2027-01-18T22:38:15.908Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3187,7 +3187,7 @@
       "url": "https://pantr.ch/jobs/finanzbuchhalter-in-136/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.550Z",
+      "crawledAt": "2026-12-19T22:38:15.906Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3236,7 +3236,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.550Z",
+      "validThrough": "2027-01-18T22:38:15.906Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3271,7 +3271,7 @@
       "url": "https://pantr.ch/jobs/financial-accountant-138/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.547Z",
+      "crawledAt": "2026-12-19T22:38:15.905Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3324,7 +3324,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.547Z",
+      "validThrough": "2027-01-18T22:38:15.905Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3359,7 +3359,7 @@
       "url": "https://pantr.ch/jobs/generalist-in-finanzen-143/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.543Z",
+      "crawledAt": "2026-12-19T22:38:15.903Z",
       "addressLocality": "Rüti",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3408,7 +3408,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.543Z",
+      "validThrough": "2027-01-18T22:38:15.903Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3443,14 +3443,14 @@
       "url": "https://pantr.ch/jobs/steuerberater-159/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.541Z",
+      "crawledAt": "2026-12-19T22:38:15.902Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8001",
       "streetAddress": "Hardturmstrasse 120",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -3478,21 +3478,21 @@
         ]
       },
       "firstSeenAt": "2026-10-01T09:35:20.251Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 113000,
+      "salaryMax": 198500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 113000,
+          "maxValue": 198500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.541Z",
+      "validThrough": "2027-01-18T22:38:15.902Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3527,14 +3527,14 @@
       "url": "https://pantr.ch/jobs/dipl-wirtschaftspruefer-in-als-mandatsleiter-in-165/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.536Z",
+      "crawledAt": "2026-12-19T22:38:15.901Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3004",
       "streetAddress": "Eigerstrasse 60",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -3564,21 +3564,21 @@
         ]
       },
       "firstSeenAt": "2026-10-01T09:35:20.251Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMin": 175000,
+      "salaryMax": 307500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
+          "minValue": 175000,
+          "maxValue": 307500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.536Z",
+      "validThrough": "2027-01-18T22:38:15.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3613,12 +3613,12 @@
       "url": "https://pantr.ch/jobs/treuhaender-in-mit-eidg-fachausweis-oder-in-ausbildung-182/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.530Z",
+      "crawledAt": "2026-12-19T22:38:15.898Z",
       "addressLocality": "Düdingen",
       "addressRegion": "FR",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -3648,23 +3648,23 @@
         ]
       },
       "firstSeenAt": "2026-10-07T21:52:19.208Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 105500,
+      "salaryMax": 185000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 105500,
+          "maxValue": 185000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "3186",
       "streetAddress": "Düdingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:13:48.530Z",
+      "validThrough": "2027-01-18T22:38:15.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3699,14 +3699,14 @@
       "url": "https://pantr.ch/jobs/senior-business-controller-196/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.528Z",
+      "crawledAt": "2026-12-19T22:38:15.897Z",
       "addressLocality": "Oberkirch",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6208",
       "streetAddress": "Bahnstrasse 40",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "senior",
@@ -3733,21 +3733,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-10-01T09:35:20.250Z",
-      "salaryMin": 96000,
-      "salaryMax": 146000,
+      "salaryMin": 178000,
+      "salaryMax": 313000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 146000,
+          "minValue": 178000,
+          "maxValue": 313000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.528Z",
+      "validThrough": "2027-01-18T22:38:15.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3782,14 +3782,14 @@
       "url": "https://pantr.ch/jobs/leiter-in-steuerteam-212/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.526Z",
+      "crawledAt": "2026-12-19T22:38:15.895Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4001",
       "streetAddress": "Gartenstrasse 95",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -3817,21 +3817,21 @@
         ]
       },
       "firstSeenAt": "2026-10-01T09:35:20.249Z",
-      "salaryMin": 85500,
-      "salaryMax": 129500,
+      "salaryMin": 178000,
+      "salaryMax": 313000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85500,
-          "maxValue": 129500,
+          "minValue": 178000,
+          "maxValue": 313000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.526Z",
+      "validThrough": "2027-01-18T22:38:15.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3866,14 +3866,14 @@
       "url": "https://pantr.ch/jobs/senior-assistant-wirtschaftspruefung-206/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.525Z",
+      "crawledAt": "2026-12-19T22:38:15.894Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "9000",
       "streetAddress": "Rorschacher Str. 63",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "senior",
@@ -3898,21 +3898,21 @@
         ]
       },
       "firstSeenAt": "2026-10-01T09:35:20.247Z",
-      "salaryMin": 79000,
-      "salaryMax": 120000,
+      "salaryMin": 165000,
+      "salaryMax": 290000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 120000,
+          "minValue": 165000,
+          "maxValue": 290000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.525Z",
+      "validThrough": "2027-01-18T22:38:15.894Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3947,7 +3947,7 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-finanzen-255/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.523Z",
+      "crawledAt": "2026-12-19T22:38:15.892Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3996,7 +3996,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:13:48.523Z",
+      "validThrough": "2027-01-18T22:38:15.892Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4031,12 +4031,12 @@
       "url": "https://pantr.ch/jobs/fachmann-fachfrau-steuern-319/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.519Z",
+      "crawledAt": "2026-12-19T22:38:15.889Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -4064,23 +4064,23 @@
         ]
       },
       "firstSeenAt": "2026-11-02T21:39:10.904Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 105500,
+      "salaryMax": 185000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 105500,
+          "maxValue": 185000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:13:48.519Z",
+      "validThrough": "2027-01-31T22:38:15.889Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4115,14 +4115,14 @@
       "url": "https://pantr.ch/jobs/mandatsleiter-in-treuhand-343/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.517Z",
+      "crawledAt": "2026-12-19T22:38:15.887Z",
       "addressLocality": "Stein",
       "addressRegion": "AG",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4332",
       "streetAddress": "Brotkorbstrasse 1",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -4150,21 +4150,21 @@
         ]
       },
       "firstSeenAt": "2026-11-06T09:43:42.142Z",
-      "salaryMin": 85500,
-      "salaryMax": 129500,
+      "salaryMin": 178000,
+      "salaryMax": 313000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85500,
-          "maxValue": 129500,
+          "minValue": 178000,
+          "maxValue": 313000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T23:13:48.517Z",
+      "validThrough": "2027-02-04T22:38:15.887Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4199,14 +4199,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-treuhand-378/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.516Z",
+      "crawledAt": "2026-12-19T22:38:15.886Z",
       "addressLocality": "Riedholz",
       "addressRegion": "SO",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4533",
       "streetAddress": "Höhenstrasse 19",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -4234,21 +4234,21 @@
         ]
       },
       "firstSeenAt": "2026-11-09T21:40:27.857Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 105500,
+      "salaryMax": 185000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 105500,
+          "maxValue": 185000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T23:13:48.516Z",
+      "validThrough": "2027-02-07T22:38:15.886Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4283,14 +4283,14 @@
       "url": "https://pantr.ch/jobs/treuhaender-in-mit-mandatsverantwortung-395/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.513Z",
+      "crawledAt": "2026-12-19T22:38:15.884Z",
       "addressLocality": "Cham",
       "addressRegion": "ZG",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6330",
       "streetAddress": "Steinhauserstrasse 1",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -4318,21 +4318,21 @@
         ]
       },
       "firstSeenAt": "2026-11-13T21:54:01.458Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 107500,
+      "salaryMax": 188500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 107500,
+          "maxValue": 188500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T23:13:48.513Z",
+      "validThrough": "2027-02-11T22:38:15.884Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4367,7 +4367,7 @@
       "url": "https://pantr.ch/jobs/treuhand-sachbearbeiter-in-finanzen-buchhaltung-417/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.510Z",
+      "crawledAt": "2026-12-19T22:38:15.882Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -4416,7 +4416,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T23:13:48.510Z",
+      "validThrough": "2027-02-14T22:38:15.882Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4451,7 +4451,7 @@
       "url": "https://pantr.ch/jobs/leiter-in-buchhaltung-459/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.507Z",
+      "crawledAt": "2026-12-19T22:38:15.880Z",
       "addressLocality": "Benken",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -4502,7 +4502,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T23:13:48.507Z",
+      "validThrough": "2027-02-25T22:38:15.880Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4537,14 +4537,14 @@
       "url": "https://pantr.ch/jobs/sachbearbeiter-in-treuhand-491/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.497Z",
+      "crawledAt": "2026-12-19T22:38:15.877Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8610",
       "streetAddress": "Oberlandstrasse 98",
-      "category": "Altro",
+      "category": "finance",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -4572,21 +4572,21 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:20:01.839Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 113000,
+      "salaryMax": 198500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 113000,
+          "maxValue": 198500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T23:13:48.497Z",
+      "validThrough": "2027-03-01T22:38:15.877Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4621,7 +4621,7 @@
       "url": "https://pantr.ch/jobs/verantwortliche-r-finanzen-personal-513/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.494Z",
+      "crawledAt": "2026-12-19T22:38:15.874Z",
       "addressLocality": "Birr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4670,7 +4670,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T23:13:48.494Z",
+      "validThrough": "2027-03-02T22:38:15.874Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4705,7 +4705,7 @@
       "url": "https://pantr.ch/jobs/head-of-operational-controlling-531/",
       "source": "Pantr GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:13:48.489Z",
+      "crawledAt": "2026-12-19T22:38:15.870Z",
       "addressLocality": "Haag",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -4751,7 +4751,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T23:13:48.489Z",
+      "validThrough": "2027-03-14T22:38:15.870Z",
       "validThroughSource": "last-observed-window"
     }
   ]

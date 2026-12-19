@@ -1,53 +1,54 @@
 {
   "key": "postfinance",
   "label": "PostFinance",
-  "generatedAt": "2026-12-18T23:11:17.906Z",
-  "total": 31,
-  "newCount": 1,
-  "updatedCount": 5,
-  "removedCount": 0,
-  "unchangedCount": 25,
-  "durationMs": 154768,
-  "avgDurationMs": 154768,
+  "generatedAt": "2026-12-19T22:35:44.372Z",
+  "total": 25,
+  "newCount": 0,
+  "updatedCount": 8,
+  "removedCount": 6,
+  "unchangedCount": 17,
+  "durationMs": 87831,
+  "avgDurationMs": 87831,
   "durationHistory": [
-    154768
+    87831
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
-      "url": "https://jobs.postfinance.ch/job/Senior-Cloud-Security-Specialist-%28wmd%29/75556-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Senior-Cloud-Security-Specialist-%28wmd%29/75556-de_DE",
-      "title": "Senior Cloud Security Specialist (w/m/d)",
+      "url": "https://jobs.postfinance.ch/job/Teamleitung-Finanzplanung/75260-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Teamleitung-Finanzplanung/75260-de_DE",
+      "title": "Teamleitung Finanzplanung",
       "company": "PostFinance",
       "companyKey": "postfinance",
       "location": "Bern",
       "canton": "BE",
       "country": "CH",
-      "slug": "senior-cloud-security-specialist-w-m-d-postfinance",
+      "slug": "gestione-del-team-pianificazione-finanziaria-postfinance-bern",
       "sourceLang": "de",
       "department": [
-        "Informatik und Digital Services"
+        "Verkauf und Kundenberatung"
       ],
       "category": [
-        "Informatik und Digital Services"
+        "Verkauf und Kundenberatung"
       ],
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:42.031Z",
-      "validThrough": "2027-03-18T23:08:42.031Z",
+      "crawledAt": "2026-12-19T22:34:27.068Z",
+      "validThrough": "2027-02-21T22:34:27.068Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Servizi Finanziari",
+      "experienceLevel": "senior",
+      "sector": "Finanza",
       "workload": "80-100%",
       "_targetScope": {
         "canton": "BE",
         "location": "Bern"
       },
-      "needsRetranslation": true,
-      "id": "postfinance-eeab5c64c97f",
-      "salaryMin": 113000,
-      "salaryMax": 192000,
+      "id": "postfinance-d7aef0876caa",
+      "firstSeenAt": "2026-11-23T09:52:04.992Z",
+      "salaryMin": 77500,
+      "salaryMax": 118500,
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "3004",
@@ -56,17 +57,14 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:08:42.031Z",
-      "_qualityScore": 88,
+      "_qualityScore": 92,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 21,
+        "translation": 25,
         "completeness": 20
       }
-    }
-  ],
-  "updatedJobs": [
+    },
     {
       "url": "https://jobs.postfinance.ch/job/Architecture-Owner-%28wmd%29/75191-de_DE",
       "applyUrl": "https://jobs.postfinance.ch/job/Architecture-Owner-%28wmd%29/75191-de_DE",
@@ -87,11 +85,11 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:52.895Z",
-      "validThrough": "2027-02-21T23:08:52.895Z",
+      "crawledAt": "2026-12-19T22:34:24.731Z",
+      "validThrough": "2027-02-21T22:34:24.731Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
-      "experienceLevel": "",
+      "experienceLevel": "senior",
       "sector": "Servizi Finanziari",
       "workload": "80-100%",
       "_targetScope": {
@@ -119,6 +117,57 @@
       }
     },
     {
+      "url": "https://jobs.postfinance.ch/job/Kundenberaterin-PostFinance-Corner/75006-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Kundenberaterin-PostFinance-Corner/75006-de_DE",
+      "title": "Kundenberater:in PostFinance Corner",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Baden",
+      "canton": "AG",
+      "country": "CH",
+      "slug": "consulente-alla-clientela-postfinance-corner-postfinance-baden",
+      "sourceLang": "de",
+      "department": [
+        "Verkauf und Kundenberatung"
+      ],
+      "category": [
+        "Verkauf und Kundenberatung"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:21.778Z",
+      "validThrough": "2027-02-03T22:34:21.778Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "",
+      "sector": "Finanza",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "AG",
+        "location": "Baden"
+      },
+      "id": "postfinance-50df3386614a",
+      "firstSeenAt": "2026-11-05T21:49:38.040Z",
+      "salaryMin": 74000,
+      "salaryMax": 113500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "5400",
+      "addressLocality": "Baden",
+      "addressRegion": "AG",
+      "streetAddress": "Baden",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 92,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
       "url": "https://jobs.postfinance.ch/job/Accountmanagerin-Firmenkunden/75258-de_DE",
       "applyUrl": "https://jobs.postfinance.ch/job/Accountmanagerin-Firmenkunden/75258-de_DE",
       "title": "Accountmanager:in Firmenkunden",
@@ -138,11 +187,11 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:48.292Z",
-      "validThrough": "2027-03-03T23:08:48.292Z",
+      "crawledAt": "2026-12-19T22:34:20.740Z",
+      "validThrough": "2027-03-03T22:34:20.740Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
-      "experienceLevel": "",
+      "experienceLevel": "mid",
       "sector": "Servizi Finanziari",
       "workload": "80-100%",
       "_targetScope": {
@@ -159,6 +208,57 @@
       "addressLocality": "Zürich-Oerlikon",
       "addressRegion": "ZH",
       "streetAddress": "Zürich-Oerlikon",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 92,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/Kundenberaterin-Finanzieren/75430-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Kundenberaterin-Finanzieren/75430-de_DE",
+      "title": "Kundenberater:in Finanzieren",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Aarau",
+      "canton": "AG",
+      "country": "CH",
+      "slug": "consulente-clienti-per-i-finanziamenti-postfinance-aarau",
+      "sourceLang": "de",
+      "department": [
+        "Verkauf und Kundenberatung"
+      ],
+      "category": [
+        "Verkauf und Kundenberatung"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:19.812Z",
+      "validThrough": "2027-03-08T22:34:19.812Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Finanza",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "AG",
+        "location": "Aarau"
+      },
+      "id": "postfinance-475f6ba7d7b2",
+      "firstSeenAt": "2026-12-08T22:01:08.502Z",
+      "salaryMin": 74000,
+      "salaryMax": 113500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "5000",
+      "addressLocality": "Aarau",
+      "addressRegion": "AG",
+      "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
@@ -189,11 +289,11 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:44.931Z",
+      "crawledAt": "2026-12-19T22:34:17.814Z",
       "validThrough": "2027-08-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
-      "experienceLevel": "",
+      "experienceLevel": "mid",
       "sector": "Servizi Finanziari",
       "workload": "70-100%",
       "_targetScope": {
@@ -241,11 +341,11 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:43.747Z",
+      "crawledAt": "2026-12-19T22:34:16.941Z",
       "validThrough": "2027-11-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
-      "experienceLevel": "",
+      "experienceLevel": "mid",
       "sector": "Finanza",
       "workload": "80-100%",
       "_targetScope": {
@@ -274,41 +374,41 @@
       }
     },
     {
-      "url": "https://jobs.postfinance.ch/job/Teamlead-Credit-Risk-Control-%28wmd%29/75410-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Teamlead-Credit-Risk-Control-%28wmd%29/75410-de_DE",
-      "title": "Teamlead Credit Risk Control (w/m/d)",
+      "url": "https://jobs.postfinance.ch/job/Senior-Cloud-Security-Specialist-%28wmd%29/75556-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Senior-Cloud-Security-Specialist-%28wmd%29/75556-de_DE",
+      "title": "Senior Cloud Security Specialist (w/m/d)",
       "company": "PostFinance",
       "companyKey": "postfinance",
       "location": "Bern",
       "canton": "BE",
       "country": "CH",
-      "slug": "responsabile-del-controllo-del-rischio-di-credito-m-f-d-postfinance-bern",
+      "slug": "senior-cloud-security-specialista-w-m-d-postfinance-bern",
       "sourceLang": "de",
       "department": [
-        "Büro-Recht und Compliance"
+        "Informatik und Digital Services"
       ],
       "category": [
-        "Büro-Recht und Compliance"
+        "Informatik und Digital Services"
       ],
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:42.582Z",
-      "validThrough": "2027-03-17T23:08:42.582Z",
+      "crawledAt": "2026-12-19T22:34:15.422Z",
+      "validThrough": "2027-03-19T22:34:15.422Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
-      "sector": "Finanza",
+      "sector": "Servizi Finanziari",
       "workload": "80-100%",
       "_targetScope": {
         "canton": "BE",
         "location": "Bern"
       },
-      "id": "postfinance-d167dcbf26cc",
+      "id": "postfinance-eeab5c64c97f",
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-17T21:10:07.838Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
+      "firstSeenAt": "2026-12-18T23:08:42.031Z",
+      "salaryMin": 113000,
+      "salaryMax": 192000,
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "3004",
@@ -317,987 +417,16 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 90,
+      "_qualityScore": 88,
       "_qualityBreakdown": {
         "cleanliness": 25,
-        "richness": 24,
+        "richness": 22,
         "translation": 21,
         "completeness": 20
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [
-    {
-      "url": "https://jobs.postfinance.ch/job/Teamleitung-Finanzplanung/75260-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Teamleitung-Finanzplanung/75260-de_DE",
-      "title": "Teamleitung Finanzplanung",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Bern",
-      "canton": "BE",
-      "country": "CH",
-      "slug": "gestione-del-team-pianificazione-finanziaria-postfinance-bern",
-      "sourceLang": "de",
-      "department": [
-        "Verkauf und Kundenberatung"
-      ],
-      "category": [
-        "Verkauf und Kundenberatung"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:55.996Z",
-      "validThrough": "2027-02-21T23:08:55.996Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Finanza",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "BE",
-        "location": "Bern"
-      },
-      "id": "postfinance-d7aef0876caa",
-      "firstSeenAt": "2026-11-23T09:52:04.992Z",
-      "salaryMin": 77500,
-      "salaryMax": 118500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "3004",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 92,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Z%C3%BCrich-&-Zentralschweiz/75265-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Z%C3%BCrich-&-Zentralschweiz/75265-de_DE",
-      "title": "Senior Finanzplaner:in - Region Zürich & Zentralschweiz",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Zürich",
-      "canton": "ZH",
-      "country": "CH",
-      "slug": "senior-financial-planner-regione-zurigo-e-svizzera-centrale-postfinance-zurich",
-      "sourceLang": "de",
-      "department": [
-        "Verkauf und Kundenberatung"
-      ],
-      "category": [
-        "Verkauf und Kundenberatung"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:55.418Z",
-      "validThrough": "2027-02-21T23:08:55.418Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Finanza",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "ZH",
-        "location": "Zürich"
-      },
-      "id": "postfinance-4e67a7beba6d",
-      "firstSeenAt": "2026-11-23T09:52:03.916Z",
-      "salaryMin": 117000,
-      "salaryMax": 180000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "8001",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 92,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Ostschweiz/75266-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Ostschweiz/75266-de_DE",
-      "title": "Senior Finanzplaner:in - Region Ostschweiz",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Ostschweiz",
-      "canton": "SG",
-      "country": "CH",
-      "slug": "senior-financial-planner-regione-svizzera-orientale-postfinance-ostschweiz",
-      "sourceLang": "de",
-      "department": [
-        "Verkauf und Kundenberatung"
-      ],
-      "category": [
-        "Verkauf und Kundenberatung"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:54.740Z",
-      "validThrough": "2027-02-21T23:08:54.740Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Finanza",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "SG",
-        "location": "Ostschweiz"
-      },
-      "id": "postfinance-70220864222f",
-      "firstSeenAt": "2026-11-23T09:52:02.806Z",
-      "salaryMin": 96000,
-      "salaryMax": 147500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "9000",
-      "addressLocality": "Ostschweiz",
-      "addressRegion": "SG",
-      "streetAddress": "Ostschweiz",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 92,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Mittelland-&-Nordwestschweiz/75267-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Mittelland-&-Nordwestschweiz/75267-de_DE",
-      "title": "Senior Finanzplaner:in - Region Mittelland & Nordwestschweiz",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Bern",
-      "canton": "BE",
-      "country": "CH",
-      "slug": "pianificatore-finanziario-senior-regione-dell-altopiano-centrale-e-della-svizzera-nordoccidentale-postfinance-bern",
-      "sourceLang": "de",
-      "department": [
-        "Verkauf und Kundenberatung"
-      ],
-      "category": [
-        "Verkauf und Kundenberatung"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:54.112Z",
-      "validThrough": "2027-02-21T23:08:54.112Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Finanza",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "BE",
-        "location": "Bern"
-      },
-      "id": "postfinance-8139152079f3",
-      "firstSeenAt": "2026-11-23T09:52:01.704Z",
-      "salaryMin": 109000,
-      "salaryMax": 167000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "3004",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 92,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Romandie/75268-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Romandie/75268-de_DE",
-      "title": "Senior Finanzplaner:in - Region Romandie",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Lausanne",
-      "canton": "VD",
-      "country": "CH",
-      "slug": "pianificatore-finanziario-senior-regione-romandie-postfinance-lausanne",
-      "sourceLang": "de",
-      "department": [
-        "Verkauf und Kundenberatung"
-      ],
-      "category": [
-        "Verkauf und Kundenberatung"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:53.511Z",
-      "validThrough": "2027-02-21T23:08:53.511Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Finanza",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "VD",
-        "location": "Lausanne"
-      },
-      "id": "postfinance-8c4f9548a913",
-      "firstSeenAt": "2026-11-23T09:52:00.633Z",
-      "salaryMin": 101500,
-      "salaryMax": 156000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "1003",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "streetAddress": "Lausanne",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 92,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Software-Engineer-Digital-Assets-%28wmd%29/75024-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Software-Engineer-Digital-Assets-%28wmd%29/75024-de_DE",
-      "title": "Software Engineer Digital Assets (w/m/d)",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Bern",
-      "canton": "BE",
-      "country": "CH",
-      "slug": "software-ingegnere-digital-assets-w-m-d-postfinance-bern",
-      "sourceLang": "de",
-      "department": [
-        "Informatik und Digital Services"
-      ],
-      "category": [
-        "Informatik und Digital Services"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:52.274Z",
-      "validThrough": "2027-02-21T23:08:52.274Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "IT",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "BE",
-        "location": "Bern"
-      },
-      "id": "postfinance-71680172d297",
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-11-23T21:42:55.619Z",
-      "salaryMin": 73000,
-      "salaryMax": 124500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "3004",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 92,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Senior-Review-Manager-Aufsichtsrechtliche-Vor-Ort-Kontrollen-und-Pr%C3%BCfungen/74563-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Senior-Review-Manager-Aufsichtsrechtliche-Vor-Ort-Kontrollen-und-Pr%C3%BCfungen/74563-de_DE",
-      "title": "Senior Review Manager - Aufsichtsrechtliche Vor-Ort-Kontrollen und Prüfungen",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Bern",
-      "canton": "BE",
-      "country": "CH",
-      "slug": "responsabile-della-gestione-aziendale-m-f-d-postfinance-bern",
-      "sourceLang": "de",
-      "department": [
-        "Büro-Recht und Compliance"
-      ],
-      "category": [
-        "Büro-Recht und Compliance"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:51.646Z",
-      "validThrough": "2027-03-02T23:08:51.646Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Servizi Finanziari",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "BE",
-        "location": "Bern"
-      },
-      "id": "postfinance-ed5911c8809a",
-      "firstSeenAt": "2026-12-02T15:20:11.188Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "3004",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 94,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 24,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/AI-Engineer-Chat-und-Voicebot/74762-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/AI-Engineer-Chat-und-Voicebot/74762-de_DE",
-      "title": "AI-Engineer Chat- und Voicebot",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Bern",
-      "canton": "BE",
-      "country": "CH",
-      "slug": "ai-ingegnere-chat-e-voicebot-postfinance-bern",
-      "sourceLang": "de",
-      "department": [
-        "Informatik und Digital Services"
-      ],
-      "category": [
-        "Informatik und Digital Services"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:51.117Z",
-      "validThrough": "2027-01-17T23:08:51.117Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Servizi Finanziari",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "BE",
-        "location": "Bern"
-      },
-      "id": "postfinance-5149afc9b3ce",
-      "firstSeenAt": "2026-09-23T11:57:45.123Z",
-      "salaryMin": 73000,
-      "salaryMax": 124500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "3004",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 92,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Kundenberaterin-Privatkunden-mit-Schwerpunkt-Anlegen/75288-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Kundenberaterin-Privatkunden-mit-Schwerpunkt-Anlegen/75288-de_DE",
-      "title": "Kundenberater:in Privatkunden mit Schwerpunkt Anlegen",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Zürich-Oerlikon",
-      "canton": "ZH",
-      "country": "CH",
-      "slug": "consulente-clienti-privati-con-specializzazione-negli-investimenti-postfinance-zurich-oerlikon",
-      "sourceLang": "de",
-      "department": [
-        "Verkauf und Kundenberatung"
-      ],
-      "category": [
-        "Verkauf und Kundenberatung"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:50.532Z",
-      "validThrough": "2027-03-02T23:08:50.532Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Consulenza",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "ZH",
-        "location": "Zürich-Oerlikon"
-      },
-      "id": "postfinance-cbe3490572cb",
-      "firstSeenAt": "2026-12-02T15:20:07.146Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "8001",
-      "addressLocality": "Zürich-Oerlikon",
-      "addressRegion": "ZH",
-      "streetAddress": "Zürich-Oerlikon",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 92,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Kundenberaterin-Sales-Zone-&-PostFinance-Corner/75436-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Kundenberaterin-Sales-Zone-&-PostFinance-Corner/75436-de_DE",
-      "title": "Kundenberater:in Sales Zone & PostFinance Corner",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Schaffhausen",
-      "canton": "SH",
-      "country": "CH",
-      "slug": "consulente-clienti-zona-vendite-postfinance-corner-postfinance-schaffhausen",
-      "sourceLang": "de",
-      "department": [
-        "Verkauf und Kundenberatung"
-      ],
-      "category": [
-        "Verkauf und Kundenberatung"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:49.994Z",
-      "validThrough": "2027-03-02T23:08:49.994Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Finanza",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "SH",
-        "location": "Schaffhausen"
-      },
-      "id": "postfinance-1b1c33751b41",
-      "firstSeenAt": "2026-12-02T15:20:06.464Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "8200",
-      "addressLocality": "Schaffhausen",
-      "addressRegion": "SH",
-      "streetAddress": "Schaffhausen",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 92,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Kundenberaterin-PostFinance-Corner/75006-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Kundenberaterin-PostFinance-Corner/75006-de_DE",
-      "title": "Kundenberater:in PostFinance Corner",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Baden",
-      "canton": "AG",
-      "country": "CH",
-      "slug": "consulente-alla-clientela-postfinance-corner-postfinance-baden",
-      "sourceLang": "de",
-      "department": [
-        "Verkauf und Kundenberatung"
-      ],
-      "category": [
-        "Verkauf und Kundenberatung"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:49.405Z",
-      "validThrough": "2027-02-03T23:08:49.405Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Finanza",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "AG",
-        "location": "Baden"
-      },
-      "id": "postfinance-50df3386614a",
-      "firstSeenAt": "2026-11-05T21:49:38.040Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "5400",
-      "addressLocality": "Baden",
-      "addressRegion": "AG",
-      "streetAddress": "Baden",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 92,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Kundenbetreuerin-Customer-Center-Niederurnen/74899-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Kundenbetreuerin-Customer-Center-Niederurnen/74899-de_DE",
-      "title": "Kundenbetreuer:in Customer Center Niederurnen",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Niederurnen",
-      "canton": "GL",
-      "country": "CH",
-      "slug": "addetto-a-al-servizio-clienti-customer-center-niederurnen-postfinance-niederurnen",
-      "sourceLang": "de",
-      "department": [
-        "Verkauf und Kundenberatung"
-      ],
-      "category": [
-        "Verkauf und Kundenberatung"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:48.869Z",
-      "validThrough": "2027-01-01T00:00:00.000Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Servizi Finanziari",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "GL",
-        "location": "Niederurnen"
-      },
-      "id": "postfinance-8433af2b03c4",
-      "firstSeenAt": "2026-09-30T21:35:43.116Z",
-      "salaryMin": 73500,
-      "salaryMax": 113000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "8867",
-      "addressLocality": "Niederurnen",
-      "addressRegion": "GL",
-      "streetAddress": "Niederurnen",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "_qualityScore": 92,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Kundenbetreuerin-Customer-Center-Zofingen/72476-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Kundenbetreuerin-Customer-Center-Zofingen/72476-de_DE",
-      "title": "Kundenbetreuer:in Customer Center Zofingen",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Zofingen",
-      "canton": "AG",
-      "country": "CH",
-      "slug": "responsabile-clienti-nel-centro-clienti-postfinance-zofingen",
-      "sourceLang": "de",
-      "department": [
-        "Verkauf und Kundenberatung"
-      ],
-      "category": [
-        "Verkauf und Kundenberatung"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:47.779Z",
-      "validThrough": "2027-07-01T00:00:00.000Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Servizi Finanziari",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "AG",
-        "location": "Zofingen"
-      },
-      "id": "postfinance-af1b8c87058b",
-      "firstSeenAt": "2026-12-08T22:01:09.165Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "4800",
-      "addressLocality": "Zofingen",
-      "addressRegion": "AG",
-      "streetAddress": "Zofingen",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "_qualityScore": 92,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Kundenberaterin-Finanzieren/75430-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Kundenberaterin-Finanzieren/75430-de_DE",
-      "title": "Kundenberater:in Finanzieren",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Aarau",
-      "canton": "AG",
-      "country": "CH",
-      "slug": "consulente-clienti-per-i-finanziamenti-postfinance-aarau",
-      "sourceLang": "de",
-      "department": [
-        "Verkauf und Kundenberatung"
-      ],
-      "category": [
-        "Verkauf und Kundenberatung"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:47.223Z",
-      "validThrough": "2027-03-08T23:08:47.223Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Finanza",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "AG",
-        "location": "Aarau"
-      },
-      "id": "postfinance-475f6ba7d7b2",
-      "firstSeenAt": "2026-12-08T22:01:08.502Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "5000",
-      "addressLocality": "Aarau",
-      "addressRegion": "AG",
-      "streetAddress": "Aarau",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 92,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/IT-Auditor-Interne-Revision-%28wmd%29/75459-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/IT-Auditor-Interne-Revision-%28wmd%29/75459-de_DE",
-      "title": "IT Auditor - Interne Revision (w/m/d)",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Bern",
-      "canton": "BE",
-      "country": "CH",
-      "slug": "auditore-it-audit-interno-m-f-d-postfinance-bern",
-      "sourceLang": "de",
-      "department": [
-        "Büro-Finanzen und Revision"
-      ],
-      "category": [
-        "Büro-Finanzen und Revision"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:46.621Z",
-      "validThrough": "2027-05-01T00:00:00.000Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Finanza",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "BE",
-        "location": "Bern"
-      },
-      "id": "postfinance-3cca5ad5227a",
-      "firstSeenAt": "2026-12-08T22:01:07.833Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "3004",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "_qualityScore": 94,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 24,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Leiterin-Advisory-Anlagegesch%C3%A4ft/75385-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Leiterin-Advisory-Anlagegesch%C3%A4ft/75385-de_DE",
-      "title": "Leiter:in Advisory Anlagegeschäft",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Bern",
-      "canton": "BE",
-      "country": "CH",
-      "slug": "responsabile-della-consulenza-nel-settore-degli-investimenti-postfinance-bern",
-      "sourceLang": "de",
-      "department": [
-        "Büro-Projektmanagement"
-      ],
-      "category": [
-        "Büro-Projektmanagement"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:46.108Z",
-      "validThrough": "2027-08-01T00:00:00.000Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Servizi Finanziari",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "BE",
-        "location": "Bern"
-      },
-      "id": "postfinance-1f6f32bfc4ef",
-      "firstSeenAt": "2026-12-15T19:04:04.462Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "3004",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "_qualityScore": 94,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 24,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Performance-Test-Engineer/75158-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Performance-Test-Engineer/75158-de_DE",
-      "title": "Performance Test Engineer",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Bern",
-      "canton": "BE",
-      "country": "CH",
-      "slug": "performance-test-ingegnere-postfinance-bern",
-      "sourceLang": "de",
-      "department": [
-        "Informatik und Digital Services"
-      ],
-      "category": [
-        "Informatik und Digital Services"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:45.511Z",
-      "validThrough": "2027-08-01T00:00:00.000Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Servizi Finanziari",
-      "workload": "90-100%",
-      "_targetScope": {
-        "canton": "BE",
-        "location": "Bern"
-      },
-      "id": "postfinance-7cc96287850c",
-      "firstSeenAt": "2026-12-15T19:04:03.869Z",
-      "salaryMin": 73000,
-      "salaryMax": 124500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "3004",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "_qualityScore": 94,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 24,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Sachbearbeiterin-Compliance-Office/75284-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Sachbearbeiterin-Compliance-Office/75284-de_DE",
-      "title": "Sachbearbeiter:in Compliance Office",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Bern",
-      "canton": "BE",
-      "country": "CH",
-      "slug": "impiegato-a-dell-ufficio-compliance-postfinance-bern",
-      "sourceLang": "de",
-      "department": [
-        "Büro-Recht und Compliance"
-      ],
-      "category": [
-        "Büro-Recht und Compliance"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:44.300Z",
-      "validThrough": "2027-11-01T00:00:00.000Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Finanza",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "BE",
-        "location": "Bern"
-      },
-      "id": "postfinance-b4f18e5d0964",
-      "firstSeenAt": "2026-12-15T19:04:02.384Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "3004",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "_qualityScore": 92,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Operativer-Fraud-Spezialistin-Acquiring/75331-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Operativer-Fraud-Spezialistin-Acquiring/75331-de_DE",
-      "title": "Operative:r Fraud Spezialist:in Acquiring",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Bern",
-      "canton": "BE",
-      "country": "CH",
-      "slug": "specialista-operativo-a-antifrode-acquiring-postfinance-bern",
-      "sourceLang": "de",
-      "department": [
-        "Büro-Finanzen und Revision"
-      ],
-      "category": [
-        "Büro-Finanzen und Revision"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-18T23:08:43.094Z",
-      "validThrough": "2027-03-15T23:08:43.094Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Servizi Finanziari",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "BE",
-        "location": "Bern"
-      },
-      "id": "postfinance-a90253c212a6",
-      "firstSeenAt": "2026-12-15T19:04:01.103Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "3004",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 92,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
+  "removedJobs": [
     {
       "url": "https://jobs.postfinance.ch/job/ICT-Software-Architektin/75232-de_DE",
       "applyUrl": "https://jobs.postfinance.ch/job/ICT-Software-Architektin/75232-de_DE",
@@ -1619,5 +748,876 @@
       }
     }
   ],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "unchangedJobs": [
+    {
+      "url": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Z%C3%BCrich-&-Zentralschweiz/75265-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Z%C3%BCrich-&-Zentralschweiz/75265-de_DE",
+      "title": "Senior Finanzplaner:in - Region Zürich & Zentralschweiz",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Zürich",
+      "canton": "ZH",
+      "country": "CH",
+      "slug": "senior-financial-planner-regione-zurigo-e-svizzera-centrale-postfinance-zurich",
+      "sourceLang": "de",
+      "department": [
+        "Verkauf und Kundenberatung"
+      ],
+      "category": [
+        "Verkauf und Kundenberatung"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:26.613Z",
+      "validThrough": "2027-02-21T22:34:26.613Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Finanza",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "ZH",
+        "location": "Zürich"
+      },
+      "id": "postfinance-4e67a7beba6d",
+      "firstSeenAt": "2026-11-23T09:52:03.916Z",
+      "salaryMin": 117000,
+      "salaryMax": 180000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "8001",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 92,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Ostschweiz/75266-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Ostschweiz/75266-de_DE",
+      "title": "Senior Finanzplaner:in - Region Ostschweiz",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Ostschweiz",
+      "canton": "SG",
+      "country": "CH",
+      "slug": "senior-financial-planner-regione-svizzera-orientale-postfinance-ostschweiz",
+      "sourceLang": "de",
+      "department": [
+        "Verkauf und Kundenberatung"
+      ],
+      "category": [
+        "Verkauf und Kundenberatung"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:26.134Z",
+      "validThrough": "2027-02-21T22:34:26.134Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "",
+      "sector": "Finanza",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "SG",
+        "location": "Ostschweiz"
+      },
+      "id": "postfinance-70220864222f",
+      "firstSeenAt": "2026-11-23T09:52:02.806Z",
+      "salaryMin": 96000,
+      "salaryMax": 147500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "9000",
+      "addressLocality": "Ostschweiz",
+      "addressRegion": "SG",
+      "streetAddress": "Ostschweiz",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 92,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Mittelland-&-Nordwestschweiz/75267-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Mittelland-&-Nordwestschweiz/75267-de_DE",
+      "title": "Senior Finanzplaner:in - Region Mittelland & Nordwestschweiz",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Bern",
+      "canton": "BE",
+      "country": "CH",
+      "slug": "pianificatore-finanziario-senior-regione-dell-altopiano-centrale-e-della-svizzera-nordoccidentale-postfinance-bern",
+      "sourceLang": "de",
+      "department": [
+        "Verkauf und Kundenberatung"
+      ],
+      "category": [
+        "Verkauf und Kundenberatung"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:25.710Z",
+      "validThrough": "2027-02-21T22:34:25.710Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Finanza",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "BE",
+        "location": "Bern"
+      },
+      "id": "postfinance-8139152079f3",
+      "firstSeenAt": "2026-11-23T09:52:01.704Z",
+      "salaryMin": 109000,
+      "salaryMax": 167000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "3004",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 92,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Romandie/75268-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Senior-Finanzplanerin-Region-Romandie/75268-de_DE",
+      "title": "Senior Finanzplaner:in - Region Romandie",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Lausanne",
+      "canton": "VD",
+      "country": "CH",
+      "slug": "pianificatore-finanziario-senior-regione-romandie-postfinance-lausanne",
+      "sourceLang": "de",
+      "department": [
+        "Verkauf und Kundenberatung"
+      ],
+      "category": [
+        "Verkauf und Kundenberatung"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:25.155Z",
+      "validThrough": "2027-02-21T22:34:25.155Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Finanza",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "VD",
+        "location": "Lausanne"
+      },
+      "id": "postfinance-8c4f9548a913",
+      "firstSeenAt": "2026-11-23T09:52:00.633Z",
+      "salaryMin": 101500,
+      "salaryMax": 156000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "1003",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "streetAddress": "Lausanne",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 92,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/Software-Engineer-Digital-Assets-%28wmd%29/75024-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Software-Engineer-Digital-Assets-%28wmd%29/75024-de_DE",
+      "title": "Software Engineer Digital Assets (w/m/d)",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Bern",
+      "canton": "BE",
+      "country": "CH",
+      "slug": "software-ingegnere-digital-assets-w-m-d-postfinance-bern",
+      "sourceLang": "de",
+      "department": [
+        "Informatik und Digital Services"
+      ],
+      "category": [
+        "Informatik und Digital Services"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:24.197Z",
+      "validThrough": "2027-02-21T22:34:24.197Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "IT",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "BE",
+        "location": "Bern"
+      },
+      "id": "postfinance-71680172d297",
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-11-23T21:42:55.619Z",
+      "salaryMin": 73000,
+      "salaryMax": 124500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "3004",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 92,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/Senior-Review-Manager-Aufsichtsrechtliche-Vor-Ort-Kontrollen-und-Pr%C3%BCfungen/74563-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Senior-Review-Manager-Aufsichtsrechtliche-Vor-Ort-Kontrollen-und-Pr%C3%BCfungen/74563-de_DE",
+      "title": "Senior Review Manager - Aufsichtsrechtliche Vor-Ort-Kontrollen und Prüfungen",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Bern",
+      "canton": "BE",
+      "country": "CH",
+      "slug": "responsabile-della-gestione-aziendale-m-f-d-postfinance-bern",
+      "sourceLang": "de",
+      "department": [
+        "Büro-Recht und Compliance"
+      ],
+      "category": [
+        "Büro-Recht und Compliance"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:23.606Z",
+      "validThrough": "2027-03-02T22:34:23.606Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Servizi Finanziari",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "BE",
+        "location": "Bern"
+      },
+      "id": "postfinance-ed5911c8809a",
+      "firstSeenAt": "2026-12-02T15:20:11.188Z",
+      "salaryMin": 94500,
+      "salaryMax": 143000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "3004",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 94,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 24,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/AI-Engineer-Chat-und-Voicebot/74762-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/AI-Engineer-Chat-und-Voicebot/74762-de_DE",
+      "title": "AI-Engineer Chat- und Voicebot",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Bern",
+      "canton": "BE",
+      "country": "CH",
+      "slug": "ai-ingegnere-chat-e-voicebot-postfinance-bern",
+      "sourceLang": "de",
+      "department": [
+        "Informatik und Digital Services"
+      ],
+      "category": [
+        "Informatik und Digital Services"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:23.079Z",
+      "validThrough": "2027-01-18T22:34:23.079Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Servizi Finanziari",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "BE",
+        "location": "Bern"
+      },
+      "id": "postfinance-5149afc9b3ce",
+      "firstSeenAt": "2026-09-23T11:57:45.123Z",
+      "salaryMin": 73000,
+      "salaryMax": 124500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "3004",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 92,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/Kundenberaterin-Privatkunden-mit-Schwerpunkt-Anlegen/75288-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Kundenberaterin-Privatkunden-mit-Schwerpunkt-Anlegen/75288-de_DE",
+      "title": "Kundenberater:in Privatkunden mit Schwerpunkt Anlegen",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Zürich-Oerlikon",
+      "canton": "ZH",
+      "country": "CH",
+      "slug": "consulente-clienti-privati-con-specializzazione-negli-investimenti-postfinance-zurich-oerlikon",
+      "sourceLang": "de",
+      "department": [
+        "Verkauf und Kundenberatung"
+      ],
+      "category": [
+        "Verkauf und Kundenberatung"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:22.639Z",
+      "validThrough": "2027-03-02T22:34:22.639Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Consulenza",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "ZH",
+        "location": "Zürich-Oerlikon"
+      },
+      "id": "postfinance-cbe3490572cb",
+      "firstSeenAt": "2026-12-02T15:20:07.146Z",
+      "salaryMin": 83000,
+      "salaryMax": 127500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "8001",
+      "addressLocality": "Zürich-Oerlikon",
+      "addressRegion": "ZH",
+      "streetAddress": "Zürich-Oerlikon",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 92,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/Kundenberaterin-Sales-Zone-&-PostFinance-Corner/75436-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Kundenberaterin-Sales-Zone-&-PostFinance-Corner/75436-de_DE",
+      "title": "Kundenberater:in Sales Zone & PostFinance Corner",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Schaffhausen",
+      "canton": "SH",
+      "country": "CH",
+      "slug": "consulente-clienti-zona-vendite-postfinance-corner-postfinance-schaffhausen",
+      "sourceLang": "de",
+      "department": [
+        "Verkauf und Kundenberatung"
+      ],
+      "category": [
+        "Verkauf und Kundenberatung"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:22.226Z",
+      "validThrough": "2027-03-02T22:34:22.226Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "junior",
+      "sector": "Finanza",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "SH",
+        "location": "Schaffhausen"
+      },
+      "id": "postfinance-1b1c33751b41",
+      "firstSeenAt": "2026-12-02T15:20:06.464Z",
+      "salaryMin": 68500,
+      "salaryMax": 105000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "8200",
+      "addressLocality": "Schaffhausen",
+      "addressRegion": "SH",
+      "streetAddress": "Schaffhausen",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 92,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/Kundenbetreuerin-Customer-Center-Niederurnen/74899-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Kundenbetreuerin-Customer-Center-Niederurnen/74899-de_DE",
+      "title": "Kundenbetreuer:in Customer Center Niederurnen",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Niederurnen",
+      "canton": "GL",
+      "country": "CH",
+      "slug": "addetto-a-al-servizio-clienti-customer-center-niederurnen-postfinance-niederurnen",
+      "sourceLang": "de",
+      "department": [
+        "Verkauf und Kundenberatung"
+      ],
+      "category": [
+        "Verkauf und Kundenberatung"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:21.256Z",
+      "validThrough": "2027-01-01T00:00:00.000Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "junior",
+      "sector": "Servizi Finanziari",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "GL",
+        "location": "Niederurnen"
+      },
+      "id": "postfinance-8433af2b03c4",
+      "firstSeenAt": "2026-09-30T21:35:43.116Z",
+      "salaryMin": 73500,
+      "salaryMax": 113000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "8867",
+      "addressLocality": "Niederurnen",
+      "addressRegion": "GL",
+      "streetAddress": "Niederurnen",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "source",
+      "_qualityScore": 92,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/Kundenbetreuerin-Customer-Center-Zofingen/72476-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Kundenbetreuerin-Customer-Center-Zofingen/72476-de_DE",
+      "title": "Kundenbetreuer:in Customer Center Zofingen",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Zofingen",
+      "canton": "AG",
+      "country": "CH",
+      "slug": "responsabile-clienti-nel-centro-clienti-postfinance-zofingen",
+      "sourceLang": "de",
+      "department": [
+        "Verkauf und Kundenberatung"
+      ],
+      "category": [
+        "Verkauf und Kundenberatung"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:20.315Z",
+      "validThrough": "2027-07-01T00:00:00.000Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "junior",
+      "sector": "Servizi Finanziari",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "AG",
+        "location": "Zofingen"
+      },
+      "id": "postfinance-af1b8c87058b",
+      "firstSeenAt": "2026-12-08T22:01:09.165Z",
+      "salaryMin": 74000,
+      "salaryMax": 113500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "4800",
+      "addressLocality": "Zofingen",
+      "addressRegion": "AG",
+      "streetAddress": "Zofingen",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "source",
+      "_qualityScore": 92,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/IT-Auditor-Interne-Revision-%28wmd%29/75459-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/IT-Auditor-Interne-Revision-%28wmd%29/75459-de_DE",
+      "title": "IT Auditor - Interne Revision (w/m/d)",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Bern",
+      "canton": "BE",
+      "country": "CH",
+      "slug": "auditore-it-audit-interno-m-f-d-postfinance-bern",
+      "sourceLang": "de",
+      "department": [
+        "Büro-Finanzen und Revision"
+      ],
+      "category": [
+        "Büro-Finanzen und Revision"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:19.282Z",
+      "validThrough": "2027-05-01T00:00:00.000Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Finanza",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "BE",
+        "location": "Bern"
+      },
+      "id": "postfinance-3cca5ad5227a",
+      "firstSeenAt": "2026-12-08T22:01:07.833Z",
+      "salaryMin": 105500,
+      "salaryMax": 185000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "3004",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "source",
+      "_qualityScore": 94,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 24,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/Leiterin-Advisory-Anlagegesch%C3%A4ft/75385-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Leiterin-Advisory-Anlagegesch%C3%A4ft/75385-de_DE",
+      "title": "Leiter:in Advisory Anlagegeschäft",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Bern",
+      "canton": "BE",
+      "country": "CH",
+      "slug": "responsabile-della-consulenza-nel-settore-degli-investimenti-postfinance-bern",
+      "sourceLang": "de",
+      "department": [
+        "Büro-Projektmanagement"
+      ],
+      "category": [
+        "Büro-Projektmanagement"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:18.849Z",
+      "validThrough": "2027-08-01T00:00:00.000Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Servizi Finanziari",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "BE",
+        "location": "Bern"
+      },
+      "id": "postfinance-1f6f32bfc4ef",
+      "firstSeenAt": "2026-12-15T19:04:04.462Z",
+      "salaryMin": 94500,
+      "salaryMax": 143000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "3004",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "source",
+      "_qualityScore": 94,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 24,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/Performance-Test-Engineer/75158-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Performance-Test-Engineer/75158-de_DE",
+      "title": "Performance Test Engineer",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Bern",
+      "canton": "BE",
+      "country": "CH",
+      "slug": "performance-test-ingegnere-postfinance-bern",
+      "sourceLang": "de",
+      "department": [
+        "Informatik und Digital Services"
+      ],
+      "category": [
+        "Informatik und Digital Services"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:18.337Z",
+      "validThrough": "2027-08-01T00:00:00.000Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Servizi Finanziari",
+      "workload": "90-100%",
+      "_targetScope": {
+        "canton": "BE",
+        "location": "Bern"
+      },
+      "id": "postfinance-7cc96287850c",
+      "firstSeenAt": "2026-12-15T19:04:03.869Z",
+      "salaryMin": 73000,
+      "salaryMax": 124500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "3004",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "source",
+      "_qualityScore": 94,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 24,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/Sachbearbeiterin-Compliance-Office/75284-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Sachbearbeiterin-Compliance-Office/75284-de_DE",
+      "title": "Sachbearbeiter:in Compliance Office",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Bern",
+      "canton": "BE",
+      "country": "CH",
+      "slug": "impiegato-a-dell-ufficio-compliance-postfinance-bern",
+      "sourceLang": "de",
+      "department": [
+        "Büro-Recht und Compliance"
+      ],
+      "category": [
+        "Büro-Recht und Compliance"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:17.383Z",
+      "validThrough": "2027-11-01T00:00:00.000Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "junior",
+      "sector": "Finanza",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "BE",
+        "location": "Bern"
+      },
+      "id": "postfinance-b4f18e5d0964",
+      "firstSeenAt": "2026-12-15T19:04:02.384Z",
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "3004",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "source",
+      "_qualityScore": 92,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/Operativer-Fraud-Spezialistin-Acquiring/75331-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Operativer-Fraud-Spezialistin-Acquiring/75331-de_DE",
+      "title": "Operative:r Fraud Spezialist:in Acquiring",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Bern",
+      "canton": "BE",
+      "country": "CH",
+      "slug": "specialista-operativo-a-antifrode-acquiring-postfinance-bern",
+      "sourceLang": "de",
+      "department": [
+        "Büro-Finanzen und Revision"
+      ],
+      "category": [
+        "Büro-Finanzen und Revision"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:16.421Z",
+      "validThrough": "2027-03-15T22:34:16.421Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Servizi Finanziari",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "BE",
+        "location": "Bern"
+      },
+      "id": "postfinance-a90253c212a6",
+      "firstSeenAt": "2026-12-15T19:04:01.103Z",
+      "salaryMin": 105500,
+      "salaryMax": 185000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "3004",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 92,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 20
+      }
+    },
+    {
+      "url": "https://jobs.postfinance.ch/job/Teamlead-Credit-Risk-Control-%28wmd%29/75410-de_DE",
+      "applyUrl": "https://jobs.postfinance.ch/job/Teamlead-Credit-Risk-Control-%28wmd%29/75410-de_DE",
+      "title": "Teamlead Credit Risk Control (w/m/d)",
+      "company": "PostFinance",
+      "companyKey": "postfinance",
+      "location": "Bern",
+      "canton": "BE",
+      "country": "CH",
+      "slug": "responsabile-del-controllo-del-rischio-di-credito-m-f-d-postfinance-bern",
+      "sourceLang": "de",
+      "department": [
+        "Büro-Recht und Compliance"
+      ],
+      "category": [
+        "Büro-Recht und Compliance"
+      ],
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-19T22:34:15.886Z",
+      "validThrough": "2027-03-17T22:34:15.886Z",
+      "source": "postfinance-careers-crawler",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Finanza",
+      "workload": "80-100%",
+      "_targetScope": {
+        "canton": "BE",
+        "location": "Bern"
+      },
+      "id": "postfinance-d167dcbf26cc",
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-17T21:10:07.838Z",
+      "salaryMin": 94500,
+      "salaryMax": 143000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "3004",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 90,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 24,
+        "translation": 21,
+        "completeness": 20
+      }
+    }
+  ],
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }

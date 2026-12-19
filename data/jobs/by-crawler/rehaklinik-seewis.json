@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rehaklinik-seewis",
-  "assembledAt": "2026-12-18T23:17:20.509Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:39:10.184Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "rehaklinik-seewis-3893d44b24a8",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "psichiatria-psicosomatica-del-medico-senior-a-60-100-kurhaus-seewis-im-prattigau",
         "en": "senior-physician-psychiatry-psychosomatics-a-60-100-kurhaus-seewis-im-prattigau",
-        "de": "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-kurhaus-seewis-im-prattigau",
+        "de": "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik",
         "fr": "medecin-principal-psychiatrie-psychosomatique-a-60-100-kurhaus-seewis-im-prattigau"
       },
       "company": "Kurhaus",
@@ -34,14 +34,14 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2087506-oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:16:07.252Z",
+      "crawledAt": "2026-12-19T22:39:03.861Z",
       "addressLocality": "Seewis im Prättigau",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7212",
       "streetAddress": "Seewis im Prättigau",
-      "category": "Altro",
+      "category": "health",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -56,7 +56,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
+          "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-kurhaus-seewis-im-prattigau"
         ],
         "it": [
           "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
@@ -69,24 +69,25 @@
         ]
       },
       "previousSlugs": [
-        "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
+        "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik",
+        "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-kurhaus-seewis-im-prattigau"
       ],
       "firstSeenAt": "2026-10-11T09:42:52.847Z",
-      "salaryMin": 79000,
-      "salaryMax": 120000,
+      "salaryMin": 110500,
+      "salaryMax": 154000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 120000,
+          "minValue": 110500,
+          "maxValue": 154000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:16:07.252Z",
+      "validThrough": "2027-01-18T22:39:03.861Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,14 +121,14 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2586325-psychologe-psychologin-a-60-100?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:16:07.249Z",
+      "crawledAt": "2026-12-19T22:39:03.858Z",
       "addressLocality": "Seewis im Prättigau",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7212",
       "streetAddress": "Seewis im Prättigau",
-      "category": "Altro",
+      "category": "health",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -158,30 +159,30 @@
         ]
       },
       "firstSeenAt": "2026-10-11T09:42:52.841Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 81500,
+      "salaryMax": 114000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 81500,
+          "maxValue": 114000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T23:16:07.249Z",
+      "validThrough": "2027-02-10T22:39:03.858Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "rehaklinik-seewis-ccb9d39af5bd",
       "slug": "psicoterapeuta-a-50-kurhaus-dussnang",
       "slugByLocale": {
-        "de": "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch",
         "it": "psicoterapeuta-a-50-kurhaus-dussnang",
         "en": "psychotherapist-a-50-kurhaus-dussnang",
+        "de": "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch",
         "fr": "psychotherapeute-a-50-kurhaus-dussnang"
       },
       "company": "Kurhaus",
@@ -189,16 +190,16 @@
       "companyDomain": "vitrea-gesundheit.ch",
       "title": "PsychotherapeutIn (a) 50%",
       "titleByLocale": {
-        "de": "PsychotherapeutIn (a) 50%",
         "it": "Psicoterapeuta (a) 50%",
         "en": "Psychotherapist (a) 50%",
+        "de": "PsychotherapeutIn (a) 50%",
         "fr": "Psychothérapeute (a) 50 %"
       },
       "description": "PsychotherapeutIn (a) 50%\nArbeitsort: Rehaklinik Dussnang\nWo dein Job Reha macht.\nModernste Robotiktherapie für muskuloskelettale und geriatrische Rehabilitation, umgeben von einer wunderschönen Parklandschaft. Dazu die erste gerontotraumatologische Rehaabteilung der Schweiz. Das Umfeld in der Rehaklinik Dussnang tut auch den rund 330 Mitarbeitenden gut.\nHier wirst du persönlich geschätzt und erhältst fachlich mehr Kompetenzen. Übernimm eine Schlüsselrolle im Team und bei der vertieften Begleitung zum Therapieerfolg.\nDarauf darfst du dich freuen:\n- Eigenständige Durchführung von psychologischen Erst- und Diagnosegesprächen sowie Erfassung der individuellen psychischen Belastungen und Bedürfnisse unserer Patientinnen und Patienten\n- Psychologische Beratung und therapeutische Begleitung von Patientinnen und Patienten im Rehabilitationsprozess ggf. unter Einbezug des privaten Umfelds\n- Planung und Durchführung von psychologischen Einzelbehandlungen auf Grundlage fundierter Diagnostik und aktueller wissenschaftlicher Erkenntnisse\n- Erstellung von psychologischen Befunden und Berichten\n- Enge interprofessionelle Zusammenarbeit mit Ärzteschaft, Pflege und Therapiebereichen zur Sicherstellung einer ganzheitlichen Patientenversorgung mit aktiver Teilnahme an Rapporten und Intervisionen\nDarüber freuen wir uns:\n- Abgeschlossenes Psychologiestudium mit klinischem Schwerpunkt und entsprechender Anerkennung in der Schweiz (bei ausländischem Studienabschluss)\n- Abgeschlossene Psychotherapieausbildung sowie Berufserfahrung in der Klinischen Psychologie\n- Fundierte psychologische Fachkenntnisse sowie die Fähigkeit, diagnostische und therapeutische Prozesse selbstständig zu gestalten\n- Interesse an der interprofessionellen Zusammenarbeit und an der ganzheitlichen Betreuung von Patientinnen und Patienten im Rehabilitationsumfeld\n- Einfühlungsvermögen, eine wertschätzende Kommunikation und Freude an der Arbeit mit Menschen in unterschiedlichen Lebenssituationen\nDas bieten wir:\nUnterstützung bei Weiterbildung\nVergünstigte Kinderbetreuung\nSüsse Überraschungen\nKostenlos Parkieren\nDarum Rehaklinik Dussnang:\nWir zählen zu den führenden Reha-Spezialisten der Schweiz und sind Teil der VITREA Schweiz. Für dich bedeutet das viel Abwechslung und interdisziplinäre Zusammenarbeit auf hohem fachlichem Niveau, gleichzeitig auf Augenhöhe. Wenn du also etwas bewegen und beruflich weiterkommen willst, bist du bei uns genau richtig. Denn bei uns können sich alle einbringen.\nJetzt bewerben Klicken Sie auf diesen Link, um sich für die Stelle zu bewerben.\nFragen zum Bewerbungsprozess:\nLevent Tolun\nHR Business Partner\nTel.: +41 71 978 60 49\nFragen zur Stelle:\nAlena Schütte, Dr. med. univ. (BiH)\nÄrztliche Direktorin, Chefärztin Geriatrische Rehabilitation\nTel.: +41 71 978 63 70\nBewerbungen können nur direkt über das Job-Portal übermittelt werden.",
       "descriptionByLocale": {
-        "de": "PsychotherapeutIn (a) 50%\nArbeitsort: Rehaklinik Dussnang\nWo dein Job Reha macht.\nModernste Robotiktherapie für muskuloskelettale und geriatrische Rehabilitation, umgeben von einer wunderschönen Parklandschaft. Dazu die erste gerontotraumatologische Rehaabteilung der Schweiz. Das Umfeld in der Rehaklinik Dussnang tut auch den rund 330 Mitarbeitenden gut.\nHier wirst du persönlich geschätzt und erhältst fachlich mehr Kompetenzen. Übernimm eine Schlüsselrolle im Team und bei der vertieften Begleitung zum Therapieerfolg.\nDarauf darfst du dich freuen:\n- Eigenständige Durchführung von psychologischen Erst- und Diagnosegesprächen sowie Erfassung der individuellen psychischen Belastungen und Bedürfnisse unserer Patientinnen und Patienten\n- Psychologische Beratung und therapeutische Begleitung von Patientinnen und Patienten im Rehabilitationsprozess ggf. unter Einbezug des privaten Umfelds\n- Planung und Durchführung von psychologischen Einzelbehandlungen auf Grundlage fundierter Diagnostik und aktueller wissenschaftlicher Erkenntnisse\n- Erstellung von psychologischen Befunden und Berichten\n- Enge interprofessionelle Zusammenarbeit mit Ärzteschaft, Pflege und Therapiebereichen zur Sicherstellung einer ganzheitlichen Patientenversorgung mit aktiver Teilnahme an Rapporten und Intervisionen\nDarüber freuen wir uns:\n- Abgeschlossenes Psychologiestudium mit klinischem Schwerpunkt und entsprechender Anerkennung in der Schweiz (bei ausländischem Studienabschluss)\n- Abgeschlossene Psychotherapieausbildung sowie Berufserfahrung in der Klinischen Psychologie\n- Fundierte psychologische Fachkenntnisse sowie die Fähigkeit, diagnostische und therapeutische Prozesse selbstständig zu gestalten\n- Interesse an der interprofessionellen Zusammenarbeit und an der ganzheitlichen Betreuung von Patientinnen und Patienten im Rehabilitationsumfeld\n- Einfühlungsvermögen, eine wertschätzende Kommunikation und Freude an der Arbeit mit Menschen in unterschiedlichen Lebenssituationen\nDas bieten wir:\nUnterstützung bei Weiterbildung\nVergünstigte Kinderbetreuung\nSüsse Überraschungen\nKostenlos Parkieren\nDarum Rehaklinik Dussnang:\nWir zählen zu den führenden Reha-Spezialisten der Schweiz und sind Teil der VITREA Schweiz. Für dich bedeutet das viel Abwechslung und interdisziplinäre Zusammenarbeit auf hohem fachlichem Niveau, gleichzeitig auf Augenhöhe. Wenn du also etwas bewegen und beruflich weiterkommen willst, bist du bei uns genau richtig. Denn bei uns können sich alle einbringen.\nJetzt bewerben Klicken Sie auf diesen Link, um sich für die Stelle zu bewerben.\nFragen zum Bewerbungsprozess:\nLevent Tolun\nHR Business Partner\nTel.: +41 71 978 60 49\nFragen zur Stelle:\nAlena Schütte, Dr. med. univ. (BiH)\nÄrztliche Direktorin, Chefärztin Geriatrische Rehabilitation\nTel.: +41 71 978 63 70\nBewerbungen können nur direkt über das Job-Portal übermittelt werden.",
         "it": "PsychotherapeutIn (a) 50%\nArbeitsort: Rehaklinik Dussnang\nWo dein Job Reha macht.\nModernste Robotiktherapie für muskuloskelettale und geriatrische Rehabilitation, umgeben von einer wunderschönen Parklandschaft. Dazu die erste gerontotraumatologische Rehaabteilung der Schweiz. Das Umfeld in der Rehaklinik Dussnang tut auch den rund 330 Mitarbeitenden gut.\nHier wirst du persönlich geschätzt und erhältst fachlich mehr Kompetenzen. Übernimm eine Schlüsselrolle im Team und bei der vertieften Begleitung zum Therapieerfolg.\nDarauf darfst du dich freuen:\n- Eigenständige Durchführung von psychologischen Erst- und Diagnosegesprächen sowie Erfassung der individuellen psychischen Belastungen und Bedürfnisse unserer Patientinnen und Patienten\n- Psychologische Beratung und therapeutische Begleitung von Patientinnen und Patienten im Rehabilitationsprozess ggf. unter Einbezug des privaten Umfelds\n- Planung und Durchführung von psychologischen Einzelbehandlungen auf Grundlage fundierter Diagnostik und aktueller wissenschaftlicher Erkenntnisse\n- Erstellung von psychologischen Befunden und Berichten\n- Enge interprofessionelle Zusammenarbeit mit Ärzteschaft, Pflege und Therapiebereichen zur Sicherstellung einer ganzheitlichen Patientenversorgung mit aktiver Teilnahme an Rapporten und Intervisionen\nDarüber freuen wir uns:\n- Abgeschlossenes Psychologiestudium mit klinischem Schwerpunkt und entsprechender Anerkennung in der Schweiz (bei ausländischem Studienabschluss)\n- Abgeschlossene Psychotherapieausbildung sowie Berufserfahrung in der Klinischen Psychologie\n- Fundierte psychologische Fachkenntnisse sowie die Fähigkeit, diagnostische und therapeutische Prozesse selbstständig zu gestalten\n- Interesse an der interprofessionellen Zusammenarbeit und an der ganzheitlichen Betreuung von Patientinnen und Patienten im Rehabilitationsumfeld\n- Einfühlungsvermögen, eine wertschätzende Kommunikation und Freude an der Arbeit mit Menschen in unterschiedlichen Lebenssituationen\nDas bieten wir:\nUnterstützung bei Weiterbildung\nVergünstigte Kinderbetreuung\nSüsse Überraschungen\nKostenlos Parkieren\nDarum Rehaklinik Dussnang:\nWir zählen zu den führenden Reha-Spezialisten der Schweiz und sind Teil der VITREA Schweiz. Für dich bedeutet das viel Abwechslung und interdisziplinäre Zusammenarbeit auf hohem fachlichem Niveau, gleichzeitig auf Augenhöhe. Wenn du also etwas bewegen und beruflich weiterkommen willst, bist du bei uns genau richtig. Denn bei uns können sich alle einbringen.\nJetzt bewerben Klicken Sie auf diesen Link, um sich für die Stelle zu bewerben.\nFragen zum Bewerbungsprozess:\nLevent Tolun\nHR Business Partner\nTel.: +41 71 978 60 49\nFragen zur Stelle:\nAlena Schütte, Dr. med. univ. (BiH)\nÄrztliche Direktorin, Chefärztin Geriatrische Rehabilitation\nTel.: +41 71 978 63 70\nBewerbungen können nur direkt über das Job-Portal übermittelt werden.",
         "en": "PsychotherapeutIn (a) 50%\nArbeitsort: Rehaklinik Dussnang\nWo dein Job Reha macht.\nModernste Robotiktherapie für muskuloskelettale und geriatrische Rehabilitation, umgeben von einer wunderschönen Parklandschaft. Dazu die erste gerontotraumatologische Rehaabteilung der Schweiz. Das Umfeld in der Rehaklinik Dussnang tut auch den rund 330 Mitarbeitenden gut.\nHier wirst du persönlich geschätzt und erhältst fachlich mehr Kompetenzen. Übernimm eine Schlüsselrolle im Team und bei der vertieften Begleitung zum Therapieerfolg.\nDarauf darfst du dich freuen:\n- Eigenständige Durchführung von psychologischen Erst- und Diagnosegesprächen sowie Erfassung der individuellen psychischen Belastungen und Bedürfnisse unserer Patientinnen und Patienten\n- Psychologische Beratung und therapeutische Begleitung von Patientinnen und Patienten im Rehabilitationsprozess ggf. unter Einbezug des privaten Umfelds\n- Planung und Durchführung von psychologischen Einzelbehandlungen auf Grundlage fundierter Diagnostik und aktueller wissenschaftlicher Erkenntnisse\n- Erstellung von psychologischen Befunden und Berichten\n- Enge interprofessionelle Zusammenarbeit mit Ärzteschaft, Pflege und Therapiebereichen zur Sicherstellung einer ganzheitlichen Patientenversorgung mit aktiver Teilnahme an Rapporten und Intervisionen\nDarüber freuen wir uns:\n- Abgeschlossenes Psychologiestudium mit klinischem Schwerpunkt und entsprechender Anerkennung in der Schweiz (bei ausländischem Studienabschluss)\n- Abgeschlossene Psychotherapieausbildung sowie Berufserfahrung in der Klinischen Psychologie\n- Fundierte psychologische Fachkenntnisse sowie die Fähigkeit, diagnostische und therapeutische Prozesse selbstständig zu gestalten\n- Interesse an der interprofessionellen Zusammenarbeit und an der ganzheitlichen Betreuung von Patientinnen und Patienten im Rehabilitationsumfeld\n- Einfühlungsvermögen, eine wertschätzende Kommunikation und Freude an der Arbeit mit Menschen in unterschiedlichen Lebenssituationen\nDas bieten wir:\nUnterstützung bei Weiterbildung\nVergünstigte Kinderbetreuung\nSüsse Überraschungen\nKostenlos Parkieren\nDarum Rehaklinik Dussnang:\nWir zählen zu den führenden Reha-Spezialisten der Schweiz und sind Teil der VITREA Schweiz. Für dich bedeutet das viel Abwechslung und interdisziplinäre Zusammenarbeit auf hohem fachlichem Niveau, gleichzeitig auf Augenhöhe. Wenn du also etwas bewegen und beruflich weiterkommen willst, bist du bei uns genau richtig. Denn bei uns können sich alle einbringen.\nJetzt bewerben Klicken Sie auf diesen Link, um sich für die Stelle zu bewerben.\nFragen zum Bewerbungsprozess:\nLevent Tolun\nHR Business Partner\nTel.: +41 71 978 60 49\nFragen zur Stelle:\nAlena Schütte, Dr. med. univ. (BiH)\nÄrztliche Direktorin, Chefärztin Geriatrische Rehabilitation\nTel.: +41 71 978 63 70\nBewerbungen können nur direkt über das Job-Portal übermittelt werden.",
+        "de": "PsychotherapeutIn (a) 50%\nArbeitsort: Rehaklinik Dussnang\nWo dein Job Reha macht.\nModernste Robotiktherapie für muskuloskelettale und geriatrische Rehabilitation, umgeben von einer wunderschönen Parklandschaft. Dazu die erste gerontotraumatologische Rehaabteilung der Schweiz. Das Umfeld in der Rehaklinik Dussnang tut auch den rund 330 Mitarbeitenden gut.\nHier wirst du persönlich geschätzt und erhältst fachlich mehr Kompetenzen. Übernimm eine Schlüsselrolle im Team und bei der vertieften Begleitung zum Therapieerfolg.\nDarauf darfst du dich freuen:\n- Eigenständige Durchführung von psychologischen Erst- und Diagnosegesprächen sowie Erfassung der individuellen psychischen Belastungen und Bedürfnisse unserer Patientinnen und Patienten\n- Psychologische Beratung und therapeutische Begleitung von Patientinnen und Patienten im Rehabilitationsprozess ggf. unter Einbezug des privaten Umfelds\n- Planung und Durchführung von psychologischen Einzelbehandlungen auf Grundlage fundierter Diagnostik und aktueller wissenschaftlicher Erkenntnisse\n- Erstellung von psychologischen Befunden und Berichten\n- Enge interprofessionelle Zusammenarbeit mit Ärzteschaft, Pflege und Therapiebereichen zur Sicherstellung einer ganzheitlichen Patientenversorgung mit aktiver Teilnahme an Rapporten und Intervisionen\nDarüber freuen wir uns:\n- Abgeschlossenes Psychologiestudium mit klinischem Schwerpunkt und entsprechender Anerkennung in der Schweiz (bei ausländischem Studienabschluss)\n- Abgeschlossene Psychotherapieausbildung sowie Berufserfahrung in der Klinischen Psychologie\n- Fundierte psychologische Fachkenntnisse sowie die Fähigkeit, diagnostische und therapeutische Prozesse selbstständig zu gestalten\n- Interesse an der interprofessionellen Zusammenarbeit und an der ganzheitlichen Betreuung von Patientinnen und Patienten im Rehabilitationsumfeld\n- Einfühlungsvermögen, eine wertschätzende Kommunikation und Freude an der Arbeit mit Menschen in unterschiedlichen Lebenssituationen\nDas bieten wir:\nUnterstützung bei Weiterbildung\nVergünstigte Kinderbetreuung\nSüsse Überraschungen\nKostenlos Parkieren\nDarum Rehaklinik Dussnang:\nWir zählen zu den führenden Reha-Spezialisten der Schweiz und sind Teil der VITREA Schweiz. Für dich bedeutet das viel Abwechslung und interdisziplinäre Zusammenarbeit auf hohem fachlichem Niveau, gleichzeitig auf Augenhöhe. Wenn du also etwas bewegen und beruflich weiterkommen willst, bist du bei uns genau richtig. Denn bei uns können sich alle einbringen.\nJetzt bewerben Klicken Sie auf diesen Link, um sich für die Stelle zu bewerben.\nFragen zum Bewerbungsprozess:\nLevent Tolun\nHR Business Partner\nTel.: +41 71 978 60 49\nFragen zur Stelle:\nAlena Schütte, Dr. med. univ. (BiH)\nÄrztliche Direktorin, Chefärztin Geriatrische Rehabilitation\nTel.: +41 71 978 63 70\nBewerbungen können nur direkt über das Job-Portal übermittelt werden.",
         "fr": "PsychotherapeutIn (a) 50%\nArbeitsort: Rehaklinik Dussnang\nWo dein Job Reha macht.\nModernste Robotiktherapie für muskuloskelettale und geriatrische Rehabilitation, umgeben von einer wunderschönen Parklandschaft. Dazu die erste gerontotraumatologische Rehaabteilung der Schweiz. Das Umfeld in der Rehaklinik Dussnang tut auch den rund 330 Mitarbeitenden gut.\nHier wirst du persönlich geschätzt und erhältst fachlich mehr Kompetenzen. Übernimm eine Schlüsselrolle im Team und bei der vertieften Begleitung zum Therapieerfolg.\nDarauf darfst du dich freuen:\n- Eigenständige Durchführung von psychologischen Erst- und Diagnosegesprächen sowie Erfassung der individuellen psychischen Belastungen und Bedürfnisse unserer Patientinnen und Patienten\n- Psychologische Beratung und therapeutische Begleitung von Patientinnen und Patienten im Rehabilitationsprozess ggf. unter Einbezug des privaten Umfelds\n- Planung und Durchführung von psychologischen Einzelbehandlungen auf Grundlage fundierter Diagnostik und aktueller wissenschaftlicher Erkenntnisse\n- Erstellung von psychologischen Befunden und Berichten\n- Enge interprofessionelle Zusammenarbeit mit Ärzteschaft, Pflege und Therapiebereichen zur Sicherstellung einer ganzheitlichen Patientenversorgung mit aktiver Teilnahme an Rapporten und Intervisionen\nDarüber freuen wir uns:\n- Abgeschlossenes Psychologiestudium mit klinischem Schwerpunkt und entsprechender Anerkennung in der Schweiz (bei ausländischem Studienabschluss)\n- Abgeschlossene Psychotherapieausbildung sowie Berufserfahrung in der Klinischen Psychologie\n- Fundierte psychologische Fachkenntnisse sowie die Fähigkeit, diagnostische und therapeutische Prozesse selbstständig zu gestalten\n- Interesse an der interprofessionellen Zusammenarbeit und an der ganzheitlichen Betreuung von Patientinnen und Patienten im Rehabilitationsumfeld\n- Einfühlungsvermögen, eine wertschätzende Kommunikation und Freude an der Arbeit mit Menschen in unterschiedlichen Lebenssituationen\nDas bieten wir:\nUnterstützung bei Weiterbildung\nVergünstigte Kinderbetreuung\nSüsse Überraschungen\nKostenlos Parkieren\nDarum Rehaklinik Dussnang:\nWir zählen zu den führenden Reha-Spezialisten der Schweiz und sind Teil der VITREA Schweiz. Für dich bedeutet das viel Abwechslung und interdisziplinäre Zusammenarbeit auf hohem fachlichem Niveau, gleichzeitig auf Augenhöhe. Wenn du also etwas bewegen und beruflich weiterkommen willst, bist du bei uns genau richtig. Denn bei uns können sich alle einbringen.\nJetzt bewerben Klicken Sie auf diesen Link, um sich für die Stelle zu bewerben.\nFragen zum Bewerbungsprozess:\nLevent Tolun\nHR Business Partner\nTel.: +41 71 978 60 49\nFragen zur Stelle:\nAlena Schütte, Dr. med. univ. (BiH)\nÄrztliche Direktorin, Chefärztin Geriatrische Rehabilitation\nTel.: +41 71 978 63 70\nBewerbungen können nur direkt über das Job-Portal übermittelt werden."
       },
       "location": "Dussnang",
@@ -206,14 +207,14 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2592033-psychotherapeutin-a-50?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:16:07.219Z",
+      "crawledAt": "2026-12-19T22:39:03.837Z",
       "addressLocality": "Dussnang",
       "addressRegion": "TG",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8374",
       "streetAddress": "Dussnang",
-      "category": "Altro",
+      "category": "health",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -225,10 +226,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2592033-psychotherapeutin-a-50?name=%C3%84rzteschaft",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "needsRetranslation": true,
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch",
+        "psychotherapeutin-a-50-kurhaus-dussnang"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch",
@@ -241,27 +243,24 @@
           "psychotherapeutin-a-50-kurhaus-dussnang"
         ]
       },
-      "previousSlugs": [
-        "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch",
-        "psychotherapeutin-a-50-kurhaus-dussnang"
-      ],
-      "salaryMin": 28800,
-      "salaryMax": 43500,
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-18T23:16:07.219Z",
+      "salaryMin": 40800,
+      "salaryMax": 57000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 28800,
-          "maxValue": 43500,
+          "minValue": 40800,
+          "maxValue": 57000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:16:07.219Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:16:07.219Z"
+      "validThrough": "2027-03-18T22:39:03.837Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

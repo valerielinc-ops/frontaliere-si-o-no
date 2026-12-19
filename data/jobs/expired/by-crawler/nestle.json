@@ -87,18 +87,18 @@
       "it": "ingegnere-di-progetto-nestle-orbe",
       "en": "project-engineer-nestle-orbe",
       "de": "projektingenieur-nestle-orbe",
-      "fr": "ingenieur-e-projet-nestle-ch"
+      "fr": "ingenieur-e-projet-nestle-ch-8c806f60"
     },
     "sector": "Food / Beverage",
     "expiredAt": "2026-12-18T23:07:39.824Z",
     "previousSlugs": [
-      "ingenieur-e-projet-nestle-ch",
-      "ingenieur-e-projet-nestle-orbe"
+      "ingenieur-e-projet-nestle-orbe",
+      "ingenieur-e-projet-nestle-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "ingenieur-e-projet-nestle-ch",
-        "ingenieur-e-projet-nestle-ch-8c806f60"
+        "ingenieur-e-projet-nestle-ch-8c806f60",
+        "ingenieur-e-projet-nestle-ch"
       ],
       "en": [
         "ingenieur-e-projet-nestle-orbe",
@@ -1711,7 +1711,8 @@
     "sourceIdentity": "url:https://jobdetails.nestle.com/job/vevey-technicien%c2%b7ne-facilities-&-maintenance-sanitaire/1453854133",
     "firstSeenAt": "2026-11-03T22:01:26.560Z",
     "previousSlugs": [
-      "facilities-maintenance-employee-nestle-ch"
+      "facilities-maintenance-employee-nestle-ch",
+      "technicien-ne-facilities-maintenance-sanitaire-nestle-ch"
     ]
   },
   {
@@ -7313,7 +7314,12 @@
       "fr": {
         "ingenieur-e-systemes-logistiques-nestle-ch": "VD"
       }
-    }
+    },
+    "previousSlugs": [
+      "ingegneria-dei-sistemi-logistici-nestle-avenches",
+      "logistics-systems-engineer-nestle-avenches",
+      "ingenieur-fur-logistiksysteme-nestle-avenches"
+    ]
   },
   {
     "slug": "operateur-trice-torrefaction-4-8-h-f-d-nestle-ch",
@@ -7789,7 +7795,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobdetails.nestle.com/job/la-tour-de-peilz-brand-experience-specialist/1429961333",
-    "firstSeenAt": "2026-09-08T13:53:00.400Z"
+    "firstSeenAt": "2026-09-08T13:53:00.400Z",
+    "previousSlugs": [
+      "brand-experience-specialist-nestle-ch"
+    ]
   },
   {
     "slug": "associate-specialista-regenerative-agriculture-coffee-cocoa-nestle-lausanne",
@@ -11358,9 +11367,11 @@
         "operations-strategy-consultant-nestle-ch-3ea94724"
       ],
       "de": [
+        "operations-strategy-consultant-nestle-ch-3ea94724",
         "operations-strategy-consultant-nestle-ch"
       ],
       "fr": [
+        "operations-strategy-consultant-nestle-ch-3ea94724",
         "operations-strategy-consultant-nestle-ch"
       ]
     },
@@ -11376,12 +11387,18 @@
         "operations-strategy-consultant-nestle-ch-3ea94724": "VD"
       },
       "de": {
-        "operations-strategy-consultant-nestle-ch": "VD"
+        "operations-strategy-consultant-nestle-ch-3ea94724": "VD"
       },
       "en": {
         "operations-strategy-consultant-nestle-ch-3ea94724": "VD"
+      },
+      "fr": {
+        "operations-strategy-consultant-nestle-ch-3ea94724": "VD"
       }
-    }
+    },
+    "previousSlugs": [
+      "operations-strategy-consultant-nestle-ch"
+    ]
   },
   {
     "slug": "senior-quality-specialista-nestle-orbe-ch",

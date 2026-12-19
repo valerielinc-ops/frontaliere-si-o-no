@@ -1,7 +1,7 @@
 {
   "crawlerKey": "my",
-  "assembledAt": "2026-12-18T23:16:28.517Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:39:22.467Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "my-cebdca56ae70",
@@ -34,14 +34,14 @@
       "url": "https://my.jobalino.ch/job/c50bfaa76af2ccf18823f922c7c333ec/gemeinde-reiden/sachbearbeiterin-sachbearbeiter-abteilungen-dienste-und-gesellschaft",
       "source": "Teo Jakob AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:16:21.631Z",
+      "crawledAt": "2026-12-19T22:39:16.459Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6260",
       "streetAddress": "Grossmatte 1",
-      "category": "Altro",
+      "category": "admin",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:16:21.631Z",
+      "validThrough": "2027-01-18T22:39:16.459Z",
       "validThroughSource": "last-observed-window"
     }
   ]

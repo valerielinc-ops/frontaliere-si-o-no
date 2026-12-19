@@ -1,7 +1,7 @@
 {
   "key": "premiumpflege24",
   "label": "PremiumPflege24 GmbH",
-  "generatedAt": "2026-12-18T23:08:29.622Z",
+  "generatedAt": "2026-12-19T22:33:17.075Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 13476,
-  "avgDurationMs": 13476,
+  "unchangedCount": 0,
+  "durationMs": 12163,
+  "avgDurationMs": 12163,
   "durationHistory": [
-    13476
+    12163
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "premiumpflege24-7a7d139b5aeb",
       "slug": "lavori-nell-assistenza-agli-anziani-premiumpflege24-premiumpflege24-gmbh-schweiz",
@@ -38,14 +36,14 @@
       "url": "https://premiumpflege24.ch/job-registrierung/",
       "source": "PremiumPflege24 GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:08:16.585Z",
+      "crawledAt": "2026-12-19T22:33:06.058Z",
       "addressLocality": "Schweiz",
       "addressRegion": "",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "",
       "streetAddress": "Schweiz",
-      "category": "Altro",
+      "category": "health",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "senior",
@@ -61,7 +59,7 @@
       "salarySource": "reported",
       "firstSeenAt": "2026-09-26T14:26:12.841Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:08:16.585Z",
+      "validThrough": "2027-01-18T22:33:06.058Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -72,5 +70,7 @@
       }
     }
   ],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }

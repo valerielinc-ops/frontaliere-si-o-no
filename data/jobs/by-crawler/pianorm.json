@@ -1,7 +1,7 @@
 {
   "crawlerKey": "pianorm",
-  "assembledAt": "2026-12-18T23:16:14.171Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:38:54.712Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "pianorm-717860a2d1f6",
@@ -34,14 +34,14 @@
       "url": "https://www.pianorm.ch/job/projektleiter-avor-m-w-100-2-2/",
       "source": "pianorm Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:16:05.953Z",
+      "crawledAt": "2026-12-19T22:38:48.286Z",
       "addressLocality": "Illnau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8308",
       "streetAddress": "Kempttalstrasse 21",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -71,21 +71,21 @@
         ]
       },
       "firstSeenAt": "2026-11-07T21:45:38.449Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMin": 113500,
+      "salaryMax": 172000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
+          "minValue": 113500,
+          "maxValue": 172000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:16:05.953Z",
+      "validThrough": "2027-01-18T22:38:48.286Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,14 +119,14 @@
       "url": "https://www.pianorm.ch/job/cnc-maschinist-m-w-100/",
       "source": "pianorm Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:16:05.951Z",
+      "crawledAt": "2026-12-19T22:38:48.284Z",
       "addressLocality": "Illnau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8308",
       "streetAddress": "Kempttalstrasse 21",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -156,21 +156,21 @@
         ]
       },
       "firstSeenAt": "2026-10-09T09:46:10.975Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 83000,
+          "maxValue": 126000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:16:05.951Z",
+      "validThrough": "2027-01-18T22:38:48.284Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -204,14 +204,14 @@
       "url": "https://www.pianorm.ch/job/kalkulator-verkaeufer-m-w-100-2-2-2/",
       "source": "pianorm Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:16:05.948Z",
+      "crawledAt": "2026-12-19T22:38:48.281Z",
       "addressLocality": "Illnau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8308",
       "streetAddress": "Kempttalstrasse 21",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -239,21 +239,21 @@
         ]
       },
       "firstSeenAt": "2026-11-07T21:45:38.447Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 83000,
+          "maxValue": 126000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T23:16:05.948Z",
+      "validThrough": "2027-02-02T22:38:48.281Z",
       "validThroughSource": "last-observed-window"
     }
   ]
