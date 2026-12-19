@@ -1,7 +1,7 @@
 {
   "crawlerKey": "guggerbach",
-  "assembledAt": "2026-12-19T00:07:25.970Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:09:17.105Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "guggerbach-b74196236ac9",
@@ -34,14 +34,14 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/lehrstelle-fachperson-gesundheit-efz",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:07:19.290Z",
+      "crawledAt": "2026-12-19T21:09:11.747Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7270",
       "streetAddress": "Obere Strasse 20",
-      "category": "Altro",
+      "category": "health",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -81,21 +81,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-09T13:45:47.914Z",
-      "salaryMin": 48000,
-      "salaryMax": 73000,
+      "salaryMin": 73000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48000,
-          "maxValue": 73000,
+          "minValue": 73000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T00:07:19.290Z",
+      "validThrough": "2027-01-18T21:09:11.747Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -129,14 +129,14 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/lehrstelle-assistentin-gesundheit-und-soziales-eba",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:07:19.287Z",
+      "crawledAt": "2026-12-19T21:09:11.745Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7270",
       "streetAddress": "Obere Strasse 20",
-      "category": "Altro",
+      "category": "health",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -176,21 +176,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-09T13:45:47.912Z",
-      "salaryMin": 48000,
-      "salaryMax": 73000,
+      "salaryMin": 73000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48000,
-          "maxValue": 73000,
+          "minValue": 73000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T00:07:19.287Z",
+      "validThrough": "2027-01-18T21:09:11.745Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -224,14 +224,14 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/offene-stelle-pflegehelferin",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:07:19.284Z",
+      "crawledAt": "2026-12-19T21:09:11.742Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7270",
       "streetAddress": "Obere Strasse 20",
-      "category": "Altro",
+      "category": "health",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "senior",
@@ -261,21 +261,21 @@
         ]
       },
       "firstSeenAt": "2026-09-09T13:45:47.911Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 81500,
+      "salaryMax": 114000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 81500,
+          "maxValue": 114000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T00:07:19.284Z",
+      "validThrough": "2027-01-18T21:09:11.742Z",
       "validThroughSource": "last-observed-window"
     }
   ]

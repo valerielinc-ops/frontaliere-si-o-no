@@ -1,7 +1,7 @@
 {
   "crawlerKey": "swisslog",
-  "assembledAt": "2026-12-19T00:05:12.792Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:03:57.443Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "swisslog-34572dec2de5",
@@ -34,7 +34,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/automatikerin-efz-4097",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:03:31.300Z",
+      "crawledAt": "2026-12-19T21:01:57.081Z",
       "addressLocality": "Buchs",
       "addressRegion": "AG",
       "streetAddress": "Webereiweg 3",
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T00:03:31.300Z",
+      "validThrough": "2027-01-18T21:01:57.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,14 +120,14 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/apprentice-computer-scientist-mwd-4458",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:03:31.299Z",
+      "crawledAt": "2026-12-19T21:01:57.080Z",
       "addressLocality": "Buchs",
       "addressRegion": "AG",
       "streetAddress": "Webereiweg 3",
       "postalCode": "5033",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "intern",
@@ -153,21 +153,21 @@
         ]
       },
       "firstSeenAt": "2026-08-05T22:29:21.809Z",
-      "salaryMin": 52000,
-      "salaryMax": 78500,
+      "salaryMin": 58000,
+      "salaryMax": 99000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52000,
-          "maxValue": 78500,
+          "minValue": 58000,
+          "maxValue": 99000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T00:03:31.299Z",
+      "validThrough": "2027-01-18T21:01:57.080Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -201,7 +201,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/instandhaltungstechniker-mwd-4963",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:03:31.298Z",
+      "crawledAt": "2026-12-19T21:01:57.079Z",
       "addressLocality": "Buchs",
       "addressRegion": "AG",
       "streetAddress": "Webereiweg 3",
@@ -245,7 +245,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T00:03:31.298Z",
+      "validThrough": "2027-01-18T21:01:57.079Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -279,7 +279,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/support-coordinator-field-service-mwd-4677",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:03:31.297Z",
+      "crawledAt": "2026-12-19T21:01:57.078Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "streetAddress": "Aarau",
@@ -365,7 +365,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T00:03:31.297Z",
+      "validThrough": "2027-02-11T21:01:57.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -399,7 +399,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/field-service-engineer-4740",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:03:31.295Z",
+      "crawledAt": "2026-12-19T21:01:57.073Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "streetAddress": "Aarau",
@@ -472,7 +472,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:03:31.295Z",
+      "validThrough": "2027-01-18T21:01:57.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -506,7 +506,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/controls-project-manager-3751",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:03:31.292Z",
+      "crawledAt": "2026-12-19T21:01:57.065Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "streetAddress": "Aarau",
@@ -557,7 +557,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T00:03:31.292Z",
+      "validThrough": "2027-02-02T21:01:57.065Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -591,7 +591,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/instandhaltungstechniker-mwd-4982",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:03:31.290Z",
+      "crawledAt": "2026-12-19T21:01:57.062Z",
       "addressLocality": "Kaiseraugst",
       "addressRegion": "AG",
       "streetAddress": "Kaiseraugst",
@@ -641,7 +641,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T00:03:31.290Z",
+      "validThrough": "2027-02-21T21:01:57.062Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -675,7 +675,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/employee-health--safety-manager-mfd-5073",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:03:31.281Z",
+      "crawledAt": "2026-12-19T21:01:57.051Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "streetAddress": "Aarau",
@@ -738,7 +738,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T00:03:31.281Z",
+      "validThrough": "2027-03-15T21:01:57.051Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -772,7 +772,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/instandhaltungstechniker-mwd-4964",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:03:31.267Z",
+      "crawledAt": "2026-12-19T21:01:57.033Z",
       "addressLocality": "Mägenwil",
       "addressRegion": "AG",
       "streetAddress": "Mägenwil",
@@ -822,7 +822,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T00:03:31.267Z",
+      "validThrough": "2027-02-19T21:01:57.033Z",
       "validThroughSource": "last-observed-window"
     }
   ]

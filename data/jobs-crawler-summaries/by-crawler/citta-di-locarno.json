@@ -1,67 +1,22 @@
 {
   "key": "citta-di-locarno",
   "label": "Locarno",
-  "generatedAt": "2026-12-19T00:06:57.661Z",
-  "total": 3,
+  "generatedAt": "2026-12-19T21:08:43.121Z",
+  "total": 1,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "newCount": 0,
-  "updatedCount": 1,
-  "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 8361,
-  "avgDurationMs": 8361,
+  "updatedCount": 0,
+  "removedCount": 2,
+  "unchangedCount": 1,
+  "durationMs": 6928,
+  "avgDurationMs": 6928,
   "durationHistory": [
-    8361
+    6928
   ],
   "newJobs": [],
-  "updatedJobs": [
-    {
-      "id": "citta-di-locarno-addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno",
-      "slug": "addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno",
-      "company": "Città di Locarno",
-      "companyKey": "citta-di-locarno",
-      "companyDomain": "locarno.ch",
-      "title": "Addette/i alle pulizie a ore (con percentuali lavorative variabili tra il 30% ed il 40%)",
-      "location": "Locarno",
-      "canton": "TI",
-      "addressLocality": "Locarno",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "postalCode": "6600",
-      "streetAddress": "Piazza Grande 18",
-      "category": "public-admin",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-11",
-      "postedDate": "2026-12-11",
-      "postingDateSource": "reported",
-      "url": "https://locarno.pi-asp.de/bewerber-web/?company=100-FIRMA-ID&tenant=&lang=I#position,id=869095e2-21d8-4a95-8fc7-925bbf0afc30,popup=y",
-      "pdfUrl": "https://www.locarno.ch/files/documenti/Bando_di_concorso_ausiliarie_di_pulizia_3.pdf",
-      "applyUrl": "https://locarno.pi-asp.de/bewerber-web/?company=100-FIRMA-ID&tenant=&lang=I#position,id=869095e2-21d8-4a95-8fc7-925bbf0afc30,popup=y",
-      "source": "Locarno Dedicated Parser",
-      "sourceLang": "it",
-      "crawledAt": "2026-12-19T00:06:49.523Z",
-      "firstSeenAt": "2026-12-15T05:40:38.629Z",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T00:06:49.523Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 19800,
-      "salaryMax": 30000,
-      "salarySource": "estimated",
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 20,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [
     {
       "id": "citta-di-locarno-presidente-dell-autorita-regionale-di-protezione-10-100-locarno",
       "slug": "presidente-dell-autorita-regionale-di-protezione-10-100-locarno",
@@ -153,5 +108,50 @@
       }
     }
   ],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "unchangedJobs": [
+    {
+      "id": "citta-di-locarno-addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno",
+      "slug": "addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno",
+      "company": "Città di Locarno",
+      "companyKey": "citta-di-locarno",
+      "companyDomain": "locarno.ch",
+      "title": "Addette/i alle pulizie a ore (con percentuali lavorative variabili tra il 30% ed il 40%)",
+      "location": "Locarno",
+      "canton": "TI",
+      "addressLocality": "Locarno",
+      "addressRegion": "TI",
+      "addressCountry": "CH",
+      "postalCode": "6600",
+      "streetAddress": "Piazza Grande 18",
+      "category": "public-admin",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-11",
+      "postedDate": "2026-12-11",
+      "postingDateSource": "reported",
+      "url": "https://locarno.pi-asp.de/bewerber-web/?company=100-FIRMA-ID&tenant=&lang=I#position,id=869095e2-21d8-4a95-8fc7-925bbf0afc30,popup=y",
+      "pdfUrl": "https://www.locarno.ch/files/documenti/Bando_di_concorso_ausiliarie_di_pulizia_3.pdf",
+      "applyUrl": "https://locarno.pi-asp.de/bewerber-web/?company=100-FIRMA-ID&tenant=&lang=I#position,id=869095e2-21d8-4a95-8fc7-925bbf0afc30,popup=y",
+      "source": "Locarno Dedicated Parser",
+      "sourceLang": "it",
+      "crawledAt": "2026-12-19T21:08:36.224Z",
+      "firstSeenAt": "2026-12-15T05:40:38.629Z",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-11T21:08:36.224Z",
+      "validThroughSource": "last-observed-window",
+      "salaryMin": 19800,
+      "salaryMax": 30000,
+      "salarySource": "estimated",
+      "_qualityScore": 95,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 20,
+        "translation": 25,
+        "completeness": 25
+      }
+    }
+  ],
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }

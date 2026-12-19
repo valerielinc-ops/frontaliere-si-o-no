@@ -1,33 +1,30 @@
 {
   "key": "temenos",
   "label": "Temenos",
-  "generatedAt": "2026-12-19T00:01:39.696Z",
+  "generatedAt": "2026-12-19T21:01:47.984Z",
   "total": 0,
-  "discovered": null,
-  "parsed": null,
+  "discovered": 0,
+  "parsed": 0,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "workday-rate-limit-cooldown",
   "written": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": true,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
+  "durationMs": 3840,
+  "avgDurationMs": 3840,
+  "durationHistory": [
+    3840
+  ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "earlyExit": true,
-  "exitCode": 0,
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb",
-  "workdayRateLimit": {
-    "tenant": "https://temenos.wd103.myworkdayjobs.com/wday/cxs/temenos/Temenoscareers",
-    "firstRateLimitedAt": "2026-11-27T21:22:59.042Z",
-    "lastRateLimitedAt": "2026-12-15T05:37:31.712Z",
-    "consecutiveRuns": 8,
-    "nextAttemptAfter": "2026-12-22T05:37:31.712Z",
-    "outcome": "rate-limited-cooldown"
-  }
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }
