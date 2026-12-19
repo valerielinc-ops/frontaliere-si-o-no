@@ -7855,7 +7855,7 @@
       "id": "nestle-1467943633",
       "slug": "line-performance-leader-nestle-ch-2",
       "slugByLocale": {
-        "fr": "line-performance-leader-nestle-ch",
+        "fr": "line-performance-leader-nestle-ch-pv57wn",
         "it": "line-performance-leader-nestle-ch-2",
         "en": "line-performance-leader-nestle-ch-2",
         "de": "line-performance-leader-nestle-ch-2"
@@ -7921,7 +7921,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:04:33.170Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:04:33.170Z"
+      "firstSeenAt": "2026-12-18T23:04:33.170Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "line-performance-leader-nestle-ch"
+        ]
+      },
+      "previousSlugs": [
+        "line-performance-leader-nestle-ch"
+      ]
     },
     {
       "id": "nestle-1467918833",

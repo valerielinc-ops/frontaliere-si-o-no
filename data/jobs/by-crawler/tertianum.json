@@ -830,7 +830,7 @@
       "id": "tertianum-6e6031589bcd",
       "slug": "infirmier-ere-diplome-e-a-80-tertianum-st-2",
       "slugByLocale": {
-        "fr": "infirmier-ere-diplome-e-a-80-tertianum-st",
+        "fr": "infirmier-ere-diplome-e-a-80-tertianum-st-06bkxl",
         "it": "infirmier-ere-diplome-e-a-80-tertianum-st-2",
         "en": "infirmier-ere-diplome-e-a-80-tertianum-st-2",
         "de": "infirmier-ere-diplome-e-a-80-tertianum-st-2"
@@ -896,7 +896,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:42:54.147Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:42:54.147Z"
+      "firstSeenAt": "2026-12-18T23:42:54.147Z",
+      "previousSlugs": [
+        "infirmier-ere-diplome-e-a-80-tertianum-st"
+      ],
+      "previousSlugsByLocale": {
+        "fr": [
+          "infirmier-ere-diplome-e-a-80-tertianum-st"
+        ]
+      }
     },
     {
       "id": "tertianum-7eb88eb7b8b7",

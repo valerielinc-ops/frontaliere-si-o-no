@@ -641,10 +641,9 @@
         "real-estate-amp-expansion-specialist-1217-meyrin-visilabgroup-ch-ch",
         "real-estate-expansion-specialista-visilabgroup-sa-meyrin-392ed75c36"
       ],
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 6534,
-      "retranslationAttempts": 3,
+      "retranslationAttempts": 4,
       "firstSeenAt": "2026-12-16T22:53:34.387Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -661,7 +660,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T00:11:45.232Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "visilabgroup-ch-e58752d7cd92",

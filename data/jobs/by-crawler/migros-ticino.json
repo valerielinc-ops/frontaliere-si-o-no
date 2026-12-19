@@ -8387,7 +8387,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:02:44.902Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 120000
     },
@@ -8994,7 +8993,6 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-16T23:02:44.902Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500
     },
@@ -22862,7 +22860,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T23:02:44.902Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000
     },
@@ -35520,7 +35517,6 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-25T23:02:44.902Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000
     },
@@ -103219,7 +103215,7 @@
       "crawledAt": "2026-12-17T22:00:42.390Z",
       "firstSeenAt": "2026-06-17T13:34:18.916Z",
       "slugByLocale": {
-        "de": "psychotherapeut-in-wepractice-zug",
+        "de": "psychotherapeut-in-wepractice-zug-f8zfxg",
         "en": "psychotherapist-wepractice-zug",
         "fr": "psychotherapeute-wepractice-zug",
         "it": "psicoterapeuta-wepractice-zug"
@@ -103257,6 +103253,9 @@
           "leitende-r-psychotherapeut-in-wepractice-zug-0tt3if",
           "editeur-r-psychotherapie-in-wepractice-zug",
           "leitende-r-psychotherapeut-in-wepractice-zug",
+          "psychotherapeut-in-wepractice-zug"
+        ],
+        "de": [
           "psychotherapeut-in-wepractice-zug"
         ]
       },

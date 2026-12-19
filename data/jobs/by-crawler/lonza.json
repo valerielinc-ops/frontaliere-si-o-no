@@ -7184,7 +7184,7 @@
       "slug": "deltav-automation-ingegnere-80-100-m-f-d-lonza-ch",
       "slugByLocale": {
         "it": "deltav-automation-ingegnere-80-100-m-f-d-lonza-ch",
-        "en": "deltav-automation-engineer-80-100-m-f-d-lonza-ch",
+        "en": "deltav-automation-engineer-80-100-m-f-d-lonza-ch-kmyk3j",
         "de": "deltav-automation-ingenieur-80-100-m-f-d-lonza-ch",
         "fr": "deltav-automation-ingenieur-80-100-m-f-d-lonza-ch"
       },
@@ -7232,8 +7232,7 @@
         "deltav-automation-engineer-80-100-m-f-d-lonza-ch",
         "deltav-automation-engineer-80-100-m-f-d-lonza",
         "deltav-automation-ingegnere-80-100-m-f-d-lonza-visp",
-        "deltav-automation-ingenieur-80-100-m-f-d-lonza-visp",
-        "deltav-automation-engineer-80-100-m-f-d-lonza-ch-kmyk3j"
+        "deltav-automation-ingenieur-80-100-m-f-d-lonza-visp"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -7242,7 +7241,7 @@
           "deltav-automation-ingegnere-80-100-m-f-d-lonza-visp"
         ],
         "en": [
-          "deltav-automation-engineer-80-100-m-f-d-lonza-ch-kmyk3j"
+          "deltav-automation-engineer-80-100-m-f-d-lonza-ch"
         ],
         "de": [
           "deltav-automation-engineer-80-100-m-f-d-lonza-ch",
@@ -8653,7 +8652,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:15:10.515Z",
-      "needsRetranslation": true,
       "salaryMin": 56500,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -8980,7 +8978,6 @@
         ]
       },
       "firstSeenAt": "2026-10-26T09:17:18.258Z",
-      "needsRetranslation": true,
       "salaryMin": 81000,
       "salaryMax": 135000,
       "salarySource": "estimated",
@@ -10504,7 +10501,6 @@
         ]
       },
       "firstSeenAt": "2026-08-10T21:45:10.293Z",
-      "needsRetranslation": true,
       "salaryMin": 85500,
       "salaryMax": 129500,
       "salarySource": "estimated",
@@ -10770,7 +10766,6 @@
         ]
       },
       "firstSeenAt": "2026-08-07T21:51:49.630Z",
-      "needsRetranslation": true,
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -13554,7 +13549,6 @@
       "sourceLang": "en",
       "crawledAt": "2026-12-19T00:07:41.835Z",
       "jobReqId": "R80928",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "laborant-in-analytik-80-100-f-m-d-lonza-ch",
@@ -13842,7 +13836,6 @@
         "associate-director-projektleiter-bau-80-100-m-w-d-lonza-ch"
       ],
       "firstSeenAt": "2026-10-03T09:12:44.271Z",
-      "needsRetranslation": true,
       "salaryMin": 83500,
       "salaryMax": 126500,
       "salarySource": "estimated",
@@ -14208,7 +14201,6 @@
           "associate-director-ge-life-cycle-engineering-m-w-d-80-100-lonza-ch": "VS"
         }
       },
-      "needsRetranslation": true,
       "salaryMin": 99500,
       "salaryMax": 169500,
       "salarySource": "estimated",
@@ -16613,7 +16605,7 @@
       "id": "lonza-e6de4ec885bb",
       "slug": "logistics-specialist-80-100-m-w-d-lonza-ch-2",
       "slugByLocale": {
-        "de": "logistics-specialist-80-100-m-w-d-lonza-ch",
+        "de": "logistics-specialist-80-100-m-w-d-lonza-ch-j3xn28",
         "it": "logistics-specialist-80-100-m-w-d-lonza-ch-2",
         "en": "logistics-specialist-80-100-m-w-d-lonza-ch-2",
         "fr": "logistics-specialist-80-100-m-w-d-lonza-ch-2"
@@ -16691,7 +16683,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-10T00:07:30.802Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-18T21:39:54.400Z"
+      "firstSeenAt": "2026-08-18T21:39:54.400Z",
+      "previousSlugs": [
+        "logistics-specialist-80-100-m-w-d-lonza-ch"
+      ],
+      "previousSlugsByLocale": {
+        "de": [
+          "logistics-specialist-80-100-m-w-d-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-b108104183d3",
@@ -17039,7 +17039,7 @@
       "id": "lonza-400baef2b673",
       "slug": "cqv-engineer-80-100-m-f-d-lonza-ch-2",
       "slugByLocale": {
-        "en": "cqv-engineer-80-100-m-f-d-lonza-ch",
+        "en": "cqv-engineer-80-100-m-f-d-lonza-ch-j3xjz1",
         "it": "cqv-engineer-80-100-m-f-d-lonza-ch-2",
         "de": "cqv-engineer-80-100-m-f-d-lonza-ch-2",
         "fr": "cqv-engineer-80-100-m-f-d-lonza-ch-2"
@@ -17117,7 +17117,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-11T00:07:29.173Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:07:29.173Z"
+      "firstSeenAt": "2026-12-19T00:07:29.173Z",
+      "previousSlugs": [
+        "cqv-engineer-80-100-m-f-d-lonza-ch"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "cqv-engineer-80-100-m-f-d-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-4eada083286a",
@@ -26083,7 +26091,7 @@
       "slugByLocale": {
         "it": "logistica-specialista-80-100-m-w-d-lonza-ch-0923cc",
         "en": "logistics-specialist-80-100-m-w-d-lonza-ch-j4cwei",
-        "de": "logistics-specialist-80-100-m-w-d-lonza-ch",
+        "de": "logistics-specialist-80-100-m-w-d-lonza-ch-j4cwei",
         "fr": "logistique-specialiste-80-100-m-w-d-lonza-ch-0923cc"
       },
       "company": "Lonza",
@@ -26128,14 +26136,16 @@
       "jobReqId": "R78682",
       "previousSlugsByLocale": {
         "de": [
-          "audit-gmp-logistics-training-lead-80-100-m-w-d-lonza-ch"
+          "audit-gmp-logistics-training-lead-80-100-m-w-d-lonza-ch",
+          "logistics-specialist-80-100-m-w-d-lonza-ch"
         ],
         "it": [
           "audit-gmp-logistics-training-lead-80-100-m-w-d-lonza-ch"
         ]
       },
       "previousSlugs": [
-        "audit-gmp-logistics-training-lead-80-100-m-w-d-lonza-ch"
+        "audit-gmp-logistics-training-lead-80-100-m-w-d-lonza-ch",
+        "logistics-specialist-80-100-m-w-d-lonza-ch"
       ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-03T21:30:38.096Z",
