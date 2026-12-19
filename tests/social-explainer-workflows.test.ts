@@ -294,6 +294,23 @@ describe('social-explainer-video.yml', () => {
     expect(build.env?.GH_TOKEN).toBe('${{ secrets.GITHUB_TOKEN }}');
   });
 
+  it('closes the alarm on a live run that ended green, with the same exact title', () => {
+    const resolve = step('social-explainer-video.yml', /Resolve the alarm when the run is green/);
+    // never after a dry run or a failed build: only a live, fully successful run proves recovery
+    expect(resolve.if).toContain('success()');
+    expect(resolve.if).toContain("steps.build.outcome == 'success'");
+    expect(resolve.if).toContain("env.SOCIAL_EXPLAINER_RUN == 'true'");
+    expect(resolve.if).toContain("env.SOCIAL_EXPLAINER_LIVE == 'true'");
+    expect(resolve['continue-on-error']).toBe(true);
+    expect(resolve.env?.GH_TOKEN).toBe('${{ secrets.GITHUB_TOKEN }}');
+    expect(resolve.run).toContain('--resolve');
+    expect(resolve.run).toContain(`--title "${ALARM_TITLE}"`);
+    expect(resolve.run).toContain('--exact-title');
+    // before the alarm, which stays the last step
+    const alarm = step('social-explainer-video.yml', /Raise the alarm when the run failed outside the build/);
+    expect(indexOfStep('social-explainer-video.yml', resolve)).toBeLessThan(indexOfStep('social-explainer-video.yml', alarm));
+  });
+
   it('raises the same alarm when a live run fails outside the build step', () => {
     const alarm = step('social-explainer-video.yml', /Raise the alarm when the run failed outside the build/);
     expect(alarm.if).toContain('failure()');
