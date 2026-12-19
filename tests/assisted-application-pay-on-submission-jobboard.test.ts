@@ -140,9 +140,29 @@ describe('JobBoard, two ways to pay', () => {
     expect(source).toContain("payment_option: 'now' as const,");
   });
 
-  it('shows one card form at a time: the chosen option\'s checkout, or a skeleton while the registration is prepared', () => {
+  it('hands the panel both checkouts: the chosen option\'s and the other one, ready ahead, so the radio never remounts a form', () => {
     const panel = between('<AssistedApplicationCardPanel', '</Suspense>');
-    expect(panel).toMatch(/assistedPayOption === 'on_submission'\s*\?\s*\(cardSetup\?\.orderId === activeSumUpPayment\.orderId \? cardSetup\.checkoutId : null\)\s*:\s*activeSumUpPayment\.checkoutId/);
+    expect(panel).toContain("checkoutId={assistedPayOption === 'on_submission' ? registerCheckoutId : payCheckoutId}");
+    expect(panel).toContain("standbyCheckoutId={assistedPayOption === 'on_submission' ? payCheckoutId : registerCheckoutId}");
+    expect(source).toMatch(/const registerCheckoutId = !activeSumUpPayment \|\| sheetCheckoutNeedsRefresh\s*\? null : cardSetup\?\.orderId === activeSumUpPayment\.orderId \? cardSetup\.checkoutId : null;/);
+    expect(source).toMatch(/const payCheckoutId = !activeSumUpPayment \|\| cardCheckoutFailed \|\| sheetCheckoutNeedsRefresh\s*\? null : activeSumUpPayment\.checkoutId;/);
+  });
+
+  it('does not create the registration ahead of need: it is prepared only at the second option (pointer, focus) or when chosen', () => {
+    // The owner\'s rule (card setup created the first time it is needed): no effect prepares it on the order alone.
+    expect(source).not.toMatch(/if \(!payOnSubmissionOffered \|\| !activeSumUpPayment\?\.orderId\) return;\s*void prepareCardSetup\(\);/);
+    expect(source).toContain('onPrepare: () => { void prepareCardSetup(); }');
+    expect(source).toContain('onPrepare={prepareCardSetup}');
+    const select = between('const selectAssistedPayOption = useCallback(', 'The order may be created');
+    expect(select).toContain("if (option === 'on_submission') void prepareCardSetup();");
+  });
+
+  it('reports the readiness of the form that is ready, not of the chosen one, and once per checkout', () => {
+    const ready = between('const handleSumUpReady = useCallback(', 'const handleSumUpWidgetError');
+    expect(ready).toContain('(readyOption: AssistedApplicationPaymentOption)');
+    expect(ready).toContain("const registering = readyOption === 'on_submission';");
+    expect(ready).toContain('assistedReadyReportedRef.current.has(reportedCheckoutId)');
+    expect(ready).toContain('payment_option: readyOption,');
   });
 
   it('resets the choice with the rest of the checkout when the offer closes', () => {
