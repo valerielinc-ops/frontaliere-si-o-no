@@ -12,9 +12,9 @@
  * inherit the project-wide retry / timeout / proxy / image-block hooks and
  * stay consistent with other Tier-3 marquee parsers.
  *
- * Pagination: `?tc1152481=p{n}` — 10 entries per page, walked until we hit
- * the same first-job-id we saw on page 1 (Umantis wraps when n exceeds the
- * total) or until the page returns no rows.
+ * Pagination: `?tc1152481=p{n}` — 10 entries per page. A short page proves
+ * the end; repeated pages and unverified empty pages fail closed because the
+ * wrap-around signal cannot distinguish EOF from a stale first-page response.
  *
  * Exports the 4 required functions for the crawler template:
  *   - fetchAllBobstJobs()   — Fetch and parse all jobs
@@ -39,7 +39,8 @@ const DETAIL_USER_AGENT = process.env.JOBS_CRAWLER_USER_AGENT
  * jobs.bobst.com is server-rendered HTML (verified 2026-05-19): the response body
  * contains the full description inside `<h2>` / `<p>` / `<li>` blocks. We reuse
  * the older-UI prose extractor from `umantis-listing-common.mjs` since the
- * customdatablock pattern is not present here. Failures degrade gracefully to ''.
+ * customdatablock pattern is not present here. A failed request aborts the
+ * snapshot instead of erasing this row's source description.
  */
 async function fetchBobstDetail(detailUrl) {
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
@@ -54,11 +55,10 @@ async function fetchBobstDetail(detailUrl) {
       signal: controller.signal,
       redirect: 'follow',
     });
-    if (!res.ok) return '';
+    if (!res.ok) throw new Error(`HTTP ${res.status} from ${detailUrl}`);
     const html = await res.text();
+    if (!html) throw new Error(`empty response from ${detailUrl}`);
     return extractUmantisDetailContent(html);
-  } catch {
-    return '';
   } finally {
     clearTimeout(timer);
   }
@@ -84,7 +84,7 @@ const ROW_SELECTOR = 'tr.tableaslist_contentrow1, tr.tableaslist_contentrow2';
 const TITLE_LINK_SELECTOR = 'a.HSTableLinkSubTitle';
 
 const PAGE_LIMIT = 30; // Hard cap on pagination loops (~300 jobs)
-const ROW_HARD_CAP = 300;
+const PAGE_SIZE = 10;
 const ACTION_DELAY_MS = 1_500;
 
 /* ── Helpers ───────────────────────────────────────────────── */
@@ -316,16 +316,13 @@ async function extractRows(page) {
     /* eslint-disable-next-line no-undef */
     (rows, opts) => {
       const titleSel = opts.titleLinkSelector;
-      return rows
-        .map((row) => {
-          const link = row.querySelector(titleSel);
-          if (!link) return null;
-          const title = (link.textContent || '').trim();
-          const href = link.getAttribute('href') || '';
-          const cellText = (row.textContent || '').replace(/\s+/g, ' ').trim();
-          return { title, href, cellText };
-        })
-        .filter((r) => r && r.title && r.href);
+      return rows.map((row) => {
+        const link = row.querySelector(titleSel);
+        const title = (link?.textContent || '').trim();
+        const href = link?.getAttribute('href') || '';
+        const cellText = (row.textContent || '').replace(/\s+/g, ' ').trim();
+        return { title, href, cellText };
+      });
     },
     { titleLinkSelector: TITLE_LINK_SELECTOR },
   );
@@ -333,8 +330,7 @@ async function extractRows(page) {
 
 /**
  * Drive the Umantis paginated listing with Playwright and return raw rows.
- *
- * Errors are caught and degraded to `[]` so the larger crawler keeps moving.
+ * Listing failures abort so the larger crawler cannot publish a prefix.
  *
  * @param {object} [options]
  * @param {() => Promise<unknown>} [options._runtime] Test seam — replace the
@@ -359,10 +355,7 @@ async function fetchJobListings(options = {}) {
   try {
     runtime = await runtimeFactory();
   } catch (err) {
-    console.warn(
-      `   ⚠️ Bobst: could not load Playwright runtime (${err?.message || err}). Returning [].`,
-    );
-    return [];
+    throw new Error('Bobst could not load the Playwright runtime', { cause: err });
   }
 
   const {
@@ -385,6 +378,7 @@ async function fetchJobListings(options = {}) {
     const seenIds = new Set();
     const out = [];
     let firstPageFirstId = '';
+    let complete = false;
 
     for (let pageIdx = 1; pageIdx <= PAGE_LIMIT; pageIdx++) {
       const url = buildPageUrl(pageIdx);
@@ -392,27 +386,21 @@ async function fetchJobListings(options = {}) {
 
       try {
         await page.waitForSelector(ROW_SELECTOR, { timeout: 15_000 });
-      } catch {
-        if (pageIdx === 1) {
-          console.warn(
-            '   ⚠️ Bobst: Umantis rows never appeared — selectors may have changed. Returning [].',
-          );
-          await page.close().catch(() => undefined);
-          return [];
-        }
-        // Rows never appeared — could be genuine end of pagination, or a
-        // transient render/anti-bot hiccup indistinguishable from EOF here.
-        console.warn(
-          `   ⚠️ Bobst: rows never appeared on page ${pageIdx} — treating as end of pagination.`,
-        );
+      } catch (err) {
         await page.close().catch(() => undefined);
-        break;
+        throw new Error(`Bobst Umantis rows did not render on page ${pageIdx}`, { cause: err });
       }
 
       const rows = await extractRows(page);
       await page.close().catch(() => undefined);
 
-      if (rows.length === 0) break;
+      if (rows.length === 0) throw new Error(`Bobst Umantis page ${pageIdx} contains no recognized vacancy rows`);
+      if (rows.length > PAGE_SIZE) throw new Error(`Bobst Umantis page ${pageIdx} exceeded its ${PAGE_SIZE}-row page size`);
+      for (const row of rows) {
+        if (!row.title || row.title.length < 3 || !row.href) {
+          throw new Error(`Bobst Umantis page ${pageIdx} contains a malformed vacancy row`);
+        }
+      }
 
       // Detect Umantis wrap-around — page index past the end loops back to p1.
       const pageFirstHref = rows[0]?.href || '';
@@ -421,14 +409,15 @@ async function fetchJobListings(options = {}) {
       if (pageIdx === 1) {
         firstPageFirstId = pageFirstId;
       } else if (pageFirstId === firstPageFirstId && firstPageFirstId) {
-        break;
+        throw new Error(`Bobst Umantis page ${pageIdx} repeated page 1 before a short page proved the end`);
       }
 
       let newRowsThisPage = 0;
       for (const row of rows) {
         const idMatch = row.href.match(/\/Vacancies\/(\d+)\//);
-        const vacancyId = idMatch ? idMatch[1] : row.href;
-        if (seenIds.has(vacancyId)) continue;
+        if (!idMatch) throw new Error(`Bobst Umantis row has no stable numeric vacancy ID: ${row.href}`);
+        const vacancyId = idMatch[1];
+        if (seenIds.has(vacancyId)) throw new Error(`Bobst Umantis pagination repeated vacancy ID ${vacancyId}`);
         seenIds.add(vacancyId);
         newRowsThisPage += 1;
 
@@ -443,41 +432,32 @@ async function fetchJobListings(options = {}) {
           contractTerm: meta.contractTerm,
         });
 
-        if (out.length >= ROW_HARD_CAP) break;
       }
 
-      if (out.length >= ROW_HARD_CAP) break;
-      if (newRowsThisPage === 0) break;
+      if (newRowsThisPage !== rows.length) throw new Error(`Bobst Umantis page ${pageIdx} did not reconcile all listing rows`);
+      if (rows.length < PAGE_SIZE) {
+        complete = true;
+        break;
+      }
 
       if (sleepMs > 0) await sleep(sleepMs);
     }
 
+    if (!complete) throw new Error(`Bobst Umantis pagination exceeded its ${PAGE_LIMIT}-page safety cap`);
+
     console.log(`   ✅ Bobst Umantis returned ${out.length} unique vacancies.`);
     return out;
   } catch (err) {
-    // fetch-failure-empty-ok: typed Playwright branches (anti-bot, navigation timeout, browser launch) are runner transients the pipeline does not soft-exit
     if (AntiBotBlockError && err instanceof AntiBotBlockError) {
-      console.warn(
-        `   ⚠️ Bobst: anti-bot block (status=${err.status}, title=${JSON.stringify(err.title || '')}). Returning [].`,
-      );
-      return [];
+      throw new Error(`Bobst listing was blocked by anti-bot protection (status=${err.status})`, { cause: err });
     }
     if (NavigationTimeout && err instanceof NavigationTimeout) {
-      console.warn(
-        `   ⚠️ Bobst: navigation timeout for ${err.url || UMANTIS_LISTING_URL}. Returning [].`,
-      );
-      return [];
+      throw new Error(`Bobst listing navigation timed out for ${err.url || UMANTIS_LISTING_URL}`, { cause: err });
     }
     if (BrowserLaunchError && err instanceof BrowserLaunchError) {
-      console.warn(
-        `   ⚠️ Bobst: browser launch failed (${err.message}). Returning [].`,
-      );
-      return [];
+      throw new Error('Bobst browser launch failed', { cause: err });
     }
-    console.warn(
-      `   ⚠️ Bobst: unexpected scraper error (${err?.message || err}). Returning [].`,
-    );
-    return [];
+    throw err;
   } finally {
     if (browser) {
       await closeAll(browser);
@@ -515,8 +495,7 @@ export async function fetchAllBobstJobs(options = {}) {
 
   const listings = await fetchJobListings(options);
   if (!listings || listings.length === 0) {
-    console.warn('⚠️ No job listings returned.');
-    return [];
+    throw new Error('Bobst Umantis listing returned no jobs without authoritative empty-state proof');
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
@@ -525,7 +504,7 @@ export async function fetchAllBobstJobs(options = {}) {
   let withoutBody = 0;
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) throw new Error(`Bobst listing row ${listing.url || '(unknown)'} has no usable title`);
 
     const geography = resolveBobstSwissGeography(listing.location);
     if (!geography) {
