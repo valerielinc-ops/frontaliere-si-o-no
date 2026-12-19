@@ -480,7 +480,7 @@ export function postAdeccoSubmitSealWithDeadline(rawUrl, payload, timeoutMs = 50
   return postFakePortalJsonWithDeadline(rawUrl, '/adecco-submit-seal', payload, timeoutMs, fetchImpl);
 }
 
-export function postAdeccoLateReportWithDeadline(rawUrl, timeoutMs = 1000, fetchImpl = fetch, scenarioToken) {
+export async function postAdeccoLateReportWithDeadline(rawUrl, timeoutMs = 1000, fetchImpl = fetch, scenarioToken) {
   requireLocalFakePortalEndpoint(rawUrl, '/adecco-submit-late');
   if (!ADECCO_SCENARIO_TOKEN_RE.test(String(scenarioToken || ''))) {
     throw new TypeError('invalid synthetic fake-portal scenario token');
