@@ -185,6 +185,25 @@ describe('outcome ledger and CLI', () => {
       }
     });
 
+    it('a crash after the worker succeeded (slice write exception) is red: 20 successes then crashed', () => {
+      const file = ledger('write-crash.jsonl', [
+        { requests: 20, ok: 20, failed: 0, reason: 'completed' },
+        { requests: 0, ok: 0, failed: 0, reason: 'crashed' },
+      ]);
+      expect(run(file, { LOCAL_MT_BULK_OUTCOME: 'success', LOCAL_MT_MOPUP_OUTCOME: 'skipped' }).status).toBe(1);
+      expect(evaluateLocalMtOutcome([
+        { requests: 20, ok: 20, failed: 0, reason: 'completed' },
+        { requests: 0, ok: 0, failed: 0, reason: 'crashed' },
+      ]).verdict).toBe('fail');
+    });
+
+    it('the mop-up records the crash unconditionally, also after its worker line', () => {
+      const source = read('scripts/local-mt-mopup.mjs');
+      const catchBlock = source.slice(source.indexOf('} catch (err) {', source.indexOf('await runMopup(')), source.indexOf('} finally {', source.indexOf('await runMopup(')));
+      expect(catchBlock).toContain("recordOutcome({ requests: 0, ok: 0, failed: 0, reason: 'crashed' })");
+      expect(catchBlock).not.toContain('if (!outcomeRecorded)');
+    });
+
     it('a crash of the pass is not a legitimate skip', () => {
       const file = ledger('crash.jsonl', [{ requests: 0, ok: 0, failed: 0, reason: 'crashed' }]);
       expect(run(file).status).toBe(1);

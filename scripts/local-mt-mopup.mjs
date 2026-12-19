@@ -1502,7 +1502,10 @@ async function main() {
     // still owes the CI guard its line: a missing proof is a red run.
     if (!outcomeRecorded) recordOutcome({ requests: 0, ok: 0, failed: 0, reason: dryRun ? 'dry-run' : 'no-batch' });
   } catch (err) {
-    if (!outcomeRecorded) recordOutcome({ requests: 0, ok: 0, failed: 0, reason: 'crashed' });
+    // ALWAYS record the crash, even when the worker line is already in the ledger:
+    // a pass whose translations were produced but never persisted (an exception
+    // while writing the slices) must not leave a passing row as the only proof.
+    recordOutcome({ requests: 0, ok: 0, failed: 0, reason: 'crashed' });
     throw err;
   } finally {
     reportSemanticTelemetry(rollout.snapshot());
