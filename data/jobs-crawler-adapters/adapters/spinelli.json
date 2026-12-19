@@ -1,0 +1,13 @@
+{
+  "companyKey": "spinelli",
+  "companyName": "Spinelli",
+  "companyHost": "spinelli.ch",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://www.spinelli.ch/chi-siamo/lavora-con-noi/"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}
