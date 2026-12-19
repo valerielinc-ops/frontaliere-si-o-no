@@ -1332,28 +1332,36 @@
     "expiredAt": "2026-11-26T21:23:55.330Z",
     "previousSlugs": [
       "fachfrau-mann-gesundheit-ksa-ch-a97b03a2",
-      "fachfrau-mann-gesundheit-ksa-ch"
+      "fachfrau-mann-gesundheit-ksa-ch",
+      "operatore-operatrice-socio-sanitario-a-kantonsspital-aarau-ksa-aarau",
+      "healthcare-specialist-kantonsspital-aarau-ksa-aarau"
     ],
     "previousSlugsByLocale": {
       "it": [
         "fachfrau-mann-gesundheit-ksa-ch-a97b03a2",
-        "fachfrau-mann-gesundheit-ksa-ch"
+        "fachfrau-mann-gesundheit-ksa-ch",
+        "operatore-operatrice-socio-sanitario-a-kantonsspital-aarau-ksa-aarau"
       ],
       "de": [
         "fachfrau-mann-gesundheit-ksa-ch"
+      ],
+      "en": [
+        "healthcare-specialist-kantonsspital-aarau-ksa-aarau"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
         "fachfrau-mann-gesundheit-ksa-ch-a97b03a2": "AG",
-        "fachfrau-mann-gesundheit-ksa-ch": "AG"
+        "fachfrau-mann-gesundheit-ksa-ch": "AG",
+        "operatore-operatrice-socio-sanitario-a-kantonsspital-aarau-ksa-aarau": "AG"
       },
       "de": {
         "fachfrau-mann-gesundheit-ksa-ch-a97b03a2": "AG",
         "fachfrau-mann-gesundheit-ksa-ch": "AG"
       },
       "en": {
-        "fachfrau-mann-gesundheit-ksa-ch-a97b03a2": "AG"
+        "fachfrau-mann-gesundheit-ksa-ch-a97b03a2": "AG",
+        "healthcare-specialist-kantonsspital-aarau-ksa-aarau": "AG"
       },
       "fr": {
         "fachfrau-mann-gesundheit-ksa-ch-a97b03a2": "AG"
@@ -1663,6 +1671,7 @@
         "assistenzarztin-assistenzarzt-kantonsspital-aarau-ksa-aarau",
         "assistant-doctor-assistant-doctor-kantonsspital-aarau-ksa-aarau-43ee76",
         "assistant-medecin-assistant-medecin-kantonsspital-aarau-ksa-aarau-43ee76",
+        "assistenzarztin-assistenzarzt-ksa-ch-93ea779e",
         "assistenzarztin-assistenzarzt-ksa-ch"
       ]
     },

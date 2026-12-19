@@ -1,7 +1,7 @@
 {
   "crawlerKey": "efg-international",
-  "assembledAt": "2026-12-19T01:05:00.992Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:54:06.493Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "efg-6613",
@@ -140,7 +140,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:50.053Z",
+      "crawledAt": "2026-12-19T21:53:50.905Z",
       "slugByLocale": {
         "it": "learning-development-specialista-efg-international-ag-lugano",
         "en": "learning-development-specialist-efg-lugano",
@@ -167,7 +167,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T01:04:50.053Z",
+      "validThrough": "2027-02-24T21:53:50.905Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T21:24:21.234Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6613",
@@ -184,7 +184,8 @@
       },
       "previousSlugs": [
         "learning-development-specialist-efg-lugano"
-      ]
+      ],
+      "experienceLevel": "mid"
     },
     {
       "id": "efg-6610",
@@ -329,7 +330,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:50.039Z",
+      "crawledAt": "2026-12-19T21:53:50.892Z",
       "slugByLocale": {
         "it": "responsabile-financial-institutions-administration-efg-international-ag-lugano",
         "en": "head-of-financial-institutions-administration-efg-lugano",
@@ -356,7 +357,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T01:04:50.039Z",
+      "validThrough": "2027-03-01T21:53:50.892Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-02T14:58:57.654Z",
       "previousSlugsByLocale": {
@@ -372,7 +373,8 @@
       },
       "previousSlugs": [
         "head-of-financial-institutions-administration-efg-lugano"
-      ]
+      ],
+      "experienceLevel": "senior"
     },
     {
       "id": "efg-6562",
@@ -426,7 +428,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:50.020Z",
+      "crawledAt": "2026-12-19T21:53:50.874Z",
       "slugByLocale": {
         "it": "responsabile-globale-dell-it-della-governance-dell-identita-e-del-controllo-dell-accesso-efg-international-ag-geneve",
         "en": "global-head-of-identity-governance-access-control-efg-geneve",
@@ -453,7 +455,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T01:04:50.020Z",
+      "validThrough": "2027-02-18T21:53:50.874Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-21T21:19:37.019Z",
       "previousSlugsByLocale": {
@@ -470,7 +472,8 @@
       "previousSlugs": [
         "global-head-of-identity-governance-access-control-efg-geneve"
       ],
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6562"
+      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6562",
+      "experienceLevel": "senior"
     },
     {
       "id": "efg-6560",
@@ -524,7 +527,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:50.006Z",
+      "crawledAt": "2026-12-19T21:53:50.860Z",
       "slugByLocale": {
         "it": "dba-capo-squadra-efg-international-ag-geneve",
         "en": "dba-team-leader-efg-geneve",
@@ -551,7 +554,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T01:04:50.006Z",
+      "validThrough": "2027-02-03T21:53:50.860Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-05T21:13:58.262Z",
       "previousSlugsByLocale": {
@@ -568,7 +571,8 @@
       "previousSlugs": [
         "dba-team-leader-efg-geneve"
       ],
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6560"
+      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6560",
+      "experienceLevel": "senior"
     },
     {
       "id": "efg-6550",
@@ -622,7 +626,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:49.991Z",
+      "crawledAt": "2026-12-19T21:53:50.847Z",
       "slugByLocale": {
         "it": "temp-12mesi-is-gestione-del-rischio-di-terze-parti-efg-international-ag-zurich",
         "en": "temp-12months-is-third-party-risk-management-efg-zurich",
@@ -660,7 +664,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T01:04:49.991Z",
+      "validThrough": "2027-01-18T21:53:50.847Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-10T22:20:59.183Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6550",
@@ -728,7 +732,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:49.978Z",
+      "crawledAt": "2026-12-19T21:53:50.831Z",
       "slugByLocale": {
         "it": "responsabile-information-security-management-efg-international-ag-geneve",
         "en": "head-of-information-security-management-efg-geneve",
@@ -755,7 +759,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T01:04:49.978Z",
+      "validThrough": "2027-02-01T21:53:50.831Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-03T21:28:28.747Z",
       "previousSlugsByLocale": {
@@ -772,7 +776,8 @@
       "previousSlugs": [
         "head-of-information-security-management-efg-geneve"
       ],
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6549"
+      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6549",
+      "experienceLevel": "senior"
     },
     {
       "id": "efg-6548",
@@ -826,7 +831,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:49.962Z",
+      "crawledAt": "2026-12-19T21:53:50.814Z",
       "slugByLocale": {
         "it": "gestione-della-vulnerabilita-efg-international-ag-geneve",
         "en": "information-security-vulnerability-management-officer-efg-geneve",
@@ -853,7 +858,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T01:04:49.962Z",
+      "validThrough": "2027-02-01T21:53:50.814Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-03T21:28:28.740Z",
       "previousSlugsByLocale": {
@@ -870,7 +875,8 @@
       "previousSlugs": [
         "information-security-vulnerability-management-officer-efg-geneve"
       ],
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6548"
+      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6548",
+      "experienceLevel": "senior"
     },
     {
       "id": "efg-6541",
@@ -924,7 +930,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:49.949Z",
+      "crawledAt": "2026-12-19T21:53:50.802Z",
       "slugByLocale": {
         "it": "amministratore-di-backup-commvault-efg-international-ag-geneve",
         "en": "commvault-backup-administrator-efg-geneve",
@@ -951,7 +957,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T01:04:49.949Z",
+      "validThrough": "2027-02-11T21:53:50.802Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-14T09:15:44.873Z",
       "previousSlugsByLocale": {
@@ -965,7 +971,8 @@
       "previousSlugs": [
         "commvault-backup-administrator-efg-geneve"
       ],
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6541"
+      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6541",
+      "experienceLevel": "mid"
     },
     {
       "id": "efg-6515",
@@ -1019,7 +1026,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:49.934Z",
+      "crawledAt": "2026-12-19T21:53:50.791Z",
       "slugByLocale": {
         "it": "data-ops-ingegnere-efg-international-ag-geneve",
         "en": "data-ops-engineer-efg-geneve",
@@ -1046,7 +1053,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T01:04:49.934Z",
+      "validThrough": "2027-02-11T21:53:50.791Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-14T09:15:44.870Z",
       "previousSlugsByLocale": {
@@ -1063,7 +1070,8 @@
       "previousSlugs": [
         "data-ops-engineer-efg-geneve"
       ],
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6515"
+      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6515",
+      "experienceLevel": "mid"
     },
     {
       "id": "efg-6496",
@@ -1117,7 +1125,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:49.924Z",
+      "crawledAt": "2026-12-19T21:53:50.783Z",
       "slugByLocale": {
         "it": "ingegnere-dell-osservabilita-del-cloud-e-dell-infrastruttura-efg-international-ag-geneve",
         "en": "cloud-oberservability-infrastructure-engineer-efg-geneve",
@@ -1144,7 +1152,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T01:04:49.924Z",
+      "validThrough": "2027-02-24T21:53:50.783Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T21:24:21.211Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6496",
@@ -1161,7 +1169,8 @@
       },
       "previousSlugs": [
         "cloud-oberservability-infrastructure-engineer-efg-geneve"
-      ]
+      ],
+      "experienceLevel": "mid"
     },
     {
       "id": "efg-6488",
@@ -1212,7 +1221,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:49.909Z",
+      "crawledAt": "2026-12-19T21:53:50.767Z",
       "slugByLocale": {
         "it": "global-regulatory-reporting-specialista-efg-international-ag-geneve",
         "en": "global-regulatory-reporting-specialist-efg-geneve",
@@ -1258,8 +1267,9 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:04:49.909Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-18T21:53:50.767Z",
+      "validThroughSource": "last-observed-window",
+      "experienceLevel": "senior"
     },
     {
       "id": "efg-6436",
@@ -1428,7 +1438,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:49.891Z",
+      "crawledAt": "2026-12-19T21:53:50.746Z",
       "slugByLocale": {
         "it": "it-analista-and-software-ingegnere-efg-international-ag-lugano",
         "en": "it-analyst-and-software-engineer-efg-lugano",
@@ -1471,8 +1481,9 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6436",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:04:49.891Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-18T21:53:50.746Z",
+      "validThroughSource": "last-observed-window",
+      "experienceLevel": "mid"
     },
     {
       "id": "efg-6365",
@@ -1614,7 +1625,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:49.742Z",
+      "crawledAt": "2026-12-19T21:53:50.643Z",
       "slugByLocale": {
         "it": "consulente-senior-per-la-pianificazione-patrimoniale-efg-international-ag-zurich",
         "en": "senior-wealth-planner-efg-zurich",
@@ -1652,7 +1663,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T01:04:49.742Z",
+      "validThrough": "2027-03-02T21:53:50.643Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-02T14:58:57.635Z",
       "previousSlugsByLocale": {
@@ -1665,7 +1676,8 @@
       },
       "previousSlugs": [
         "senior-wealth-planner-efg-zurich"
-      ]
+      ],
+      "experienceLevel": "senior"
     },
     {
       "id": "efg-6349",
@@ -1719,7 +1731,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:49.728Z",
+      "crawledAt": "2026-12-19T21:53:50.630Z",
       "slugByLocale": {
         "it": "gestione-configurazione-efg-international-ag-geneve",
         "en": "configuration-manager-efg-geneve",
@@ -1746,7 +1758,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T01:04:49.728Z",
+      "validThrough": "2027-02-21T21:53:50.630Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-23T21:17:47.178Z",
       "previousSlugsByLocale": {
@@ -1760,7 +1772,8 @@
       "previousSlugs": [
         "configuration-manager-efg-geneve"
       ],
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6349"
+      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6349",
+      "experienceLevel": "senior"
     },
     {
       "id": "efg-6221",
@@ -1814,7 +1827,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:49.711Z",
+      "crawledAt": "2026-12-19T21:53:50.603Z",
       "slugByLocale": {
         "it": "responsabile-della-gestione-del-rischio-di-terze-parti-efg-international-ag-lugano",
         "en": "third-party-risk-management-officer-efg-lugano",
@@ -1868,9 +1881,10 @@
         "checkedAt": "2026-10-31T20:48:45.577Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T01:04:49.711Z",
+      "validThrough": "2027-01-18T21:53:50.603Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6221"
+      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6221",
+      "experienceLevel": "senior"
     },
     {
       "id": "efg-6066",
@@ -2011,7 +2025,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:49.696Z",
+      "crawledAt": "2026-12-19T21:53:50.579Z",
       "slugByLocale": {
         "it": "responsabile-dei-servizi-alla-clientela-bacino-di-talenti-di-ginevra-efg-international-ag-geneve",
         "en": "client-services-officer-geneva-talent-pool-efg-geneve",
@@ -2057,8 +2071,9 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6066",
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:04:49.696Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-18T21:53:50.579Z",
+      "validThroughSource": "last-observed-window",
+      "experienceLevel": "mid"
     },
     {
       "id": "efg-6039",
@@ -2109,7 +2124,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:49.681Z",
+      "crawledAt": "2026-12-19T21:53:50.566Z",
       "slugByLocale": {
         "it": "sviluppatore-epm-onestream-analista-dati-business-efg-international-ag-lugano",
         "en": "epm-onestream-developer-business-data-analyst-efg-lugano",
@@ -2153,8 +2168,9 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6039",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:04:49.681Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-18T21:53:50.566Z",
+      "validThroughSource": "last-observed-window",
+      "experienceLevel": "mid"
     },
     {
       "id": "efg-5967",
@@ -2301,7 +2317,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:49.576Z",
+      "crawledAt": "2026-12-19T21:53:50.507Z",
       "slugByLocale": {
         "it": "responsabile-della-fondazione-efg-international-ag-zurich",
         "en": "foundation-manager-efg-international-ag-lugano-n93k14",
@@ -2377,8 +2393,9 @@
         "checkedAt": "2026-10-31T20:48:45.577Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T01:04:49.576Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-18T21:53:50.507Z",
+      "validThroughSource": "last-observed-window",
+      "experienceLevel": "senior"
     },
     {
       "id": "efg-6643",
@@ -2508,7 +2525,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:49.556Z",
+      "crawledAt": "2026-12-19T21:53:50.499Z",
       "slugByLocale": {
         "it": "addetto-al-servizio-clienti-gestore-patrimoniale-indipendente-efg-international-ag-zurich",
         "en": "client-service-officer-independent-asset-manager-efg-zurich",
@@ -2547,7 +2564,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T01:04:49.556Z",
+      "validThrough": "2027-03-15T21:53:50.499Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:50:03.050Z",
       "previousSlugsByLocale": {
@@ -2560,7 +2577,8 @@
         "fr": [
           "client-service-officer-independent-asset-manager-efg-zurich"
         ]
-      }
+      },
+      "experienceLevel": "mid"
     },
     {
       "id": "efg-6651",
@@ -2697,7 +2715,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-19T01:04:49.546Z",
+      "crawledAt": "2026-12-19T21:53:50.485Z",
       "slugByLocale": {
         "it": "responsabile-del-rischio-aziendale-pb-coo-brm-efg-international-ag-zurich",
         "en": "business-risk-manager-pb-coo-brm-efg-zurich",
@@ -2736,7 +2754,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T01:04:49.546Z",
+      "validThrough": "2027-03-18T21:53:50.485Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T01:04:49.546Z",
       "previousSlugsByLocale": {
@@ -2746,7 +2764,93 @@
         "fr": [
           "business-risk-manager-pb-coo-brm-efg-zurich"
         ]
-      }
+      },
+      "experienceLevel": "senior"
+    },
+    {
+      "id": "efg-6571",
+      "slug": "corporate-tax-intern-finance-department-geneva-efg-geneve",
+      "company": "EFG International AG",
+      "title": "Corporate Tax Intern – Finance Department (Geneva)",
+      "location": "Geneve",
+      "canton": "GE",
+      "category": "finance",
+      "contract": "temporary",
+      "currency": "CHF",
+      "description": "General Info\n\n- Department: Corporate Tax\n\n- Working time Percentage: 100%\n\n- Location: Geneva\n\n- Duration 6 months – part of mandatory curricular internship and with tripartite agreement.\n\n- Start date: January or early February 2027 at the latest\n\nOur Company\n\nEFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice.\n\nOur Purpose and Mission\n\nEmpowering entrepreneurial minds to create value – today and for the future.\n\nJob Description\n\nWe are looking for a competent university student to gain hands-on experience in a dynamic financial services environment. If you have the skills and enthusiasm we are looking for and are excited about the opportunity to enhance our Finance - Corporate Tax functions, please apply today.\n\n## Key areas of responsibilities\n\n- Tax audits preparation including analysing any potential mismatches\n\n- GloBE/Pillar II implementation of the dedicated IT tool\n\n- Extraction and analysis of accounting and other data that has an impact on VAT\n\n- Other useful tasks/extractions from Power BI\n\n- TP Genie (IT tool) implementation – intra-group financial flows\n\n- TP (Transfer Pricing) analysis – reconciliations and Globus/HFM checks\n\n- Tracking unpaid invoices\n\n- Tracking unsigned intra group agreements\n\n-\nAny ad-hoc question or urgency which would arise during the assignment\n\nRequirements and Qualifications\n\n- Master's student, pursuing a degree in Accounting, Finance, Taxation, Economics or Law, preferably with coursework in accounting or taxation.\n\n- Fluent in English, French is a plus.\n\n- Good knowledge of accounting and bookkeeping procedures\n\n- Reporting and numeracy skills\n\n- Good knowledge of Excel and familiarity with Power BI are an advantage\n\n- Excellent analytical and research skills with detail orientation\n\n- Strong ability to organize and prioritize tasks\n\n- Good at meeting deadlines and solving problems\n\n- Ability to work well independently as well as the ability to work well with stakeholders\n\nOur Values\n\n- Accountability: Taking ownership for tasks and challenges, as well as seeking continuous improvement\n\n- Hands-on: Being proactive to rapidly deliver high-quality results\n\n- Passionate: Being committed and striving for excellence\n\n- Solution-driven: Focusing on client outcomes and treating clients fairly with a risk-aware mindset\n\n- Partnership-oriented: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.",
+      "requirements": [],
+      "featured": false,
+      "datePosted": "2026-12-19T06:35:07+00:00",
+      "postedDate": "2026-12-19T06:35:07+00:00",
+      "postingDateSource": "reported",
+      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6571",
+      "applyUrl": "https://www.efginternational.com/us/about/careers",
+      "source": "Oracle HCM API",
+      "sourceLang": "en",
+      "companyKey": "efg-international",
+      "companyDomain": "efginternational.com",
+      "titleByLocale": {
+        "en": "Corporate Tax Intern – Finance Department (Geneva)",
+        "it": "Corporate Tax Tirocinante – Finanza Department (Geneva)",
+        "de": "Corporate Tax Praktikant – Finanzen Department (Geneva)",
+        "fr": "Corporate Tax Stagiaire – Finance Department (Geneva)"
+      },
+      "descriptionByLocale": {
+        "en": "General Info\n\n- Department: Corporate Tax\n\n- Working time Percentage: 100%\n\n- Location: Geneva\n\n- Duration 6 months – part of mandatory curricular internship and with tripartite agreement.\n\n- Start date: January or early February 2027 at the latest\n\nOur Company\n\nEFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice.\n\nOur Purpose and Mission\n\nEmpowering entrepreneurial minds to create value – today and for the future.\n\nJob Description\n\nWe are looking for a competent university student to gain hands-on experience in a dynamic financial services environment. If you have the skills and enthusiasm we are looking for and are excited about the opportunity to enhance our Finance - Corporate Tax functions, please apply today.\n\n## Key areas of responsibilities\n\n- Tax audits preparation including analysing any potential mismatches\n\n- GloBE/Pillar II implementation of the dedicated IT tool\n\n- Extraction and analysis of accounting and other data that has an impact on VAT\n\n- Other useful tasks/extractions from Power BI\n\n- TP Genie (IT tool) implementation – intra-group financial flows\n\n- TP (Transfer Pricing) analysis – reconciliations and Globus/HFM checks\n\n- Tracking unpaid invoices\n\n- Tracking unsigned intra group agreements\n\n-\nAny ad-hoc question or urgency which would arise during the assignment\n\nRequirements and Qualifications\n\n- Master's student, pursuing a degree in Accounting, Finance, Taxation, Economics or Law, preferably with coursework in accounting or taxation.\n\n- Fluent in English, French is a plus.\n\n- Good knowledge of accounting and bookkeeping procedures\n\n- Reporting and numeracy skills\n\n- Good knowledge of Excel and familiarity with Power BI are an advantage\n\n- Excellent analytical and research skills with detail orientation\n\n- Strong ability to organize and prioritize tasks\n\n- Good at meeting deadlines and solving problems\n\n- Ability to work well independently as well as the ability to work well with stakeholders\n\nOur Values\n\n- Accountability: Taking ownership for tasks and challenges, as well as seeking continuous improvement\n\n- Hands-on: Being proactive to rapidly deliver high-quality results\n\n- Passionate: Being committed and striving for excellence\n\n- Solution-driven: Focusing on client outcomes and treating clients fairly with a risk-aware mindset\n\n- Partnership-oriented: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.",
+        "it": "General Info\n\n- Department: Corporate Tax\n\n- Working time Percentage: 100%\n\n- Location: Geneva\n\n- Duration 6 months – part of mandatory curricular internship and with tripartite agreement.\n\n- Start date: January or early February 2027 at the latest\n\nOur Company\n\nEFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice.\n\nOur Purpose and Mission\n\nEmpowering entrepreneurial minds to create value – today and for the future.\n\nJob Description\n\nWe are looking for a competent university student to gain hands-on experience in a dynamic financial services environment. If you have the skills and enthusiasm we are looking for and are excited about the opportunity to enhance our Finance - Corporate Tax functions, please apply today.\n\n## Key areas of responsibilities\n\n- Tax audits preparation including analysing any potential mismatches\n\n- GloBE/Pillar II implementation of the dedicated IT tool\n\n- Extraction and analysis of accounting and other data that has an impact on VAT\n\n- Other useful tasks/extractions from Power BI\n\n- TP Genie (IT tool) implementation – intra-group financial flows\n\n- TP (Transfer Pricing) analysis – reconciliations and Globus/HFM checks\n\n- Tracking unpaid invoices\n\n- Tracking unsigned intra group agreements\n\n-\nAny ad-hoc question or urgency which would arise during the assignment\n\nRequirements and Qualifications\n\n- Master's student, pursuing a degree in Accounting, Finance, Taxation, Economics or Law, preferably with coursework in accounting or taxation.\n\n- Fluent in English, French is a plus.\n\n- Good knowledge of accounting and bookkeeping procedures\n\n- Reporting and numeracy skills\n\n- Good knowledge of Excel and familiarity with Power BI are an advantage\n\n- Excellent analytical and research skills with detail orientation\n\n- Strong ability to organize and prioritize tasks\n\n- Good at meeting deadlines and solving problems\n\n- Ability to work well independently as well as the ability to work well with stakeholders\n\nOur Values\n\n- Accountability: Taking ownership for tasks and challenges, as well as seeking continuous improvement\n\n- Hands-on: Being proactive to rapidly deliver high-quality results\n\n- Passionate: Being committed and striving for excellence\n\n- Solution-driven: Focusing on client outcomes and treating clients fairly with a risk-aware mindset\n\n- Partnership-oriented: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.",
+        "de": "General Info\n\n- Department: Corporate Tax\n\n- Working time Percentage: 100%\n\n- Location: Geneva\n\n- Duration 6 months – part of mandatory curricular internship and with tripartite agreement.\n\n- Start date: January or early February 2027 at the latest\n\nOur Company\n\nEFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice.\n\nOur Purpose and Mission\n\nEmpowering entrepreneurial minds to create value – today and for the future.\n\nJob Description\n\nWe are looking for a competent university student to gain hands-on experience in a dynamic financial services environment. If you have the skills and enthusiasm we are looking for and are excited about the opportunity to enhance our Finance - Corporate Tax functions, please apply today.\n\n## Key areas of responsibilities\n\n- Tax audits preparation including analysing any potential mismatches\n\n- GloBE/Pillar II implementation of the dedicated IT tool\n\n- Extraction and analysis of accounting and other data that has an impact on VAT\n\n- Other useful tasks/extractions from Power BI\n\n- TP Genie (IT tool) implementation – intra-group financial flows\n\n- TP (Transfer Pricing) analysis – reconciliations and Globus/HFM checks\n\n- Tracking unpaid invoices\n\n- Tracking unsigned intra group agreements\n\n-\nAny ad-hoc question or urgency which would arise during the assignment\n\nRequirements and Qualifications\n\n- Master's student, pursuing a degree in Accounting, Finance, Taxation, Economics or Law, preferably with coursework in accounting or taxation.\n\n- Fluent in English, French is a plus.\n\n- Good knowledge of accounting and bookkeeping procedures\n\n- Reporting and numeracy skills\n\n- Good knowledge of Excel and familiarity with Power BI are an advantage\n\n- Excellent analytical and research skills with detail orientation\n\n- Strong ability to organize and prioritize tasks\n\n- Good at meeting deadlines and solving problems\n\n- Ability to work well independently as well as the ability to work well with stakeholders\n\nOur Values\n\n- Accountability: Taking ownership for tasks and challenges, as well as seeking continuous improvement\n\n- Hands-on: Being proactive to rapidly deliver high-quality results\n\n- Passionate: Being committed and striving for excellence\n\n- Solution-driven: Focusing on client outcomes and treating clients fairly with a risk-aware mindset\n\n- Partnership-oriented: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.",
+        "fr": "General Info\n\n- Department: Corporate Tax\n\n- Working time Percentage: 100%\n\n- Location: Geneva\n\n- Duration 6 months – part of mandatory curricular internship and with tripartite agreement.\n\n- Start date: January or early February 2027 at the latest\n\nOur Company\n\nEFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice.\n\nOur Purpose and Mission\n\nEmpowering entrepreneurial minds to create value – today and for the future.\n\nJob Description\n\nWe are looking for a competent university student to gain hands-on experience in a dynamic financial services environment. If you have the skills and enthusiasm we are looking for and are excited about the opportunity to enhance our Finance - Corporate Tax functions, please apply today.\n\n## Key areas of responsibilities\n\n- Tax audits preparation including analysing any potential mismatches\n\n- GloBE/Pillar II implementation of the dedicated IT tool\n\n- Extraction and analysis of accounting and other data that has an impact on VAT\n\n- Other useful tasks/extractions from Power BI\n\n- TP Genie (IT tool) implementation – intra-group financial flows\n\n- TP (Transfer Pricing) analysis – reconciliations and Globus/HFM checks\n\n- Tracking unpaid invoices\n\n- Tracking unsigned intra group agreements\n\n-\nAny ad-hoc question or urgency which would arise during the assignment\n\nRequirements and Qualifications\n\n- Master's student, pursuing a degree in Accounting, Finance, Taxation, Economics or Law, preferably with coursework in accounting or taxation.\n\n- Fluent in English, French is a plus.\n\n- Good knowledge of accounting and bookkeeping procedures\n\n- Reporting and numeracy skills\n\n- Good knowledge of Excel and familiarity with Power BI are an advantage\n\n- Excellent analytical and research skills with detail orientation\n\n- Strong ability to organize and prioritize tasks\n\n- Good at meeting deadlines and solving problems\n\n- Ability to work well independently as well as the ability to work well with stakeholders\n\nOur Values\n\n- Accountability: Taking ownership for tasks and challenges, as well as seeking continuous improvement\n\n- Hands-on: Being proactive to rapidly deliver high-quality results\n\n- Passionate: Being committed and striving for excellence\n\n- Solution-driven: Focusing on client outcomes and treating clients fairly with a risk-aware mindset\n\n- Partnership-oriented: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit."
+      },
+      "requirementsByLocale": {},
+      "canonicalContent": {
+        "byLocale": {
+          "en": {
+            "summary": [
+              "<p><span lang=\"DE\"><strong>General Info</strong></span></p><ul style=\"list-style-type: disc;\"><li><span lang=\"EN-GB\">Department: </span><span lang=\"FR-CH\">Corporate Tax</span></li><li><span lang=\"EN-GB\">Working time Percentage: 100%</span></li><li><span lang=\"EN-GB\">Location: Geneva</span></li><li><span lang=\"EN-GB\">Duration 6 months – part of mandatory curricular internship and with tripartite agreement.</span></li><li><span lang=\"EN-GB\">Start date: January or early February 2027 at the latest </span><br> </li></ul><p><span lang=\"IT-CH\"><strong>Our Company</strong></span></p><p><span lang=\"EN-GB\">EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice. </span></p><p><span lang=\"EN-GB\">EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation.</span></p><p><span><strong>Our Purpose and Mission</strong></span></p><p><span lang=\"EN-GB\">Empowering entrepreneurial minds to create value – today and for the future.</span></p><p><span lang=\"EN-GB\"> We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value.</span></p><p><span lang=\"EN-GB\"><strong>Job Description</strong></span></p><p><span>We are looking for a competent university student to gain hands-on experience in a dynamic financial services environment. If you have the skills and enthusiasm we are looking for and are excited about the opportunity to enhance our Finance - Corporate Tax functions, please apply today.</span></p><p><span><strong><u>Key areas of responsibilities:</u></strong></span></p><ul><li><span>Tax audits preparation including analysing any potential mismatches</span></li><li><span>GloBE/Pillar II implementation of the dedicated IT tool</span></li><li><span>Extraction and analysis of accounting and other data that has an impact on VAT</span></li><li><span>Other useful tasks/extractions from Power BI</span></li><li><span>TP Genie (IT tool) implementation – intra-group financial flows</span></li><li><span>TP (Transfer Pricing) analysis – reconciliations and Globus/HFM checks</span></li><li><span>Tracking unpaid invoices</span></li><li><span>Tracking unsigned intra group agreements</span></li><li><p><span>Any ad-hoc question or urgency which would arise during the assignment</span></p><p> </p></li></ul><p><span> </span><span lang=\"EN-GB\"><strong>Requirements and Qualifications</strong></span></p><ul style=\"list-style-type: disc;\"><li><span>Master's student, pursuing a degree in Accounting, Finance, Taxation, Economics or Law, preferably with coursework in accounting or taxation.</span></li><li><span>Fluent in English, French is a plus.</span></li><li><span>Good knowledge of accounting and bookkeeping procedures</span></li><li><span>Reporting and numeracy skills</span></li><li><span>Good knowledge of Excel and familiarity with Power BI are an advantage</span></li><li><span>Excellent analytical and research skills with detail orientation</span></li><li><span>Strong ability to organize and prioritize tasks</span></li><li><span>Good at meeting deadlines and solving problems</span></li><li><span>Ability to work well independently as well as the ability to work well with stakeholders </span></li></ul><p><span lang=\"EN-GB\"> </span></p><p><span lang=\"EN-GB\"><strong>Our Values</strong></span></p><ul style=\"list-style-type: disc;\"><li><span lang=\"EN-GB\">Accountability: Taking ownership for tasks and challenges, as well as seeking continuous improvement</span></li><li><span lang=\"EN-GB\">Hands-on: Being proactive to rapidly deliver high-quality results</span></li><li><span lang=\"EN-GB\">Passionate: Being committed and striving for excellence</span></li><li><span lang=\"EN-GB\">Solution-driven: Focusing on client outcomes and treating clients fairly with a risk-aware mindset</span></li><li><span lang=\"EN-GB\">Partnership-oriented: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.</span></li></ul>"
+            ],
+            "responsibilities": [],
+            "requirements": [],
+            "benefits": [],
+            "process": [],
+            "highlights": [],
+            "keywords": [],
+            "sections": [],
+            "readingMinutes": 3
+          }
+        }
+      },
+      "crawledAt": "2026-12-19T21:53:50.472Z",
+      "slugByLocale": {
+        "it": "corporate-tax-intern-finance-department-geneva-efg-geneve",
+        "en": "corporate-tax-intern-finance-department-geneva-efg-geneve",
+        "de": "corporate-tax-intern-finance-department-geneva-efg-geneve",
+        "fr": "corporate-tax-intern-finance-department-geneva-efg-geneve"
+      },
+      "addressLocality": "Geneve",
+      "addressCountry": "CH",
+      "experienceLevel": "intern",
+      "needsRetranslation": true,
+      "salaryMin": 73000,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73000,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GE",
+      "employmentType": "FULL_TIME",
+      "postalCode": "1201",
+      "streetAddress": "Geneve",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-02T21:53:50.472Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-05-10T21:30:00.911Z"
     },
     {
       "id": "efg-6597",
@@ -2844,7 +2948,8 @@
       "previousSlugs": [
         "erp-project-intern-finance-geneva-efg-geneve"
       ],
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6597"
+      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6597",
+      "experienceLevel": "intern"
     },
     {
       "id": "efg-6071",
@@ -2943,7 +3048,8 @@
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:15:49.454Z",
-      "validThroughSource": "build-clock-fallback"
+      "validThroughSource": "build-clock-fallback",
+      "experienceLevel": "mid"
     },
     {
       "id": "efg-6456",
@@ -3308,7 +3414,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2026-12-24T21:16:50.290Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6490"
+      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6490",
+      "experienceLevel": "senior"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "galliker",
-  "assembledAt": "2026-12-19T01:09:30.248Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:59:19.102Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "galliker-0e9f5ad88b22",
@@ -34,7 +34,7 @@
       "url": "https://apply.refline.ch/878019/0470/pub/3/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:08:02.156Z",
+      "crawledAt": "2026-12-19T21:56:33.602Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:08:02.156Z",
+      "validThrough": "2027-01-18T21:56:33.602Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://apply.refline.ch/878019/0449/pub/3/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:08:01.879Z",
+      "crawledAt": "2026-12-19T21:56:33.319Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -140,6 +140,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "externalId": "0449",
+      "previousSlugs": [
+        "sachbearbeitung-lademittel-disposition-a-80-pensum-galliker-schachen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeitung-lademittel-disposition-a-80-pensum-galliker-schachen"
@@ -151,9 +154,6 @@
           "sachbearbeitung-lademittel-disposition-a-80-pensum-galliker-schachen"
         ]
       },
-      "previousSlugs": [
-        "sachbearbeitung-lademittel-disposition-a-80-pensum-galliker-schachen"
-      ],
       "salaryMin": 55600,
       "salaryMax": 84800,
       "salarySource": "estimated",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:08:01.879Z",
+      "validThrough": "2027-01-18T21:56:33.319Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://apply.refline.ch/878019/0489/pub/2/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:08:01.603Z",
+      "crawledAt": "2026-12-19T21:56:33.031Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -259,7 +259,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T01:08:01.603Z",
+      "validThrough": "2027-02-24T21:56:33.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -294,7 +294,7 @@
       "url": "https://apply.refline.ch/878019/0416/pub/14/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:08:01.327Z",
+      "crawledAt": "2026-12-19T21:56:32.743Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -344,7 +344,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:08:01.327Z",
+      "validThrough": "2027-01-18T21:56:32.743Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -379,14 +379,14 @@
       "url": "https://apply.refline.ch/878019/0380/pub/25/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:08:01.046Z",
+      "crawledAt": "2026-12-19T21:56:32.466Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6246",
       "streetAddress": "Kantonsstrasse 2",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -413,21 +413,21 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:07.572Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 78500,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 78500,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:08:01.046Z",
+      "validThrough": "2027-01-18T21:56:32.466Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -461,7 +461,7 @@
       "url": "https://apply.refline.ch/878019/0231/pub/12/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:08:00.769Z",
+      "crawledAt": "2026-12-19T21:56:32.183Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -509,7 +509,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:08:00.769Z",
+      "validThrough": "2027-01-18T21:56:32.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -543,7 +543,7 @@
       "url": "https://apply.refline.ch/878019/0056/pub/13/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:08:00.492Z",
+      "crawledAt": "2026-12-19T21:56:31.899Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -601,7 +601,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:08:00.492Z",
+      "validThrough": "2027-01-18T21:56:31.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -635,14 +635,14 @@
       "url": "https://apply.refline.ch/878019/0458/pub/5/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:08:00.215Z",
+      "crawledAt": "2026-12-19T21:56:31.610Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6105",
       "streetAddress": "Industrie Süd 10",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -677,21 +677,21 @@
         ]
       },
       "firstSeenAt": "2026-09-02T13:33:22.073Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 78500,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 78500,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:08:00.215Z",
+      "validThrough": "2027-01-18T21:56:31.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -726,14 +726,14 @@
       "url": "https://apply.refline.ch/878019/0150/pub/30/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:59.936Z",
+      "crawledAt": "2026-12-19T21:56:31.328Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6246",
       "streetAddress": "Kantonsstrasse 2",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -760,21 +760,21 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:07.185Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 78500,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 78500,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:59.936Z",
+      "validThrough": "2027-01-18T21:56:31.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -808,7 +808,7 @@
       "url": "https://apply.refline.ch/878019/0456/pub/3/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:59.650Z",
+      "crawledAt": "2026-12-19T21:56:31.049Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -856,7 +856,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:59.650Z",
+      "validThrough": "2027-01-18T21:56:31.049Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -891,7 +891,7 @@
       "url": "https://apply.refline.ch/878019/0225/pub/26/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:59.369Z",
+      "crawledAt": "2026-12-19T21:56:30.768Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -941,7 +941,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:59.369Z",
+      "validThrough": "2027-01-18T21:56:30.768Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -975,7 +975,7 @@
       "url": "https://apply.refline.ch/878019/0414/pub/14/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:58.925Z",
+      "crawledAt": "2026-12-19T21:56:30.491Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1023,7 +1023,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:58.925Z",
+      "validThrough": "2027-01-18T21:56:30.491Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1057,14 +1057,14 @@
       "url": "https://apply.refline.ch/878019/0403/pub/20/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:57.896Z",
+      "crawledAt": "2026-12-19T21:56:30.211Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6246",
       "streetAddress": "Kantonsstrasse 2",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -1095,21 +1095,21 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:05.250Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 78500,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 78500,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:57.896Z",
+      "validThrough": "2027-01-18T21:56:30.211Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1144,14 +1144,14 @@
       "url": "https://apply.refline.ch/878019/0382/pub/26/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:57.618Z",
+      "crawledAt": "2026-12-19T21:56:29.930Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6246",
       "streetAddress": "Kantonsstrasse 2",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -1182,21 +1182,21 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:03.309Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 78500,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 78500,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:57.618Z",
+      "validThrough": "2027-01-18T21:56:29.930Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1231,14 +1231,14 @@
       "url": "https://apply.refline.ch/878019/0046/pub/31/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:57.337Z",
+      "crawledAt": "2026-12-19T21:56:29.646Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6246",
       "streetAddress": "Kantonsstrasse 2",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "junior",
@@ -1252,6 +1252,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "externalId": "0046",
+      "previousSlugs": [
+        "automobilfachmann-nutzfahrzeuge-quereinsteiger-a-galliker-altishofen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "automobilfachmann-nutzfahrzeuge-quereinsteiger-a-galliker-altishofen"
@@ -1263,25 +1266,22 @@
           "automobilfachmann-nutzfahrzeuge-quereinsteiger-a-galliker-altishofen"
         ]
       },
-      "previousSlugs": [
-        "automobilfachmann-nutzfahrzeuge-quereinsteiger-a-galliker-altishofen"
-      ],
       "firstSeenAt": "2026-12-18T01:52:15.804Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 78500,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 78500,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:57.337Z",
+      "validThrough": "2027-01-18T21:56:29.646Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1316,7 +1316,7 @@
       "url": "https://apply.refline.ch/878019/0451/pub/14/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:57.058Z",
+      "crawledAt": "2026-12-19T21:56:29.365Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1364,7 +1364,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:57.058Z",
+      "validThrough": "2027-01-18T21:56:29.365Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1399,14 +1399,14 @@
       "url": "https://apply.refline.ch/878019/0452/pub/10/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:56.782Z",
+      "crawledAt": "2026-12-19T21:56:27.824Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6246",
       "streetAddress": "Kantonsstrasse 2",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -1433,21 +1433,21 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:01.370Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 78500,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 78500,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:56.782Z",
+      "validThrough": "2027-01-18T21:56:27.824Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1482,7 +1482,7 @@
       "url": "https://apply.refline.ch/878019/0485/pub/2/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:56.503Z",
+      "crawledAt": "2026-12-19T21:56:26.965Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1536,7 +1536,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T01:07:56.503Z",
+      "validThrough": "2027-02-02T21:56:26.965Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1571,14 +1571,14 @@
       "url": "https://apply.refline.ch/878019/0471/pub/3/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:56.223Z",
+      "crawledAt": "2026-12-19T21:56:26.670Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6246",
       "streetAddress": "Kantonsstrasse 2",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -1605,21 +1605,21 @@
         ]
       },
       "firstSeenAt": "2026-10-06T09:16:42.391Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 78500,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 78500,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:56.223Z",
+      "validThrough": "2027-01-18T21:56:26.670Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1654,14 +1654,14 @@
       "url": "https://apply.refline.ch/878019/0475/pub/4/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:55.945Z",
+      "crawledAt": "2026-12-19T21:56:26.370Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6246",
       "streetAddress": "Kantonsstrasse 2",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -1694,21 +1694,21 @@
         ]
       },
       "firstSeenAt": "2026-10-15T09:17:31.119Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 78500,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 78500,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:55.945Z",
+      "validThrough": "2027-01-18T21:56:26.370Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1743,7 +1743,7 @@
       "url": "https://apply.refline.ch/878019/0126/pub/35/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:55.660Z",
+      "crawledAt": "2026-12-19T21:56:26.083Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1809,7 +1809,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:55.660Z",
+      "validThrough": "2027-01-18T21:56:26.083Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1844,7 +1844,7 @@
       "url": "https://apply.refline.ch/878019/0032/pub/30/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:55.379Z",
+      "crawledAt": "2026-12-19T21:56:25.794Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1891,7 +1891,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "pittore-di-carrozzeria-pw-a-galliker-transport-ag-altishofen",
           "carrosserie-painter-pw-a-galliker-transport-ag-altishofen-384a6f",
           "carrosserie-peintre-pw-a-galliker-transport-ag-altishofen-384a6f",
           "carrosserie-pittore-nfz-a-galliker-transport-ag-altishofen",
@@ -1910,7 +1909,8 @@
           "carrosserie-peintre-pw-a-galliker-transport-ag-altishofen",
           "carrosserie-pittore-pw-a-galliker-transport-ag-altishofen-3f39ba49b8",
           "carrosserielackierer-pw-a-galliker-altishofen",
-          "carrosserielackierer-pw-a-galliker-transport-ag-altishofen-ufh1ye"
+          "carrosserielackierer-pw-a-galliker-transport-ag-altishofen-ufh1ye",
+          "pittore-di-carrozzeria-pw-a-galliker-transport-ag-altishofen"
         ],
         "en": [
           "carrosserielackierer-pw-a-galliker-transport-ag-altishofen",
@@ -1942,7 +1942,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:55.379Z",
+      "validThrough": "2027-01-18T21:56:25.794Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1977,7 +1977,7 @@
       "url": "https://apply.refline.ch/878019/0219/pub/23/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:55.102Z",
+      "crawledAt": "2026-12-19T21:56:25.509Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2025,7 +2025,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "specialista-automotive-ingegnere-meccatronico-nfz-servizio-tardivo-a-galliker-transport-ag-altishofen-465095fb",
           "specialista-meccatronica-nfz-spatdienst-a-galliker-transport-ag-altishofen",
           "automobilfachmann-mechatroniker-nfz-spatdienst-a-galliker-altishofen-0662d4be",
           "specialista-automotive-ingegnere-meccatronico-nfz-servizio-tardivo-a-galliker-transport-ag-altishofen-b8235ad7ef",
@@ -2044,7 +2043,8 @@
           "automobilfachmann-mechatroniker-pw-a-galliker-altishofen-xxhrwb",
           "specialista-automobilistico-meccatronica-specialista-pw-a-galliker-transport-ag-altishofen-8f7cc8aad9",
           "automobilfachmann-mechatroniker-pw-a-galliker-altishofen",
-          "specialista-automobilistico-meccatronica-specialista-pw-a-galliker-transport-ag-altishofen-b382904176"
+          "specialista-automobilistico-meccatronica-specialista-pw-a-galliker-transport-ag-altishofen-b382904176",
+          "specialista-automotive-ingegnere-meccatronico-nfz-servizio-tardivo-a-galliker-transport-ag-altishofen-465095fb"
         ],
         "en": [
           "automobilfachmann-mechatroniker-pw-a-galliker-altishofen"
@@ -2068,7 +2068,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:55.102Z",
+      "validThrough": "2027-01-18T21:56:25.509Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2103,7 +2103,7 @@
       "url": "https://apply.refline.ch/878019/0468/pub/6/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:54.813Z",
+      "crawledAt": "2026-12-19T21:56:25.224Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2150,7 +2150,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "tecnico-vetraio-a-galliker-transport-ag-altishofen-j1p8x6",
           "tecnico-di-autoglass-a-galliker-transport-ag-altishofen",
           "autoglas-techniker-a-galliker-altishofen-2",
           "ritorno-tecnico-del-impiegato-a-galliker-transport-ag-altishofen-b178d7",
@@ -2169,7 +2168,8 @@
           "autoglas-techniker-a-galliker-altishofen-l6jxs9",
           "tecnico-vetraio-a-galliker-transport-ag-altishofen-f40e2af1cd",
           "autoglas-techniker-a-galliker-altishofen",
-          "tecnico-vetraio-a-galliker-transport-ag-altishofen-26995fda23"
+          "tecnico-vetraio-a-galliker-transport-ag-altishofen-26995fda23",
+          "tecnico-vetraio-a-galliker-transport-ag-altishofen-j1p8x6"
         ],
         "en": [
           "autoglas-techniker-a-galliker-altishofen"
@@ -2193,7 +2193,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:54.813Z",
+      "validThrough": "2027-01-18T21:56:25.224Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2228,7 +2228,7 @@
       "url": "https://apply.refline.ch/878019/0042/pub/47/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:54.530Z",
+      "crawledAt": "2026-12-19T21:56:24.940Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2284,7 +2284,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:54.530Z",
+      "validThrough": "2027-01-18T21:56:24.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2318,7 +2318,7 @@
       "url": "https://apply.refline.ch/878019/0459/pub/3/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:54.245Z",
+      "crawledAt": "2026-12-19T21:56:24.659Z",
       "addressLocality": "Jona",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2368,7 +2368,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:54.245Z",
+      "validThrough": "2027-01-18T21:56:24.659Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2402,7 +2402,7 @@
       "url": "https://apply.refline.ch/878019/0294/pub/4/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:53.964Z",
+      "crawledAt": "2026-12-19T21:56:24.382Z",
       "addressLocality": "Pfungen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2454,7 +2454,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:53.964Z",
+      "validThrough": "2027-01-18T21:56:24.382Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2488,7 +2488,7 @@
       "url": "https://apply.refline.ch/878019/0176/pub/7/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:53.682Z",
+      "crawledAt": "2026-12-19T21:56:24.093Z",
       "addressLocality": "Landquart",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -2540,7 +2540,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:53.682Z",
+      "validThrough": "2027-01-18T21:56:24.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2575,7 +2575,7 @@
       "url": "https://apply.refline.ch/878019/0486/pub/1/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:53.403Z",
+      "crawledAt": "2026-12-19T21:56:23.752Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2627,7 +2627,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-12T01:07:53.403Z",
+      "validThrough": "2027-02-11T21:56:23.752Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2661,7 +2661,7 @@
       "url": "https://apply.refline.ch/878019/0482/pub/2/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:53.119Z",
+      "crawledAt": "2026-12-19T21:56:23.474Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2711,7 +2711,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T01:07:53.119Z",
+      "validThrough": "2027-02-01T21:56:23.474Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2745,7 +2745,7 @@
       "url": "https://apply.refline.ch/878019/0264/pub/3/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:52.834Z",
+      "crawledAt": "2026-12-19T21:56:23.175Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2791,7 +2791,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:52.834Z",
+      "validThrough": "2027-01-18T21:56:23.175Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2826,7 +2826,7 @@
       "url": "https://apply.refline.ch/878019/0445/pub/3/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:52.549Z",
+      "crawledAt": "2026-12-19T21:56:22.895Z",
       "addressLocality": "Jona",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2880,7 +2880,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:52.549Z",
+      "validThrough": "2027-01-18T21:56:22.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2915,14 +2915,14 @@
       "url": "https://apply.refline.ch/878019/0483/pub/1/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:52.271Z",
+      "crawledAt": "2026-12-19T21:56:22.487Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6246",
       "streetAddress": "Kantonsstrasse 2",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -2951,21 +2951,21 @@
         ]
       },
       "firstSeenAt": "2026-11-04T21:17:38.982Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 78500,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 78500,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T01:07:52.271Z",
+      "validThrough": "2027-02-02T21:56:22.487Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3000,7 +3000,7 @@
       "url": "https://apply.refline.ch/878019/0479/pub/1/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:51.993Z",
+      "crawledAt": "2026-12-19T21:56:22.204Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3050,7 +3050,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T01:07:51.993Z",
+      "validThrough": "2027-01-31T21:56:22.204Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3084,7 +3084,7 @@
       "url": "https://apply.refline.ch/878019/0478/pub/1/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:51.712Z",
+      "crawledAt": "2026-12-19T21:56:21.926Z",
       "addressLocality": "Pfungen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3134,7 +3134,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T01:07:51.712Z",
+      "validThrough": "2027-01-31T21:56:21.926Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3169,7 +3169,7 @@
       "url": "https://apply.refline.ch/878019/0480/pub/1/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:51.431Z",
+      "crawledAt": "2026-12-19T21:56:21.642Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3221,7 +3221,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T01:07:51.431Z",
+      "validThrough": "2027-01-31T21:56:21.642Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3256,7 +3256,7 @@
       "url": "https://apply.refline.ch/878019/0125/pub/18/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:51.141Z",
+      "crawledAt": "2026-12-19T21:56:21.298Z",
       "addressLocality": "Landquart",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -3317,7 +3317,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:51.141Z",
+      "validThrough": "2027-01-18T21:56:21.298Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3352,7 +3352,7 @@
       "url": "https://apply.refline.ch/878019/0295/pub/12/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:50.861Z",
+      "crawledAt": "2026-12-19T21:56:20.946Z",
       "addressLocality": "Pfungen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3406,7 +3406,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:50.861Z",
+      "validThrough": "2027-01-18T21:56:20.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3441,7 +3441,7 @@
       "url": "https://apply.refline.ch/878019/0474/pub/1/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:50.578Z",
+      "crawledAt": "2026-12-19T21:56:20.662Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3477,7 +3477,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:50.578Z",
+      "validThrough": "2027-01-18T21:56:20.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3512,7 +3512,7 @@
       "url": "https://apply.refline.ch/878019/0472/pub/1/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:50.291Z",
+      "crawledAt": "2026-12-19T21:56:20.372Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3562,7 +3562,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:50.291Z",
+      "validThrough": "2027-01-18T21:56:20.372Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3597,7 +3597,7 @@
       "url": "https://apply.refline.ch/878019/0409/pub/2/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:50.012Z",
+      "crawledAt": "2026-12-19T21:56:20.085Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3641,7 +3641,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:50.012Z",
+      "validThrough": "2027-01-18T21:56:20.085Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3676,7 +3676,7 @@
       "url": "https://apply.refline.ch/878019/0039/pub/55/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:49.731Z",
+      "crawledAt": "2026-12-19T21:56:19.804Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3720,7 +3720,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:49.731Z",
+      "validThrough": "2027-01-18T21:56:19.804Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3755,7 +3755,7 @@
       "url": "https://apply.refline.ch/878019/0043/pub/38/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:07:49.441Z",
+      "crawledAt": "2026-12-19T21:56:19.503Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3799,7 +3799,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:07:49.441Z",
+      "validThrough": "2027-01-18T21:56:19.503Z",
       "validThroughSource": "last-observed-window"
     }
   ]

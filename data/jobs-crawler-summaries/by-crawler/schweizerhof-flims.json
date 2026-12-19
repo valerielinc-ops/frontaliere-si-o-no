@@ -1,7 +1,7 @@
 {
   "key": "schweizerhof-flims",
   "label": "Schweizerhof",
-  "generatedAt": "2026-12-19T01:14:03.432Z",
+  "generatedAt": "2026-12-19T22:03:30.796Z",
   "total": 1,
   "discovered": 28,
   "parsed": 1,
@@ -17,6 +17,14 @@
       {
         "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/?l=de"
+      },
+      {
+        "status": 200,
+        "url": "https://romantikhotels.hcm4all.de/list/19369"
+      },
+      {
+        "status": 200,
+        "url": "https://romantikhotels.hcm4all.de/list/20245"
       },
       {
         "status": 200,
@@ -72,10 +80,6 @@
       },
       {
         "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/19369"
-      },
-      {
-        "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/16252"
       },
       {
@@ -125,10 +129,6 @@
       {
         "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/6589"
-      },
-      {
-        "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/20008"
       }
     ],
     "listingTerminalStatus": 200,
@@ -150,10 +150,10 @@
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 100897,
-  "avgDurationMs": 100897,
+  "durationMs": 132900,
+  "avgDurationMs": 132900,
   "durationHistory": [
-    100897
+    132900
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -169,14 +169,14 @@
       "url": "https://romantikhotels.hcm4all.de/list/18877",
       "source": "Schweizerhof Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:12:53.745Z",
+      "crawledAt": "2026-12-19T22:01:48.306Z",
       "addressLocality": "Flims",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7017",
       "streetAddress": "Rudi Dadens 1",
-      "category": "Altro",
+      "category": "hospitality",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -188,11 +188,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://romantikhotels.hcm4all.de/list/18877",
       "firstSeenAt": "2026-09-29T21:15:02.870Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 62000,
+      "salaryMax": 78000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:12:53.745Z",
+      "validThrough": "2027-01-18T22:01:48.306Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -205,5 +205,5 @@
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }
