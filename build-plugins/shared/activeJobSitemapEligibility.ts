@@ -49,13 +49,17 @@ export function pendingTranslationSourceLocale(
     : null;
 }
 
-/** Same 50-word floor as the Italian group, measured on the source-language text. */
+/**
+ * Same 50-word floor as the Italian group, measured on the source-language text
+ * only: while the translation is pending the Italian copy is no evidence that
+ * the page in the source language has enough text.
+ */
 function sourceLocaleDescriptionWordCount(
   job: ActiveJobSitemapCandidate,
   source: ActiveJobSitemapLocale,
 ): number {
   return contentWordCount([
-    job.descriptionByLocale?.[source] || job.descriptionByLocale?.it || job.description || '',
+    job.descriptionByLocale?.[source] || job.description || '',
   ]);
 }
 

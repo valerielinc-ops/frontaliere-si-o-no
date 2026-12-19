@@ -362,6 +362,19 @@ describe('pending translation: only the source-language page is listed', () => {
     expect(coverage.excluded).toEqual({ noIndexableOwnedUrl: 1 });
   });
 
+  it('measures the 50-word floor on the source-language text, never on the Italian copy', () => {
+    const job: SitemapJob = {
+      description: 'x',
+      descriptionByLocale: { de: '', it: INDEXABLE_DESC },
+      needsRetranslation: true,
+      sourceLang: 'de',
+    };
+    const decision = { ...selfCanonicalDecision, hasIndexableRenderedBody: true, sourceDetailWordCount: 0 };
+    expect(isActiveJobSitemapGroupCandidate(job)).toBe(false);
+    expect(isActiveJobLocaleSitemapEligible(job, 'de', decision)).toBe(false);
+    expect(isActiveJobLocaleSitemapEligible({ ...job, description: INDEXABLE_DESC }, 'de', decision)).toBe(true);
+  });
+
   it('applies the same 50-word floor to the source text', () => {
     const thin: SitemapJob = { ...pendingDe(hoursAgo(1)), descriptionByLocale: { it: descriptionWithWords(49), de: descriptionWithWords(49) } };
     expect(isActiveJobSitemapGroupCandidate(thin)).toBe(false);
