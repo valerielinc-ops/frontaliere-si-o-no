@@ -47,9 +47,23 @@ it.each(['', '_2020-06-15', '_2020-02-31', '_2999-06-15'])('Susenberg filename s
   expect(extractPdfJobContentFromUrl).toHaveBeenCalledWith(`https://www.susenbergklinik.ch${path}`, expect.any(Object));
 });
 
-it.each([undefined, '2020-06-15 06:57:25.495', '2020-02-31', '2999-06-15', 'invalid'])('KSML creation timestamp %s is not publication evidence', async (erfassungTs) => {
-  const row = { stelleId: 123, publikationsstatus: 'PUBLISHED', stelleBase: { stellentitel: 'Lehrperson', inseratesprache: '1', erfassungTs, aufgaben: BODY, adresseOrg: { plzOrt: { plz: '3000', ort: 'Bern' } } } };
-  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify([row]))));
+const ksmlCreationDay = new Date(Date.now() - 86400000).toISOString().slice(0, 10).split('-').reverse().join('.');
+it.each([undefined, '2020-06-15 06:57:25.495', '2020-02-31', '2999-06-15', 'invalid', `${ksmlCreationDay} 06:57`])('KSML creation timestamp %s is not publication evidence', async (createdOn) => {
+  const apiUrl = 'https://www.bkd.apps.be.ch/ksml/ws/stellen';
+  const detail = {
+    id: 123,
+    publikationsstatus: 'PUBLISHED',
+    stellentitel: 'Lehrperson',
+    inseratesprache: 'D',
+    createdOn,
+    aufgaben: BODY,
+    organisation: { plz: '3000', ort: 'Bern' },
+  };
+  vi.stubGlobal('fetch', vi.fn(async (input: string | URL) => {
+    if (String(input) === apiUrl) return Response.json([{ id: detail.id }]);
+    if (String(input) === `${apiUrl}/${detail.id}`) return Response.json(detail);
+    throw new Error(`Unexpected KSML URL: ${input}`);
+  }));
   const jobs = await fetchAllKsmlJobs();
   expect(jobs).toHaveLength(1);
   expect(jobs[0]).toMatchObject({ ...UNKNOWN, title: 'Lehrperson', location: 'Bern', canton: 'BE', slugDisambiguator: '123' });

@@ -256,6 +256,7 @@ export async function fetchAllKsmlJobs() {
     // Keep the persisted record ID derived from the historical URL.
     const historicalUrl = `https://www.ksml.apps.be.ch/ksml/?q=stellen/ad/${stelleId}`;
     const urlHash = createHash('sha1').update(historicalUrl).digest('hex').slice(0, 12);
+    // publishedOn is publication evidence. createdOn and legacy erfassungTs are creation metadata.
     const publication = /^(\d{2})\.(\d{2})\.(\d{4})(?: \d{2}:\d{2})?$/.exec(sb.publishedOn || '');
     const publicationDay = publication ? `${publication[3]}-${publication[2]}-${publication[1]}` : '';
 
