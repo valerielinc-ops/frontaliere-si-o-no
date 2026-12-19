@@ -14,6 +14,7 @@
 /** @typedef {{ sessions?: number, pageViews?: number, impressions?: number, revenue?: number, ad_filled?: number, ad_consent_granted?: number, ad_consent_denied?: number }} HourCounts */
 
 export const GA4_FRESHNESS_SIGNAL = 'ga4_freshness';
+export const ISSUE_FAMILY_LABEL = 'revenue-signal-monitor';
 
 export const DEFAULT_CONFIG = Object.freeze({
   // The current hour and the previous one are still partial, so the events
@@ -223,7 +224,7 @@ export function evaluateRevenueSignals({ hours, currentHour, config = DEFAULT_CO
  * - `watching`: no alarm now, but one in the last `recoveryRuns` runs, or a
  *   signal below threshold for its first run: leave it;
  * - `recovered`: no alarm in the last `recoveryRuns` runs, nothing below
- *   threshold now, and at least one signal measured: close it if open;
+ *   threshold now, and every run in that final window has a measured signal;
  * - `quiet`: nothing measurable (night volumes, missing baseline): do nothing.
  * Past runs are re-evaluated on the same data, so a skipped cron is not a gap.
  */
@@ -232,11 +233,13 @@ export function monitorDecision({ hours, currentHour, config = DEFAULT_CONFIG })
   if (evaluation.alarms.length > 0) return { status: 'alarm', evaluation };
   const measured = (e) => e.checks.some((c) => SIGNALS[c.signal] && (c.status === 'ok' || c.status === 'below_once'));
   const pending = (e) => e.checks.some((c) => c.status === 'pending' || c.status === 'incomplete');
+  const recoveryEvaluations = [evaluation];
   let anyMeasured = measured(evaluation);
   let anyPending = pending(evaluation);
   for (let back = 1; back < config.recoveryRuns; back++) {
     const past = evaluateRevenueSignals({ hours, currentHour: shiftDateHour(currentHour, -back), config });
     if (past.alarms.length > 0) return { status: 'watching', evaluation, lastAlarmHour: past.currentHour };
+    recoveryEvaluations.push(past);
     anyMeasured ||= measured(past);
     anyPending ||= pending(past);
   }
@@ -245,7 +248,10 @@ export function monitorDecision({ hours, currentHour, config = DEFAULT_CONFIG })
   // Pending/incomplete is neutral: do not close an issue while its recovery window is
   // not measurable. Once rows arrive, the same data is re-evaluated here.
   if (anyPending) return { status: 'pending', evaluation };
-  return { status: anyMeasured ? 'recovered' : 'quiet', evaluation };
+  const completeRecovery = recoveryEvaluations.length === config.recoveryRuns
+    && recoveryEvaluations.every(measured);
+  if (completeRecovery) return { status: 'recovered', evaluation };
+  return { status: anyMeasured ? 'watching' : 'quiet', evaluation };
 }
 
 /** Issue body in the bl-planner card shape (.claude/agents/bl-planner.md): the consumer is the backlog loop. */

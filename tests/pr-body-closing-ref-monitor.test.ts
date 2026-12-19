@@ -35,9 +35,11 @@ import {
   CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE,
   MONITOR_OWNED_CLOSE_TITLE_RE,
   PORTAL_STOP_MONITOR_CLOSE_TITLE_RE,
+  REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE,
   TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE,
   closingRefFor,
 } from '../scripts/lib/pr-body-generator-contract.mjs';
+import { ISSUE_FAMILY_LABEL as REVENUE_SIGNAL_ISSUE_FAMILY_LABEL, ISSUE_TITLE as REVENUE_SIGNAL_ISSUE_TITLE } from '../scripts/lib/revenue-signals.mjs';
 import { ISSUE_FAMILY_LABEL as TRACKING_HEALTH_ISSUE_FAMILY_LABEL, ISSUE_TITLE as TRACKING_HEALTH_ISSUE_TITLE } from '../scripts/lib/tracking-health.mjs';
 import {
   API_ISSUE_TITLE,
@@ -63,6 +65,7 @@ const { closeRecoveredPortalStops } = await import('../scripts/assisted-applicat
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MONITOR_WORKFLOW = '.github/workflows/crawler-health-monitor.yml';
+const REVENUE_SIGNAL_WORKFLOW = '.github/workflows/revenue-signal-monitor.yml';
 const TRACKING_HEALTH_WORKFLOW = '.github/workflows/tracking-health-monitor.yml';
 const CRAWLER_FAILURE_CLOSER_WORKFLOW = '.github/workflows/close-recovered-failure-issues.yml';
 const PORTAL_STOP_WORKFLOW = '.github/workflows/assisted-application-agent.yml';
@@ -150,6 +153,40 @@ describe('closingRefFor sulle issue di un monitor', () => {
     const steps = Object.values(workflow.jobs ?? {}).flatMap((job) => job.steps ?? []);
     const titleArg = `--title "${TRACKING_HEALTH_ISSUE_TITLE}"`;
     const opener = steps.find((step) => step.run?.includes(titleArg) && step.run.includes(`--label ${TRACKING_HEALTH_ISSUE_FAMILY_LABEL}`));
+    const closer = steps.find((step) => step.run?.includes('--resolve') && step.run.includes(titleArg));
+    expect(opener?.if).toContain("steps.monitor.outputs.status == 'alarm'");
+    expect(closer?.if).toContain("steps.monitor.outputs.status == 'recovered'");
+  });
+
+  it('usa Addresses solo per il titolo revenue esatto risolto dopo la streak misurata', async () => {
+    expect(REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.test(REVENUE_SIGNAL_ISSUE_TITLE)).toBe(true);
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(REVENUE_SIGNAL_ISSUE_TITLE)).toBe(true);
+    expect(closingRefFor({
+      number: 21586,
+      title: REVENUE_SIGNAL_ISSUE_TITLE,
+      body: '',
+      labels: [{ name: REVENUE_SIGNAL_ISSUE_FAMILY_LABEL }],
+    })).toMatchObject({ line: 'Addresses #21586', keyword: 'Addresses', aggregate: false });
+    expect(REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.test(`${REVENUE_SIGNAL_ISSUE_TITLE} (duplicate)`)).toBe(false);
+    expect(closingRefFor({
+      number: 21586,
+      title: `${REVENUE_SIGNAL_ISSUE_TITLE} (duplicate)`,
+      body: '',
+      labels: [{ name: REVENUE_SIGNAL_ISSUE_FAMILY_LABEL }],
+    })?.keyword).toBe('Closes');
+    expect(closingRefFor({
+      number: 21586,
+      title: REVENUE_SIGNAL_ISSUE_TITLE,
+      body: '',
+      labels: [],
+    })?.keyword).toBe('Closes');
+
+    const workflow = YAML.parse(
+      await fs.readFile(path.join(REPO, REVENUE_SIGNAL_WORKFLOW), 'utf8'),
+    ) as Workflow;
+    const steps = Object.values(workflow.jobs ?? {}).flatMap((job) => job.steps ?? []);
+    const titleArg = `--title "${REVENUE_SIGNAL_ISSUE_TITLE}"`;
+    const opener = steps.find((step) => step.run?.includes(titleArg) && step.run.includes(`--label ${REVENUE_SIGNAL_ISSUE_FAMILY_LABEL}`));
     const closer = steps.find((step) => step.run?.includes('--resolve') && step.run.includes(titleArg));
     expect(opener?.if).toContain("steps.monitor.outputs.status == 'alarm'");
     expect(closer?.if).toContain("steps.monitor.outputs.status == 'recovered'");

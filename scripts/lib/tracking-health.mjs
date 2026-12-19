@@ -149,7 +149,7 @@ export function evaluateTracking({ ga4Hours, cfHours, currentHour, config = DEFA
  * - `alarm`: open or comment (dedup on ISSUE_TITLE);
  * - `pending`: GA4/Cloudflare not complete: neutral, neither open nor resolve;
  * - `watching`: a retained alarm is not followed by enough complete clean targets;
- * - `recovered`: no alarm in those targets and one measured `ok`: resolve it;
+ * - `recovered`: no alarm and a final streak of `recoveryRuns` complete clean targets;
  * - `quiet`: nothing judgeable (night volumes, no baseline): do nothing.
  * Past targets are re-evaluated on the same data, so a skipped cron is no gap.
  */

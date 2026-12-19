@@ -50,7 +50,14 @@ import { realpathSync } from 'node:fs';
 
 import { isAggregate } from '../ci/check-issue-already-resolved.mjs';
 import { ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE } from './orchestrator-heartbeat-issue-contract.mjs';
-import { ISSUE_TITLE as TRACKING_HEALTH_ISSUE_TITLE } from './tracking-health.mjs';
+import {
+  ISSUE_FAMILY_LABEL as REVENUE_SIGNAL_ISSUE_FAMILY_LABEL,
+  ISSUE_TITLE as REVENUE_SIGNAL_ISSUE_TITLE,
+} from './revenue-signals.mjs';
+import {
+  ISSUE_FAMILY_LABEL as TRACKING_HEALTH_ISSUE_FAMILY_LABEL,
+  ISSUE_TITLE as TRACKING_HEALTH_ISSUE_TITLE,
+} from './tracking-health.mjs';
 
 // ---------------------------------------------------------------------------
 // 1. Il vocabolario degli stati, dal lato di chi SCRIVE
@@ -105,8 +112,8 @@ function labelNames(labels) {
 
 /**
  * Titoli delle issue che un monitor chiude da sé sulla misura, e che quindi un
- * merge non deve chiudere. Le famiglie attive sono l'esatto titolo del monitor
- * tracking, `[crawler-health] <slug>: …`,
+ * merge non deve chiudere. Le famiglie attive sono gli esatti titoli tracking
+ * e revenue, ammessi solo con le rispettive label monitor, `[crawler-health] <slug>: …`,
  * risolta da `crawler-health-monitor.yml`; `Cloud Function error: <name>`,
  * risolta da `cloud-function-error-issue-sync.mjs` dopo una lettura completa e
  * pulita; `Crawler Failure: Run <slug>`, risolta dal reconciler dopo aver
@@ -128,11 +135,14 @@ const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export const TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE = new RegExp(
   `^${escapeRegExp(TRACKING_HEALTH_ISSUE_TITLE)}$`,
 );
+export const REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE = new RegExp(
+  `^${escapeRegExp(REVENUE_SIGNAL_ISSUE_TITLE)}$`,
+);
 export const CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE = /^Cloud Function error: /;
 export const CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE = /^Crawler Failure: Run [^\s]+$/;
 export const PORTAL_STOP_MONITOR_CLOSE_TITLE_RE = /^\[portal-stop\] \[recovery-key:[a-f0-9]{64}\] (?![\s\S]*\[recovery-key:)/iu;
 export const MONITOR_OWNED_CLOSE_TITLE_RE = new RegExp(
-  `^(?:${TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
+  `^(?:${TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
 );
 
 const PORTAL_STOP_LEGACY_MANUAL_TITLE_RE = /^\[portal-stop\] [^\s:]+: /u;
@@ -175,7 +185,11 @@ export function closingRefFor(issue) {
   const labels = labelNames(issue?.labels);
   const title = String(issue?.title ?? '');
   const isTrackingHealthMonitorIssue = TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.test(title)
-    && labels.includes('tracking-health-monitor');
+    && labels.includes(TRACKING_HEALTH_ISSUE_FAMILY_LABEL);
+  const isRevenueSignalMonitorIssue = REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.test(title)
+    && labels.includes(REVENUE_SIGNAL_ISSUE_FAMILY_LABEL);
+  const hasExactTrackingMonitorTitle = TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.test(title);
+  const hasExactRevenueMonitorTitle = REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.test(title);
   const isFollowUp = labels.includes('follow-up');
   const aggregate = isFollowUp && isAggregate(issue?.title ?? '', issue?.body ?? '');
 
@@ -192,8 +206,8 @@ export function closingRefFor(issue) {
     };
   }
 
-  if (isTrackingHealthMonitorIssue
-    || (!TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.test(title) && MONITOR_OWNED_CLOSE_TITLE_RE.test(title))) {
+  if (isTrackingHealthMonitorIssue || isRevenueSignalMonitorIssue
+    || (!hasExactTrackingMonitorTitle && !hasExactRevenueMonitorTitle && MONITOR_OWNED_CLOSE_TITLE_RE.test(title))) {
     return {
       line: `Addresses #${num}`,
       keyword: 'Addresses',
@@ -201,7 +215,7 @@ export function closingRefFor(issue) {
       aggregate: false,
       reason:
         'issue di un monitor che la chiude da sé dopo una misura pulita '
-        + '(tracking-health, crawler-health, Cloud Function Errors Monitor, crawler site-health/ledger reconciler oppure portal-stop recovery): '
+        + '(tracking-health, revenue-signal, crawler-health, Cloud Function Errors Monitor, crawler site-health/ledger reconciler oppure portal-stop recovery): '
         + '`Closes` la chiuderebbe al merge, prima che il monitor abbia misurato il codice corretto.',
     };
   }
