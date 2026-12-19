@@ -1287,7 +1287,8 @@ describe('submit mode', () => {
 
   it('keeps an already resolved non-Job-Room employer_site applyUrl instead of reverting to job-room.ch', async () => {
     const jobId = 'hotel-de-la-paix-a5ed5d82';
-    const jobRoomUrl = 'https://www.job-room.ch/job-search/a5ed5d82-1111-2222-3333-444455556666';
+    const jobRoomAdvertisementId = 'a5ed5d82-1111-2222-3333-444455556666';
+    const jobRoomUrl = `https://www.job-room.ch/job-search/${jobRoomAdvertisementId}`;
     const careerUrl = 'https://delapaix.ch/it/lavora-con-noi/';
     const detailUrl = `${JOB_DETAIL_BASE}/${encodeURIComponent(jobId)}.json`;
     const fetchImpl = vi.fn(async (url: string, init: any = {}) => {
@@ -1306,7 +1307,15 @@ describe('submit mode', () => {
       draft: {
         ...baseDraft,
         channel: { type: 'employer_site', applyUrl: careerUrl, host: 'delapaix.ch', requiresAccount: false },
-        job: { postingUrl: jobRoomUrl, applyUrl: careerUrl, jobRoomChannelResolved: true },
+        job: {
+          postingUrl: jobRoomUrl,
+          publishedPostingUrl: jobRoomUrl,
+          applyUrl: careerUrl,
+          jobRoomAdvertisementIdentityStatus: 'verified',
+          jobRoomAdvertisementId,
+          jobRoomChannelResolved: true,
+          jobRoomApplyUrl: careerUrl,
+        },
       },
       flow: { answers: { salary_expectation: 'CHF 80k' } },
       cvBuffer: cvPdf(), cvType: 'pdf', bucket, runKey: KEY, sendCascade: vi.fn(), resolve: publicDns,

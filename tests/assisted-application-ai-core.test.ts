@@ -656,6 +656,10 @@ describe('job posting fetch', () => {
   it.each([
     ['job id only', (id: string) => ({ jobId: `seco-jobroom-${id}`, jobUrl: '' })],
     ['canonical URL only', (id: string) => ({ jobId: '', jobUrl: `https://www.job-room.ch/job-search/${id}` })],
+    ['official URL with an ordinary application-record id', (id: string) => ({
+      jobId: `hotel-record-${id.slice(0, 8)}`,
+      jobUrl: `https://www.job-room.ch/job-search/${id}`,
+    })],
   ])('accepts one source-owned Job-Room identity from the %s', async (_source, orderForId) => {
     const id = '11111111-2222-3333-4444-555555555555';
     const calls: string[] = [];
@@ -673,6 +677,19 @@ describe('job posting fetch', () => {
       jobRoomChannelResolved: false,
     });
     expect(calls).toContain(`https://www.job-room.ch/jobadservice/api/jobAdvertisements/${id}`);
+  });
+
+  it('does not coerce a malformed second identity field into an absent Job-Room key', async () => {
+    const id = '11111111-2222-3333-4444-555555555555';
+    const fetchImpl = vi.fn(async () => new Response('', { status: 404 }));
+    const posting = await fetchJobPosting({
+      jobId: { value: `seco-jobroom-${id}` },
+      jobUrl: `https://www.job-room.ch/job-search/${id}`,
+    }, { fetchImpl });
+
+    expect(posting).toMatchObject({ jobRoomAdvertisementIdentityStatus: 'unknown', jobRoomChannelResolved: false });
+    expect(posting).not.toHaveProperty('jobRoomAdvertisementId');
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
 
   it('rejects conflicting Job-Room ids before fetching either advertisement', async () => {

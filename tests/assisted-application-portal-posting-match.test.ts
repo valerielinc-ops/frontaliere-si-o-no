@@ -407,6 +407,11 @@ describe('Job-Room external advertisement link', () => {
       applyUrl: currentUrl,
       postingUrl: currentUrl,
       jobRoomAdvertisementId: advertisementId,
+      job: {
+        publishedPostingUrl: currentUrl,
+        jobRoomAdvertisementIdentityStatus: 'verified',
+        jobRoomAdvertisementId: advertisementId,
+      },
       allowSingleExternalApplicationEntry: true,
     };
     const snapshot = { url: currentUrl, text: 'Selected role', fields: [], buttons: [], links: [external] };

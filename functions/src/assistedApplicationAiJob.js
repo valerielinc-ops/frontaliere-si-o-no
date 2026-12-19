@@ -554,10 +554,14 @@ function salaryText(baseSalary) {
 }
 
 function jobRoomAdvertisementIdentity(order = {}) {
-  const rawJobId = String(order?.jobId || '').trim();
+  const rawJobIdValue = order?.jobId;
+  const rawJobId = typeof rawJobIdValue === 'string' ? rawJobIdValue.trim() : '';
   const jobIdMatch = JOB_ROOM_JOB_ID_RE.exec(rawJobId)?.[1]?.toLowerCase() || '';
   const jobIdClaimsJobRoom = /^seco-jobroom-/i.test(rawJobId);
-  const rawJobUrl = String(order?.jobUrl || '').trim();
+  const rawJobUrlValue = order?.jobUrl;
+  const rawJobUrl = typeof rawJobUrlValue === 'string' ? rawJobUrlValue.trim() : '';
+  const malformedJobId = rawJobIdValue != null && rawJobIdValue !== '' && typeof rawJobIdValue !== 'string';
+  const malformedJobUrl = rawJobUrlValue != null && rawJobUrlValue !== '' && typeof rawJobUrlValue !== 'string';
   let jobUrlClaimsJobRoom = false;
   let jobUrlId = '';
   try {
@@ -571,12 +575,16 @@ function jobRoomAdvertisementIdentity(order = {}) {
     // The jobId can still be the only valid source when the optional URL is absent.
   }
 
+  if (!jobIdClaimsJobRoom && !jobUrlClaimsJobRoom) return { status: 'not_job_room', id: '' };
+  if (malformedJobId || malformedJobUrl) return { status: 'unknown', id: '' };
   if (jobIdMatch && jobUrlId && jobIdMatch !== jobUrlId) return { status: 'conflict', id: '' };
   if ((jobIdClaimsJobRoom && !jobIdMatch) || (jobUrlClaimsJobRoom && !jobUrlId)) {
     return { status: 'unknown', id: '' };
   }
   if (jobIdMatch && rawJobUrl && !jobUrlId) return { status: 'unknown', id: '' };
-  if (jobUrlId && rawJobId && !jobIdMatch) return { status: 'unknown', id: '' };
+  // A non-prefixed `jobId` is an application-record key, not a Job-Room ID.
+  // The official Job-Room host + `/job-search/<uuid>` route owns that identity;
+  // a `seco-jobroom-` key instead claims the same namespace and must match it.
   const id = jobIdMatch || jobUrlId;
   if (id) return { status: 'verified', id };
   return { status: 'not_job_room', id: '' };
