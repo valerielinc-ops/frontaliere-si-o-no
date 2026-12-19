@@ -2,6 +2,7 @@
 import { readJsonFile } from './lib/read-large-json.mjs';
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
+import { JSDOM } from 'jsdom';
 /**
  * Dedicated International School of Ticino (IST) crawler runner.
  *
@@ -112,6 +113,8 @@ const DATA_JOBS = crawlerScratchPathFor(IST_KEY);
 const PUBLIC_JOBS = `${DATA_JOBS}.public.json`;
 const IST_COMPANY_NAME = 'International School of Ticino';
 const IST_COMPANY_HOST = 'jobs.inspirededu.com';
+const IST_SEARCH_URL = 'https://jobs.inspirededu.com/search/?q=ticino';
+const IST_SEARCH_EMPTY_MESSAGE = 'There are currently no open positions matching "ticino".';
 const IST_SITEMAP_URL = 'https://jobs.inspirededu.com/sitemap.xml';
 const IST_FACET_URL = 'https://jobs.inspirededu.com/services/jobs/options/facetValues/';
 const IST_FACET_QUERY = {
@@ -710,9 +713,50 @@ async function discoverIstJobUrls() {
 }
 
 /**
+ * The school links to this exact Inspired Education keyword search.
+ * Only its native empty notice counts, with no contradictory Ticino job link.
+ */
+export function markIstSearchEmptySnapshot(html, url, status) {
+  if (status !== 200 || url !== IST_SEARCH_URL) return null;
+  const dom = new JSDOM(html, { url });
+  try {
+    const { document } = dom.window;
+    const notice = document.querySelectorAll('#noresults #attention > label');
+    const linkedJobs = [...document.querySelectorAll('a[href]')]
+      .map((link) => link.href)
+      .filter((href) => href.startsWith(`https://${IST_COMPANY_HOST}/job/`));
+    if (
+      normalizeSpace(document.title) !== 'Ticino - Inspired Education Jobs'
+      || document.querySelector('link[rel="canonical"]')?.getAttribute('href') !== 'https://jobs.inspirededu.com/search/'
+      || notice.length !== 1
+      || normalizeSpace(notice[0].textContent) !== IST_SEARCH_EMPTY_MESSAGE
+      || hasIstSitemapPositiveHint(linkedJobs)
+    ) return null;
+    return markAuthoritativeEmptySnapshot([], `${IST_SEARCH_URL} (HTTP 200): ${IST_SEARCH_EMPTY_MESSAGE}`);
+  } finally {
+    dom.window.close();
+  }
+}
+
+async function discoverIstSearchEmptySnapshot() {
+  try {
+    const response = await fetch(IST_SEARCH_URL, {
+      redirect: 'error',
+      signal: AbortSignal.timeout(Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 15000),
+      headers: { 'User-Agent': UA, 'Accept-Language': 'en-GB' },
+    });
+    if (response.status !== 200 || response.url !== IST_SEARCH_URL) return null;
+    return markIstSearchEmptySnapshot(await response.text(), response.url, response.status);
+  } catch (error) {
+    console.warn(`⚠️ IST search proof unavailable; falling back to detail walk (${error?.message || error}).`);
+    return null;
+  }
+}
+
+/**
  * Read the portal-native School Name facet before walking 325 global details.
- * A transport/schema failure is deliberately non-authoritative: the sitemap
- * detail walk remains the fallback and can still prove a zero independently.
+ * Positive sitemap or facet signals take precedence over the keyword search.
+ * If neither native source proves zero, keep the sitemap detail walk.
  */
 async function discoverIstFacilityEmptySnapshot(jobUrls = []) {
   if (hasIstSitemapPositiveHint(jobUrls)) {
@@ -732,21 +776,16 @@ async function discoverIstFacilityEmptySnapshot(jobUrls = []) {
       timeoutMs: Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 15000,
     });
     const parsed = parseIstFacilityFacetResponse(payload);
-    if (!parsed.complete) {
-      console.warn('⚠️ IST School Name facet response was incomplete; falling back to detail walk.');
+    if (parsed.hasIstFacility || parsed.hasTicinoLocation) {
+      console.log('  🏫 Native facets contain an IST/Ticino signal; continuing with detail-level filtering.');
       return null;
     }
-    if (parsed.hasIstFacility) {
-      console.log('  🏫 Native School Name facet contains IST; continuing with detail-level filtering.');
-      return null;
-    }
-    return markIstFacilityFacetEmptySnapshot(payload);
+    if (parsed.complete) return markIstFacilityFacetEmptySnapshot(payload);
+    console.warn('⚠️ IST School Name facet response was incomplete; checking the official search.');
   } catch (error) {
-    console.warn(
-      `⚠️ IST School Name facet unavailable; falling back to detail walk (${error?.message || error}).`,
-    );
-    return null;
+    console.warn(`⚠️ IST School Name facet unavailable; checking the official search (${error?.message || error}).`);
   }
+  return discoverIstSearchEmptySnapshot();
 }
 
 /* ── Job detail parsing ────────────────────────────────────── */
