@@ -267,8 +267,7 @@
         "fachfrau-mann-betreuung-medipersonal-aarberg-und-umgebung",
         "care-vacancies-medipersonal-berna",
         "emplois-vacants-medipersonal-berna",
-        "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-        "posizioni-aperte-per-l-assistenza-medipersonal-aarberg"
+        "posizioni-aperte-per-l-assistenza-medipersonal-berna"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -280,9 +279,7 @@
           "posizioni-aperte-per-l-assistenza-medipersonal-berna-b3cbe3",
           "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-462f871861",
           "fachfrau-mann-betreuung-medipersonal-aarberg-und-umgebung",
-          "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-          "posizioni-aperte-per-l-assistenza-medipersonal-aarberg",
-          "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-und-umgebung"
+          "posizioni-aperte-per-l-assistenza-medipersonal-berna"
         ],
         "en": [
           "offene-stellen-fur-betreuung-medipersonal-aarberg-bern",
@@ -594,8 +591,7 @@
         "fachfrau-mann-betreuung-medipersonal-bern-und-umgebung",
         "care-vacancies-medipersonal-berna",
         "emplois-vacants-medipersonal-berna",
-        "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-        "posizioni-aperte-per-l-assistenza-medipersonal-bern"
+        "posizioni-aperte-per-l-assistenza-medipersonal-berna"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -607,9 +603,7 @@
           "posizioni-aperte-per-l-assistenza-medipersonal-berna-746cd4",
           "posizioni-aperte-per-l-assistenza-medipersonal-bern-1cb64a7a44",
           "fachfrau-mann-betreuung-medipersonal-bern-und-umgebung",
-          "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-          "posizioni-aperte-per-l-assistenza-medipersonal-bern",
-          "posizioni-aperte-per-l-assistenza-medipersonal-bern-und-umgebung"
+          "posizioni-aperte-per-l-assistenza-medipersonal-berna"
         ],
         "en": [
           "offene-stellen-fur-betreuung-medipersonal-bern-bern",
@@ -3808,9 +3802,9 @@
       "slug": "physiotherapeut-in-fh-medipersonal-horgen-zh",
       "slugByLocale": {
         "de": "physiotherapeut-in-fh-medipersonal-horgen-zh",
-        "it": "physiotherapeut-in-fh-medipersonal-horgen-zh",
-        "en": "physiotherapeut-in-fh-medipersonal-horgen-zh",
-        "fr": "physiotherapeut-in-fh-medipersonal-horgen-zh"
+        "it": "fisioterapista-supsi-medipersonal-horgen-zh",
+        "en": "physiotherapist-m-f-x0d-medipersonal-horgen-zh",
+        "fr": "kinesitherapeute-hes-medipersonal-horgen-zh"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -3819,7 +3813,7 @@
       "titleByLocale": {
         "de": "Physiotherapeut/in FH",
         "it": "Fisioterapista SUPSI",
-        "en": "Physiotherapist (m/f)&#x0D;",
+        "en": "Physiotherapist (m/f)\r",
         "fr": "Kinésithérapeute HES"
       },
       "description": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Planen der Therapie und Festlegen der Ziele\n• Anleiten von Übungen und Heimprogrammen\n• Passive Massnahmen nach Bedarf\n• Zusammenarbeit mit Ärztinnen, Ärzten und Pflege\nIhre Stärken\n• Studienabschluss Physiotherapeut/in FH in der Schweiz oder vom SRK anerkannt\n• Berufserfahrung im Fachbereich\n• Fachliche Weiterbildungen von Vorteil\n• Teamfähig\nIhre Vorteile mit MediPersonal\n• Für Fachpersonen kostenlos\n• Ihre Kontaktperson begleitet Sie persönlich bis zum unterschriebenen Vertrag\n• Vorstellung bei der Institution durch Ihre Kontaktperson\n• Offene Angaben zu Lohn, Diensten und Pensum vor dem ersten Gespräch\n• Unterstützung bei der Anerkennung Ihres Diploms beim SRK\nIhr Arbeitsumfeld\nBerufsgruppe Therapie\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Physiotherapeut/in\nAls Physiotherapeutin oder Physiotherapeut helfen Sie Menschen, Bewegung und Funktion wiederzuerlangen, zu erhalten oder zu verbessern. Grundlage ist in der Schweiz ein Bachelor an einer Fachhochschule.",
@@ -3869,16 +3863,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:42:21.921Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:42:21.921Z"
+      "firstSeenAt": "2026-12-19T01:42:21.921Z",
+      "previousSlugs": [
+        "physiotherapeut-in-fh-medipersonal-horgen-zh"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "physiotherapeut-in-fh-medipersonal-horgen-zh"
+        ],
+        "fr": [
+          "physiotherapeut-in-fh-medipersonal-horgen-zh"
+        ]
+      }
     },
     {
       "id": "ipersonal-d5ab969cb580",
       "slug": "pflegefachmann-frau-hf-medipersonal-grenchen-so",
       "slugByLocale": {
         "de": "pflegefachmann-frau-hf-medipersonal-grenchen-so",
-        "it": "pflegefachmann-frau-hf-medipersonal-grenchen-so",
-        "en": "pflegefachmann-frau-hf-medipersonal-grenchen-so",
-        "fr": "pflegefachmann-frau-hf-medipersonal-grenchen-so"
+        "it": "infermiere-a-diplomato-a-sss-medipersonal-grenchen-so",
+        "en": "nursing-specialist-hf-medipersonal-grenchen-so",
+        "fr": "specialiste-en-soins-infirmiers-hf-medipersonal-grenchen-so"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -3941,10 +3946,17 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegefachmann-frau-hf-medipersonal-grenchen"
+        ],
+        "en": [
+          "pflegefachmann-frau-hf-medipersonal-grenchen-so"
+        ],
+        "fr": [
+          "pflegefachmann-frau-hf-medipersonal-grenchen-so"
         ]
       },
       "previousSlugs": [
-        "pflegefachmann-frau-hf-medipersonal-grenchen"
+        "pflegefachmann-frau-hf-medipersonal-grenchen",
+        "pflegefachmann-frau-hf-medipersonal-grenchen-so"
       ]
     },
     {
@@ -3952,9 +3964,9 @@
       "slug": "fachmann-frau-gesundheit-cfc-medipersonal-grenchen-so",
       "slugByLocale": {
         "de": "fachmann-frau-gesundheit-efz-medipersonal-grenchen-so",
-        "it": "fachmann-frau-gesundheit-cfc-medipersonal-grenchen-so",
-        "en": "fachmann-frau-gesundheit-efz-medipersonal-grenchen-so",
-        "fr": "fachmann-frau-gesundheit-efz-medipersonal-grenchen-so"
+        "it": "operatore-operatrice-socio-sanitario-a-afc-medipersonal-grenchen-so",
+        "en": "health-specialist-efz-medipersonal-grenchen-so",
+        "fr": "specialiste-de-la-sante-cfc-medipersonal-grenchen-so"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -4000,6 +4012,12 @@
         "it": [
           "fachmann-frau-gesundheit-efz-medipersonal-grenchen-so",
           "fachmann-frau-gesundheit-cfc-medipersonal-grenchen"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-efz-medipersonal-grenchen-so"
+        ],
+        "fr": [
+          "fachmann-frau-gesundheit-efz-medipersonal-grenchen-so"
         ]
       },
       "previousSlugs": [
