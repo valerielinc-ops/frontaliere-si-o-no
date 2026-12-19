@@ -1,7 +1,7 @@
 {
   "key": "heitzmann-ch",
   "label": "Heitzmann AG",
-  "generatedAt": "2026-12-18T14:45:39.523Z",
+  "generatedAt": "2026-12-19T01:46:54.976Z",
   "total": 5,
   "discovered": 6,
   "parsed": 6,
@@ -75,16 +75,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 5,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 17172,
-  "avgDurationMs": 17172,
+  "unchangedCount": 5,
+  "durationMs": 23230,
+  "avgDurationMs": 23230,
   "durationHistory": [
-    17172
+    23230
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "heitzmann-ch-b612d53e3b0c",
       "slug": "apprendistato-logistiker-cfc-m-w-d-heitzmann-ag-schachen",
@@ -97,7 +99,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/lehrstelle-logistikerin-efz",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T14:45:34.852Z",
+      "crawledAt": "2026-12-19T01:46:43.469Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -120,7 +122,7 @@
       "salaryMax": 89000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T14:45:34.852Z",
+      "validThrough": "2027-01-18T01:46:43.469Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -142,7 +144,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/servicetechnikerin-fuer-holzheizungen",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T14:45:34.851Z",
+      "crawledAt": "2026-12-19T01:46:43.468Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -165,7 +167,7 @@
       "salaryMax": 106000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T14:45:34.851Z",
+      "validThrough": "2027-01-18T01:46:43.468Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -187,7 +189,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/technischer-sachbearbeiterin-verkauf",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T14:45:34.848Z",
+      "crawledAt": "2026-12-19T01:46:43.464Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -210,7 +212,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T14:45:34.848Z",
+      "validThrough": "2027-01-18T01:46:43.464Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -232,7 +234,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/technischer-support-kundendienst-second-level",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T14:45:34.846Z",
+      "crawledAt": "2026-12-19T01:46:43.460Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -255,7 +257,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T14:45:34.846Z",
+      "validThrough": "2027-01-18T01:46:43.460Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -277,7 +279,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/technischer-innendienst-industrieanlagen",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T14:45:34.843Z",
+      "crawledAt": "2026-12-19T01:46:43.452Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -300,7 +302,7 @@
       "salaryMax": 89000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T14:45:34.843Z",
+      "validThrough": "2027-01-18T01:46:43.452Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -311,7 +313,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "bae4f91f10574e594b53511279af3c224e4617f4"
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }

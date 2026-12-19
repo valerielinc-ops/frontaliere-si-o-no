@@ -16,6 +16,7 @@
  * grade a statement about a different program.
  */
 import fs from 'node:fs';
+import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { mergeSourcePostingDates } from '../source-posting-date.mjs';
 import path from 'node:path';
 import { lookup as dnsLookup } from 'node:dns/promises';
@@ -1270,6 +1271,30 @@ function attachListingTenantMarkers(spec, html, effectiveUrl, candidates) {
  * @returns {Promise<{ links: Array<{ url: string, text: string }>, candidates: any[], sourceFetchMetadata?: any }>}
  */
 async function extractListingCandidates(html, effectiveUrl, templateRx, spec, runtime = {}) {
+  if (spec.listingFormat === 'rss') {
+    if (!templateRx || XMLValidator.validate(html) !== true) {
+      throw markSpecListingFailure(new Error('Invalid Prospector RSS listing'));
+    }
+    const feed = new XMLParser({
+      parseTagValue: false,
+      processEntities: false,
+      isArray: (_, path) => path === 'rss.channel.item',
+    }).parse(html);
+    const items = feed?.rss?.channel?.item;
+    if (!items?.length) {
+      throw markSpecListingFailure(new Error('Prospector RSS listing has no verified vacancies'));
+    }
+    const origin = new URL(effectiveUrl).origin;
+    const candidates = items.map((item) => {
+      const title = typeof item?.title === 'string' ? textOf(decodeEntities(item.title)) : '';
+      const url = typeof item?.link === 'string' ? URL.parse(decodeEntities(item.link)) : null;
+      if (!title || !url || url.origin !== origin || !matchesDetailTemplate(url.href, templateRx)) {
+        throw markSpecListingFailure(new Error('Unexpected vacancy in Prospector RSS listing'));
+      }
+      return { title, url: url.href, sourceUrl: url.href, urlExplicit: true, via: 'known-template' };
+    });
+    return { links: [], candidates };
+  }
   // Cross-origin ATS links are source candidates only when the spec names the
   // detail origin explicitly. `matchKnownTemplate()` and the URL policy below
   // still enforce that allowlist before any detail page is fetched.

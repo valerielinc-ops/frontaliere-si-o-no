@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sulzer",
-  "assembledAt": "2026-12-15T15:50:43.103Z",
-  "runId": "179734906544037523",
+  "assembledAt": "2026-12-18T23:00:04.734Z",
+  "runId": "179763469029960578",
   "jobs": [
     {
       "id": "sulzer-c1a75473bb11",
@@ -35,7 +35,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/ICT-Supporter_JR105348",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T15:39:05.140Z",
+      "crawledAt": "2026-12-18T22:59:53.410Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -54,23 +54,23 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobReqId": "JR105348",
-      "previousSlugs": [
-        "ict-supporter-sulzer-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "ict-supporter-sulzer-ch"
+        ],
         "it": [
           "ict-supporter-sulzer-ch"
         ],
         "en": [
           "ict-supporter-sulzer-ch"
         ],
-        "de": [
-          "ict-supporter-sulzer-ch"
-        ],
         "fr": [
           "ict-supporter-sulzer-ch"
         ]
       },
+      "previousSlugs": [
+        "ict-supporter-sulzer-ch"
+      ],
       "firstSeenAt": "2026-10-26T21:57:24.270Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -88,7 +88,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T15:39:05.140Z",
+      "validThrough": "2027-01-24T22:59:53.410Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Portfolio-Strategy---Transformation-Lead_JR105742",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-15T15:39:03.646Z",
+      "crawledAt": "2026-12-18T22:59:51.839Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -172,7 +172,201 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T15:39:03.646Z",
+      "validThrough": "2027-02-15T22:59:51.839Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "sulzer-27935a540830",
+      "slug": "global-licensing-direttore-sustainable-fuels-sulzer-winterthur",
+      "slugByLocale": {
+        "it": "global-licensing-direttore-sustainable-fuels-sulzer-winterthur",
+        "en": "global-licensing-director-sustainable-fuels-sulzer-ch",
+        "de": "global-licensing-direktor-sustainable-fuels-sulzer-winterthur",
+        "fr": "global-licensing-directeur-sustainable-fuels-sulzer-winterthur"
+      },
+      "company": "Sulzer",
+      "companyKey": "sulzer",
+      "companyDomain": "sulzer.com",
+      "title": "Global Licensing Director Sustainable Fuels",
+      "titleByLocale": {
+        "it": "Global Licensing Direttore Sustainable Fuels",
+        "en": "Global Licensing Director Sustainable Fuels",
+        "de": "Global Licensing Direktor Sustainable Fuels",
+        "fr": "Global Licensing Directeur Sustainable Fuels"
+      },
+      "description": "Sulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nAbout the role\n\nWe are looking for a Director Licensing Sustainable Fuels to join our Chemtech division.\n\nIn this role, you will lead the strategy and execution of our Sustainable Fuels product line, covering BioFlux (SAF/HVO), ethanol, biodiesel and electrification with VoltaSplit. You will shape the growth and competitiveness of a global licensing business at the heart of the energy transition.\n\nWhat you will do:\n\n• Define the Sustainable Fuels product line strategy and drive its execution and growth.\n\n• Shape and grow the global licensing pipeline together with Sales and Marketing.\n\n• Develop competitive offerings for SAF/HVO, ethanol and biodiesel, including electrification with VoltaSplit.\n\n• Drive competitiveness through benchmarking, cost optimization, pricing input and supply-chain development.\n\n• Steer process development, the R&D roadmap and intellectual property activities.\n\n• Develop strategic technology and commercial partnerships and evaluate emerging technologies.\n\nWhat you need to succeed:\n\n• Master’s degree in Chemical Engineering, Process Engineering or a related field.\n\n• More than 9 years of relevant professional experience.\n\n• Strong expertise in renewable fuels, refining or process technologies.\n\n• Proven experience in technology licensing, business development or product line management.\n\n• Strong commercial mindset combined with technical credibility and execution drive.\n\n• Ability to influence and collaborate effectively across functions and with external partners.\n\n• Fluent English and willingness to travel internationally approximately 25–50%.\n\nWhat we offer:\n\n• The opportunity to shape a global licensing business at the heart of the energy transition.\n\n• Work with proprietary and differentiated technologies, including BioFlux and VoltaSplit.\n\n• Broad influence across technology, partnerships and market development.\n\n• High visibility with global customers, partners and leadership.\n\n• Opportunities to grow your career within a well-established global company.\n\nWhat we offer you\n\n• 30 days holiday + service days\n\n• Pension scheme & healthcare support\n\n• Parking or public transport allowance\n\n• Employee discounts on shopping, entertainment & lifestyle\n\n• Global career development opportunities\n\n• Innovative and agile work environment\n\n• Central Winterthur location, 5 minutes from the train station\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
+      "descriptionByLocale": {
+        "it": "Sulzer è una società di ingegneria leader con un patrimonio orgoglioso di innovazione. Unisciti al nostro team globale per accrescere le tue competenze e sviluppare soluzioni innovative che consentano una società prospera e più sostenibile.\n\nInformazioni sul ruolo\n\nStiamo cercando un direttore Licensing Sustainable Fuels per aderire alla nostra divisione Chemtech.\n\nIn questo ruolo, guiderai la strategia e l'esecuzione della nostra linea di prodotti per i combustibili sostenibili, coprendo BioFlux (SAF/HVO), etanolo, biodiesel ed elettrificazione con VoltaSplit. Si forma la crescita e la competitività di un business globale di licensing nel cuore della transizione energetica.\n\nCosa farai:\n\n• Definire la strategia della linea di prodotti dei combustibili sostenibili e guidare la sua esecuzione e crescita.\n\n• Formare e far crescere il canale di licenza globale insieme a Vendite e Marketing.\n\n• Sviluppare offerte competitive per SAF/HVO, etanolo e biodiesel, tra cui elettrificazione con VoltaSplit.\n\n• Guidare la competitività attraverso il benchmarking, l'ottimizzazione dei costi, l'ingresso dei prezzi e lo sviluppo della supply-chain.\n\n• Sviluppo del processo, roadmap R&D e attività di proprietà intellettuale.\n\n• Sviluppare tecnologie strategiche e partnership commerciali e valutare le tecnologie emergenti.\n\nQuello che dovete avere successo:\n\n• Laurea magistrale in ingegneria chimica, ingegneria dei processi o un campo correlato.\n\n• Più di 9 anni di esperienza professionale rilevante.\n\n• Forte competenza nei combustibili rinnovabili, nelle tecnologie di raffinazione o di processo.\n\n• Esperienza comprovata nelle licenze tecnologiche, nello sviluppo aziendale o nella gestione delle linee di prodotto.\n\n• Forte mentalità commerciale combinato con credibilità tecnica e unità di esecuzione.\n\n• Capacità di influenzare e collaborare efficacemente attraverso funzioni e con partner esterni.\n\n• Inglese fluido e la volontà di viaggiare a livello internazionale circa 25-50%.\n\nCosa offriamo:\n\n• L'opportunità di formare un business globale di licensing al centro della transizione energetica.\n\n• Lavorare con tecnologie proprietarie e differenziate, tra cui BioFlux e VoltaSplit.\n\n• Ampia influenza su tecnologia, partnership e sviluppo di mercato.\n\n• Alta visibilità con clienti, partner e leadership globali.\n\n• Opportunità per crescere la tua carriera all'interno di una consolidata società globale.\n\nCosa ti offriamo\n\n• 30 giorni di vacanza + giorni di servizio\n\n• Sostegno alle pensioni e assistenza sanitaria\n\n• Indennità di parcheggio o trasporto pubblico\n\n• Sconti dei dipendenti per lo shopping, l'intrattenimento e lo stile di vita\n\n• Opportunità di sviluppo della carriera globale\n\n• Ambiente di lavoro innovativo e agile\n\n• Posizione centrale Winterthur, a 5 minuti dalla stazione ferroviaria\n\nSulzer è un datore di lavoro pari opportunità. Crediamo nella forza di una forza lavoro diversificata e ci impegniamo ad offrire un ambiente di lavoro inclusivo.\n\nSiamo orgogliosi di essere riconosciuti come Top Employer 2026 in Brasile, Canada, Cina, Finlandia, Germania, Irlanda, Messico, Svizzera, Sud Africa, Regno Unito e Stati Uniti.",
+        "en": "Sulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nAbout the role\n\nWe are looking for a Director Licensing Sustainable Fuels to join our Chemtech division.\n\nIn this role, you will lead the strategy and execution of our Sustainable Fuels product line, covering BioFlux (SAF/HVO), ethanol, biodiesel and electrification with VoltaSplit. You will shape the growth and competitiveness of a global licensing business at the heart of the energy transition.\n\nWhat you will do:\n\n• Define the Sustainable Fuels product line strategy and drive its execution and growth.\n\n• Shape and grow the global licensing pipeline together with Sales and Marketing.\n\n• Develop competitive offerings for SAF/HVO, ethanol and biodiesel, including electrification with VoltaSplit.\n\n• Drive competitiveness through benchmarking, cost optimization, pricing input and supply-chain development.\n\n• Steer process development, the R&D roadmap and intellectual property activities.\n\n• Develop strategic technology and commercial partnerships and evaluate emerging technologies.\n\nWhat you need to succeed:\n\n• Master’s degree in Chemical Engineering, Process Engineering or a related field.\n\n• More than 9 years of relevant professional experience.\n\n• Strong expertise in renewable fuels, refining or process technologies.\n\n• Proven experience in technology licensing, business development or product line management.\n\n• Strong commercial mindset combined with technical credibility and execution drive.\n\n• Ability to influence and collaborate effectively across functions and with external partners.\n\n• Fluent English and willingness to travel internationally approximately 25–50%.\n\nWhat we offer:\n\n• The opportunity to shape a global licensing business at the heart of the energy transition.\n\n• Work with proprietary and differentiated technologies, including BioFlux and VoltaSplit.\n\n• Broad influence across technology, partnerships and market development.\n\n• High visibility with global customers, partners and leadership.\n\n• Opportunities to grow your career within a well-established global company.\n\nWhat we offer you\n\n• 30 days holiday + service days\n\n• Pension scheme & healthcare support\n\n• Parking or public transport allowance\n\n• Employee discounts on shopping, entertainment & lifestyle\n\n• Global career development opportunities\n\n• Innovative and agile work environment\n\n• Central Winterthur location, 5 minutes from the train station\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
+        "de": "Sulzer ist ein führendes Ingenieurunternehmen mit einem stolzen Erbe an Innovationen. Schließen Sie sich unserem globalen Team an, um Ihr Fachwissen zu erweitern und innovative Lösungen zu entwickeln, die eine prosperierende und nachhaltigere Gesellschaft ermöglichen.\n\nÜber die Rolle\n\nWir suchen einen Director Licensing Sustainable Fuels für unsere Chemtech Division.\n\nIn dieser Funktion leiten Sie die Strategie und Umsetzung unserer Produktlinie für nachhaltige Kraftstoffe, die BioFlux (SAF/HVO), Ethanol, Biodiesel und die Elektrifizierung mit VoltaSplit umfasst. Sie gestalten das Wachstum und die Wettbewerbsfähigkeit eines globalen Lizenzunternehmens im Herzen der Energiewende.\n\nWas Sie tun werden:\n\n• Definieren Sie die Produktlinienstrategie für nachhaltige Kraftstoffe und treiben Sie deren Umsetzung und Wachstum voran.\n\n• Gestalten und wachsen Sie die globale Lizenzierungspipeline zusammen mit Vertrieb und Marketing.\n\n• Entwicklung wettbewerbsfähiger Angebote für SAF/HVO, Ethanol und Biodiesel, einschließlich der Elektrifizierung mit VoltaSplit.\n\n• Steigerung der Wettbewerbsfähigkeit durch Benchmarking, Kostenoptimierung, Preisinput und Entwicklung der Lieferkette.\n\n• Entwicklung von Steuerungsprozessen, der FuE-Roadmap und Aktivitäten im Bereich des geistigen Eigentums.\n\n• Entwicklung strategischer Technologien und kommerzieller Partnerschaften und Bewertung neu entstehender Technologien.\n\nWas Sie brauchen, um erfolgreich zu sein:\n\n• Master-Abschluss in Chemical Engineering, Process Engineering oder einem verwandten Bereich.\n\n• Mehr als 9 Jahre einschlägige Berufserfahrung.\n\n• Starke Expertise in erneuerbaren Brennstoffen, Raffinations- oder Prozesstechnologien.\n\n• Nachgewiesene Erfahrung in Technologielizenzierung, Geschäftsentwicklung oder Produktlinienmanagement.\n\n• Starke kommerzielle Denkweise kombiniert mit technischer Glaubwürdigkeit und Ausführungsantrieb.\n\n• Fähigkeit, funktionsübergreifend und mit externen Partnern effektiv zu beeinflussen und zusammenzuarbeiten.\n\n• Fließendes Englisch und Reisebereitschaft international ca. 25-50%.\n\nWas wir anbieten:\n\n• Die Möglichkeit, ein globales Lizenzgeschäft im Herzen der Energiewende zu gestalten.\n\n• Arbeiten Sie mit proprietären und differenzierten Technologien, einschließlich BioFlux und VoltaSplit.\n\n• Breiter Einfluss auf Technologie, Partnerschaften und Marktentwicklung.\n\n• Hohe Sichtbarkeit bei globalen Kunden, Partnern und Führungskräften.\n\n• Möglichkeiten, Ihre Karriere in einem etablierten globalen Unternehmen zu erweitern.\n\nWas wir Ihnen bieten\n\n• 30 Tage Urlaub + Servicetage\n\n• Pensions- und Gesundheitsversorgung\n\n• Park- oder Verkehrszulage\n\n• Mitarbeiterrabatte für Shopping, Entertainment & Lifestyle\n\n• Globale Karriereentwicklungsmöglichkeiten\n\n• Innovatives und agiles Arbeitsumfeld\n\n• Central Winterthur Lage, 5 Minuten vom Bahnhof entfernt\n\nSulzer ist ein Arbeitgeber für Chancengleichheit. Wir glauben an die Stärke einer vielfältigen Belegschaft und engagieren uns für ein integratives Arbeitsumfeld.\n\nWir sind stolz darauf, als Top Employer 2026 in Brasilien, Kanada, China, Finnland, Deutschland, Irland, Mexiko, der Schweiz, Südafrika, Großbritannien und den USA anerkannt zu werden.",
+        "fr": "Sulzer est une entreprise d'ingénierie de premier plan avec un fier héritage d'innovation. Rejoignez notre équipe mondiale pour développer votre expertise et développer des solutions innovantes qui permettent une société prospère et plus durable.\n\nSur le rôle\n\nNous sommes à la recherche d'un directeur des carburants durables pour rejoindre notre division Chemtech.\n\nDans ce rôle, vous dirigerez la stratégie et l'exécution de notre gamme de produits de carburants durables, couvrant BioFlux (SAF/HVO), l'éthanol, le biodiesel et l'électrification avec VoltaSplit. Vous façonnerez la croissance et la compétitivité d'une entreprise de licence mondiale au cœur de la transition énergétique.\n\nCe que vous ferez :\n\n• Définir la stratégie de la gamme de produits Carburants durables et en stimuler l'exécution et la croissance.\n\n• Former et développer le pipeline mondial de licences ainsi que les ventes et le marketing.\n\n• Développer des offres concurrentielles pour le SAF/HVO, l'éthanol et le biodiesel, y compris l'électrification avec VoltaSplit.\n\n• Favoriser la compétitivité par l'analyse comparative, l'optimisation des coûts, la tarification des intrants et le développement de la chaîne d'approvisionnement.\n\n• Élaboration de processus de recherche, feuille de route pour la R-D et activités de propriété intellectuelle.\n\n• Élaborer des partenariats stratégiques et commerciaux et évaluer les nouvelles technologies.\n\nCe que vous devez réussir:\n\n• Maîtrise en génie chimique, génie des procédés ou un domaine connexe.\n\n• Plus de 9 ans d'expérience professionnelle pertinente.\n\n• Forte expertise en matière de carburants renouvelables, de technologies de raffinage ou de procédés.\n\n• Expérience éprouvée en matière de licence technologique, de développement d'entreprise ou de gestion de gamme de produits.\n\n• Une solide mentalité commerciale associée à la crédibilité technique et à l'exécution.\n\n• Capacité d'influencer et de collaborer efficacement entre les fonctions et avec les partenaires externes.\n\n• Anglais et volonté de voyager à l'étranger environ 25 à 50%.\n\nCe que nous offrons:\n\n• L'opportunité de façonner une entreprise mondiale de licence au cœur de la transition énergétique.\n\n• Travailler avec des technologies exclusives et différenciées, notamment BioFlux et VoltaSplit.\n\n• Grande influence sur la technologie, les partenariats et le développement du marché.\n\n• Une visibilité élevée auprès des clients, des partenaires et du leadership mondiaux.\n\n• Possibilités de développer votre carrière au sein d'une entreprise mondiale bien établie.\n\nCe que nous vous offrons\n\n• 30 jours de vacances + jours de service\n\n• Régime de retraite et soutien aux soins de santé\n\n• Allocation de stationnement ou de transport en commun\n\n• Réductions des employés sur les achats, le divertissement et le style de vie\n\n• Possibilités mondiales de carrière\n\n• Environnement de travail innovant et agile\n\n• Emplacement central de Winterthur, à 5 minutes de la gare\n\nSulzer est un employeur à chances égales. Nous croyons en la force d'un effectif diversifié et sommes déterminés à offrir un milieu de travail inclusif.\n\nNous sommes fiers d'être reconnus comme l'un des meilleurs employeurs 2026 au Brésil, au Canada, en Chine, en Finlande, en Allemagne, en Irlande, au Mexique, en Suisse, en Afrique du Sud, au Royaume-Uni et aux États-Unis."
+      },
+      "location": "Winterthur",
+      "canton": "ZH",
+      "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Global-Licensing-Dir-Sustainable-Fuels_JR105716-1",
+      "source": "Sulzer Dedicated Parser (Workday)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-18T22:59:51.095Z",
+      "addressLocality": "Winterthur",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Industria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-24",
+      "postedDate": "2026-11-24",
+      "postingDateSource": "reported",
+      "applyUrl": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Global-Licensing-Dir-Sustainable-Fuels_JR105716-1",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "jobReqId": "JR105716",
+      "previousSlugs": [
+        "global-licensing-director-sustainable-fuels-sulzer-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "global-licensing-director-sustainable-fuels-sulzer-ch"
+        ],
+        "de": [
+          "global-licensing-director-sustainable-fuels-sulzer-ch"
+        ],
+        "fr": [
+          "global-licensing-director-sustainable-fuels-sulzer-ch"
+        ]
+      },
+      "firstSeenAt": "2026-11-24T21:34:41.498Z",
+      "salaryMin": 101500,
+      "salaryMax": 154000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 101500,
+          "maxValue": 154000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8400",
+      "streetAddress": "Winterthur",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-22T22:59:51.095Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "sulzer-734c4a4f7f1f",
+      "slug": "ingegnere-di-sviluppo-integrita-meccanica-simulazione-strutturale-sulzer-winterthur",
+      "slugByLocale": {
+        "it": "ingegnere-di-sviluppo-integrita-meccanica-simulazione-strutturale-sulzer-winterthur",
+        "en": "development-engineer-mechanical-integrity-structural-simulation-sulzer-ch",
+        "de": "entwicklungsingenieur-mechanische-integritat-struktursimulation-sulzer-winterthur",
+        "fr": "ingenieur-de-developpement-integrite-mecanique-simulation-structurelle-sulzer-winterthur"
+      },
+      "company": "Sulzer",
+      "companyKey": "sulzer",
+      "companyDomain": "sulzer.com",
+      "title": "Development Engineer Mechanical Integrity – Structural Simulation",
+      "titleByLocale": {
+        "it": "Ingegnere di sviluppo per l'integrità meccanica – Simulazione strutturale",
+        "en": "Development Engineer Mechanical Integrity – Structural Simulation",
+        "de": "Entwicklungsingenieur für mechanische Integrität – Struktursimulation",
+        "fr": "Ingénieur Développement Intégrité Mécanique – Simulation Structurelle"
+      },
+      "description": "Sulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nAbout the role\n\nThe Development Engineer Mechanical Integrity – Structural Simulation performs numerical analyses to assess and improve the mechanical integrity and dynamic behaviour of Sulzer products. The role translates real-world engineering systems into appropriate conceptual, analytical an numerical models and performs static, dynamic and rotordynamic analyses, as well as thermal analyses where applicable. The position supports Core Technology, Product Development and Order-Related Engineering projects and contributes to the development, verification and maintenance of calculation methods, engineering tools and technical guidelines. The role also provides technical support, knowledge transfer and coaching to Mechanical Integrity teams globally.\n\nJoin our Technology Center within the Flow Division in Winterthur to help us take Mechanical Integrity (MI) to the next level.\n\nIn this role you will be responsible for:\n· Execution of static, dynamic, rotordynamic, and—where applicable—thermal analyses of our state-of-the-art product portfolio using ANSYS and Siemens Simcenter.\n· Contribute to Core Technology projects, with a focus on advanced analysis methods, simulation technologies, and internal tool development; depending on experience, lead technical work packages.\n· Support cross-functional and global projects in Product Development and Order-Related Engineering.\n· Develop, verify, validate, document and maintain mechanical calculation tools and automated workflows.\n· Develop, maintain, and continuously improve technical guidelines, engineering standards, and best practices based on applicable codes, standards and norms, including ASME, EN, API, AISC, and FKM.\n· Drive the global harmonization and standardization of Mechanical Integrity methods, tools, and engineering processes across Sulzer.\n· Provide technical expertise, training, knowledge transfer, and coaching to engineering teams across Sulzer locations worldwide.\n· Provide analytical troubleshooting support for Mechanical Integrity issues.\n· Participation in the development of AI-supported workflows and their implementation into software applications.\n\nTo succeed in this role, you will need:\n· Bachelor’s or Master’s degree in mechanical engineering.\n· At least five years of professional experience in numerical mechanical analysis of complex structures, preferably involving rotating equipment.\n· Sound knowledge of structural mechanics and finite element analysis is required; experience in rotordynamic analysis is an advantage.\n· Experience with finite element and structural simulation software, preferably ANSYS and Siemens Simcenter 3D.\n· Basic knowledge of applicable codes, standards and norms, including ASME, EN, API, AISC, and FKM, is an advantage.\n· Familiarity with Siemens NX and Teamcenter, and programming experience in Python, APDL or NX Open, is desirable.\n· Passion for numerical analysis.\n· Analytical mindset with a strong focus on quality.\n· Team-oriented personality with the ability to work independently.\n· High integrity and the ability to collaborate effectively across diverse backgrounds and cultures.\n· An understanding of applied AI technologies would be advantageous.\n· Fluent written and spoken English; German is an advantage..\n\nWhat we offer you\n\n• An innovative, vibrant and agile culture\n\n• Excellent social benefits (holidays, pension fund etc.)\n\n• Access to a wide range of discounts on Everyday Shopping, Entertainment and Lifestyle\n\n• Central workplace, only 5 minutes from Winterthur train station\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
+      "descriptionByLocale": {
+        "it": "Sulzer è una società di ingegneria leader nel settore con una tradizione di innovazione di cui va orgogliosa. Unisciti al nostro team globale per accrescere le tue competenze e sviluppare soluzioni innovative che consentano di creare una società prospera e più sostenibile.\n\nAbout the role:\n\nL'Ingegnere di sviluppo per l'integrità meccanica – Simulazione strutturale esegue analisi numeriche per valutare e migliorare l'integrità meccanica e il comportamento dinamico dei prodotti Sulzer. Il ruolo consiste nel tradurre i sistemi di ingegneria del mondo reale in modelli concettuali, analitici e numerici appropriati e nell'eseguire analisi statiche, dinamiche e rotodinamiche, nonché analisi termiche, ove applicabile. La posizione supporta i progetti di Core Technology, Product Development e Order-Related Engineering e contribuisce allo sviluppo, alla verifica e al mantenimento di metodi di calcolo, strumenti di ingegneria e linee guida tecniche. Il ruolo prevede inoltre la fornitura di supporto tecnico, trasferimento di conoscenze e coaching ai team di integrità meccanica a livello globale.\n\nUnisciti al nostro Centro Tecnologico all'interno della divisione Flow di Winterthur per aiutarci a portare l'integrità meccanica (MI) a un livello superiore.\n\nIn questo ruolo sarai responsabile di:\n· Esecuzione di analisi statiche, dinamiche, rotodinamiche e, ove applicabile, termiche del nostro portafoglio di prodotti all'avanguardia utilizzando ANSYS e Siemens Simcenter.\n· Contribuire ai progetti di tecnologia di base, con particolare attenzione ai metodi di analisi avanzati, alle tecnologie di simulazione e allo sviluppo di strumenti interni; a seconda dell'esperienza, guidare i pacchetti di lavoro tecnico.\n· Supportare progetti interfunzionali e globali nello sviluppo del prodotto e nell'ingegneria legata agli ordini.\n· Sviluppare, verificare, convalidare, documentare e gestire gli strumenti di calcolo meccanico e i flussi di lavoro automatizzati.\n· Sviluppare, mantenere e migliorare costantemente le linee guida tecniche, gli standard ingegneristici e le migliori pratiche sulla base dei codici, degli standard e delle norme applicabili, tra cui ASME, EN, API, AISC e FKM.\n· Promuovere l'armonizzazione e la standardizzazione a livello globale dei metodi, degli strumenti e dei processi ingegneristici relativi all'integrità meccanica in tutta Sulzer.\n· Fornire competenze tecniche, formazione, trasferimento di conoscenze e coaching ai team di ingegneria nelle sedi Sulzer di tutto il mondo.\n· Fornire supporto analitico per la risoluzione dei problemi relativi all'integrità meccanica.\n· Partecipazione allo sviluppo di flussi di lavoro supportati dall'IA e alla loro implementazione in applicazioni software.\n\nPer avere successo in questo ruolo, avrai bisogno di:\n· Laurea triennale o magistrale in ingegneria meccanica.\n· Almeno cinque anni di esperienza professionale nell'analisi meccanica numerica di strutture complesse, preferibilmente riguardanti apparecchiature rotanti.\n· Sono richieste solide conoscenze di meccanica strutturale e di analisi degli elementi finiti; l'esperienza nell'analisi rotodinamica costituisce un vantaggio.\n· Esperienza con software di simulazione strutturale e ad elementi finiti, preferibilmente ANSYS e Siemens Simcenter 3D.\n· La conoscenza di base dei codici, degli standard e delle norme applicabili, tra cui ASME, EN, API, AISC e FKM, costituisce un vantaggio.\n· È auspicabile la familiarità con Siemens NX e Teamcenter e l'esperienza di programmazione in Python, APDL o NX Open.\n· Passione per l'analisi numerica.\n· Mentalità analitica con una forte attenzione alla qualità.\n· Personalità orientata al lavoro di squadra con capacità di lavorare in autonomia.\n· Elevata integrità e capacità di collaborare efficacemente con persone di provenienza e cultura diverse.\n· Una conoscenza delle tecnologie di IA applicata costituirebbe un vantaggio.\n· Ottima conoscenza della lingua inglese scritta e parlata; la conoscenza della lingua tedesca costituisce un vantaggio.\n\nCosa vi offriamo\n\n• Una cultura innovativa, dinamica e agile\n\n• Ottimi benefit sociali (ferie, fondo pensione, ecc.)\n\n• Accesso a una vasta gamma di sconti su acquisti quotidiani, intrattenimento e lifestyle\n\n• Postazione di lavoro centrale, a soli 5 minuti dalla stazione ferroviaria di Winterthur\n\nSulzer è un datore di lavoro che garantisce pari opportunità. Crediamo nella forza di una forza lavoro diversificata e ci impegniamo a offrire un ambiente di lavoro inclusivo.\n\nSiamo orgogliosi di essere stati riconosciuti come Top Employer 2026 in Brasile, Canada, Cina, Finlandia, Germania, Irlanda, Messico, Svizzera, Sudafrica, Regno Unito e Stati Uniti.",
+        "en": "Sulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nAbout the role\n\nThe Development Engineer Mechanical Integrity – Structural Simulation performs numerical analyses to assess and improve the mechanical integrity and dynamic behaviour of Sulzer products. The role translates real-world engineering systems into appropriate conceptual, analytical an numerical models and performs static, dynamic and rotordynamic analyses, as well as thermal analyses where applicable. The position supports Core Technology, Product Development and Order-Related Engineering projects and contributes to the development, verification and maintenance of calculation methods, engineering tools and technical guidelines. The role also provides technical support, knowledge transfer and coaching to Mechanical Integrity teams globally.\n\nJoin our Technology Center within the Flow Division in Winterthur to help us take Mechanical Integrity (MI) to the next level.\n\nIn this role you will be responsible for:\n· Execution of static, dynamic, rotordynamic, and—where applicable—thermal analyses of our state-of-the-art product portfolio using ANSYS and Siemens Simcenter.\n· Contribute to Core Technology projects, with a focus on advanced analysis methods, simulation technologies, and internal tool development; depending on experience, lead technical work packages.\n· Support cross-functional and global projects in Product Development and Order-Related Engineering.\n· Develop, verify, validate, document and maintain mechanical calculation tools and automated workflows.\n· Develop, maintain, and continuously improve technical guidelines, engineering standards, and best practices based on applicable codes, standards and norms, including ASME, EN, API, AISC, and FKM.\n· Drive the global harmonization and standardization of Mechanical Integrity methods, tools, and engineering processes across Sulzer.\n· Provide technical expertise, training, knowledge transfer, and coaching to engineering teams across Sulzer locations worldwide.\n· Provide analytical troubleshooting support for Mechanical Integrity issues.\n· Participation in the development of AI-supported workflows and their implementation into software applications.\n\nTo succeed in this role, you will need:\n· Bachelor’s or Master’s degree in mechanical engineering.\n· At least five years of professional experience in numerical mechanical analysis of complex structures, preferably involving rotating equipment.\n· Sound knowledge of structural mechanics and finite element analysis is required; experience in rotordynamic analysis is an advantage.\n· Experience with finite element and structural simulation software, preferably ANSYS and Siemens Simcenter 3D.\n· Basic knowledge of applicable codes, standards and norms, including ASME, EN, API, AISC, and FKM, is an advantage.\n· Familiarity with Siemens NX and Teamcenter, and programming experience in Python, APDL or NX Open, is desirable.\n· Passion for numerical analysis.\n· Analytical mindset with a strong focus on quality.\n· Team-oriented personality with the ability to work independently.\n· High integrity and the ability to collaborate effectively across diverse backgrounds and cultures.\n· An understanding of applied AI technologies would be advantageous.\n· Fluent written and spoken English; German is an advantage..\n\nWhat we offer you\n\n• An innovative, vibrant and agile culture\n\n• Excellent social benefits (holidays, pension fund etc.)\n\n• Access to a wide range of discounts on Everyday Shopping, Entertainment and Lifestyle\n\n• Central workplace, only 5 minutes from Winterthur train station\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
+        "de": "Sulzer ist ein führendes Maschinenbauunternehmen mit einer stolzen Tradition der Innovation. Werden Sie Teil unseres globalen Teams, um Ihr Fachwissen zu erweitern und innovative Lösungen zu entwickeln, die eine wohlhabende und nachhaltigere Gesellschaft ermöglichen.\n\nIhre Aufgaben:\n\nDer Entwicklungsingenieur für Mechanische Integrität – Struktursimulation führt numerische Analysen durch, um die mechanische Integrität und das dynamische Verhalten von Sulzer-Produkten zu bewerten und zu verbessern. Die Aufgabe besteht darin, reale technische Systeme in geeignete konzeptionelle, analytische und numerische Modelle zu überführen und statische, dynamische und rotordynamische Analysen sowie gegebenenfalls thermische Analysen durchzuführen. Die Position unterstützt Projekte in den Bereichen Kerntechnologie, Produktentwicklung und auftragsbezogene Entwicklung und trägt zur Entwicklung, Überprüfung und Pflege von Berechnungsmethoden, Entwicklungstools und technischen Richtlinien bei. Die Position umfasst auch die Bereitstellung von technischer Unterstützung, Wissenstransfer und Coaching für Teams im Bereich Mechanische Integrität weltweit.\n\nWerden Sie Teil unseres Technologiezentrums innerhalb der Flow Division in Winterthur und helfen Sie uns, die mechanische Integrität (MI) auf die nächste Stufe zu heben.\n\nIn dieser Funktion sind Sie verantwortlich für:\n· Durchführung statischer, dynamischer, rotordynamischer und – gegebenenfalls – thermischer Analysen unseres hochmodernen Produktportfolios mithilfe von ANSYS und Siemens Simcenter.\n· Beitrag zu Projekten im Bereich Kerntechnologie mit Schwerpunkt auf fortgeschrittenen Analysemethoden, Simulationstechnologien und der Entwicklung interner Tools; je nach Erfahrung Leitung von technischen Arbeitspaketen.\n· Unterstützung von funktionsübergreifenden und globalen Projekten in den Bereichen Produktentwicklung und auftragsbezogenes Engineering.\n· Entwicklung, Überprüfung, Validierung, Dokumentation und Pflege von mechanischen Berechnungstools und automatisierten Arbeitsabläufen.\n· Entwicklung, Pflege und kontinuierliche Verbesserung von technischen Richtlinien, technischen Standards und Best Practices auf der Grundlage der geltenden Vorschriften, Standards und Normen, einschließlich ASME, EN, API, AISC und FKM.\n· Förderung der globalen Harmonisierung und Standardisierung von Methoden, Tools und technischen Prozessen im Bereich der mechanischen Integrität bei Sulzer.\n· Bereitstellung von technischem Fachwissen, Schulungen, Wissenstransfer und Coaching für die Engineering-Teams an allen Sulzer-Standorten weltweit.\n· Bereitstellung von analytischer Unterstützung bei der Fehlerbehebung bei Problemen mit der mechanischen Integrität.\n· Mitarbeit an der Entwicklung von KI-gestützten Workflows und deren Implementierung in Softwareanwendungen.\n\nUm in dieser Position erfolgreich zu sein, benötigen Sie:\n· Bachelor- oder Masterabschluss in Maschinenbau.\n· Mindestens fünf Jahre Berufserfahrung in der numerischen mechanischen Analyse komplexer Strukturen, vorzugsweise im Zusammenhang mit rotierenden Maschinen.\n· Fundierte Kenntnisse in der Strukturmechanik und der Finite-Elemente-Analyse sind erforderlich; Erfahrung in der Rotordynamikanalyse ist von Vorteil.\n· Erfahrung mit Finite-Elemente- und Struktursimulationssoftware, vorzugsweise ANSYS und Siemens Simcenter 3D.\n· Grundkenntnisse der geltenden Vorschriften, Standards und Normen, einschließlich ASME, EN, API, AISC und FKM, sind von Vorteil.\n· Kenntnisse in Siemens NX und Teamcenter sowie Programmiererfahrung in Python, APDL oder NX Open sind wünschenswert.\n· Leidenschaft für numerische Analysen.\n· Analytische Denkweise mit starkem Fokus auf Qualität.\n· Teamorientierte Persönlichkeit mit der Fähigkeit, selbstständig zu arbeiten.\n· Hohe Integrität und die Fähigkeit, effektiv mit Menschen unterschiedlicher Herkunft und Kultur zusammenzuarbeiten.\n· Kenntnisse der angewandten KI-Technologien wären von Vorteil.\n· Fließende Englischkenntnisse in Wort und Schrift; Deutschkenntnisse sind von Vorteil.\n\nDas bieten wir Dir\n\n• Eine innovative, lebendige und agile Kultur\n\n• Hervorragende Sozialleistungen (Urlaub, Pensionskasse usw.)\n\n• Zugang zu einer breiten Palette von Rabatten auf Einkäufe des täglichen Bedarfs, Unterhaltung und Lifestyle\n\n• Zentraler Arbeitsplatz, nur 5 Minuten vom Bahnhof Winterthur entfernt\n\nSulzer ist ein Arbeitgeber, der Chancengleichheit fördert. Wir glauben an die Stärke einer vielfältigen Belegschaft und setzen uns dafür ein, ein integratives Arbeitsumfeld zu schaffen.\n\nWir sind stolz darauf, als Top Employer 2026 in Brasilien, Kanada, China, Finnland, Deutschland, Irland, Mexiko, der Schweiz, Südafrika, dem Vereinigten Königreich und den USA ausgezeichnet worden zu sein.",
+        "fr": "Sulzer est une entreprise d’ingénierie de premier plan, forte d’un fier héritage d’innovation. Rejoignez notre équipe internationale pour développer votre expertise et concevoir des solutions innovantes qui contribuent à une société prospère et plus durable.\n\ngooggle\n\nL’ingénieur de développement en intégrité mécanique – Simulation structurelle effectue des analyses numériques pour évaluer et améliorer l’intégrité mécanique et le comportement dynamique des produits Sulzer. Le titulaire du poste traduit les systèmes d’ingénierie du monde réel en modèles conceptuels, analytiques et numériques appropriés et effectue des analyses statiques, dynamiques et rotordynamiques, ainsi que des analyses thermiques, le cas échéant. Le poste soutient les projets de technologie de base, de développement de produits et d’ingénierie liés aux commandes et contribue au développement, à la vérification et à la maintenance des méthodes de calcul, des outils d’ingénierie et des directives techniques. Le poste consiste également à fournir un support technique, à transmettre des connaissances et à encadrer les équipes d’intégrité mécanique dans le monde entier.\n\nRejoignez notre Centre technologique au sein de la division Flow à Winterthour pour nous aider à faire passer l’intégrité mécanique (IM) au niveau supérieur.\n\nIn this role, you will be responsible for:\n· Réalisation d’analyses statiques, dynamiques, rotordynamiques et, le cas échéant, thermiques de notre portefeuille de produits de pointe à l’aide d’ANSYS et de Siemens Simcenter.\n· Contribuer aux projets de technologie de base, en mettant l’accent sur les méthodes d’analyse avancées, les technologies de simulation et le développement d’outils internes ; en fonction de l’expérience, diriger des lots de travaux techniques.\n· Soutenir les projets interfonctionnels et mondiaux dans le domaine du développement de produits et de l'ingénierie liée aux commandes.\n· Développer, vérifier, valider, documenter et maintenir les outils de calcul mécanique et les flux de travail automatisés.\n· Élaborer, maintenir et améliorer en permanence les directives techniques, les normes d’ingénierie et les meilleures pratiques sur la base des codes, des standards et des normes applicables, y compris ASME, EN, API, AISC et FKM.\n· Piloter l’harmonisation et la normalisation mondiales des méthodes, des outils et des processus d’ingénierie relatifs à l’intégrité mécanique au sein de Sulzer.\n· Fournir une expertise technique, une formation, un transfert de connaissances et un encadrement aux équipes d’ingénierie sur les sites Sulzer du monde entier.\n· Fournir une assistance au dépannage analytique pour les problèmes d’intégrité mécanique.\n· Participation au développement de flux de travail assistés par l’IA et à leur mise en œuvre dans des applications logicielles.\n\nPour réussir à ce poste, vous devrez :\n· Licence ou master en génie mécanique.\n· Au moins cinq ans d’expérience professionnelle dans l’analyse mécanique numérique de structures complexes, de préférence impliquant des équipements rotatifs.\n· Une bonne connaissance de la mécanique des structures et de l’analyse par éléments finis est requise ; une expérience en analyse rotordynamique constitue un atout.\n· Expérience des logiciels d’éléments finis et de simulation structurelle, de préférence ANSYS et Siemens Simcenter 3D.\n· Une connaissance de base des codes, des standards et des normes applicables, notamment ASME, EN, API, AISC et FKM, constitue un atout.\n· Une connaissance de Siemens NX et de Teamcenter, ainsi qu’une expérience de la programmation en Python, APDL ou NX Open, sont souhaitables.\n· Passion pour l'analyse numérique.\n· Esprit d’analyse avec une forte orientation vers la qualité.\n· Personnalité axée sur le travail en équipe, avec la capacité de travailler de manière autonome.\n· Forte intégrité et capacité à collaborer efficacement avec des personnes d’horizons et de cultures divers.\n· Une connaissance des technologies d’IA appliquées serait un atout.\n· Anglais courant à l’écrit et à l’oral ; l’allemand est un atout.\n\nCe que nous vous proposons\n\n• Une culture innovante, dynamique et agile\n\n• Excellentes prestations sociales (congés, fonds de pension etc.)\n\n• Accès à un large éventail de réductions sur les achats quotidiens, les divertissements et le style de vie\n\n• Lieu de travail central, à seulement 5 minutes de la gare de Winterthour\n\nSulzer est un employeur garantissant l'égalité des chances. Nous croyons en la force d’une main-d’œuvre diversifiée et nous nous engageons à offrir un environnement de travail inclusif.\n\nNous sommes fiers d'être reconnus comme l'un des meilleurs employeurs 2026 au Brésil, au Canada, en Chine, en Finlande, en Allemagne, en Irlande, au Mexique, en Suisse, en Afrique du Sud, au Royaume-Uni et aux États-Unis."
+      },
+      "needsRetranslation": false,
+      "location": "Winterthur",
+      "canton": "ZH",
+      "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Development-Engineer-Mechanical-Integrity---Structural-Simulation_JR105988",
+      "source": "Sulzer Dedicated Parser (Workday)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-18T22:59:50.386Z",
+      "addressLocality": "Winterthur",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Industria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-11",
+      "postedDate": "2026-12-11",
+      "postingDateSource": "reported",
+      "applyUrl": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Development-Engineer-Mechanical-Integrity---Structural-Simulation_JR105988",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "Laurea triennale o magistrale in ingegneria meccanica",
+          "Conoscenza approfondita di meccanica strutturale e analisi agli elementi finiti; esperienza rotodinamica un vantaggio",
+          "Esperienza con ANSYS e Siemens Simcenter 3D",
+          "Conoscenza di ASME, EN, API, AISC e FKM un vantaggio",
+          "Familiarità con Siemens NX, Teamcenter e programmazione Python, APDL o NX Open auspicabile",
+          "Mentalità analitica, attenzione alla qualità, lavoro di squadra e autonomia",
+          "Inglese fluente; tedesco un vantaggio; conoscenza IA applicata vantaggiosa",
+          "a seconda dell'esperienza, guidare i pacchetti di lavoro tecnico."
+        ],
+        "de": [
+          "Bachelor- oder Masterabschluss in Maschinenbau",
+          "Mindestens 5 Jahre Erfahrung in numerischer mechanischer Analyse komplexer Strukturen, vorzugsweise rotierende Anlagen",
+          "Fundierte Kenntnisse in Strukturmechanik und Finite-Elemente-Analyse; Rotordynamik von Vorteil",
+          "Erfahrung mit ANSYS und Siemens Simcenter 3D",
+          "Kenntnisse zu ASME, EN, API, AISC und FKM von Vorteil",
+          "Vertrautheit mit Siemens NX, Teamcenter und Programmierung in Python, APDL oder NX Open wünschenswert",
+          "Analytische Denkweise, Qualitätsfokus, Teamfähigkeit und selbstständiges Arbeiten",
+          "Fliessendes Englisch; Deutsch von Vorteil; Verständnis für angewandte KI von Vorteil"
+        ],
+        "fr": [
+          "Diplôme de Bachelor ou de Master en ingénierie mécanique",
+          "Au moins 5 ans d'expérience en analyse mécanique numérique de structures complexes, de préférence équipements rotatifs",
+          "Connaissance approfondie en mécanique des structures et analyse par éléments finis ; rotordynamique un atout",
+          "Expérience avec ANSYS et Siemens Simcenter 3D",
+          "Connaissance de ASME, EN, API, AISC et FKM un atout",
+          "Familiarité avec Siemens NX, Teamcenter et programmation Python, APDL ou NX Open souhaitée",
+          "Esprit analytique, qualité, travail d'équipe et autonomie",
+          "Anglais courant ; allemand un atout ; compréhension de l'IA appliquée avantageuse"
+        ]
+      },
+      "jobReqId": "JR105988",
+      "previousSlugs": [
+        "development-engineer-mechanical-integrity-structural-simulation-sulzer-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "development-engineer-mechanical-integrity-structural-simulation-sulzer-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T10:56:35.178Z",
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8400",
+      "streetAddress": "Winterthur",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-11T22:59:50.386Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -256,91 +450,9 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T15:39:03.063Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "sulzer-27935a540830",
-      "slug": "global-licensing-direttore-sustainable-fuels-sulzer-winterthur",
-      "slugByLocale": {
-        "it": "global-licensing-direttore-sustainable-fuels-sulzer-winterthur",
-        "en": "global-licensing-director-sustainable-fuels-sulzer-ch",
-        "de": "global-licensing-direktor-sustainable-fuels-sulzer-winterthur",
-        "fr": "global-licensing-directeur-sustainable-fuels-sulzer-winterthur"
-      },
-      "company": "Sulzer",
-      "companyKey": "sulzer",
-      "companyDomain": "sulzer.com",
-      "title": "Global Licensing Director Sustainable Fuels",
-      "titleByLocale": {
-        "it": "Global Licensing Direttore Sustainable Fuels",
-        "en": "Global Licensing Director Sustainable Fuels",
-        "de": "Global Licensing Direktor Sustainable Fuels",
-        "fr": "Global Licensing Directeur Sustainable Fuels"
-      },
-      "description": "Sulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nAbout the role\n\nWe are looking for a Director Licensing Sustainable Fuels to join our Chemtech division.\n\nIn this role, you will lead the strategy and execution of our Sustainable Fuels product line, covering BioFlux (SAF/HVO), ethanol, biodiesel and electrification with VoltaSplit. You will shape the growth and competitiveness of a global licensing business at the heart of the energy transition.\n\nWhat you will do:\n\n• Define the Sustainable Fuels product line strategy and drive its execution and growth.\n\n• Shape and grow the global licensing pipeline together with Sales and Marketing.\n\n• Develop competitive offerings for SAF/HVO, ethanol and biodiesel, including electrification with VoltaSplit.\n\n• Drive competitiveness through benchmarking, cost optimization, pricing input and supply-chain development.\n\n• Steer process development, the R&D roadmap and intellectual property activities.\n\n• Develop strategic technology and commercial partnerships and evaluate emerging technologies.\n\nWhat you need to succeed:\n\n• Master’s degree in Chemical Engineering, Process Engineering or a related field.\n\n• More than 9 years of relevant professional experience.\n\n• Strong expertise in renewable fuels, refining or process technologies.\n\n• Proven experience in technology licensing, business development or product line management.\n\n• Strong commercial mindset combined with technical credibility and execution drive.\n\n• Ability to influence and collaborate effectively across functions and with external partners.\n\n• Fluent English and willingness to travel internationally approximately 25–50%.\n\nWhat we offer:\n\n• The opportunity to shape a global licensing business at the heart of the energy transition.\n\n• Work with proprietary and differentiated technologies, including BioFlux and VoltaSplit.\n\n• Broad influence across technology, partnerships and market development.\n\n• High visibility with global customers, partners and leadership.\n\n• Opportunities to grow your career within a well-established global company.\n\nWhat we offer you\n\n• 30 days holiday + service days\n\n• Pension scheme & healthcare support\n\n• Parking or public transport allowance\n\n• Employee discounts on shopping, entertainment & lifestyle\n\n• Global career development opportunities\n\n• Innovative and agile work environment\n\n• Central Winterthur location, 5 minutes from the train station\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
-      "descriptionByLocale": {
-        "it": "Sulzer è una società di ingegneria leader con un patrimonio orgoglioso di innovazione. Unisciti al nostro team globale per accrescere le tue competenze e sviluppare soluzioni innovative che consentano una società prospera e più sostenibile.\n\nInformazioni sul ruolo\n\nStiamo cercando un direttore Licensing Sustainable Fuels per aderire alla nostra divisione Chemtech.\n\nIn questo ruolo, guiderai la strategia e l'esecuzione della nostra linea di prodotti per i combustibili sostenibili, coprendo BioFlux (SAF/HVO), etanolo, biodiesel ed elettrificazione con VoltaSplit. Si forma la crescita e la competitività di un business globale di licensing nel cuore della transizione energetica.\n\nCosa farai:\n\n• Definire la strategia della linea di prodotti dei combustibili sostenibili e guidare la sua esecuzione e crescita.\n\n• Formare e far crescere il canale di licenza globale insieme a Vendite e Marketing.\n\n• Sviluppare offerte competitive per SAF/HVO, etanolo e biodiesel, tra cui elettrificazione con VoltaSplit.\n\n• Guidare la competitività attraverso il benchmarking, l'ottimizzazione dei costi, l'ingresso dei prezzi e lo sviluppo della supply-chain.\n\n• Sviluppo del processo, roadmap R&D e attività di proprietà intellettuale.\n\n• Sviluppare tecnologie strategiche e partnership commerciali e valutare le tecnologie emergenti.\n\nQuello che dovete avere successo:\n\n• Laurea magistrale in ingegneria chimica, ingegneria dei processi o un campo correlato.\n\n• Più di 9 anni di esperienza professionale rilevante.\n\n• Forte competenza nei combustibili rinnovabili, nelle tecnologie di raffinazione o di processo.\n\n• Esperienza comprovata nelle licenze tecnologiche, nello sviluppo aziendale o nella gestione delle linee di prodotto.\n\n• Forte mentalità commerciale combinato con credibilità tecnica e unità di esecuzione.\n\n• Capacità di influenzare e collaborare efficacemente attraverso funzioni e con partner esterni.\n\n• Inglese fluido e la volontà di viaggiare a livello internazionale circa 25-50%.\n\nCosa offriamo:\n\n• L'opportunità di formare un business globale di licensing al centro della transizione energetica.\n\n• Lavorare con tecnologie proprietarie e differenziate, tra cui BioFlux e VoltaSplit.\n\n• Ampia influenza su tecnologia, partnership e sviluppo di mercato.\n\n• Alta visibilità con clienti, partner e leadership globali.\n\n• Opportunità per crescere la tua carriera all'interno di una consolidata società globale.\n\nCosa ti offriamo\n\n• 30 giorni di vacanza + giorni di servizio\n\n• Sostegno alle pensioni e assistenza sanitaria\n\n• Indennità di parcheggio o trasporto pubblico\n\n• Sconti dei dipendenti per lo shopping, l'intrattenimento e lo stile di vita\n\n• Opportunità di sviluppo della carriera globale\n\n• Ambiente di lavoro innovativo e agile\n\n• Posizione centrale Winterthur, a 5 minuti dalla stazione ferroviaria\n\nSulzer è un datore di lavoro pari opportunità. Crediamo nella forza di una forza lavoro diversificata e ci impegniamo ad offrire un ambiente di lavoro inclusivo.\n\nSiamo orgogliosi di essere riconosciuti come Top Employer 2026 in Brasile, Canada, Cina, Finlandia, Germania, Irlanda, Messico, Svizzera, Sud Africa, Regno Unito e Stati Uniti.",
-        "en": "Sulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nAbout the role\n\nWe are looking for a Director Licensing Sustainable Fuels to join our Chemtech division.\n\nIn this role, you will lead the strategy and execution of our Sustainable Fuels product line, covering BioFlux (SAF/HVO), ethanol, biodiesel and electrification with VoltaSplit. You will shape the growth and competitiveness of a global licensing business at the heart of the energy transition.\n\nWhat you will do:\n\n• Define the Sustainable Fuels product line strategy and drive its execution and growth.\n\n• Shape and grow the global licensing pipeline together with Sales and Marketing.\n\n• Develop competitive offerings for SAF/HVO, ethanol and biodiesel, including electrification with VoltaSplit.\n\n• Drive competitiveness through benchmarking, cost optimization, pricing input and supply-chain development.\n\n• Steer process development, the R&D roadmap and intellectual property activities.\n\n• Develop strategic technology and commercial partnerships and evaluate emerging technologies.\n\nWhat you need to succeed:\n\n• Master’s degree in Chemical Engineering, Process Engineering or a related field.\n\n• More than 9 years of relevant professional experience.\n\n• Strong expertise in renewable fuels, refining or process technologies.\n\n• Proven experience in technology licensing, business development or product line management.\n\n• Strong commercial mindset combined with technical credibility and execution drive.\n\n• Ability to influence and collaborate effectively across functions and with external partners.\n\n• Fluent English and willingness to travel internationally approximately 25–50%.\n\nWhat we offer:\n\n• The opportunity to shape a global licensing business at the heart of the energy transition.\n\n• Work with proprietary and differentiated technologies, including BioFlux and VoltaSplit.\n\n• Broad influence across technology, partnerships and market development.\n\n• High visibility with global customers, partners and leadership.\n\n• Opportunities to grow your career within a well-established global company.\n\nWhat we offer you\n\n• 30 days holiday + service days\n\n• Pension scheme & healthcare support\n\n• Parking or public transport allowance\n\n• Employee discounts on shopping, entertainment & lifestyle\n\n• Global career development opportunities\n\n• Innovative and agile work environment\n\n• Central Winterthur location, 5 minutes from the train station\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
-        "de": "Sulzer ist ein führendes Ingenieurunternehmen mit einem stolzen Erbe an Innovationen. Schließen Sie sich unserem globalen Team an, um Ihr Fachwissen zu erweitern und innovative Lösungen zu entwickeln, die eine prosperierende und nachhaltigere Gesellschaft ermöglichen.\n\nÜber die Rolle\n\nWir suchen einen Director Licensing Sustainable Fuels für unsere Chemtech Division.\n\nIn dieser Funktion leiten Sie die Strategie und Umsetzung unserer Produktlinie für nachhaltige Kraftstoffe, die BioFlux (SAF/HVO), Ethanol, Biodiesel und die Elektrifizierung mit VoltaSplit umfasst. Sie gestalten das Wachstum und die Wettbewerbsfähigkeit eines globalen Lizenzunternehmens im Herzen der Energiewende.\n\nWas Sie tun werden:\n\n• Definieren Sie die Produktlinienstrategie für nachhaltige Kraftstoffe und treiben Sie deren Umsetzung und Wachstum voran.\n\n• Gestalten und wachsen Sie die globale Lizenzierungspipeline zusammen mit Vertrieb und Marketing.\n\n• Entwicklung wettbewerbsfähiger Angebote für SAF/HVO, Ethanol und Biodiesel, einschließlich der Elektrifizierung mit VoltaSplit.\n\n• Steigerung der Wettbewerbsfähigkeit durch Benchmarking, Kostenoptimierung, Preisinput und Entwicklung der Lieferkette.\n\n• Entwicklung von Steuerungsprozessen, der FuE-Roadmap und Aktivitäten im Bereich des geistigen Eigentums.\n\n• Entwicklung strategischer Technologien und kommerzieller Partnerschaften und Bewertung neu entstehender Technologien.\n\nWas Sie brauchen, um erfolgreich zu sein:\n\n• Master-Abschluss in Chemical Engineering, Process Engineering oder einem verwandten Bereich.\n\n• Mehr als 9 Jahre einschlägige Berufserfahrung.\n\n• Starke Expertise in erneuerbaren Brennstoffen, Raffinations- oder Prozesstechnologien.\n\n• Nachgewiesene Erfahrung in Technologielizenzierung, Geschäftsentwicklung oder Produktlinienmanagement.\n\n• Starke kommerzielle Denkweise kombiniert mit technischer Glaubwürdigkeit und Ausführungsantrieb.\n\n• Fähigkeit, funktionsübergreifend und mit externen Partnern effektiv zu beeinflussen und zusammenzuarbeiten.\n\n• Fließendes Englisch und Reisebereitschaft international ca. 25-50%.\n\nWas wir anbieten:\n\n• Die Möglichkeit, ein globales Lizenzgeschäft im Herzen der Energiewende zu gestalten.\n\n• Arbeiten Sie mit proprietären und differenzierten Technologien, einschließlich BioFlux und VoltaSplit.\n\n• Breiter Einfluss auf Technologie, Partnerschaften und Marktentwicklung.\n\n• Hohe Sichtbarkeit bei globalen Kunden, Partnern und Führungskräften.\n\n• Möglichkeiten, Ihre Karriere in einem etablierten globalen Unternehmen zu erweitern.\n\nWas wir Ihnen bieten\n\n• 30 Tage Urlaub + Servicetage\n\n• Pensions- und Gesundheitsversorgung\n\n• Park- oder Verkehrszulage\n\n• Mitarbeiterrabatte für Shopping, Entertainment & Lifestyle\n\n• Globale Karriereentwicklungsmöglichkeiten\n\n• Innovatives und agiles Arbeitsumfeld\n\n• Central Winterthur Lage, 5 Minuten vom Bahnhof entfernt\n\nSulzer ist ein Arbeitgeber für Chancengleichheit. Wir glauben an die Stärke einer vielfältigen Belegschaft und engagieren uns für ein integratives Arbeitsumfeld.\n\nWir sind stolz darauf, als Top Employer 2026 in Brasilien, Kanada, China, Finnland, Deutschland, Irland, Mexiko, der Schweiz, Südafrika, Großbritannien und den USA anerkannt zu werden.",
-        "fr": "Sulzer est une entreprise d'ingénierie de premier plan avec un fier héritage d'innovation. Rejoignez notre équipe mondiale pour développer votre expertise et développer des solutions innovantes qui permettent une société prospère et plus durable.\n\nSur le rôle\n\nNous sommes à la recherche d'un directeur des carburants durables pour rejoindre notre division Chemtech.\n\nDans ce rôle, vous dirigerez la stratégie et l'exécution de notre gamme de produits de carburants durables, couvrant BioFlux (SAF/HVO), l'éthanol, le biodiesel et l'électrification avec VoltaSplit. Vous façonnerez la croissance et la compétitivité d'une entreprise de licence mondiale au cœur de la transition énergétique.\n\nCe que vous ferez :\n\n• Définir la stratégie de la gamme de produits Carburants durables et en stimuler l'exécution et la croissance.\n\n• Former et développer le pipeline mondial de licences ainsi que les ventes et le marketing.\n\n• Développer des offres concurrentielles pour le SAF/HVO, l'éthanol et le biodiesel, y compris l'électrification avec VoltaSplit.\n\n• Favoriser la compétitivité par l'analyse comparative, l'optimisation des coûts, la tarification des intrants et le développement de la chaîne d'approvisionnement.\n\n• Élaboration de processus de recherche, feuille de route pour la R-D et activités de propriété intellectuelle.\n\n• Élaborer des partenariats stratégiques et commerciaux et évaluer les nouvelles technologies.\n\nCe que vous devez réussir:\n\n• Maîtrise en génie chimique, génie des procédés ou un domaine connexe.\n\n• Plus de 9 ans d'expérience professionnelle pertinente.\n\n• Forte expertise en matière de carburants renouvelables, de technologies de raffinage ou de procédés.\n\n• Expérience éprouvée en matière de licence technologique, de développement d'entreprise ou de gestion de gamme de produits.\n\n• Une solide mentalité commerciale associée à la crédibilité technique et à l'exécution.\n\n• Capacité d'influencer et de collaborer efficacement entre les fonctions et avec les partenaires externes.\n\n• Anglais et volonté de voyager à l'étranger environ 25 à 50%.\n\nCe que nous offrons:\n\n• L'opportunité de façonner une entreprise mondiale de licence au cœur de la transition énergétique.\n\n• Travailler avec des technologies exclusives et différenciées, notamment BioFlux et VoltaSplit.\n\n• Grande influence sur la technologie, les partenariats et le développement du marché.\n\n• Une visibilité élevée auprès des clients, des partenaires et du leadership mondiaux.\n\n• Possibilités de développer votre carrière au sein d'une entreprise mondiale bien établie.\n\nCe que nous vous offrons\n\n• 30 jours de vacances + jours de service\n\n• Régime de retraite et soutien aux soins de santé\n\n• Allocation de stationnement ou de transport en commun\n\n• Réductions des employés sur les achats, le divertissement et le style de vie\n\n• Possibilités mondiales de carrière\n\n• Environnement de travail innovant et agile\n\n• Emplacement central de Winterthur, à 5 minutes de la gare\n\nSulzer est un employeur à chances égales. Nous croyons en la force d'un effectif diversifié et sommes déterminés à offrir un milieu de travail inclusif.\n\nNous sommes fiers d'être reconnus comme l'un des meilleurs employeurs 2026 au Brésil, au Canada, en Chine, en Finlande, en Allemagne, en Irlande, au Mexique, en Suisse, en Afrique du Sud, au Royaume-Uni et aux États-Unis."
-      },
-      "location": "Winterthur",
-      "canton": "ZH",
-      "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Global-Licensing-Dir-Sustainable-Fuels_JR105716-1",
-      "source": "Sulzer Dedicated Parser (Workday)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-15T15:39:02.305Z",
-      "addressLocality": "Winterthur",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Industria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-24",
-      "postedDate": "2026-11-24",
-      "postingDateSource": "reported",
-      "applyUrl": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Global-Licensing-Dir-Sustainable-Fuels_JR105716-1",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "jobReqId": "JR105716",
-      "previousSlugs": [
-        "global-licensing-director-sustainable-fuels-sulzer-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "global-licensing-director-sustainable-fuels-sulzer-ch"
-        ],
-        "de": [
-          "global-licensing-director-sustainable-fuels-sulzer-ch"
-        ],
-        "fr": [
-          "global-licensing-director-sustainable-fuels-sulzer-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-24T21:34:41.498Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8400",
-      "streetAddress": "Winterthur",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T15:39:02.305Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-18T22:59:53.417Z"
     },
     {
       "id": "sulzer-4ed9fde99a09",
@@ -419,240 +531,9 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T15:39:01.538Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "sulzer-734c4a4f7f1f",
-      "slug": "ingegnere-di-sviluppo-integrita-meccanica-simulazione-strutturale-sulzer-winterthur",
-      "slugByLocale": {
-        "it": "ingegnere-di-sviluppo-integrita-meccanica-simulazione-strutturale-sulzer-winterthur",
-        "en": "development-engineer-mechanical-integrity-structural-simulation-sulzer-ch",
-        "de": "entwicklungsingenieur-mechanische-integritat-struktursimulation-sulzer-winterthur",
-        "fr": "ingenieur-de-developpement-integrite-mecanique-simulation-structurelle-sulzer-winterthur"
-      },
-      "company": "Sulzer",
-      "companyKey": "sulzer",
-      "companyDomain": "sulzer.com",
-      "title": "Development Engineer Mechanical Integrity – Structural Simulation",
-      "titleByLocale": {
-        "it": "Ingegnere di sviluppo per l'integrità meccanica – Simulazione strutturale",
-        "en": "Development Engineer Mechanical Integrity – Structural Simulation",
-        "de": "Entwicklungsingenieur für mechanische Integrität – Struktursimulation",
-        "fr": "Ingénieur Développement Intégrité Mécanique – Simulation Structurelle"
-      },
-      "description": "Sulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nAbout the role\n\nThe Development Engineer Mechanical Integrity – Structural Simulation performs numerical analyses to assess and improve the mechanical integrity and dynamic behaviour of Sulzer products. The role translates real-world engineering systems into appropriate conceptual, analytical an numerical models and performs static, dynamic and rotordynamic analyses, as well as thermal analyses where applicable. The position supports Core Technology, Product Development and Order-Related Engineering projects and contributes to the development, verification and maintenance of calculation methods, engineering tools and technical guidelines. The role also provides technical support, knowledge transfer and coaching to Mechanical Integrity teams globally.\n\nJoin our Technology Center within the Flow Division in Winterthur to help us take Mechanical Integrity (MI) to the next level.\n\nIn this role you will be responsible for:\n· Execution of static, dynamic, rotordynamic, and—where applicable—thermal analyses of our state-of-the-art product portfolio using ANSYS and Siemens Simcenter.\n· Contribute to Core Technology projects, with a focus on advanced analysis methods, simulation technologies, and internal tool development; depending on experience, lead technical work packages.\n· Support cross-functional and global projects in Product Development and Order-Related Engineering.\n· Develop, verify, validate, document and maintain mechanical calculation tools and automated workflows.\n· Develop, maintain, and continuously improve technical guidelines, engineering standards, and best practices based on applicable codes, standards and norms, including ASME, EN, API, AISC, and FKM.\n· Drive the global harmonization and standardization of Mechanical Integrity methods, tools, and engineering processes across Sulzer.\n· Provide technical expertise, training, knowledge transfer, and coaching to engineering teams across Sulzer locations worldwide.\n· Provide analytical troubleshooting support for Mechanical Integrity issues.\n· Participation in the development of AI-supported workflows and their implementation into software applications.\n\nTo succeed in this role, you will need:\n· Bachelor’s or Master’s degree in mechanical engineering.\n· At least five years of professional experience in numerical mechanical analysis of complex structures, preferably involving rotating equipment.\n· Sound knowledge of structural mechanics and finite element analysis is required; experience in rotordynamic analysis is an advantage.\n· Experience with finite element and structural simulation software, preferably ANSYS and Siemens Simcenter 3D.\n· Basic knowledge of applicable codes, standards and norms, including ASME, EN, API, AISC, and FKM, is an advantage.\n· Familiarity with Siemens NX and Teamcenter, and programming experience in Python, APDL or NX Open, is desirable.\n· Passion for numerical analysis.\n· Analytical mindset with a strong focus on quality.\n· Team-oriented personality with the ability to work independently.\n· High integrity and the ability to collaborate effectively across diverse backgrounds and cultures.\n· An understanding of applied AI technologies would be advantageous.\n· Fluent written and spoken English; German is an advantage..\n\nWhat we offer you\n\n• An innovative, vibrant and agile culture\n\n• Excellent social benefits (holidays, pension fund etc.)\n\n• Access to a wide range of discounts on Everyday Shopping, Entertainment and Lifestyle\n\n• Central workplace, only 5 minutes from Winterthur train station\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
-      "descriptionByLocale": {
-        "it": "Sulzer è una società di ingegneria leader nel settore con una tradizione di innovazione di cui va orgogliosa. Unisciti al nostro team globale per accrescere le tue competenze e sviluppare soluzioni innovative che consentano di creare una società prospera e più sostenibile.\n\nAbout the role:\n\nL'Ingegnere di sviluppo per l'integrità meccanica – Simulazione strutturale esegue analisi numeriche per valutare e migliorare l'integrità meccanica e il comportamento dinamico dei prodotti Sulzer. Il ruolo consiste nel tradurre i sistemi di ingegneria del mondo reale in modelli concettuali, analitici e numerici appropriati e nell'eseguire analisi statiche, dinamiche e rotodinamiche, nonché analisi termiche, ove applicabile. La posizione supporta i progetti di Core Technology, Product Development e Order-Related Engineering e contribuisce allo sviluppo, alla verifica e al mantenimento di metodi di calcolo, strumenti di ingegneria e linee guida tecniche. Il ruolo prevede inoltre la fornitura di supporto tecnico, trasferimento di conoscenze e coaching ai team di integrità meccanica a livello globale.\n\nUnisciti al nostro Centro Tecnologico all'interno della divisione Flow di Winterthur per aiutarci a portare l'integrità meccanica (MI) a un livello superiore.\n\nIn questo ruolo sarai responsabile di:\n· Esecuzione di analisi statiche, dinamiche, rotodinamiche e, ove applicabile, termiche del nostro portafoglio di prodotti all'avanguardia utilizzando ANSYS e Siemens Simcenter.\n· Contribuire ai progetti di tecnologia di base, con particolare attenzione ai metodi di analisi avanzati, alle tecnologie di simulazione e allo sviluppo di strumenti interni; a seconda dell'esperienza, guidare i pacchetti di lavoro tecnico.\n· Supportare progetti interfunzionali e globali nello sviluppo del prodotto e nell'ingegneria legata agli ordini.\n· Sviluppare, verificare, convalidare, documentare e gestire gli strumenti di calcolo meccanico e i flussi di lavoro automatizzati.\n· Sviluppare, mantenere e migliorare costantemente le linee guida tecniche, gli standard ingegneristici e le migliori pratiche sulla base dei codici, degli standard e delle norme applicabili, tra cui ASME, EN, API, AISC e FKM.\n· Promuovere l'armonizzazione e la standardizzazione a livello globale dei metodi, degli strumenti e dei processi ingegneristici relativi all'integrità meccanica in tutta Sulzer.\n· Fornire competenze tecniche, formazione, trasferimento di conoscenze e coaching ai team di ingegneria nelle sedi Sulzer di tutto il mondo.\n· Fornire supporto analitico per la risoluzione dei problemi relativi all'integrità meccanica.\n· Partecipazione allo sviluppo di flussi di lavoro supportati dall'IA e alla loro implementazione in applicazioni software.\n\nPer avere successo in questo ruolo, avrai bisogno di:\n· Laurea triennale o magistrale in ingegneria meccanica.\n· Almeno cinque anni di esperienza professionale nell'analisi meccanica numerica di strutture complesse, preferibilmente riguardanti apparecchiature rotanti.\n· Sono richieste solide conoscenze di meccanica strutturale e di analisi degli elementi finiti; l'esperienza nell'analisi rotodinamica costituisce un vantaggio.\n· Esperienza con software di simulazione strutturale e ad elementi finiti, preferibilmente ANSYS e Siemens Simcenter 3D.\n· La conoscenza di base dei codici, degli standard e delle norme applicabili, tra cui ASME, EN, API, AISC e FKM, costituisce un vantaggio.\n· È auspicabile la familiarità con Siemens NX e Teamcenter e l'esperienza di programmazione in Python, APDL o NX Open.\n· Passione per l'analisi numerica.\n· Mentalità analitica con una forte attenzione alla qualità.\n· Personalità orientata al lavoro di squadra con capacità di lavorare in autonomia.\n· Elevata integrità e capacità di collaborare efficacemente con persone di provenienza e cultura diverse.\n· Una conoscenza delle tecnologie di IA applicata costituirebbe un vantaggio.\n· Ottima conoscenza della lingua inglese scritta e parlata; la conoscenza della lingua tedesca costituisce un vantaggio.\n\nCosa vi offriamo\n\n• Una cultura innovativa, dinamica e agile\n\n• Ottimi benefit sociali (ferie, fondo pensione, ecc.)\n\n• Accesso a una vasta gamma di sconti su acquisti quotidiani, intrattenimento e lifestyle\n\n• Postazione di lavoro centrale, a soli 5 minuti dalla stazione ferroviaria di Winterthur\n\nSulzer è un datore di lavoro che garantisce pari opportunità. Crediamo nella forza di una forza lavoro diversificata e ci impegniamo a offrire un ambiente di lavoro inclusivo.\n\nSiamo orgogliosi di essere stati riconosciuti come Top Employer 2026 in Brasile, Canada, Cina, Finlandia, Germania, Irlanda, Messico, Svizzera, Sudafrica, Regno Unito e Stati Uniti.",
-        "en": "Sulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nAbout the role\n\nThe Development Engineer Mechanical Integrity – Structural Simulation performs numerical analyses to assess and improve the mechanical integrity and dynamic behaviour of Sulzer products. The role translates real-world engineering systems into appropriate conceptual, analytical an numerical models and performs static, dynamic and rotordynamic analyses, as well as thermal analyses where applicable. The position supports Core Technology, Product Development and Order-Related Engineering projects and contributes to the development, verification and maintenance of calculation methods, engineering tools and technical guidelines. The role also provides technical support, knowledge transfer and coaching to Mechanical Integrity teams globally.\n\nJoin our Technology Center within the Flow Division in Winterthur to help us take Mechanical Integrity (MI) to the next level.\n\nIn this role you will be responsible for:\n· Execution of static, dynamic, rotordynamic, and—where applicable—thermal analyses of our state-of-the-art product portfolio using ANSYS and Siemens Simcenter.\n· Contribute to Core Technology projects, with a focus on advanced analysis methods, simulation technologies, and internal tool development; depending on experience, lead technical work packages.\n· Support cross-functional and global projects in Product Development and Order-Related Engineering.\n· Develop, verify, validate, document and maintain mechanical calculation tools and automated workflows.\n· Develop, maintain, and continuously improve technical guidelines, engineering standards, and best practices based on applicable codes, standards and norms, including ASME, EN, API, AISC, and FKM.\n· Drive the global harmonization and standardization of Mechanical Integrity methods, tools, and engineering processes across Sulzer.\n· Provide technical expertise, training, knowledge transfer, and coaching to engineering teams across Sulzer locations worldwide.\n· Provide analytical troubleshooting support for Mechanical Integrity issues.\n· Participation in the development of AI-supported workflows and their implementation into software applications.\n\nTo succeed in this role, you will need:\n· Bachelor’s or Master’s degree in mechanical engineering.\n· At least five years of professional experience in numerical mechanical analysis of complex structures, preferably involving rotating equipment.\n· Sound knowledge of structural mechanics and finite element analysis is required; experience in rotordynamic analysis is an advantage.\n· Experience with finite element and structural simulation software, preferably ANSYS and Siemens Simcenter 3D.\n· Basic knowledge of applicable codes, standards and norms, including ASME, EN, API, AISC, and FKM, is an advantage.\n· Familiarity with Siemens NX and Teamcenter, and programming experience in Python, APDL or NX Open, is desirable.\n· Passion for numerical analysis.\n· Analytical mindset with a strong focus on quality.\n· Team-oriented personality with the ability to work independently.\n· High integrity and the ability to collaborate effectively across diverse backgrounds and cultures.\n· An understanding of applied AI technologies would be advantageous.\n· Fluent written and spoken English; German is an advantage..\n\nWhat we offer you\n\n• An innovative, vibrant and agile culture\n\n• Excellent social benefits (holidays, pension fund etc.)\n\n• Access to a wide range of discounts on Everyday Shopping, Entertainment and Lifestyle\n\n• Central workplace, only 5 minutes from Winterthur train station\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
-        "de": "Sulzer ist ein führendes Maschinenbauunternehmen mit einer stolzen Tradition der Innovation. Werden Sie Teil unseres globalen Teams, um Ihr Fachwissen zu erweitern und innovative Lösungen zu entwickeln, die eine wohlhabende und nachhaltigere Gesellschaft ermöglichen.\n\nIhre Aufgaben:\n\nDer Entwicklungsingenieur für Mechanische Integrität – Struktursimulation führt numerische Analysen durch, um die mechanische Integrität und das dynamische Verhalten von Sulzer-Produkten zu bewerten und zu verbessern. Die Aufgabe besteht darin, reale technische Systeme in geeignete konzeptionelle, analytische und numerische Modelle zu überführen und statische, dynamische und rotordynamische Analysen sowie gegebenenfalls thermische Analysen durchzuführen. Die Position unterstützt Projekte in den Bereichen Kerntechnologie, Produktentwicklung und auftragsbezogene Entwicklung und trägt zur Entwicklung, Überprüfung und Pflege von Berechnungsmethoden, Entwicklungstools und technischen Richtlinien bei. Die Position umfasst auch die Bereitstellung von technischer Unterstützung, Wissenstransfer und Coaching für Teams im Bereich Mechanische Integrität weltweit.\n\nWerden Sie Teil unseres Technologiezentrums innerhalb der Flow Division in Winterthur und helfen Sie uns, die mechanische Integrität (MI) auf die nächste Stufe zu heben.\n\nIn dieser Funktion sind Sie verantwortlich für:\n· Durchführung statischer, dynamischer, rotordynamischer und – gegebenenfalls – thermischer Analysen unseres hochmodernen Produktportfolios mithilfe von ANSYS und Siemens Simcenter.\n· Beitrag zu Projekten im Bereich Kerntechnologie mit Schwerpunkt auf fortgeschrittenen Analysemethoden, Simulationstechnologien und der Entwicklung interner Tools; je nach Erfahrung Leitung von technischen Arbeitspaketen.\n· Unterstützung von funktionsübergreifenden und globalen Projekten in den Bereichen Produktentwicklung und auftragsbezogenes Engineering.\n· Entwicklung, Überprüfung, Validierung, Dokumentation und Pflege von mechanischen Berechnungstools und automatisierten Arbeitsabläufen.\n· Entwicklung, Pflege und kontinuierliche Verbesserung von technischen Richtlinien, technischen Standards und Best Practices auf der Grundlage der geltenden Vorschriften, Standards und Normen, einschließlich ASME, EN, API, AISC und FKM.\n· Förderung der globalen Harmonisierung und Standardisierung von Methoden, Tools und technischen Prozessen im Bereich der mechanischen Integrität bei Sulzer.\n· Bereitstellung von technischem Fachwissen, Schulungen, Wissenstransfer und Coaching für die Engineering-Teams an allen Sulzer-Standorten weltweit.\n· Bereitstellung von analytischer Unterstützung bei der Fehlerbehebung bei Problemen mit der mechanischen Integrität.\n· Mitarbeit an der Entwicklung von KI-gestützten Workflows und deren Implementierung in Softwareanwendungen.\n\nUm in dieser Position erfolgreich zu sein, benötigen Sie:\n· Bachelor- oder Masterabschluss in Maschinenbau.\n· Mindestens fünf Jahre Berufserfahrung in der numerischen mechanischen Analyse komplexer Strukturen, vorzugsweise im Zusammenhang mit rotierenden Maschinen.\n· Fundierte Kenntnisse in der Strukturmechanik und der Finite-Elemente-Analyse sind erforderlich; Erfahrung in der Rotordynamikanalyse ist von Vorteil.\n· Erfahrung mit Finite-Elemente- und Struktursimulationssoftware, vorzugsweise ANSYS und Siemens Simcenter 3D.\n· Grundkenntnisse der geltenden Vorschriften, Standards und Normen, einschließlich ASME, EN, API, AISC und FKM, sind von Vorteil.\n· Kenntnisse in Siemens NX und Teamcenter sowie Programmiererfahrung in Python, APDL oder NX Open sind wünschenswert.\n· Leidenschaft für numerische Analysen.\n· Analytische Denkweise mit starkem Fokus auf Qualität.\n· Teamorientierte Persönlichkeit mit der Fähigkeit, selbstständig zu arbeiten.\n· Hohe Integrität und die Fähigkeit, effektiv mit Menschen unterschiedlicher Herkunft und Kultur zusammenzuarbeiten.\n· Kenntnisse der angewandten KI-Technologien wären von Vorteil.\n· Fließende Englischkenntnisse in Wort und Schrift; Deutschkenntnisse sind von Vorteil.\n\nDas bieten wir Dir\n\n• Eine innovative, lebendige und agile Kultur\n\n• Hervorragende Sozialleistungen (Urlaub, Pensionskasse usw.)\n\n• Zugang zu einer breiten Palette von Rabatten auf Einkäufe des täglichen Bedarfs, Unterhaltung und Lifestyle\n\n• Zentraler Arbeitsplatz, nur 5 Minuten vom Bahnhof Winterthur entfernt\n\nSulzer ist ein Arbeitgeber, der Chancengleichheit fördert. Wir glauben an die Stärke einer vielfältigen Belegschaft und setzen uns dafür ein, ein integratives Arbeitsumfeld zu schaffen.\n\nWir sind stolz darauf, als Top Employer 2026 in Brasilien, Kanada, China, Finnland, Deutschland, Irland, Mexiko, der Schweiz, Südafrika, dem Vereinigten Königreich und den USA ausgezeichnet worden zu sein.",
-        "fr": "Sulzer est une entreprise d’ingénierie de premier plan, forte d’un fier héritage d’innovation. Rejoignez notre équipe internationale pour développer votre expertise et concevoir des solutions innovantes qui contribuent à une société prospère et plus durable.\n\ngooggle\n\nL’ingénieur de développement en intégrité mécanique – Simulation structurelle effectue des analyses numériques pour évaluer et améliorer l’intégrité mécanique et le comportement dynamique des produits Sulzer. Le titulaire du poste traduit les systèmes d’ingénierie du monde réel en modèles conceptuels, analytiques et numériques appropriés et effectue des analyses statiques, dynamiques et rotordynamiques, ainsi que des analyses thermiques, le cas échéant. Le poste soutient les projets de technologie de base, de développement de produits et d’ingénierie liés aux commandes et contribue au développement, à la vérification et à la maintenance des méthodes de calcul, des outils d’ingénierie et des directives techniques. Le poste consiste également à fournir un support technique, à transmettre des connaissances et à encadrer les équipes d’intégrité mécanique dans le monde entier.\n\nRejoignez notre Centre technologique au sein de la division Flow à Winterthour pour nous aider à faire passer l’intégrité mécanique (IM) au niveau supérieur.\n\nIn this role, you will be responsible for:\n· Réalisation d’analyses statiques, dynamiques, rotordynamiques et, le cas échéant, thermiques de notre portefeuille de produits de pointe à l’aide d’ANSYS et de Siemens Simcenter.\n· Contribuer aux projets de technologie de base, en mettant l’accent sur les méthodes d’analyse avancées, les technologies de simulation et le développement d’outils internes ; en fonction de l’expérience, diriger des lots de travaux techniques.\n· Soutenir les projets interfonctionnels et mondiaux dans le domaine du développement de produits et de l'ingénierie liée aux commandes.\n· Développer, vérifier, valider, documenter et maintenir les outils de calcul mécanique et les flux de travail automatisés.\n· Élaborer, maintenir et améliorer en permanence les directives techniques, les normes d’ingénierie et les meilleures pratiques sur la base des codes, des standards et des normes applicables, y compris ASME, EN, API, AISC et FKM.\n· Piloter l’harmonisation et la normalisation mondiales des méthodes, des outils et des processus d’ingénierie relatifs à l’intégrité mécanique au sein de Sulzer.\n· Fournir une expertise technique, une formation, un transfert de connaissances et un encadrement aux équipes d’ingénierie sur les sites Sulzer du monde entier.\n· Fournir une assistance au dépannage analytique pour les problèmes d’intégrité mécanique.\n· Participation au développement de flux de travail assistés par l’IA et à leur mise en œuvre dans des applications logicielles.\n\nPour réussir à ce poste, vous devrez :\n· Licence ou master en génie mécanique.\n· Au moins cinq ans d’expérience professionnelle dans l’analyse mécanique numérique de structures complexes, de préférence impliquant des équipements rotatifs.\n· Une bonne connaissance de la mécanique des structures et de l’analyse par éléments finis est requise ; une expérience en analyse rotordynamique constitue un atout.\n· Expérience des logiciels d’éléments finis et de simulation structurelle, de préférence ANSYS et Siemens Simcenter 3D.\n· Une connaissance de base des codes, des standards et des normes applicables, notamment ASME, EN, API, AISC et FKM, constitue un atout.\n· Une connaissance de Siemens NX et de Teamcenter, ainsi qu’une expérience de la programmation en Python, APDL ou NX Open, sont souhaitables.\n· Passion pour l'analyse numérique.\n· Esprit d’analyse avec une forte orientation vers la qualité.\n· Personnalité axée sur le travail en équipe, avec la capacité de travailler de manière autonome.\n· Forte intégrité et capacité à collaborer efficacement avec des personnes d’horizons et de cultures divers.\n· Une connaissance des technologies d’IA appliquées serait un atout.\n· Anglais courant à l’écrit et à l’oral ; l’allemand est un atout.\n\nCe que nous vous proposons\n\n• Une culture innovante, dynamique et agile\n\n• Excellentes prestations sociales (congés, fonds de pension etc.)\n\n• Accès à un large éventail de réductions sur les achats quotidiens, les divertissements et le style de vie\n\n• Lieu de travail central, à seulement 5 minutes de la gare de Winterthour\n\nSulzer est un employeur garantissant l'égalité des chances. Nous croyons en la force d’une main-d’œuvre diversifiée et nous nous engageons à offrir un environnement de travail inclusif.\n\nNous sommes fiers d'être reconnus comme l'un des meilleurs employeurs 2026 au Brésil, au Canada, en Chine, en Finlande, en Allemagne, en Irlande, au Mexique, en Suisse, en Afrique du Sud, au Royaume-Uni et aux États-Unis."
-      },
-      "needsRetranslation": false,
-      "location": "Winterthur",
-      "canton": "ZH",
-      "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Development-Engineer-Mechanical-Integrity---Structural-Simulation_JR105988",
-      "source": "Sulzer Dedicated Parser (Workday)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-15T15:39:00.780Z",
-      "addressLocality": "Winterthur",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Industria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-11",
-      "postedDate": "2026-12-11",
-      "postingDateSource": "reported",
-      "applyUrl": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Development-Engineer-Mechanical-Integrity---Structural-Simulation_JR105988",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Laurea triennale o magistrale in ingegneria meccanica",
-          "Conoscenza approfondita di meccanica strutturale e analisi agli elementi finiti; esperienza rotodinamica un vantaggio",
-          "Esperienza con ANSYS e Siemens Simcenter 3D",
-          "Conoscenza di ASME, EN, API, AISC e FKM un vantaggio",
-          "Familiarità con Siemens NX, Teamcenter e programmazione Python, APDL o NX Open auspicabile",
-          "Mentalità analitica, attenzione alla qualità, lavoro di squadra e autonomia",
-          "Inglese fluente; tedesco un vantaggio; conoscenza IA applicata vantaggiosa",
-          "a seconda dell'esperienza, guidare i pacchetti di lavoro tecnico."
-        ],
-        "de": [
-          "Bachelor- oder Masterabschluss in Maschinenbau",
-          "Mindestens 5 Jahre Erfahrung in numerischer mechanischer Analyse komplexer Strukturen, vorzugsweise rotierende Anlagen",
-          "Fundierte Kenntnisse in Strukturmechanik und Finite-Elemente-Analyse; Rotordynamik von Vorteil",
-          "Erfahrung mit ANSYS und Siemens Simcenter 3D",
-          "Kenntnisse zu ASME, EN, API, AISC und FKM von Vorteil",
-          "Vertrautheit mit Siemens NX, Teamcenter und Programmierung in Python, APDL oder NX Open wünschenswert",
-          "Analytische Denkweise, Qualitätsfokus, Teamfähigkeit und selbstständiges Arbeiten",
-          "Fliessendes Englisch; Deutsch von Vorteil; Verständnis für angewandte KI von Vorteil"
-        ],
-        "fr": [
-          "Diplôme de Bachelor ou de Master en ingénierie mécanique",
-          "Au moins 5 ans d'expérience en analyse mécanique numérique de structures complexes, de préférence équipements rotatifs",
-          "Connaissance approfondie en mécanique des structures et analyse par éléments finis ; rotordynamique un atout",
-          "Expérience avec ANSYS et Siemens Simcenter 3D",
-          "Connaissance de ASME, EN, API, AISC et FKM un atout",
-          "Familiarité avec Siemens NX, Teamcenter et programmation Python, APDL ou NX Open souhaitée",
-          "Esprit analytique, qualité, travail d'équipe et autonomie",
-          "Anglais courant ; allemand un atout ; compréhension de l'IA appliquée avantageuse"
-        ]
-      },
-      "jobReqId": "JR105988",
-      "previousSlugs": [
-        "development-engineer-mechanical-integrity-structural-simulation-sulzer-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "development-engineer-mechanical-integrity-structural-simulation-sulzer-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T10:56:35.178Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8400",
-      "streetAddress": "Winterthur",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T15:39:00.780Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "sulzer-d4bcfedf32ea",
-      "slug": "gestione-account-sulzer-winterthur",
-      "slugByLocale": {
-        "it": "gestione-account-sulzer-winterthur",
-        "en": "accounting-manager-sulzer-winterthur",
-        "de": "accounting-manager-sulzer-winterthur",
-        "fr": "directeur-comptable-sulzer-winterthur"
-      },
-      "company": "Sulzer",
-      "companyKey": "sulzer",
-      "companyDomain": "sulzer.com",
-      "title": "Accounting Manager",
-      "titleByLocale": {
-        "it": "Responsabile Contabilità",
-        "en": "Accounting Manager",
-        "de": "Accounting Manager",
-        "fr": "Responsable Comptabilité"
-      },
-      "description": "Sulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\n## About the role\n\nVerstärke unser Headquarter-Team in Winterthur als Accounting Manager und übernimm Verantwortung für zentrale Accounting-Aktivitäten der Sulzer AG.\n\nIn dieser Rolle stellst du eine zuverlässige Finanzberichterstattung sicher, unterstützt bei Planung und Controlling und arbeitest eng mit den Teams aus Finance, Accounting, Tax und Treasury zusammen.\n\n## Was du bei uns bewegst:\n\n- Du übernimmst Verantwortung für die Finanz- und Betriebsbuchhaltung.\n- Du erstellst Monats-, Halbjahres- und Jahresabschlüsse nach IFRS und Schweizer Rechnungslegungsvorschriften.\n- Du verantwortest die Kostenstellen- und Profitcenter-Rechnung.\n- Du erstellst Budgets, Forecasts und monatliche Finanzreports.\n- Du analysierst Finanzabschlüsse und stimmst Bilanzkonten ab.\n- Du koordinierst die Liquiditätsplanung sowie Intercompany-Abstimmungen und Netting.\n- Du bist Ansprechperson für Fragen rund um Debitoren, Kreditoren und Nebenbücher.\n- Du bringst dich aktiv in die Weiterentwicklung unserer Accounting-Prozesse und Kontrollen ein.\n\n## Was du mitbringst:\n\n- Kaufmännische Ausbildung mit Weiterbildung im Finanz- und Rechnungswesen (eidg. Fachausweis) oder eine vergleichbare Qualifikation.\n- 2–3 Jahre relevante Berufserfahrung im Finanz- und Rechnungswesen.\n- Gute Kenntnisse der Schweizer Rechnungslegungsvorschriften und IFRS.\n- Sehr gute Excel-Kenntnisse und Erfahrung mit SAP FI/CO.\n- Fliessende Deutschkenntnisse (C2) und gute Englischkenntnisse (B2).\n- Eine selbstständige, zuverlässige und sorgfältige Arbeitsweise.\n- Kommunikationsstärke, Teamgeist und eine ausgeprägte Kundenorientierung.\n- Kenntnisse von TMS IT2 sind von Vorteil.\n\n## What we offer you\n\n- 25 Ferientage (exkl. Feiertage) plus zusätzliche Dienstalters-Ferientage\n- Attraktive Pensionskassenlösung\n- Employee Assistance Program und Gesundheitsangebote\n- Parkmöglichkeiten vor Ort oder Beitrag an den öffentlichen Verkehr\n- Zugang zu zahlreichen Mitarbeiterrabatten\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
-      "descriptionByLocale": {
-        "it": "Sulzer è una società di ingegneria leader con una gloriosa tradizione di innovazione. Unisciti al nostro team globale per accrescere le tue competenze e sviluppare soluzioni innovative che consentano di creare una società prospera e più sostenibile.\n\nInformazioni sul ruolo\n\nRafforza il nostro team della sede centrale di Winterthur come Accounting Manager e assumi la responsabilità delle attività contabili centrali di Sulzer AG.\n\nIn questo ruolo, garantisci l'affidabilità dell'informativa finanziaria, fornisci supporto nella pianificazione e nel controlling e collabori strettamente con i team di Finance, Accounting, Tax e Treasury.\n\nCosa puoi fare con noi:\n\n- Ti assumi la responsabilità della contabilità finanziaria e operativa.\n- Redigi i bilanci mensili, semestrali e annuali in conformità con gli IFRS e con le norme contabili svizzere.\n- Sei responsabile della contabilità dei centri di costo e dei centri di profitto.\n- Preparerai budget, previsioni e report finanziari mensili.\n- Analizzerai i bilanci e riconcilierai i conti di bilancio.\n- Coordini la pianificazione della liquidità, nonché le riconciliazioni interaziendali e il netting.\n- Sei il referente per le domande relative a debitori, creditori e libri ausiliari.\n- Contribuisci attivamente all'ulteriore sviluppo dei nostri processi e controlli contabili.\n\nCosa porti con te:\n\n- Formazione commerciale con specializzazione in finanza e contabilità (attestato professionale federale) o una qualifica equivalente.\n- 2–3 anni di esperienza professionale pertinente nel settore finanziario e contabile.\n- Buona conoscenza delle norme svizzere in materia di contabilità e degli IFRS.\n- Ottima conoscenza di Excel ed esperienza con SAP FI/CO.\n- Ottima conoscenza del tedesco (C2) e buona conoscenza dell'inglese (B2).\n- Metodo di lavoro autonomo, affidabile e scrupoloso.\n- Ottime capacità comunicative, spirito di squadra e spiccata orientamento al cliente.\n- La conoscenza di TMS IT2 costituisce titolo preferenziale.\n\nCosa ti offriamo\n\n- 25 giorni di ferie (esclusi i giorni festivi) più ulteriori giorni di ferie di anzianità\n- Soluzione interessante per la cassa pensione\n- Programma di assistenza ai dipendenti e servizi sanitari\n- Possibilità di parcheggio in loco o contributo al trasporto pubblico\n- Accesso a numerosi sconti per i dipendenti\n\nSulzer è un datore di lavoro che garantisce pari opportunità. Crediamo nella forza di una forza lavoro diversificata e ci impegniamo a offrire un ambiente di lavoro inclusivo.\n\nSiamo orgogliosi di essere riconosciuti come Top Employer 2026 in Brasile, Canada, Cina, Finlandia, Germania, Irlanda, Messico, Svizzera, Sud Africa, Regno Unito e Stati Uniti.",
-        "en": "Sulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nAbout the role\n\nJoin our headquarters team in Winterthur as Accounting Manager and take responsibility for central accounting activities at Sulzer AG.\n\nIn this role, you will ensure reliable financial reporting, support planning and controlling and work closely with the finance, accounting, tax and treasury teams.\n\nWhat you do with us:\n\n- You take responsibility for financial and operational accounting.\n- You prepare monthly, semi-annual and annual financial statements in accordance with IFRS and Swiss accounting regulations.\n- You are responsible for cost center and profit center accounting.\n- You create budgets, forecasts and monthly financial reports.\n- You analyze financial statements and reconcile balance sheet accounts.\n- You coordinate liquidity planning as well as intercompany coordination and netting.\n- You are the contact person for questions about debtors, creditors and subsidiary ledgers.\n- You are actively involved in the further development of our accounting processes and controls.\n\nWhat you bring:\n\n- Commercial training with further training in finance and accounting (federal certificate) or a comparable qualification.\n- 2-3 years of relevant professional experience in finance and accounting.\n- Good knowledge of Swiss accounting regulations and IFRS.\n- Very good Excel knowledge and experience with SAP FI/CO.\n- Fluent knowledge of German (C2) and good knowledge of English (B2).\n- An independent, reliable and careful way of working.\n- Strong communication skills, team spirit and a strong customer orientation.\n- Knowledge of TMS IT2 is an advantage.\n\nWhat we offer you\n\n- 25 vacation days (excluding public holidays) plus additional seniority vacation days\n- Attractive pension fund solution\n- Employee Assistance Program and health services\n- Parking options on site or contribution to public transport\n- Access to numerous employee discounts\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
-        "de": "Sulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nAbout the role\n\nVerstärke unser Headquarter-Team in Winterthur als Accounting Manager und übernimm Verantwortung für zentrale Accounting-Aktivitäten der Sulzer AG.\n\nIn dieser Rolle stellst du eine zuverlässige Finanzberichterstattung sicher, unterstützt bei Planung und Controlling und arbeitest eng mit den Teams aus Finance, Accounting, Tax und Treasury zusammen.\n\nWas du bei uns bewegst:\n\n- Du übernimmst Verantwortung für die Finanz- und Betriebsbuchhaltung.\n- Du erstellst Monats-, Halbjahres- und Jahresabschlüsse nach IFRS und Schweizer Rechnungslegungsvorschriften.\n- Du verantwortest die Kostenstellen- und Profitcenter-Rechnung.\n- Du erstellst Budgets, Forecasts und monatliche Finanzreports.\n- Du analysierst Finanzabschlüsse und stimmst Bilanzkonten ab.\n- Du koordinierst die Liquiditätsplanung sowie Intercompany-Abstimmungen und Netting.\n- Du bist Ansprechperson für Fragen rund um Debitoren, Kreditoren und Nebenbücher.\n- Du bringst dich aktiv in die Weiterentwicklung unserer Accounting-Prozesse und Kontrollen ein.\n\nWas du mitbringst:\n\n- Kaufmännische Ausbildung mit Weiterbildung im Finanz- und Rechnungswesen (eidg. Fachausweis) oder eine vergleichbare Qualifikation.\n- 2–3 Jahre relevante Berufserfahrung im Finanz- und Rechnungswesen.\n- Gute Kenntnisse der Schweizer Rechnungslegungsvorschriften und IFRS.\n- Sehr gute Excel-Kenntnisse und Erfahrung mit SAP FI/CO.\n- Fliessende Deutschkenntnisse (C2) und gute Englischkenntnisse (B2).\n- Eine selbstständige, zuverlässige und sorgfältige Arbeitsweise.\n- Kommunikationsstärke, Teamgeist und eine ausgeprägte Kundenorientierung.\n- Kenntnisse von TMS IT2 sind von Vorteil.\n\nWhat we offer you\n\n- 25 Ferientage (exkl. Feiertage) plus zusätzliche Dienstalters-Ferientage\n- Attraktive Pensionskassenlösung\n- Employee Assistance Program und Gesundheitsangebote\n- Parkmöglichkeiten vor Ort oder Beitrag an den öffentlichen Verkehr\n- Zugang zu zahlreichen Mitarbeiterrabatten\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
-        "fr": "Sulzer est une entreprise d’ingénierie de premier plan, fière de son héritage en matière d’innovation. Rejoignez notre équipe internationale pour développer votre expertise et concevoir des solutions innovantes qui contribuent à une société prospère et plus durable.\n\nÀ propos du poste\n\nRejoins notre équipe du siège à Winterthour en tant que responsable comptable et prends en charge les activités comptables centrales de Sulzer AG.\n\nDans le cadre de cette fonction, tu assures la fiabilité de l’information financière, participes à la planification et au contrôle de gestion et travailles en étroite collaboration avec les équipes des services Finance, Comptabilité, Fiscalité et Trésorerie.\n\nCe que tu fais bouger chez nous :\n\n- Tu assumes la responsabilité de la comptabilité financière et de la comptabilité d’exploitation.\n- Tu établis les comptes mensuels, semestriels et annuels conformément aux normes IFRS et aux règles comptables suisses.\n- Tu es responsable de la comptabilité des centres de coûts et des centres de profit.\n- Tu établis des budgets, des prévisions et des rapports financiers mensuels.\n- Tu analyses les états financiers et rapproches les comptes du bilan.\n- Tu coordonnes la planification de la liquidité ainsi que les rapprochements interentreprises et le netting.\n- Tu es l’interlocuteur·rice pour les questions relatives aux débiteurs, aux créanciers et aux livres auxiliaires.\n- Tu participes activement au développement de nos processus comptables et de nos contrôles.\n\nCe que tu apportes :\n\n- Formation commerciale avec formation continue en finance et comptabilité (brevet fédéral fédéral) ou une qualification équivalente.\n- 2 à 3 ans d’expérience professionnelle pertinente en finance et en comptabilité.\n- Bonne connaissance des normes comptables suisses et des normes IFRS.\n- Très bonnes connaissances d’Excel et expérience de SAP FI/CO.\n- Parfaite maîtrise de l’allemand (C2) et bonne maîtrise de l’anglais (B2).\n- Une méthode de travail autonome, fiable et rigoureuse.\n- Excellentes qualités de communication, esprit d’équipe et forte orientation client.\n- Des connaissances de TMS IT2 sont un atout.\n\nCe que nous vous proposons\n\n- 25 jours de vacances (hors jours fériés) plus jours de vacances d'ancienneté supplémentaires\n- Solution de prévoyance attractive\n- Programme d'aide aux employés et services de santé\n- Possibilités de stationnement sur place ou contribution aux transports en commun\n- Accès à de nombreux rabais pour les employés\n\nSulzer est un employeur garantissant l'égalité des chances. Nous croyons en la force d’une main-d’œuvre diversifiée et nous nous engageons à offrir un environnement de travail inclusif.\n\nNous sommes fiers d'être reconnus comme l'un des meilleurs employeurs 2026 au Brésil, au Canada, en Chine, en Finlande, en Allemagne, en Irlande, au Mexique, en Suisse, en Afrique du Sud, au Royaume-Uni et aux États-Unis."
-      },
-      "needsRetranslation": true,
-      "location": "Winterthur",
-      "canton": "ZH",
-      "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Accounting-Manager_JR104998",
-      "source": "Sulzer Dedicated Parser (Workday)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:31:47.565Z",
-      "addressLocality": "Winterthur",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Vendite",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Industria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-09",
-      "postedDate": "2026-11-09",
-      "postingDateSource": "reported",
-      "applyUrl": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Accounting-Manager_JR104998",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "2–3 anni di esperienza professionale rilevante in finanza e contabilità",
-          "Buone conoscenze delle norme svizzere di rendicontazione finanziaria e degli IFRS",
-          "Ottime conoscenze di Excel ed esperienza con SAP FI/CO",
-          "Conoscenza fluente del tedesco (C2) e buone conoscenze di inglese (B2)",
-          "Un modo di lavorare autonomo, affidabile e preciso",
-          "Capacità comunicative, spirito di squadra e spiccato orientamento al cliente",
-          "La conoscenza di TMS IT2 è un vantaggio",
-          "2–3 anni di esperienza professionale pertinente nel settore finanziario e contabile."
-        ],
-        "en": [
-          "Commercial training with further education in finance and accounting (federal diploma) or a comparable qualification",
-          "2–3 years of relevant professional experience in finance and accounting",
-          "Good knowledge of Swiss accounting standards and IFRS",
-          "Very good Excel skills and experience with SAP FI/CO",
-          "Fluent German (C2) and good English skills (B2)",
-          "An independent, reliable and meticulous way of working",
-          "Strong communication skills, team spirit and a pronounced customer orientation",
-          "Knowledge of TMS IT2 is a plus"
-        ],
-        "fr": [
-          "2 à 3 ans d'expérience professionnelle pertinente en finance et comptabilité",
-          "Bonnes connaissances des normes suisses de comptabilité et des IFRS",
-          "Excellentes connaissances en Excel et expérience de SAP FI/CO",
-          "Allemand courant (C2) et bonnes connaissances en anglais (B2)",
-          "Une méthode de travail autonome, fiable et soignée",
-          "Sens de la communication, esprit d'équipe et forte orientation client",
-          "La connaissance de TMS IT2 est un atout",
-          "Très bonnes connaissances d’Excel et expérience de SAP FI/CO."
-        ]
-      },
-      "jobReqId": "JR104998",
-      "previousSlugsByLocale": {
-        "de": [
-          "rechnungsfuhrer-sulzer-winterthur",
-          "accounting-manager-sulzer-ch"
-        ],
-        "it": [
-          "accounting-manager-sulzer-ch"
-        ],
-        "en": [
-          "accounting-manager-sulzer-ch"
-        ],
-        "fr": [
-          "accounting-manager-sulzer-ch"
-        ]
-      },
-      "previousSlugs": [
-        "accounting-manager-sulzer-ch",
-        "rechnungsfuhrer-sulzer-winterthur"
-      ],
-      "firstSeenAt": "2026-11-09T09:41:51.032Z",
-      "salaryMin": 117000,
-      "salaryMax": 180000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 180000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8400",
-      "streetAddress": "Winterthur",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:31:47.565Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-15T10:56:39.146Z"
+      "crawlerMissAt": "2026-12-18T22:59:53.417Z"
     }
   ]
 }

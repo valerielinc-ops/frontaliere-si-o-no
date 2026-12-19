@@ -1,3 +1,4 @@
+import { transportErrorKind } from './transient-fetch.mjs';
 import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 /**
  * Hilcona AG (Bell Food Group) job parser.
@@ -310,7 +311,9 @@ export async function fetchHilconaJobUrls(timeoutMs = 15000) {
     const xml = await res.text();
     return parseHilconaSitemapXml(xml);
   } catch (err) {
-    console.warn(`⚠️ Failed to fetch Bell Food Group job sitemap: ${err.message}`);
+    const kind = transportErrorKind(err);
+    const diagnostic = kind === 'other' ? '' : ` [${kind}]`;
+    console.warn(`⚠️ Failed to fetch Bell Food Group job sitemap${diagnostic}: ${err.message}`);
     // A fetch failure is not an empty listing: let the crawler pipeline
     // classify it (connection-level soft exit or HTTP error) instead of
     // publishing a cause-less no-jobs-parsed abort.

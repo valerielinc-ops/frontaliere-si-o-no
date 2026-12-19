@@ -20,17 +20,21 @@
     },
     "slugByLocale": {
       "it": "direttore-nazionale-cuore-strutturale-svizzera-abbott-baar",
-      "en": "country-manager-structural-heart-switzerland-abbott-ch",
+      "en": "country-manager-structural-heart-switzerland-abbott-ch-9bb634a5",
       "de": "country-manager-structure-heart-schweiz-abbott-baar",
       "fr": "directeur-de-pays-c-ur-structurel-suisse-abbott-baar"
     },
     "sector": "Sanità / Dispositivi medici / Farmaceutico",
     "expiredAt": "2026-11-18T09:27:48.920Z",
-    "previousSlugs": [
-      "country-manager-structural-heart-switzerland-abbott-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "country-manager-structural-heart-switzerland-abbott-ch-9bb634a5",
+        "country-manager-structural-heart-switzerland-abbott-ch"
+      ],
+      "de": [
+        "country-manager-structural-heart-switzerland-abbott-ch"
+      ],
+      "fr": [
         "country-manager-structural-heart-switzerland-abbott-ch"
       ]
     },
@@ -45,9 +49,15 @@
     "canton": "ZG",
     "previousSlugCantonByLocale": {
       "it": {
-        "country-manager-structural-heart-switzerland-abbott-ch": "ZG"
+        "country-manager-structural-heart-switzerland-abbott-ch-9bb634a5": "ZG"
+      },
+      "en": {
+        "country-manager-structural-heart-switzerland-abbott-ch-9bb634a5": "ZG"
       }
-    }
+    },
+    "previousSlugs": [
+      "country-manager-structural-heart-switzerland-abbott-ch"
+    ]
   },
   {
     "slug": "territorio-manager-laao-abbott-baar",

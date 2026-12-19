@@ -78,7 +78,7 @@ jobs:
       CRAWLER_GENERATION_TOKEN: ${{ inputs.generation_token || format('{0}-{1}', github.run_id, github.run_attempt) }}
       CRAWLER_GENERATION_RECEIPT_DIR: crawler-generation/receipts
       CRAWLER_GROUP_COMMIT_DIR: crawler-generation/commit-batch
-      CRAWLER_GROUP_MAX_PARALLEL: "4"
+      CRAWLER_GROUP_MAX_PARALLEL: "3"
       AI_CACHE_PATH: .cache/jobs-ai-cache.json
     steps:
       - name: Checkout
@@ -376,7 +376,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='rehab-basel'
-          export CRAWLER_LAUNCH_MINUTES=182 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=182 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='rehab-basel.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='rehab-basel.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -482,7 +482,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='luks'
-          export CRAWLER_LAUNCH_MINUTES=153 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=153 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='luks.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='luks.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -588,7 +588,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='swiss-re'
-          export CRAWLER_LAUNCH_MINUTES=131 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=131 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='swiss-re.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='swiss-re.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -694,7 +694,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='spitex-ch'
-          export CRAWLER_LAUNCH_MINUTES=124 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=124 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='spitex-ch.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='spitex-ch.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -800,7 +800,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='pictet'
-          export CRAWLER_LAUNCH_MINUTES=116 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=116 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='pictet.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='pictet.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -906,7 +906,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='nord-anglia'
-          export CRAWLER_LAUNCH_MINUTES=109 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=109 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='nord-anglia.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='nord-anglia.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -1012,7 +1012,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='spital-thurgau'
-          export CRAWLER_LAUNCH_MINUTES=102 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=102 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='spital-thurgau.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='spital-thurgau.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -1119,7 +1119,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='klinik-siloah'
-          export CRAWLER_LAUNCH_MINUTES=98 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=98 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='klinik-siloah.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='klinik-siloah.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -1225,7 +1225,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='tecan'
-          export CRAWLER_LAUNCH_MINUTES=91 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=91 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='tecan.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='tecan.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -1331,7 +1331,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='novelis'
-          export CRAWLER_LAUNCH_MINUTES=82 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=82 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='novelis.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='novelis.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -1437,7 +1437,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='hornbach'
-          export CRAWLER_LAUNCH_MINUTES=76 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=76 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='hornbach.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='hornbach.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -1543,7 +1543,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='michel-gruppe'
-          export CRAWLER_LAUNCH_MINUTES=74 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=74 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='michel-gruppe-ag.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='michel-gruppe-ag.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -1649,7 +1649,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='jysk'
-          export CRAWLER_LAUNCH_MINUTES=59 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=59 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='jysk.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='jysk.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -1755,7 +1755,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='hess-carrosserie'
-          export CRAWLER_LAUNCH_MINUTES=50 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=50 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='hess-carrosserie.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='hess-carrosserie.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -1861,7 +1861,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='hilcona'
-          export CRAWLER_LAUNCH_MINUTES=45 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=45 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='hilcona.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='hilcona.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -1967,7 +1967,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='msc-cargo'
-          export CRAWLER_LAUNCH_MINUTES=38 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=38 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='msc-cargo.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='msc-cargo.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -2073,7 +2073,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='crr-suva-sion'
-          export CRAWLER_LAUNCH_MINUTES=32 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=32 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='crr-suva-sion.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='crr-suva-sion.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -2179,7 +2179,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='clienia-ag'
-          export CRAWLER_LAUNCH_MINUTES=30 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=30 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='clienia-ag.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='clienia-ag.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -2286,7 +2286,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='igs-bern'
-          export CRAWLER_LAUNCH_MINUTES=30 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=30 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='igs-bern.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='igs-bern.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -2392,7 +2392,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='axpo'
-          export CRAWLER_LAUNCH_MINUTES=30 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=30 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='axpo-group.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='axpo-group.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -2498,7 +2498,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='ardentis'
-          export CRAWLER_LAUNCH_MINUTES=30 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=30 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='ardentis.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='ardentis.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -2604,7 +2604,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='amag'
-          export CRAWLER_LAUNCH_MINUTES=30 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=30 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='amag-group.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='amag-group.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -2710,7 +2710,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='a-plus-plus-group'
-          export CRAWLER_LAUNCH_MINUTES=30 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=30 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='a-group.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='a-group.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -2816,7 +2816,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='stellenpartner'
-          export CRAWLER_LAUNCH_MINUTES=74 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=74 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='stellenpartner.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='stellenpartner.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -2922,7 +2922,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='apply'
-          export CRAWLER_LAUNCH_MINUTES=74 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=74 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='apply.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='apply.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -3028,7 +3028,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='see-spital'
-          export CRAWLER_LAUNCH_MINUTES=106 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=106 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='see-spital.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='see-spital.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -3134,7 +3134,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='bls'
-          export CRAWLER_LAUNCH_MINUTES=30 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=30 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='bls.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='bls.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -3240,7 +3240,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='cnp'
-          export CRAWLER_LAUNCH_MINUTES=30 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=30 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='cnp.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='cnp.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -3346,7 +3346,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='tpl-lugano'
-          export CRAWLER_LAUNCH_MINUTES=67 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=67 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='tpl-lugano.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='tpl-lugano.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -3452,7 +3452,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='ch'
-          export CRAWLER_LAUNCH_MINUTES=74 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=74 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='ch.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='ch.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -3558,7 +3558,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='stiftung-ilgenhalde'
-          export CRAWLER_LAUNCH_MINUTES=74 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=74 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='stiftung-ilgenhalde.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='stiftung-ilgenhalde.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then
@@ -3664,7 +3664,7 @@ jobs:
           fi
           exit 0' > "$script_path"
           export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='heitzmann-ch'
-          export CRAWLER_LAUNCH_MINUTES=74 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_MINUTES=74 CRAWLER_LAUNCH_PARALLEL=3
           export CRAWLER_LAUNCH_WATCHDOG_FILE='heitzmann-ch.watchdog'
           export CRAWLER_LAUNCH_CRAWL_EXIT='heitzmann-ch.crawl-exit'
           if command -v setsid >/dev/null 2>&1; then

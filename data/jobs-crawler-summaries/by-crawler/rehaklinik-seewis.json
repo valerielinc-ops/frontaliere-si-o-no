@@ -1,10 +1,10 @@
 {
   "key": "rehaklinik-seewis",
   "label": "Kurhaus",
-  "generatedAt": "2026-12-15T22:17:32.184Z",
+  "generatedAt": "2026-12-18T23:17:21.501Z",
   "total": 3,
-  "discovered": 2,
-  "parsed": 2,
+  "discovered": 3,
+  "parsed": 3,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "rehaklinik-seewis",
@@ -12,11 +12,15 @@
       "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/"
     ],
     "phase": "detail",
-    "pages": 3,
+    "pages": 4,
     "httpStatuses": [
       {
         "status": 200,
         "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2592033-psychotherapeutin-a-50?name=%C3%84rzteschaft"
       },
       {
         "status": 200,
@@ -36,25 +40,70 @@
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "written": 3,
-  "detailCandidates": 2,
+  "detailCandidates": 3,
   "detailGone": 0,
   "detailRejected": 0,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 0,
-  "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 13529,
-  "avgDurationMs": 13529,
+  "newCount": 1,
+  "updatedCount": 1,
+  "removedCount": 1,
+  "unchangedCount": 1,
+  "durationMs": 77310,
+  "avgDurationMs": 77310,
   "durationHistory": [
-    13529
+    77310
   ],
-  "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "newJobs": [
+    {
+      "id": "rehaklinik-seewis-ccb9d39af5bd",
+      "slug": "psychotherapeutin-a-50-kurhaus-dussnang",
+      "company": "Kurhaus",
+      "companyKey": "rehaklinik-seewis",
+      "companyDomain": "vitrea-gesundheit.ch",
+      "title": "PsychotherapeutIn (a) 50%",
+      "location": "Dussnang",
+      "canton": "TG",
+      "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2592033-psychotherapeutin-a-50?name=%C3%84rzteschaft",
+      "source": "Kurhaus Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-18T23:16:07.219Z",
+      "addressLocality": "Dussnang",
+      "addressRegion": "TG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8374",
+      "streetAddress": "Dussnang",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18",
+      "postedDate": "2026-12-18",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2592033-psychotherapeutin-a-50?name=%C3%84rzteschaft",
+      "needsRetranslation": true,
+      "salaryMin": 28800,
+      "salaryMax": 43500,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T23:16:07.219Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-18T23:16:07.219Z",
+      "_qualityScore": 88,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 16,
+        "completeness": 25
+      }
+    }
+  ],
+  "updatedJobs": [
     {
       "id": "rehaklinik-seewis-3893d44b24a8",
       "slug": "psichiatria-psicosomatica-del-medico-senior-a-60-100-kurhaus-seewis-im-prattigau",
@@ -67,7 +116,7 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2087506-oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T22:17:18.610Z",
+      "crawledAt": "2026-12-18T23:16:07.252Z",
       "addressLocality": "Seewis im Prättigau",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -90,7 +139,7 @@
       "salaryMax": 120000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T22:17:18.610Z",
+      "validThrough": "2027-01-17T23:16:07.252Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -99,52 +148,9 @@
         "translation": 25,
         "completeness": 25
       }
-    },
-    {
-      "id": "rehaklinik-seewis-e3e5d3fe5aab",
-      "slug": "psicologo-psicologo-a-80-100-kurhaus-seewis-im-prattigau-e4d225b469",
-      "company": "Kurhaus",
-      "companyKey": "rehaklinik-seewis",
-      "companyDomain": "vitrea-gesundheit.ch",
-      "title": "Psychologe / Psychologin (a) 60-100%",
-      "location": "Seewis im Prättigau",
-      "canton": "GR",
-      "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2586325-psychologe-psychologin-a-60-100?name=%C3%84rzteschaft",
-      "source": "Kurhaus Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-15T22:17:18.603Z",
-      "addressLocality": "Seewis im Prättigau",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "7212",
-      "streetAddress": "Seewis im Prättigau",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-12",
-      "postedDate": "2026-11-12",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2586325-psychologe-psychologin-a-60-100?name=%C3%84rzteschaft",
-      "firstSeenAt": "2026-10-11T09:42:52.841Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
-      "salarySource": "estimated",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:17:18.603Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 25
-      }
-    },
+    }
+  ],
+  "removedJobs": [
     {
       "id": "rehaklinik-seewis-8079a59da204",
       "slug": "medico-caposervizio-medica-caposervizio-a-con-funzione-speciale-per-ortopedia-e-traumatologia-80-100-kurhaus-dussnang",
@@ -193,5 +199,52 @@
       }
     }
   ],
-  "codeCommit": "f206a13971345c99364e5ce48bd4e046d2478571"
+  "unchangedJobs": [
+    {
+      "id": "rehaklinik-seewis-e3e5d3fe5aab",
+      "slug": "psicologo-psicologo-a-80-100-kurhaus-seewis-im-prattigau-e4d225b469",
+      "company": "Kurhaus",
+      "companyKey": "rehaklinik-seewis",
+      "companyDomain": "vitrea-gesundheit.ch",
+      "title": "Psychologe / Psychologin (a) 60-100%",
+      "location": "Seewis im Prättigau",
+      "canton": "GR",
+      "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2586325-psychologe-psychologin-a-60-100?name=%C3%84rzteschaft",
+      "source": "Kurhaus Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-18T23:16:07.249Z",
+      "addressLocality": "Seewis im Prättigau",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7212",
+      "streetAddress": "Seewis im Prättigau",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-12",
+      "postedDate": "2026-11-12",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2586325-psychologe-psychologin-a-60-100?name=%C3%84rzteschaft",
+      "firstSeenAt": "2026-10-11T09:42:52.841Z",
+      "salaryMin": 57500,
+      "salaryMax": 87000,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-10T23:16:07.249Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 97,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 25
+      }
+    }
+  ],
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }

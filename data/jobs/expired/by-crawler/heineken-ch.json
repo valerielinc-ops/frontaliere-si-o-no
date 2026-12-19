@@ -769,7 +769,6 @@
         "chauffeur-kat-c-e-heineken-ch-luzern",
         "chauffeur-cat-c-e-heineken-switzerland-luzern",
         "bezeichnung-chauffeur-c-e-heineken-ch-content-width-device-width",
-        "title-chauffeur-kat-c-e-heineken-ch-ungsvolle-aufgabe-erfolgreich-zu-erfullen",
         "chauffeur-c-e-heineken-switzerland-warum-zu-uns",
         "chauffeur-c-e-heineken-switzerland-luzern",
         "chauffeur-c-e-heineken-switzerland-ungsvolle-aufgabe-erfolgreich-zu-erfullen",
@@ -785,7 +784,8 @@
         "driver-c-e-heineken-switzerland-warum-zu-uns",
         "driver-c-e-heineken-switzerland-luzern",
         "driver-c-e-heineken-switzerland-ungsvolle-aufgabe-erfolgreich-zu-erfullen",
-        "title-chauffeur-kat-c-e-heineken-ch-warum-zu-uns"
+        "title-chauffeur-kat-c-e-heineken-ch-warum-zu-uns",
+        "title-chauffeur-kat-c-e-heineken-ch-ungsvolle-aufgabe-erfolgreich-zu-erfullen"
       ],
       "de": [
         "chauffeur-kat-c-e-heineken-ch-luzern-f26a937a",
@@ -843,7 +843,6 @@
         "chauffeur-kat-c-e-heineken-ch-luzern-da01ff99",
         "chauffeur-kat-c-e-heineken-ch-luzern-93f1893f",
         "chauffeur-kat-c-e-heineken-ch-luzern-0bfab1f7",
-        "title-chauffeur-kat-c-e-heineken-ch-ungsvolle-aufgabe-erfolgreich-zu-erfullen",
         "chauffeur-c-e-heineken-switzerland-warum-zu-uns",
         "chauffeur-c-e-heineken-switzerland-luzern",
         "chauffeur-c-e-heineken-switzerland-ungsvolle-aufgabe-erfolgreich-zu-erfullen",
@@ -860,6 +859,7 @@
         "driver-c-e-heineken-switzerland-luzern",
         "driver-c-e-heineken-switzerland-ungsvolle-aufgabe-erfolgreich-zu-erfullen",
         "title-chauffeur-kat-c-e-heineken-ch-warum-zu-uns",
+        "title-chauffeur-kat-c-e-heineken-ch-ungsvolle-aufgabe-erfolgreich-zu-erfullen",
         "chauffeur-kat-c-e-heineken-ch-luzern"
       ],
       "fr": [
@@ -882,7 +882,6 @@
         "driver-cat-c-e-heineken-switzerland-luzern",
         "chauffeur-kat-c-e-heineken-ch-luzern",
         "bezeichnung-chauffeur-c-e-heineken-ch-content-width-device-width",
-        "title-chauffeur-kat-c-e-heineken-ch-ungsvolle-aufgabe-erfolgreich-zu-erfullen",
         "chauffeur-c-e-heineken-switzerland-warum-zu-uns",
         "chauffeur-c-e-heineken-switzerland-luzern",
         "chauffeur-c-e-heineken-switzerland-ungsvolle-aufgabe-erfolgreich-zu-erfullen",
@@ -898,7 +897,8 @@
         "driver-c-e-heineken-switzerland-warum-zu-uns",
         "driver-c-e-heineken-switzerland-luzern",
         "driver-c-e-heineken-switzerland-ungsvolle-aufgabe-erfolgreich-zu-erfullen",
-        "title-chauffeur-kat-c-e-heineken-ch-warum-zu-uns"
+        "title-chauffeur-kat-c-e-heineken-ch-warum-zu-uns",
+        "title-chauffeur-kat-c-e-heineken-ch-ungsvolle-aufgabe-erfolgreich-zu-erfullen"
       ]
     },
     "postalCode": "6003",
@@ -1791,7 +1791,8 @@
       "chauffeur-c-e-heineken-switzerland-fahrweid",
       "autista-c-e-heineken-switzerland-fahrweid",
       "driver-c-e-heineken-switzerland-fahrweid",
-      "conducteur-de-categorie-c-e-heineken-switzerland-fahrweid"
+      "conducteur-de-categorie-c-e-heineken-switzerland-fahrweid",
+      "pilote-c-e-heineken-switzerland-fahrweid"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1808,7 +1809,9 @@
       ],
       "fr": [
         "conducteur-de-categorie-c-e-heineken-switzerland-fahrweid",
-        "c-c-e-heineken-switzerland-fahrweid"
+        "c-c-e-heineken-switzerland-fahrweid",
+        "pilote-c-e-heineken-switzerland-fahrweid",
+        "chauffeur-c-e-heineken-switzerland-fahrweid"
       ]
     },
     "postalCode": "7000",
@@ -1830,7 +1833,9 @@
       },
       "fr": {
         "conducteur-de-categorie-c-e-heineken-switzerland-fahrweid": "GR",
-        "c-c-e-heineken-switzerland-fahrweid": "GR"
+        "c-c-e-heineken-switzerland-fahrweid": "GR",
+        "pilote-c-e-heineken-switzerland-fahrweid": "GR",
+        "chauffeur-c-e-heineken-switzerland-fahrweid": "GR"
       }
     }
   },

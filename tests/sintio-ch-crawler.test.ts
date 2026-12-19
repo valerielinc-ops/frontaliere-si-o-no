@@ -33,13 +33,13 @@ describe('Sintio crawler parser', () => {
       'Nous n’avons aucun poste à pourvoir pour le moment',
     ]);
     expect(spec.authoritativeEmptyData).toEqual({
-      scriptId: '__NEXT_DATA__',
-      companyPath: 'props.pageProps.pageData.company.domain',
+      scriptId: 'island-page-data',
+      companyPath: 'pageData.company.domain',
       companyValue: 'sintio',
-      itemsPath: 'props.pageProps.pageData.jobs.items',
-      totalPath: 'props.pageProps.pageData.jobs.pagination.total',
-      pageCountPath: 'props.pageProps.pageData.jobs.pagination.pageCount',
-      markerPath: 'props.pageProps.messages',
+      itemsPath: 'pageData.jobs.items',
+      totalPath: 'pageData.jobs.pagination.total',
+      pageCountPath: 'pageData.jobs.pagination.pageCount',
+      markerPath: 'intl.messages',
     });
     expect(templateToRegex(spec.detailTemplate).test(
       '/companies/sintio/another-current-vacancy',

@@ -7292,6 +7292,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  };
 
  const buildJobPath = (jobOrSlug?: JobListing | string) => {
+ if (isSpontaneousJob(jobOrSlug)) return window.location.pathname;
  const localizedSlug =
  typeof jobOrSlug === 'string'
  ? String(jobOrSlug || '').trim()
@@ -7766,7 +7767,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  // Reading the public description never scrolls to or activates the auth gate.
  const openDetail = useCallback((job: JobListing, preserveJourney = false) => {
-  if (!authResolved) return;
+  if (!authResolved || isSpontaneousJob(job)) return;
  if (!preserveJourney) Analytics.trackJobApplicationStep({ jobId: String(job.id), jobSlug: job.slugByLocale?.it || job.slug || '', employerKey: job.companyKey || undefined }, 'list_select');
  // Public description first; sign-in is required only to continue to application.
  savedListState.current = { page, scrollY: window.scrollY, query: searchQuery.trim() };
@@ -9019,7 +9020,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // allowed to open; otherwise the list has no offer mount and the click looks
  // like a dead CTA.
  useEffect(() => {
-  if (!assistedApplicationJob || isJobDetailView || !authResolved) return;
+  if (!assistedApplicationJob || isSpontaneousJob(assistedApplicationJob) || isJobDetailView || !authResolved) return;
   openDetail(assistedApplicationJob, true);
  }, [assistedApplicationJob, authResolved, isJobDetailView]);
 
@@ -13067,10 +13068,16 @@ const JobBoard: React.FC<JobBoardProps> = ({
  )}
  </div>
 
- {/* «Candidature spontanee»: a filter off by default, apart from the job list (they are not openings). */}
+ {/* Wait for auth before consuming the one-time handoff: App keys JobBoard by user ID. */}
  {(spontaneousApplicationsEnabled || hasSpontaneousEntry) && !companySlugFilter && (
  <Suspense fallback={null}>
- <SpontaneousChannelsSection mode="search" query={searchQuery} offerAvailable={spontaneousOfferAvailable} offerReady={assistedApplicationVariantReady} onApply={handleSpontaneousApply} />
+ <SpontaneousChannelsSection
+ mode="search"
+ query={searchQuery}
+ offerAvailable={spontaneousOfferAvailable}
+ offerReady={authResolved && !newsletterAutologinInFlight && assistedApplicationVariantReady}
+ onApply={handleSpontaneousApply}
+ />
  </Suspense>
  )}
  {spontaneousOfferJsx}

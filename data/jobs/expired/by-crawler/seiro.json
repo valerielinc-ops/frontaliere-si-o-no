@@ -3009,17 +3009,24 @@
     "expiredAt": "2026-11-07T21:22:41.161Z",
     "previousSlugs": [
       "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-reichenburg-schwyz-seiro",
-      "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg"
+      "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg",
+      "medico-senior-medicina-della-famiglia-medico-senior-reichenburg-seiro-seiro-gmbh-reichenburg"
     ],
     "previousSlugsByLocale": {
       "it": [
         "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-reichenburg-schwyz-seiro",
-        "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg"
+        "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg",
+        "medico-senior-medicina-della-famiglia-medico-senior-reichenburg-seiro-seiro-gmbh-reichenburg"
       ],
       "en": [
-        "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg"
+        "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg",
+        "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-reichenburg-schwyz-seiro"
       ],
       "fr": [
+        "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg",
+        "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-reichenburg-schwyz-seiro"
+      ],
+      "de": [
         "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg"
       ]
     },
@@ -3030,7 +3037,21 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://seiro.ch/jobs/leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-4379-b",
-    "firstSeenAt": "2026-10-23T21:27:38.322Z"
+    "firstSeenAt": "2026-10-23T21:27:38.322Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "medico-senior-medicina-della-famiglia-medico-senior-reichenburg-seiro-seiro-gmbh-reichenburg": "SZ"
+      },
+      "en": {
+        "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-reichenburg-schwyz-seiro": "SZ"
+      },
+      "de": {
+        "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg": "SZ"
+      },
+      "fr": {
+        "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-reichenburg-schwyz-seiro": "SZ"
+      }
+    }
   },
   {
     "slug": "medico-specialista-medicina-familiare-specialistica-wolfhausen-zh-seiro-seiro-gmbh-bubikon-zurich",
@@ -3062,13 +3083,15 @@
     "previousSlugs": [
       "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-bubikon-zurich-seiro-ch",
       "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon",
-      "medico-specialista-medicina-familiare-specialistica-wolfhausen-zh-seiro-seiro-gmbh-bubikon"
+      "medico-specialista-medicina-familiare-specialistica-wolfhausen-zh-seiro-seiro-gmbh-bubikon",
+      "medico-a-di-medicina-generale-wolfhausen-zh-seiro-seiro-gmbh-bubikon"
     ],
     "previousSlugsByLocale": {
       "it": [
         "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-bubikon-zurich-seiro-ch",
         "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon",
-        "medico-specialista-medicina-familiare-specialistica-wolfhausen-zh-seiro-seiro-gmbh-bubikon"
+        "medico-specialista-medicina-familiare-specialistica-wolfhausen-zh-seiro-seiro-gmbh-bubikon",
+        "medico-a-di-medicina-generale-wolfhausen-zh-seiro-seiro-gmbh-bubikon"
       ],
       "en": [
         "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon",
@@ -3089,7 +3112,8 @@
     "firstSeenAt": "2026-10-23T21:27:38.325Z",
     "previousSlugCantonByLocale": {
       "it": {
-        "medico-specialista-medicina-familiare-specialistica-wolfhausen-zh-seiro-seiro-gmbh-bubikon": "ZH"
+        "medico-specialista-medicina-familiare-specialistica-wolfhausen-zh-seiro-seiro-gmbh-bubikon": "ZH",
+        "medico-a-di-medicina-generale-wolfhausen-zh-seiro-seiro-gmbh-bubikon": "ZH"
       },
       "en": {
         "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-bubikon-zurich-seiro-ch": "ZH"
@@ -3378,13 +3402,15 @@
       "medico-senior-studi-clinici-per-la-psichiatria-clinica-muri-seiro-seiro-gmbh-muri-aargau",
       "medecin-superieur-medecin-superieur-psychiatrie-groupe-pratique-muri-seiro-gmbh-muri-aargau",
       "medico-senior-senior-psychiatry-group-practice-muri-seiro-seiro-gmbh-muri",
-      "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-seiro-gmbh-muri"
+      "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-seiro-gmbh-muri",
+      "medico-senior-studi-clinici-per-la-psichiatria-clinica-muri-seiro-seiro-gmbh-muri"
     ],
     "previousSlugsByLocale": {
       "it": [
         "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch",
         "medico-senior-studi-clinici-per-la-psichiatria-clinica-muri-seiro-seiro-gmbh-muri-aargau",
-        "medico-senior-senior-psychiatry-group-practice-muri-seiro-seiro-gmbh-muri"
+        "medico-senior-senior-psychiatry-group-practice-muri-seiro-seiro-gmbh-muri",
+        "medico-senior-studi-clinici-per-la-psichiatria-clinica-muri-seiro-seiro-gmbh-muri"
       ],
       "en": [
         "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch"
@@ -3407,7 +3433,8 @@
     "firstSeenAt": "2026-10-22T21:24:10.484Z",
     "previousSlugCantonByLocale": {
       "it": {
-        "medico-senior-senior-psychiatry-group-practice-muri-seiro-seiro-gmbh-muri": "AG"
+        "medico-senior-senior-psychiatry-group-practice-muri-seiro-seiro-gmbh-muri": "AG",
+        "medico-senior-studi-clinici-per-la-psichiatria-clinica-muri-seiro-seiro-gmbh-muri": "AG"
       },
       "de": {
         "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-seiro-gmbh-muri": "AG"

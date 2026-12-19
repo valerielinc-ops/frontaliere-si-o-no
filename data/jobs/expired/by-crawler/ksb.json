@@ -696,7 +696,7 @@
     "slugByLocale": {
       "it": "dipl-infermieristica-donna-mann-hf-fh-paediatrics-60-100-kantonsspital-baden-ksb-baden",
       "en": "dipl-nursing-woman-mann-hf-fh-paediatrics-60-100-kantonsspital-baden-ksb-baden",
-      "de": "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch",
+      "de": "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch-85f7517d",
       "fr": "dipl-femmes-allaitantes-en-hf-fh-pediatrie-60-100-kantonsspital-baden-ksb-baden"
     },
     "sector": "Sanità / Ospedali",
@@ -708,6 +708,13 @@
     "previousSlugsByLocale": {
       "it": [
         "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-kantonsspital-baden-ksb-baden",
+        "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch-85f7517d",
+        "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch"
+      ],
+      "en": [
+        "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch"
+      ],
+      "fr": [
         "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch"
       ]
     },
@@ -723,7 +730,10 @@
     "previousSlugCantonByLocale": {
       "it": {
         "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-kantonsspital-baden-ksb-baden": "AG",
-        "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch": "AG"
+        "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch-85f7517d": "AG"
+      },
+      "de": {
+        "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch-85f7517d": "AG"
       }
     }
   },
@@ -860,16 +870,20 @@
       "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden-27cc7419",
       "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden-a44c6706",
       "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden",
-      "biomedizinische-r-analytiker-in-i-a-ksb-ch"
+      "biomedizinische-r-analytiker-in-i-a-ksb-ch",
+      "biomedizinische-r-analytiker-in-i-a-ksb-ch-a4815610",
+      "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden-027426cb"
     ],
     "previousSlugsByLocale": {
       "it": [
         "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden",
         "biomedizinische-r-analytiker-in-i-a-ksb-ch-cd474936",
+        "biomedizinische-r-analytiker-in-i-a-ksb-ch-a4815610",
         "biomedizinische-r-analytiker-in-i-a-ksb-ch"
       ],
       "en": [
-        "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden"
+        "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden",
+        "biomedizinische-r-analytiker-in-i-a-ksb-ch"
       ],
       "de": [
         "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden-43967423",
@@ -913,11 +927,14 @@
         "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden-7a0d3220",
         "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden-27cc7419",
         "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden-a44c6706",
+        "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden-027426cb",
+        "biomedizinische-r-analytiker-in-i-a-ksb-ch-a4815610",
         "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden",
         "biomedizinische-r-analytiker-in-i-a-ksb-ch"
       ],
       "fr": [
-        "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden"
+        "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden",
+        "biomedizinische-r-analytiker-in-i-a-ksb-ch"
       ]
     },
     "postalCode": "5400",
@@ -944,14 +961,14 @@
     "previousSlugCantonByLocale": {
       "it": {
         "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden": "AG",
-        "biomedizinische-r-analytiker-in-i-a-ksb-ch": "AG"
+        "biomedizinische-r-analytiker-in-i-a-ksb-ch-a4815610": "AG"
       },
       "en": {
         "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden": "AG"
       },
       "de": {
-        "biomedizinische-r-analytiker-in-i-a-ksb-ch": "AG",
-        "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden": "AG"
+        "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden-027426cb": "AG",
+        "biomedizinische-r-analytiker-in-i-a-ksb-ch-a4815610": "AG"
       },
       "fr": {
         "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden": "AG"
@@ -4235,7 +4252,7 @@
     }
   },
   {
-    "slug": "radiologiefachfrau-mann-100-kantonsspital-baden-ksb-baden",
+    "slug": "radiologiefachfrau-mann-100-kantonsspital-baden-ksb-baden-8c089457",
     "title": "Radiologiefachfrau_mann 100%",
     "titleByLocale": {
       "it": "Specialista in radiologia_uomo 100%",
@@ -4254,19 +4271,16 @@
       "fr": "Vous aimez travailler avec la technologie moderne et souhaitez apporter votre expertise en radio-oncologie. Vous effectuez des traitements radiologiques exigeants et accompagnez les patients pendant leur traitement. Vous travaillez en étroite collaboration avec une équipe multiprofessionnelle et participez également à de nouvelles méthodes de traitement et à de nouveaux projets. Le poste est disponible à partir du 1er décembre 2026.\n\nLeurs tâches:\n\n• Vous effectuez des techniques modernes d'irradiation telles que IMRT, VMAT, DIBH, SBRT/SRS et IGRT sur la Varian TrueBeam indépendamment et en toute sécurité.\n\n• Vous planifiez et accompagnez les examens d'EC pour vous préparer à la radiothérapie et assurer une mise en oeuvre minutieuse.\n\n• Vous traitez les patients atteints de maladies bénignes en utilisant la technologie orthovolte.\n\n• Vous aidez les patients tout au long du traitement et répondez à leurs besoins individuels.\n\n• Vous travaillez sur des projets innovants et une coopération avec des partenaires extérieurs et apportez votre expérience professionnelle.\n\n• Vous travaillez en étroite collaboration avec les différents groupes professionnels et contribuez à une bonne coopération interdisciplinaire.\n\nVotre profil:\n\n• Vous avez terminé la formation en tant que dipl. Spécialiste en radiologie HF ou formation reconnue équivalente.\n\n• Idéalement, vous apportez de l'expérience en radio-oncologie ou êtes intéressé à vous impliquer dans ce domaine.\n\n• Vous êtes intéressé par les technologies modernes et les nouveaux traitements et aimez développer votre expertise.\n\n• Vous travaillez avec soin, fiabilité et pensez en réseau même dans des processus complexes.\n\n• Vous rencontrez les patients avec empathie et communiquez clairement et compréhensiblement.\n\n• Vous aimez travailler en équipe, prendre des responsabilités et vous engager activement dans le travail quotidien.\n\n• Vous connaissez bien l'allemand et l'anglais.\n\nLeurs avantages:\n\nLe KSB offre plus qu'un lieu de travail passionnant avec de bonnes conditions de travail.\nLa liste complète des prestations est disponible ICI.\n\nFabian Ben Fredj peut répondre aux questions concernant le processus de candidature au numéro de téléphone +41 56 486 12 53."
     },
     "slugByLocale": {
-      "it": "radiologiefachfrau-mann-100-kantonsspital-baden-ksb-baden",
-      "en": "radiology-specialist-man-100-kantonsspital-baden-ksb-baden",
-      "de": "radiologiefachfrau-mann-100-ksb-ch",
-      "fr": "specialiste-de-radiologie-homme-100-kantonsspital-baden-ksb-baden"
+      "it": "radiologiefachfrau-mann-100-kantonsspital-baden-ksb-baden-8c089457",
+      "en": "radiology-specialist-man-100-kantonsspital-baden-ksb-baden-ed4ba329",
+      "de": "radiologiefachfrau-mann-100-ksb-ch-6349ab2c",
+      "fr": "specialiste-de-radiologie-homme-100-kantonsspital-baden-ksb-baden-ec5567c3"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-17T21:29:41.849Z",
-    "previousSlugs": [
-      "radiologiefachfrau-mann-100-ksb-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "radiologiefachfrau-mann-100-ksb-ch"
+        "radiologiefachfrau-mann-100-ksb-ch-6349ab2c"
       ],
       "en": [
         "radiologiefachfrau-mann-100-ksb-ch"
@@ -4281,7 +4295,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://kantonsspitalbaden.wd3.myworkdayjobs.com/en/ksb-careers/job/baden/radiologiefachfrau-mann-100-_r12977",
-    "firstSeenAt": "2026-08-21T21:25:30.426Z"
+    "firstSeenAt": "2026-08-21T21:25:30.426Z",
+    "previousSlugs": [
+      "radiologiefachfrau-mann-100-ksb-ch"
+    ]
   },
   {
     "slug": "dipl-pflegefachfrau-mann-hf-fh-urologisches-ambulatorium-100-kantonsspital-baden-ksb-baden",
@@ -4547,37 +4564,59 @@
       "fr": "Wir suchen Lernende für unsere Lehrstellen als\nFachmann/frau Hotellerie-Hauswirtschaft i.A./ Fachrichtung Hauswirtschaft\n\nDu denkst: Ein Spital ist doch kein Hotel. Nun: Im Gegensatz zum Hotel müssen Patientinnen und Patienten im Spital die meiste Zeit im Bett liegen. Umso mehr hören sie auf deinen guten Rat und freuen sich über deinen professionellen, aufmerksamen Speise- und Getränkeservice.\nWenn alles glänzt, gut aussieht und gut riecht, dann waren du und dein Team im Einsatz. Dank dir ist das ganze Spital mit frischer Wäsche versorgt.\nWährend deiner dreijährigen Lehre blickst du hinter die Kulissen des Spitals: Du arbeitest in der Bettenaufbereitung, der Reinigung, der Wäscherei und der Logistik. Sogar die Küchentür öffnet sich für dich. Dort erfährst du, wie Menüs geplant und zubereitet werden. Auch die Welt der Restaurants lernst du kennen. Überall packst du mit an und bist Teil des Teams. Aber du bleibst nicht im Spital: Zur Vertiefung der einzelnen Bereiche wirst du auch externe Praktika in Hotels und Alterszentren absolvieren. Eine umfassende Ausbildung, bei welcher du deinen Schwerpunkt Hotellerie (Fremdsprache) oder Hauswirtschaft (zubereiten einfacher Speisen) wählen kannst.\n\nDeine Vorteile:\n\nDas KSB bietet mehr als einen spannenden Arbeitsplatz bei guten Arbeitsbedingungen.\nLerne unsere Benefits HIER kennen.\n\nTechnische Fragen betreffend der Einreichung deiner Bewerbung beantwortet dir die HR Berufsbildung unter der Telefonnummer +41 56 486 29 53.\n\nFür fachliche Auskünfte steht dir Tanja Schmid unter der Telefonnummer +41 56 486 23 02 gerne zur Verfügung.\n\nAbout us\n\nThe KSB provides safe and close to home healthcare for more than 300,000 residents in the eastern part of the canton of Argovia. All our clients benefit from high-tech medicine at the highest level. However, at the KSB the most modern technology never replaces direct contact and conversation with our affected clients and patients. We listen to their wishes and concerns.\n\nMore than 2000 employees in seven medical and nursing departments, as well as three administrative departments, care every day for the well-being of our patients. Specialists from various disciplines work closely together in eight interdisciplinary centers. The KSB is not only represented in Baden (capitol of canton Argovia), but also present at several external locations. We keep distances short and communication simple: we are close to our patients."
     },
     "slugByLocale": {
-      "de": "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hotellerie-ksb-ch",
-      "en": "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-kantonsspital-baden-ksb-baden",
-      "fr": "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-kantonsspital-baden-ksb-baden",
+      "de": "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hotellerie-ksb-ch-8c2becc2",
+      "en": "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-kantonsspital-baden-ksb-baden-0ecbe365",
+      "fr": "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-kantonsspital-baden-ksb-baden-0ecbe365",
       "it": "fachmann-frau-hotellerie-hauswirtschaft-i-a-specializzazione-hotellerie-nl99l0"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-07T09:45:58.209Z",
     "previousSlugs": [
+      "fachmann-frau-hotellerie-hauswirtschaft-i-a-specializzazione-hotellerie-nl99ky",
       "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-ksb-ch",
       "professional-woman-hotel-industry-i-a-field-of-expertise-hotel-industry-kantonsspital-baden-ksb-baden",
       "industrie-hoteliere-professionnelle-femme-i-a-domaine-d-expertise-kantonsspital-baden-ksb-baden",
       "fachmann-frau-hotellerie-hauswirtschaft-i-a-specializzazione-hotellerie-kantonsspital-baden-ksb-baden",
-      "fachmann-frau-hotellerie-hauswirtschaft-i-a-specializzazione-hotellerie-nl99ky",
-      "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hotellerie-ksb-ch"
+      "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hotellerie-ksb-ch",
+      "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-ksb-ch-ce061720",
+      "fachmann-frau-hotellerie-hauswirtschaft-i-a-specializzazione-hotellerie-kantonsspital-baden-ksb-baden-019a7ba9",
+      "professional-woman-hotel-industry-i-a-field-of-expertise-hotel-industry-kantonsspital-baden-ksb-baden-d42aef2e",
+      "industrie-hoteliere-professionnelle-femme-i-a-domaine-d-expertise-kantonsspital-baden-ksb-baden-74903bde",
+      "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-kantonsspital-baden-ksb-baden"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-ksb-ch",
+        "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-ksb-ch-ce061720",
         "fachmann-frau-hotellerie-hauswirtschaft-i-a-specializzazione-hotellerie-nl99ky",
+        "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hotellerie-ksb-ch-8c2becc2",
+        "fachmann-frau-hotellerie-hauswirtschaft-i-a-specializzazione-hotellerie-kantonsspital-baden-ksb-baden-019a7ba9",
+        "professional-woman-hotel-industry-i-a-field-of-expertise-hotel-industry-kantonsspital-baden-ksb-baden",
+        "industrie-hoteliere-professionnelle-femme-i-a-domaine-d-expertise-kantonsspital-baden-ksb-baden",
+        "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-ksb-ch",
         "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hotellerie-ksb-ch"
       ],
       "de": [
-        "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-ksb-ch"
+        "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-ksb-ch",
+        "fachmann-frau-hotellerie-hauswirtschaft-i-a-specializzazione-hotellerie-kantonsspital-baden-ksb-baden",
+        "professional-woman-hotel-industry-i-a-field-of-expertise-hotel-industry-kantonsspital-baden-ksb-baden",
+        "industrie-hoteliere-professionnelle-femme-i-a-domaine-d-expertise-kantonsspital-baden-ksb-baden"
       ],
       "en": [
+        "professional-woman-hotel-industry-i-a-field-of-expertise-hotel-industry-kantonsspital-baden-ksb-baden-d42aef2e",
+        "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hotellerie-ksb-ch",
+        "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-ksb-ch",
+        "fachmann-frau-hotellerie-hauswirtschaft-i-a-specializzazione-hotellerie-kantonsspital-baden-ksb-baden",
+        "industrie-hoteliere-professionnelle-femme-i-a-domaine-d-expertise-kantonsspital-baden-ksb-baden",
         "professional-woman-hotel-industry-i-a-field-of-expertise-hotel-industry-kantonsspital-baden-ksb-baden",
-        "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hotellerie-ksb-ch"
+        "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-kantonsspital-baden-ksb-baden"
       ],
       "fr": [
-        "industrie-hoteliere-professionnelle-femme-i-a-domaine-d-expertise-kantonsspital-baden-ksb-baden",
-        "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hotellerie-ksb-ch"
+        "industrie-hoteliere-professionnelle-femme-i-a-domaine-d-expertise-kantonsspital-baden-ksb-baden-74903bde",
+        "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hotellerie-ksb-ch",
+        "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-ksb-ch",
+        "fachmann-frau-hotellerie-hauswirtschaft-i-a-specializzazione-hotellerie-kantonsspital-baden-ksb-baden",
+        "professional-woman-hotel-industry-i-a-field-of-expertise-hotel-industry-kantonsspital-baden-ksb-baden",
+        "industrie-hoteliere-professionnelle-femme-i-a-domaine-d-expertise-kantonsspital-baden-ksb-baden"
       ]
     },
     "postalCode": "5400",
@@ -6426,7 +6465,7 @@
     "salaryPeriod": "YEAR"
   },
   {
-    "slug": "fisioterapista-in-centro-fisioterapico-limmatfeld-50-100-kantonsspital-baden-ksb-dietikon",
+    "slug": "fisioterapista-in-centro-fisioterapico-limmatfeld-50-100-kantonsspital-baden-ksb-dietikon-f674c0ab",
     "title": "Physiotherapeut_in Physiozentrum Limmatfeld 50-100%",
     "titleByLocale": {
       "it": "Fisioterapista in Centro Fisioterapico Limmatfeld 50-100%",
@@ -6445,18 +6484,18 @@
       "fr": "Vous travaillez au Physiozentrum Limmatfeld à Dietikon, une succursale de l'hôpital cantonal de Baden. La clinique externe moderne est située au centre, à proximité de la gare, et est facilement accessible, aussi bien en transports en commun qu'en voiture. Vous pouvez vous attendre à une équipe engagée et diversifiée sur le plan professionnel, qui se soutient mutuellement et se développe ensemble. Chez nous, vous ne planifiez pas votre vie professionnelle quotidienne seul, mais en équipe : les horaires de travail et les congés sont coordonnés et vous offrent une grande flexibilité dans votre vie quotidienne. Dans le même temps, vous pouvez vous développer professionnellement et façonner activement vos domaines d’intervention. Le poste est disponible immédiatement ou sur rendez-vous. Vos tâches :\n• Vous vous occupez de patients de manière indépendante dans différents domaines spécialisés.\n• Vous travaillez avec les abonnés et les patients dans le domaine de la formation.\n• Vous prenez en charge l'encadrement dans la salle de formation.\n• Vous travaillez de manière interdisciplinaire avec d'autres départements.\n• Vous participerez au développement ultérieur de l'offre et définirez vos propres priorités professionnelles. Votre profil :\n• Vous avez suivi une formation de kinésithérapeute (reconnaissance SRK ou en cours de clarification).\n• Vous êtes intéressé par la physiothérapie active, la formation et l'accompagnement.\n• Vous souhaitez évoluer professionnellement et faire preuve d'initiative.\n• Vous travaillez de manière autonome et appréciez en même temps faire partie d'une équipe.\n• Vous valorisez la collaboration interdisciplinaire. Vos avantages : La KSB offre bien plus qu'un lieu de travail passionnant avec de bonnes conditions de travail. L’aperçu complet des avantages peut être trouvé ICI. Bianca Brunner se fera un plaisir de répondre à toutes vos questions sur le processus de candidature au 41 56 486 12 28."
     },
     "slugByLocale": {
-      "it": "fisioterapista-in-centro-fisioterapico-limmatfeld-50-100-kantonsspital-baden-ksb-dietikon",
-      "en": "physiotherapeut-in-physiozentrum-limmatfeld-50-100-ksb-ch",
-      "de": "physiotherapeut-in-physiozentrum-limmatfeld-50-100-ksb-ch",
-      "fr": "physiotherapeute-au-centre-de-physiotherapie-limmatfeld-50-100-kantonsspital-baden-ksb-dietikon"
+      "it": "fisioterapista-in-centro-fisioterapico-limmatfeld-50-100-kantonsspital-baden-ksb-dietikon-f674c0ab",
+      "en": "physiotherapeut-in-physiozentrum-limmatfeld-50-100-ksb-ch-93c0b07a",
+      "de": "physiotherapeut-in-physiozentrum-limmatfeld-50-100-ksb-ch-93c0b07a",
+      "fr": "physiotherapeute-au-centre-de-physiotherapie-limmatfeld-50-100-kantonsspital-baden-ksb-dietikon-e2d17d6d"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-08-25T10:04:35.481Z",
-    "previousSlugs": [
-      "physiotherapeut-in-physiozentrum-limmatfeld-50-100-ksb-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "physiotherapeut-in-physiozentrum-limmatfeld-50-100-ksb-ch-93c0b07a"
+      ],
+      "fr": [
         "physiotherapeut-in-physiozentrum-limmatfeld-50-100-ksb-ch"
       ]
     },
@@ -6466,7 +6505,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://kantonsspitalbaden.wd3.myworkdayjobs.com/en/ksb-careers/job/dietikon/physiotherapeut-in-physiozentrum-limmatfeld-50-100-_r11641",
-    "firstSeenAt": "2026-09-19T23:07:58.302Z"
+    "firstSeenAt": "2026-09-19T23:07:58.302Z",
+    "previousSlugs": [
+      "physiotherapeut-in-physiozentrum-limmatfeld-50-100-ksb-ch"
+    ]
   },
   {
     "slug": "interno-nella-gestione-del-dipartimento-40-60-6-mesi-limitati-kantonsspital-baden-ksb-baden",

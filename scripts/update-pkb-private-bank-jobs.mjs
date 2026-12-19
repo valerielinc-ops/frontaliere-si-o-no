@@ -19,7 +19,6 @@ import { fileURLToPath } from 'node:url';
 import { safeLocationToken } from './lib/safe-location-token.mjs';
 import { printPublishedJobUrls, writeJobsSummary, snapshotJobSlugs, computeCrawlDiff, printCrawlChangeSummary, writeCrawlChangeSummaryToGH, setCrawlerStartTime, getCrawlerElapsedMs } from './jobs-url-helper.mjs';
 import {
-  writeJobsCrawlerSlice,
   writeJobsCrawlerSliceVerified,
   writeSummaryCrawlerSlice,
   registerCrawlerSummaryGuard,
@@ -40,12 +39,12 @@ import {
   PKB_KEY,
   COMPANY_NAME,
   COMPANY_DOMAIN,
+  extractPkbJobId,
   dropPkbFabricatedText,
 } from './lib/pkb-private-bank-job-parser.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
-import { archiveRemovedJobsToSlice } from './lib/expired-jobs-archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -103,51 +102,107 @@ async function fetchAndParsePkbJobs(summaryCounts = null) {
     fetchOutcome,
     authoritativeEmptySnapshot,
     authoritativeEmptyEvidence,
+    declaredTotal,
+    coverageComplete,
+    coverage,
   } = await fetchPkbJobUrls({ timeoutMs });
   if (summaryCounts) {
     summaryCounts.discovered = listingJobs.length;
     summaryCounts.lastFetchOutcome = fetchOutcome;
     summaryCounts.authoritativeEmptySnapshot = authoritativeEmptySnapshot === true;
     summaryCounts.authoritativeEmptyEvidence = authoritativeEmptyEvidence || null;
+    summaryCounts.sourceCoverage = coverage;
   }
-  console.log(`  📦 Listing pages: ${succeeded}/${attempted} fetched, ${listingJobs.length} job link(s) found`);
-  if (listingJobs.length === 0) {
+  console.log(
+    `  📦 Arca24 coverage: pages=${succeeded}/${attempted}, declared=${declaredTotal ?? 'unknown'}, ` +
+    `urls=${coverage?.uniqueUrls ?? listingJobs.length}, ids=${coverage?.uniqueIds ?? 0}, complete=${coverageComplete}`,
+  );
+  if (!coverageComplete) {
     if (summaryCounts) {
       summaryCounts.parsed = 0;
-      summaryCounts.abortKind = authoritativeEmptySnapshot
-        ? null
-        : failed > 0
-          ? abortKindForFetchOutcome(fetchOutcome) ?? 'connection-level-fetch'
-          : 'no-jobs-parsed';
+      summaryCounts.abortKind = failed > 0
+        ? abortKindForFetchOutcome(fetchOutcome) ?? 'connection-level-fetch'
+        : 'incomplete-source-coverage';
     }
-    console.log(`⚠️ No listing jobs found (${fetchOutcome}). Keeping existing PKB jobs unchanged.`);
+    throw new Error(
+      `PKB Arca24 listing coverage is incomplete (${coverage?.reasons?.join(', ') || fetchOutcome}); ` +
+      'refusing to merge or publish the partial snapshot.',
+    );
+  }
+  if (authoritativeEmptySnapshot) {
+    if (summaryCounts) {
+      summaryCounts.parsed = 0;
+      summaryCounts.abortKind = null;
+      summaryCounts.sourceCoverage = {
+        ...coverage,
+        detailsParsed: 0,
+        detailsBuilt: 0,
+        complete: true,
+      };
+    }
     return [];
   }
 
   const parsedJobs = [];
+  let parsedDetailCount = 0;
+  const detailFailures = [];
+  const builtIds = new Set();
   for (const listingJob of listingJobs) {
     // eslint-disable-next-line no-await-in-loop
     const detail = await fetchPkbDetailPage(listingJob.url, { timeoutMs });
-    const merged = detail || {
-      title: listingJob.title,
-      location: listingJob.location,
-      url: listingJob.url,
-      description: listingJob.snippet,
-    };
-    const job = buildPkbJob(listingJob.url, merged);
-    if (!job) continue;
+    if (!detail) {
+      detailFailures.push(listingJob.url);
+      console.warn(`  ⚠️ PKB detail did not parse: ${listingJob.url}`);
+      continue;
+    }
+    parsedDetailCount += 1;
+    if (!listingJob.id || detail.sourceId !== listingJob.id) {
+      detailFailures.push(listingJob.url);
+      console.warn(
+        `  ⚠️ PKB detail identity mismatch `
+        + `(requested=${listingJob.id || 'missing'}, attested=${detail.sourceId || 'missing'}): ${listingJob.url}`,
+      );
+      continue;
+    }
+    const job = buildPkbJob(listingJob.url, detail);
+    const jobId = job ? extractPkbJobId(job.url) : '';
+    if (!job || jobId !== listingJob.id || builtIds.has(jobId)) {
+      detailFailures.push(listingJob.url);
+      console.warn(`  ⚠️ PKB detail did not build with source ID ${listingJob.id}: ${listingJob.url}`);
+      continue;
+    }
+    builtIds.add(jobId);
     job.sourceLang = detectLang(job.description || job.title, 'it');
     job.crawledAt = new Date().toISOString();
     parsedJobs.push(job);
     console.log(`  ✅ ${job.title} — ${job.location} (${job.canton})`);
   }
   console.log(`✅ Parsed ${COMPANY_NAME} jobs: ${parsedJobs.length}`);
+  const sourceCoverage = {
+    ...coverage,
+    detailsParsed: parsedDetailCount,
+    detailsBuilt: parsedJobs.length,
+    complete: detailFailures.length === 0
+      && parsedDetailCount === declaredTotal
+      && parsedJobs.length === declaredTotal
+      && builtIds.size === declaredTotal,
+    reasons: [...(coverage?.reasons || [])],
+  };
+  if (detailFailures.length > 0) sourceCoverage.reasons.push('detail-parse-or-build-failed');
+  if (!sourceCoverage.complete && !sourceCoverage.reasons.includes('detail-count-mismatch')) {
+    sourceCoverage.reasons.push('detail-count-mismatch');
+  }
   if (summaryCounts) {
     summaryCounts.parsed = parsedJobs.length;
-    // A successful parse on one page does not erase a failed listing-page
-    // observation: crawler health must remain red for a partial discovery.
+    summaryCounts.sourceCoverage = sourceCoverage;
     summaryCounts.lastFetchOutcome = fetchOutcome;
-    summaryCounts.abortKind = parsedJobs.length > 0 ? null : 'no-jobs-parsed';
+    summaryCounts.abortKind = sourceCoverage.complete ? null : 'incomplete-detail-coverage';
+  }
+  if (!sourceCoverage.complete) {
+    throw new Error(
+      `PKB Arca24 detail coverage is incomplete (${sourceCoverage.reasons.join(', ')}); ` +
+      'refusing to merge or publish the partial snapshot.',
+    );
   }
   return parsedJobs;
 }
@@ -242,21 +297,36 @@ function cleanStoredJobsOnSoftExit() {
  * tenant has no open offers. A parser miss continues through the soft-exit
  * path above and keeps the live slice intact.
  */
-async function publishAuthoritativeEmptySnapshot(beforeSnapshot, evidence) {
-  const priorJobs = readExistingCrawlerJobs(PKB_KEY, DATA_JOBS).filter(isPkbJob);
+async function publishAuthoritativeEmptySnapshot(beforeSnapshot, evidence, sourceCoverage, summaryCounts) {
   const emptyDiff = computeCrawlDiff(beforeSnapshot, new Map());
-  const archived = archiveRemovedJobsToSlice(priorJobs, PKB_KEY);
-
-  writeJobsCrawlerSlice(PKB_KEY, [], {
-    skipShrinkGuard: true,
+  const sliceWrite = await writeJobsCrawlerSliceVerified(PKB_KEY, [], {
+    isTargetJob: isPkbJob,
     preserveExistingSlugs: true,
+    validate: async (candidates) => candidates.map((candidate) => {
+      const sourceId = extractPkbJobId(candidate.url);
+      if (!sourceId) {
+        return {
+          id: candidate.id,
+          valid: true,
+          reason: 'prior-pkb-source-id-unverifiable',
+        };
+      }
+      return {
+        id: candidate.id,
+        valid: false,
+        definitive: true,
+        reason: 'absent-from-complete-empty-arca24-snapshot',
+      };
+    }),
   });
+  const archived = sliceWrite.archived ?? 0;
   writeJsonAtomic(DATA_JOBS, []);
   if (fs.existsSync(PUBLIC_DATA_JOBS)) writeJsonAtomic(PUBLIC_DATA_JOBS, []);
   printCrawlChangeSummary(emptyDiff, 'PKB');
   writeCrawlChangeSummaryToGH(emptyDiff, 'PKB');
 
   const durationMs = getCrawlerElapsedMs();
+  registerCrawlerSummaryGuard(PKB_KEY, 'PKB', summaryCounts);
   writeSummaryCrawlerSlice({
     key: PKB_KEY,
     label: 'PKB',
@@ -270,6 +340,7 @@ async function publishAuthoritativeEmptySnapshot(beforeSnapshot, evidence) {
     authoritativeEmptySnapshot: true,
     authoritativeSnapshotVerified: true,
     authoritativeEmptyEvidence: evidence,
+    sourceCoverage,
     newCount: 0,
     updatedCount: 0,
     removedCount: emptyDiff.removedJobs.length,
@@ -295,8 +366,8 @@ async function main() {
     abortKind: null,
     authoritativeEmptySnapshot: false,
     authoritativeEmptyEvidence: null,
+    sourceCoverage: null,
   };
-  registerCrawlerSummaryGuard(PKB_KEY, 'PKB', summaryCounts);
   console.log(`🏦 Running dedicated ${COMPANY_NAME} jobs crawler (Arca24)...`);
 
   const _beforeSnapshot = snapshotJobSlugs(readExistingCrawlerJobs(PKB_KEY, DATA_JOBS).filter(isPkbJob));
@@ -308,6 +379,8 @@ async function main() {
       await publishAuthoritativeEmptySnapshot(
         _beforeSnapshot,
         summaryCounts.authoritativeEmptyEvidence,
+        summaryCounts.sourceCoverage,
+        summaryCounts,
       );
       return;
     }
@@ -318,12 +391,10 @@ async function main() {
 
   const publishedJobs = mergeParsedPkbJobs(parsedJobs);
   printPublishedJobUrls(publishedJobs, 'PKB');
-  writeJobsSummary(publishedJobs, 'PKB');
 
   const afterSnapshot = snapshotJobSlugs(publishedJobs);
   const crawlDiff = computeCrawlDiff(_beforeSnapshot, afterSnapshot);
   printCrawlChangeSummary(crawlDiff, 'PKB');
-  writeCrawlChangeSummaryToGH(crawlDiff, 'PKB');
 
   await runBaseCrawler();
   validatePkbLocaleCoverage();
@@ -331,7 +402,50 @@ async function main() {
   const _durationMs = getCrawlerElapsedMs();
   const _sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
   const _sliceJobs = Array.isArray(_sliceRaw) ? _sliceRaw.filter(isPkbJob) : [];
-  writeJobsCrawlerSlice(PKB_KEY, _sliceJobs);
+  const activeSourceIds = new Set(parsedJobs.map((job) => extractPkbJobId(job.url)));
+  const persistedSourceIds = _sliceJobs.map((job) => extractPkbJobId(job.url));
+  const persistedUniqueSourceIds = new Set(persistedSourceIds.filter(Boolean));
+  const finalSliceMatchesSource =
+    persistedSourceIds.length === summaryCounts.sourceCoverage.declaredTotal
+    && persistedUniqueSourceIds.size === summaryCounts.sourceCoverage.declaredTotal
+    && [...activeSourceIds].every((id) => persistedUniqueSourceIds.has(id));
+  if (!finalSliceMatchesSource) {
+    throw new Error(
+      `PKB post-processing changed the complete Arca24 source coverage: ` +
+      `declared=${summaryCounts.sourceCoverage.declaredTotal}, persisted=${persistedSourceIds.length}, ` +
+      `uniqueIds=${persistedUniqueSourceIds.size}`,
+    );
+  }
+
+  const sliceWrite = await writeJobsCrawlerSliceVerified(PKB_KEY, _sliceJobs, {
+    isTargetJob: isPkbJob,
+    validate: async (candidates) => candidates.map((candidate) => {
+      const sourceId = extractPkbJobId(candidate.url);
+      if (!sourceId) {
+        return {
+          id: candidate.id,
+          valid: true,
+          reason: 'prior-pkb-source-id-unverifiable',
+        };
+      }
+      const present = activeSourceIds.has(sourceId);
+      return {
+        id: candidate.id,
+        valid: present,
+        definitive: !present,
+        reason: present
+          ? 'present-in-complete-arca24-snapshot'
+          : 'absent-from-complete-arca24-snapshot',
+      };
+    }),
+  });
+  console.log(
+    `📦 Verified PKB slice persistence: ${_sliceJobs.length}/${summaryCounts.sourceCoverage.declaredTotal} jobs, ` +
+    `shrinkAccepted=${sliceWrite.shrinkAccepted === true}`,
+  );
+  writeJobsSummary(publishedJobs, 'PKB');
+  writeCrawlChangeSummaryToGH(crawlDiff, 'PKB');
+  registerCrawlerSummaryGuard(PKB_KEY, 'PKB', summaryCounts);
   writeSummaryCrawlerSlice({
     key: PKB_KEY,
     label: 'PKB',
@@ -341,7 +455,8 @@ async function main() {
     parsed: summaryCounts.parsed,
     lastFetchOutcome: summaryCounts.lastFetchOutcome,
     authoritativeEmptySnapshot: false,
-    authoritativeSnapshotVerified: false,
+    authoritativeSnapshotVerified: true,
+    sourceCoverage: summaryCounts.sourceCoverage,
     written: _sliceJobs.length,
     newCount: crawlDiff.newJobs.length,
     updatedCount: crawlDiff.updatedJobs.length,

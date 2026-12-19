@@ -1004,18 +1004,18 @@
     "canton": "VS",
     "previousSlugCantonByLocale": {
       "it": {
-        "logistics-specialist-biolog-80-100-m-w-d-lonza-ch": "VS",
-        "specialista-della-logistica-80-100-m-w-d-lonza-ch": "VS"
+        "specialista-della-logistica-80-100-m-w-d-lonza-ch": "VS",
+        "logistics-specialist-biolog-80-100-m-w-d-lonza-ch-9752f3bf": "VS"
       },
       "en": {
-        "logistics-specialist-biolog-80-100-m-w-d-lonza-ch": "VS"
+        "logistics-specialist-biolog-80-100-m-w-d-lonza-ch-9752f3bf": "VS"
       },
       "de": {
-        "logistics-specialist-biolog-80-100-m-w-d-lonza-ch": "VS",
-        "logistics-specialist-biolog-80-100-m-w-d-lonza-ch-lodsxr": "VS"
+        "logistics-specialist-biolog-80-100-m-w-d-lonza-ch-lodsxr": "VS",
+        "logistics-specialist-biolog-80-100-m-w-d-lonza-ch-9752f3bf": "VS"
       },
       "fr": {
-        "logistics-specialist-biolog-80-100-m-w-d-lonza-ch": "VS"
+        "logistics-specialist-biolog-80-100-m-w-d-lonza-ch-9752f3bf": "VS"
       }
     }
   },
@@ -4586,16 +4586,14 @@
     "slugByLocale": {
       "it": "pianta-di-lancio-master-80-100-m-f-d-lonza-ch",
       "en": "plant-master-launch-plant-80-100-m-f-d-lonza-ch",
-      "de": "anlagenmeister-launch-plant-80-100-m-w-d-lonza-ch",
+      "de": "anlagenmeister-launch-plant-80-100-m-w-d-lonza-ch-3b529106",
       "fr": "plant-maitre-de-lancement-80-100-m-f-d-lonza-ch"
     },
     "sector": "Farmaceutica / Biotecnologia",
     "expiredAt": "2026-10-28T22:02:28.075Z",
-    "previousSlugs": [
-      "anlagenmeister-launch-plant-80-100-m-w-d-lonza-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "anlagenmeister-launch-plant-80-100-m-w-d-lonza-ch-3b529106",
         "anlagenmeister-launch-plant-80-100-m-w-d-lonza-ch"
       ],
       "en": [
@@ -4615,15 +4613,21 @@
     "canton": "VS",
     "previousSlugCantonByLocale": {
       "it": {
-        "anlagenmeister-launch-plant-80-100-m-w-d-lonza-ch": "VS"
+        "anlagenmeister-launch-plant-80-100-m-w-d-lonza-ch-3b529106": "VS"
       },
       "en": {
         "anlagenmeister-launch-plant-80-100-m-w-d-lonza-ch": "VS"
       },
       "fr": {
         "anlagenmeister-launch-plant-80-100-m-w-d-lonza-ch": "VS"
+      },
+      "de": {
+        "anlagenmeister-launch-plant-80-100-m-w-d-lonza-ch-3b529106": "VS"
       }
-    }
+    },
+    "previousSlugs": [
+      "anlagenmeister-launch-plant-80-100-m-w-d-lonza-ch"
+    ]
   },
   {
     "slug": "internship-global-master-data-analista-80-100-lonza-visp",
@@ -4831,31 +4835,34 @@
     "slugByLocale": {
       "it": "ingegnere-di-investimento-80-100-m-f-d-lonza-visp",
       "en": "investment-engineer-80-100-m-f-d-lonza-visp",
-      "de": "anlageingenieur-80-100-m-w-d-lonza-ch",
+      "de": "anlageingenieur-80-100-m-w-d-lonza-ch-cb716871",
       "fr": "ingenieur-d-investissement-80-100-h-f-d-lonza-visp"
     },
     "sector": "Farmaceutica / Biotecnologia",
     "expiredAt": "2026-10-28T20:13:50.692Z",
     "previousSlugs": [
-      "anlageingenieur-80-100-m-w-d-lonza-ch",
       "anlageingenieur-80-100-m-w-d-lonza-visp",
       "anlageingenieur-80-100-m-w-d-lonza-ch-9ab43f3c",
       "ingegnere-di-stabilimento-80-100-m-f-d-lonza-ch",
-      "anlageingenieur-80-100-m-w-d-lonza-visp-6eebd0de"
+      "anlageingenieur-80-100-m-w-d-lonza-visp-6eebd0de",
+      "anlageingenieur-80-100-m-w-d-lonza-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "anlageingenieur-80-100-m-w-d-lonza-ch",
+        "anlageingenieur-80-100-m-w-d-lonza-ch-cb716871",
         "anlageingenieur-80-100-m-w-d-lonza-visp",
         "anlageingenieur-80-100-m-w-d-lonza-ch-9ab43f3c",
         "ingegnere-di-stabilimento-80-100-m-f-d-lonza-ch",
-        "anlageingenieur-80-100-m-w-d-lonza-visp-6eebd0de"
+        "anlageingenieur-80-100-m-w-d-lonza-visp-6eebd0de",
+        "anlageingenieur-80-100-m-w-d-lonza-ch"
       ],
       "en": [
-        "anlageingenieur-80-100-m-w-d-lonza-visp"
+        "anlageingenieur-80-100-m-w-d-lonza-visp",
+        "anlageingenieur-80-100-m-w-d-lonza-ch"
       ],
       "fr": [
-        "anlageingenieur-80-100-m-w-d-lonza-visp"
+        "anlageingenieur-80-100-m-w-d-lonza-visp",
+        "anlageingenieur-80-100-m-w-d-lonza-ch"
       ],
       "de": [
         "anlageingenieur-80-100-m-w-d-lonza-ch-9ab43f3c"
@@ -4883,13 +4890,16 @@
     "previousSlugCantonByLocale": {
       "it": {
         "anlageingenieur-80-100-m-w-d-lonza-visp": "VS",
-        "anlageingenieur-80-100-m-w-d-lonza-ch": "VS"
+        "anlageingenieur-80-100-m-w-d-lonza-ch-cb716871": "VS"
       },
       "en": {
         "anlageingenieur-80-100-m-w-d-lonza-visp": "VS"
       },
       "fr": {
         "anlageingenieur-80-100-m-w-d-lonza-visp": "VS"
+      },
+      "de": {
+        "anlageingenieur-80-100-m-w-d-lonza-ch-cb716871": "VS"
       }
     },
     "canton": "VS"
@@ -8340,17 +8350,17 @@
     },
     "slugByLocale": {
       "it": "gestione-audit-esperto-senior-qa-80-100-lonza-stein",
-      "en": "senior-qa-expert-audit-management-80-100-lonza-ch",
+      "en": "senior-qa-expert-audit-management-80-100-lonza-ch-9b648145",
       "de": "senior-qa-expert-audit-management-80-100-lonza-ch",
       "fr": "expert-principal-en-gestion-de-la-verification-de-l-aq-80-100-lonza-ch"
     },
     "sector": "Farmaceutica / Biotecnologia",
     "expiredAt": "2026-10-13T09:24:08.698Z",
-    "previousSlugs": [
-      "senior-qa-expert-audit-management-80-100-lonza-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "senior-qa-expert-audit-management-80-100-lonza-ch-9b648145"
+      ],
+      "fr": [
         "senior-qa-expert-audit-management-80-100-lonza-ch"
       ]
     },
@@ -8364,7 +8374,10 @@
     "canton": "AG",
     "previousSlugCantonByLocale": {
       "it": {
-        "senior-qa-expert-audit-management-80-100-lonza-ch": "AG"
+        "senior-qa-expert-audit-management-80-100-lonza-ch-9b648145": "AG"
+      },
+      "en": {
+        "senior-qa-expert-audit-management-80-100-lonza-ch-9b648145": "AG"
       }
     }
   },
@@ -9720,17 +9733,15 @@
     },
     "slugByLocale": {
       "it": "process-excellence-specialista-80-100-lonza-visp",
-      "en": "process-excellence-specialist-80-100-lonza-ch",
+      "en": "process-excellence-specialist-80-100-lonza-ch-b3491640",
       "de": "process-excellence-spezialist-80-100-lonza-visp",
       "fr": "process-excellence-specialiste-80-100-lonza-visp"
     },
     "sector": "Farmaceutica / Biotecnologia",
     "expiredAt": "2026-10-08T21:18:35.904Z",
-    "previousSlugs": [
-      "process-excellence-specialist-80-100-lonza-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "process-excellence-specialist-80-100-lonza-ch-b3491640",
         "process-excellence-specialist-80-100-lonza-ch"
       ],
       "de": [
@@ -9750,15 +9761,21 @@
     "canton": "VS",
     "previousSlugCantonByLocale": {
       "it": {
-        "process-excellence-specialist-80-100-lonza-ch": "VS"
+        "process-excellence-specialist-80-100-lonza-ch-b3491640": "VS"
       },
       "de": {
         "process-excellence-specialist-80-100-lonza-ch": "VS"
       },
       "fr": {
         "process-excellence-specialist-80-100-lonza-ch": "VS"
+      },
+      "en": {
+        "process-excellence-specialist-80-100-lonza-ch-b3491640": "VS"
       }
-    }
+    },
+    "previousSlugs": [
+      "process-excellence-specialist-80-100-lonza-ch"
+    ]
   },
   {
     "slug": "qc-analista-data-reviewer-lonza-visp",
@@ -12176,22 +12193,27 @@
     "sector": "Farmaceutica / Biotecnologia",
     "expiredAt": "2026-09-29T21:21:52.457Z",
     "previousSlugs": [
+      "bioprocess-engineer-cleaning-expert-80-100-m-w-d-lonza-ch",
       "bioprocess-engineer-cleaning-expert-80-100-lonza-ch",
-      "bioprocess-engineer-cleaning-expert-80-100-m-w-d-lonza-ch"
+      "bioprocess-engineer-cleaning-expert-80-100-lonza-ch-f2e7d55d"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "bioprocess-engineer-cleaning-expert-80-100-lonza-ch",
-        "bioprocess-engineer-cleaning-expert-80-100-m-w-d-lonza-ch"
+        "bioprocess-engineer-cleaning-expert-80-100-lonza-ch-f2e7d55d",
+        "bioprocess-engineer-cleaning-expert-80-100-m-w-d-lonza-ch",
+        "bioprocess-engineer-cleaning-expert-80-100-lonza-ch"
       ],
       "en": [
+        "bioprocess-engineer-cleaning-expert-80-100-lonza-ch-f2e7d55d",
         "bioprocess-engineer-cleaning-expert-80-100-lonza-ch"
       ],
       "de": [
-        "bioprocess-engineer-cleaning-expert-80-100-m-w-d-lonza-ch"
+        "bioprocess-engineer-cleaning-expert-80-100-m-w-d-lonza-ch",
+        "bioprocess-engineer-cleaning-expert-80-100-lonza-ch"
       ],
       "fr": [
-        "bioprocess-engineer-cleaning-expert-80-100-m-w-d-lonza-ch"
+        "bioprocess-engineer-cleaning-expert-80-100-m-w-d-lonza-ch",
+        "bioprocess-engineer-cleaning-expert-80-100-lonza-ch"
       ]
     },
     "salaryMin": 68000,
@@ -12203,11 +12225,11 @@
     "canton": "VS",
     "previousSlugCantonByLocale": {
       "it": {
-        "bioprocess-engineer-cleaning-expert-80-100-lonza-ch": "VS",
-        "bioprocess-engineer-cleaning-expert-80-100-m-w-d-lonza-ch": "VS"
+        "bioprocess-engineer-cleaning-expert-80-100-m-w-d-lonza-ch": "VS",
+        "bioprocess-engineer-cleaning-expert-80-100-lonza-ch-f2e7d55d": "VS"
       },
       "en": {
-        "bioprocess-engineer-cleaning-expert-80-100-lonza-ch": "VS"
+        "bioprocess-engineer-cleaning-expert-80-100-lonza-ch-f2e7d55d": "VS"
       },
       "de": {
         "bioprocess-engineer-cleaning-expert-80-100-m-w-d-lonza-ch": "VS"
@@ -12834,17 +12856,17 @@
     "sector": "Farmaceutica / Biotecnologia",
     "expiredAt": "2026-09-26T23:38:57.159Z",
     "previousSlugs": [
-      "logistics-specialist-80-100-m-w-d-lonza-ch",
       "waste-logistica-specialista-80-100-lonza-ch",
       "waste-logistics-specialist-80-100-lonza-ch",
       "waste-logistique-specialiste-80-100-lonza-ch",
       "logistics-specialist-80-100-m-w-d-lonza-ch-j4cdvy",
       "logistica-specialista-80-100-m-w-d-lonza-visp",
-      "logistique-specialiste-80-100-m-w-d-lonza-visp"
+      "logistique-specialiste-80-100-m-w-d-lonza-visp",
+      "logistics-specialist-80-100-m-w-d-lonza-ch-7cde5384"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "logistics-specialist-80-100-m-w-d-lonza-ch",
+        "logistics-specialist-80-100-m-w-d-lonza-ch-7cde5384",
         "waste-logistica-specialista-80-100-lonza-ch",
         "waste-logistics-specialist-80-100-lonza-ch",
         "waste-logistique-specialiste-80-100-lonza-ch",
@@ -12889,10 +12911,10 @@
     "previousSlugCantonByLocale": {
       "it": {
         "logistica-specialista-80-100-m-w-d-lonza-visp": "VS",
-        "logistics-specialist-80-100-m-w-d-lonza-ch": "VS",
         "waste-logistica-specialista-80-100-lonza-ch": "VS",
         "waste-logistics-specialist-80-100-lonza-ch": "VS",
-        "waste-logistique-specialiste-80-100-lonza-ch": "VS"
+        "waste-logistique-specialiste-80-100-lonza-ch": "VS",
+        "logistics-specialist-80-100-m-w-d-lonza-ch-7cde5384": "VS"
       },
       "en": {
         "logistics-specialist-80-100-m-w-d-lonza-ch": "VS"
@@ -13457,19 +13479,18 @@
     "slugByLocale": {
       "it": "progetto-di-crescita-del-dps-tecnico-di-automazione-80-100-m-f-d-lonza-ch",
       "en": "automation-technician-dps-growth-project-80-100-m-w-d-lonza-ch",
-      "de": "automation-technician-dps-growth-project-80-100-m-w-d-lonza-ch",
+      "de": "automation-technician-dps-growth-project-80-100-m-w-d-lonza-ch-dde2dc2a",
       "fr": "automation-technician-dps-growth-project-80-100-m-w-d-lonza-ch"
     },
     "sector": "Farmaceutica / Biotecnologia",
     "expiredAt": "2026-09-26T13:55:58.928Z",
     "previousSlugs": [
-      "automation-technician-dps-growth-project-80-100-m-w-d-lonza-ch",
       "tecnico-di-automazione-progetto-dps-growth-80-100-lonza-ch",
       "technicien-d-automatisation-projet-de-croissance-dps-80-100-m-p-j-lonza-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "automation-technician-dps-growth-project-80-100-m-w-d-lonza-ch",
+        "automation-technician-dps-growth-project-80-100-m-w-d-lonza-ch-dde2dc2a",
         "tecnico-di-automazione-progetto-dps-growth-80-100-lonza-ch"
       ],
       "fr": [
@@ -13485,7 +13506,10 @@
     "canton": "AG",
     "previousSlugCantonByLocale": {
       "it": {
-        "automation-technician-dps-growth-project-80-100-m-w-d-lonza-ch": "AG"
+        "automation-technician-dps-growth-project-80-100-m-w-d-lonza-ch-dde2dc2a": "AG"
+      },
+      "de": {
+        "automation-technician-dps-growth-project-80-100-m-w-d-lonza-ch-dde2dc2a": "AG"
       }
     }
   },
@@ -15042,9 +15066,9 @@
         "senior-automatisierungsingenieur-80-100-m-w-d-lonza-ch",
         "senior-projektingenieur-80-100-m-w-d-lonza-ch",
         "senior-automation-engineer-80-100-m-w-d-lonza-ch",
-        "senior-automation-engineer-biopharma-80-100-m-w-d-lonza-ch",
         "senior-qa-spezialist-qa-operations-80-100-m-w-d-lonza-ch",
-        "specialiste-senior-qa-operations-qa-80-100-m-f-d-lonza-ch"
+        "specialiste-senior-qa-operations-qa-80-100-m-f-d-lonza-ch",
+        "senior-automation-engineer-biopharma-80-100-m-w-d-lonza-ch"
       ],
       "fr": [
         "senior-qa-specialist-qa-operations-80-100-f-m-d-lonza-ch",
@@ -15084,25 +15108,29 @@
         "senior-qa-specialist-qa-operations-80-100-f-m-d-lonza-ch": "VS",
         "senior-qa-specialist-qa-operations-80-100-f-m-d-lonza": "VS",
         "senior-qa-spezialist-qa-operations-80-100-m-w-d-lonza-ch": "VS",
-        "specialiste-senior-qa-operations-qa-80-100-m-f-d-lonza-ch": "VS"
+        "specialiste-senior-qa-operations-qa-80-100-m-f-d-lonza-ch": "VS",
+        "senior-automation-engineer-biopharma-80-100-m-w-d-lonza-ch-7781ccd3": "VS"
       },
       "de": {
         "senior-qa-spezialist-qa-operations-80-100-f-m-d-lonza-visp": "VS",
         "senior-qa-specialist-qa-operations-80-100-f-m-d-lonza-ch": "VS",
         "senior-qa-spezialist-qa-operations-80-100-m-w-d-lonza-ch": "VS",
-        "specialiste-senior-qa-operations-qa-80-100-m-f-d-lonza-ch": "VS"
+        "specialiste-senior-qa-operations-qa-80-100-m-f-d-lonza-ch": "VS",
+        "senior-automation-engineer-biopharma-80-100-m-w-d-lonza-ch-7781ccd3": "VS"
       },
       "fr": {
         "senior-qa-specialiste-qa-operations-80-100-f-m-d-lonza-visp": "VS",
         "senior-qa-specialist-qa-operations-80-100-f-m-d-lonza-ch": "VS",
         "senior-qa-spezialist-qa-operations-80-100-m-w-d-lonza-ch": "VS",
-        "specialiste-senior-qa-operations-qa-80-100-m-f-d-lonza-ch": "VS"
+        "specialiste-senior-qa-operations-qa-80-100-m-f-d-lonza-ch": "VS",
+        "senior-automation-engineer-biopharma-80-100-m-w-d-lonza-ch-7781ccd3": "VS"
       },
       "en": {
         "senior-qa-spezialist-qa-operations-80-100-m-w-d-lonza-ch": "VS",
         "specialiste-senior-qa-operations-qa-80-100-m-f-d-lonza-ch": "VS",
         "senior-qa-specialist-qa-operations-80-100-f-m-d-lonza": "VS",
-        "senior-qa-specialist-qa-operations-80-100-f-m-d-lonza-ch-j4cvmr": "VS"
+        "senior-qa-specialist-qa-operations-80-100-f-m-d-lonza-ch-j4cvmr": "VS",
+        "senior-automation-engineer-biopharma-80-100-m-w-d-lonza-ch-7781ccd3": "VS"
       }
     },
     "canton": "VS"
@@ -15523,27 +15551,32 @@
       "intern-hr-business-partner-80-100-m-w-d-lonza-ch",
       "praktikant-risorse-umane-business-partner-80-100-m-w-d-lonza-ch",
       "tirocinante-hr-business-partner-80-100-lonza-ch",
-      "praktikant-hr-business-partner-80-100-m-w-d-lonza-ch",
       "hr-business-partner-internship-80-100-lonza-ch",
-      "stagiaire-hr-business-partner-80-100-lonza-ch"
+      "stagiaire-hr-business-partner-80-100-lonza-ch",
+      "praktikant-hr-business-partner-80-100-m-w-d-lonza-ch",
+      "praktikant-hr-business-partner-80-100-m-w-d-lonza-ch-769ae971"
     ],
     "previousSlugsByLocale": {
       "it": [
         "intern-hr-business-partner-80-100-m-w-d-lonza-ch",
         "praktikant-risorse-umane-business-partner-80-100-m-w-d-lonza-ch",
         "tirocinante-hr-business-partner-80-100-lonza-ch",
+        "praktikant-hr-business-partner-80-100-m-w-d-lonza-ch-769ae971",
         "praktikant-hr-business-partner-80-100-m-w-d-lonza-ch"
       ],
       "de": [
         "praktikant-risorse-umane-business-partner-80-100-m-w-d-lonza-ch",
+        "praktikant-hr-business-partner-80-100-m-w-d-lonza-ch-769ae971",
         "praktikant-hr-business-partner-80-100-m-w-d-lonza-ch"
       ],
       "fr": [
         "intern-hr-business-partner-80-100-m-w-d-lonza-ch",
-        "stagiaire-hr-business-partner-80-100-lonza-ch"
+        "stagiaire-hr-business-partner-80-100-lonza-ch",
+        "praktikant-hr-business-partner-80-100-m-w-d-lonza-ch"
       ],
       "en": [
-        "hr-business-partner-internship-80-100-lonza-ch"
+        "hr-business-partner-internship-80-100-lonza-ch",
+        "praktikant-hr-business-partner-80-100-m-w-d-lonza-ch"
       ]
     },
     "salaryMin": 51000,
@@ -15557,10 +15590,12 @@
       "it": {
         "intern-hr-business-partner-80-100-m-w-d-lonza-ch": "VS",
         "praktikant-risorse-umane-business-partner-80-100-m-w-d-lonza-ch": "VS",
-        "tirocinante-hr-business-partner-80-100-lonza-ch": "VS"
+        "tirocinante-hr-business-partner-80-100-lonza-ch": "VS",
+        "praktikant-hr-business-partner-80-100-m-w-d-lonza-ch-769ae971": "VS"
       },
       "de": {
-        "praktikant-risorse-umane-business-partner-80-100-m-w-d-lonza-ch": "VS"
+        "praktikant-risorse-umane-business-partner-80-100-m-w-d-lonza-ch": "VS",
+        "praktikant-hr-business-partner-80-100-m-w-d-lonza-ch-769ae971": "VS"
       },
       "fr": {
         "intern-hr-business-partner-80-100-m-w-d-lonza-ch": "VS"

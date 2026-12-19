@@ -3012,7 +3012,11 @@
       "seller-in-wood-hornbach-luzern-littau",
       "verkaufer-in-holz-hornbach-luzern-littau",
       "vendeur-en-bois-hornbach-luzern-littau",
-      "verkaufer-innen-holz-zuschnitt-hornbach-luzern-littau"
+      "verkaufer-innen-holz-zuschnitt-hornbach-luzern-littau",
+      "addetto-a-alle-vendite-piastrelle-hornbach-luzern-littau",
+      "verkaufer-in-fliesen-plattli-hornbach-luzern",
+      "vendor-tiles-slippers-hornbach-luzern-littau",
+      "vendeur-en-carreaux-dalles-hornbach-luzern-littau"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3021,16 +3025,22 @@
         "seller-in-wood-hornbach-luzern-littau",
         "verkaufer-in-holz-hornbach-luzern-littau",
         "vendeur-en-bois-hornbach-luzern-littau",
-        "verkaufer-innen-holz-zuschnitt-hornbach-luzern-littau"
+        "verkaufer-innen-holz-zuschnitt-hornbach-luzern-littau",
+        "addetto-a-alle-vendite-piastrelle-hornbach-luzern-littau",
+        "vendeur-en-tuiles-plattli-hornbach-luzern-littau",
+        "seller-in-tiles-plattli-hornbach-luzern-littau",
+        "verkaufer-in-fliesen-plattli-hornbach-luzern"
       ],
       "en": [
-        "seller-in-wood-hornbach-luzern-littau"
+        "seller-in-wood-hornbach-luzern-littau",
+        "vendor-tiles-slippers-hornbach-luzern-littau"
       ],
       "de": [
         "verkaufer-in-holz-hornbach-luzern-littau"
       ],
       "fr": [
-        "vendeur-en-bois-hornbach-luzern-littau"
+        "vendeur-en-bois-hornbach-luzern-littau",
+        "vendeur-en-carreaux-dalles-hornbach-luzern-littau"
       ]
     },
     "postalCode": "6014",
@@ -3052,7 +3062,21 @@
         "firstSeenAt": "2026-07-04T10:58:56.889Z",
         "title": "Verkäufer:in Fliesen/Plättli"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "addetto-a-alle-vendite-piastrelle-hornbach-luzern-littau": "LU",
+        "vendeur-en-tuiles-plattli-hornbach-luzern-littau": "LU",
+        "seller-in-tiles-plattli-hornbach-luzern-littau": "LU",
+        "verkaufer-in-fliesen-plattli-hornbach-luzern": "LU"
+      },
+      "en": {
+        "vendor-tiles-slippers-hornbach-luzern-littau": "LU"
+      },
+      "fr": {
+        "vendeur-en-carreaux-dalles-hornbach-luzern-littau": "LU"
+      }
+    }
   },
   {
     "slug": "tessere-venditore-tessere-hornbach-luzern-littau-40a159e8",
@@ -9336,22 +9360,22 @@
     "slugByLocale": {
       "it": "venditore-in-garden-hardware-hornbach-galgenen",
       "en": "seller-in-garden-hardware-hornbach-galgenen",
-      "de": "verkaufer-in-garten-hartwaren-hornbach-galgenen",
+      "de": "verkaufer-in-garten-hartwaren-hornbach-galgenen-38762091",
       "fr": "vendeur-en-materiel-de-jardin-hornbach-galgenen"
     },
     "sector": "Retail / Bricolage e Giardinaggio",
     "expiredAt": "2026-09-24T14:27:57.595Z",
-    "previousSlugs": [
-      "verkaufer-in-garten-hartwaren-hornbach-galgenen"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "verkaufer-in-garten-hartwaren-hornbach-galgenen-38762091",
         "verkaufer-in-garten-hartwaren-hornbach-galgenen"
       ],
       "en": [
+        "verkaufer-in-garten-hartwaren-hornbach-galgenen-38762091",
         "verkaufer-in-garten-hartwaren-hornbach-galgenen"
       ],
       "fr": [
+        "verkaufer-in-garten-hartwaren-hornbach-galgenen-38762091",
         "verkaufer-in-garten-hartwaren-hornbach-galgenen"
       ]
     },
@@ -9366,15 +9390,21 @@
     "canton": "SZ",
     "previousSlugCantonByLocale": {
       "it": {
-        "verkaufer-in-garten-hartwaren-hornbach-galgenen": "SZ"
+        "verkaufer-in-garten-hartwaren-hornbach-galgenen-38762091": "SZ"
       },
       "en": {
-        "verkaufer-in-garten-hartwaren-hornbach-galgenen": "SZ"
+        "verkaufer-in-garten-hartwaren-hornbach-galgenen-38762091": "SZ"
       },
       "fr": {
-        "verkaufer-in-garten-hartwaren-hornbach-galgenen": "SZ"
+        "verkaufer-in-garten-hartwaren-hornbach-galgenen-38762091": "SZ"
+      },
+      "de": {
+        "verkaufer-in-garten-hartwaren-hornbach-galgenen-38762091": "SZ"
       }
-    }
+    },
+    "previousSlugs": [
+      "verkaufer-in-garten-hartwaren-hornbach-galgenen"
+    ]
   },
   {
     "slug": "colori-dei-venditori-hornbach-biel-bienne",

@@ -6,9 +6,38 @@ import {
   isTrustedDomain,
   fetchAllKsmlJobs,
 } from '../scripts/lib/ksml-job-parser.mjs';
+import { fingerprintJob } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { identityUrlKey, mergeUrlKey } from '../scripts/lib/job-url-key.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
 
-const API_URL = 'https://www.ksml.apps.be.ch/ksml/ws/stellen/';
+const API_URL = 'https://www.bkd.apps.be.ch/ksml/ws/stellen';
+const fixtureId = 98765;
+const fixtureDate = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+const [year, month, day] = fixtureDate.split('-');
+const indexRow = { id: fixtureId, stellentitel: 'Lehrperson Primarstufe', plz: '3000', ort: 'Bern' };
+const detail = {
+  id: fixtureId,
+  publikationsstatus: 'PUBLISHED',
+  stellentitel: 'Lehrperson Primarstufe',
+  organisation: { name: 'Beispielschule', plz: '3000', ort: 'Bern' },
+  inseratesprache: 'D',
+  arbeitspensum: { label: { de: 'Teilzeit', fr: 'Temps partiel' }, code: '3' },
+  funktion: { label: { de: 'Lehrperson', fr: 'Enseignant' } },
+  publishedOn: `${day}.${month}.${year} 10:57`,
+  aufgaben: 'Unterricht nach Lehrplan und individuelle Förderung im Klassenverband. Die Lehrperson bereitet wöchentlich abwechslungsreiche Lektionen vor und bespricht die Lernfortschritte regelmässig mit der Klasse und dem pädagogischen Team vor Ort.',
+  wirBieten: 'Interessante Stelle mit Unterstützung durch ein kollegiales Team. Die Schule stellt Unterrichtsmaterial bereit und ermöglicht die Teilnahme an internen Fortbildungen sowie den Austausch mit Lehrpersonen aus anderen Klassen.',
+  kontakt: 'Schulleitung\nFiktive Kontaktperson\nBeispielweg 5',
+};
+
+function mockSource(posting: unknown = detail, rows = [indexRow]) {
+  const fetchMock = vi.fn(async (url: string) => {
+    if (url === API_URL) return Response.json(rows);
+    if (url === `${API_URL}/${fixtureId}`) return Response.json(posting);
+    return new Response('', { status: 404 });
+  });
+  vi.stubGlobal('fetch', fetchMock);
+  return fetchMock;
+}
 
 describe('KSML (Kanton Bern) crawler parser', () => {
   // ── Constants ──
@@ -158,6 +187,7 @@ describe('KSML (Kanton Bern) crawler parser', () => {
     });
 
     afterEach(() => {
+      vi.unstubAllGlobals();
       globalThis.fetch = realFetch;
       delete process.env.JOBS_CRAWLER_RETRY_BASE_MS;
     });
@@ -176,103 +206,56 @@ describe('KSML (Kanton Bern) crawler parser', () => {
       await expect(fetchAllKsmlJobs()).rejects.toThrow(/HTTP 500/);
     });
 
-    it('parses published listings, skips non-published, applies German section headers', async () => {
-      globalThis.fetch = vi.fn(async (url: any) => {
-        const u = String(url);
-        if (u.startsWith(API_URL)) {
-          return new Response(
-            JSON.stringify([
-              {
-                stelleId: 35547,
-                publikationsstatus: 'PUBLISHED',
-                stelleBase: {
-                  stellentitel: 'Lehrperson Primarstufe',
-                  organisation: 'Schule Bern',
-                  inseratesprache: '1',
-                  adresseOrg: { plzOrt: { plz: '3000', ort: 'Bern' }, strasse: 'Schulstrasse 1' },
-                  // Sections of a live posting (stelleId 40295, 2026-09-29).
-                  firmenportrait: 'Für unseren überschaulichen Zyklus 3 (Sek.1) suchen wir für eine Fachlehrperson',
-                  aufgaben: 'Unterricht nach Lehrplan auf unserer kleinen Sek.-Stufe mit 6 Klassen nach Model 3b Spiegel. 3 Lektionen Englisch an unserer 9.B, das heisst 1Lektion donnerstags 10:20 bis 11:05 Uhr und 2L. freitags 13:30 bis 15:05 Uhr (das Pensum kann auch aufgeteilt werden und bspw. nur die 2 Lektionen freitags übernommen werden).',
-                  anforderungen: 'Entsprechendes Lehrpatent / Lehrbefähigung oder in entsprechender Ausbildung',
-                  wirBieten: 'Interessante Stelle mit sehr guter Unterstützung durch das kleine Team und Schulleitung. Es besteht auch die Möglichkeit einer langfristigen, unbefristeten Anstellung.\n\nInteressiert?',
-                  erfassungTs: '2026-06-23 06:57:25.495',
-                  kontakt: 'Schulleitung\nMax Muster\n031 555 00 00',
-                },
-                stelleMetaData: { arbeitspensum: { label: 'Vollzeit' } },
-                stelleMetaDataLehrer: { funktion: { label: 'Lehrperson' } },
-              },
-              {
-                stelleId: 99999,
-                publikationsstatus: 'DRAFT',
-                stelleBase: { stellentitel: 'Should be skipped', organisation: 'X' },
-              },
-            ]),
-            { status: 200, headers: { 'content-type': 'application/json' } },
-          );
-        }
-        return new Response('', { status: 404 });
-      }) as any;
-
+    it('joins the public index with the published detail and preserves historical identity', async () => {
+      const fetchMock = mockSource();
       const jobs = await fetchAllKsmlJobs();
+      expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([API_URL, `${API_URL}/${fixtureId}`]);
       expect(jobs).toHaveLength(1);
       expect(jobs[0]).toMatchObject({
         companyKey: 'ksml',
-        company: 'Schule Bern',
         canton: 'BE',
         country: 'CH',
         sourceLang: 'de',
         postalCode: '3000',
         addressLocality: 'Bern',
-        employmentType: 'FULL_TIME',
+        streetAddress: 'Beispielweg 5',
+        employmentType: 'PART_TIME',
+        postedDate: fixtureDate,
+        url: `https://www.bkd.apps.be.ch/ksml/stellen/ad/${fixtureId}`,
       });
-      expect(jobs[0].id).toMatch(/^ksml-/);
-      expect(jobs[0].url).toBe('https://www.ksml.apps.be.ch/ksml/?q=stellen/ad/35547');
+      expect(isTrustedDomain(jobs[0].url)).toBe(true);
+      expect(isKsmlJob({ url: jobs[0].url })).toBe(true);
+      expect(isTrustedDomain('https://www.bkd.apps.be.ch/other/')).toBe(false);
       expect(jobs[0].description).toContain('Aufgaben\nUnterricht nach Lehrplan');
-      expect(jobs[0].description).toContain('Wir bieten\nInteressante Stelle');
-      expect(jobs[0].description).not.toContain('Max Muster');
-      expect(jobs[0].description).not.toContain('031 555 00 00');
+      expect(jobs[0].description).not.toContain('Fiktive Kontaktperson');
+      const legacyUrl = `https://www.ksml.apps.be.ch/ksml/?q=stellen/ad/${fixtureId}`;
+      expect(mergeUrlKey(jobs[0].url)).toBe(mergeUrlKey(legacyUrl));
+      expect(identityUrlKey(jobs[0].url)).toBe(legacyUrl.replace('/?', '?'));
+      expect(identityUrlKey(jobs[0].url)).toBe(identityUrlKey(legacyUrl));
+      expect(fingerprintJob(jobs[0])).toBe(
+        `url|https://www.ksml.apps.be.ch/ksml?q=stellen%2fad%2f${fixtureId}`,
+      );
     });
 
-    it('maps inseratesprache code 2 to French source language', async () => {
-      globalThis.fetch = vi.fn(async (url: any) => {
-        const u = String(url);
-        if (u.startsWith(API_URL)) {
-          return new Response(
-            JSON.stringify([
-              {
-                stelleId: 40000,
-                publikationsstatus: 'PUBLISHED',
-                stelleBase: {
-                  stellentitel: 'Enseignant primaire',
-                  organisation: 'École de Moutier',
-                  inseratesprache: '2',
-                  adresseOrg: { plzOrt: { plz: '2740', ort: 'Moutier' } },
-                  firmenportrait: 'Une école moderne à Moutier, dans le Jura bernois.',
-                  aufgaben: 'Enseignement au niveau primaire.',
-                  anforderungen: "Diplôme d'enseignement primaire requis.",
-                  wirBieten: 'Une équipe collégiale et des infrastructures modernes.',
-                  erfassungTs: '2026-06-20 09:00:00.000',
-                },
-                stelleMetaData: { arbeitspensum: { label: 'Teilzeit' } },
-                stelleMetaDataLehrer: { funktion: { label: 'Enseignant' } },
-              },
-            ]),
-            { status: 200, headers: { 'content-type': 'application/json' } },
-          );
-        }
-        return new Response('', { status: 404 });
-      }) as any;
-
+    it('maps French details and keeps the source body floor', async () => {
+      mockSource({ ...detail, inseratesprache: 'F', aufgaben: 'Enseignement primaire.', wirBieten: '' });
       const jobs = await fetchAllKsmlJobs();
-      expect(jobs).toHaveLength(1);
       expect(jobs[0].sourceLang).toBe('fr');
-      expect(jobs[0].employmentType).toBe('PART_TIME');
-      expect(Object.keys(jobs[0].slugByLocale)).toEqual(['fr']);
-      // Sections under the 50-word floor (issue 5253): no description, and no
-      // "<title> — poste auprès de … Publié sur le marché cantonal …" line in
-      // its place; the pipeline keeps the stored body or quarantines it.
-      expect(jobs[0].description).toBe('');
       expect(jobs[0].descriptionByLocale).toEqual({ fr: '' });
+    });
+
+    it.each([
+      { id: 123 },
+      { publikationsstatus: 'DRAFT' },
+      { stellentitel: {} },
+    ])('rejects an incomplete inventory when the detail conflicts with the index (%j)', async (override) => {
+      mockSource({ ...detail, ...override });
+      await expect(fetchAllKsmlJobs()).rejects.toThrow(/Inconsistent KSML detail/);
+    });
+
+    it('rejects duplicate IDs in the public index', async () => {
+      mockSource(detail, [indexRow, indexRow]);
+      await expect(fetchAllKsmlJobs()).rejects.toThrow(/Duplicate KSML index ID/);
     });
   });
 });

@@ -16,13 +16,13 @@
     "Nous n’avons aucun poste à pourvoir pour le moment"
   ],
   "authoritativeEmptyData": {
-    "scriptId": "__NEXT_DATA__",
-    "companyPath": "props.pageProps.pageData.company.domain",
+    "scriptId": "island-page-data",
+    "companyPath": "pageData.company.domain",
     "companyValue": "sintio",
-    "itemsPath": "props.pageProps.pageData.jobs.items",
-    "totalPath": "props.pageProps.pageData.jobs.pagination.total",
-    "pageCountPath": "props.pageProps.pageData.jobs.pagination.pageCount",
-    "markerPath": "props.pageProps.messages"
+    "itemsPath": "pageData.jobs.items",
+    "totalPath": "pageData.jobs.pagination.total",
+    "pageCountPath": "pageData.jobs.pagination.pageCount",
+    "markerPath": "intl.messages"
   },
   "detailFetchWorkers": 4,
   "sampleVacancyCount": 1,

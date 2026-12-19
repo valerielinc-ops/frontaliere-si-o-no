@@ -167,7 +167,8 @@
       "vendeur-vendeuse-denner-epalinges-d6b06850",
       "vendeur-vendeuse-denner-3",
       "vendeur-vendeuse-denner",
-      "vendeur-vendeuse-denner-2"
+      "vendeur-vendeuse-denner-2",
+      "vendeur-vendeuse-denner-2-4d741473"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -238,9 +239,10 @@
         "vendeur-vendeuse-denner-fa8f37db",
         "vendeur-vendeuse-denner-e4246a2a",
         "vendeur-vendeuse-denner-3",
-        "vendeur-vendeuse-denner-2",
+        "vendeur-vendeuse-denner-2-4d741473",
         "vendeur-vendeuse-denner-epalinges-d6b06850",
-        "vendeur-vendeuse-denner-5656ef82"
+        "vendeur-vendeuse-denner-5656ef82",
+        "vendeur-vendeuse-denner-2"
       ]
     },
     "postalCode": "1847",
@@ -430,7 +432,8 @@
         "vendeur-vendeuse-denner-e4246a2a": "VS",
         "vendeur-vendeuse-denner-peseux": "VD",
         "vendeur-vendeuse-denner-0fab5cac": "VD",
-        "vendeur-vendeuse-denner-5656ef82": "VD"
+        "vendeur-vendeuse-denner-5656ef82": "VD",
+        "vendeur-vendeuse-denner-2-4d741473": "VD"
       }
     },
     "canton": "VD"
@@ -941,18 +944,6 @@
       "addetto-a-alle-vendite-denner-dielsdorf",
       "salesperson-denner-dielsdorf",
       "vendeur-euse-denner-dielsdorf",
-      "verkaufer-in-denner-grenchen",
-      "verkaufer-in-denner",
-      "venditore-denner-ag-thun",
-      "verkaufer-in-denner-ag-thun",
-      "seller-denner-ag-thun",
-      "vendeur-denner-ag-thun",
-      "verkaufer-in-denner-ag-ibach",
-      "venditore-denner-ag-ibach",
-      "seller-denner-ag-ibach",
-      "verkaufer-in-denner-ibach",
-      "salesperson-denner-ibach",
-      "vendeur-denner-ag-ibach",
       "verkaufer-in-denner-ue88ej",
       "verkaufer-in-denner-ag-winterthur",
       "verkaufer-in-denner-ag-winterthur-ylequg",
@@ -1004,7 +995,6 @@
       "venditore-denner-cham",
       "commesso-a-denner-hinwil",
       "venditore-denner-landquart",
-      "verkaufer-in-denner-landquart",
       "venditore-denner-unterageri",
       "verkaufer-in-denner-xu3aqz",
       "addetto-a-alle-vendite-denner-zug",
@@ -1031,7 +1021,25 @@
       "vendeur-euse-denner-hinwil",
       "vendeur-denner-landquart",
       "vendeur-denner-unterageri",
-      "vendeur-euse-denner-zug-589d20"
+      "vendeur-euse-denner-zug-589d20",
+      "verkaufer-in-denner-grenchen",
+      "verkaufer-in-denner",
+      "venditore-denner-ag-thun",
+      "verkaufer-in-denner-ag-thun",
+      "seller-denner-ag-thun",
+      "vendeur-denner-ag-thun",
+      "verkaufer-in-denner-ag-ibach",
+      "venditore-denner-ag-ibach",
+      "seller-denner-ag-ibach",
+      "verkaufer-in-denner-ibach",
+      "salesperson-denner-ibach",
+      "vendeur-denner-ag-ibach",
+      "verkaufer-in-denner-landquart",
+      "verkaufer-in-denner-richterswil",
+      "verkaufer-in-denner-landquart-41b897c7",
+      "addetto-a-alle-vendite-denner-richterswil",
+      "sales-assistant-denner-richterswil",
+      "vendeur-euse-denner-richterswil"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -1215,6 +1223,9 @@
         "verkaufer-in-denner-ag-schluein",
         "verkaufer-in-denner-hinwil",
         "verkaufer-in-denner-unterageri",
+        "verkaufer-in-denner",
+        "verkaufer-in-denner-richterswil",
+        "verkaufer-in-denner-landquart",
         "verkaufer-in-denner-ag-thun",
         "verkaufer-in-denner-ag-ibach"
       ],
@@ -1444,11 +1455,15 @@
         "commesso-a-denner-hinwil",
         "verkaufer-in-denner-hinwil",
         "venditore-denner-landquart",
-        "verkaufer-in-denner-landquart",
+        "verkaufer-in-denner-landquart-41b897c7",
         "venditore-denner-unterageri",
         "verkaufer-in-denner-unterageri",
         "verkaufer-in-denner-xu3aqz",
         "addetto-a-alle-vendite-denner-zug",
+        "verkaufer-in-denner",
+        "addetto-a-alle-vendite-denner-richterswil",
+        "verkaufer-in-denner-richterswil",
+        "verkaufer-in-denner-landquart",
         "verkaufer-in-denner-grenchen",
         "venditore-denner-ag-thun",
         "verkaufer-in-denner-ag-thun",
@@ -1669,9 +1684,12 @@
         "salesperson-denner-hinwil",
         "verkaufer-in-denner-hinwil",
         "shop-assistant-denner-landquart",
-        "verkaufer-in-denner-landquart",
+        "verkaufer-in-denner-landquart-41b897c7",
         "shop-assistant-denner-unterageri",
         "verkaufer-in-denner-unterageri",
+        "sales-assistant-denner-richterswil",
+        "verkaufer-in-denner-richterswil",
+        "verkaufer-in-denner-landquart",
         "verkaufer-in-denner-grenchen",
         "verkaufer-in-denner",
         "seller-denner-ag-thun",
@@ -1892,10 +1910,13 @@
         "vendeur-euse-denner-hinwil",
         "verkaufer-in-denner-hinwil",
         "vendeur-denner-landquart",
-        "verkaufer-in-denner-landquart",
+        "verkaufer-in-denner-landquart-41b897c7",
         "vendeur-denner-unterageri",
         "verkaufer-in-denner-unterageri",
         "vendeur-euse-denner-zug-589d20",
+        "vendeur-euse-denner-richterswil",
+        "verkaufer-in-denner-richterswil",
+        "verkaufer-in-denner-landquart",
         "verkaufer-in-denner-grenchen",
         "verkaufer-in-denner",
         "vendeur-denner-ag-thun",
@@ -2990,11 +3011,13 @@
         "commesso-a-denner-hinwil": "ZH",
         "verkaufer-in-denner-hinwil": "ZH",
         "venditore-denner-landquart": "GR",
-        "verkaufer-in-denner-landquart": "GR",
         "venditore-denner-unterageri": "ZG",
         "verkaufer-in-denner-unterageri": "ZG",
         "verkaufer-in-denner-xu3aqz": "ZG",
-        "addetto-a-alle-vendite-denner-zug": "ZG"
+        "addetto-a-alle-vendite-denner-zug": "ZG",
+        "addetto-a-alle-vendite-denner-richterswil": "ZH",
+        "verkaufer-in-denner-richterswil": "ZH",
+        "verkaufer-in-denner-landquart-41b897c7": "GR"
       },
       "en": {
         "verkaufer-in-denner-ag-flims-dorf-w0gyz7": "GR",
@@ -3211,9 +3234,11 @@
         "salesperson-denner-hinwil": "ZH",
         "verkaufer-in-denner-hinwil": "ZH",
         "shop-assistant-denner-landquart": "GR",
-        "verkaufer-in-denner-landquart": "GR",
         "shop-assistant-denner-unterageri": "ZG",
-        "verkaufer-in-denner-unterageri": "ZG"
+        "verkaufer-in-denner-unterageri": "ZG",
+        "sales-assistant-denner-richterswil": "ZH",
+        "verkaufer-in-denner-richterswil": "ZH",
+        "verkaufer-in-denner-landquart-41b897c7": "GR"
       },
       "de": {
         "verkaufer-in-denner-w0gyz7": "GR",
@@ -3395,7 +3420,8 @@
         "venditore-denner-ag-chur-038a31": "GR",
         "verkaufer-in-denner-ag-schluein": "GR",
         "verkaufer-in-denner-hinwil": "ZH",
-        "verkaufer-in-denner-unterageri": "ZG"
+        "verkaufer-in-denner-unterageri": "ZG",
+        "verkaufer-in-denner-richterswil": "ZH"
       },
       "fr": {
         "verkaufer-in-denner-ag-flims-dorf-w0gyz7": "GR",
@@ -3609,10 +3635,12 @@
         "vendeur-euse-denner-hinwil": "ZH",
         "verkaufer-in-denner-hinwil": "ZH",
         "vendeur-denner-landquart": "GR",
-        "verkaufer-in-denner-landquart": "GR",
         "vendeur-denner-unterageri": "ZG",
         "verkaufer-in-denner-unterageri": "ZG",
-        "vendeur-euse-denner-zug-589d20": "ZG"
+        "vendeur-euse-denner-zug-589d20": "ZG",
+        "vendeur-euse-denner-richterswil": "ZH",
+        "verkaufer-in-denner-richterswil": "ZH",
+        "verkaufer-in-denner-landquart-41b897c7": "GR"
       }
     },
     "canton": "BE"
@@ -3797,6 +3825,15 @@
       "deputy-branch-manager-denner-interlaken",
       "stv-filialleiter-in-denner-obz0cb",
       "directeur-trice-adjoint-e-de-succursale-denner-interlaken",
+      "stv-filialleiter-in-denner-ag-davos-qgw97z",
+      "directeur-de-succursale-stv-in-denner-ag-basel",
+      "stv-filialleiter-in-denner-landquart",
+      "directeur-adjoint-de-succursale-denner-ag-meilen",
+      "vice-responsabile-di-filiale-denner-weinfelden",
+      "stv-filialleiter-in-denner-weinfelden",
+      "stv-branch-manager-in-denner-ag-basel",
+      "deputy-branch-manager-denner-weinfelden",
+      "responsable-adjoint-e-de-succursale-denner-weinfelden",
       "vice-direttore-di-filiale-denner-ag-schaffhausen-8cfca5",
       "stv-filialleiter-in-denner-7a7471c6",
       "stv-filialleiter-in-denner-10e17b43",
@@ -3857,16 +3894,7 @@
       "gestore-ramo-denner-einsiedeln",
       "directeur-de-succursale-stv-denner-ag-rothenburg",
       "directeur-de-succursale-stv-denner-ag-einsiedeln",
-      "stv-filialleiter-in-denner",
-      "stv-filialleiter-in-denner-ag-davos-qgw97z",
-      "directeur-de-succursale-stv-in-denner-ag-basel",
-      "stv-filialleiter-in-denner-landquart",
-      "directeur-adjoint-de-succursale-denner-ag-meilen",
-      "vice-responsabile-di-filiale-denner-weinfelden",
-      "stv-filialleiter-in-denner-weinfelden",
-      "stv-branch-manager-in-denner-ag-basel",
-      "deputy-branch-manager-denner-weinfelden",
-      "responsable-adjoint-e-de-succursale-denner-weinfelden"
+      "stv-filialleiter-in-denner"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -5282,7 +5310,6 @@
       "vendeur-euse-remunere-e-a-l-heure-denner-laufen",
       "verkaufer-in-im-stundenlohn-denner-berikon",
       "verkaufer-in-im-stundenlohn-denner-cxmwio",
-      "verkaufer-in-im-stundenlohn-denner-oftringen",
       "verkaufer-in-im-stundenlohn-denner-d6nn5t",
       "verkaufer-in-im-stundenlohn-denner-m785kz",
       "verkaufer-in-im-stundenlohn-denner-reiden",
@@ -5484,6 +5511,31 @@
       "venditore-con-retribuzione-oraria-denner-reiden",
       "hourly-wage-salesperson-denner-reiden",
       "vendeur-eusea-l-heure-denner-reiden",
+      "venditore-con-retribuzione-oraria-denner-grosswangen",
+      "venditore-trice-con-salario-orario-denner-grosswangen",
+      "venditore-con-retribuzione-oraria-denner-beckenried",
+      "verkaufer-in-im-stundenlohn-denner-beckenried",
+      "verkaufer-in-im-stundenlohn-denner-ajos7f",
+      "venditore-nel-salario-orario-denner-ag-wollerau",
+      "verkaufer-in-im-stundenlohn-denner-ag-wollerau",
+      "verkaufer-in-im-stundenlohn-denner-ag-wollerau-xz6mtm",
+      "addetto-a-alle-vendite-su-base-oraria-denner-wollerau",
+      "seller-in-in-hourly-wage-denner-wollerau",
+      "vendeur-en-salaire-horaire-denner-wollerau",
+      "venditore-con-retribuzione-oraria-denner-steinhausen",
+      "verkaufer-in-im-stundenlohn-denner-34",
+      "hourly-wage-salesperson-denner-grosswangen",
+      "hourly-paid-salesperson-denner-grosswangen",
+      "hourly-wage-salesperson-denner-beckenried",
+      "seller-in-the-hourly-wage-denner-ag-wollerau",
+      "hourly-wage-salesperson-denner-steinhausen",
+      "verkaufer-in-im-stundenlohn-denner-steinhausen-dms7sa",
+      "vendeur-eusea-l-heure-denner-grosswangen",
+      "vendeur-euse-paye-e-a-l-heure-denner-grosswangen",
+      "vendeur-eusea-l-heure-denner-beckenried",
+      "vendeur-dans-le-salaire-horaire-denner-ag-wollerau",
+      "vendeur-eusea-l-heure-denner-steinhausen",
+      "verkaufer-in-im-stundenlohn-denner-oftringen",
       "verkaufer-in-im-stundenlohn-denner-emmenbrucke",
       "verkaufer-in-im-stundenlohn-denner-st-gallen",
       "hourly-wage-salesperson-denner-st-gallen",
@@ -5512,30 +5564,8 @@
       "seller-in-the-hourly-wage-denner-ag-reinach-ag",
       "vendeur-dans-le-salaire-horaire-denner-ag-reinach-ag",
       "verkaufer-in-im-stundenlohn-denner",
-      "venditore-con-retribuzione-oraria-denner-grosswangen",
-      "venditore-trice-con-salario-orario-denner-grosswangen",
-      "venditore-con-retribuzione-oraria-denner-beckenried",
-      "verkaufer-in-im-stundenlohn-denner-beckenried",
-      "verkaufer-in-im-stundenlohn-denner-ajos7f",
-      "venditore-nel-salario-orario-denner-ag-wollerau",
-      "verkaufer-in-im-stundenlohn-denner-ag-wollerau",
-      "verkaufer-in-im-stundenlohn-denner-ag-wollerau-xz6mtm",
-      "addetto-a-alle-vendite-su-base-oraria-denner-wollerau",
-      "seller-in-in-hourly-wage-denner-wollerau",
-      "vendeur-en-salaire-horaire-denner-wollerau",
-      "venditore-con-retribuzione-oraria-denner-steinhausen",
-      "verkaufer-in-im-stundenlohn-denner-34",
-      "hourly-wage-salesperson-denner-grosswangen",
-      "hourly-paid-salesperson-denner-grosswangen",
-      "hourly-wage-salesperson-denner-beckenried",
-      "seller-in-the-hourly-wage-denner-ag-wollerau",
-      "hourly-wage-salesperson-denner-steinhausen",
-      "verkaufer-in-im-stundenlohn-denner-steinhausen-dms7sa",
-      "vendeur-eusea-l-heure-denner-grosswangen",
-      "vendeur-euse-paye-e-a-l-heure-denner-grosswangen",
-      "vendeur-eusea-l-heure-denner-beckenried",
-      "vendeur-dans-le-salaire-horaire-denner-ag-wollerau",
-      "vendeur-eusea-l-heure-denner-steinhausen"
+      "verkaufer-in-im-stundenlohn-denner-oftringen-4d3bbd7b",
+      "verkaufer-in-im-stundenlohn-denner-oftringen-3f3c3dcf"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -5690,6 +5720,7 @@
         "vendeur-en-salaire-horaire-denner-wollerau",
         "venditore-con-retribuzione-oraria-denner-steinhausen",
         "verkaufer-in-im-stundenlohn-denner-34",
+        "verkaufer-in-im-stundenlohn-denner-oftringen-4d3bbd7b",
         "verkaufer-in-im-stundenlohn-denner-32d9dadb",
         "verkaufer-in-im-stundenlohn-denner-schaffhausen",
         "verkaufer-in-im-stundenlohn-denner-6819fda1",
@@ -5719,7 +5750,7 @@
         "salesperson-paid-hourly-denner-laufen",
         "verkaufer-in-im-stundenlohn-denner-laufen",
         "verkaufer-in-im-stundenlohn-denner-berikon",
-        "verkaufer-in-im-stundenlohn-denner-oftringen",
+        "verkaufer-in-im-stundenlohn-denner-oftringen-3f3c3dcf",
         "verkaufer-in-im-stundenlohn-denner-frauenfeld",
         "verkaufer-in-im-stundenlohn-denner-reiden",
         "verkaufer-in-im-stundenlohn-denner-bern",
@@ -5814,6 +5845,7 @@
         "seller-in-the-hourly-wage-denner-ag-wollerau",
         "verkaufer-in-im-stundenlohn-denner-ag-wollerau-xz6mtm",
         "hourly-wage-salesperson-denner-steinhausen",
+        "verkaufer-in-im-stundenlohn-denner-oftringen",
         "hourly-wage-salesperson-denner-st-gallen",
         "salesperson-on-an-hourly-wage-denner-ag-schaffhausen",
         "seller-in-the-hourly-wage-denner-ag-reinach-ag",
@@ -5930,7 +5962,7 @@
         "vendeur-euse-remunere-e-a-l-heure-denner-laufen",
         "verkaufer-in-im-stundenlohn-denner-laufen",
         "verkaufer-in-im-stundenlohn-denner-berikon",
-        "verkaufer-in-im-stundenlohn-denner-oftringen",
+        "verkaufer-in-im-stundenlohn-denner-oftringen-3f3c3dcf",
         "verkaufer-in-im-stundenlohn-denner-frauenfeld",
         "verkaufer-in-im-stundenlohn-denner-reiden",
         "verkaufer-in-im-stundenlohn-denner-bern",
@@ -6025,6 +6057,7 @@
         "vendeur-dans-le-salaire-horaire-denner-ag-wollerau",
         "verkaufer-in-im-stundenlohn-denner-ag-wollerau-xz6mtm",
         "vendeur-eusea-l-heure-denner-steinhausen",
+        "verkaufer-in-im-stundenlohn-denner-oftringen",
         "vendeur-eusea-l-heure-denner-st-gallen",
         "vendeur-a-salaire-horaire-denner-ag-schaffhausen",
         "vendeur-dans-le-salaire-horaire-denner-ag-reinach-ag",
@@ -9295,9 +9328,9 @@
         "verkaufer-in-denner-ag-interlaken-2-db6c4f1b",
         "verkaufer-in-denner-ag-basel-2-0bc5b4f6",
         "verkaufer-in-denner-ag-wilderswil-2-59e076e9",
-        "verkaufer-in-denner-ag-basel",
+        "verkaufer-in-denner-ag-basel-23f80a37",
         "verkaufer-in-denner-56caccd1",
-        "verkaufer-in-denner"
+        "verkaufer-in-denner-ag-basel"
       ],
       "it": [
         "verkaufer-in-denner-a7c48da3",
@@ -9315,9 +9348,9 @@
         "verkaufer-in-denner-ag-interlaken-2-db6c4f1b",
         "verkaufer-in-denner-ag-basel-2-0bc5b4f6",
         "verkaufer-in-denner-ag-wilderswil-2-59e076e9",
-        "verkaufer-in-denner-ag-basel",
+        "verkaufer-in-denner-ag-basel-f95c9d5e",
         "verkaufer-in-denner-56caccd1",
-        "verkaufer-in-denner"
+        "verkaufer-in-denner-ag-basel"
       ],
       "en": [
         "verkaufer-in-denner-a7c48da3",
@@ -9333,8 +9366,9 @@
         "verkaufer-in-denner-ag-interlaken-2-db6c4f1b",
         "verkaufer-in-denner-ag-basel-2-0bc5b4f6",
         "verkaufer-in-denner-ag-wilderswil-2-59e076e9",
-        "verkaufer-in-denner-ag-basel",
-        "verkaufer-in-denner-d0aa8bcd"
+        "verkaufer-in-denner-ag-basel-f95c9d5e",
+        "verkaufer-in-denner-d0aa8bcd",
+        "verkaufer-in-denner-ag-basel"
       ],
       "fr": [
         "verkaufer-in-denner-a7c48da3",
@@ -9350,8 +9384,9 @@
         "verkaufer-in-denner-ag-interlaken-2-db6c4f1b",
         "verkaufer-in-denner-ag-basel-2-0bc5b4f6",
         "verkaufer-in-denner-ag-wilderswil-2-59e076e9",
-        "verkaufer-in-denner-ag-basel",
-        "verkaufer-in-denner-d0aa8bcd"
+        "verkaufer-in-denner-ag-basel-f95c9d5e",
+        "verkaufer-in-denner-d0aa8bcd",
+        "verkaufer-in-denner-ag-basel"
       ]
     },
     "postalCode": "4001",
@@ -9380,10 +9415,11 @@
       "verkaufer-in-denner-ag-interlaken-2",
       "verkaufer-in-denner-ag-basel-2",
       "verkaufer-in-denner-ag-wilderswil-2",
-      "verkaufer-in-denner-ag-basel",
       "verkaufer-in-denner-56caccd1",
       "verkaufer-in-denner-d0aa8bcd",
-      "verkaufer-in-denner"
+      "verkaufer-in-denner-ag-basel",
+      "verkaufer-in-denner-ag-basel-23f80a37",
+      "verkaufer-in-denner-ag-basel-f95c9d5e"
     ],
     "canton": "BS",
     "previousSlugCantonByLocale": {
@@ -9403,11 +9439,11 @@
         "verkaufer-in-denner-ag-interlaken-2-db6c4f1b": "BS",
         "verkaufer-in-denner-ag-basel-2-0bc5b4f6": "BS",
         "verkaufer-in-denner-ag-wilderswil-2-59e076e9": "BS",
-        "verkaufer-in-denner-ag-basel": "BS",
         "verkaufer-in-denner-ag-interlaken-2": "BS",
         "verkaufer-in-denner-ag-basel-2": "BS",
         "verkaufer-in-denner-ag-wilderswil-2": "BS",
-        "verkaufer-in-denner-56caccd1": "BS"
+        "verkaufer-in-denner-56caccd1": "BS",
+        "verkaufer-in-denner-ag-basel-f95c9d5e": "BS"
       },
       "de": {
         "verkaufer-in-denner-ag-basel-k1vdil": "BS",
@@ -9426,8 +9462,8 @@
         "verkaufer-in-denner-ag-interlaken-2": "BS",
         "verkaufer-in-denner-ag-basel-2": "BS",
         "verkaufer-in-denner-ag-wilderswil-2": "BS",
-        "verkaufer-in-denner-ag-basel": "BS",
-        "verkaufer-in-denner-56caccd1": "BS"
+        "verkaufer-in-denner-56caccd1": "BS",
+        "verkaufer-in-denner-ag-basel-23f80a37": "BS"
       },
       "en": {
         "verkaufer-in-denner-ag-basel-k1vdil": "BS",
@@ -9443,11 +9479,11 @@
         "verkaufer-in-denner-ag-basel-2-0bc5b4f6": "BS",
         "verkaufer-in-denner-ag-wilderswil-2-59e076e9": "BS",
         "verkaufer-in-denner-a7c48da3": "BS",
-        "verkaufer-in-denner-ag-basel": "BS",
         "verkaufer-in-denner-ag-interlaken-2": "BS",
         "verkaufer-in-denner-ag-basel-2": "BS",
         "verkaufer-in-denner-ag-wilderswil-2": "BS",
-        "verkaufer-in-denner-d0aa8bcd": "BS"
+        "verkaufer-in-denner-d0aa8bcd": "BS",
+        "verkaufer-in-denner-ag-basel-f95c9d5e": "BS"
       },
       "fr": {
         "verkaufer-in-denner-ag-basel-k1vdil": "BS",
@@ -9463,11 +9499,11 @@
         "verkaufer-in-denner-ag-basel-2-0bc5b4f6": "BS",
         "verkaufer-in-denner-ag-wilderswil-2-59e076e9": "BS",
         "verkaufer-in-denner-a7c48da3": "BS",
-        "verkaufer-in-denner-ag-basel": "BS",
         "verkaufer-in-denner-ag-interlaken-2": "BS",
         "verkaufer-in-denner-ag-basel-2": "BS",
         "verkaufer-in-denner-ag-wilderswil-2": "BS",
-        "verkaufer-in-denner-d0aa8bcd": "BS"
+        "verkaufer-in-denner-d0aa8bcd": "BS",
+        "verkaufer-in-denner-ag-basel-f95c9d5e": "BS"
       }
     },
     "sourceIdentityHistory": [
@@ -12431,9 +12467,9 @@
         "salesperson-denner-zumikon",
         "seller-denner-ag-zumikon",
         "verkaufer-in-denner-4ccea9f5",
+        "verkaufer-in-denner-6",
         "commesso-a-denner-zumikon-574f20ba39",
         "verkaufer-in-denner-zumikon-f0c353a7cc",
-        "verkaufer-in-denner-6",
         "verkaufer-in-denner-5",
         "verkaufer-in-denner-4",
         "verkaufer-in-denner-3",
@@ -24020,7 +24056,8 @@
       "vendeur-vendeuse-denner-2-0e8af002",
       "vendeur-vendeuse-denner-3",
       "vendeur-vendeuse-denner",
-      "vendeur-vendeuse-denner-2"
+      "vendeur-vendeuse-denner-2",
+      "vendeur-vendeuse-denner-2-e70bb345"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -24113,6 +24150,7 @@
         "vendeur-vendeuse-denner-602fbcbd",
         "vendeur-vendeuse-denner-f4b7854c",
         "vendeur-vendeuse-denner-3",
+        "vendeur-vendeuse-denner-2-e70bb345",
         "vendeur-vendeuse-denner-2",
         "vendeur-vendeuse-denner"
       ]
@@ -24294,7 +24332,8 @@
         "vendeur-vendeuse-denner-fa2090dc": "GE",
         "vendeur-vendeuse-denner-602fbcbd": "GE",
         "vendeur-vendeuse-denner-f4b7854c": "GE",
-        "vendeur-vendeuse-denner-959e945b": "GE"
+        "vendeur-vendeuse-denner-959e945b": "GE",
+        "vendeur-vendeuse-denner-2-e70bb345": "GE"
       }
     }
   },
@@ -26335,7 +26374,6 @@
       "verkaufer-in-im-stundenlohn-denner-5-c3a3bf02",
       "verkaufer-in-im-stundenlohn-denner-5-5ee236d1",
       "verkaufer-in-im-stundenlohn-denner-5-57663681",
-      "verkaufer-in-im-stundenlohn-denner-oftringen",
       "verkaufer-in-im-stundenlohn-denner-5-7923c808",
       "venditore-venditrice-con-salario-orario-denner-laufen-90bef23f",
       "verkaufer-in-im-stundenlohn-denner-laufen-0fb6749f",
@@ -26344,10 +26382,12 @@
       "verkaufer-in-im-stundenlohn-denner-oftringen-aaaf5167",
       "verkaufer-in-im-stundenlohn-denner-1f7f7d48",
       "verkaufer-in-im-stundenlohn-denner-eff1a390",
+      "verkaufer-in-im-stundenlohn-denner-oftringen",
       "verkaufer-in-im-stundenlohn-denner-5",
       "salesperson-paid-hourly-denner-laufen",
       "vendeur-euse-remunere-e-a-l-heure-denner-laufen",
-      "venditore-venditrice-con-salario-orario-denner-laufen"
+      "venditore-venditrice-con-salario-orario-denner-laufen",
+      "verkaufer-in-im-stundenlohn-denner-oftringen-e9444480"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -26548,11 +26588,12 @@
         "venditore-venditrice-con-salario-orario-denner-laufen-90bef23f",
         "verkaufer-in-im-stundenlohn-denner-laufen-0fb6749f",
         "salesperson-paid-hourly-denner-laufen-2383fc42",
-        "verkaufer-in-im-stundenlohn-denner-oftringen",
+        "verkaufer-in-im-stundenlohn-denner-oftringen-e9444480",
         "vendeur-euse-remunere-e-a-l-heure-denner-laufen-f73b2346",
         "verkaufer-in-im-stundenlohn-denner-33",
         "verkaufer-in-im-stundenlohn-denner-1f7f7d48",
         "verkaufer-in-im-stundenlohn-denner-mohlin",
+        "verkaufer-in-im-stundenlohn-denner-oftringen",
         "verkaufer-in-im-stundenlohn-denner-5",
         "salesperson-paid-hourly-denner-laufen",
         "vendeur-euse-remunere-e-a-l-heure-denner-laufen"
@@ -26983,7 +27024,6 @@
         "verkaufer-in-im-stundenlohn-denner-5-c3a3bf02": "AG",
         "verkaufer-in-im-stundenlohn-denner-5-5ee236d1": "AG",
         "verkaufer-in-im-stundenlohn-denner-laufen-0fb6749f": "AG",
-        "verkaufer-in-im-stundenlohn-denner-oftringen": "AG",
         "verkaufer-in-im-stundenlohn-denner-5-bd586a36": "AG",
         "verkaufer-in-im-stundenlohn-denner-1e5a7bda": "AG",
         "verkaufer-in-im-stundenlohn-denner-4-75f32963": "AG",
@@ -26999,7 +27039,8 @@
         "verkaufer-in-im-stundenlohn-denner-4-942ef007": "AG",
         "verkaufer-in-im-stundenlohn-denner-3-9aa87683": "AG",
         "verkaufer-in-im-stundenlohn-denner-2-59b5a2bd": "AG",
-        "verkaufer-in-im-stundenlohn-denner-5-c0ae41bc": "AG"
+        "verkaufer-in-im-stundenlohn-denner-5-c0ae41bc": "AG",
+        "verkaufer-in-im-stundenlohn-denner-oftringen-e9444480": "AG"
       },
       "en": {
         "verkaufer-in-im-stundenlohn-denner-33": "AG",
@@ -36046,9 +36087,9 @@
         "verkaufer-in-denner-9-c6ea088f",
         "verkaufer-in-denner-8-c64582cd",
         "verkaufer-in-denner-4-12da8c14",
+        "verkaufer-in-denner-7",
         "verkaufer-in-denner-14",
-        "verkaufer-in-denner-12",
-        "verkaufer-in-denner-7"
+        "verkaufer-in-denner-12"
       ],
       "en": [
         "verkaufer-in-denner-laufen-ceb60c36",
@@ -47034,10 +47075,10 @@
       "verkaufer-in-denner-4-b95cff5a",
       "verkaufer-in-denner-3-155a05ac",
       "verkaufer-in-denner-herzogenbuchsee-9810ae8c",
+      "salesperson-denner-herzogenbuchsee-4cf49fb0",
       "salesperson-denner-herzogenbuchsee",
       "verkaufer-in-denner-28",
-      "verkaufer-in-denner-herzogenbuchsee",
-      "salesperson-denner-herzogenbuchsee-4cf49fb0"
+      "verkaufer-in-denner-herzogenbuchsee"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -56202,15 +56243,6 @@
       "verkaufer-in-denner-samedan-0d1a63e2",
       "verkaufer-in-denner-34",
       "verkaufer-in-denner-35",
-      "verkaufer-in-denner-41",
-      "verkaufer-in-denner-22",
-      "verkaufer-in-denner-baar",
-      "verkaufer-in-denner-wettingen",
-      "seller-denner-ag-wettingen",
-      "vendeur-denner-ag-wettingen",
-      "verkaufer-in-denner-frauenfeld",
-      "verkaufer-in-denner-ag-luzern",
-      "verkaufer-in-denner-luzern",
       "verkaufer-in-denner-41-01ff22a2",
       "verkaufer-in-denner-baar-12dd88e8",
       "verkaufer-in-denner-wettingen-7e6c63fe",
@@ -56220,7 +56252,16 @@
       "verkaufer-in-denner-frauenfeld-818be214",
       "verkaufer-in-denner-22-2f5fd353",
       "verkaufer-in-denner-35-6086da5b",
-      "verkaufer-in-denner-baar-7463f327"
+      "verkaufer-in-denner-baar-7463f327",
+      "verkaufer-in-denner-41",
+      "verkaufer-in-denner-22",
+      "verkaufer-in-denner-baar",
+      "verkaufer-in-denner-wettingen",
+      "seller-denner-ag-wettingen",
+      "vendeur-denner-ag-wettingen",
+      "verkaufer-in-denner-frauenfeld",
+      "verkaufer-in-denner-ag-luzern",
+      "verkaufer-in-denner-luzern"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -67678,7 +67719,6 @@
       "vendeur-denner-zweisimmen",
       "venditore-denner-ag-huttwil-91cec15d",
       "salesperson-denner-huttwil",
-      "verkaufer-in-denner-huttwil",
       "seller-denner-ag-huttwil-6d749ee1",
       "verkaufer-in-denner-ag-huttwil-4b5c742a",
       "vendeur-denner-ag-huttwil-eac25146",
@@ -68325,8 +68365,11 @@
       "verkaufer-in-denner-46",
       "verkaufer-in-denner-45",
       "verkaufer-in-denner-7-55763d49-7797d110",
+      "verkaufer-in-denner-huttwil",
       "verkaufer-in-denner-zweisimmen",
-      "verkaufer-in-denner-7-55763d49"
+      "verkaufer-in-denner-7-55763d49",
+      "verkaufer-in-denner-huttwil-12a1a6f6",
+      "verkaufer-in-denner-huttwil-71bf14a6"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -68918,6 +68961,7 @@
         "verkaufer-in-denner-46",
         "verkaufer-in-denner-45",
         "verkaufer-in-denner-zweisimmen",
+        "verkaufer-in-denner-huttwil-12a1a6f6",
         "verkaufer-in-denner-7-55763d49"
       ],
       "en": [
@@ -68926,7 +68970,7 @@
         "verkaufer-in-denner-zweisimmen-a6422fd2",
         "shop-assistant-denner-zweisimmen",
         "salesperson-denner-huttwil",
-        "verkaufer-in-denner-huttwil",
+        "verkaufer-in-denner-huttwil-71bf14a6",
         "seller-denner-ag-huttwil-6d749ee1",
         "verkaufer-in-denner-zweisimmen-6680b590",
         "seller-denner-ag-huttwil-38c149e5",
@@ -69087,6 +69131,7 @@
         "verkaufer-in-denner-zweisimmen-8a6db05b",
         "verkaufer-in-denner-zweisimmen-3c280f32",
         "verkaufer-in-denner-zweisimmen",
+        "verkaufer-in-denner-huttwil",
         "verkaufer-in-denner-7-55763d49"
       ],
       "de": [
@@ -69187,6 +69232,7 @@
         "verkaufer-in-denner-zweisimmen-590d5ad4",
         "verkaufer-in-denner-zweisimmen-19611b6d",
         "verkaufer-in-denner-zweisimmen-cf42fee9",
+        "verkaufer-in-denner-huttwil",
         "verkaufer-in-denner-zweisimmen",
         "verkaufer-in-denner-7-55763d49"
       ],
@@ -69195,7 +69241,7 @@
         "vendeur-denner-zweisimmen",
         "verkaufer-in-denner-zweisimmen-a6422fd2",
         "vendeur-denner-ag-huttwil-eac25146",
-        "verkaufer-in-denner-huttwil",
+        "verkaufer-in-denner-huttwil-71bf14a6",
         "verkaufer-in-denner-zweisimmen-6680b590",
         "vendeur-denner-ag-huttwil-2b7f2939",
         "verkaufer-in-denner-zweisimmen-cd30e3f9",
@@ -69355,6 +69401,7 @@
         "verkaufer-in-denner-zweisimmen-8a6db05b",
         "verkaufer-in-denner-zweisimmen-3c280f32",
         "verkaufer-in-denner-zweisimmen",
+        "verkaufer-in-denner-huttwil",
         "verkaufer-in-denner-7-55763d49"
       ]
     },
@@ -73425,7 +73472,6 @@
     "sector": "",
     "expiredAt": "2026-10-27T21:22:46.149Z",
     "previousSlugs": [
-      "verkaufer-in-denner-urdorf",
       "seller-denner-ag-urdorf",
       "venditore-denner-ag-urdorf-f101186c",
       "verkaufer-in-denner-cd5ee1fc",
@@ -73498,7 +73544,10 @@
       "verkaufer-in-denner-schlieren-7f098a1b",
       "verkaufer-in-denner-schlieren-c5b03f45",
       "verkaufer-in-denner-schlieren-30dbc689",
-      "verkaufer-in-denner-schlieren"
+      "verkaufer-in-denner-urdorf",
+      "verkaufer-in-denner-schlieren",
+      "verkaufer-in-denner-urdorf-18af8654",
+      "verkaufer-in-denner-urdorf-3ff21dba"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -73519,7 +73568,8 @@
         "vendeur-denner-ag-breitenbach",
         "verkaufer-in-denner-a8fe0e66",
         "verkaufer-in-denner-1af522a3",
-        "verkaufer-in-denner-schlieren-7f098a1b"
+        "verkaufer-in-denner-schlieren-7f098a1b",
+        "verkaufer-in-denner-urdorf"
       ],
       "it": [
         "verkaufer-in-denner-therwil",
@@ -73530,7 +73580,7 @@
         "verkaufer-in-denner-kreuzlingen",
         "venditore-denner-urdorf",
         "verkaufer-in-denner-f8e5dc61",
-        "verkaufer-in-denner-urdorf",
+        "verkaufer-in-denner-urdorf-18af8654",
         "venditore-denner-ag-riehen",
         "venditore-denner-riehen",
         "venditore-denner-ag-pfaffikon-zh",
@@ -73549,6 +73599,7 @@
         "vendeur-denner-ag-breitenbach",
         "verkaufer-in-denner-3f29cef3",
         "verkaufer-in-denner-1af522a3",
+        "verkaufer-in-denner-urdorf",
         "verkaufer-in-denner-schlieren"
       ],
       "en": [
@@ -73561,7 +73612,7 @@
         "seller-denner-ag-kreuzlingen-596710",
         "verkaufer-in-denner-ag-kreuzlingen-f75yym",
         "seller-denner-urdorf",
-        "verkaufer-in-denner-urdorf",
+        "verkaufer-in-denner-urdorf-3ff21dba",
         "seller-denner-ag-riehen",
         "verkaufer-in-denner-riehen",
         "seller-denner-riehen",
@@ -73577,6 +73628,7 @@
         "verkaufer-in-denner-ag-breitenbach-339f2787",
         "vendeur-denner-ag-breitenbach",
         "verkaufer-in-denner-1af522a3-d37b565f",
+        "verkaufer-in-denner-urdorf",
         "verkaufer-in-denner-schlieren"
       ],
       "fr": [
@@ -73589,7 +73641,7 @@
         "vendeur-denner-ag-kreuzlingen-596710",
         "verkaufer-in-denner-ag-kreuzlingen-f75yym",
         "vendeur-denner-urdorf",
-        "verkaufer-in-denner-urdorf",
+        "verkaufer-in-denner-urdorf-3ff21dba",
         "vendeur-denner-ag-riehen",
         "verkaufer-in-denner-riehen",
         "vendeur-denner-riehen",
@@ -73604,6 +73656,7 @@
         "verkaufer-in-denner-ag-breitenbach-339f2787",
         "salesperson-denner-ag-breitenbach",
         "verkaufer-in-denner-1af522a3-d37b565f",
+        "verkaufer-in-denner-urdorf",
         "verkaufer-in-denner-schlieren"
       ]
     },
@@ -74850,7 +74903,6 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "verkaufer-in-denner-urdorf": "ZH",
         "venditore-denner-ag-urdorf-0cbd6c05": "ZH",
         "verkaufer-in-denner-f8e5dc61": "ZH",
         "verkaufer-in-denner-ag-breitenbach-4apa77-5c60e8e3": "ZH",
@@ -74886,7 +74938,8 @@
         "verkaufer-in-migros-ticino-aeschi-bei-spiez": "ZH",
         "verkaufer-in-migros-ticino-aeschi-bei-spiez-lvj7xa": "ZH",
         "venditore-denner-ag-therwil": "ZH",
-        "verkaufer-in-denner-schlieren-c5b03f45": "ZH"
+        "verkaufer-in-denner-schlieren-c5b03f45": "ZH",
+        "verkaufer-in-denner-urdorf-18af8654": "ZH"
       },
       "en": {
         "seller-denner-ag-urdorf": "ZH",
@@ -74902,7 +74955,6 @@
         "seller-denner-ag-kreuzlingen-596710": "ZH",
         "verkaufer-in-denner-ag-kreuzlingen-f75yym": "ZH",
         "seller-denner-urdorf": "ZH",
-        "verkaufer-in-denner-urdorf": "ZH",
         "seller-denner-ag-riehen": "ZH",
         "verkaufer-in-denner-riehen": "ZH",
         "seller-denner-riehen": "ZH",
@@ -74922,7 +74974,8 @@
         "verkaufer-in-migros-ticino-aeschi-bei-spiez": "ZH",
         "verkaufer-in-migros-ticino-aeschi-bei-spiez-lvj7xa": "ZH",
         "venditore-denner-ag-therwil": "ZH",
-        "verkaufer-in-denner-schlieren-30dbc689": "ZH"
+        "verkaufer-in-denner-schlieren-30dbc689": "ZH",
+        "verkaufer-in-denner-urdorf-3ff21dba": "ZH"
       },
       "de": {
         "verkaufer-in-denner-ag-urdorf-c79f7987": "ZH",
@@ -74967,7 +75020,6 @@
         "vendeur-denner-ag-kreuzlingen-596710": "ZH",
         "verkaufer-in-denner-ag-kreuzlingen-f75yym": "ZH",
         "vendeur-denner-urdorf": "ZH",
-        "verkaufer-in-denner-urdorf": "ZH",
         "vendeur-denner-ag-riehen": "ZH",
         "verkaufer-in-denner-riehen": "ZH",
         "vendeur-denner-riehen": "ZH",
@@ -74987,7 +75039,8 @@
         "verkaufer-in-migros-ticino-aeschi-bei-spiez": "ZH",
         "verkaufer-in-migros-ticino-aeschi-bei-spiez-lvj7xa": "ZH",
         "venditore-denner-ag-therwil": "ZH",
-        "verkaufer-in-denner-schlieren-30dbc689": "ZH"
+        "verkaufer-in-denner-schlieren-30dbc689": "ZH",
+        "verkaufer-in-denner-urdorf-3ff21dba": "ZH"
       }
     }
   },
@@ -75056,7 +75109,8 @@
       "vendeur-vendeuse-denner-2-a3e4edaf",
       "vendeur-vendeuse-denner-7d5a1e97",
       "vendeur-vendeuse-denner",
-      "vendeur-vendeuse-denner-2"
+      "vendeur-vendeuse-denner-2",
+      "vendeur-vendeuse-denner-2-0e8af002"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -75167,7 +75221,7 @@
       "fr": [
         "vendeur-vendeuse-denner-b7017d67",
         "vendeur-vendeuse-denner-lausanne",
-        "vendeur-vendeuse-denner-2",
+        "vendeur-vendeuse-denner-2-0e8af002",
         "vendeur-vendeuse-denner-963b0f02",
         "vendeur-vendeuse-denner-632ad8d6",
         "vendeur-vendeuse-denner-73f9d0c9",
@@ -75177,6 +75231,7 @@
         "vendeur-vendeuse-denner-ec5583b6",
         "vendeur-vendeuse-denner-2cfdf729",
         "vendeur-vendeuse-denner-7d5a1e97",
+        "vendeur-vendeuse-denner-2",
         "vendeur-vendeuse-denner"
       ]
     },
@@ -75376,7 +75431,6 @@
       "fr": {
         "vendeur-vendeuse-denner-b7017d67": "FR",
         "vendeur-vendeuse-denner-lausanne": "FR",
-        "vendeur-vendeuse-denner-2": "FR",
         "vendeur-vendeuse-denner-963b0f02": "FR",
         "vendeur-vendeuse-denner-632ad8d6": "FR",
         "vendeur-vendeuse-denner-73f9d0c9": "FR",
@@ -75385,7 +75439,8 @@
         "vendeur-vendeuse-denner-fa072802": "FR",
         "vendeur-vendeuse-denner-ec5583b6": "FR",
         "vendeur-vendeuse-denner-2cfdf729": "FR",
-        "vendeur-vendeuse-denner-7d5a1e97": "FR"
+        "vendeur-vendeuse-denner-7d5a1e97": "FR",
+        "vendeur-vendeuse-denner-2-0e8af002": "FR"
       }
     }
   },
@@ -76713,13 +76768,13 @@
     "previousSlugsByLocale": {
       "de": [
         "verkaufer-in-denner-016e2456",
-        "verkaufer-in-denner-huttwil",
         "salesperson-denner-huttwil"
       ],
       "it": [
         "verkaufer-in-denner-d2dec6aa",
-        "verkaufer-in-denner-huttwil",
-        "salesperson-denner-huttwil"
+        "verkaufer-in-denner-huttwil-71bf14a6",
+        "salesperson-denner-huttwil",
+        "verkaufer-in-denner-huttwil"
       ],
       "en": [
         "verkaufer-in-denner-huttwil-12a1a6f6",
@@ -77609,12 +77664,12 @@
     ],
     "previousSlugs": [
       "verkaufer-in-denner-016e2456",
-      "verkaufer-in-denner-huttwil",
       "salesperson-denner-huttwil",
       "verkaufer-in-denner-d2dec6aa",
       "verkaufer-in-denner-huttwil-12a1a6f6",
       "salesperson-denner-huttwil-ad2fd8da",
-      "verkaufer-in-denner-ed15eba3"
+      "verkaufer-in-denner-ed15eba3",
+      "verkaufer-in-denner-huttwil-71bf14a6"
     ]
   },
   {
@@ -78132,7 +78187,9 @@
         "assistent-in-filialleitung-denner-zurich",
         "assistent-in-filialleitung-denner-i9fhcw-09e3b51e",
         "assistent-in-filialleitung-denner-gossau-zh-9a054b28",
-        "assistent-in-filialleitung-denner-13"
+        "assistent-in-filialleitung-denner-13",
+        "assistant-branch-manager-denner-zug",
+        "assistant-e-de-direction-de-succursale-denner-zug"
       ],
       "en": [
         "assistent-in-filialleitung-denner-15-173c1176",
@@ -78334,6 +78391,7 @@
         "assistent-in-filialleitung-denner-i9fhcw-09e3b51e",
         "assistent-in-filialleitung-denner-gossau-zh-9a054b28",
         "assistent-in-filialleitung-denner-13",
+        "assistant-e-de-direction-de-succursale-denner-zug",
         "assistant-branch-manager-denner-zug"
       ],
       "fr": [
@@ -78536,6 +78594,7 @@
         "assistent-in-filialleitung-denner-i9fhcw-09e3b51e",
         "assistent-in-filialleitung-denner-gossau-zh-9a054b28",
         "assistent-in-filialleitung-denner-13",
+        "assistant-branch-manager-denner-zug",
         "assistant-e-de-direction-de-succursale-denner-zug"
       ],
       "de": [
@@ -78673,7 +78732,9 @@
         "assistent-in-filialleitung-denner-zurich",
         "assistent-in-filialleitung-denner-13-7ed7783a",
         "assistent-in-filialleitung-denner-i9fhcw",
-        "assistent-in-filialleitung-denner-gossau-zh"
+        "assistent-in-filialleitung-denner-gossau-zh",
+        "assistant-branch-manager-denner-zug",
+        "assistant-e-de-direction-de-succursale-denner-zug"
       ]
     },
     "postalCode": "6300",
@@ -94639,10 +94700,10 @@
       "verkaufer-in-im-stundenlohn-denner-worb-df3f6d98",
       "verkaufer-in-im-stundenlohn-denner-62ae92e3",
       "verkaufer-in-im-stundenlohn-denner-stein-ag-a1f72df7",
+      "verkaufer-in-im-stundenlohn-denner-sissach-5db46112",
       "verkaufer-in-im-stundenlohn-denner-29",
       "verkaufer-in-im-stundenlohn-denner-sissach",
-      "verkaufer-in-im-stundenlohn-denner-stein-ag",
-      "verkaufer-in-im-stundenlohn-denner-sissach-5db46112"
+      "verkaufer-in-im-stundenlohn-denner-stein-ag"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -102115,10 +102176,10 @@
       "verkaufer-in-im-stundenlohn-denner-4-95e947fd",
       "verkaufer-in-im-stundenlohn-denner-7-c21b3ab4",
       "verkaufer-in-im-stundenlohn-denner-bad-zurzach-149b5776",
+      "verkaufer-in-im-stundenlohn-denner-bad-zurzach-c0acd4b2",
       "verkaufer-in-im-stundenlohn-denner-bad-zurzach",
       "verkaufer-in-im-stundenlohn-denner-luzern",
-      "verkaufer-in-im-stundenlohn-denner-7",
-      "verkaufer-in-im-stundenlohn-denner-bad-zurzach-c0acd4b2"
+      "verkaufer-in-im-stundenlohn-denner-7"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -124866,9 +124927,9 @@
       "verkaufer-in-denner-rubigen-cfbd5ac4",
       "verkaufer-in-denner-3-151bde2c",
       "verkaufer-in-denner-arlesheim",
+      "verkaufer-in-denner-zurich-3d080492",
       "verkaufer-in-denner-zurich",
-      "verkaufer-in-denner-rubigen",
-      "verkaufer-in-denner-zurich-3d080492"
+      "verkaufer-in-denner-rubigen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -143886,6 +143947,7 @@
         "vendeur-denner-wattwil",
         "vendeur-denner-rubigen",
         "verkaufer-in-denner-langenthal-3564bff4",
+        "seller-in-denner-bubendorf",
         "verkaufer-in-denner-langenthal",
         "vendita-denner-bubendorf",
         "verkaufer-in-denner-bubendorf",
@@ -166376,8 +166438,7 @@
       "venditore-a-denner-ag-allschwil",
       "verkaufer-in-denner-schiers-79f793db",
       "verkaufer-in-denner-schiers",
-      "verkaufer-in-denner-28cbcn",
-      "verkaufer-in-denner-urdorf"
+      "verkaufer-in-denner-28cbcn"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -166967,8 +167028,7 @@
         "vendeur-denner-urdorf",
         "verkaufer-in-denner-amriswil",
         "venditore-a-denner-ag-allschwil",
-        "verkaufer-in-denner-schiers",
-        "verkaufer-in-denner-urdorf"
+        "verkaufer-in-denner-schiers"
       ],
       "fr": [
         "vendeur-vendeuse-denner-ag-allschwil",
@@ -182453,11 +182513,11 @@
       "verkaufer-in-denner-f215b0cc-c60ffb28",
       "venditore-denner-ag-stein-ag-7541e034",
       "verkaufer-in-denner-c8d68120-c263dbf5",
+      "verkaufer-in-denner-muttenz-492337f6",
       "verkaufer-in-denner-muttenz",
       "venditore-in-orario-denner-konolfingen",
       "verkaufer-in-denner-c8d68120",
-      "verkaufer-in-denner-f215b0cc",
-      "verkaufer-in-denner-muttenz-492337f6"
+      "verkaufer-in-denner-f215b0cc"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -193725,11 +193785,11 @@
       "verkaufer-in-denner-ag-frauenfeld-c885293d",
       "verkaufer-in-denner-oftringen",
       "verkaufer-in-denner-schlieren-c5b03f45",
+      "verkaufer-in-denner-811qtv-f84c10af",
       "verkaufer-in-denner-811qtv",
       "verkaufer-in-denner-schlieren",
       "verkaufer-in-denner-liebefeld",
-      "verkaufer-in-denner-34",
-      "verkaufer-in-denner-811qtv-f84c10af"
+      "verkaufer-in-denner-34"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -197279,9 +197339,9 @@
       "vendeur-denner-ag-wettingen-84da6c65",
       "venditore-denner-ag-ruti-zh-3c0a6444",
       "venditore-denner-ag-ruti-zh-2c4fb8ba",
-      "verkaufer-in-denner-2d59lb",
       "verkaufer-in-denner-2d59lb-6d0d7686",
-      "verkaufer-in-denner-2d59lb-944eb41f"
+      "verkaufer-in-denner-2d59lb-944eb41f",
+      "verkaufer-in-denner-2d59lb"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -202139,8 +202199,8 @@
       "verkaufer-in-denner-einsiedeln-wpapwk",
       "verkaufer-in-denner-einsiedeln-d8d628fa",
       "verkaufer-in-denner-zug-2b72f929",
-      "verkaufer-in-denner-frauenfeld-nsy3xb",
-      "verkaufer-in-denner-frauenfeld-nsy3xb-a141cb0c"
+      "verkaufer-in-denner-frauenfeld-nsy3xb-a141cb0c",
+      "verkaufer-in-denner-frauenfeld-nsy3xb"
     ],
     "previousSlugsByLocale": {
       "en": [
@@ -206961,8 +207021,7 @@
       "verkaufer-in-im-stundenlohn-denner-rossruti-753a5fa3",
       "verkaufer-in-im-stundenlohn-denner-15-61854293",
       "verkaufer-in-denner-burgdorf",
-      "verkaufer-in-im-stundenlohn-denner-30",
-      "verkaufer-in-im-stundenlohn-denner-11"
+      "verkaufer-in-im-stundenlohn-denner-30"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -207359,6 +207418,7 @@
         "verkaufer-in-im-stundenlohn-denner-zug-b98f4365",
         "verkaufer-in-im-stundenlohn-denner-10-7428a347",
         "verkaufer-in-im-stundenlohn-denner-9-fc3b2f85",
+        "verkaufer-in-im-stundenlohn-denner-30",
         "verkaufer-in-im-stundenlohn-denner-11"
       ],
       "en": [
@@ -220963,13 +221023,13 @@
       "verkaufer-in-denner-8-bebf5391",
       "verkaufer-in-denner-17-b772bfb2",
       "verkaufer-in-denner-5-200cab0e",
+      "verkaufer-in-denner-o0pnha-47bcf5b7",
+      "verkaufer-in-denner-2d59lb-2891abb3",
+      "verkaufer-in-denner-o0pnha-6116fbbb",
       "verkaufer-in-denner-o0pnha",
       "verkaufer-in-denner-2d59lb",
       "verkaufer-in-denner-6a68q6",
-      "verkaufer-in-denner-rapperswil-sg",
-      "verkaufer-in-denner-o0pnha-47bcf5b7",
-      "verkaufer-in-denner-2d59lb-2891abb3",
-      "verkaufer-in-denner-o0pnha-6116fbbb"
+      "verkaufer-in-denner-rapperswil-sg"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -229600,10 +229660,10 @@
       "verkaufer-in-denner-zug-59f0e82e",
       "verkaufer-in-denner-basel-38c31059",
       "venditore-denner-ag-wattwil-4e39a799",
-      "verkaufer-in-denner-275t99",
-      "verkaufer-in-denner-ag-zweisimmen",
       "verkaufer-in-denner-275t99-d75a2273",
-      "verkaufer-in-denner-ag-zweisimmen-71993829"
+      "verkaufer-in-denner-ag-zweisimmen-71993829",
+      "verkaufer-in-denner-275t99",
+      "verkaufer-in-denner-ag-zweisimmen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -233805,7 +233865,6 @@
       "verkaufer-in-im-stundenlohn-denner-sursee-e105bc0e",
       "verkaufer-in-im-stundenlohn-denner-zug-bf6366f7",
       "verkaufer-in-im-stundenlohn-denner-st-gallen-caf879d4",
-      "verkaufer-in-im-stundenlohn-denner-30",
       "verkaufer-in-im-stundenlohn-denner-467e02d2",
       "verkaufer-in-im-stundenlohn-denner-st-gallen-p3c9ng",
       "verkaufer-in-im-stundenlohn-denner-20-63a0afc8",
@@ -233895,7 +233954,6 @@
         "verkaufer-in-im-stundenlohn-denner-sursee-e105bc0e",
         "verkaufer-in-im-stundenlohn-denner-zug-bf6366f7",
         "verkaufer-in-im-stundenlohn-denner-st-gallen-caf879d4",
-        "verkaufer-in-im-stundenlohn-denner-30",
         "verkaufer-in-im-stundenlohn-denner-467e02d2",
         "verkaufer-in-im-stundenlohn-denner-st-gallen-p3c9ng"
       ],
@@ -240964,6 +241022,12 @@
       "verkaufer-in-denner-zug-63141f03-727b1a7d",
       "verkaufer-in-denner-zug-63141f03-bc25dc66",
       "verkaufer-in-denner-42",
+      "verkaufer-in-denner-frauenfeld-8r80mp-5efd741a",
+      "verkaufer-in-denner-ag-zweisimmen-16f487e3",
+      "verkaufer-in-denner-42-ee850f28",
+      "verkaufer-in-denner-275t99-621783bb",
+      "verkaufer-in-denner-41-a2daa739",
+      "verkaufer-in-denner-frauenfeld-nsy3xb-babdb27f",
       "verkaufer-in-denner-frauenfeld-8r80mp",
       "verkaufer-in-denner-41",
       "verkaufer-in-denner-basel-68m8tl",
@@ -240976,13 +241040,7 @@
       "verkaufer-in-denner-8r80mp",
       "verkaufer-in-denner-sissach-9abf22ec",
       "seller-denner-ag-basel-25bcd4-e80e8c3a",
-      "verkaufer-in-denner-7c0edad0",
-      "verkaufer-in-denner-frauenfeld-8r80mp-5efd741a",
-      "verkaufer-in-denner-ag-zweisimmen-16f487e3",
-      "verkaufer-in-denner-42-ee850f28",
-      "verkaufer-in-denner-275t99-621783bb",
-      "verkaufer-in-denner-41-a2daa739",
-      "verkaufer-in-denner-frauenfeld-nsy3xb-babdb27f"
+      "verkaufer-in-denner-7c0edad0"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -322764,19 +322822,48 @@
     "previousSlugs": [
       "franchisepartner-in-denner-partner-denner",
       "franchisepartner-in-denner-partner-denner-charmey",
-      "partenaire-franchise-partenaire-denner-denner-charmey"
+      "partenaire-franchise-partenaire-denner-denner-charmey",
+      "partner-franchise-partner-denner-denner-erstfeld",
+      "franchisepartner-in-denner-partner-denner-2",
+      "franchisepartner-in-denner-partner-denner-erstfeld",
+      "partner-di-franchising-denner-partner-denner-mauren",
+      "franchisepartner-in-denner-partner-denner-mauren",
+      "franchise-partner-denner-partner-denner-erstfeld",
+      "franchise-partner-denner-partner-denner-mauren",
+      "denner-partner-franchise-partner-denner-mauren",
+      "partenaire-franchise-denner-partenaire-denner-erstfeld",
+      "partenaire-franchise-partenaire-denner-denner-erstfeld",
+      "partenaire-franchise-e-denner-partner-denner-mauren"
     ],
     "previousSlugsByLocale": {
       "it": [
         "franchisepartner-in-denner-partner-denner",
-        "franchisepartner-in-denner-partner-denner-charmey"
+        "franchisepartner-in-denner-partner-denner-charmey",
+        "partner-franchise-partner-denner-denner-erstfeld",
+        "franchisepartner-in-denner-partner-denner-2",
+        "franchisepartner-in-denner-partner-denner-erstfeld",
+        "partner-di-franchising-denner-partner-denner-mauren",
+        "franchisepartner-in-denner-partner-denner-mauren"
       ],
       "en": [
-        "franchisepartner-in-denner-partner-denner-charmey"
+        "franchisepartner-in-denner-partner-denner-charmey",
+        "franchise-partner-denner-partner-denner-erstfeld",
+        "franchisepartner-in-denner-partner-denner-erstfeld",
+        "franchise-partner-denner-partner-denner-mauren",
+        "denner-partner-franchise-partner-denner-mauren",
+        "franchisepartner-in-denner-partner-denner-mauren"
       ],
       "fr": [
         "partenaire-franchise-partenaire-denner-denner-charmey",
-        "franchisepartner-in-denner-partner-denner-charmey"
+        "franchisepartner-in-denner-partner-denner-charmey",
+        "partenaire-franchise-denner-partenaire-denner-erstfeld",
+        "partenaire-franchise-partenaire-denner-denner-erstfeld",
+        "franchisepartner-in-denner-partner-denner-erstfeld",
+        "partenaire-franchise-e-denner-partner-denner-mauren",
+        "franchisepartner-in-denner-partner-denner-mauren"
+      ],
+      "de": [
+        "franchisepartner-in-denner-partner-denner-mauren"
       ]
     },
     "postalCode": "1637",
@@ -322808,7 +322895,23 @@
         "firstSeenAt": "2026-09-01T10:26:45.416Z",
         "title": "Franchisepartner*in Denner Partner"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "partner-franchise-partner-denner-denner-erstfeld": "UR",
+        "franchisepartner-in-denner-partner-denner-2": "UR",
+        "franchisepartner-in-denner-partner-denner-erstfeld": "UR"
+      },
+      "en": {
+        "franchise-partner-denner-partner-denner-erstfeld": "UR",
+        "franchisepartner-in-denner-partner-denner-erstfeld": "UR"
+      },
+      "fr": {
+        "partenaire-franchise-denner-partenaire-denner-erstfeld": "UR",
+        "partenaire-franchise-partenaire-denner-denner-erstfeld": "UR",
+        "franchisepartner-in-denner-partner-denner-erstfeld": "UR"
+      }
+    }
   },
   {
     "slug": "venditore-con-salario-orario-migros-ticino-nebikon",
@@ -356987,6 +357090,7 @@
       "assistent-in-filialleitung-denner-arlesheim-30bbad00-ac7c91b3",
       "assistent-in-filialleitung-denner-walenstadt-29474a68-253b4eb1",
       "assistent-in-filialleitung-denner-pao8ac-45d83e0e-e66ca994",
+      "assistente-nella-gestione-delle-branche-denner-basel-e5cc5765-e29055ed",
       "assistant-store-manager-denner-ebikon",
       "assistent-in-filialleitung-denner-appenzell",
       "assistant-in-branch-management-denner-ebikon",
@@ -357068,8 +357172,7 @@
       "assistent-in-filialleitung-denner-f8795ac5",
       "assistent-in-filialleitung-denner-rotkreuz-43fdc45c",
       "assistent-in-filialleitung-denner-walenstadt-29474a68",
-      "assistent-in-filialleitung-denner-pao8ac-45d83e0e",
-      "assistente-nella-gestione-delle-branche-denner-basel-e5cc5765-e29055ed"
+      "assistent-in-filialleitung-denner-pao8ac-45d83e0e"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -423148,1331 +423251,6 @@
       "verkaufer-in-im-stundenlohn-denner-worb-c51fa5e3-b1d07813",
       "verkaufer-in-im-stundenlohn-denner-worb-9e9f04e2",
       "vendeur-en-salaire-horaire-denner-therwil-21ab4c50"
-    ]
-  },
-  {
-    "slug": "verkaufer-in-denner-6460ek",
-    "title": "Verkäufer*in",
-    "titleByLocale": {
-      "it": "Verkäufer*in",
-      "de": "Verkäufer*in",
-      "en": "Verkäufer*in",
-      "fr": "Verkäufer*in"
-    },
-    "company": "Denner",
-    "companyKey": "denner",
-    "location": "Oftringen",
-    "addressLocality": "Oftringen",
-    "descriptionByLocale": {
-      "it": "Frischprodukte, die ihren Namen verdienen. Regale gefüllt. Bestellungen rechtzeitig ausgelöst. Fläche sauber. Kasse stimmt. Kundinnen und Kunden zufrieden. Das ist unser Laden. Und bald auch deiner. Wechsle jetzt ins frische Siegerteam.\n\n## Mansioni\n- Kasse bedienen und abrechnen\n- Frischprodukte und natürlich alle anderen Waren annehmen, prüfen und in die Regale in deinem Laden füllen\n- Mindesthaltbarkeitsdaten bei den Produkten kontrollieren\n- Ordnung und Sauberkeit in der Filiale und im Lager sicherstellen\n- Vorgaben im Ladenlayout korrekt umsetzen\n\n## Requisiti\n- Idealerweise mehr als zwei Jahre Berufserfahrung: im Detailhandel (Lebensmittel)\n- Abgeschlossene Berufslehre (EBA): im Detailhandel (Lebensmittel) oder verwandter Berufsgattung wäre ideal\n- Bereit, schon auch mal jenseits von «nine to five» zu arbeiten – und die Freizeit zu geniessen, wenn andere arbeiten\n- Körperlich fit, manche Colis sind bis zu 10 Kilo schwer\n- Vertraut mit PC, Tablet und Smartphone - und mit anderen digitalen Helfern (z.B. für die Warenbewirtschaftung) freundest du dich schnell an\n- Gerne unter Menschen, eine gute Portion Herzlichkeit und eine positive Grundhaltung\n- Deutsch (gute Kenntnisse)\n\n## Cosa offriamo\n- Teil der Migros-Gruppe: Starke, im Detailhandel verankerte Marke unter dem Dach der Migros-Gruppe\n- Gesund arbeiten: Hohe Standards in Arbeitssicherheit, Ergonomie und Hygiene.\n- Mutterschaftsurlaub / Vaterschaftsurlaub: 5 Wochen länger Babypause (19 Wochen) für Mütter und das bei 100% Lohn. Väter geniessen den Nachwuchs 4 bezahlte Wochen.\n- Faire Löhne: 13 Monatslöhne und feste Lohnerhöhungen für alle statt Boni für wenige.\n- Handy-Abo: Die Qual der Wahl: Mit Galaxus Mobile, Wingo oder Sunrise bereits ab CHF 10.- so oder so richtig verbunden.\n- Migros Bank: Besser fahren bei Zinsen und Gebühren Ihrer Privat-, Anlage- oder Hypothekarkonti.\n- Mitarbeiterangebote: 10 Prozent auf den nächsten Grosseinkauf (zweimal pro Jahr).\n- Ferien: 6 Wochen Ferien für alle und bei Dienstjubiläen sogar noch weitere Tage dazu.\n- Freizeit- und Kulturangebote: Diverse Vergünstigungen bei Autovermietungen, Hotels, Events und vielen Bereichen mehr.\n\n## Contatto\n## Bewerbung & Kontakt Remo Herrmann Recruiter Verkauf Mittelland - LinkedIn ## Rekrutierungsprozess Vorselektion der Bewerbungen Eingegangene Bewerbungen prüfen wir laufend, erstellen eine Vorselektion und geben diese der Führungsperson zur Ansicht frei. Der Entscheid über das Weiterkommen oder Ausscheiden aus dem Rekrutierungsprozess wird per Telefon oder E-Mail kommuniziert. Dauer bis Rückmeldung: Bis zu drei Wochen Persönliches Video- oder Telefongespräch Bei einer grossen Anzahl an Bewerber*innen führen wir optional ein persönliches Telefon- oder Videogespräch durch. Das gibt uns die Möglichkeit, mehr Kandidatinnen und Kandidaten innert kurzer Zeit besser kennen zu lernen, um passende Personen für die nächste Runde einzuladen. Dauer bis Rückmeldung: Bis zu einer Woche Probearbeiten Ein Schnuppertag oder -halbtag gibt die Möglichkeit das zukünftige Arbeitsumfeld und die Teammitglieder besser kennenzulernen. Und umgekehrt gibt es uns eine Chance einzuschätzen, wie gut jemand in das Team passt. Dauer bis Rückmeldung: Bis zu drei Wochen Angebot & Vertragsausstellung Nach unserem mündlichen Stellenangebot werden die wichtigsten Vertragspunkte nochmals verifiziert. Nach Übereinkunft wird die Vertragserstellung in Auftrag gegeben und per Post versendet. Dauer bis Rückmeldung: Bis zu drei Wochen ## Hinweis für Personaldienstleister Für diese Stelle berücksichtigen wir ausschliesslich Direktbewerbungen.\n\n**Grado di occupazione:** 80-100%",
-      "de": "Frischprodukte, die ihren Namen verdienen. Regale gefüllt. Bestellungen rechtzeitig ausgelöst. Fläche sauber. Kasse stimmt. Kundinnen und Kunden zufrieden. Das ist unser Laden. Und bald auch deiner. Wechsle jetzt ins frische Siegerteam.\n\n## Mansioni\n- Kasse bedienen und abrechnen\n- Frischprodukte und natürlich alle anderen Waren annehmen, prüfen und in die Regale in deinem Laden füllen\n- Mindesthaltbarkeitsdaten bei den Produkten kontrollieren\n- Ordnung und Sauberkeit in der Filiale und im Lager sicherstellen\n- Vorgaben im Ladenlayout korrekt umsetzen\n\n## Requisiti\n- Idealerweise mehr als zwei Jahre Berufserfahrung: im Detailhandel (Lebensmittel)\n- Abgeschlossene Berufslehre (EBA): im Detailhandel (Lebensmittel) oder verwandter Berufsgattung wäre ideal\n- Bereit, schon auch mal jenseits von «nine to five» zu arbeiten – und die Freizeit zu geniessen, wenn andere arbeiten\n- Körperlich fit, manche Colis sind bis zu 10 Kilo schwer\n- Vertraut mit PC, Tablet und Smartphone - und mit anderen digitalen Helfern (z.B. für die Warenbewirtschaftung) freundest du dich schnell an\n- Gerne unter Menschen, eine gute Portion Herzlichkeit und eine positive Grundhaltung\n- Deutsch (gute Kenntnisse)\n\n## Cosa offriamo\n- Teil der Migros-Gruppe: Starke, im Detailhandel verankerte Marke unter dem Dach der Migros-Gruppe\n- Gesund arbeiten: Hohe Standards in Arbeitssicherheit, Ergonomie und Hygiene.\n- Mutterschaftsurlaub / Vaterschaftsurlaub: 5 Wochen länger Babypause (19 Wochen) für Mütter und das bei 100% Lohn. Väter geniessen den Nachwuchs 4 bezahlte Wochen.\n- Faire Löhne: 13 Monatslöhne und feste Lohnerhöhungen für alle statt Boni für wenige.\n- Handy-Abo: Die Qual der Wahl: Mit Galaxus Mobile, Wingo oder Sunrise bereits ab CHF 10.- so oder so richtig verbunden.\n- Migros Bank: Besser fahren bei Zinsen und Gebühren Ihrer Privat-, Anlage- oder Hypothekarkonti.\n- Mitarbeiterangebote: 10 Prozent auf den nächsten Grosseinkauf (zweimal pro Jahr).\n- Ferien: 6 Wochen Ferien für alle und bei Dienstjubiläen sogar noch weitere Tage dazu.\n- Freizeit- und Kulturangebote: Diverse Vergünstigungen bei Autovermietungen, Hotels, Events und vielen Bereichen mehr.\n\n## Contatto\n## Bewerbung & Kontakt Remo Herrmann Recruiter Verkauf Mittelland - LinkedIn ## Rekrutierungsprozess Vorselektion der Bewerbungen Eingegangene Bewerbungen prüfen wir laufend, erstellen eine Vorselektion und geben diese der Führungsperson zur Ansicht frei. Der Entscheid über das Weiterkommen oder Ausscheiden aus dem Rekrutierungsprozess wird per Telefon oder E-Mail kommuniziert. Dauer bis Rückmeldung: Bis zu drei Wochen Persönliches Video- oder Telefongespräch Bei einer grossen Anzahl an Bewerber*innen führen wir optional ein persönliches Telefon- oder Videogespräch durch. Das gibt uns die Möglichkeit, mehr Kandidatinnen und Kandidaten innert kurzer Zeit besser kennen zu lernen, um passende Personen für die nächste Runde einzuladen. Dauer bis Rückmeldung: Bis zu einer Woche Probearbeiten Ein Schnuppertag oder -halbtag gibt die Möglichkeit das zukünftige Arbeitsumfeld und die Teammitglieder besser kennenzulernen. Und umgekehrt gibt es uns eine Chance einzuschätzen, wie gut jemand in das Team passt. Dauer bis Rückmeldung: Bis zu drei Wochen Angebot & Vertragsausstellung Nach unserem mündlichen Stellenangebot werden die wichtigsten Vertragspunkte nochmals verifiziert. Nach Übereinkunft wird die Vertragserstellung in Auftrag gegeben und per Post versendet. Dauer bis Rückmeldung: Bis zu drei Wochen ## Hinweis für Personaldienstleister Für diese Stelle berücksichtigen wir ausschliesslich Direktbewerbungen.\n\n**Grado di occupazione:** 80-100%",
-      "en": "Frischprodukte, die ihren Namen verdienen. Regale gefüllt. Bestellungen rechtzeitig ausgelöst. Fläche sauber. Kasse stimmt. Kundinnen und Kunden zufrieden. Das ist unser Laden. Und bald auch deiner. Wechsle jetzt ins frische Siegerteam.\n\n## Mansioni\n- Kasse bedienen und abrechnen\n- Frischprodukte und natürlich alle anderen Waren annehmen, prüfen und in die Regale in deinem Laden füllen\n- Mindesthaltbarkeitsdaten bei den Produkten kontrollieren\n- Ordnung und Sauberkeit in der Filiale und im Lager sicherstellen\n- Vorgaben im Ladenlayout korrekt umsetzen\n\n## Requisiti\n- Idealerweise mehr als zwei Jahre Berufserfahrung: im Detailhandel (Lebensmittel)\n- Abgeschlossene Berufslehre (EBA): im Detailhandel (Lebensmittel) oder verwandter Berufsgattung wäre ideal\n- Bereit, schon auch mal jenseits von «nine to five» zu arbeiten – und die Freizeit zu geniessen, wenn andere arbeiten\n- Körperlich fit, manche Colis sind bis zu 10 Kilo schwer\n- Vertraut mit PC, Tablet und Smartphone - und mit anderen digitalen Helfern (z.B. für die Warenbewirtschaftung) freundest du dich schnell an\n- Gerne unter Menschen, eine gute Portion Herzlichkeit und eine positive Grundhaltung\n- Deutsch (gute Kenntnisse)\n\n## Cosa offriamo\n- Teil der Migros-Gruppe: Starke, im Detailhandel verankerte Marke unter dem Dach der Migros-Gruppe\n- Gesund arbeiten: Hohe Standards in Arbeitssicherheit, Ergonomie und Hygiene.\n- Mutterschaftsurlaub / Vaterschaftsurlaub: 5 Wochen länger Babypause (19 Wochen) für Mütter und das bei 100% Lohn. Väter geniessen den Nachwuchs 4 bezahlte Wochen.\n- Faire Löhne: 13 Monatslöhne und feste Lohnerhöhungen für alle statt Boni für wenige.\n- Handy-Abo: Die Qual der Wahl: Mit Galaxus Mobile, Wingo oder Sunrise bereits ab CHF 10.- so oder so richtig verbunden.\n- Migros Bank: Besser fahren bei Zinsen und Gebühren Ihrer Privat-, Anlage- oder Hypothekarkonti.\n- Mitarbeiterangebote: 10 Prozent auf den nächsten Grosseinkauf (zweimal pro Jahr).\n- Ferien: 6 Wochen Ferien für alle und bei Dienstjubiläen sogar noch weitere Tage dazu.\n- Freizeit- und Kulturangebote: Diverse Vergünstigungen bei Autovermietungen, Hotels, Events und vielen Bereichen mehr.\n\n## Contatto\n## Bewerbung & Kontakt Remo Herrmann Recruiter Verkauf Mittelland - LinkedIn ## Rekrutierungsprozess Vorselektion der Bewerbungen Eingegangene Bewerbungen prüfen wir laufend, erstellen eine Vorselektion und geben diese der Führungsperson zur Ansicht frei. Der Entscheid über das Weiterkommen oder Ausscheiden aus dem Rekrutierungsprozess wird per Telefon oder E-Mail kommuniziert. Dauer bis Rückmeldung: Bis zu drei Wochen Persönliches Video- oder Telefongespräch Bei einer grossen Anzahl an Bewerber*innen führen wir optional ein persönliches Telefon- oder Videogespräch durch. Das gibt uns die Möglichkeit, mehr Kandidatinnen und Kandidaten innert kurzer Zeit besser kennen zu lernen, um passende Personen für die nächste Runde einzuladen. Dauer bis Rückmeldung: Bis zu einer Woche Probearbeiten Ein Schnuppertag oder -halbtag gibt die Möglichkeit das zukünftige Arbeitsumfeld und die Teammitglieder besser kennenzulernen. Und umgekehrt gibt es uns eine Chance einzuschätzen, wie gut jemand in das Team passt. Dauer bis Rückmeldung: Bis zu drei Wochen Angebot & Vertragsausstellung Nach unserem mündlichen Stellenangebot werden die wichtigsten Vertragspunkte nochmals verifiziert. Nach Übereinkunft wird die Vertragserstellung in Auftrag gegeben und per Post versendet. Dauer bis Rückmeldung: Bis zu drei Wochen ## Hinweis für Personaldienstleister Für diese Stelle berücksichtigen wir ausschliesslich Direktbewerbungen.\n\n**Grado di occupazione:** 80-100%",
-      "fr": "Frischprodukte, die ihren Namen verdienen. Regale gefüllt. Bestellungen rechtzeitig ausgelöst. Fläche sauber. Kasse stimmt. Kundinnen und Kunden zufrieden. Das ist unser Laden. Und bald auch deiner. Wechsle jetzt ins frische Siegerteam.\n\n## Mansioni\n- Kasse bedienen und abrechnen\n- Frischprodukte und natürlich alle anderen Waren annehmen, prüfen und in die Regale in deinem Laden füllen\n- Mindesthaltbarkeitsdaten bei den Produkten kontrollieren\n- Ordnung und Sauberkeit in der Filiale und im Lager sicherstellen\n- Vorgaben im Ladenlayout korrekt umsetzen\n\n## Requisiti\n- Idealerweise mehr als zwei Jahre Berufserfahrung: im Detailhandel (Lebensmittel)\n- Abgeschlossene Berufslehre (EBA): im Detailhandel (Lebensmittel) oder verwandter Berufsgattung wäre ideal\n- Bereit, schon auch mal jenseits von «nine to five» zu arbeiten – und die Freizeit zu geniessen, wenn andere arbeiten\n- Körperlich fit, manche Colis sind bis zu 10 Kilo schwer\n- Vertraut mit PC, Tablet und Smartphone - und mit anderen digitalen Helfern (z.B. für die Warenbewirtschaftung) freundest du dich schnell an\n- Gerne unter Menschen, eine gute Portion Herzlichkeit und eine positive Grundhaltung\n- Deutsch (gute Kenntnisse)\n\n## Cosa offriamo\n- Teil der Migros-Gruppe: Starke, im Detailhandel verankerte Marke unter dem Dach der Migros-Gruppe\n- Gesund arbeiten: Hohe Standards in Arbeitssicherheit, Ergonomie und Hygiene.\n- Mutterschaftsurlaub / Vaterschaftsurlaub: 5 Wochen länger Babypause (19 Wochen) für Mütter und das bei 100% Lohn. Väter geniessen den Nachwuchs 4 bezahlte Wochen.\n- Faire Löhne: 13 Monatslöhne und feste Lohnerhöhungen für alle statt Boni für wenige.\n- Handy-Abo: Die Qual der Wahl: Mit Galaxus Mobile, Wingo oder Sunrise bereits ab CHF 10.- so oder so richtig verbunden.\n- Migros Bank: Besser fahren bei Zinsen und Gebühren Ihrer Privat-, Anlage- oder Hypothekarkonti.\n- Mitarbeiterangebote: 10 Prozent auf den nächsten Grosseinkauf (zweimal pro Jahr).\n- Ferien: 6 Wochen Ferien für alle und bei Dienstjubiläen sogar noch weitere Tage dazu.\n- Freizeit- und Kulturangebote: Diverse Vergünstigungen bei Autovermietungen, Hotels, Events und vielen Bereichen mehr.\n\n## Contatto\n## Bewerbung & Kontakt Remo Herrmann Recruiter Verkauf Mittelland - LinkedIn ## Rekrutierungsprozess Vorselektion der Bewerbungen Eingegangene Bewerbungen prüfen wir laufend, erstellen eine Vorselektion und geben diese der Führungsperson zur Ansicht frei. Der Entscheid über das Weiterkommen oder Ausscheiden aus dem Rekrutierungsprozess wird per Telefon oder E-Mail kommuniziert. Dauer bis Rückmeldung: Bis zu drei Wochen Persönliches Video- oder Telefongespräch Bei einer grossen Anzahl an Bewerber*innen führen wir optional ein persönliches Telefon- oder Videogespräch durch. Das gibt uns die Möglichkeit, mehr Kandidatinnen und Kandidaten innert kurzer Zeit besser kennen zu lernen, um passende Personen für die nächste Runde einzuladen. Dauer bis Rückmeldung: Bis zu einer Woche Probearbeiten Ein Schnuppertag oder -halbtag gibt die Möglichkeit das zukünftige Arbeitsumfeld und die Teammitglieder besser kennenzulernen. Und umgekehrt gibt es uns eine Chance einzuschätzen, wie gut jemand in das Team passt. Dauer bis Rückmeldung: Bis zu drei Wochen Angebot & Vertragsausstellung Nach unserem mündlichen Stellenangebot werden die wichtigsten Vertragspunkte nochmals verifiziert. Nach Übereinkunft wird die Vertragserstellung in Auftrag gegeben und per Post versendet. Dauer bis Rückmeldung: Bis zu drei Wochen ## Hinweis für Personaldienstleister Für diese Stelle berücksichtigen wir ausschliesslich Direktbewerbungen.\n\n**Grado di occupazione:** 80-100%"
-    },
-    "slugByLocale": {
-      "it": "verkaufer-in-denner-6460ek",
-      "en": "verkaufer-in-denner-oftringen-b431dfa4",
-      "de": "verkaufer-in-denner-oftringen-b431dfa4",
-      "fr": "verkaufer-in-denner-oftringen-b431dfa4"
-    },
-    "sector": "",
-    "expiredAt": "2026-07-27T22:21:16.952Z",
-    "previousSlugsByLocale": {
-      "it": [
-        "verkaufer-in-denner-4-c0271093",
-        "verkaufer-in-denner-1222793c",
-        "verkaufer-in-denner-4-e6d733b3-d04fe7b1",
-        "verkaufer-in-denner-00c8b36f-c3bffa95",
-        "verkaufer-in-denner-oftringen-b431dfa4-b52bdd7a",
-        "verkaufer-in-denner-4-e6d733b3",
-        "verkaufer-in-denner-00c8b36f"
-      ],
-      "en": [
-        "verkaufer-in-denner-4-e6d733b3-d04fe7b1",
-        "verkaufer-in-denner-001d7b9a",
-        "verkaufer-in-denner-oftringen-5385c718-3e182bec",
-        "verkaufer-in-denner-b831ef0f-d5a41e65",
-        "verkaufer-in-denner-oftringen-5385c718",
-        "verkaufer-in-denner-4-e6d733b3",
-        "verkaufer-in-denner-b831ef0f"
-      ],
-      "de": [
-        "verkaufer-in-denner-4-e6d733b3-d04fe7b1",
-        "verkaufer-in-denner-d9c44762",
-        "verkaufer-in-denner-5e162128-0780b5ed",
-        "verkaufer-in-denner-oftringen-5385c718-3e182bec",
-        "verkaufer-in-denner-00c8b36f",
-        "verkaufer-in-denner-5e162128",
-        "verkaufer-in-denner-oftringen-5385c718",
-        "verkaufer-in-denner-4-e6d733b3"
-      ],
-      "fr": [
-        "verkaufer-in-denner-4-e6d733b3-d04fe7b1",
-        "verkaufer-in-denner-001d7b9a",
-        "verkaufer-in-denner-b831ef0f-d5a41e65",
-        "verkaufer-in-denner-oftringen-5385c718-3e182bec",
-        "verkaufer-in-denner-oftringen-5385c718",
-        "verkaufer-in-denner-4-e6d733b3",
-        "verkaufer-in-denner-b831ef0f"
-      ]
-    },
-    "postalCode": "4665",
-    "streetAddress": "Denner Oftringen",
-    "salaryMin": 74000,
-    "salaryMax": 113500,
-    "salaryCurrency": "CHF",
-    "salaryPeriod": "YEAR",
-    "dedupArchive": true,
-    "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/43eae492-2130-4cc6-8b1b-6c25b53d7612",
-    "firstSeenAt": "2026-05-26T22:40:49.367Z",
-    "sourceIdentityHistory": [
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/00da2811-8ccf-4124-a069-d136c356290c",
-        "firstSeenAt": "2026-07-03T21:51:49.226Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/0129a5bd-2422-48e6-bf8c-bcb85511eaaa",
-        "firstSeenAt": "2026-07-14T22:08:19.977Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/0192b01e-8f37-4e2b-b2ea-fdb892f15edf",
-        "firstSeenAt": "2026-07-01T22:07:15.543Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/03af936c-b112-4b5c-9dbe-e4c24426c566",
-        "firstSeenAt": "2026-07-07T12:13:37.685Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/04eb7890-5bd6-4650-8be4-5d69222d9d32",
-        "firstSeenAt": "2026-06-28T22:18:11.292Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/05c32ccd-ea6a-4f1b-8f4c-8ea68dba99f2",
-        "firstSeenAt": "2026-08-27T00:39:46.806Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/0663be85-be66-49ec-9221-1638b39d0397",
-        "firstSeenAt": "2026-06-26T22:46:36.093Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/068f1451-483c-4ef7-abda-27e1adcffe82",
-        "firstSeenAt": "2026-08-17T10:11:32.549Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/09bde9ef-1d14-4f32-91de-67fda792962f",
-        "firstSeenAt": "2026-08-10T11:03:52.766Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/09e85c91-4a38-4f83-bbe8-ff03bfd27234",
-        "firstSeenAt": "2026-08-24T10:49:42.713Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/0a90a0e5-4c7f-4a30-9783-e48e3644fe45",
-        "firstSeenAt": "2026-08-07T01:07:59.276Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/0b57ac98-0bd6-4547-a3c7-d57d6ddd0642",
-        "firstSeenAt": "2026-06-11T22:32:23.862Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/0bd698c0-5b93-4884-806d-cfea0868d91b",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/0c402644-d861-42a9-9da2-94a9a0f93535",
-        "firstSeenAt": "2026-07-04T21:38:11.201Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/0c618c05-8403-47eb-ba44-26238652ab64",
-        "firstSeenAt": "2026-07-28T11:43:32.245Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/0e94f097-b6aa-4132-96ee-d8aa9e964637",
-        "firstSeenAt": "2026-08-17T10:11:32.549Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/0f47458d-7a79-4408-88e2-45e684a7e242",
-        "firstSeenAt": "2026-06-27T10:25:12.134Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/0fa47e86-e530-4135-a631-5418a2fdba92",
-        "firstSeenAt": "2026-08-27T00:39:47.577Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/0ff7b1e1-e72a-4adf-90b3-efa71bb173f1",
-        "firstSeenAt": "2026-06-11T12:31:03.610Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/10527487-32ec-44c4-83dd-0a4207bf1f04",
-        "firstSeenAt": "2026-05-27T22:47:41.405Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/12d7ddf0-2999-46a8-a4a1-7d6995578b9b",
-        "firstSeenAt": "2026-07-02T21:36:56.970Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/1378dbcf-d85f-4527-9218-e337b138d7ec",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/18636b3a-3fc9-4f3f-b349-9916e2b18a9b",
-        "firstSeenAt": "2026-06-17T13:34:18.916Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/18b6f453-a4a8-457c-ba43-c3a2ef77caff",
-        "firstSeenAt": "2026-08-10T21:50:14.601Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/190c6412-f912-4ff5-a081-825ef7fc5af1",
-        "firstSeenAt": "2026-08-26T09:55:09.268Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/1b34b8ed-b5ba-4f6d-b681-077ad3de3eae",
-        "firstSeenAt": "2026-06-24T11:10:04.749Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/1cf7968b-0b6f-42b7-8a46-e4aebb798375",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/1e0d9d2f-ab27-490e-a781-71a2db803424",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/21b66650-86ba-4f34-80f5-85560a023f9c",
-        "firstSeenAt": "2026-06-30T11:16:39.081Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/22a2530c-8b3a-4b2d-a37d-88c96a62bede",
-        "firstSeenAt": "2026-06-18T12:11:30.737Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/22d969e8-c26c-4c37-a5f6-8064abdff7d9",
-        "firstSeenAt": "2026-06-25T10:59:14.455Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/22fa9bc0-f3b4-493f-8f61-ca4047333a09",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/25458639-dcd7-4e8d-8506-1b347c2d9e79",
-        "firstSeenAt": "2026-07-01T22:52:24.488Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/2594c927-9ba4-47de-aeca-ba6404f3f76c",
-        "firstSeenAt": "2026-06-29T13:07:44.094Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/25e995c0-facd-4be1-a130-1b343e3a458e",
-        "firstSeenAt": "2026-07-15T22:53:23.022Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/262f0839-965d-42a9-acf1-3b88f900dc72",
-        "firstSeenAt": "2026-07-03T21:51:49.227Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/2811300f-a53a-449a-894b-edf4ece0abc1",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/2a190c6e-bbc5-42db-b3d2-dc1638009a49",
-        "firstSeenAt": "2026-06-29T13:07:45.292Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/2c23844c-d0dc-41fc-b390-2cd70e01b584",
-        "firstSeenAt": "2026-06-26T22:46:36.093Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/2eac7765-078c-4981-ae32-63a82b08b125",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/31fb6f42-1907-409e-88b5-1b90c3968114",
-        "firstSeenAt": "2026-06-26T22:46:36.093Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/32bafa91-9329-4e31-aaa2-1bf7873a650c",
-        "firstSeenAt": "2026-07-02T21:37:00.850Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/34bd3827-2074-44db-8fac-4494819a1703",
-        "firstSeenAt": "2026-06-18T22:39:57.586Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/350efeac-1c42-4c53-bf97-a0bddb18078f",
-        "firstSeenAt": "2026-06-02T23:18:41.612Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/36ce02b8-8583-4e67-9cdf-46ffcc820644",
-        "firstSeenAt": "2026-08-20T21:40:17.111Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/386bb465-8b81-48cf-a92b-62e8fbb14da4",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/38b5fbf5-ebe1-4b4d-9ec6-90e9442af04e",
-        "firstSeenAt": "2026-08-27T00:39:46.806Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/3af924e2-e320-45c0-a538-8591eef3cf6e",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/3c6e1919-edd1-48dc-a070-1ebaf473e078",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/3e29ba95-a409-4b03-83be-ceff9cef63a1",
-        "firstSeenAt": "2026-07-07T12:13:38.252Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/3ed18418-4aa3-41b6-90ec-f688cb64d33a",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/40d5ea8b-2613-4391-9af9-313f8fedba19",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/41439d08-2f01-4cb1-8d51-c2dfaf2b99b3",
-        "firstSeenAt": "2026-07-27T22:21:05.566Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/4303378e-b715-44bd-983a-d302cc51a7e5",
-        "firstSeenAt": "2026-06-26T22:46:36.093Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/43eae492-2130-4cc6-8b1b-6c25b53d7612",
-        "firstSeenAt": "2026-05-26T22:40:49.367Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/444d7088-b094-42cf-946f-a448b643f19f",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/48f8c29e-4eb8-4ed5-9e29-4ac418fcd521",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/4b7ad739-8cc7-4025-bf2b-f6840112a4cb",
-        "firstSeenAt": "2026-08-03T22:20:09.552Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/4e044cf0-c9d2-4464-9146-6dccbc2f7173",
-        "firstSeenAt": "2026-06-26T22:46:36.093Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/4f10f245-1095-4fdd-8d1f-10a6f478afdc",
-        "firstSeenAt": "2026-06-24T11:10:04.330Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/4f773d8e-4328-45f0-8bd9-8a03abba6272",
-        "firstSeenAt": "2026-06-29T13:07:44.092Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/50c7013b-146a-48d4-a38d-b33054f95caf",
-        "firstSeenAt": "2026-07-27T22:21:05.566Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/510ce469-3371-48b0-af34-7f5a5825e21d",
-        "firstSeenAt": "2026-06-19T12:26:41.491Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/5261d816-1eef-463d-b675-c82835436ca8",
-        "firstSeenAt": "2026-07-16T11:21:46.566Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/52db1c2c-6aba-4a31-9dc5-5925465684db",
-        "firstSeenAt": "2026-06-18T13:17:21.364Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/533189e0-c4f8-4da5-92d3-15b96529b9df",
-        "firstSeenAt": "2026-08-20T21:40:17.111Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/563f534f-f4c1-458b-ad88-3be888182afc",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/57c01f89-e1fa-471a-a73a-96e0d892d4e0",
-        "firstSeenAt": "2026-06-02T23:18:41.612Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/59877aba-2e37-46d9-afdf-6e8e7b3f1807",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/5a13ac20-1ba3-4e3d-bbba-649e84b2e9df",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/5a4c58fe-ae51-4f5d-8761-60409e5956f4",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/5adfbf49-a730-4b6e-bff3-35c2a65c28b0",
-        "firstSeenAt": "2026-06-10T22:32:55.917Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/5b6a6a66-0d28-4263-bfc4-366435550099",
-        "firstSeenAt": "2026-08-03T22:20:06.335Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/5da088ba-4486-43e9-92fe-4d216a5534bd",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/5daa7a81-0258-4bf8-ba3d-e3942e381992",
-        "firstSeenAt": "2026-06-30T12:43:38.551Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/5f25eebb-fded-4e33-9862-f3964ddebc34",
-        "firstSeenAt": "2026-08-31T17:40:35.590Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/5faa9e18-ba52-41af-88bb-d3e20e8520c7",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/604e933f-b664-4b21-9479-d7e510a33236",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/60e71a2d-867e-42bf-bc97-9967ea889c5e",
-        "firstSeenAt": "2026-08-20T21:40:17.111Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/6461e852-003d-426f-9870-41eb3c0a3036",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/646e1a8c-98fa-4f9b-a67b-8512f3d66a65",
-        "firstSeenAt": "2026-06-26T22:46:36.093Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/65ca9b5e-956e-4ad2-99f7-cca56b9e863d",
-        "firstSeenAt": "2026-07-03T21:51:49.256Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/65d2a3aa-6eac-4a9e-912b-396dda2ad322",
-        "firstSeenAt": "2026-07-24T11:14:05.727Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/65e20527-616f-485d-9313-c164d53093ad",
-        "firstSeenAt": "2026-07-01T22:07:15.543Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/6a1ed39c-d95d-461e-bd7f-9c7a94833222",
-        "firstSeenAt": "2026-07-02T21:37:00.850Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/6a70d6fe-abf4-484d-a684-7e3c04b00c9d",
-        "firstSeenAt": "2026-06-29T13:07:45.846Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/6a96d250-1139-4450-99f4-732aa883245a",
-        "firstSeenAt": "2026-07-19T22:21:30.794Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/6af11a79-f81f-4bbb-a2f5-9f0786ddb97a",
-        "firstSeenAt": "2026-06-30T22:07:57.962Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/6bea57df-547c-478a-9c49-f4066d5629ff",
-        "firstSeenAt": "2026-08-20T21:47:21.627Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/6d3e1301-9178-4499-a36a-7918afcf64c9",
-        "firstSeenAt": "2026-07-01T11:30:51.530Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/6e01e1a9-cb32-40f9-b199-26b7a6b59b82",
-        "firstSeenAt": "2026-07-02T21:37:00.850Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/6e08f3c7-2f70-4934-bf8a-02745ef773f2",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/6edefd22-fa33-45f1-a526-40d0ddaca704",
-        "firstSeenAt": "2026-06-18T12:11:29.402Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/6ee733cb-5262-44ed-9b8d-4e5fda840478",
-        "firstSeenAt": "2026-06-16T22:42:28.001Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/6f0d9e9f-937d-4bb7-8ba1-f06903321b5f",
-        "firstSeenAt": "2026-06-23T11:30:12.156Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/70aa1df7-cfe0-4435-ae5b-7ab4bb5004f4",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/717a2c6a-facd-4784-a3f9-5e4733abeb34",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/7287ad82-19ae-4762-9151-ff016ed2d8e3",
-        "firstSeenAt": "2026-06-02T12:52:49.268Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/7319cdce-0dc6-4e93-a193-eb86c591ccf7",
-        "firstSeenAt": "2026-07-13T12:28:22.708Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/73b4c20c-460b-48f9-8244-6d6214041e5e",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/74b0c2e6-201d-4ac0-80ea-a4ab2060c4c9",
-        "firstSeenAt": "2026-07-01T22:07:15.543Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/77e5e9cd-7115-4b3a-9ce2-e9db778b8207",
-        "firstSeenAt": "2026-08-24T10:49:42.713Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/79a8c99f-c594-43bb-b939-64d68e16084a",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/79f04196-7cfe-4a5b-89c4-5074f952a9be",
-        "firstSeenAt": "2026-07-01T22:52:24.488Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/79fe377d-a1f5-4e5b-b00a-6f2b7b0db37a",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/7a92f74a-7209-411d-b325-beffe3ee1494",
-        "firstSeenAt": "2026-07-03T21:51:51.655Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/7aea3741-8582-4ed2-b905-5260fad7b41e",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/7d5e90d3-218d-4c5a-b8cf-0edc66757c97",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/7ddbb8e1-47e8-4f9e-b82d-3b2339654ffc",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/7f067828-a4de-4a7a-b839-c626a721967f",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/7f745589-c2de-48da-bc4d-a0f7e0d4927d",
-        "firstSeenAt": "2026-06-23T11:30:12.959Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/7fcc00a4-b9fb-48d8-a8ca-b269bfb6a93f",
-        "firstSeenAt": "2026-06-09T22:17:25.663Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/8039e053-3b25-495a-9288-a32cef45fc2a",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/80921f13-c1a9-4144-b0ca-77bd22ba2b04",
-        "firstSeenAt": "2026-07-04T21:38:12.529Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/809da8f1-ca38-4459-aa7e-bd473626038e",
-        "firstSeenAt": "2026-06-19T12:26:42.016Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/8157e35c-cc0c-4a11-a03a-bfc609f33d8c",
-        "firstSeenAt": "2026-08-25T09:48:47.445Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/817eafe9-ae1e-4448-9574-0547696de6cc",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/83199c72-7a62-402a-8ed2-27dfc7467b07",
-        "firstSeenAt": "2026-06-29T13:07:42.931Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/847a161f-0a89-42ce-b8de-b4eab2ca3e38",
-        "firstSeenAt": "2026-08-07T01:07:59.790Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/861d9061-030f-4cb1-91d5-cfad9fa98631",
-        "firstSeenAt": "2026-08-24T10:49:42.713Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/864f323a-cbda-4158-955e-b2776fe8a71e",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/86aea148-3374-4b2d-b84b-3490e967274a",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/88489757-1f0a-4061-a501-e831c89e5101",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/890a67ee-5545-4289-838c-ba60f416d572",
-        "firstSeenAt": "2026-06-22T22:33:45.055Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/8caeda53-1c9f-429d-9311-621c0714059b",
-        "firstSeenAt": "2026-06-02T23:18:41.612Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/8cf1f68f-9b46-4c3f-9810-8e6e61cd0d04",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/8f3d33bf-f252-4c07-860b-c4873be8c021",
-        "firstSeenAt": "2026-08-07T01:07:59.280Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/8f695db8-2b24-41c1-a3e5-e3e18cba9117",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/90b48b03-d2d7-4c6d-8479-1444e51e7d9a",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/911abbcb-f3ba-49f6-828b-732715c310ed",
-        "firstSeenAt": "2026-06-26T22:46:36.093Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/927fdf7d-cf1d-4b68-81fa-c6a700dcc371",
-        "firstSeenAt": "2026-06-10T11:58:14.412Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/95a3e9b5-ab33-4071-9d79-3f8cba2089b5",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/96008dcd-6d76-433f-a28a-bec5db91a7db",
-        "firstSeenAt": "2026-06-17T12:43:40.252Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/96ddd2c2-0075-4cdd-b7ff-8aa086629631",
-        "firstSeenAt": "2026-08-07T21:45:26.844Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/97007ab5-b523-45b7-819a-aa73d4685c7e",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/9adc65c5-699c-431d-8151-7a14dfd9596b",
-        "firstSeenAt": "2026-08-05T11:32:23.467Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/9bb873d1-216d-4661-b8c6-39c4224fcaaf",
-        "firstSeenAt": "2026-07-01T22:52:24.488Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/9c87cf5a-91a4-4daf-9442-bd4ff0e37461",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/9cb55136-2053-4cda-99f5-75492a5cd6a4",
-        "firstSeenAt": "2026-08-11T10:25:11.367Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/9d4f9b91-c07b-4205-9388-4b069f081625",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/9f5cd7f5-e0bc-46b6-b4f7-88f1031be664",
-        "firstSeenAt": "2026-07-01T11:30:51.530Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/a0e6bf15-e94d-484d-935a-93b01aeaef13",
-        "firstSeenAt": "2026-06-01T14:22:16.288Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/a18a5ee8-0000-444a-9106-71509bc3388b",
-        "firstSeenAt": "2026-07-01T22:52:24.488Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/a32b7f55-4149-44d8-9150-ca408cce2d4e",
-        "firstSeenAt": "2026-07-17T11:18:40.683Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/a4119fa7-16de-46e0-90ee-d0ee236fcba1",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/a413f0ee-7ce0-4322-858e-6deca7c161ab",
-        "firstSeenAt": "2026-07-17T11:18:40.683Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/a594a378-4246-4bf4-9bc6-5a8ad2d87144",
-        "firstSeenAt": "2026-06-03T23:23:57.242Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/a5c0e787-4170-4411-b22c-ba4aa98fe811",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/a66b7236-627c-48fd-95ad-2fff0e9bd813",
-        "firstSeenAt": "2026-07-15T11:41:02.895Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/a76a21dc-3e9e-4c47-88c1-2994a942ce16",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/a76fd2aa-1e5b-4c4e-a79b-0236f017cb8e",
-        "firstSeenAt": "2026-06-03T13:24:47.567Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/a9b601e8-a6e5-4003-85e0-2db0cbaa9d9d",
-        "firstSeenAt": "2026-06-18T22:39:55.995Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/acd117ad-ba76-4c4a-b29a-f1c80f0f375d",
-        "firstSeenAt": "2026-07-22T12:25:35.969Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/ad7aab8b-3cbb-48fc-8a33-493f04101e21",
-        "firstSeenAt": "2026-07-14T11:03:19.107Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/ad8217c7-17b4-4c1c-aac2-497a4ea77275",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/ae914db5-e019-4c60-9b0e-b0e4cf1c70d2",
-        "firstSeenAt": "2026-06-29T13:07:44.708Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/af884341-b754-420d-973a-001b82c79a6c",
-        "firstSeenAt": "2026-07-01T22:52:24.488Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/b1092a1c-79d9-47c9-ac1a-dcf3d6b5c5c3",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/b13d266a-09e4-411c-96b7-2bb0973c5d33",
-        "firstSeenAt": "2026-08-17T10:11:32.549Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/b1871b25-5009-4f69-a4a8-89a5ccb23988",
-        "firstSeenAt": "2026-06-24T11:10:04.751Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/b29e2b64-57f2-4fb3-a03f-4d0fc79e3464",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/b3601652-9050-4485-90e1-8cbaa52e7fe5",
-        "firstSeenAt": "2026-08-14T10:44:25.759Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/b43841e0-224b-466a-a846-ec4edc3959e1",
-        "firstSeenAt": "2026-08-07T22:07:42.332Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/b4c43831-42b0-42e9-a7de-f84d7429caa8",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/b514e475-6b32-4789-9bc5-291f4d9d937d",
-        "firstSeenAt": "2026-06-26T22:46:36.093Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/b5464638-0556-405e-96c2-e0b5a3226159",
-        "firstSeenAt": "2026-08-13T10:50:29.341Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/b7a4f1a9-fee5-4712-9cf1-1bb9aed317b2",
-        "firstSeenAt": "2026-06-18T12:11:28.451Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/b7c2b911-c529-4a34-8bde-cd7b1b7b61f8",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/b8e3c46b-cbc6-4ff3-ad34-c0b9aec35b2f",
-        "firstSeenAt": "2026-07-21T22:17:10.683Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/b98846a4-b9f0-4732-839c-57a5cdd77e9f",
-        "firstSeenAt": "2026-07-02T21:37:00.850Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/ba7210aa-0b6b-4085-940a-a7ef1dcca31f",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/bc5df816-b06f-40bb-91b3-a33526511ac9",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/bc8dc9d0-e133-4de2-81e7-8b3e7cb83e63",
-        "firstSeenAt": "2026-08-27T00:39:46.806Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/bd63e18b-dc57-4067-bb38-bb60e554029a",
-        "firstSeenAt": "2026-07-04T21:38:11.196Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/be0d22e8-a227-47dc-b159-70e70b3b8e92",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/be75a627-d3d3-4089-8546-0be1a69aa056",
-        "firstSeenAt": "2026-06-29T22:14:12.562Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/bec562f5-64c6-4927-8227-8e61d63cccea",
-        "firstSeenAt": "2026-07-25T10:42:46.849Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/bfea5285-5bd8-47ef-9be8-781d807f5861",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/c02313d5-ff08-4458-8684-813862c8916f",
-        "firstSeenAt": "2026-06-30T12:43:38.551Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/c045ab0d-abe0-4ca5-bf51-043339335c7e",
-        "firstSeenAt": "2026-06-29T13:07:45.850Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/c1b89f77-e298-435d-9658-0d67d809308d",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/c3ba21b1-4b39-4e45-861e-56e6a7d4b524",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/c4bce46b-1aab-420c-a8ec-a5a6a5c7c3ca",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/c4efe536-338c-4245-ba8b-44a8f19f5bf0",
-        "firstSeenAt": "2026-06-02T23:18:41.612Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/c640d2d6-d046-4df6-bc83-cc49595ff28c",
-        "firstSeenAt": "2026-08-17T10:11:32.549Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/c73e9392-972e-4a2b-8179-d992d6682f78",
-        "firstSeenAt": "2026-07-15T11:41:02.895Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/c81fc61d-d108-4b71-a31e-79a60caeb48f",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/c84be5da-0742-4af2-ac49-7b9f54785dca",
-        "firstSeenAt": "2026-06-23T11:30:12.956Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/c87cdd8c-4de6-4961-89bd-75fa8f3a0833",
-        "firstSeenAt": "2026-07-01T11:30:51.530Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/cb3b4b89-2b9e-4969-b65d-382a6c4c6333",
-        "firstSeenAt": "2026-08-07T10:37:29.966Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/ccd67a6d-d5f5-475b-9f6c-23576371e0e8",
-        "firstSeenAt": "2026-06-24T11:10:04.753Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/ce03fc1e-3987-412f-855a-0383244d3806",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/ce9de0f5-c480-4874-acd5-607ac4b279f6",
-        "firstSeenAt": "2026-08-27T00:39:46.806Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/d0216738-612f-4215-b634-1157e060b891",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/d159e668-e57b-4031-9394-a8455308ce9c",
-        "firstSeenAt": "2026-08-27T00:39:46.806Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/d45c3e43-42ba-4c8b-8906-bd8b494cfe91",
-        "firstSeenAt": "2026-06-30T12:43:38.551Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/d4bf8759-6a82-467e-a606-94c0660c2957",
-        "firstSeenAt": "2026-06-02T23:18:41.612Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/d52d0b92-f7a6-464d-aed8-49680fa9b68e",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/d7c16630-5c4c-447f-9d2e-b923551e8393",
-        "firstSeenAt": "2026-07-04T21:38:11.196Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/da4dd841-5ec2-44a1-945a-5ce4dc63e197",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/db170b5d-6c0c-4310-bff7-c924c54eed23",
-        "firstSeenAt": "2026-06-19T21:40:04.162Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/db29eec3-674a-4f95-bb2d-4ea266addc71",
-        "firstSeenAt": "2026-07-01T22:52:24.488Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/db9bbb57-dcc0-4a2a-83a6-316fd12ee7a5",
-        "firstSeenAt": "2026-08-20T21:40:17.111Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/dd601483-fa9b-460f-b022-e8400c8bef10",
-        "firstSeenAt": "2026-08-20T21:40:17.111Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/dd94b4bc-d892-461f-bfbc-e988236fa54f",
-        "firstSeenAt": "2026-06-18T13:17:21.364Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/dfbb6b01-4036-4bd0-804d-834e40f21f8d",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/dfd7a2aa-156e-4a69-832c-f022dac24e37",
-        "firstSeenAt": "2026-07-20T12:24:05.409Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/e06b1213-8f3d-4936-a639-227862d717a1",
-        "firstSeenAt": "2026-08-28T05:46:05.736Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/e096c185-5f69-4547-b1e9-7f96d5f48c31",
-        "firstSeenAt": "2026-06-24T11:10:05.185Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/e0cf9b6c-afc6-464e-8189-857f5fc2ab0f",
-        "firstSeenAt": "2026-06-01T14:22:16.288Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/e1010514-95b8-4187-aa19-6204a89ee3c5",
-        "firstSeenAt": "2026-06-15T14:22:57.165Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/e25b517c-dba2-414a-aa67-422684984213",
-        "firstSeenAt": "2026-08-31T17:40:35.590Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/e3807faf-b06b-491e-a41a-f0f13de5a683",
-        "firstSeenAt": "2026-06-26T11:12:21.625Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/e5ed22ed-46f4-45a7-81b6-303fe24f626e",
-        "firstSeenAt": "2026-06-10T11:58:14.412Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/e79122d3-b3df-444f-b93f-b8635b2b60fb",
-        "firstSeenAt": "2026-08-20T21:40:17.111Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/e8e1fea4-ecc3-4fa6-9ad8-4b9c162122ae",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/eb33b05c-5195-4ec5-9f91-256113c79b84",
-        "firstSeenAt": "2026-08-20T21:40:17.111Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/ec952661-f6f8-4489-a5b3-b9fe8810e9bd",
-        "firstSeenAt": "2026-08-07T10:37:29.966Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/edbfd2ae-125b-4db0-94e6-0ac771b810c1",
-        "firstSeenAt": "2026-07-01T22:07:15.543Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/edefcb37-e19f-4652-9c6e-85582e4064f4",
-        "firstSeenAt": "2026-08-07T01:07:59.282Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/edf60f56-5c3d-4148-a9eb-0a5e96c3c8c5",
-        "firstSeenAt": "2026-08-31T17:40:35.590Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/ef71c3c5-6dfe-48f5-b066-d1c6c3895ece",
-        "firstSeenAt": "2026-08-17T10:11:32.549Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/efa67671-6113-4e0b-9ab0-9d3ea9c24b0a",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/f07b55ff-46ca-4368-a1ea-eaf631fa6808",
-        "firstSeenAt": "2026-07-04T10:37:47.344Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/f0a23385-5c4d-4966-bacc-989ba58fb37d",
-        "firstSeenAt": "2026-08-20T21:40:17.111Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/f0fa5042-c2c1-43e4-8690-c8165d4f0c2e",
-        "firstSeenAt": "2026-06-19T21:40:05.140Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/f37914e7-c713-4552-8088-8715e6db8df4",
-        "firstSeenAt": "2026-06-22T14:20:28.130Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/f4eb4727-76e2-4968-9cd4-bbb7358f42ca",
-        "firstSeenAt": "2026-08-24T10:49:42.713Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/f4f3e32a-8da9-4536-bc19-7af96b50805d",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/f51b8817-e4b8-4143-9d50-bcd9bcebeb08",
-        "firstSeenAt": "2026-08-21T10:15:23.171Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/f64a6cb8-d078-460e-9ca6-5dc847a10ce5",
-        "firstSeenAt": "2026-06-02T23:18:41.612Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/f94e6a77-fc0d-4d1e-bcc5-6693b80bff82",
-        "firstSeenAt": "2026-07-01T22:07:15.543Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/fab2af70-3a35-456c-866c-09f81470f192",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/fec9e974-2dac-400d-b28b-085760aa660c",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-ag/verkauferin/fed0b7f3-e12e-4f6c-a55f-7bd9dc8dd1b9",
-        "firstSeenAt": "2026-06-17T13:34:18.916Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-partner-betriebe/verkauferin/431d91b3-ee18-49a3-8115-066675cfe504",
-        "firstSeenAt": "2026-07-08T22:14:34.676Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-partner-betriebe/verkauferin/572358cc-623c-43f1-a003-2386f391d455",
-        "firstSeenAt": "2026-07-31T22:09:41.075Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-partner-betriebe/verkauferin/659daf86-4a57-41d8-864f-eb5e5bc019fa",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-partner-betriebe/verkauferin/66a0ecf5-eda8-4f03-8ee8-96a04804d7cc",
-        "firstSeenAt": "2026-06-18T12:11:26.464Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-partner-betriebe/verkauferin/67622df2-79f6-469c-a3fd-1dcba45260ed",
-        "firstSeenAt": "2026-06-26T22:46:36.093Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-partner-betriebe/verkauferin/773087ac-b1e7-45dd-8b69-11f74f8d1f03",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-partner-betriebe/verkauferin/839382bc-124a-4be5-b545-6828cc76ba5f",
-        "firstSeenAt": "2026-08-17T10:11:32.549Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-partner-betriebe/verkauferin/9b6aee52-13a2-4f71-848e-75d8332fc2c4",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-partner-betriebe/verkauferin/d7ad24ce-234d-4684-a7a8-64e5575cd277",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-partner-betriebe/verkauferin/e78ee720-2a7f-49dd-80cf-c00d2b75f657",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/denner-partner-betriebe/verkauferin/f761b07a-e857-4d0f-94fa-ab81ae4ec080",
-        "firstSeenAt": "2026-07-10T23:02:40.827Z",
-        "title": "Verkäufer*in"
-      }
-    ],
-    "previousSlugs": [
-      "verkaufer-in-denner-4-c0271093",
-      "verkaufer-in-denner-1222793c",
-      "verkaufer-in-denner-001d7b9a",
-      "verkaufer-in-denner-d9c44762",
-      "verkaufer-in-denner-4-e6d733b3-d04fe7b1",
-      "verkaufer-in-denner-00c8b36f-c3bffa95",
-      "verkaufer-in-denner-oftringen-b431dfa4-b52bdd7a",
-      "verkaufer-in-denner-oftringen-5385c718-3e182bec",
-      "verkaufer-in-denner-b831ef0f-d5a41e65",
-      "verkaufer-in-denner-5e162128-0780b5ed",
-      "verkaufer-in-denner-oftringen-5385c718",
-      "verkaufer-in-denner-5e162128",
-      "verkaufer-in-denner-4-e6d733b3",
-      "verkaufer-in-denner-00c8b36f",
-      "verkaufer-in-denner-b831ef0f"
     ]
   },
   {

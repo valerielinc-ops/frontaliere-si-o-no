@@ -304,11 +304,16 @@ describe('LIS Arca24 fetch outcome', () => {
 });
 
 describe('LIS Arca24 summary guard wiring', () => {
-  it('passes discovery counts into the early-exit summary', () => {
+  it('publishes the summary only after verified source coverage is persisted', () => {
     expect(LIS_UPDATER).toContain("registerCrawlerSummaryGuard(LIS_KEY, 'LIS', summaryCounts)");
     expect(LIS_UPDATER).toContain('crawlArca24Direct(summaryCounts)');
-    expect(LIS_UPDATER).toContain("summaryCounts.abortKind = discovery.failed > 0 ? 'connection-level-fetch' : 'no-jobs-parsed';");
+    expect(LIS_UPDATER).toContain('if (!arca24Result.snapshotComplete)');
+    expect(LIS_UPDATER).toContain('await writeJobsCrawlerSliceVerified(LIS_KEY, _sliceJobs,');
+    expect(LIS_UPDATER.indexOf("registerCrawlerSummaryGuard(LIS_KEY, 'LIS', summaryCounts)")).toBeGreaterThan(
+      LIS_UPDATER.indexOf('await writeJobsCrawlerSliceVerified(LIS_KEY, _sliceJobs,'),
+    );
     expect(LIS_UPDATER).toContain('lastFetchOutcome: summaryCounts.lastFetchOutcome');
+    expect(LIS_UPDATER).toContain('sourceCoverage: arca24Result.coverage');
   });
 });
 

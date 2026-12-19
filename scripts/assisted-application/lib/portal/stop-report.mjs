@@ -44,7 +44,54 @@ const RECEIPT_EVIDENCE = new Set([
   'route_binding',
   'successfactors_requisition',
 ]);
+const PORTAL_STOP_DIAGNOSTIC_ENUMS = Object.freeze({
+  pageClass: new Set(['form', 'account', 'posting', 'search', 'receipt', 'unknown']),
+  routeClass: new Set(['application', 'account', 'posting', 'search', 'other', 'unknown']),
+  postingOwnership: new Set(['bound', 'unbound', 'mismatch', 'unknown']),
+  ctaBinding: new Set(['bound', 'unbound', 'ambiguous', 'not_evaluated', 'unknown']),
+  ctaPhase: new Set(['cookie_check', 'entry_selection', 'after_click', 'direct_route', 'unknown']),
+  postClickTarget: new Set(['selected_posting', 'bound_application', 'mismatch', 'unknown']),
+});
+const PORTAL_STOP_DIAGNOSTIC_BOOLEANS = [
+  'applicationSurface',
+  'postingEntryProven',
+  'applicationEntryProven',
+  'finalClickAttempted',
+  'selectedActionMatchesOwnedEntry',
+  'postClickObserved',
+];
+const PORTAL_STOP_DIAGNOSTIC_COUNTS = [
+  'fieldCount',
+  'buttonCount',
+  'errorCount',
+  'ctaCandidateCount',
+  'ctaOwnedCount',
+  'ctaConflictCount',
+  'ctaAmbiguousCount',
+  'ctaHop',
+];
+const PORTAL_STOP_DIAGNOSTIC_COUNT_CAP = 30;
 const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Copy only the versioned, candidate-free diagnostic vocabulary into a public stop report. */
+export function sanitizePortalStopDiagnostics(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const clean = {};
+  for (const [key, allowed] of Object.entries(PORTAL_STOP_DIAGNOSTIC_ENUMS)) {
+    const candidate = Object.hasOwn(value, key) ? value[key] : undefined;
+    clean[key] = typeof candidate === 'string' && allowed.has(candidate) ? candidate : 'unknown';
+  }
+  for (const key of PORTAL_STOP_DIAGNOSTIC_BOOLEANS) {
+    if (Object.hasOwn(value, key) && typeof value[key] === 'boolean') clean[key] = value[key];
+  }
+  for (const key of PORTAL_STOP_DIAGNOSTIC_COUNTS) {
+    const candidate = Object.hasOwn(value, key) ? value[key] : undefined;
+    if (Number.isSafeInteger(candidate) && candidate >= 0) {
+      clean[key] = Math.min(PORTAL_STOP_DIAGNOSTIC_COUNT_CAP, candidate);
+    }
+  }
+  return clean;
+}
 
 const allowlisted = (value, allowed) => {
   const normalized = String(value || '').trim().toLowerCase();
@@ -227,6 +274,7 @@ export function redactStopReport(report, values = []) {
   };
   const receipt = postingMismatchReceipt(report, strike);
   const accountFailure = serializeAccountFailure(report.accountFailure);
+  const diagnostics = sanitizePortalStopDiagnostics(report.diagnostics);
   return {
     host: String(report.host || ''),
     path: receiptPath(report.path || report.receipt?.url || '', strike),
@@ -244,6 +292,7 @@ export function redactStopReport(report, values = []) {
     ...(/^[a-z][a-z_]{2,47}$/.test(String(report.bindingGuard || '')) ? { bindingGuard: String(report.bindingGuard) } : {}),
     ...(typeof report.recoveryReady === 'boolean' ? { recoveryReady: report.recoveryReady } : {}),
     ...(accountFailure ? { accountFailure } : {}),
+    ...(diagnostics ? { diagnostics } : {}),
     ...(receipt ? { receipt } : {}),
   };
 }
@@ -315,6 +364,8 @@ export function stopIssue(report, runUrl = '') {
   const reasonCode = knownReason ? normalizedReason : 'unclassified';
   const reason = knownReason ? (REASONS[normalizedReason] || normalizedReason) : 'motivo non classificato';
   const accountFailure = serializeAccountFailure(report.accountFailure);
+  const diagnostics = sanitizePortalStopDiagnostics(report.diagnostics);
+  const yesNo = (value) => value === true ? 'sì' : value === false ? 'no' : 'unknown';
   const host = String(report.host || '').trim().toLowerCase();
   const safeHost = isPortalStopHost(host) ? host : 'host-non-classificato';
   const safePath = receiptPath(report.path || '/', (value) => value) || '/';
@@ -351,6 +402,21 @@ export function stopIssue(report, runUrl = '') {
     ...(report.fields.length ? report.fields.map((field) => `- ${code(field.label || '(senza etichetta)')} — ${field.kind}${field.required ? ', obbligatorio' : ''}${valueShapeText(field.valueShape)}`) : ['- —']),
     '',
     `**Messaggi del modulo:** ${report.errors.length ? report.errors.map(code).join(', ') : '—'}`,
+    ...(diagnostics ? [
+      '',
+      '### Diagnostica tecnica candidate-free',
+      '',
+      `- **Pagina:** ${code(diagnostics.pageClass)} · **Route:** ${code(diagnostics.routeClass)}`,
+      `- **Posting ownership:** ${code(diagnostics.postingOwnership)} · **CTA binding:** ${code(diagnostics.ctaBinding)} · hop/fase: ${Number.isSafeInteger(diagnostics.ctaHop) ? diagnostics.ctaHop : 'unknown'}/${code(diagnostics.ctaPhase)}`,
+      `- **Target dopo click:** ${code(diagnostics.postClickTarget)} · osservato: ${yesNo(diagnostics.postClickObserved)}`,
+      `- **Superficie applicativa:** ${yesNo(diagnostics.applicationSurface)} · entry posting provata: ${yesNo(diagnostics.postingEntryProven)} · application entry provata: ${yesNo(diagnostics.applicationEntryProven)} · click finale tentato: ${yesNo(diagnostics.finalClickAttempted)}`,
+      `- **CTA selezionata:** corrisponde all’entry owned: ${yesNo(diagnostics.selectedActionMatchesOwnedEntry)}`,
+      `- **Conteggi:** ${[
+        ['campi', diagnostics.fieldCount], ['pulsanti', diagnostics.buttonCount], ['errori', diagnostics.errorCount],
+        ['CTA candidate', diagnostics.ctaCandidateCount], ['CTA owned', diagnostics.ctaOwnedCount],
+        ['CTA in conflitto', diagnostics.ctaConflictCount], ['CTA ambigue', diagnostics.ctaAmbiguousCount],
+      ].filter(([, value]) => Number.isSafeInteger(value)).map(([label, value]) => `${label}=${value}`).join(' · ') || 'non disponibili'}`,
+    ] : []),
     ...(report.receipt ? [
       '',
       '### Receipt candidate-free',

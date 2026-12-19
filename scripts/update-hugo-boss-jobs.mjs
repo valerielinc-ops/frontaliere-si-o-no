@@ -453,7 +453,6 @@ async function publishAuthoritativeEmptySnapshot({ beforeSnapshot, discovered })
 async function main() {
   setCrawlerStartTime();
   const summaryCounts = { discovered: null, parsed: null, lastFetchOutcome: null, abortKind: null };
-  registerCrawlerSummaryGuard(COMPANY_KEY, COMPANY_NAME, summaryCounts);
   console.log('═══════════════════════════════════════════════');
   console.log('  Hugo Boss — Dedicated Crawler');
   console.log('═══════════════════════════════════════════════\n');
@@ -463,6 +462,15 @@ async function main() {
   const snapshot = discovered.hugoBossSnapshot || {};
   summaryCounts.discovered = Number.isFinite(snapshot.discovered) ? snapshot.discovered : 0;
   summaryCounts.parsed = Number.isFinite(snapshot.published) ? snapshot.published : 0;
+  if (snapshot.complete !== true) {
+    summaryCounts.abortKind = 'incomplete-source-coverage';
+    console.error(
+      `🚫 Hugo Boss national source read is incomplete (${snapshot.coverage || 'unknown'}; ` +
+      `termination=${snapshot.terminationReason || 'unproven'}); refusing merge and publication.`,
+    );
+    process.exitCode = 1;
+    return;
+  }
   if (discovered.length === 0) {
     if (isAuthoritativeEmptySnapshot(discovered)) {
       console.log('ℹ️ Hugo Boss national DDO completed with no Swiss postings; publishing an authoritative empty snapshot.');
@@ -485,11 +493,12 @@ async function main() {
   const afterSnapshot = snapshotJobSlugs((readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS)).filter(isCompanyJob));
   const diff = computeCrawlDiff(beforeSnapshot, afterSnapshot);
   printCrawlChangeSummary(diff, COMPANY_NAME);
-  writeCrawlChangeSummaryToGH(diff, COMPANY_NAME);
 
   const _durationMs = getCrawlerElapsedMs();
   const _sliceJobs = (readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS)).filter(isCompanyJob);
   writeJobsCrawlerSlice(COMPANY_KEY, _sliceJobs);
+  writeCrawlChangeSummaryToGH(diff, COMPANY_NAME);
+  registerCrawlerSummaryGuard(COMPANY_KEY, COMPANY_NAME, summaryCounts);
   writeSummaryCrawlerSlice({ key: COMPANY_KEY, label: COMPANY_NAME, generatedAt: new Date().toISOString(), total: _sliceJobs.length, discovered: snapshot.discovered ?? null, parsed: snapshot.published ?? null, written: _sliceJobs.length, newCount: diff.newJobs.length, updatedCount: diff.updatedJobs.length, removedCount: diff.removedJobs.length, unchangedCount: diff.unchangedCount, durationMs: _durationMs, avgDurationMs: _durationMs, durationHistory: [_durationMs], coverage: snapshot.coverage || 'complete', terminationReason: snapshot.terminationReason || null, sourceRecordsSeen: snapshot.recordsSeen ?? null, sourceTotalHits: snapshot.totalHits ?? null, authoritativeSnapshotVerified: snapshot.complete === true, newJobs: diff.newJobs.slice(0, 30), updatedJobs: diff.updatedJobs.slice(0, 30), removedJobs: diff.removedJobs.slice(0, 30), unchangedJobs: (diff.unchangedJobs || []).slice(0, 30) });
   await assembleJobsDataset();
   console.log('\n✅ Hugo Boss crawler complete.');

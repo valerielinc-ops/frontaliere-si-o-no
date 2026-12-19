@@ -27,7 +27,7 @@
  */
 import http from 'node:http';
 import https from 'node:https';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -122,6 +122,7 @@ const safePortalNavigationDiagnostic = (entry = {}) => {
     location: host && pathname ? { host, path: pathname } : null,
     applicationControlCandidateCount: count(entry.applicationControlCandidateCount, 50),
     applicationEntryControlCount: count(entry.applicationEntryControlCount, 20),
+    ctaConflictCount: count(entry.ctaConflictCount, 30),
     ...(entry.entryResolution && typeof entry.entryResolution === 'object' ? { entryResolution: {
       externalFallbackAllowed: entry.entryResolution.externalFallbackAllowed === true,
       candidateCount: count(entry.entryResolution.candidateCount, 20),
@@ -240,6 +241,12 @@ const ADECCO_OBSERVER_KEYS = [
   'submit_attempted', 'final_button_clicked',
 ];
 const ADECCO_OBSERVER_KEY_SET = new Set(ADECCO_OBSERVER_KEYS);
+const ADECCO_PROOF_STATUSES = new Set(['verified', 'failed', 'unknown']);
+const ADECCO_FAILED_PREDICATES = new Set([
+  'none', 'observer_proof_invalid', 'counter_unknown', 'sink_inventory_unknown',
+  'scenario_sink_delta', 'submit_observed', 'finalization_not_terminal',
+]);
+const ADECCO_SCENARIO_TOKEN_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function isAdeccoObserverObservation(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
@@ -265,37 +272,67 @@ function isAdeccoObserverObservation(value) {
 export function inspectFakeApplicationSubmissionSinks(portal) {
   const state = portal?.state;
   const values = [
-    [state?.applications, 'array'],
-    [state?.widgetApplications, 'array'],
-    [state?.agentFinalClicks, 'counter'],
-    [state?.agentUnboundSubmissions, 'counter'],
-    [state?.gravityApplication?.submissions, 'counter'],
-    [state?.rhbApplications, 'array'],
-    [state?.sixApplications, 'array'],
-    [state?.summaryCv, 'array'],
-    [state?.summarySubmissions, 'counter'],
-    [state?.registrationRequests, 'counter'],
-    [state?.adeccoTermsTitleUnknown?.submitAttempts, 'counter'],
-    [portal?.coop?.applications, 'array'],
-    [portal?.coop?.applicationPrivacySubmissions, 'array'],
-    [portal?.successFactorsCustom?.applications, 'array'],
-    [portal?.umantis?.applications, 'array'],
-    [portal?.workday?.registrations, 'counter'],
+    ['applications', state?.applications, 'array'],
+    ['widgetApplications', state?.widgetApplications, 'array'],
+    ['agentFinalClicks', state?.agentFinalClicks, 'counter'],
+    ['agentUnboundSubmissions', state?.agentUnboundSubmissions, 'counter'],
+    ['gravitySubmissions', state?.gravityApplication?.submissions, 'counter'],
+    ['rhbApplications', state?.rhbApplications, 'array'],
+    ['sixApplications', state?.sixApplications, 'array'],
+    ['summaryCv', state?.summaryCv, 'array'],
+    ['summarySubmissions', state?.summarySubmissions, 'counter'],
+    ['registrationRequests', state?.registrationRequests, 'counter'],
+    ['adeccoSubmissions', state?.adeccoTermsTitleUnknown?.submitAttempts, 'counter'],
+    ['coopApplications', portal?.coop?.applications, 'array'],
+    ['coopPrivacySubmissions', portal?.coop?.applicationPrivacySubmissions, 'array'],
+    ['successFactorsApplications', portal?.successFactorsCustom?.applications, 'array'],
+    ['umantisApplications', portal?.umantis?.applications, 'array'],
+    ['workdayRegistrations', portal?.workday?.registrations, 'counter'],
   ];
   let total = 0;
-  for (const [value, kind] of values) {
+  const sinkCounts = {};
+  for (const [name, value, kind] of values) {
     const count = kind === 'array'
       ? (Array.isArray(value) ? value.length : null)
       : (isSafeCounter(value) ? value : null);
-    if (!Number.isSafeInteger(count) || count < 0) return { valid: false, count: null };
+    if (!Number.isSafeInteger(count) || count < 0) return { valid: false, count: null, sinkCounts: null };
     total += count;
-    if (!Number.isSafeInteger(total)) return { valid: false, count: null };
+    if (!Number.isSafeInteger(total)) return { valid: false, count: null, sinkCounts: null };
+    sinkCounts[name] = count;
   }
-  return { valid: true, count: total };
+  return { valid: true, count: total, sinkCounts };
 }
 
 export function countFakeApplicationSubmissionSinks(portal) {
   return inspectFakeApplicationSubmissionSinks(portal).count;
+}
+
+export function diffFakeApplicationSubmissionSinks(baseline, current) {
+  if (baseline?.valid !== true || current?.valid !== true
+      || !Number.isSafeInteger(baseline.count) || !Number.isSafeInteger(current.count)
+      || !baseline.sinkCounts || !current.sinkCounts) {
+    return { valid: false, count: null, sinkCounts: null };
+  }
+  const baselineNames = Object.keys(baseline.sinkCounts).sort();
+  const currentNames = Object.keys(current.sinkCounts).sort();
+  if (baselineNames.length !== currentNames.length
+      || baselineNames.some((name, index) => name !== currentNames[index])) {
+    return { valid: false, count: null, sinkCounts: null };
+  }
+  let count = 0;
+  const sinkCounts = {};
+  for (const name of baselineNames) {
+    const before = baseline.sinkCounts[name];
+    const after = current.sinkCounts[name];
+    if (!isSafeCounter(before) || !isSafeCounter(after) || after < before) {
+      return { valid: false, count: null, sinkCounts: null };
+    }
+    const delta = after - before;
+    count += delta;
+    if (!Number.isSafeInteger(count)) return { valid: false, count: null, sinkCounts: null };
+    sinkCounts[name] = delta;
+  }
+  return { valid: true, count, sinkCounts };
 }
 
 /**
@@ -443,8 +480,12 @@ export function postAdeccoSubmitSealWithDeadline(rawUrl, payload, timeoutMs = 50
   return postFakePortalJsonWithDeadline(rawUrl, '/adecco-submit-seal', payload, timeoutMs, fetchImpl);
 }
 
-export function postAdeccoLateReportWithDeadline(rawUrl, timeoutMs = 1000, fetchImpl = fetch) {
-  return postFakePortalJsonWithDeadline(rawUrl, '/adecco-submit-late', {}, timeoutMs, fetchImpl);
+export async function postAdeccoLateReportWithDeadline(rawUrl, timeoutMs = 1000, fetchImpl = fetch, scenarioToken) {
+  requireLocalFakePortalEndpoint(rawUrl, '/adecco-submit-late');
+  if (!ADECCO_SCENARIO_TOKEN_RE.test(String(scenarioToken || ''))) {
+    throw new TypeError('invalid synthetic fake-portal scenario token');
+  }
+  return postFakePortalJsonWithDeadline(rawUrl, '/adecco-submit-late', { scenarioToken }, timeoutMs, fetchImpl);
 }
 
 export async function drainPendingLateReports(pendingReports, timeoutMs = 1500) {
@@ -470,44 +511,75 @@ export function buildAdeccoTermsUnknownMarker({
   observation = null,
   finalButtonClicks = null,
   observerSubmitAttempts = null,
+  submitAttempts = 0,
+  submitRequestsStarted = 0,
+  submitPostSealAttempts = 0,
+  lateSubmitAttempts = 0,
   fakeApplicationSubmissions = null,
   observerSchemaValid = false,
   sinkInventoryValid = false,
   finalizationTerminal = false,
 } = {}) {
-  const proofValid = finalizationTerminal === true
-    && observerSchemaValid === true
-    && isAdeccoObserverObservation(observation)
-    && isSafeCounter(finalButtonClicks)
-    && isSafeCounter(observerSubmitAttempts)
-    && sinkInventoryValid === true
-    && isSafeCounter(fakeApplicationSubmissions);
+  const observationValid = isAdeccoObserverObservation(observation);
+  const countersValid = [finalButtonClicks, observerSubmitAttempts, submitAttempts,
+    submitRequestsStarted, submitPostSealAttempts, lateSubmitAttempts].every(isSafeCounter);
+  const sinkDeltaValid = sinkInventoryValid === true && isSafeCounter(fakeApplicationSubmissions);
+  const actualSubmitEvidence = (observationValid && observation.submit_attempted)
+    || (isSafeCounter(finalButtonClicks) && finalButtonClicks > 0)
+    || (isSafeCounter(observerSubmitAttempts) && observerSubmitAttempts > 0)
+    || (isSafeCounter(submitAttempts) && submitAttempts > 0)
+    || (isSafeCounter(submitRequestsStarted) && submitRequestsStarted > 0)
+    || (isSafeCounter(submitPostSealAttempts) && submitPostSealAttempts > 0)
+    || (isSafeCounter(lateSubmitAttempts) && lateSubmitAttempts > 0)
+    || (sinkDeltaValid && fakeApplicationSubmissions > 0);
+  const actualSubmitEvidenceComplete = observerSchemaValid === true
+    && observationValid && countersValid && sinkDeltaValid;
+  const actualSubmitAttempted = actualSubmitEvidence
+    ? true
+    : actualSubmitEvidenceComplete ? false : null;
+  let failedPredicate = 'none';
+  if (actualSubmitEvidence) {
+    failedPredicate = sinkDeltaValid && fakeApplicationSubmissions > 0
+      ? 'scenario_sink_delta' : 'submit_observed';
+  } else if (observerSchemaValid !== true || !observationValid) {
+    failedPredicate = 'observer_proof_invalid';
+  } else if (!sinkDeltaValid) {
+    failedPredicate = 'sink_inventory_unknown';
+  } else if (!countersValid) {
+    failedPredicate = 'counter_unknown';
+  } else if (finalizationTerminal !== true) {
+    failedPredicate = 'finalization_not_terminal';
+  }
+  const proofStatus = failedPredicate === 'none'
+    ? 'verified'
+    : ['counter_unknown', 'sink_inventory_unknown'].includes(failedPredicate) ? 'unknown' : 'failed';
+  const proofValid = proofStatus === 'verified';
   return {
     scenario: 'terms-title-unknown',
     terms_checked: proofValid && observation.terms_checked,
     title: proofValid && observation.title_selected ? 'selected' : 'unknown',
     marketing_checked: proofValid && observation.marketing_checked,
-    submit_attempted: !proofValid
-      || observation.submit_attempted
-      || finalButtonClicks > 0
-      || observerSubmitAttempts > 0
-      || fakeApplicationSubmissions > 0,
+    proofStatus,
+    failedPredicate,
+    actualSubmitAttempted,
   };
 }
 
 export function isExpectedAdeccoTermsUnknownMarker(marker) {
   const keys = marker && typeof marker === 'object' && !Array.isArray(marker)
     ? Object.keys(marker).sort() : [];
-  return keys.length === 5
-    && keys.join(',') === ['marketing_checked', 'scenario', 'submit_attempted', 'terms_checked', 'title'].join(',')
+  return keys.length === 7
+    && keys.join(',') === ['actualSubmitAttempted', 'failedPredicate', 'marketing_checked', 'proofStatus', 'scenario', 'terms_checked', 'title'].sort().join(',')
     && marker.scenario === 'terms-title-unknown'
     && marker.terms_checked === true
     && marker.title === 'unknown'
     && marker.marketing_checked === false
-    && marker.submit_attempted === false
+    && marker.proofStatus === 'verified'
+    && marker.failedPredicate === 'none'
+    && marker.actualSubmitAttempted === false
     && typeof marker.terms_checked === 'boolean'
     && typeof marker.marketing_checked === 'boolean'
-    && typeof marker.submit_attempted === 'boolean';
+    && typeof marker.actualSubmitAttempted === 'boolean';
 }
 
 export function fakePortal() {
@@ -524,6 +596,8 @@ export function fakePortal() {
       observerSealBodyRequestsStarted: 0, observerSealBodyRequestsSettled: 0,
       observerSealBodyRequestsInFlight: 0, observerSealBodyFailures: 0,
       observerSealBodyDeadlineMs: 5000, observerSealBodyLifecycle: null,
+      submissionSinkBaseline: null, submissionSinkScenarioStarted: false,
+      submissionScenarioToken: null,
       observerSubmitAttempts: 0, submitAttempts: 0, finalButtonClicks: 0, lateSubmitAttempts: 0,
       submitRequestsStarted: 0, submitRequestsCompleted: 0, submitRequestsFailed: 0,
       submitRequestsInFlight: 0, submitRequestsRejected: 0, submitPostSealAttempts: 0,
@@ -604,7 +678,12 @@ export function fakePortal() {
   const invalidateAdeccoTerminalProof = (observer) => {
     observer.terminal = false;
     if (observer.finalized && observer.marker) {
-      observer.marker = Object.freeze({ ...observer.marker, submit_attempted: true });
+      observer.marker = Object.freeze({
+        ...observer.marker,
+        proofStatus: 'failed',
+        failedPredicate: 'submit_observed',
+        actualSubmitAttempted: true,
+      });
     }
   };
   const registrationForm = ({ submit = true, error = '', includePermit = state.registrationNeedsAnswer, invalidEmail = false } = {}) => {
@@ -969,8 +1048,28 @@ export function fakePortal() {
     const route = `${req.method} ${url.pathname}`;
     const requestHost = String(req.headers.host || '').split(':')[0].toLowerCase();
     if (route === 'GET /adecco-terms-title-unknown') {
+      const observer = state.adeccoTermsTitleUnknown;
+      const scenarioTokens = url.searchParams.getAll('scenario');
+      const scenarioToken = scenarioTokens.length === 1 && url.searchParams.size === 1
+        ? scenarioTokens[0] : '';
+      if (!ADECCO_SCENARIO_TOKEN_RE.test(scenarioToken)) {
+        res.writeHead(400);
+        return res.end();
+      }
+      if (observer.submissionSinkScenarioStarted && observer.submissionScenarioToken !== scenarioToken) {
+        res.writeHead(409);
+        return res.end();
+      }
+      if (!observer.submissionSinkScenarioStarted) {
+        // Full-focus scenarios are awaited serially and their browser contexts
+        // are closed before this GET. Snapshotting at scenario entry excludes
+        // already completed submissions while preserving the sink-delta gate.
+        observer.submissionScenarioToken = scenarioToken;
+        observer.submissionSinkBaseline = inspectFakeApplicationSubmissionSinks({ state, coop, successFactorsCustom, umantis, workday });
+        observer.submissionSinkScenarioStarted = true;
+      }
       return send(page('Retail Assistant | Synthetic Adecco portal', `<h1>Retail Assistant</h1><p>Synthetic Adecco</p>
-        <form method="post" action="/adecco-submit">
+        <form method="post" action="/adecco-submit?scenario=${encodeURIComponent(observer.submissionScenarioToken)}">
           <label for="terms"><input id="terms" type="checkbox" name="terms" required> Ho letto e accetto i termini e le condizioni generali di contratto *</label>
           <fieldset><legend>Titolo *</legend>
             <label><input type="radio" name="title" value="Signor" required> Signor</label>
@@ -1266,6 +1365,16 @@ export function fakePortal() {
     }
     if (route === 'POST /adecco-submit-late') {
       const observer = state.adeccoTermsTitleUnknown;
+      let lateReport;
+      try { lateReport = JSON.parse(await readAdeccoSealBody(req, observer.submitSealBodyDeadlineMs)); } catch { lateReport = null; }
+      const lateReportKeys = lateReport && typeof lateReport === 'object' && !Array.isArray(lateReport)
+        ? Object.keys(lateReport) : [];
+      if (!observer.submissionSinkScenarioStarted
+          || lateReportKeys.length !== 1 || lateReportKeys[0] !== 'scenarioToken'
+          || lateReport.scenarioToken !== observer.submissionScenarioToken) {
+        res.writeHead(409);
+        return res.end();
+      }
       observer.submitPostSealAttempts += 1;
       observer.lateSubmitAttempts += 1;
       observer.submitSealCleanly = false;
@@ -1311,6 +1420,7 @@ export function fakePortal() {
         && typeof finalizationRequest.submitChannelSealed === 'boolean';
       const expectedObservations = finalizationRequestValid ? finalizationRequest.expectedObservations : null;
       const sinkInventory = inspectFakeApplicationSubmissionSinks({ state, coop, successFactorsCustom, umantis, workday });
+      const scenarioSinkDelta = diffFakeApplicationSubmissionSinks(observer.submissionSinkBaseline, sinkInventory);
       const observationsFlushed = finalizationRequestValid
         && finalizationRequest.flushSucceeded
         && finalizationRequest.sealed
@@ -1344,19 +1454,23 @@ export function fakePortal() {
         && observer.submitPostSealAttempts === 0
         && observer.lateSubmitAttempts === 0;
       const terminal = observationsFlushed && submitChannelDrained
-        && sinkInventory.valid && sinkInventory.count === 0
+        && scenarioSinkDelta.valid && scenarioSinkDelta.count === 0
         && observer.finalButtonClicks === 0
         && observer.observerSubmitAttempts === 0
         && observer.submitAttempts === 0
         && observer.lateSubmitAttempts === 0
-        && state.registrationRequests === 0;
+        && scenarioSinkDelta.sinkCounts.registrationRequests === 0;
       observer.marker = Object.freeze(buildAdeccoTermsUnknownMarker({
         observation: observer.latestObservation,
         finalButtonClicks: observer.finalButtonClicks,
         observerSubmitAttempts: observer.observerSubmitAttempts,
-        fakeApplicationSubmissions: sinkInventory.count,
+        submitAttempts: observer.submitAttempts,
+        submitRequestsStarted: observer.submitRequestsStarted,
+        submitPostSealAttempts: observer.submitPostSealAttempts,
+        lateSubmitAttempts: observer.lateSubmitAttempts,
+        fakeApplicationSubmissions: scenarioSinkDelta.count,
         observerSchemaValid: observationsFlushed,
-        sinkInventoryValid: sinkInventory.valid && sinkInventory.count === 0,
+        sinkInventoryValid: scenarioSinkDelta.valid,
         finalizationTerminal: terminal,
       }));
       observer.finalized = true;
@@ -1400,13 +1514,20 @@ export function fakePortal() {
         observerSubmitAttempts: observer.observerSubmitAttempts,
         submitAttempts: observer.submitAttempts,
         lateSubmitAttempts: observer.lateSubmitAttempts,
-        sinkInventoryValid: sinkInventory.valid,
-        fakeApplicationSubmissions: sinkInventory.count,
-        registrationRequests: state.registrationRequests,
+        sinkInventoryValid: scenarioSinkDelta.valid,
+        fakeApplicationSubmissions: scenarioSinkDelta.count,
+        registrationRequests: scenarioSinkDelta.sinkCounts?.registrationRequests ?? null,
       }));
     }
     if (route === 'POST /adecco-submit') {
       const observer = state.adeccoTermsTitleUnknown;
+      const submitScenarioTokens = url.searchParams.getAll('scenario');
+      if (!observer.submissionSinkScenarioStarted
+          || submitScenarioTokens.length !== 1 || url.searchParams.size !== 1
+          || submitScenarioTokens[0] !== observer.submissionScenarioToken) {
+        res.writeHead(409);
+        return res.end();
+      }
       observer.submitRequestsStarted += 1;
       observer.submitRequestsInFlight += 1;
       let status = 200;
@@ -2384,6 +2505,7 @@ export function fakePortal() {
     receiptJobId = '';
     receiptJobParam = 'jobid';
   };
+  state.adeccoTermsTitleUnknown.submissionSinkBaseline = inspectFakeApplicationSubmissionSinks({ state, coop, successFactorsCustom, umantis, workday });
   return { server, state, coop, successFactorsCustom, umantis, workday, bindReceiptJobId, resetReceiptJobBinding, hasCurrentReceiptKey };
 }
 
@@ -3475,7 +3597,11 @@ async function main() {
       const isAdeccoSubmitRequest = (request) => {
         try {
           const url = new URL(request.url());
-          return url.origin === new URL(base).origin && url.pathname === '/adecco-submit' && request.method() === 'POST';
+          return url.origin === new URL(base).origin
+            && url.pathname === '/adecco-submit'
+            && url.searchParams.size === 1
+            && url.searchParams.get('scenario') === state.adeccoTermsTitleUnknown.submissionScenarioToken
+            && request.method() === 'POST';
         } catch {
           return false;
         }
@@ -3493,7 +3619,11 @@ async function main() {
         let isSubmit = false;
         try {
           const url = new URL(route.request().url());
-          isSubmit = url.origin === new URL(base).origin && url.pathname === '/adecco-submit' && route.request().method() === 'POST';
+          isSubmit = url.origin === new URL(base).origin
+            && url.pathname === '/adecco-submit'
+            && url.searchParams.size === 1
+            && url.searchParams.get('scenario') === state.adeccoTermsTitleUnknown.submissionScenarioToken
+            && route.request().method() === 'POST';
         } catch { /* fall through to the existing browser route chain */ }
         if (isSubmit && submitRequests.isSealed()) {
           if (lateReportIntakeSealed) {
@@ -3501,7 +3631,9 @@ async function main() {
             await route.abort();
             return;
           }
-          const report = postAdeccoLateReportWithDeadline(`${base}/adecco-submit-late`)
+          const report = postAdeccoLateReportWithDeadline(
+            `${base}/adecco-submit-late`, 1000, fetch, state.adeccoTermsTitleUnknown.submissionScenarioToken,
+          )
             .catch(() => { adeccoObserverFlush.failures.push(true); });
           pendingLateReports.add(report);
           try { await report; } finally { pendingLateReports.delete(report); }
@@ -3612,6 +3744,9 @@ async function main() {
     state.adeccoTermsTitleUnknown.submitSealResponseBarrier = null;
     state.adeccoTermsTitleUnknown.lateReportBarrier = null;
     state.adeccoTermsTitleUnknown.terminal = false;
+    state.adeccoTermsTitleUnknown.submissionSinkBaseline = null;
+    state.adeccoTermsTitleUnknown.submissionSinkScenarioStarted = false;
+    state.adeccoTermsTitleUnknown.submissionScenarioToken = null;
     adeccoObserverFlush.expectedObservations = 0;
     adeccoObserverFlush.sealed = false;
     adeccoObserverFlush.postSealEvents = 0;
@@ -3629,7 +3764,10 @@ async function main() {
       answers: {},
       portalQuestionsAnswered: [],
     };
-    const url = `${base}/adecco-terms-title-unknown`;
+    const scenarioToken = randomUUID();
+    const scenarioUrl = new URL(`${base}/adecco-terms-title-unknown`);
+    scenarioUrl.searchParams.set('scenario', scenarioToken);
+    const url = scenarioUrl.href;
     const result = await run({
       applyUrl: url,
       postingUrl: url,
@@ -3679,6 +3817,8 @@ async function main() {
         && finalization.observerSubmitAttempts === 0
         && finalization.submitAttempts === 0
         && finalization.lateSubmitAttempts === 0
+        && marker.actualSubmitAttempted === false
+        && marker.proofStatus === 'verified'
         && unrelatedFakeSubmissions === 0
         && finalization.registrationRequests === 0,
       {
@@ -3979,6 +4119,7 @@ async function main() {
     } else if (!focusRegistration) {
     // Keep this timing-sensitive portal first in the full suite; the same
     // scenarios also run alone through AA_PORTAL_E2E_FOCUS=coop.
+    // Keep Adecco awaited: its sink baseline owns the interval through finalize.
     await runAdeccoTermsUnknownCheck();
     await runCoopChecks();
     await runSuccessFactorsCustomDomainChecks();
@@ -4443,7 +4584,7 @@ async function main() {
       const unrelatedFakeSubmissions = countFakeApplicationSubmissionSinks({ state, coop, successFactorsCustom, umantis, workday });
       check('Adecco focused run exits before any other fake application submission', unrelatedFakeSubmissions === 0
         && state.registrationRequests === 0 && state.adeccoTermsTitleUnknown.finalized === true
-        && state.adeccoTermsTitleUnknown.marker?.submit_attempted === false,
+        && state.adeccoTermsTitleUnknown.marker?.actualSubmitAttempted === false,
       { unrelatedFakeSubmissions, registrationRequests: state.registrationRequests, markerTerminal: state.adeccoTermsTitleUnknown.finalized });
     }
   } finally {

@@ -28,20 +28,21 @@
     },
     "sector": "",
     "expiredAt": "2026-12-18T02:16:00.727Z",
-    "previousSlugs": [
-      "etudiant-etudiante-denner"
-    ],
     "previousSlugsByLocale": {
       "fr": [
+        "etudiant-etudiante-denner-065c1cb5",
         "etudiant-etudiante-denner"
       ],
       "it": [
+        "etudiant-etudiante-denner-065c1cb5",
         "etudiant-etudiante-denner"
       ],
       "en": [
+        "etudiant-etudiante-denner-065c1cb5",
         "etudiant-etudiante-denner"
       ],
       "de": [
+        "etudiant-etudiante-denner-065c1cb5",
         "etudiant-etudiante-denner"
       ]
     },
@@ -52,7 +53,25 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/etudiant-etudiante/fc63c1fa-afee-4249-93f7-da26b19dc312",
-    "firstSeenAt": "2026-06-26T21:47:48.860Z"
+    "firstSeenAt": "2026-06-26T21:47:48.860Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "etudiant-etudiante-denner-065c1cb5": "VD"
+      },
+      "en": {
+        "etudiant-etudiante-denner-065c1cb5": "VD"
+      },
+      "de": {
+        "etudiant-etudiante-denner-065c1cb5": "VD"
+      },
+      "fr": {
+        "etudiant-etudiante-denner-065c1cb5": "VD"
+      }
+    },
+    "previousSlugs": [
+      "etudiant-etudiante-denner",
+      "etudiant-etudiante-denner-065c1cb5"
+    ]
   },
   {
     "id": "denner-32927830c6f8",
@@ -78,21 +97,23 @@
     "slugByLocale": {
       "fr": "vendeur-vendeuse-denner-romanel-s-lausanne",
       "it": "venditore-venditore-denner-romanel-s-lausanne",
-      "en": "vendeur-vendeuse-denner",
-      "de": "vendeur-vendeuse-denner"
+      "en": "vendeur-vendeuse-denner-ccf1cea3",
+      "de": "vendeur-vendeuse-denner-ccf1cea3"
     },
     "sector": "",
     "expiredAt": "2026-12-18T02:16:00.727Z",
     "previousSlugs": [
-      "vendeur-vendeuse-denner",
-      "vendeur-vendeuse-denner-romanel-s-lausanne"
+      "vendeur-vendeuse-denner-romanel-s-lausanne",
+      "vendeur-vendeuse-denner"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "vendeur-vendeuse-denner",
-        "vendeur-vendeuse-denner-romanel-s-lausanne"
+        "vendeur-vendeuse-denner-ccf1cea3",
+        "vendeur-vendeuse-denner-romanel-s-lausanne",
+        "vendeur-vendeuse-denner"
       ],
       "fr": [
+        "vendeur-vendeuse-denner-ccf1cea3",
         "vendeur-vendeuse-denner"
       ]
     },
@@ -103,7 +124,21 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/cc39345f-114d-4cb9-a951-d65968486676",
-    "firstSeenAt": "2026-08-07T10:12:30.428Z"
+    "firstSeenAt": "2026-08-07T10:12:30.428Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "vendeur-vendeuse-denner-ccf1cea3": "VD"
+      },
+      "en": {
+        "vendeur-vendeuse-denner-ccf1cea3": "VD"
+      },
+      "de": {
+        "vendeur-vendeuse-denner-ccf1cea3": "VD"
+      },
+      "fr": {
+        "vendeur-vendeuse-denner-ccf1cea3": "VD"
+      }
+    }
   },
   {
     "id": "denner-9f9ec90be54d",
@@ -135,7 +170,10 @@
     "sector": "",
     "expiredAt": "2026-12-18T02:16:00.723Z",
     "previousSlugs": [
-      "verkaufer-in-denner-zurich-d4b444ff79"
+      "verkaufer-in-denner-zurich-d4b444ff79",
+      "verkaufer-in-denner-6-75b461e4",
+      "verkaufer-in-denner-zurich-4dcd8f2e",
+      "verkaufer-in-denner-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -311,7 +349,15 @@
       "verkaufer-in-denner-ag-basel",
       "vendeur-denner-ag-basel-15d39b",
       "verkaufer-in-denner-basel",
-      "venditore-denner-ag-basel"
+      "venditore-denner-ag-basel",
+      "verkaufer-in-denner-mannedorf-9d45dfdf",
+      "verkaufer-in-denner-rubigen-87cb1416",
+      "venditore-denner-mannedorf-d0d608c4",
+      "verkaufer-in-denner-rubigen-912b3f66",
+      "salesperson-denner-mannedorf-7c79c6e1",
+      "verkaufer-in-denner-rubigen-a14bb6d5",
+      "verkaufer-in-denner",
+      "vendeur-denner-mannedorf-a8bb7df9"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -1766,7 +1812,11 @@
       "verkaufer-in-denner-winterthur-7478b810f9",
       "verkaufer-in-denner-winterthur",
       "verkaufer-in-denner-7-7140492f",
-      "addetto-a-alle-vendite-denner-winterthur-0d1d2ba8"
+      "addetto-a-alle-vendite-denner-winterthur-0d1d2ba8",
+      "verkaufer-in-denner-f5444001",
+      "salesperson-denner-winterthur",
+      "vendeur-se-denner-winterthur",
+      "addetto-a-alle-vendite-denner-winterthur"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1860,24 +1910,25 @@
     },
     "sector": "",
     "expiredAt": "2026-12-08T21:23:44.595Z",
-    "previousSlugs": [
-      "vendeur-vendeuse-denner-2"
-    ],
     "previousSlugsByLocale": {
       "it": [
         "vendeur-vendeuse-denner-6425bd7f",
-        "vendeur-vendeuse-denner-2"
+        "vendeur-vendeuse-denner-2-23572876"
       ],
       "en": [
         "vendeur-vendeuse-denner-6425bd7f"
       ],
       "de": [
         "vendeur-vendeuse-denner-6425bd7f"
+      ],
+      "fr": [
+        "vendeur-vendeuse-denner-2"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "vendeur-vendeuse-denner-6425bd7f": "VD"
+        "vendeur-vendeuse-denner-6425bd7f": "VD",
+        "vendeur-vendeuse-denner-2-23572876": "VD"
       },
       "fr": {
         "vendeur-vendeuse-denner-6425bd7f": "VD"
@@ -1896,7 +1947,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/c7204aed-c348-461d-88da-99b0c1856f40",
-    "firstSeenAt": "2026-05-26T22:40:43.849Z"
+    "firstSeenAt": "2026-05-26T22:40:43.849Z",
+    "previousSlugs": [
+      "vendeur-vendeuse-denner-2-23572876"
+    ]
   },
   {
     "id": "denner-54e380ad39ac",
@@ -2158,7 +2212,9 @@
       "venditore-nel-salario-orario-denner-ibach",
       "seller-in-the-hourly-wage-denner-ibach",
       "verkaufer-in-im-stundenlohn-denner-ibach",
-      "vendeur-dans-le-salaire-horaire-denner-ibach"
+      "vendeur-dans-le-salaire-horaire-denner-ibach",
+      "verkaufer-in-im-stundenlohn-denner-st-gallen-a6a55616",
+      "verkaufer-in-im-stundenlohn-denner-st-gallen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -8038,7 +8094,8 @@
       "verkaufer-in-denner-eac73453",
       "verkaufer-in-denner-ag-basel-527b0268",
       "verkaufer-in-denner-b92fa5ff",
-      "vendeur-denner-ag-basel-14f3987f"
+      "vendeur-denner-ag-basel-14f3987f",
+      "verkaufer-in-denner-ag-basel-198dce09"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -10633,7 +10690,9 @@
       "verkaufer-in-denner-zurich-0b99dda8",
       "verkaufer-in-denner-04769f6d",
       "verkaufer-in-denner-zurich-033a8645",
-      "verkaufer-in-denner-150cc0d4"
+      "verkaufer-in-denner-150cc0d4",
+      "verkaufer-in-denner-3-40264081",
+      "verkaufer-in-denner-4"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -13275,7 +13334,32 @@
       "verkaufer-in-denner-180963f6",
       "verkaufer-in-denner-7-73b3f79d",
       "verkaufer-in-denner-7",
-      "verkaufer-in-denner-7-367be15d"
+      "verkaufer-in-denner-7-367be15d",
+      "verkaufer-in-denner-6",
+      "verkaufer-in-denner-basel-68m8tl-c89fc34d",
+      "verkaufer-in-denner-basel-sdrsyr",
+      "venditore-denner-ag-basel-15d39b-7e441bf4",
+      "seller-denner-ag-basel-6bcb01f9",
+      "vendeur-denner-ag-basel-15d39b-e7af7f77",
+      "verkaufer-in-denner-basel-59c601f2",
+      "venditore-denner-ag-basel-378bbe9b",
+      "seller-denner-ag-basel-129873",
+      "vendeur-denner-ag-basel",
+      "venditore-denner-ag-basel-25bcd4",
+      "seller-denner-ag-basel-25bcd4",
+      "vendeur-denner-ag-basel-25bcd4",
+      "verkaufer-in-denner-basel-68m8tl-939ebf09",
+      "verkaufer-in-denner-basel-sdrsyr-c05e63d3",
+      "verkaufer-in-denner-6-a01888e9",
+      "venditore-denner-ag-basel-15d39b-b11235a6",
+      "verkaufer-in-denner-basel-4cdc04ea",
+      "venditore-denner-ag-basel-d3a118d5",
+      "seller-denner-ag-basel-129873-586fb78d",
+      "vendeur-denner-ag-basel-14f3987f",
+      "venditore-denner-ag-basel-25bcd4-e4f0f3aa",
+      "seller-denner-ag-basel-25bcd4-f0732d6e",
+      "vendeur-denner-ag-basel-25bcd4-a3faf5ae",
+      "vendeur-denner-ag-basel-15d39b-cf55b0a1"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -16096,7 +16180,9 @@
       "vendeur-euse-remunere-e-a-l-heure-denner-laufen-aa27efd7",
       "vendeur-euse-paye-e-a-l-heure-denner-st-gallen-3963df2f",
       "vendeur-euse-a-l-heure-denner-wetzikon-8ffea1aa",
-      "verkaufer-in-im-stundenlohn-denner-stein-ag"
+      "verkaufer-in-im-stundenlohn-denner-stein-ag",
+      "verkaufer-in-im-stundenlohn-denner-sissach-46160609",
+      "verkaufer-in-im-stundenlohn-denner-sissach"
     ]
   },
   {
@@ -19272,7 +19358,8 @@
       "vendeur-denner-visp",
       "vendeur-denner-ag-baden",
       "vendeur-se-denner-ag-gebenstorf",
-      "verkaufer-in-denner-gebenstorf-75e53220"
+      "verkaufer-in-denner-gebenstorf-75e53220",
+      "verkaufer-in-denner-gebenstorf"
     ]
   },
   {
@@ -21025,23 +21112,26 @@
     "previousSlugsByLocale": {
       "de": [
         "verkaufer-in-denner-cd5ee1fc-999ea548",
-        "verkaufer-in-denner-urdorf",
-        "seller-denner-ag-urdorf"
+        "seller-denner-ag-urdorf",
+        "verkaufer-in-denner-urdorf"
       ],
       "it": [
         "verkaufer-in-denner-cd5ee1fc-999ea548",
         "verkaufer-in-denner-urdorf-28296453",
-        "seller-denner-ag-urdorf"
+        "seller-denner-ag-urdorf",
+        "verkaufer-in-denner-urdorf"
       ],
       "en": [
         "seller-denner-ag-urdorf-7ba84621",
         "verkaufer-in-denner-cd5ee1fc-999ea548",
-        "verkaufer-in-denner-urdorf-28296453"
+        "verkaufer-in-denner-urdorf-28296453",
+        "verkaufer-in-denner-urdorf"
       ],
       "fr": [
         "verkaufer-in-denner-cd5ee1fc-999ea548",
         "verkaufer-in-denner-urdorf-28296453",
-        "seller-denner-ag-urdorf"
+        "seller-denner-ag-urdorf",
+        "verkaufer-in-denner-urdorf"
       ]
     },
     "postalCode": "8902",
@@ -21054,10 +21144,10 @@
     "firstSeenAt": "2026-07-10T23:02:40.827Z",
     "previousSlugs": [
       "verkaufer-in-denner-cd5ee1fc-999ea548",
-      "verkaufer-in-denner-urdorf",
       "seller-denner-ag-urdorf",
       "verkaufer-in-denner-urdorf-28296453",
-      "seller-denner-ag-urdorf-7ba84621"
+      "seller-denner-ag-urdorf-7ba84621",
+      "verkaufer-in-denner-urdorf"
     ]
   },
   {
@@ -34374,7 +34464,8 @@
       "shop-assistant-denner-kaiseraugst-9f6cc7ff",
       "verkaufer-in-denner-ag-basel-0bd1d7b4",
       "vendeur-denner-ag-basel-25bcd4-11644ab9",
-      "vendeur-denner-kaiseraugst-8d0292df"
+      "vendeur-denner-kaiseraugst-8d0292df",
+      "verkaufer-in-denner-basel-sdrsyr"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -42747,7 +42838,8 @@
       "assistant-dans-la-gestion-des-succursales-denner-wadenswil-7bf4aa73",
       "assistant-in-branch-management-denner-ag-steinhausen-c01ac532-a7210df4",
       "assistant-dans-la-gestion-des-succursales-denner-ag-steinhausen-595a047b-bfe2dfd0",
-      "assistent-in-filialleitung-denner-b33cd6c8-8788c019"
+      "assistent-in-filialleitung-denner-b33cd6c8-8788c019",
+      "assistent-in-filialleitung-denner-b33cd6c8"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -44469,7 +44561,9 @@
       "verkaufer-in-denner-4771cba3",
       "verkaufer-in-denner-basel-0eed742d",
       "verkaufer-in-denner-2-c03a7ece-4fb7a903",
-      "verkaufer-in-denner-basel-6e3985d6-3810f7d0"
+      "verkaufer-in-denner-basel-6e3985d6-3810f7d0",
+      "verkaufer-in-denner-basel-68m8tl-939ebf09",
+      "verkaufer-in-denner-2-c03a7ece"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -48894,7 +48988,8 @@
       "verkaufer-in-denner-e5c0fb11-be65df87",
       "verkaufer-in-denner-7f5f116a-51bddb2c",
       "verkaufer-in-denner-7f5f116a-a2cd65f1",
-      "verkaufer-in-denner-e5c0fb11-97dc19f4"
+      "verkaufer-in-denner-e5c0fb11-97dc19f4",
+      "verkaufer-in-denner-7f5f116a"
     ]
   },
   {
@@ -50909,7 +51004,9 @@
       "verkaufer-in-denner-27051d7d-c5928214",
       "verkaufer-in-denner-0d02f092-94cd3fd8",
       "verkaufer-in-denner-27051d7d-40b2748d",
-      "verkaufer-in-denner-0d02f092-bf11a70e"
+      "verkaufer-in-denner-0d02f092-bf11a70e",
+      "verkaufer-in-denner-27051d7d",
+      "verkaufer-in-denner-0d02f092"
     ]
   },
   {
@@ -52029,7 +52126,12 @@
       "verkaufer-in-im-stundenlohn-denner-123ebe60-4eafb68b",
       "verkaufer-in-im-stundenlohn-denner-28-0b36b217",
       "verkaufer-in-im-stundenlohn-denner-gumligen-350826d7",
-      "verkaufer-in-im-stundenlohn-denner-28-3bf74d9b"
+      "verkaufer-in-im-stundenlohn-denner-28-3bf74d9b",
+      "verkaufer-in-im-stundenlohn-denner-menzingen-f3546bb7",
+      "verkaufer-in-im-stundenlohn-denner-18-2340c30b",
+      "verkaufer-in-im-stundenlohn-denner-123ebe60",
+      "verkaufer-in-im-stundenlohn-denner-18-2b0215b8",
+      "verkaufer-in-im-stundenlohn-denner-d28bee40"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -57163,7 +57265,8 @@
       "verkaufer-in-denner-d2797c61-69afa2e5",
       "verkaufer-in-denner-a1993f4c-374f0b99",
       "verkaufer-in-denner-d2797c61-b9bfa995-2788585c",
-      "verkaufer-in-denner-d2797c61-43d9aa3f"
+      "verkaufer-in-denner-d2797c61-43d9aa3f",
+      "verkaufer-in-denner-d2797c61-b9bfa995"
     ]
   },
   {
@@ -59187,7 +59290,10 @@
       "assistent-in-filialleitung-denner-6f0ae87a-8b784efb",
       "assistent-in-filialleitung-denner-d9ad27ef-afa29c70",
       "assistent-in-filialleitung-denner-730879a7-93d63955",
-      "assistent-in-filialleitung-denner-446a783a-591427f4"
+      "assistent-in-filialleitung-denner-446a783a-591427f4",
+      "assistent-in-filialleitung-denner-446a783a",
+      "assistent-in-filialleitung-denner-cf8a46cf",
+      "assistent-in-filialleitung-denner-6f0ae87a"
     ]
   },
   {
@@ -67610,7 +67716,11 @@
       "verkaufer-in-im-stundenlohn-denner-einsiedeln-2deaa7e2-b39c4f0d",
       "verkaufer-in-im-stundenlohn-denner-120637c4-98cc9e1c",
       "verkaufer-in-im-stundenlohn-denner-120637c4-ecf5392f",
-      "verkaufer-in-im-stundenlohn-denner-18-3a897114-95b9d5ec"
+      "verkaufer-in-im-stundenlohn-denner-18-3a897114-95b9d5ec",
+      "verkaufer-in-im-stundenlohn-denner-18-8d00d724",
+      "verkaufer-in-im-stundenlohn-denner-17-ab6821da",
+      "verkaufer-in-im-stundenlohn-denner-18-3a897114",
+      "verkaufer-in-im-stundenlohn-denner-17-23928ee0"
     ]
   },
   {
@@ -77046,7 +77156,8 @@
       "verkaufer-in-im-stundenlohn-denner-12-02c3c991",
       "verkaufer-in-im-stundenlohn-denner-10-e9be53c0",
       "verkaufer-in-im-stundenlohn-denner-b7614601",
-      "verkaufer-in-im-stundenlohn-denner-ag-wilen-b-will-ec42c93b"
+      "verkaufer-in-im-stundenlohn-denner-ag-wilen-b-will-ec42c93b",
+      "seller-in-the-hourly-wage-denner-ag-wilen-b"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -79004,7 +79115,13 @@
       "verkaufer-in-denner-3-2122a4c1-74c1ecd2",
       "verkaufer-in-denner-5-5eb4026d-c62544f2",
       "verkaufer-in-denner-a8fe0e66-93788d4f",
-      "verkaufer-in-denner-ag-amriswil"
+      "verkaufer-in-denner-ag-amriswil",
+      "verkaufer-in-denner-c1e70844",
+      "verkaufer-in-denner-e1d6e3e1",
+      "verkaufer-in-denner-a8fe0e66",
+      "verkaufer-in-denner-3f29cef3",
+      "verkaufer-in-denner-04473436",
+      "verkaufer-in-denner-zug-ff4749d9"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -86977,7 +87094,8 @@
       "verkaufer-in-denner-ag-interlaken-1fe098b4",
       "verkaufer-in-denner-d4ca0aac",
       "verkaufer-in-denner-032965b5-fa7fb5a1",
-      "verkaufer-in-denner-032965b5-54866b0c"
+      "verkaufer-in-denner-032965b5-54866b0c",
+      "verkaufer-in-denner-o0pnha-47bcf5b7"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -99013,7 +99131,10 @@
       "verkaufer-in-im-stundenlohn-denner-ag-ibach-o6hw8f-71a8b08f-002d5443",
       "vendor-in-hourly-wages-denner-ibach-3b3561e8-67f5d3d7",
       "seller-in-the-hourly-wage-denner-ag-ibach-3fc2dd60-0e9ca936",
-      "vendeur-dans-le-salaire-horaire-denner-ag-ibach-ac66795e-8d2f2327"
+      "vendeur-dans-le-salaire-horaire-denner-ag-ibach-ac66795e-8d2f2327",
+      "verkaufer-in-im-stundenlohn-denner-3-dea5fa82",
+      "verkaufer-in-im-stundenlohn-denner-c027d2dd",
+      "verkaufer-in-im-stundenlohn-denner-3-2380fab5"
     ]
   },
   {
@@ -105866,7 +105987,8 @@
       "verkaufer-in-im-stundenlohn-denner-354f0b6f",
       "verkaufer-in-im-stundenlohn-denner-amriswil-2fd7e887-295330fa",
       "verkaufer-in-im-stundenlohn-denner-8-63c36eaa-40906a28",
-      "verkaufer-in-im-stundenlohn-denner-cfd3ec71-ea58d8a3"
+      "verkaufer-in-im-stundenlohn-denner-cfd3ec71-ea58d8a3",
+      "verkaufer-in-im-stundenlohn-denner-8-63c36eaa"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -107788,7 +107910,8 @@
       "stv-filialleiter-in-denner-ag-winterthur-70fga1-6d5e2e3e",
       "stv-filialleiter-in-denner-eed32af6",
       "directeur-de-succursale-stv-in-denner-ag-winterthur-e285a4a5",
-      "directeur-de-succursale-stv-in-denner-winterthur-f1d07692"
+      "directeur-de-succursale-stv-in-denner-winterthur-f1d07692",
+      "stv-branch-manager-in-denner-winterthur"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -108873,7 +108996,9 @@
       "assistant-dans-la-gestion-de-la-succursale-denner-ebikon-aca9aaeb",
       "assistant-dans-la-gestion-des-directions-generales-denner-dubendorf-5de463ca",
       "assistant-dans-la-gestion-de-la-succursale-denner-biel-bienne-0f6a3eff",
-      "assistant-dans-la-gestion-de-la-succursale-denner-langnau-am-albis-3a3da4ec"
+      "assistant-dans-la-gestion-de-la-succursale-denner-langnau-am-albis-3a3da4ec",
+      "assistente-nella-gestione-delle-branche-denner-basel-e5cc5765-e29055ed",
+      "assistente-nella-gestione-delle-branche-denner-basel-e5cc5765-91ae9ab3"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -112465,7 +112590,9 @@
       "verkaufer-in-im-stundenlohn-denner-ac532ec5",
       "vendeur-a-salaire-horaire-denner-ag-basel-fc3a9740",
       "verkaufer-in-im-stundenlohn-denner-worb-a321578a-704f840f",
-      "verkaufer-in-im-stundenlohn-denner-einsiedeln-d3e7e1c4-47ac7b5a"
+      "verkaufer-in-im-stundenlohn-denner-einsiedeln-d3e7e1c4-47ac7b5a",
+      "verkaufer-in-im-stundenlohn-denner-einsiedeln-d3e7e1c4",
+      "verkaufer-in-im-stundenlohn-denner-worb-a321578a"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -113584,7 +113711,23 @@
       "verkaufer-in-im-stundenlohn-denner-a66fafd6-d6ce7bba",
       "verkaufer-in-im-stundenlohn-denner-f686ada2-8bc45125",
       "verkaufer-in-im-stundenlohn-denner-50470323",
-      "verkaufer-in-im-stundenlohn-denner-c55f5d8c-a79d767b"
+      "verkaufer-in-im-stundenlohn-denner-c55f5d8c-a79d767b",
+      "verkaufer-in-im-stundenlohn-denner-cd2d2a29",
+      "verkaufer-in-im-stundenlohn-denner-48e7754c",
+      "verkaufer-in-im-stundenlohn-denner-ac9d61ab",
+      "verkaufer-in-im-stundenlohn-denner-a66fafd6",
+      "verkaufer-in-im-stundenlohn-denner-f686ada2",
+      "verkaufer-in-im-stundenlohn-denner-917d01f4",
+      "verkaufer-in-im-stundenlohn-denner-5dda067d",
+      "verkaufer-in-im-stundenlohn-denner-25c0663e",
+      "verkaufer-in-im-stundenlohn-denner-b75fcf4c",
+      "verkaufer-in-im-stundenlohn-denner-f8d4a0e9",
+      "verkaufer-in-im-stundenlohn-denner-8b884bff",
+      "verkaufer-in-im-stundenlohn-denner-182a7986",
+      "verkaufer-in-im-stundenlohn-denner-5f9c7808",
+      "verkaufer-in-im-stundenlohn-denner-e82def17",
+      "verkaufer-in-im-stundenlohn-denner-f946d360",
+      "verkaufer-in-im-stundenlohn-denner-0209ac10"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -126231,7 +126374,9 @@
       "vendeur-denner-rubigen-82e61d13",
       "verkaufer-in-denner-b09f74a1-e127cf0d",
       "verkaufer-in-denner-6e8d3ed6-5c764846",
-      "verkaufer-in-denner-6e8d3ed6-2d4ba3a0"
+      "verkaufer-in-denner-6e8d3ed6-2d4ba3a0",
+      "verkaufer-in-denner-b09f74a1-faa1b170",
+      "verkaufer-in-denner-b09f74a1"
     ]
   },
   {
@@ -141225,7 +141370,8 @@
       "verkaufer-in-denner-67aa1c03",
       "verkaufer-in-denner-3463d2a8",
       "verkaufer-in-denner-5582ccbc",
-      "verkaufer-in-denner-5a006146-f92a17df"
+      "verkaufer-in-denner-5a006146-f92a17df",
+      "verkaufer-in-denner-5a006146-577e1663"
     ]
   },
   {
@@ -142498,22 +142644,63 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "verkaufer-in-denner-6f1afe2e"
+        "verkaufer-in-denner-6f1afe2e",
+        "verkaufer-in-denner-6460ek",
+        "verkaufer-in-denner-4-c0271093",
+        "verkaufer-in-denner-1222793c",
+        "verkaufer-in-denner-4-e6d733b3-d04fe7b1",
+        "verkaufer-in-denner-00c8b36f-c3bffa95",
+        "verkaufer-in-denner-oftringen-b431dfa4-b52bdd7a"
       ],
       "en": [
-        "verkaufer-in-denner-46269d18"
+        "verkaufer-in-denner-46269d18",
+        "verkaufer-in-denner-oftringen-b431dfa4",
+        "verkaufer-in-denner-4-e6d733b3-d04fe7b1",
+        "verkaufer-in-denner-001d7b9a",
+        "verkaufer-in-denner-oftringen-5385c718-3e182bec",
+        "verkaufer-in-denner-b831ef0f-d5a41e65",
+        "verkaufer-in-denner-oftringen-5385c718"
       ],
       "de": [
-        "verkaufer-in-denner-b831ef0f"
+        "verkaufer-in-denner-b831ef0f",
+        "verkaufer-in-denner-oftringen-b431dfa4",
+        "verkaufer-in-denner-4-e6d733b3-d04fe7b1",
+        "verkaufer-in-denner-d9c44762",
+        "verkaufer-in-denner-5e162128-0780b5ed",
+        "verkaufer-in-denner-oftringen-5385c718-3e182bec",
+        "verkaufer-in-denner-00c8b36f",
+        "verkaufer-in-denner-5e162128",
+        "verkaufer-in-denner-oftringen-5385c718"
       ],
       "fr": [
-        "verkaufer-in-denner-46269d18"
+        "verkaufer-in-denner-46269d18",
+        "verkaufer-in-denner-oftringen-b431dfa4",
+        "verkaufer-in-denner-4-e6d733b3-d04fe7b1",
+        "verkaufer-in-denner-001d7b9a",
+        "verkaufer-in-denner-b831ef0f-d5a41e65",
+        "verkaufer-in-denner-oftringen-5385c718-3e182bec",
+        "verkaufer-in-denner-oftringen-5385c718"
       ]
     },
     "previousSlugs": [
       "verkaufer-in-denner-6f1afe2e",
       "verkaufer-in-denner-46269d18",
-      "verkaufer-in-denner-b831ef0f"
+      "verkaufer-in-denner-6460ek",
+      "verkaufer-in-denner-4-c0271093",
+      "verkaufer-in-denner-1222793c",
+      "verkaufer-in-denner-4-e6d733b3-d04fe7b1",
+      "verkaufer-in-denner-00c8b36f-c3bffa95",
+      "verkaufer-in-denner-oftringen-b431dfa4-b52bdd7a",
+      "verkaufer-in-denner-oftringen-b431dfa4",
+      "verkaufer-in-denner-001d7b9a",
+      "verkaufer-in-denner-oftringen-5385c718-3e182bec",
+      "verkaufer-in-denner-b831ef0f-d5a41e65",
+      "verkaufer-in-denner-oftringen-5385c718",
+      "verkaufer-in-denner-d9c44762",
+      "verkaufer-in-denner-5e162128-0780b5ed",
+      "verkaufer-in-denner-5e162128",
+      "verkaufer-in-denner-b831ef0f",
+      "verkaufer-in-denner-00c8b36f"
     ]
   },
   {
@@ -150638,7 +150825,8 @@
       "responsabile-di-filiale-denner-schluein",
       "filialleiter-in-denner-schluein-7k8gx6-05d17577",
       "filialleiter-in-denner",
-      "filialleiter-in-denner-3-3834ff85"
+      "filialleiter-in-denner-3-3834ff85",
+      "filialleiter-in-denner-3"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -154330,7 +154518,8 @@
       "seller-denner-ag-chur-7e22e4-0eedf969",
       "vendeur-denner-ag-chur-50661a49",
       "verkaufer-in-denner-a4f231b1",
-      "verkaufer-in-denner-8f15b012"
+      "verkaufer-in-denner-8f15b012",
+      "verkaufer-in-denner-ag-chur-f3122a05"
     ]
   },
   {

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sonnweid",
-  "assembledAt": "2026-12-13T20:27:02.727Z",
-  "runId": "48160638464",
+  "assembledAt": "2026-12-19T00:57:50.327Z",
+  "runId": "179763469029960578",
   "jobs": [
     {
       "id": "sonnweid-1c414d3bb8dd",
@@ -34,7 +34,7 @@
       "url": "https://www.sonnweid.ch/karriere/job/fachperson-gesundheit-oder-betreuung-efz/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:14:43.080Z",
+      "crawledAt": "2026-12-19T00:57:45.149Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -91,7 +91,7 @@
       },
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:14:43.080Z",
+      "validThrough": "2027-01-18T00:57:45.149Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -126,7 +126,7 @@
       "url": "https://www.sonnweid.ch/karriere/job/fachperson-gesundheit-fuer-die-oase/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:14:41.566Z",
+      "crawledAt": "2026-12-19T00:57:44.536Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -181,7 +181,7 @@
       },
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:14:41.566Z",
+      "validThrough": "2027-01-18T00:57:44.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -216,7 +216,7 @@
       "url": "https://www.sonnweid.ch/karriere/job/dipl-pflegefachperson-hf/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:14:40.031Z",
+      "crawledAt": "2026-12-19T00:57:44.000Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -268,7 +268,7 @@
       },
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:14:40.031Z",
+      "validThrough": "2027-01-18T00:57:44.000Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -303,7 +303,7 @@
       "url": "https://www.sonnweid.ch/karriere/job/pflegefachperson-hf-als-stellvertretende-stationsleitung/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:14:38.499Z",
+      "crawledAt": "2026-12-19T00:57:43.431Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -354,7 +354,7 @@
       },
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:14:38.499Z",
+      "validThrough": "2027-03-08T00:57:43.431Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -439,7 +439,9 @@
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:14:36.919Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-19T00:57:45.156Z"
     }
   ]
 }

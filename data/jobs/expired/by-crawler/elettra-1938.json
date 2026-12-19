@@ -76,20 +76,24 @@
         "hwemaer-elettra-1938-sede-stabio-svizzera",
         "hw-engineer-elettra-1938-sede-stabio-svizzera",
         "h-engine-elettra-1938-sede-stabio-svizzera-b0b1c345",
-        "hw-ingenieur-elettra-1938-sede-stabio-svizzera"
+        "hw-ingenieur-elettra-1938-sede-stabio-svizzera",
+        "hw-engineer-elettra-1938-ch"
       ],
       "it": [
         "hw-engineer-elettra-1938-ch-8b0b8d08",
         "h-engine-elettra-1938-sede-stabio-svizzera",
-        "hw-ingenieur-elettra-1938-sede-stabio-svizzera"
+        "hw-ingenieur-elettra-1938-sede-stabio-svizzera",
+        "hw-engineer-elettra-1938-sede-stabio-svizzera"
       ],
       "de": [
         "hw-ingenieur-elettra-1938-sede-stabio-svizzera-7ec94eb8",
-        "h-engine-elettra-1938-sede-stabio-svizzera"
+        "h-engine-elettra-1938-sede-stabio-svizzera",
+        "hw-engineer-elettra-1938-ch"
       ],
       "fr": [
         "hw-ingenieur-elettra-1938-sede-stabio-svizzera-7ec94eb8",
-        "h-engine-elettra-1938-sede-stabio-svizzera"
+        "h-engine-elettra-1938-sede-stabio-svizzera",
+        "hw-engineer-elettra-1938-ch"
       ]
     },
     "postalCode": "6855",
@@ -110,7 +114,21 @@
         "firstSeenAt": "2026-11-17T09:19:51.821Z",
         "title": "HW ENGINEER"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "hw-engineer-elettra-1938-sede-stabio-svizzera": "TI"
+      },
+      "en": {
+        "hw-engineer-elettra-1938-ch": "TI"
+      },
+      "de": {
+        "hw-engineer-elettra-1938-ch": "TI"
+      },
+      "fr": {
+        "hw-engineer-elettra-1938-ch": "TI"
+      }
+    }
   },
   {
     "slug": "operaio-d-esercizio-elettra-1938-ch",

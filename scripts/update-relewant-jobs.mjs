@@ -300,18 +300,17 @@ async function main() {
     return;
   }
 
-  // Deduplicate by title + city
+  // Deduplicate by stable Zoho identity, not shared title/city text
   const seenKeys = new Set();
   const deduplicated = [];
   for (const job of swissJobs) {
-    const key = `${normalize(job.title)}|${normalize(job.city)}`;
-    if (!seenKeys.has(key)) {
-      seenKeys.add(key);
-      deduplicated.push(job);
-    }
+    const key = String(job.id ?? '').trim() || extractStableJobId(job.detailUrl);
+    if (key && seenKeys.has(key)) continue;
+    if (key) seenKeys.add(key);
+    deduplicated.push(job);
   }
   if (deduplicated.length < swissJobs.length) {
-    console.log(`🔄 Deduplicated: ${swissJobs.length} → ${deduplicated.length} unique`);
+    console.log(`🔄 Deduplicated by Zoho source identity: ${swissJobs.length} → ${deduplicated.length} unique`);
   }
 
   // Enrich each job with detail page data (description, metadata)

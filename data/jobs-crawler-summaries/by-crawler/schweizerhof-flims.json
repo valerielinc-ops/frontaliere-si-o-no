@@ -1,7 +1,7 @@
 {
   "key": "schweizerhof-flims",
   "label": "Schweizerhof",
-  "generatedAt": "2026-12-15T05:50:33.536Z",
+  "generatedAt": "2026-12-19T01:14:03.432Z",
   "total": 1,
   "discovered": 28,
   "parsed": 1,
@@ -20,6 +20,10 @@
       },
       {
         "status": 200,
+        "url": "https://romantikhotels.hcm4all.de/list/5699"
+      },
+      {
+        "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/18877"
       },
       {
@@ -28,11 +32,11 @@
       },
       {
         "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/5699"
+        "url": "https://romantikhotels.hcm4all.de/list/1469"
       },
       {
         "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/17012"
+        "url": "https://romantikhotels.hcm4all.de/list/16251"
       },
       {
         "status": 200,
@@ -53,10 +57,6 @@
       {
         "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/13865"
-      },
-      {
-        "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/1469"
       },
       {
         "status": 200,
@@ -85,10 +85,6 @@
       {
         "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/8087"
-      },
-      {
-        "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/16251"
       },
       {
         "status": 200,
@@ -129,6 +125,10 @@
       {
         "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/6589"
+      },
+      {
+        "status": 200,
+        "url": "https://romantikhotels.hcm4all.de/list/20008"
       }
     ],
     "listingTerminalStatus": 200,
@@ -150,10 +150,10 @@
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 76069,
-  "avgDurationMs": 76069,
+  "durationMs": 100897,
+  "avgDurationMs": 100897,
   "durationHistory": [
-    76069
+    100897
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -169,7 +169,7 @@
       "url": "https://romantikhotels.hcm4all.de/list/18877",
       "source": "Schweizerhof Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T05:49:48.955Z",
+      "crawledAt": "2026-12-19T01:12:53.745Z",
       "addressLocality": "Flims",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -192,7 +192,7 @@
       "salaryMax": 87000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-14T05:49:48.955Z",
+      "validThrough": "2027-01-18T01:12:53.745Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -205,5 +205,5 @@
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }
