@@ -256,7 +256,8 @@ function parseVictorinoxListing(html = '') {
 }
 
 function parseVictorinoxDeclaredTotal(html = '') {
-  const match = String(html || '').match(/(?:Anzahl\s+der\s+Ergebnisse|Number\s+of\s+results)\s*:?\s*([\d.]+(?:\s[\d.]+)*)/i);
+  const pageText = normalizeSpace(htmlToText(html));
+  const match = pageText.match(/(?:Anzahl\s+der\s+Ergebnisse|Number\s+of\s+results)\s*:?\s*([\d.]+(?:\s[\d.]+)*)/i);
   if (!match) return null;
   const total = Number(match[1].replace(/[.\s]/g, ''));
   return Number.isSafeInteger(total) && total >= 0 ? total : null;

@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { printPublishedJobUrls, writeJobsSummary, snapshotJobSlugs, computeCrawlDiff, printCrawlChangeSummary, writeCrawlChangeSummaryToGH, setCrawlerStartTime, getCrawlerElapsedMs } from './jobs-url-helper.mjs';
-import { writeJobsCrawlerSlice, writeJobsCrawlerSliceVerified, writeSummaryCrawlerSlice,
+import { writeJobsCrawlerSliceVerified, writeSummaryCrawlerSlice,
   registerCrawlerSummaryGuard, assembleJobsDataset, readExistingCrawlerJobs,
 } from './assemble-jobs-dataset.mjs';
 import { runDedicatedBaseCrawler, validateDedicatedLocaleCoverage, mergePreserveLocaleData } from './lib/dedicated-crawler-common.mjs';
@@ -279,7 +279,9 @@ async function mergeJobs(discoveredJobs) {
   // token is found), so a vendor title/slug rewrite no longer orphans the
   // job's previousSlugs/previousSlugsByLocale/firstSeenAt history the way
   // the previous exact-URL-keyed merge did (issue #3699).
-  const merged = mergePreserveLocaleData(existingCompanyJobs, discoveredJobs);
+  const merged = mergePreserveLocaleData(existingCompanyJobs, discoveredJobs, {
+    ...(isAuthoritativeEmptySnapshot(discoveredJobs) ? { retainMissingJobs: false } : {}),
+  });
   // The merge keeps every non-source slot it finds: drop the ones not written
   // in their own language (an English body left under `it`) for retranslation.
   for (const job of merged) dropStaleLocaleDescriptions(job);
@@ -322,7 +324,8 @@ async function main() {
     const beforeSnapshot = snapshotJobSlugs(readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isJuliusBaerJob))
 
   const discoveredJobs = await fetchJuliusBaerJobs();
-  if (discoveredJobs.length === 0) {
+  const authoritativeEmptySnapshot = isAuthoritativeEmptySnapshot(discoveredJobs);
+  if (discoveredJobs.length === 0 && !authoritativeEmptySnapshot) {
     console.log('\n⚠️ No Swiss target-canton Julius Baer jobs discovered. Keeping existing.');
     const afterSnapshot = fs.existsSync(DATA_JOBS) ? snapshotJobSlugs((readJsonFile(DATA_JOBS) || []).filter(isJuliusBaerJob)) : new Map();
     printCrawlChangeSummary(computeCrawlDiff(beforeSnapshot, afterSnapshot), 'Julius Baer');
@@ -363,8 +366,11 @@ async function main() {
   console.log('\n✅ Julius Baer crawler complete.');
 
   const _durationMs = getCrawlerElapsedMs();
-  writeJobsCrawlerSlice(COMPANY_KEY, companyJobs, { observedJobs: discoveredJobs });
-  writeSummaryCrawlerSlice({ key: COMPANY_KEY, label: 'Julius Baer', generatedAt: new Date().toISOString(), total: companyJobs.length, newCount: diff.newJobs.length, updatedCount: diff.updatedJobs.length, removedCount: diff.removedJobs.length, unchangedCount: diff.unchangedCount, durationMs: _durationMs, avgDurationMs: _durationMs, durationHistory: [_durationMs], newJobs: diff.newJobs.slice(0, 30), updatedJobs: diff.updatedJobs.slice(0, 30), removedJobs: diff.removedJobs.slice(0, 30), unchangedJobs: (diff.unchangedJobs || []).slice(0, 30) });
+  await writeJobsCrawlerSliceVerified(COMPANY_KEY, companyJobs, {
+    observedJobs: discoveredJobs,
+    skipShrinkGuard: authoritativeEmptySnapshot,
+  });
+  writeSummaryCrawlerSlice({ key: COMPANY_KEY, label: 'Julius Baer', generatedAt: new Date().toISOString(), total: companyJobs.length, newCount: diff.newJobs.length, updatedCount: diff.updatedJobs.length, removedCount: diff.removedJobs.length, unchangedCount: diff.unchangedCount, durationMs: _durationMs, avgDurationMs: _durationMs, durationHistory: [_durationMs], newJobs: diff.newJobs.slice(0, 30), updatedJobs: diff.updatedJobs.slice(0, 30), removedJobs: diff.removedJobs.slice(0, 30), unchangedJobs: (diff.unchangedJobs || []).slice(0, 30), authoritativeEmptySnapshot });
   await assembleJobsDataset();
 }
 

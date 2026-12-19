@@ -28,7 +28,6 @@ import { fileURLToPath } from 'node:url';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { printPublishedJobUrls, writeJobsSummary, snapshotJobSlugs, computeCrawlDiff, printCrawlChangeSummary, writeCrawlChangeSummaryToGH, setCrawlerStartTime, getCrawlerElapsedMs } from './jobs-url-helper.mjs';
 import {
-  writeJobsCrawlerSlice,
   writeJobsCrawlerSliceVerified,
   writeSummaryCrawlerSlice,
   registerCrawlerSummaryGuard,
@@ -570,7 +569,9 @@ async function mergeSwisscomJobs(discoveredJobs) {
   // merges requirementsByLocale/titleByLocale/descriptionByLocale/
   // slugByLocale generically, so the bespoke per-field merges below are
   // superseded.
-  const merged = mergePreserveLocaleData(existingSwisscomJobs, discoveredJobs).map((job) => ({
+  const merged = mergePreserveLocaleData(existingSwisscomJobs, discoveredJobs, {
+    ...(isAuthoritativeEmptySnapshot(discoveredJobs) ? { retainMissingJobs: false } : {}),
+  }).map((job) => ({
     ...job,
     company: SWISSCOM_COMPANY_NAME,
     companyKey: SWISSCOM_KEY,
@@ -759,8 +760,9 @@ async function main() {
 
   // Phase 1: Fetch Swiss jobs from Workday API
   const discoveredJobs = await fetchSwisscomJobs();
+  const authoritativeEmptySnapshot = isAuthoritativeEmptySnapshot(discoveredJobs);
 
-  if (discoveredJobs.length === 0) {
+  if (discoveredJobs.length === 0 && !authoritativeEmptySnapshot) {
     console.log('\n⚠️ No Swisscom Swiss-canton jobs discovered.');
     console.log('   The Workday API may be unreachable or have no Swiss openings.');
     console.log('   Keeping existing jobs — no changes to data/jobs.json.');
@@ -785,7 +787,7 @@ async function main() {
 
   // Phase 6: Log stats
   const stats = logStats(beforeSnapshot);
-  if (stats.total === 0) {
+  if (stats.total === 0 && !authoritativeEmptySnapshot) {
     console.log('ℹ️ No Swisscom jobs found after crawl. No error — exiting OK.');
     await cleanStoredJobsOnSoftExit();
     return;
@@ -800,7 +802,10 @@ async function main() {
   const _durationMs = getCrawlerElapsedMs();
   const _sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
   const _sliceJobs = Array.isArray(_sliceRaw) ? _sliceRaw.filter(isSwisscomJob) : [];
-  writeJobsCrawlerSlice(SWISSCOM_KEY, _sliceJobs);
+  await writeJobsCrawlerSliceVerified(SWISSCOM_KEY, _sliceJobs, {
+    observedJobs: discoveredJobs,
+    skipShrinkGuard: authoritativeEmptySnapshot,
+  });
   writeSummaryCrawlerSlice({
     key: SWISSCOM_KEY,
     label: 'Swisscom',
@@ -813,6 +818,7 @@ async function main() {
     durationMs: _durationMs,
     avgDurationMs: _durationMs,
     durationHistory: [_durationMs],
+    authoritativeEmptySnapshot,
     newJobs: crawlDiff.newJobs.slice(0, 30),
     updatedJobs: crawlDiff.updatedJobs.slice(0, 30),
     removedJobs: crawlDiff.removedJobs.slice(0, 30),

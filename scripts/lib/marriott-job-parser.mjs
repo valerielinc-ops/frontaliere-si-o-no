@@ -337,9 +337,9 @@ async function fetchJobListings() {
     if (jobs.length === 0) {
       throw new Error(`Marriott Paradox returned an unverified empty page ${pageNumber} after ${allListings.length} of ${expectedTotal} jobs`);
     }
-    if (jobs.length < PAGE_SIZE) {
-      throw new Error(`Marriott Paradox ended after ${allListings.length} of ${expectedTotal} declared jobs`);
-    }
+    // A non-empty short page is not proof of EOF while Paradox still declares
+    // unseen jobs. Continue until the declared total is covered; an empty
+    // page or the cap below will fail closed if the source total is wrong.
     if (pageNumber === MAX_PAGES) {
       throw new Error(`Marriott Paradox pagination safety cap reached after ${MAX_PAGES} pages with ${allListings.length} of ${expectedTotal} jobs`);
     }
