@@ -403,6 +403,10 @@ function combineThermoFisherGeography(listingDecision, detailDecision) {
   if (listingDecision.status === 'conflict' || detailDecision.status === 'conflict') {
     return { status: 'conflict', geography: null };
   }
+  if ((listingDecision.status === 'swiss' && detailDecision.status === 'foreign')
+    || (listingDecision.status === 'foreign' && detailDecision.status === 'swiss')) {
+    return { status: 'conflict', geography: null };
+  }
   if (listingDecision.status === 'swiss' && detailDecision.status === 'swiss') {
     const listingLocationKey = normalizeSwissTargetLocationText(listingDecision.geography.location);
     const detailLocationKey = normalizeSwissTargetLocationText(detailDecision.geography.location);
@@ -417,9 +421,6 @@ function combineThermoFisherGeography(listingDecision, detailDecision) {
       : { status: 'conflict', geography: null };
   }
   if (detailDecision.status === 'foreign') return detailDecision;
-  if (listingDecision.status === 'foreign' && detailDecision.status === 'swiss') {
-    return { status: 'conflict', geography: null };
-  }
   if (detailDecision.status === 'swiss') return detailDecision;
   if (listingDecision.status === 'swiss' || listingDecision.status === 'foreign') return listingDecision;
   return { status: 'unknown', geography: null };
