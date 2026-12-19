@@ -35,6 +35,7 @@ import { slugify, stripHtml, normalizeSpace, normalizeDescriptionSpace } from '.
 import { inferAnyCanton, rescueSwissCityFromText } from './target-swiss-locations.mjs';
 import { markLocationDerivedFromVacancyText } from './crawler-location-config.mjs';
 import { assertJsonListShapeMultiKey } from './assert-json-list-shape.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -46,6 +47,23 @@ export const UBS_COMPANY_DOMAIN = 'ubs.com';
 /** Taleo search page template — used to bootstrap session + CSRF token per siteId. */
 function buildSearchPageUrl(siteId) {
   return `https://jobs.ubs.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=${PARTNER_ID}&siteid=${siteId}&PageType=searchResults`;
+}
+
+function requireTaleoJobList(data, endpoint) {
+  if (!Array.isArray(data?.Jobs?.Job)) {
+    throw new Error(`Taleo ${endpoint} response omitted the Jobs.Job list`);
+  }
+}
+
+function parseTaleoTotalCount(rawCount, endpoint) {
+  if (rawCount == null || (typeof rawCount === 'string' && !rawCount.trim())) {
+    throw new Error(`Taleo ${endpoint} response omitted a valid JobsCount`);
+  }
+  const totalCount = Number(rawCount);
+  if (!Number.isSafeInteger(totalCount) || totalCount < 0) {
+    throw new Error(`Taleo ${endpoint} response omitted a valid JobsCount`);
+  }
+  return totalCount;
 }
 
 /** Taleo MatchedJobs endpoint — first-page search only (see ShowMore note below). */
@@ -433,8 +451,9 @@ async function searchJobs(cookies, rft, siteId) {
     // wrapper, error body, single non-array object) now warns instead of silently
     // yielding []. The `|| []` also returned a truthy non-array as-is — the helper
     // skips that and warns.
+    requireTaleoJobList(data, 'MatchedJobs');
     const jobList = assertJsonListShapeMultiKey(data, { keys: ['Jobs.Job'], source: 'ubs' });
-    const totalCount = data?.JobsCount || 0;
+    const totalCount = parseTaleoTotalCount(data?.JobsCount, 'MatchedJobs');
 
     return { jobs: jobList, totalCount };
   } finally {
@@ -495,8 +514,11 @@ async function searchMoreJobs(cookies, rft, pageNumber, siteId) {
     }
 
     const data = await res.json();
+    requireTaleoJobList(data, 'ProcessSortAndShowMoreJobs');
     const jobList = assertJsonListShapeMultiKey(data, { keys: ['Jobs.Job'], source: 'ubs' });
-    const totalCount = data?.JobsCount || 0;
+    const totalCount = data?.JobsCount == null || (typeof data.JobsCount === 'string' && !data.JobsCount.trim())
+      ? null
+      : parseTaleoTotalCount(data.JobsCount, 'ProcessSortAndShowMoreJobs');
 
     return { jobs: jobList, totalCount };
   } finally {
@@ -528,12 +550,12 @@ export function composeTaleoJobDetailDescription(questions = []) {
 
 /**
  * POST the Taleo job-details endpoint within an established site session.
- * `jobSiteId` is the posting's locale site (see `detailSiteIdFor`). Returns
- * the composed description, or '' on any failure (the posting is then not
- * published: the search-result "Your role" teaser alone is incomplete).
+ * `jobSiteId` is the posting's locale site (see `detailSiteIdFor`). A failed
+ * request or malformed response aborts the snapshot; a valid empty body is
+ * handled by the source-body quality filter.
  */
 async function fetchTaleoJobDetailDescription(session, siteId, reqId, jobSiteId = siteId) {
-  if (!session || !reqId) return '';
+  if (!session || !reqId) throw new Error(`UBS Taleo detail request is missing session or reqid (${reqId || 'unknown'})`);
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -558,11 +580,13 @@ async function fetchTaleoJobDetailDescription(session, siteId, reqId, jobSiteId 
       }),
       signal: controller.signal,
     });
-    if (!res.ok) return '';
+    if (!res.ok) throw new Error(`Taleo JobDetails API returned HTTP ${res.status} for reqid ${reqId}`);
     const data = await res.json();
-    return composeTaleoJobDetailDescription(data?.ServiceResponse?.Jobdetails?.JobDetailQuestions);
-  } catch {
-    return '';
+    const questions = data?.ServiceResponse?.Jobdetails?.JobDetailQuestions;
+    if (!Array.isArray(questions)) throw new Error(`Taleo JobDetails API omitted JobDetailQuestions for reqid ${reqId}`);
+    return composeTaleoJobDetailDescription(questions);
+  } catch (err) {
+    throw new Error(`UBS Taleo detail request failed for reqid ${reqId}`, { cause: err });
   } finally {
     clearTimeout(timer);
   }
@@ -586,8 +610,8 @@ function buildJobFromTaleo(taleoJob, siteId = SITE_IDS[0]) {
   const jobType = normalizeSpace(getField(questions, 'formtext22'));
   const langCode = getField(questions, 'jobreqlanguage');
 
-  if (!title || title.length < 3) return null;
-  if (!reqId) return null;
+  if (!title || title.length < 3) throw new Error(`UBS Taleo requisition ${reqId || '(missing ID)'} has no usable jobtitle`);
+  if (!reqId) throw new Error('UBS Taleo search row is missing reqid');
 
   const descriptionText = normalizeDescriptionSpace(stripHtml(descriptionHtml));
   // This Taleo tenant (siteid 5012) IS UBS Switzerland — a job whose city/
@@ -697,6 +721,7 @@ export async function fetchAllUbsJobs() {
   const allEntries = []; // { taleoJob, siteId }
   const seenReqIds = new Set();
   const sessions = new Map(); // siteId → { cookies, rft }
+  const siteTotals = [];
 
   for (const siteId of SITE_IDS) {
     console.log(`  🌐 Site ${siteId}: ${buildSearchPageUrl(siteId)}`);
@@ -710,7 +735,7 @@ export async function fetchAllUbsJobs() {
       ({ cookies, rft } = await bootstrapSession(siteId));
     } catch (err) {
       console.warn(`  ⚠️ Site ${siteId} session bootstrap failed: ${err?.message || err}`);
-      continue;
+      throw new Error(`UBS Taleo site ${siteId} could not establish a complete search session`, { cause: err });
     }
     sessions.set(siteId, { cookies, rft });
     console.log('  ✅ Session established\n');
@@ -724,7 +749,8 @@ export async function fetchAllUbsJobs() {
     console.log(`  📄 Searching for jobs on site ${siteId} (paginated)...`);
     const MAX_PAGES = 60;
     const siteEntries = [];
-    let total = 0;
+    let total = null;
+    let completed = false;
     for (let page = 0; page < MAX_PAGES; page += 1) {
       const pageNumber = page + 1; // Taleo pagination is 1-indexed.
       let res;
@@ -735,30 +761,53 @@ export async function fetchAllUbsJobs() {
           : await searchMoreJobs(cookies, rft, pageNumber, siteId);
       } catch (err) {
         console.warn(`  ⚠️ Site ${siteId} page ${pageNumber} failed: ${err?.message || err}`);
-        break;
+        throw new Error(`UBS Taleo site ${siteId} pagination failed on page ${pageNumber}`, { cause: err });
       }
       const { jobs: pageJobs, totalCount } = res;
       if (page === 0) total = totalCount;
-      if (!pageJobs.length) break;
+      else if (totalCount !== null && totalCount !== total) {
+        throw new Error(`UBS Taleo site ${siteId} total changed from ${total} to ${totalCount}`);
+      }
+      if (!Array.isArray(pageJobs)) throw new Error(`UBS Taleo site ${siteId} page ${pageNumber} returned no job list`);
+      if (pageJobs.length > 50 || siteEntries.length + pageJobs.length > total) {
+        throw new Error(`UBS Taleo site ${siteId} page ${pageNumber} exceeded its declared coverage`);
+      }
+      if (!pageJobs.length) {
+        if (siteEntries.length !== total) {
+          throw new Error(`UBS Taleo site ${siteId} stopped at ${siteEntries.length}/${total} jobs`);
+        }
+        completed = true;
+        break;
+      }
       // Defensive dedup by reqid — guards the merge/diff pipeline against any
       // future recurrence of the page-repeat bug (#3259) silently collapsing
       // distinct jobs downstream instead of surfacing as a shrink-guard trip.
       let newCount = 0;
       for (const taleoJob of pageJobs) {
-        const reqId = getField(taleoJob?.Questions, 'reqid');
-        const dedupKey = reqId ? `${siteId}:${reqId}` : '';
-        if (dedupKey && seenReqIds.has(dedupKey)) continue;
-        if (dedupKey) seenReqIds.add(dedupKey);
+        const reqId = String(getField(taleoJob?.Questions, 'reqid') || '').trim();
+        if (!reqId) throw new Error(`UBS Taleo site ${siteId} page ${pageNumber} contains a job without reqid`);
+        const dedupKey = `${siteId}:${reqId}`;
+        if (seenReqIds.has(dedupKey)) throw new Error(`UBS Taleo site ${siteId} returned duplicate reqid ${reqId}`);
+        seenReqIds.add(dedupKey);
         siteEntries.push({ taleoJob, siteId });
         newCount += 1;
       }
       console.log(`    page ${pageNumber}: +${newCount} (running total ${siteEntries.length}/${total || '?'})`);
-      if (newCount === 0) break; // No new jobs discovered — stop instead of looping to MAX_PAGES.
-      if (siteEntries.length >= total && total > 0) break;
+      if (siteEntries.length === total) {
+        completed = true;
+        break;
+      }
+      if (pageJobs.length < 50) {
+        throw new Error(`UBS Taleo site ${siteId} returned a short page at ${siteEntries.length}/${total} jobs`);
+      }
       // Polite delay between pages.
       // eslint-disable-next-line no-await-in-loop
       await new Promise((r) => setTimeout(r, 250));
     }
+    if (!completed || total === null || siteEntries.length !== total) {
+      throw new Error(`UBS Taleo site ${siteId} snapshot incomplete: fetched ${siteEntries.length}/${total ?? 'unknown'} jobs`);
+    }
+    siteTotals.push(total);
     console.log(`  📋 Site ${siteId} returned ${siteEntries.length} jobs (reported total: ${total})\n`);
     allEntries.push(...siteEntries);
     // Polite delay between site tenants.
@@ -767,8 +816,10 @@ export async function fetchAllUbsJobs() {
   }
 
   if (!allEntries.length) {
-    console.warn('⚠️ No job listings returned from Taleo.');
-    return [];
+    if (siteTotals.length === SITE_IDS.length && siteTotals.every((total) => total === 0)) {
+      return markAuthoritativeEmptySnapshot([], `UBS Taleo reported JobsCount=0 for all ${SITE_IDS.length} Swiss search sites`);
+    }
+    throw new Error('UBS Taleo returned no listings without a verified zero total for every site');
   }
 
   // Step 3: Build ParsedJob objects, then read each Swiss posting's full
