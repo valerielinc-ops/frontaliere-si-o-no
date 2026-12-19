@@ -1870,9 +1870,11 @@ describe('runner final guard across three application stages', () => {
       errorCount: expect.any(Number),
       ctaCandidateCount: expect.any(Number),
       ctaOwnedCount: expect.any(Number),
+      ctaConflictCount: expect.any(Number),
       ctaAmbiguousCount: expect.any(Number),
     });
     expect(result.evidence.stopReport.diagnostics.ctaCandidateCount).toBeLessThanOrEqual(30);
+    expect(result.evidence.stopReport.diagnostics.ctaConflictCount).toBeLessThanOrEqual(30);
     expect(result.evidence.stopReport.diagnostics).not.toHaveProperty('postClickObserved');
     expect(JSON.stringify(result.evidence.stopReport.diagnostics)).not.toContain(applyUrl);
     expect(result.evidence.finalOutcomes).toBeUndefined();
