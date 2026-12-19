@@ -171,17 +171,31 @@ export function urlLocale(url) {
 }
 
 /**
- * url → `{key, sourceLang}` for every entry that says which job it belongs to
+ * url → `{key, sourceLang, listed}` for every entry that says which job it belongs to
  * (`group`, see sitemapGroupKey / datasetJobEntries) and, when known, the
  * language the job was written in. Entries without a `group` stay their own
  * job, so a source that does not know the grouping behaves as before.
+ *
+ * `listed` says whether the build itself lists the URL in the job sitemaps. The
+ * sitemap builder applies `isActiveJobLocaleSitemapEligible`
+ * (build-plugins/shared/activeJobSitemapEligibility.ts): a page that is
+ * noindex, not self-canonical, thin, or whose body still waits for its
+ * translation is never listed. It is therefore the only eligibility oracle
+ * this script can read (the published slim index carries neither `sourceLang`
+ * nor `needsRetranslation`). Set only when the caller says which URLs came
+ * from the dataset alone (`datasetOnly`); otherwise `listed` is absent.
  * @param {Array<{loc: string, group?: string|null, sourceLang?: string|null}>} entries
+ * @param {{has(url: string): boolean}|null} [datasetOnly] URLs found only in the dataset
  */
-export function buildJobGroups(entries) {
+export function buildJobGroups(entries, datasetOnly = null) {
   const groups = new Map();
   for (const { loc, group, sourceLang } of entries) {
     if (!group) continue;
-    groups.set(loc, { key: group, sourceLang: LOCALE_ORDER.includes(sourceLang) ? sourceLang : null });
+    groups.set(loc, {
+      key: group,
+      sourceLang: LOCALE_ORDER.includes(sourceLang) ? sourceLang : null,
+      ...(datasetOnly ? { listed: !datasetOnly.has(loc) } : {}),
+    });
   }
   return groups;
 }
@@ -385,16 +399,26 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
 
   // Jobs: ledger URLs grouped by the job they belong to.
   const jobs = new Map();
+  const isListed = (url) => groups?.get(url)?.listed === true;
   for (const [url, e] of entries) {
     const key = groups?.get(url)?.key ?? url;
-    const job = jobs.get(key) || jobs.set(key, { urls: [], covered: false, sourceLang: null }).get(key);
+    const job = jobs.get(key) || jobs.set(key, { urls: [], covered: false, sourceLang: null, anyListed: false }).get(key);
     job.urls.push(url);
     if (e.s) job.covered = true;
+    if (isListed(url)) job.anyListed = true;
     const lang = groups?.get(url)?.sourceLang;
     if (lang) job.sourceLang = lang;
   }
+  // A job the build lists in the sitemaps is notified only through a URL the
+  // build lists: the pages it leaves out (noindex, not self-canonical, thin,
+  // body not translated yet) are not eligible, whatever the locale order says.
+  // A job with no listed URL at all (a fresh offer only the dataset knows)
+  // keeps the plain locale order: there is no eligibility signal to apply.
+  const isEligible = (job, url) => !job.anyListed || isListed(url);
+  const jobOfUrl = new Map();
+  for (const job of jobs.values()) for (const u of job.urls) jobOfUrl.set(u, job);
   const representativeOf = (job) => {
-    const candidates = job.urls.filter((u) => fresh(ledger.urls[u]));
+    const candidates = job.urls.filter((u) => fresh(ledger.urls[u]) && isEligible(job, u));
     for (const lang of [job.sourceLang, ...LOCALE_ORDER]) {
       const hit = lang && candidates.find((u) => urlLocale(u) === lang);
       if (hit) return hit;
@@ -445,7 +469,7 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
     if (fresh(e) && e.s && e.m && e.m > e.s) push(url, 'URL_UPDATED', 'updated');
   }
   const backlog = entries
-    .filter(([, e]) => fresh(e) && !e.s)
+    .filter(([url, e]) => fresh(e) && !e.s && isEligible(jobOfUrl.get(url), url))
     .sort(([ua, a], [ub, b]) => Number(representatives.has(ub)) - Number(representatives.has(ua))
       || (b.m || '').localeCompare(a.m || '') || backlogRank(ua) - backlogRank(ub));
   for (const [url] of backlog) push(url, 'URL_UPDATED', 'backlog');
