@@ -1,7 +1,7 @@
 {
   "crawlerKey": "servicekuhn-ch",
-  "assembledAt": "2026-12-18T23:46:21.711Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:43:54.822Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "servicekuhn-ch-ddd8bb17d2f0",
@@ -34,14 +34,14 @@
       "url": "https://servicekuhn.ch/jobs/automobil-mechaniker-im-ruhestand/",
       "source": "servicekuhn Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:46:08.509Z",
+      "crawledAt": "2026-12-19T22:43:46.883Z",
       "addressLocality": "Thalwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8800",
       "streetAddress": "Alte Landstrasse 48",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -54,6 +54,9 @@
       "applyUrl": "https://servicekuhn.ch/jobs/automobil-mechaniker-im-ruhestand/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "automechaniker-in-im-ruhestand-teilzeit-im-stundenlohn-thalwil-zh-servicekuhn-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "automechaniker-in-im-ruhestand-teilzeit-im-stundenlohn-thalwil-zh-servicekuhn-ch-ch"
@@ -65,26 +68,23 @@
           "automechaniker-in-im-ruhestand-teilzeit-im-stundenlohn-thalwil-zh-servicekuhn-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "automechaniker-in-im-ruhestand-teilzeit-im-stundenlohn-thalwil-zh-servicekuhn-ch-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-17T22:31:50.729Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 83000,
+          "maxValue": 126000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-12T23:46:08.509Z",
+      "validThrough": "2027-03-12T22:43:46.883Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,14 +118,14 @@
       "url": "https://servicekuhn.ch/jobs/automobil-diagnostiker/",
       "source": "servicekuhn Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:46:08.502Z",
+      "crawledAt": "2026-12-19T22:43:46.879Z",
       "addressLocality": "Thalwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8800",
       "streetAddress": "Alte Landstrasse 48",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -154,21 +154,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-26T09:35:09.855Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 83000,
+          "maxValue": 126000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:46:08.502Z",
+      "validThrough": "2027-01-18T22:43:46.879Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,14 +202,14 @@
       "url": "https://servicekuhn.ch/jobs/automobil-mechatroniker/",
       "source": "servicekuhn Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:46:08.493Z",
+      "crawledAt": "2026-12-19T22:43:46.873Z",
       "addressLocality": "Thalwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8800",
       "streetAddress": "Alte Landstrasse 48",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -232,21 +232,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-10-23T21:26:57.459Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 83000,
+          "maxValue": 126000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T23:46:08.493Z",
+      "validThrough": "2027-01-18T22:43:46.873Z",
       "validThroughSource": "last-observed-window"
     }
   ]

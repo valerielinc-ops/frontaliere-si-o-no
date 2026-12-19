@@ -1,7 +1,7 @@
 {
   "crawlerKey": "coopers",
-  "assembledAt": "2026-12-18T23:43:18.048Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:42:10.829Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "coopers-6916059d04b5",
@@ -34,12 +34,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=42VV4D",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:18.627Z",
+      "crawledAt": "2026-12-19T22:40:57.685Z",
       "addressLocality": "Basel-Stadt",
       "addressRegion": "BS",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "admin",
       "contract": "contracting",
       "employmentType": "PART_TIME",
       "experienceLevel": "senior",
@@ -92,7 +92,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel-Stadt",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:41:18.627Z",
+      "validThrough": "2027-01-18T22:40:57.685Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -126,7 +126,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=36VY1K",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:17.822Z",
+      "crawledAt": "2026-12-19T22:40:56.873Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -185,7 +185,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T23:41:17.822Z",
+      "validThrough": "2027-02-14T22:40:56.873Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -219,7 +219,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=3R97SF",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:41:16.990Z",
+      "crawledAt": "2026-12-19T22:40:56.063Z",
       "addressLocality": "Basel-Landschaft",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -290,7 +290,7 @@
       },
       "streetAddress": "Basel-Landschaft",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:41:16.990Z",
+      "validThrough": "2027-01-18T22:40:56.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -324,12 +324,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=R1HY31",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:16.189Z",
+      "crawledAt": "2026-12-19T22:40:55.245Z",
       "addressLocality": "Aargau",
       "addressRegion": "AG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "contracting",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -364,23 +364,23 @@
         ]
       },
       "firstSeenAt": "2026-10-02T09:24:30.740Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 72500,
+      "salaryMax": 110500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 72500,
+          "maxValue": 110500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "5000",
       "streetAddress": "Aargau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:41:16.189Z",
+      "validThrough": "2027-01-18T22:40:55.245Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -414,12 +414,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=HWB224",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:15.387Z",
+      "crawledAt": "2026-12-19T22:40:54.441Z",
       "addressLocality": "Aargau",
       "addressRegion": "AG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "contracting",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -457,23 +457,23 @@
         ]
       },
       "firstSeenAt": "2026-09-30T21:17:21.726Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 72500,
+      "salaryMax": 110500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 72500,
+          "maxValue": 110500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "5000",
       "streetAddress": "Aargau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:41:15.387Z",
+      "validThrough": "2027-01-18T22:40:54.441Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -507,7 +507,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=8A0OK8",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:14.560Z",
+      "crawledAt": "2026-12-19T22:40:53.634Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -564,7 +564,7 @@
       "postalCode": "4500",
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:41:14.560Z",
+      "validThrough": "2027-01-18T22:40:53.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -598,7 +598,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=B3LB50",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:13.727Z",
+      "crawledAt": "2026-12-19T22:40:52.780Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -659,7 +659,7 @@
       "postalCode": "6003",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T23:41:13.727Z",
+      "validThrough": "2027-02-15T22:40:52.780Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -693,7 +693,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=XN5F03",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:12.921Z",
+      "crawledAt": "2026-12-19T22:40:51.960Z",
       "addressLocality": "Thurgau",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -755,7 +755,7 @@
       "postalCode": "8500",
       "streetAddress": "Thurgau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:41:12.921Z",
+      "validThrough": "2027-01-18T22:40:51.960Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -789,7 +789,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=9TBS41",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:12.094Z",
+      "crawledAt": "2026-12-19T22:40:51.133Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -859,7 +859,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:41:12.094Z",
+      "validThrough": "2027-01-18T22:40:51.133Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -893,7 +893,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=3Z1HK0",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:11.294Z",
+      "crawledAt": "2026-12-19T22:40:50.289Z",
       "addressLocality": "Basel-Stadt",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -958,7 +958,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel-Stadt",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:41:11.294Z",
+      "validThrough": "2027-01-18T22:40:50.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -992,7 +992,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=P4KY41",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:10.482Z",
+      "crawledAt": "2026-12-19T22:40:49.479Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1050,7 +1050,7 @@
       "postalCode": "6003",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:41:10.482Z",
+      "validThrough": "2027-01-18T22:40:49.479Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1084,12 +1084,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=0EZP96",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:09.674Z",
+      "crawledAt": "2026-12-19T22:40:48.628Z",
       "addressLocality": "Basel-Landschaft",
       "addressRegion": "BL",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "contracting",
       "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
@@ -1135,22 +1135,22 @@
         ]
       },
       "firstSeenAt": "2026-11-09T21:17:45.575Z",
-      "salaryMin": 85500,
-      "salaryMax": 129500,
+      "salaryMin": 99500,
+      "salaryMax": 169500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85500,
-          "maxValue": 129500,
+          "minValue": 99500,
+          "maxValue": 169500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Basel-Landschaft",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:41:09.674Z",
+      "validThrough": "2027-01-18T22:40:48.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1184,7 +1184,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=O4UI83",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:08.865Z",
+      "crawledAt": "2026-12-19T22:40:47.816Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1248,7 +1248,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:41:08.865Z",
+      "validThrough": "2027-01-18T22:40:47.816Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1282,7 +1282,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=18A5LN",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:41:08.039Z",
+      "crawledAt": "2026-12-19T22:40:46.997Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1347,7 +1347,7 @@
       "postalCode": "8200",
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T23:41:08.039Z",
+      "validThrough": "2027-01-18T22:40:46.997Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1381,12 +1381,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=RD63O1",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:07.204Z",
+      "crawledAt": "2026-12-19T22:40:46.175Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "admin",
       "contract": "contracting",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -1440,7 +1440,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:41:07.204Z",
+      "validThrough": "2027-01-18T22:40:46.175Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1474,12 +1474,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=E4R7W1",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:06.387Z",
+      "crawledAt": "2026-12-19T22:40:45.366Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "contracting",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -1515,23 +1515,23 @@
         ]
       },
       "firstSeenAt": "2026-07-09T12:28:54.533Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMin": 113000,
+      "salaryMax": 192000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
+          "minValue": 113000,
+          "maxValue": 192000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:41:06.387Z",
+      "validThrough": "2027-01-18T22:40:45.366Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1565,12 +1565,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=D527TK",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:05.561Z",
+      "crawledAt": "2026-12-19T22:40:44.542Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "contracting",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -1615,23 +1615,23 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:59:03.703Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 73000,
+      "salaryMax": 124500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 73000,
+          "maxValue": 124500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T23:41:05.561Z",
+      "validThrough": "2027-01-30T22:40:44.542Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1665,12 +1665,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=M3ZX77",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:04.733Z",
+      "crawledAt": "2026-12-19T22:40:43.740Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "contracting",
       "employmentType": "PART_TIME",
       "experienceLevel": "senior",
@@ -1713,23 +1713,23 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:59:02.675Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMin": 113000,
+      "salaryMax": 192000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
+          "minValue": 113000,
+          "maxValue": 192000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T23:41:04.733Z",
+      "validThrough": "2027-01-30T22:40:43.740Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1763,7 +1763,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=IZA552",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:03.923Z",
+      "crawledAt": "2026-12-19T22:40:42.941Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1831,7 +1831,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T23:41:03.923Z",
+      "validThrough": "2027-01-30T22:40:42.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1865,12 +1865,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=N533FE",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:03.119Z",
+      "crawledAt": "2026-12-19T22:40:42.120Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "contracting",
       "employmentType": "PART_TIME",
       "experienceLevel": "senior",
@@ -1913,23 +1913,23 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:59:00.634Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMin": 113000,
+      "salaryMax": 192000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
+          "minValue": 113000,
+          "maxValue": 192000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T23:41:03.119Z",
+      "validThrough": "2027-01-30T22:40:42.120Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1963,7 +1963,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=9C7ZW8",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:41:02.307Z",
+      "crawledAt": "2026-12-19T22:40:41.315Z",
       "addressLocality": "Basel-Landschaft",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2027,7 +2027,7 @@
       },
       "streetAddress": "Basel-Landschaft",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:41:02.307Z",
+      "validThrough": "2027-01-31T22:40:41.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2061,7 +2061,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=UW6X76",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:01.499Z",
+      "crawledAt": "2026-12-19T22:40:40.497Z",
       "addressLocality": "Basel-Stadt",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -2122,7 +2122,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel-Stadt",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T23:41:01.499Z",
+      "validThrough": "2027-02-01T22:40:40.497Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2156,7 +2156,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=8V6Z0K",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:41:00.684Z",
+      "crawledAt": "2026-12-19T22:40:39.685Z",
       "addressLocality": "Bern Grossraum",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2221,7 +2221,7 @@
       "postalCode": "3001",
       "streetAddress": "Bern Grossraum",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T23:41:00.684Z",
+      "validThrough": "2027-02-02T22:40:39.685Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2255,7 +2255,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=V0K39K",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:40:59.875Z",
+      "crawledAt": "2026-12-19T22:40:38.891Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2320,7 +2320,7 @@
       "postalCode": "6003",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T23:40:59.875Z",
+      "validThrough": "2027-02-05T22:40:38.891Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2354,7 +2354,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=F42I4Q",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:40:59.067Z",
+      "crawledAt": "2026-12-19T22:40:38.078Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -2411,7 +2411,7 @@
       "postalCode": "6300",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:40:59.067Z",
+      "validThrough": "2027-03-07T22:40:38.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2445,12 +2445,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=0D05OH",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:40:58.252Z",
+      "crawledAt": "2026-12-19T22:40:37.256Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "permanent",
       "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
@@ -2489,23 +2489,23 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:38:12.741Z",
-      "salaryMin": 96000,
-      "salaryMax": 146000,
+      "salaryMin": 114500,
+      "salaryMax": 195000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 146000,
+          "minValue": 114500,
+          "maxValue": 195000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6300",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:40:58.252Z",
+      "validThrough": "2027-03-07T22:40:37.256Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2539,7 +2539,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=FW486L",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:40:57.435Z",
+      "crawledAt": "2026-12-19T22:40:36.436Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -2604,7 +2604,7 @@
       "postalCode": "6300",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:40:57.435Z",
+      "validThrough": "2027-03-07T22:40:36.436Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2638,12 +2638,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=8T1JV5",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:40:56.620Z",
+      "crawledAt": "2026-12-19T22:40:35.633Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "contracting",
       "employmentType": "PART_TIME",
       "experienceLevel": "senior",
@@ -2672,23 +2672,23 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-17T22:32:02.713Z",
-      "salaryMin": 96000,
-      "salaryMax": 146000,
+      "salaryMin": 114500,
+      "salaryMax": 195000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 146000,
+          "minValue": 114500,
+          "maxValue": 195000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6003",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T23:40:56.620Z",
+      "validThrough": "2027-02-07T22:40:35.633Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2722,7 +2722,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=983YVR",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:40:55.809Z",
+      "crawledAt": "2026-12-19T22:40:34.835Z",
       "addressLocality": "Wallis",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -2755,6 +2755,9 @@
           "Verfahrenstechnik, DeltaV , MES, Syncade, GMP"
         ]
       },
+      "previousSlugs": [
+        "automation-engineer-m-w-d-coopers-wallis"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "automation-engineer-m-w-d-coopers-wallis"
@@ -2763,9 +2766,6 @@
           "automation-engineer-m-w-d-coopers-wallis"
         ]
       },
-      "previousSlugs": [
-        "automation-engineer-m-w-d-coopers-wallis"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-17T22:32:01.891Z",
       "salaryMin": 71000,
@@ -2784,7 +2784,7 @@
       "postalCode": "1950",
       "streetAddress": "Wallis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T23:40:55.809Z",
+      "validThrough": "2027-02-08T22:40:34.835Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2818,7 +2818,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=641NII",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:40:55.002Z",
+      "crawledAt": "2026-12-19T22:40:34.041Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2854,6 +2854,9 @@
           "01.02.2027 - 31.01.2028 (Option auf Verlängerung)"
         ]
       },
+      "previousSlugs": [
+        "senior-programmleiter-in-kunstliche-intelligenz-ki-m-w-d-coopers-bern"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "senior-programmleiter-in-kunstliche-intelligenz-ki-m-w-d-coopers-bern"
@@ -2865,9 +2868,6 @@
           "senior-programmleiter-in-kunstliche-intelligenz-ki-m-w-d-coopers-bern"
         ]
       },
-      "previousSlugs": [
-        "senior-programmleiter-in-kunstliche-intelligenz-ki-m-w-d-coopers-bern"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-17T22:32:01.066Z",
       "salaryMin": 113000,
@@ -2886,7 +2886,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T23:40:55.002Z",
+      "validThrough": "2027-02-08T22:40:34.041Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2920,12 +2920,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=D08LJ7",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:40:54.192Z",
+      "crawledAt": "2026-12-19T22:40:33.188Z",
       "addressLocality": "Wallis",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "contracting",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -2951,6 +2951,9 @@
           "Laboratory, automation , protein sciences"
         ]
       },
+      "previousSlugs": [
+        "automation-scientist-m-f-d-coopers-wallis"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "automation-scientist-m-f-d-coopers-wallis"
@@ -2962,28 +2965,25 @@
           "automation-scientist-m-f-d-coopers-wallis"
         ]
       },
-      "previousSlugs": [
-        "automation-scientist-m-f-d-coopers-wallis"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-17T22:32:00.224Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 71000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 71000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "1950",
       "streetAddress": "Wallis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T23:40:54.192Z",
+      "validThrough": "2027-02-09T22:40:33.188Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3017,7 +3017,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=GSE113",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:40:53.387Z",
+      "crawledAt": "2026-12-19T22:40:32.391Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3050,8 +3050,9 @@
           "Network, Backup, IP-Adressmanagement, Monitoring"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-17T22:31:59.401Z",
+      "previousSlugs": [
+        "senior-network-infrastructure-engineer-m-w-d-coopers-bern"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "senior-network-infrastructure-engineer-m-w-d-coopers-bern"
@@ -3060,9 +3061,8 @@
           "senior-network-infrastructure-engineer-m-w-d-coopers-bern"
         ]
       },
-      "previousSlugs": [
-        "senior-network-infrastructure-engineer-m-w-d-coopers-bern"
-      ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-17T22:31:59.401Z",
       "salaryMin": 105500,
       "salaryMax": 160000,
       "salarySource": "estimated",
@@ -3079,7 +3079,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T23:40:53.387Z",
+      "validThrough": "2027-02-09T22:40:32.391Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3113,12 +3113,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=RGN711",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:40:52.542Z",
+      "crawledAt": "2026-12-19T22:40:31.550Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "contracting",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -3162,23 +3162,23 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-17T22:31:57.710Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 78500,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 78500,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6003",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T23:40:52.542Z",
+      "validThrough": "2027-02-12T22:40:31.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3212,12 +3212,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=YC054L",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:40:51.729Z",
+      "crawledAt": "2026-12-19T22:40:30.738Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "contracting",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -3265,23 +3265,23 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-17T22:31:56.882Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMin": 113000,
+      "salaryMax": 192000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
+          "minValue": 113000,
+          "maxValue": 192000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T23:40:51.729Z",
+      "validThrough": "2027-02-12T22:40:30.738Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3315,12 +3315,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=229ZKK",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:40:50.903Z",
+      "crawledAt": "2026-12-19T22:40:29.891Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "contracting",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -3364,23 +3364,23 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-17T22:31:56.056Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMin": 113000,
+      "salaryMax": 192000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
+          "minValue": 113000,
+          "maxValue": 192000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T23:40:50.903Z",
+      "validThrough": "2027-02-12T22:40:29.891Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3414,12 +3414,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=7IG4U0",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:40:49.076Z",
+      "crawledAt": "2026-12-19T22:40:29.074Z",
       "addressLocality": "Aargau",
       "addressRegion": "AG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "contracting",
       "employmentType": "PART_TIME",
       "experienceLevel": "senior",
@@ -3463,23 +3463,23 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-17T22:31:55.235Z",
-      "salaryMin": 85500,
-      "salaryMax": 129500,
+      "salaryMin": 99500,
+      "salaryMax": 169500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85500,
-          "maxValue": 129500,
+          "minValue": 99500,
+          "maxValue": 169500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "5000",
       "streetAddress": "Aargau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T23:40:49.076Z",
+      "validThrough": "2027-02-12T22:40:29.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3513,12 +3513,12 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=P1W58E",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:40:48.267Z",
+      "crawledAt": "2026-12-19T22:40:28.249Z",
       "addressLocality": "Basel-Stadt",
       "addressRegion": "BS",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "contracting",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -3545,6 +3545,9 @@
           "Project Management, Baumanagement, LCM"
         ]
       },
+      "previousSlugs": [
+        "gesamtprojektleiter-in-m-w-d-coopers-basel-stadt"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "gesamtprojektleiter-in-m-w-d-coopers-basel-stadt"
@@ -3556,28 +3559,25 @@
           "gesamtprojektleiter-in-m-w-d-coopers-basel-stadt"
         ]
       },
-      "previousSlugs": [
-        "gesamtprojektleiter-in-m-w-d-coopers-basel-stadt"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-17T22:31:54.386Z",
-      "salaryMin": 85500,
-      "salaryMax": 129500,
+      "salaryMin": 99500,
+      "salaryMax": 151000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85500,
-          "maxValue": 129500,
+          "minValue": 99500,
+          "maxValue": 151000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4001",
       "streetAddress": "Basel-Stadt",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T23:40:48.267Z",
+      "validThrough": "2027-02-12T22:40:28.249Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3611,7 +3611,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=H34I6Q",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:40:47.434Z",
+      "crawledAt": "2026-12-19T22:40:27.438Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -3671,7 +3671,7 @@
       "postalCode": "6300",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T23:40:47.434Z",
+      "validThrough": "2027-01-25T22:40:27.438Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3705,7 +3705,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=D7EL20",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:40:46.621Z",
+      "crawledAt": "2026-12-19T22:40:26.637Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3738,8 +3738,9 @@
           "Microsoft, Workplace, Windows Client, Windows Server, OS Deployment, Patch Management, Software Paketierung"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-17T22:31:52.550Z",
+      "previousSlugs": [
+        "solution-engineer-microsoft-workplace-m-w-d-coopers-bern"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "solution-engineer-microsoft-workplace-m-w-d-coopers-bern"
@@ -3748,9 +3749,8 @@
           "solution-engineer-microsoft-workplace-m-w-d-coopers-bern"
         ]
       },
-      "previousSlugs": [
-        "solution-engineer-microsoft-workplace-m-w-d-coopers-bern"
-      ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-17T22:31:52.550Z",
       "salaryMin": 77000,
       "salaryMax": 116500,
       "salarySource": "estimated",
@@ -3767,7 +3767,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T23:40:46.621Z",
+      "validThrough": "2027-02-14T22:40:26.637Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3801,7 +3801,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=X28T8Z",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:40:45.804Z",
+      "crawledAt": "2026-12-19T22:40:25.819Z",
       "addressLocality": "Basel-Landschaft",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3834,8 +3834,9 @@
           "Jan 2027 - Dez 2027"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-17T22:31:50.861Z",
+      "previousSlugs": [
+        "qa-specialist-transport-validation-gdp-m-w-d-coopers-basel-landschaft"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "qa-specialist-transport-validation-gdp-m-w-d-coopers-basel-landschaft"
@@ -3847,9 +3848,8 @@
           "qa-specialist-transport-validation-gdp-m-w-d-coopers-basel-landschaft"
         ]
       },
-      "previousSlugs": [
-        "qa-specialist-transport-validation-gdp-m-w-d-coopers-basel-landschaft"
-      ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-17T22:31:50.861Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -3865,7 +3865,7 @@
       },
       "streetAddress": "Basel-Landschaft",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T23:40:45.804Z",
+      "validThrough": "2027-02-15T22:40:25.819Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3899,7 +3899,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=A405VR",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-18T23:40:44.984Z",
+      "crawledAt": "2026-12-19T22:40:24.989Z",
       "addressLocality": "Wallis",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -3930,6 +3930,9 @@
           "Process, Validation, QA"
         ]
       },
+      "previousSlugs": [
+        "msat-process-expert-m-f-d-coopers-wallis"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "msat-process-expert-m-f-d-coopers-wallis"
@@ -3938,9 +3941,6 @@
           "msat-process-expert-m-f-d-coopers-wallis"
         ]
       },
-      "previousSlugs": [
-        "msat-process-expert-m-f-d-coopers-wallis"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-17T22:31:49.200Z",
       "salaryMin": 60500,
@@ -3959,16 +3959,16 @@
       "postalCode": "1950",
       "streetAddress": "Wallis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T23:40:44.984Z",
+      "validThrough": "2027-02-15T22:40:24.989Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "coopers-d3ed53597632",
-      "slug": "senior-java-jee-entwickler-in-m-w-d-coopers-luzern",
+      "slug": "sviluppatore-trice-senior-java-jee-m-f-d-coopers-group-ag-luzern",
       "slugByLocale": {
-        "de": "senior-java-jee-entwickler-in-m-w-d-coopers-luzern",
-        "it": "senior-java-jee-entwickler-in-m-w-d-coopers-luzern",
+        "it": "sviluppatore-trice-senior-java-jee-m-f-d-coopers-group-ag-luzern",
         "en": "senior-java-jee-entwickler-in-m-w-d-coopers-luzern",
+        "de": "senior-java-jee-entwickler-in-m-w-d-coopers-luzern",
         "fr": "senior-java-jee-entwickler-in-m-w-d-coopers-luzern"
       },
       "company": "Coopers Group AG",
@@ -3976,16 +3976,16 @@
       "companyDomain": "coopers.ch",
       "title": "Senior Java/JEE Entwickler:in (m/w/d)",
       "titleByLocale": {
-        "de": "Senior Java/JEE Entwickler:in (m/w/d)",
         "it": "Sviluppatore/-trice senior Java/JEE (m/f/d)",
         "en": "Senior Java/JEE Developer (m/f/d)",
+        "de": "Senior Java/JEE Entwickler:in (m/w/d)",
         "fr": "Développeuse / Développeur senior Java/JEE (h/f/d)"
       },
       "description": "Für unseren Kunden in Luzern , suchen wir eine:n Senior Java/JEE Entwickler:in.\n\nFür ein modernes Entwicklungsumfeld suchen wir für unseren Kunden eine umsetzungsstarke Persönlichkeit, die technische Herausforderungen pragmatisch angeht und gerne im Team arbeitet.\n\nDeine Aufgaben:\n• Entwicklung und Weiterentwicklung von Backend- Services mit Java, Jakarta EE und MicroProfile\n• Umsetzung komplexer fachlicher Anforderungen in qualitativ hochwertigen, wartbaren Code\n• Mitarbeit in einem agilen Produktteam mit Fokus auf stabiler und zuverlässiger Delivery\n• Anwendung von Test Driven Development ( TDD) sowie Nutzung moderner Testframeworks\n• Entwicklung und Betrieb von Anwendungen im DevOps- Umfeld ( Docker, Kubernetes)\n• Mitarbeit bei Architektur- und Designentscheidungen unter Einsatz von Domain Driven Design und/ oder hexagonaler Architektur\n• Dokumentation von Softwarearchitektur anhand von ARC42\n• Reverse Engineering bestehender Systeme, um Anforderungen aus bestehendem Code abzuleiten\n• Enge Zusammenarbeit mit Fachbereich, Entwicklern und weiteren Teams\n\nDein Profil:\n• Mehrjährige praktische Erfahrung als Backend Entwickler : in mit Java\n• Gute Kenntnisse in Jakarta EE, MicroProfile und SQL\n• Erfahrung mit Git , Maven und IntelliJ\n• Sicherer Umgang mit modernen AI-basierten Coding-Assistants (z.B. GitHub Copilot )\n• Praxis im DevOps- Umfeld , insbesondere mit Docker und Kubernetes\n• Erfahrung mit TDD sowie gängigen Testframeworks ( z. B. JUnit, Cucumber )\n• Kenntnisse in Domain Driven Design und/ oder hexagonaler Architektur\n• Erfahrung mit ARC42 oder vergleichbaren Architektur- Dokumentationsstandards von Vorteil\n• Teamorientierte Persönlichkeit mit Freude an Zusammenarbeit im agilen Umfeld\n• Klare und adressatengerechte Kommunikation mit Fachbereich und Team\n• Proaktive, lösungsorientierte Arbeitsweise mit starker Umsetzungsmentalität\n• Fliessende Deutschkenntnisse\n\nJob profile\n• IT - Software Engineering\n• Luzern\n• Contracting\n• Part Time, 80-100%\n• Januar/Februar 2027 - Dezember 2027 mit Option auf Verlängerung\n• Java, JEE, TDD / BDD, DDD\n\nJob benefits\n• First-name terms\n• Flat hierarchy\n• Home Office\n• Modern workspace\n• Work-life-balance",
       "descriptionByLocale": {
-        "de": "Für unseren Kunden in Luzern , suchen wir eine:n Senior Java/JEE Entwickler:in.\n\nFür ein modernes Entwicklungsumfeld suchen wir für unseren Kunden eine umsetzungsstarke Persönlichkeit, die technische Herausforderungen pragmatisch angeht und gerne im Team arbeitet.\n\nDeine Aufgaben:\n• Entwicklung und Weiterentwicklung von Backend- Services mit Java, Jakarta EE und MicroProfile\n• Umsetzung komplexer fachlicher Anforderungen in qualitativ hochwertigen, wartbaren Code\n• Mitarbeit in einem agilen Produktteam mit Fokus auf stabiler und zuverlässiger Delivery\n• Anwendung von Test Driven Development ( TDD) sowie Nutzung moderner Testframeworks\n• Entwicklung und Betrieb von Anwendungen im DevOps- Umfeld ( Docker, Kubernetes)\n• Mitarbeit bei Architektur- und Designentscheidungen unter Einsatz von Domain Driven Design und/ oder hexagonaler Architektur\n• Dokumentation von Softwarearchitektur anhand von ARC42\n• Reverse Engineering bestehender Systeme, um Anforderungen aus bestehendem Code abzuleiten\n• Enge Zusammenarbeit mit Fachbereich, Entwicklern und weiteren Teams\n\nDein Profil:\n• Mehrjährige praktische Erfahrung als Backend Entwickler : in mit Java\n• Gute Kenntnisse in Jakarta EE, MicroProfile und SQL\n• Erfahrung mit Git , Maven und IntelliJ\n• Sicherer Umgang mit modernen AI-basierten Coding-Assistants (z.B. GitHub Copilot )\n• Praxis im DevOps- Umfeld , insbesondere mit Docker und Kubernetes\n• Erfahrung mit TDD sowie gängigen Testframeworks ( z. B. JUnit, Cucumber )\n• Kenntnisse in Domain Driven Design und/ oder hexagonaler Architektur\n• Erfahrung mit ARC42 oder vergleichbaren Architektur- Dokumentationsstandards von Vorteil\n• Teamorientierte Persönlichkeit mit Freude an Zusammenarbeit im agilen Umfeld\n• Klare und adressatengerechte Kommunikation mit Fachbereich und Team\n• Proaktive, lösungsorientierte Arbeitsweise mit starker Umsetzungsmentalität\n• Fliessende Deutschkenntnisse\n\nJob profile\n• IT - Software Engineering\n• Luzern\n• Contracting\n• Part Time, 80-100%\n• Januar/Februar 2027 - Dezember 2027 mit Option auf Verlängerung\n• Java, JEE, TDD / BDD, DDD\n\nJob benefits\n• First-name terms\n• Flat hierarchy\n• Home Office\n• Modern workspace\n• Work-life-balance",
         "it": "Für unseren Kunden in Luzern , suchen wir eine:n Senior Java/JEE Entwickler:in.\n\nFür ein modernes Entwicklungsumfeld suchen wir für unseren Kunden eine umsetzungsstarke Persönlichkeit, die technische Herausforderungen pragmatisch angeht und gerne im Team arbeitet.\n\nDeine Aufgaben:\n• Entwicklung und Weiterentwicklung von Backend- Services mit Java, Jakarta EE und MicroProfile\n• Umsetzung komplexer fachlicher Anforderungen in qualitativ hochwertigen, wartbaren Code\n• Mitarbeit in einem agilen Produktteam mit Fokus auf stabiler und zuverlässiger Delivery\n• Anwendung von Test Driven Development ( TDD) sowie Nutzung moderner Testframeworks\n• Entwicklung und Betrieb von Anwendungen im DevOps- Umfeld ( Docker, Kubernetes)\n• Mitarbeit bei Architektur- und Designentscheidungen unter Einsatz von Domain Driven Design und/ oder hexagonaler Architektur\n• Dokumentation von Softwarearchitektur anhand von ARC42\n• Reverse Engineering bestehender Systeme, um Anforderungen aus bestehendem Code abzuleiten\n• Enge Zusammenarbeit mit Fachbereich, Entwicklern und weiteren Teams\n\nDein Profil:\n• Mehrjährige praktische Erfahrung als Backend Entwickler : in mit Java\n• Gute Kenntnisse in Jakarta EE, MicroProfile und SQL\n• Erfahrung mit Git , Maven und IntelliJ\n• Sicherer Umgang mit modernen AI-basierten Coding-Assistants (z.B. GitHub Copilot )\n• Praxis im DevOps- Umfeld , insbesondere mit Docker und Kubernetes\n• Erfahrung mit TDD sowie gängigen Testframeworks ( z. B. JUnit, Cucumber )\n• Kenntnisse in Domain Driven Design und/ oder hexagonaler Architektur\n• Erfahrung mit ARC42 oder vergleichbaren Architektur- Dokumentationsstandards von Vorteil\n• Teamorientierte Persönlichkeit mit Freude an Zusammenarbeit im agilen Umfeld\n• Klare und adressatengerechte Kommunikation mit Fachbereich und Team\n• Proaktive, lösungsorientierte Arbeitsweise mit starker Umsetzungsmentalität\n• Fliessende Deutschkenntnisse\n\nJob profile\n• IT - Software Engineering\n• Luzern\n• Contracting\n• Part Time, 80-100%\n• Januar/Februar 2027 - Dezember 2027 mit Option auf Verlängerung\n• Java, JEE, TDD / BDD, DDD\n\nJob benefits\n• First-name terms\n• Flat hierarchy\n• Home Office\n• Modern workspace\n• Work-life-balance",
         "en": "Für unseren Kunden in Luzern , suchen wir eine:n Senior Java/JEE Entwickler:in.\n\nFür ein modernes Entwicklungsumfeld suchen wir für unseren Kunden eine umsetzungsstarke Persönlichkeit, die technische Herausforderungen pragmatisch angeht und gerne im Team arbeitet.\n\nDeine Aufgaben:\n• Entwicklung und Weiterentwicklung von Backend- Services mit Java, Jakarta EE und MicroProfile\n• Umsetzung komplexer fachlicher Anforderungen in qualitativ hochwertigen, wartbaren Code\n• Mitarbeit in einem agilen Produktteam mit Fokus auf stabiler und zuverlässiger Delivery\n• Anwendung von Test Driven Development ( TDD) sowie Nutzung moderner Testframeworks\n• Entwicklung und Betrieb von Anwendungen im DevOps- Umfeld ( Docker, Kubernetes)\n• Mitarbeit bei Architektur- und Designentscheidungen unter Einsatz von Domain Driven Design und/ oder hexagonaler Architektur\n• Dokumentation von Softwarearchitektur anhand von ARC42\n• Reverse Engineering bestehender Systeme, um Anforderungen aus bestehendem Code abzuleiten\n• Enge Zusammenarbeit mit Fachbereich, Entwicklern und weiteren Teams\n\nDein Profil:\n• Mehrjährige praktische Erfahrung als Backend Entwickler : in mit Java\n• Gute Kenntnisse in Jakarta EE, MicroProfile und SQL\n• Erfahrung mit Git , Maven und IntelliJ\n• Sicherer Umgang mit modernen AI-basierten Coding-Assistants (z.B. GitHub Copilot )\n• Praxis im DevOps- Umfeld , insbesondere mit Docker und Kubernetes\n• Erfahrung mit TDD sowie gängigen Testframeworks ( z. B. JUnit, Cucumber )\n• Kenntnisse in Domain Driven Design und/ oder hexagonaler Architektur\n• Erfahrung mit ARC42 oder vergleichbaren Architektur- Dokumentationsstandards von Vorteil\n• Teamorientierte Persönlichkeit mit Freude an Zusammenarbeit im agilen Umfeld\n• Klare und adressatengerechte Kommunikation mit Fachbereich und Team\n• Proaktive, lösungsorientierte Arbeitsweise mit starker Umsetzungsmentalität\n• Fliessende Deutschkenntnisse\n\nJob profile\n• IT - Software Engineering\n• Luzern\n• Contracting\n• Part Time, 80-100%\n• Januar/Februar 2027 - Dezember 2027 mit Option auf Verlängerung\n• Java, JEE, TDD / BDD, DDD\n\nJob benefits\n• First-name terms\n• Flat hierarchy\n• Home Office\n• Modern workspace\n• Work-life-balance",
+        "de": "Für unseren Kunden in Luzern , suchen wir eine:n Senior Java/JEE Entwickler:in.\n\nFür ein modernes Entwicklungsumfeld suchen wir für unseren Kunden eine umsetzungsstarke Persönlichkeit, die technische Herausforderungen pragmatisch angeht und gerne im Team arbeitet.\n\nDeine Aufgaben:\n• Entwicklung und Weiterentwicklung von Backend- Services mit Java, Jakarta EE und MicroProfile\n• Umsetzung komplexer fachlicher Anforderungen in qualitativ hochwertigen, wartbaren Code\n• Mitarbeit in einem agilen Produktteam mit Fokus auf stabiler und zuverlässiger Delivery\n• Anwendung von Test Driven Development ( TDD) sowie Nutzung moderner Testframeworks\n• Entwicklung und Betrieb von Anwendungen im DevOps- Umfeld ( Docker, Kubernetes)\n• Mitarbeit bei Architektur- und Designentscheidungen unter Einsatz von Domain Driven Design und/ oder hexagonaler Architektur\n• Dokumentation von Softwarearchitektur anhand von ARC42\n• Reverse Engineering bestehender Systeme, um Anforderungen aus bestehendem Code abzuleiten\n• Enge Zusammenarbeit mit Fachbereich, Entwicklern und weiteren Teams\n\nDein Profil:\n• Mehrjährige praktische Erfahrung als Backend Entwickler : in mit Java\n• Gute Kenntnisse in Jakarta EE, MicroProfile und SQL\n• Erfahrung mit Git , Maven und IntelliJ\n• Sicherer Umgang mit modernen AI-basierten Coding-Assistants (z.B. GitHub Copilot )\n• Praxis im DevOps- Umfeld , insbesondere mit Docker und Kubernetes\n• Erfahrung mit TDD sowie gängigen Testframeworks ( z. B. JUnit, Cucumber )\n• Kenntnisse in Domain Driven Design und/ oder hexagonaler Architektur\n• Erfahrung mit ARC42 oder vergleichbaren Architektur- Dokumentationsstandards von Vorteil\n• Teamorientierte Persönlichkeit mit Freude an Zusammenarbeit im agilen Umfeld\n• Klare und adressatengerechte Kommunikation mit Fachbereich und Team\n• Proaktive, lösungsorientierte Arbeitsweise mit starker Umsetzungsmentalität\n• Fliessende Deutschkenntnisse\n\nJob profile\n• IT - Software Engineering\n• Luzern\n• Contracting\n• Part Time, 80-100%\n• Januar/Februar 2027 - Dezember 2027 mit Option auf Verlängerung\n• Java, JEE, TDD / BDD, DDD\n\nJob benefits\n• First-name terms\n• Flat hierarchy\n• Home Office\n• Modern workspace\n• Work-life-balance",
         "fr": "Für unseren Kunden in Luzern , suchen wir eine:n Senior Java/JEE Entwickler:in.\n\nFür ein modernes Entwicklungsumfeld suchen wir für unseren Kunden eine umsetzungsstarke Persönlichkeit, die technische Herausforderungen pragmatisch angeht und gerne im Team arbeitet.\n\nDeine Aufgaben:\n• Entwicklung und Weiterentwicklung von Backend- Services mit Java, Jakarta EE und MicroProfile\n• Umsetzung komplexer fachlicher Anforderungen in qualitativ hochwertigen, wartbaren Code\n• Mitarbeit in einem agilen Produktteam mit Fokus auf stabiler und zuverlässiger Delivery\n• Anwendung von Test Driven Development ( TDD) sowie Nutzung moderner Testframeworks\n• Entwicklung und Betrieb von Anwendungen im DevOps- Umfeld ( Docker, Kubernetes)\n• Mitarbeit bei Architektur- und Designentscheidungen unter Einsatz von Domain Driven Design und/ oder hexagonaler Architektur\n• Dokumentation von Softwarearchitektur anhand von ARC42\n• Reverse Engineering bestehender Systeme, um Anforderungen aus bestehendem Code abzuleiten\n• Enge Zusammenarbeit mit Fachbereich, Entwicklern und weiteren Teams\n\nDein Profil:\n• Mehrjährige praktische Erfahrung als Backend Entwickler : in mit Java\n• Gute Kenntnisse in Jakarta EE, MicroProfile und SQL\n• Erfahrung mit Git , Maven und IntelliJ\n• Sicherer Umgang mit modernen AI-basierten Coding-Assistants (z.B. GitHub Copilot )\n• Praxis im DevOps- Umfeld , insbesondere mit Docker und Kubernetes\n• Erfahrung mit TDD sowie gängigen Testframeworks ( z. B. JUnit, Cucumber )\n• Kenntnisse in Domain Driven Design und/ oder hexagonaler Architektur\n• Erfahrung mit ARC42 oder vergleichbaren Architektur- Dokumentationsstandards von Vorteil\n• Teamorientierte Persönlichkeit mit Freude an Zusammenarbeit im agilen Umfeld\n• Klare und adressatengerechte Kommunikation mit Fachbereich und Team\n• Proaktive, lösungsorientierte Arbeitsweise mit starker Umsetzungsmentalität\n• Fliessende Deutschkenntnisse\n\nJob profile\n• IT - Software Engineering\n• Luzern\n• Contracting\n• Part Time, 80-100%\n• Januar/Februar 2027 - Dezember 2027 mit Option auf Verlängerung\n• Java, JEE, TDD / BDD, DDD\n\nJob benefits\n• First-name terms\n• Flat hierarchy\n• Home Office\n• Modern workspace\n• Work-life-balance"
       },
       "location": "Luzern",
@@ -3993,7 +3993,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=8OY70E",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:40:44.155Z",
+      "crawledAt": "2026-12-19T22:40:24.178Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4020,7 +4020,6 @@
       "requirementsByLocale": {
         "de": [
           "IT - Software Engineering",
-          "Luzern",
           "Contracting",
           "Part Time, 80-100%",
           "Januar/Februar 2027 - Dezember 2027 mit Option auf Verlängerung",
@@ -4028,6 +4027,19 @@
         ]
       },
       "needsRetranslation": true,
+      "firstSeenAt": "2026-10-01T21:23:22.456Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "senior-java-jee-developer-m-f-d-coopers-group-ag-luzern"
+        ],
+        "it": [
+          "senior-java-jee-entwickler-in-m-w-d-coopers-luzern"
+        ]
+      },
+      "previousSlugs": [
+        "senior-java-jee-developer-m-f-d-coopers-group-ag-luzern",
+        "senior-java-jee-entwickler-in-m-w-d-coopers-luzern"
+      ],
       "salaryMin": 107000,
       "salaryMax": 162500,
       "salarySource": "estimated",
@@ -4044,34 +4056,33 @@
       "postalCode": "6003",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:40:44.155Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-01T21:23:22.456Z"
+      "validThrough": "2027-02-16T22:40:24.178Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "coopers-a07c7050ba81",
-      "slug": "application-operations-engineer-adcubum-syrius-m-w-d-coopers-luzern",
+      "slug": "application-operations-ingegnere-adcubum-syrius-m-w-d-coopers-group-ag-luzern",
       "slugByLocale": {
-        "de": "application-operations-engineer-adcubum-syrius-m-w-d-coopers-luzern",
-        "it": "application-operations-engineer-adcubum-syrius-m-w-d-coopers-luzern",
+        "it": "application-operations-ingegnere-adcubum-syrius-m-w-d-coopers-group-ag-luzern",
         "en": "application-operations-engineer-adcubum-syrius-m-w-d-coopers-luzern",
-        "fr": "application-operations-engineer-adcubum-syrius-m-w-d-coopers-luzern"
+        "de": "application-operations-engineer-adcubum-syrius-m-w-d-coopers-luzern",
+        "fr": "application-operations-ingenieur-adcubum-syrius-m-w-d-coopers-group-ag-luzern"
       },
       "company": "Coopers Group AG",
       "companyKey": "coopers",
       "companyDomain": "coopers.ch",
       "title": "Application Operations Engineer (Adcubum Syrius) (m/w/d)",
       "titleByLocale": {
-        "de": "Application Operations Engineer (Adcubum Syrius) (m/w/d)",
         "it": "Application Operations Ingegnere (Adcubum Syrius) (m/w/d)",
         "en": "Application Operations Engineer (Adcubum Syrius) (m/w/d)",
+        "de": "Application Operations Engineer (Adcubum Syrius) (m/w/d)",
         "fr": "Application Operations Ingénieur (Adcubum Syrius) (m/w/d)"
       },
       "description": "Für unseren Kunden aus der Versicherungsbranche in Luzern , suchen wir eine:n erfahrene:n Application Operations Engineer (Adcubum Syrius).\n\nDu unterstützt das bestehende Betriebsteam bei Syrius-Installationen auf verschiedenen Integrationsumgebungen, im operativen Applikationsbetrieb, beim technischen Troubleshooting sowie bei der Weiterentwicklung und Optimierung bestehender Automatisierungslösungen.\n\nDeine Aufgaben:\n• Deployment, Installation und Betrieb von Adcubum Syrius\n• Durchführung und Begleitung von Syrius-Installationen auf verschiedenen Integrationsketten\n• Administration und Betrieb von WebLogic und Tomcat\n• Selbstständige Analyse und Behebung technischer Störungen (Troubleshooting)\n• Analyse und Bearbeitung von Fehlern im Applikationsbetrieb\n• Erstellung und Anpassung von Skripten mit Bash und Python\n• Pflege, Optimierung und Weiterentwicklung bestehender Automatisierungen\n• Umsetzung von Automatisierungen mit Chef und Ansible\n• Unterstützung und Anpassung bestehender Jenkins-Pipelines\n\nDein Profil:\n• Erfahrung im Betrieb und Deployment von Applikationen, idealerweise mit Adcubum Syrius\n• Gute Kenntnisse in WebLogic und/oder Tomcat\n• Erfahrung mit Bash- und/oder Python-Scripting\n• Kenntnisse in Automatisierung mit Chef und/oder Ansible\n• Erfahrung mit Jenkins und CI/CD-Pipelines\n• Selbstständige und strukturierte Arbeitsweise\n• Ausgeprägte Troubleshooting-Fähigkeiten\n• Sehr gute Deutschkenntnisse\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Luzern\n• Contracting\n• Part Time, 60-100%\n• 01.02.2026 - 6 Monate mit Option auf Verlängerung\n• Adcubum Syrius",
       "descriptionByLocale": {
-        "de": "Für unseren Kunden aus der Versicherungsbranche in Luzern , suchen wir eine:n erfahrene:n Application Operations Engineer (Adcubum Syrius).\n\nDu unterstützt das bestehende Betriebsteam bei Syrius-Installationen auf verschiedenen Integrationsumgebungen, im operativen Applikationsbetrieb, beim technischen Troubleshooting sowie bei der Weiterentwicklung und Optimierung bestehender Automatisierungslösungen.\n\nDeine Aufgaben:\n• Deployment, Installation und Betrieb von Adcubum Syrius\n• Durchführung und Begleitung von Syrius-Installationen auf verschiedenen Integrationsketten\n• Administration und Betrieb von WebLogic und Tomcat\n• Selbstständige Analyse und Behebung technischer Störungen (Troubleshooting)\n• Analyse und Bearbeitung von Fehlern im Applikationsbetrieb\n• Erstellung und Anpassung von Skripten mit Bash und Python\n• Pflege, Optimierung und Weiterentwicklung bestehender Automatisierungen\n• Umsetzung von Automatisierungen mit Chef und Ansible\n• Unterstützung und Anpassung bestehender Jenkins-Pipelines\n\nDein Profil:\n• Erfahrung im Betrieb und Deployment von Applikationen, idealerweise mit Adcubum Syrius\n• Gute Kenntnisse in WebLogic und/oder Tomcat\n• Erfahrung mit Bash- und/oder Python-Scripting\n• Kenntnisse in Automatisierung mit Chef und/oder Ansible\n• Erfahrung mit Jenkins und CI/CD-Pipelines\n• Selbstständige und strukturierte Arbeitsweise\n• Ausgeprägte Troubleshooting-Fähigkeiten\n• Sehr gute Deutschkenntnisse\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Luzern\n• Contracting\n• Part Time, 60-100%\n• 01.02.2026 - 6 Monate mit Option auf Verlängerung\n• Adcubum Syrius",
         "it": "Für unseren Kunden aus der Versicherungsbranche in Luzern , suchen wir eine:n erfahrene:n Application Operations Engineer (Adcubum Syrius).\n\nDu unterstützt das bestehende Betriebsteam bei Syrius-Installationen auf verschiedenen Integrationsumgebungen, im operativen Applikationsbetrieb, beim technischen Troubleshooting sowie bei der Weiterentwicklung und Optimierung bestehender Automatisierungslösungen.\n\nDeine Aufgaben:\n• Deployment, Installation und Betrieb von Adcubum Syrius\n• Durchführung und Begleitung von Syrius-Installationen auf verschiedenen Integrationsketten\n• Administration und Betrieb von WebLogic und Tomcat\n• Selbstständige Analyse und Behebung technischer Störungen (Troubleshooting)\n• Analyse und Bearbeitung von Fehlern im Applikationsbetrieb\n• Erstellung und Anpassung von Skripten mit Bash und Python\n• Pflege, Optimierung und Weiterentwicklung bestehender Automatisierungen\n• Umsetzung von Automatisierungen mit Chef und Ansible\n• Unterstützung und Anpassung bestehender Jenkins-Pipelines\n\nDein Profil:\n• Erfahrung im Betrieb und Deployment von Applikationen, idealerweise mit Adcubum Syrius\n• Gute Kenntnisse in WebLogic und/oder Tomcat\n• Erfahrung mit Bash- und/oder Python-Scripting\n• Kenntnisse in Automatisierung mit Chef und/oder Ansible\n• Erfahrung mit Jenkins und CI/CD-Pipelines\n• Selbstständige und strukturierte Arbeitsweise\n• Ausgeprägte Troubleshooting-Fähigkeiten\n• Sehr gute Deutschkenntnisse\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Luzern\n• Contracting\n• Part Time, 60-100%\n• 01.02.2026 - 6 Monate mit Option auf Verlängerung\n• Adcubum Syrius",
         "en": "Für unseren Kunden aus der Versicherungsbranche in Luzern , suchen wir eine:n erfahrene:n Application Operations Engineer (Adcubum Syrius).\n\nDu unterstützt das bestehende Betriebsteam bei Syrius-Installationen auf verschiedenen Integrationsumgebungen, im operativen Applikationsbetrieb, beim technischen Troubleshooting sowie bei der Weiterentwicklung und Optimierung bestehender Automatisierungslösungen.\n\nDeine Aufgaben:\n• Deployment, Installation und Betrieb von Adcubum Syrius\n• Durchführung und Begleitung von Syrius-Installationen auf verschiedenen Integrationsketten\n• Administration und Betrieb von WebLogic und Tomcat\n• Selbstständige Analyse und Behebung technischer Störungen (Troubleshooting)\n• Analyse und Bearbeitung von Fehlern im Applikationsbetrieb\n• Erstellung und Anpassung von Skripten mit Bash und Python\n• Pflege, Optimierung und Weiterentwicklung bestehender Automatisierungen\n• Umsetzung von Automatisierungen mit Chef und Ansible\n• Unterstützung und Anpassung bestehender Jenkins-Pipelines\n\nDein Profil:\n• Erfahrung im Betrieb und Deployment von Applikationen, idealerweise mit Adcubum Syrius\n• Gute Kenntnisse in WebLogic und/oder Tomcat\n• Erfahrung mit Bash- und/oder Python-Scripting\n• Kenntnisse in Automatisierung mit Chef und/oder Ansible\n• Erfahrung mit Jenkins und CI/CD-Pipelines\n• Selbstständige und strukturierte Arbeitsweise\n• Ausgeprägte Troubleshooting-Fähigkeiten\n• Sehr gute Deutschkenntnisse\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Luzern\n• Contracting\n• Part Time, 60-100%\n• 01.02.2026 - 6 Monate mit Option auf Verlängerung\n• Adcubum Syrius",
+        "de": "Für unseren Kunden aus der Versicherungsbranche in Luzern , suchen wir eine:n erfahrene:n Application Operations Engineer (Adcubum Syrius).\n\nDu unterstützt das bestehende Betriebsteam bei Syrius-Installationen auf verschiedenen Integrationsumgebungen, im operativen Applikationsbetrieb, beim technischen Troubleshooting sowie bei der Weiterentwicklung und Optimierung bestehender Automatisierungslösungen.\n\nDeine Aufgaben:\n• Deployment, Installation und Betrieb von Adcubum Syrius\n• Durchführung und Begleitung von Syrius-Installationen auf verschiedenen Integrationsketten\n• Administration und Betrieb von WebLogic und Tomcat\n• Selbstständige Analyse und Behebung technischer Störungen (Troubleshooting)\n• Analyse und Bearbeitung von Fehlern im Applikationsbetrieb\n• Erstellung und Anpassung von Skripten mit Bash und Python\n• Pflege, Optimierung und Weiterentwicklung bestehender Automatisierungen\n• Umsetzung von Automatisierungen mit Chef und Ansible\n• Unterstützung und Anpassung bestehender Jenkins-Pipelines\n\nDein Profil:\n• Erfahrung im Betrieb und Deployment von Applikationen, idealerweise mit Adcubum Syrius\n• Gute Kenntnisse in WebLogic und/oder Tomcat\n• Erfahrung mit Bash- und/oder Python-Scripting\n• Kenntnisse in Automatisierung mit Chef und/oder Ansible\n• Erfahrung mit Jenkins und CI/CD-Pipelines\n• Selbstständige und strukturierte Arbeitsweise\n• Ausgeprägte Troubleshooting-Fähigkeiten\n• Sehr gute Deutschkenntnisse\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Luzern\n• Contracting\n• Part Time, 60-100%\n• 01.02.2026 - 6 Monate mit Option auf Verlängerung\n• Adcubum Syrius",
         "fr": "Für unseren Kunden aus der Versicherungsbranche in Luzern , suchen wir eine:n erfahrene:n Application Operations Engineer (Adcubum Syrius).\n\nDu unterstützt das bestehende Betriebsteam bei Syrius-Installationen auf verschiedenen Integrationsumgebungen, im operativen Applikationsbetrieb, beim technischen Troubleshooting sowie bei der Weiterentwicklung und Optimierung bestehender Automatisierungslösungen.\n\nDeine Aufgaben:\n• Deployment, Installation und Betrieb von Adcubum Syrius\n• Durchführung und Begleitung von Syrius-Installationen auf verschiedenen Integrationsketten\n• Administration und Betrieb von WebLogic und Tomcat\n• Selbstständige Analyse und Behebung technischer Störungen (Troubleshooting)\n• Analyse und Bearbeitung von Fehlern im Applikationsbetrieb\n• Erstellung und Anpassung von Skripten mit Bash und Python\n• Pflege, Optimierung und Weiterentwicklung bestehender Automatisierungen\n• Umsetzung von Automatisierungen mit Chef und Ansible\n• Unterstützung und Anpassung bestehender Jenkins-Pipelines\n\nDein Profil:\n• Erfahrung im Betrieb und Deployment von Applikationen, idealerweise mit Adcubum Syrius\n• Gute Kenntnisse in WebLogic und/oder Tomcat\n• Erfahrung mit Bash- und/oder Python-Scripting\n• Kenntnisse in Automatisierung mit Chef und/oder Ansible\n• Erfahrung mit Jenkins und CI/CD-Pipelines\n• Selbstständige und strukturierte Arbeitsweise\n• Ausgeprägte Troubleshooting-Fähigkeiten\n• Sehr gute Deutschkenntnisse\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Luzern\n• Contracting\n• Part Time, 60-100%\n• 01.02.2026 - 6 Monate mit Option auf Verlängerung\n• Adcubum Syrius"
       },
       "location": "Luzern",
@@ -4079,7 +4090,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=95R2LB",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:40:43.265Z",
+      "crawledAt": "2026-12-19T22:40:23.341Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4106,7 +4117,6 @@
       "requirementsByLocale": {
         "de": [
           "IT - IT Infrastructure & Operations",
-          "Luzern",
           "Contracting",
           "Part Time, 60-100%",
           "01.02.2026 - 6 Monate mit Option auf Verlängerung",
@@ -4114,6 +4124,18 @@
         ]
       },
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-18T23:40:43.265Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "application-operations-engineer-adcubum-syrius-m-w-d-coopers-luzern"
+        ],
+        "fr": [
+          "application-operations-engineer-adcubum-syrius-m-w-d-coopers-luzern"
+        ]
+      },
+      "previousSlugs": [
+        "application-operations-engineer-adcubum-syrius-m-w-d-coopers-luzern"
+      ],
       "salaryMin": 78500,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -4130,34 +4152,33 @@
       "postalCode": "6003",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:40:43.265Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:40:43.265Z"
+      "validThrough": "2027-02-16T22:40:23.341Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "coopers-b702762b5d9d",
-      "slug": "business-engineer-crm-microsoft-dynamics-m-w-d-coopers-bern",
+      "slug": "business-ingegnere-crm-microsoft-dynamics-m-w-d-coopers-group-ag-bern",
       "slugByLocale": {
-        "de": "business-engineer-crm-microsoft-dynamics-m-w-d-coopers-bern",
-        "it": "business-engineer-crm-microsoft-dynamics-m-w-d-coopers-bern",
+        "it": "business-ingegnere-crm-microsoft-dynamics-m-w-d-coopers-group-ag-bern",
         "en": "business-engineer-crm-microsoft-dynamics-m-w-d-coopers-bern",
-        "fr": "business-engineer-crm-microsoft-dynamics-m-w-d-coopers-bern"
+        "de": "business-engineer-crm-microsoft-dynamics-m-w-d-coopers-bern",
+        "fr": "business-ingenieur-crm-microsoft-dynamics-m-w-d-coopers-group-ag-bern"
       },
       "company": "Coopers Group AG",
       "companyKey": "coopers",
       "companyDomain": "coopers.ch",
       "title": "Business Engineer CRM / Microsoft Dynamics (m/w/d)",
       "titleByLocale": {
-        "de": "Business Engineer CRM / Microsoft Dynamics (m/w/d)",
         "it": "Business Ingegnere CRM / Microsoft Dynamics (m/w/d)",
         "en": "Business Engineer CRM / Microsoft Dynamics (m/w/d)",
+        "de": "Business Engineer CRM / Microsoft Dynamics (m/w/d)",
         "fr": "Business Ingénieur CRM / Microsoft Dynamics (m/w/d)"
       },
       "description": "Für unseren Kunden aus der Energiebranche im Raum Bern, suchen wir mehrere erfahrene, motivierte und aufgeschlossene Business Engineer CRM / Microsoft Dynamics (80-100%).\n\nIm Zentrum steht die Optimierung und Weiterentwicklung der CRM-Landschaft auf Basis von Microsoft Dynamics 365 sowie deren Integration in ein neues Kundenportal und moderne Backend-Systeme.\n\nDeine Aufgaben:\n• End-to-End-Prozesse im Kundenservice analysieren, Fit-Gap-Analysen durchführen und Anforderungen in User Stories und standardnahe CRM-Lösungen übersetzen\n• Eigenständige Konzeption und Konfiguration von Anwendungen auf Basis von Microsoft Dynamics 365 und der Power Platform\n• Definition von Integrationsanforderungen und Abstimmung der Datenflüsse zwischen CRM, Kundenportal und Backend-Systemen\n• Mitgestaltung und Weiterentwicklung des Datenmodells in Microsoft Dataverse sowie Identifikation von Digitalisierungs- und Automatisierungspotenzialen\n• Enge Zusammenarbeit mit Product Ownern, Fachbereichen, Solution Architects und Entwicklungsteams zur kontinuierlichen Weiterentwicklung der CRM-Landschaft\n• Begleitung der Umsetzung von der Konzeption bis zur Einführung, inklusive Durchführung fachlicher Tests und Schulung von Key Usern\n\nDein Profil:\n• Mehrjährige Berufserfahrung als Business Engineer, Business Analyst oder Functional Consultant in komplexen CRM- oder Digitalisierungsprojekten\n• Fundierte Kenntnisse im Requirements Engineering, in der Prozessanalyse sowie in der Konzeption und Umsetzung digitaler Lösungen\n• Ausgewiesene Praxiserfahrung mit Microsoft Dynamics 365 Customer Engagement, Dataverse und der Power Platform, insbesondere in der eigenständigen Konfiguration\n• Kenntnisse der Schweizer Energiewirtschaft, insbesondere der Stromgrundversorgung, des Netzgeschäfts und der relevanten regulatorischen Rahmenbedingungen\n• Gutes technisches Verständnis von APIs, Systemintegrationen und Datenmodellen sowie Erfahrung im Lösungsdesign komplexer Kunden- und Vertragsstrukturen\n• Erfahrung in der Zusammenarbeit mit agilen Entwicklungsteams sowie ausgeprägte Fähigkeiten im Stakeholder-Management\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise sowie Erfahrung in der Durchführung und Dokumentation fachlicher Tests\n• Sehr gute Deutschkenntnisse, sowie gute Englischkenntnisse zwingend, gute Französischkenntnisse von Vorteil\n\nJob profile\n• IT - ERP & Applications\n• Bern\n• Contracting\n• Part Time, 80-100%\n• Ab sofort - 31.08.2027 (mit Option auf Internalsiierung)\n• CRM, Microsoft Dynamics, API (Application Programming Interface)\n\nJob benefits\n• Coopers Care\n• Good public transport connection\n• Modern workspace",
       "descriptionByLocale": {
-        "de": "Für unseren Kunden aus der Energiebranche im Raum Bern, suchen wir mehrere erfahrene, motivierte und aufgeschlossene Business Engineer CRM / Microsoft Dynamics (80-100%).\n\nIm Zentrum steht die Optimierung und Weiterentwicklung der CRM-Landschaft auf Basis von Microsoft Dynamics 365 sowie deren Integration in ein neues Kundenportal und moderne Backend-Systeme.\n\nDeine Aufgaben:\n• End-to-End-Prozesse im Kundenservice analysieren, Fit-Gap-Analysen durchführen und Anforderungen in User Stories und standardnahe CRM-Lösungen übersetzen\n• Eigenständige Konzeption und Konfiguration von Anwendungen auf Basis von Microsoft Dynamics 365 und der Power Platform\n• Definition von Integrationsanforderungen und Abstimmung der Datenflüsse zwischen CRM, Kundenportal und Backend-Systemen\n• Mitgestaltung und Weiterentwicklung des Datenmodells in Microsoft Dataverse sowie Identifikation von Digitalisierungs- und Automatisierungspotenzialen\n• Enge Zusammenarbeit mit Product Ownern, Fachbereichen, Solution Architects und Entwicklungsteams zur kontinuierlichen Weiterentwicklung der CRM-Landschaft\n• Begleitung der Umsetzung von der Konzeption bis zur Einführung, inklusive Durchführung fachlicher Tests und Schulung von Key Usern\n\nDein Profil:\n• Mehrjährige Berufserfahrung als Business Engineer, Business Analyst oder Functional Consultant in komplexen CRM- oder Digitalisierungsprojekten\n• Fundierte Kenntnisse im Requirements Engineering, in der Prozessanalyse sowie in der Konzeption und Umsetzung digitaler Lösungen\n• Ausgewiesene Praxiserfahrung mit Microsoft Dynamics 365 Customer Engagement, Dataverse und der Power Platform, insbesondere in der eigenständigen Konfiguration\n• Kenntnisse der Schweizer Energiewirtschaft, insbesondere der Stromgrundversorgung, des Netzgeschäfts und der relevanten regulatorischen Rahmenbedingungen\n• Gutes technisches Verständnis von APIs, Systemintegrationen und Datenmodellen sowie Erfahrung im Lösungsdesign komplexer Kunden- und Vertragsstrukturen\n• Erfahrung in der Zusammenarbeit mit agilen Entwicklungsteams sowie ausgeprägte Fähigkeiten im Stakeholder-Management\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise sowie Erfahrung in der Durchführung und Dokumentation fachlicher Tests\n• Sehr gute Deutschkenntnisse, sowie gute Englischkenntnisse zwingend, gute Französischkenntnisse von Vorteil\n\nJob profile\n• IT - ERP & Applications\n• Bern\n• Contracting\n• Part Time, 80-100%\n• Ab sofort - 31.08.2027 (mit Option auf Internalsiierung)\n• CRM, Microsoft Dynamics, API (Application Programming Interface)\n\nJob benefits\n• Coopers Care\n• Good public transport connection\n• Modern workspace",
         "it": "Für unseren Kunden aus der Energiebranche im Raum Bern, suchen wir mehrere erfahrene, motivierte und aufgeschlossene Business Engineer CRM / Microsoft Dynamics (80-100%).\n\nIm Zentrum steht die Optimierung und Weiterentwicklung der CRM-Landschaft auf Basis von Microsoft Dynamics 365 sowie deren Integration in ein neues Kundenportal und moderne Backend-Systeme.\n\nDeine Aufgaben:\n• End-to-End-Prozesse im Kundenservice analysieren, Fit-Gap-Analysen durchführen und Anforderungen in User Stories und standardnahe CRM-Lösungen übersetzen\n• Eigenständige Konzeption und Konfiguration von Anwendungen auf Basis von Microsoft Dynamics 365 und der Power Platform\n• Definition von Integrationsanforderungen und Abstimmung der Datenflüsse zwischen CRM, Kundenportal und Backend-Systemen\n• Mitgestaltung und Weiterentwicklung des Datenmodells in Microsoft Dataverse sowie Identifikation von Digitalisierungs- und Automatisierungspotenzialen\n• Enge Zusammenarbeit mit Product Ownern, Fachbereichen, Solution Architects und Entwicklungsteams zur kontinuierlichen Weiterentwicklung der CRM-Landschaft\n• Begleitung der Umsetzung von der Konzeption bis zur Einführung, inklusive Durchführung fachlicher Tests und Schulung von Key Usern\n\nDein Profil:\n• Mehrjährige Berufserfahrung als Business Engineer, Business Analyst oder Functional Consultant in komplexen CRM- oder Digitalisierungsprojekten\n• Fundierte Kenntnisse im Requirements Engineering, in der Prozessanalyse sowie in der Konzeption und Umsetzung digitaler Lösungen\n• Ausgewiesene Praxiserfahrung mit Microsoft Dynamics 365 Customer Engagement, Dataverse und der Power Platform, insbesondere in der eigenständigen Konfiguration\n• Kenntnisse der Schweizer Energiewirtschaft, insbesondere der Stromgrundversorgung, des Netzgeschäfts und der relevanten regulatorischen Rahmenbedingungen\n• Gutes technisches Verständnis von APIs, Systemintegrationen und Datenmodellen sowie Erfahrung im Lösungsdesign komplexer Kunden- und Vertragsstrukturen\n• Erfahrung in der Zusammenarbeit mit agilen Entwicklungsteams sowie ausgeprägte Fähigkeiten im Stakeholder-Management\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise sowie Erfahrung in der Durchführung und Dokumentation fachlicher Tests\n• Sehr gute Deutschkenntnisse, sowie gute Englischkenntnisse zwingend, gute Französischkenntnisse von Vorteil\n\nJob profile\n• IT - ERP & Applications\n• Bern\n• Contracting\n• Part Time, 80-100%\n• Ab sofort - 31.08.2027 (mit Option auf Internalsiierung)\n• CRM, Microsoft Dynamics, API (Application Programming Interface)\n\nJob benefits\n• Coopers Care\n• Good public transport connection\n• Modern workspace",
         "en": "Für unseren Kunden aus der Energiebranche im Raum Bern, suchen wir mehrere erfahrene, motivierte und aufgeschlossene Business Engineer CRM / Microsoft Dynamics (80-100%).\n\nIm Zentrum steht die Optimierung und Weiterentwicklung der CRM-Landschaft auf Basis von Microsoft Dynamics 365 sowie deren Integration in ein neues Kundenportal und moderne Backend-Systeme.\n\nDeine Aufgaben:\n• End-to-End-Prozesse im Kundenservice analysieren, Fit-Gap-Analysen durchführen und Anforderungen in User Stories und standardnahe CRM-Lösungen übersetzen\n• Eigenständige Konzeption und Konfiguration von Anwendungen auf Basis von Microsoft Dynamics 365 und der Power Platform\n• Definition von Integrationsanforderungen und Abstimmung der Datenflüsse zwischen CRM, Kundenportal und Backend-Systemen\n• Mitgestaltung und Weiterentwicklung des Datenmodells in Microsoft Dataverse sowie Identifikation von Digitalisierungs- und Automatisierungspotenzialen\n• Enge Zusammenarbeit mit Product Ownern, Fachbereichen, Solution Architects und Entwicklungsteams zur kontinuierlichen Weiterentwicklung der CRM-Landschaft\n• Begleitung der Umsetzung von der Konzeption bis zur Einführung, inklusive Durchführung fachlicher Tests und Schulung von Key Usern\n\nDein Profil:\n• Mehrjährige Berufserfahrung als Business Engineer, Business Analyst oder Functional Consultant in komplexen CRM- oder Digitalisierungsprojekten\n• Fundierte Kenntnisse im Requirements Engineering, in der Prozessanalyse sowie in der Konzeption und Umsetzung digitaler Lösungen\n• Ausgewiesene Praxiserfahrung mit Microsoft Dynamics 365 Customer Engagement, Dataverse und der Power Platform, insbesondere in der eigenständigen Konfiguration\n• Kenntnisse der Schweizer Energiewirtschaft, insbesondere der Stromgrundversorgung, des Netzgeschäfts und der relevanten regulatorischen Rahmenbedingungen\n• Gutes technisches Verständnis von APIs, Systemintegrationen und Datenmodellen sowie Erfahrung im Lösungsdesign komplexer Kunden- und Vertragsstrukturen\n• Erfahrung in der Zusammenarbeit mit agilen Entwicklungsteams sowie ausgeprägte Fähigkeiten im Stakeholder-Management\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise sowie Erfahrung in der Durchführung und Dokumentation fachlicher Tests\n• Sehr gute Deutschkenntnisse, sowie gute Englischkenntnisse zwingend, gute Französischkenntnisse von Vorteil\n\nJob profile\n• IT - ERP & Applications\n• Bern\n• Contracting\n• Part Time, 80-100%\n• Ab sofort - 31.08.2027 (mit Option auf Internalsiierung)\n• CRM, Microsoft Dynamics, API (Application Programming Interface)\n\nJob benefits\n• Coopers Care\n• Good public transport connection\n• Modern workspace",
+        "de": "Für unseren Kunden aus der Energiebranche im Raum Bern, suchen wir mehrere erfahrene, motivierte und aufgeschlossene Business Engineer CRM / Microsoft Dynamics (80-100%).\n\nIm Zentrum steht die Optimierung und Weiterentwicklung der CRM-Landschaft auf Basis von Microsoft Dynamics 365 sowie deren Integration in ein neues Kundenportal und moderne Backend-Systeme.\n\nDeine Aufgaben:\n• End-to-End-Prozesse im Kundenservice analysieren, Fit-Gap-Analysen durchführen und Anforderungen in User Stories und standardnahe CRM-Lösungen übersetzen\n• Eigenständige Konzeption und Konfiguration von Anwendungen auf Basis von Microsoft Dynamics 365 und der Power Platform\n• Definition von Integrationsanforderungen und Abstimmung der Datenflüsse zwischen CRM, Kundenportal und Backend-Systemen\n• Mitgestaltung und Weiterentwicklung des Datenmodells in Microsoft Dataverse sowie Identifikation von Digitalisierungs- und Automatisierungspotenzialen\n• Enge Zusammenarbeit mit Product Ownern, Fachbereichen, Solution Architects und Entwicklungsteams zur kontinuierlichen Weiterentwicklung der CRM-Landschaft\n• Begleitung der Umsetzung von der Konzeption bis zur Einführung, inklusive Durchführung fachlicher Tests und Schulung von Key Usern\n\nDein Profil:\n• Mehrjährige Berufserfahrung als Business Engineer, Business Analyst oder Functional Consultant in komplexen CRM- oder Digitalisierungsprojekten\n• Fundierte Kenntnisse im Requirements Engineering, in der Prozessanalyse sowie in der Konzeption und Umsetzung digitaler Lösungen\n• Ausgewiesene Praxiserfahrung mit Microsoft Dynamics 365 Customer Engagement, Dataverse und der Power Platform, insbesondere in der eigenständigen Konfiguration\n• Kenntnisse der Schweizer Energiewirtschaft, insbesondere der Stromgrundversorgung, des Netzgeschäfts und der relevanten regulatorischen Rahmenbedingungen\n• Gutes technisches Verständnis von APIs, Systemintegrationen und Datenmodellen sowie Erfahrung im Lösungsdesign komplexer Kunden- und Vertragsstrukturen\n• Erfahrung in der Zusammenarbeit mit agilen Entwicklungsteams sowie ausgeprägte Fähigkeiten im Stakeholder-Management\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise sowie Erfahrung in der Durchführung und Dokumentation fachlicher Tests\n• Sehr gute Deutschkenntnisse, sowie gute Englischkenntnisse zwingend, gute Französischkenntnisse von Vorteil\n\nJob profile\n• IT - ERP & Applications\n• Bern\n• Contracting\n• Part Time, 80-100%\n• Ab sofort - 31.08.2027 (mit Option auf Internalsiierung)\n• CRM, Microsoft Dynamics, API (Application Programming Interface)\n\nJob benefits\n• Coopers Care\n• Good public transport connection\n• Modern workspace",
         "fr": "Für unseren Kunden aus der Energiebranche im Raum Bern, suchen wir mehrere erfahrene, motivierte und aufgeschlossene Business Engineer CRM / Microsoft Dynamics (80-100%).\n\nIm Zentrum steht die Optimierung und Weiterentwicklung der CRM-Landschaft auf Basis von Microsoft Dynamics 365 sowie deren Integration in ein neues Kundenportal und moderne Backend-Systeme.\n\nDeine Aufgaben:\n• End-to-End-Prozesse im Kundenservice analysieren, Fit-Gap-Analysen durchführen und Anforderungen in User Stories und standardnahe CRM-Lösungen übersetzen\n• Eigenständige Konzeption und Konfiguration von Anwendungen auf Basis von Microsoft Dynamics 365 und der Power Platform\n• Definition von Integrationsanforderungen und Abstimmung der Datenflüsse zwischen CRM, Kundenportal und Backend-Systemen\n• Mitgestaltung und Weiterentwicklung des Datenmodells in Microsoft Dataverse sowie Identifikation von Digitalisierungs- und Automatisierungspotenzialen\n• Enge Zusammenarbeit mit Product Ownern, Fachbereichen, Solution Architects und Entwicklungsteams zur kontinuierlichen Weiterentwicklung der CRM-Landschaft\n• Begleitung der Umsetzung von der Konzeption bis zur Einführung, inklusive Durchführung fachlicher Tests und Schulung von Key Usern\n\nDein Profil:\n• Mehrjährige Berufserfahrung als Business Engineer, Business Analyst oder Functional Consultant in komplexen CRM- oder Digitalisierungsprojekten\n• Fundierte Kenntnisse im Requirements Engineering, in der Prozessanalyse sowie in der Konzeption und Umsetzung digitaler Lösungen\n• Ausgewiesene Praxiserfahrung mit Microsoft Dynamics 365 Customer Engagement, Dataverse und der Power Platform, insbesondere in der eigenständigen Konfiguration\n• Kenntnisse der Schweizer Energiewirtschaft, insbesondere der Stromgrundversorgung, des Netzgeschäfts und der relevanten regulatorischen Rahmenbedingungen\n• Gutes technisches Verständnis von APIs, Systemintegrationen und Datenmodellen sowie Erfahrung im Lösungsdesign komplexer Kunden- und Vertragsstrukturen\n• Erfahrung in der Zusammenarbeit mit agilen Entwicklungsteams sowie ausgeprägte Fähigkeiten im Stakeholder-Management\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise sowie Erfahrung in der Durchführung und Dokumentation fachlicher Tests\n• Sehr gute Deutschkenntnisse, sowie gute Englischkenntnisse zwingend, gute Französischkenntnisse von Vorteil\n\nJob profile\n• IT - ERP & Applications\n• Bern\n• Contracting\n• Part Time, 80-100%\n• Ab sofort - 31.08.2027 (mit Option auf Internalsiierung)\n• CRM, Microsoft Dynamics, API (Application Programming Interface)\n\nJob benefits\n• Coopers Care\n• Good public transport connection\n• Modern workspace"
       },
       "location": "Bern",
@@ -4165,7 +4186,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=D0ZT95",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T23:40:42.402Z",
+      "crawledAt": "2026-12-19T22:40:22.504Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4192,7 +4213,6 @@
       "requirementsByLocale": {
         "de": [
           "IT - ERP & Applications",
-          "Bern",
           "Contracting",
           "Part Time, 80-100%",
           "Ab sofort - 31.08.2027 (mit Option auf Internalsiierung)",
@@ -4200,6 +4220,18 @@
         ]
       },
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-18T23:40:42.402Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-engineer-crm-microsoft-dynamics-m-w-d-coopers-bern"
+        ],
+        "fr": [
+          "business-engineer-crm-microsoft-dynamics-m-w-d-coopers-bern"
+        ]
+      },
+      "previousSlugs": [
+        "business-engineer-crm-microsoft-dynamics-m-w-d-coopers-bern"
+      ],
       "salaryMin": 77000,
       "salaryMax": 116500,
       "salarySource": "estimated",
@@ -4216,509 +4248,8 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:40:42.402Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:40:42.402Z"
-    },
-    {
-      "id": "coopers-4b24473e5296",
-      "slug": "specialista-in-fatturazione-energetica-sap-is-u-m-f-d-coopers-group-ag-bern-grossraum",
-      "slugByLocale": {
-        "it": "specialista-in-fatturazione-energetica-sap-is-u-m-f-d-coopers-group-ag-bern-grossraum",
-        "en": "energy-billing-sap-is-u-specialist-m-f-d-coopers-group-ag-bern-grossraum",
-        "de": "spezialist-in-energieabrechnung-sap-is-u-m-w-d-coopers-bern-grossraum",
-        "fr": "specialiste-de-la-facturation-energetique-sap-is-u-h-f-d-coopers-group-ag-bern-grossraum"
-      },
-      "company": "Coopers Group AG",
-      "companyKey": "coopers",
-      "companyDomain": "coopers.ch",
-      "title": "Spezialist:in Energieabrechnung & SAP IS-U (m/w/d)",
-      "titleByLocale": {
-        "it": "Specialista in fatturazione energetica & SAP IS-U (m/f/d)",
-        "en": "Energy Billing & SAP IS-U Specialist (m/f/d)",
-        "de": "Spezialist:in Energieabrechnung & SAP IS-U (m/w/d)",
-        "fr": "Spécialiste de la facturation énergétique & SAP IS-U (h/f/d)"
-      },
-      "description": "Für unseren Kunden aus der Energiebranche suchen wir eine:n erfahrene:n, motivierte:n und analytisch starke:n Spezialist:in Energieabrechnung & SAP IS-U .\n\nIn dieser Rolle unterstützt du das bestehende Billing & Invoicing Team bei der operativen Abwicklung der Energieabrechnungen. Dein Schwerpunkt liegt auf der termingerechten, vollständigen und korrekten Abrechnung, der Bearbeitung von Abrechnungsfehlern sowie der Sicherstellung der Daten- und Abrechnungsqualität.\n\nDeine Aufgaben:\n• Operative Mitarbeit bei der Energieabrechnung und Fakturierung\n• Bearbeitung und Überwachung der laufenden Abrechnungsprozesse\n• Sicherstellung der termingerechten, vollständigen und korrekten Energieabrechnung\n• Bearbeitung und Behebung von Abrechnungsfehlern in SAP IS-U\n• Abklärung und Nachverfolgung nicht abrechenbarer Anlagen\n• Prüfung, Pflege und Anpassung abrechnungsrelevanter Stammdaten\n• Durchführung von Daten- und Abrechnungskontrollen\n• Erstellung von Auswertungen und Durchführung von IKS-Kontrollen\n• Unterstützung bei der Optimierung bestehender Abrechnungsprozesse\n• Mitarbeit bei Projekten, Tests und Systemänderungen\n• Bearbeitung fachlicher Anfragen von Kunden und Mitarbeitenden\n• Aktive Unterstützung des Teams im operativen Tagesgeschäft\n\nDein Profil:\n• Abgeschlossene kaufmännische Grundbildung, idealerweise mit funktionsspezifischer Weiterbildung\n• 3–4 Jahre relevante Berufserfahrung im Bereich Abrechnung und Fakturierung\n• Fundierte Kenntnisse und praktisches Verständnis von Abrechnungsprozessen\n• Anwenderkenntnisse in SAP IS-U\n• Kenntnisse der Energiewirtschaft und Energieabrechnung\n• Kenntnisse in SAP CRM sowie sicherer Umgang mit Microsoft Excel\n• Erfahrung in der Bearbeitung von Abrechnungsfehlern und der Qualitätssicherung\n• Selbstständige, strukturierte und zuverlässige Arbeitsweise\n• Hohe Belastbarkeit, insbesondere während arbeitsintensiver Abrechnungsphasen\n• Ausgeprägte Teamfähigkeit und Kundenorientierung\n• Sehr gute Deutschkenntnisse, Französischkenntnisse von Vorteil\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Bern Grossraum\n• Contracting\n• Part Time, 80-100%\n• 04.01.2027 - 29.02.2028\n• SAP IS-U, CRM, Microsoft Office",
-      "descriptionByLocale": {
-        "it": "Per i nostri clienti dell'industria energetica stiamo cercando:n sperimentato:n, motivato:n e analiticamente forte:n specialista:in fatturazione energetica & SAP IS-U .\n\nIn questo ruolo, supporta il team di fatturazione e fatturazione esistente nella gestione operativa delle bollette energetiche. L'attenzione è tempestiva, completa e corretta fatturazione, elaborazione errori di fatturazione e garantire i dati e la qualità di fatturazione.\n\nI vostri compiti:\n• Cooperazione operativa nella fatturazione e fatturazione dell'energia\n• Trattamento e monitoraggio dei processi contabili in corso\n• Garantire una fatturazione energetica tempestiva, completa e corretta\n• Elaborazione e correzione di errori di fatturazione in SAP IS- U\n• Rilevamento e tracciamento di beni non pubblici\n• Test, manutenzione e adattamento dei dati master legati alla fatturazione\n• Attuazione dei dati e dei controlli di fatturazione\n• Preparazione delle valutazioni e attuazione dei controlli ICS\n• Supporto per l'ottimizzazione dei processi di fatturazione esistenti\n• Partecipazione a progetti, test e cambiamenti di sistema\n• Elaborazione di richieste professionali da parte di clienti e dipendenti\n• Supporto attivo del team nelle operazioni quotidiane\n\nIl tuo profilo:\n• Completata l'istruzione commerciale di base, idealmente con la formazione specifica della funzione\n• 3-4 anni di esperienza professionale rilevante nella fatturazione e fatturazione\n• Conoscenza e comprensione pratica dei processi contabili\n• Esperienza utente in SAP IS- U\n• Conoscenza dell'industria energetica e fatturazione dell'energia\n• Conoscenza di SAP CRM e gestione sicura di Microsoft Excel\n• Esperienza nella gestione di errori di fatturazione e garanzia di qualità\n• Metodo di lavoro indipendente, strutturato e affidabile\n• Elevata capacità di carico, soprattutto durante le fasi di fatturazione\n• Forte lavoro di squadra e orientamento al cliente\n• Conoscenza molto buona del tedesco, conoscenza del francese vantaggioso\n\nProfili di lavoro\n• IT - Infrastrutture e Operazioni IT\n• Grande area di Berna\n• Contraente\n• Tempo parziale, 80-100 %\n• 04.01.2027 - 29.02.2028\n• SAP IS-U, CRM, Microsoft Office",
-        "en": "For our customer from the energy industry we are looking for:n experienced:n, motivated:n and analytically strong:n specialist:in energy billing & SAP IS-U .\n\nIn this role, you support the existing Billing & Invoicing team in the operational handling of energy bills. Your focus is on timely, complete and correct billing, processing billing errors and ensuring data and billing quality.\n\nYour tasks:\n• Operational cooperation in energy billing and billing\n• Processing and monitoring of ongoing accounting processes\n• Ensuring timely, complete and correct energy billing\n• Processing and fixing billing errors in SAP IS-U\n• Detection and tracking of non-billed assets\n• Testing, maintenance and adaptation of billing-related master data\n• Implementation of data and billing controls\n• Preparation of evaluations and implementation of ICS controls\n• Support for the optimization of existing billing processes\n• Participation in projects, tests and system changes\n• Processing professional inquiries from customers and employees\n• Active support of the team in day-to-day operations\n\nYour profile:\n• Completed basic commercial education, ideally with function-specific training\n• 3–4 years of relevant professional experience in billing and billing\n• Sound knowledge and practical understanding of accounting processes\n• User experience in SAP IS-U\n• Knowledge of the energy industry and energy billing\n• Knowledge of SAP CRM and secure handling of Microsoft Excel\n• Experience in handling billing errors and quality assurance\n• Independent, structured and reliable working method\n• High load capacity, especially during labour-intensive billing phases\n• Strong teamwork and customer orientation\n• Very good knowledge of German, knowledge of French advantageous\n\nJob profiles\n• IT - IT Infrastructure and Operations\n• Bern Greater Area\n• Contracting\n• Part Time, 80-100 %\n• 04.01.2027 - 29.02.2028\n• SAP IS-U, CRM, Microsoft Office",
-        "de": "Für unseren Kunden aus der Energiebranche suchen wir eine:n erfahrene:n, motivierte:n und analytisch starke:n Spezialist:in Energieabrechnung & SAP IS-U .\n\nIn dieser Rolle unterstützt du das bestehende Billing & Invoicing Team bei der operativen Abwicklung der Energieabrechnungen. Dein Schwerpunkt liegt auf der termingerechten, vollständigen und korrekten Abrechnung, der Bearbeitung von Abrechnungsfehlern sowie der Sicherstellung der Daten- und Abrechnungsqualität.\n\nDeine Aufgaben:\n• Operative Mitarbeit bei der Energieabrechnung und Fakturierung\n• Bearbeitung und Überwachung der laufenden Abrechnungsprozesse\n• Sicherstellung der termingerechten, vollständigen und korrekten Energieabrechnung\n• Bearbeitung und Behebung von Abrechnungsfehlern in SAP IS-U\n• Abklärung und Nachverfolgung nicht abrechenbarer Anlagen\n• Prüfung, Pflege und Anpassung abrechnungsrelevanter Stammdaten\n• Durchführung von Daten- und Abrechnungskontrollen\n• Erstellung von Auswertungen und Durchführung von IKS-Kontrollen\n• Unterstützung bei der Optimierung bestehender Abrechnungsprozesse\n• Mitarbeit bei Projekten, Tests und Systemänderungen\n• Bearbeitung fachlicher Anfragen von Kunden und Mitarbeitenden\n• Aktive Unterstützung des Teams im operativen Tagesgeschäft\n\nDein Profil:\n• Abgeschlossene kaufmännische Grundbildung, idealerweise mit funktionsspezifischer Weiterbildung\n• 3–4 Jahre relevante Berufserfahrung im Bereich Abrechnung und Fakturierung\n• Fundierte Kenntnisse und praktisches Verständnis von Abrechnungsprozessen\n• Anwenderkenntnisse in SAP IS-U\n• Kenntnisse der Energiewirtschaft und Energieabrechnung\n• Kenntnisse in SAP CRM sowie sicherer Umgang mit Microsoft Excel\n• Erfahrung in der Bearbeitung von Abrechnungsfehlern und der Qualitätssicherung\n• Selbstständige, strukturierte und zuverlässige Arbeitsweise\n• Hohe Belastbarkeit, insbesondere während arbeitsintensiver Abrechnungsphasen\n• Ausgeprägte Teamfähigkeit und Kundenorientierung\n• Sehr gute Deutschkenntnisse, Französischkenntnisse von Vorteil\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Bern Grossraum\n• Contracting\n• Part Time, 80-100%\n• 04.01.2027 - 29.02.2028\n• SAP IS-U, CRM, Microsoft Office",
-        "fr": "Pour nos clients de l'industrie de l'énergie, nous recherchons:n expérimenté:n, motivé:n et analytiquement fort:n spécialiste:en facturation énergétique & SAP IS-U .\n\nDans ce rôle, vous soutenez l'équipe de facturation existante dans le traitement opérationnel des factures d'énergie. Votre attention porte sur la facturation opportune, complète et correcte, le traitement des erreurs de facturation et la garantie de la qualité des données et de la facturation.\n\nVos tâches :\n• Coopération opérationnelle en matière de facturation et de facturation de l'énergie\n• Traitement et suivi des processus comptables en cours\n• Assurer une facturation d'énergie rapide, complète et correcte\n• Traitement et correction des erreurs de facturation dans SAP IS- U\n• Détection et suivi des biens non facturés\n• Essais, maintenance et adaptation des données principales liées à la facturation\n• Mise en œuvre des contrôles de données et de facturation\n• Préparation des évaluations et mise en œuvre des contrôles ICS\n• Soutien à l'optimisation des processus de facturation existants\n• Participation à des projets, tests et changements de système\n• Traitement des demandes de renseignements des clients et des employés\n• Soutien actif de l'équipe dans les opérations quotidiennes\n\nVotre profil:\n• Achevé l'enseignement commercial de base, idéalement avec une formation spécifique à la fonction\n• 3-4 ans d'expérience professionnelle pertinente en facturation et facturation\n• Bonne connaissance et compréhension pratique des processus comptables\n• Expérience utilisateur dans SAP IS- U\n• Connaissance de l'industrie énergétique et facturation de l'énergie\n• Connaissance de SAP CRM et gestion sécurisée de Microsoft Excel\n• Expérience dans le traitement des erreurs de facturation et l'assurance de la qualité\n• Méthode de travail indépendante, structurée et fiable\n• Capacité de charge élevée, en particulier pendant les phases de facturation à forte intensité de main-d'œuvre\n• Travail d'équipe et orientation client\n• Très bonne connaissance de l'allemand, connaissance du français avantageux\n\nProfils d'emploi\n• IT - Infrastructure et opérations de TI\n• Région de Berne\n• Contrats\n• Temps partiel, 80-100 %\n• 04.01.2027 - 29.02.2028\n• SAP IS-U, CRM, Microsoft Office"
-      },
-      "location": "Bern Grossraum",
-      "canton": "BE",
-      "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=6XUU22",
-      "source": "Coopers Group AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-17T22:32:06.980Z",
-      "addressLocality": "Bern Grossraum",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "contracting",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Farmaceutica / Life Sciences",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-07T00:00:00Z",
-      "postedDate": "2026-12-07T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.coopers.ch/en/jobs/detail.php?refCode=6XUU22",
-      "requirements": [
-        "IT - IT Infrastructure & Operations",
-        "Bern Grossraum",
-        "Contracting",
-        "Part Time, 80-100%",
-        "04.01.2027 - 29.02.2028",
-        "SAP IS-U, CRM, Microsoft Office"
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "IT - IT Infrastructure & Operations",
-          "Bern Grossraum",
-          "Contracting",
-          "Part Time, 80-100%",
-          "04.01.2027 - 29.02.2028",
-          "SAP IS-U, CRM, Microsoft Office"
-        ]
-      },
-      "previousSlugs": [
-        "spezialist-in-energieabrechnung-sap-is-u-m-w-d-coopers-bern-grossraum"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "spezialist-in-energieabrechnung-sap-is-u-m-w-d-coopers-bern-grossraum"
-        ],
-        "en": [
-          "spezialist-in-energieabrechnung-sap-is-u-m-w-d-coopers-bern-grossraum"
-        ],
-        "fr": [
-          "spezialist-in-energieabrechnung-sap-is-u-m-w-d-coopers-bern-grossraum"
-        ]
-      },
-      "firstSeenAt": "2026-12-07T21:38:14.734Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3001",
-      "streetAddress": "Bern Grossraum",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T22:32:06.980Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T23:41:18.951Z"
-    },
-    {
-      "id": "coopers-30f58b2112a3",
-      "slug": "specialista-in-retribuzione-e-benefit-m-f-d-coopers-group-ag-bern",
-      "slugByLocale": {
-        "it": "specialista-in-retribuzione-e-benefit-m-f-d-coopers-group-ag-bern",
-        "en": "compensation-benefits-specialist-m-f-d-coopers-group-ag-bern",
-        "de": "fachspezialist-in-compensation-benefits-m-w-d-coopers-bern",
-        "fr": "specialiste-en-remuneration-et-avantages-sociaux-h-f-d-coopers-group-ag-bern"
-      },
-      "company": "Coopers Group AG",
-      "companyKey": "coopers",
-      "companyDomain": "coopers.ch",
-      "title": "Fachspezialist:in Compensation & Benefits (m/w/d)",
-      "titleByLocale": {
-        "it": "Specialista in retribuzione e benefit (m/f/d)",
-        "en": "Compensation & Benefits Specialist (m/f/d)",
-        "de": "Fachspezialist:in Compensation & Benefits (m/w/d)",
-        "fr": "Spécialiste en rémunération et avantages sociaux (h/f/d)"
-      },
-      "description": "Für unseren Kunden aus der Energiebranche in Bern suchen wir eine:n motivierte:n, analytisch starke:n und aufgeschlossene:n Fachspezialist:in Compensation & Benefits .\n\nIn dieser Rolle unterstützt du ein internes HR-Team bei der Weiterentwicklung des Vergütungsmanagements. Dein Schwerpunkt liegt auf der Durchführung von Gehaltsanalysen und Marktvergleichen, der Mitgestaltung von Vergütungsprozessen sowie der Beratung von HR-Verantwortlichen und Führungskräften.\n\nDeine Aufgaben:\n• Aktive Mitarbeit beim Salary Review und bei der variablen Vergütung\n• Weiterentwicklung und Optimierung bestehender Vergütungsprozesse und Tools\n• Durchführung von Marktvergleichen und Benchmarkanalysen zur Sicherstellung wettbewerbsfähiger Vergütungspakete\n• Beratung von HR-Verantwortlichen und Führungskräften zu Vergütung und Benefits\n• Durchführung von Jobbewertungen in Zusammenarbeit mit HR und Führungskräften\n• Mitarbeit an der Weiterentwicklung der Jobarchitektur\n• Mitwirkung in HR-Projekten sowie kontinuierliche Weiterentwicklung des Bereichs Compensation & Benefits\n\nDein Profil:\n• Abgeschlossenes Hochschulstudium in Volkswirtschaft, Betriebswirtschaft, Psychologie oder einer vergleichbaren Fachrichtung\n• Alternativ eine kaufmännische Grundbildung mit mehrjähriger HR-Erfahrung\n• Erste Berufserfahrung im Bereich Compensation & Benefits\n• Ausgeprägte analytische Fähigkeiten und sehr gutes Zahlenverständnis\n• Sicherer Umgang mit grossen Datenmengen sowie anspruchsvollen Analysen und Berechnungen\n• Hoher Qualitätsanspruch und ausgeprägte Genauigkeit\n• Fähigkeit, komplexe Sachverhalte verständlich zu vermitteln\n• Kommunikative Persönlichkeit mit Eigeninitiative sowie einer flexiblen und lösungsorientierten Arbeitsweise\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Bern\n• Contracting\n• Part Time, 80-100%\n• Ab sofort - 30.06.2027\n• Compesation, Benefits, Datenanalysen",
-      "descriptionByLocale": {
-        "it": "Per i nostri clienti dell'industria energetica di Berna stiamo cercando un:n motivato:n, analiticamente forte:n e open-minded:n specialista:in Compensation & Benefits.\n\nIn questo ruolo, supporti un team HR interno nell'ulteriore sviluppo della gestione del risarcimento. Il vostro obiettivo è quello di effettuare analisi salariali e confronti di mercato, co-progettare processi di remunerazione e consigliare manager e manager HR.\n\nI vostri compiti:\n• Partecipazione attiva alla revisione salariale e remunerazione variabile\n• Ulteriore sviluppo e ottimizzazione dei processi e degli strumenti di compensazione esistenti\n• Condurre confronti di mercato e analisi di benchmark per garantire pacchetti di compensazione competitivi\n• Consulenza responsabile delle risorse umane e dirigenti in materia di compenso e benefici\n• Condurre valutazioni di lavoro in collaborazione con HR e dirigenti\n• Partecipazione all'ulteriore sviluppo dell'architettura del lavoro\n• Partecipazione a progetti HR e sviluppo continuo dell'area Compensation & Benefits\n\nIl tuo profilo:\n• Studi universitari completi in economia, amministrazione aziendale, psicologia o una disciplina comparabile\n• In alternativa, una formazione di base commerciale con diversi anni di esperienza HR\n• Prima esperienza professionale in Compensazione e Vantaggi\n• Forte capacità analitiche e buona comprensione numerica\n• Gestione sicura di grandi quantità di dati e analisi e calcoli impegnativi\n• Standard di alta qualità e precisione pronunciata\n• Capacità di trasmettere problemi complessi in modo comprensibile\n• Personalità comunicativa con iniziativa e metodo di lavoro flessibile e orientato alla soluzione\n• Molto buona conoscenza del tedesco in parola e scrittura\n\nProfili di lavoro\n• IT - Infrastrutture e Operazioni IT\n• Berna\n• Contraente\n• Tempo parziale, 80-100 %\n• D'ora in poi - 30.06.2027\n• Competenza, benefici, analisi dei dati",
-        "en": "For our customer from the energy industry in Bern we are looking for a:n motivated:n, analytically strong:n and open-minded:n specialist:in Compensation & Benefits.\n\nIn this role, you support an internal HR team in the further development of compensation management. Your focus is on carrying out salary analyses and market comparisons, co-designing remuneration processes and advising HR managers and managers.\n\nYour tasks:\n• Active participation in the salary review and variable remuneration\n• Further development and optimization of existing compensation processes and tools\n• Conducting market comparisons and benchmark analyses to ensure competitive compensation packages\n• Advising HR managers and executives on compensation and benefits\n• Conducting job assessments in collaboration with HR and executives\n• Participation in the further development of job architecture\n• Participation in HR projects as well as continuous development of the area Compensation & Benefits\n\nYour profile:\n• Completed university studies in economics, business administration, psychology or a comparable discipline\n• Alternatively, a commercial basic education with several years of HR experience\n• First professional experience in Compensation & Benefits\n• Strong analytical skills and very good numerical understanding\n• Secure handling of large amounts of data as well as demanding analyses and calculations\n• High quality standards and pronounced accuracy\n• Ability to convey complex issues in an understandable way\n• Communicative personality with initiative and a flexible and solution-oriented working method\n• Very good knowledge of German in word and writing\n\nJob profiles\n• IT - IT Infrastructure and Operations\n• Bern\n• Contracting\n• Part Time, 80-100 %\n• From now on - 30.06.2027\n• Compesation, benefits, data analysis",
-        "de": "Für unseren Kunden aus der Energiebranche in Bern suchen wir eine:n motivierte:n, analytisch starke:n und aufgeschlossene:n Fachspezialist:in Compensation & Benefits .\n\nIn dieser Rolle unterstützt du ein internes HR-Team bei der Weiterentwicklung des Vergütungsmanagements. Dein Schwerpunkt liegt auf der Durchführung von Gehaltsanalysen und Marktvergleichen, der Mitgestaltung von Vergütungsprozessen sowie der Beratung von HR-Verantwortlichen und Führungskräften.\n\nDeine Aufgaben:\n• Aktive Mitarbeit beim Salary Review und bei der variablen Vergütung\n• Weiterentwicklung und Optimierung bestehender Vergütungsprozesse und Tools\n• Durchführung von Marktvergleichen und Benchmarkanalysen zur Sicherstellung wettbewerbsfähiger Vergütungspakete\n• Beratung von HR-Verantwortlichen und Führungskräften zu Vergütung und Benefits\n• Durchführung von Jobbewertungen in Zusammenarbeit mit HR und Führungskräften\n• Mitarbeit an der Weiterentwicklung der Jobarchitektur\n• Mitwirkung in HR-Projekten sowie kontinuierliche Weiterentwicklung des Bereichs Compensation & Benefits\n\nDein Profil:\n• Abgeschlossenes Hochschulstudium in Volkswirtschaft, Betriebswirtschaft, Psychologie oder einer vergleichbaren Fachrichtung\n• Alternativ eine kaufmännische Grundbildung mit mehrjähriger HR-Erfahrung\n• Erste Berufserfahrung im Bereich Compensation & Benefits\n• Ausgeprägte analytische Fähigkeiten und sehr gutes Zahlenverständnis\n• Sicherer Umgang mit grossen Datenmengen sowie anspruchsvollen Analysen und Berechnungen\n• Hoher Qualitätsanspruch und ausgeprägte Genauigkeit\n• Fähigkeit, komplexe Sachverhalte verständlich zu vermitteln\n• Kommunikative Persönlichkeit mit Eigeninitiative sowie einer flexiblen und lösungsorientierten Arbeitsweise\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Bern\n• Contracting\n• Part Time, 80-100%\n• Ab sofort - 30.06.2027\n• Compesation, Benefits, Datenanalysen",
-        "fr": "Pour nos clients de l'industrie de l'énergie à Berne, nous recherchons un:n motivé:n, analytiquement fort:n et ouvert d'esprit:n spécialiste:in Compensation & Benefits.\n\nDans ce rôle, vous soutenez une équipe interne des RH dans le développement de la gestion de la rémunération. Votre objectif est de réaliser des analyses salariales et des comparaisons de marché, de co-concevoir des processus de rémunération et de conseiller les gestionnaires et gestionnaires des RH.\n\nVos tâches :\n• Participation active à l ' examen des traitements et rémunération variable\n• Développement et optimisation des processus et outils de rémunération existants\n• Effectuer des comparaisons sur le marché et des analyses de référence afin d'assurer la compétitivité des mesures de compensation\n• Conseiller les gestionnaires des RH et les cadres sur la rémunération et les avantages sociaux\n• Effectuer des évaluations d'emploi en collaboration avec les RH et les cadres supérieurs\n• Participation au développement de l'architecture d'emploi\n• Participation aux projets de RH ainsi qu'au développement continu du secteur Rémunération et avantages sociaux\n\nVotre profil:\n• Études universitaires en économie, administration des affaires, psychologie ou discipline comparable\n• Alternativement, une éducation de base commerciale avec plusieurs années d'expérience en RH\n• Première expérience professionnelle en rémunération et avantages sociaux\n• Fortes compétences analytiques et très bonne compréhension numérique\n• Gestion sûre de grandes quantités de données ainsi que des analyses et calculs exigeants\n• Normes de qualité élevées et précision prononcée\n• Capacité de transmettre des questions complexes de manière compréhensible\n• Personnalité communicative avec initiative et méthode de travail flexible et orientée vers la solution\n• Très bonne connaissance de l'allemand en paroles et en écriture\n\nProfils d'emploi\n• IT - Infrastructure et opérations de TI\n• Berne\n• Contrats\n• Temps partiel, 80-100 %\n• Désormais - 30.06.2027\n• Compesation, avantages, analyse des données"
-      },
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=AY0A97",
-      "source": "Coopers Group AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-17T22:32:03.694Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "contracting",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Farmaceutica / Life Sciences",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-08T00:00:00Z",
-      "postedDate": "2026-12-08T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.coopers.ch/en/jobs/detail.php?refCode=AY0A97",
-      "requirements": [
-        "IT - IT Infrastructure & Operations",
-        "Bern",
-        "Contracting",
-        "Part Time, 80-100%",
-        "Ab sofort - 30.06.2027",
-        "Compesation, Benefits, Datenanalysen"
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "IT - IT Infrastructure & Operations",
-          "Contracting",
-          "Part Time, 80-100%",
-          "Ab sofort - 30.06.2027",
-          "Compesation, Benefits, Datenanalysen"
-        ]
-      },
-      "previousSlugs": [
-        "fachspezialist-in-compensation-benefits-m-w-d-coopers-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachspezialist-in-compensation-benefits-m-w-d-coopers-bern"
-        ],
-        "en": [
-          "fachspezialist-in-compensation-benefits-m-w-d-coopers-bern"
-        ],
-        "fr": [
-          "fachspezialist-in-compensation-benefits-m-w-d-coopers-bern"
-        ]
-      },
-      "firstSeenAt": "2026-12-08T21:25:16.836Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3004",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T22:32:03.694Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T23:41:18.951Z"
-    },
-    {
-      "id": "coopers-827ee18ddb50",
-      "slug": "assistente-del-team-hr-progetto-di-trasformazione-delle-buste-paga-m-f-d-coopers-group-ag-aargau",
-      "slugByLocale": {
-        "de": "hr-teamassistent-in-payroll-transformationsprojekt-m-w-d-coopers-aargau",
-        "it": "assistente-del-team-hr-progetto-di-trasformazione-delle-buste-paga-m-f-d-coopers-group-ag-aargau",
-        "en": "hr-team-assistant-payroll-transformation-project-m-f-d-coopers-group-ag-aargau",
-        "fr": "assistant-e-d-equipe-rh-projet-de-transformation-de-la-paie-h-f-d-coopers-group-ag-aargau"
-      },
-      "company": "Coopers Group AG",
-      "companyKey": "coopers",
-      "companyDomain": "coopers.ch",
-      "title": "HR-Teamassistent:in (Payroll-Transformationsprojekt) (m/w/d)",
-      "titleByLocale": {
-        "de": "HR-Teamassistent:in (Payroll-Transformationsprojekt) (m/w/d)",
-        "it": "Assistente del team HR (progetto di trasformazione delle buste paga) (m/f/d)",
-        "en": "HR Team Assistant (Payroll Transformation Project) (m/f/d)",
-        "fr": "Assistant·e d’équipe RH (projet de transformation de la paie) (h/f/d)"
-      },
-      "description": "Für unseren Kunden in Zürich (remote), suchen wir eine:n erfahrene:n, motivierte:n und aufgeschlossene:n HR-Teamassistent:in für Payroll-Transformationsprojekt.\n\nDeine Aufgaben:\n• Unterstützung des HR-Teams bei der Umsetzung eines umfassenden Payroll-Transformationsprojekts\n• Optimierung und Weiterentwicklung von Onboarding-Unterlagen, Prozessen und Schulungsmaterialien\n• Organisation und Koordination von Workshops, Meetings, Trainings und Projekt-Kick-offs\n• Erstellung und Aufbereitung von Präsentationen, Agenden, Protokollen und Projektkommunikationen\n• Unterstützung der verschiedenen Workstreams bei der Vorbereitung von Länder-Workshops und weiteren Projektaktivitäten\n• Pflege und Aktualisierung der Projektdokumentation, Meilensteine und Statusberichte\n• Verwaltung und Qualitätssicherung von Projektinformationen und Governance-Dokumenten in ADO, Smartsheet und SharePoint\n• Nachverfolgung von Massnahmen, offenen Aufgaben und Zugriffsberechtigungen\n• Unterstützung bei Audits, internen Kontrollen und weiteren administrativen Projektaufgaben\n• Koordination von Projektpostfächern, Kalendern und Dokumentenablagen\n\nDein Profil:\n• Abgeschlossene Ausbildung sowie mindestens 1–2 Jahre Erfahrung in einer administrativen oder koordinativen Funktion\n• Erste Erfahrung im HR- oder im Payroll-Umfeld von Vorteil\n• Erfahrung in der Projektassistenz oder im Projektmanagement von Vorteil\n• Sehr gute Kenntnisse in MS Office, insbesondere Excel, PowerPoint, Word und Outlook\n• Kenntnisse in SharePoint, Smartsheet oder vergleichbaren Projektmanagement-Tools von Vorteil\n• Ausgeprägte organisatorische Fähigkeiten sowie eine strukturierte und selbstständige Arbeitsweise\n• Hohe Dienstleistungsorientierung und Freude an der Zusammenarbeit mit unterschiedlichen Stakeholdern\n• Ausgeprägtes Qualitätsbewusstsein und eine sorgfältige, detailorientierte Arbeitsweise\n• Diskretion und ein verantwortungsvoller Umgang mit vertraulichen und sensiblen Informationen\n• Fliessende Deutsch- und Englischkenntnisse\n\nJob profile\n• Administration - Human Resources\n• Aargau\n• Contracting\n• Part Time, 60%\n• 01.02.2027 - 31.08.2027 mit Option auf Verlängerung\n• Human Resources\n\nJob benefits\n• Company laptop\n• Coopers Care\n• First-name terms\n• Modern workspace",
-      "descriptionByLocale": {
-        "de": "Für unseren Kunden in Zürich (remote), suchen wir eine:n erfahrene:n, motivierte:n und aufgeschlossene:n HR-Teamassistent:in für Payroll-Transformationsprojekt.\n\nDeine Aufgaben:\n• Unterstützung des HR-Teams bei der Umsetzung eines umfassenden Payroll-Transformationsprojekts\n• Optimierung und Weiterentwicklung von Onboarding-Unterlagen, Prozessen und Schulungsmaterialien\n• Organisation und Koordination von Workshops, Meetings, Trainings und Projekt-Kick-offs\n• Erstellung und Aufbereitung von Präsentationen, Agenden, Protokollen und Projektkommunikationen\n• Unterstützung der verschiedenen Workstreams bei der Vorbereitung von Länder-Workshops und weiteren Projektaktivitäten\n• Pflege und Aktualisierung der Projektdokumentation, Meilensteine und Statusberichte\n• Verwaltung und Qualitätssicherung von Projektinformationen und Governance-Dokumenten in ADO, Smartsheet und SharePoint\n• Nachverfolgung von Massnahmen, offenen Aufgaben und Zugriffsberechtigungen\n• Unterstützung bei Audits, internen Kontrollen und weiteren administrativen Projektaufgaben\n• Koordination von Projektpostfächern, Kalendern und Dokumentenablagen\n\nDein Profil:\n• Abgeschlossene Ausbildung sowie mindestens 1–2 Jahre Erfahrung in einer administrativen oder koordinativen Funktion\n• Erste Erfahrung im HR- oder im Payroll-Umfeld von Vorteil\n• Erfahrung in der Projektassistenz oder im Projektmanagement von Vorteil\n• Sehr gute Kenntnisse in MS Office, insbesondere Excel, PowerPoint, Word und Outlook\n• Kenntnisse in SharePoint, Smartsheet oder vergleichbaren Projektmanagement-Tools von Vorteil\n• Ausgeprägte organisatorische Fähigkeiten sowie eine strukturierte und selbstständige Arbeitsweise\n• Hohe Dienstleistungsorientierung und Freude an der Zusammenarbeit mit unterschiedlichen Stakeholdern\n• Ausgeprägtes Qualitätsbewusstsein und eine sorgfältige, detailorientierte Arbeitsweise\n• Diskretion und ein verantwortungsvoller Umgang mit vertraulichen und sensiblen Informationen\n• Fliessende Deutsch- und Englischkenntnisse\n\nJob profile\n• Administration - Human Resources\n• Aargau\n• Contracting\n• Part Time, 60%\n• 01.02.2027 - 31.08.2027 mit Option auf Verlängerung\n• Human Resources\n\nJob benefits\n• Company laptop\n• Coopers Care\n• First-name terms\n• Modern workspace",
-        "it": "Für unseren Kunden in Zürich (remote), suchen wir eine:n erfahrene:n, motivierte:n und aufgeschlossene:n HR-Teamassistent:in für Payroll-Transformationsprojekt.\n\nDeine Aufgaben:\n• Unterstützung des HR-Teams bei der Umsetzung eines umfassenden Payroll-Transformationsprojekts\n• Optimierung und Weiterentwicklung von Onboarding-Unterlagen, Prozessen und Schulungsmaterialien\n• Organisation und Koordination von Workshops, Meetings, Trainings und Projekt-Kick-offs\n• Erstellung und Aufbereitung von Präsentationen, Agenden, Protokollen und Projektkommunikationen\n• Unterstützung der verschiedenen Workstreams bei der Vorbereitung von Länder-Workshops und weiteren Projektaktivitäten\n• Pflege und Aktualisierung der Projektdokumentation, Meilensteine und Statusberichte\n• Verwaltung und Qualitätssicherung von Projektinformationen und Governance-Dokumenten in ADO, Smartsheet und SharePoint\n• Nachverfolgung von Massnahmen, offenen Aufgaben und Zugriffsberechtigungen\n• Unterstützung bei Audits, internen Kontrollen und weiteren administrativen Projektaufgaben\n• Koordination von Projektpostfächern, Kalendern und Dokumentenablagen\n\nDein Profil:\n• Abgeschlossene Ausbildung sowie mindestens 1–2 Jahre Erfahrung in einer administrativen oder koordinativen Funktion\n• Erste Erfahrung im HR- oder im Payroll-Umfeld von Vorteil\n• Erfahrung in der Projektassistenz oder im Projektmanagement von Vorteil\n• Sehr gute Kenntnisse in MS Office, insbesondere Excel, PowerPoint, Word und Outlook\n• Kenntnisse in SharePoint, Smartsheet oder vergleichbaren Projektmanagement-Tools von Vorteil\n• Ausgeprägte organisatorische Fähigkeiten sowie eine strukturierte und selbstständige Arbeitsweise\n• Hohe Dienstleistungsorientierung und Freude an der Zusammenarbeit mit unterschiedlichen Stakeholdern\n• Ausgeprägtes Qualitätsbewusstsein und eine sorgfältige, detailorientierte Arbeitsweise\n• Diskretion und ein verantwortungsvoller Umgang mit vertraulichen und sensiblen Informationen\n• Fliessende Deutsch- und Englischkenntnisse\n\nJob profile\n• Administration - Human Resources\n• Aargau\n• Contracting\n• Part Time, 60%\n• 01.02.2027 - 31.08.2027 mit Option auf Verlängerung\n• Human Resources\n\nJob benefits\n• Company laptop\n• Coopers Care\n• First-name terms\n• Modern workspace",
-        "en": "Für unseren Kunden in Zürich (remote), suchen wir eine:n erfahrene:n, motivierte:n und aufgeschlossene:n HR-Teamassistent:in für Payroll-Transformationsprojekt.\n\nDeine Aufgaben:\n• Unterstützung des HR-Teams bei der Umsetzung eines umfassenden Payroll-Transformationsprojekts\n• Optimierung und Weiterentwicklung von Onboarding-Unterlagen, Prozessen und Schulungsmaterialien\n• Organisation und Koordination von Workshops, Meetings, Trainings und Projekt-Kick-offs\n• Erstellung und Aufbereitung von Präsentationen, Agenden, Protokollen und Projektkommunikationen\n• Unterstützung der verschiedenen Workstreams bei der Vorbereitung von Länder-Workshops und weiteren Projektaktivitäten\n• Pflege und Aktualisierung der Projektdokumentation, Meilensteine und Statusberichte\n• Verwaltung und Qualitätssicherung von Projektinformationen und Governance-Dokumenten in ADO, Smartsheet und SharePoint\n• Nachverfolgung von Massnahmen, offenen Aufgaben und Zugriffsberechtigungen\n• Unterstützung bei Audits, internen Kontrollen und weiteren administrativen Projektaufgaben\n• Koordination von Projektpostfächern, Kalendern und Dokumentenablagen\n\nDein Profil:\n• Abgeschlossene Ausbildung sowie mindestens 1–2 Jahre Erfahrung in einer administrativen oder koordinativen Funktion\n• Erste Erfahrung im HR- oder im Payroll-Umfeld von Vorteil\n• Erfahrung in der Projektassistenz oder im Projektmanagement von Vorteil\n• Sehr gute Kenntnisse in MS Office, insbesondere Excel, PowerPoint, Word und Outlook\n• Kenntnisse in SharePoint, Smartsheet oder vergleichbaren Projektmanagement-Tools von Vorteil\n• Ausgeprägte organisatorische Fähigkeiten sowie eine strukturierte und selbstständige Arbeitsweise\n• Hohe Dienstleistungsorientierung und Freude an der Zusammenarbeit mit unterschiedlichen Stakeholdern\n• Ausgeprägtes Qualitätsbewusstsein und eine sorgfältige, detailorientierte Arbeitsweise\n• Diskretion und ein verantwortungsvoller Umgang mit vertraulichen und sensiblen Informationen\n• Fliessende Deutsch- und Englischkenntnisse\n\nJob profile\n• Administration - Human Resources\n• Aargau\n• Contracting\n• Part Time, 60%\n• 01.02.2027 - 31.08.2027 mit Option auf Verlängerung\n• Human Resources\n\nJob benefits\n• Company laptop\n• Coopers Care\n• First-name terms\n• Modern workspace",
-        "fr": "Für unseren Kunden in Zürich (remote), suchen wir eine:n erfahrene:n, motivierte:n und aufgeschlossene:n HR-Teamassistent:in für Payroll-Transformationsprojekt.\n\nDeine Aufgaben:\n• Unterstützung des HR-Teams bei der Umsetzung eines umfassenden Payroll-Transformationsprojekts\n• Optimierung und Weiterentwicklung von Onboarding-Unterlagen, Prozessen und Schulungsmaterialien\n• Organisation und Koordination von Workshops, Meetings, Trainings und Projekt-Kick-offs\n• Erstellung und Aufbereitung von Präsentationen, Agenden, Protokollen und Projektkommunikationen\n• Unterstützung der verschiedenen Workstreams bei der Vorbereitung von Länder-Workshops und weiteren Projektaktivitäten\n• Pflege und Aktualisierung der Projektdokumentation, Meilensteine und Statusberichte\n• Verwaltung und Qualitätssicherung von Projektinformationen und Governance-Dokumenten in ADO, Smartsheet und SharePoint\n• Nachverfolgung von Massnahmen, offenen Aufgaben und Zugriffsberechtigungen\n• Unterstützung bei Audits, internen Kontrollen und weiteren administrativen Projektaufgaben\n• Koordination von Projektpostfächern, Kalendern und Dokumentenablagen\n\nDein Profil:\n• Abgeschlossene Ausbildung sowie mindestens 1–2 Jahre Erfahrung in einer administrativen oder koordinativen Funktion\n• Erste Erfahrung im HR- oder im Payroll-Umfeld von Vorteil\n• Erfahrung in der Projektassistenz oder im Projektmanagement von Vorteil\n• Sehr gute Kenntnisse in MS Office, insbesondere Excel, PowerPoint, Word und Outlook\n• Kenntnisse in SharePoint, Smartsheet oder vergleichbaren Projektmanagement-Tools von Vorteil\n• Ausgeprägte organisatorische Fähigkeiten sowie eine strukturierte und selbstständige Arbeitsweise\n• Hohe Dienstleistungsorientierung und Freude an der Zusammenarbeit mit unterschiedlichen Stakeholdern\n• Ausgeprägtes Qualitätsbewusstsein und eine sorgfältige, detailorientierte Arbeitsweise\n• Diskretion und ein verantwortungsvoller Umgang mit vertraulichen und sensiblen Informationen\n• Fliessende Deutsch- und Englischkenntnisse\n\nJob profile\n• Administration - Human Resources\n• Aargau\n• Contracting\n• Part Time, 60%\n• 01.02.2027 - 31.08.2027 mit Option auf Verlängerung\n• Human Resources\n\nJob benefits\n• Company laptop\n• Coopers Care\n• First-name terms\n• Modern workspace"
-      },
-      "location": "Aargau",
-      "canton": "AG",
-      "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=59X5IB",
-      "source": "Coopers Group AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-17T22:31:58.547Z",
-      "addressLocality": "Aargau",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Risorse Umane",
-      "contract": "contracting",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Farmaceutica / Life Sciences",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-11T00:00:00Z",
-      "postedDate": "2026-12-11T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.coopers.ch/en/jobs/detail.php?refCode=59X5IB",
-      "requirements": [
-        "Administration - Human Resources",
-        "Aargau",
-        "Contracting",
-        "Part Time, 60%",
-        "01.02.2027 - 31.08.2027 mit Option auf Verlängerung",
-        "Human Resources"
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "Administration - Human Resources",
-          "Aargau",
-          "Contracting",
-          "Part Time, 60%",
-          "01.02.2027 - 31.08.2027 mit Option auf Verlängerung",
-          "Human Resources"
-        ]
-      },
-      "needsRetranslation": true,
-      "salaryMin": 62000,
-      "salaryMax": 94000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "5000",
-      "streetAddress": "Aargau",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T22:31:58.547Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:31:58.547Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "hr-teamassistent-in-payroll-transformationsprojekt-m-w-d-coopers-aargau"
-        ],
-        "en": [
-          "hr-teamassistent-in-payroll-transformationsprojekt-m-w-d-coopers-aargau"
-        ],
-        "fr": [
-          "hr-teamassistent-in-payroll-transformationsprojekt-m-w-d-coopers-aargau"
-        ]
-      },
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T23:41:18.951Z"
-    },
-    {
-      "id": "coopers-4b5bf37f809a",
-      "slug": "senior-packaging-ingegnere-sustainability-m-w-d-coopers-group-ag-schaffhausen",
-      "slugByLocale": {
-        "de": "senior-packaging-engineer-sustainability-m-w-d-coopers-schaffhausen",
-        "it": "senior-packaging-ingegnere-sustainability-m-w-d-coopers-group-ag-schaffhausen",
-        "en": "senior-packaging-engineer-sustainability-m-w-d-coopers-schaffhausen",
-        "fr": "senior-packaging-ingenieur-sustainability-m-w-d-coopers-group-ag-schaffhausen"
-      },
-      "company": "Coopers Group AG",
-      "companyKey": "coopers",
-      "companyDomain": "coopers.ch",
-      "title": "Senior Packaging Engineer Sustainability (m/w/d)",
-      "titleByLocale": {
-        "de": "Senior Packaging Engineer Sustainability (m/w/d)",
-        "it": "Senior Packaging Ingegnere Sustainability (m/w/d)",
-        "en": "Senior Packaging Engineer Sustainability (m/w/d)",
-        "fr": "Senior Packaging Ingénieur Sustainability (m/w/d)"
-      },
-      "description": "Für ein langfristiges Nachhaltigkeitsprojekt in der pharmazeutischen Industrie suchen wir eine erfahrene Persönlichkeit im Bereich Packaging Engineering. Der Schwerpunkt liegt auf der Weiterentwicklung von Sekundär- und Tertiärverpackungen sowie der Vorbereitung auf die Anforderungen der EU Packaging and Packaging Waste Regulation (PPWR) bis 2030.\n\nIn dieser Position übernimmst du eigenverantwortlich anspruchsvolle Projekte und arbeitest eng mit lokalen sowie internationalen Fachbereichen zusammen.\n\nDeine Aufgaben\n• Entwicklung einer Roadmap zur Umsetzung der EU-PPWR-Anforderungen bis 2030\n• Analyse bestehender Verpackungsmaterialien, Verpackungsprozesse und technischer Anlagen\n• Planung, Leitung und Umsetzung von Packaging-Engineering-Projekten\n• Entwicklung und Qualifizierung von Änderungen an Sekundär- und Tertiärverpackungen\n• Erstellung und Pflege technischer Spezifikationen für Verpackungsmaterialien\n• Durchführung und Koordination von Transportqualifizierungen\n• Erstellung von Projektplänen, Risikoanalysen und Entscheidungsgrundlagen\n• Unterstützung bei Business Cases und Projektfreigaben\n• Zusammenarbeit mit lokalen und globalen Projektteams\n• Teilnahme an internen und externen Audits (GMP, EHS und FM)\n\nDein Profil\n\nMust-have-Anforderungen\n• Abgeschlossenes Bachelor- oder Masterstudium in Engineering, Packaging Engineering, Verpackungstechnologie oder eine vergleichbare Qualifikation durch Berufserfahrung\n• Mindestens 6 Jahre relevante Berufserfahrung im Packaging Engineering , vorzugsweise in der Pharma- oder Lebensmittelindustrie\n• Nachweisbare Erfahrung in der Planung und Umsetzung von Packaging-Engineering-Projekten\n• Fähigkeit, regulatorische Anforderungen in einem regulierten Umfeld in konkrete Massnahmen und Projektpläne zu übersetzen\n• Ausgeprägte organisatorische und kommunikative Fähigkeiten\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Fähigkeit, mehrere Projekte parallel zu koordinieren und unterschiedliche Anforderungen zu priorisieren\n• Erfahrung in der Zusammenarbeit mit interdisziplinären und internationalen Teams\n• Sehr gute Deutschkenntnisse in Wort und Schrift sowie gute Englischkenntnisse\n\nNice-to-have-Anforderungen\n• Kenntnisse der EU Packaging and Packaging Waste Regulation (PPWR)\n• Erfahrung mit nachhaltigen Verpackungslösungen und umweltbezogenen Produktanforderungen\n• Kenntnisse im Bereich Recyclingfähigkeit und Einsatz recycelter Verpackungsmaterialien\n• Erfahrung mit technischen Dokumentationen im Verpackungsbereich\n• Erfahrung mit der Qualifizierung von Verpackungsänderungen und Transportprozessen\n• Kenntnisse im GMP-regulierten pharmazeutischen Umfeld\n\nJob profile\n• Life Sciences - Engineering\n• Schaffhausen\n• Contracting\n• Full Time\n• As soon as possible - 31.12.2027 (Extension very likely)\n• Packaging Engineering, Secondary Packaging, Tertiary Packaging, Sustainability, PPWR, GMP, Project Management, Packaging Materials, Transport Qualification\n\nJob benefits\n• Coopers Care\n• Further education\n• Modern workspace",
-      "descriptionByLocale": {
-        "de": "Für ein langfristiges Nachhaltigkeitsprojekt in der pharmazeutischen Industrie suchen wir eine erfahrene Persönlichkeit im Bereich Packaging Engineering. Der Schwerpunkt liegt auf der Weiterentwicklung von Sekundär- und Tertiärverpackungen sowie der Vorbereitung auf die Anforderungen der EU Packaging and Packaging Waste Regulation (PPWR) bis 2030.\n\nIn dieser Position übernimmst du eigenverantwortlich anspruchsvolle Projekte und arbeitest eng mit lokalen sowie internationalen Fachbereichen zusammen.\n\nDeine Aufgaben\n• Entwicklung einer Roadmap zur Umsetzung der EU-PPWR-Anforderungen bis 2030\n• Analyse bestehender Verpackungsmaterialien, Verpackungsprozesse und technischer Anlagen\n• Planung, Leitung und Umsetzung von Packaging-Engineering-Projekten\n• Entwicklung und Qualifizierung von Änderungen an Sekundär- und Tertiärverpackungen\n• Erstellung und Pflege technischer Spezifikationen für Verpackungsmaterialien\n• Durchführung und Koordination von Transportqualifizierungen\n• Erstellung von Projektplänen, Risikoanalysen und Entscheidungsgrundlagen\n• Unterstützung bei Business Cases und Projektfreigaben\n• Zusammenarbeit mit lokalen und globalen Projektteams\n• Teilnahme an internen und externen Audits (GMP, EHS und FM)\n\nDein Profil\n\nMust-have-Anforderungen\n• Abgeschlossenes Bachelor- oder Masterstudium in Engineering, Packaging Engineering, Verpackungstechnologie oder eine vergleichbare Qualifikation durch Berufserfahrung\n• Mindestens 6 Jahre relevante Berufserfahrung im Packaging Engineering , vorzugsweise in der Pharma- oder Lebensmittelindustrie\n• Nachweisbare Erfahrung in der Planung und Umsetzung von Packaging-Engineering-Projekten\n• Fähigkeit, regulatorische Anforderungen in einem regulierten Umfeld in konkrete Massnahmen und Projektpläne zu übersetzen\n• Ausgeprägte organisatorische und kommunikative Fähigkeiten\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Fähigkeit, mehrere Projekte parallel zu koordinieren und unterschiedliche Anforderungen zu priorisieren\n• Erfahrung in der Zusammenarbeit mit interdisziplinären und internationalen Teams\n• Sehr gute Deutschkenntnisse in Wort und Schrift sowie gute Englischkenntnisse\n\nNice-to-have-Anforderungen\n• Kenntnisse der EU Packaging and Packaging Waste Regulation (PPWR)\n• Erfahrung mit nachhaltigen Verpackungslösungen und umweltbezogenen Produktanforderungen\n• Kenntnisse im Bereich Recyclingfähigkeit und Einsatz recycelter Verpackungsmaterialien\n• Erfahrung mit technischen Dokumentationen im Verpackungsbereich\n• Erfahrung mit der Qualifizierung von Verpackungsänderungen und Transportprozessen\n• Kenntnisse im GMP-regulierten pharmazeutischen Umfeld\n\nJob profile\n• Life Sciences - Engineering\n• Schaffhausen\n• Contracting\n• Full Time\n• As soon as possible - 31.12.2027 (Extension very likely)\n• Packaging Engineering, Secondary Packaging, Tertiary Packaging, Sustainability, PPWR, GMP, Project Management, Packaging Materials, Transport Qualification\n\nJob benefits\n• Coopers Care\n• Further education\n• Modern workspace",
-        "it": "Für ein langfristiges Nachhaltigkeitsprojekt in der pharmazeutischen Industrie suchen wir eine erfahrene Persönlichkeit im Bereich Packaging Engineering. Der Schwerpunkt liegt auf der Weiterentwicklung von Sekundär- und Tertiärverpackungen sowie der Vorbereitung auf die Anforderungen der EU Packaging and Packaging Waste Regulation (PPWR) bis 2030.\n\nIn dieser Position übernimmst du eigenverantwortlich anspruchsvolle Projekte und arbeitest eng mit lokalen sowie internationalen Fachbereichen zusammen.\n\nDeine Aufgaben\n• Entwicklung einer Roadmap zur Umsetzung der EU-PPWR-Anforderungen bis 2030\n• Analyse bestehender Verpackungsmaterialien, Verpackungsprozesse und technischer Anlagen\n• Planung, Leitung und Umsetzung von Packaging-Engineering-Projekten\n• Entwicklung und Qualifizierung von Änderungen an Sekundär- und Tertiärverpackungen\n• Erstellung und Pflege technischer Spezifikationen für Verpackungsmaterialien\n• Durchführung und Koordination von Transportqualifizierungen\n• Erstellung von Projektplänen, Risikoanalysen und Entscheidungsgrundlagen\n• Unterstützung bei Business Cases und Projektfreigaben\n• Zusammenarbeit mit lokalen und globalen Projektteams\n• Teilnahme an internen und externen Audits (GMP, EHS und FM)\n\nDein Profil\n\nMust-have-Anforderungen\n• Abgeschlossenes Bachelor- oder Masterstudium in Engineering, Packaging Engineering, Verpackungstechnologie oder eine vergleichbare Qualifikation durch Berufserfahrung\n• Mindestens 6 Jahre relevante Berufserfahrung im Packaging Engineering , vorzugsweise in der Pharma- oder Lebensmittelindustrie\n• Nachweisbare Erfahrung in der Planung und Umsetzung von Packaging-Engineering-Projekten\n• Fähigkeit, regulatorische Anforderungen in einem regulierten Umfeld in konkrete Massnahmen und Projektpläne zu übersetzen\n• Ausgeprägte organisatorische und kommunikative Fähigkeiten\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Fähigkeit, mehrere Projekte parallel zu koordinieren und unterschiedliche Anforderungen zu priorisieren\n• Erfahrung in der Zusammenarbeit mit interdisziplinären und internationalen Teams\n• Sehr gute Deutschkenntnisse in Wort und Schrift sowie gute Englischkenntnisse\n\nNice-to-have-Anforderungen\n• Kenntnisse der EU Packaging and Packaging Waste Regulation (PPWR)\n• Erfahrung mit nachhaltigen Verpackungslösungen und umweltbezogenen Produktanforderungen\n• Kenntnisse im Bereich Recyclingfähigkeit und Einsatz recycelter Verpackungsmaterialien\n• Erfahrung mit technischen Dokumentationen im Verpackungsbereich\n• Erfahrung mit der Qualifizierung von Verpackungsänderungen und Transportprozessen\n• Kenntnisse im GMP-regulierten pharmazeutischen Umfeld\n\nJob profile\n• Life Sciences - Engineering\n• Schaffhausen\n• Contracting\n• Full Time\n• As soon as possible - 31.12.2027 (Extension very likely)\n• Packaging Engineering, Secondary Packaging, Tertiary Packaging, Sustainability, PPWR, GMP, Project Management, Packaging Materials, Transport Qualification\n\nJob benefits\n• Coopers Care\n• Further education\n• Modern workspace",
-        "en": "Für ein langfristiges Nachhaltigkeitsprojekt in der pharmazeutischen Industrie suchen wir eine erfahrene Persönlichkeit im Bereich Packaging Engineering. Der Schwerpunkt liegt auf der Weiterentwicklung von Sekundär- und Tertiärverpackungen sowie der Vorbereitung auf die Anforderungen der EU Packaging and Packaging Waste Regulation (PPWR) bis 2030.\n\nIn dieser Position übernimmst du eigenverantwortlich anspruchsvolle Projekte und arbeitest eng mit lokalen sowie internationalen Fachbereichen zusammen.\n\nDeine Aufgaben\n• Entwicklung einer Roadmap zur Umsetzung der EU-PPWR-Anforderungen bis 2030\n• Analyse bestehender Verpackungsmaterialien, Verpackungsprozesse und technischer Anlagen\n• Planung, Leitung und Umsetzung von Packaging-Engineering-Projekten\n• Entwicklung und Qualifizierung von Änderungen an Sekundär- und Tertiärverpackungen\n• Erstellung und Pflege technischer Spezifikationen für Verpackungsmaterialien\n• Durchführung und Koordination von Transportqualifizierungen\n• Erstellung von Projektplänen, Risikoanalysen und Entscheidungsgrundlagen\n• Unterstützung bei Business Cases und Projektfreigaben\n• Zusammenarbeit mit lokalen und globalen Projektteams\n• Teilnahme an internen und externen Audits (GMP, EHS und FM)\n\nDein Profil\n\nMust-have-Anforderungen\n• Abgeschlossenes Bachelor- oder Masterstudium in Engineering, Packaging Engineering, Verpackungstechnologie oder eine vergleichbare Qualifikation durch Berufserfahrung\n• Mindestens 6 Jahre relevante Berufserfahrung im Packaging Engineering , vorzugsweise in der Pharma- oder Lebensmittelindustrie\n• Nachweisbare Erfahrung in der Planung und Umsetzung von Packaging-Engineering-Projekten\n• Fähigkeit, regulatorische Anforderungen in einem regulierten Umfeld in konkrete Massnahmen und Projektpläne zu übersetzen\n• Ausgeprägte organisatorische und kommunikative Fähigkeiten\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Fähigkeit, mehrere Projekte parallel zu koordinieren und unterschiedliche Anforderungen zu priorisieren\n• Erfahrung in der Zusammenarbeit mit interdisziplinären und internationalen Teams\n• Sehr gute Deutschkenntnisse in Wort und Schrift sowie gute Englischkenntnisse\n\nNice-to-have-Anforderungen\n• Kenntnisse der EU Packaging and Packaging Waste Regulation (PPWR)\n• Erfahrung mit nachhaltigen Verpackungslösungen und umweltbezogenen Produktanforderungen\n• Kenntnisse im Bereich Recyclingfähigkeit und Einsatz recycelter Verpackungsmaterialien\n• Erfahrung mit technischen Dokumentationen im Verpackungsbereich\n• Erfahrung mit der Qualifizierung von Verpackungsänderungen und Transportprozessen\n• Kenntnisse im GMP-regulierten pharmazeutischen Umfeld\n\nJob profile\n• Life Sciences - Engineering\n• Schaffhausen\n• Contracting\n• Full Time\n• As soon as possible - 31.12.2027 (Extension very likely)\n• Packaging Engineering, Secondary Packaging, Tertiary Packaging, Sustainability, PPWR, GMP, Project Management, Packaging Materials, Transport Qualification\n\nJob benefits\n• Coopers Care\n• Further education\n• Modern workspace",
-        "fr": "Für ein langfristiges Nachhaltigkeitsprojekt in der pharmazeutischen Industrie suchen wir eine erfahrene Persönlichkeit im Bereich Packaging Engineering. Der Schwerpunkt liegt auf der Weiterentwicklung von Sekundär- und Tertiärverpackungen sowie der Vorbereitung auf die Anforderungen der EU Packaging and Packaging Waste Regulation (PPWR) bis 2030.\n\nIn dieser Position übernimmst du eigenverantwortlich anspruchsvolle Projekte und arbeitest eng mit lokalen sowie internationalen Fachbereichen zusammen.\n\nDeine Aufgaben\n• Entwicklung einer Roadmap zur Umsetzung der EU-PPWR-Anforderungen bis 2030\n• Analyse bestehender Verpackungsmaterialien, Verpackungsprozesse und technischer Anlagen\n• Planung, Leitung und Umsetzung von Packaging-Engineering-Projekten\n• Entwicklung und Qualifizierung von Änderungen an Sekundär- und Tertiärverpackungen\n• Erstellung und Pflege technischer Spezifikationen für Verpackungsmaterialien\n• Durchführung und Koordination von Transportqualifizierungen\n• Erstellung von Projektplänen, Risikoanalysen und Entscheidungsgrundlagen\n• Unterstützung bei Business Cases und Projektfreigaben\n• Zusammenarbeit mit lokalen und globalen Projektteams\n• Teilnahme an internen und externen Audits (GMP, EHS und FM)\n\nDein Profil\n\nMust-have-Anforderungen\n• Abgeschlossenes Bachelor- oder Masterstudium in Engineering, Packaging Engineering, Verpackungstechnologie oder eine vergleichbare Qualifikation durch Berufserfahrung\n• Mindestens 6 Jahre relevante Berufserfahrung im Packaging Engineering , vorzugsweise in der Pharma- oder Lebensmittelindustrie\n• Nachweisbare Erfahrung in der Planung und Umsetzung von Packaging-Engineering-Projekten\n• Fähigkeit, regulatorische Anforderungen in einem regulierten Umfeld in konkrete Massnahmen und Projektpläne zu übersetzen\n• Ausgeprägte organisatorische und kommunikative Fähigkeiten\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Fähigkeit, mehrere Projekte parallel zu koordinieren und unterschiedliche Anforderungen zu priorisieren\n• Erfahrung in der Zusammenarbeit mit interdisziplinären und internationalen Teams\n• Sehr gute Deutschkenntnisse in Wort und Schrift sowie gute Englischkenntnisse\n\nNice-to-have-Anforderungen\n• Kenntnisse der EU Packaging and Packaging Waste Regulation (PPWR)\n• Erfahrung mit nachhaltigen Verpackungslösungen und umweltbezogenen Produktanforderungen\n• Kenntnisse im Bereich Recyclingfähigkeit und Einsatz recycelter Verpackungsmaterialien\n• Erfahrung mit technischen Dokumentationen im Verpackungsbereich\n• Erfahrung mit der Qualifizierung von Verpackungsänderungen und Transportprozessen\n• Kenntnisse im GMP-regulierten pharmazeutischen Umfeld\n\nJob profile\n• Life Sciences - Engineering\n• Schaffhausen\n• Contracting\n• Full Time\n• As soon as possible - 31.12.2027 (Extension very likely)\n• Packaging Engineering, Secondary Packaging, Tertiary Packaging, Sustainability, PPWR, GMP, Project Management, Packaging Materials, Transport Qualification\n\nJob benefits\n• Coopers Care\n• Further education\n• Modern workspace"
-      },
-      "location": "Schaffhausen",
-      "canton": "SH",
-      "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=336TUK",
-      "source": "Coopers Group AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-17T22:31:51.699Z",
-      "addressLocality": "Schaffhausen",
-      "addressRegion": "SH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "contracting",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Farmaceutica / Life Sciences",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-16T00:00:00Z",
-      "postedDate": "2026-12-16T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.coopers.ch/en/jobs/detail.php?refCode=336TUK",
-      "requirements": [
-        "Candidates \n\t\t\t \n\t\t\t\t\t\t\t \n\t\t\t\t\t\n\n\t\t\t\t\t \n\t\t\t\t \n\t\t\t\t\t\t\t\n• \n\t\t \n\t\t\t \n\t\t\t\t Coopers Portal",
-        "Coopers Care",
-        "Specialization",
-        "Placements",
-        "Contracting",
-        "Payrolling",
-        "Refer a Friend"
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "Candidates \n\t\t\t \n\t\t\t\t\t\t\t \n\t\t\t\t\t\n\n\t\t\t\t\t \n\t\t\t\t \n\t\t\t\t\t\t\t\n• \n\t\t \n\t\t\t \n\t\t\t\t Coopers Portal",
-          "Coopers Care",
-          "Specialization",
-          "Placements",
-          "Contracting",
-          "Payrolling",
-          "Refer a Friend"
-        ]
-      },
-      "needsRetranslation": true,
-      "salaryMin": 92000,
-      "salaryMax": 140000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 140000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8200",
-      "streetAddress": "Schaffhausen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T22:31:51.699Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:31:51.699Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T23:41:18.951Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-packaging-engineer-sustainability-m-w-d-coopers-schaffhausen"
-        ],
-        "fr": [
-          "senior-packaging-engineer-sustainability-m-w-d-coopers-schaffhausen"
-        ]
-      },
-      "previousSlugs": [
-        "senior-packaging-engineer-sustainability-m-w-d-coopers-schaffhausen"
-      ]
-    },
-    {
-      "id": "coopers-632b87ec0c96",
-      "slug": "senior-bi-solution-architetto-m-w-d-coopers-group-ag-bern",
-      "slugByLocale": {
-        "de": "senior-bi-solution-architect-m-w-d-coopers-bern",
-        "it": "senior-bi-solution-architetto-m-w-d-coopers-group-ag-bern",
-        "en": "senior-bi-solution-architect-m-w-d-coopers-bern",
-        "fr": "senior-bi-solution-architecte-m-w-d-coopers-group-ag-bern"
-      },
-      "company": "Coopers Group AG",
-      "companyKey": "coopers",
-      "companyDomain": "coopers.ch",
-      "title": "Senior BI Solution Architect (m/w/d)",
-      "titleByLocale": {
-        "de": "Senior BI Solution Architect (m/w/d)",
-        "it": "Senior BI Solution Architetto (m/w/d)",
-        "en": "Senior BI Solution Architect (m/w/d)",
-        "fr": "Senior BI Solution Architecte (m/w/d)"
-      },
-      "description": "Für unseren Kunden in Bern , eine Organisation im öffentlichen Sektor, suchen wir eine erfahrene und engagierte Persönlichkeit als Senior BI Solution Architect .\n\nIn dieser spannenden Position bist du für die Konzeption, Weiterentwicklung und Umsetzung komplexer Business-Intelligence- und Datenarchitekturen verantwortlich. Du arbeitest an vielseitigen Projekten im Bundesumfeld und gestaltest moderne BI-, Data-Warehouse- und Analytics-Lösungen aktiv mit.\n\nDeine Aufgaben:\n• Konzeption und Weiterentwicklung komplexer BI- und Datenarchitekturen\n• Integration unterschiedlicher Datenquellen und BI-Lösungen in bestehende Systemlandschaften\n• Gestaltung und Optimierung von Data-Warehouse- und Datenplattform-Architekturen\n• Konzeption von ETL-/ELT-Prozessen und Datenintegrationslösungen\n• Datenmodellierung sowie Sicherstellung einer hohen Datenqualität\n• Erstellung und Pflege technischer Architekturkonzepte und Dokumentationen\n• Berücksichtigung von Sicherheits-, Performance-, Verfügbarkeits- und Skalierbarkeitsanforderungen\n• Enge Zusammenarbeit mit Enterprise Architecture, Entwicklung, Betrieb und Fachbereichen\n• Technische Begleitung und Unterstützung bei der Umsetzung der Lösungsarchitekturen\n\nDein Profil:\n• Mehrjährige Berufserfahrung als BI Solution Architect, Data Architect oder in einer vergleichbaren Funktion\n• Fundierte Kenntnisse in BI-, Data-Warehouse- und Datenplattform-Architekturen\n• Sehr gute Erfahrung in Datenintegration, ETL/ELT und Datenmodellierung\n• Erfahrung mit BI-, Reporting- und Analytics-Lösungen\n• Kenntnisse in Data Governance, Datenmanagement und Datenqualität\n• Erfahrung in der Konzeption und Dokumentation komplexer Lösungsarchitekturen\n• Gutes Verständnis von Sicherheits-, Performance- und Skalierbarkeitsanforderungen\n• Ausgeprägte Kommunikationsfähigkeiten und Erfahrung im Stakeholdermanagement\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Sehr gute Deutsch- und Englischkenntnisse\n\nJob profile\n• IT - Software Engineering\n• Bern\n• Contracting\n• Part Time, 50-100%\n• 15.02.2027 - 14.02.2032\n• BI-Reporting, BI Architect, Datenqualität, Data Governance, ETL/ELT",
-      "descriptionByLocale": {
-        "de": "Für unseren Kunden in Bern , eine Organisation im öffentlichen Sektor, suchen wir eine erfahrene und engagierte Persönlichkeit als Senior BI Solution Architect .\n\nIn dieser spannenden Position bist du für die Konzeption, Weiterentwicklung und Umsetzung komplexer Business-Intelligence- und Datenarchitekturen verantwortlich. Du arbeitest an vielseitigen Projekten im Bundesumfeld und gestaltest moderne BI-, Data-Warehouse- und Analytics-Lösungen aktiv mit.\n\nDeine Aufgaben:\n• Konzeption und Weiterentwicklung komplexer BI- und Datenarchitekturen\n• Integration unterschiedlicher Datenquellen und BI-Lösungen in bestehende Systemlandschaften\n• Gestaltung und Optimierung von Data-Warehouse- und Datenplattform-Architekturen\n• Konzeption von ETL-/ELT-Prozessen und Datenintegrationslösungen\n• Datenmodellierung sowie Sicherstellung einer hohen Datenqualität\n• Erstellung und Pflege technischer Architekturkonzepte und Dokumentationen\n• Berücksichtigung von Sicherheits-, Performance-, Verfügbarkeits- und Skalierbarkeitsanforderungen\n• Enge Zusammenarbeit mit Enterprise Architecture, Entwicklung, Betrieb und Fachbereichen\n• Technische Begleitung und Unterstützung bei der Umsetzung der Lösungsarchitekturen\n\nDein Profil:\n• Mehrjährige Berufserfahrung als BI Solution Architect, Data Architect oder in einer vergleichbaren Funktion\n• Fundierte Kenntnisse in BI-, Data-Warehouse- und Datenplattform-Architekturen\n• Sehr gute Erfahrung in Datenintegration, ETL/ELT und Datenmodellierung\n• Erfahrung mit BI-, Reporting- und Analytics-Lösungen\n• Kenntnisse in Data Governance, Datenmanagement und Datenqualität\n• Erfahrung in der Konzeption und Dokumentation komplexer Lösungsarchitekturen\n• Gutes Verständnis von Sicherheits-, Performance- und Skalierbarkeitsanforderungen\n• Ausgeprägte Kommunikationsfähigkeiten und Erfahrung im Stakeholdermanagement\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Sehr gute Deutsch- und Englischkenntnisse\n\nJob profile\n• IT - Software Engineering\n• Bern\n• Contracting\n• Part Time, 50-100%\n• 15.02.2027 - 14.02.2032\n• BI-Reporting, BI Architect, Datenqualität, Data Governance, ETL/ELT",
-        "it": "Für unseren Kunden in Bern , eine Organisation im öffentlichen Sektor, suchen wir eine erfahrene und engagierte Persönlichkeit als Senior BI Solution Architect .\n\nIn dieser spannenden Position bist du für die Konzeption, Weiterentwicklung und Umsetzung komplexer Business-Intelligence- und Datenarchitekturen verantwortlich. Du arbeitest an vielseitigen Projekten im Bundesumfeld und gestaltest moderne BI-, Data-Warehouse- und Analytics-Lösungen aktiv mit.\n\nDeine Aufgaben:\n• Konzeption und Weiterentwicklung komplexer BI- und Datenarchitekturen\n• Integration unterschiedlicher Datenquellen und BI-Lösungen in bestehende Systemlandschaften\n• Gestaltung und Optimierung von Data-Warehouse- und Datenplattform-Architekturen\n• Konzeption von ETL-/ELT-Prozessen und Datenintegrationslösungen\n• Datenmodellierung sowie Sicherstellung einer hohen Datenqualität\n• Erstellung und Pflege technischer Architekturkonzepte und Dokumentationen\n• Berücksichtigung von Sicherheits-, Performance-, Verfügbarkeits- und Skalierbarkeitsanforderungen\n• Enge Zusammenarbeit mit Enterprise Architecture, Entwicklung, Betrieb und Fachbereichen\n• Technische Begleitung und Unterstützung bei der Umsetzung der Lösungsarchitekturen\n\nDein Profil:\n• Mehrjährige Berufserfahrung als BI Solution Architect, Data Architect oder in einer vergleichbaren Funktion\n• Fundierte Kenntnisse in BI-, Data-Warehouse- und Datenplattform-Architekturen\n• Sehr gute Erfahrung in Datenintegration, ETL/ELT und Datenmodellierung\n• Erfahrung mit BI-, Reporting- und Analytics-Lösungen\n• Kenntnisse in Data Governance, Datenmanagement und Datenqualität\n• Erfahrung in der Konzeption und Dokumentation komplexer Lösungsarchitekturen\n• Gutes Verständnis von Sicherheits-, Performance- und Skalierbarkeitsanforderungen\n• Ausgeprägte Kommunikationsfähigkeiten und Erfahrung im Stakeholdermanagement\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Sehr gute Deutsch- und Englischkenntnisse\n\nJob profile\n• IT - Software Engineering\n• Bern\n• Contracting\n• Part Time, 50-100%\n• 15.02.2027 - 14.02.2032\n• BI-Reporting, BI Architect, Datenqualität, Data Governance, ETL/ELT",
-        "en": "Für unseren Kunden in Bern , eine Organisation im öffentlichen Sektor, suchen wir eine erfahrene und engagierte Persönlichkeit als Senior BI Solution Architect .\n\nIn dieser spannenden Position bist du für die Konzeption, Weiterentwicklung und Umsetzung komplexer Business-Intelligence- und Datenarchitekturen verantwortlich. Du arbeitest an vielseitigen Projekten im Bundesumfeld und gestaltest moderne BI-, Data-Warehouse- und Analytics-Lösungen aktiv mit.\n\nDeine Aufgaben:\n• Konzeption und Weiterentwicklung komplexer BI- und Datenarchitekturen\n• Integration unterschiedlicher Datenquellen und BI-Lösungen in bestehende Systemlandschaften\n• Gestaltung und Optimierung von Data-Warehouse- und Datenplattform-Architekturen\n• Konzeption von ETL-/ELT-Prozessen und Datenintegrationslösungen\n• Datenmodellierung sowie Sicherstellung einer hohen Datenqualität\n• Erstellung und Pflege technischer Architekturkonzepte und Dokumentationen\n• Berücksichtigung von Sicherheits-, Performance-, Verfügbarkeits- und Skalierbarkeitsanforderungen\n• Enge Zusammenarbeit mit Enterprise Architecture, Entwicklung, Betrieb und Fachbereichen\n• Technische Begleitung und Unterstützung bei der Umsetzung der Lösungsarchitekturen\n\nDein Profil:\n• Mehrjährige Berufserfahrung als BI Solution Architect, Data Architect oder in einer vergleichbaren Funktion\n• Fundierte Kenntnisse in BI-, Data-Warehouse- und Datenplattform-Architekturen\n• Sehr gute Erfahrung in Datenintegration, ETL/ELT und Datenmodellierung\n• Erfahrung mit BI-, Reporting- und Analytics-Lösungen\n• Kenntnisse in Data Governance, Datenmanagement und Datenqualität\n• Erfahrung in der Konzeption und Dokumentation komplexer Lösungsarchitekturen\n• Gutes Verständnis von Sicherheits-, Performance- und Skalierbarkeitsanforderungen\n• Ausgeprägte Kommunikationsfähigkeiten und Erfahrung im Stakeholdermanagement\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Sehr gute Deutsch- und Englischkenntnisse\n\nJob profile\n• IT - Software Engineering\n• Bern\n• Contracting\n• Part Time, 50-100%\n• 15.02.2027 - 14.02.2032\n• BI-Reporting, BI Architect, Datenqualität, Data Governance, ETL/ELT",
-        "fr": "Für unseren Kunden in Bern , eine Organisation im öffentlichen Sektor, suchen wir eine erfahrene und engagierte Persönlichkeit als Senior BI Solution Architect .\n\nIn dieser spannenden Position bist du für die Konzeption, Weiterentwicklung und Umsetzung komplexer Business-Intelligence- und Datenarchitekturen verantwortlich. Du arbeitest an vielseitigen Projekten im Bundesumfeld und gestaltest moderne BI-, Data-Warehouse- und Analytics-Lösungen aktiv mit.\n\nDeine Aufgaben:\n• Konzeption und Weiterentwicklung komplexer BI- und Datenarchitekturen\n• Integration unterschiedlicher Datenquellen und BI-Lösungen in bestehende Systemlandschaften\n• Gestaltung und Optimierung von Data-Warehouse- und Datenplattform-Architekturen\n• Konzeption von ETL-/ELT-Prozessen und Datenintegrationslösungen\n• Datenmodellierung sowie Sicherstellung einer hohen Datenqualität\n• Erstellung und Pflege technischer Architekturkonzepte und Dokumentationen\n• Berücksichtigung von Sicherheits-, Performance-, Verfügbarkeits- und Skalierbarkeitsanforderungen\n• Enge Zusammenarbeit mit Enterprise Architecture, Entwicklung, Betrieb und Fachbereichen\n• Technische Begleitung und Unterstützung bei der Umsetzung der Lösungsarchitekturen\n\nDein Profil:\n• Mehrjährige Berufserfahrung als BI Solution Architect, Data Architect oder in einer vergleichbaren Funktion\n• Fundierte Kenntnisse in BI-, Data-Warehouse- und Datenplattform-Architekturen\n• Sehr gute Erfahrung in Datenintegration, ETL/ELT und Datenmodellierung\n• Erfahrung mit BI-, Reporting- und Analytics-Lösungen\n• Kenntnisse in Data Governance, Datenmanagement und Datenqualität\n• Erfahrung in der Konzeption und Dokumentation komplexer Lösungsarchitekturen\n• Gutes Verständnis von Sicherheits-, Performance- und Skalierbarkeitsanforderungen\n• Ausgeprägte Kommunikationsfähigkeiten und Erfahrung im Stakeholdermanagement\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Sehr gute Deutsch- und Englischkenntnisse\n\nJob profile\n• IT - Software Engineering\n• Bern\n• Contracting\n• Part Time, 50-100%\n• 15.02.2027 - 14.02.2032\n• BI-Reporting, BI Architect, Datenqualität, Data Governance, ETL/ELT"
-      },
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=Q6WO97",
-      "source": "Coopers Group AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-17T22:31:50.037Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "contracting",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "senior",
-      "sector": "Farmaceutica / Life Sciences",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-17T00:00:00Z",
-      "postedDate": "2026-12-17T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.coopers.ch/en/jobs/detail.php?refCode=Q6WO97",
-      "requirements": [
-        "IT - Software Engineering",
-        "Bern",
-        "Contracting",
-        "Part Time, 50-100%",
-        "15.02.2027 - 14.02.2032",
-        "BI-Reporting, BI Architect, Datenqualität, Data Governance, ETL/ELT"
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "IT - Software Engineering",
-          "Bern",
-          "Contracting",
-          "Part Time, 50-100%",
-          "15.02.2027 - 14.02.2032",
-          "BI-Reporting, BI Architect, Datenqualität, Data Governance, ETL/ELT"
-        ]
-      },
-      "needsRetranslation": true,
-      "salaryMin": 94500,
-      "salaryMax": 143000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3004",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:31:50.037Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:31:50.037Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T23:41:18.951Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-bi-solution-architect-m-w-d-coopers-bern"
-        ],
-        "fr": [
-          "senior-bi-solution-architect-m-w-d-coopers-bern"
-        ]
-      },
-      "previousSlugs": [
-        "senior-bi-solution-architect-m-w-d-coopers-bern"
-      ]
+      "validThrough": "2027-02-16T22:40:22.504Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
