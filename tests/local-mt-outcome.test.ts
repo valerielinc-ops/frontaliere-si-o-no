@@ -10,6 +10,8 @@ import {
   evaluateLocalMtOutcome,
   judgeLocalMtOutcome,
   parseLocalMtOutcome,
+  OUTCOME_PROCESS_ID,
+  recordLocalMtDone,
   recordLocalMtOutcome,
 } from '../scripts/lib/local-mt-outcome.mjs';
 
@@ -195,6 +197,57 @@ describe('outcome ledger and CLI', () => {
         { requests: 20, ok: 20, failed: 0, reason: 'completed' },
         { requests: 0, ok: 0, failed: 0, reason: 'crashed' },
       ]).verdict).toBe('fail');
+    });
+
+    it('a pass without its closing line is rejected: worker line ok, slice write throws, crash row not appendable (reviewer acceptance case)', () => {
+      const proc = 'proc-a';
+      const file = ledger('no-done.jsonl', [{ requests: 20, ok: 20, failed: 0, reason: 'completed', event: 'result', proc }]);
+      const result = run(file, { LOCAL_MT_BULK_OUTCOME: 'success', LOCAL_MT_MOPUP_OUTCOME: 'skipped' });
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain('senza riga di chiusura');
+      expect(judgeLocalMtOutcome({ text: fs.readFileSync(file, 'utf-8'), expectedPasses: 1 }).status).toBe('invalid-proof');
+    });
+
+    it('a closed pass is accepted, and a closing line alone (no result) is not', () => {
+      const proc = 'proc-b';
+      const closed = ledger('closed.jsonl', [
+        { requests: 20, ok: 20, failed: 0, reason: 'completed', event: 'result', proc },
+        { requests: 0, ok: 0, failed: 0, reason: 'done', event: 'done', proc },
+      ]);
+      expect(run(closed, { LOCAL_MT_BULK_OUTCOME: 'success', LOCAL_MT_MOPUP_OUTCOME: 'skipped' }).status).toBe(0);
+      const doneOnly = ledger('done-only.jsonl', [{ requests: 0, ok: 0, failed: 0, reason: 'done', event: 'done', proc }]);
+      expect(run(doneOnly).status).toBe(1);
+    });
+
+    it('counts one pass per process and checks closure per process', () => {
+      const lines = [
+        { requests: 30, ok: 30, failed: 0, reason: 'completed', event: 'result', proc: 'p1' },
+        { requests: 0, ok: 0, failed: 0, reason: 'done', event: 'done', proc: 'p1' },
+        { requests: 50, ok: 50, failed: 0, reason: 'completed', event: 'result', proc: 'p2' },
+      ];
+      expect(run(ledger('p1-closed-p2-open.jsonl', lines), { LOCAL_MT_BULK_OUTCOME: 'success', LOCAL_MT_MOPUP_OUTCOME: 'success' }).status).toBe(1);
+      expect(run(ledger('p1-closed-p2-closed.jsonl', [...lines, { requests: 0, ok: 0, failed: 0, reason: 'done', event: 'done', proc: 'p2' }]), { LOCAL_MT_BULK_OUTCOME: 'success', LOCAL_MT_MOPUP_OUTCOME: 'success' }).status).toBe(0);
+    });
+
+    it('records a result and a closing line under the same process id', () => {
+      const file = path.join(tmp, 'same-proc.jsonl');
+      const env = { LOCAL_MT_OUTCOME_PATH: file };
+      expect(recordLocalMtOutcome({ requests: 25, ok: 25, failed: 0 }, env)).toBe(true);
+      expect(recordLocalMtDone(env)).toBe(true);
+      const { entries } = parseLocalMtOutcome(fs.readFileSync(file, 'utf-8'));
+      expect(entries.map((entry) => entry.event)).toEqual(['result', 'done']);
+      expect(new Set(entries.map((entry) => entry.proc))).toEqual(new Set([OUTCOME_PROCESS_ID]));
+      expect(judgeLocalMtOutcome({ text: fs.readFileSync(file, 'utf-8'), expectedPasses: 1 }).exitCode).toBe(0);
+    });
+
+    it('the mop-up closes the pass only after runMopup, in the try block, and records crashes in the catch', () => {
+      const source = read('scripts/local-mt-mopup.mjs');
+      const start = source.indexOf('await runMopup(');
+      const done = source.indexOf('recordLocalMtDone()', start);
+      const catchAt = source.indexOf('} catch (err) {', start);
+      expect(done).toBeGreaterThan(start);
+      expect(done).toBeLessThan(catchAt);
+      expect(source.slice(catchAt, source.indexOf('} finally {', start))).not.toContain('recordLocalMtDone');
     });
 
     it('the mop-up records the crash unconditionally, also after its worker line', () => {

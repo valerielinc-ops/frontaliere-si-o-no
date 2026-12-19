@@ -106,13 +106,14 @@ import {
   semanticWriteKind,
 } from './lib/local-mt-semantic-rollout.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
-import { recordLocalMtOutcome } from './lib/local-mt-outcome.mjs';
+import { recordLocalMtDone, recordLocalMtOutcome } from './lib/local-mt-outcome.mjs';
 
 // True once this process wrote its line to the CI outcome ledger (one per process).
 let outcomeRecorded = false;
 function recordOutcome(entry) {
-  outcomeRecorded = true;
-  return recordLocalMtOutcome(entry);
+  const written = recordLocalMtOutcome(entry);
+  if (written) outcomeRecorded = true;
+  return written;
 }
 
 const __filename = fileURLToPath(import.meta.url);
@@ -1501,10 +1502,13 @@ async function main() {
     // Every early return of the pass (nothing queued, dry run, budget exhausted)
     // still owes the CI guard its line: a missing proof is a red run.
     if (!outcomeRecorded) recordOutcome({ requests: 0, ok: 0, failed: 0, reason: dryRun ? 'dry-run' : 'no-batch' });
+    // The closing line comes LAST, after every slice write: without it the checker
+    // rejects the pass, so a crash whose own row could not be appended still fails.
+    recordLocalMtDone();
   } catch (err) {
-    // ALWAYS record the crash, even when the worker line is already in the ledger:
-    // a pass whose translations were produced but never persisted (an exception
-    // while writing the slices) must not leave a passing row as the only proof.
+    // Also record the crash when the worker line is already in the ledger: a pass
+    // whose translations were produced but never persisted must not leave a
+    // passing row as the only proof (and without `done` it is rejected anyway).
     recordOutcome({ requests: 0, ok: 0, failed: 0, reason: 'crashed' });
     throw err;
   } finally {

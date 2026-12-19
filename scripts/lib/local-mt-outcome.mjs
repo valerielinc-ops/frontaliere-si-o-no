@@ -8,15 +8,20 @@
  * `local-mt-mopup.mjs` con zero riuscite esce 0 per non toccare le slice. Nessun
  * allarme e coda di traduzione in crescita per due giorni.
  *
- * CONTRATTO. Ogni processo `local-mt-mopup.mjs` aggiunge UNA riga JSONL a
- * `LOCAL_MT_OUTCOME_PATH` quando finisce (anche con zero richieste, a secco o
- * dopo un'eccezione). Un passo finale del job, eseguito DOPO il commit del lavoro
- * degli altri fornitori, legge il file con `scripts/ci/check-local-mt-outcome.mjs`.
- * La prova e' obbligatoria: file mancante, illeggibile, con righe malformate o con
- * meno righe dei passi mop-up eseguiti = giudizio impossibile = rosso. Un Argos
- * legittimamente saltato (tutti i passi mop-up `skipped`) e' l'unico caso senza
- * prova richiesta, e lo decide il workflow, non il file.
+ * CONTRATTO. Ogni processo `local-mt-mopup.mjs` (identificato da `proc`) aggiunge
+ * a `LOCAL_MT_OUTCOME_PATH` una o piu' righe di risultato JSONL (anche con zero
+ * richieste, a secco o dopo un'eccezione) e, SOLO quando ha finito tutto compresa
+ * la scrittura delle slice, una riga di chiusura `event: "done"`. Un processo
+ * senza chiusura (eccezione dopo la riga del worker, riga di chiusura non
+ * scrivibile, processo ucciso) non ha una prova valida: rosso. Un passo finale del
+ * job, eseguito DOPO il commit del lavoro degli altri fornitori, legge il file con
+ * `scripts/ci/check-local-mt-outcome.mjs`. La prova e' obbligatoria: file mancante,
+ * illeggibile, con righe malformate o con meno passate dei passi mop-up eseguiti =
+ * giudizio impossibile = rosso. Un Argos legittimamente saltato (tutti i passi
+ * mop-up `skipped`) e' l'unico caso senza prova richiesta, e lo decide il
+ * workflow, non il file.
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 
 /** Sotto questo numero di richieste totali l'esito e' troppo piccolo per un giudizio. */
@@ -33,7 +38,10 @@ export function isWorkerErrorReason(reason) {
   return text === 'spawn-error' || text === 'crashed' || text.startsWith('worker-exit');
 }
 
-export function recordLocalMtOutcome({ requests, ok, failed, reason = 'completed' }, env = process.env) {
+/** Identifica questo processo nel registro: ogni processo deve chiudere con `done`. */
+export const OUTCOME_PROCESS_ID = crypto.randomUUID();
+
+export function recordLocalMtOutcome({ requests, ok, failed, reason = 'completed', event = 'result' }, env = process.env) {
   const target = String(env?.LOCAL_MT_OUTCOME_PATH || '').trim();
   if (!target) return false;
   try {
@@ -43,6 +51,8 @@ export function recordLocalMtOutcome({ requests, ok, failed, reason = 'completed
       ok: Math.max(0, Number(ok) || 0),
       failed: Math.max(0, Number(failed) || 0),
       reason,
+      event,
+      proc: OUTCOME_PROCESS_ID,
     })}\n`);
     return true;
   } catch (err) {
@@ -51,6 +61,11 @@ export function recordLocalMtOutcome({ requests, ok, failed, reason = 'completed
     console.error(`::warning::[local-mt-outcome] impossibile scrivere ${target}: ${err?.message || err}`);
     return false;
   }
+}
+
+/** Chiusura del processo: scritta solo dopo che TUTTO il lavoro, slice comprese, e' finito. */
+export function recordLocalMtDone(env = process.env) {
+  return recordLocalMtOutcome({ requests: 0, ok: 0, failed: 0, reason: 'done', event: 'done' }, env);
 }
 
 /**
@@ -138,10 +153,25 @@ export function judgeLocalMtOutcome({ text, expectedPasses }) {
   if (malformed > 0) {
     return { exitCode: 1, status: 'invalid-proof', message: `Prova dell'esito Argos non valida: ${malformed} riga/he malformata/e nel registro (${entries.length} valida/e).` };
   }
-  const needed = Math.max(1, expectedPasses);
-  if (entries.length < needed) {
-    return { exitCode: 1, status: 'invalid-proof', message: `Prova dell'esito Argos incompleta: ${entries.length} riga/he per ${needed} passo/i mop-up eseguito/i.` };
+  const byProc = new Map();
+  let anonymousResults = 0;
+  for (const entry of entries) {
+    if (!entry.proc) { if (entry.event !== 'done') anonymousResults++; continue; }
+    if (!byProc.has(entry.proc)) byProc.set(entry.proc, []);
+    byProc.get(entry.proc).push(entry);
   }
-  const verdict = evaluateLocalMtOutcome(entries);
+  // A process that never wrote its closing line did not finish its work (exception
+  // after the worker line, closing line unwritable, process killed): its worker
+  // line alone proves nothing about what was persisted.
+  const unclosed = [...byProc.values()].filter((rows) => !rows.some((row) => row.event === 'done') || !rows.some((row) => row.event !== 'done'));
+  if (unclosed.length > 0) {
+    return { exitCode: 1, status: 'invalid-proof', message: `Prova dell'esito Argos incompleta: ${unclosed.length} passata/e senza riga di chiusura (eccezione dopo il worker o registro non scrivibile).` };
+  }
+  const passes = byProc.size + anonymousResults;
+  const needed = Math.max(1, expectedPasses);
+  if (passes < needed) {
+    return { exitCode: 1, status: 'invalid-proof', message: `Prova dell'esito Argos incompleta: ${passes} passata/e registrata/e per ${needed} passo/i mop-up eseguito/i.` };
+  }
+  const verdict = evaluateLocalMtOutcome(entries.filter((entry) => entry.event !== 'done'));
   return { exitCode: verdict.verdict === 'fail' ? 1 : 0, status: verdict.verdict === 'fail' ? 'fail' : 'pass', message: verdict.message };
 }
