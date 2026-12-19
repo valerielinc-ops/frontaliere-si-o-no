@@ -19329,12 +19329,12 @@
     },
     {
       "id": "stadt-zuerich-556b0c2a5a5d",
-      "slug": "fachspezialist-in-komplexe-veranstaltungen-stadt-zurich-zurich",
+      "slug": "specialista-in-eventi-complessi-stadt-zurich-zurich",
       "slugByLocale": {
-        "it": "fachspezialist-in-komplexe-veranstaltungen-stadt-zurich-zurich",
-        "en": "fachspezialist-in-komplexe-veranstaltungen-stadt-zurich-zurich",
         "de": "fachspezialist-in-komplexe-veranstaltungen-stadt-zuerich-zurigo-52253",
-        "fr": "fachspezialist-in-komplexe-veranstaltungen-stadt-zurich-zurich"
+        "it": "specialista-in-eventi-complessi-stadt-zurich-zurich",
+        "en": "specialist-in-complex-events-stadt-zurich-zurich",
+        "fr": "specialiste-des-evenements-complexes-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -19384,11 +19384,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "fachspezialist-in-komplexe-veranstaltungen-stadt-zuerich-zurigo-52253"
+          "fachspezialist-in-komplexe-veranstaltungen-stadt-zuerich-zurigo-52253",
+          "fachspezialist-in-komplexe-veranstaltungen-stadt-zurich-zurich"
+        ],
+        "en": [
+          "fachspezialist-in-komplexe-veranstaltungen-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "fachspezialist-in-komplexe-veranstaltungen-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "fachspezialist-in-komplexe-veranstaltungen-stadt-zuerich-zurigo-52253"
+        "fachspezialist-in-komplexe-veranstaltungen-stadt-zuerich-zurigo-52253",
+        "fachspezialist-in-komplexe-veranstaltungen-stadt-zurich-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,

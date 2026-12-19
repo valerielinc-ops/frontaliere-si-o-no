@@ -3613,11 +3613,11 @@
     },
     {
       "id": "tertianum-109483538c00",
-      "slug": "mitarbeiterin-collaboratore-trice-administration-60-80-tertianum-dotzigen",
+      "slug": "impiegata-impiegato-amministrazione-60-80-tertianum-dotzigen",
       "slugByLocale": {
-        "it": "mitarbeiterin-collaboratore-trice-administration-60-80-tertianum-dotzigen",
-        "en": "administrative-staff-member-60-80-tertianum-dotzigen",
         "de": "mitarbeiterin-mitarbeiter-administration-60-80-tertianum-dotzigen",
+        "it": "impiegata-impiegato-amministrazione-60-80-tertianum-dotzigen",
+        "en": "administrative-staff-member-60-80-tertianum-dotzigen",
         "fr": "collaboratrice-collaborateur-administratif-60-80-tertianum-dotzigen"
       },
       "company": "Tertianum",
@@ -3664,7 +3664,8 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiterin-mitarbeiter-administration-60-80-tertianum-dotzigen"
+          "mitarbeiterin-mitarbeiter-administration-60-80-tertianum-dotzigen",
+          "mitarbeiterin-collaboratore-trice-administration-60-80-tertianum-dotzigen"
         ],
         "en": [
           "mitarbeiterin-mitarbeiter-administration-60-80-tertianum-dotzigen"
@@ -3674,7 +3675,8 @@
         ]
       },
       "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-administration-60-80-tertianum-dotzigen"
+        "mitarbeiterin-mitarbeiter-administration-60-80-tertianum-dotzigen",
+        "mitarbeiterin-collaboratore-trice-administration-60-80-tertianum-dotzigen"
       ],
       "salaryMin": 54800,
       "salaryMax": 83200,

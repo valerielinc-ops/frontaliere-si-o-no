@@ -31140,16 +31140,6 @@
       "applyUrl": "https://jobs.yellowshark.com/job/sa012166/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "schreiner-m-w-bern-be-yellowshark-ch",
-        "carpenter-m-f-yellowshark-ag-bern-be",
-        "falegname-m-f-yellowshark-ag-bern-be",
-        "schreiner-m-w-d-yellowshark-ag-bern",
-        "charpentier-m-w-d-yellowshark-ag-bern",
-        "charpentier-h-f-yellowshark-ag-bern-be",
-        "menuisier-h-f-yellowshark-ag-bern-be",
-        "carpenter-m-f-yellowshark-ag-bern-bfne3r"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "schreiner-m-w-bern-be-yellowshark-ch",
@@ -31170,7 +31160,16 @@
           "menuisier-h-f-yellowshark-ag-bern-be"
         ]
       },
-      "firstSeenAt": "2026-09-28T21:58:25.574Z",
+      "previousSlugs": [
+        "schreiner-m-w-bern-be-yellowshark-ch",
+        "carpenter-m-f-yellowshark-ag-bern-be",
+        "falegname-m-f-yellowshark-ag-bern-be",
+        "schreiner-m-w-d-yellowshark-ag-bern",
+        "charpentier-m-w-d-yellowshark-ag-bern",
+        "charpentier-h-f-yellowshark-ag-bern-be",
+        "menuisier-h-f-yellowshark-ag-bern-be",
+        "carpenter-m-f-yellowshark-ag-bern-bfne3r"
+      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -31187,7 +31186,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T23:20:42.009Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-28T21:58:25.574Z"
     },
     {
       "id": "yellowshark-0dad130da4e6",
