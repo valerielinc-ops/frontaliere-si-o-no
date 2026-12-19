@@ -39,7 +39,7 @@ describe('brefis personal ag crawler parser', () => {
       });
 
       expect(spec.pagination).toEqual({
-        maxPages: 10,
+        maxPages: 40,
         declaredTotalPattern: "Offene\\s+Stellen(?:\\s|&nbsp;|<[^>]+>)*([\\d'’.,]+)",
         minCoverage: 0.95,
         numberedPagePattern: "/Vacancyboard/(\\d+)$",
@@ -84,7 +84,7 @@ describe('brefis personal ag crawler parser', () => {
       expect(spec).toMatchObject({
         rescueOnPartialListing: true,
         rescueOnEmptyListing: true,
-        pagination: expect.objectContaining({ maxPages: 10 }),
+        pagination: expect.objectContaining({ maxPages: 40 }),
       });
     });
 
