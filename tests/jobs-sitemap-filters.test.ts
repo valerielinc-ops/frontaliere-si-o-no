@@ -386,6 +386,16 @@ describe('pending translation: sitemap eligibility per locale', () => {
     expect(listedLocales(job)).toEqual(['de']);
   });
 
+  it('rejects German prose in the English slot when the source is Italian', () => {
+    const job: SitemapJob = {
+      needsRetranslation: true,
+      sourceLang: 'it',
+      titleByLocale: { en: 'Sales Manager' },
+      descriptionByLocale: { it: itBody, en: de },
+    };
+    expect(listedLocales(job)).toEqual(['it']);
+  });
+
   it('accepts a shared short title when its description is translated', () => {
     const job = { ...frenchJob, titleByLocale: { it: 'Crew', en: 'Crew', fr: 'Crew' } };
     expect(listedLocales(job)).toEqual(['it', 'en', 'fr']);

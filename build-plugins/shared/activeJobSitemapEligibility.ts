@@ -92,10 +92,7 @@ export function isPendingJobLocaleContentEligible(
     minCharsForDetection: substantial ? 200 : 80,
     minConfidence: substantial ? 0.70 : 0.25,
     checkScoreRatio: substantial,
-    detect: (value, fallback) => {
-      const detected = detectTextLocale(value, fallback);
-      return detected.lang === source ? detected : { ...detected, lang: locale };
-    },
+    detect: detectTextLocale,
   });
 }
 
