@@ -7,8 +7,9 @@ import { readAttr, scanMarkupStartTagGroups } from './html-attr.mjs';
  * listing URL only identifies what we asked for, not what the response contains.
  *
  * Arca24 currently publishes both `og:url` and a canonical link. Their slugs
- * may differ, so compare the numeric source ID while requiring every present
- * attestation to agree and point back to this tenant's detail endpoint.
+ * may differ, so validate the full numeric-ID/title-slug value and compare
+ * its numeric source ID while requiring every present attestation to agree
+ * and point back to this tenant's detail endpoint.
  */
 export function extractArca24DetailId(html = '', expectedHost = '') {
   const hostname = String(expectedHost || '').trim().toLowerCase();
@@ -72,8 +73,10 @@ export function extractArca24DetailId(html = '', expectedHost = '') {
       ) return '';
       if (!/\/job\/view-job\.php$/i.test(url.pathname)) return '';
       const sourceIds = url.searchParams.getAll('id');
-      if (sourceIds.length !== 1 || !/^\d+$/.test(sourceIds[0])) return '';
-      ids.push(sourceIds[0]);
+      if (sourceIds.length !== 1) return '';
+      const match = sourceIds[0].match(/^(\d+)-([a-z0-9]+(?:-[a-z0-9]+)*)$/);
+      if (!match) return '';
+      ids.push(match[1]);
     } catch {
       return '';
     }
