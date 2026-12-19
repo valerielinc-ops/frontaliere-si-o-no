@@ -21,7 +21,7 @@ vi.mock('../scripts/lib/firestore-admin.mjs', () => {
 });
 
 const {
-  classifierSettings, classifyClosedPage, classifyJobs, closedHint, openQuestions, resetClassifierState, setClassifierCache,
+  classifierSettings, classifyClosedPage, classifyJobs, closedHint, openQuestions, pageText, resetClassifierState, setClassifierCache,
 } = classifier;
 
 const KEY = 'sk-invented-key-0000';
@@ -353,6 +353,43 @@ describe('closed', () => {
     const calls = net.fetchImpl.mock.calls.length;
     expect((await classifyClosedPage({ url: 'https://x.example/c', html: '<p>Cerchiamo un cassiere.</p>' }, { env: ENV(), fetchImpl: net.fetchImpl })).reason).toBe('no_cue');
     expect(net.fetchImpl.mock.calls.length).toBe(calls);
+  });
+
+  it('ignores closure cues inside non-rendered blocks and preserves the visible posting', async () => {
+    const net = modelDouble({ closed: true });
+    const html = `<h1>Cassiere</h1>
+      <template><template>Posizione chiusa</template>Posizione chiusa</template>
+      <script>const status = "Posizione chiusa";</script>
+      <style>p::after { content: "Posizione chiusa"; }</style>
+      <noscript>Posizione chiusa</noscript>
+      <div hidden="false"><div>Posizione chiusa</div>Posizione chiusa</div>
+      <aside aria-hidden="TRUE"><span>Posizione chiusa</span></aside>
+      <div style="color:red; DISPLAY : none !important; display:block"><p>Posizione chiusa</p></div>
+      <div style="visibility: hidden">Posizione chiusa
+        <span style="visibility: visible">Candidati &amp; presentati.</span>
+      </div>
+      <p aria-hidden="false" style="display:none; display:block">Invia il CV.</p>`;
+
+    expect(pageText(html)).toBe('Cassiere Candidati & presentati. Invia il CV.');
+    expect(await classifyClosedPage({ html }, { env: ENV(), fetchImpl: net.fetchImpl }))
+      .toEqual({ closed: null, confidence: null, reason: 'no_cue' });
+    expect(net.fetchImpl).not.toHaveBeenCalled();
+
+    expect(await classifyClosedPage({ html: '<p>Posizione <b>chiusa</b>.</p>' }, { env: ENV(), fetchImpl: net.fetchImpl }))
+      .toMatchObject({ closed: true, reason: 'model' });
+    expect(net.fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the active Phenom page state through its startup visibility guard', () => {
+    const shell = '<body class="job-page" data-ph-id="inventato" style="visibility:hidden">';
+    expect(pageText(shell +
+      '<main ph-page-state="exists">Candidati ora.</main>' +
+      '<section class="hide" ph-page-state="expired">Posizione chiusa.</section>'))
+      .toBe('Candidati ora.');
+    expect(pageText(shell +
+      '<main class="hide" ph-page-state="exists">Candidati ora.</main>' +
+      '<section ph-page-state="expired">Posizione chiusa.</section>'))
+      .toBe('Posizione chiusa.');
   });
 
   it('validateJobUrl: without closedHint nothing is read or asked; with it the posting stays valid and the suspicion travels apart', async () => {
