@@ -18,6 +18,12 @@ const firebaseAuth = vi.hoisted(() => ({
 vi.mock('firebase/auth', () => firebaseAuth);
 vi.mock('@/services/firebase', () => ({ getApp: vi.fn(async () => ({})) }));
 
+// The retry has its own tests (assisted-application-transient-retry.test.ts): here every call is a single attempt.
+vi.mock('../services/assistedApplicationTransientRetry', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../services/assistedApplicationTransientRetry')>()),
+  retryTransientPaymentCall: <T,>(run: (attempt: number) => Promise<T>) => run(0),
+}));
+
 const fetchMock = vi.fn(async () => ({
   ok: true,
   json: async () => ({

@@ -14,10 +14,16 @@ export interface AssistedApplicationCardPanelProps {
   option: AssistedApplicationPaymentOption;
   /** Checkout of the chosen option; null while the card registration is still being prepared. */
   checkoutId: string | null;
+  /**
+   * Checkout of the other option, when it is ready. Its form is mounted once, kept out of sight and shown when
+   * its option is chosen: switching the radio never creates a checkout and never mounts a form again.
+   */
+  standbyCheckoutId?: string | null;
   locale: Locale;
   onResponse: (type: string, body: unknown) => void;
   onError: (error: unknown) => void;
-  onReady?: () => void;
+  /** A card form is on screen (SumUp `onLoad`); `option` says which one, a standby form reports too. */
+  onReady?: (option: AssistedApplicationPaymentOption) => void;
   onSubmitStart?: () => void;
   onClose: () => void;
   onRetry?: () => void;
@@ -40,6 +46,7 @@ const OPTION_HEIGHT_CLASS = 'min-h-[340px]';
 export default function AssistedApplicationCardPanel({
   option,
   checkoutId,
+  standbyCheckoutId = null,
   locale,
   onResponse,
   onError,
@@ -52,13 +59,21 @@ export default function AssistedApplicationCardPanel({
   prepareFailed = false,
 }: AssistedApplicationCardPanelProps) {
   const { t } = useTranslation();
-  const submitRef = useRef<(() => void) | null>(null);
+  const submitNowRef = useRef<(() => void) | null>(null);
+  const submitRegisterRef = useRef<(() => void) | null>(null);
   const submittingRef = useRef(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const actionSlot = useContext(AssistedApplicationActionSlotContext);
-  const [loaded, setLoaded] = useState(false);
+  const [loadedForms, setLoadedForms] = useState<Record<AssistedApplicationPaymentOption, string | null>>({ now: null, on_submission: null });
   const [submitting, setSubmitting] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
+  const other: AssistedApplicationPaymentOption = option === 'now' ? 'on_submission' : 'now';
+  // One checkout per option; a form is mounted for every checkout that exists, whichever option is chosen.
+  const checkouts: Record<AssistedApplicationPaymentOption, string | null> = {
+    [option]: checkoutId,
+    [other]: standbyCheckoutId,
+  } as Record<AssistedApplicationPaymentOption, string | null>;
+  const loaded = Boolean(checkoutId) && loadedForms[option] === checkoutId;
   const registering = option === 'on_submission';
   const formatAmount = (cents: number) => new Intl.NumberFormat(({ it: 'it-IT', en: 'en-IE', de: 'de-DE', fr: 'fr-FR' } as Record<string, string>)[locale] || locale, {
     style: 'currency',
@@ -67,11 +82,10 @@ export default function AssistedApplicationCardPanel({
   const payAmount = formatAmount(ASSISTED_APPLICATION_PRICE_EUR_CENTS);
   const laterAmount = formatAmount(ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS);
 
-  // A form of another option or checkout starts clean.
+  // A form of another option or checkout starts clean (the standby form keeps what it has loaded).
   useEffect(() => {
     submittingRef.current = false;
     setSubmitting(false);
-    setLoaded(false);
     setLocalError(null);
   }, [checkoutId, option]);
 
@@ -97,19 +111,20 @@ export default function AssistedApplicationCardPanel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onResponse, registering, t]);
 
-  const handleReady = useCallback(() => {
-    setLoaded(true);
-    onReady?.();
+  const markLoaded = useCallback((formOption: AssistedApplicationPaymentOption, formCheckoutId: string) => {
+    setLoadedForms((previous) => (previous[formOption] === formCheckoutId ? previous : { ...previous, [formOption]: formCheckoutId }));
+    onReady?.(formOption);
   }, [onReady]);
 
   const submit = () => {
     // One press at a time: the ref answers before React re-renders the disabled button.
-    if (submittingRef.current || busy || !loaded || !submitRef.current) return;
+    const submitForm = (registering ? submitRegisterRef : submitNowRef).current;
+    if (submittingRef.current || busy || !loaded || !submitForm) return;
     submittingRef.current = true;
     setSubmitting(true);
     setLocalError(null);
     onSubmitStart?.();
-    submitRef.current();
+    submitForm();
     showForm();
   };
 
@@ -158,74 +173,127 @@ export default function AssistedApplicationCardPanel({
     </p>
   );
 
-  if (!checkoutId) {
+  const optionRef = useRef(option);
+  optionRef.current = option;
+  const pendingErrorRef = useRef<Partial<Record<AssistedApplicationPaymentOption, unknown>>>({});
+  // A failure of the form that is out of sight is kept until its option is chosen: it must not break the
+  // form on screen, and it must not be lost either.
+  const slotErrorHandler = (formOption: AssistedApplicationPaymentOption) => (error: unknown) => {
+    if (optionRef.current === formOption) onError(error);
+    else pendingErrorRef.current[formOption] = error;
+  };
+  useEffect(() => {
+    if (pendingErrorRef.current[option] === undefined) return;
+    const pending = pendingErrorRef.current[option];
+    delete pendingErrorRef.current[option];
+    onError(pending);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [option]);
+
+  // The second form is mounted once the first is on screen (or when it is the chosen one): the two never
+  // compete for the SumUp iframe and the network while the form the candidate waits for is still loading.
+  const mountable = (formOption: AssistedApplicationPaymentOption) => {
+    const id = checkouts[formOption];
+    if (!id) return false;
+    if (formOption === option) return true;
+    return !checkoutId || loadedForms[option] === checkoutId;
+  };
+
+  const form = (formOption: AssistedApplicationPaymentOption) => {
+    const id = checkouts[formOption];
+    if (!id || !mountable(formOption)) return null;
+    const visible = formOption === option;
+    const formRegistering = formOption === 'on_submission';
+    const formHeading = t(formRegistering ? 'jobBoard.assisted.card.registerTitle' : 'jobBoard.assisted.card.payTitle');
     return (
-      <div ref={rootRef} className={`w-full min-w-0 rounded-stripe border border-edge bg-surface-alt p-2 sm:p-3 ${OPTION_HEIGHT_CLASS}`} data-testid="assisted-application-card-panel" data-option={option}>
-        <div className="mb-2 flex min-w-0 items-center gap-2">
-          <CreditCard className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-          <h3 className="font-display text-sm font-semibold text-heading">{heading}</h3>
-          <span className="ml-auto text-xs font-medium text-subtle">SumUp</span>
-        </div>
-        {prepareFailed ? (
-          <div className="space-y-2 rounded-stripe border border-danger/20 bg-danger-subtle px-3 py-3">
-            <p role="alert" aria-live="assertive" className="text-sm leading-relaxed text-danger">{t('jobBoard.assisted.checkoutError')}</p>
-            {onRetry && (
-              <button
-                type="button"
-                onClick={onRetry}
-                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-stripe bg-accent px-4 py-2 text-sm font-semibold text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-              >
-                {t('jobBoard.assisted.checkoutRetry')}
-              </button>
-            )}
-          </div>
-        ) : (
-          <div role="status" aria-live="polite" className="space-y-3 rounded-stripe bg-surface p-3" aria-busy="true">
-            <span className="sr-only">{t('jobBoard.assisted.paidLoading')}</span>
-            <div className="h-4 w-32 animate-pulse rounded bg-surface-raised motion-reduce:animate-none" aria-hidden="true" />
-            <div className="h-11 w-full animate-pulse rounded-stripe bg-surface-raised motion-reduce:animate-none" aria-hidden="true" />
-            <div className="h-11 w-full animate-pulse rounded-stripe bg-surface-raised motion-reduce:animate-none" aria-hidden="true" />
-          </div>
-        )}
-        {placedButton}
+      <div
+        key={formOption}
+        data-testid={`assisted-application-card-form-${formOption}`}
+        data-visible={visible ? 'true' : 'false'}
+        // Out of sight, not out of the layout width: SumUp sizes its form from the width it finds.
+        className={visible ? undefined : 'invisible h-0 overflow-hidden'}
+        aria-hidden={visible ? undefined : true}
+        inert={visible ? undefined : true}
+      >
+        <SumUpPaymentWidget
+          key={`${formOption}:${id}`}
+          checkoutId={id}
+          locale={locale}
+          mode={formRegistering ? 'register' : 'pay'}
+          embedded
+          compact
+          submitRef={formRegistering ? submitRegisterRef : submitNowRef}
+          heading={formHeading}
+          onResponse={handleResponse}
+          onError={slotErrorHandler(formOption)}
+          onReady={() => markLoaded(formOption, id)}
+          onClose={onClose}
+          busy={visible && waiting}
+          footer={visible ? (
+            <div className="mt-3">
+              {message && (
+                <div
+                  role="alert"
+                  aria-live="assertive"
+                  className="mb-3 flex items-start gap-2 rounded-stripe border border-danger/20 bg-danger-subtle px-3 py-2.5 text-sm leading-relaxed text-danger"
+                  data-testid="assisted-application-card-error"
+                >
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <p>{message}</p>
+                </div>
+              )}
+              {actionSlot ? null : payButton}
+              {note}
+            </div>
+          ) : null}
+        />
       </div>
     );
-  }
+  };
 
+  const skeleton = !checkoutId ? (
+    <>
+      <div className="mb-2 flex min-w-0 items-center gap-2">
+        <CreditCard className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+        <h3 className="font-display text-sm font-semibold text-heading">{heading}</h3>
+        <span className="ml-auto text-xs font-medium text-subtle">SumUp</span>
+      </div>
+      {prepareFailed ? (
+        <div className="space-y-2 rounded-stripe border border-danger/20 bg-danger-subtle px-3 py-3">
+          <p role="alert" aria-live="assertive" className="text-sm leading-relaxed text-danger">{t('jobBoard.assisted.checkoutError')}</p>
+          {onRetry && (
+            <button
+              type="button"
+              onClick={onRetry}
+              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-stripe bg-accent px-4 py-2 text-sm font-semibold text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            >
+              {t('jobBoard.assisted.checkoutRetry')}
+            </button>
+          )}
+        </div>
+      ) : (
+        <div role="status" aria-live="polite" className="space-y-3 rounded-stripe bg-surface p-3" aria-busy="true">
+          <span className="sr-only">{t('jobBoard.assisted.paidLoading')}</span>
+          <div className="h-4 w-32 animate-pulse rounded bg-surface-raised motion-reduce:animate-none" aria-hidden="true" />
+          <div className="h-11 w-full animate-pulse rounded-stripe bg-surface-raised motion-reduce:animate-none" aria-hidden="true" />
+          <div className="h-11 w-full animate-pulse rounded-stripe bg-surface-raised motion-reduce:animate-none" aria-hidden="true" />
+        </div>
+      )}
+    </>
+  ) : null;
+
+  // One root for both states, the forms in a fixed slot after the skeleton: a form that is already mounted
+  // keeps its place (and its iframe) when the other option goes from «preparing» to ready and back.
   return (
-    <div ref={rootRef} data-testid="assisted-application-card-panel" data-option={option}>
-      <SumUpPaymentWidget
-        key={`${option}:${checkoutId}`}
-        checkoutId={checkoutId}
-        locale={locale}
-        mode={registering ? 'register' : 'pay'}
-        embedded
-        compact
-        submitRef={submitRef}
-        heading={heading}
-        onResponse={handleResponse}
-        onError={onError}
-        onReady={handleReady}
-        onClose={onClose}
-        busy={waiting}
-        footer={(
-          <div className="mt-3">
-            {message && (
-              <div
-                role="alert"
-                aria-live="assertive"
-                className="mb-3 flex items-start gap-2 rounded-stripe border border-danger/20 bg-danger-subtle px-3 py-2.5 text-sm leading-relaxed text-danger"
-                data-testid="assisted-application-card-error"
-              >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                <p>{message}</p>
-              </div>
-            )}
-            {actionSlot ? null : payButton}
-            {note}
-          </div>
-        )}
-      />
+    <div
+      ref={rootRef}
+      className={checkoutId ? undefined : `w-full min-w-0 rounded-stripe border border-edge bg-surface-alt p-2 sm:p-3 ${OPTION_HEIGHT_CLASS}`}
+      data-testid="assisted-application-card-panel"
+      data-option={option}
+    >
+      {skeleton}
+      {form('now')}
+      {form('on_submission')}
       {placedButton}
     </div>
   );
