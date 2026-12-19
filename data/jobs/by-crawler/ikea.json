@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ikea",
-  "assembledAt": "2026-12-19T01:01:20.716Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:29:06.520Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "ikea-c6bf7406f7eb",
@@ -34,7 +34,7 @@
       "url": "https://jobs.ikea.com/en/job/riddes/apprentissage-dans-la-vente-commerce-de-detail-01-08-2027-31-07-2030/24107/98667711712",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:00:06.008Z",
+      "crawledAt": "2026-12-19T21:28:58.563Z",
       "addressLocality": "Riddes",
       "postalCode": "1908",
       "addressRegion": "VS",
@@ -88,7 +88,7 @@
       },
       "streetAddress": "Zone commerciale des Babioux 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-23T01:00:06.008Z",
+      "validThrough": "2027-02-23T21:28:58.563Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://jobs.ikea.com/en/job/vernier/fulfilment-operations-coordinator/24107/104345263504",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:00:06.005Z",
+      "crawledAt": "2026-12-19T21:28:58.561Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "addressRegion": "GE",
@@ -182,7 +182,7 @@
       },
       "streetAddress": "route de Vernier 156",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T01:00:06.005Z",
+      "validThrough": "2027-03-08T21:28:58.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -216,7 +216,7 @@
       "url": "https://jobs.ikea.com/en/job/lucerne/haustechniker-in-unit-facility-management-techniker-in-100/24107/102501903680",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:06.003Z",
+      "crawledAt": "2026-12-19T21:28:58.559Z",
       "addressLocality": "Rothenburg",
       "postalCode": "6023",
       "addressRegion": "LU",
@@ -276,7 +276,7 @@
       },
       "streetAddress": "Wahligenstrasse 6",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-23T01:00:06.003Z",
+      "validThrough": "2027-02-23T21:28:58.559Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -310,13 +310,13 @@
       "url": "https://jobs.ikea.com/en/job/dietlikon-dietlikon-dorf/mitarbeiter-in-ikea-restaurant-and-kuche-ikea-bistro-and-schwedenshop-40/24107/103392146096",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:06.001Z",
+      "crawledAt": "2026-12-19T21:28:58.558Z",
       "addressLocality": "Dietlikon",
       "postalCode": "8305",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "hospitality",
       "contract": "full-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -346,22 +346,22 @@
         ]
       },
       "firstSeenAt": "2026-11-17T09:13:36.734Z",
-      "salaryMin": 29400,
-      "salaryMax": 44600,
+      "salaryMin": 29200,
+      "salaryMax": 36600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 29400,
-          "maxValue": 44600,
+          "minValue": 29200,
+          "maxValue": 36600,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T01:00:06.001Z",
+      "validThrough": "2027-02-14T21:28:58.558Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -395,7 +395,7 @@
       "url": "https://jobs.ikea.com/en/job/dietlikon-dietlikon-dorf/mitabeiter-in-logistik-80/24107/103754280400",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.998Z",
+      "crawledAt": "2026-12-19T21:28:58.555Z",
       "addressLocality": "Dietlikon",
       "postalCode": "8305",
       "addressRegion": "ZH",
@@ -444,7 +444,7 @@
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T01:00:05.998Z",
+      "validThrough": "2027-02-23T21:28:58.555Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -478,13 +478,13 @@
       "url": "https://jobs.ikea.com/en/job/pratteln/mitarbeiter-in-ikea-restaurant-and-kuche-40/24107/103843546320",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.996Z",
+      "crawledAt": "2026-12-19T21:28:58.554Z",
       "addressLocality": "Basel-Pratteln",
       "postalCode": "4133",
       "addressRegion": "BL",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "hospitality",
       "contract": "full-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -512,22 +512,22 @@
         ]
       },
       "firstSeenAt": "2026-11-27T09:19:40.913Z",
-      "salaryMin": 24800,
-      "salaryMax": 37600,
+      "salaryMin": 27000,
+      "salaryMax": 33800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 24800,
-          "maxValue": 37600,
+          "minValue": 27000,
+          "maxValue": 33800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Basel-Pratteln",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T01:00:05.996Z",
+      "validThrough": "2027-02-25T21:28:58.554Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -561,7 +561,7 @@
       "url": "https://jobs.ikea.com/en/job/lucerne/mitabeiter-in-logistik-picking-50-fruhschicht-05-00-09-00-06-00-10-00/24107/104202981008",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.990Z",
+      "crawledAt": "2026-12-19T21:28:58.547Z",
       "addressLocality": "Rothenburg",
       "postalCode": "6023",
       "addressRegion": "LU",
@@ -621,7 +621,7 @@
       },
       "streetAddress": "Wahligenstrasse 6",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-05T01:00:05.990Z",
+      "validThrough": "2027-03-05T21:28:58.547Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -655,13 +655,13 @@
       "url": "https://jobs.ikea.com/en/job/lucerne/mitarbeiter-in-bereich-kasse-und-kinderparadies-20-30/24107/104094456224",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.988Z",
+      "crawledAt": "2026-12-19T21:28:58.546Z",
       "addressLocality": "Rothenburg",
       "postalCode": "6023",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "sales",
       "contract": "full-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -689,16 +689,16 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:12:21.357Z",
-      "salaryMin": 20900,
-      "salaryMax": 31800,
+      "salaryMin": 23700,
+      "salaryMax": 36500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 20900,
-          "maxValue": 31800,
+          "minValue": 23700,
+          "maxValue": 36500,
           "unitText": "YEAR"
         }
       },
@@ -715,7 +715,7 @@
       },
       "streetAddress": "Wahligenstrasse 6",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T01:00:05.988Z",
+      "validThrough": "2027-03-02T21:28:58.546Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -749,7 +749,7 @@
       "url": "https://jobs.ikea.com/en/job/dietlikon-dietlikon-dorf/mitarbeiter-in-verkauf-schlafzimmerabteilung-80/24107/104094456352",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.987Z",
+      "crawledAt": "2026-12-19T21:28:58.544Z",
       "addressLocality": "Dietlikon",
       "postalCode": "8305",
       "addressRegion": "ZH",
@@ -792,104 +792,8 @@
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T01:00:05.987Z",
+      "validThrough": "2027-03-02T21:28:58.544Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ikea-afd30ac40169",
-      "slug": "addetto-a-alle-vendite-beleuchtung-e-aufbewahrung-30-ikea-lyssach",
-      "slugByLocale": {
-        "it": "addetto-a-alle-vendite-beleuchtung-e-aufbewahrung-30-ikea-lyssach",
-        "en": "associate-sales-beleuchtung-und-aufbewahrung-30-ikea-lyssach-bern",
-        "de": "mitarbeiter-in-verkauf-beleuchtung-und-aufbewahrung-30-ikea-ch",
-        "fr": "collaborateur-trice-vente-beleuchtung-und-aufbewahrung-30-ikea-lyssach-bern"
-      },
-      "company": "IKEA",
-      "companyKey": "ikea",
-      "companyDomain": "ikea.ch",
-      "title": "Mitarbeiter:in Verkauf Beleuchtung und Aufbewahrung 30%",
-      "titleByLocale": {
-        "it": "Addetto/a alle vendite di illuminazione e soluzioni per la conservazione 30%",
-        "en": "Sales Employee, Lighting and Storage 30%",
-        "de": "Mitarbeiter:in Verkauf Beleuchtung und Aufbewahrung 30%",
-        "fr": "Vendeur·se en éclairage et rangement 30%"
-      },
-      "description": "Wer du bist\n\nDu schaffst positive Einkaufserlebnisse und findest die passende Lösung für unsere Kunden. Klingt gut? Klingt, als ob du weiterlesen solltest.\n\nMenschen arbeiten besser, wenn es ihnen gut geht. Bei IKEA glauben wir, dass Herausforderungen Freude machen, wenn man Spass bei der Arbeit hat und gemeinsam Ziele erreicht. Wir möchten, dass du dich bei uns wohlfühlst und dich persönlich und beruflich weiterentwickeln kannst.\n\nWie siehst du das? Schau mal, ob das zu dir passt:\n\n• Du schaffst für unsere Kund:innen ein positives und persönliches Einkaufserlebnis.\n• Mit Neugier und Interesse findest du heraus, was Menschen wirklich brauchen, und unterstützt sie dabei, die passende Lösung für ihr Zuhause zu finden.\n• Du gehst proaktiv auf Menschen zu, stellst die richtigen Fragen, hörst aufmerksam zu und schliesst den Verkauf erfolgreich ab, bevor unsere Kund:innen IKEA mit einem guten Gefühl verlassen.\n• Du interessierst dich für Möbel und Wohnungseinrichtung.\n• Du hast bereits Erfahrung im Vertrieb oder Kundenservice.\n• Du bist geübt im Umgang mit dem Computer und kannst dich schnell in neue Programme einarbeiten.\n• Du arbeitest selbstständig und hast das Zeitmanagement im Griff.\n• Du sprichst ein sicheres Deutsch und Englischkenntnisse sind von Vorteil.\n• Du bist bereit von Mo-Sa sowohl in Früh- als auch Spätschichten zu arbeiten.\n• Du bist in der Lage, körperlich anstrengende Arbeiten auszuführen.\n\nDu bist verantwortlich für\n\nDiese Aufgaben erwarten dich:\n\n•Das IKEA-Einkaufserlebnis aktiv mitgestalten.\n•Kund:innen bei ihrem Einkauf beraten und ihre Zufriedenheit sicherstellen.\n•Die gesamte Dienstleistungspalette kennen und den Besucherinnen und Besucher anbieten.\n•Verantwortung über deinen Einkaufsbereich wahrnehmen.\n•Zusammenarbeit mit weiteren Abteilungen, um das gesamte Einkaufserlebnis sicherzustellen.\n•Gemeinsam mit dem Logistik-Team die Verfügbarkeit der Produkte garantieren.\n\nDenkst du, das würde passen?\n\nWir haben oben geschrieben, dass wir möchten, dass es unseren Mitarbeitenden gut geht.\n\nDazu gehört auch “danke” zu sagen!\n\nUnser Dankeschön:\n\n· 28 Ferientage (basierend auf einem 100%-Pensum)\n· 8 Wochen bezahlte Elternzeit für Väter, 20 Wochen bezahlte Elternzeit für Mütter\n· Sehr attraktive Sozialleistungen\n· 15% Personalrabatt auf deinen Einkauf – und das in jedem IKEA Einrichtungshaus\n· Du kommst mit dem ÖV? Wir bezahlen zwischen 85% bis 100% des Abonnements\n· Kostenfreie Parkmöglichkeiten\n· Unlimitierter Zugang zur LinkedIn-Learning-Plattform\n· Günstige und gesunde Mahlzeiten in der Kantine (CHF 4,50 für Fleisch- und CHF 3,50 für Vegi-Gerichte)\n· Bonuszahlungen für alle Mitarbeitenden\n\nBei IKEA gibt es viele unterschiedliche Möglichkeiten sich weiterzuentwickeln. Wir fördern und bestärken unsere Mitarbeitenden darin, verschiedene Aufgaben auszuprobieren, zwischen den Funktionen zu wechseln oder ins Ausland zu gehen. Bitte reiche deine komplette Bewerbung online ein und sei dir bewusst, dass wir Unterlagen per E-Mail oder über die Post nicht berücksichtigen können.\n\nDas wäre es von uns.\n\nDas waren jetzt sehr viele Infos. Wir würden uns freuen, mehr über dich zu erfahren. Klicke doch einfach auf «Jetzt bewerben» und los geht’s. Wir prüfen Bewerbungen laufend und stellen den Bewerbungsprozess ein, sobald wir die richtige Person gefunden haben. Bitte bewirb dich also so schnell wie möglich.",
-      "descriptionByLocale": {
-        "it": "Chi sei\n\nCrea esperienze di shopping positive e trova la soluzione giusta per i nostri clienti. Va bene? Sembra che dovresti continuare a leggere.\n\nLa gente lavora meglio quando sta bene. In IKEA, crediamo che le sfide portino gioia quando si ha divertimento al lavoro e raggiungere obiettivi insieme. Vogliamo che tu ti senta a tuo agio con noi e sia in grado di svilupparti personalmente e professionalmente.\n\nCome lo vedi? Vedi se ti sta bene:\n\n• Crea un'esperienza di shopping positiva e personale per i nostri clienti.\n• Con curiosità e interesse, scoprirete cosa le persone hanno veramente bisogno e aiutarli a trovare la soluzione giusta per la loro casa.\n• Ti avvicini proattivamente alle persone, fai le domande giuste, ascolta attentamente e completa con successo la vendita prima che i nostri clienti lascino IKEA con una buona sensazione.\n• Sei interessato a mobili e arredi per la casa.\n• Hai già esperienza nelle vendite o nel servizio clienti.\n• Sei esperto nell'utilizzo del computer e può familiarizzare rapidamente con nuovi programmi.\n• Lavorate in modo indipendente e avete la gestione del tempo sotto controllo.\n• Si parla tedesco sicuro e la conoscenza dell'inglese è un vantaggio.\n• Siete pronti a lavorare da Mo-Sa sia nei turni iniziali che tardivi.\n• Siete in grado di eseguire il lavoro fisicamente impegnativo.\n\nTu sei responsabile\n\nQuesti compiti vi aspettano:\n\n• Formare attivamente l'esperienza di shopping IKEA.\n•Aggiungi i clienti sui loro acquisti e assicurati la loro soddisfazione.\n• Conoscere l'intera gamma di servizi e offrire ai visitatori.\n• Prendere la responsabilità per la vostra zona commerciale.\n• Lavorare con altri dipartimenti per garantire l'esperienza di shopping generale.\n• Insieme al team logistico garantiscono la disponibilità dei prodotti.\n\nPensi che andrebbe bene?\n\nAbbiamo scritto sopra che vogliamo che i nostri dipendenti stiano bene.\n\nQuesto include dire “grazie”!\n\nIl nostro ringraziamento:\n\n· 28 giorni di vacanza (basato su un'indennità del 100%)\n· 8 settimane di congedo parentale pagato per i padri, 20 settimane di congedo parentale pagato per le madri\n· Vantaggi sociali molto attraenti\n· 15% di sconto sul vostro acquisto – in ogni negozio IKEA\n· Viene con i mezzi pubblici? Paghiamo tra l'85% al 100% dell'abbonamento\n· Parcheggio gratuito\n· Accesso illimitato alla piattaforma di apprendimento LinkedIn\nPasti economici e salutari nella mensa (CHF 4.50 per la carne e CHF 3.50 per i piatti vegi)\n· Bonus per tutti i dipendenti\n\nA IKEA, ci sono molti modi diversi per sviluppare. Incoraggiamo e incoraggiamo i nostri dipendenti a provare diversi compiti, a passare tra funzioni o andare all'estero. Si prega di inviare la vostra applicazione completa on-line ed essere consapevoli che non possiamo prendere in considerazione documenti via e-mail o posta.\n\nSiamo noi.\n\nSono state molte informazioni. Ci piacerebbe sapere di più su di te. Basta cliccare su “Applica ora” e andare. Rivediamo le applicazioni su base continuativa e arrestiamo il processo di applicazione non appena troviamo la persona giusta. Si prega di applicare il prima possibile.",
-        "en": "Who you are\n\nYou create positive shopping experiences and find the right solution for our customers. Sounds good? Sounds like you should keep reading.\n\nPeople work better when they are well. At IKEA, we believe that challenges bring joy when you have fun at work and achieve goals together. We want you to feel comfortable with us and to be able to develop personally and professionally.\n\nHow do you see that? See if this suits you:\n\n• You create a positive and personal shopping experience for our customers.\n• With curiosity and interest, you will find out what people really need and help them find the right solution for their home.\n• You proactively approach people, ask the right questions, listen carefully and successfully complete the sale before our customers leave IKEA with a good feeling.\n• You are interested in furniture and home furnishings.\n• You already have experience in sales or customer service.\n• You are experienced in using the computer and can quickly familiarize yourself with new programs.\n• You work independently and have time management under control.\n• You speak safe German and knowledge of English is an advantage.\n• You are ready to work from Mo-Sa in both early and late shifts.\n• You are able to perform physically demanding work.\n\nYou are responsible for\n\nThese tasks await you:\n\n• Actively shape the IKEA shopping experience.\n•Advise customers on their purchases and ensure their satisfaction.\n• Know the entire range of services and offer them to visitors.\n• Take responsibility for your shopping area.\n•Work with other departments to ensure the overall shopping experience.\n• Together with the logistics team guarantee the availability of the products.\n\nDo you think that would fit?\n\nWe wrote above that we want our employees to be well.\n\nThis includes saying “thank you”!\n\nOur thanks:\n\n· 28 holiday days (based on a 100% allowance)\n· 8 weeks paid parental leave for fathers, 20 weeks paid parental leave for mothers\n· Very attractive social benefits\n· 15% discount on your purchase – in every IKEA store\n· Are you coming with the public transport? We pay between 85% to 100% of the subscription\n· Free parking\n· Unlimited access to the LinkedIn learning platform\nCheap and healthy meals in the canteen (CHF 4.50 for meat and CHF 3.50 for vegi dishes)\n· Bonus payments for all employees\n\nAt IKEA, there are many different ways to develop. We encourage and encourage our employees to try out different tasks, to switch between functions or to go abroad. Please submit your complete application online and be aware that we cannot consider documents by e-mail or post.\n\nThat would be it of us.\n\nThat was a lot of info. We would love to know more about you. Just click on “Apply now” and go. We review applications on an ongoing basis and stop the application process as soon as we find the right person. Please apply as soon as possible.",
-        "de": "Wer du bist\n\nDu schaffst positive Einkaufserlebnisse und findest die passende Lösung für unsere Kunden. Klingt gut? Klingt, als ob du weiterlesen solltest.\n\nMenschen arbeiten besser, wenn es ihnen gut geht. Bei IKEA glauben wir, dass Herausforderungen Freude machen, wenn man Spass bei der Arbeit hat und gemeinsam Ziele erreicht. Wir möchten, dass du dich bei uns wohlfühlst und dich persönlich und beruflich weiterentwickeln kannst.\n\nWie siehst du das? Schau mal, ob das zu dir passt:\n\n• Du schaffst für unsere Kund:innen ein positives und persönliches Einkaufserlebnis.\n• Mit Neugier und Interesse findest du heraus, was Menschen wirklich brauchen, und unterstützt sie dabei, die passende Lösung für ihr Zuhause zu finden.\n• Du gehst proaktiv auf Menschen zu, stellst die richtigen Fragen, hörst aufmerksam zu und schliesst den Verkauf erfolgreich ab, bevor unsere Kund:innen IKEA mit einem guten Gefühl verlassen.\n• Du interessierst dich für Möbel und Wohnungseinrichtung.\n• Du hast bereits Erfahrung im Vertrieb oder Kundenservice.\n• Du bist geübt im Umgang mit dem Computer und kannst dich schnell in neue Programme einarbeiten.\n• Du arbeitest selbstständig und hast das Zeitmanagement im Griff.\n• Du sprichst ein sicheres Deutsch und Englischkenntnisse sind von Vorteil.\n• Du bist bereit von Mo-Sa sowohl in Früh- als auch Spätschichten zu arbeiten.\n• Du bist in der Lage, körperlich anstrengende Arbeiten auszuführen.\n\nDu bist verantwortlich für\n\nDiese Aufgaben erwarten dich:\n\n•Das IKEA-Einkaufserlebnis aktiv mitgestalten.\n•Kund:innen bei ihrem Einkauf beraten und ihre Zufriedenheit sicherstellen.\n•Die gesamte Dienstleistungspalette kennen und den Besucherinnen und Besucher anbieten.\n•Verantwortung über deinen Einkaufsbereich wahrnehmen.\n•Zusammenarbeit mit weiteren Abteilungen, um das gesamte Einkaufserlebnis sicherzustellen.\n•Gemeinsam mit dem Logistik-Team die Verfügbarkeit der Produkte garantieren.\n\nDenkst du, das würde passen?\n\nWir haben oben geschrieben, dass wir möchten, dass es unseren Mitarbeitenden gut geht.\n\nDazu gehört auch “danke” zu sagen!\n\nUnser Dankeschön:\n\n· 28 Ferientage (basierend auf einem 100%-Pensum)\n· 8 Wochen bezahlte Elternzeit für Väter, 20 Wochen bezahlte Elternzeit für Mütter\n· Sehr attraktive Sozialleistungen\n· 15% Personalrabatt auf deinen Einkauf – und das in jedem IKEA Einrichtungshaus\n· Du kommst mit dem ÖV? Wir bezahlen zwischen 85% bis 100% des Abonnements\n· Kostenfreie Parkmöglichkeiten\n· Unlimitierter Zugang zur LinkedIn-Learning-Plattform\n· Günstige und gesunde Mahlzeiten in der Kantine (CHF 4,50 für Fleisch- und CHF 3,50 für Vegi-Gerichte)\n· Bonuszahlungen für alle Mitarbeitenden\n\nBei IKEA gibt es viele unterschiedliche Möglichkeiten sich weiterzuentwickeln. Wir fördern und bestärken unsere Mitarbeitenden darin, verschiedene Aufgaben auszuprobieren, zwischen den Funktionen zu wechseln oder ins Ausland zu gehen. Bitte reiche deine komplette Bewerbung online ein und sei dir bewusst, dass wir Unterlagen per E-Mail oder über die Post nicht berücksichtigen können.\n\nDas wäre es von uns.\n\nDas waren jetzt sehr viele Infos. Wir würden uns freuen, mehr über dich zu erfahren. Klicke doch einfach auf «Jetzt bewerben» und los geht’s. Wir prüfen Bewerbungen laufend und stellen den Bewerbungsprozess ein, sobald wir die richtige Person gefunden haben. Bitte bewirb dich also so schnell wie möglich.",
-        "fr": "Qui vous êtes\n\nVous créez des expériences d'achat positives et trouvez la bonne solution pour nos clients. Ça te va ? On dirait que tu devrais continuer à lire.\n\nLes gens travaillent mieux quand ils vont bien. Chez IKEA, nous croyons que les défis apportent de la joie quand vous vous amusez au travail et atteindre des objectifs ensemble. Nous voulons que vous vous sentiez à l'aise avec nous et que vous puissiez vous développer personnellement et professionnellement.\n\nComment voyez-vous ça ? Voyez si cela vous convient :\n\n• Vous créez une expérience d'achat positive et personnelle pour nos clients.\n• Avec curiosité et intérêt, vous découvrirez ce dont les gens ont vraiment besoin et les aiderez à trouver la bonne solution pour leur maison.\n• Vous approchez proactivement les gens, posez les bonnes questions, écoutez attentivement et réussissez la vente avant que nos clients quittent IKEA avec un bon sentiment.\n• Vous êtes intéressé par le mobilier et l'ameublement de la maison.\n• Vous avez déjà de l'expérience dans les ventes ou le service à la clientèle.\n• Vous êtes expérimenté dans l'utilisation de l'ordinateur et pouvez rapidement vous familiariser avec de nouveaux programmes.\n• Vous travaillez de façon indépendante et avez la gestion du temps sous contrôle.\n• Vous parlez l'allemand sûr et la connaissance de l'anglais est un avantage.\n• Vous êtes prêt à travailler à partir de Mo-Sa à la fois tôt et tard.\n• Vous pouvez effectuer un travail exigeant physiquement.\n\nVous êtes responsable\n\nCes tâches vous attendent :\n\n• Formez activement l'expérience d'achat IKEA.\n•Conseiller les clients sur leurs achats et assurer leur satisfaction.\n• Connaître toute la gamme de services et les offrir aux visiteurs.\n• Prenez la responsabilité de votre zone commerciale.\n•Travailler avec d'autres départements pour assurer l'expérience d'achat globale.\n• Avec l'équipe logistique, garantir la disponibilité des produits.\n\nTu crois que ça irait ?\n\nNous avons écrit plus haut que nous voulons que nos employés soient bien.\n\nCela inclut dire merci!\n\nNous remercions :\n\n· 28 jours de congé (sur la base d'une allocation de 100 %)\n· 8 semaines de congé parental payé pour les pères, 20 semaines de congé parental payé pour les mères\n· Prestations sociales très attractives\n· 15% de réduction sur votre achat – dans chaque magasin IKEA\n· Vous venez avec les transports publics? Nous payons entre 85% et 100% de l'abonnement\n· Parking gratuit\n· Accès illimité à la plateforme d'apprentissage LinkedIn\nRepas pas chers et sains dans la cantine (CHF 4,50 pour la viande et CHF 3,50 pour les plats vegi)\n· Primes versées à tous les employés\n\nChez IKEA, il existe de nombreuses façons de se développer. Nous encourageons et encourageons nos employés à essayer différentes tâches, à changer de fonction ou à partir à l'étranger. Veuillez soumettre votre candidature complète en ligne et être conscient que nous ne pouvons pas considérer les documents par courriel ou par la poste.\n\nCe serait à nous.\n\nC'était beaucoup d'infos. Nous aimerions en savoir plus sur vous. Il suffit de cliquer sur \"Appliquer maintenant\" et aller. Nous examinons les demandes de façon continue et arrêtons le processus de demande dès que nous trouvons la bonne personne. Veuillez postuler dès que possible."
-      },
-      "location": "Lyssach, Bern",
-      "canton": "BE",
-      "url": "https://jobs.ikea.com/en/job/lyssach/mitarbeiter-in-verkauf-beleuchtung-und-aufbewahrung-30/24107/104007779072",
-      "source": "IKEA Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-18T01:45:23.751Z",
-      "addressLocality": "Lyssach",
-      "postalCode": "3421",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Commerciale",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Retail / Furniture",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-30",
-      "postedDate": "2026-11-30",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.ikea.com/en/job/lyssach/mitarbeiter-in-verkauf-beleuchtung-und-aufbewahrung-30/24107/104007779072",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "mitarbeiter-in-verkauf-beleuchtung-und-aufbewahrung-30-ikea-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiter-in-verkauf-beleuchtung-und-aufbewahrung-30-ikea-ch"
-        ],
-        "en": [
-          "mitarbeiter-in-verkauf-beleuchtung-und-aufbewahrung-30-ikea-ch"
-        ],
-        "fr": [
-          "mitarbeiter-in-verkauf-beleuchtung-und-aufbewahrung-30-ikea-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-02T14:52:28.478Z",
-      "salaryMin": 23300,
-      "salaryMax": 35600,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 23300,
-          "maxValue": 35600,
-          "unitText": "YEAR"
-        }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "IKEA",
-        "streetAddress": "Bernstrasse 25",
-        "postalCode": "3421",
-        "addressLocality": "Lyssach",
-        "addressRegion": "BE",
-        "checkedAt": "2026-10-31T20:49:19.010Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Bernstrasse 25",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-28T01:45:23.751Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T01:00:06.021Z"
     },
     {
       "id": "ikea-343b36ed1aac",
@@ -922,13 +826,13 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitarbeiter-in-kundenservice-40-60/24107/104177911504",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.985Z",
+      "crawledAt": "2026-12-19T21:28:58.542Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "sales",
       "contract": "full-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -950,16 +854,16 @@
         ]
       },
       "firstSeenAt": "2026-12-04T21:13:07.125Z",
-      "salaryMin": 37200,
-      "salaryMax": 56400,
+      "salaryMin": 44400,
+      "salaryMax": 68100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 37200,
-          "maxValue": 56400,
+          "minValue": 44400,
+          "maxValue": 68100,
           "unitText": "YEAR"
         }
       },
@@ -976,7 +880,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T01:00:05.985Z",
+      "validThrough": "2027-03-04T21:28:58.542Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1010,13 +914,13 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitarbeiter-in-zweite-chance-markt-50-100/24107/104177911552",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.983Z",
+      "crawledAt": "2026-12-19T21:28:58.541Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "sales",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -1044,16 +948,16 @@
         ]
       },
       "firstSeenAt": "2026-12-04T21:13:07.120Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 74000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 74000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -1070,7 +974,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T01:00:05.983Z",
+      "validThrough": "2027-03-04T21:28:58.541Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1104,13 +1008,13 @@
       "url": "https://jobs.ikea.com/en/job/lucerne/haustechniker-in-betriebselektriker-in-unit-facility-management-spezialist-in-100/24107/101074405664",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.982Z",
+      "crawledAt": "2026-12-19T21:28:58.540Z",
       "addressLocality": "Rothenburg",
       "postalCode": "6023",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -1138,16 +1042,16 @@
         ]
       },
       "firstSeenAt": "2026-11-24T21:13:34.167Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 78500,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 78500,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
@@ -1164,15 +1068,15 @@
       },
       "streetAddress": "Wahligenstrasse 6",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-22T01:00:05.982Z",
+      "validThrough": "2027-02-22T21:28:58.540Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ikea-ceca58db351d",
       "slug": "fulfilment-operations-capo-squadra-100-ikea-spreitenbach-aargau",
       "slugByLocale": {
-        "en": "fulfilment-operations-team-leader-100-ikea-ch",
         "it": "fulfilment-operations-capo-squadra-100-ikea-spreitenbach-aargau",
+        "en": "fulfilment-operations-team-leader-100-ikea-ch",
         "de": "leiter-des-betriebsfuhrungsteams-100-ikea-spreitenbach-aargau",
         "fr": "chef-d-equipe-des-operations-d-execution-100-ikea-spreitenbach-aargau"
       },
@@ -1181,8 +1085,8 @@
       "companyDomain": "ikea.ch",
       "title": "Fulfilment Operations Team Leader, 100%",
       "titleByLocale": {
-        "en": "Fulfilment Operations Team Leader, 100%",
         "it": "Fulfilment Operations Capo squadra, 100%",
+        "en": "Fulfilment Operations Team Leader, 100%",
         "de": "Teamleitung Fulfillment Operations, 100%",
         "fr": "Chef d’équipe des opérations de traitement des commandes, 100%"
       },
@@ -1198,7 +1102,7 @@
       "url": "https://jobs.ikea.com/en/job/itingen/fulfilment-operations-team-leader-100/24107/104381936208",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:00:05.980Z",
+      "crawledAt": "2026-12-19T21:28:58.538Z",
       "addressLocality": "Itingen",
       "postalCode": "4452",
       "addressRegion": "BL",
@@ -1217,14 +1121,15 @@
       "applyUrl": "https://jobs.ikea.com/en/job/itingen/fulfilment-operations-team-leader-100/24107/104381936208",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "fulfilment-operations-team-leader-100-ikea-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "fulfilment-operations-team-leader-100-ikea-ch"
         ]
       },
-      "previousSlugs": [
-        "fulfilment-operations-team-leader-100-ikea-ch"
-      ],
+      "firstSeenAt": "2026-10-20T21:18:43.692Z",
       "salaryMin": 69500,
       "salaryMax": 93500,
       "salarySource": "estimated",
@@ -1240,9 +1145,8 @@
       },
       "streetAddress": "Itingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T01:00:05.980Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-20T21:18:43.692Z"
+      "validThrough": "2027-03-09T21:28:58.538Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ikea-7d19e3dadc99",
@@ -1275,13 +1179,13 @@
       "url": "https://jobs.ikea.com/en/job/lucerne/mitarbeiter-in-bereich-kasse-und-kinderparadies-60/24107/104381950624",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.978Z",
+      "crawledAt": "2026-12-19T21:28:58.536Z",
       "addressLocality": "Rothenburg",
       "postalCode": "6023",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "sales",
       "contract": "full-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -1310,16 +1214,16 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:45:23.734Z",
-      "salaryMin": 41700,
-      "salaryMax": 63600,
+      "salaryMin": 47400,
+      "salaryMax": 72900,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41700,
-          "maxValue": 63600,
+          "minValue": 47400,
+          "maxValue": 72900,
           "unitText": "YEAR"
         }
       },
@@ -1336,7 +1240,7 @@
       },
       "streetAddress": "Wahligenstrasse 6",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T01:00:05.978Z",
+      "validThrough": "2027-03-09T21:28:58.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1370,7 +1274,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitarbeiter-in-verkauf-selbstbedienungshalle-100/24107/104433180576",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.977Z",
+      "crawledAt": "2026-12-19T21:28:58.535Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1425,7 +1329,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-10T01:00:05.977Z",
+      "validThrough": "2027-03-10T21:28:58.535Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1459,7 +1363,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitarbeiter-in-verkauf-allrounder-in-80-100/24107/103692160672",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.975Z",
+      "crawledAt": "2026-12-19T21:28:58.533Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1524,7 +1428,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-21T01:00:05.975Z",
+      "validThrough": "2027-02-21T21:28:58.533Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1558,7 +1462,7 @@
       "url": "https://jobs.ikea.com/en/job/lyssach/mitarbeiter-in-verkauf-schlafzimmerabteilung-100/24107/99766122032",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.974Z",
+      "crawledAt": "2026-12-19T21:28:58.532Z",
       "addressLocality": "Lyssach",
       "postalCode": "3421",
       "addressRegion": "BE",
@@ -1612,7 +1516,7 @@
       },
       "streetAddress": "Bernstrasse 25",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-24T01:00:05.974Z",
+      "validThrough": "2027-02-24T21:28:58.532Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1646,7 +1550,7 @@
       "url": "https://jobs.ikea.com/en/job/vernier/collaborateur-trice-logistique-70/24107/104619156512",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:00:05.973Z",
+      "crawledAt": "2026-12-19T21:28:58.531Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "addressRegion": "GE",
@@ -1665,6 +1569,9 @@
       "applyUrl": "https://jobs.ikea.com/en/job/vernier/collaborateur-trice-logistique-70/24107/104619156512",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "collaborateur-trice-logistique-70-ikea-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "collaborateur-trice-logistique-70-ikea-ch"
@@ -1676,9 +1583,6 @@
           "collaborateur-trice-logistique-70-ikea-ch"
         ]
       },
-      "previousSlugs": [
-        "collaborateur-trice-logistique-70-ikea-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:45:23.708Z",
       "salaryMin": 42400,
@@ -1707,7 +1611,7 @@
       },
       "streetAddress": "route de Vernier 156",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T01:00:05.973Z",
+      "validThrough": "2027-03-15T21:28:58.531Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1741,7 +1645,7 @@
       "url": "https://jobs.ikea.com/en/job/dietlikon-dietlikon-dorf/mitarbeiter-in-verkauf-teppiche-60/24107/103381679104",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.971Z",
+      "crawledAt": "2026-12-19T21:28:58.529Z",
       "addressLocality": "Dietlikon",
       "postalCode": "8305",
       "addressRegion": "ZH",
@@ -1786,7 +1690,7 @@
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T01:00:05.971Z",
+      "validThrough": "2027-02-14T21:28:58.529Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1820,7 +1724,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitarbeiter-in-kuchenplanung-and-verkauf-80/24107/103212481456",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.969Z",
+      "crawledAt": "2026-12-19T21:28:58.526Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1882,7 +1786,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T01:00:05.969Z",
+      "validThrough": "2027-02-10T21:28:58.526Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1916,13 +1820,13 @@
       "url": "https://jobs.ikea.com/en/job/riddes/unit-people-planning-specialist-60/24107/102032359248",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:00:05.968Z",
+      "crawledAt": "2026-12-19T21:28:58.525Z",
       "addressLocality": "Riddes",
       "postalCode": "1908",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "admin",
       "contract": "full-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -1970,7 +1874,7 @@
       },
       "streetAddress": "Zone commerciale des Babioux 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-11T01:00:05.968Z",
+      "validThrough": "2027-02-11T21:28:58.525Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2004,13 +1908,13 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitarbeiter-in-bereich-kasse-30/24107/103251716352",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.966Z",
+      "crawledAt": "2026-12-19T21:28:58.523Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "sales",
       "contract": "full-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -2033,16 +1937,16 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-13T21:20:02.405Z",
-      "salaryMin": 18600,
-      "salaryMax": 28200,
+      "salaryMin": 22200,
+      "salaryMax": 34100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 18600,
-          "maxValue": 28200,
+          "minValue": 22200,
+          "maxValue": 34100,
           "unitText": "YEAR"
         }
       },
@@ -2059,7 +1963,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T01:00:05.966Z",
+      "validThrough": "2027-03-15T21:28:58.523Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2093,7 +1997,7 @@
       "url": "https://jobs.ikea.com/en/job/dietlikon-dietlikon-dorf/mitabeiter-in-logistik-picking-60-befristet-bis-30-06-2027/24107/104661247040",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.964Z",
+      "crawledAt": "2026-12-19T21:28:58.521Z",
       "addressLocality": "Dietlikon",
       "postalCode": "8305",
       "addressRegion": "ZH",
@@ -2143,7 +2047,7 @@
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T01:00:05.964Z",
+      "validThrough": "2027-01-30T21:28:58.521Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2177,7 +2081,7 @@
       "url": "https://jobs.ikea.com/en/job/dietlikon-dietlikon-dorf/mitabeiter-in-logistik-auffullteam-50/24107/103932700448",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.962Z",
+      "crawledAt": "2026-12-19T21:28:58.520Z",
       "addressLocality": "Dietlikon",
       "postalCode": "8305",
       "addressRegion": "ZH",
@@ -2221,7 +2125,7 @@
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T01:00:05.962Z",
+      "validThrough": "2027-03-16T21:28:58.520Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2255,7 +2159,7 @@
       "url": "https://jobs.ikea.com/en/job/lyssach/mitarbeiter-in-verkauf-wohnzimmer-und-buroabteilung-60/24107/101745775344",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.960Z",
+      "crawledAt": "2026-12-19T21:28:58.518Z",
       "addressLocality": "Lyssach",
       "postalCode": "3421",
       "addressRegion": "BE",
@@ -2309,7 +2213,7 @@
       },
       "streetAddress": "Bernstrasse 25",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-01T01:00:05.960Z",
+      "validThrough": "2027-03-01T21:28:58.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2343,7 +2247,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitabeiter-in-logistik-befristet-01-01-30-06-2027-100/24107/104113527584",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.957Z",
+      "crawledAt": "2026-12-19T21:28:58.515Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -2403,7 +2307,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T01:00:05.957Z",
+      "validThrough": "2027-03-03T21:28:58.515Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2437,7 +2341,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitarbeiter-in-verkauf-wohnzimmerabteilung-20-60/24107/103251714704",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.956Z",
+      "crawledAt": "2026-12-19T21:28:58.514Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -2498,7 +2402,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T01:00:05.956Z",
+      "validThrough": "2027-03-16T21:28:58.514Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2532,13 +2436,13 @@
       "url": "https://jobs.ikea.com/en/job/aubonne/collaborateur-trice-service-clientele-80/24107/102617715744",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:00:05.954Z",
+      "crawledAt": "2026-12-19T21:28:58.512Z",
       "addressLocality": "Aubonne",
       "postalCode": "1170",
       "addressRegion": "VD",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "sales",
       "contract": "full-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -2560,22 +2464,22 @@
         ]
       },
       "firstSeenAt": "2026-10-30T09:23:38.076Z",
-      "salaryMin": 48400,
-      "salaryMax": 73200,
+      "salaryMin": 57600,
+      "salaryMax": 88800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48400,
-          "maxValue": 73200,
+          "minValue": 57600,
+          "maxValue": 88800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T01:00:05.954Z",
+      "validThrough": "2027-03-17T21:28:58.512Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2609,13 +2513,13 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/country-business-analyst/24107/104735486544",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:00:05.950Z",
+      "crawledAt": "2026-12-19T21:28:58.509Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "full-time",
       "employmentType": "TEMPORARY",
       "experienceLevel": "mid",
@@ -2628,8 +2532,9 @@
       "applyUrl": "https://jobs.ikea.com/en/job/spreitenbach/country-business-analyst/24107/104735486544",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-18T01:45:23.648Z",
+      "previousSlugs": [
+        "country-business-analyst-ikea-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "country-business-analyst-ikea-ch"
@@ -2641,19 +2546,18 @@
           "country-business-analyst-ikea-ch"
         ]
       },
-      "previousSlugs": [
-        "country-business-analyst-ikea-ch"
-      ],
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-18T01:45:23.648Z",
+      "salaryMin": 64500,
+      "salaryMax": 110000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 64500,
+          "maxValue": 110000,
           "unitText": "YEAR"
         }
       },
@@ -2670,7 +2574,91 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T01:00:05.950Z",
+      "validThrough": "2027-01-31T21:28:58.509Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ikea-7adff37e8e79",
+      "slug": "specialista-in-manutenzione-aziendale-generalista-di-workplace-operations-ikea-basel-pratteln-kanton-basel-landschaft",
+      "slugByLocale": {
+        "it": "specialista-in-manutenzione-aziendale-generalista-di-workplace-operations-ikea-basel-pratteln-kanton-basel-landschaft",
+        "en": "facility-maintenance-specialist-workplace-operations-generalist-ikea-basel-pratteln-kanton-basel-landschaft",
+        "de": "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch",
+        "fr": "specialiste-de-la-maintenance-d-exploitation-generaliste-des-operations-en-milieu-de-travail-ikea-basel-pratteln-kanton"
+      },
+      "company": "IKEA",
+      "companyKey": "ikea",
+      "companyDomain": "ikea.ch",
+      "title": "Fachperson in Betriebsunterhalt/Workplace Operations Generalist",
+      "titleByLocale": {
+        "it": "Specialista in manutenzione aziendale/Generalista di Workplace Operations",
+        "en": "Facility Maintenance Specialist/Workplace Operations Generalist",
+        "de": "Fachperson in Betriebsunterhalt/Workplace Operations Generalist",
+        "fr": "Spécialiste de la maintenance d’exploitation / généraliste des opérations en milieu de travail"
+      },
+      "description": "Deine Aufgaben\n In dieser Rolle hilfst du uns, einen sicheren, zuverlässigen, gut unterhaltenen und inspirierenden Arbeitsplatz für unsere Mitarbeitenden und Besucherinnen und Besucher in Pratteln zu gewährleisten.\n Dabei verbindest du praktische Aufgaben im Gebäudeunterhalt mit einem breiteren Workplace-Operations-Auftrag.\n\n• Gebäude, Arbeitsplatzeinrichtungen und technische Anlagen kontrollieren und frühzeitig Unterhaltsbedarf erkennen.\n\n• Kleinere Reparatur- und Instandhaltungsarbeiten innerhalb deines Fachbereichs selbstständig ausführen.\n\n• Bei der Kontrolle und dem einfachen Unterhalt haustechnischer Anlagen wie Heizung, Lüftung, Sanitäranlagen, Beleuchtung, Türen und Zutrittssystemen unterstützen und bei Bedarf qualifizierte Fachpersonen beiziehen.\n\n• Du koordinierst, begleitest und kontrollierst externe Handwerksbetriebe, Techniker und Servicepartner.\n\n• Die präventive Instandhaltung sicherstellen und dafür sorgen, dass erkannte Mängel dokumentiert, weiterverfolgt und behoben werden.\n\n• Betriebseinrichtungen, Werkzeuge und andere Assets in einem guten und sicheren Zustand halten.\n\n• Safety & Security am Standort gemäss den Schweizer gesetzlichen Vorgaben und den Anforderungen von Inter IKEA sicherstellen.\n\n• Du trägst zu Reparaturen, Umbauten, Arbeitsplatzanpassungen und Workplace-Development-Projekten bei.\n\n• Lieferanten und Bestellungen verwalten.\n\n• Bei Bedarf praktische Workplace-Operations-Aufgaben übernehmen, wie Warenannahme, Lieferungen, Zutrittsmanagement oder die Bereitstellung von Arbeitsplatzmaterial.\n\nQualification\n Wer du bist\n Du sorgst gerne dafür, dass ein Arbeitsplatz einfach funktioniert.\n Du bist eine praktische, serviceorientierte Persönlichkeit, die gerne nahe am täglichen Betrieb arbeitet. Du erkennst, wenn etwas Aufmerksamkeit braucht, übernimmst Verantwortung und suchst nach einer guten Lösung. Mal kontrollierst du eine technische Anlage oder führst eine kleinere Reparatur aus, mal koordinierst du einen externen Servicepartner oder unterstützt Mitarbeitende bei einem praktischen Anliegen rund um den Arbeitsplatz.\n Du arbeitest gerne selbstständig, bist aber überzeugt, dass wir gemeinsam die besten Lösungen finden.\n Du bringst mit:\n\n• Eine abgeschlossene Berufsausbildung als Fachmann/Fachfrau Betriebsunterhalt EFZ, vorzugsweise mit Schwerpunkt Hausdienst, oder eine vergleichbare technische Ausbildung.\n\n• 5 Jahre praktische Erfahrung im Gebäudeunterhalt, Facility Management oder in einem vergleichbaren Umfeld.\n\n• Ein gutes technisches Verständnis für Gebäude und haustechnische Anlagen.\n\n• Eine strukturierte Arbeitsweise und die Fähigkeit, verschiedene operative Aufgaben zu planen und zu priorisieren.\n\n• Ein ausgeprägtes Sicherheitsbewusstsein und einen verantwortungsvollen Umgang mit Vorschriften, Standards und Arbeitsabläufen.\n\n• Sicherheit im Umgang mit externen Lieferanten, Handwerkern und Servicepartnern.\n\n• Freude daran, Mitarbeitende bei ihren täglichen Bedürfnissen am Arbeitsplatz zu unterstützen.\n\n• Gute Kommunikations- und Teamfähigkeit.\n\n• Einen sicheren Umgang mit digitalen Arbeitsmitteln für Dokumentation, Koordination und Nachverfolgung.\n\n• Gute Englischkenntnisse.\n\nMore Information\n Join Our Team at IKEA Supply AG!\n IKEA Supply AG is an office-based organization, managing the logistics and supply chains that bring IKEA products to millions. We're not a store – we're the team behind the scenes. If you're inspired to contribute to this global impact, we’d love to hear from you!\n Du bist an an einer Vollzeitbeschäftigung in Pratteln in einem multikulturellen, vielfältigen Umfeld interessiert? Dann freuen wir uns auf deine Online-Bewerbung (Motivationsschreiben und Lebenslauf) bis zum 15. Januar 2027 .\n Für weitere Informationen über die Stelle wende dich bitte an Grazia.filippi@inter.ikea.com, oder den Einstellungsprozess an: Anglae.milanczyk22@inter.ikea.com.",
+      "descriptionByLocale": {
+        "it": "Deine Aufgaben\nIn dieser Rolle hilfst du uns, einen sicheren, zuverlässigen, gut unterhaltenen und inspirierenden Arbeitsplatz für unsere Mitarbeitenden und Besucherinnen und Besucher in Pratteln zu gewährleisten.\nDabei verbindest du praktische Aufgaben im Gebäudeunterhalt mit einem breiteren Workplace-Operations-Auftrag.\n\n• Gebäude, Arbeitsplatzeinrichtungen und technische Anlagen kontrollieren und frühzeitig Unterhaltsbedarf erkennen.\n\n• Kleinere Reparatur- und Instandhaltungsarbeiten innerhalb deines Fachbereichs selbstständig ausführen.\n\n• Bei der Kontrolle und dem einfachen Unterhalt haustechnischer Anlagen wie Heizung, Lüftung, Sanitäranlagen, Beleuchtung, Türen und Zutrittssystemen unterstützen und bei Bedarf qualifizierte Fachpersonen beiziehen.\n\n• Du koordinierst, begleitest und kontrollierst externe Handwerksbetriebe, Techniker und Servicepartner.\n\n• Die präventive Instandhaltung sicherstellen und dafür sorgen, dass erkannte Mängel dokumentiert, weiterverfolgt und behoben werden.\n\n• Betriebseinrichtungen, Werkzeuge und andere Assets in einem guten und sicheren Zustand halten.\n\n• Safety & Security am Standort gemäss den Schweizer gesetzlichen Vorgaben und den Anforderungen von Inter IKEA sicherstellen.\n\n• Du trägst zu Reparaturen, Umbauten, Arbeitsplatzanpassungen und Workplace-Development-Projekten bei.\n\n• Lieferanten und Bestellungen verwalten.\n\n• Bei Bedarf praktische Workplace-Operations-Aufgaben übernehmen, wie Warenannahme, Lieferungen, Zutrittsmanagement oder die Bereitstellung von Arbeitsplatzmaterial.\n\nQualification\nWer du bist\nDu sorgst gerne dafür, dass ein Arbeitsplatz einfach funktioniert.\nDu bist eine praktische, serviceorientierte Persönlichkeit, die gerne nahe am täglichen Betrieb arbeitet. Du erkennst, wenn etwas Aufmerksamkeit braucht, übernimmst Verantwortung und suchst nach einer guten Lösung. Mal kontrollierst du eine technische Anlage oder führst eine kleinere Reparatur aus, mal koordinierst du einen externen Servicepartner oder unterstützt Mitarbeitende bei einem praktischen Anliegen rund um den Arbeitsplatz.\nDu arbeitest gerne selbstständig, bist aber überzeugt, dass wir gemeinsam die besten Lösungen finden.\nDu bringst mit:\n\n• Eine abgeschlossene Berufsausbildung als Fachmann/Fachfrau Betriebsunterhalt EFZ, vorzugsweise mit Schwerpunkt Hausdienst, oder eine vergleichbare technische Ausbildung.\n\n• 5 Jahre praktische Erfahrung im Gebäudeunterhalt, Facility Management oder in einem vergleichbaren Umfeld.\n\n• Ein gutes technisches Verständnis für Gebäude und haustechnische Anlagen.\n\n• Eine strukturierte Arbeitsweise und die Fähigkeit, verschiedene operative Aufgaben zu planen und zu priorisieren.\n\n• Ein ausgeprägtes Sicherheitsbewusstsein und einen verantwortungsvollen Umgang mit Vorschriften, Standards und Arbeitsabläufen.\n\n• Sicherheit im Umgang mit externen Lieferanten, Handwerkern und Servicepartnern.\n\n• Freude daran, Mitarbeitende bei ihren täglichen Bedürfnissen am Arbeitsplatz zu unterstützen.\n\n• Gute Kommunikations- und Teamfähigkeit.\n\n• Einen sicheren Umgang mit digitalen Arbeitsmitteln für Dokumentation, Koordination und Nachverfolgung.\n\n• Gute Englischkenntnisse.\n\nMore Information\nJoin Our Team at IKEA Supply AG!\nIKEA Supply AG is an office-based organization, managing the logistics and supply chains that bring IKEA products to millions. We're not a store – we're the team behind the scenes. If you're inspired to contribute to this global impact, we’d love to hear from you!\nDu bist an an einer Vollzeitbeschäftigung in Pratteln in einem multikulturellen, vielfältigen Umfeld interessiert? Dann freuen wir uns auf deine Online-Bewerbung (Motivationsschreiben und Lebenslauf) bis zum 15. Januar 2027 .\nFür weitere Informationen über die Stelle wende dich bitte an Grazia.filippi@inter.ikea.com, oder den Einstellungsprozess an: Anglae.milanczyk22@inter.ikea.com.",
+        "en": "Deine Aufgaben\nIn dieser Rolle hilfst du uns, einen sicheren, zuverlässigen, gut unterhaltenen und inspirierenden Arbeitsplatz für unsere Mitarbeitenden und Besucherinnen und Besucher in Pratteln zu gewährleisten.\nDabei verbindest du praktische Aufgaben im Gebäudeunterhalt mit einem breiteren Workplace-Operations-Auftrag.\n\n• Gebäude, Arbeitsplatzeinrichtungen und technische Anlagen kontrollieren und frühzeitig Unterhaltsbedarf erkennen.\n\n• Kleinere Reparatur- und Instandhaltungsarbeiten innerhalb deines Fachbereichs selbstständig ausführen.\n\n• Bei der Kontrolle und dem einfachen Unterhalt haustechnischer Anlagen wie Heizung, Lüftung, Sanitäranlagen, Beleuchtung, Türen und Zutrittssystemen unterstützen und bei Bedarf qualifizierte Fachpersonen beiziehen.\n\n• Du koordinierst, begleitest und kontrollierst externe Handwerksbetriebe, Techniker und Servicepartner.\n\n• Die präventive Instandhaltung sicherstellen und dafür sorgen, dass erkannte Mängel dokumentiert, weiterverfolgt und behoben werden.\n\n• Betriebseinrichtungen, Werkzeuge und andere Assets in einem guten und sicheren Zustand halten.\n\n• Safety & Security am Standort gemäss den Schweizer gesetzlichen Vorgaben und den Anforderungen von Inter IKEA sicherstellen.\n\n• Du trägst zu Reparaturen, Umbauten, Arbeitsplatzanpassungen und Workplace-Development-Projekten bei.\n\n• Lieferanten und Bestellungen verwalten.\n\n• Bei Bedarf praktische Workplace-Operations-Aufgaben übernehmen, wie Warenannahme, Lieferungen, Zutrittsmanagement oder die Bereitstellung von Arbeitsplatzmaterial.\n\nQualification\nWer du bist\nDu sorgst gerne dafür, dass ein Arbeitsplatz einfach funktioniert.\nDu bist eine praktische, serviceorientierte Persönlichkeit, die gerne nahe am täglichen Betrieb arbeitet. Du erkennst, wenn etwas Aufmerksamkeit braucht, übernimmst Verantwortung und suchst nach einer guten Lösung. Mal kontrollierst du eine technische Anlage oder führst eine kleinere Reparatur aus, mal koordinierst du einen externen Servicepartner oder unterstützt Mitarbeitende bei einem praktischen Anliegen rund um den Arbeitsplatz.\nDu arbeitest gerne selbstständig, bist aber überzeugt, dass wir gemeinsam die besten Lösungen finden.\nDu bringst mit:\n\n• Eine abgeschlossene Berufsausbildung als Fachmann/Fachfrau Betriebsunterhalt EFZ, vorzugsweise mit Schwerpunkt Hausdienst, oder eine vergleichbare technische Ausbildung.\n\n• 5 Jahre praktische Erfahrung im Gebäudeunterhalt, Facility Management oder in einem vergleichbaren Umfeld.\n\n• Ein gutes technisches Verständnis für Gebäude und haustechnische Anlagen.\n\n• Eine strukturierte Arbeitsweise und die Fähigkeit, verschiedene operative Aufgaben zu planen und zu priorisieren.\n\n• Ein ausgeprägtes Sicherheitsbewusstsein und einen verantwortungsvollen Umgang mit Vorschriften, Standards und Arbeitsabläufen.\n\n• Sicherheit im Umgang mit externen Lieferanten, Handwerkern und Servicepartnern.\n\n• Freude daran, Mitarbeitende bei ihren täglichen Bedürfnissen am Arbeitsplatz zu unterstützen.\n\n• Gute Kommunikations- und Teamfähigkeit.\n\n• Einen sicheren Umgang mit digitalen Arbeitsmitteln für Dokumentation, Koordination und Nachverfolgung.\n\n• Gute Englischkenntnisse.\n\nMore Information\nJoin Our Team at IKEA Supply AG!\nIKEA Supply AG is an office-based organization, managing the logistics and supply chains that bring IKEA products to millions. We're not a store – we're the team behind the scenes. If you're inspired to contribute to this global impact, we’d love to hear from you!\nDu bist an an einer Vollzeitbeschäftigung in Pratteln in einem multikulturellen, vielfältigen Umfeld interessiert? Dann freuen wir uns auf deine Online-Bewerbung (Motivationsschreiben und Lebenslauf) bis zum 15. Januar 2027 .\nFür weitere Informationen über die Stelle wende dich bitte an Grazia.filippi@inter.ikea.com, oder den Einstellungsprozess an: Anglae.milanczyk22@inter.ikea.com.",
+        "de": "Deine Aufgaben\nIn dieser Rolle hilfst du uns, einen sicheren, zuverlässigen, gut unterhaltenen und inspirierenden Arbeitsplatz für unsere Mitarbeitenden und Besucherinnen und Besucher in Pratteln zu gewährleisten.\nDabei verbindest du praktische Aufgaben im Gebäudeunterhalt mit einem breiteren Workplace-Operations-Auftrag.\n\n• Gebäude, Arbeitsplatzeinrichtungen und technische Anlagen kontrollieren und frühzeitig Unterhaltsbedarf erkennen.\n\n• Kleinere Reparatur- und Instandhaltungsarbeiten innerhalb deines Fachbereichs selbstständig ausführen.\n\n• Bei der Kontrolle und dem einfachen Unterhalt haustechnischer Anlagen wie Heizung, Lüftung, Sanitäranlagen, Beleuchtung, Türen und Zutrittssystemen unterstützen und bei Bedarf qualifizierte Fachpersonen beiziehen.\n\n• Du koordinierst, begleitest und kontrollierst externe Handwerksbetriebe, Techniker und Servicepartner.\n\n• Die präventive Instandhaltung sicherstellen und dafür sorgen, dass erkannte Mängel dokumentiert, weiterverfolgt und behoben werden.\n\n• Betriebseinrichtungen, Werkzeuge und andere Assets in einem guten und sicheren Zustand halten.\n\n• Safety & Security am Standort gemäss den Schweizer gesetzlichen Vorgaben und den Anforderungen von Inter IKEA sicherstellen.\n\n• Du trägst zu Reparaturen, Umbauten, Arbeitsplatzanpassungen und Workplace-Development-Projekten bei.\n\n• Lieferanten und Bestellungen verwalten.\n\n• Bei Bedarf praktische Workplace-Operations-Aufgaben übernehmen, wie Warenannahme, Lieferungen, Zutrittsmanagement oder die Bereitstellung von Arbeitsplatzmaterial.\n\nQualification\nWer du bist\nDu sorgst gerne dafür, dass ein Arbeitsplatz einfach funktioniert.\nDu bist eine praktische, serviceorientierte Persönlichkeit, die gerne nahe am täglichen Betrieb arbeitet. Du erkennst, wenn etwas Aufmerksamkeit braucht, übernimmst Verantwortung und suchst nach einer guten Lösung. Mal kontrollierst du eine technische Anlage oder führst eine kleinere Reparatur aus, mal koordinierst du einen externen Servicepartner oder unterstützt Mitarbeitende bei einem praktischen Anliegen rund um den Arbeitsplatz.\nDu arbeitest gerne selbstständig, bist aber überzeugt, dass wir gemeinsam die besten Lösungen finden.\nDu bringst mit:\n\n• Eine abgeschlossene Berufsausbildung als Fachmann/Fachfrau Betriebsunterhalt EFZ, vorzugsweise mit Schwerpunkt Hausdienst, oder eine vergleichbare technische Ausbildung.\n\n• 5 Jahre praktische Erfahrung im Gebäudeunterhalt, Facility Management oder in einem vergleichbaren Umfeld.\n\n• Ein gutes technisches Verständnis für Gebäude und haustechnische Anlagen.\n\n• Eine strukturierte Arbeitsweise und die Fähigkeit, verschiedene operative Aufgaben zu planen und zu priorisieren.\n\n• Ein ausgeprägtes Sicherheitsbewusstsein und einen verantwortungsvollen Umgang mit Vorschriften, Standards und Arbeitsabläufen.\n\n• Sicherheit im Umgang mit externen Lieferanten, Handwerkern und Servicepartnern.\n\n• Freude daran, Mitarbeitende bei ihren täglichen Bedürfnissen am Arbeitsplatz zu unterstützen.\n\n• Gute Kommunikations- und Teamfähigkeit.\n\n• Einen sicheren Umgang mit digitalen Arbeitsmitteln für Dokumentation, Koordination und Nachverfolgung.\n\n• Gute Englischkenntnisse.\n\nMore Information\nJoin Our Team at IKEA Supply AG!\nIKEA Supply AG is an office-based organization, managing the logistics and supply chains that bring IKEA products to millions. We're not a store – we're the team behind the scenes. If you're inspired to contribute to this global impact, we’d love to hear from you!\nDu bist an an einer Vollzeitbeschäftigung in Pratteln in einem multikulturellen, vielfältigen Umfeld interessiert? Dann freuen wir uns auf deine Online-Bewerbung (Motivationsschreiben und Lebenslauf) bis zum 15. Januar 2027 .\nFür weitere Informationen über die Stelle wende dich bitte an Grazia.filippi@inter.ikea.com, oder den Einstellungsprozess an: Anglae.milanczyk22@inter.ikea.com.",
+        "fr": "Deine Aufgaben\nIn dieser Rolle hilfst du uns, einen sicheren, zuverlässigen, gut unterhaltenen und inspirierenden Arbeitsplatz für unsere Mitarbeitenden und Besucherinnen und Besucher in Pratteln zu gewährleisten.\nDabei verbindest du praktische Aufgaben im Gebäudeunterhalt mit einem breiteren Workplace-Operations-Auftrag.\n\n• Gebäude, Arbeitsplatzeinrichtungen und technische Anlagen kontrollieren und frühzeitig Unterhaltsbedarf erkennen.\n\n• Kleinere Reparatur- und Instandhaltungsarbeiten innerhalb deines Fachbereichs selbstständig ausführen.\n\n• Bei der Kontrolle und dem einfachen Unterhalt haustechnischer Anlagen wie Heizung, Lüftung, Sanitäranlagen, Beleuchtung, Türen und Zutrittssystemen unterstützen und bei Bedarf qualifizierte Fachpersonen beiziehen.\n\n• Du koordinierst, begleitest und kontrollierst externe Handwerksbetriebe, Techniker und Servicepartner.\n\n• Die präventive Instandhaltung sicherstellen und dafür sorgen, dass erkannte Mängel dokumentiert, weiterverfolgt und behoben werden.\n\n• Betriebseinrichtungen, Werkzeuge und andere Assets in einem guten und sicheren Zustand halten.\n\n• Safety & Security am Standort gemäss den Schweizer gesetzlichen Vorgaben und den Anforderungen von Inter IKEA sicherstellen.\n\n• Du trägst zu Reparaturen, Umbauten, Arbeitsplatzanpassungen und Workplace-Development-Projekten bei.\n\n• Lieferanten und Bestellungen verwalten.\n\n• Bei Bedarf praktische Workplace-Operations-Aufgaben übernehmen, wie Warenannahme, Lieferungen, Zutrittsmanagement oder die Bereitstellung von Arbeitsplatzmaterial.\n\nQualification\nWer du bist\nDu sorgst gerne dafür, dass ein Arbeitsplatz einfach funktioniert.\nDu bist eine praktische, serviceorientierte Persönlichkeit, die gerne nahe am täglichen Betrieb arbeitet. Du erkennst, wenn etwas Aufmerksamkeit braucht, übernimmst Verantwortung und suchst nach einer guten Lösung. Mal kontrollierst du eine technische Anlage oder führst eine kleinere Reparatur aus, mal koordinierst du einen externen Servicepartner oder unterstützt Mitarbeitende bei einem praktischen Anliegen rund um den Arbeitsplatz.\nDu arbeitest gerne selbstständig, bist aber überzeugt, dass wir gemeinsam die besten Lösungen finden.\nDu bringst mit:\n\n• Eine abgeschlossene Berufsausbildung als Fachmann/Fachfrau Betriebsunterhalt EFZ, vorzugsweise mit Schwerpunkt Hausdienst, oder eine vergleichbare technische Ausbildung.\n\n• 5 Jahre praktische Erfahrung im Gebäudeunterhalt, Facility Management oder in einem vergleichbaren Umfeld.\n\n• Ein gutes technisches Verständnis für Gebäude und haustechnische Anlagen.\n\n• Eine strukturierte Arbeitsweise und die Fähigkeit, verschiedene operative Aufgaben zu planen und zu priorisieren.\n\n• Ein ausgeprägtes Sicherheitsbewusstsein und einen verantwortungsvollen Umgang mit Vorschriften, Standards und Arbeitsabläufen.\n\n• Sicherheit im Umgang mit externen Lieferanten, Handwerkern und Servicepartnern.\n\n• Freude daran, Mitarbeitende bei ihren täglichen Bedürfnissen am Arbeitsplatz zu unterstützen.\n\n• Gute Kommunikations- und Teamfähigkeit.\n\n• Einen sicheren Umgang mit digitalen Arbeitsmitteln für Dokumentation, Koordination und Nachverfolgung.\n\n• Gute Englischkenntnisse.\n\nMore Information\nJoin Our Team at IKEA Supply AG!\nIKEA Supply AG is an office-based organization, managing the logistics and supply chains that bring IKEA products to millions. We're not a store – we're the team behind the scenes. If you're inspired to contribute to this global impact, we’d love to hear from you!\nDu bist an an einer Vollzeitbeschäftigung in Pratteln in einem multikulturellen, vielfältigen Umfeld interessiert? Dann freuen wir uns auf deine Online-Bewerbung (Motivationsschreiben und Lebenslauf) bis zum 15. Januar 2027 .\nFür weitere Informationen über die Stelle wende dich bitte an Grazia.filippi@inter.ikea.com, oder den Einstellungsprozess an: Anglae.milanczyk22@inter.ikea.com."
+      },
+      "location": "Basel-Pratteln, Kanton Basel-Landschaft",
+      "canton": "BL",
+      "url": "https://jobs.ikea.com/en/job/pratteln/fachperson-in-betriebsunterhalt-workplace-operations-generalist/24107/104761316736",
+      "source": "IKEA Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-19T21:28:58.506Z",
+      "addressLocality": "Basel-Pratteln",
+      "postalCode": "4133",
+      "addressRegion": "BL",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Produzione",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Retail / Furniture",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18",
+      "postedDate": "2026-12-18",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.ikea.com/en/job/pratteln/fachperson-in-betriebsunterhalt-workplace-operations-generalist/24107/104761316736",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch"
+        ],
+        "en": [
+          "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch"
+        ],
+        "fr": [
+          "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch"
+        ]
+      },
+      "previousSlugs": [
+        "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch"
+      ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-19T01:00:05.948Z",
+      "salaryMin": 69500,
+      "salaryMax": 93500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69500,
+          "maxValue": 93500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Basel-Pratteln",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T21:28:58.506Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2704,7 +2692,7 @@
       "url": "https://jobs.ikea.com/en/job/lucerne/mitarbeiter-logistik-auffullteam-50/24107/103754272752",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.930Z",
+      "crawledAt": "2026-12-19T21:28:58.489Z",
       "addressLocality": "Rothenburg",
       "postalCode": "6023",
       "addressRegion": "LU",
@@ -2764,99 +2752,16 @@
       },
       "streetAddress": "Wahligenstrasse 6",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-23T01:00:05.930Z",
+      "validThrough": "2027-02-23T21:28:58.489Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ikea-7adff37e8e79",
-      "slug": "specialista-in-manutenzione-aziendale-generalista-di-workplace-operations-ikea-basel-pratteln-kanton-basel-landschaft",
-      "slugByLocale": {
-        "de": "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch",
-        "it": "specialista-in-manutenzione-aziendale-generalista-di-workplace-operations-ikea-basel-pratteln-kanton-basel-landschaft",
-        "en": "facility-maintenance-specialist-workplace-operations-generalist-ikea-basel-pratteln-kanton-basel-landschaft",
-        "fr": "specialiste-de-la-maintenance-d-exploitation-generaliste-des-operations-en-milieu-de-travail-ikea-basel-pratteln-kanton"
-      },
-      "company": "IKEA",
-      "companyKey": "ikea",
-      "companyDomain": "ikea.ch",
-      "title": "Fachperson in Betriebsunterhalt/Workplace Operations Generalist",
-      "titleByLocale": {
-        "de": "Fachperson in Betriebsunterhalt/Workplace Operations Generalist",
-        "it": "Specialista in manutenzione aziendale/Generalista di Workplace Operations",
-        "en": "Facility Maintenance Specialist/Workplace Operations Generalist",
-        "fr": "Spécialiste de la maintenance d’exploitation / généraliste des opérations en milieu de travail"
-      },
-      "description": "Deine Aufgaben\n In dieser Rolle hilfst du uns, einen sicheren, zuverlässigen, gut unterhaltenen und inspirierenden Arbeitsplatz für unsere Mitarbeitenden und Besucherinnen und Besucher in Pratteln zu gewährleisten.\n Dabei verbindest du praktische Aufgaben im Gebäudeunterhalt mit einem breiteren Workplace-Operations-Auftrag.\n\n• Gebäude, Arbeitsplatzeinrichtungen und technische Anlagen kontrollieren und frühzeitig Unterhaltsbedarf erkennen.\n\n• Kleinere Reparatur- und Instandhaltungsarbeiten innerhalb deines Fachbereichs selbstständig ausführen.\n\n• Bei der Kontrolle und dem einfachen Unterhalt haustechnischer Anlagen wie Heizung, Lüftung, Sanitäranlagen, Beleuchtung, Türen und Zutrittssystemen unterstützen und bei Bedarf qualifizierte Fachpersonen beiziehen.\n\n• Du koordinierst, begleitest und kontrollierst externe Handwerksbetriebe, Techniker und Servicepartner.\n\n• Die präventive Instandhaltung sicherstellen und dafür sorgen, dass erkannte Mängel dokumentiert, weiterverfolgt und behoben werden.\n\n• Betriebseinrichtungen, Werkzeuge und andere Assets in einem guten und sicheren Zustand halten.\n\n• Safety & Security am Standort gemäss den Schweizer gesetzlichen Vorgaben und den Anforderungen von Inter IKEA sicherstellen.\n\n• Du trägst zu Reparaturen, Umbauten, Arbeitsplatzanpassungen und Workplace-Development-Projekten bei.\n\n• Lieferanten und Bestellungen verwalten.\n\n• Bei Bedarf praktische Workplace-Operations-Aufgaben übernehmen, wie Warenannahme, Lieferungen, Zutrittsmanagement oder die Bereitstellung von Arbeitsplatzmaterial.\n\nQualification\n Wer du bist\n Du sorgst gerne dafür, dass ein Arbeitsplatz einfach funktioniert.\n Du bist eine praktische, serviceorientierte Persönlichkeit, die gerne nahe am täglichen Betrieb arbeitet. Du erkennst, wenn etwas Aufmerksamkeit braucht, übernimmst Verantwortung und suchst nach einer guten Lösung. Mal kontrollierst du eine technische Anlage oder führst eine kleinere Reparatur aus, mal koordinierst du einen externen Servicepartner oder unterstützt Mitarbeitende bei einem praktischen Anliegen rund um den Arbeitsplatz.\n Du arbeitest gerne selbstständig, bist aber überzeugt, dass wir gemeinsam die besten Lösungen finden.\n Du bringst mit:\n\n• Eine abgeschlossene Berufsausbildung als Fachmann/Fachfrau Betriebsunterhalt EFZ, vorzugsweise mit Schwerpunkt Hausdienst, oder eine vergleichbare technische Ausbildung.\n\n• 5 Jahre praktische Erfahrung im Gebäudeunterhalt, Facility Management oder in einem vergleichbaren Umfeld.\n\n• Ein gutes technisches Verständnis für Gebäude und haustechnische Anlagen.\n\n• Eine strukturierte Arbeitsweise und die Fähigkeit, verschiedene operative Aufgaben zu planen und zu priorisieren.\n\n• Ein ausgeprägtes Sicherheitsbewusstsein und einen verantwortungsvollen Umgang mit Vorschriften, Standards und Arbeitsabläufen.\n\n• Sicherheit im Umgang mit externen Lieferanten, Handwerkern und Servicepartnern.\n\n• Freude daran, Mitarbeitende bei ihren täglichen Bedürfnissen am Arbeitsplatz zu unterstützen.\n\n• Gute Kommunikations- und Teamfähigkeit.\n\n• Einen sicheren Umgang mit digitalen Arbeitsmitteln für Dokumentation, Koordination und Nachverfolgung.\n\n• Gute Englischkenntnisse.\n\nMore Information\n Join Our Team at IKEA Supply AG!\n IKEA Supply AG is an office-based organization, managing the logistics and supply chains that bring IKEA products to millions. We're not a store – we're the team behind the scenes. If you're inspired to contribute to this global impact, we’d love to hear from you!\n Du bist an an einer Vollzeitbeschäftigung in Pratteln in einem multikulturellen, vielfältigen Umfeld interessiert? Dann freuen wir uns auf deine Online-Bewerbung (Motivationsschreiben und Lebenslauf) bis zum 15. Januar 2027 .\n Für weitere Informationen über die Stelle wende dich bitte an Grazia.filippi@inter.ikea.com, oder den Einstellungsprozess an: Anglae.milanczyk22@inter.ikea.com.",
-      "descriptionByLocale": {
-        "de": "Deine Aufgaben\n In dieser Rolle hilfst du uns, einen sicheren, zuverlässigen, gut unterhaltenen und inspirierenden Arbeitsplatz für unsere Mitarbeitenden und Besucherinnen und Besucher in Pratteln zu gewährleisten.\n Dabei verbindest du praktische Aufgaben im Gebäudeunterhalt mit einem breiteren Workplace-Operations-Auftrag.\n\n• Gebäude, Arbeitsplatzeinrichtungen und technische Anlagen kontrollieren und frühzeitig Unterhaltsbedarf erkennen.\n\n• Kleinere Reparatur- und Instandhaltungsarbeiten innerhalb deines Fachbereichs selbstständig ausführen.\n\n• Bei der Kontrolle und dem einfachen Unterhalt haustechnischer Anlagen wie Heizung, Lüftung, Sanitäranlagen, Beleuchtung, Türen und Zutrittssystemen unterstützen und bei Bedarf qualifizierte Fachpersonen beiziehen.\n\n• Du koordinierst, begleitest und kontrollierst externe Handwerksbetriebe, Techniker und Servicepartner.\n\n• Die präventive Instandhaltung sicherstellen und dafür sorgen, dass erkannte Mängel dokumentiert, weiterverfolgt und behoben werden.\n\n• Betriebseinrichtungen, Werkzeuge und andere Assets in einem guten und sicheren Zustand halten.\n\n• Safety & Security am Standort gemäss den Schweizer gesetzlichen Vorgaben und den Anforderungen von Inter IKEA sicherstellen.\n\n• Du trägst zu Reparaturen, Umbauten, Arbeitsplatzanpassungen und Workplace-Development-Projekten bei.\n\n• Lieferanten und Bestellungen verwalten.\n\n• Bei Bedarf praktische Workplace-Operations-Aufgaben übernehmen, wie Warenannahme, Lieferungen, Zutrittsmanagement oder die Bereitstellung von Arbeitsplatzmaterial.\n\nQualification\n Wer du bist\n Du sorgst gerne dafür, dass ein Arbeitsplatz einfach funktioniert.\n Du bist eine praktische, serviceorientierte Persönlichkeit, die gerne nahe am täglichen Betrieb arbeitet. Du erkennst, wenn etwas Aufmerksamkeit braucht, übernimmst Verantwortung und suchst nach einer guten Lösung. Mal kontrollierst du eine technische Anlage oder führst eine kleinere Reparatur aus, mal koordinierst du einen externen Servicepartner oder unterstützt Mitarbeitende bei einem praktischen Anliegen rund um den Arbeitsplatz.\n Du arbeitest gerne selbstständig, bist aber überzeugt, dass wir gemeinsam die besten Lösungen finden.\n Du bringst mit:\n\n• Eine abgeschlossene Berufsausbildung als Fachmann/Fachfrau Betriebsunterhalt EFZ, vorzugsweise mit Schwerpunkt Hausdienst, oder eine vergleichbare technische Ausbildung.\n\n• 5 Jahre praktische Erfahrung im Gebäudeunterhalt, Facility Management oder in einem vergleichbaren Umfeld.\n\n• Ein gutes technisches Verständnis für Gebäude und haustechnische Anlagen.\n\n• Eine strukturierte Arbeitsweise und die Fähigkeit, verschiedene operative Aufgaben zu planen und zu priorisieren.\n\n• Ein ausgeprägtes Sicherheitsbewusstsein und einen verantwortungsvollen Umgang mit Vorschriften, Standards und Arbeitsabläufen.\n\n• Sicherheit im Umgang mit externen Lieferanten, Handwerkern und Servicepartnern.\n\n• Freude daran, Mitarbeitende bei ihren täglichen Bedürfnissen am Arbeitsplatz zu unterstützen.\n\n• Gute Kommunikations- und Teamfähigkeit.\n\n• Einen sicheren Umgang mit digitalen Arbeitsmitteln für Dokumentation, Koordination und Nachverfolgung.\n\n• Gute Englischkenntnisse.\n\nMore Information\n Join Our Team at IKEA Supply AG!\n IKEA Supply AG is an office-based organization, managing the logistics and supply chains that bring IKEA products to millions. We're not a store – we're the team behind the scenes. If you're inspired to contribute to this global impact, we’d love to hear from you!\n Du bist an an einer Vollzeitbeschäftigung in Pratteln in einem multikulturellen, vielfältigen Umfeld interessiert? Dann freuen wir uns auf deine Online-Bewerbung (Motivationsschreiben und Lebenslauf) bis zum 15. Januar 2027 .\n Für weitere Informationen über die Stelle wende dich bitte an Grazia.filippi@inter.ikea.com, oder den Einstellungsprozess an: Anglae.milanczyk22@inter.ikea.com.",
-        "it": "Deine Aufgaben\n In dieser Rolle hilfst du uns, einen sicheren, zuverlässigen, gut unterhaltenen und inspirierenden Arbeitsplatz für unsere Mitarbeitenden und Besucherinnen und Besucher in Pratteln zu gewährleisten.\n Dabei verbindest du praktische Aufgaben im Gebäudeunterhalt mit einem breiteren Workplace-Operations-Auftrag.\n\n• Gebäude, Arbeitsplatzeinrichtungen und technische Anlagen kontrollieren und frühzeitig Unterhaltsbedarf erkennen.\n\n• Kleinere Reparatur- und Instandhaltungsarbeiten innerhalb deines Fachbereichs selbstständig ausführen.\n\n• Bei der Kontrolle und dem einfachen Unterhalt haustechnischer Anlagen wie Heizung, Lüftung, Sanitäranlagen, Beleuchtung, Türen und Zutrittssystemen unterstützen und bei Bedarf qualifizierte Fachpersonen beiziehen.\n\n• Du koordinierst, begleitest und kontrollierst externe Handwerksbetriebe, Techniker und Servicepartner.\n\n• Die präventive Instandhaltung sicherstellen und dafür sorgen, dass erkannte Mängel dokumentiert, weiterverfolgt und behoben werden.\n\n• Betriebseinrichtungen, Werkzeuge und andere Assets in einem guten und sicheren Zustand halten.\n\n• Safety & Security am Standort gemäss den Schweizer gesetzlichen Vorgaben und den Anforderungen von Inter IKEA sicherstellen.\n\n• Du trägst zu Reparaturen, Umbauten, Arbeitsplatzanpassungen und Workplace-Development-Projekten bei.\n\n• Lieferanten und Bestellungen verwalten.\n\n• Bei Bedarf praktische Workplace-Operations-Aufgaben übernehmen, wie Warenannahme, Lieferungen, Zutrittsmanagement oder die Bereitstellung von Arbeitsplatzmaterial.\n\nQualification\n Wer du bist\n Du sorgst gerne dafür, dass ein Arbeitsplatz einfach funktioniert.\n Du bist eine praktische, serviceorientierte Persönlichkeit, die gerne nahe am täglichen Betrieb arbeitet. Du erkennst, wenn etwas Aufmerksamkeit braucht, übernimmst Verantwortung und suchst nach einer guten Lösung. Mal kontrollierst du eine technische Anlage oder führst eine kleinere Reparatur aus, mal koordinierst du einen externen Servicepartner oder unterstützt Mitarbeitende bei einem praktischen Anliegen rund um den Arbeitsplatz.\n Du arbeitest gerne selbstständig, bist aber überzeugt, dass wir gemeinsam die besten Lösungen finden.\n Du bringst mit:\n\n• Eine abgeschlossene Berufsausbildung als Fachmann/Fachfrau Betriebsunterhalt EFZ, vorzugsweise mit Schwerpunkt Hausdienst, oder eine vergleichbare technische Ausbildung.\n\n• 5 Jahre praktische Erfahrung im Gebäudeunterhalt, Facility Management oder in einem vergleichbaren Umfeld.\n\n• Ein gutes technisches Verständnis für Gebäude und haustechnische Anlagen.\n\n• Eine strukturierte Arbeitsweise und die Fähigkeit, verschiedene operative Aufgaben zu planen und zu priorisieren.\n\n• Ein ausgeprägtes Sicherheitsbewusstsein und einen verantwortungsvollen Umgang mit Vorschriften, Standards und Arbeitsabläufen.\n\n• Sicherheit im Umgang mit externen Lieferanten, Handwerkern und Servicepartnern.\n\n• Freude daran, Mitarbeitende bei ihren täglichen Bedürfnissen am Arbeitsplatz zu unterstützen.\n\n• Gute Kommunikations- und Teamfähigkeit.\n\n• Einen sicheren Umgang mit digitalen Arbeitsmitteln für Dokumentation, Koordination und Nachverfolgung.\n\n• Gute Englischkenntnisse.\n\nMore Information\n Join Our Team at IKEA Supply AG!\n IKEA Supply AG is an office-based organization, managing the logistics and supply chains that bring IKEA products to millions. We're not a store – we're the team behind the scenes. If you're inspired to contribute to this global impact, we’d love to hear from you!\n Du bist an an einer Vollzeitbeschäftigung in Pratteln in einem multikulturellen, vielfältigen Umfeld interessiert? Dann freuen wir uns auf deine Online-Bewerbung (Motivationsschreiben und Lebenslauf) bis zum 15. Januar 2027 .\n Für weitere Informationen über die Stelle wende dich bitte an Grazia.filippi@inter.ikea.com, oder den Einstellungsprozess an: Anglae.milanczyk22@inter.ikea.com.",
-        "en": "Deine Aufgaben\n In dieser Rolle hilfst du uns, einen sicheren, zuverlässigen, gut unterhaltenen und inspirierenden Arbeitsplatz für unsere Mitarbeitenden und Besucherinnen und Besucher in Pratteln zu gewährleisten.\n Dabei verbindest du praktische Aufgaben im Gebäudeunterhalt mit einem breiteren Workplace-Operations-Auftrag.\n\n• Gebäude, Arbeitsplatzeinrichtungen und technische Anlagen kontrollieren und frühzeitig Unterhaltsbedarf erkennen.\n\n• Kleinere Reparatur- und Instandhaltungsarbeiten innerhalb deines Fachbereichs selbstständig ausführen.\n\n• Bei der Kontrolle und dem einfachen Unterhalt haustechnischer Anlagen wie Heizung, Lüftung, Sanitäranlagen, Beleuchtung, Türen und Zutrittssystemen unterstützen und bei Bedarf qualifizierte Fachpersonen beiziehen.\n\n• Du koordinierst, begleitest und kontrollierst externe Handwerksbetriebe, Techniker und Servicepartner.\n\n• Die präventive Instandhaltung sicherstellen und dafür sorgen, dass erkannte Mängel dokumentiert, weiterverfolgt und behoben werden.\n\n• Betriebseinrichtungen, Werkzeuge und andere Assets in einem guten und sicheren Zustand halten.\n\n• Safety & Security am Standort gemäss den Schweizer gesetzlichen Vorgaben und den Anforderungen von Inter IKEA sicherstellen.\n\n• Du trägst zu Reparaturen, Umbauten, Arbeitsplatzanpassungen und Workplace-Development-Projekten bei.\n\n• Lieferanten und Bestellungen verwalten.\n\n• Bei Bedarf praktische Workplace-Operations-Aufgaben übernehmen, wie Warenannahme, Lieferungen, Zutrittsmanagement oder die Bereitstellung von Arbeitsplatzmaterial.\n\nQualification\n Wer du bist\n Du sorgst gerne dafür, dass ein Arbeitsplatz einfach funktioniert.\n Du bist eine praktische, serviceorientierte Persönlichkeit, die gerne nahe am täglichen Betrieb arbeitet. Du erkennst, wenn etwas Aufmerksamkeit braucht, übernimmst Verantwortung und suchst nach einer guten Lösung. Mal kontrollierst du eine technische Anlage oder führst eine kleinere Reparatur aus, mal koordinierst du einen externen Servicepartner oder unterstützt Mitarbeitende bei einem praktischen Anliegen rund um den Arbeitsplatz.\n Du arbeitest gerne selbstständig, bist aber überzeugt, dass wir gemeinsam die besten Lösungen finden.\n Du bringst mit:\n\n• Eine abgeschlossene Berufsausbildung als Fachmann/Fachfrau Betriebsunterhalt EFZ, vorzugsweise mit Schwerpunkt Hausdienst, oder eine vergleichbare technische Ausbildung.\n\n• 5 Jahre praktische Erfahrung im Gebäudeunterhalt, Facility Management oder in einem vergleichbaren Umfeld.\n\n• Ein gutes technisches Verständnis für Gebäude und haustechnische Anlagen.\n\n• Eine strukturierte Arbeitsweise und die Fähigkeit, verschiedene operative Aufgaben zu planen und zu priorisieren.\n\n• Ein ausgeprägtes Sicherheitsbewusstsein und einen verantwortungsvollen Umgang mit Vorschriften, Standards und Arbeitsabläufen.\n\n• Sicherheit im Umgang mit externen Lieferanten, Handwerkern und Servicepartnern.\n\n• Freude daran, Mitarbeitende bei ihren täglichen Bedürfnissen am Arbeitsplatz zu unterstützen.\n\n• Gute Kommunikations- und Teamfähigkeit.\n\n• Einen sicheren Umgang mit digitalen Arbeitsmitteln für Dokumentation, Koordination und Nachverfolgung.\n\n• Gute Englischkenntnisse.\n\nMore Information\n Join Our Team at IKEA Supply AG!\n IKEA Supply AG is an office-based organization, managing the logistics and supply chains that bring IKEA products to millions. We're not a store – we're the team behind the scenes. If you're inspired to contribute to this global impact, we’d love to hear from you!\n Du bist an an einer Vollzeitbeschäftigung in Pratteln in einem multikulturellen, vielfältigen Umfeld interessiert? Dann freuen wir uns auf deine Online-Bewerbung (Motivationsschreiben und Lebenslauf) bis zum 15. Januar 2027 .\n Für weitere Informationen über die Stelle wende dich bitte an Grazia.filippi@inter.ikea.com, oder den Einstellungsprozess an: Anglae.milanczyk22@inter.ikea.com.",
-        "fr": "Deine Aufgaben\n In dieser Rolle hilfst du uns, einen sicheren, zuverlässigen, gut unterhaltenen und inspirierenden Arbeitsplatz für unsere Mitarbeitenden und Besucherinnen und Besucher in Pratteln zu gewährleisten.\n Dabei verbindest du praktische Aufgaben im Gebäudeunterhalt mit einem breiteren Workplace-Operations-Auftrag.\n\n• Gebäude, Arbeitsplatzeinrichtungen und technische Anlagen kontrollieren und frühzeitig Unterhaltsbedarf erkennen.\n\n• Kleinere Reparatur- und Instandhaltungsarbeiten innerhalb deines Fachbereichs selbstständig ausführen.\n\n• Bei der Kontrolle und dem einfachen Unterhalt haustechnischer Anlagen wie Heizung, Lüftung, Sanitäranlagen, Beleuchtung, Türen und Zutrittssystemen unterstützen und bei Bedarf qualifizierte Fachpersonen beiziehen.\n\n• Du koordinierst, begleitest und kontrollierst externe Handwerksbetriebe, Techniker und Servicepartner.\n\n• Die präventive Instandhaltung sicherstellen und dafür sorgen, dass erkannte Mängel dokumentiert, weiterverfolgt und behoben werden.\n\n• Betriebseinrichtungen, Werkzeuge und andere Assets in einem guten und sicheren Zustand halten.\n\n• Safety & Security am Standort gemäss den Schweizer gesetzlichen Vorgaben und den Anforderungen von Inter IKEA sicherstellen.\n\n• Du trägst zu Reparaturen, Umbauten, Arbeitsplatzanpassungen und Workplace-Development-Projekten bei.\n\n• Lieferanten und Bestellungen verwalten.\n\n• Bei Bedarf praktische Workplace-Operations-Aufgaben übernehmen, wie Warenannahme, Lieferungen, Zutrittsmanagement oder die Bereitstellung von Arbeitsplatzmaterial.\n\nQualification\n Wer du bist\n Du sorgst gerne dafür, dass ein Arbeitsplatz einfach funktioniert.\n Du bist eine praktische, serviceorientierte Persönlichkeit, die gerne nahe am täglichen Betrieb arbeitet. Du erkennst, wenn etwas Aufmerksamkeit braucht, übernimmst Verantwortung und suchst nach einer guten Lösung. Mal kontrollierst du eine technische Anlage oder führst eine kleinere Reparatur aus, mal koordinierst du einen externen Servicepartner oder unterstützt Mitarbeitende bei einem praktischen Anliegen rund um den Arbeitsplatz.\n Du arbeitest gerne selbstständig, bist aber überzeugt, dass wir gemeinsam die besten Lösungen finden.\n Du bringst mit:\n\n• Eine abgeschlossene Berufsausbildung als Fachmann/Fachfrau Betriebsunterhalt EFZ, vorzugsweise mit Schwerpunkt Hausdienst, oder eine vergleichbare technische Ausbildung.\n\n• 5 Jahre praktische Erfahrung im Gebäudeunterhalt, Facility Management oder in einem vergleichbaren Umfeld.\n\n• Ein gutes technisches Verständnis für Gebäude und haustechnische Anlagen.\n\n• Eine strukturierte Arbeitsweise und die Fähigkeit, verschiedene operative Aufgaben zu planen und zu priorisieren.\n\n• Ein ausgeprägtes Sicherheitsbewusstsein und einen verantwortungsvollen Umgang mit Vorschriften, Standards und Arbeitsabläufen.\n\n• Sicherheit im Umgang mit externen Lieferanten, Handwerkern und Servicepartnern.\n\n• Freude daran, Mitarbeitende bei ihren täglichen Bedürfnissen am Arbeitsplatz zu unterstützen.\n\n• Gute Kommunikations- und Teamfähigkeit.\n\n• Einen sicheren Umgang mit digitalen Arbeitsmitteln für Dokumentation, Koordination und Nachverfolgung.\n\n• Gute Englischkenntnisse.\n\nMore Information\n Join Our Team at IKEA Supply AG!\n IKEA Supply AG is an office-based organization, managing the logistics and supply chains that bring IKEA products to millions. We're not a store – we're the team behind the scenes. If you're inspired to contribute to this global impact, we’d love to hear from you!\n Du bist an an einer Vollzeitbeschäftigung in Pratteln in einem multikulturellen, vielfältigen Umfeld interessiert? Dann freuen wir uns auf deine Online-Bewerbung (Motivationsschreiben und Lebenslauf) bis zum 15. Januar 2027 .\n Für weitere Informationen über die Stelle wende dich bitte an Grazia.filippi@inter.ikea.com, oder den Einstellungsprozess an: Anglae.milanczyk22@inter.ikea.com."
-      },
-      "location": "Basel-Pratteln, Kanton Basel-Landschaft",
-      "canton": "BL",
-      "url": "https://jobs.ikea.com/en/job/pratteln/fachperson-in-betriebsunterhalt-workplace-operations-generalist/24107/104761316736",
-      "source": "IKEA Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.948Z",
-      "addressLocality": "Basel-Pratteln",
-      "postalCode": "4133",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Produzione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Retail / Furniture",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18",
-      "postedDate": "2026-12-18",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.ikea.com/en/job/pratteln/fachperson-in-betriebsunterhalt-workplace-operations-generalist/24107/104761316736",
-      "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "needsRetranslation": true,
-      "salaryMin": 69500,
-      "salaryMax": 93500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 93500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Basel-Pratteln",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T01:00:05.948Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:00:05.948Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch"
-        ],
-        "en": [
-          "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch"
-        ],
-        "fr": [
-          "fachperson-in-betriebsunterhalt-workplace-operations-generalist-ikea-ch"
-        ]
-      }
     },
     {
       "id": "ikea-d7eed08195d4",
       "slug": "addetto-a-al-servizio-clienti-con-abilita-manuali-80-90-ikea-rothenburg-luzern",
       "slugByLocale": {
-        "de": "mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90-ikea-ch",
         "it": "addetto-a-al-servizio-clienti-con-abilita-manuali-80-90-ikea-rothenburg-luzern",
         "en": "customer-service-employee-with-manual-skills-80-90-ikea-rothenburg-luzern",
+        "de": "mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90-ikea-ch",
         "fr": "collaborateur-rice-au-service-clientele-ayant-des-competences-manuelles-80-90-ikea-rothenburg-luzern"
       },
       "company": "IKEA",
@@ -2864,30 +2769,30 @@
       "companyDomain": "ikea.ch",
       "title": "Mitarbeiter:in Kundenservice mit handwerklichem Geschick 80-90%",
       "titleByLocale": {
-        "de": "Mitarbeiter:in Kundenservice mit handwerklichem Geschick 80-90%",
         "it": "Addetto/a al servizio clienti con abilità manuali 80-90%",
         "en": "Customer Service Employee with Manual Skills 80-90%",
+        "de": "Mitarbeiter:in Kundenservice mit handwerklichem Geschick 80-90%",
         "fr": "Collaborateur·rice au service clientèle ayant des compétences manuelles 80-90%"
       },
       "description": "Wer du bist\n\nDu bist handwerklich geschickt, packst gerne mit an und hast Freude am Umgang mit Menschen? Du findest für jede Herausforderung eine passende Lösung und möchtest unseren Kundinnen und Kunden ein grossartiges Einkaufserlebnis bieten? Dann bist du bei uns genau richtig!\n\n• Du hast eine starke Serviceorientierung, eine freundliche Art und ein gutes Gespür für die Wünsche der Kundinnen und Kunden.\n• Du hast immer eine Antwort auf Anfragen und eine Lösung für jedes Problem – egal wie stressig die Situation auch sein mag.\n• Du hast ein Flair für den Umgang mit Menschen und erfreust dich daran, unseren Kundinnen und Kunden das bestmögliche Einkaufserlebnis zu bieten.\n• Du verfügst über sehr gute Deutschkenntnisse in Wort und Schrift und bist sicher im Umgang mit dem PC.\n• Du hast eine Leidenschaft für die Heimeinrichtung und die Marke IKEA und freuen sich darauf, die IKEA-Produktpalette und die Serviceoptionen im Detail kennenzulernen.\n• Du fühlst dich sicher im Umgang mit der englischen Sprache, so dass du immer von internationalen Kunden angesprochen werden kannst.\n• Du übernimmst Ausseneinsätze bei unseren Kund:innen, wie kleinere Montagen, Lieferungen, Abholungen und die Prüfung von Garantiefällen direkt vor Ort.\n• Du besitzt einen gültigen Führerausweis der Kategorie B.\n\nDu bist verantwortlich für\n\n• Du begrüsst, berätst und betreust unsere Kundinnen und Kunden und sorgst dafür, dass sie sich jederzeit willkommen und gut aufgehoben fühlen.\n• Du beantwortest Kundenanfragen und findest auf Grundlage unserer internen Richtlinien schnelle, unkomplizierte und kundenorientierte Lösungen.\n• Du unterstützt unsere Kundinnen und Kunden bei Fragen rund um ihre Einkäufe und leitest sie bei Bedarf an die richtigen Ansprechpersonen weiter.\n• Du übernimmst verschiedene praktische und handwerkliche Tätigkeiten im Kundenservice und setzt dein handwerkliches Geschick gezielt ein.\n• Du kontrollierst die gekauften Waren und übergibst sie an unsere Kundinnen und Kunden. Dabei achtest du auf einen reibungslosen Ablauf und möglichst kurze Wartezeiten.\n• Du übernimmst Waren von unserer Logistikabteilung und überprüfst diese auf Vollständigkeit und Richtigkeit.\n• Du arbeitest eng mit verschiedenen Abteilungen zusammen, um einen effizienten Ablauf und ein positives Einkaufserlebnis sicherzustellen.\n• Du unterstützt dein Team flexibel im Tagesgeschäft und behältst auch in hektischen Situationen den Überblick.\n• Du trägst mit deiner selbstständigen, sorgfältigen und lösungsorientierten Arbeitsweise dazu bei, dass unsere Kundinnen und Kunden IKEA zufrieden verlassen und gerne wiederkommen.\n\nDenkst du, das würde passen?\n\nWir möchten, dass es unseren Mitarbeitenden gut geht.\n\nDazu gehört auch “danke” zu sagen!\n\nUnser Dankeschön:\n\n· 28 Ferientage (basierend auf einem 100%-Pensum)\n· 20 Wochen bezahlte Elternzeit für Mütter, 8 Wochen bezahlte Elternzeit für Väter.\n· Sehr attraktive Sozialleistungen\n· 15% Personalrabatt auf deinen Einkauf – und das in jedem IKEA Einrichtungshaus\n· Du kommst mit dem ÖV? Wir bezahlen zwischen 85% bis 100% des Jahresabonnements\n· Kostenfreie Parkmöglichkeiten\n· Unlimitierter Zugang zur LinkedIn-Learning-Plattform\n· Günstige und gesunde Mahlzeiten in der Kantine (CHF 4,50 für Fleisch- und CHF 3,50 für Vegi-Gerichte)\n· Bonuszahlungen für alle Mitarbeitenden\n\nBei IKEA gibt es viele unterschiedliche Möglichkeiten sich weiterzuentwickeln. Wir fördern und bestärken unsere Mitarbeitenden darin, verschiedene Aufgaben auszuprobieren, zwischen den Funktionen zu wechseln oder ins Ausland zu gehen. Bitte reiche deine komplette Bewerbung online ein und sei dir bewusst, dass wir Unterlagen per E-Mail oder über die Post nicht berücksichtigen können.\nDas wäre es von uns.\n Das waren jetzt sehr viele Infos. Wir würden uns freuen, mehr über dich zu erfahren. Klicke doch einfach auf «Jetzt bewerben» und los geht’s. Wir prüfen Bewerbungen laufend und stellen den Bewerbungsprozess ein, sobald wir die richtige Person gefunden haben. Bitte bewirb dich also so schnell wie möglich.",
       "descriptionByLocale": {
-        "de": "Wer du bist\n\nDu bist handwerklich geschickt, packst gerne mit an und hast Freude am Umgang mit Menschen? Du findest für jede Herausforderung eine passende Lösung und möchtest unseren Kundinnen und Kunden ein grossartiges Einkaufserlebnis bieten? Dann bist du bei uns genau richtig!\n\n• Du hast eine starke Serviceorientierung, eine freundliche Art und ein gutes Gespür für die Wünsche der Kundinnen und Kunden.\n• Du hast immer eine Antwort auf Anfragen und eine Lösung für jedes Problem – egal wie stressig die Situation auch sein mag.\n• Du hast ein Flair für den Umgang mit Menschen und erfreust dich daran, unseren Kundinnen und Kunden das bestmögliche Einkaufserlebnis zu bieten.\n• Du verfügst über sehr gute Deutschkenntnisse in Wort und Schrift und bist sicher im Umgang mit dem PC.\n• Du hast eine Leidenschaft für die Heimeinrichtung und die Marke IKEA und freuen sich darauf, die IKEA-Produktpalette und die Serviceoptionen im Detail kennenzulernen.\n• Du fühlst dich sicher im Umgang mit der englischen Sprache, so dass du immer von internationalen Kunden angesprochen werden kannst.\n• Du übernimmst Ausseneinsätze bei unseren Kund:innen, wie kleinere Montagen, Lieferungen, Abholungen und die Prüfung von Garantiefällen direkt vor Ort.\n• Du besitzt einen gültigen Führerausweis der Kategorie B.\n\nDu bist verantwortlich für\n\n• Du begrüsst, berätst und betreust unsere Kundinnen und Kunden und sorgst dafür, dass sie sich jederzeit willkommen und gut aufgehoben fühlen.\n• Du beantwortest Kundenanfragen und findest auf Grundlage unserer internen Richtlinien schnelle, unkomplizierte und kundenorientierte Lösungen.\n• Du unterstützt unsere Kundinnen und Kunden bei Fragen rund um ihre Einkäufe und leitest sie bei Bedarf an die richtigen Ansprechpersonen weiter.\n• Du übernimmst verschiedene praktische und handwerkliche Tätigkeiten im Kundenservice und setzt dein handwerkliches Geschick gezielt ein.\n• Du kontrollierst die gekauften Waren und übergibst sie an unsere Kundinnen und Kunden. Dabei achtest du auf einen reibungslosen Ablauf und möglichst kurze Wartezeiten.\n• Du übernimmst Waren von unserer Logistikabteilung und überprüfst diese auf Vollständigkeit und Richtigkeit.\n• Du arbeitest eng mit verschiedenen Abteilungen zusammen, um einen effizienten Ablauf und ein positives Einkaufserlebnis sicherzustellen.\n• Du unterstützt dein Team flexibel im Tagesgeschäft und behältst auch in hektischen Situationen den Überblick.\n• Du trägst mit deiner selbstständigen, sorgfältigen und lösungsorientierten Arbeitsweise dazu bei, dass unsere Kundinnen und Kunden IKEA zufrieden verlassen und gerne wiederkommen.\n\nDenkst du, das würde passen?\n\nWir möchten, dass es unseren Mitarbeitenden gut geht.\n\nDazu gehört auch “danke” zu sagen!\n\nUnser Dankeschön:\n\n· 28 Ferientage (basierend auf einem 100%-Pensum)\n· 20 Wochen bezahlte Elternzeit für Mütter, 8 Wochen bezahlte Elternzeit für Väter.\n· Sehr attraktive Sozialleistungen\n· 15% Personalrabatt auf deinen Einkauf – und das in jedem IKEA Einrichtungshaus\n· Du kommst mit dem ÖV? Wir bezahlen zwischen 85% bis 100% des Jahresabonnements\n· Kostenfreie Parkmöglichkeiten\n· Unlimitierter Zugang zur LinkedIn-Learning-Plattform\n· Günstige und gesunde Mahlzeiten in der Kantine (CHF 4,50 für Fleisch- und CHF 3,50 für Vegi-Gerichte)\n· Bonuszahlungen für alle Mitarbeitenden\n\nBei IKEA gibt es viele unterschiedliche Möglichkeiten sich weiterzuentwickeln. Wir fördern und bestärken unsere Mitarbeitenden darin, verschiedene Aufgaben auszuprobieren, zwischen den Funktionen zu wechseln oder ins Ausland zu gehen. Bitte reiche deine komplette Bewerbung online ein und sei dir bewusst, dass wir Unterlagen per E-Mail oder über die Post nicht berücksichtigen können.\nDas wäre es von uns.\n Das waren jetzt sehr viele Infos. Wir würden uns freuen, mehr über dich zu erfahren. Klicke doch einfach auf «Jetzt bewerben» und los geht’s. Wir prüfen Bewerbungen laufend und stellen den Bewerbungsprozess ein, sobald wir die richtige Person gefunden haben. Bitte bewirb dich also so schnell wie möglich.",
-        "it": "Wer du bist\n\nDu bist handwerklich geschickt, packst gerne mit an und hast Freude am Umgang mit Menschen? Du findest für jede Herausforderung eine passende Lösung und möchtest unseren Kundinnen und Kunden ein grossartiges Einkaufserlebnis bieten? Dann bist du bei uns genau richtig!\n\n• Du hast eine starke Serviceorientierung, eine freundliche Art und ein gutes Gespür für die Wünsche der Kundinnen und Kunden.\n• Du hast immer eine Antwort auf Anfragen und eine Lösung für jedes Problem – egal wie stressig die Situation auch sein mag.\n• Du hast ein Flair für den Umgang mit Menschen und erfreust dich daran, unseren Kundinnen und Kunden das bestmögliche Einkaufserlebnis zu bieten.\n• Du verfügst über sehr gute Deutschkenntnisse in Wort und Schrift und bist sicher im Umgang mit dem PC.\n• Du hast eine Leidenschaft für die Heimeinrichtung und die Marke IKEA und freuen sich darauf, die IKEA-Produktpalette und die Serviceoptionen im Detail kennenzulernen.\n• Du fühlst dich sicher im Umgang mit der englischen Sprache, so dass du immer von internationalen Kunden angesprochen werden kannst.\n• Du übernimmst Ausseneinsätze bei unseren Kund:innen, wie kleinere Montagen, Lieferungen, Abholungen und die Prüfung von Garantiefällen direkt vor Ort.\n• Du besitzt einen gültigen Führerausweis der Kategorie B.\n\nDu bist verantwortlich für\n\n• Du begrüsst, berätst und betreust unsere Kundinnen und Kunden und sorgst dafür, dass sie sich jederzeit willkommen und gut aufgehoben fühlen.\n• Du beantwortest Kundenanfragen und findest auf Grundlage unserer internen Richtlinien schnelle, unkomplizierte und kundenorientierte Lösungen.\n• Du unterstützt unsere Kundinnen und Kunden bei Fragen rund um ihre Einkäufe und leitest sie bei Bedarf an die richtigen Ansprechpersonen weiter.\n• Du übernimmst verschiedene praktische und handwerkliche Tätigkeiten im Kundenservice und setzt dein handwerkliches Geschick gezielt ein.\n• Du kontrollierst die gekauften Waren und übergibst sie an unsere Kundinnen und Kunden. Dabei achtest du auf einen reibungslosen Ablauf und möglichst kurze Wartezeiten.\n• Du übernimmst Waren von unserer Logistikabteilung und überprüfst diese auf Vollständigkeit und Richtigkeit.\n• Du arbeitest eng mit verschiedenen Abteilungen zusammen, um einen effizienten Ablauf und ein positives Einkaufserlebnis sicherzustellen.\n• Du unterstützt dein Team flexibel im Tagesgeschäft und behältst auch in hektischen Situationen den Überblick.\n• Du trägst mit deiner selbstständigen, sorgfältigen und lösungsorientierten Arbeitsweise dazu bei, dass unsere Kundinnen und Kunden IKEA zufrieden verlassen und gerne wiederkommen.\n\nDenkst du, das würde passen?\n\nWir möchten, dass es unseren Mitarbeitenden gut geht.\n\nDazu gehört auch “danke” zu sagen!\n\nUnser Dankeschön:\n\n· 28 Ferientage (basierend auf einem 100%-Pensum)\n· 20 Wochen bezahlte Elternzeit für Mütter, 8 Wochen bezahlte Elternzeit für Väter.\n· Sehr attraktive Sozialleistungen\n· 15% Personalrabatt auf deinen Einkauf – und das in jedem IKEA Einrichtungshaus\n· Du kommst mit dem ÖV? Wir bezahlen zwischen 85% bis 100% des Jahresabonnements\n· Kostenfreie Parkmöglichkeiten\n· Unlimitierter Zugang zur LinkedIn-Learning-Plattform\n· Günstige und gesunde Mahlzeiten in der Kantine (CHF 4,50 für Fleisch- und CHF 3,50 für Vegi-Gerichte)\n· Bonuszahlungen für alle Mitarbeitenden\n\nBei IKEA gibt es viele unterschiedliche Möglichkeiten sich weiterzuentwickeln. Wir fördern und bestärken unsere Mitarbeitenden darin, verschiedene Aufgaben auszuprobieren, zwischen den Funktionen zu wechseln oder ins Ausland zu gehen. Bitte reiche deine komplette Bewerbung online ein und sei dir bewusst, dass wir Unterlagen per E-Mail oder über die Post nicht berücksichtigen können.\nDas wäre es von uns.\n Das waren jetzt sehr viele Infos. Wir würden uns freuen, mehr über dich zu erfahren. Klicke doch einfach auf «Jetzt bewerben» und los geht’s. Wir prüfen Bewerbungen laufend und stellen den Bewerbungsprozess ein, sobald wir die richtige Person gefunden haben. Bitte bewirb dich also so schnell wie möglich.",
-        "en": "Wer du bist\n\nDu bist handwerklich geschickt, packst gerne mit an und hast Freude am Umgang mit Menschen? Du findest für jede Herausforderung eine passende Lösung und möchtest unseren Kundinnen und Kunden ein grossartiges Einkaufserlebnis bieten? Dann bist du bei uns genau richtig!\n\n• Du hast eine starke Serviceorientierung, eine freundliche Art und ein gutes Gespür für die Wünsche der Kundinnen und Kunden.\n• Du hast immer eine Antwort auf Anfragen und eine Lösung für jedes Problem – egal wie stressig die Situation auch sein mag.\n• Du hast ein Flair für den Umgang mit Menschen und erfreust dich daran, unseren Kundinnen und Kunden das bestmögliche Einkaufserlebnis zu bieten.\n• Du verfügst über sehr gute Deutschkenntnisse in Wort und Schrift und bist sicher im Umgang mit dem PC.\n• Du hast eine Leidenschaft für die Heimeinrichtung und die Marke IKEA und freuen sich darauf, die IKEA-Produktpalette und die Serviceoptionen im Detail kennenzulernen.\n• Du fühlst dich sicher im Umgang mit der englischen Sprache, so dass du immer von internationalen Kunden angesprochen werden kannst.\n• Du übernimmst Ausseneinsätze bei unseren Kund:innen, wie kleinere Montagen, Lieferungen, Abholungen und die Prüfung von Garantiefällen direkt vor Ort.\n• Du besitzt einen gültigen Führerausweis der Kategorie B.\n\nDu bist verantwortlich für\n\n• Du begrüsst, berätst und betreust unsere Kundinnen und Kunden und sorgst dafür, dass sie sich jederzeit willkommen und gut aufgehoben fühlen.\n• Du beantwortest Kundenanfragen und findest auf Grundlage unserer internen Richtlinien schnelle, unkomplizierte und kundenorientierte Lösungen.\n• Du unterstützt unsere Kundinnen und Kunden bei Fragen rund um ihre Einkäufe und leitest sie bei Bedarf an die richtigen Ansprechpersonen weiter.\n• Du übernimmst verschiedene praktische und handwerkliche Tätigkeiten im Kundenservice und setzt dein handwerkliches Geschick gezielt ein.\n• Du kontrollierst die gekauften Waren und übergibst sie an unsere Kundinnen und Kunden. Dabei achtest du auf einen reibungslosen Ablauf und möglichst kurze Wartezeiten.\n• Du übernimmst Waren von unserer Logistikabteilung und überprüfst diese auf Vollständigkeit und Richtigkeit.\n• Du arbeitest eng mit verschiedenen Abteilungen zusammen, um einen effizienten Ablauf und ein positives Einkaufserlebnis sicherzustellen.\n• Du unterstützt dein Team flexibel im Tagesgeschäft und behältst auch in hektischen Situationen den Überblick.\n• Du trägst mit deiner selbstständigen, sorgfältigen und lösungsorientierten Arbeitsweise dazu bei, dass unsere Kundinnen und Kunden IKEA zufrieden verlassen und gerne wiederkommen.\n\nDenkst du, das würde passen?\n\nWir möchten, dass es unseren Mitarbeitenden gut geht.\n\nDazu gehört auch “danke” zu sagen!\n\nUnser Dankeschön:\n\n· 28 Ferientage (basierend auf einem 100%-Pensum)\n· 20 Wochen bezahlte Elternzeit für Mütter, 8 Wochen bezahlte Elternzeit für Väter.\n· Sehr attraktive Sozialleistungen\n· 15% Personalrabatt auf deinen Einkauf – und das in jedem IKEA Einrichtungshaus\n· Du kommst mit dem ÖV? Wir bezahlen zwischen 85% bis 100% des Jahresabonnements\n· Kostenfreie Parkmöglichkeiten\n· Unlimitierter Zugang zur LinkedIn-Learning-Plattform\n· Günstige und gesunde Mahlzeiten in der Kantine (CHF 4,50 für Fleisch- und CHF 3,50 für Vegi-Gerichte)\n· Bonuszahlungen für alle Mitarbeitenden\n\nBei IKEA gibt es viele unterschiedliche Möglichkeiten sich weiterzuentwickeln. Wir fördern und bestärken unsere Mitarbeitenden darin, verschiedene Aufgaben auszuprobieren, zwischen den Funktionen zu wechseln oder ins Ausland zu gehen. Bitte reiche deine komplette Bewerbung online ein und sei dir bewusst, dass wir Unterlagen per E-Mail oder über die Post nicht berücksichtigen können.\nDas wäre es von uns.\n Das waren jetzt sehr viele Infos. Wir würden uns freuen, mehr über dich zu erfahren. Klicke doch einfach auf «Jetzt bewerben» und los geht’s. Wir prüfen Bewerbungen laufend und stellen den Bewerbungsprozess ein, sobald wir die richtige Person gefunden haben. Bitte bewirb dich also so schnell wie möglich.",
-        "fr": "Wer du bist\n\nDu bist handwerklich geschickt, packst gerne mit an und hast Freude am Umgang mit Menschen? Du findest für jede Herausforderung eine passende Lösung und möchtest unseren Kundinnen und Kunden ein grossartiges Einkaufserlebnis bieten? Dann bist du bei uns genau richtig!\n\n• Du hast eine starke Serviceorientierung, eine freundliche Art und ein gutes Gespür für die Wünsche der Kundinnen und Kunden.\n• Du hast immer eine Antwort auf Anfragen und eine Lösung für jedes Problem – egal wie stressig die Situation auch sein mag.\n• Du hast ein Flair für den Umgang mit Menschen und erfreust dich daran, unseren Kundinnen und Kunden das bestmögliche Einkaufserlebnis zu bieten.\n• Du verfügst über sehr gute Deutschkenntnisse in Wort und Schrift und bist sicher im Umgang mit dem PC.\n• Du hast eine Leidenschaft für die Heimeinrichtung und die Marke IKEA und freuen sich darauf, die IKEA-Produktpalette und die Serviceoptionen im Detail kennenzulernen.\n• Du fühlst dich sicher im Umgang mit der englischen Sprache, so dass du immer von internationalen Kunden angesprochen werden kannst.\n• Du übernimmst Ausseneinsätze bei unseren Kund:innen, wie kleinere Montagen, Lieferungen, Abholungen und die Prüfung von Garantiefällen direkt vor Ort.\n• Du besitzt einen gültigen Führerausweis der Kategorie B.\n\nDu bist verantwortlich für\n\n• Du begrüsst, berätst und betreust unsere Kundinnen und Kunden und sorgst dafür, dass sie sich jederzeit willkommen und gut aufgehoben fühlen.\n• Du beantwortest Kundenanfragen und findest auf Grundlage unserer internen Richtlinien schnelle, unkomplizierte und kundenorientierte Lösungen.\n• Du unterstützt unsere Kundinnen und Kunden bei Fragen rund um ihre Einkäufe und leitest sie bei Bedarf an die richtigen Ansprechpersonen weiter.\n• Du übernimmst verschiedene praktische und handwerkliche Tätigkeiten im Kundenservice und setzt dein handwerkliches Geschick gezielt ein.\n• Du kontrollierst die gekauften Waren und übergibst sie an unsere Kundinnen und Kunden. Dabei achtest du auf einen reibungslosen Ablauf und möglichst kurze Wartezeiten.\n• Du übernimmst Waren von unserer Logistikabteilung und überprüfst diese auf Vollständigkeit und Richtigkeit.\n• Du arbeitest eng mit verschiedenen Abteilungen zusammen, um einen effizienten Ablauf und ein positives Einkaufserlebnis sicherzustellen.\n• Du unterstützt dein Team flexibel im Tagesgeschäft und behältst auch in hektischen Situationen den Überblick.\n• Du trägst mit deiner selbstständigen, sorgfältigen und lösungsorientierten Arbeitsweise dazu bei, dass unsere Kundinnen und Kunden IKEA zufrieden verlassen und gerne wiederkommen.\n\nDenkst du, das würde passen?\n\nWir möchten, dass es unseren Mitarbeitenden gut geht.\n\nDazu gehört auch “danke” zu sagen!\n\nUnser Dankeschön:\n\n· 28 Ferientage (basierend auf einem 100%-Pensum)\n· 20 Wochen bezahlte Elternzeit für Mütter, 8 Wochen bezahlte Elternzeit für Väter.\n· Sehr attraktive Sozialleistungen\n· 15% Personalrabatt auf deinen Einkauf – und das in jedem IKEA Einrichtungshaus\n· Du kommst mit dem ÖV? Wir bezahlen zwischen 85% bis 100% des Jahresabonnements\n· Kostenfreie Parkmöglichkeiten\n· Unlimitierter Zugang zur LinkedIn-Learning-Plattform\n· Günstige und gesunde Mahlzeiten in der Kantine (CHF 4,50 für Fleisch- und CHF 3,50 für Vegi-Gerichte)\n· Bonuszahlungen für alle Mitarbeitenden\n\nBei IKEA gibt es viele unterschiedliche Möglichkeiten sich weiterzuentwickeln. Wir fördern und bestärken unsere Mitarbeitenden darin, verschiedene Aufgaben auszuprobieren, zwischen den Funktionen zu wechseln oder ins Ausland zu gehen. Bitte reiche deine komplette Bewerbung online ein und sei dir bewusst, dass wir Unterlagen per E-Mail oder über die Post nicht berücksichtigen können.\nDas wäre es von uns.\n Das waren jetzt sehr viele Infos. Wir würden uns freuen, mehr über dich zu erfahren. Klicke doch einfach auf «Jetzt bewerben» und los geht’s. Wir prüfen Bewerbungen laufend und stellen den Bewerbungsprozess ein, sobald wir die richtige Person gefunden haben. Bitte bewirb dich also so schnell wie möglich."
+        "it": "Wer du bist\n\nDu bist handwerklich geschickt, packst gerne mit an und hast Freude am Umgang mit Menschen? Du findest für jede Herausforderung eine passende Lösung und möchtest unseren Kundinnen und Kunden ein grossartiges Einkaufserlebnis bieten? Dann bist du bei uns genau richtig!\n\n• Du hast eine starke Serviceorientierung, eine freundliche Art und ein gutes Gespür für die Wünsche der Kundinnen und Kunden.\n• Du hast immer eine Antwort auf Anfragen und eine Lösung für jedes Problem – egal wie stressig die Situation auch sein mag.\n• Du hast ein Flair für den Umgang mit Menschen und erfreust dich daran, unseren Kundinnen und Kunden das bestmögliche Einkaufserlebnis zu bieten.\n• Du verfügst über sehr gute Deutschkenntnisse in Wort und Schrift und bist sicher im Umgang mit dem PC.\n• Du hast eine Leidenschaft für die Heimeinrichtung und die Marke IKEA und freuen sich darauf, die IKEA-Produktpalette und die Serviceoptionen im Detail kennenzulernen.\n• Du fühlst dich sicher im Umgang mit der englischen Sprache, so dass du immer von internationalen Kunden angesprochen werden kannst.\n• Du übernimmst Ausseneinsätze bei unseren Kund:innen, wie kleinere Montagen, Lieferungen, Abholungen und die Prüfung von Garantiefällen direkt vor Ort.\n• Du besitzt einen gültigen Führerausweis der Kategorie B.\n\nDu bist verantwortlich für\n\n• Du begrüsst, berätst und betreust unsere Kundinnen und Kunden und sorgst dafür, dass sie sich jederzeit willkommen und gut aufgehoben fühlen.\n• Du beantwortest Kundenanfragen und findest auf Grundlage unserer internen Richtlinien schnelle, unkomplizierte und kundenorientierte Lösungen.\n• Du unterstützt unsere Kundinnen und Kunden bei Fragen rund um ihre Einkäufe und leitest sie bei Bedarf an die richtigen Ansprechpersonen weiter.\n• Du übernimmst verschiedene praktische und handwerkliche Tätigkeiten im Kundenservice und setzt dein handwerkliches Geschick gezielt ein.\n• Du kontrollierst die gekauften Waren und übergibst sie an unsere Kundinnen und Kunden. Dabei achtest du auf einen reibungslosen Ablauf und möglichst kurze Wartezeiten.\n• Du übernimmst Waren von unserer Logistikabteilung und überprüfst diese auf Vollständigkeit und Richtigkeit.\n• Du arbeitest eng mit verschiedenen Abteilungen zusammen, um einen effizienten Ablauf und ein positives Einkaufserlebnis sicherzustellen.\n• Du unterstützt dein Team flexibel im Tagesgeschäft und behältst auch in hektischen Situationen den Überblick.\n• Du trägst mit deiner selbstständigen, sorgfältigen und lösungsorientierten Arbeitsweise dazu bei, dass unsere Kundinnen und Kunden IKEA zufrieden verlassen und gerne wiederkommen.\n\nDenkst du, das würde passen?\n\nWir möchten, dass es unseren Mitarbeitenden gut geht.\n\nDazu gehört auch “danke” zu sagen!\n\nUnser Dankeschön:\n\n· 28 Ferientage (basierend auf einem 100%-Pensum)\n· 20 Wochen bezahlte Elternzeit für Mütter, 8 Wochen bezahlte Elternzeit für Väter.\n· Sehr attraktive Sozialleistungen\n· 15% Personalrabatt auf deinen Einkauf – und das in jedem IKEA Einrichtungshaus\n· Du kommst mit dem ÖV? Wir bezahlen zwischen 85% bis 100% des Jahresabonnements\n· Kostenfreie Parkmöglichkeiten\n· Unlimitierter Zugang zur LinkedIn-Learning-Plattform\n· Günstige und gesunde Mahlzeiten in der Kantine (CHF 4,50 für Fleisch- und CHF 3,50 für Vegi-Gerichte)\n· Bonuszahlungen für alle Mitarbeitenden\n\nBei IKEA gibt es viele unterschiedliche Möglichkeiten sich weiterzuentwickeln. Wir fördern und bestärken unsere Mitarbeitenden darin, verschiedene Aufgaben auszuprobieren, zwischen den Funktionen zu wechseln oder ins Ausland zu gehen. Bitte reiche deine komplette Bewerbung online ein und sei dir bewusst, dass wir Unterlagen per E-Mail oder über die Post nicht berücksichtigen können.\nDas wäre es von uns.\nDas waren jetzt sehr viele Infos. Wir würden uns freuen, mehr über dich zu erfahren. Klicke doch einfach auf «Jetzt bewerben» und los geht’s. Wir prüfen Bewerbungen laufend und stellen den Bewerbungsprozess ein, sobald wir die richtige Person gefunden haben. Bitte bewirb dich also so schnell wie möglich.",
+        "en": "Wer du bist\n\nDu bist handwerklich geschickt, packst gerne mit an und hast Freude am Umgang mit Menschen? Du findest für jede Herausforderung eine passende Lösung und möchtest unseren Kundinnen und Kunden ein grossartiges Einkaufserlebnis bieten? Dann bist du bei uns genau richtig!\n\n• Du hast eine starke Serviceorientierung, eine freundliche Art und ein gutes Gespür für die Wünsche der Kundinnen und Kunden.\n• Du hast immer eine Antwort auf Anfragen und eine Lösung für jedes Problem – egal wie stressig die Situation auch sein mag.\n• Du hast ein Flair für den Umgang mit Menschen und erfreust dich daran, unseren Kundinnen und Kunden das bestmögliche Einkaufserlebnis zu bieten.\n• Du verfügst über sehr gute Deutschkenntnisse in Wort und Schrift und bist sicher im Umgang mit dem PC.\n• Du hast eine Leidenschaft für die Heimeinrichtung und die Marke IKEA und freuen sich darauf, die IKEA-Produktpalette und die Serviceoptionen im Detail kennenzulernen.\n• Du fühlst dich sicher im Umgang mit der englischen Sprache, so dass du immer von internationalen Kunden angesprochen werden kannst.\n• Du übernimmst Ausseneinsätze bei unseren Kund:innen, wie kleinere Montagen, Lieferungen, Abholungen und die Prüfung von Garantiefällen direkt vor Ort.\n• Du besitzt einen gültigen Führerausweis der Kategorie B.\n\nDu bist verantwortlich für\n\n• Du begrüsst, berätst und betreust unsere Kundinnen und Kunden und sorgst dafür, dass sie sich jederzeit willkommen und gut aufgehoben fühlen.\n• Du beantwortest Kundenanfragen und findest auf Grundlage unserer internen Richtlinien schnelle, unkomplizierte und kundenorientierte Lösungen.\n• Du unterstützt unsere Kundinnen und Kunden bei Fragen rund um ihre Einkäufe und leitest sie bei Bedarf an die richtigen Ansprechpersonen weiter.\n• Du übernimmst verschiedene praktische und handwerkliche Tätigkeiten im Kundenservice und setzt dein handwerkliches Geschick gezielt ein.\n• Du kontrollierst die gekauften Waren und übergibst sie an unsere Kundinnen und Kunden. Dabei achtest du auf einen reibungslosen Ablauf und möglichst kurze Wartezeiten.\n• Du übernimmst Waren von unserer Logistikabteilung und überprüfst diese auf Vollständigkeit und Richtigkeit.\n• Du arbeitest eng mit verschiedenen Abteilungen zusammen, um einen effizienten Ablauf und ein positives Einkaufserlebnis sicherzustellen.\n• Du unterstützt dein Team flexibel im Tagesgeschäft und behältst auch in hektischen Situationen den Überblick.\n• Du trägst mit deiner selbstständigen, sorgfältigen und lösungsorientierten Arbeitsweise dazu bei, dass unsere Kundinnen und Kunden IKEA zufrieden verlassen und gerne wiederkommen.\n\nDenkst du, das würde passen?\n\nWir möchten, dass es unseren Mitarbeitenden gut geht.\n\nDazu gehört auch “danke” zu sagen!\n\nUnser Dankeschön:\n\n· 28 Ferientage (basierend auf einem 100%-Pensum)\n· 20 Wochen bezahlte Elternzeit für Mütter, 8 Wochen bezahlte Elternzeit für Väter.\n· Sehr attraktive Sozialleistungen\n· 15% Personalrabatt auf deinen Einkauf – und das in jedem IKEA Einrichtungshaus\n· Du kommst mit dem ÖV? Wir bezahlen zwischen 85% bis 100% des Jahresabonnements\n· Kostenfreie Parkmöglichkeiten\n· Unlimitierter Zugang zur LinkedIn-Learning-Plattform\n· Günstige und gesunde Mahlzeiten in der Kantine (CHF 4,50 für Fleisch- und CHF 3,50 für Vegi-Gerichte)\n· Bonuszahlungen für alle Mitarbeitenden\n\nBei IKEA gibt es viele unterschiedliche Möglichkeiten sich weiterzuentwickeln. Wir fördern und bestärken unsere Mitarbeitenden darin, verschiedene Aufgaben auszuprobieren, zwischen den Funktionen zu wechseln oder ins Ausland zu gehen. Bitte reiche deine komplette Bewerbung online ein und sei dir bewusst, dass wir Unterlagen per E-Mail oder über die Post nicht berücksichtigen können.\nDas wäre es von uns.\nDas waren jetzt sehr viele Infos. Wir würden uns freuen, mehr über dich zu erfahren. Klicke doch einfach auf «Jetzt bewerben» und los geht’s. Wir prüfen Bewerbungen laufend und stellen den Bewerbungsprozess ein, sobald wir die richtige Person gefunden haben. Bitte bewirb dich also so schnell wie möglich.",
+        "de": "Wer du bist\n\nDu bist handwerklich geschickt, packst gerne mit an und hast Freude am Umgang mit Menschen? Du findest für jede Herausforderung eine passende Lösung und möchtest unseren Kundinnen und Kunden ein grossartiges Einkaufserlebnis bieten? Dann bist du bei uns genau richtig!\n\n• Du hast eine starke Serviceorientierung, eine freundliche Art und ein gutes Gespür für die Wünsche der Kundinnen und Kunden.\n• Du hast immer eine Antwort auf Anfragen und eine Lösung für jedes Problem – egal wie stressig die Situation auch sein mag.\n• Du hast ein Flair für den Umgang mit Menschen und erfreust dich daran, unseren Kundinnen und Kunden das bestmögliche Einkaufserlebnis zu bieten.\n• Du verfügst über sehr gute Deutschkenntnisse in Wort und Schrift und bist sicher im Umgang mit dem PC.\n• Du hast eine Leidenschaft für die Heimeinrichtung und die Marke IKEA und freuen sich darauf, die IKEA-Produktpalette und die Serviceoptionen im Detail kennenzulernen.\n• Du fühlst dich sicher im Umgang mit der englischen Sprache, so dass du immer von internationalen Kunden angesprochen werden kannst.\n• Du übernimmst Ausseneinsätze bei unseren Kund:innen, wie kleinere Montagen, Lieferungen, Abholungen und die Prüfung von Garantiefällen direkt vor Ort.\n• Du besitzt einen gültigen Führerausweis der Kategorie B.\n\nDu bist verantwortlich für\n\n• Du begrüsst, berätst und betreust unsere Kundinnen und Kunden und sorgst dafür, dass sie sich jederzeit willkommen und gut aufgehoben fühlen.\n• Du beantwortest Kundenanfragen und findest auf Grundlage unserer internen Richtlinien schnelle, unkomplizierte und kundenorientierte Lösungen.\n• Du unterstützt unsere Kundinnen und Kunden bei Fragen rund um ihre Einkäufe und leitest sie bei Bedarf an die richtigen Ansprechpersonen weiter.\n• Du übernimmst verschiedene praktische und handwerkliche Tätigkeiten im Kundenservice und setzt dein handwerkliches Geschick gezielt ein.\n• Du kontrollierst die gekauften Waren und übergibst sie an unsere Kundinnen und Kunden. Dabei achtest du auf einen reibungslosen Ablauf und möglichst kurze Wartezeiten.\n• Du übernimmst Waren von unserer Logistikabteilung und überprüfst diese auf Vollständigkeit und Richtigkeit.\n• Du arbeitest eng mit verschiedenen Abteilungen zusammen, um einen effizienten Ablauf und ein positives Einkaufserlebnis sicherzustellen.\n• Du unterstützt dein Team flexibel im Tagesgeschäft und behältst auch in hektischen Situationen den Überblick.\n• Du trägst mit deiner selbstständigen, sorgfältigen und lösungsorientierten Arbeitsweise dazu bei, dass unsere Kundinnen und Kunden IKEA zufrieden verlassen und gerne wiederkommen.\n\nDenkst du, das würde passen?\n\nWir möchten, dass es unseren Mitarbeitenden gut geht.\n\nDazu gehört auch “danke” zu sagen!\n\nUnser Dankeschön:\n\n· 28 Ferientage (basierend auf einem 100%-Pensum)\n· 20 Wochen bezahlte Elternzeit für Mütter, 8 Wochen bezahlte Elternzeit für Väter.\n· Sehr attraktive Sozialleistungen\n· 15% Personalrabatt auf deinen Einkauf – und das in jedem IKEA Einrichtungshaus\n· Du kommst mit dem ÖV? Wir bezahlen zwischen 85% bis 100% des Jahresabonnements\n· Kostenfreie Parkmöglichkeiten\n· Unlimitierter Zugang zur LinkedIn-Learning-Plattform\n· Günstige und gesunde Mahlzeiten in der Kantine (CHF 4,50 für Fleisch- und CHF 3,50 für Vegi-Gerichte)\n· Bonuszahlungen für alle Mitarbeitenden\n\nBei IKEA gibt es viele unterschiedliche Möglichkeiten sich weiterzuentwickeln. Wir fördern und bestärken unsere Mitarbeitenden darin, verschiedene Aufgaben auszuprobieren, zwischen den Funktionen zu wechseln oder ins Ausland zu gehen. Bitte reiche deine komplette Bewerbung online ein und sei dir bewusst, dass wir Unterlagen per E-Mail oder über die Post nicht berücksichtigen können.\nDas wäre es von uns.\nDas waren jetzt sehr viele Infos. Wir würden uns freuen, mehr über dich zu erfahren. Klicke doch einfach auf «Jetzt bewerben» und los geht’s. Wir prüfen Bewerbungen laufend und stellen den Bewerbungsprozess ein, sobald wir die richtige Person gefunden haben. Bitte bewirb dich also so schnell wie möglich.",
+        "fr": "Wer du bist\n\nDu bist handwerklich geschickt, packst gerne mit an und hast Freude am Umgang mit Menschen? Du findest für jede Herausforderung eine passende Lösung und möchtest unseren Kundinnen und Kunden ein grossartiges Einkaufserlebnis bieten? Dann bist du bei uns genau richtig!\n\n• Du hast eine starke Serviceorientierung, eine freundliche Art und ein gutes Gespür für die Wünsche der Kundinnen und Kunden.\n• Du hast immer eine Antwort auf Anfragen und eine Lösung für jedes Problem – egal wie stressig die Situation auch sein mag.\n• Du hast ein Flair für den Umgang mit Menschen und erfreust dich daran, unseren Kundinnen und Kunden das bestmögliche Einkaufserlebnis zu bieten.\n• Du verfügst über sehr gute Deutschkenntnisse in Wort und Schrift und bist sicher im Umgang mit dem PC.\n• Du hast eine Leidenschaft für die Heimeinrichtung und die Marke IKEA und freuen sich darauf, die IKEA-Produktpalette und die Serviceoptionen im Detail kennenzulernen.\n• Du fühlst dich sicher im Umgang mit der englischen Sprache, so dass du immer von internationalen Kunden angesprochen werden kannst.\n• Du übernimmst Ausseneinsätze bei unseren Kund:innen, wie kleinere Montagen, Lieferungen, Abholungen und die Prüfung von Garantiefällen direkt vor Ort.\n• Du besitzt einen gültigen Führerausweis der Kategorie B.\n\nDu bist verantwortlich für\n\n• Du begrüsst, berätst und betreust unsere Kundinnen und Kunden und sorgst dafür, dass sie sich jederzeit willkommen und gut aufgehoben fühlen.\n• Du beantwortest Kundenanfragen und findest auf Grundlage unserer internen Richtlinien schnelle, unkomplizierte und kundenorientierte Lösungen.\n• Du unterstützt unsere Kundinnen und Kunden bei Fragen rund um ihre Einkäufe und leitest sie bei Bedarf an die richtigen Ansprechpersonen weiter.\n• Du übernimmst verschiedene praktische und handwerkliche Tätigkeiten im Kundenservice und setzt dein handwerkliches Geschick gezielt ein.\n• Du kontrollierst die gekauften Waren und übergibst sie an unsere Kundinnen und Kunden. Dabei achtest du auf einen reibungslosen Ablauf und möglichst kurze Wartezeiten.\n• Du übernimmst Waren von unserer Logistikabteilung und überprüfst diese auf Vollständigkeit und Richtigkeit.\n• Du arbeitest eng mit verschiedenen Abteilungen zusammen, um einen effizienten Ablauf und ein positives Einkaufserlebnis sicherzustellen.\n• Du unterstützt dein Team flexibel im Tagesgeschäft und behältst auch in hektischen Situationen den Überblick.\n• Du trägst mit deiner selbstständigen, sorgfältigen und lösungsorientierten Arbeitsweise dazu bei, dass unsere Kundinnen und Kunden IKEA zufrieden verlassen und gerne wiederkommen.\n\nDenkst du, das würde passen?\n\nWir möchten, dass es unseren Mitarbeitenden gut geht.\n\nDazu gehört auch “danke” zu sagen!\n\nUnser Dankeschön:\n\n· 28 Ferientage (basierend auf einem 100%-Pensum)\n· 20 Wochen bezahlte Elternzeit für Mütter, 8 Wochen bezahlte Elternzeit für Väter.\n· Sehr attraktive Sozialleistungen\n· 15% Personalrabatt auf deinen Einkauf – und das in jedem IKEA Einrichtungshaus\n· Du kommst mit dem ÖV? Wir bezahlen zwischen 85% bis 100% des Jahresabonnements\n· Kostenfreie Parkmöglichkeiten\n· Unlimitierter Zugang zur LinkedIn-Learning-Plattform\n· Günstige und gesunde Mahlzeiten in der Kantine (CHF 4,50 für Fleisch- und CHF 3,50 für Vegi-Gerichte)\n· Bonuszahlungen für alle Mitarbeitenden\n\nBei IKEA gibt es viele unterschiedliche Möglichkeiten sich weiterzuentwickeln. Wir fördern und bestärken unsere Mitarbeitenden darin, verschiedene Aufgaben auszuprobieren, zwischen den Funktionen zu wechseln oder ins Ausland zu gehen. Bitte reiche deine komplette Bewerbung online ein und sei dir bewusst, dass wir Unterlagen per E-Mail oder über die Post nicht berücksichtigen können.\nDas wäre es von uns.\nDas waren jetzt sehr viele Infos. Wir würden uns freuen, mehr über dich zu erfahren. Klicke doch einfach auf «Jetzt bewerben» und los geht’s. Wir prüfen Bewerbungen laufend und stellen den Bewerbungsprozess ein, sobald wir die richtige Person gefunden haben. Bitte bewirb dich also so schnell wie möglich."
       },
       "location": "Rothenburg, Luzern",
       "canton": "LU",
       "url": "https://jobs.ikea.com/en/job/lucerne/mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90/24107/104778171968",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:00:05.926Z",
+      "crawledAt": "2026-12-19T21:28:58.484Z",
       "addressLocality": "Rothenburg",
       "postalCode": "6023",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "sales",
       "contract": "full-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -2899,10 +2804,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.ikea.com/en/job/lucerne/mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90/24107/104778171968",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "needsRetranslation": true,
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90-ikea-ch",
+        "collaboratore-trice-kundenservice-con-handwerklichem-geschick-80-90-ikea-rothenburg"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90-ikea-ch",
@@ -2915,20 +2821,18 @@
           "mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90-ikea-ch"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90-ikea-ch",
-        "collaboratore-trice-kundenservice-con-handwerklichem-geschick-80-90-ikea-rothenburg"
-      ],
-      "salaryMin": 62600,
-      "salaryMax": 95400,
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-19T01:00:05.926Z",
+      "salaryMin": 71100,
+      "salaryMax": 109400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62600,
-          "maxValue": 95400,
+          "minValue": 71100,
+          "maxValue": 109400,
           "unitText": "YEAR"
         }
       },
@@ -2945,9 +2849,8 @@
       },
       "streetAddress": "Wahligenstrasse 6",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T01:00:05.926Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:00:05.926Z"
+      "validThrough": "2027-03-18T21:28:58.484Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

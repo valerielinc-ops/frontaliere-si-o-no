@@ -1,7 +1,7 @@
 {
   "crawlerKey": "globus",
-  "assembledAt": "2026-12-19T01:03:16.936Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:32:54.451Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "globus-9d734f5cf305",
@@ -34,14 +34,14 @@
       "url": "https://jobs.globus.ch/Lehrstelle-als-Detailhandelsfachfrau-mann-EFZ-Lebensmittel-de-j2496.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.185Z",
+      "crawledAt": "2026-12-19T21:32:47.456Z",
       "addressLocality": "Wallisellen",
       "streetAddress": "Neue Winterthurerstrasse 99",
       "postalCode": "8304",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "sales",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -65,21 +65,21 @@
         ]
       },
       "firstSeenAt": "2026-08-14T10:15:17.797Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 65500,
+      "salaryMax": 100500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 65500,
+          "maxValue": 100500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:03:06.185Z",
+      "validThrough": "2027-01-18T21:32:47.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -113,14 +113,14 @@
       "url": "https://jobs.globus.ch/Modeberaterin-Damenschmuck-fuer-die-Marke-KAPELSS-30-60-wm-de-j2521.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.179Z",
+      "crawledAt": "2026-12-19T21:32:47.451Z",
       "addressLocality": "Zürich Bahnhofstrasse",
       "streetAddress": "Schweizergasse 11",
       "postalCode": "8001",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "sales",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -144,21 +144,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:49:17.176Z",
-      "salaryMin": 44100,
-      "salaryMax": 66900,
+      "salaryMin": 49800,
+      "salaryMax": 76500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 44100,
-          "maxValue": 66900,
+          "minValue": 49800,
+          "maxValue": 76500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:03:06.179Z",
+      "validThrough": "2027-01-18T21:32:47.451Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -192,7 +192,7 @@
       "url": "https://jobs.globus.ch/Verkaufsberaterin-Home-Lifestyle-50-wmd-de-j2543.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.176Z",
+      "crawledAt": "2026-12-19T21:32:47.449Z",
       "addressLocality": "Bern",
       "streetAddress": "Spitalgasse 17 - 21",
       "postalCode": "3004",
@@ -243,7 +243,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:03:06.176Z",
+      "validThrough": "2027-01-18T21:32:47.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -277,7 +277,7 @@
       "url": "https://jobs.globus.ch/Verkaufsberaterin-delicatessa-Wine-More-80-100-wmd-de-j2552.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.174Z",
+      "crawledAt": "2026-12-19T21:32:47.448Z",
       "addressLocality": "Bern",
       "streetAddress": "Spitalgasse 17 - 21",
       "postalCode": "3004",
@@ -326,7 +326,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T01:03:06.174Z",
+      "validThrough": "2027-01-26T21:32:47.448Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -360,7 +360,7 @@
       "url": "https://jobs.globus.ch/Verkaufsberaterin-delicatessa-im-Bereich-Frische-40-60-wmd-de-j2556.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.171Z",
+      "crawledAt": "2026-12-19T21:32:47.446Z",
       "addressLocality": "St. Gallen",
       "streetAddress": "Multergasse 47",
       "postalCode": "9000",
@@ -409,7 +409,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T01:03:06.171Z",
+      "validThrough": "2027-01-31T21:32:47.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -443,14 +443,14 @@
       "url": "https://jobs.globus.ch/Adjointe-du-Chef-de-vente-pour-les-secteurs-Beauty-Accesso-fr-j2560.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:03:06.169Z",
+      "crawledAt": "2026-12-19T21:32:47.445Z",
       "addressLocality": "Lausanne",
       "streetAddress": "Rue du Pont 5",
       "postalCode": "1003",
       "addressRegion": "Vaud",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "sales",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
@@ -480,21 +480,21 @@
         ]
       },
       "firstSeenAt": "2026-11-06T21:20:16.325Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 101500,
+      "salaryMax": 156000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 101500,
+          "maxValue": 156000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T01:03:06.169Z",
+      "validThrough": "2027-02-04T21:32:47.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -528,7 +528,7 @@
       "url": "https://jobs.globus.ch/Verkaufsberaterin-Home-Lifestyle-30-wmd-de-j2563.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.166Z",
+      "crawledAt": "2026-12-19T21:32:47.442Z",
       "addressLocality": "Wallisellen",
       "streetAddress": "Neue Winterthurerstrasse 99",
       "postalCode": "8304",
@@ -574,7 +574,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T01:03:06.166Z",
+      "validThrough": "2027-02-09T21:32:47.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -608,14 +608,14 @@
       "url": "https://jobs.globus.ch/Mitarbeiterin-Visual-Merchandising-Damenmode-60-80-wmd-de-j2564.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.153Z",
+      "crawledAt": "2026-12-19T21:32:47.434Z",
       "addressLocality": "Zürich Bahnhofstrasse",
       "streetAddress": "Schweizergasse 11",
       "postalCode": "8001",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "sales",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -643,21 +643,21 @@
         ]
       },
       "firstSeenAt": "2026-11-11T21:17:45.782Z",
-      "salaryMin": 58800,
-      "salaryMax": 89200,
+      "salaryMin": 66400,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58800,
-          "maxValue": 89200,
+          "minValue": 66400,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T01:03:06.153Z",
+      "validThrough": "2027-02-09T21:32:47.434Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -691,7 +691,7 @@
       "url": "https://jobs.globus.ch/Sales-Support-Samstagseinsaetze-20-im-Bereich-Fashion-wmd-de-j2323.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.149Z",
+      "crawledAt": "2026-12-19T21:32:47.431Z",
       "addressLocality": "Bern",
       "streetAddress": "Spitalgasse 17 - 21",
       "postalCode": "3004",
@@ -740,7 +740,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T01:03:06.149Z",
+      "validThrough": "2027-02-10T21:32:47.431Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -774,7 +774,7 @@
       "url": "https://jobs.globus.ch/Verkaufsleiterin-Home-Lifestyle-100-mwd-de-j2562.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.146Z",
+      "crawledAt": "2026-12-19T21:32:47.429Z",
       "addressLocality": "Zürich Bahnhofstrasse",
       "streetAddress": "Schweizergasse 11",
       "postalCode": "8001",
@@ -823,7 +823,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T01:03:06.146Z",
+      "validThrough": "2027-02-15T21:32:47.429Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -857,7 +857,7 @@
       "url": "https://jobs.globus.ch/Verkaufsberaterin-Wein-Spirituosen-40-wmd-de-j2566.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.142Z",
+      "crawledAt": "2026-12-19T21:32:47.427Z",
       "addressLocality": "Wallisellen",
       "streetAddress": "Neue Winterthurerstrasse 99",
       "postalCode": "8304",
@@ -906,7 +906,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T01:03:06.142Z",
+      "validThrough": "2027-02-15T21:32:47.427Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -940,7 +940,7 @@
       "url": "https://jobs.globus.ch/Sales-Support-Samstagseinsaetze-20-im-Bereich-Fashion-wmd-de-j2568.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.134Z",
+      "crawledAt": "2026-12-19T21:32:47.423Z",
       "addressLocality": "Luzern",
       "streetAddress": "Pilatusstrasse 4",
       "postalCode": "6003",
@@ -991,7 +991,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T01:03:06.134Z",
+      "validThrough": "2027-02-17T21:32:47.423Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1025,14 +1025,14 @@
       "url": "https://jobs.globus.ch/Lehrstelle-als-Detailhandelsfachfrau-mann-EFZ-Herrenmode-de-j2571.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.131Z",
+      "crawledAt": "2026-12-19T21:32:47.421Z",
       "addressLocality": "St. Gallen",
       "streetAddress": "Multergasse 47",
       "postalCode": "9000",
       "addressRegion": "Sankt Gallen",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "sales",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -1062,21 +1062,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:31:07.864Z",
-      "salaryMin": 48000,
-      "salaryMax": 73000,
+      "salaryMin": 54000,
+      "salaryMax": 82500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48000,
-          "maxValue": 73000,
+          "minValue": 54000,
+          "maxValue": 82500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T01:03:06.131Z",
+      "validThrough": "2027-02-18T21:32:47.421Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1110,7 +1110,7 @@
       "url": "https://jobs.globus.ch/Verkaufsberaterin-Parfuemerie-Pflege-Haarpflege-80-wmd-de-j2572.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.127Z",
+      "crawledAt": "2026-12-19T21:32:47.418Z",
       "addressLocality": "Zürich Bahnhofstrasse",
       "streetAddress": "Schweizergasse 11",
       "postalCode": "8001",
@@ -1159,7 +1159,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T01:03:06.127Z",
+      "validThrough": "2027-02-21T21:32:47.418Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1193,7 +1193,7 @@
       "url": "https://jobs.globus.ch/Verkaufsberaterin-Parfuemerie-100-wmd-de-j2573.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.123Z",
+      "crawledAt": "2026-12-19T21:32:47.416Z",
       "addressLocality": "Wallisellen",
       "streetAddress": "Neue Winterthurerstrasse 99",
       "postalCode": "8304",
@@ -1242,7 +1242,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T01:03:06.123Z",
+      "validThrough": "2027-02-23T21:32:47.416Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1276,7 +1276,7 @@
       "url": "https://jobs.globus.ch/Verkaufsberaterin-delicatessa-Frische-60-wmd-de-j2577.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.063Z",
+      "crawledAt": "2026-12-19T21:32:47.382Z",
       "addressLocality": "Luzern",
       "streetAddress": "Pilatusstrasse 4",
       "postalCode": "6003",
@@ -1325,7 +1325,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T01:03:06.063Z",
+      "validThrough": "2027-03-01T21:32:47.382Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1359,7 +1359,7 @@
       "url": "https://jobs.globus.ch/Verkaufsberaterin-Frische-60-wmd-de-j2578.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.059Z",
+      "crawledAt": "2026-12-19T21:32:47.378Z",
       "addressLocality": "Wallisellen",
       "streetAddress": "Neue Winterthurerstrasse 99",
       "postalCode": "8304",
@@ -1413,7 +1413,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T01:03:06.059Z",
+      "validThrough": "2027-03-01T21:32:47.378Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1447,7 +1447,7 @@
       "url": "https://jobs.globus.ch/Project-Manager-Store-Design-Development-wmd-de-j2579.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:06.000Z",
+      "crawledAt": "2026-12-19T21:32:47.329Z",
       "addressLocality": "Zürich Headquarter",
       "streetAddress": "Schweizergasse 12",
       "postalCode": "8001",
@@ -1502,7 +1502,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T01:03:06.000Z",
+      "validThrough": "2027-03-07T21:32:47.329Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1536,7 +1536,7 @@
       "url": "https://jobs.globus.ch/Verkaufsberaterin-HomeLifestyle-40-80-wmd-de-j2580.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:05.995Z",
+      "crawledAt": "2026-12-19T21:32:47.320Z",
       "addressLocality": "Zürich Bahnhofstrasse",
       "streetAddress": "Schweizergasse 11",
       "postalCode": "8001",
@@ -1609,7 +1609,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T01:03:05.995Z",
+      "validThrough": "2027-03-11T21:32:47.320Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1643,7 +1643,7 @@
       "url": "https://jobs.globus.ch/Sales-Support-Samstagseinsaetze-20-im-Bereich-delicatessa--de-j2581.html",
       "source": "Globus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:03:05.987Z",
+      "crawledAt": "2026-12-19T21:32:47.311Z",
       "addressLocality": "Luzern",
       "streetAddress": "Pilatusstrasse 4",
       "postalCode": "6003",
@@ -1663,6 +1663,9 @@
       "applyUrl": "https://jobs.globus.ch/Sales-Support-Samstagseinsaetze-20-im-Bereich-delicatessa--de-j2581.html",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "sales-support-samstagseinsatze-20-im-bereich-delicatessa-w-m-d-globus-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sales-support-samstagseinsatze-20-im-bereich-delicatessa-w-m-d-globus-ch"
@@ -1674,9 +1677,6 @@
           "sales-support-samstagseinsatze-20-im-bereich-delicatessa-w-m-d-globus-ch"
         ]
       },
-      "previousSlugs": [
-        "sales-support-samstagseinsatze-20-im-bereich-delicatessa-w-m-d-globus-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:44:40.565Z",
       "salaryMin": 15800,
@@ -1693,7 +1693,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T01:03:05.987Z",
+      "validThrough": "2027-03-17T21:32:47.311Z",
       "validThroughSource": "last-observed-window"
     }
   ]

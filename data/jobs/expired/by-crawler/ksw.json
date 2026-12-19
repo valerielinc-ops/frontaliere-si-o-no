@@ -3867,8 +3867,8 @@
       "assistente-di-pratica-med-assistente-di-pratica-med-kantonsspital-winterthur-ksw-winterthur-cc3bebc1b3",
       "med-praxisassistentin-med-praxisassistent-ksw-ch",
       "assistente-di-pratica-med-assistente-di-pratica-med-kantonsspital-winterthur-ksw-winterthur",
-      "med-praxisassistentin-med-praxisassistent-kantonsspital-winterthur-ksw-winterthur",
-      "med-praxisassistentin-med-praxisassistent-kantonsspital-winterthur-ksw-winterthur-72de7286"
+      "med-praxisassistentin-med-praxisassistent-kantonsspital-winterthur-ksw-winterthur-72de7286",
+      "med-praxisassistentin-med-praxisassistent-kantonsspital-winterthur-ksw-winterthur"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3959,7 +3959,8 @@
         "med-praxisassistentin-med-praxisassistent-ksw-ch-2-503cfc0e",
         "assistente-di-pratica-med-assistente-di-pratica-med-kantonsspital-winterthur-ksw-winterthur-a0fe2ea8",
         "med-praxisassistentin-med-praxisassistent-ksw-ch-2",
-        "assistente-di-pratica-med-assistente-di-pratica-med-kantonsspital-winterthur-ksw-winterthur-cc3bebc1b3"
+        "assistente-di-pratica-med-assistente-di-pratica-med-kantonsspital-winterthur-ksw-winterthur-cc3bebc1b3",
+        "med-praxisassistentin-med-praxisassistent-kantonsspital-winterthur-ksw-winterthur"
       ],
       "en": [
         "med-praxisassistentin-med-praxisassistent-ksw-ch",
@@ -4020,7 +4021,8 @@
         "med-praxisassistentin-med-praxisassistent-ksw-ch-2-b958a8ce",
         "med-practice-assistant-med-practice-assistant-kantonsspital-winterthur-ksw-winterthur-bdf505af",
         "med-praxisassistentin-med-praxisassistent-ksw-ch-2-503cfc0e",
-        "med-praxisassistentin-med-praxisassistent-ksw-ch-2"
+        "med-praxisassistentin-med-praxisassistent-ksw-ch-2",
+        "med-praxisassistentin-med-praxisassistent-kantonsspital-winterthur-ksw-winterthur"
       ],
       "fr": [
         "med-praxisassistentin-med-praxisassistent-ksw-ch",
@@ -4053,7 +4055,8 @@
         "assistant-de-medecine-assistant-de-medecine-kantonsspital-winterthur-ksw-winterthur-7f51d01c",
         "assistant-de-medecine-assistant-de-medecine-kantonsspital-winterthur-ksw-winterthur-6ac3c876",
         "assistant-de-medecine-assistant-de-medecine-kantonsspital-winterthur-ksw-winterthur-81a27255",
-        "assistant-de-medecine-assistant-de-medecine-kantonsspital-winterthur-ksw-winterthur-f2781078"
+        "assistant-de-medecine-assistant-de-medecine-kantonsspital-winterthur-ksw-winterthur-f2781078",
+        "med-praxisassistentin-med-praxisassistent-kantonsspital-winterthur-ksw-winterthur"
       ],
       "de": [
         "med-praxisassistentin-med-praxisassistent-ksw-ch-2",
@@ -5030,10 +5033,15 @@
         "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch"
       ],
       "en": [
+        "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch-4fe448c5",
         "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch"
       ],
       "fr": [
+        "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch-4fe448c5",
         "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch"
+      ],
+      "de": [
+        "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch-12b7c403"
       ]
     },
     "postalCode": "8400",
@@ -5063,11 +5071,18 @@
       },
       "de": {
         "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch-12b7c403": "ZH"
+      },
+      "en": {
+        "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch-4fe448c5": "ZH"
+      },
+      "fr": {
+        "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch-4fe448c5": "ZH"
       }
     },
     "previousSlugs": [
+      "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch-7abc8017",
       "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch",
-      "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch-7abc8017"
+      "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch-4fe448c5"
     ]
   },
   {
@@ -5386,7 +5401,7 @@
     }
   },
   {
-    "slug": "fachfrau-fachmann-gesundheit-urologie-e-orthopala-kantonsspital-winterthur-ksw-winterthur",
+    "slug": "fachfrau-fachmann-gesundheit-urologie-e-orthopala-kantonsspital-winterthur-ksw-winterthur-62b35d19",
     "title": "Fachfrau / Fachmann Gesundheit Urologie und Orthopädie",
     "titleByLocale": {
       "it": "Specialista in urologia e ortopedia",
@@ -5405,7 +5420,7 @@
       "fr": "Pour notre service de lit chirurgical avec un accent sur l'urologie et l'orthopédie, nous cherchons un spécialiste de la santé immédiatement ou sur rendez-vous.\n\nTâches :\n• Vous effectuez en toute indépendance et en toute sécurité les tâches de soins et de soutien prévues ainsi que le travail logistique\n• Vous vous occupez de nos patients de façon professionnelle, individuelle et axée sur le client\n• Vous êtes conjointement responsable d'une haute qualité des soins et de la réalisation de nos objectifs ministériels\n• De même, l'exécution des tâches domestiques et logistiques fait partie de votre domaine d'activité.\n\nProfil :\n• Formation en matière de santé\n• Expérience professionnelle dans le domaine de la chirurgie est une condition idéale\n• Volonté de travailler par quarts et pour le service du week-end\n• Le talent organisationnel et une grande orientation des patients font partie de vos forces\n• Vous aimez travailler en équipe et convaincre à travers votre apparence amicale et orientée vers le service\n\nAvantages: KSW offre aux employés des conditions qui leur permettent de concilier leurs objectifs professionnels et leurs besoins personnels. Des horaires flexibles et flexibles, un bureau à domicile ainsi qu'un congé de maternité généreux et des niveaux d'emploi adaptés à différentes situations – tout cela est possible chez KSW, tant que l'entreprise le permet. Chaque année, le KSW propose 40 formations interdisciplinaires et 50 formations professionnelles. Nous vous soutenons également temporairement et/ou financièrement pour la formation externe; Dans des situations extraordinaires, comme une maladie prolongée de B., un stress personnel grave ou des expériences difficiles dans la vie privée ainsi que dans le travail quotidien, diverses offres de conversation vous sont offertes. La coopération reconnaissante et amicale au sein des équipes et des départements caractérise l'atmosphère de travail de KSW. Comme signe d'un fort esprit d'équipe, le -you , a été introduit comme un standard à KSW. De plus, le KSW appuie financièrement les activités annuelles de l'équipe et organise tous les quatre ans un important événement de dotation pour toute la maison. Les employés de KSW bénéficient de très bons avantages sociaux. Ainsi, la solution de fonds de pension avec BVK est bien au-dessus du minimum légal. Même en cas de maladie ou d'accident, les employés de KSW sont très bien couverts; Avec des réductions sur les abonnements de fitness, des possibilités de formation interne et des cours, avantages dans les pharmacies ainsi que dans les compagnies d'assurance santé les plus populaires. Vous pouvez bénéficier d'une offre complète pour votre santé; Notre garderie La Luna avec des heures d'ouverture spacieuses est située à côté de la KSW. De plus, vous pouvez utiliser le soutien financier de la KSW, qui dépend du revenu, pour les coûts du lit. En collaboration avec des partenaires culturels de Winterthur et des environs, nous offrons régulièrement des réductions pour les concerts et les spectacles de théâtre. L'emprunt des médias dans la bibliothèque interne est également gratuit pour les employés.\n\n• Domaine professionnel: professions infirmières\n• Domaine: Chirurgie des soins\n• Récipient: 80-100 %"
     },
     "slugByLocale": {
-      "it": "fachfrau-fachmann-gesundheit-urologie-e-orthopala-kantonsspital-winterthur-ksw-winterthur",
+      "it": "fachfrau-fachmann-gesundheit-urologie-e-orthopala-kantonsspital-winterthur-ksw-winterthur-62b35d19",
       "en": "professional-health-urology-and-orthopaedics-kantonsspital-winterthur-ksw-winterthur-9c46ad94",
       "de": "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch-f20e288a",
       "fr": "urologie-professionnelle-sante-et-orthopedie-kantonsspital-winterthur-ksw-winterthur-e5a09961"
@@ -5792,8 +5807,7 @@
         "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch-8f08bb2e",
         "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch-0ee416d9",
         "professional-health-urology-and-orthopaedics-kantonsspital-winterthur-ksw-winterthur",
-        "urologie-professionnelle-sante-et-orthopedie-kantonsspital-winterthur-ksw-winterthur",
-        "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch"
+        "urologie-professionnelle-sante-et-orthopedie-kantonsspital-winterthur-ksw-winterthur"
       ]
     },
     "postalCode": "8400",
@@ -5818,7 +5832,8 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch-f20e288a": "ZH"
+        "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch-f20e288a": "ZH",
+        "fachfrau-fachmann-gesundheit-urologie-e-orthopala-kantonsspital-winterthur-ksw-winterthur-62b35d19": "ZH"
       },
       "en": {
         "professional-health-urology-and-orthopaedics-kantonsspital-winterthur-ksw-winterthur-9c46ad94": "ZH",
@@ -7255,19 +7270,44 @@
       "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch-207c93de",
       "training-nurse-nurse-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
       "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur",
-      "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch"
+      "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch",
+      "formazione-infermiere-a-specializzata-a-hf-kantonsspital-winterthur-ksw-winterthur",
+      "istruzione-infermieristica-specialista-hf-kantonsspital-winterthur-ksw-winterthur",
+      "education-nursing-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
+      "enseignement-specialiste-des-soins-infirmiers-hf-kantonsspital-winterthur-ksw-winterthur",
+      "infermiere-di-formazione-infermiere-specialista-hf-kantonsspital-winterthur-ksw-winterthur-509e48911a",
+      "infermiere-di-formazione-infermiere-specialista-hf-kantonsspital-winterthur-ksw-winterthur-d1a10e5e",
+      "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch-08d6b3fa",
+      "training-nurse-nurse-specialist-hf-kantonsspital-winterthur-ksw-winterthur-b70b6f25",
+      "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur-f5d6ce65"
     ],
     "previousSlugsByLocale": {
       "it": [
         "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch-207c93de",
         "training-nurse-nurse-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
-        "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur"
+        "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur",
+        "formazione-infermiere-a-specializzata-a-hf-kantonsspital-winterthur-ksw-winterthur",
+        "istruzione-infermieristica-specialista-hf-kantonsspital-winterthur-ksw-winterthur",
+        "education-nursing-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
+        "enseignement-specialiste-des-soins-infirmiers-hf-kantonsspital-winterthur-ksw-winterthur",
+        "infermiere-di-formazione-infermiere-specialista-hf-kantonsspital-winterthur-ksw-winterthur-509e48911a",
+        "infermiere-di-formazione-infermiere-specialista-hf-kantonsspital-winterthur-ksw-winterthur-d1a10e5e",
+        "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch-08d6b3fa"
       ],
       "en": [
-        "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch"
+        "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch",
+        "training-nurse-nurse-specialist-hf-kantonsspital-winterthur-ksw-winterthur-b70b6f25",
+        "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur"
       ],
       "fr": [
-        "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch"
+        "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch",
+        "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur-f5d6ce65",
+        "training-nurse-nurse-specialist-hf-kantonsspital-winterthur-ksw-winterthur"
+      ],
+      "de": [
+        "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch-08d6b3fa",
+        "training-nurse-nurse-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
+        "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur"
       ]
     },
     "postalCode": "8400",
@@ -7280,13 +7320,25 @@
     "previousSlugCantonByLocale": {
       "it": {
         "training-nurse-nurse-specialist-hf-kantonsspital-winterthur-ksw-winterthur": "ZH",
-        "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur": "ZH"
+        "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur": "ZH",
+        "formazione-infermiere-a-specializzata-a-hf-kantonsspital-winterthur-ksw-winterthur": "ZH",
+        "istruzione-infermieristica-specialista-hf-kantonsspital-winterthur-ksw-winterthur": "ZH",
+        "education-nursing-specialist-hf-kantonsspital-winterthur-ksw-winterthur": "ZH",
+        "enseignement-specialiste-des-soins-infirmiers-hf-kantonsspital-winterthur-ksw-winterthur": "ZH",
+        "infermiere-di-formazione-infermiere-specialista-hf-kantonsspital-winterthur-ksw-winterthur-509e48911a": "ZH",
+        "infermiere-di-formazione-infermiere-specialista-hf-kantonsspital-winterthur-ksw-winterthur-d1a10e5e": "ZH",
+        "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch-08d6b3fa": "ZH"
       },
       "en": {
-        "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch": "ZH"
+        "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch": "ZH",
+        "training-nurse-nurse-specialist-hf-kantonsspital-winterthur-ksw-winterthur-b70b6f25": "ZH"
       },
       "fr": {
-        "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch": "ZH"
+        "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch": "ZH",
+        "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur-f5d6ce65": "ZH"
+      },
+      "de": {
+        "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch-08d6b3fa": "ZH"
       }
     },
     "sourceIdentityHistory": [
@@ -7678,7 +7730,7 @@
     }
   },
   {
-    "slug": "med-praxisassistentin-med-praxisassistent-kantonsspital-winterthur-ksw-winterthur",
+    "slug": "med-praxisassistentin-med-praxisassistent-kantonsspital-winterthur-ksw-winterthur-deeee347",
     "title": "Med. Praxisassistentin /Med. Praxisassistent",
     "titleByLocale": {
       "it": "Med. Praxisassistentin /Med. Praxisassistentin",
@@ -8331,7 +8383,7 @@
         "med-praxisassistentin-med-praxisassistent-ksw-ch-2-55928b51",
         "med-praxisassistentin-med-praxisassistent-ksw-ch-2-5e2c04d9",
         "med-praxisassistentin-med-praxisassistent-ksw-ch-2-da439045",
-        "med-praxisassistentin-med-praxisassistent-kantonsspital-winterthur-ksw-winterthur"
+        "med-praxisassistentin-med-praxisassistent-kantonsspital-winterthur-ksw-winterthur-deeee347"
       ],
       "fr": [
         "med-praxisassistin-med-praxisassistin-kantonsspital-winterthur-ksw-winterthur-f2f0ead3",
@@ -8537,12 +8589,13 @@
       "it": {
         "med-praxisassistentin-med-praxisassistentin-kantonsspital-winterthur-ksw-winterthur": "ZH",
         "med-praxisassistentin-med-praxisassistent-ksw-ch-2-7f49b05b": "ZH",
-        "med-praxisassistentin-med-praxisassistent-ksw-ch-98685377": "ZH"
+        "med-praxisassistentin-med-praxisassistent-ksw-ch-98685377": "ZH",
+        "med-praxisassistentin-med-praxisassistent-kantonsspital-winterthur-ksw-winterthur-deeee347": "ZH"
       },
       "en": {
-        "med-praxisassistentin-med-praxisassistent-kantonsspital-winterthur-ksw-winterthur": "ZH",
         "med-praxisassistentin-med-praxisassistentin-kantonsspital-winterthur-ksw-winterthur": "ZH",
-        "med-praxisassistentin-med-praxisassistent-ksw-ch-2-7f49b05b": "ZH"
+        "med-praxisassistentin-med-praxisassistent-ksw-ch-2-7f49b05b": "ZH",
+        "med-praxisassistentin-med-praxisassistent-kantonsspital-winterthur-ksw-winterthur-deeee347": "ZH"
       },
       "de": {
         "med-praxisassistentin-med-praxisassistent-ksw-ch-98685377": "ZH"
@@ -8617,8 +8670,6 @@
       "istruzione-infermieristica-specialista-hf-kantonsspital-winterthur-ksw-winterthur",
       "education-nursing-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
       "enseignement-specialiste-des-soins-infirmiers-hf-kantonsspital-winterthur-ksw-winterthur",
-      "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur",
-      "training-nurse-nurse-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
       "infermieristica-professionale-infermieristica-kantonsspital-winterthur-ksw-winterthur-d9b0a1",
       "pflegefachfrau-pflegefachmann-notfall-bettenstation-ksw-ch-2a8d46c9",
       "nursing-professional-nursing-professional-kantonsspital-winterthur-ksw-winterthur-d9b0a1",
@@ -8721,7 +8772,6 @@
         "istruzione-infermieristica-specialista-hf-kantonsspital-winterthur-ksw-winterthur",
         "education-nursing-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
         "enseignement-specialiste-des-soins-infirmiers-hf-kantonsspital-winterthur-ksw-winterthur",
-        "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur",
         "nursing-professional-nursing-professional-kantonsspital-winterthur-ksw-winterthur-d9b0a1",
         "nursing-professional-nursing-professional-kantonsspital-winterthur-ksw-winterthur-553464",
         "nurse-nurse-professional-kantonsspital-winterthur-ksw-winterthur-553464",
@@ -8735,7 +8785,8 @@
         "professionnels-des-soins-infirmiers-professionnels-des-soins-infirmiers-kantonsspital-winterthur-ksw-winterthur",
         "nurse-nurse-professional-kantonsspital-winterthur-ksw-winterthur",
         "pflegefachfrau-pflegefachmann-ksw-ch-2-64005d04",
-        "nurse-nurse-professional-kantonsspital-winterthur-ksw-winterthur-ed989b"
+        "nurse-nurse-professional-kantonsspital-winterthur-ksw-winterthur-ed989b",
+        "training-nurse-nurse-specialist-hf-kantonsspital-winterthur-ksw-winterthur"
       ],
       "fr": [
         "pflegefachfrau-pflegefachmann-ksw-ch-7265208b",
@@ -8754,7 +8805,6 @@
         "formazione-infermiere-a-specializzata-a-hf-kantonsspital-winterthur-ksw-winterthur",
         "istruzione-infermieristica-specialista-hf-kantonsspital-winterthur-ksw-winterthur",
         "education-nursing-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
-        "training-nurse-nurse-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
         "professionnels-des-soins-infirmiers-professionnels-des-soins-infirmiers-kantonsspital-winterthur-ksw-winterthur-d9b0a1",
         "professionnels-des-soins-infirmiers-professionnels-des-soins-infirmiers-kantonsspital-winterthur-ksw-winterthur-553464",
         "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur-553464",
@@ -8768,7 +8818,8 @@
         "nursing-professional-nursing-professional-kantonsspital-winterthur-ksw-winterthur",
         "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur",
         "pflegefachfrau-pflegefachmann-ksw-ch-2-64005d04",
-        "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur-ed989b"
+        "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur-ed989b",
+        "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur"
       ],
       "de": [
         "pflegefachfrau-pflegefachmann-akutgeriatrie-ksw-ch-ca215c79",
@@ -8780,8 +8831,6 @@
         "istruzione-infermieristica-specialista-hf-kantonsspital-winterthur-ksw-winterthur",
         "education-nursing-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
         "enseignement-specialiste-des-soins-infirmiers-hf-kantonsspital-winterthur-ksw-winterthur",
-        "training-nurse-nurse-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
-        "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur",
         "pflegefachfrau-pflegefachmann-ksw-ch-b5d9vs",
         "pflegefachfrau-pflegefachmann-notfall-bettenstation-ksw-ch-2a8d46c9",
         "pflegefachfrau-pflegefachmann-ksw-ch-b6fiyt",
@@ -8917,7 +8966,8 @@
         "nursing-professional-nursing-professional-kantonsspital-winterthur-ksw-winterthur-b4a5c9ec": "ZH",
         "nurse-nurse-professional-kantonsspital-winterthur-ksw-winterthur": "ZH",
         "nurse-nurse-professional-kantonsspital-winterthur-ksw-winterthur-ed989b": "ZH",
-        "pflegefachfrau-pflegefachmann-ksw-ch-2-64005d04": "ZH"
+        "pflegefachfrau-pflegefachmann-ksw-ch-2-64005d04": "ZH",
+        "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur-8bf2c8ee": "ZH"
       },
       "fr": {
         "infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur": "ZH",
@@ -8941,7 +8991,8 @@
         "professionnels-des-soins-infirmiers-professionnels-des-soins-infirmiers-kantonsspital-winterthur-ksw-winterthur-9c1c891b": "ZH",
         "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur": "ZH",
         "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur-ed989b": "ZH",
-        "pflegefachfrau-pflegefachmann-ksw-ch-2-64005d04": "ZH"
+        "pflegefachfrau-pflegefachmann-ksw-ch-2-64005d04": "ZH",
+        "training-nurse-nurse-specialist-hf-kantonsspital-winterthur-ksw-winterthur-f0d78ea5": "ZH"
       },
       "de": {
         "pflegefachfrau-pflegefachmann-ksw-ch-718575d3": "ZH",
@@ -8959,7 +9010,9 @@
         "nursing-professional-nursing-professional-kantonsspital-winterthur-ksw-winterthur-a5c53672": "ZH",
         "professionnels-des-soins-infirmiers-professionnels-des-soins-infirmiers-kantonsspital-winterthur-ksw-winterthur-ddc2f4ef": "ZH",
         "infermiera-nurse-professionale-kantonsspital-winterthur-ksw-winterthur-72c3f7f5": "ZH",
-        "pflegefachfrau-pflegefachmann-ksw-ch-4": "ZH"
+        "pflegefachfrau-pflegefachmann-ksw-ch-4": "ZH",
+        "training-nurse-nurse-specialist-hf-kantonsspital-winterthur-ksw-winterthur-f0d78ea5": "ZH",
+        "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur-8bf2c8ee": "ZH"
       }
     },
     "canton": "ZH"

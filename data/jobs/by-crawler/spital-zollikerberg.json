@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-zollikerberg",
-  "assembledAt": "2026-12-19T00:58:39.439Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:26:43.200Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "spital-zollikerberg-c8446f9b7abd",
@@ -35,7 +35,7 @@
       "url": "https://stiftdia.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=81a8aa69-13ce-46d8-b18a-2a454b475057,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Spital Zollikerberg Dedicated Parser (Next.js SSR listing + PI-ASP Playwright detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:57:37.876Z",
+      "crawledAt": "2026-12-19T21:26:35.088Z",
       "addressLocality": "Zollikerberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
       },
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T00:57:37.876Z",
+      "validThrough": "2027-03-07T21:26:35.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://stiftdia.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=ef54b26c-a67e-46b5-b7fa-2c57488b9fa6,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Spital Zollikerberg Dedicated Parser (Next.js SSR listing + PI-ASP Playwright detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:57:37.875Z",
+      "crawledAt": "2026-12-19T21:26:35.086Z",
       "addressLocality": "Zollikerberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -172,7 +172,7 @@
       },
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T00:57:37.875Z",
+      "validThrough": "2027-03-07T21:26:35.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -207,7 +207,7 @@
       "url": "https://stiftdia.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=29c05354-8861-4a59-b969-91051054ff23,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Spital Zollikerberg Dedicated Parser (Next.js SSR listing + PI-ASP Playwright detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:57:37.874Z",
+      "crawledAt": "2026-12-19T21:26:35.084Z",
       "addressLocality": "Zollikerberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -261,7 +261,7 @@
       },
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T00:57:37.874Z",
+      "validThrough": "2027-03-15T21:26:35.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -295,7 +295,7 @@
       "url": "https://stiftdia.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=91fcc71f-3dfe-496c-805e-f92e6281c646,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Spital Zollikerberg Dedicated Parser (Next.js SSR listing + PI-ASP Playwright detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:57:37.872Z",
+      "crawledAt": "2026-12-19T21:26:35.078Z",
       "addressLocality": "Zollikerberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -345,7 +345,7 @@
       },
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T00:57:37.872Z",
+      "validThrough": "2027-01-18T21:26:35.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -380,7 +380,7 @@
       "url": "https://stiftdia.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=1abb3549-eadc-4a7a-b656-39f2f44f36c3,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Spital Zollikerberg Dedicated Parser (Next.js SSR listing + PI-ASP Playwright detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:57:37.866Z",
+      "crawledAt": "2026-12-19T21:26:35.075Z",
       "addressLocality": "Zollikerberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -431,16 +431,16 @@
       },
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T00:57:37.866Z",
+      "validThrough": "2027-03-15T21:26:35.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "spital-zollikerberg-e78ad1998831",
       "slug": "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-collaboratore-trice-fort-e-weiterbildung",
       "slugByLocale": {
-        "de": "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort",
         "it": "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-collaboratore-trice-fort-e-weiterbildung",
         "en": "diakoniewerk-neumunster-foundation-educational-staff-pedagogical-staff-continuing-education-middle-office-spital",
+        "de": "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort",
         "fr": "personnel-educatif-personnel-pedagogique-de-la-fondation-diakoniewerk-neumunster-formation-continue-middle-office-spital"
       },
       "company": "Spital Zollikerberg",
@@ -466,7 +466,7 @@
       "url": "https://stiftdia.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=6812dab9-501e-4f49-802e-928095d23352,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Spital Zollikerberg Dedicated Parser (Next.js SSR listing + PI-ASP Playwright detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:57:37.860Z",
+      "crawledAt": "2026-12-19T21:26:35.070Z",
       "addressLocality": "Zollikerberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -496,14 +496,15 @@
           "Une personnalité organisée, orientée vers le client, ouverte et flexible, dotée de solides compétences en communication"
         ]
       },
+      "previousSlugs": [
+        "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort"
         ]
       },
-      "previousSlugs": [
-        "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort"
-      ],
+      "firstSeenAt": "2026-12-02T14:49:51.467Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -519,94 +520,8 @@
       },
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T00:57:37.860Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:49:51.467Z"
-    },
-    {
-      "id": "spital-zollikerberg-834f26518360",
-      "slug": "assistente-medico-assistente-medico-clinica-femminile-unita-medica-spital-zollikerberg-zollikerberg",
-      "slugByLocale": {
-        "it": "assistente-medico-assistente-medico-clinica-femminile-unita-medica-spital-zollikerberg-zollikerberg",
-        "en": "assistant-doctor-assistant-doctor-women-s-clinic-medical-unit-spital-zollikerberg-zollikerberg",
-        "de": "assistenzarztin-assistenzarzt-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg",
-        "fr": "medecin-adjoint-medecin-adjoint-unite-medicale-des-cliniques-pour-femmes-spital-zollikerberg-zollikerberg"
-      },
-      "company": "Spital Zollikerberg",
-      "companyKey": "spital-zollikerberg",
-      "companyDomain": "spitalzollikerberg.ch",
-      "title": "Assistenzärztin / Assistenzarzt Frauenklinik Arztbereich",
-      "titleByLocale": {
-        "it": "Assistente medico / Assistente medico Clinica femminile Unità medica",
-        "en": "Assistant doctor / Assistant doctor Women's Clinic Medical Unit",
-        "de": "Assistenzärztin / Assistenzarzt Frauenklinik Arztbereich",
-        "fr": "Médecin adjoint / Médecin adjoint Unité médicale des cliniques pour femmes"
-      },
-      "description": "Assistenzärztin / Assistenzarzt Frauenklinik Arztbereich — Spital Zollikerberg, Zollikerberg (ZH).\n\nHerzlich willkommen an Ihrem neuen Arbeitsort.\n\nDas Departement für Frauen-, Kinder- und Geburtsmedizin evaluiert laufend Bewerbungen für die Stelle\n\nAssistenzärztin / Assistenzarzt Frauenklinik\n\nim Pensum von 100%\n\nWenn auch Sie den Unterschied im Leben von Menschen machen möchten, sind das Ihre Aufgaben:\n\n• Betreuung der Patientinnen im operativen und konservativen Setting\n\n• Durchführung von gynäkologischen und geburtshilflichen Sprechstunden (Ambulatorium des Spitals sowie in der Frauen-Permanence Zürich)\n\n• Referenz und Anlaufstelle für unsere Zuweiser\n\nDauerinserat für unsere Weiterbildungsstellen (SIWF- Klinikkategorie B)\n\nAls etabliertes Akut- und Regionalspital im Grossraum Zürich mit 173 Betten bietet das Spital Zollikerberg eine umfassende und praxisnahe Weiterbildung im Bereich Frauenheilkunde und Geburtshilfe. Im Departement für Frauen-, Kinder- und Geburtsmedizin erwartet Sie eine strukturierte Ausbildung gemäss SIWF-Weiterbildungsprogramm mit breitem klinischem Spektrum, persönlicher Betreuung und einem hohen Ausbildungsstandard.\n\nWichtiger Hinweis zum Bewerbungsverfahren\n\nMit diesem Inserat rekrutieren wir fortlaufend Assistenzärztinnen und Assistenzärzte für unsere Weiterbildungsstellen. Da keine akute Vakanz besteht, erfolgt die Besetzung jeweils nach Verfügbarkeit freiwerdender Ausbildungsplätze.Bitte beachten Sie, dass aufgrund des hohen Bewerbungsaufkommens die Bearbeitung Ihrer Bewerbung einige Zeit in Anspruch nehmen kann und nicht alle Bewerbungen berücksichtigt werden können. Wir danken Ihnen für Ihr Verständnis.\n\nWerden Sie Teil des Departements für Frauen-, Kinder- und Geburtsmedizin am Spital Zollikerberg.\n\nUnsere Ambulanten Dienste umfassen das Ambulatorium der Frauenklinik am Standort Zollikerberg sowie die Frauen-Permanence am Standort Stadelhofen. Ergänzt wird das Angebot durch unser Zentrum für Integrative, Komplementäre Medizin & TCM. Hier begleiten wir insbesondere Patientinnen und Patienten mit chronischen Erkrankungen und Beschwerden und bieten komplementärmedizinische Behandlungen ergänzend zu schulmedizinischen Therapien an.\n\nDamit Sie sich bei uns wohlfühlen, warten viele Benefits auf Sie. Um nur einige zu nennen:\n\n• Eigene Pensionskasse mit überobligatorischer Beteiligung der Arbeitgeberin\n\n• Motivierendes und spannendes Arbeitsumfeld in einem beständigen Team\n\n• Ökobonus für ÖV-Nutzer:innen\n\n• Exklusive Rabatte auf Telefonie, Internet und TV bei Salt und Sunrise\n\nAlle Annehmlichkeiten für Mitarbeitende finden Sie\nhier . Wenn auch Sie die beste Version Ihrer Selbst sein möchten, finden Sie bei uns die Möglichkeiten dazu.\n\nDamit überzeugen Sie uns:\n\n• Bereitschaft zu klar überdurchschnittlichem Engagement und Interesse an der Patientenbetreuung sowie Kollegiales Verhalten im Team\n\n• Diplom-Anerkennung: Ein erfolgreich abgeschlossenes Studium der Humanmedizin. Bei ausländischen Abschlüssen ist die offizielle MEBEKO-Anerkennung (Diplom und allfälliger Studientitel) zwingend bereits vorhanden und den Bewerbungsunterlagen beizulegen. Bewerbungen in der Anerkennungsphase können nicht berücksichtigt werden.\n\n• Deutschkenntnisse Level C1 werden vorausgesetzt, Fremdsprachen von Vorteil\n\n• Vernetztes, interdisziplinäres und interprofessionelles Denken und Handeln sowie patientenorientierte, engagierte und kollegiale Persönlichkeit\n\nIhr Weg zu uns\n\nWir freuen uns auf Ihre Online-Bewerbung über unser Online-Tool mit Motivationsschreiben, Ihrem Wunschstartdatum sowie Alternativdatum, Ausbildungs- und Arbeitszeugnissen sowie einem aussagekräftigen Lebenslauf. Bewerbende, deren medizinische Aus- oder Weiterbildung nicht in deutscher Sprache erfolgte, legen bitte ein anerkanntes Sprachzertifikat auf Niveau C2 bei.\n\nNähere Auskünfte erteilt Ihnen gerne Naomi Fischli, Departements Assistentin Departement für Frauen-, Kinder- und Geburtsmedizin T 044 396 73 55.\n\nWir möchten diese Position mit Direktbewerbungen besetzen, ohne die Unterstützung durch Personalberatungen. Herzlichen Dank im Voraus für das Verständnis.\n\nÜber das Spital Zollikerberg\nWir stehen für ein umfassendes Leistungsangebot und starke Kooperationspartner. Mit öffentlichem Leistungsauftrag und 173 Betten trägt das Spital Zollikerberg zur optimalen medizinischen Versorgung des Grossraumes Zürich bei. Bei uns dürfen sich jährlich mehr als 11‘000 stationäre und 75‘000 ambulante Patient:innen aller Versicherungsklassen wohl und in guten Händen fühlen. Unsere breit aufgestellte Grundversorgung umfasst Inneren Medizin, Gynäkologie und Geburtshilfe mit Neonatologie, allgemeinen Chirurgie, ein interdisziplinäres Notfallzentrum sowie Orthopädie mit spezialisierter Wirbelsäulenchirurgie.\n\nBewerbungsquelle\n\nAnrede *\n\nVorname *\n\nNachname *\n\nGeburtsdatum *\n\nUsername\n\nE-Mail *\n\nTelefon\n\nStrasse *\n\nNummer *\n\nPLZ *\n\nWohnort *\n\nLand *\n\nLebenslauf / Gesamtdokumentation *\n\nMotivationsschreiben\n\nAus- und Weiterbildung\n\nArbeitszeugnis\n\nWie sind Sie auf uns aufmerksam geworden? *\n\nWelche/er Mitarbeitende hat Sie auf diese Stelle aufmerksam gemacht?\n\nVerfügbar ab\n\nWeitere Informationen zu uns finden Sie auf unserer Homepage.\n\nJetzt bewerben\n\nDie Anlagen werden geprüft.\nBitte beachten Sie folgende Hinweise",
-      "descriptionByLocale": {
-        "it": "Assistente medico/assistente medico Frauenklinik Arztteil — Spital Zollikerberg, Zollikerberg (ZH).\n\nBenvenuto nel tuo nuovo posto di lavoro.\n\nIl Dipartimento di Medicina Femminile, Paediatrica e Ostetrica sta valutando costantemente le applicazioni per la posizione\n\nAssistente medico / Assistente medico Clinica femminile\n\nPercentuale del 100%\n\nSe anche voi volete fare la differenza nella vita delle persone, questi sono i vostri compiti:\n\n• Cura dei pazienti nell'impostazione operativa e conservatrice\n\n• Gestione delle ore di consultazione ginecologica e ostetrica (Ambulatorium des Hospitals e presso la Frauen-Permanence Zürich)\n\n• Punto di riferimento e di contatto per i nostri referenti\n\nPubblicità permanente per le nostre posizioni di formazione continua (serie SIWF categoria B)\n\nCome cura acuta consolidata e ospedale regionale nella zona di Zurigo con 173 posti letto, Spital Zollikerberg offre una formazione completa e pratica nel campo della ginecologia e dell'ostetricia. Preveduto nel Dipartimento di Medicina Femminile, Paediatrica e Ostetricia Riceverai una formazione strutturata secondo il programma di formazione SIWF con un ampio spettro clinico, supporto personale e un elevato standard di formazione.\n\nNota importante sul processo di applicazione\n\nCon questa pubblicità, reclutiamo continuamente medici assistenti per le nostre posizioni di istruzione. Dal momento che non c'è vacanza acuta, il riempimento avrà luogo a seconda della disponibilità di posti di formazione vacanti. Si prega di notare che a causa dell'elevato volume di applicazioni, il trattamento della vostra applicazione può richiedere un po 'di tempo e non tutte le applicazioni possono essere considerate. Grazie per la vostra comprensione.\n\nEntra a far parte del Dipartimento di Medicina delle Donne, del Bambino e dell'Ostetricia dell'Ospedale Zollikerberg.\n\nI nostri servizi ambulatoriali includono l'ambulatorio presso la Frauenklinik di Zollikerberg e la Frauen-Permanence di Stadelhofen. L'offerta è completata dal nostro Center for Integrative, Complementary Medicine & TCM. Qui accompagniamo particolarmente i pazienti con malattie croniche e lamentele e offriamo trattamenti medici complementari oltre alle terapie mediche convenzionali.\n\nPer farti sentire a tuo agio con noi, molti benefici ti aspettano. Solo per citarne alcuni:\n\n• Fondo pensionistico privato con partecipazione superobbligatoria del datore di lavoro\n\n• Ambiente di lavoro stimolante ed emozionante in un team stabile\n\n• Ecobonus per gli utenti dei trasporti pubblici: all'interno\n\n• Sconti esclusivi su telefonia, Internet e TV a Salt e Sunrise\n\nTutti i servizi per i dipendenti possono essere trovati\nQui. Se vuoi anche essere la migliore versione di te stesso, troverai le possibilità con noi.\n\nQuesto ci convince:\n\n• Prontezza per l'impegno e l'interesse chiaramente sopra la media per la cura dei pazienti e il comportamento collegiale nel team\n\n• Riconoscimento del diploma: Uno studio completato con successo della medicina umana. Nel caso di gradi esteri, il riconoscimento ufficiale MEBEKO (diploma e possibile titolo di studio) è già disponibile e deve essere allegato ai documenti di richiesta. Le domande nella fase di riconoscimento non possono essere considerate.\n\n• Livello C1 sono richiesti, lingue straniere sono vantaggiose\n\n• Pensare e agire in rete, interdisciplinare e interprofessionale, oltre alla personalità orientata al paziente, impegnata e collegiale\n\nIl tuo cammino verso di noi\n\nAttendiamo con ansia la vostra applicazione online tramite il nostro strumento online con lettera di motivazione, la data di inizio desiderata e la data alternativa, la formazione e i certificati di lavoro, nonché un CV significativo. I richiedenti la cui educazione medica o formazione non ha avuto luogo in tedesco si prega di allegare un certificato di lingua riconosciuto al livello C2.\n\nPer ulteriori informazioni, si prega di fare riferimento a Naomi Fischli, Dipartimento Assistente delle Donne, Medicina Paediatrica e Ostetricia T 044 396 73 55.\n\nVorremmo riempire questa posizione con domande dirette, senza il sostegno di consultazioni di reclutamento. Grazie in anticipo per la vostra comprensione.\n\nInformazioni sull'ospedale di Zollikerberg\nSiamo a favore di una gamma completa di servizi e di forti partner di cooperazione. Con un mandato di servizio pubblico e 173 posti letto, l'Ospedale Zollikerberg contribuisce all'assistenza medica ottimale della zona di Zurigo. Ogni anno, più di 11.000 pazienti e 75.000 pazienti in tutte le classi di assicurazione possono sentirsi a proprio agio e in buone mani. La nostra cura primaria largamente basata comprende medicina interna, ginecologia e ostetricia con neonatologia, chirurgia generale, un centro di emergenza interdisciplinare e ortopedia con chirurgia spinale specializzata.\n\nFonte dell'applicazione\n\nVoce principale:\n\nNome *\n\nCognome *\n\nData di nascita *\n\nNome utente\n\nEmail *\n\nTelefono\n\nStrada\n\nNumero\n\nPLZ*\n\nLuogo di residenza *\n\nPaese *\n\nCV / Documentazione completa *\n\nLettera di motivazione\n\nIstruzione e formazione\n\nCertificato di occupazione\n\nCome sei venuto alla nostra attenzione? *\n\nQuale dipendente ha attirato la vostra attenzione su questa posizione?\n\nDisponibile da\n\nUlteriori informazioni su di noi possono essere trovate sulla nostra homepage.\n\nApplicare ora\n\nGli impianti sono testati.\nSi prega di notare le seguenti informazioni",
-        "en": "Assistant doctor/assistant physician Frauenklinik Arztteil — Spital Zollikerberg, Zollikerberg (ZH).\n\nWelcome to your new place of work.\n\nThe Department of Women's, Paediatric and Obstetric Medicine is constantly evaluating applications for the position\n\nAssistant doctor / Assistant doctor Women's clinic\n\nPercentage of 100%\n\nIf you too want to make a difference in people’s lives, these are your tasks:\n\n• Care of patients in the operative and conservative setting\n\n• Conduct of gynecological and obstetric consultation hours (Ambulatorium des Hospitals and at the Frauen-Permanence Zürich)\n\n• Reference and contact point for our referees\n\nPermanent advertisement for our continuing education positions (SIWF clinic category B)\n\nAs an established acute care and regional hospital in the greater Zurich area with 173 beds, Spital Zollikerberg offers comprehensive and practical training in the field of gynecology and obstetrics. Expected in the Department of Women's, Paediatric and Obstetric Medicine You will receive structured training in accordance with the SIWF training programme with a broad clinical spectrum, personal support and a high standard of training.\n\nImportant note on the application process\n\nWith this advertisement, we continuously recruit assistant doctors for our further education positions. Since there is no acute vacancy, the filling will take place depending on the availability of vacant training places.Please note that due to the high volume of applications, the processing of your application may take some time and not all applications can be considered. Thank you for your understanding.\n\nBecome part of the Department of Women's, Child and Obstetric Medicine at the Zollikerberg Hospital.\n\nOur outpatient services include the ambulatory at the Frauenklinik in Zollikerberg as well as the Frauen-Permanence in Stadelhofen. The offer is complemented by our Center for Integrative, Complementary Medicine & TCM. Here we particularly accompany patients with chronic diseases and complaints and offer complementary medical treatments in addition to conventional medical therapies.\n\nTo make you feel comfortable with us, many benefits are waiting for you. Just to name a few:\n\n• Own pension fund with super-compulsory participation of the employer\n\n• Motivating and exciting working environment in a stable team\n\n• Ecobonus for public transport users: inside\n\n• Exclusive discounts on telephony, Internet and TV at Salt and Sunrise\n\nAll amenities for employees can be found\nhere . If you also want to be the best version of yourself, you will find the possibilities with us.\n\nThis convinces us:\n\n• Readiness for clearly above-average commitment and interest in patient care as well as collegiate behavior in the team\n\n• Diploma recognition: A successfully completed study of human medicine. In the case of foreign degrees, the official MEBEKO recognition (diploma and possible study title) is already available and must be attached to the application documents. Applications in the recognition phase cannot be considered.\n\n• German skills Level C1 are required, foreign languages are advantageous\n\n• Networked, interdisciplinary and interprofessional thinking and acting as well as patient-oriented, committed and collegial personality\n\nYour path to us\n\nWe look forward to your online application via our online tool with motivation letter, your desired start date and alternative date, training and employment certificates as well as a meaningful CV. Applicants whose medical education or training did not take place in German please attach a recognised language certificate at level C2.\n\nFor more information, please refer to Naomi Fischli, Department Assistant Department of Women's, Paediatric and Obstetric Medicine T 044 396 73 55.\n\nWe would like to fill this position with direct applications, without the support of recruitment consultancies. Thank you in advance for your understanding.\n\nAbout the Zollikerberg Hospital\nWe stand for a comprehensive range of services and strong cooperation partners. With a public service mandate and 173 beds, the Zollikerberg Hospital contributes to the optimal medical care of the greater Zurich area. Every year, more than 11,000 inpatients and 75,000 outpatients in all insurance classes can feel comfortable and in good hands. Our broadly based primary care includes internal medicine, gynecology and obstetrics with neonatology, general surgery, an interdisciplinary emergency center and orthopedics with specialized spinal surgery.\n\nSource of application\n\nSpeech *\n\nFirst name *\n\nSurname *\n\nDate of birth *\n\nUsername\n\nEmail *\n\nTelephone\n\nRoad *\n\nNumber *\n\nPLZ*\n\nPlace of residence *\n\nCountry *\n\nCV / Complete documentation *\n\nLetter of motivation\n\nEducation and training\n\nEmployment certificate\n\nHow did you come to our attention? *\n\nWhich employee drew your attention to this position?\n\nAvailable from\n\nFurther information about us can be found on our homepage.\n\nApply now\n\nThe installations shall be tested.\nPlease note the following information",
-        "de": "Assistenzärztin / Assistenzarzt Frauenklinik Arztbereich — Spital Zollikerberg, Zollikerberg (ZH).\n\nHerzlich willkommen an Ihrem neuen Arbeitsort.\n\nDas Departement für Frauen-, Kinder- und Geburtsmedizin evaluiert laufend Bewerbungen für die Stelle\n\nAssistenzärztin / Assistenzarzt Frauenklinik\n\nim Pensum von 100%\n\nWenn auch Sie den Unterschied im Leben von Menschen machen möchten, sind das Ihre Aufgaben:\n\n• Betreuung der Patientinnen im operativen und konservativen Setting\n\n• Durchführung von gynäkologischen und geburtshilflichen Sprechstunden (Ambulatorium des Spitals sowie in der Frauen-Permanence Zürich)\n\n• Referenz und Anlaufstelle für unsere Zuweiser\n\nDauerinserat für unsere Weiterbildungsstellen (SIWF- Klinikkategorie B)\n\nAls etabliertes Akut- und Regionalspital im Grossraum Zürich mit 173 Betten bietet das Spital Zollikerberg eine umfassende und praxisnahe Weiterbildung im Bereich Frauenheilkunde und Geburtshilfe. Im Departement für Frauen-, Kinder- und Geburtsmedizin erwartet Sie eine strukturierte Ausbildung gemäss SIWF-Weiterbildungsprogramm mit breitem klinischem Spektrum, persönlicher Betreuung und einem hohen Ausbildungsstandard.\n\nWichtiger Hinweis zum Bewerbungsverfahren\n\nMit diesem Inserat rekrutieren wir fortlaufend Assistenzärztinnen und Assistenzärzte für unsere Weiterbildungsstellen. Da keine akute Vakanz besteht, erfolgt die Besetzung jeweils nach Verfügbarkeit freiwerdender Ausbildungsplätze.Bitte beachten Sie, dass aufgrund des hohen Bewerbungsaufkommens die Bearbeitung Ihrer Bewerbung einige Zeit in Anspruch nehmen kann und nicht alle Bewerbungen berücksichtigt werden können. Wir danken Ihnen für Ihr Verständnis.\n\nWerden Sie Teil des Departements für Frauen-, Kinder- und Geburtsmedizin am Spital Zollikerberg.\n\nUnsere Ambulanten Dienste umfassen das Ambulatorium der Frauenklinik am Standort Zollikerberg sowie die Frauen-Permanence am Standort Stadelhofen. Ergänzt wird das Angebot durch unser Zentrum für Integrative, Komplementäre Medizin & TCM. Hier begleiten wir insbesondere Patientinnen und Patienten mit chronischen Erkrankungen und Beschwerden und bieten komplementärmedizinische Behandlungen ergänzend zu schulmedizinischen Therapien an.\n\nDamit Sie sich bei uns wohlfühlen, warten viele Benefits auf Sie. Um nur einige zu nennen:\n\n• Eigene Pensionskasse mit überobligatorischer Beteiligung der Arbeitgeberin\n\n• Motivierendes und spannendes Arbeitsumfeld in einem beständigen Team\n\n• Ökobonus für ÖV-Nutzer:innen\n\n• Exklusive Rabatte auf Telefonie, Internet und TV bei Salt und Sunrise\n\nAlle Annehmlichkeiten für Mitarbeitende finden Sie\nhier . Wenn auch Sie die beste Version Ihrer Selbst sein möchten, finden Sie bei uns die Möglichkeiten dazu.\n\nDamit überzeugen Sie uns:\n\n• Bereitschaft zu klar überdurchschnittlichem Engagement und Interesse an der Patientenbetreuung sowie Kollegiales Verhalten im Team\n\n• Diplom-Anerkennung: Ein erfolgreich abgeschlossenes Studium der Humanmedizin. Bei ausländischen Abschlüssen ist die offizielle MEBEKO-Anerkennung (Diplom und allfälliger Studientitel) zwingend bereits vorhanden und den Bewerbungsunterlagen beizulegen. Bewerbungen in der Anerkennungsphase können nicht berücksichtigt werden.\n\n• Deutschkenntnisse Level C1 werden vorausgesetzt, Fremdsprachen von Vorteil\n\n• Vernetztes, interdisziplinäres und interprofessionelles Denken und Handeln sowie patientenorientierte, engagierte und kollegiale Persönlichkeit\n\nIhr Weg zu uns\n\nWir freuen uns auf Ihre Online-Bewerbung über unser Online-Tool mit Motivationsschreiben, Ihrem Wunschstartdatum sowie Alternativdatum, Ausbildungs- und Arbeitszeugnissen sowie einem aussagekräftigen Lebenslauf. Bewerbende, deren medizinische Aus- oder Weiterbildung nicht in deutscher Sprache erfolgte, legen bitte ein anerkanntes Sprachzertifikat auf Niveau C2 bei.\n\nNähere Auskünfte erteilt Ihnen gerne Naomi Fischli, Departements Assistentin Departement für Frauen-, Kinder- und Geburtsmedizin T 044 396 73 55.\n\nWir möchten diese Position mit Direktbewerbungen besetzen, ohne die Unterstützung durch Personalberatungen. Herzlichen Dank im Voraus für das Verständnis.\n\nÜber das Spital Zollikerberg\nWir stehen für ein umfassendes Leistungsangebot und starke Kooperationspartner. Mit öffentlichem Leistungsauftrag und 173 Betten trägt das Spital Zollikerberg zur optimalen medizinischen Versorgung des Grossraumes Zürich bei. Bei uns dürfen sich jährlich mehr als 11‘000 stationäre und 75‘000 ambulante Patient:innen aller Versicherungsklassen wohl und in guten Händen fühlen. Unsere breit aufgestellte Grundversorgung umfasst Inneren Medizin, Gynäkologie und Geburtshilfe mit Neonatologie, allgemeinen Chirurgie, ein interdisziplinäres Notfallzentrum sowie Orthopädie mit spezialisierter Wirbelsäulenchirurgie.\n\nBewerbungsquelle\n\nAnrede *\n\nVorname *\n\nNachname *\n\nGeburtsdatum *\n\nUsername\n\nE-Mail *\n\nTelefon\n\nStrasse *\n\nNummer *\n\nPLZ *\n\nWohnort *\n\nLand *\n\nLebenslauf / Gesamtdokumentation *\n\nMotivationsschreiben\n\nAus- und Weiterbildung\n\nArbeitszeugnis\n\nWie sind Sie auf uns aufmerksam geworden? *\n\nWelche/er Mitarbeitende hat Sie auf diese Stelle aufmerksam gemacht?\n\nVerfügbar ab\n\nWeitere Informationen zu uns finden Sie auf unserer Homepage.\n\nJetzt bewerben\n\nDie Anlagen werden geprüft.\nBitte beachten Sie folgende Hinweise",
-        "fr": "Médecin assistant/médecin assistant Frauenklinik Arztteil — Spital Zollikerberg, Zollikerberg (ZH).\n\nBienvenue dans votre nouveau lieu de travail.\n\nLe Département de médecine féminine, pédiatrique et obstétrique évalue en permanence les candidatures au poste\n\nMédecin adjoint / Médecin adjoint Clinique pour femmes\n\nPourcentage de 100%\n\nSi vous aussi voulez faire une différence dans la vie des gens, ce sont vos tâches:\n\n• Soins aux patients dans le cadre opérationnel et prudent\n\n• Conduite des heures de consultation gynécologique et obstétricale (Ambulatorium des Hospitals et au Frauen-Permanence Zürich)\n\n• Référence et point de contact pour nos arbitres\n\nAnnonce permanente pour nos postes de formation continue (Clinique SIWF catégorie B)\n\nEn tant qu'hôpital régional et de soins actifs établi dans la grande région de Zurich avec 173 lits, Spital Zollikerberg offre une formation complète et pratique dans le domaine de la gynécologie et de l'obstétrique. Prévue au Département de médecine féminine, pédiatrique et obstétrique Vous recevrez une formation structurée conformément au programme de formation SIWF avec un large spectre clinique, un soutien personnel et un haut niveau de formation.\n\nNote importante sur le processus de demande\n\nAvec cette annonce, nous recrutons continuellement des médecins adjoints pour nos postes de formation continue. Étant donné qu'il n'y a pas de vacance importante, les postes seront pourvus en fonction des places de formation disponibles. Veuillez noter qu'en raison du grand nombre de demandes, le traitement de votre demande peut prendre un certain temps et que toutes les demandes ne peuvent pas être examinées. Merci de votre compréhension.\n\nDevenez membre du Département de médecine féminine, infantile et obstétrique de l'hôpital Zollikerberg.\n\nNos services ambulatoires comprennent l'ambulatoire au Frauenklinik à Zollikerberg ainsi que le Frauen-Permanence à Stadelhofen. L'offre est complétée par notre Centre de Médecine Intégrative, Complémentaire et TCM. Nous accompagnons particulièrement les patients atteints de maladies chroniques et de plaintes et offrons des traitements médicaux complémentaires en plus des thérapies médicales conventionnelles.\n\nPour vous sentir à l'aise avec nous, de nombreux avantages vous attendent. Juste pour en citer quelques-uns :\n\n• Fonds de pension propre avec participation superobligatoire de l'employeur\n\n• Un environnement de travail stimulant et stimulant dans une équipe stable\n\n• Ecobonus pour les usagers des transports publics: à l'intérieur\n\n• Réductions exclusives sur la téléphonie, Internet et TV à Salt et Sunrise\n\nToutes les commodités pour les employés peuvent être trouvées\nIci. Si vous voulez aussi être la meilleure version de vous-même, vous trouverez les possibilités avec nous.\n\nCela nous convainc:\n\n• Disponibilité pour un engagement et un intérêt nettement supérieurs à la moyenne dans les soins aux patients ainsi que le comportement collégial dans l'équipe\n\n• Reconnaissance du diplôme : Une étude de la médecine humaine menée avec succès. Dans le cas des diplômes étrangers, la reconnaissance officielle MEBEKO (diplôme et titre d'étude possible) est déjà disponible et doit être jointe aux documents de candidature. Les demandes dans la phase de reconnaissance ne peuvent être examinées.\n\n• Le niveau C1 est requis, les langues étrangères sont avantageuses\n\n• Réflexion et action en réseau, interdisciplinaire et interprofessionnelle, ainsi que personnalité axée sur le patient, engagée et collégiale\n\nVotre chemin vers nous\n\nNous attendons avec impatience votre candidature en ligne via notre outil en ligne avec une lettre de motivation, votre date de début souhaitée et autre date, des certificats de formation et d'emploi ainsi qu'un CV significatif. Les candidats dont l'enseignement ou la formation médicale n'a pas eu lieu en allemand doivent joindre un certificat de langue reconnu au niveau C2.\n\nPour de plus amples renseignements, veuillez consulter Naomi Fischli, Département adjoint de la médecine féminine, pédiatrique et obstétrique T 044 396 73 55.\n\nNous aimerions pourvoir ce poste avec des candidatures directes, sans l'appui de consultants en recrutement. Merci d'avance pour votre compréhension.\n\nÀ propos de l'hôpital Zollikerberg\nNous défendons une gamme complète de services et de solides partenaires de coopération. Avec un mandat de service public et 173 lits, l'hôpital de Zollikerberg contribue aux soins médicaux optimaux de la grande région de Zurich. Chaque année, plus de 11 000 malades hospitalisés et 75 000 malades externes de toutes les classes d'assurance peuvent se sentir à l'aise et entre de bonnes mains. Nos soins primaires largement basés comprennent la médecine interne, la gynécologie et l'obstétrique avec néonatologie, chirurgie générale, un centre interdisciplinaire d'urgence et l'orthopédie avec chirurgie spinale spécialisée.\n\nSource de la demande\n\nDiscours *\n\nPrénom *\n\nNom *\n\nDate de naissance *\n\nNom d'utilisateur\n\nCourriel *\n\nTéléphone\n\nRoute *\n\nNuméro *\n\nZLP*\n\nLieu de résidence *\n\nPays *\n\nCV / Documentation complète *\n\nLettre de motivation\n\nÉducation et formation\n\nCertificat de travail\n\nComment avez - vous attiré notre attention? *\n\nQuel employé a attiré votre attention sur ce poste?\n\nDisponible à partir de\n\nDe plus amples informations sur nous sont disponibles sur notre page d'accueil.\n\nAppliquer maintenant\n\nLes installations doivent être soumises à des essais.\nVeuillez noter les informations suivantes:"
-      },
-      "location": "Zollikerberg",
-      "canton": "ZH",
-      "url": "https://stiftdia.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=fe97e614-d85f-48d5-bd07-5c9d415909d3,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
-      "source": "Spital Zollikerberg Dedicated Parser (Next.js SSR listing + PI-ASP Playwright detail)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-15T05:37:08.966Z",
-      "addressLocality": "Zollikerberg",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8125",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://stiftdia.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=fe97e614-d85f-48d5-bd07-5c9d415909d3,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "assistenzarztin-assistenzarzt-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "assistenzarztin-assistenzarzt-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg"
-        ],
-        "en": [
-          "assistenzarztin-assistenzarzt-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg"
-        ],
-        "fr": [
-          "assistenzarztin-assistenzarzt-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg"
-        ]
-      },
-      "firstSeenAt": "2026-12-04T21:12:36.689Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zollikerberg",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T05:37:08.966Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T00:57:37.888Z"
+      "validThrough": "2027-03-02T21:26:35.070Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

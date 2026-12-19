@@ -1,7 +1,7 @@
 {
   "crawlerKey": "mcm-group",
-  "assembledAt": "2026-12-19T01:05:10.157Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:33:58.802Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "mcm-group-4fe0aa72b3d1",
@@ -34,12 +34,12 @@
       "url": "https://mcm-group.ch/jobs/med-praxisassistent-in-mpa-80-100-allg-medizin-1-1",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:05:05.019Z",
+      "crawledAt": "2026-12-19T21:33:53.850Z",
       "addressLocality": "Malans",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "health",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -72,23 +72,23 @@
         ]
       },
       "firstSeenAt": "2026-11-10T21:29:13.448Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 81500,
+      "salaryMax": 114000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 81500,
+          "maxValue": 114000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "7208",
       "streetAddress": "Malans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T01:05:05.019Z",
+      "validThrough": "2027-02-08T21:33:53.850Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,12 +122,12 @@
       "url": "https://mcm-group.ch/jobs/hausarzt-hausaerztin",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:05:05.013Z",
+      "crawledAt": "2026-12-19T21:33:53.843Z",
       "addressLocality": "Bonaduz",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "health",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -157,23 +157,23 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:50:18.019Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 81500,
+      "salaryMax": 114000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 81500,
+          "maxValue": 114000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "7402",
       "streetAddress": "Bonaduz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:05:05.013Z",
+      "validThrough": "2027-01-18T21:33:53.843Z",
       "validThroughSource": "last-observed-window"
     }
   ]

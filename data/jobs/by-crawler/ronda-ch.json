@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ronda-ch",
-  "assembledAt": "2026-12-19T01:05:38.169Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:34:21.908Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "ronda-ch-d7e476fc348e",
@@ -34,14 +34,14 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12171194-kaufmann-frau-kv-efz-lausen-bl-ronda-ag",
       "source": "Ronda AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:05:31.215Z",
+      "crawledAt": "2026-12-19T21:34:17.345Z",
       "addressLocality": "Lausen",
       "addressRegion": "BL",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4415",
       "streetAddress": "Hauptstrasse 10",
-      "category": "Altro",
+      "category": "admin",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -89,7 +89,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:05:31.215Z",
+      "validThrough": "2027-01-18T21:34:17.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -123,14 +123,14 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12746540-produktionsmechaniker-in-efz-lausen-bl-ronda-ag",
       "source": "Ronda AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:05:31.212Z",
+      "crawledAt": "2026-12-19T21:34:17.343Z",
       "addressLocality": "Lausen",
       "addressRegion": "BL",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4415",
       "streetAddress": "Hauptstrasse 10",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -162,21 +162,21 @@
         ]
       },
       "firstSeenAt": "2026-11-08T09:15:55.491Z",
-      "salaryMin": 52000,
-      "salaryMax": 78500,
+      "salaryMin": 50000,
+      "salaryMax": 76000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52000,
-          "maxValue": 78500,
+          "minValue": 50000,
+          "maxValue": 76000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:05:31.212Z",
+      "validThrough": "2027-01-18T21:34:17.343Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -210,14 +210,14 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12645221-polymechaniker-in-efz-lausen-bl-ronda-ag",
       "source": "Ronda AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:05:31.208Z",
+      "crawledAt": "2026-12-19T21:34:17.341Z",
       "addressLocality": "Lausen",
       "addressRegion": "BL",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4415",
       "streetAddress": "Hauptstrasse 10",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -249,21 +249,21 @@
         ]
       },
       "firstSeenAt": "2026-11-08T09:15:55.490Z",
-      "salaryMin": 52000,
-      "salaryMax": 78500,
+      "salaryMin": 50000,
+      "salaryMax": 76000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52000,
-          "maxValue": 78500,
+          "minValue": 50000,
+          "maxValue": 76000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:05:31.208Z",
+      "validThrough": "2027-01-18T21:34:17.341Z",
       "validThroughSource": "last-observed-window"
     }
   ]
