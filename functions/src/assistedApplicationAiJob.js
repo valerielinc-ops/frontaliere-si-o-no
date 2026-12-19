@@ -567,7 +567,7 @@ function jobRoomAdvertisementIdentity(order = {}) {
   try {
     const url = new URL(rawJobUrl);
     jobUrlClaimsJobRoom = isJobRoomHost(url.hostname);
-    if (url.protocol === 'https:' && !url.username && !url.password && jobUrlClaimsJobRoom) {
+    if (url.protocol === 'https:' && !url.port && !url.username && !url.password && jobUrlClaimsJobRoom) {
       const pathId = url.pathname.match(/^\/job-search\/([^/]+)\/?$/i)?.[1] || '';
       if (JOB_ROOM_UUID_RE.test(pathId)) jobUrlId = pathId.toLowerCase();
     }

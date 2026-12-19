@@ -656,6 +656,7 @@ describe('job posting fetch', () => {
   it.each([
     ['job id only', (id: string) => ({ jobId: `seco-jobroom-${id}`, jobUrl: '' })],
     ['canonical URL only', (id: string) => ({ jobId: '', jobUrl: `https://www.job-room.ch/job-search/${id}` })],
+    ['canonical URL with explicit default HTTPS port', (id: string) => ({ jobId: '', jobUrl: `https://www.job-room.ch:443/job-search/${id}` })],
     ['official URL with an ordinary application-record id', (id: string) => ({
       jobId: `hotel-record-${id.slice(0, 8)}`,
       jobUrl: `https://www.job-room.ch/job-search/${id}`,
@@ -677,6 +678,22 @@ describe('job posting fetch', () => {
       jobRoomChannelResolved: false,
     });
     expect(calls).toContain(`https://www.job-room.ch/jobadservice/api/jobAdvertisements/${id}`);
+  });
+
+  it.each([
+    ['URL only', (id: string) => ({ jobId: '', jobUrl: `https://www.job-room.ch:8443/job-search/${id}` })],
+    ['namespaced ID paired with that route', (id: string) => ({ jobId: `seco-jobroom-${id}`, jobUrl: `https://www.job-room.ch:8443/job-search/${id}` })],
+  ])('keeps a non-default-port Job-Room route unknown for %s before fetching', async (_source, orderForId) => {
+    const id = '11111111-2222-3333-4444-555555555555';
+    const fetchImpl = vi.fn(async () => new Response('', { status: 404 }));
+    const posting = await fetchJobPosting(orderForId(id), { fetchImpl });
+
+    expect(posting).toMatchObject({
+      jobRoomAdvertisementIdentityStatus: 'unknown',
+      jobRoomChannelResolved: false,
+    });
+    expect(posting).not.toHaveProperty('jobRoomAdvertisementId');
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
 
   it('does not coerce a malformed second identity field into an absent Job-Room key', async () => {

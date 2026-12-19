@@ -2429,7 +2429,7 @@ function isJobRoomExternalApplicationLabel(control) {
 function isJobRoomPublicPostingRoute(value) {
   try {
     const url = new URL(String(value || ''));
-    return url.protocol === 'https:' && !url.username && !url.password && !url.hash
+    return url.protocol === 'https:' && !url.port && !url.username && !url.password && !url.hash
       && JOB_ROOM_HOSTS.has(url.hostname.toLowerCase())
       && JOB_ROOM_PUBLIC_DETAIL_PATH_RE.test(url.pathname);
   } catch {

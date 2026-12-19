@@ -398,6 +398,10 @@ describe('Job-Room external advertisement link', () => {
     expect(jobRoomExternalAdTarget(snapshot, currentUrl, '')).toBe('');
     expect(jobRoomExternalAdTarget(snapshot, currentUrl, 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee')).toBe('');
     expect(jobRoomExternalAdTarget(snapshot,
+      `https://www.lavoro.swiss:443/job-search/${advertisementId}`, advertisementId)).toBe(externalUrl);
+    expect(jobRoomExternalAdTarget(snapshot,
+      `https://www.lavoro.swiss:8443/job-search/${advertisementId}`, advertisementId)).toBe('');
+    expect(jobRoomExternalAdTarget(snapshot,
       'https://www.job-room.ch/job-search/aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee', advertisementId)).toBe('');
   });
 

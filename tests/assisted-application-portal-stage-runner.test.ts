@@ -2888,4 +2888,33 @@ describe('Job-Room resolved employer-site detail route entry', () => {
     await expect(submitViaPortal(ctx)).rejects.toThrow('verified Job-Room route reached browser launch');
     expect(launch).toHaveBeenCalledOnce();
   });
+
+  it('hands off a verified Job-Room-looking route on a non-default HTTPS port before browser launch', async () => {
+    const id = '11111111-2222-4333-8444-555555555555';
+    const route = `https://www.job-room.ch:8443/job-search/${id}`;
+    const launch = vi.fn(async () => { throw new Error('non-default Job-Room port must not launch a browser'); });
+    const ctx = {
+      applyUrl: route,
+      postingUrl: route,
+      channelType: 'employer_site',
+      job: {
+        title: 'Selected role',
+        jobId: `seco-jobroom-${id}`,
+        publishedPostingUrl: route,
+        jobRoomAdvertisementIdentityStatus: 'verified',
+        jobRoomAdvertisementId: id,
+        jobRoomChannelResolved: false,
+      },
+      launch,
+    };
+
+    await expect(submitViaPortal(ctx)).resolves.toMatchObject({
+      event: { type: 'submit_handoff', reason: 'posting_unbound' },
+      evidence: { steps: [] },
+    });
+    const preread = await readPortalRequirements(ctx);
+
+    expect(preread).toMatchObject({ handoff: 'posting_unbound', portalContract: { status: 'handoff', handoff: 'posting_unbound' } });
+    expect(launch).not.toHaveBeenCalled();
+  });
 });
