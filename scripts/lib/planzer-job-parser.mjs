@@ -422,7 +422,9 @@ export async function fetchAllPlanzerJobs() {
   const html = await fetchHtml(LISTING_URL);
   const rows = parsePlanzerListing(html);
   console.log(`   ✓ ${rows.length} Solique tiles parsed`);
-  if (!rows.length) return [];
+  if (!rows.length) {
+    throw new Error('Planzer Solique listing returned no recognized job tiles and no source-proven empty state');
+  }
 
   const jobs = [];
 
