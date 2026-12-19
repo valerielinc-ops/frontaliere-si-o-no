@@ -136,7 +136,12 @@ export function extractBuerstenTechnikProfile(html, url) {
 
 async function fetchJobListings() {
   const spec = loadSpec(BUERSTEN_TECHNIK_KEY);
-  return runSpecInProduction(spec, { listingExtractor: extractBuerstenTechnikProfile });
+  return runSpecInProduction(spec, {
+    listingExtractor: (html, url) => {
+      const candidates = extractBuerstenTechnikProfile(html, url);
+      return candidates.length ? candidates : null;
+    },
+  });
 }
 
 /**
