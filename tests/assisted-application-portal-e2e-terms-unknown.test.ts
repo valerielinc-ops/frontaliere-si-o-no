@@ -326,6 +326,36 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
     });
   });
 
+  it('rejects a late-report from a different scenario token without invalidating this scenario', async () => {
+    await withFakePortal(async (portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      expect((await seal(port, 1)).status).toBe(204);
+      expect((await sealSubmit(port)).status).toBe(204);
+      await expect(postAdeccoLateReportWithDeadline(
+        `http://127.0.0.1:${port}/adecco-submit-late`,
+        100,
+        fetch,
+        '550e8400-e29b-41d4-a716-446655440001',
+      )).rejects.toThrow('synthetic fake-portal request rejected');
+      expect(portal.state.adeccoTermsTitleUnknown.submitPostSealAttempts).toBe(0);
+      expect(portal.state.adeccoTermsTitleUnknown.lateSubmitAttempts).toBe(0);
+
+      const completion = JSON.parse((await request(port, '/adecco-finalize', JSON.stringify({
+        expectedObservations: 1,
+        flushSucceeded: true,
+        sealed: true,
+        postSealEvents: 0,
+        submitChannelSealed: true,
+      }))).body);
+      expect(completion.terminal).toBe(true);
+      expect(completion.marker).toMatchObject({
+        proofStatus: 'verified',
+        failedPredicate: 'none',
+        actualSubmitAttempted: false,
+      });
+    });
+  });
+
   it('marks a final-button click and a real submit attempt as a failed no-submit marker', async () => {
     await withFakePortal(async (portal, port) => {
       expect((await observe(port, 1)).status).toBe(204);
