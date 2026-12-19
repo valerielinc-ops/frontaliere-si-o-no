@@ -1,7 +1,7 @@
 {
   "crawlerKey": "barockjob",
-  "assembledAt": "2026-12-19T01:16:36.695Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:03:40.164Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "barockjob-2d00a72cdeec",
@@ -34,14 +34,14 @@
       "url": "https://barockjob.ch/jobs/2026/11/23/carrosserie-maler-lackierer-in",
       "source": "Barock Job AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:16:29.666Z",
+      "crawledAt": "2026-12-19T22:03:31.032Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4500",
       "streetAddress": "Solothurn",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -142,21 +142,21 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:46:58.341Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T01:16:29.666Z",
+      "validThrough": "2027-01-18T22:03:31.032Z",
       "validThroughSource": "last-observed-window"
     }
   ]

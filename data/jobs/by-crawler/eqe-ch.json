@@ -1,7 +1,7 @@
 {
   "crawlerKey": "eqe-ch",
-  "assembledAt": "2026-12-19T01:12:15.568Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:59:14.330Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "eqe-ch-cd2550fe8716",
@@ -34,14 +34,14 @@
       "url": "https://eqe.ch/unternehmen-2/offene-stellen/anlagen-und-apparatebauer-schweisser-w-m-d-pensum-100",
       "source": "eqe AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:12:08.451Z",
+      "crawledAt": "2026-12-19T21:59:05.279Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4600",
       "streetAddress": "Olten",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -71,21 +71,21 @@
         ]
       },
       "firstSeenAt": "2026-11-22T09:36:27.190Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T01:12:08.451Z",
+      "validThrough": "2027-02-20T21:59:05.279Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "key": "freestarinformatik",
   "label": "Freestar-Informatik AG",
-  "generatedAt": "2026-12-19T01:15:47.365Z",
+  "generatedAt": "2026-12-19T22:02:26.453Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 5118,
-  "avgDurationMs": 5118,
+  "unchangedCount": 0,
+  "durationMs": 8632,
+  "avgDurationMs": 8632,
   "durationHistory": [
-    5118
+    8632
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "freestarinformatik-99396ec48bbb",
       "slug": "service-desk-collaboratore-trice-a-100-ref-2554-freestar-informatik-ag-bern",
@@ -38,12 +36,12 @@
       "url": "https://freestarinformatik.hr4you.org/job/view/464/service-desk-mitarbeiter-in-a-100-ref-2554?page_lang=de",
       "source": "Freestar-Informatik AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:15:42.759Z",
+      "crawledAt": "2026-12-19T22:02:17.661Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -55,13 +53,13 @@
       "postingDateSource": "reported",
       "applyUrl": "https://freestarinformatik.hr4you.org/job/view/464/service-desk-mitarbeiter-in-a-100-ref-2554?page_lang=de",
       "firstSeenAt": "2026-11-08T09:38:20.328Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 73000,
+      "salaryMax": 124500,
       "salarySource": "estimated",
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T01:15:42.759Z",
+      "validThrough": "2027-02-04T22:02:17.661Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -72,5 +70,7 @@
       }
     }
   ],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }

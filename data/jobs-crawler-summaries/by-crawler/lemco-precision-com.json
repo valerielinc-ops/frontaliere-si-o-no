@@ -1,7 +1,7 @@
 {
   "key": "lemco-precision-com",
   "label": "Lemco Précision SA",
-  "generatedAt": "2026-12-19T01:13:03.420Z",
+  "generatedAt": "2026-12-19T22:00:25.317Z",
   "total": 1,
   "discovered": 3,
   "parsed": 3,
@@ -67,18 +67,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 16728,
-  "avgDurationMs": 16728,
+  "unchangedCount": 0,
+  "durationMs": 19224,
+  "avgDurationMs": 19224,
   "durationHistory": [
-    16728
+    19224
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "lemco-precision-com-6a36ce5ef8c4",
       "slug": "un-esperienza-professionale-unica-e-gratificante-lemco-precision-sa-1895-vionnaz",
@@ -91,14 +89,14 @@
       "url": "https://www.lemco-precision.com/career/job-openings/decolleteur-programmeur-iso-h-f-description-in-french",
       "source": "Lemco Précision SA Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:12:58.076Z",
+      "crawledAt": "2026-12-19T22:00:17.277Z",
       "addressLocality": "Vionnaz",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1895",
       "streetAddress": "Route de la Greffaz 31",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -110,8 +108,8 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://www.lemco-precision.com/career/job-openings/decolleteur-programmeur-iso-h-f-description-in-french",
       "firstSeenAt": "2026-11-04T21:49:59.281Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 71000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -128,7 +126,7 @@
         "checkedAt": "2026-11-16T15:23:23.814Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T01:12:58.076Z",
+      "validThrough": "2027-02-02T22:00:17.277Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -139,5 +137,7 @@
       }
     }
   ],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }

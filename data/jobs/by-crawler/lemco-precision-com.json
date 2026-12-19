@@ -1,7 +1,7 @@
 {
   "crawlerKey": "lemco-precision-com",
-  "assembledAt": "2026-12-19T01:13:02.809Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:00:24.644Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "lemco-precision-com-6a36ce5ef8c4",
@@ -34,14 +34,14 @@
       "url": "https://www.lemco-precision.com/career/job-openings/decolleteur-programmeur-iso-h-f-description-in-french",
       "source": "Lemco Précision SA Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T01:12:58.076Z",
+      "crawledAt": "2026-12-19T22:00:17.277Z",
       "addressLocality": "Vionnaz",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1895",
       "streetAddress": "Route de la Greffaz 31",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -69,16 +69,16 @@
         ]
       },
       "firstSeenAt": "2026-11-04T21:49:59.281Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 71000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 71000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -97,7 +97,7 @@
         "checkedAt": "2026-11-16T15:23:23.814Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T01:12:58.076Z",
+      "validThrough": "2027-02-02T22:00:17.277Z",
       "validThroughSource": "last-observed-window"
     }
   ]

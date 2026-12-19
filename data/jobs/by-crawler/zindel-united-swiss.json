@@ -1,7 +1,7 @@
 {
   "crawlerKey": "zindel-united-swiss",
-  "assembledAt": "2026-12-19T01:15:09.855Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:01:42.812Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "zindel-united-swiss-da9acb8d958b",
@@ -34,14 +34,14 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/zeichnerin-fachrichtung-architektur",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:15:02.039Z",
+      "crawledAt": "2026-12-19T22:01:34.493Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7304",
       "streetAddress": "Industriestrasse 19",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -71,16 +71,16 @@
         ]
       },
       "firstSeenAt": "2026-11-04T21:50:33.804Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 67000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 67000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
@@ -99,7 +99,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T01:15:02.039Z",
+      "validThrough": "2027-02-02T22:01:34.493Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -133,14 +133,14 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/grundbauerin",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:15:02.037Z",
+      "crawledAt": "2026-12-19T22:01:34.491Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7304",
       "streetAddress": "Industriestrasse 19",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -168,16 +168,16 @@
         ]
       },
       "firstSeenAt": "2026-11-04T21:50:33.803Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 67000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 67000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
@@ -196,7 +196,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T01:15:02.037Z",
+      "validThrough": "2027-02-02T22:01:34.491Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -230,7 +230,7 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/strassentransportfachleute",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:15:02.035Z",
+      "crawledAt": "2026-12-19T22:01:34.489Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -293,7 +293,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T01:15:02.035Z",
+      "validThrough": "2027-02-02T22:01:34.489Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -327,14 +327,14 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/produktionsmechanikerin",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:15:02.028Z",
+      "crawledAt": "2026-12-19T22:01:34.486Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7304",
       "streetAddress": "Industriestrasse 19",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -362,16 +362,16 @@
         ]
       },
       "firstSeenAt": "2026-11-04T21:50:33.798Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 67000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 67000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
@@ -390,7 +390,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T01:15:02.028Z",
+      "validThrough": "2027-02-02T22:01:34.486Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -399,7 +399,7 @@
       "slugByLocale": {
         "it": "muratore-trice-zindel-co-ag-7304-maienfeld",
         "en": "mason-zindel-co-ag-7304-maienfeld",
-        "de": "maurer-in-zindel-co-ag-maienfeld",
+        "de": "maurer-in-7304-maienfeld-zindel-united-swiss-ch",
         "fr": "macon-ne-zindel-co-ag-7304-maienfeld"
       },
       "company": "Zindel + Co. AG",
@@ -424,14 +424,14 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/maurerin",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:15:02.026Z",
+      "crawledAt": "2026-12-19T22:01:34.484Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7304",
       "streetAddress": "Industriestrasse 19",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -446,7 +446,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "maurer-in-7304-maienfeld-zindel-united-swiss-ch"
+          "maurer-in-zindel-co-ag-maienfeld"
         ],
         "it": [
           "maurer-in-7304-maienfeld-zindel-united-swiss-ch"
@@ -459,19 +459,20 @@
         ]
       },
       "previousSlugs": [
-        "maurer-in-7304-maienfeld-zindel-united-swiss-ch"
+        "maurer-in-7304-maienfeld-zindel-united-swiss-ch",
+        "maurer-in-zindel-co-ag-maienfeld"
       ],
       "firstSeenAt": "2026-11-04T21:50:33.797Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 67000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 67000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
@@ -490,7 +491,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T01:15:02.026Z",
+      "validThrough": "2027-02-02T22:01:34.484Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -524,14 +525,14 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/baumaschinenmechanikerin",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:15:02.020Z",
+      "crawledAt": "2026-12-19T22:01:34.478Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7304",
       "streetAddress": "Industriestrasse 19",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -559,16 +560,16 @@
         ]
       },
       "firstSeenAt": "2026-11-04T21:50:33.795Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 67000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 67000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
@@ -587,7 +588,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T01:15:02.020Z",
+      "validThrough": "2027-02-02T22:01:34.478Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -621,14 +622,14 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/kauffrau-kaufmann-efz-branche-bauen-und-wohnen",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:15:02.016Z",
+      "crawledAt": "2026-12-19T22:01:34.473Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "7304",
       "streetAddress": "Industriestrasse 19",
-      "category": "Altro",
+      "category": "admin",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -686,7 +687,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T01:15:02.016Z",
+      "validThrough": "2027-02-02T22:01:34.473Z",
       "validThroughSource": "last-observed-window"
     }
   ]

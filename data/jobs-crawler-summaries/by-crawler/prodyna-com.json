@@ -1,29 +1,228 @@
 {
+  "detailCandidates": 78,
+  "detailGone": 0,
+  "detailRejected": 69,
   "key": "prodyna-com",
   "label": "PRODYNA (Schweiz) AG",
-  "generatedAt": "2026-12-19T01:15:57.728Z",
+  "generatedAt": "2026-12-19T22:03:59.208Z",
   "total": 0,
-  "discovered": null,
+  "discovered": 78,
   "parsed": 0,
   "lastFetchOutcome": "selector_miss",
   "fetchReceipt": {
     "specKey": "prodyna-com",
     "seedUrls": [
-      "https://www.prodyna.com/jobs/ai-engineer-athens"
+      "https://www.prodyna.com/jobs/rss.xml"
     ],
-    "phase": "listing",
-    "pages": 1,
+    "phase": "detail",
+    "pages": 79,
     "httpStatuses": [
       {
-        "status": 404,
-        "url": "https://www.prodyna.com/jobs/ai-engineer-athens"
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/rss.xml"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/belgrade-advanced-system-administrator"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/junior-it-sales-frankfurt"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/azure-cloud-engineer-athens"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/azure-cloud-engineer-thessaloniki"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/junior-it-sales-dusseldorf"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/athens-data-engineer"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/senior-data-engineer-athens"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/cloud-architect-vienna"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/cloud-architect-bern"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/cloud-architect-zurich"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/cloud-architect-basel"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/basel-azure-platform-engineer"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/bern-azure-platform-engineer"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/zurich-azure-platform-engineer"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/vienna-azure-platform-engineer"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/vienna-software-architect"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/senior-full-stack-software-engineer-vienna"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/experienced-full-stack-software-engineer-stuttgart"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/experienced-full-stack-software-engineer-munich"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/experienced-full-stack-software-engineer-hamburg"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/experienced-full-stack-software-engineer-berlin"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/experienced-full-stack-software-engineer-dusseldorf"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/experienced-full-stack-software-engineer-frankfurt"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/cloud-architect-london"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/ai-engineer-london"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/azure-platform-engineer-stuttgart"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/azure-platform-engineer-dusseldorf"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/azure-platform-engineer-munich"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/azure-platform-engineer-frankfurt"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/azure-platform-engineer-hamburg"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/azure-platform-engineer-berlin"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/dusseldorf-ai-software-engineer"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/software-engineer-stuttgart"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/munchen-ai-software-engineer"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/hamburg-ai-software-engineer"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/ai-software-engineer-berlin"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/ai-software-engineer"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/dusseldorf-cloud-engineer"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/hamburg-software-architect"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/stuttgart-cloud-architect"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/frankfurt-software-architect"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/munich-devops-engineer"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/senior-data-engineer"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/site-reliability-engineer"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/engineer-cloud"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/hamburg-engineer"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/dusseldorf---cloud-architect"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/dusseldorf-senior-data-position"
+      },
+      {
+        "status": 200,
+        "url": "https://www.prodyna.com/jobs/berlin-software-architect"
       }
     ],
-    "listingTerminalStatus": 404,
-    "listingCompletion": null,
+    "listingTerminalStatus": 200,
+    "listingCompletion": "complete",
     "proxiedBy": [],
     "fetchOutcome": null,
-    "fetchDetail": "Prospector fetch failed for https://www.prodyna.com/jobs/ai-engineer-athens: HTTP 404"
+    "fetchDetail": "[prospector:prodyna-com] detail snapshot incompleto: 69/78 detail page(s) dropped (88% > 15%); refusing partial publication"
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
@@ -39,5 +238,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }
