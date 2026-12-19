@@ -140,6 +140,22 @@ describe('ZAUGG AG official-source crawler', () => {
     expect(fetchJinaImpl).toHaveBeenCalledWith(OFFICIAL_DETAIL_URL, { timeoutMs: 20000 });
   });
 
+  it('names the transport class and the innermost error code when the direct fetch fails', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const failure = new TypeError('fetch failed', {
+      cause: Object.assign(new Error('read ECONNRESET'), { code: 'ECONNRESET' }),
+    });
+    try {
+      await expect(fetchAllZauggJobs({
+        fetchHtmlImpl: vi.fn(async () => { throw failure; }),
+        fetchJinaImpl: vi.fn(async () => null),
+      })).rejects.toBe(failure);
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('fetch failed [reset; ECONNRESET]'));
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
   it('fails closed when a 200 WAF challenge cannot be rescued', async () => {
     await expect(fetchAllZauggJobs({
       fetchHtmlImpl: vi.fn(async () => '<html><body>Just a moment...</body></html>'),
