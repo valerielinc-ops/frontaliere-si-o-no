@@ -1,5 +1,6 @@
 import { fetchWithRetry, RETRYABLE_STATUS, transportErrorKind } from './transient-fetch.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { createExtraCaFetch, SECTIGO_DV_R36_INTERMEDIATE_PEM } from './extra-ca-fetch.mjs';
 import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 /**
  * Hilcona AG (Bell Food Group) job parser.
@@ -22,6 +23,13 @@ const SITEMAP_URL = 'https://career.bellfoodgroup.com/sitemap.job.xml';
 const CAREERS_BASE = 'https://career.bellfoodgroup.com';
 const CAREERS_HOST = new URL(CAREERS_BASE).hostname;
 const UA = 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)';
+
+// career.bellfoodgroup.com serves its leaf certificate without the Sectigo DV
+// R36 intermediate, so Node/undici end the handshake with
+// UNABLE_TO_VERIFY_LEAF_SIGNATURE ("fetch failed") from every runner while a
+// browser reaches the page. The public intermediate is added as trust for this
+// host only; verification stays on.
+const fetchBellFoodGroup = createExtraCaFetch({ extraCa: [SECTIGO_DV_R36_INTERMEDIATE_PEM] });
 
 export function normalizeHilconaJobUrl(rawUrl = '') {
   try {
@@ -398,7 +406,7 @@ export function parseHilconaDetailHtml(html) {
  * Fetch all job URLs from the Bell Food Group job sitemap.
  * Returns parsed German job entries.
  */
-export async function fetchHilconaJobUrls(timeoutMs = 15000) {
+export async function fetchHilconaJobUrls(timeoutMs = 15000, { fetchImpl = fetchBellFoodGroup } = {}) {
   let xml;
   try {
     // Retry the source over the runner's ordinary egress. Do not route this
@@ -409,7 +417,7 @@ export async function fetchHilconaJobUrls(timeoutMs = 15000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const response = await fetch(SITEMAP_URL, {
+        const response = await fetchImpl(SITEMAP_URL, {
           headers: { 'User-Agent': UA, Accept: 'application/xml, text/xml' },
           signal: controller.signal,
         });
@@ -443,7 +451,7 @@ export async function fetchHilconaJobUrls(timeoutMs = 15000) {
 /**
  * Fetch and parse a single Bell Food Group job detail page.
  */
-export async function fetchHilconaDetailPage(url, timeoutMs = 15000) {
+export async function fetchHilconaDetailPage(url, timeoutMs = 15000, { fetchImpl = fetchBellFoodGroup } = {}) {
   const safeUrl = normalizeHilconaJobUrl(url);
   if (!safeUrl) return null;
   const requestedId = extractHilconaJobId(safeUrl);
@@ -453,7 +461,7 @@ export async function fetchHilconaDetailPage(url, timeoutMs = 15000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const res = await fetch(safeUrl, {
+        const res = await fetchImpl(safeUrl, {
           headers: { 'User-Agent': UA, Accept: 'text/html' },
           signal: controller.signal,
         });
