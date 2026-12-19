@@ -55,7 +55,10 @@ function makeDb(seed: Record<string, Record<string, any>>) {
   function collection(name: string) {
     const docs = records.get(name) || new Map<string, Record<string, any>>();
     records.set(name, docs);
-    const doc = (id: string) => ({ collection: name, id });
+    const doc = (id: string) => {
+      const reference = { collection: name, id };
+      return { ...reference, get: async () => makeSnapshot(reference) };
+    };
     const makeSnapshot = (reference: { collection: string; id: string }) => {
       const value = records.get(reference.collection)?.get(reference.id);
       return {
@@ -337,6 +340,95 @@ it('keeps failed profiles pending, continues peers, and retries them on a later 
     acquired: true, scanned: 1, processed: 1, failed: 0,
   });
   expect(db.read('user_cv_profiles', 'a')?.proposalRefresh.status).toBe('done');
+});
+
+it('shares one immutable normalized job index across four isolated profile workers', async () => {
+  const userIds = ['owner-a', 'owner-b', 'owner-c', 'owner-d'];
+  const db = makeDb(Object.fromEntries(userIds.map(userId => [
+    userId, proposalProfile(userId, 'pending', { profile: { marker: userId } }),
+  ])));
+  const sourceJobs = userIds.map(userId => ({
+    id: `job-${userId}`,
+    url: `https://jobs.example.test/${userId}`,
+    title: `Role for ${userId}`,
+    company: 'Example employer',
+    location: 'Lugano',
+    skills: [userId],
+  }));
+  const fetchIndex = vi.fn(async () => sourceJobs);
+  const observedIndexes: unknown[] = [];
+  const select = vi.fn(async ({ userId, profileRecord, jobs, jobsNormalized }: any) => {
+    expect(profileRecord.profile.marker).toBe(userId);
+    expect(jobsNormalized).toBe(true);
+    expect(Object.isFrozen(jobs)).toBe(true);
+    expect(Object.isFrozen(jobs[0])).toBe(true);
+    expect(Object.isFrozen(jobs[0].skills)).toBe(true);
+    observedIndexes.push(jobs);
+    const job = jobs.find((entry: any) => entry.id === `job-${userId}`);
+    expect(job).toBeDefined();
+    return {
+      proposal: {
+        jobId: job.id, jobUrl: job.url, title: job.title, company: job.company, location: job.location,
+      },
+      scan: { context: `scan-${userId}`, cursor: '' },
+    };
+  });
+
+  await expect(dispatchCandidateProposalRefreshBatch({ db, now, fetchIndex, select })).resolves.toMatchObject({
+    acquired: true, scanned: 4, processed: 4, failed: 0,
+  });
+
+  expect(fetchIndex).toHaveBeenCalledOnce();
+  expect(observedIndexes).toHaveLength(4);
+  expect(observedIndexes.every(index => index === observedIndexes[0])).toBe(true);
+  for (const userId of userIds) {
+    expect(db.read('user_cv_profiles', userId)).toMatchObject({
+      currentApplicationProposal: { jobId: `job-${userId}` },
+      applicationProposalScan: { context: `scan-${userId}` },
+      proposalRefresh: { status: 'done' },
+    });
+  }
+});
+
+it('keeps profiles pending and releases the batch lease when the shared index fetch fails, then retries next tick', async () => {
+  const userIds = ['owner-a', 'owner-b', 'owner-c', 'owner-d'];
+  const db = makeDb(Object.fromEntries(userIds.map(userId => [userId, proposalProfile(userId)])));
+  const sourceJobs = userIds.map(userId => ({
+    id: `job-${userId}`, url: `https://jobs.example.test/${userId}`,
+    title: `Role for ${userId}`, company: 'Example employer', location: 'Lugano',
+  }));
+  const fetchIndex = vi.fn()
+    .mockRejectedValueOnce(new Error('temporary index failure'))
+    .mockResolvedValueOnce(sourceJobs);
+  const select = vi.fn(async ({ userId, jobs }: any) => {
+    const job = jobs.find((entry: any) => entry.id === `job-${userId}`);
+    return { proposal: { jobId: job.id, jobUrl: job.url, title: job.title, company: job.company, location: job.location },
+      scan: { context: userId, cursor: '' } };
+  });
+
+  await expect(dispatchCandidateProposalRefreshBatch({ db, now, fetchIndex, select })).resolves.toMatchObject({
+    acquired: true, scanned: 4, processed: 0, failed: 4,
+  });
+  expect(fetchIndex).toHaveBeenCalledOnce();
+  expect(db.read(CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK, 'global')).toBeUndefined();
+  for (const userId of userIds) {
+    expect(db.read('user_cv_profiles', userId)?.proposalRefresh).toMatchObject({
+      scheduledAt: now - 100, attempts: 1, status: 'pending',
+    });
+    expect(db.read('user_cv_profiles', userId)?.proposalRefresh).not.toHaveProperty('leaseId');
+  }
+
+  await expect(dispatchCandidateProposalRefreshBatch({ db, now: now + 5 * 60_000, fetchIndex, select })).resolves.toMatchObject({
+    acquired: true, scanned: 4, processed: 4, failed: 0,
+  });
+  expect(fetchIndex).toHaveBeenCalledTimes(2);
+  expect(db.read(CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK, 'global')).toBeUndefined();
+  for (const userId of userIds) {
+    expect(db.read('user_cv_profiles', userId)).toMatchObject({
+      currentApplicationProposal: { jobId: `job-${userId}` },
+      proposalRefresh: { status: 'done' },
+    });
+  }
 });
 
 it('releases the global lease after an infrastructure query failure so a later scheduler retry can run', async () => {

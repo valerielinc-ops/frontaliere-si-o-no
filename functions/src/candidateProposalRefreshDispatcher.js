@@ -2,10 +2,12 @@ import { randomUUID } from 'node:crypto';
 import { PROFILE_APPLICATION_IMPORT_VERSION } from './candidateProfileApplicationImport.js';
 import {
   CANDIDATE_PROPOSAL_WORKER_SECONDS,
+  createCandidateProposalJobIndexSnapshot,
   isCandidateProposalRefreshEligible,
   retireIneligibleCandidateProposalRefresh,
   runCandidateApplicationProposal,
 } from './candidateApplicationProposals.js';
+import { fetchConciergeJobIndex } from './applicationConciergeMatching.js';
 
 export const CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK = 'candidate_proposal_refresh_dispatch';
 export const CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK_ID = 'global';
@@ -17,9 +19,10 @@ const PROFILE_COLLECTION = 'user_cv_profiles';
 /** @typedef {number | (() => number)} CandidateProposalClock */
 
 /**
- * @typedef {Omit<Partial<Parameters<typeof runCandidateApplicationProposal>[0]>, 'now'> & {
+ * @typedef {Omit<Partial<Parameters<typeof runCandidateApplicationProposal>[0]>, 'now' | 'loadJobIndex' | 'fetchIndex'> & {
  *   db: Parameters<typeof runCandidateApplicationProposal>[0]['db'],
  *   run?: (args: Parameters<typeof runCandidateApplicationProposal>[0]) => ReturnType<typeof runCandidateApplicationProposal>,
+ *   fetchIndex?: typeof fetchConciergeJobIndex,
  *   now?: CandidateProposalClock,
  *   batchSize?: number,
  *   leaseMs?: number,
@@ -90,6 +93,19 @@ function nextBatch(expired, pending, batchSize) {
   return selected;
 }
 
+function createBatchJobIndexLoader(fetchIndex) {
+  let snapshotPromise;
+  return () => {
+    if (!snapshotPromise) {
+      const signal = AbortSignal.timeout((CANDIDATE_PROPOSAL_WORKER_SECONDS - 60) * 1000);
+      snapshotPromise = Promise.resolve()
+        .then(() => fetchIndex(undefined, signal))
+        .then(createCandidateProposalJobIndexSnapshot);
+    }
+    return snapshotPromise;
+  };
+}
+
 /**
  * Drains a bounded batch from the durable profile state. The global lease
  * prevents overlapping scheduler invocations, and the existing per-profile
@@ -100,6 +116,8 @@ export async function dispatchCandidateProposalRefreshBatch({
   db,
   run = runCandidateApplicationProposal,
   deliver,
+  select,
+  fetchIndex = fetchConciergeJobIndex,
   now = Date.now,
   batchSize = CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE,
   leaseMs = CANDIDATE_PROPOSAL_REFRESH_GLOBAL_LEASE_MS,
@@ -119,6 +137,7 @@ export async function dispatchCandidateProposalRefreshBatch({
     ]);
     const batch = nextBatch(expired, pending, batchSize);
     const stats = { acquired: true, scanned: batch.length, processed: 0, failed: 0, stale: 0 };
+    const loadJobIndex = createBatchJobIndexLoader(fetchIndex);
 
     await Promise.all(batch.map(async snapshot => {
       const profile = snapshot.data();
@@ -146,7 +165,9 @@ export async function dispatchCandidateProposalRefreshBatch({
         return;
       }
       try {
-        const result = await run({ db, userId: snapshot.id, scheduledAt, deliver, now: clock });
+        const result = await run({
+          db, userId: snapshot.id, scheduledAt, deliver, select, now: clock, loadJobIndex,
+        });
         stats.processed += 1;
         if (result.status === 'stale' || result.status === 'busy') stats.stale += 1;
         if (result.status === 'failed') stats.failed += 1;
