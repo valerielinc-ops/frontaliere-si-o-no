@@ -41,7 +41,6 @@ import { createHash } from 'node:crypto';
 import SWISS_LOCALITY_POSTAL_CODES from '../../data/swiss-locality-postal-codes.json' with { type: 'json' };
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripScriptsAndStyles } from './crawler-template.mjs';
-import { swissMunicipalityCantons } from './target-swiss-locations.mjs';
 import { readAllAttr, readAttr, readMetaContent, readTagByAttr } from './html-attr.mjs';
 import {
   fetchHtml,
@@ -127,7 +126,6 @@ for (const [label, code] of [
 }
 const NON_UNIQUE_ROUTE_REGION_LABELS = new Set(['base']);
 
-const postalPrefixCantons = new Map();
 const localityPostalsByKey = new Map();
 const localityNameByKey = new Map();
 for (const [canton, localities] of Object.entries(SWISS_LOCALITY_POSTAL_CODES.cantons || {})) {
@@ -148,9 +146,6 @@ for (const [canton, localities] of Object.entries(SWISS_LOCALITY_POSTAL_CODES.ca
       }
     }
 
-    const prefix = postalCode.slice(0, 2);
-    if (!postalPrefixCantons.has(prefix)) postalPrefixCantons.set(prefix, new Set());
-    postalPrefixCantons.get(prefix).add(canton);
   }
 }
 
@@ -197,12 +192,9 @@ function resolveTertianumAddress(city, routeRegion, postalCode) {
   if (!normalizedCity) return null;
 
   const exactPostalCodes = localityPostalsByKey.get(normalizedCity.lookupKey)?.get(postalCode) || new Set();
-  const knownCityCantons = new Set(swissMunicipalityCantons(normalizedCity.city, { includeOfficialLocalities: true }));
-  const postalPrefixMatches = postalPrefixCantons.get(postalCode.slice(0, 2)) || new Set();
-  const evidenceCantons = exactPostalCodes.size > 0
-    ? exactPostalCodes
-    : new Set([...knownCityCantons].filter((code) => postalPrefixMatches.has(code)));
-  const candidates = [...evidenceCantons].filter((code) => !region.canton || code === region.canton);
+  // A postal prefix can identify a canton, but it cannot attest that this
+  // municipality owns that postal code. Require the exact official pair first.
+  const candidates = [...exactPostalCodes].filter((code) => !region.canton || code === region.canton);
   if (candidates.length !== 1) return null;
   return { city: normalizedCity.city, canton: candidates[0], postalCode };
 }

@@ -115,6 +115,12 @@ describe('Tertianum route locality stays bound to the detail title and official 
       'https://jobs.tertianum.ch/job/Horgen-Engineer-BE-8810/1234567/',
       'Engineer',
     )).toBeNull();
+    // A postal prefix can identify a canton, but cannot prove that this
+    // particular municipality owns the postal code.
+    expect(parseTertianumUrlMetadata(
+      'https://jobs.tertianum.ch/job/Horgen-Engineer-ZH-8001/1234567/',
+      'Engineer',
+    )).toBeNull();
   });
 });
 
