@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-19T18:29:14.669Z",
+  "generatedAt": "2026-12-19T19:37:15.034Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -37064,6 +37064,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T22:15:10.922Z"
     },
+    "guidle:A8cys1g::369ed10042d4e0fe3125e3a778ce4de5965bece721f541b3e2967f1f00fe24f3": {
+      "id": "guidle:A8cys1g",
+      "sourceDescriptionHash": "369ed10042d4e0fe3125e3a778ce4de5965bece721f541b3e2967f1f00fe24f3",
+      "description": "L’itinerario di bikepacking gravel collega Lavin a St. Moritz attraverso l’Engadina. Il percorso abbina edifici ricchi di storia a degustazioni del territorio e proposte slow food.",
+      "descriptionByLocale": {
+        "it": "L’itinerario di bikepacking gravel collega Lavin a St. Moritz attraverso l’Engadina. Il percorso abbina edifici ricchi di storia a degustazioni del territorio e proposte slow food.",
+        "en": "This gravel-bikepacking journey links Lavin with St. Moritz across the Engadine. Along the way, the route combines historic houses with local tastings and a focus on slow food.",
+        "de": "Die Gravel-Bikepacking-Tour führt von Lavin nach St. Moritz durch das Engadin. Der Weg verbindet geschichtsträchtige Häuser mit regionalen Kostproben und einem Schwerpunkt auf Slow Food.",
+        "fr": "Cet itinéraire de bikepacking gravel relie Lavin à St-Moritz en traversant l’Engadine. Le parcours associe des maisons à l’histoire marquée, des dégustations du terroir et une approche slow food."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T19:29:39.557Z"
+    },
     "guidle:A8dAeDT::b2f0949fb1a9f6604119bb738b8fdfa91293665ed125214503dfa8a0ee195ce9": {
       "id": "guidle:A8dAeDT",
       "sourceDescriptionHash": "b2f0949fb1a9f6604119bb738b8fdfa91293665ed125214503dfa8a0ee195ce9",
@@ -47718,6 +47732,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-06T16:27:32.731Z"
     },
+    "guidle:ADhEWGQ::f4767f4f4518c1b8d199f37a81461346f849a78a74bb3666e1f67fd1b865daa1": {
+      "id": "guidle:ADhEWGQ",
+      "sourceDescriptionHash": "f4767f4f4518c1b8d199f37a81461346f849a78a74bb3666e1f67fd1b865daa1",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Harmonische Drachen – Tao-Zentrum; cantone: BE; categoria: Qi Gong; data: 2027-05-29; ora: 09:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Harmonische Drachen – Tao-Zentrum; cantone: BE; categoria: Qi Gong; data: 2027-05-29; ora: 09:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Harmonische Drachen – Tao-Zentrum; canton: BE; category: Qi Gong; date: 2027-05-29; time: 09:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Harmonische Drachen – Tao-Zentrum; kanton: BE; kategorie: Qi Gong; datum: 2027-05-29; uhrzeit: 09:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Harmonische Drachen – Tao-Zentrum; canton: BE; catégorie: Qi Gong; date: 2027-05-29; heure: 09:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T19:17:11.900Z"
+    },
     "guidle:ADhM88Z::fc8bd9d39665118675e8a84e295391e4443fe741db46a923cef9f51c57eca0d5": {
       "id": "guidle:ADhM88Z",
       "sourceDescriptionHash": "fc8bd9d39665118675e8a84e295391e4443fe741db46a923cef9f51c57eca0d5",
@@ -49495,6 +49523,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-29T14:25:37.683Z"
+    },
+    "guidle:AE6DEWa::a9ef7f4b0ae292a12aecce6a910a17eb1ec450036afa2bced67118fd22bed89c": {
+      "id": "guidle:AE6DEWa",
+      "sourceDescriptionHash": "a9ef7f4b0ae292a12aecce6a910a17eb1ec450036afa2bced67118fd22bed89c",
+      "description": "Il corso introduttivo di Wen-Do è rivolto a ragazze e bambini gender-diversi. Gli esercizi di autodifesa aiutano a riconoscere le proprie risorse e a esplorare diversi modi di agire.",
+      "descriptionByLocale": {
+        "it": "Il corso introduttivo di Wen-Do è rivolto a ragazze e bambini gender-diversi. Gli esercizi di autodifesa aiutano a riconoscere le proprie risorse e a esplorare diversi modi di agire.",
+        "en": "This introductory Wen-Do course is intended for girls and gender-diverse children. Its self-defence activities focus on recognizing personal strengths and exploring possible ways to respond.",
+        "de": "Der Wen-Do-Einstiegskurs richtet sich an Mädchen und genderdiverse Kinder. In Selbstverteidigungsübungen geht es darum, eigene Ressourcen wahrzunehmen und unterschiedliche Handlungsmöglichkeiten zu erproben.",
+        "fr": "Ce cours d’initiation au Wen-Do s’adresse aux filles et aux enfants de genre divers. Les exercices d’autodéfense portent sur la perception de ses ressources et l’exploration de plusieurs façons d’agir."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T19:28:32.058Z"
     },
     "guidle:Ae6Zf97::38a7216550e46cdbfe98343e1b5ca45dd04e0b8df58bf998f5172bd9d420e6d5": {
       "id": "guidle:Ae6Zf97",
@@ -74108,6 +74150,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T06:37:22.901Z"
     },
+    "guidle:ApyK5K3::58d3a814e44ded959b861912c32989909dd8fe2caa7057a61fc1aa953d123526": {
+      "id": "guidle:ApyK5K3",
+      "sourceDescriptionHash": "58d3a814e44ded959b861912c32989909dd8fe2caa7057a61fc1aa953d123526",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Collége Reposieux; comune: Monthey; cantone: VS; categoria: Basket; data: 2027-03-10; ora: 19:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Collége Reposieux; comune: Monthey; cantone: VS; categoria: Basket; data: 2027-03-10; ora: 19:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Collége Reposieux; municipality: Monthey; canton: VS; category: Basket; date: 2027-03-10; time: 19:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Collége Reposieux; gemeinde: Monthey; kanton: VS; kategorie: Basket; datum: 2027-03-10; uhrzeit: 19:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Collége Reposieux; commune: Monthey; canton: VS; catégorie: Basket; date: 2027-03-10; heure: 19:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T19:17:09.652Z"
+    },
     "guidle:APyNh2J::4f84620838825dc6aaa9b978721bfd0c6c2d9b904728f992a13ddddd1af866ac": {
       "id": "guidle:APyNh2J",
       "sourceDescriptionHash": "4f84620838825dc6aaa9b978721bfd0c6c2d9b904728f992a13ddddd1af866ac",
@@ -82493,6 +82549,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-12T02:35:15.233Z"
+    },
+    "guidle:AtGkgmX::205501b359c451f248367d0c4964d19b790ec3da3765600b86f1c92b11b3c6d9": {
+      "id": "guidle:AtGkgmX",
+      "sourceDescriptionHash": "205501b359c451f248367d0c4964d19b790ec3da3765600b86f1c92b11b3c6d9",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Ecole Robert-Hainard; comune: Bernex; cantone: GE; categoria: Basket; data: 2027-03-21; ora: 13:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Ecole Robert-Hainard; comune: Bernex; cantone: GE; categoria: Basket; data: 2027-03-21; ora: 13:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Ecole Robert-Hainard; municipality: Bernex; canton: GE; category: Basket; date: 2027-03-21; time: 13:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Ecole Robert-Hainard; gemeinde: Bernex; kanton: GE; kategorie: Basket; datum: 2027-03-21; uhrzeit: 13:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Ecole Robert-Hainard; commune: Bernex; canton: GE; catégorie: Basket; date: 2027-03-21; heure: 13:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T19:17:09.674Z"
     },
     "guidle:ATgq4mb::e261368bc2099834145a96be62f44b73f148df2d9c445488fce472eb6b2ced47": {
       "id": "guidle:ATgq4mb",
@@ -91566,6 +91636,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-29T13:30:35.448Z"
     },
+    "guidle:Ax9VaZx::7e6ddf9e61aff777acaf96031478eb56d7b9c880a2bbc785a88bbca7d0a8ff15": {
+      "id": "guidle:Ax9VaZx",
+      "sourceDescriptionHash": "7e6ddf9e61aff777acaf96031478eb56d7b9c880a2bbc785a88bbca7d0a8ff15",
+      "description": "La sessione presenta il Qi Gong medico tradizionale attraverso movimenti ispirati a gru, cervo, tigre, orso e scimmia. Il seminario è incentrato sul movimento e non richiede esperienza precedente.",
+      "descriptionByLocale": {
+        "it": "La sessione presenta il Qi Gong medico tradizionale attraverso movimenti ispirati a gru, cervo, tigre, orso e scimmia. Il seminario è incentrato sul movimento e non richiede esperienza precedente.",
+        "en": "The session introduces traditional medical qigong through movements associated with the crane, deer, tiger, bear and monkey. It is a movement-based seminar and requires no previous experience.",
+        "de": "Im Seminar wird traditionelles medizinisches Qi Gong mit Bewegungsformen zu Kranich, Hirsch, Tiger, Bär und Affe vermittelt. Das Angebot ist körperlich bewegungsorientiert; Vorkenntnisse sind nicht erforderlich.",
+        "fr": "La séance aborde le qi gong médical traditionnel au moyen de mouvements associés à la grue, au cerf, au tigre, à l’ours et au singe. Ce séminaire axé sur le mouvement est accessible sans expérience préalable."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T19:28:32.075Z"
+    },
     "guidle:AxA46fu::1d852ad1e3ebcb30c0cb90d760744f29e666353aefbb53fa286e565d5c4c6b71": {
       "id": "guidle:AxA46fu",
       "sourceDescriptionHash": "1d852ad1e3ebcb30c0cb90d760744f29e666353aefbb53fa286e565d5c4c6b71",
@@ -95499,6 +95583,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-03T11:47:57.865Z"
+    },
+    "guidle:AYrnVXy::71b0ebd2776e3a15758ebfd385290e98e9bb8210ff4453e12e28da7c6f5a5d54": {
+      "id": "guidle:AYrnVXy",
+      "sourceDescriptionHash": "71b0ebd2776e3a15758ebfd385290e98e9bb8210ff4453e12e28da7c6f5a5d54",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Sporthalle; comune: Birsfelden; cantone: BL; categoria: Basket; data: 2027-04-03; ora: 17:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Sporthalle; comune: Birsfelden; cantone: BL; categoria: Basket; data: 2027-04-03; ora: 17:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Sporthalle; municipality: Birsfelden; canton: BL; category: Basket; date: 2027-04-03; time: 17:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Sporthalle; gemeinde: Birsfelden; kanton: BL; kategorie: Basket; datum: 2027-04-03; uhrzeit: 17:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Sporthalle; commune: Birsfelden; canton: BL; catégorie: Basket; date: 2027-04-03; heure: 17:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-19T19:17:09.688Z"
     },
     "guidle:AYrpw9P::fc720ad7164c7481f1c3f7aaf6f7089c6ea41490866500b6b4a66585eeb5bddc": {
       "id": "guidle:AYrpw9P",
@@ -236872,8 +236970,8 @@
       "id": "fr-agenda:45-images-150-ans-de-photographie-fribourgeoise",
       "sourceDescriptionHash": "02242d80034ba8139d72d63f5049143ac82af8495908be42b45c48ddd0928d7a",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T16:21:36.344Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T19:22:47.855Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -236890,8 +236988,8 @@
       "id": "fr-agenda:bessere-bilder-die-freiburger-fotoindustrie-im-20-jahrhundert",
       "sourceDescriptionHash": "b2031e993cee58bf7bdb7b317bbf666b4a44a31e2dadaf4015c96d7f95640569",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T16:25:09.149Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T19:25:41.790Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237835,8 +237933,8 @@
       "id": "guidle:A2xyAca",
       "sourceDescriptionHash": "a90a088979b6cd977dac9f8921bd69664cedb6ee182b88af7a00e0a88ffef85e",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T16:26:22.856Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T19:26:41.066Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237907,8 +238005,8 @@
       "id": "guidle:A4B1jt6",
       "sourceDescriptionHash": "bb25286ec25e95a014847ad92323489e031c0f994fcb453c3f8ee3e5ff63ee55",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T16:34:25.967Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T19:32:10.948Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238155,15 +238253,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:A8cys1g::369ed10042d4e0fe3125e3a778ce4de5965bece721f541b3e2967f1f00fe24f3": {
-      "id": "guidle:A8cys1g",
-      "sourceDescriptionHash": "369ed10042d4e0fe3125e3a778ce4de5965bece721f541b3e2967f1f00fe24f3",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T16:29:48.555Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:A8dLMgW::ba7bd753e5a6368e33d48530213d7db0c0cc16527f7bf772d83386da1a84a233": {
       "id": "guidle:A8dLMgW",
       "sourceDescriptionHash": "ba7bd753e5a6368e33d48530213d7db0c0cc16527f7bf772d83386da1a84a233",
@@ -238375,8 +238464,8 @@
       "id": "guidle:AaUg1pv",
       "sourceDescriptionHash": "9315905ae3636cebbac9d26dd89b3299b76e0fc27e5da341895281028b377547",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T16:19:38.885Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T19:20:22.666Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238632,15 +238721,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:ADhEWGQ::f4767f4f4518c1b8d199f37a81461346f849a78a74bb3666e1f67fd1b865daa1": {
-      "id": "guidle:ADhEWGQ",
-      "sourceDescriptionHash": "f4767f4f4518c1b8d199f37a81461346f849a78a74bb3666e1f67fd1b865daa1",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T18:19:09.497Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AdJj9ym::b32a3810c3c830552b6cb0d5ab2666927bd188bcda835340ecfe2e5aa698d28f": {
       "id": "guidle:AdJj9ym",
       "sourceDescriptionHash": "b32a3810c3c830552b6cb0d5ab2666927bd188bcda835340ecfe2e5aa698d28f",
@@ -238728,15 +238808,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-01T01:23:12.189Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AE6DEWa::a9ef7f4b0ae292a12aecce6a910a17eb1ec450036afa2bced67118fd22bed89c": {
-      "id": "guidle:AE6DEWa",
-      "sourceDescriptionHash": "a9ef7f4b0ae292a12aecce6a910a17eb1ec450036afa2bced67118fd22bed89c",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T16:32:36.879Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238906,8 +238977,8 @@
       "id": "guidle:AfNHyie",
       "sourceDescriptionHash": "49dbdae74a7b96bab9b448d6ceef54d23bb37ae5579a5138e57b0c28b137c764",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T16:30:41.205Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-19T19:30:47.141Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240027,15 +240098,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:ApyK5K3::58d3a814e44ded959b861912c32989909dd8fe2caa7057a61fc1aa953d123526": {
-      "id": "guidle:ApyK5K3",
-      "sourceDescriptionHash": "58d3a814e44ded959b861912c32989909dd8fe2caa7057a61fc1aa953d123526",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T18:24:04.518Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AQ7rXa5::0dea7b917297c9db055411d55caffd4b694fb7a362208b9520b60407dcd4b891": {
       "id": "guidle:AQ7rXa5",
       "sourceDescriptionHash": "0dea7b917297c9db055411d55caffd4b694fb7a362208b9520b60407dcd4b891",
@@ -240456,15 +240518,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-11T02:26:57.793Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AtGkgmX::205501b359c451f248367d0c4964d19b790ec3da3765600b86f1c92b11b3c6d9": {
-      "id": "guidle:AtGkgmX",
-      "sourceDescriptionHash": "205501b359c451f248367d0c4964d19b790ec3da3765600b86f1c92b11b3c6d9",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T18:20:34.086Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241026,15 +241079,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:Ax9VaZx::7e6ddf9e61aff777acaf96031478eb56d7b9c880a2bbc785a88bbca7d0a8ff15": {
-      "id": "guidle:Ax9VaZx",
-      "sourceDescriptionHash": "7e6ddf9e61aff777acaf96031478eb56d7b9c880a2bbc785a88bbca7d0a8ff15",
-      "code": "source-ngram-8",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-19T16:31:38.536Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AxaMhNv::66be1d299315816720be1c7072089b8cffc896263c2c343cb243d386392844e4": {
       "id": "guidle:AxaMhNv",
       "sourceDescriptionHash": "66be1d299315816720be1c7072089b8cffc896263c2c343cb243d386392844e4",
@@ -241275,15 +241319,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T01:29:42.566Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AYrnVXy::71b0ebd2776e3a15758ebfd385290e98e9bb8210ff4453e12e28da7c6f5a5d54": {
-      "id": "guidle:AYrnVXy",
-      "sourceDescriptionHash": "71b0ebd2776e3a15758ebfd385290e98e9bb8210ff4453e12e28da7c6f5a5d54",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T18:19:43.379Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
