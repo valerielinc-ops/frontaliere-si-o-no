@@ -78,18 +78,19 @@ export function parseAmagListingPage(html = '') {
     if (!titleDiv) continue;
 
     const anchor = titleDiv.querySelector('a[href]');
-    if (!anchor) continue;
+    if (!anchor) throw new Error('AMAG recognized job row has no detail link');
 
     const href = String(anchor.getAttribute('href') || '').trim();
     // Extract job ID from URL pattern: -it-j{ID}.html or -de-j{ID}.html
     const idMatch = href.match(/-j(\d+)\.html$/);
-    if (!idMatch) continue;
+    if (!idMatch) throw new Error(`AMAG recognized job row has no stable job ID: ${href}`);
 
     const jobId = idMatch[1];
     if (seen.has(jobId)) continue;
     seen.add(jobId);
 
     const title = normalizeSpace(anchor.textContent || '');
+    if (!title) throw new Error(`AMAG job ${jobId} is missing its title`);
     const location = normalizeSpace(locationDiv?.textContent || '');
 
     // Build Italian detail URL (replace language code if needed)
