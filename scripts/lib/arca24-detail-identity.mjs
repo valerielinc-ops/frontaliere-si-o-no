@@ -51,10 +51,19 @@ export function extractArca24DetailId(html = '', expectedHost = '') {
   const ids = [];
   for (const rawUrl of attestedUrls) {
     try {
-      const url = new URL(
-        decodeHTML(String(rawUrl || '')).trim(),
-        `${expectedOrigin}/`,
-      );
+      const decodedUrl = decodeHTML(String(rawUrl || '')).trim();
+      const authorityPrefix = /^(?:[a-z][a-z\d+.-]*:)?[\\/]+/i.exec(decodedUrl);
+      if (authorityPrefix) {
+        const authorityStart = authorityPrefix[0].length;
+        let authorityEnd = decodedUrl.length;
+        for (const delimiter of ['/', '\\', '?', '#']) {
+          const index = decodedUrl.indexOf(delimiter, authorityStart);
+          if (index !== -1 && index < authorityEnd) authorityEnd = index;
+        }
+        if (decodedUrl.slice(authorityStart, authorityEnd).includes('@')) return '';
+      }
+
+      const url = new URL(decodedUrl, `${expectedOrigin}/`);
       if (
         url.protocol !== 'https:' ||
         url.origin !== expectedOrigin ||
