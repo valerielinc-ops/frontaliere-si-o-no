@@ -24,9 +24,10 @@ import { successFactorsPostingDateFields } from './ats-clients/successfactors-cl
  *      `<div class="joblayouttoken displayDTM">` (containing the full HTML
  *      of the job posting). Date is in `<meta itemprop="datePosted">`.
  *
- *   3. URL embeds city + canton + postal code: `{City}-{...}-{XX}-{NNNN}` —
- *      we extract them with a regex, since the SPA renders the location
- *      block only after JS execution.
+ *   3. The route embeds a locality/title delimiter, route region and postal
+ *      code. We bind the delimiter to the exact detail title and validate the
+ *      locality/canton/postal tuple against Swiss locality data; ambiguous
+ *      records abort the snapshot rather than receiving a generic address.
  *
  * Locale handling: detail pages preserve the source language in `xml:lang`
  * attributes inside the description block (`fr-FR`, `de-DE`, `it-IT`).
@@ -37,9 +38,9 @@ import { successFactorsPostingDateFields } from './ats-clients/successfactors-cl
  * Implements the 4 exports required by the standard crawler template.
  */
 import { createHash } from 'node:crypto';
+import SWISS_LOCALITY_POSTAL_CODES from '../../data/swiss-locality-postal-codes.json' with { type: 'json' };
 import { detectLang } from './dedicated-crawler-common.mjs';
-import { slugify, stripHtml, stripScriptsAndStyles } from './crawler-template.mjs';
-import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { slugify, stripScriptsAndStyles } from './crawler-template.mjs';
 import { readAllAttr, readAttr, readMetaContent, readTagByAttr } from './html-attr.mjs';
 import {
   fetchHtml,
@@ -72,13 +73,13 @@ export function parseTertianumSitemap(xml = '') {
   while ((m = re.exec(xml)) !== null) {
     const url = m[1].trim();
     const idMatch = url.match(/\/(\d{6,})\/?$/);
-    if (!idMatch) continue;
+    if (!idMatch) throw new Error('Tertianum sitemap contains an unidentifiable job route');
     out.push({ url, jobId: idMatch[1] });
   }
   return out;
 }
 
-/* ── URL parser — pull city / canton / postal from URL ────── */
+/* ── Source-bound URL parser — locality, canton and postal ─ */
 
 const SWISS_CANTONS = new Set([
   'AG', 'AI', 'AR', 'BE', 'BL', 'BS', 'FR', 'GE', 'GL', 'GR', 'JU', 'LU',
@@ -86,34 +87,150 @@ const SWISS_CANTONS = new Set([
   'ZG', 'ZH',
 ]);
 
-export function parseTertianumUrlMetadata(url = '') {
-  // Expected pattern: .../job/{City}-{...}-{CANTON}-{PLZ}/{jobId}/
-  // E.g. /job/Horgen-Lernender-Restaurationsangestellter-Z%C3%BCri-8810/1374564933/
-  // Note: VAUD URLs sometimes use "VD-1024", german ones use "Züri-8810" /
-  // "Bern-3000" (city as canton-name) — we look for the trailing 4-digit
-  // postal code and the 2-letter canton code preceding it.
-  try {
-    const u = decodeURIComponent(url);
-    const slugSeg = u.match(/\/job\/([^/]+)\/\d{6,}\/?$/);
-    if (!slugSeg) return null;
-    const slug = slugSeg[1];
-    // Trailing "-CC-NNNN" — capture canton + PLZ
-    const tail = slug.match(/-([A-Za-zÀ-ÿ]{2,15})-(\d{4})$/);
-    let postalCode = '';
-    let cantonGuess = '';
-    let leftover = slug;
-    if (tail) {
-      cantonGuess = tail[1];
-      postalCode = tail[2];
-      leftover = slug.slice(0, slug.length - tail[0].length);
+function normalizeLocationKey(value = '') {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function normalizeTitleSlug(value = '') {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[^a-z0-9-]/g, '')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+const LOCALITY_ALIAS_KEYS = new Map([
+  ['st imier', 'saint imier'],
+]);
+
+const routeRegionCanton = new Map(
+  [...SWISS_CANTONS].map((code) => [code.toLowerCase(), code]),
+);
+for (const [label, code] of [
+  ['bern', 'BE'],
+  ['zuri', 'ZH'],
+  ['st_', 'SG'],
+  ['luze', 'LU'],
+  ['vala', 'VS'],
+  ['grau', 'GR'],
+]) {
+  routeRegionCanton.set(label, code);
+}
+const NON_UNIQUE_ROUTE_REGION_LABELS = new Set(['base']);
+
+const localityPostalsByKey = new Map();
+const localityNameByKey = new Map();
+for (const [canton, localities] of Object.entries(SWISS_LOCALITY_POSTAL_CODES.cantons || {})) {
+  for (const [locality, rawPostalCode] of Object.entries(localities || {})) {
+    const postalCode = String(rawPostalCode || '').trim();
+    if (!/^\d{4}$/.test(postalCode)) continue;
+    const disambiguatedLocality = locality.match(/^(.+?)\s*\(([A-Z]{2})\)$/);
+    const localityKeys = [normalizeLocationKey(locality)];
+    if (disambiguatedLocality) localityKeys.push(normalizeLocationKey(disambiguatedLocality[1]));
+    for (const localityKey of localityKeys) {
+      if (!localityKey) continue;
+      if (!localityPostalsByKey.has(localityKey)) localityPostalsByKey.set(localityKey, new Map());
+      const byPostal = localityPostalsByKey.get(localityKey);
+      if (!byPostal.has(postalCode)) byPostal.set(postalCode, new Set());
+      byPostal.get(postalCode).add(canton);
+      if (!localityNameByKey.has(localityKey)) {
+        localityNameByKey.set(localityKey, disambiguatedLocality?.[1] || locality);
+      }
     }
-    // City is the first hyphen-separated token before the title
-    const firstHyphen = leftover.indexOf('-');
-    const city = firstHyphen > 0 ? leftover.slice(0, firstHyphen) : leftover;
-    return { city: city.replace(/_/g, ' '), cantonGuess, postalCode };
+
+  }
+}
+
+// Tertianum uses the Swiss Post city-wide postal alias 3000 for Bern in some
+// career routes; the locality registry's municipality entry starts at 3004.
+// Keep this exact source pair explicit rather than inferring from a 30xx prefix.
+const bernPostalCodes = localityPostalsByKey.get(normalizeLocationKey('Bern'));
+if (bernPostalCodes) {
+  bernPostalCodes.set('3000', new Set([...(bernPostalCodes.get('3000') || []), 'BE']));
+}
+
+function parseTertianumRoute(url = '') {
+  try {
+    const rawUrl = String(url || '');
+    if (/[\\\u0000-\u001f\u007f]/.test(rawUrl)) return null;
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'https:' || parsed.origin !== BASE_URL || parsed.username || parsed.password) return null;
+    if (parsed.search || parsed.hash) return null;
+    // URL() normalizes dot segments and encoded separators. Inspect the raw
+    // path first so normalization cannot change which source posting is read.
+    const rawPathMatch = /^https:\/\/jobs\.tertianum\.ch(\/[^?#]*)$/i.exec(rawUrl);
+    const route = rawPathMatch?.[1].match(/^\/job\/([^/]+)\/(\d{6,})\/?$/);
+    if (!route) return null;
+    const decodedSlug = decodeURIComponent(route[1]);
+    if (/[\/\\%\u0000-\u001f\u007f]/.test(decodedSlug)) return null;
+    return { slug: decodedSlug, jobId: route[2] };
   } catch {
     return null;
   }
+}
+
+function routeCantonForLabel(rawLabel = '') {
+  const label = String(rawLabel || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+  if (routeRegionCanton.has(label)) return { recognized: true, canton: routeRegionCanton.get(label) };
+  if (NON_UNIQUE_ROUTE_REGION_LABELS.has(label)) return { recognized: true, canton: '' };
+  return { recognized: false, canton: '' };
+}
+
+function canonicalRouteCity(rawCity = '') {
+  const decoded = String(rawCity || '').replace(/_(?=-)/g, '').replace(/_/g, ' ').trim();
+  const key = normalizeLocationKey(decoded);
+  const lookupKey = LOCALITY_ALIAS_KEYS.get(key) || key;
+  const canonical = localityNameByKey.get(lookupKey);
+  if (!lookupKey || !canonical) return null;
+  return { city: canonical, lookupKey };
+}
+
+function resolveTertianumAddress(city, routeRegion, postalCode) {
+  const region = routeCantonForLabel(routeRegion);
+  if (!region.recognized || !/^\d{4}$/.test(postalCode)) return null;
+  const normalizedCity = canonicalRouteCity(city);
+  if (!normalizedCity) return null;
+
+  const exactPostalCodes = localityPostalsByKey.get(normalizedCity.lookupKey)?.get(postalCode) || new Set();
+  // A postal prefix can identify a canton, but it cannot attest that this
+  // municipality owns that postal code. Require the exact official pair first.
+  const candidates = [...exactPostalCodes].filter((code) => !region.canton || code === region.canton);
+  if (candidates.length !== 1) return null;
+  return { city: normalizedCity.city, canton: candidates[0], postalCode };
+}
+
+export function parseTertianumUrlMetadata(url = '', sourceTitle = '') {
+  const route = parseTertianumRoute(url);
+  const titleSlug = normalizeTitleSlug(sourceTitle);
+  if (!route || !titleSlug) return null;
+
+  const tail = route.slug.match(/-([^-]+)-(\d{4})$/u);
+  if (!tail) return null;
+  const routeRegion = tail[1];
+  const postalCode = tail[2];
+  const titleAndCity = route.slug.slice(0, -tail[0].length);
+
+  // City and title can both contain hyphens. Bind the detail title to the
+  // complete slug suffix and accept only one possible boundary.
+  const matches = [];
+  for (let index = titleAndCity.indexOf('-'); index > 0; index = titleAndCity.indexOf('-', index + 1)) {
+    const city = titleAndCity.slice(0, index);
+    const routeTitle = titleAndCity.slice(index + 1);
+    if (normalizeTitleSlug(routeTitle) === titleSlug) matches.push(city);
+  }
+  if (matches.length !== 1) return null;
+  const address = resolveTertianumAddress(matches[0], routeRegion, postalCode);
+  if (!address) return null;
+  return { ...address, cantonGuess: address.canton, jobId: route.jobId };
 }
 
 /* ── Detail page parser ───────────────────────────────────── */
@@ -126,7 +243,12 @@ export function parseTertianumDetailPage(html = '') {
   if (ogt) title = decodeEntities(ogt).trim();
   if (!title) {
     const t = stripScriptsAndStyles(html).match(/<title>([^<]+)<\/title>/i);
-    if (t) title = decodeEntities(t[1]).split(/[|–-]/)[0].trim();
+    if (t) {
+      title = decodeEntities(t[1])
+        .trim()
+        .replace(/\s+\|\s+Tertianum\s*$/i, '')
+        .trim();
+    }
   }
 
   // Description: the .joblayouttoken / .displayDTM block carries the full
@@ -187,23 +309,22 @@ export async function fetchAllTertianumJobs() {
 
   const jobs = [];
   for (const listing of listings) {
-    const urlMeta = parseTertianumUrlMetadata(listing.url) || {};
-    let detail = null;
+    let detail;
     try {
       const detailHtml = await fetchHtml(listing.url);
       detail = parseTertianumDetailPage(detailHtml);
     } catch (err) {
-      console.warn(`  ⚠️ Detail fetch failed for ${listing.jobId}: ${err?.message || err}`);
+      throw new Error(`Tertianum detail snapshot incomplete for job ${listing.jobId}: ${err?.message || err}`);
     }
 
     const title = (detail?.title || '').trim();
-    if (!title) continue;
-
-    const city = urlMeta.city || 'Zürich';
-    const postalCode = urlMeta.postalCode || '8000';
-    const cantonRaw = (urlMeta.cantonGuess || '').toUpperCase();
-    let canton = SWISS_CANTONS.has(cantonRaw) ? cantonRaw : '';
-    if (!canton) canton = inferSwissTargetCanton(city) || 'ZH';
+    const urlMeta = parseTertianumUrlMetadata(listing.url, title);
+    if (!urlMeta) {
+      throw new Error(`Tertianum detail title/locality could not be reconciled for job ${listing.jobId}`);
+    }
+    const city = urlMeta.city;
+    const postalCode = urlMeta.postalCode;
+    const canton = urlMeta.canton;
 
     // The posting's own text, whatever its length. Under 30 distinct words the
     // crawler used to replace it with a paragraph of its own on Tertianum; a
