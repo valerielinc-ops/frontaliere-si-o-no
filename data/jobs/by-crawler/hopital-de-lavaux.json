@@ -937,12 +937,12 @@
     },
     {
       "id": "hopital-de-lavaux-b92ac09e4a48",
-      "slug": "agent-e-d-exploitation-a-100-hopital-de-lavaux-bourg-en-lavaux",
+      "slug": "addetto-a-all-esercizio-al-100-hopital-de-lavaux-bourg-en-lavaux",
       "slugByLocale": {
         "fr": "agent-e-d-exploitation-a-100-hopital-de-lavaux-bourg-en-lavaux",
-        "it": "agent-e-d-exploitation-a-100-hopital-de-lavaux-bourg-en-lavaux",
+        "it": "addetto-a-all-esercizio-al-100-hopital-de-lavaux-bourg-en-lavaux",
         "en": "agent-e-d-exploitation-a-100-hopital-de-lavaux-bourg-en-lavaux",
-        "de": "agent-e-d-exploitation-a-100-hopital-de-lavaux-bourg-en-lavaux"
+        "de": "betriebsmitarbeiter-in-zu-100-hopital-de-lavaux-bourg-en-lavaux"
       },
       "company": "Hôpital de Lavaux",
       "companyKey": "hopital-de-lavaux",
@@ -1006,16 +1006,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:11:41.133Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:11:41.133Z"
+      "firstSeenAt": "2026-12-18T23:11:41.133Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "agent-e-d-exploitation-a-100-hopital-de-lavaux-bourg-en-lavaux"
+        ],
+        "de": [
+          "agent-e-d-exploitation-a-100-hopital-de-lavaux-bourg-en-lavaux"
+        ]
+      }
     },
     {
       "id": "hopital-de-lavaux-494cca8222fb",
-      "slug": "infirmier-ere-en-readaptation-cdd-60-remplacement-conge-maternite-hopital-de-lavaux-bourg",
+      "slug": "infermiere-a-in-riabilitazione-contratto-a-tempo-determinato-60-sostituzione-per-congedo-di-maternita-hopital-de-lavaux",
       "slugByLocale": {
         "fr": "infirmier-ere-en-readaptation-cdd-60-remplacement-conge-maternite-hopital-de-lavaux-bourg",
-        "it": "infirmier-ere-en-readaptation-cdd-60-remplacement-conge-maternite-hopital-de-lavaux-bourg",
-        "en": "infirmier-ere-en-readaptation-cdd-60-remplacement-conge-maternite-hopital-de-lavaux-bourg",
-        "de": "infirmier-ere-en-readaptation-cdd-60-remplacement-conge-maternite-hopital-de-lavaux-bourg"
+        "it": "infermiere-a-in-riabilitazione-contratto-a-tempo-determinato-60-sostituzione-per-congedo-di-maternita-hopital-de-lavaux",
+        "en": "rehabilitation-nurse-fixed-term-contract-60-maternity-leave-cover-hopital-de-lavaux-bourg-en-lavaux",
+        "de": "pflegefachkraft-in-der-rehabilitation-befristeter-vertrag-60-vertretung-wahrend-des-mutterschaftsurlaubs-hopital-de"
       },
       "company": "Hôpital de Lavaux",
       "companyKey": "hopital-de-lavaux",
@@ -1079,7 +1087,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T23:11:41.129Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:11:41.129Z"
+      "firstSeenAt": "2026-12-18T23:11:41.129Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-en-readaptation-cdd-60-remplacement-conge-maternite-hopital-de-lavaux-bourg"
+        ],
+        "en": [
+          "infirmier-ere-en-readaptation-cdd-60-remplacement-conge-maternite-hopital-de-lavaux-bourg"
+        ],
+        "de": [
+          "infirmier-ere-en-readaptation-cdd-60-remplacement-conge-maternite-hopital-de-lavaux-bourg"
+        ]
+      }
     },
     {
       "id": "hopital-de-lavaux-488a1a041dcb",

@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "psichiatria-psicosomatica-del-medico-senior-a-60-100-kurhaus-seewis-im-prattigau",
         "en": "senior-physician-psychiatry-psychosomatics-a-60-100-kurhaus-seewis-im-prattigau",
-        "de": "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik",
+        "de": "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-kurhaus-seewis-im-prattigau",
         "fr": "medecin-principal-psychiatrie-psychosomatique-a-60-100-kurhaus-seewis-im-prattigau"
       },
       "company": "Kurhaus",
@@ -56,7 +56,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-kurhaus-seewis-im-prattigau"
+          "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
         ],
         "it": [
           "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
@@ -69,8 +69,7 @@
         ]
       },
       "previousSlugs": [
-        "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik",
-        "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-kurhaus-seewis-im-prattigau"
+        "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
       ],
       "firstSeenAt": "2026-10-11T09:42:52.847Z",
       "salaryMin": 79000,
@@ -178,12 +177,12 @@
     },
     {
       "id": "rehaklinik-seewis-ccb9d39af5bd",
-      "slug": "psychotherapeutin-a-50-kurhaus-dussnang",
+      "slug": "psicoterapeuta-a-50-kurhaus-dussnang",
       "slugByLocale": {
         "de": "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch",
-        "it": "psychotherapeutin-a-50-kurhaus-dussnang",
-        "en": "psychotherapeutin-a-50-kurhaus-dussnang",
-        "fr": "psychotherapeutin-a-50-kurhaus-dussnang"
+        "it": "psicoterapeuta-a-50-kurhaus-dussnang",
+        "en": "psychotherapist-a-50-kurhaus-dussnang",
+        "fr": "psychotherapeute-a-50-kurhaus-dussnang"
       },
       "company": "Kurhaus",
       "companyKey": "rehaklinik-seewis",
@@ -232,11 +231,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch"
+          "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch",
+          "psychotherapeutin-a-50-kurhaus-dussnang"
+        ],
+        "en": [
+          "psychotherapeutin-a-50-kurhaus-dussnang"
+        ],
+        "fr": [
+          "psychotherapeutin-a-50-kurhaus-dussnang"
         ]
       },
       "previousSlugs": [
-        "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch"
+        "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch",
+        "psychotherapeutin-a-50-kurhaus-dussnang"
       ],
       "salaryMin": 28800,
       "salaryMax": 43500,

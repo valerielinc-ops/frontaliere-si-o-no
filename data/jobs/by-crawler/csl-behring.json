@@ -505,12 +505,12 @@
     },
     {
       "id": "csl-behring-9bd86d5df5b8",
-      "slug": "senior-ci-specialist-csl-behring-ch",
+      "slug": "senior-ci-specialista-csl-behring-bern",
       "slugByLocale": {
         "en": "senior-ci-specialist-csl-behring-ch",
-        "it": "senior-ci-specialist-csl-behring-ch",
-        "de": "senior-ci-specialist-csl-behring-ch",
-        "fr": "senior-ci-specialist-csl-behring-ch"
+        "it": "senior-ci-specialista-csl-behring-bern",
+        "de": "senior-ci-spezialist-csl-behring-bern",
+        "fr": "senior-ci-specialiste-csl-behring-bern"
       },
       "company": "CSL Behring",
       "companyKey": "csl-behring",
@@ -573,16 +573,27 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T23:04:58.421Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-ci-specialist-csl-behring-ch"
+        ],
+        "de": [
+          "senior-ci-specialist-csl-behring-ch"
+        ],
+        "fr": [
+          "senior-ci-specialist-csl-behring-ch"
+        ]
+      }
     },
     {
       "id": "csl-behring-f34bf48e377e",
-      "slug": "laboratory-professional-analytical-testing-tech-ops-csl-behring-ch",
+      "slug": "professionista-di-laboratorio-test-analitici-tech-ops-csl-behring-bern",
       "slugByLocale": {
         "de": "laboratory-professional-analytical-testing-tech-ops-csl-behring-ch",
-        "it": "laboratory-professional-analytical-testing-tech-ops-csl-behring-ch",
+        "it": "professionista-di-laboratorio-test-analitici-tech-ops-csl-behring-bern",
         "en": "laboratory-professional-analytical-testing-tech-ops-csl-behring-ch",
-        "fr": "laboratory-professional-analytical-testing-tech-ops-csl-behring-ch"
+        "fr": "specialiste-de-laboratoire-essais-analytiques-operations-techniques-csl-behring-bern"
       },
       "company": "CSL Behring",
       "companyKey": "csl-behring",
@@ -646,16 +657,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T23:04:58.003Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:04:58.003Z"
+      "firstSeenAt": "2026-12-18T23:04:58.003Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "laboratory-professional-analytical-testing-tech-ops-csl-behring-ch"
+        ],
+        "fr": [
+          "laboratory-professional-analytical-testing-tech-ops-csl-behring-ch"
+        ]
+      }
     },
     {
       "id": "csl-behring-b2d984f0b169",
-      "slug": "sterility-assurance-roadmap-program-global-topic-lead-csl-behring-ch",
+      "slug": "programma-roadmap-per-la-garanzia-della-sterilita-responsabile-globale-del-tema-csl-behring-bern",
       "slugByLocale": {
         "en": "sterility-assurance-roadmap-program-global-topic-lead-csl-behring-ch",
-        "it": "sterility-assurance-roadmap-program-global-topic-lead-csl-behring-ch",
-        "de": "sterility-assurance-roadmap-program-global-topic-lead-csl-behring-ch",
-        "fr": "sterility-assurance-roadmap-program-global-topic-lead-csl-behring-ch"
+        "it": "programma-roadmap-per-la-garanzia-della-sterilita-responsabile-globale-del-tema-csl-behring-bern",
+        "de": "roadmap-programm-zur-sterilitatssicherung-globale-themenleitung-csl-behring-bern",
+        "fr": "programme-de-feuille-de-route-pour-l-assurance-de-la-sterilite-responsable-mondial-du-sujet-csl-behring-bern"
       },
       "company": "CSL Behring",
       "companyKey": "csl-behring",
@@ -719,7 +738,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T23:04:57.047Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:04:57.047Z"
+      "firstSeenAt": "2026-12-18T23:04:57.047Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sterility-assurance-roadmap-program-global-topic-lead-csl-behring-ch"
+        ],
+        "de": [
+          "sterility-assurance-roadmap-program-global-topic-lead-csl-behring-ch"
+        ],
+        "fr": [
+          "sterility-assurance-roadmap-program-global-topic-lead-csl-behring-ch"
+        ]
+      }
     },
     {
       "id": "csl-behring-b134fc8905b7",

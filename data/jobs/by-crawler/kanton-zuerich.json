@@ -1536,12 +1536,12 @@
     },
     {
       "id": "kanton-zuerich-3c98831d7826",
-      "slug": "business-analyst-in-fachgebiet-steuern-kanton-zuerich-zurich",
+      "slug": "analista-aziendale-in-ambito-fiscale-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "de": "business-analyst-in-fachgebiet-steuern-kanton-zuerich-zurich",
-        "it": "business-analyst-in-fachgebiet-steuern-kanton-zuerich-zurich",
-        "en": "business-analyst-in-fachgebiet-steuern-kanton-zuerich-zurich",
-        "fr": "business-analyst-in-fachgebiet-steuern-kanton-zuerich-zurich"
+        "it": "analista-aziendale-in-ambito-fiscale-kantonale-verwaltung-zurich-zurich",
+        "en": "business-analyst-taxation-kantonale-verwaltung-zurich-zurich",
+        "fr": "analyste-d-affaires-domaine-fiscalite-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -1608,7 +1608,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T23:44:20.884Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T23:06:28.245Z"
+      "firstSeenAt": "2026-09-19T23:06:28.245Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-analyst-in-fachgebiet-steuern-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "business-analyst-in-fachgebiet-steuern-kanton-zuerich-zurich"
+        ],
+        "fr": [
+          "business-analyst-in-fachgebiet-steuern-kanton-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-5f502fac15eb",
@@ -4236,12 +4247,12 @@
     },
     {
       "id": "kanton-zuerich-cb2f91b991a1",
-      "slug": "aufseher-in-betreuer-in-kanton-zuerich-affoltern-am-albis",
+      "slug": "sorvegliante-e-assistente-kantonale-verwaltung-zurich-affoltern-am-albis",
       "slugByLocale": {
         "de": "aufseher-in-betreuer-in-kanton-zuerich-affoltern-am-albis",
-        "it": "aufseher-in-betreuer-in-kanton-zuerich-affoltern-am-albis",
-        "en": "aufseher-in-betreuer-in-kanton-zuerich-affoltern-am-albis",
-        "fr": "aufseher-in-betreuer-in-kanton-zuerich-affoltern-am-albis"
+        "it": "sorvegliante-e-assistente-kantonale-verwaltung-zurich-affoltern-am-albis",
+        "en": "supervisor-caregiver-kantonale-verwaltung-zurich-affoltern-am-albis",
+        "fr": "surveillant-e-et-accompagnant-e-kantonale-verwaltung-zurich-affoltern-am-albis"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -4308,7 +4319,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T23:44:07.666Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-26T14:14:58.110Z"
+      "firstSeenAt": "2026-09-26T14:14:58.110Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aufseher-in-betreuer-in-kanton-zuerich-affoltern-am-albis"
+        ],
+        "en": [
+          "aufseher-in-betreuer-in-kanton-zuerich-affoltern-am-albis"
+        ],
+        "fr": [
+          "aufseher-in-betreuer-in-kanton-zuerich-affoltern-am-albis"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-dbee996f3cf7",
@@ -7408,7 +7430,7 @@
       "slugByLocale": {
         "it": "project-manager-riparazione-stradale-kantonale-verwaltung-zurich-kleinandelfingen-11d50ada48",
         "en": "project-manager-road-repair-kantonale-verwaltung-zurich-kleinandelfingen",
-        "de": "projektleiter-in-strasseninstandsetzung-kanton-zuerich-kleinandelfingen",
+        "de": "projektleiter-in-strasseninstandsetzung-kantonale-verwaltung-zurich-kleinandelfingen",
         "fr": "directeur-de-projet-kantonale-verwaltung-zurich-kleinandelfingen"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -7464,6 +7486,9 @@
         "it": [
           "projektleiter-in-strasseninstandsetzung-kanton-zuerich-kleinandelfingen",
           "project-manager-riparazione-stradale-kantonale-verwaltung-zurich-kleinandelfingen"
+        ],
+        "de": [
+          "projektleiter-in-strasseninstandsetzung-kanton-zuerich-kleinandelfingen"
         ]
       },
       "firstSeenAt": "2026-09-19T23:05:32.298Z",
@@ -8844,8 +8869,8 @@
       "slugByLocale": {
         "de": "stabsstelle-veterinardaten-und-projekte-kanton-zuerich-zurich",
         "it": "stabsstelle-veterinardaten-e-projekte-kantonale-verwaltung-zurich",
-        "en": "stabsstelle-veterinardaten-und-projekte-kanton-zuerich-zurich",
-        "fr": "stabsstelle-veterinardaten-und-projekte-kanton-zuerich-zurich"
+        "en": "veterinary-data-and-projects-unit-kantonale-verwaltung-zurich-zurich",
+        "fr": "service-des-donnees-veterinaires-et-des-projets-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -8897,6 +8922,12 @@
       "pensum": "80 - 100%",
       "previousSlugsByLocale": {
         "it": [
+          "stabsstelle-veterinardaten-und-projekte-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "stabsstelle-veterinardaten-und-projekte-kanton-zuerich-zurich"
+        ],
+        "fr": [
           "stabsstelle-veterinardaten-und-projekte-kanton-zuerich-zurich"
         ]
       },

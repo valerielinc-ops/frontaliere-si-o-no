@@ -383,10 +383,10 @@
     },
     {
       "id": "bachem-ec6df2d0e33c",
-      "slug": "storage-technician-technical-a-100-bachem-bubendorf",
+      "slug": "tecnico-di-sistemi-di-archiviazione-tecnica-a-100-bachem-ag-bubendorf",
       "slugByLocale": {
         "de": "storage-technician-technical-a-100-bachem-bubendorf",
-        "it": "storage-technician-technical-a-100-bachem-bubendorf",
+        "it": "tecnico-di-sistemi-di-archiviazione-tecnica-a-100-bachem-ag-bubendorf",
         "en": "storage-technician-technical-a-100-bachem-bubendorf",
         "fr": "storage-technician-technical-a-100-bachem-bubendorf"
       },
@@ -462,7 +462,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T23:11:54.688Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:11:54.688Z"
+      "firstSeenAt": "2026-12-18T23:11:54.688Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "storage-technician-technical-a-100-bachem-bubendorf"
+        ]
+      }
     },
     {
       "id": "bachem-884f419cae46",

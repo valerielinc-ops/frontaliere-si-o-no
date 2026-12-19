@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "tertianum-94ef38426837",
-      "slug": "pflegefachfrau-mann-tertianum-bern",
+      "slug": "infermiere-a-specializzato-a-tertianum-bern",
       "slugByLocale": {
         "de": "pflegefachfrau-mann-tertianum-bern",
-        "it": "pflegefachfrau-mann-tertianum-bern",
-        "en": "pflegefachfrau-mann-tertianum-bern",
-        "fr": "pflegefachfrau-mann-tertianum-bern"
+        "it": "infermiere-a-specializzato-a-tertianum-bern",
+        "en": "nursing-assistant-tertianum-bern",
+        "fr": "infirmier-infirmiere-tertianum-bern"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -73,7 +73,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:42:57.775Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:42:57.775Z"
+      "firstSeenAt": "2026-12-18T23:42:57.775Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachfrau-mann-tertianum-bern"
+        ],
+        "en": [
+          "pflegefachfrau-mann-tertianum-bern"
+        ],
+        "fr": [
+          "pflegefachfrau-mann-tertianum-bern"
+        ]
+      }
     },
     {
       "id": "tertianum-4875596785ea",
@@ -453,12 +464,12 @@
     },
     {
       "id": "tertianum-71f9a1ca667c",
-      "slug": "fachfrau-mann-gesundheit-cfc-con-zusatzfunktion-come-berufsbildner-in-per-den-geschutzten-wohnberei-tertianum-berlingen",
+      "slug": "operatore-operatrice-socio-sanitario-a-afc-con-funzione-aggiuntiva-di-formatore-formatrice-professionale-per-il-settore",
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-efz-mit-zusatzfunktion-als-berufsbildner-in-fur-den-geschutzten",
-        "it": "fachfrau-mann-gesundheit-cfc-con-zusatzfunktion-come-berufsbildner-in-per-den-geschutzten-wohnberei-tertianum-berlingen",
-        "en": "fachfrau-mann-gesundheit-efz-mit-zusatzfunktion-als-berufsbildner-in-fur-den-geschutzten",
-        "fr": "fachfrau-mann-gesundheit-efz-mit-zusatzfunktion-als-berufsbildner-in-fur-den-geschutzten"
+        "it": "operatore-operatrice-socio-sanitario-a-afc-con-funzione-aggiuntiva-di-formatore-formatrice-professionale-per-il-settore",
+        "en": "healthcare-specialist-federal-vet-diploma-with-an-additional-role-as-a-vocational-trainer-for-sheltered-housing",
+        "fr": "specialiste-de-la-sante-cfc-avec-fonction-supplementaire-de-formateur-formatrice-professionnel-professionnelle-pour-le"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -506,11 +517,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-gesundheit-efz-mit-zusatzfunktion-als-berufsbildner-in-fur-den-geschutzten",
+          "fachfrau-mann-gesundheit-cfc-con-zusatzfunktion-come-berufsbildner-in-per-den-geschutzten-wohnberei-tertianum-berlingen"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-efz-mit-zusatzfunktion-als-berufsbildner-in-fur-den-geschutzten"
+        ],
+        "fr": [
           "fachfrau-mann-gesundheit-efz-mit-zusatzfunktion-als-berufsbildner-in-fur-den-geschutzten"
         ]
       },
       "previousSlugs": [
-        "fachfrau-mann-gesundheit-efz-mit-zusatzfunktion-als-berufsbildner-in-fur-den-geschutzten"
+        "fachfrau-mann-gesundheit-efz-mit-zusatzfunktion-als-berufsbildner-in-fur-den-geschutzten",
+        "fachfrau-mann-gesundheit-cfc-con-zusatzfunktion-come-berufsbildner-in-per-den-geschutzten-wohnberei-tertianum-berlingen"
       ],
       "salaryMin": 60000,
       "salaryMax": 102000,
@@ -756,11 +775,11 @@
     },
     {
       "id": "tertianum-e89479da01b2",
-      "slug": "infirmier-ere-diplome-e-a-80-tertianum-st",
+      "slug": "infermiere-a-diplomato-a-all-80-tertianum-st",
       "slugByLocale": {
         "de": "infirmier-ere-diplome-e-a-80-tertianum-st",
-        "it": "infirmier-ere-diplome-e-a-80-tertianum-st",
-        "en": "infirmier-ere-diplome-e-a-80-tertianum-st",
+        "it": "infermiere-a-diplomato-a-all-80-tertianum-st",
+        "en": "registered-nurse-at-80-tertianum-st",
         "fr": "infirmier-ere-diplome-e-a-80-tertianum-st"
       },
       "company": "Tertianum",
@@ -824,16 +843,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:42:54.500Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:42:54.500Z"
+      "firstSeenAt": "2026-12-18T23:42:54.500Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-diplome-e-a-80-tertianum-st"
+        ],
+        "en": [
+          "infirmier-ere-diplome-e-a-80-tertianum-st"
+        ]
+      }
     },
     {
       "id": "tertianum-6e6031589bcd",
-      "slug": "infirmier-ere-diplome-e-a-80-tertianum-st-2",
+      "slug": "infermiere-a-diplomato-a-all-80-tertianum-st-a5a9b4",
       "slugByLocale": {
         "fr": "infirmier-ere-diplome-e-a-80-tertianum-st-06bkxl",
-        "it": "infirmier-ere-diplome-e-a-80-tertianum-st-2",
-        "en": "infirmier-ere-diplome-e-a-80-tertianum-st-2",
-        "de": "infirmier-ere-diplome-e-a-80-tertianum-st-2"
+        "it": "infermiere-a-diplomato-a-all-80-tertianum-st-a5a9b4",
+        "en": "registered-nurse-at-80-tertianum-st-a5a9b4",
+        "de": "diplomierte-pflegefachkraft-80-tertianum-st"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -898,11 +925,21 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:42:54.147Z",
       "previousSlugs": [
-        "infirmier-ere-diplome-e-a-80-tertianum-st"
+        "infirmier-ere-diplome-e-a-80-tertianum-st",
+        "infirmier-ere-diplome-e-a-80-tertianum-st-2"
       ],
       "previousSlugsByLocale": {
         "fr": [
           "infirmier-ere-diplome-e-a-80-tertianum-st"
+        ],
+        "it": [
+          "infirmier-ere-diplome-e-a-80-tertianum-st-2"
+        ],
+        "en": [
+          "infirmier-ere-diplome-e-a-80-tertianum-st-2"
+        ],
+        "de": [
+          "infirmier-ere-diplome-e-a-80-tertianum-st-2"
         ]
       }
     },
@@ -988,12 +1025,12 @@
     },
     {
       "id": "tertianum-ba3edd8875cb",
-      "slug": "fachverantwortliche-fachverantwortlicher-personaladministration-80-100-tertianum-dubendorf",
+      "slug": "responsabile-dell-amministrazione-del-personale-80-100-tertianum-dubendorf",
       "slugByLocale": {
         "de": "fachverantwortliche-fachverantwortlicher-personaladministration-80-100-tertianum-dubendorf",
-        "it": "fachverantwortliche-fachverantwortlicher-personaladministration-80-100-tertianum-dubendorf",
-        "en": "fachverantwortliche-fachverantwortlicher-personaladministration-80-100-tertianum-dubendorf",
-        "fr": "fachverantwortliche-fachverantwortlicher-personaladministration-80-100-tertianum-dubendorf"
+        "it": "responsabile-dell-amministrazione-del-personale-80-100-tertianum-dubendorf",
+        "en": "hr-administration-specialist-80-100-tertianum-dubendorf",
+        "fr": "responsable-de-l-administration-du-personnel-80-100-tertianum-dubendorf"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -1070,7 +1107,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T23:42:53.390Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:42:53.390Z"
+      "firstSeenAt": "2026-12-18T23:42:53.390Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachverantwortliche-fachverantwortlicher-personaladministration-80-100-tertianum-dubendorf"
+        ],
+        "en": [
+          "fachverantwortliche-fachverantwortlicher-personaladministration-80-100-tertianum-dubendorf"
+        ],
+        "fr": [
+          "fachverantwortliche-fachverantwortlicher-personaladministration-80-100-tertianum-dubendorf"
+        ]
+      }
     },
     {
       "id": "tertianum-956b18358d9b",
@@ -1078,8 +1126,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-hauswirtschaft-tertianum-schwerzenbach",
         "it": "collaboratore-trice-hauswirtschaft-tertianum-schwerzenbach",
-        "en": "mitarbeiter-in-hauswirtschaft-tertianum-schwerzenbach",
-        "fr": "mitarbeiter-in-hauswirtschaft-tertianum-schwerzenbach"
+        "en": "housekeeping-staff-member-tertianum-schwerzenbach",
+        "fr": "employe-e-d-economie-domestique-tertianum-schwerzenbach"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -1127,6 +1175,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-hauswirtschaft-tertianum-schwerzenbach"
+        ],
+        "en": [
+          "mitarbeiter-in-hauswirtschaft-tertianum-schwerzenbach"
+        ],
+        "fr": [
           "mitarbeiter-in-hauswirtschaft-tertianum-schwerzenbach"
         ]
       },
@@ -1240,12 +1294,12 @@
     },
     {
       "id": "tertianum-c220e3fbf38b",
-      "slug": "lehre-apprendistato-fachfrau-fachmann-gesundheit-tertianum-emmenbrucke",
+      "slug": "apprendistato-posto-di-apprendistato-per-assistente-di-cura-e-assistenza-sanitaria-tertianum-emmenbrucke",
       "slugByLocale": {
         "de": "lehre-lehrstelle-fachfrau-fachmann-gesundheit-tertianum-emmenbrucke",
-        "it": "lehre-apprendistato-fachfrau-fachmann-gesundheit-tertianum-emmenbrucke",
-        "en": "lehre-lehrstelle-fachfrau-fachmann-gesundheit-tertianum-emmenbrucke",
-        "fr": "lehre-lehrstelle-fachfrau-fachmann-gesundheit-tertianum-emmenbrucke"
+        "it": "apprendistato-posto-di-apprendistato-per-assistente-di-cura-e-assistenza-sanitaria-tertianum-emmenbrucke",
+        "en": "apprenticeship-as-a-healthcare-specialist-tertianum-emmenbrucke",
+        "fr": "apprentissage-place-d-apprentissage-d-assistant-e-en-soins-de-sante-communautaire-tertianum-emmenbrucke"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -1293,11 +1347,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "lehre-lehrstelle-fachfrau-fachmann-gesundheit-tertianum-emmenbrucke",
+          "lehre-apprendistato-fachfrau-fachmann-gesundheit-tertianum-emmenbrucke"
+        ],
+        "en": [
+          "lehre-lehrstelle-fachfrau-fachmann-gesundheit-tertianum-emmenbrucke"
+        ],
+        "fr": [
           "lehre-lehrstelle-fachfrau-fachmann-gesundheit-tertianum-emmenbrucke"
         ]
       },
       "previousSlugs": [
-        "lehre-lehrstelle-fachfrau-fachmann-gesundheit-tertianum-emmenbrucke"
+        "lehre-lehrstelle-fachfrau-fachmann-gesundheit-tertianum-emmenbrucke",
+        "lehre-apprendistato-fachfrau-fachmann-gesundheit-tertianum-emmenbrucke"
       ],
       "salaryMin": 71000,
       "salaryMax": 120500,

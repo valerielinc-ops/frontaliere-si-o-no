@@ -4170,12 +4170,12 @@
     },
     {
       "id": "srg-ssr-ba90d0d07725",
-      "slug": "programm-fachsupport-musik-klassik-jazz-srf-srg-ssr-zurich",
+      "slug": "supporto-specialistico-programmi-musicali-classica-jazz-srf-srg-ssr-zurich",
       "slugByLocale": {
         "de": "programm-fachsupport-musik-klassik-jazz-srf-srg-ssr-zurich",
-        "it": "programm-fachsupport-musik-klassik-jazz-srf-srg-ssr-zurich",
-        "en": "programm-fachsupport-musik-klassik-jazz-srf-srg-ssr-zurich",
-        "fr": "programm-fachsupport-musik-klassik-jazz-srf-srg-ssr-zurich"
+        "it": "supporto-specialistico-programmi-musicali-classica-jazz-srf-srg-ssr-zurich",
+        "en": "music-program-specialist-support-classical-jazz-srf-srg-ssr-zurich",
+        "fr": "support-specialise-de-programme-musique-classique-jazz-srf-srg-ssr-zurich"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -4255,7 +4255,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:06:04.792Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:06:04.792Z"
+      "firstSeenAt": "2026-12-18T23:06:04.792Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "programm-fachsupport-musik-klassik-jazz-srf-srg-ssr-zurich"
+        ],
+        "en": [
+          "programm-fachsupport-musik-klassik-jazz-srf-srg-ssr-zurich"
+        ],
+        "fr": [
+          "programm-fachsupport-musik-klassik-jazz-srf-srg-ssr-zurich"
+        ]
+      }
     }
   ]
 }

@@ -714,10 +714,10 @@
     },
     {
       "id": "seiro-1af48dcd408f",
-      "slug": "facharztin-facharzt-psychiatrie-ambulatorium-uster-seiro-uster-zurich-seiro-ch",
+      "slug": "medico-specialista-in-psichiatria-ambulatorio-di-uster-seiro-seiro-gmbh-uster-zurich",
       "slugByLocale": {
         "de": "facharztin-facharzt-psychiatrie-ambulatorium-uster-seiro-uster-zurich-seiro-ch",
-        "it": "facharztin-facharzt-psychiatrie-ambulatorium-uster-seiro-uster-zurich-seiro-ch",
+        "it": "medico-specialista-in-psichiatria-ambulatorio-di-uster-seiro-seiro-gmbh-uster-zurich",
         "en": "facharztin-facharzt-psychiatrie-ambulatorium-uster-seiro-uster-zurich-seiro-ch",
         "fr": "facharztin-facharzt-psychiatrie-ambulatorium-uster-seiro-uster-zurich-seiro-ch"
       },
@@ -782,7 +782,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T02:02:04.591Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-23T09:46:36.117Z"
+      "firstSeenAt": "2026-10-23T09:46:36.117Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-psychiatrie-ambulatorium-uster-seiro-uster-zurich-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-900d45f1e9bc",

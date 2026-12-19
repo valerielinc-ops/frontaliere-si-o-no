@@ -588,12 +588,12 @@
     },
     {
       "id": "imad-7af4ace51c08",
-      "slug": "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva",
+      "slug": "responsabile-di-team-multidisciplinare-per-l-assistenza-domiciliare-a-tempo-pieno-a-tempo-indeterminato-imad-geneva",
       "slugByLocale": {
         "fr": "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva",
-        "it": "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva",
-        "en": "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva",
-        "de": "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva"
+        "it": "responsabile-di-team-multidisciplinare-per-l-assistenza-domiciliare-a-tempo-pieno-a-tempo-indeterminato-imad-geneva",
+        "en": "multidisciplinary-team-leader-for-home-care-full-time-permanent-contract-imad-geneva",
+        "de": "leiter-eines-multidisziplinaren-teams-fur-hausliche-pflege-100-festanstellung-imad-geneva"
       },
       "company": "imad",
       "companyKey": "imad",
@@ -656,7 +656,18 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:38:34.094Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva"
+        ],
+        "en": [
+          "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva"
+        ],
+        "de": [
+          "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva"
+        ]
+      }
     },
     {
       "id": "imad-bbf321e0afeb",
@@ -854,12 +865,12 @@
     },
     {
       "id": "imad-1a7cefa62366",
-      "slug": "infirmier-ere-en-sante-mentale-et-psychiatrie-a-80-en-cdi-imad-geneva",
+      "slug": "infermiere-a-in-salute-mentale-e-psichiatria-80-a-tempo-indeterminato-imad-geneva",
       "slugByLocale": {
         "fr": "infirmier-ere-en-sante-mentale-et-psychiatrie-a-80-en-cdi-imad-geneva",
-        "it": "infirmier-ere-en-sante-mentale-et-psychiatrie-a-80-en-cdi-imad-geneva",
-        "en": "infirmier-ere-en-sante-mentale-et-psychiatrie-a-80-en-cdi-imad-geneva",
-        "de": "infirmier-ere-en-sante-mentale-et-psychiatrie-a-80-en-cdi-imad-geneva"
+        "it": "infermiere-a-in-salute-mentale-e-psichiatria-80-a-tempo-indeterminato-imad-geneva",
+        "en": "mental-health-and-psychiatric-nurse-80-permanent-contract-imad-geneva",
+        "de": "krankenpfleger-in-fur-psychiatrie-und-psychische-gesundheit-80-unbefristeter-vertrag-imad-geneva"
       },
       "company": "imad",
       "companyKey": "imad",
@@ -923,16 +934,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:38:34.074Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:38:34.074Z"
+      "firstSeenAt": "2026-12-18T23:38:34.074Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-en-sante-mentale-et-psychiatrie-a-80-en-cdi-imad-geneva"
+        ],
+        "en": [
+          "infirmier-ere-en-sante-mentale-et-psychiatrie-a-80-en-cdi-imad-geneva"
+        ],
+        "de": [
+          "infirmier-ere-en-sante-mentale-et-psychiatrie-a-80-en-cdi-imad-geneva"
+        ]
+      }
     },
     {
       "id": "imad-cc7534e4e6d5",
-      "slug": "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad",
+      "slug": "responsabile-del-team-multidisciplinare-del-pool-e-dell-emd-notturno-chad-al-100-a-tempo-indeterminato-imad-geneva",
       "slugByLocale": {
         "fr": "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad",
-        "it": "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad",
-        "en": "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad",
-        "de": "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad"
+        "it": "responsabile-del-team-multidisciplinare-del-pool-e-dell-emd-notturno-chad-al-100-a-tempo-indeterminato-imad-geneva",
+        "en": "multidisciplinary-team-leader-for-the-pool-and-the-night-time-emd-chad-full-time-permanent-contract-imad-geneva",
+        "de": "leiter-des-multidisziplinaren-teams-des-pools-und-der-nacht-emd-chad-100-unbefristeter-vertrag-imad-geneva"
       },
       "company": "imad",
       "companyKey": "imad",
@@ -996,7 +1018,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:38:34.065Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:38:34.065Z"
+      "firstSeenAt": "2026-12-18T23:38:34.065Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad"
+        ],
+        "en": [
+          "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad"
+        ],
+        "de": [
+          "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad"
+        ]
+      }
     },
     {
       "id": "imad-534a4360e7f4",

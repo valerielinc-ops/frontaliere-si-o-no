@@ -6055,11 +6055,11 @@
     },
     {
       "id": "hug-3dbf7c354ad0",
-      "slug": "secretaire-de-cadre-hospitalo-universitaire-au-service-de-pneumologie-100-hug-geneve",
+      "slug": "segretario-a-di-dirigente-ospedaliero-universitario-presso-il-servizio-di-pneumologia-100-hug-geneve",
       "slugByLocale": {
         "fr": "secretaire-de-cadre-hospitalo-universitaire-au-service-de-pneumologie-100-hug-geneve",
-        "it": "secretaire-de-cadre-hospitalo-universitaire-au-service-de-pneumologie-100-hug-geneve",
-        "en": "secretaire-de-cadre-hospitalo-universitaire-au-service-de-pneumologie-100-hug-geneve",
+        "it": "segretario-a-di-dirigente-ospedaliero-universitario-presso-il-servizio-di-pneumologia-100-hug-geneve",
+        "en": "secretary-to-a-hospital-university-executive-in-the-pulmonology-department-100-hug-geneve",
         "de": "secretaire-de-cadre-hospitalo-universitaire-au-service-de-pneumologie-100-hug-geneve"
       },
       "company": "HUG",
@@ -6124,7 +6124,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T02:04:53.005Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-04T13:33:05.452Z"
+      "firstSeenAt": "2026-09-04T13:33:05.452Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-de-cadre-hospitalo-universitaire-au-service-de-pneumologie-100-hug-geneve"
+        ],
+        "en": [
+          "secretaire-de-cadre-hospitalo-universitaire-au-service-de-pneumologie-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-2dfb7c8afdfb",
@@ -6634,9 +6642,9 @@
     },
     {
       "id": "hug-bdee7c179321",
-      "slug": "psicologo-psicoterapeuta-70-80-hug-puplinge-fe605bc98a",
+      "slug": "psicologo-psicoterapeuta-70-80-hug-puplinge",
       "slugByLocale": {
-        "it": "psicologo-psicoterapeuta-70-80-hug-puplinge-fe605bc98a",
+        "it": "psicologo-psicoterapeuta-70-80-hug-puplinge",
         "en": "psychologist-psychotherapist-70-to-80-hug-puplinge",
         "de": "psychologe-psychotherapeut-70-bis-80-hug-puplinge",
         "fr": "psychologue-psychotherapeute-70-a-80-hug-puplinge"
@@ -6684,12 +6692,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "psychologue-psychotherapeute-70-a-80-hug-puplinge",
-        "psicologo-psicoterapeuta-70-80-hug-puplinge"
+        "psicologo-psicoterapeuta-70-80-hug-puplinge-fe605bc98a"
       ],
       "previousSlugsByLocale": {
         "it": [
           "psychologue-psychotherapeute-70-a-80-hug-puplinge",
-          "psicologo-psicoterapeuta-70-80-hug-puplinge"
+          "psicologo-psicoterapeuta-70-80-hug-puplinge-fe605bc98a"
         ],
         "en": [
           "psychologue-psychotherapeute-70-a-80-hug-puplinge"
@@ -6722,9 +6730,9 @@
     },
     {
       "id": "hug-fe45edfefa5d",
-      "slug": "psicologo-responsabile-della-squadra-80-al-100-hug-puplinge-7c96343c12",
+      "slug": "psicologo-responsabile-della-squadra-80-al-100-hug-puplinge",
       "slugByLocale": {
-        "it": "psicologo-responsabile-della-squadra-80-al-100-hug-puplinge-7c96343c12",
+        "it": "psicologo-responsabile-della-squadra-80-al-100-hug-puplinge",
         "en": "psychologist-responsible-for-team-80-to-100-hug-puplinge",
         "de": "psychologe-verantwortlich-fur-team-80-bis-100-hug-puplinge",
         "fr": "psychologue-responsable-d-equipe-80-a-100-hug-puplinge"
@@ -6772,12 +6780,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "psychologue-responsable-d-equipe-80-a-100-hug-puplinge",
-        "psicologo-responsabile-della-squadra-80-al-100-hug-puplinge"
+        "psicologo-responsabile-della-squadra-80-al-100-hug-puplinge-7c96343c12"
       ],
       "previousSlugsByLocale": {
         "it": [
           "psychologue-responsable-d-equipe-80-a-100-hug-puplinge",
-          "psicologo-responsabile-della-squadra-80-al-100-hug-puplinge"
+          "psicologo-responsabile-della-squadra-80-al-100-hug-puplinge-7c96343c12"
         ],
         "en": [
           "psychologue-responsable-d-equipe-80-a-100-hug-puplinge"

@@ -840,12 +840,12 @@
     },
     {
       "id": "sicpa-cdd17b4b6077",
-      "slug": "apprenti-sicpa-prilly",
+      "slug": "apprendista-sicpa-sa-prilly",
       "slugByLocale": {
         "fr": "apprenti-sicpa-prilly",
-        "it": "apprenti-sicpa-prilly",
-        "en": "apprenti-sicpa-prilly",
-        "de": "apprenti-sicpa-prilly"
+        "it": "apprendista-sicpa-sa-prilly",
+        "en": "apprentice-sicpa-sa-prilly",
+        "de": "auszubildender-sicpa-sa-prilly"
       },
       "company": "SICPA SA",
       "companyKey": "sicpa",
@@ -922,7 +922,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T23:43:30.434Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:43:30.434Z"
+      "firstSeenAt": "2026-12-18T23:43:30.434Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-sicpa-prilly"
+        ],
+        "en": [
+          "apprenti-sicpa-prilly"
+        ],
+        "de": [
+          "apprenti-sicpa-prilly"
+        ]
+      }
     }
   ]
 }

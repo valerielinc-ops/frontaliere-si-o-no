@@ -1170,12 +1170,12 @@
     },
     {
       "id": "reha-bellikon-62563989f5af",
-      "slug": "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
+      "slug": "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon",
       "slugByLocale": {
         "de": "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
-        "it": "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
-        "en": "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
-        "fr": "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon"
+        "it": "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon",
+        "en": "deputy-nursing-ward-manager-4th-floor-rehaklinik-bellikon-bellikon",
+        "fr": "adjoint-e-a-la-responsable-de-l-unite-de-soins-4e-etage-rehaklinik-bellikon-bellikon"
       },
       "company": "Rehaklinik Bellikon",
       "companyKey": "reha-bellikon",
@@ -1243,7 +1243,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:01:57.059Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:01:57.059Z"
+      "firstSeenAt": "2026-12-18T23:01:57.059Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon"
+        ],
+        "en": [
+          "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon"
+        ],
+        "fr": [
+          "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon"
+        ]
+      }
     }
   ]
 }

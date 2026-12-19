@@ -5177,12 +5177,12 @@
     },
     {
       "id": "bms-building-10bd66d43eec",
-      "slug": "chauffeur-poids-lourd-grue-a-100-f-h-d-bms-building-ch",
+      "slug": "autista-di-mezzi-pesanti-con-gru-al-100-m-f-d-bms-building-materials-bulle-38fab0",
       "slugByLocale": {
         "fr": "chauffeur-poids-lourd-grue-a-100-f-h-d-bms-building-ch",
-        "it": "chauffeur-poids-lourd-grue-a-100-f-h-d-bms-building-ch",
-        "en": "chauffeur-poids-lourd-grue-a-100-f-h-d-bms-building-ch",
-        "de": "chauffeur-poids-lourd-grue-a-100-f-h-d-bms-building-ch"
+        "it": "autista-di-mezzi-pesanti-con-gru-al-100-m-f-d-bms-building-materials-bulle-38fab0",
+        "en": "heavy-truck-driver-with-crane-100-m-f-d-bms-building-materials-bulle",
+        "de": "lkw-fahrer-mit-kran-100-m-w-d-bms-building-materials-bulle"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -5279,7 +5279,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:42:47.774Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-19T21:18:56.311Z"
+      "firstSeenAt": "2026-10-19T21:18:56.311Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeur-poids-lourd-grue-a-100-f-h-d-bms-building-ch"
+        ],
+        "en": [
+          "chauffeur-poids-lourd-grue-a-100-f-h-d-bms-building-ch"
+        ],
+        "de": [
+          "chauffeur-poids-lourd-grue-a-100-f-h-d-bms-building-ch"
+        ]
+      }
     }
   ]
 }

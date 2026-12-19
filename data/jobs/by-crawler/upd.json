@@ -9194,12 +9194,12 @@
     },
     {
       "id": "upd-39523d932e20",
-      "slug": "dipl-pflegefachperson-ambulatorium-bern-upd-bern",
+      "slug": "infermiere-a-diplomato-a-ambulatorio-di-berna-universitare-psychiatrische-dienste-bern-upd-bern",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-ambulatorium-bern-upd-bern",
-        "it": "dipl-pflegefachperson-ambulatorium-bern-upd-bern",
-        "en": "dipl-pflegefachperson-ambulatorium-bern-upd-bern",
-        "fr": "dipl-pflegefachperson-ambulatorium-bern-upd-bern"
+        "it": "infermiere-a-diplomato-a-ambulatorio-di-berna-universitare-psychiatrische-dienste-bern-upd-bern",
+        "en": "qualified-nurse-outpatient-clinic-bern-universitare-psychiatrische-dienste-bern-upd-bern",
+        "fr": "infirmier-infirmiere-diplome-e-du-centre-de-soins-ambulatoires-de-berne-universitare-psychiatrische-dienste-bern-upd"
       },
       "company": "Universitäre Psychiatrische Dienste Bern (UPD)",
       "companyKey": "upd",
@@ -9262,7 +9262,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:38:31.006Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:38:31.006Z"
+      "firstSeenAt": "2026-12-18T23:38:31.006Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-ambulatorium-bern-upd-bern"
+        ],
+        "en": [
+          "dipl-pflegefachperson-ambulatorium-bern-upd-bern"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-ambulatorium-bern-upd-bern"
+        ]
+      }
     },
     {
       "id": "upd-25aa56b7baca",
@@ -9350,12 +9361,12 @@
     },
     {
       "id": "upd-f73293fbd05d",
-      "slug": "fachperson-gesundheit-schwerpunkt-abhangigkeit-im-alter-upd-munsingen",
+      "slug": "operatore-socio-sanitario-specializzato-in-dipendenze-in-eta-avanzata-universitare-psychiatrische-dienste-bern-upd",
       "slugByLocale": {
         "de": "fachperson-gesundheit-schwerpunkt-abhangigkeit-im-alter-upd-munsingen",
-        "it": "fachperson-gesundheit-schwerpunkt-abhangigkeit-im-alter-upd-munsingen",
-        "en": "fachperson-gesundheit-schwerpunkt-abhangigkeit-im-alter-upd-munsingen",
-        "fr": "fachperson-gesundheit-schwerpunkt-abhangigkeit-im-alter-upd-munsingen"
+        "it": "operatore-socio-sanitario-specializzato-in-dipendenze-in-eta-avanzata-universitare-psychiatrische-dienste-bern-upd",
+        "en": "healthcare-specialist-with-a-focus-on-addiction-in-old-age-universitare-psychiatrische-dienste-bern-upd-munsingen",
+        "fr": "specialiste-de-la-sante-specialisation-dependance-chez-les-personnes-agees-universitare-psychiatrische-dienste-bern-upd"
       },
       "company": "Universitäre Psychiatrische Dienste Bern (UPD)",
       "companyKey": "upd",
@@ -9418,7 +9429,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:38:30.996Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:38:30.996Z"
+      "firstSeenAt": "2026-12-18T23:38:30.996Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-schwerpunkt-abhangigkeit-im-alter-upd-munsingen"
+        ],
+        "en": [
+          "fachperson-gesundheit-schwerpunkt-abhangigkeit-im-alter-upd-munsingen"
+        ],
+        "fr": [
+          "fachperson-gesundheit-schwerpunkt-abhangigkeit-im-alter-upd-munsingen"
+        ]
+      }
     },
     {
       "id": "upd-d81618c58000",

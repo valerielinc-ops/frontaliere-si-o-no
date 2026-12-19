@@ -6952,8 +6952,8 @@
       "slugByLocale": {
         "it": "software-sviluppatore-beam-optics-be-abp-lno-2026-132-grap-cern-geneva",
         "en": "software-developer-beam-optics-be-abp-lno-2026-132-grap-cern-geneva-geneva-switzerland-od4d3r",
-        "de": "software-developer-beam-optics-be-abp-lno-2026-132-grap-cern-geneva-geneva-switzerland-od4d3r",
-        "fr": "software-developer-beam-optics-be-abp-lno-2026-132-grap-cern-geneva-geneva-switzerland-od4d3r"
+        "de": "software-entwickler-beam-optics-be-abp-lno-2026-132-grap-cern-geneva",
+        "fr": "software-developpeur-beam-optics-be-abp-lno-2026-132-grap-cern-geneva"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -6999,8 +6999,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "software-entwickler-beam-optics-be-abp-lno-2026-132-grap-cern-geneva",
-        "software-developpeur-beam-optics-be-abp-lno-2026-132-grap-cern-geneva",
         "software-developer-beam-optics-be-abp-lno-2026-132-grap-cern-geneva-geneva-switzerland"
       ],
       "previousSlugsByLocale": {
@@ -7011,12 +7009,12 @@
           "software-developer-beam-optics-be-abp-lno-2026-132-grap-cern-geneva-geneva-switzerland"
         ],
         "de": [
-          "software-entwickler-beam-optics-be-abp-lno-2026-132-grap-cern-geneva",
-          "software-developer-beam-optics-be-abp-lno-2026-132-grap-cern-geneva-geneva-switzerland"
+          "software-developer-beam-optics-be-abp-lno-2026-132-grap-cern-geneva-geneva-switzerland",
+          "software-developer-beam-optics-be-abp-lno-2026-132-grap-cern-geneva-geneva-switzerland-od4d3r"
         ],
         "fr": [
-          "software-developpeur-beam-optics-be-abp-lno-2026-132-grap-cern-geneva",
-          "software-developer-beam-optics-be-abp-lno-2026-132-grap-cern-geneva-geneva-switzerland"
+          "software-developer-beam-optics-be-abp-lno-2026-132-grap-cern-geneva-geneva-switzerland",
+          "software-developer-beam-optics-be-abp-lno-2026-132-grap-cern-geneva-geneva-switzerland-od4d3r"
         ]
       },
       "firstSeenAt": "2026-08-10T22:27:43.098Z",
@@ -7120,10 +7118,10 @@
     },
     {
       "id": "cern-574f23f03113",
-      "slug": "scientific-associateship-experimental-physics-cern-geneva-ge-switzerland",
+      "slug": "posizione-di-associato-scientifico-fisica-sperimentale-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "scientific-associateship-experimental-physics-cern-geneva-ge-switzerland",
-        "it": "scientific-associateship-experimental-physics-cern-geneva-ge-switzerland",
+        "it": "posizione-di-associato-scientifico-fisica-sperimentale-cern-geneva-ge-switzerland",
         "de": "scientific-associateship-experimental-physics-cern-geneva-ge-switzerland",
         "fr": "scientific-associateship-experimental-physics-cern-geneva-ge-switzerland"
       },
@@ -7189,7 +7187,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-19T01:07:05.030Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-03T12:46:46.458Z"
+      "firstSeenAt": "2026-08-03T12:46:46.458Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "scientific-associateship-experimental-physics-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-31fdcc4ea645",
@@ -7266,12 +7269,12 @@
     },
     {
       "id": "cern-f1cbac55fd9e",
-      "slug": "scientific-associateship-theoretical-physics-cern-geneva-ge-switzerland",
+      "slug": "posizione-di-associato-scientifico-fisica-teorica-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "scientific-associateship-theoretical-physics-cern-geneva-ge-switzerland",
-        "it": "scientific-associateship-theoretical-physics-cern-geneva-ge-switzerland",
-        "de": "scientific-associateship-theoretical-physics-cern-geneva-ge-switzerland",
-        "fr": "scientific-associateship-theoretical-physics-cern-geneva-ge-switzerland"
+        "it": "posizione-di-associato-scientifico-fisica-teorica-cern-geneva-ge-switzerland",
+        "de": "wissenschaftliche-mitarbeit-theoretische-physik-cern-geneva-ge-switzerland",
+        "fr": "poste-de-chercheur-associe-physique-theorique-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -7335,16 +7338,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-19T01:07:05.025Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-03T12:46:46.444Z"
+      "firstSeenAt": "2026-08-03T12:46:46.444Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "scientific-associateship-theoretical-physics-cern-geneva-ge-switzerland"
+        ],
+        "de": [
+          "scientific-associateship-theoretical-physics-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "scientific-associateship-theoretical-physics-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-01642c9ac7ff",
-      "slug": "corresponding-associateship-in-experimental-physics-cern-geneva-ge-switzerland",
+      "slug": "posizione-di-associato-corrispondente-in-fisica-sperimentale-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "corresponding-associateship-in-experimental-physics-cern-geneva-ge-switzerland",
-        "it": "corresponding-associateship-in-experimental-physics-cern-geneva-ge-switzerland",
-        "de": "corresponding-associateship-in-experimental-physics-cern-geneva-ge-switzerland",
-        "fr": "corresponding-associateship-in-experimental-physics-cern-geneva-ge-switzerland"
+        "it": "posizione-di-associato-corrispondente-in-fisica-sperimentale-cern-geneva-ge-switzerland",
+        "de": "korrespondierende-wissenschaftliche-mitarbeit-in-der-experimentalphysik-cern-geneva-ge-switzerland",
+        "fr": "poste-de-chercheur-associe-correspondant-en-physique-experimentale-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -7408,7 +7422,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-19T01:07:05.022Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-03T12:46:46.448Z"
+      "firstSeenAt": "2026-08-03T12:46:46.448Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "corresponding-associateship-in-experimental-physics-cern-geneva-ge-switzerland"
+        ],
+        "de": [
+          "corresponding-associateship-in-experimental-physics-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "corresponding-associateship-in-experimental-physics-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-04f8fc7a6f3f",

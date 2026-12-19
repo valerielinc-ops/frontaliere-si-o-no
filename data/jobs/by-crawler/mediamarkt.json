@@ -1804,10 +1804,10 @@
     },
     {
       "id": "mediamarkt-101884",
-      "slug": "collaboratore-trice-in-smartbar-100-m-w-d-mediamarkt-basel",
+      "slug": "addetto-a-smartbar-100-m-f-d-mediamarkt-basel",
       "slugByLocale": {
         "de": "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-basel-ch",
-        "it": "collaboratore-trice-in-smartbar-100-m-w-d-mediamarkt-basel",
+        "it": "addetto-a-smartbar-100-m-f-d-mediamarkt-basel",
         "en": "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-basel-ch",
         "fr": "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-basel-ch"
       },
@@ -1860,11 +1860,13 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-basel-ch"
+          "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-basel-ch",
+          "collaboratore-trice-in-smartbar-100-m-w-d-mediamarkt-basel"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-basel-ch"
+        "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-basel-ch",
+        "collaboratore-trice-in-smartbar-100-m-w-d-mediamarkt-basel"
       ],
       "salaryMin": 74000,
       "salaryMax": 113500,
@@ -1886,12 +1888,12 @@
     },
     {
       "id": "mediamarkt-101891",
-      "slug": "collaboratore-trice-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon",
+      "slug": "addetto-a-alla-cassa-e-al-servizio-clienti-100-m-f-d-mediamarkt-dietlikon",
       "slugByLocale": {
         "de": "mitarbeiter-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon-ch",
-        "it": "collaboratore-trice-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon",
-        "en": "mitarbeiter-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon-ch",
-        "fr": "mitarbeiter-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon-ch"
+        "it": "addetto-a-alla-cassa-e-al-servizio-clienti-100-m-f-d-mediamarkt-dietlikon",
+        "en": "cashier-customer-service-associate-100-m-f-d-mediamarkt-dietlikon",
+        "fr": "employe-e-caisse-service-clientele-100-h-f-d-mediamarkt-dietlikon"
       },
       "company": "MediaMarkt",
       "companyKey": "mediamarkt",
@@ -1942,11 +1944,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon-ch",
+          "collaboratore-trice-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon"
+        ],
+        "en": [
+          "mitarbeiter-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon-ch"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon-ch"
+        "mitarbeiter-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon-ch",
+        "collaboratore-trice-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon"
       ],
       "salaryMin": 83000,
       "salaryMax": 127500,

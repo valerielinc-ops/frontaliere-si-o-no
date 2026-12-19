@@ -2673,9 +2673,9 @@
     },
     {
       "id": "bkw-7c597fda9943",
-      "slug": "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-96a6fea43a",
+      "slug": "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-96a6fea43a",
+        "it": "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf",
         "en": "elektroinstallateur-in-efz-alle-bkw-ch-2",
         "de": "elektroinstallateur-in-efz-alle-bkw-ch",
         "fr": "elektroinstallateur-in-efz-alle-bkw-ch-2"
@@ -2728,14 +2728,16 @@
         "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-d3a7557363",
         "electrical-installer-efz-all-genders-bkw-urdorf",
         "installateur-rice-electricien-ne-cfc-tous-bkw-urdorf",
-        "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf"
+        "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf",
+        "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-96a6fea43a"
       ],
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-efz-alle-bkw-ch",
           "elektroinstallateur-in-efz-alle-bkw-ch-iesrb3",
           "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-d3a7557363",
-          "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf"
+          "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf",
+          "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-96a6fea43a"
         ],
         "en": [
           "electrical-installer-efz-all-genders-bkw-urdorf"
@@ -17419,9 +17421,9 @@
     },
     {
       "id": "bkw-854e6b884224",
-      "slug": "direttore-trice-lavori-elektro-alle-bkw-urdorf-f8145d4677",
+      "slug": "direttore-trice-lavori-elektro-alle-bkw-urdorf",
       "slugByLocale": {
-        "it": "direttore-trice-lavori-elektro-alle-bkw-urdorf-f8145d4677",
+        "it": "direttore-trice-lavori-elektro-alle-bkw-urdorf",
         "en": "electrical-site-manager-all-genders-bkw-urdorf",
         "de": "bauleiter-in-elektro-alle-bkw-ch",
         "fr": "chef-fe-de-chantier-electricite-tous-bkw-urdorf"
@@ -17471,13 +17473,13 @@
       "previousSlugs": [
         "bauleiter-in-elektro-alle-bkw-ch",
         "bauleiter-in-elektro-alle-bkw-ch-2",
-        "direttore-trice-lavori-elektro-alle-bkw-urdorf"
+        "direttore-trice-lavori-elektro-alle-bkw-urdorf-f8145d4677"
       ],
       "previousSlugsByLocale": {
         "it": [
           "bauleiter-in-elektro-alle-bkw-ch",
           "bauleiter-in-elektro-alle-bkw-ch-2",
-          "direttore-trice-lavori-elektro-alle-bkw-urdorf"
+          "direttore-trice-lavori-elektro-alle-bkw-urdorf-f8145d4677"
         ]
       },
       "firstSeenAt": "2026-06-10T07:58:50.624Z",
@@ -26695,8 +26697,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-efz-alle-bkw-ch",
         "it": "installatore-trice-elettrico-a-in-cfc-alle-bkw-schenkon",
-        "en": "elektroinstallateur-in-efz-alle-bkw-ch",
-        "fr": "elektroinstallateur-in-efz-alle-bkw-ch"
+        "en": "electrical-installer-efz-all-genders-bkw-schenkon",
+        "fr": "installateur-trice-electricien-ne-cfc-tous-genres-bkw-schenkon"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -26746,6 +26748,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-efz-alle-bkw-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-efz-alle-bkw-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-efz-alle-bkw-ch"
         ]
       },
       "previousSlugs": [
@@ -26775,8 +26783,8 @@
       "slugByLocale": {
         "de": "bauleiter-in-elektro-alle-bkw-ch",
         "it": "direttore-trice-lavori-elektro-alle-bkw-schenkon",
-        "en": "bauleiter-in-elektro-alle-bkw-ch",
-        "fr": "bauleiter-in-elektro-alle-bkw-ch"
+        "en": "electrical-site-manager-all-genders-bkw-schenkon",
+        "fr": "responsable-de-chantier-en-electricite-tous-genres-bkw-schenkon"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -26826,6 +26834,12 @@
       "previousSlugsByLocale": {
         "it": [
           "bauleiter-in-elektro-alle-bkw-ch"
+        ],
+        "en": [
+          "bauleiter-in-elektro-alle-bkw-ch"
+        ],
+        "fr": [
+          "bauleiter-in-elektro-alle-bkw-ch"
         ]
       },
       "previousSlugs": [
@@ -26851,12 +26865,12 @@
     },
     {
       "id": "bkw-b4908c3367a8",
-      "slug": "servicemonteur-in-alle-bkw-ch",
+      "slug": "tecnico-a-di-assistenza-tutti-bkw-schenkon",
       "slugByLocale": {
         "de": "servicemonteur-in-alle-bkw-ch",
-        "it": "servicemonteur-in-alle-bkw-ch",
-        "en": "servicemonteur-in-alle-bkw-ch",
-        "fr": "servicemonteur-in-alle-bkw-ch"
+        "it": "tecnico-a-di-assistenza-tutti-bkw-schenkon",
+        "en": "service-technician-all-genders-bkw-schenkon",
+        "fr": "monteur-euse-de-service-tous-genres-bkw-schenkon"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -26919,7 +26933,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T01:12:57.320Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-28T05:20:33.468Z"
+      "firstSeenAt": "2026-08-28T05:20:33.468Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "servicemonteur-in-alle-bkw-ch"
+        ],
+        "en": [
+          "servicemonteur-in-alle-bkw-ch"
+        ],
+        "fr": [
+          "servicemonteur-in-alle-bkw-ch"
+        ]
+      }
     },
     {
       "id": "bkw-d3e0a225ef67",
@@ -26927,8 +26952,8 @@
       "slugByLocale": {
         "de": "bauleiter-in-elektro-alle-bkw-ch",
         "it": "direttore-trice-lavori-elektro-alle-bkw-urdorf-985d4e23f6",
-        "en": "bauleiter-in-elektro-alle-bkw-ch-2",
-        "fr": "bauleiter-in-elektro-alle-bkw-ch-2"
+        "en": "electrical-site-manager-all-genders-bkw-urdorf-8e9fdf",
+        "fr": "responsable-de-chantier-en-electricite-tous-genres-bkw-urdorf"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -26979,6 +27004,12 @@
         "it": [
           "bauleiter-in-elektro-alle-bkw-ch-2",
           "direttore-trice-lavori-elektro-alle-bkw-urdorf"
+        ],
+        "en": [
+          "bauleiter-in-elektro-alle-bkw-ch-2"
+        ],
+        "fr": [
+          "bauleiter-in-elektro-alle-bkw-ch-2"
         ]
       },
       "previousSlugs": [
@@ -27081,8 +27112,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-efz-alle-bkw-ch",
         "it": "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-c5b0da672e",
-        "en": "elektroinstallateur-in-efz-alle-bkw-ch-2",
-        "fr": "elektroinstallateur-in-efz-alle-bkw-ch-2"
+        "en": "electrical-installer-efz-all-genders-bkw-urdorf-77e26c",
+        "fr": "installateur-trice-electricien-ne-cfc-tous-genres-bkw-urdorf"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27133,6 +27164,12 @@
         "it": [
           "elektroinstallateur-in-efz-alle-bkw-ch-2",
           "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf"
+        ],
+        "en": [
+          "elektroinstallateur-in-efz-alle-bkw-ch-2"
+        ],
+        "fr": [
+          "elektroinstallateur-in-efz-alle-bkw-ch-2"
         ]
       },
       "previousSlugs": [

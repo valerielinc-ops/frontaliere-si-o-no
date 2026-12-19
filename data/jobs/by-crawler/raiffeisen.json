@@ -10679,12 +10679,12 @@
     },
     {
       "id": "raiffeisen-8e08216bf945",
-      "slug": "berater-kunden-service-center-m-w-d-befristet-von-januar-bis-september-raiffeisen-zurich",
+      "slug": "consulente-customer-service-center-m-f-d-a-tempo-determinato-da-gennaio-a-settembre-raiffeisen-zurich",
       "slugByLocale": {
         "de": "berater-kunden-service-center-w-m-d-befristet-von-januar-bis-september-raiffeisen-zurich",
-        "it": "berater-kunden-service-center-m-w-d-befristet-von-januar-bis-september-raiffeisen-zurich",
-        "en": "berater-kunden-service-center-w-m-d-befristet-von-januar-bis-september-raiffeisen-zurich",
-        "fr": "berater-kunden-service-center-w-m-d-befristet-von-januar-bis-september-raiffeisen-zurich"
+        "it": "consulente-customer-service-center-m-f-d-a-tempo-determinato-da-gennaio-a-settembre-raiffeisen-zurich",
+        "en": "customer-service-centre-consultant-m-f-d-fixed-term-from-january-to-september-raiffeisen-zurich",
+        "fr": "conseiller-centre-de-service-clientele-h-f-d-cdd-de-janvier-a-septembre-raiffeisen-zurich"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10733,11 +10733,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "berater-kunden-service-center-w-m-d-befristet-von-januar-bis-september-raiffeisen-zurich",
+          "berater-kunden-service-center-m-w-d-befristet-von-januar-bis-september-raiffeisen-zurich"
+        ],
+        "en": [
+          "berater-kunden-service-center-w-m-d-befristet-von-januar-bis-september-raiffeisen-zurich"
+        ],
+        "fr": [
           "berater-kunden-service-center-w-m-d-befristet-von-januar-bis-september-raiffeisen-zurich"
         ]
       },
       "previousSlugs": [
-        "berater-kunden-service-center-w-m-d-befristet-von-januar-bis-september-raiffeisen-zurich"
+        "berater-kunden-service-center-w-m-d-befristet-von-januar-bis-september-raiffeisen-zurich",
+        "berater-kunden-service-center-m-w-d-befristet-von-januar-bis-september-raiffeisen-zurich"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -10759,12 +10767,12 @@
     },
     {
       "id": "raiffeisen-b91bd76e4f47",
-      "slug": "privatkundenberater-w-m-d-raiffeisen-thalwil",
+      "slug": "consulente-per-clienti-privati-m-f-d-raiffeisen-thalwil",
       "slugByLocale": {
         "de": "privatkundenberater-w-m-d-raiffeisen-thalwil",
-        "it": "privatkundenberater-w-m-d-raiffeisen-thalwil",
-        "en": "privatkundenberater-w-m-d-raiffeisen-thalwil",
-        "fr": "privatkundenberater-w-m-d-raiffeisen-thalwil"
+        "it": "consulente-per-clienti-privati-m-f-d-raiffeisen-thalwil",
+        "en": "private-client-adviser-m-f-d-raiffeisen-thalwil",
+        "fr": "conseiller-clientele-privee-h-f-d-raiffeisen-thalwil"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10827,7 +10835,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:38:20.148Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:38:20.148Z"
+      "firstSeenAt": "2026-12-18T23:38:20.148Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "privatkundenberater-w-m-d-raiffeisen-thalwil"
+        ],
+        "en": [
+          "privatkundenberater-w-m-d-raiffeisen-thalwil"
+        ],
+        "fr": [
+          "privatkundenberater-w-m-d-raiffeisen-thalwil"
+        ]
+      }
     },
     {
       "id": "raiffeisen-fcfc34505a82",

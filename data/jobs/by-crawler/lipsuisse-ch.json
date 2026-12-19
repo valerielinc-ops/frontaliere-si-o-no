@@ -1012,12 +1012,12 @@
     },
     {
       "id": "lipsuisse-ch-5108a3d9fb08",
-      "slug": "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch",
+      "slug": "pianificatore-elettrico-m-f-lip-suisse-geneve",
       "slugByLocale": {
         "fr": "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch",
-        "it": "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch",
-        "en": "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch",
-        "de": "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
+        "it": "pianificatore-elettrico-m-f-lip-suisse-geneve",
+        "en": "electrical-planner-m-f-lip-suisse-geneve",
+        "de": "elektroplaner-m-w-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1080,7 +1080,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:13:34.620Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-14T16:44:54.931Z"
+      "firstSeenAt": "2026-11-14T16:44:54.931Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
+        ],
+        "en": [
+          "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
+        ],
+        "de": [
+          "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
+        ]
+      }
     },
     {
       "id": "lipsuisse-ch-6647b23219bd",

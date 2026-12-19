@@ -4969,12 +4969,12 @@
     },
     {
       "id": "unibe-d21ac124c555",
-      "slug": "laborant-in-unibe-bern",
+      "slug": "tecnico-a-di-laboratorio-universitat-bern-bern",
       "slugByLocale": {
         "de": "laborant-in-unibe-bern",
-        "it": "laborant-in-unibe-bern",
-        "en": "laborant-in-unibe-bern",
-        "fr": "laborant-in-unibe-bern"
+        "it": "tecnico-a-di-laboratorio-universitat-bern-bern",
+        "en": "laboratory-technician-universitat-bern-bern",
+        "fr": "technicien-ne-de-laboratoire-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -5037,16 +5037,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:06:46.813Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:06:46.813Z"
+      "firstSeenAt": "2026-12-18T23:06:46.813Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "laborant-in-unibe-bern"
+        ],
+        "en": [
+          "laborant-in-unibe-bern"
+        ],
+        "fr": [
+          "laborant-in-unibe-bern"
+        ]
+      }
     },
     {
       "id": "unibe-567a8a6c5251",
-      "slug": "praktikumsstelle-im-rahmen-des-optibrief-projekts-unibe-bern",
+      "slug": "posizione-di-tirocinio-nell-ambito-del-progetto-optibrief-universitat-bern-bern",
       "slugByLocale": {
         "de": "praktikumsstelle-im-rahmen-des-optibrief-projekts-unibe-bern",
-        "it": "praktikumsstelle-im-rahmen-des-optibrief-projekts-unibe-bern",
-        "en": "praktikumsstelle-im-rahmen-des-optibrief-projekts-unibe-bern",
-        "fr": "praktikumsstelle-im-rahmen-des-optibrief-projekts-unibe-bern"
+        "it": "posizione-di-tirocinio-nell-ambito-del-progetto-optibrief-universitat-bern-bern",
+        "en": "internship-as-part-of-the-optibrief-project-universitat-bern-bern",
+        "fr": "poste-de-stage-dans-le-cadre-du-projet-optibrief-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -5109,7 +5120,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:06:46.783Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:06:46.783Z"
+      "firstSeenAt": "2026-12-18T23:06:46.783Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikumsstelle-im-rahmen-des-optibrief-projekts-unibe-bern"
+        ],
+        "en": [
+          "praktikumsstelle-im-rahmen-des-optibrief-projekts-unibe-bern"
+        ],
+        "fr": [
+          "praktikumsstelle-im-rahmen-des-optibrief-projekts-unibe-bern"
+        ]
+      }
     },
     {
       "id": "unibe-4e9fc06143e6",

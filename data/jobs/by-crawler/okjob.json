@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "okjob-55dba41306a0",
-      "slug": "cnc-bediener-in-cnc-dreher-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-55dba413",
+      "slug": "operatore-trice-cnc-tornitore-trice-cnc-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-55dba413",
       "slugByLocale": {
         "de": "cnc-bediener-in-cnc-dreher-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-55dba413",
-        "it": "cnc-bediener-in-cnc-dreher-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-55dba413",
-        "en": "cnc-bediener-in-cnc-dreher-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-55dba413",
-        "fr": "cnc-bediener-in-cnc-dreher-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-55dba413"
+        "it": "operatore-trice-cnc-tornitore-trice-cnc-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-55dba413",
+        "en": "cnc-operator-cnc-turner-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-55dba413",
+        "fr": "operateur-trice-cnc-tourneur-euse-cnc-100-h-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-55dba413"
       },
       "slugDisambiguator": "55dba413",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -74,16 +74,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:03:03.790Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:03:03.790Z"
+      "firstSeenAt": "2026-12-18T23:03:03.790Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cnc-bediener-in-cnc-dreher-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-55dba413"
+        ],
+        "en": [
+          "cnc-bediener-in-cnc-dreher-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-55dba413"
+        ],
+        "fr": [
+          "cnc-bediener-in-cnc-dreher-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-55dba413"
+        ]
+      }
     },
     {
       "id": "okjob-dfa2036a7430",
-      "slug": "responsable-depot-logistique-chantier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-dfa2036a",
+      "slug": "responsabile-del-deposito-e-della-logistica-di-cantiere-m-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-dfa2036a",
       "slugByLocale": {
         "fr": "responsable-depot-logistique-chantier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-dfa2036a",
-        "it": "responsable-depot-logistique-chantier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-dfa2036a",
-        "en": "responsable-depot-logistique-chantier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-dfa2036a",
-        "de": "responsable-depot-logistique-chantier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-dfa2036a"
+        "it": "responsabile-del-deposito-e-della-logistica-di-cantiere-m-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-dfa2036a",
+        "en": "warehouse-construction-site-logistics-manager-m-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-dfa2036a",
+        "de": "leitung-lager-baustellenlogistik-m-w-ok-job-sa-succursale-di-mendrisio-1400-yverdon-dfa2036a"
       },
       "slugDisambiguator": "dfa2036a",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -147,16 +158,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:03:03.788Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:03:03.788Z"
+      "firstSeenAt": "2026-12-18T23:03:03.788Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-depot-logistique-chantier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-dfa2036a"
+        ],
+        "en": [
+          "responsable-depot-logistique-chantier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-dfa2036a"
+        ],
+        "de": [
+          "responsable-depot-logistique-chantier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-dfa2036a"
+        ]
+      }
     },
     {
       "id": "okjob-64b4d5104156",
-      "slug": "produktionsmitarbeiter-in-ok-job-sa-succursale-di-mendrisio-soleure-64b4d510",
+      "slug": "addetto-a-alla-produzione-ok-job-sa-succursale-di-mendrisio-soleure-64b4d510",
       "slugByLocale": {
         "de": "produktionsmitarbeiter-in-ok-job-sa-succursale-di-mendrisio-soleure-64b4d510",
-        "it": "produktionsmitarbeiter-in-ok-job-sa-succursale-di-mendrisio-soleure-64b4d510",
-        "en": "produktionsmitarbeiter-in-ok-job-sa-succursale-di-mendrisio-soleure-64b4d510",
-        "fr": "produktionsmitarbeiter-in-ok-job-sa-succursale-di-mendrisio-soleure-64b4d510"
+        "it": "addetto-a-alla-produzione-ok-job-sa-succursale-di-mendrisio-soleure-64b4d510",
+        "en": "production-worker-ok-job-sa-succursale-di-mendrisio-soleure-64b4d510",
+        "fr": "operateur-trice-de-production-ok-job-sa-succursale-di-mendrisio-soleure-64b4d510"
       },
       "slugDisambiguator": "64b4d510",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -220,16 +242,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:03:03.785Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:03:03.785Z"
+      "firstSeenAt": "2026-12-18T23:03:03.785Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "produktionsmitarbeiter-in-ok-job-sa-succursale-di-mendrisio-soleure-64b4d510"
+        ],
+        "en": [
+          "produktionsmitarbeiter-in-ok-job-sa-succursale-di-mendrisio-soleure-64b4d510"
+        ],
+        "fr": [
+          "produktionsmitarbeiter-in-ok-job-sa-succursale-di-mendrisio-soleure-64b4d510"
+        ]
+      }
     },
     {
       "id": "okjob-62e1f201e97b",
-      "slug": "sachbearbeiter-in-ok-job-sa-succursale-di-mendrisio-soleure-62e1f201",
+      "slug": "impiegato-a-amministrativo-a-ok-job-sa-succursale-di-mendrisio-soleure-62e1f201",
       "slugByLocale": {
         "de": "sachbearbeiter-in-ok-job-sa-succursale-di-mendrisio-soleure-62e1f201",
-        "it": "sachbearbeiter-in-ok-job-sa-succursale-di-mendrisio-soleure-62e1f201",
-        "en": "sachbearbeiter-in-ok-job-sa-succursale-di-mendrisio-soleure-62e1f201",
-        "fr": "sachbearbeiter-in-ok-job-sa-succursale-di-mendrisio-soleure-62e1f201"
+        "it": "impiegato-a-amministrativo-a-ok-job-sa-succursale-di-mendrisio-soleure-62e1f201",
+        "en": "administrative-assistant-ok-job-sa-succursale-di-mendrisio-soleure-62e1f201",
+        "fr": "employe-e-administratif-ve-ok-job-sa-succursale-di-mendrisio-soleure-62e1f201"
       },
       "slugDisambiguator": "62e1f201",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -293,7 +326,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:03:03.783Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:03:03.783Z"
+      "firstSeenAt": "2026-12-18T23:03:03.783Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-ok-job-sa-succursale-di-mendrisio-soleure-62e1f201"
+        ],
+        "en": [
+          "sachbearbeiter-in-ok-job-sa-succursale-di-mendrisio-soleure-62e1f201"
+        ],
+        "fr": [
+          "sachbearbeiter-in-ok-job-sa-succursale-di-mendrisio-soleure-62e1f201"
+        ]
+      }
     },
     {
       "id": "okjob-2b7d35003715",
@@ -301,8 +345,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-soleure-2b7d3500",
         "it": "collaboratore-trice-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-soleure-ddf547dd84",
-        "en": "mitarbeiter-in-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-soleure-2b7d3500",
-        "fr": "mitarbeiter-in-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-soleure-2b7d3500"
+        "en": "feed-production-employee-100-ok-job-sa-succursale-di-mendrisio-soleure-2b7d3500",
+        "fr": "collaborateur-trice-en-production-d-aliments-pour-animaux-100-ok-job-sa-succursale-di-mendrisio-soleure-2b7d3500"
       },
       "slugDisambiguator": "2b7d3500",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -352,6 +396,12 @@
         "it": [
           "mitarbeiter-in-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-soleure-2b7d3500",
           "collaboratore-trice-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-soleure"
+        ],
+        "en": [
+          "mitarbeiter-in-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-soleure-2b7d3500"
+        ],
+        "fr": [
+          "mitarbeiter-in-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-soleure-2b7d3500"
         ]
       },
       "previousSlugs": [
@@ -384,8 +434,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-oder-elektromonteur-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-600132d5",
         "it": "installatore-trice-elettrico-a-o-elektromonteur-m-w-d-ok-job-sa-succursale-di-mendrisio-soleure",
-        "en": "elektroinstallateur-oder-elektromonteur-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-600132d5",
-        "fr": "elektroinstallateur-oder-elektromonteur-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-600132d5"
+        "en": "electrical-installer-or-electrical-fitter-m-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-600132d5",
+        "fr": "installateur-electricien-ou-monteur-electricien-h-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-600132d5"
       },
       "slugDisambiguator": "600132d5",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -435,6 +485,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-oder-elektromonteur-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-600132d5"
+        ],
+        "en": [
+          "elektroinstallateur-oder-elektromonteur-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-600132d5"
+        ],
+        "fr": [
+          "elektroinstallateur-oder-elektromonteur-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-600132d5"
         ]
       },
       "previousSlugs": [
@@ -461,12 +517,12 @@
     },
     {
       "id": "okjob-64120755cf2a",
-      "slug": "betriebsmechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-64120755",
+      "slug": "meccanico-a-di-manutenzione-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-64120755",
       "slugByLocale": {
         "de": "betriebsmechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-64120755",
-        "it": "betriebsmechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-64120755",
-        "en": "betriebsmechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-64120755",
-        "fr": "betriebsmechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-64120755"
+        "it": "meccanico-a-di-manutenzione-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-64120755",
+        "en": "plant-mechanic-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-64120755",
+        "fr": "mecanicien-ne-d-exploitation-100-h-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-64120755"
       },
       "slugDisambiguator": "64120755",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -530,7 +586,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:03:03.773Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:03:03.773Z"
+      "firstSeenAt": "2026-12-18T23:03:03.773Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebsmechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-64120755"
+        ],
+        "en": [
+          "betriebsmechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-64120755"
+        ],
+        "fr": [
+          "betriebsmechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-64120755"
+        ]
+      }
     },
     {
       "id": "okjob-f8e1ccc9fd52",
@@ -538,8 +605,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f8e1ccc9",
         "it": "collaboratore-trice-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-soleure-cc8b2dbc92",
-        "en": "mitarbeiter-in-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f8e1ccc9",
-        "fr": "mitarbeiter-in-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f8e1ccc9"
+        "en": "feed-production-employee-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f8e1ccc9",
+        "fr": "collaborateur-trice-en-production-d-aliments-pour-animaux-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f8e1ccc9"
       },
       "slugDisambiguator": "f8e1ccc9",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -590,6 +657,12 @@
         "it": [
           "mitarbeiter-in-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f8e1ccc9",
           "collaboratore-trice-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-soleure"
+        ],
+        "en": [
+          "mitarbeiter-in-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f8e1ccc9"
+        ],
+        "fr": [
+          "mitarbeiter-in-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f8e1ccc9"
         ]
       },
       "previousSlugs": [
@@ -617,12 +690,12 @@
     },
     {
       "id": "okjob-f199e2d986e2",
-      "slug": "qualitatsprufer-in-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f199e2d9",
+      "slug": "addetto-a-al-controllo-qualita-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f199e2d9",
       "slugByLocale": {
         "de": "qualitatsprufer-in-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f199e2d9",
-        "it": "qualitatsprufer-in-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f199e2d9",
-        "en": "qualitatsprufer-in-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f199e2d9",
-        "fr": "qualitatsprufer-in-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f199e2d9"
+        "it": "addetto-a-al-controllo-qualita-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f199e2d9",
+        "en": "quality-inspector-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f199e2d9",
+        "fr": "controleur-euse-qualite-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f199e2d9"
       },
       "slugDisambiguator": "f199e2d9",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -686,16 +759,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:03:03.768Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:03:03.768Z"
+      "firstSeenAt": "2026-12-18T23:03:03.768Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "qualitatsprufer-in-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f199e2d9"
+        ],
+        "en": [
+          "qualitatsprufer-in-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f199e2d9"
+        ],
+        "fr": [
+          "qualitatsprufer-in-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f199e2d9"
+        ]
+      }
     },
     {
       "id": "okjob-9f088bdb7d3d",
-      "slug": "commercial-cuisines-ok-job-sa-succursale-di-mendrisio-1201-geneve-9f088bdb",
+      "slug": "commerciale-cucine-ok-job-sa-succursale-di-mendrisio-1201-geneve-9f088bdb",
       "slugByLocale": {
         "fr": "commercial-cuisines-ok-job-sa-succursale-di-mendrisio-1201-geneve-9f088bdb",
-        "it": "commercial-cuisines-ok-job-sa-succursale-di-mendrisio-1201-geneve-9f088bdb",
-        "en": "commercial-cuisines-ok-job-sa-succursale-di-mendrisio-1201-geneve-9f088bdb",
-        "de": "commercial-cuisines-ok-job-sa-succursale-di-mendrisio-1201-geneve-9f088bdb"
+        "it": "commerciale-cucine-ok-job-sa-succursale-di-mendrisio-1201-geneve-9f088bdb",
+        "en": "kitchen-sales-representative-ok-job-sa-succursale-di-mendrisio-1201-geneve-9f088bdb",
+        "de": "gewerbliche-kuchen-ok-job-sa-succursale-di-mendrisio-1201-geneve-9f088bdb"
       },
       "slugDisambiguator": "9f088bdb",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -759,16 +843,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:03:03.766Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:03:03.766Z"
+      "firstSeenAt": "2026-12-18T23:03:03.766Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "commercial-cuisines-ok-job-sa-succursale-di-mendrisio-1201-geneve-9f088bdb"
+        ],
+        "en": [
+          "commercial-cuisines-ok-job-sa-succursale-di-mendrisio-1201-geneve-9f088bdb"
+        ],
+        "de": [
+          "commercial-cuisines-ok-job-sa-succursale-di-mendrisio-1201-geneve-9f088bdb"
+        ]
+      }
     },
     {
       "id": "okjob-17abcf5749e5",
-      "slug": "mechaniker-in-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-17abcf57",
+      "slug": "meccanico-a-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-17abcf57",
       "slugByLocale": {
         "de": "mechaniker-in-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-17abcf57",
-        "it": "mechaniker-in-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-17abcf57",
-        "en": "mechaniker-in-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-17abcf57",
-        "fr": "mechaniker-in-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-17abcf57"
+        "it": "meccanico-a-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-17abcf57",
+        "en": "mechanic-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-17abcf57",
+        "fr": "mecanicien-ne-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-17abcf57"
       },
       "slugDisambiguator": "17abcf57",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -832,16 +927,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:03:03.763Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:03:03.763Z"
+      "firstSeenAt": "2026-12-18T23:03:03.763Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mechaniker-in-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-17abcf57"
+        ],
+        "en": [
+          "mechaniker-in-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-17abcf57"
+        ],
+        "fr": [
+          "mechaniker-in-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-17abcf57"
+        ]
+      }
     },
     {
       "id": "okjob-5e20b44fc402",
-      "slug": "responsable-de-projets-construction-directeur-de-travaux-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-5e20b44f",
+      "slug": "responsabile-di-progetti-di-costruzione-direttore-dei-lavori-m-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-5e20b44f",
       "slugByLocale": {
         "fr": "responsable-de-projets-construction-directeur-de-travaux-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-5e20b44f",
-        "it": "responsable-de-projets-construction-directeur-de-travaux-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-5e20b44f",
-        "en": "responsable-de-projets-construction-directeur-de-travaux-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-5e20b44f",
-        "de": "responsable-de-projets-construction-directeur-de-travaux-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-5e20b44f"
+        "it": "responsabile-di-progetti-di-costruzione-direttore-dei-lavori-m-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-5e20b44f",
+        "en": "construction-project-manager-construction-manager-m-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-5e20b44f",
+        "de": "bauprojektleiter-bauleiter-m-w-ok-job-sa-succursale-di-mendrisio-1400-yverdon-5e20b44f"
       },
       "slugDisambiguator": "5e20b44f",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -905,7 +1011,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:03:03.761Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:03:03.761Z"
+      "firstSeenAt": "2026-12-18T23:03:03.761Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-projets-construction-directeur-de-travaux-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-5e20b44f"
+        ],
+        "en": [
+          "responsable-de-projets-construction-directeur-de-travaux-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-5e20b44f"
+        ],
+        "de": [
+          "responsable-de-projets-construction-directeur-de-travaux-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-5e20b44f"
+        ]
+      }
     },
     {
       "id": "okjob-b78ba7808db5",
@@ -1051,12 +1168,12 @@
     },
     {
       "id": "okjob-801ec97ce036",
-      "slug": "maurer-in-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-3011-berne-801ec97c",
+      "slug": "muratore-trice-80-100-m-f-d-ok-job-sa-succursale-di-mendrisio-3011-berne-801ec97c",
       "slugByLocale": {
         "de": "maurer-in-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-3011-berne-801ec97c",
-        "it": "maurer-in-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-3011-berne-801ec97c",
-        "en": "maurer-in-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-3011-berne-801ec97c",
-        "fr": "maurer-in-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-3011-berne-801ec97c"
+        "it": "muratore-trice-80-100-m-f-d-ok-job-sa-succursale-di-mendrisio-3011-berne-801ec97c",
+        "en": "bricklayer-80-100-m-f-d-ok-job-sa-succursale-di-mendrisio-3011-berne-801ec97c",
+        "fr": "macon-ne-80-100-h-f-d-ok-job-sa-succursale-di-mendrisio-3011-berne-801ec97c"
       },
       "slugDisambiguator": "801ec97c",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1120,16 +1237,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:03:03.753Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:03:03.753Z"
+      "firstSeenAt": "2026-12-18T23:03:03.753Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maurer-in-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-3011-berne-801ec97c"
+        ],
+        "en": [
+          "maurer-in-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-3011-berne-801ec97c"
+        ],
+        "fr": [
+          "maurer-in-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-3011-berne-801ec97c"
+        ]
+      }
     },
     {
       "id": "okjob-d85ffae866f2",
-      "slug": "fachfrau-fachmann-gesundheit-efz-spitex-40-80-ok-job-sa-succursale-di-mendrisio-4051-basel-d85ffae8",
+      "slug": "operatrice-operatore-sociosanitario-afc-spitex-40-80-ok-job-sa-succursale-di-mendrisio-4051-basel-d85ffae8",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-efz-spitex-40-80-ok-job-sa-succursale-di-mendrisio-4051-basel-d85ffae8",
-        "it": "fachfrau-fachmann-gesundheit-efz-spitex-40-80-ok-job-sa-succursale-di-mendrisio-4051-basel-d85ffae8",
-        "en": "fachfrau-fachmann-gesundheit-efz-spitex-40-80-ok-job-sa-succursale-di-mendrisio-4051-basel-d85ffae8",
-        "fr": "fachfrau-fachmann-gesundheit-efz-spitex-40-80-ok-job-sa-succursale-di-mendrisio-4051-basel-d85ffae8"
+        "it": "operatrice-operatore-sociosanitario-afc-spitex-40-80-ok-job-sa-succursale-di-mendrisio-4051-basel-d85ffae8",
+        "en": "healthcare-specialist-efz-spitex-40-80-ok-job-sa-succursale-di-mendrisio-4051-basel-d85ffae8",
+        "fr": "assistante-assistant-en-soins-et-sante-communautaire-cfc-soins-a-domicile-40-80-ok-job-sa-succursale-di-d85ffae8"
       },
       "slugDisambiguator": "d85ffae8",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1193,16 +1321,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:03:03.750Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:03:03.750Z"
+      "firstSeenAt": "2026-12-18T23:03:03.750Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-efz-spitex-40-80-ok-job-sa-succursale-di-mendrisio-4051-basel-d85ffae8"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-efz-spitex-40-80-ok-job-sa-succursale-di-mendrisio-4051-basel-d85ffae8"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-efz-spitex-40-80-ok-job-sa-succursale-di-mendrisio-4051-basel-d85ffae8"
+        ]
+      }
     },
     {
       "id": "okjob-58fc66fb6555",
-      "slug": "dipl-pflegefachperson-hf-fh-90-100-ok-job-sa-succursale-di-mendrisio-4051-basel-58fc66fb",
+      "slug": "infermiere-a-diplomato-a-hf-fh-90-100-ok-job-sa-succursale-di-mendrisio-4051-basel-58fc66fb",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-90-100-ok-job-sa-succursale-di-mendrisio-4051-basel-58fc66fb",
-        "it": "dipl-pflegefachperson-hf-fh-90-100-ok-job-sa-succursale-di-mendrisio-4051-basel-58fc66fb",
-        "en": "dipl-pflegefachperson-hf-fh-90-100-ok-job-sa-succursale-di-mendrisio-4051-basel-58fc66fb",
-        "fr": "dipl-pflegefachperson-hf-fh-90-100-ok-job-sa-succursale-di-mendrisio-4051-basel-58fc66fb"
+        "it": "infermiere-a-diplomato-a-hf-fh-90-100-ok-job-sa-succursale-di-mendrisio-4051-basel-58fc66fb",
+        "en": "qualified-nursing-professional-hf-fh-90-100-ok-job-sa-succursale-di-mendrisio-4051-basel-58fc66fb",
+        "fr": "infirmier-ere-diplome-e-es-hes-90-100-ok-job-sa-succursale-di-mendrisio-4051-basel-58fc66fb"
       },
       "slugDisambiguator": "58fc66fb",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1266,16 +1405,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:03:03.747Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:03:03.747Z"
+      "firstSeenAt": "2026-12-18T23:03:03.747Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-fh-90-100-ok-job-sa-succursale-di-mendrisio-4051-basel-58fc66fb"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-90-100-ok-job-sa-succursale-di-mendrisio-4051-basel-58fc66fb"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-90-100-ok-job-sa-succursale-di-mendrisio-4051-basel-58fc66fb"
+        ]
+      }
     },
     {
       "id": "okjob-0556d1984015",
-      "slug": "fachfrau-fachmann-gesundheit-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-0556d198",
+      "slug": "operatrice-operatore-sociosanitario-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-0556d198",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-0556d198",
-        "it": "fachfrau-fachmann-gesundheit-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-0556d198",
-        "en": "fachfrau-fachmann-gesundheit-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-0556d198",
-        "fr": "fachfrau-fachmann-gesundheit-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-0556d198"
+        "it": "operatrice-operatore-sociosanitario-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-0556d198",
+        "en": "healthcare-specialist-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-0556d198",
+        "fr": "assistante-assistant-en-soins-et-sante-communautaire-cfc-100-ok-job-sa-succursale-di-mendrisio-4051-basel-0556d198"
       },
       "slugDisambiguator": "0556d198",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1339,16 +1489,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:03:03.744Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:03:03.744Z"
+      "firstSeenAt": "2026-12-18T23:03:03.744Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-0556d198"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-0556d198"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-0556d198"
+        ]
+      }
     },
     {
       "id": "okjob-6fdfc7ca1892",
-      "slug": "technicien-electronique-de-puissance-ok-job-sa-succursale-di-mendrisio-1201-geneve-6fdfc7ca",
+      "slug": "tecnico-di-elettronica-di-potenza-ok-job-sa-succursale-di-mendrisio-1201-geneve-6fdfc7ca",
       "slugByLocale": {
         "fr": "technicien-electronique-de-puissance-ok-job-sa-succursale-di-mendrisio-1201-geneve-6fdfc7ca",
-        "it": "technicien-electronique-de-puissance-ok-job-sa-succursale-di-mendrisio-1201-geneve-6fdfc7ca",
-        "en": "technicien-electronique-de-puissance-ok-job-sa-succursale-di-mendrisio-1201-geneve-6fdfc7ca",
-        "de": "technicien-electronique-de-puissance-ok-job-sa-succursale-di-mendrisio-1201-geneve-6fdfc7ca"
+        "it": "tecnico-di-elettronica-di-potenza-ok-job-sa-succursale-di-mendrisio-1201-geneve-6fdfc7ca",
+        "en": "power-electronics-technician-ok-job-sa-succursale-di-mendrisio-1201-geneve-6fdfc7ca",
+        "de": "techniker-fur-leistungselektronik-ok-job-sa-succursale-di-mendrisio-1201-geneve-6fdfc7ca"
       },
       "slugDisambiguator": "6fdfc7ca",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1412,7 +1573,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:03:03.741Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:03:03.741Z"
+      "firstSeenAt": "2026-12-18T23:03:03.741Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-electronique-de-puissance-ok-job-sa-succursale-di-mendrisio-1201-geneve-6fdfc7ca"
+        ],
+        "en": [
+          "technicien-electronique-de-puissance-ok-job-sa-succursale-di-mendrisio-1201-geneve-6fdfc7ca"
+        ],
+        "de": [
+          "technicien-electronique-de-puissance-ok-job-sa-succursale-di-mendrisio-1201-geneve-6fdfc7ca"
+        ]
+      }
     },
     {
       "id": "okjob-5bcdca2fdcde",

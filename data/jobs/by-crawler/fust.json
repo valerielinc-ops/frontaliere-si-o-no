@@ -5,7 +5,7 @@
   "jobs": [
     {
       "id": "company-grt8of",
-      "slug": "verkaufsberater-in-fur-elektrohaushalt-und-multimedia-fust-schaffhausen",
+      "slug": "verkaufsberater-in-per-elektrohaushalt-e-multimedia-fust-schaffhausen",
       "company": "Fust",
       "title": "Verkaufsberater:in für Elektrohaushalt und Multimedia",
       "location": "Schaffhausen",
@@ -46,9 +46,9 @@
       "needsRetranslation": true,
       "slugByLocale": {
         "it": "verkaufsberater-in-per-elektrohaushalt-e-multimedia-fust-schaffhausen",
-        "en": "verkaufsberater-in-fur-elektrohaushalt-und-multimedia-fust-schaffhausen",
+        "en": "sales-advisor-for-electrical-household-appliances-and-multimedia-fust-schaffhausen",
         "de": "verkaufsberater-in-fur-elektrohaushalt-und-multimedia-fust-schaffhausen",
-        "fr": "verkaufsberater-in-fur-elektrohaushalt-und-multimedia-fust-schaffhausen"
+        "fr": "conseiller-conseillere-de-vente-en-electromenager-et-multimedia-fust-schaffhausen"
       },
       "requirementsByLocale": {},
       "addressLocality": "Schaffhausen",
@@ -73,6 +73,17 @@
           "maxValue": 87000,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-fur-elektrohaushalt-und-multimedia-fust-schaffhausen"
+        ],
+        "en": [
+          "verkaufsberater-in-fur-elektrohaushalt-und-multimedia-fust-schaffhausen"
+        ],
+        "fr": [
+          "verkaufsberater-in-fur-elektrohaushalt-und-multimedia-fust-schaffhausen"
+        ]
       }
     },
     {
@@ -163,7 +174,7 @@
     },
     {
       "id": "company-233msf",
-      "slug": "sachbearbeiter-in-kundendienst-kuchen-bader-fust-burgdorf",
+      "slug": "addetto-a-al-servizio-clienti-per-cucine-e-bagni-fust-burgdorf",
       "company": "Fust",
       "title": "Sachbearbeiter:in Kundendienst Küchen & Bäder",
       "location": "Burgdorf",
@@ -203,7 +214,7 @@
       },
       "needsRetranslation": true,
       "slugByLocale": {
-        "it": "sachbearbeiter-in-kundendienst-kuchen-bader-fust-burgdorf",
+        "it": "addetto-a-al-servizio-clienti-per-cucine-e-bagni-fust-burgdorf",
         "en": "sachbearbeiter-in-kundendienst-kuchen-bader-fust-burgdorf",
         "de": "sachbearbeiter-in-kundendienst-kuchen-bader-fust-burgdorf",
         "fr": "sachbearbeiter-in-kundendienst-kuchen-bader-fust-burgdorf"
@@ -231,6 +242,11 @@
           "maxValue": 104000,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-kundendienst-kuchen-bader-fust-burgdorf"
+        ]
       }
     },
     {

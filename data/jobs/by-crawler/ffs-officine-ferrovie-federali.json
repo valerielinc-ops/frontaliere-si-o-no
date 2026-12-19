@@ -8,9 +8,9 @@
       "slug": "montatore-trice-specialista-linea-di-contatto-m-f-d-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
         "it": "montatore-trice-specialista-linea-di-contatto-m-f-d-ffs-officine-ferrovie-federali-bern",
-        "en": "montatore-trice-specialista-linea-di-contatto-m-f-d-ffs-officine-ferrovie-federali-bern",
-        "de": "montatore-trice-specialista-linea-di-contatto-m-f-d-ffs-officine-ferrovie-federali-bern",
-        "fr": "montatore-trice-specialista-linea-di-contatto-m-f-d-ffs-officine-ferrovie-federali-bern"
+        "en": "contact-line-specialist-assembler-m-f-d-ffs-officine-ferrovie-federali-bern",
+        "de": "spezialmonteur-in-fur-die-fahrleitung-m-w-d-ffs-officine-ferrovie-federali-bern",
+        "fr": "monteur-euse-specialiste-de-la-ligne-de-contact-h-f-d-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -108,13 +108,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:02:08.739Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:02:08.739Z"
+      "firstSeenAt": "2026-12-18T23:02:08.739Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "montatore-trice-specialista-linea-di-contatto-m-f-d-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "montatore-trice-specialista-linea-di-contatto-m-f-d-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "montatore-trice-specialista-linea-di-contatto-m-f-d-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-988fac0261b4",
-      "slug": "kundenassistent-in-ffs-officine-ferrovie-federali-bern",
+      "slug": "assistente-alla-clientela-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "kundenassistent-in-ffs-officine-ferrovie-federali-bern",
+        "it": "assistente-alla-clientela-ffs-officine-ferrovie-federali-bern",
         "en": "kundenassistent-in-ffs-officine-ferrovie-federali-bern",
         "de": "kundenassistent-in-ffs-officine-ferrovie-federali-bern",
         "fr": "kundenassistent-in-ffs-officine-ferrovie-federali-bern"
@@ -210,7 +221,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:02:08.383Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-19T21:29:58.260Z"
+      "firstSeenAt": "2026-10-19T21:29:58.260Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenassistent-in-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-07732abd9eb4",

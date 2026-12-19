@@ -1732,12 +1732,12 @@
     },
     {
       "id": "empa-9aa9b1dd453f",
-      "slug": "phd-position-in-atomic-layer-deposition-of-duv-optical-materials-empa-thun",
+      "slug": "posizione-di-dottorato-di-ricerca-nella-deposizione-di-strati-atomici-di-materiali-ottici-duv-empa-thun",
       "slugByLocale": {
         "en": "phd-position-in-atomic-layer-deposition-of-duv-optical-materials-empa-thun",
-        "it": "phd-position-in-atomic-layer-deposition-of-duv-optical-materials-empa-thun",
-        "de": "phd-position-in-atomic-layer-deposition-of-duv-optical-materials-empa-thun",
-        "fr": "phd-position-in-atomic-layer-deposition-of-duv-optical-materials-empa-thun"
+        "it": "posizione-di-dottorato-di-ricerca-nella-deposizione-di-strati-atomici-di-materiali-ottici-duv-empa-thun",
+        "de": "doktorandenstelle-im-bereich-atomlagenabscheidung-von-duv-optikmaterialien-empa-thun",
+        "fr": "poste-de-doctorant-en-depot-de-couches-atomiques-de-materiaux-optiques-duv-empa-thun"
       },
       "company": "Empa",
       "companyKey": "empa",
@@ -1802,16 +1802,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T23:47:31.513Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:47:31.513Z"
+      "firstSeenAt": "2026-12-18T23:47:31.513Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "phd-position-in-atomic-layer-deposition-of-duv-optical-materials-empa-thun"
+        ],
+        "de": [
+          "phd-position-in-atomic-layer-deposition-of-duv-optical-materials-empa-thun"
+        ],
+        "fr": [
+          "phd-position-in-atomic-layer-deposition-of-duv-optical-materials-empa-thun"
+        ]
+      }
     },
     {
       "id": "empa-4b97990b1673",
-      "slug": "postdoc-in-biodegradable-fishing-lines-for-sustainable-fishing-in-swiss-waters-empa-st",
+      "slug": "dottorato-di-ricerca-in-lenze-biodegradabili-per-una-pesca-sostenibile-nelle-acque-svizzere-empa-st-gallen",
       "slugByLocale": {
         "en": "postdoc-in-biodegradable-fishing-lines-for-sustainable-fishing-in-swiss-waters-empa-st",
-        "it": "postdoc-in-biodegradable-fishing-lines-for-sustainable-fishing-in-swiss-waters-empa-st",
-        "de": "postdoc-in-biodegradable-fishing-lines-for-sustainable-fishing-in-swiss-waters-empa-st",
-        "fr": "postdoc-in-biodegradable-fishing-lines-for-sustainable-fishing-in-swiss-waters-empa-st"
+        "it": "dottorato-di-ricerca-in-lenze-biodegradabili-per-una-pesca-sostenibile-nelle-acque-svizzere-empa-st-gallen",
+        "de": "postdoc-fur-biologisch-abbaubare-angelschnure-fur-eine-nachhaltige-fischerei-in-schweizer-gewassern-empa-st-gallen",
+        "fr": "postdoctorat-sur-les-lignes-de-peche-biodegradables-pour-une-peche-durable-dans-les-eaux-suisses-empa-st-gallen"
       },
       "company": "Empa",
       "companyKey": "empa",
@@ -1876,7 +1887,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:47:31.507Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:47:31.507Z"
+      "firstSeenAt": "2026-12-18T23:47:31.507Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoc-in-biodegradable-fishing-lines-for-sustainable-fishing-in-swiss-waters-empa-st"
+        ],
+        "de": [
+          "postdoc-in-biodegradable-fishing-lines-for-sustainable-fishing-in-swiss-waters-empa-st"
+        ],
+        "fr": [
+          "postdoc-in-biodegradable-fishing-lines-for-sustainable-fishing-in-swiss-waters-empa-st"
+        ]
+      }
     },
     {
       "id": "empa-606a70e8b53e",

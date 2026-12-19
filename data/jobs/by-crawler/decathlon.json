@@ -3172,12 +3172,12 @@
     },
     {
       "id": "decathlon-8c53fa41b6e5",
-      "slug": "team-leader-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-ch",
+      "slug": "capo-squadra-responsabile-di-reparto-m-f-d-100-decathlon-winterthur-decathlon-winterthur",
       "slugByLocale": {
         "de": "team-leader-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-ch",
-        "it": "team-leader-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-ch",
+        "it": "capo-squadra-responsabile-di-reparto-m-f-d-100-decathlon-winterthur-decathlon-winterthur",
         "en": "team-leader-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-ch",
-        "fr": "team-leader-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-ch"
+        "fr": "chef-d-equipe-responsable-de-departement-h-f-d-100-decathlon-winterthur-decathlon-winterthur"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3239,7 +3239,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:45:46.646Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-10T09:03:00.779Z"
+      "firstSeenAt": "2026-06-10T09:03:00.779Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "team-leader-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-ch"
+        ],
+        "fr": [
+          "team-leader-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-ch"
+        ]
+      }
     }
   ]
 }

@@ -1104,12 +1104,12 @@
     },
     {
       "id": "georg-fischer-ba2bf4364c36",
-      "slug": "schichtleiter-m-w-d-100-georg-fischer-ch",
+      "slug": "capo-turno-m-w-d-100-georg-fischer-subingen",
       "slugByLocale": {
         "de": "schichtleiter-m-w-d-100-georg-fischer-ch",
-        "it": "schichtleiter-m-w-d-100-georg-fischer-ch",
-        "en": "schichtleiter-m-w-d-100-georg-fischer-ch",
-        "fr": "schichtleiter-m-w-d-100-georg-fischer-ch"
+        "it": "capo-turno-m-w-d-100-georg-fischer-subingen",
+        "en": "shift-leader-m-w-d-100-georg-fischer-subingen",
+        "fr": "chef-d-equipe-m-w-d-100-georg-fischer-subingen"
       },
       "company": "Georg Fischer",
       "companyKey": "georg-fischer",
@@ -1173,7 +1173,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T01:39:36.534Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:36.534Z"
+      "firstSeenAt": "2026-12-19T01:39:36.534Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schichtleiter-m-w-d-100-georg-fischer-ch"
+        ],
+        "en": [
+          "schichtleiter-m-w-d-100-georg-fischer-ch"
+        ],
+        "fr": [
+          "schichtleiter-m-w-d-100-georg-fischer-ch"
+        ]
+      }
     },
     {
       "id": "georg-fischer-07fa0a184227",

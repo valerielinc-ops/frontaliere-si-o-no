@@ -1638,12 +1638,12 @@
     },
     {
       "id": "hornbach-156349",
-      "slug": "verkaufer-in-garten-hartwaren-hornbach-galgenen",
+      "slug": "addetto-a-alle-vendite-reparto-giardinaggio-e-ferramenta-hornbach-galgenen",
       "slugByLocale": {
         "de": "verkaufer-in-garten-hartwaren-hornbach-galgenen",
-        "it": "verkaufer-in-garten-hartwaren-hornbach-galgenen",
-        "en": "verkaufer-in-garten-hartwaren-hornbach-galgenen",
-        "fr": "verkaufer-in-garten-hartwaren-hornbach-galgenen"
+        "it": "addetto-a-alle-vendite-reparto-giardinaggio-e-ferramenta-hornbach-galgenen",
+        "en": "garden-hardware-sales-associate-hornbach-galgenen",
+        "fr": "vendeur-euse-d-articles-de-quincaillerie-pour-le-jardin-hornbach-galgenen"
       },
       "company": "Hornbach",
       "companyKey": "hornbach",
@@ -1706,7 +1706,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T01:38:52.958Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-26T10:02:23.728Z"
+      "firstSeenAt": "2026-08-26T10:02:23.728Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-garten-hartwaren-hornbach-galgenen"
+        ],
+        "en": [
+          "verkaufer-in-garten-hartwaren-hornbach-galgenen"
+        ],
+        "fr": [
+          "verkaufer-in-garten-hartwaren-hornbach-galgenen"
+        ]
+      }
     },
     {
       "id": "hornbach-154501",

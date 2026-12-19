@@ -6118,8 +6118,8 @@
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch",
         "it": "fachfrau-fachmann-gesundheit-urologie-e-orthopala-kantonsspital-winterthur-ksw-winterthur",
-        "en": "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch",
-        "fr": "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch"
+        "en": "qualified-healthcare-professional-urology-and-orthopedics-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "professionnelle-professionnel-de-sante-en-urologie-et-orthopedie-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -6168,6 +6168,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch"
+        ],
+        "fr": [
           "fachfrau-fachmann-gesundheit-urologie-und-orthopadie-ksw-ch"
         ]
       },
@@ -7452,9 +7458,9 @@
     },
     {
       "id": "ksw-33cbbb6333ca",
-      "slug": "infermiere-di-formazione-infermiere-specialista-hf-kantonsspital-winterthur-ksw-winterthur-509e48911a",
+      "slug": "infermiere-di-formazione-infermiere-specialista-hf-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
-        "it": "infermiere-di-formazione-infermiere-specialista-hf-kantonsspital-winterthur-ksw-winterthur-509e48911a",
+        "it": "infermiere-di-formazione-infermiere-specialista-hf-kantonsspital-winterthur-ksw-winterthur",
         "en": "training-nurse-nurse-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
         "de": "ausbildung-pflegefachfrau-pflegefachmann-hf-ksw-ch",
         "fr": "infirmiere-infirmiere-specialiste-hf-kantonsspital-winterthur-ksw-winterthur"
@@ -7507,7 +7513,7 @@
         "istruzione-infermieristica-specialista-hf-kantonsspital-winterthur-ksw-winterthur",
         "education-nursing-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
         "enseignement-specialiste-des-soins-infirmiers-hf-kantonsspital-winterthur-ksw-winterthur",
-        "infermiere-di-formazione-infermiere-specialista-hf-kantonsspital-winterthur-ksw-winterthur"
+        "infermiere-di-formazione-infermiere-specialista-hf-kantonsspital-winterthur-ksw-winterthur-509e48911a"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -7516,7 +7522,7 @@
           "istruzione-infermieristica-specialista-hf-kantonsspital-winterthur-ksw-winterthur",
           "education-nursing-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
           "enseignement-specialiste-des-soins-infirmiers-hf-kantonsspital-winterthur-ksw-winterthur",
-          "infermiere-di-formazione-infermiere-specialista-hf-kantonsspital-winterthur-ksw-winterthur"
+          "infermiere-di-formazione-infermiere-specialista-hf-kantonsspital-winterthur-ksw-winterthur-509e48911a"
         ]
       },
       "firstSeenAt": "2026-09-19T22:46:39.418Z",

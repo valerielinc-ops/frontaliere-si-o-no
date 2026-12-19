@@ -959,7 +959,7 @@
       "slug": "avvocato-di-brevetto-ii-novartis-basel-city",
       "slugByLocale": {
         "it": "avvocato-di-brevetto-ii-novartis-basel-city",
-        "en": "patent-attorney-ii-novartis-ch",
+        "en": "patent-attorney-ii-novartis-basel-city",
         "de": "patentanwalt-ii-novartis-basel-city",
         "fr": "conseil-des-brevets-ii-novartis-basel-city"
       },
@@ -1004,7 +1004,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "patent-attorney-ii-novartis-basel-city"
+          "patent-attorney-ii-novartis-ch"
         ],
         "it": [
           "patent-attorney-ii-novartis-ch"
@@ -1017,8 +1017,7 @@
         ]
       },
       "previousSlugs": [
-        "patent-attorney-ii-novartis-ch",
-        "patent-attorney-ii-novartis-basel-city"
+        "patent-attorney-ii-novartis-ch"
       ],
       "firstSeenAt": "2026-11-10T09:25:08.896Z",
       "salaryMin": 62000,
@@ -1772,11 +1771,11 @@
     },
     {
       "id": "novartis-35087a2101fc",
-      "slug": "equipment-operator-m-f-d-novartis-ch",
+      "slug": "equipment-operatore-m-f-d-novartis-muttenz-with-canteen",
       "slugByLocale": {
         "de": "equipment-operator-m-f-d-novartis-ch",
         "fr": "equipment-operateur-m-f-d-novartis-muttenz-with-canteen",
-        "it": "equipment-operator-m-f-d-novartis-ch",
+        "it": "equipment-operatore-m-f-d-novartis-muttenz-with-canteen",
         "en": "equipment-operator-m-f-d-novartis-ch"
       },
       "company": "Novartis",
@@ -1839,7 +1838,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T01:02:18.283Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T23:01:13.027Z"
+      "firstSeenAt": "2026-09-19T23:01:13.027Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "equipment-operator-m-f-d-novartis-ch"
+        ]
+      }
     },
     {
       "id": "novartis-a05532885fae",
@@ -2143,8 +2147,8 @@
       "slugByLocale": {
         "en": "quality-manager-m-f-d-novartis-ch",
         "it": "quality-manager-m-f-d-novartis-ch",
-        "de": "quality-manager-m-f-d-novartis-ch",
-        "fr": "quality-manager-m-f-d-novartis-ch"
+        "de": "qualitat-manager-m-f-d-novartis-basel-city",
+        "fr": "qualite-manager-m-f-d-novartis-basel-city"
       },
       "company": "Novartis",
       "companyKey": "novartis",
@@ -2207,7 +2211,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:02:16.242Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:02:16.242Z"
+      "firstSeenAt": "2026-12-19T01:02:16.242Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "quality-manager-m-f-d-novartis-ch"
+        ],
+        "fr": [
+          "quality-manager-m-f-d-novartis-ch"
+        ]
+      }
     },
     {
       "id": "novartis-ba547b8486e5",

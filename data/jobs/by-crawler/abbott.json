@@ -1211,12 +1211,12 @@
     },
     {
       "id": "abbott-023e32ff1c58",
-      "slug": "country-manager-structural-heart-switzerland-abbott-ch",
+      "slug": "responsabile-nazionale-per-il-cuore-strutturale-in-svizzera-abbott-baar",
       "slugByLocale": {
         "en": "country-manager-structural-heart-switzerland-abbott-ch",
-        "it": "country-manager-structural-heart-switzerland-abbott-ch",
-        "de": "country-manager-structural-heart-switzerland-abbott-ch",
-        "fr": "country-manager-structural-heart-switzerland-abbott-ch"
+        "it": "responsabile-nazionale-per-il-cuore-strutturale-in-svizzera-abbott-baar",
+        "de": "landesmanager-fur-structural-heart-schweiz-abbott-baar",
+        "fr": "responsable-pays-c-ur-structurel-suisse-abbott-baar"
       },
       "company": "Abbott",
       "companyKey": "abbott",
@@ -1280,7 +1280,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T02:01:36.006Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-13T21:49:42.379Z"
+      "firstSeenAt": "2026-08-13T21:49:42.379Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "country-manager-structural-heart-switzerland-abbott-ch"
+        ],
+        "de": [
+          "country-manager-structural-heart-switzerland-abbott-ch"
+        ],
+        "fr": [
+          "country-manager-structural-heart-switzerland-abbott-ch"
+        ]
+      }
     },
     {
       "id": "abbott-34d7bd112ebb",

@@ -27420,7 +27420,7 @@
       "needsRetranslation": true,
       "slugByLocale": {
         "it": "allrounder-vendita-m-w-d-20-40-lidl-svizzera-aarberg-f7zbzg",
-        "en": "sales-all-rounder-m-f-d-20-40-aarberg-lidl-svizzera-aarberg",
+        "en": "allrounder-sales-m-w-d-20-40-aarberg-lidl-svizzera-aarberg",
         "de": "allrounder-verkauf-m-w-d-20-40-aarberg-lidl-svizzera-aarberg",
         "fr": "allrounder-vente-m-w-d-20-40-lidl-svizzera-aarberg-f7zbzg"
       },
@@ -27432,7 +27432,8 @@
           "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-aarberg"
         ],
         "en": [
-          "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-aarberg-f7zbzg"
+          "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-aarberg-f7zbzg",
+          "sales-all-rounder-m-f-d-20-40-aarberg-lidl-svizzera-aarberg"
         ],
         "de": [
           "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-aarberg-f7zbzg"
@@ -27440,7 +27441,8 @@
       },
       "previousSlugs": [
         "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-aarberg",
-        "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-aarberg-f7zbzg"
+        "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-aarberg-f7zbzg",
+        "sales-all-rounder-m-f-d-20-40-aarberg-lidl-svizzera-aarberg"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -27507,7 +27509,7 @@
       "needsRetranslation": true,
       "slugByLocale": {
         "it": "allrounder-vendita-m-w-d-20-40-lidl-svizzera-buchs-5kwzlg",
-        "en": "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-buchs-5kwzlg",
+        "en": "sales-all-rounder-m-f-d-20-40-buchs-lidl-svizzera-buchs",
         "de": "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-buchs-5kwzlg",
         "fr": "allrounder-vente-m-w-d-20-40-lidl-svizzera-buchs-5kwzlg"
       },
@@ -27517,6 +27519,9 @@
       "previousSlugsByLocale": {
         "it": [
           "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-buchs"
+        ],
+        "en": [
+          "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-buchs-5kwzlg"
         ]
       },
       "previousSlugs": [
@@ -27546,7 +27551,7 @@
     },
     {
       "id": "company-jah776",
-      "slug": "vendeur-vendeuse-m-w-d-60-noville-lidl-svizzera-noville",
+      "slug": "venditore-venditrice-m-f-d-60-noville-lidl-svizzera-noville",
       "company": "Lidl Svizzera",
       "title": "Vendeur / Vendeuse (h/f/d) 60% — Noville",
       "location": "Noville",
@@ -27586,9 +27591,9 @@
       },
       "needsRetranslation": true,
       "slugByLocale": {
-        "it": "vendeur-vendeuse-m-w-d-60-noville-lidl-svizzera-noville",
-        "en": "vendeur-vendeuse-m-w-d-60-lidl-svizzera-noville-jah776",
-        "de": "vendeur-vendeuse-m-w-d-60-lidl-svizzera-noville-jah776",
+        "it": "venditore-venditrice-m-f-d-60-noville-lidl-svizzera-noville",
+        "en": "sales-associate-m-f-d-60-noville-lidl-svizzera-noville",
+        "de": "verkaufer-in-m-w-d-60-noville-lidl-svizzera-noville",
         "fr": "vendeur-vendeuse-m-w-d-60-lidl-svizzera-noville-jah776"
       },
       "requirementsByLocale": {},
@@ -27597,12 +27602,20 @@
       "previousSlugsByLocale": {
         "it": [
           "vendeur-vendeuse-m-w-d-60-lidl-svizzera-noville",
+          "vendeur-vendeuse-m-w-d-60-lidl-svizzera-noville-jah776",
+          "vendeur-vendeuse-m-w-d-60-noville-lidl-svizzera-noville"
+        ],
+        "en": [
+          "vendeur-vendeuse-m-w-d-60-lidl-svizzera-noville-jah776"
+        ],
+        "de": [
           "vendeur-vendeuse-m-w-d-60-lidl-svizzera-noville-jah776"
         ]
       },
       "previousSlugs": [
         "vendeur-vendeuse-m-w-d-60-lidl-svizzera-noville",
-        "vendeur-vendeuse-m-w-d-60-lidl-svizzera-noville-jah776"
+        "vendeur-vendeuse-m-w-d-60-lidl-svizzera-noville-jah776",
+        "vendeur-vendeuse-m-w-d-60-noville-lidl-svizzera-noville"
       ],
       "salaryMin": 36300,
       "salaryMax": 54900,
@@ -27628,7 +27641,7 @@
     },
     {
       "id": "company-hi28rw",
-      "slug": "apprentissage-commerce-de-detail-afp-ou-cfc-debut-2027-bevaix-lidl-svizzera-bevaix",
+      "slug": "apprendistato-nel-commercio-al-dettaglio-afp-o-cfc-inizio-2027-bevaix-lidl-svizzera-bevaix",
       "company": "Lidl Svizzera",
       "title": "Apprentissage commerce de détail AFP ou CFC - Début 2027 — Bevaix",
       "location": "Bevaix",
@@ -27668,9 +27681,9 @@
       },
       "needsRetranslation": true,
       "slugByLocale": {
-        "it": "apprentissage-commerce-de-detail-afp-ou-cfc-debut-2027-bevaix-lidl-svizzera-bevaix",
-        "en": "apprentissage-commerce-de-detail-afp-ou-cfc-debut-2027-lidl-svizzera-bevaix-hi28rw",
-        "de": "apprentissage-commerce-de-detail-afp-ou-cfc-debut-2027-lidl-svizzera-bevaix-hi28rw",
+        "it": "apprendistato-nel-commercio-al-dettaglio-afp-o-cfc-inizio-2027-bevaix-lidl-svizzera-bevaix",
+        "en": "retail-apprenticeship-eba-or-efz-starting-2027-bevaix-lidl-svizzera-bevaix",
+        "de": "lehre-im-detailhandel-eba-oder-efz-beginn-2027-bevaix-lidl-svizzera-bevaix",
         "fr": "apprentissage-commerce-de-detail-afp-ou-cfc-debut-2027-lidl-svizzera-bevaix-hi28rw"
       },
       "requirementsByLocale": {},
@@ -27679,12 +27692,20 @@
       "previousSlugsByLocale": {
         "it": [
           "apprentissage-commerce-de-detail-afp-ou-cfc-debut-2027-lidl-svizzera-bevaix",
+          "apprentissage-commerce-de-detail-afp-ou-cfc-debut-2027-lidl-svizzera-bevaix-hi28rw",
+          "apprentissage-commerce-de-detail-afp-ou-cfc-debut-2027-bevaix-lidl-svizzera-bevaix"
+        ],
+        "en": [
+          "apprentissage-commerce-de-detail-afp-ou-cfc-debut-2027-lidl-svizzera-bevaix-hi28rw"
+        ],
+        "de": [
           "apprentissage-commerce-de-detail-afp-ou-cfc-debut-2027-lidl-svizzera-bevaix-hi28rw"
         ]
       },
       "previousSlugs": [
         "apprentissage-commerce-de-detail-afp-ou-cfc-debut-2027-lidl-svizzera-bevaix",
-        "apprentissage-commerce-de-detail-afp-ou-cfc-debut-2027-lidl-svizzera-bevaix-hi28rw"
+        "apprentissage-commerce-de-detail-afp-ou-cfc-debut-2027-lidl-svizzera-bevaix-hi28rw",
+        "apprentissage-commerce-de-detail-afp-ou-cfc-debut-2027-bevaix-lidl-svizzera-bevaix"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,

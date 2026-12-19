@@ -24679,7 +24679,7 @@
       "slugByLocale": {
         "it": "vice-responsabile-di-filiale-denner-nidau",
         "en": "deputy-branch-manager-denner-nidau",
-        "de": "stv-filialleiter-in-denner-ci8hvj",
+        "de": "stv-filialleiter-in-denner-nidau",
         "fr": "responsable-adjoint-e-de-filiale-denner-nidau"
       },
       "company": "Denner",
@@ -24737,7 +24737,8 @@
         "stv-filialleiter-in-denner",
         "stv-filialleiter-in-denner-4",
         "stv-filialleiter-in-denner-nidau",
-        "stv-filialleiter-in-denner-3"
+        "stv-filialleiter-in-denner-3",
+        "stv-filialleiter-in-denner-ci8hvj"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -24751,7 +24752,8 @@
         ],
         "de": [
           "stv-filialleiter-in-denner-nidau",
-          "stv-filialleiter-in-denner"
+          "stv-filialleiter-in-denner",
+          "stv-filialleiter-in-denner-ci8hvj"
         ],
         "fr": [
           "stv-filialleiter-in-denner-nidau"
@@ -26036,7 +26038,7 @@
     },
     {
       "id": "denner-a8098342591a",
-      "slug": "stv-filialleiter-in-denner-gossau-sg",
+      "slug": "vice-responsabile-di-filiale-denner-gossau-sg",
       "titleByLocale": {
         "de": "Stv. Filialleiter*in",
         "it": "Vice responsabile di filiale",
@@ -26045,9 +26047,9 @@
       },
       "slugByLocale": {
         "de": "stv-filialleiter-in-denner",
-        "it": "stv-filialleiter-in-denner-gossau-sg",
-        "en": "stv-filialleiter-in-denner-gossau-sg",
-        "fr": "stv-filialleiter-in-denner-gossau-sg"
+        "it": "vice-responsabile-di-filiale-denner-gossau-sg",
+        "en": "deputy-store-manager-all-genders-denner-gossau-sg",
+        "fr": "adjoint-e-a-la-direction-de-magasin-denner-gossau-sg"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -26105,12 +26107,20 @@
       "previousSlugsByLocale": {
         "it": [
           "stv-filialleiter-in-denner",
-          "stv-filialleiter-in-denner-3"
+          "stv-filialleiter-in-denner-3",
+          "stv-filialleiter-in-denner-gossau-sg"
+        ],
+        "en": [
+          "stv-filialleiter-in-denner-gossau-sg"
+        ],
+        "fr": [
+          "stv-filialleiter-in-denner-gossau-sg"
         ]
       },
       "previousSlugs": [
         "stv-filialleiter-in-denner",
-        "stv-filialleiter-in-denner-3"
+        "stv-filialleiter-in-denner-3",
+        "stv-filialleiter-in-denner-gossau-sg"
       ],
       "salaryMin": 68500,
       "salaryMax": 105000,
@@ -26132,7 +26142,7 @@
     },
     {
       "id": "denner-090a7a8ae3dc",
-      "slug": "stv-filialleiter-in-denner-st-gallen",
+      "slug": "vice-responsabile-di-filiale-denner-st-gallen",
       "titleByLocale": {
         "de": "Stv. Filialleiter*in",
         "it": "Vice responsabile di filiale",
@@ -26141,9 +26151,9 @@
       },
       "slugByLocale": {
         "de": "stv-filialleiter-in-denner",
-        "it": "stv-filialleiter-in-denner-st-gallen",
-        "en": "stv-filialleiter-in-denner-st-gallen",
-        "fr": "stv-filialleiter-in-denner-st-gallen"
+        "it": "vice-responsabile-di-filiale-denner-st-gallen",
+        "en": "deputy-store-manager-all-genders-denner-st-gallen",
+        "fr": "adjoint-e-a-la-direction-de-magasin-denner-st-gallen"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -26201,12 +26211,20 @@
       "previousSlugsByLocale": {
         "it": [
           "stv-filialleiter-in-denner",
-          "stv-filialleiter-in-denner-4"
+          "stv-filialleiter-in-denner-4",
+          "stv-filialleiter-in-denner-st-gallen"
+        ],
+        "en": [
+          "stv-filialleiter-in-denner-st-gallen"
+        ],
+        "fr": [
+          "stv-filialleiter-in-denner-st-gallen"
         ]
       },
       "previousSlugs": [
         "stv-filialleiter-in-denner",
-        "stv-filialleiter-in-denner-4"
+        "stv-filialleiter-in-denner-4",
+        "stv-filialleiter-in-denner-st-gallen"
       ],
       "salaryMin": 68500,
       "salaryMax": 105000,
@@ -26228,7 +26246,7 @@
     },
     {
       "id": "denner-8a2c7f2d37f4",
-      "slug": "verkaufer-in-denner-landquart",
+      "slug": "venditore-venditrice-denner-landquart",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Venditore/venditrice",
@@ -26237,9 +26255,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-landquart",
-        "en": "verkaufer-in-denner-landquart",
-        "fr": "verkaufer-in-denner-landquart"
+        "it": "venditore-venditrice-denner-landquart",
+        "en": "salesperson-denner-landquart",
+        "fr": "vendeur-euse-denner-landquart"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -26297,12 +26315,20 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-2"
+          "verkaufer-in-denner-2",
+          "verkaufer-in-denner-landquart"
+        ],
+        "en": [
+          "verkaufer-in-denner-landquart"
+        ],
+        "fr": [
+          "verkaufer-in-denner-landquart"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-denner",
-        "verkaufer-in-denner-2"
+        "verkaufer-in-denner-2",
+        "verkaufer-in-denner-landquart"
       ],
       "salaryMin": 68500,
       "salaryMax": 105000,
@@ -26324,7 +26350,7 @@
     },
     {
       "id": "denner-a4aebbf1d1c5",
-      "slug": "verkaufer-in-im-stundenlohn-denner-oftringen",
+      "slug": "venditore-venditrice-con-paga-oraria-denner-oftringen",
       "titleByLocale": {
         "de": "Verkäufer*in im Stundenlohn",
         "it": "Venditore/venditrice con paga oraria",
@@ -26333,7 +26359,7 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-im-stundenlohn-denner",
-        "it": "verkaufer-in-im-stundenlohn-denner-oftringen",
+        "it": "venditore-venditrice-con-paga-oraria-denner-oftringen",
         "en": "verkaufer-in-im-stundenlohn-denner-oftringen",
         "fr": "verkaufer-in-im-stundenlohn-denner-oftringen"
       },
@@ -26393,7 +26419,8 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-im-stundenlohn-denner",
-          "verkaufer-in-im-stundenlohn-denner-2"
+          "verkaufer-in-im-stundenlohn-denner-2",
+          "verkaufer-in-im-stundenlohn-denner-oftringen"
         ]
       },
       "previousSlugs": [
@@ -26420,7 +26447,7 @@
     },
     {
       "id": "denner-d93ae5be9a13",
-      "slug": "verkaufer-in-denner-oftringen",
+      "slug": "venditore-venditrice-denner-oftringen",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Venditore/venditrice",
@@ -26429,7 +26456,7 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-oftringen",
+        "it": "venditore-venditrice-denner-oftringen",
         "en": "verkaufer-in-denner-oftringen",
         "fr": "verkaufer-in-denner-oftringen"
       },
@@ -26489,7 +26516,8 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-3"
+          "verkaufer-in-denner-3",
+          "verkaufer-in-denner-oftringen"
         ]
       },
       "previousSlugs": [
@@ -26516,7 +26544,7 @@
     },
     {
       "id": "denner-24d03d39d842",
-      "slug": "verkaufer-in-denner-huttwil",
+      "slug": "venditore-venditrice-denner-huttwil",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Venditore/venditrice",
@@ -26525,7 +26553,7 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-huttwil",
+        "it": "venditore-venditrice-denner-huttwil",
         "en": "verkaufer-in-denner-huttwil",
         "fr": "verkaufer-in-denner-huttwil"
       },
@@ -26585,7 +26613,8 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-4"
+          "verkaufer-in-denner-4",
+          "verkaufer-in-denner-huttwil"
         ]
       },
       "previousSlugs": [
@@ -26612,7 +26641,7 @@
     },
     {
       "id": "denner-26131615e4de",
-      "slug": "verkaufer-in-denner-egerkingen",
+      "slug": "venditore-venditrice-denner-egerkingen",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Venditore/venditrice",
@@ -26621,9 +26650,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-egerkingen",
-        "en": "verkaufer-in-denner-egerkingen",
-        "fr": "verkaufer-in-denner-egerkingen"
+        "it": "venditore-venditrice-denner-egerkingen",
+        "en": "salesperson-denner-egerkingen-7e591a",
+        "fr": "vendeur-euse-denner-egerkingen-7e591a"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -26681,12 +26710,20 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-5"
+          "verkaufer-in-denner-5",
+          "verkaufer-in-denner-egerkingen"
+        ],
+        "en": [
+          "verkaufer-in-denner-egerkingen"
+        ],
+        "fr": [
+          "verkaufer-in-denner-egerkingen"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-denner",
-        "verkaufer-in-denner-5"
+        "verkaufer-in-denner-5",
+        "verkaufer-in-denner-egerkingen"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -26708,7 +26745,7 @@
     },
     {
       "id": "denner-3ea43df1624b",
-      "slug": "vendeur-vendeuse-denner-charmey-426f8137ea",
+      "slug": "venditore-venditrice-denner-charmey",
       "titleByLocale": {
         "fr": "Vendeur / vendeuse",
         "it": "Venditore / venditrice",
@@ -26717,9 +26754,9 @@
       },
       "slugByLocale": {
         "fr": "vendeur-vendeuse-denner",
-        "it": "vendeur-vendeuse-denner-charmey-426f8137ea",
-        "en": "vendeur-vendeuse-denner",
-        "de": "vendeur-vendeuse-denner"
+        "it": "venditore-venditrice-denner-charmey",
+        "en": "salesperson-denner-charmey",
+        "de": "verkaufer-verkauferin-denner-charmey"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -26776,12 +26813,20 @@
       "previousSlugsByLocale": {
         "it": [
           "vendeur-vendeuse-denner",
-          "vendeur-vendeuse-denner-charmey"
+          "vendeur-vendeuse-denner-charmey",
+          "vendeur-vendeuse-denner-charmey-426f8137ea"
+        ],
+        "en": [
+          "vendeur-vendeuse-denner"
+        ],
+        "de": [
+          "vendeur-vendeuse-denner"
         ]
       },
       "previousSlugs": [
         "vendeur-vendeuse-denner",
-        "vendeur-vendeuse-denner-charmey"
+        "vendeur-vendeuse-denner-charmey",
+        "vendeur-vendeuse-denner-charmey-426f8137ea"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -26803,7 +26848,7 @@
     },
     {
       "id": "denner-088ead9d32fb",
-      "slug": "verkaufer-in-denner-urdorf",
+      "slug": "venditore-venditrice-denner-urdorf",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Venditore/venditrice",
@@ -26812,7 +26857,7 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-urdorf",
+        "it": "venditore-venditrice-denner-urdorf",
         "en": "verkaufer-in-denner-urdorf",
         "fr": "verkaufer-in-denner-urdorf"
       },
@@ -26872,7 +26917,8 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-6"
+          "verkaufer-in-denner-6",
+          "verkaufer-in-denner-urdorf"
         ]
       },
       "previousSlugs": [
@@ -26899,7 +26945,7 @@
     },
     {
       "id": "denner-83385db2eb2b",
-      "slug": "assistent-in-filialleitung-denner-2",
+      "slug": "assistente-alla-direzione-della-filiale-denner-davos",
       "titleByLocale": {
         "de": "Assistent*in Filialleitung",
         "it": "Assistente alla direzione della filiale",
@@ -26908,9 +26954,9 @@
       },
       "slugByLocale": {
         "de": "assistent-in-filialleitung-denner",
-        "it": "assistent-in-filialleitung-denner-2",
-        "en": "assistent-in-filialleitung-denner-2",
-        "fr": "assistent-in-filialleitung-denner-2"
+        "it": "assistente-alla-direzione-della-filiale-denner-davos",
+        "en": "assistant-branch-manager-denner-davos",
+        "fr": "assistant-e-de-direction-de-succursale-denner-davos"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -26984,16 +27030,24 @@
       "firstSeenAt": "2026-09-21T16:05:08.450Z",
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-filialleitung-denner"
+          "assistent-in-filialleitung-denner",
+          "assistent-in-filialleitung-denner-2"
+        ],
+        "en": [
+          "assistent-in-filialleitung-denner-2"
+        ],
+        "fr": [
+          "assistent-in-filialleitung-denner-2"
         ]
       },
       "previousSlugs": [
-        "assistent-in-filialleitung-denner"
+        "assistent-in-filialleitung-denner",
+        "assistent-in-filialleitung-denner-2"
       ]
     },
     {
       "id": "denner-0d089334bb62",
-      "slug": "verkaufer-in-denner-davos",
+      "slug": "venditore-venditrice-denner-davos",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Venditore/venditrice",
@@ -27002,9 +27056,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-davos",
-        "en": "verkaufer-in-denner-davos",
-        "fr": "verkaufer-in-denner-davos"
+        "it": "venditore-venditrice-denner-davos",
+        "en": "salesperson-denner-davos",
+        "fr": "vendeur-euse-denner-davos"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -27062,12 +27116,20 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-7"
+          "verkaufer-in-denner-7",
+          "verkaufer-in-denner-davos"
+        ],
+        "en": [
+          "verkaufer-in-denner-davos"
+        ],
+        "fr": [
+          "verkaufer-in-denner-davos"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-denner",
-        "verkaufer-in-denner-7"
+        "verkaufer-in-denner-7",
+        "verkaufer-in-denner-davos"
       ],
       "salaryMin": 68500,
       "salaryMax": 105000,
@@ -27186,7 +27248,7 @@
     },
     {
       "id": "denner-fc305e864766",
-      "slug": "stv-filialleiter-in-denner-schluein",
+      "slug": "vice-responsabile-di-filiale-denner-schluein",
       "titleByLocale": {
         "de": "Stv. Filialleiter*in",
         "it": "Vice responsabile di filiale",
@@ -27195,9 +27257,9 @@
       },
       "slugByLocale": {
         "de": "stv-filialleiter-in-denner",
-        "it": "stv-filialleiter-in-denner-schluein",
-        "en": "stv-filialleiter-in-denner-schluein",
-        "fr": "stv-filialleiter-in-denner-schluein"
+        "it": "vice-responsabile-di-filiale-denner-schluein",
+        "en": "deputy-store-manager-all-genders-denner-schluein",
+        "fr": "adjoint-e-a-la-direction-de-magasin-denner-schluein"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -27255,12 +27317,20 @@
       "previousSlugsByLocale": {
         "it": [
           "stv-filialleiter-in-denner",
-          "stv-filialleiter-in-denner-5"
+          "stv-filialleiter-in-denner-5",
+          "stv-filialleiter-in-denner-schluein"
+        ],
+        "en": [
+          "stv-filialleiter-in-denner-schluein"
+        ],
+        "fr": [
+          "stv-filialleiter-in-denner-schluein"
         ]
       },
       "previousSlugs": [
         "stv-filialleiter-in-denner",
-        "stv-filialleiter-in-denner-5"
+        "stv-filialleiter-in-denner-5",
+        "stv-filialleiter-in-denner-schluein"
       ],
       "salaryMin": 68500,
       "salaryMax": 105000,
@@ -27375,7 +27445,7 @@
     },
     {
       "id": "denner-6dc0185c2485",
-      "slug": "vendeur-vendeuse-denner-charmey-53c0b4ce86",
+      "slug": "venditore-venditrice-denner-charmey-e456e5",
       "titleByLocale": {
         "fr": "Vendeur / vendeuse",
         "it": "Venditore / venditrice",
@@ -27384,9 +27454,9 @@
       },
       "slugByLocale": {
         "fr": "vendeur-vendeuse-denner",
-        "it": "vendeur-vendeuse-denner-charmey-53c0b4ce86",
-        "en": "vendeur-vendeuse-denner-2",
-        "de": "vendeur-vendeuse-denner-2"
+        "it": "venditore-venditrice-denner-charmey-e456e5",
+        "en": "salesperson-denner-charmey-e456e5",
+        "de": "verkaufer-verkauferin-denner-charmey-e456e5"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -27444,13 +27514,21 @@
         "it": [
           "vendeur-vendeuse-denner",
           "vendeur-vendeuse-denner-2",
-          "vendeur-vendeuse-denner-charmey"
+          "vendeur-vendeuse-denner-charmey",
+          "vendeur-vendeuse-denner-charmey-53c0b4ce86"
+        ],
+        "en": [
+          "vendeur-vendeuse-denner-2"
+        ],
+        "de": [
+          "vendeur-vendeuse-denner-2"
         ]
       },
       "previousSlugs": [
         "vendeur-vendeuse-denner",
         "vendeur-vendeuse-denner-2",
-        "vendeur-vendeuse-denner-charmey"
+        "vendeur-vendeuse-denner-charmey",
+        "vendeur-vendeuse-denner-charmey-53c0b4ce86"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -27472,7 +27550,7 @@
     },
     {
       "id": "denner-fe317a264f59",
-      "slug": "etudiant-etudiante-denner",
+      "slug": "studente-studentessa-denner-charmey",
       "titleByLocale": {
         "fr": "Étudiant / étudiante",
         "it": "Studente / studentessa",
@@ -27481,9 +27559,9 @@
       },
       "slugByLocale": {
         "fr": "etudiant-etudiante-denner",
-        "it": "etudiant-etudiante-denner",
-        "en": "etudiant-etudiante-denner",
-        "de": "etudiant-etudiante-denner"
+        "it": "studente-studentessa-denner-charmey",
+        "en": "student-denner-charmey",
+        "de": "studierende-denner-charmey"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -27552,7 +27630,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T23:13:27.538Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-26T21:47:48.860Z"
+      "firstSeenAt": "2026-06-26T21:47:48.860Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "etudiant-etudiante-denner"
+        ],
+        "en": [
+          "etudiant-etudiante-denner"
+        ],
+        "de": [
+          "etudiant-etudiante-denner"
+        ]
+      }
     },
     {
       "id": "company-3fw79h",

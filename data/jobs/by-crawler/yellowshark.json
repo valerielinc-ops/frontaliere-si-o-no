@@ -1883,8 +1883,8 @@
       "slugByLocale": {
         "de": "projektleiter-automatisierung-m-w-100-rothenburg-lu-yellowshark-ch",
         "it": "projektleiter-automatisierung-m-w-d-100-yellowshark-ag-rothenburg",
-        "en": "projektleiter-automatisierung-m-w-100-rothenburg-lu-yellowshark-ch",
-        "fr": "projektleiter-automatisierung-m-w-100-rothenburg-lu-yellowshark-ch"
+        "en": "automation-project-manager-m-f-100-yellowshark-ag-rothenburg-lu",
+        "fr": "chef-de-projet-en-automatisation-h-f-100-yellowshark-ag-rothenburg-lu"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -1932,6 +1932,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-automatisierung-m-w-100-rothenburg-lu-yellowshark-ch"
+        ],
+        "en": [
+          "projektleiter-automatisierung-m-w-100-rothenburg-lu-yellowshark-ch"
+        ],
+        "fr": [
           "projektleiter-automatisierung-m-w-100-rothenburg-lu-yellowshark-ch"
         ]
       },
@@ -7612,7 +7618,7 @@
       "slugByLocale": {
         "it": "project-manager-soluzioni-energetiche-80-100-m-f-yellowshark-ag-arbon",
         "en": "project-manager-energy-solutions-80-100-m-f-yellowshark-ag-arbon",
-        "de": "projektleiter-energielosungen-80-100-m-w-arbon-tg-yellowshark-ch",
+        "de": "projektleiter-energielosungen-80-100-m-w-d-yellowshark-ag-arbon",
         "fr": "gestionnaire-de-projet-solutions-energetiques-80-100-h-f-yellowshark-ag-arbon"
       },
       "company": "yellowshark AG",
@@ -7672,7 +7678,7 @@
           "project-manager-energy-solutions-80-100-m-f-yellowshark-ag-arbon-tg"
         ],
         "de": [
-          "projektleiter-energielosungen-80-100-m-w-d-yellowshark-ag-arbon"
+          "projektleiter-energielosungen-80-100-m-w-arbon-tg-yellowshark-ch"
         ],
         "fr": [
           "projektleiter-energielosungen-80-100-m-w-arbon-tg-yellowshark-ch",
@@ -9121,12 +9127,12 @@
     },
     {
       "id": "yellowshark-79c68daae13e",
-      "slug": "automatiker-hydraulik-038-industrielle-automation-m-w-100-basel-bs-yellowshark-ch",
+      "slug": "tecnico-di-automazione-idraulica-e-automazione-industriale-m-f-100-yellowshark-ag-basel-bs",
       "slugByLocale": {
         "de": "automatiker-hydraulik-038-industrielle-automation-m-w-100-basel-bs-yellowshark-ch",
-        "it": "automatiker-hydraulik-038-industrielle-automation-m-w-100-basel-bs-yellowshark-ch",
-        "en": "automatiker-hydraulik-038-industrielle-automation-m-w-100-basel-bs-yellowshark-ch",
-        "fr": "automatiker-hydraulik-038-industrielle-automation-m-w-100-basel-bs-yellowshark-ch"
+        "it": "tecnico-di-automazione-idraulica-e-automazione-industriale-m-f-100-yellowshark-ag-basel-bs",
+        "en": "automation-technician-hydraulics-industrial-automation-m-f-100-yellowshark-ag-basel-bs",
+        "fr": "automaticien-en-hydraulique-et-automatisation-industrielle-h-f-100-yellowshark-ag-basel-bs"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -9192,13 +9198,16 @@
       "firstSeenAt": "2026-10-19T09:54:13.181Z",
       "previousSlugsByLocale": {
         "it": [
-          "automazione-automatica-idraulica-e-industriale-m-f-100-yellowshark-ag-basel-bs"
+          "automazione-automatica-idraulica-e-industriale-m-f-100-yellowshark-ag-basel-bs",
+          "automatiker-hydraulik-038-industrielle-automation-m-w-100-basel-bs-yellowshark-ch"
         ],
         "en": [
-          "automatic-hydraulics-industrial-automation-m-f-100-yellowshark-ag-basel-bs"
+          "automatic-hydraulics-industrial-automation-m-f-100-yellowshark-ag-basel-bs",
+          "automatiker-hydraulik-038-industrielle-automation-m-w-100-basel-bs-yellowshark-ch"
         ],
         "fr": [
-          "hydraulique-automatique-et-automatisation-industrielle-h-f-100-yellowshark-ag-basel-bs"
+          "hydraulique-automatique-et-automatisation-industrielle-h-f-100-yellowshark-ag-basel-bs",
+          "automatiker-hydraulik-038-industrielle-automation-m-w-100-basel-bs-yellowshark-ch"
         ]
       },
       "previousSlugs": [
@@ -32491,7 +32500,7 @@
       "slugByLocale": {
         "it": "zimmermann-m-f-yellowshark-ag-st-gallen",
         "en": "zimmermann-m-w-d-yellowshark-ag-st-gallen",
-        "de": "zimmermann-m-w-st-gallen-sg-yellowshark-ch",
+        "de": "zimmermann-m-w-d-yellowshark-ag-st-gallen",
         "fr": "zimmermann-m-w-d-yellowshark-ag-st-gallen"
       },
       "company": "yellowshark AG",
@@ -32545,7 +32554,7 @@
         ],
         "de": [
           "zimmermann-m-w-yellowshark-ag-st-gallen",
-          "zimmermann-m-w-d-yellowshark-ag-st-gallen"
+          "zimmermann-m-w-st-gallen-sg-yellowshark-ch"
         ],
         "fr": [
           "zimmermann-m-w-st-gallen-sg-yellowshark-ch",
@@ -32556,7 +32565,6 @@
         "zimmermann-m-w-yellowshark-ag-st-gallen",
         "zimmermann-m-w-st-gallen-sg-yellowshark-ch",
         "zimmermann-h-f-yellowshark-ag-st-gallen",
-        "zimmermann-m-w-d-yellowshark-ag-st-gallen",
         "zimmermann-m-f-yellowshark-ag-st-gallen"
       ],
       "firstSeenAt": "2026-09-28T21:58:25.515Z",
@@ -34185,7 +34193,7 @@
       "slugByLocale": {
         "it": "strato-terra-m-f-yellowshark-ag-liestal-bl",
         "en": "ground-layer-m-f-yellowshark-ag-liestal-bl",
-        "de": "bodenleger-m-w-liestal-bl-yellowshark-ch",
+        "de": "bodenleger-m-w-d-yellowshark-ag-liestal",
         "fr": "couche-au-sol-h-f-yellowshark-ag-liestal-bl"
       },
       "company": "yellowshark AG",
@@ -34243,7 +34251,7 @@
         "de": [
           "bodenleger-m-w-liestal-bl-yellowshark-ch-bgu5fl",
           "bodenleger-m-w-liestal-bl-yellowshark-ch-bgtmun",
-          "bodenleger-m-w-d-yellowshark-ag-liestal"
+          "bodenleger-m-w-liestal-bl-yellowshark-ch"
         ],
         "fr": [
           "couche-au-sol-h-f-yellowshark-ag-liestal-bl-165c48",
@@ -34260,8 +34268,7 @@
         "couche-au-sol-h-f-yellowshark-ag-liestal-bl-165c48",
         "couche-au-sol-h-f-yellowshark-ag-liestal-bl-8ba42f",
         "bodenleger-m-w-liestal-bl-yellowshark-ch",
-        "bodenleger-m-w-liestal-bl-yellowshark-ch-bgtmun",
-        "bodenleger-m-w-d-yellowshark-ag-liestal"
+        "bodenleger-m-w-liestal-bl-yellowshark-ch-bgtmun"
       ],
       "firstSeenAt": "2026-09-28T21:58:25.581Z",
       "salaryMin": 62000,
@@ -45088,12 +45095,12 @@
     },
     {
       "id": "yellowshark-d35690d104a4",
-      "slug": "maurer-m-w-bern-be-yellowshark-ch",
+      "slug": "muratore-m-f-yellowshark-ag-bern-be-22b4ac",
       "slugByLocale": {
         "de": "maurer-m-w-bern-be-yellowshark-ch",
         "fr": "mason-h-f-yellowshark-ag-bern",
-        "it": "maurer-m-w-bern-be-yellowshark-ch",
-        "en": "maurer-m-w-bern-be-yellowshark-ch"
+        "it": "muratore-m-f-yellowshark-ag-bern-be-22b4ac",
+        "en": "bricklayer-m-f-yellowshark-ag-bern-be-22b4ac"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -45161,11 +45168,13 @@
         "it": [
           "mason-m-f-yellowshark-ag-bern-063c84c6de",
           "mason-m-f-yellowshark-ag-bern",
-          "muratore-m-f-yellowshark-ag-bern-be"
+          "muratore-m-f-yellowshark-ag-bern-be",
+          "maurer-m-w-bern-be-yellowshark-ch"
         ],
         "en": [
           "mason-m-f-yellowshark-ag-bern",
-          "bricklayer-m-f-yellowshark-ag-bern-be"
+          "bricklayer-m-f-yellowshark-ag-bern-be",
+          "maurer-m-w-bern-be-yellowshark-ch"
         ],
         "de": [
           "maurer-m-w-yellowshark-ag-bern"
@@ -46294,7 +46303,7 @@
     },
     {
       "id": "yellowshark-4d6c7f8de415",
-      "slug": "carpenter-m-f-yellowshark-ag-chur-036b19c9bf",
+      "slug": "carpenter-m-f-yellowshark-ag-chur",
       "slugByLocale": {
         "it": "carpenter-m-f-yellowshark-ag-chur",
         "en": "carpenter-m-f-yellowshark-ag-chur-gr-bhxqn7",
@@ -46354,7 +46363,8 @@
         "schreiner-monteur-m-w-chur-gr-yellowshark-ch-bgtleu",
         "charpentier-h-f-yellowshark-ag-chur-gr-141b18",
         "menuisier-monteur-h-f-yellowshark-ag-chur-gr",
-        "charpentier-h-f-yellowshark-ag-chur-gr-8e5158"
+        "charpentier-h-f-yellowshark-ag-chur-gr-8e5158",
+        "carpenter-m-f-yellowshark-ag-chur-036b19c9bf"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -46362,7 +46372,8 @@
           "carpenter-m-f-yellowshark-ag-chur-gr-fa230d",
           "carpenter-m-f-yellowshark-ag-chur-gr-141b18",
           "falegname-montatore-m-f-yellowshark-ag-chur-gr",
-          "carpenter-m-f-yellowshark-ag-chur-gr-8e5158"
+          "carpenter-m-f-yellowshark-ag-chur-gr-8e5158",
+          "carpenter-m-f-yellowshark-ag-chur-036b19c9bf"
         ],
         "en": [
           "schreiner-monteur-m-w-chur-gr-yellowshark-ch",
@@ -52951,7 +52962,7 @@
       "slugByLocale": {
         "it": "operatore-di-gru-m-f-yellowshark-ag-sarnen",
         "en": "crane-operator-m-f-yellowshark-ag-sarnen",
-        "de": "kranfuhrer-unterdrehkran-m-w-sarnen-ow-yellowshark-ch",
+        "de": "kranfuhrer-unterdrehkran-m-w-d-yellowshark-ag-sarnen",
         "fr": "operateur-de-grue-h-f-yellowshark-ag-sarnen"
       },
       "company": "yellowshark AG",
@@ -53011,7 +53022,7 @@
           "kranfuhrer-unterdrehkran-m-w-d-yellowshark-ag-sarnen"
         ],
         "de": [
-          "kranfuhrer-unterdrehkran-m-w-d-yellowshark-ag-sarnen"
+          "kranfuhrer-unterdrehkran-m-w-sarnen-ow-yellowshark-ch"
         ],
         "fr": [
           "kranfuhrer-unterdrehkran-m-w-d-yellowshark-ag-sarnen"
@@ -55052,7 +55063,7 @@
     },
     {
       "id": "yellowshark-5901f24a2b60",
-      "slug": "gartner-neuanlagen-m-w-yellowshark-ag-zurich-c86a188ddf",
+      "slug": "giardiniere-nuovi-impianti-m-f-yellowshark-ag-zurich-zh",
       "slugByLocale": {
         "de": "gartner-neuanlagen-m-w-zurich-zh-yellowshark-ch",
         "it": "giardiniere-nuovi-impianti-m-f-yellowshark-ag-zurich-zh",
@@ -55107,7 +55118,8 @@
         "it": [
           "gartner-neuanlagen-m-w-zurich-zh-yellowshark-ch",
           "giardini-nuovi-m-f-yellowshark-ag-zurich-zh",
-          "giardini-nuovi-m-f-yellowshark-ag-zurich-d9f2e030af"
+          "giardini-nuovi-m-f-yellowshark-ag-zurich-d9f2e030af",
+          "gartner-neuanlagen-m-w-yellowshark-ag-zurich-c86a188ddf"
         ],
         "en": [
           "gardeners-new-m-f-yellowshark-ag-zurich-zh"
@@ -55125,7 +55137,8 @@
         "gardeners-new-m-f-yellowshark-ag-zurich-zh",
         "jardiniers-nouveau-m-w-d-yellowshark-ag-zurich",
         "jardiniers-nouveau-h-f-yellowshark-ag-zurich-zh",
-        "jardinier-nouvelles-installations-h-f-yellowshark-ag-zurich-zh"
+        "jardinier-nouvelles-installations-h-f-yellowshark-ag-zurich-zh",
+        "gartner-neuanlagen-m-w-yellowshark-ag-zurich-c86a188ddf"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -55482,7 +55495,7 @@
       "slugByLocale": {
         "it": "roofing-piano-tetto-ripido-m-f-yellowshark-ag-bern-be",
         "en": "roofing-flat-steep-roof-m-f-yellowshark-ag-bern-be",
-        "de": "dachdecker-flach-steildach-m-w-bern-be-yellowshark-ch",
+        "de": "dachdecker-flach-steildach-m-w-d-yellowshark-ag-bern",
         "fr": "toit-plat-toit-escarpe-h-f-yellowshark-ag-bern-be"
       },
       "company": "yellowshark AG",
@@ -55533,8 +55546,7 @@
         "roofing-flat-steep-roof-m-f-yellowshark-ag-bern-be-d696a2",
         "roofing-flat-steep-roof-m-f-yellowshark-ag-bern",
         "toit-plat-toit-escarpe-h-f-yellowshark-ag-bern-be-d696a2",
-        "toit-plat-toit-escarpe-h-f-yellowshark-ag-bern",
-        "dachdecker-flach-steildach-m-w-d-yellowshark-ag-bern"
+        "toit-plat-toit-escarpe-h-f-yellowshark-ag-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -55548,7 +55560,7 @@
           "roofing-flat-steep-roof-m-f-yellowshark-ag-bern"
         ],
         "de": [
-          "dachdecker-flach-steildach-m-w-d-yellowshark-ag-bern"
+          "dachdecker-flach-steildach-m-w-bern-be-yellowshark-ch"
         ],
         "fr": [
           "dachdecker-flach-steildach-m-w-bern-be-yellowshark-ch",
@@ -59055,7 +59067,7 @@
     },
     {
       "id": "yellowshark-da0d0ee7be92",
-      "slug": "shell-m-f-yellowshark-ag-chur-3339c66260",
+      "slug": "shell-m-f-yellowshark-ag-chur-gr",
       "slugByLocale": {
         "de": "schaler-m-w-chur-gr-yellowshark-ch",
         "fr": "shell-h-f-yellowshark-ag-chur",
@@ -59107,7 +59119,8 @@
         "it": [
           "schaler-m-w-chur-gr-yellowshark-ch",
           "shell-m-f-yellowshark-ag-chur",
-          "shell-m-f-yellowshark-ag-chur-a96fe40bc7"
+          "shell-m-f-yellowshark-ag-chur-a96fe40bc7",
+          "shell-m-f-yellowshark-ag-chur-3339c66260"
         ],
         "en": [
           "schaler-m-w-chur-gr-yellowshark-ch",
@@ -59126,7 +59139,8 @@
         "shell-m-f-yellowshark-ag-chur-a96fe40bc7",
         "shell-m-f-yellowshark-ag-chur-gr",
         "schaler-m-w-yellowshark-ag-chur",
-        "shell-h-f-yellowshark-ag-chur-gr"
+        "shell-h-f-yellowshark-ag-chur-gr",
+        "shell-m-f-yellowshark-ag-chur-3339c66260"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -67556,12 +67570,12 @@
     },
     {
       "id": "yellowshark-8b4d5c6a9b48",
-      "slug": "testingenieur-entwicklung-038-systemtechnik-mechatronik-80-100-m-w-niedergosgen-so",
+      "slug": "ingegnere-di-collaudo-sviluppo-e-ingegneria-dei-sistemi-meccatronica-80-100-m-f-yellowshark-ag-niedergosgen-so",
       "slugByLocale": {
         "de": "testingenieur-entwicklung-038-systemtechnik-mechatronik-80-100-m-w-niedergosgen-so",
-        "it": "testingenieur-entwicklung-038-systemtechnik-mechatronik-80-100-m-w-niedergosgen-so",
-        "en": "testingenieur-entwicklung-038-systemtechnik-mechatronik-80-100-m-w-niedergosgen-so",
-        "fr": "testingenieur-entwicklung-038-systemtechnik-mechatronik-80-100-m-w-niedergosgen-so"
+        "it": "ingegnere-di-collaudo-sviluppo-e-ingegneria-dei-sistemi-meccatronica-80-100-m-f-yellowshark-ag-niedergosgen-so",
+        "en": "test-engineer-for-development-systems-engineering-mechatronics-80-100-m-f-yellowshark-ag-niedergosgen-so",
+        "fr": "ingenieur-d-essais-developpement-et-ingenierie-des-systemes-mecatronique-80-100-h-f-yellowshark-ag-niedergosgen-so"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -67624,7 +67638,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T23:20:41.502Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:20:41.502Z"
+      "firstSeenAt": "2026-12-18T23:20:41.502Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "testingenieur-entwicklung-038-systemtechnik-mechatronik-80-100-m-w-niedergosgen-so"
+        ],
+        "en": [
+          "testingenieur-entwicklung-038-systemtechnik-mechatronik-80-100-m-w-niedergosgen-so"
+        ],
+        "fr": [
+          "testingenieur-entwicklung-038-systemtechnik-mechatronik-80-100-m-w-niedergosgen-so"
+        ]
+      }
     },
     {
       "id": "yellowshark-434c5e9ad058",
@@ -69682,7 +69707,7 @@
       "slugByLocale": {
         "it": "intonacatore-m-f-yellowshark-ag-zug-zg",
         "en": "plasterer-m-f-yellowshark-ag-zug-zg",
-        "de": "gipser-m-w-zug-zg-yellowshark-ch",
+        "de": "gipser-m-w-d-yellowshark-ag-zug",
         "fr": "platrier-h-f-yellowshark-ag-zug-zg"
       },
       "company": "yellowshark AG",
@@ -69728,7 +69753,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gipser-m-w-d-yellowshark-ag-zug"
+          "gipser-m-w-zug-zg-yellowshark-ch"
         ],
         "it": [
           "gipser-m-w-zug-zg-yellowshark-ch"
@@ -69741,8 +69766,7 @@
         ]
       },
       "previousSlugs": [
-        "gipser-m-w-zug-zg-yellowshark-ch",
-        "gipser-m-w-d-yellowshark-ag-zug"
+        "gipser-m-w-zug-zg-yellowshark-ch"
       ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-28T21:58:25.441Z",
@@ -69928,12 +69952,12 @@
     },
     {
       "id": "yellowshark-ce68634feb02",
-      "slug": "technischer-einkaufer-m-w-80-100-baden-ag-yellowshark-ch",
+      "slug": "acquirente-tecnico-m-f-80-100-yellowshark-ag-baden-ag",
       "slugByLocale": {
         "de": "technischer-einkaufer-m-w-80-100-baden-ag-yellowshark-ch",
-        "it": "technischer-einkaufer-m-w-80-100-baden-ag-yellowshark-ch",
-        "en": "technischer-einkaufer-m-w-80-100-baden-ag-yellowshark-ch",
-        "fr": "technischer-einkaufer-m-w-80-100-baden-ag-yellowshark-ch"
+        "it": "acquirente-tecnico-m-f-80-100-yellowshark-ag-baden-ag",
+        "en": "technical-buyer-m-f-80-100-yellowshark-ag-baden-ag",
+        "fr": "acheteur-technique-h-f-80-100-yellowshark-ag-baden-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69996,16 +70020,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:20:41.451Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:20:41.451Z"
+      "firstSeenAt": "2026-12-18T23:20:41.451Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technischer-einkaufer-m-w-80-100-baden-ag-yellowshark-ch"
+        ],
+        "en": [
+          "technischer-einkaufer-m-w-80-100-baden-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "technischer-einkaufer-m-w-80-100-baden-ag-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-5c771b3a2f9b",
-      "slug": "technischer-einkaufer-m-w-80-100-zurich-zh-yellowshark-ch",
+      "slug": "acquirente-tecnico-m-f-80-100-yellowshark-ag-zurich-zh",
       "slugByLocale": {
         "de": "technischer-einkaufer-m-w-80-100-zurich-zh-yellowshark-ch",
-        "it": "technischer-einkaufer-m-w-80-100-zurich-zh-yellowshark-ch",
-        "en": "technischer-einkaufer-m-w-80-100-zurich-zh-yellowshark-ch",
-        "fr": "technischer-einkaufer-m-w-80-100-zurich-zh-yellowshark-ch"
+        "it": "acquirente-tecnico-m-f-80-100-yellowshark-ag-zurich-zh",
+        "en": "technical-buyer-m-f-80-100-yellowshark-ag-zurich-zh",
+        "fr": "acheteur-technique-h-f-80-100-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70068,7 +70103,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:20:41.449Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:20:41.449Z"
+      "firstSeenAt": "2026-12-18T23:20:41.449Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technischer-einkaufer-m-w-80-100-zurich-zh-yellowshark-ch"
+        ],
+        "en": [
+          "technischer-einkaufer-m-w-80-100-zurich-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "technischer-einkaufer-m-w-80-100-zurich-zh-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-74839349309c",
@@ -70144,12 +70190,12 @@
     },
     {
       "id": "yellowshark-bcc3847c55f6",
-      "slug": "schreiner-m-w-aarau-ag-yellowshark-ch",
+      "slug": "falegname-m-f-yellowshark-ag-aarau-ag",
       "slugByLocale": {
         "de": "schreiner-m-w-aarau-ag-yellowshark-ch",
-        "it": "schreiner-m-w-aarau-ag-yellowshark-ch",
-        "en": "schreiner-m-w-aarau-ag-yellowshark-ch",
-        "fr": "schreiner-m-w-aarau-ag-yellowshark-ch"
+        "it": "falegname-m-f-yellowshark-ag-aarau-ag",
+        "en": "carpenter-m-f-yellowshark-ag-aarau-ag",
+        "fr": "menuisier-h-f-yellowshark-ag-aarau-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70212,16 +70258,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:20:41.446Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:20:41.446Z"
+      "firstSeenAt": "2026-12-18T23:20:41.446Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreiner-m-w-aarau-ag-yellowshark-ch"
+        ],
+        "en": [
+          "schreiner-m-w-aarau-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "schreiner-m-w-aarau-ag-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-04fad48d0dfc",
-      "slug": "projektingenieur-elektrotechnik-80-100-m-w-pratteln-bl-yellowshark-ch",
+      "slug": "ingegnere-di-progetto-in-ingegneria-elettrica-80-100-m-f-yellowshark-ag-pratteln-bl",
       "slugByLocale": {
         "de": "projektingenieur-elektrotechnik-80-100-m-w-pratteln-bl-yellowshark-ch",
-        "it": "projektingenieur-elektrotechnik-80-100-m-w-pratteln-bl-yellowshark-ch",
-        "en": "projektingenieur-elektrotechnik-80-100-m-w-pratteln-bl-yellowshark-ch",
-        "fr": "projektingenieur-elektrotechnik-80-100-m-w-pratteln-bl-yellowshark-ch"
+        "it": "ingegnere-di-progetto-in-ingegneria-elettrica-80-100-m-f-yellowshark-ag-pratteln-bl",
+        "en": "electrical-engineering-project-engineer-80-100-m-f-yellowshark-ag-pratteln-bl",
+        "fr": "ingenieur-d-etudes-en-genie-electrique-80-100-h-f-yellowshark-ag-pratteln-bl"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70284,7 +70341,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:20:41.444Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:20:41.444Z"
+      "firstSeenAt": "2026-12-18T23:20:41.444Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "projektingenieur-elektrotechnik-80-100-m-w-pratteln-bl-yellowshark-ch"
+        ],
+        "en": [
+          "projektingenieur-elektrotechnik-80-100-m-w-pratteln-bl-yellowshark-ch"
+        ],
+        "fr": [
+          "projektingenieur-elektrotechnik-80-100-m-w-pratteln-bl-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-a457683d7fe5",
@@ -70292,8 +70360,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-servicedesk-80-100-winterthur-zh-yellowshark-ch",
         "it": "collaboratore-trice-in-servicedesk-80-100-yellowshark-ag-winterthur",
-        "en": "mitarbeiter-in-servicedesk-80-100-winterthur-zh-yellowshark-ch",
-        "fr": "mitarbeiter-in-servicedesk-80-100-winterthur-zh-yellowshark-ch"
+        "en": "service-desk-employee-80-100-yellowshark-ag-winterthur-zh",
+        "fr": "employe-e-au-service-d-assistance-80-100-yellowshark-ag-winterthur-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70342,6 +70410,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-servicedesk-80-100-winterthur-zh-yellowshark-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-servicedesk-80-100-winterthur-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-servicedesk-80-100-winterthur-zh-yellowshark-ch"
         ]
       },
       "previousSlugs": [
@@ -70368,12 +70442,12 @@
     },
     {
       "id": "yellowshark-9e66fb3c3ac2",
-      "slug": "it-system-administrator-8211-m365-m-w-80-100-baar-zg-yellowshark-ch",
+      "slug": "amministratore-di-sistemi-it-m365-m-f-80-100-yellowshark-ag-baar-zg",
       "slugByLocale": {
         "de": "it-system-administrator-8211-m365-m-w-80-100-baar-zg-yellowshark-ch",
-        "it": "it-system-administrator-8211-m365-m-w-80-100-baar-zg-yellowshark-ch",
+        "it": "amministratore-di-sistemi-it-m365-m-f-80-100-yellowshark-ag-baar-zg",
         "en": "it-system-administrator-8211-m365-m-w-80-100-baar-zg-yellowshark-ch",
-        "fr": "it-system-administrator-8211-m365-m-w-80-100-baar-zg-yellowshark-ch"
+        "fr": "administrateur-systeme-informatique-m365-h-f-80-100-yellowshark-ag-baar-zg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70450,7 +70524,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-17T23:20:41.437Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:20:41.437Z"
+      "firstSeenAt": "2026-12-18T23:20:41.437Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-system-administrator-8211-m365-m-w-80-100-baar-zg-yellowshark-ch"
+        ],
+        "fr": [
+          "it-system-administrator-8211-m365-m-w-80-100-baar-zg-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-a4d49029676a",
@@ -70537,12 +70619,12 @@
     },
     {
       "id": "yellowshark-ebe20c23f2c4",
-      "slug": "automatiker-instandhaltung-038-steuerungstechnik-80-100-m-w-riehen-bs-yellowshark-ch",
+      "slug": "elettrotecnico-manutenzione-e-tecnica-di-controllo-80-100-m-f-yellowshark-ag-riehen-bs",
       "slugByLocale": {
         "de": "automatiker-instandhaltung-038-steuerungstechnik-80-100-m-w-riehen-bs-yellowshark-ch",
-        "it": "automatiker-instandhaltung-038-steuerungstechnik-80-100-m-w-riehen-bs-yellowshark-ch",
-        "en": "automatiker-instandhaltung-038-steuerungstechnik-80-100-m-w-riehen-bs-yellowshark-ch",
-        "fr": "automatiker-instandhaltung-038-steuerungstechnik-80-100-m-w-riehen-bs-yellowshark-ch"
+        "it": "elettrotecnico-manutenzione-e-tecnica-di-controllo-80-100-m-f-yellowshark-ag-riehen-bs",
+        "en": "automation-engineer-maintenance-control-technology-80-100-m-f-yellowshark-ag-riehen-bs",
+        "fr": "automaticien-maintenance-et-technique-de-commande-80-100-h-f-yellowshark-ag-riehen-bs"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70605,7 +70687,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:20:41.429Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:20:41.429Z"
+      "firstSeenAt": "2026-12-18T23:20:41.429Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automatiker-instandhaltung-038-steuerungstechnik-80-100-m-w-riehen-bs-yellowshark-ch"
+        ],
+        "en": [
+          "automatiker-instandhaltung-038-steuerungstechnik-80-100-m-w-riehen-bs-yellowshark-ch"
+        ],
+        "fr": [
+          "automatiker-instandhaltung-038-steuerungstechnik-80-100-m-w-riehen-bs-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-eb994bf8092e",
@@ -71804,9 +71897,9 @@
     },
     {
       "id": "yellowshark-847c5e8d5c94",
-      "slug": "shell-m-f-yellowshark-ag-chur-a96fe40bc7",
+      "slug": "shell-m-f-yellowshark-ag-chur-gr",
       "slugByLocale": {
-        "it": "shell-m-f-yellowshark-ag-chur-a96fe40bc7",
+        "it": "shell-m-f-yellowshark-ag-chur-gr",
         "en": "shell-m-f-yellowshark-ag-chur-gr",
         "de": "schaler-m-w-chur-gr-yellowshark-ch",
         "fr": "shell-h-f-yellowshark-ag-chur-gr"
@@ -71857,13 +71950,13 @@
         "shell-m-f-yellowshark-ag-chur",
         "schaler-m-w-yellowshark-ag-chur",
         "shell-h-f-yellowshark-ag-chur",
-        "shell-m-f-yellowshark-ag-chur-gr"
+        "shell-m-f-yellowshark-ag-chur-a96fe40bc7"
       ],
       "previousSlugsByLocale": {
         "it": [
           "schaler-m-w-chur-gr-yellowshark-ch",
           "shell-m-f-yellowshark-ag-chur",
-          "shell-m-f-yellowshark-ag-chur-gr"
+          "shell-m-f-yellowshark-ag-chur-a96fe40bc7"
         ],
         "en": [
           "schaler-m-w-chur-gr-yellowshark-ch",
@@ -72541,9 +72634,9 @@
     },
     {
       "id": "yellowshark-6c8d3da2cd8d",
-      "slug": "giardini-nuovi-m-f-yellowshark-ag-zurich-d9f2e030af",
+      "slug": "giardiniere-nuovi-impianti-m-f-yellowshark-ag-zurich-zh",
       "slugByLocale": {
-        "it": "giardini-nuovi-m-f-yellowshark-ag-zurich-d9f2e030af",
+        "it": "giardiniere-nuovi-impianti-m-f-yellowshark-ag-zurich-zh",
         "en": "gardener-new-plants-m-f-yellowshark-ag-zurich-zh",
         "de": "gartner-neuanlagen-m-w-zurich-zh-yellowshark-ch",
         "fr": "jardinier-nouvelles-installations-h-f-yellowshark-ag-zurich-zh"
@@ -72595,13 +72688,15 @@
         "gardeners-new-m-f-yellowshark-ag-zurich-zh",
         "jardiniers-nouveau-m-w-d-yellowshark-ag-zurich",
         "jardiniers-nouveau-h-f-yellowshark-ag-zurich-zh",
-        "giardiniere-nuovi-impianti-m-f-yellowshark-ag-zurich-zh"
+        "giardiniere-nuovi-impianti-m-f-yellowshark-ag-zurich-zh",
+        "giardini-nuovi-m-f-yellowshark-ag-zurich-d9f2e030af"
       ],
       "previousSlugsByLocale": {
         "it": [
           "gartner-neuanlagen-m-w-zurich-zh-yellowshark-ch",
           "giardini-nuovi-m-f-yellowshark-ag-zurich-zh",
-          "giardiniere-nuovi-impianti-m-f-yellowshark-ag-zurich-zh"
+          "giardiniere-nuovi-impianti-m-f-yellowshark-ag-zurich-zh",
+          "giardini-nuovi-m-f-yellowshark-ag-zurich-d9f2e030af"
         ],
         "en": [
           "gardeners-new-m-f-yellowshark-ag-zurich-zh"

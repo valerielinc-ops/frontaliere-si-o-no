@@ -3177,10 +3177,10 @@
     },
     {
       "id": "hfr-hopital-fribourgeois-6c3646dd485c",
-      "slug": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2",
+      "slug": "segretario-a-medico-a-hopital-fribourgeois-hfr-fribourg-switzerland",
       "slugByLocale": {
         "fr": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg",
-        "it": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2",
+        "it": "segretario-a-medico-a-hopital-fribourgeois-hfr-fribourg-switzerland",
         "en": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2",
         "de": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
       },
@@ -3247,7 +3247,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:04:07.220Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-12T09:58:00.862Z"
+      "firstSeenAt": "2026-11-12T09:58:00.862Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
+        ]
+      }
     },
     {
       "id": "hfr-hopital-fribourgeois-f31a2a143185",

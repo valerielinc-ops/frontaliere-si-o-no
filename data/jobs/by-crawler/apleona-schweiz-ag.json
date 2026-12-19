@@ -205,12 +205,12 @@
     },
     {
       "id": "apleona-schweiz-ag-02063082648e",
-      "slug": "leiter-baumanagement-m-w-d-apleona-schweiz-ag-wallisellen",
+      "slug": "responsabile-della-direzione-lavori-m-f-d-apleona-schweiz-ag-wallisellen",
       "slugByLocale": {
         "de": "leiter-baumanagement-m-w-d-apleona-schweiz-ag-wallisellen",
-        "it": "leiter-baumanagement-m-w-d-apleona-schweiz-ag-wallisellen",
-        "en": "leiter-baumanagement-m-w-d-apleona-schweiz-ag-wallisellen",
-        "fr": "leiter-baumanagement-m-w-d-apleona-schweiz-ag-wallisellen"
+        "it": "responsabile-della-direzione-lavori-m-f-d-apleona-schweiz-ag-wallisellen",
+        "en": "head-of-construction-management-m-f-d-apleona-schweiz-ag-wallisellen",
+        "fr": "responsable-de-la-gestion-de-la-construction-h-f-d-apleona-schweiz-ag-wallisellen"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -273,16 +273,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:43:59.446Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:43:59.446Z"
+      "firstSeenAt": "2026-12-18T23:43:59.446Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leiter-baumanagement-m-w-d-apleona-schweiz-ag-wallisellen"
+        ],
+        "en": [
+          "leiter-baumanagement-m-w-d-apleona-schweiz-ag-wallisellen"
+        ],
+        "fr": [
+          "leiter-baumanagement-m-w-d-apleona-schweiz-ag-wallisellen"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-29480b8a16ad",
-      "slug": "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-root",
+      "slug": "amministratore-immobiliare-m-f-d-apleona-schweiz-ag-root",
       "slugByLocale": {
         "de": "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-root",
-        "it": "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-root",
-        "en": "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-root",
-        "fr": "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-root"
+        "it": "amministratore-immobiliare-m-f-d-apleona-schweiz-ag-root",
+        "en": "property-manager-m-f-d-apleona-schweiz-ag-root",
+        "fr": "gestionnaire-immobilier-h-f-d-apleona-schweiz-ag-root"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -345,14 +356,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T23:43:59.142Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-25T10:06:15.264Z"
+      "firstSeenAt": "2026-08-25T10:06:15.264Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-root"
+        ],
+        "en": [
+          "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-root"
+        ],
+        "fr": [
+          "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-root"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-bc2c3f392dcf",
-      "slug": "sachbearbeiter-immobilienbewirtschaftung-wohnen-gewerbe-m-w-d-apleona-schweiz-ag-root",
+      "slug": "impiegato-a-nella-gestione-immobiliare-residenziale-commerciale-m-f-d-apleona-schweiz-ag-root",
       "slugByLocale": {
         "de": "sachbearbeiter-immobilienbewirtschaftung-wohnen-gewerbe-m-w-d-apleona-schweiz-ag-root",
-        "it": "sachbearbeiter-immobilienbewirtschaftung-wohnen-gewerbe-m-w-d-apleona-schweiz-ag-root",
+        "it": "impiegato-a-nella-gestione-immobiliare-residenziale-commerciale-m-f-d-apleona-schweiz-ag-root",
         "en": "sachbearbeiter-immobilienbewirtschaftung-wohnen-gewerbe-m-w-d-apleona-schweiz-ag-root",
         "fr": "sachbearbeiter-immobilienbewirtschaftung-wohnen-gewerbe-m-w-d-apleona-schweiz-ag-root"
       },
@@ -417,16 +439,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T23:43:58.839Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-11T09:38:45.114Z"
+      "firstSeenAt": "2026-11-11T09:38:45.114Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-immobilienbewirtschaftung-wohnen-gewerbe-m-w-d-apleona-schweiz-ag-root"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-81614c339766",
-      "slug": "servicetechniker-sanitar-m-w-d-apleona-schweiz-ag-bischofszell",
+      "slug": "tecnico-di-assistenza-impianti-sanitari-m-f-d-apleona-schweiz-ag-bischofszell",
       "slugByLocale": {
         "de": "servicetechniker-sanitar-m-w-d-apleona-schweiz-ag-bischofszell",
-        "it": "servicetechniker-sanitar-m-w-d-apleona-schweiz-ag-bischofszell",
-        "en": "servicetechniker-sanitar-m-w-d-apleona-schweiz-ag-bischofszell",
-        "fr": "servicetechniker-sanitar-m-w-d-apleona-schweiz-ag-bischofszell"
+        "it": "tecnico-di-assistenza-impianti-sanitari-m-f-d-apleona-schweiz-ag-bischofszell",
+        "en": "plumbing-service-technician-m-f-d-apleona-schweiz-ag-bischofszell",
+        "fr": "technicien-de-maintenance-sanitaire-h-f-d-apleona-schweiz-ag-bischofszell"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -489,16 +516,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:43:58.537Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:43:58.537Z"
+      "firstSeenAt": "2026-12-18T23:43:58.537Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "servicetechniker-sanitar-m-w-d-apleona-schweiz-ag-bischofszell"
+        ],
+        "en": [
+          "servicetechniker-sanitar-m-w-d-apleona-schweiz-ag-bischofszell"
+        ],
+        "fr": [
+          "servicetechniker-sanitar-m-w-d-apleona-schweiz-ag-bischofszell"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-7798005404b9",
-      "slug": "senior-immobilienbewirtschafter-mit-fokus-gewerbe-m-w-d-apleona-schweiz-ag-wallisellen",
+      "slug": "amministratore-immobiliare-senior-con-focus-sul-settore-commerciale-m-f-d-apleona-schweiz-ag-wallisellen",
       "slugByLocale": {
         "de": "senior-immobilienbewirtschafter-mit-fokus-gewerbe-m-w-d-apleona-schweiz-ag-wallisellen",
-        "it": "senior-immobilienbewirtschafter-mit-fokus-gewerbe-m-w-d-apleona-schweiz-ag-wallisellen",
-        "en": "senior-immobilienbewirtschafter-mit-fokus-gewerbe-m-w-d-apleona-schweiz-ag-wallisellen",
-        "fr": "senior-immobilienbewirtschafter-mit-fokus-gewerbe-m-w-d-apleona-schweiz-ag-wallisellen"
+        "it": "amministratore-immobiliare-senior-con-focus-sul-settore-commerciale-m-f-d-apleona-schweiz-ag-wallisellen",
+        "en": "senior-property-manager-with-a-focus-on-commercial-properties-m-f-d-apleona-schweiz-ag-wallisellen",
+        "fr": "gestionnaire-immobilier-senior-specialise-dans-l-immobilier-commercial-h-f-d-apleona-schweiz-ag-wallisellen"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -561,7 +599,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:43:58.225Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:43:58.225Z"
+      "firstSeenAt": "2026-12-18T23:43:58.225Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-immobilienbewirtschafter-mit-fokus-gewerbe-m-w-d-apleona-schweiz-ag-wallisellen"
+        ],
+        "en": [
+          "senior-immobilienbewirtschafter-mit-fokus-gewerbe-m-w-d-apleona-schweiz-ag-wallisellen"
+        ],
+        "fr": [
+          "senior-immobilienbewirtschafter-mit-fokus-gewerbe-m-w-d-apleona-schweiz-ag-wallisellen"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-03edf43443ca",
@@ -642,7 +691,7 @@
         "de": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-altstetten",
         "it": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-altstetten",
         "en": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-altstetten",
-        "fr": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-altstetten"
+        "fr": "responsable-des-services-de-reception-h-f-d-apleona-schweiz-ag-altstetten"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -705,7 +754,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:43:57.602Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:43:57.602Z"
+      "firstSeenAt": "2026-12-18T23:43:57.602Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-altstetten"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-d7625ba423e4",
@@ -714,7 +768,7 @@
         "de": "technischer-property-manager-m-w-d-apleona-schweiz-ag-wallisellen",
         "it": "technischer-property-manager-m-w-d-apleona-schweiz-ag-wallisellen",
         "en": "technischer-property-manager-m-w-d-apleona-schweiz-ag-wallisellen",
-        "fr": "technischer-property-manager-m-w-d-apleona-schweiz-ag-wallisellen"
+        "fr": "gestionnaire-technique-de-biens-immobiliers-h-f-d-apleona-schweiz-ag-wallisellen"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -777,7 +831,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:43:57.294Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:43:57.294Z"
+      "firstSeenAt": "2026-12-18T23:43:57.294Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "technischer-property-manager-m-w-d-apleona-schweiz-ag-wallisellen"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-dc2785fc5302",

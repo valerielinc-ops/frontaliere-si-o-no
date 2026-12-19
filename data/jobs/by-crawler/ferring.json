@@ -155,7 +155,7 @@
       "slugByLocale": {
         "en": "manufacturing-cost-inventory-financial-analyst-ferring-ch",
         "it": "manufacturing-cost-inventory-financial-analyst-ferring-ch",
-        "de": "manufacturing-cost-inventory-financial-analyst-ferring-ch",
+        "de": "finanzanalyst-fur-fertigungskosten-und-bestande-ferring-pharmaceuticals-saint-prex",
         "fr": "manufacturing-cost-inventory-financial-analyst-ferring-ch"
       },
       "company": "Ferring Pharmaceuticals",
@@ -220,16 +220,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T23:02:42.080Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:02:42.080Z"
+      "firstSeenAt": "2026-12-18T23:02:42.080Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "manufacturing-cost-inventory-financial-analyst-ferring-ch"
+        ]
+      }
     },
     {
       "id": "ferring-4f4e0a0e2838",
-      "slug": "vice-president-uro-oncology-therapeutic-area-head-ferring-ch",
+      "slug": "vicepresidente-responsabile-dell-area-terapeutica-di-uro-oncologia-ferring-pharmaceuticals-saint-prex",
       "slugByLocale": {
         "en": "vice-president-uro-oncology-therapeutic-area-head-ferring-ch",
-        "it": "vice-president-uro-oncology-therapeutic-area-head-ferring-ch",
-        "de": "vice-president-uro-oncology-therapeutic-area-head-ferring-ch",
-        "fr": "vice-president-uro-oncology-therapeutic-area-head-ferring-ch"
+        "it": "vicepresidente-responsabile-dell-area-terapeutica-di-uro-oncologia-ferring-pharmaceuticals-saint-prex",
+        "de": "vizeprasident-leiter-des-therapiegebiets-uro-onkologie-ferring-pharmaceuticals-saint-prex",
+        "fr": "vice-president-responsable-du-domaine-therapeutique-en-uro-oncologie-ferring-pharmaceuticals-saint-prex"
       },
       "company": "Ferring Pharmaceuticals",
       "companyKey": "ferring",
@@ -293,7 +298,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:02:41.691Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:02:41.691Z"
+      "firstSeenAt": "2026-12-18T23:02:41.691Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "vice-president-uro-oncology-therapeutic-area-head-ferring-ch"
+        ],
+        "de": [
+          "vice-president-uro-oncology-therapeutic-area-head-ferring-ch"
+        ],
+        "fr": [
+          "vice-president-uro-oncology-therapeutic-area-head-ferring-ch"
+        ]
+      }
     },
     {
       "id": "ferring-e1d09f191412",
@@ -302,7 +318,7 @@
         "en": "eucan-business-controller-ferring-ch",
         "it": "eucan-business-controller-ferring-ch",
         "de": "eucan-business-controller-ferring-ch",
-        "fr": "eucan-business-controller-ferring-ch"
+        "fr": "controleur-de-gestion-eucan-ferring-pharmaceuticals-saint-prex"
       },
       "company": "Ferring Pharmaceuticals",
       "companyKey": "ferring",
@@ -366,7 +382,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:02:41.305Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:02:41.305Z"
+      "firstSeenAt": "2026-12-18T23:02:41.305Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "eucan-business-controller-ferring-ch"
+        ]
+      }
     }
   ]
 }

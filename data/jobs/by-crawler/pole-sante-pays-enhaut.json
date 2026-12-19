@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "pole-sante-pays-enhaut-ec569f7a006c",
-      "slug": "responsable-facturation-cdi-80-100-pole-sante-pays-enhaut-chateau-d-oex",
+      "slug": "responsabile-fatturazione-contratto-a-tempo-indeterminato-80-100-pole-sante-pays-d-enhaut-chateau-d-oex",
       "slugByLocale": {
         "fr": "responsable-facturation-cdi-80-100-pole-sante-pays-enhaut-chateau-d-oex",
-        "it": "responsable-facturation-cdi-80-100-pole-sante-pays-enhaut-chateau-d-oex",
-        "en": "responsable-facturation-cdi-80-100-pole-sante-pays-enhaut-chateau-d-oex",
-        "de": "responsable-facturation-cdi-80-100-pole-sante-pays-enhaut-chateau-d-oex"
+        "it": "responsabile-fatturazione-contratto-a-tempo-indeterminato-80-100-pole-sante-pays-d-enhaut-chateau-d-oex",
+        "en": "invoicing-manager-permanent-contract-80-100-pole-sante-pays-d-enhaut-chateau-d-oex",
+        "de": "rechnungsleiter-in-festanstellung-80-100-pole-sante-pays-d-enhaut-chateau-d-oex"
       },
       "company": "Pôle Santé Pays-d'Enhaut",
       "companyKey": "pole-sante-pays-enhaut",
@@ -73,7 +73,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:48:35.526Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:48:35.526Z"
+      "firstSeenAt": "2026-12-18T23:48:35.526Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-facturation-cdi-80-100-pole-sante-pays-enhaut-chateau-d-oex"
+        ],
+        "en": [
+          "responsable-facturation-cdi-80-100-pole-sante-pays-enhaut-chateau-d-oex"
+        ],
+        "de": [
+          "responsable-facturation-cdi-80-100-pole-sante-pays-enhaut-chateau-d-oex"
+        ]
+      }
     },
     {
       "id": "pole-sante-pays-enhaut-295c404754f0",

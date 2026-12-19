@@ -1920,8 +1920,8 @@
       "slugByLocale": {
         "de": "sachbearbeiter-in-kreditorenbuchhaltung-befristet-brack-alltron-magenwil",
         "it": "sachbearbeiter-in-kreditorenbuchhaltung-befristet-brack-alltron-ag-magenwil",
-        "en": "sachbearbeiter-in-kreditorenbuchhaltung-befristet-brack-alltron-magenwil",
-        "fr": "sachbearbeiter-in-kreditorenbuchhaltung-befristet-brack-alltron-magenwil"
+        "en": "accounts-payable-clerk-temporary-brack-alltron-ag-magenwil",
+        "fr": "collaborateur-rice-en-comptabilite-fournisseurs-a-duree-determinee-brack-alltron-ag-magenwil"
       },
       "company": "Brack.Alltron AG",
       "companyKey": "brack-alltron",
@@ -1965,6 +1965,12 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "it": [
+          "sachbearbeiter-in-kreditorenbuchhaltung-befristet-brack-alltron-magenwil"
+        ],
+        "en": [
+          "sachbearbeiter-in-kreditorenbuchhaltung-befristet-brack-alltron-magenwil"
+        ],
+        "fr": [
           "sachbearbeiter-in-kreditorenbuchhaltung-befristet-brack-alltron-magenwil"
         ]
       },

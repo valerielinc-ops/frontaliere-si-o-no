@@ -4281,12 +4281,12 @@
     },
     {
       "id": "sta-f50d5499aae1",
-      "slug": "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-sta-ch",
+      "slug": "falegname-con-coordinamento-di-un-team-di-assistenza-di-4-persone-sta-personal-ag-luzern-luzern",
       "slugByLocale": {
         "de": "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-sta-ch",
-        "it": "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-sta-ch",
-        "en": "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-sta-ch",
-        "fr": "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-sta-ch"
+        "it": "falegname-con-coordinamento-di-un-team-di-assistenza-di-4-persone-sta-personal-ag-luzern-luzern",
+        "en": "carpenter-with-coordination-of-a-4-person-service-team-sta-personal-ag-luzern-luzern",
+        "fr": "menuisier-menuisiere-avec-coordination-d-une-equipe-de-service-composee-de-4-personnes-sta-personal-ag-luzern-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -4350,7 +4350,18 @@
       "validThrough": "2027-03-17T23:36:41.966Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.966Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-sta-ch"
+        ],
+        "en": [
+          "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-sta-ch"
+        ],
+        "fr": [
+          "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-sta-ch"
+        ]
+      }
     },
     {
       "id": "sta-107df9455a0e",
@@ -28222,12 +28233,12 @@
     },
     {
       "id": "sta-41bb594f0f57",
-      "slug": "polymechaniker-in-per-prazisionsmechanik-sta-personal-ag-willisau",
+      "slug": "polimeccanico-a-per-meccanica-di-precisione-sta-personal-ag-willisau-luzern",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-prazisionsmechanik-sta-personal-ag-willisau",
-        "it": "polymechaniker-in-per-prazisionsmechanik-sta-personal-ag-willisau",
-        "en": "polymechaniker-in-fur-prazisionsmechanik-sta-personal-ag-willisau",
-        "fr": "polymechaniker-in-fur-prazisionsmechanik-sta-personal-ag-willisau"
+        "it": "polimeccanico-a-per-meccanica-di-precisione-sta-personal-ag-willisau-luzern",
+        "en": "polymechanic-for-precision-mechanics-sta-personal-ag-willisau-luzern",
+        "fr": "polymecanicien-polymecanicienne-en-mecanique-de-precision-sta-personal-ag-willisau-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -28274,14 +28285,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-fur-prazisionsmechanik-willisau-luzern-sta-ch"
+          "polymechaniker-in-fur-prazisionsmechanik-willisau-luzern-sta-ch",
+          "polymechaniker-in-per-prazisionsmechanik-sta-personal-ag-willisau"
         ],
         "de": [
           "polymechaniker-in-fur-prazisionsmechanik-willisau-luzern-sta-ch"
+        ],
+        "en": [
+          "polymechaniker-in-fur-prazisionsmechanik-sta-personal-ag-willisau"
+        ],
+        "fr": [
+          "polymechaniker-in-fur-prazisionsmechanik-sta-personal-ag-willisau"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-prazisionsmechanik-willisau-luzern-sta-ch"
+        "polymechaniker-in-fur-prazisionsmechanik-willisau-luzern-sta-ch",
+        "polymechaniker-in-per-prazisionsmechanik-sta-personal-ag-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -28302,7 +28321,7 @@
       "validThrough": "2027-03-17T23:36:41.804Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.804Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-4f44e4ad8139",
@@ -32957,12 +32976,12 @@
     },
     {
       "id": "sta-419ace0b6408",
-      "slug": "polymechaniker-in-tecnico-a-di-servizio-per-hlk-anlagen-sta-personal-ag-sursee",
+      "slug": "polimeccanico-a-tecnico-a-dell-assistenza-per-impianti-hvac-sta-personal-ag-sursee-luzern",
       "slugByLocale": {
         "de": "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-sta-personal-ag-sursee",
-        "it": "polymechaniker-in-tecnico-a-di-servizio-per-hlk-anlagen-sta-personal-ag-sursee",
-        "en": "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-sta-personal-ag-sursee",
-        "fr": "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-sta-personal-ag-sursee"
+        "it": "polimeccanico-a-tecnico-a-dell-assistenza-per-impianti-hvac-sta-personal-ag-sursee-luzern",
+        "en": "polymechanic-service-technician-for-hvac-systems-sta-personal-ag-sursee-luzern",
+        "fr": "polymecanicien-polymecanicienne-technicien-technicienne-de-maintenance-pour-installations-cvc-sta-personal-ag-sursee"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -33009,14 +33028,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-sursee-luzern-sta-ch"
+          "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-sursee-luzern-sta-ch",
+          "polymechaniker-in-tecnico-a-di-servizio-per-hlk-anlagen-sta-personal-ag-sursee"
         ],
         "de": [
           "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-sursee-luzern-sta-ch"
+        ],
+        "en": [
+          "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-sta-personal-ag-sursee"
+        ],
+        "fr": [
+          "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-sta-personal-ag-sursee"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-sursee-luzern-sta-ch"
+        "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-sursee-luzern-sta-ch",
+        "polymechaniker-in-tecnico-a-di-servizio-per-hlk-anlagen-sta-personal-ag-sursee"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -49591,12 +49618,12 @@
     },
     {
       "id": "sta-922b7ab3fe50",
-      "slug": "polymechaniker-in-cnc-fertigung-per-dreh-e-frasauftrage-sta-personal-ag-luzern",
+      "slug": "polimeccanico-a-produzione-cnc-per-lavori-di-tornitura-e-fresatura-sta-personal-ag-luzern-luzern",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-dreh-und-frasauftrage-luzern-luzern-sta-ch",
-        "it": "polymechaniker-in-cnc-fertigung-per-dreh-e-frasauftrage-sta-personal-ag-luzern",
-        "en": "polymechaniker-in-cnc-fertigung-fur-dreh-und-frasauftrage-luzern-luzern-sta-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-fur-dreh-und-frasauftrage-luzern-luzern-sta-ch"
+        "it": "polimeccanico-a-produzione-cnc-per-lavori-di-tornitura-e-fresatura-sta-personal-ag-luzern-luzern",
+        "en": "polymechanic-cnc-production-for-turning-and-milling-jobs-sta-personal-ag-luzern-luzern",
+        "fr": "polymecanicien-polymecanicienne-fabrication-cnc-pour-les-commandes-de-tournage-et-de-fraisage-sta-personal-ag-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -49643,11 +49670,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-cnc-fertigung-fur-dreh-und-frasauftrage-luzern-luzern-sta-ch",
+          "polymechaniker-in-cnc-fertigung-per-dreh-e-frasauftrage-sta-personal-ag-luzern"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-fur-dreh-und-frasauftrage-luzern-luzern-sta-ch"
+        ],
+        "fr": [
           "polymechaniker-in-cnc-fertigung-fur-dreh-und-frasauftrage-luzern-luzern-sta-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-fur-dreh-und-frasauftrage-luzern-luzern-sta-ch"
+        "polymechaniker-in-cnc-fertigung-fur-dreh-und-frasauftrage-luzern-luzern-sta-ch",
+        "polymechaniker-in-cnc-fertigung-per-dreh-e-frasauftrage-sta-personal-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -49668,7 +49703,7 @@
       "validThrough": "2027-03-17T23:36:41.588Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.588Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-99b2fc2d3d04",
@@ -56293,12 +56328,12 @@
     },
     {
       "id": "sta-30c99fda3cfa",
-      "slug": "montage-elektriker-in-per-neu-e-umbau-in-region-willisau-sta-personal-ag-willisau",
+      "slug": "elettricista-installatore-trice-per-nuove-costruzioni-e-ristrutturazioni-nella-regione-di-willisau-sta-personal-ag",
       "slugByLocale": {
         "de": "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-sta-personal-ag-willisau",
-        "it": "montage-elektriker-in-per-neu-e-umbau-in-region-willisau-sta-personal-ag-willisau",
-        "en": "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-sta-ch",
-        "fr": "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-sta-ch"
+        "it": "elettricista-installatore-trice-per-nuove-costruzioni-e-ristrutturazioni-nella-regione-di-willisau-sta-personal-ag",
+        "en": "installation-electrician-for-new-builds-and-renovations-in-the-willisau-region-sta-personal-ag-willisau-luzern",
+        "fr": "electricien-electricienne-d-installation-pour-les-constructions-neuves-et-les-transformations-dans-la-region-de-willisau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -56345,14 +56380,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-sta-ch"
+          "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-sta-ch",
+          "montage-elektriker-in-per-neu-e-umbau-in-region-willisau-sta-personal-ag-willisau"
         ],
         "de": [
+          "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-sta-ch"
+        ],
+        "en": [
+          "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-sta-ch"
+        ],
+        "fr": [
           "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-sta-ch"
         ]
       },
       "previousSlugs": [
-        "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-sta-ch"
+        "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-sta-ch",
+        "montage-elektriker-in-per-neu-e-umbau-in-region-willisau-sta-personal-ag-willisau"
       ],
       "salaryMin": 78500,
       "salaryMax": 119000,
@@ -56373,7 +56416,7 @@
       "validThrough": "2027-03-17T23:36:41.518Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.518Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-cb8f56b23493",
@@ -58240,12 +58283,12 @@
     },
     {
       "id": "sta-2de60f83fe80",
-      "slug": "metallbauer-in-service-e-reparatur-sta-personal-ag-baden",
+      "slug": "fabbro-a-assistenza-e-riparazione-sta-personal-ag-baden-aargau",
       "slugByLocale": {
         "de": "metallbauer-in-service-und-reparatur-sta-personal-ag-baden",
-        "it": "metallbauer-in-service-e-reparatur-sta-personal-ag-baden",
-        "en": "metallbauer-in-service-und-reparatur-baden-aargau-sta-ch",
-        "fr": "metallbauer-in-service-und-reparatur-baden-aargau-sta-ch"
+        "it": "fabbro-a-assistenza-e-riparazione-sta-personal-ag-baden-aargau",
+        "en": "metalworker-service-and-repair-sta-personal-ag-baden-aargau",
+        "fr": "constructeur-constructrice-metallique-service-et-reparation-sta-personal-ag-baden-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -58292,14 +58335,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-service-und-reparatur-baden-aargau-sta-ch"
+          "metallbauer-in-service-und-reparatur-baden-aargau-sta-ch",
+          "metallbauer-in-service-e-reparatur-sta-personal-ag-baden"
         ],
         "de": [
+          "metallbauer-in-service-und-reparatur-baden-aargau-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-service-und-reparatur-baden-aargau-sta-ch"
+        ],
+        "fr": [
           "metallbauer-in-service-und-reparatur-baden-aargau-sta-ch"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-service-und-reparatur-baden-aargau-sta-ch"
+        "metallbauer-in-service-und-reparatur-baden-aargau-sta-ch",
+        "metallbauer-in-service-e-reparatur-sta-personal-ag-baden"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -58320,7 +58371,7 @@
       "validThrough": "2027-03-17T23:36:41.498Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.498Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-d2217a61d15d",
@@ -59117,12 +59168,12 @@
     },
     {
       "id": "sta-d6fbbc8daa54",
-      "slug": "metallbauer-in-con-fuhrungsverantwortung-e-service-sta-personal-ag-zurich",
+      "slug": "costruttore-trice-di-elementi-in-metallo-con-responsabilita-di-direzione-e-assistenza-sta-personal-ag-zurich-zurich",
       "slugByLocale": {
         "de": "metallbauer-in-mit-fuhrungsverantwortung-und-service-zurich-zurich-sta-ch",
-        "it": "metallbauer-in-con-fuhrungsverantwortung-e-service-sta-personal-ag-zurich",
-        "en": "metallbauer-in-mit-fuhrungsverantwortung-und-service-zurich-zurich-sta-ch",
-        "fr": "metallbauer-in-mit-fuhrungsverantwortung-und-service-zurich-zurich-sta-ch"
+        "it": "costruttore-trice-di-elementi-in-metallo-con-responsabilita-di-direzione-e-assistenza-sta-personal-ag-zurich-zurich",
+        "en": "metalworker-with-management-responsibility-and-service-sta-personal-ag-zurich-zurich",
+        "fr": "constructeur-constructrice-metallique-avec-responsabilite-de-direction-et-service-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -59169,11 +59220,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "metallbauer-in-mit-fuhrungsverantwortung-und-service-zurich-zurich-sta-ch",
+          "metallbauer-in-con-fuhrungsverantwortung-e-service-sta-personal-ag-zurich"
+        ],
+        "en": [
+          "metallbauer-in-mit-fuhrungsverantwortung-und-service-zurich-zurich-sta-ch"
+        ],
+        "fr": [
           "metallbauer-in-mit-fuhrungsverantwortung-und-service-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-mit-fuhrungsverantwortung-und-service-zurich-zurich-sta-ch"
+        "metallbauer-in-mit-fuhrungsverantwortung-und-service-zurich-zurich-sta-ch",
+        "metallbauer-in-con-fuhrungsverantwortung-e-service-sta-personal-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -59194,7 +59253,7 @@
       "validThrough": "2027-03-17T23:36:41.490Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.490Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-51e9096e2dcc",
@@ -59988,12 +60047,12 @@
     },
     {
       "id": "sta-b028e15394f7",
-      "slug": "metallbauer-in-per-werkstattarbeiten-con-eigenverantwortung-sta-personal-ag-uster",
+      "slug": "operaio-a-specializzato-a-in-carpenteria-metallica-per-lavori-in-officina-con-responsabilita-autonoma-sta-personal-ag",
       "slugByLocale": {
         "de": "metallbauer-in-fur-werkstattarbeiten-mit-eigenverantwortung-sta-personal-ag-uster",
-        "it": "metallbauer-in-per-werkstattarbeiten-con-eigenverantwortung-sta-personal-ag-uster",
-        "en": "metallbauer-in-fur-werkstattarbeiten-mit-eigenverantwortung-sta-personal-ag-uster",
-        "fr": "metallbauer-in-fur-werkstattarbeiten-mit-eigenverantwortung-sta-personal-ag-uster"
+        "it": "operaio-a-specializzato-a-in-carpenteria-metallica-per-lavori-in-officina-con-responsabilita-autonoma-sta-personal-ag",
+        "en": "metalworker-for-workshop-work-with-individual-responsibility-sta-personal-ag-uster-zurich",
+        "fr": "constructeur-constructrice-metallique-pour-travaux-en-atelier-avec-responsabilite-propre-sta-personal-ag-uster-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -60040,14 +60099,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-werkstattarbeiten-mit-eigenverantwortung-uster-zurich-sta-ch"
+          "metallbauer-in-fur-werkstattarbeiten-mit-eigenverantwortung-uster-zurich-sta-ch",
+          "metallbauer-in-per-werkstattarbeiten-con-eigenverantwortung-sta-personal-ag-uster"
         ],
         "de": [
           "metallbauer-in-fur-werkstattarbeiten-mit-eigenverantwortung-uster-zurich-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-fur-werkstattarbeiten-mit-eigenverantwortung-sta-personal-ag-uster"
+        ],
+        "fr": [
+          "metallbauer-in-fur-werkstattarbeiten-mit-eigenverantwortung-sta-personal-ag-uster"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-fur-werkstattarbeiten-mit-eigenverantwortung-uster-zurich-sta-ch"
+        "metallbauer-in-fur-werkstattarbeiten-mit-eigenverantwortung-uster-zurich-sta-ch",
+        "metallbauer-in-per-werkstattarbeiten-con-eigenverantwortung-sta-personal-ag-uster"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -60068,7 +60135,7 @@
       "validThrough": "2027-03-17T23:36:41.479Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.479Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-09e6730be383",
@@ -60162,12 +60229,12 @@
     },
     {
       "id": "sta-eee42b753082",
-      "slug": "metallbauer-in-per-werkstattarbeiten-sta-personal-ag-andelfingen",
+      "slug": "costruttore-costruttrice-di-elementi-in-metallo-per-lavori-in-officina-sta-personal-ag-andelfingen-zurich",
       "slugByLocale": {
         "de": "metallbauer-in-fur-werkstattarbeiten-sta-personal-ag-andelfingen",
-        "it": "metallbauer-in-per-werkstattarbeiten-sta-personal-ag-andelfingen",
-        "en": "metallbauer-in-fur-werkstattarbeiten-sta-personal-ag-andelfingen",
-        "fr": "metallbauer-in-fur-werkstattarbeiten-sta-personal-ag-andelfingen"
+        "it": "costruttore-costruttrice-di-elementi-in-metallo-per-lavori-in-officina-sta-personal-ag-andelfingen-zurich",
+        "en": "metalworker-for-workshop-work-sta-personal-ag-andelfingen-zurich",
+        "fr": "constructeur-constructrice-metallique-pour-travaux-d-atelier-sta-personal-ag-andelfingen-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -60214,14 +60281,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-werkstattarbeiten-andelfingen-zurich-sta-ch"
+          "metallbauer-in-fur-werkstattarbeiten-andelfingen-zurich-sta-ch",
+          "metallbauer-in-per-werkstattarbeiten-sta-personal-ag-andelfingen"
         ],
         "de": [
           "metallbauer-in-fur-werkstattarbeiten-andelfingen-zurich-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-fur-werkstattarbeiten-sta-personal-ag-andelfingen"
+        ],
+        "fr": [
+          "metallbauer-in-fur-werkstattarbeiten-sta-personal-ag-andelfingen"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-fur-werkstattarbeiten-andelfingen-zurich-sta-ch"
+        "metallbauer-in-fur-werkstattarbeiten-andelfingen-zurich-sta-ch",
+        "metallbauer-in-per-werkstattarbeiten-sta-personal-ag-andelfingen"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -60242,7 +60317,7 @@
       "validThrough": "2027-03-17T23:36:41.478Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.478Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-6f66b13ff89a",
@@ -60512,12 +60587,12 @@
     },
     {
       "id": "sta-21749aa4c5e0",
-      "slug": "metallbauer-in-per-werkstatt-e-montage-sta-personal-ag-winterthur",
+      "slug": "carpentiere-metallico-a-per-officina-e-montaggio-sta-personal-ag-winterthur-zurich",
       "slugByLocale": {
         "de": "metallbauer-in-fur-werkstatt-und-montage-winterthur-zurich-sta-ch",
-        "it": "metallbauer-in-per-werkstatt-e-montage-sta-personal-ag-winterthur",
-        "en": "metallbauer-in-fur-werkstatt-und-montage-winterthur-zurich-sta-ch",
-        "fr": "metallbauer-in-fur-werkstatt-und-montage-winterthur-zurich-sta-ch"
+        "it": "carpentiere-metallico-a-per-officina-e-montaggio-sta-personal-ag-winterthur-zurich",
+        "en": "metal-fabricator-for-workshop-and-installation-sta-personal-ag-winterthur-zurich",
+        "fr": "constructeur-rice-metallique-pour-l-atelier-et-le-montage-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -60567,12 +60642,20 @@
           "metallbauer-in-fur-werkstatt-und-montage-sta-personal-ag-winterthur"
         ],
         "it": [
+          "metallbauer-in-fur-werkstatt-und-montage-winterthur-zurich-sta-ch",
+          "metallbauer-in-per-werkstatt-e-montage-sta-personal-ag-winterthur"
+        ],
+        "en": [
+          "metallbauer-in-fur-werkstatt-und-montage-winterthur-zurich-sta-ch"
+        ],
+        "fr": [
           "metallbauer-in-fur-werkstatt-und-montage-winterthur-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
         "metallbauer-in-fur-werkstatt-und-montage-sta-personal-ag-winterthur",
-        "metallbauer-in-fur-werkstatt-und-montage-winterthur-zurich-sta-ch"
+        "metallbauer-in-fur-werkstatt-und-montage-winterthur-zurich-sta-ch",
+        "metallbauer-in-per-werkstatt-e-montage-sta-personal-ag-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -60593,7 +60676,7 @@
       "validThrough": "2027-03-17T23:36:41.474Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T14:56:13.147Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-e554864a92e7",
@@ -62302,12 +62385,12 @@
     },
     {
       "id": "sta-3e1309504147",
-      "slug": "metallbauer-in-per-toranlagen-e-serviceeinsatze-sta-personal-ag-pfaffikon",
+      "slug": "fabbro-specializzato-in-sistemi-di-portoni-e-interventi-di-assistenza-sta-personal-ag-pfaffikon-zurich",
       "slugByLocale": {
         "de": "metallbauer-in-fur-toranlagen-und-serviceeinsatze-sta-personal-ag-pfaffikon",
-        "it": "metallbauer-in-per-toranlagen-e-serviceeinsatze-sta-personal-ag-pfaffikon",
-        "en": "metallbauer-in-fur-toranlagen-und-serviceeinsatze-sta-personal-ag-pfaffikon",
-        "fr": "metallbauer-in-fur-toranlagen-und-serviceeinsatze-sta-personal-ag-pfaffikon"
+        "it": "fabbro-specializzato-in-sistemi-di-portoni-e-interventi-di-assistenza-sta-personal-ag-pfaffikon-zurich",
+        "en": "metalworker-for-gate-systems-and-service-assignments-sta-personal-ag-pfaffikon-zurich",
+        "fr": "constructeur-constructrice-metallique-pour-systemes-de-portails-et-interventions-de-service-sta-personal-ag-pfaffikon"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -62354,14 +62437,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-toranlagen-und-serviceeinsatze-pfaffikon-zurich-sta-ch"
+          "metallbauer-in-fur-toranlagen-und-serviceeinsatze-pfaffikon-zurich-sta-ch",
+          "metallbauer-in-per-toranlagen-e-serviceeinsatze-sta-personal-ag-pfaffikon"
         ],
         "de": [
           "metallbauer-in-fur-toranlagen-und-serviceeinsatze-pfaffikon-zurich-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-fur-toranlagen-und-serviceeinsatze-sta-personal-ag-pfaffikon"
+        ],
+        "fr": [
+          "metallbauer-in-fur-toranlagen-und-serviceeinsatze-sta-personal-ag-pfaffikon"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-fur-toranlagen-und-serviceeinsatze-pfaffikon-zurich-sta-ch"
+        "metallbauer-in-fur-toranlagen-und-serviceeinsatze-pfaffikon-zurich-sta-ch",
+        "metallbauer-in-per-toranlagen-e-serviceeinsatze-sta-personal-ag-pfaffikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -62382,7 +62473,7 @@
       "validThrough": "2027-03-17T23:36:41.455Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.455Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-e154dbaf5375",
@@ -62476,12 +62567,12 @@
     },
     {
       "id": "sta-9be2c4e089dc",
-      "slug": "metallbauer-in-per-toranlagen-come-servictechniker-in-sta-personal-ag-uster",
+      "slug": "fabbro-specializzato-in-sistemi-di-cancelli-come-tecnico-dell-assistenza-sta-personal-ag-uster-zurich",
       "slugByLocale": {
         "de": "metallbauer-in-fur-toranlagen-als-servictechniker-in-sta-personal-ag-uster",
-        "it": "metallbauer-in-per-toranlagen-come-servictechniker-in-sta-personal-ag-uster",
-        "en": "metallbauer-in-fur-toranlagen-als-servictechniker-in-sta-personal-ag-uster",
-        "fr": "metallbauer-in-fur-toranlagen-als-servictechniker-in-sta-personal-ag-uster"
+        "it": "fabbro-specializzato-in-sistemi-di-cancelli-come-tecnico-dell-assistenza-sta-personal-ag-uster-zurich",
+        "en": "metalworker-for-gate-systems-as-a-service-technician-sta-personal-ag-uster-zurich",
+        "fr": "constructeur-constructrice-metallique-pour-systemes-de-portails-en-tant-que-technicien-technicienne-de-maintenance-sta"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -62528,14 +62619,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-toranlagen-als-servictechniker-in-uster-zurich-sta-ch"
+          "metallbauer-in-fur-toranlagen-als-servictechniker-in-uster-zurich-sta-ch",
+          "metallbauer-in-per-toranlagen-come-servictechniker-in-sta-personal-ag-uster"
         ],
         "de": [
           "metallbauer-in-fur-toranlagen-als-servictechniker-in-uster-zurich-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-fur-toranlagen-als-servictechniker-in-sta-personal-ag-uster"
+        ],
+        "fr": [
+          "metallbauer-in-fur-toranlagen-als-servictechniker-in-sta-personal-ag-uster"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-fur-toranlagen-als-servictechniker-in-uster-zurich-sta-ch"
+        "metallbauer-in-fur-toranlagen-als-servictechniker-in-uster-zurich-sta-ch",
+        "metallbauer-in-per-toranlagen-come-servictechniker-in-sta-personal-ag-uster"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -62556,7 +62655,7 @@
       "validThrough": "2027-03-17T23:36:41.453Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.453Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-eea389cc4904",
@@ -63554,12 +63653,12 @@
     },
     {
       "id": "sta-fcabf96c654c",
-      "slug": "metallbauer-in-per-schweissarbeiten-sta-personal-ag-wil-sg",
+      "slug": "costruttore-costruttrice-di-elementi-in-metallo-per-lavori-di-saldatura-sta-personal-ag-wil-sg-st-gallen",
       "slugByLocale": {
         "de": "metallbauer-in-fur-schweissarbeiten-sta-personal-ag-wil-sg",
-        "it": "metallbauer-in-per-schweissarbeiten-sta-personal-ag-wil-sg",
-        "en": "metallbauer-in-fur-schweissarbeiten-sta-personal-ag-wil-sg",
-        "fr": "metallbauer-in-fur-schweissarbeiten-sta-personal-ag-wil-sg"
+        "it": "costruttore-costruttrice-di-elementi-in-metallo-per-lavori-di-saldatura-sta-personal-ag-wil-sg-st-gallen",
+        "en": "metalworker-for-welding-work-sta-personal-ag-wil-sg-st-gallen",
+        "fr": "constructeur-constructrice-metallique-pour-travaux-de-soudure-sta-personal-ag-wil-sg-st-gallen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -63606,14 +63705,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-schweissarbeiten-wil-sg-st-gallen-sta-ch"
+          "metallbauer-in-fur-schweissarbeiten-wil-sg-st-gallen-sta-ch",
+          "metallbauer-in-per-schweissarbeiten-sta-personal-ag-wil-sg"
         ],
         "de": [
           "metallbauer-in-fur-schweissarbeiten-wil-sg-st-gallen-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-fur-schweissarbeiten-sta-personal-ag-wil-sg"
+        ],
+        "fr": [
+          "metallbauer-in-fur-schweissarbeiten-sta-personal-ag-wil-sg"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-fur-schweissarbeiten-wil-sg-st-gallen-sta-ch"
+        "metallbauer-in-fur-schweissarbeiten-wil-sg-st-gallen-sta-ch",
+        "metallbauer-in-per-schweissarbeiten-sta-personal-ag-wil-sg"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -63634,7 +63741,7 @@
       "validThrough": "2027-03-17T23:36:41.441Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.441Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-f632e83ec86d",
@@ -64874,12 +64981,12 @@
     },
     {
       "id": "sta-dd93ff055681",
-      "slug": "metallbauer-in-per-montage-e-service-sta-personal-ag-uster",
+      "slug": "operaio-a-specializzato-a-in-costruzioni-metalliche-per-montaggio-e-assistenza-sta-personal-ag-uster-zurich",
       "slugByLocale": {
         "de": "metallbauer-in-fur-montage-und-service-sta-personal-ag-uster",
-        "it": "metallbauer-in-per-montage-e-service-sta-personal-ag-uster",
-        "en": "metallbauer-in-fur-montage-und-service-uster-zurich-sta-ch",
-        "fr": "metallbauer-in-fur-montage-und-service-uster-zurich-sta-ch"
+        "it": "operaio-a-specializzato-a-in-costruzioni-metalliche-per-montaggio-e-assistenza-sta-personal-ag-uster-zurich",
+        "en": "metalworker-for-assembly-and-service-sta-personal-ag-uster-zurich",
+        "fr": "constructeur-constructrice-metallique-pour-le-montage-et-le-service-apres-vente-sta-personal-ag-uster-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -64926,14 +65033,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-montage-und-service-uster-zurich-sta-ch"
+          "metallbauer-in-fur-montage-und-service-uster-zurich-sta-ch",
+          "metallbauer-in-per-montage-e-service-sta-personal-ag-uster"
         ],
         "de": [
+          "metallbauer-in-fur-montage-und-service-uster-zurich-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-fur-montage-und-service-uster-zurich-sta-ch"
+        ],
+        "fr": [
           "metallbauer-in-fur-montage-und-service-uster-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-fur-montage-und-service-uster-zurich-sta-ch"
+        "metallbauer-in-fur-montage-und-service-uster-zurich-sta-ch",
+        "metallbauer-in-per-montage-e-service-sta-personal-ag-uster"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -64954,7 +65069,7 @@
       "validThrough": "2027-03-17T23:36:41.428Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.428Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-6cc6d204b869",
@@ -65312,12 +65427,12 @@
     },
     {
       "id": "sta-5f5b7dcd351f",
-      "slug": "metallbauer-in-per-montage-e-reparaturarbeiten-sta-personal-ag-munchwilen-tg",
+      "slug": "costruttore-costruttrice-di-elementi-metallici-per-lavori-di-montaggio-e-riparazione-sta-personal-ag-munchwilen-tg",
       "slugByLocale": {
         "de": "metallbauer-in-fur-montage-und-reparaturarbeiten-sta-personal-ag-munchwilen-tg",
-        "it": "metallbauer-in-per-montage-e-reparaturarbeiten-sta-personal-ag-munchwilen-tg",
-        "en": "metallbauer-in-fur-montage-und-reparaturarbeiten-sta-personal-ag-munchwilen-tg",
-        "fr": "metallbauer-in-fur-montage-und-reparaturarbeiten-sta-personal-ag-munchwilen-tg"
+        "it": "costruttore-costruttrice-di-elementi-metallici-per-lavori-di-montaggio-e-riparazione-sta-personal-ag-munchwilen-tg",
+        "en": "metalworker-for-assembly-and-repair-work-sta-personal-ag-munchwilen-tg-thurgau",
+        "fr": "constructeur-constructrice-metallique-pour-les-travaux-de-montage-et-de-reparation-sta-personal-ag-munchwilen-tg-thurgau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -65364,14 +65479,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-montage-und-reparaturarbeiten-munchwilen-tg-thurgau-sta-ch"
+          "metallbauer-in-fur-montage-und-reparaturarbeiten-munchwilen-tg-thurgau-sta-ch",
+          "metallbauer-in-per-montage-e-reparaturarbeiten-sta-personal-ag-munchwilen-tg"
         ],
         "de": [
           "metallbauer-in-fur-montage-und-reparaturarbeiten-munchwilen-tg-thurgau-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-fur-montage-und-reparaturarbeiten-sta-personal-ag-munchwilen-tg"
+        ],
+        "fr": [
+          "metallbauer-in-fur-montage-und-reparaturarbeiten-sta-personal-ag-munchwilen-tg"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-fur-montage-und-reparaturarbeiten-munchwilen-tg-thurgau-sta-ch"
+        "metallbauer-in-fur-montage-und-reparaturarbeiten-munchwilen-tg-thurgau-sta-ch",
+        "metallbauer-in-per-montage-e-reparaturarbeiten-sta-personal-ag-munchwilen-tg"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -65392,7 +65515,7 @@
       "validThrough": "2027-03-17T23:36:41.424Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.424Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-f91852771a37",
@@ -66284,12 +66407,12 @@
     },
     {
       "id": "sta-9d1d187fc33c",
-      "slug": "metallbauer-in-per-industrietore-sta-personal-ag-pfaffikon",
+      "slug": "fabbro-a-per-portoni-industriali-sta-personal-ag-pfaffikon-zurich",
       "slugByLocale": {
         "de": "metallbauer-in-fur-industrietore-sta-personal-ag-pfaffikon",
-        "it": "metallbauer-in-per-industrietore-sta-personal-ag-pfaffikon",
-        "en": "metallbauer-in-fur-industrietore-pfaffikon-zurich-sta-ch",
-        "fr": "metallbauer-in-fur-industrietore-pfaffikon-zurich-sta-ch"
+        "it": "fabbro-a-per-portoni-industriali-sta-personal-ag-pfaffikon-zurich",
+        "en": "metalworker-for-industrial-doors-sta-personal-ag-pfaffikon-zurich",
+        "fr": "constructeur-constructrice-metallique-pour-portes-industrielles-sta-personal-ag-pfaffikon-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -66336,14 +66459,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-industrietore-pfaffikon-zurich-sta-ch"
+          "metallbauer-in-fur-industrietore-pfaffikon-zurich-sta-ch",
+          "metallbauer-in-per-industrietore-sta-personal-ag-pfaffikon"
         ],
         "de": [
+          "metallbauer-in-fur-industrietore-pfaffikon-zurich-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-fur-industrietore-pfaffikon-zurich-sta-ch"
+        ],
+        "fr": [
           "metallbauer-in-fur-industrietore-pfaffikon-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-fur-industrietore-pfaffikon-zurich-sta-ch"
+        "metallbauer-in-fur-industrietore-pfaffikon-zurich-sta-ch",
+        "metallbauer-in-per-industrietore-sta-personal-ag-pfaffikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -66364,7 +66495,7 @@
       "validThrough": "2027-03-17T23:36:41.411Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.411Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-bf6033c9d92a",
@@ -67974,12 +68105,12 @@
     },
     {
       "id": "sta-59ab8d960afc",
-      "slug": "metallbauer-in-per-blechbearbeitung-sta-personal-ag-uster",
+      "slug": "fabbro-a-specializzato-a-nella-lavorazione-della-lamiera-sta-personal-ag-uster-zurich",
       "slugByLocale": {
         "de": "metallbauer-in-fur-blechbearbeitung-sta-personal-ag-uster",
-        "it": "metallbauer-in-per-blechbearbeitung-sta-personal-ag-uster",
-        "en": "metallbauer-in-fur-blechbearbeitung-sta-personal-ag-uster",
-        "fr": "metallbauer-in-fur-blechbearbeitung-sta-personal-ag-uster"
+        "it": "fabbro-a-specializzato-a-nella-lavorazione-della-lamiera-sta-personal-ag-uster-zurich",
+        "en": "metalworker-for-sheet-metalwork-sta-personal-ag-uster-zurich",
+        "fr": "constructeur-constructrice-metallique-pour-le-travail-de-la-tole-sta-personal-ag-uster-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -68026,14 +68157,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-blechbearbeitung-uster-zurich-sta-ch"
+          "metallbauer-in-fur-blechbearbeitung-uster-zurich-sta-ch",
+          "metallbauer-in-per-blechbearbeitung-sta-personal-ag-uster"
         ],
         "de": [
           "metallbauer-in-fur-blechbearbeitung-uster-zurich-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-fur-blechbearbeitung-sta-personal-ag-uster"
+        ],
+        "fr": [
+          "metallbauer-in-fur-blechbearbeitung-sta-personal-ag-uster"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-fur-blechbearbeitung-uster-zurich-sta-ch"
+        "metallbauer-in-fur-blechbearbeitung-uster-zurich-sta-ch",
+        "metallbauer-in-per-blechbearbeitung-sta-personal-ag-uster"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -68054,7 +68193,7 @@
       "validThrough": "2027-03-17T23:36:41.394Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.394Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-61388f27102a",
@@ -68856,12 +68995,12 @@
     },
     {
       "id": "sta-173124d93e68",
-      "slug": "metallbauer-in-per-aluminiumrahmen-sta-personal-ag-winterthur",
+      "slug": "operaio-a-specializzato-a-in-costruzioni-metalliche-per-telai-in-alluminio-sta-personal-ag-winterthur-zurich",
       "slugByLocale": {
         "de": "metallbauer-in-fur-aluminiumrahmen-sta-personal-ag-winterthur",
-        "it": "metallbauer-in-per-aluminiumrahmen-sta-personal-ag-winterthur",
-        "en": "metallbauer-in-fur-aluminiumrahmen-sta-personal-ag-winterthur",
-        "fr": "metallbauer-in-fur-aluminiumrahmen-sta-personal-ag-winterthur"
+        "it": "operaio-a-specializzato-a-in-costruzioni-metalliche-per-telai-in-alluminio-sta-personal-ag-winterthur-zurich",
+        "en": "metalworker-for-aluminium-frames-sta-personal-ag-winterthur-zurich",
+        "fr": "constructeur-constructrice-metallique-pour-chassis-en-aluminium-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -68908,14 +69047,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-aluminiumrahmen-winterthur-zurich-sta-ch"
+          "metallbauer-in-fur-aluminiumrahmen-winterthur-zurich-sta-ch",
+          "metallbauer-in-per-aluminiumrahmen-sta-personal-ag-winterthur"
         ],
         "de": [
           "metallbauer-in-fur-aluminiumrahmen-winterthur-zurich-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-fur-aluminiumrahmen-sta-personal-ag-winterthur"
+        ],
+        "fr": [
+          "metallbauer-in-fur-aluminiumrahmen-sta-personal-ag-winterthur"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-fur-aluminiumrahmen-winterthur-zurich-sta-ch"
+        "metallbauer-in-fur-aluminiumrahmen-winterthur-zurich-sta-ch",
+        "metallbauer-in-per-aluminiumrahmen-sta-personal-ag-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -68936,7 +69083,7 @@
       "validThrough": "2027-03-17T23:36:41.386Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.386Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-9d520f8d4c12",
@@ -70360,12 +70507,12 @@
     },
     {
       "id": "sta-b24e9c302704",
-      "slug": "metallbauer-in-werkstattleiter-in-mit-grossem-gestaltungsspielraum-sta-personal-ag-uster",
+      "slug": "costruttore-costruttrice-metallico-a-responsabile-di-officina-con-ampio-margine-di-manovra-sta-personal-ag-uster-zurich",
       "slugByLocale": {
         "de": "metallbauer-in-werkstattleiter-in-mit-grossem-gestaltungsspielraum-sta-personal-ag-uster",
-        "it": "metallbauer-in-werkstattleiter-in-mit-grossem-gestaltungsspielraum-sta-personal-ag-uster",
-        "en": "metallbauer-in-werkstattleiter-in-mit-grossem-gestaltungsspielraum-sta-personal-ag-uster",
-        "fr": "metallbauer-in-werkstattleiter-in-mit-grossem-gestaltungsspielraum-sta-personal-ag-uster"
+        "it": "costruttore-costruttrice-metallico-a-responsabile-di-officina-con-ampio-margine-di-manovra-sta-personal-ag-uster-zurich",
+        "en": "metalworker-workshop-manager-with-a-great-deal-of-creative-freedom-sta-personal-ag-uster-zurich",
+        "fr": "constructeur-constructrice-metallique-chef-cheffe-d-atelier-avec-une-grande-liberte-de-conception-sta-personal-ag-uster"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -70412,10 +70559,17 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-werkstattleiter-in-mit-grossem-gestaltungsspielraum-uster-zurich-sta-ch"
+          "metallbauer-in-werkstattleiter-in-mit-grossem-gestaltungsspielraum-uster-zurich-sta-ch",
+          "metallbauer-in-werkstattleiter-in-mit-grossem-gestaltungsspielraum-sta-personal-ag-uster"
         ],
         "de": [
           "metallbauer-in-werkstattleiter-in-mit-grossem-gestaltungsspielraum-uster-zurich-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-werkstattleiter-in-mit-grossem-gestaltungsspielraum-sta-personal-ag-uster"
+        ],
+        "fr": [
+          "metallbauer-in-werkstattleiter-in-mit-grossem-gestaltungsspielraum-sta-personal-ag-uster"
         ]
       },
       "previousSlugs": [
@@ -70440,7 +70594,7 @@
       "validThrough": "2027-03-17T23:36:41.370Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.370Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-06f3efc4d86f",
@@ -73709,12 +73863,12 @@
     },
     {
       "id": "sta-7ed2034277da",
-      "slug": "logistiker-in-con-vielseitigen-aufgaben-sta-personal-ag-dietikon",
+      "slug": "addetto-a-alla-logistica-con-mansioni-diversificate-sta-personal-ag-dietikon-zurich",
       "slugByLocale": {
         "de": "logistiker-in-mit-vielseitigen-aufgaben-sta-personal-ag-dietikon",
-        "it": "logistiker-in-con-vielseitigen-aufgaben-sta-personal-ag-dietikon",
-        "en": "logistiker-in-mit-vielseitigen-aufgaben-sta-personal-ag-dietikon",
-        "fr": "logistiker-in-mit-vielseitigen-aufgaben-sta-personal-ag-dietikon"
+        "it": "addetto-a-alla-logistica-con-mansioni-diversificate-sta-personal-ag-dietikon-zurich",
+        "en": "logistics-specialist-with-a-wide-range-of-tasks-sta-personal-ag-dietikon-zurich",
+        "fr": "logisticien-logisticienne-avec-des-taches-variees-sta-personal-ag-dietikon-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -73761,14 +73915,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "logistiker-in-mit-vielseitigen-aufgaben-dietikon-zurich-sta-ch"
+          "logistiker-in-mit-vielseitigen-aufgaben-dietikon-zurich-sta-ch",
+          "logistiker-in-con-vielseitigen-aufgaben-sta-personal-ag-dietikon"
         ],
         "de": [
           "logistiker-in-mit-vielseitigen-aufgaben-dietikon-zurich-sta-ch"
+        ],
+        "en": [
+          "logistiker-in-mit-vielseitigen-aufgaben-sta-personal-ag-dietikon"
+        ],
+        "fr": [
+          "logistiker-in-mit-vielseitigen-aufgaben-sta-personal-ag-dietikon"
         ]
       },
       "previousSlugs": [
-        "logistiker-in-mit-vielseitigen-aufgaben-dietikon-zurich-sta-ch"
+        "logistiker-in-mit-vielseitigen-aufgaben-dietikon-zurich-sta-ch",
+        "logistiker-in-con-vielseitigen-aufgaben-sta-personal-ag-dietikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -73789,7 +73951,7 @@
       "validThrough": "2027-03-17T23:36:41.334Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.334Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-d43117237ff8",
@@ -75123,12 +75285,12 @@
     },
     {
       "id": "sta-b9eec9161981",
-      "slug": "logistiker-in-per-lagerbewirtschaftung-sta-personal-ag-wil-sg",
+      "slug": "addetto-a-alla-logistica-per-la-gestione-del-magazzino-sta-personal-ag-wil-sg-st-gallen",
       "slugByLocale": {
         "de": "logistiker-in-fur-lagerbewirtschaftung-sta-personal-ag-wil-sg",
-        "it": "logistiker-in-per-lagerbewirtschaftung-sta-personal-ag-wil-sg",
-        "en": "logistiker-in-fur-lagerbewirtschaftung-sta-personal-ag-wil-sg",
-        "fr": "logistiker-in-fur-lagerbewirtschaftung-sta-personal-ag-wil-sg"
+        "it": "addetto-a-alla-logistica-per-la-gestione-del-magazzino-sta-personal-ag-wil-sg-st-gallen",
+        "en": "logistics-specialist-for-warehouse-management-sta-personal-ag-wil-sg-st-gallen",
+        "fr": "logisticien-logisticienne-pour-la-gestion-d-entrepot-sta-personal-ag-wil-sg-st-gallen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -75175,14 +75337,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "logistiker-in-fur-lagerbewirtschaftung-wil-sg-st-gallen-sta-ch"
+          "logistiker-in-fur-lagerbewirtschaftung-wil-sg-st-gallen-sta-ch",
+          "logistiker-in-per-lagerbewirtschaftung-sta-personal-ag-wil-sg"
         ],
         "de": [
           "logistiker-in-fur-lagerbewirtschaftung-wil-sg-st-gallen-sta-ch"
+        ],
+        "en": [
+          "logistiker-in-fur-lagerbewirtschaftung-sta-personal-ag-wil-sg"
+        ],
+        "fr": [
+          "logistiker-in-fur-lagerbewirtschaftung-sta-personal-ag-wil-sg"
         ]
       },
       "previousSlugs": [
-        "logistiker-in-fur-lagerbewirtschaftung-wil-sg-st-gallen-sta-ch"
+        "logistiker-in-fur-lagerbewirtschaftung-wil-sg-st-gallen-sta-ch",
+        "logistiker-in-per-lagerbewirtschaftung-sta-personal-ag-wil-sg"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -75203,7 +75373,7 @@
       "validThrough": "2027-03-17T23:36:41.319Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.319Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-7ddd25a7f4b1",
@@ -77516,10 +77686,10 @@
     },
     {
       "id": "sta-88da6f69a04f",
-      "slug": "landmaschinenmechaniker-in-per-montage-e-service-sta-personal-ag-wil-sg",
+      "slug": "meccanico-a-di-macchine-agricole-per-montaggio-e-assistenza-sta-personal-ag-wil-sg-st-gallen",
       "slugByLocale": {
         "de": "landmaschinenmechaniker-in-fur-montage-und-service-wil-sg-st-gallen-sta-ch",
-        "it": "landmaschinenmechaniker-in-per-montage-e-service-sta-personal-ag-wil-sg",
+        "it": "meccanico-a-di-macchine-agricole-per-montaggio-e-assistenza-sta-personal-ag-wil-sg-st-gallen",
         "en": "landmaschinenmechaniker-in-fur-montage-und-service-sta-personal-ag-wil-sg",
         "fr": "landmaschinenmechaniker-in-fur-montage-und-service-sta-personal-ag-wil-sg"
       },
@@ -77570,12 +77740,14 @@
         "meccanico-a-di-macchine-agricole-per-montaggio-e-servizio-sta-personal-ag-wil-sg",
         "agricultural-machinery-mechanic-for-assembly-and-service-sta-personal-ag-wil-sg",
         "mecanicien-ne-en-machines-agricoles-pour-montage-et-service-sta-personal-ag-wil-sg",
-        "landmaschinenmechaniker-in-fur-montage-und-service-wil-sg-st-gallen-sta-ch"
+        "landmaschinenmechaniker-in-fur-montage-und-service-wil-sg-st-gallen-sta-ch",
+        "landmaschinenmechaniker-in-per-montage-e-service-sta-personal-ag-wil-sg"
       ],
       "previousSlugsByLocale": {
         "it": [
           "meccanico-a-di-macchine-agricole-per-montaggio-e-servizio-sta-personal-ag-wil-sg",
-          "landmaschinenmechaniker-in-fur-montage-und-service-wil-sg-st-gallen-sta-ch"
+          "landmaschinenmechaniker-in-fur-montage-und-service-wil-sg-st-gallen-sta-ch",
+          "landmaschinenmechaniker-in-per-montage-e-service-sta-personal-ag-wil-sg"
         ],
         "en": [
           "agricultural-machinery-mechanic-for-assembly-and-service-sta-personal-ag-wil-sg"
@@ -84897,12 +85069,12 @@
     },
     {
       "id": "sta-6fbda30daab6",
-      "slug": "gartner-in-per-gartenunterhalt-sta-personal-ag-egerkingen",
+      "slug": "giardiniere-a-per-la-manutenzione-del-giardino-sta-personal-ag-egerkingen-solothurn",
       "slugByLocale": {
         "de": "gartner-in-fur-gartenunterhalt-sta-personal-ag-egerkingen",
-        "it": "gartner-in-per-gartenunterhalt-sta-personal-ag-egerkingen",
-        "en": "gartner-in-fur-gartenunterhalt-sta-personal-ag-egerkingen",
-        "fr": "gartner-in-fur-gartenunterhalt-sta-personal-ag-egerkingen"
+        "it": "giardiniere-a-per-la-manutenzione-del-giardino-sta-personal-ag-egerkingen-solothurn",
+        "en": "gardener-for-garden-maintenance-sta-personal-ag-egerkingen-solothurn",
+        "fr": "jardinier-jardiniere-pour-l-entretien-des-jardins-sta-personal-ag-egerkingen-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -84949,14 +85121,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-fur-gartenunterhalt-egerkingen-solothurn-sta-ch"
+          "gartner-in-fur-gartenunterhalt-egerkingen-solothurn-sta-ch",
+          "gartner-in-per-gartenunterhalt-sta-personal-ag-egerkingen"
         ],
         "de": [
           "gartner-in-fur-gartenunterhalt-egerkingen-solothurn-sta-ch"
+        ],
+        "en": [
+          "gartner-in-fur-gartenunterhalt-sta-personal-ag-egerkingen"
+        ],
+        "fr": [
+          "gartner-in-fur-gartenunterhalt-sta-personal-ag-egerkingen"
         ]
       },
       "previousSlugs": [
-        "gartner-in-fur-gartenunterhalt-egerkingen-solothurn-sta-ch"
+        "gartner-in-fur-gartenunterhalt-egerkingen-solothurn-sta-ch",
+        "gartner-in-per-gartenunterhalt-sta-personal-ag-egerkingen"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -84977,7 +85157,7 @@
       "validThrough": "2027-03-17T23:36:41.242Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:41.242Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-8073f376624b",
@@ -103779,12 +103959,12 @@
     },
     {
       "id": "sta-8efcb39efc3b",
-      "slug": "installatore-trice-elettrico-a-in-per-steuerungsbau-sta-personal-ag-wil-sg",
+      "slug": "installatore-trice-elettricista-per-la-costruzione-di-sistemi-di-controllo-sta-personal-ag-wil-sg-st-gallen",
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-steuerungsbau-sta-personal-ag-wil-sg",
-        "it": "installatore-trice-elettrico-a-in-per-steuerungsbau-sta-personal-ag-wil-sg",
-        "en": "elektroinstallateur-in-fur-steuerungsbau-sta-personal-ag-wil-sg",
-        "fr": "elektroinstallateur-in-fur-steuerungsbau-sta-personal-ag-wil-sg"
+        "it": "installatore-trice-elettricista-per-la-costruzione-di-sistemi-di-controllo-sta-personal-ag-wil-sg-st-gallen",
+        "en": "electrician-for-control-system-construction-sta-personal-ag-wil-sg-st-gallen",
+        "fr": "installateur-installatrice-electricien-electricienne-pour-la-construction-de-systemes-de-commande-sta-personal-ag-wil-sg"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -103831,14 +104011,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-fur-steuerungsbau-wil-sg-st-gallen-sta-ch"
+          "elektroinstallateur-in-fur-steuerungsbau-wil-sg-st-gallen-sta-ch",
+          "installatore-trice-elettrico-a-in-per-steuerungsbau-sta-personal-ag-wil-sg"
         ],
         "de": [
           "elektroinstallateur-in-fur-steuerungsbau-wil-sg-st-gallen-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-steuerungsbau-sta-personal-ag-wil-sg"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-steuerungsbau-sta-personal-ag-wil-sg"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-steuerungsbau-wil-sg-st-gallen-sta-ch"
+        "elektroinstallateur-in-fur-steuerungsbau-wil-sg-st-gallen-sta-ch",
+        "installatore-trice-elettrico-a-in-per-steuerungsbau-sta-personal-ag-wil-sg"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -104572,12 +104760,12 @@
     },
     {
       "id": "sta-0692793666d0",
-      "slug": "installatore-trice-elettrico-a-in-per-spezialmaschinen-e-sps-steuerungen-sta-personal-ag-dietikon",
+      "slug": "installatore-installatrice-elettricista-per-macchine-speciali-e-sistemi-di-controllo-plc-sta-personal-ag-dietikon-zurich",
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-spezialmaschinen-und-sps-steuerungen-sta-personal-ag-dietikon",
-        "it": "installatore-trice-elettrico-a-in-per-spezialmaschinen-e-sps-steuerungen-sta-personal-ag-dietikon",
-        "en": "elektroinstallateur-in-fur-spezialmaschinen-und-sps-steuerungen-sta-personal-ag-dietikon",
-        "fr": "elektroinstallateur-in-fur-spezialmaschinen-und-sps-steuerungen-sta-personal-ag-dietikon"
+        "it": "installatore-installatrice-elettricista-per-macchine-speciali-e-sistemi-di-controllo-plc-sta-personal-ag-dietikon-zurich",
+        "en": "electrical-installer-for-special-machines-and-plc-control-systems-sta-personal-ag-dietikon-zurich",
+        "fr": "installateur-installatrice-electricien-electricienne-pour-machines-speciales-et-commandes-par-api-sta-personal-ag"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -104624,14 +104812,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-fur-spezialmaschinen-und-sps-steuerungen-dietikon-zurich-sta-ch"
+          "elektroinstallateur-in-fur-spezialmaschinen-und-sps-steuerungen-dietikon-zurich-sta-ch",
+          "installatore-trice-elettrico-a-in-per-spezialmaschinen-e-sps-steuerungen-sta-personal-ag-dietikon"
         ],
         "de": [
           "elektroinstallateur-in-fur-spezialmaschinen-und-sps-steuerungen-dietikon-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-spezialmaschinen-und-sps-steuerungen-sta-personal-ag-dietikon"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-spezialmaschinen-und-sps-steuerungen-sta-personal-ag-dietikon"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-spezialmaschinen-und-sps-steuerungen-dietikon-zurich-sta-ch"
+        "elektroinstallateur-in-fur-spezialmaschinen-und-sps-steuerungen-dietikon-zurich-sta-ch",
+        "installatore-trice-elettrico-a-in-per-spezialmaschinen-e-sps-steuerungen-sta-personal-ag-dietikon"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -107158,8 +107354,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-reparaturarbeiten-zurich-zurich-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-service-e-reparaturarbeiten-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-fur-service-und-reparaturarbeiten-zurich-zurich-sta-ch",
-        "fr": "elektroinstallateur-in-fur-service-und-reparaturarbeiten-zurich-zurich-sta-ch"
+        "en": "electrician-for-service-and-repair-work-sta-personal-ag-zurich-zurich",
+        "fr": "installateur-trice-electricien-ne-pour-travaux-de-service-et-de-reparation-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -107205,7 +107401,6 @@
       },
       "needsRetranslation": true,
       "previousSlugs": [
-        "electrician-for-service-and-repair-work-sta-personal-ag-zurich-zurich",
         "installateur-installatrice-electricien-electricienne-pour-les-travaux-d-entretien-et-de-reparation-sta-personal-1ff42f",
         "elektroinstallateur-in-fur-service-und-reparaturarbeiten-zurich-zurich-sta-ch"
       ],
@@ -107214,10 +107409,11 @@
           "elektroinstallateur-in-fur-service-und-reparaturarbeiten-zurich-zurich-sta-ch"
         ],
         "en": [
-          "electrician-for-service-and-repair-work-sta-personal-ag-zurich-zurich"
+          "elektroinstallateur-in-fur-service-und-reparaturarbeiten-zurich-zurich-sta-ch"
         ],
         "fr": [
-          "installateur-installatrice-electricien-electricienne-pour-les-travaux-d-entretien-et-de-reparation-sta-personal-1ff42f"
+          "installateur-installatrice-electricien-electricienne-pour-les-travaux-d-entretien-et-de-reparation-sta-personal-1ff42f",
+          "elektroinstallateur-in-fur-service-und-reparaturarbeiten-zurich-zurich-sta-ch"
         ]
       },
       "salaryMin": 83000,
@@ -108114,8 +108310,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-reparaturen-sta-personal-ag-uster",
         "it": "installatore-trice-elettrico-a-in-per-service-e-reparaturen-sta-personal-ag-uster",
-        "en": "elektroinstallateur-in-fur-service-und-reparaturen-sta-personal-ag-uster",
-        "fr": "elektroinstallateur-in-fur-service-und-reparaturen-sta-personal-ag-uster"
+        "en": "electrical-installer-fur-service-und-reparaturen-sta-personal-ag-uster-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-service-und-reparaturen-sta-personal-ag-uster-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -108170,13 +108366,15 @@
           "elektroinstallateur-in-fur-service-und-reparaturen-uster-zurich-sta-ch"
         ],
         "en": [
-          "electrician-for-servicing-and-repairs-sta-personal-ag-uster-zurich"
+          "electrician-for-servicing-and-repairs-sta-personal-ag-uster-zurich",
+          "elektroinstallateur-in-fur-service-und-reparaturen-sta-personal-ag-uster"
         ],
         "de": [
           "elektroinstallateur-in-fur-service-und-reparaturen-uster-zurich-sta-ch"
         ],
         "fr": [
-          "installateur-installatrice-electricien-electricienne-pour-l-entretien-et-les-reparations-sta-personal-ag-uster-zurich"
+          "installateur-installatrice-electricien-electricienne-pour-l-entretien-et-les-reparations-sta-personal-ag-uster-zurich",
+          "elektroinstallateur-in-fur-service-und-reparaturen-sta-personal-ag-uster"
         ]
       },
       "salaryMin": 83000,
@@ -108205,8 +108403,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-montage-sta-personal-ag-dietikon",
         "it": "installatore-trice-elettrico-a-in-per-service-e-montage-sta-personal-ag-dietikon",
-        "en": "elektroinstallateur-in-fur-service-und-montage-sta-personal-ag-dietikon",
-        "fr": "elektroinstallateur-in-fur-service-und-montage-sta-personal-ag-dietikon"
+        "en": "electrician-for-service-and-installation-sta-personal-ag-dietikon-zurich",
+        "fr": "installateur-installatrice-electricien-ne-pour-le-service-et-le-montage-sta-personal-ag-dietikon-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -108257,6 +108455,12 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-service-und-montage-dietikon-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-service-und-montage-sta-personal-ag-dietikon"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-service-und-montage-sta-personal-ag-dietikon"
         ]
       },
       "previousSlugs": [
@@ -108980,12 +109184,12 @@
     },
     {
       "id": "sta-1b241fdb4bad",
-      "slug": "installatore-trice-elettrico-a-in-per-schliesssysteme-sta-personal-ag-dietikon",
+      "slug": "installatore-installatrice-elettricista-per-sistemi-di-chiusura-sta-personal-ag-dietikon-zurich",
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-schliesssysteme-sta-personal-ag-dietikon",
-        "it": "installatore-trice-elettrico-a-in-per-schliesssysteme-sta-personal-ag-dietikon",
-        "en": "elektroinstallateur-in-fur-schliesssysteme-sta-personal-ag-dietikon",
-        "fr": "elektroinstallateur-in-fur-schliesssysteme-sta-personal-ag-dietikon"
+        "it": "installatore-installatrice-elettricista-per-sistemi-di-chiusura-sta-personal-ag-dietikon-zurich",
+        "en": "electrical-installer-for-locking-systems-sta-personal-ag-dietikon-zurich",
+        "fr": "installateur-installatrice-electricien-electricienne-pour-systemes-de-fermeture-sta-personal-ag-dietikon-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -109032,14 +109236,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-fur-schliesssysteme-dietikon-zurich-sta-ch"
+          "elektroinstallateur-in-fur-schliesssysteme-dietikon-zurich-sta-ch",
+          "installatore-trice-elettrico-a-in-per-schliesssysteme-sta-personal-ag-dietikon"
         ],
         "de": [
           "elektroinstallateur-in-fur-schliesssysteme-dietikon-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-schliesssysteme-sta-personal-ag-dietikon"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-schliesssysteme-sta-personal-ag-dietikon"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-schliesssysteme-dietikon-zurich-sta-ch"
+        "elektroinstallateur-in-fur-schliesssysteme-dietikon-zurich-sta-ch",
+        "installatore-trice-elettrico-a-in-per-schliesssysteme-sta-personal-ag-dietikon"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -111841,12 +112053,12 @@
     },
     {
       "id": "sta-ebd46b6c09a6",
-      "slug": "installatore-trice-elettrico-a-in-per-neu-e-umbau-im-raum-willisau-sta-personal-ag-willisau",
+      "slug": "elettricista-per-nuove-costruzioni-e-ristrutturazioni-nella-regione-di-willisau-sta-personal-ag-willisau-luzern",
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-sta-personal-ag-willisau",
-        "it": "installatore-trice-elettrico-a-in-per-neu-e-umbau-im-raum-willisau-sta-personal-ag-willisau",
-        "en": "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-sta-personal-ag-willisau",
-        "fr": "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-sta-personal-ag-willisau"
+        "it": "elettricista-per-nuove-costruzioni-e-ristrutturazioni-nella-regione-di-willisau-sta-personal-ag-willisau-luzern",
+        "en": "electrician-for-new-builds-and-renovations-in-the-willisau-area-sta-personal-ag-willisau-luzern",
+        "fr": "installateur-installatrice-electricien-electricienne-pour-les-nouvelles-constructions-et-les-transformations-dans-la"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -111893,14 +112105,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-willisau-luzern-sta-ch"
+          "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-willisau-luzern-sta-ch",
+          "installatore-trice-elettrico-a-in-per-neu-e-umbau-im-raum-willisau-sta-personal-ag-willisau"
         ],
         "de": [
           "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-willisau-luzern-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-sta-personal-ag-willisau"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-sta-personal-ag-willisau"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-willisau-luzern-sta-ch"
+        "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-willisau-luzern-sta-ch",
+        "installatore-trice-elettrico-a-in-per-neu-e-umbau-im-raum-willisau-sta-personal-ag-willisau"
       ],
       "salaryMin": 78500,
       "salaryMax": 119000,
@@ -114062,12 +114282,12 @@
     },
     {
       "id": "sta-6a88584cd487",
-      "slug": "installatore-trice-elettrico-a-in-per-industrieanlagen-sta-personal-ag-willisau",
+      "slug": "installatore-installatrice-elettricista-per-impianti-industriali-sta-personal-ag-willisau-luzern",
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-industrieanlagen-sta-personal-ag-willisau",
-        "it": "installatore-trice-elettrico-a-in-per-industrieanlagen-sta-personal-ag-willisau",
-        "en": "elektroinstallateur-in-fur-industrieanlagen-sta-personal-ag-willisau",
-        "fr": "elektroinstallateur-in-fur-industrieanlagen-sta-personal-ag-willisau"
+        "it": "installatore-installatrice-elettricista-per-impianti-industriali-sta-personal-ag-willisau-luzern",
+        "en": "electrical-installer-for-industrial-facilities-sta-personal-ag-willisau-luzern",
+        "fr": "installateur-installatrice-electricien-electricienne-pour-installations-industrielles-sta-personal-ag-willisau-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -114114,14 +114334,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-fur-industrieanlagen-willisau-luzern-sta-ch"
+          "elektroinstallateur-in-fur-industrieanlagen-willisau-luzern-sta-ch",
+          "installatore-trice-elettrico-a-in-per-industrieanlagen-sta-personal-ag-willisau"
         ],
         "de": [
           "elektroinstallateur-in-fur-industrieanlagen-willisau-luzern-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-industrieanlagen-sta-personal-ag-willisau"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-industrieanlagen-sta-personal-ag-willisau"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-industrieanlagen-willisau-luzern-sta-ch"
+        "elektroinstallateur-in-fur-industrieanlagen-willisau-luzern-sta-ch",
+        "installatore-trice-elettrico-a-in-per-industrieanlagen-sta-personal-ag-willisau"
       ],
       "salaryMin": 78500,
       "salaryMax": 119000,
@@ -114951,12 +115179,12 @@
     },
     {
       "id": "sta-ac694856f17c",
-      "slug": "installatore-trice-elettrico-a-in-per-gebaudetechnik-e-storungsbehebung-sta-personal-ag-willisau",
+      "slug": "installatore-trice-elettricista-per-impianti-tecnici-di-edifici-e-risoluzione-dei-guasti-sta-personal-ag-willisau-luzern",
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-sta-personal-ag-willisau",
-        "it": "installatore-trice-elettrico-a-in-per-gebaudetechnik-e-storungsbehebung-sta-personal-ag-willisau",
-        "en": "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-sta-personal-ag-willisau",
-        "fr": "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-sta-personal-ag-willisau"
+        "it": "installatore-trice-elettricista-per-impianti-tecnici-di-edifici-e-risoluzione-dei-guasti-sta-personal-ag-willisau-luzern",
+        "en": "electrical-installer-for-building-services-and-troubleshooting-sta-personal-ag-willisau-luzern",
+        "fr": "installateur-installatrice-electricien-electricienne-pour-la-technique-du-batiment-et-le-depannage-sta-personal-ag"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -115003,14 +115231,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-willisau-luzern-sta-ch"
+          "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-willisau-luzern-sta-ch",
+          "installatore-trice-elettrico-a-in-per-gebaudetechnik-e-storungsbehebung-sta-personal-ag-willisau"
         ],
         "de": [
           "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-willisau-luzern-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-sta-personal-ag-willisau"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-sta-personal-ag-willisau"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-willisau-luzern-sta-ch"
+        "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-willisau-luzern-sta-ch",
+        "installatore-trice-elettrico-a-in-per-gebaudetechnik-e-storungsbehebung-sta-personal-ag-willisau"
       ],
       "salaryMin": 78500,
       "salaryMax": 119000,
@@ -121101,12 +121337,12 @@
     },
     {
       "id": "sta-845de36702b9",
-      "slug": "automatikmonteur-in-per-spezialmaschinen-e-prototypen-sta-personal-ag-dietikon",
+      "slug": "montatore-montatrice-di-sistemi-automatici-per-macchine-speciali-e-prototipi-sta-personal-ag-dietikon-zurich",
       "slugByLocale": {
         "de": "automatikmonteur-in-fur-spezialmaschinen-und-prototypen-sta-personal-ag-dietikon",
-        "it": "automatikmonteur-in-per-spezialmaschinen-e-prototypen-sta-personal-ag-dietikon",
-        "en": "automatikmonteur-in-fur-spezialmaschinen-und-prototypen-sta-personal-ag-dietikon",
-        "fr": "automatikmonteur-in-fur-spezialmaschinen-und-prototypen-sta-personal-ag-dietikon"
+        "it": "montatore-montatrice-di-sistemi-automatici-per-macchine-speciali-e-prototipi-sta-personal-ag-dietikon-zurich",
+        "en": "automation-fitter-for-special-machines-and-prototypes-sta-personal-ag-dietikon-zurich",
+        "fr": "monteur-monteuse-d-automatismes-pour-machines-speciales-et-prototypes-sta-personal-ag-dietikon-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -121153,14 +121389,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "automatikmonteur-in-fur-spezialmaschinen-und-prototypen-dietikon-zurich-sta-ch"
+          "automatikmonteur-in-fur-spezialmaschinen-und-prototypen-dietikon-zurich-sta-ch",
+          "automatikmonteur-in-per-spezialmaschinen-e-prototypen-sta-personal-ag-dietikon"
         ],
         "de": [
           "automatikmonteur-in-fur-spezialmaschinen-und-prototypen-dietikon-zurich-sta-ch"
+        ],
+        "en": [
+          "automatikmonteur-in-fur-spezialmaschinen-und-prototypen-sta-personal-ag-dietikon"
+        ],
+        "fr": [
+          "automatikmonteur-in-fur-spezialmaschinen-und-prototypen-sta-personal-ag-dietikon"
         ]
       },
       "previousSlugs": [
-        "automatikmonteur-in-fur-spezialmaschinen-und-prototypen-dietikon-zurich-sta-ch"
+        "automatikmonteur-in-fur-spezialmaschinen-und-prototypen-dietikon-zurich-sta-ch",
+        "automatikmonteur-in-per-spezialmaschinen-e-prototypen-sta-personal-ag-dietikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -121181,7 +121425,7 @@
       "validThrough": "2027-03-17T23:36:40.899Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:40.899Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-aa9845b231ef",
@@ -121275,12 +121519,12 @@
     },
     {
       "id": "sta-ea19f5917091",
-      "slug": "automatikmonteur-in-per-schaltgeratekombinationen-sta-personal-ag-sursee",
+      "slug": "installatore-installatrice-di-impianti-automatici-per-quadri-elettrici-sta-personal-ag-sursee-luzern",
       "slugByLocale": {
         "de": "automatikmonteur-in-fur-schaltgeratekombinationen-sta-personal-ag-sursee",
-        "it": "automatikmonteur-in-per-schaltgeratekombinationen-sta-personal-ag-sursee",
-        "en": "automatikmonteur-in-fur-schaltgeratekombinationen-sta-personal-ag-sursee",
-        "fr": "automatikmonteur-in-fur-schaltgeratekombinationen-sta-personal-ag-sursee"
+        "it": "installatore-installatrice-di-impianti-automatici-per-quadri-elettrici-sta-personal-ag-sursee-luzern",
+        "en": "automation-fitter-for-switchgear-assemblies-sta-personal-ag-sursee-luzern",
+        "fr": "monteur-monteuse-d-automatismes-pour-ensembles-d-appareillage-de-commutation-sta-personal-ag-sursee-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -121327,14 +121571,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "automatikmonteur-in-fur-schaltgeratekombinationen-sursee-luzern-sta-ch"
+          "automatikmonteur-in-fur-schaltgeratekombinationen-sursee-luzern-sta-ch",
+          "automatikmonteur-in-per-schaltgeratekombinationen-sta-personal-ag-sursee"
         ],
         "de": [
           "automatikmonteur-in-fur-schaltgeratekombinationen-sursee-luzern-sta-ch"
+        ],
+        "en": [
+          "automatikmonteur-in-fur-schaltgeratekombinationen-sta-personal-ag-sursee"
+        ],
+        "fr": [
+          "automatikmonteur-in-fur-schaltgeratekombinationen-sta-personal-ag-sursee"
         ]
       },
       "previousSlugs": [
-        "automatikmonteur-in-fur-schaltgeratekombinationen-sursee-luzern-sta-ch"
+        "automatikmonteur-in-fur-schaltgeratekombinationen-sursee-luzern-sta-ch",
+        "automatikmonteur-in-per-schaltgeratekombinationen-sta-personal-ag-sursee"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -121355,7 +121607,7 @@
       "validThrough": "2027-03-17T23:36:40.898Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:40.898Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-897ddd7d3b17",
@@ -124099,12 +124351,12 @@
     },
     {
       "id": "sta-c656ebe613fa",
-      "slug": "automatiker-in-per-steuerungsbau-e-inbetriebnahmen-sta-personal-ag-wil-sg",
+      "slug": "tecnico-a-automazioni-per-la-costruzione-di-sistemi-di-controllo-e-la-messa-in-servizio-sta-personal-ag-wil-sg-st-gallen",
       "slugByLocale": {
         "de": "automatiker-in-fur-steuerungsbau-und-inbetriebnahmen-sta-personal-ag-wil-sg",
-        "it": "automatiker-in-per-steuerungsbau-e-inbetriebnahmen-sta-personal-ag-wil-sg",
-        "en": "automatiker-in-fur-steuerungsbau-und-inbetriebnahmen-sta-personal-ag-wil-sg",
-        "fr": "automatiker-in-fur-steuerungsbau-und-inbetriebnahmen-sta-personal-ag-wil-sg"
+        "it": "tecnico-a-automazioni-per-la-costruzione-di-sistemi-di-controllo-e-la-messa-in-servizio-sta-personal-ag-wil-sg-st-gallen",
+        "en": "automation-engineer-for-control-system-construction-and-commissioning-sta-personal-ag-wil-sg-st-gallen",
+        "fr": "automaticien-ne-pour-la-construction-de-systemes-de-commande-et-les-mises-en-service-sta-personal-ag-wil-sg-st-gallen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -124151,14 +124403,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "automatiker-in-fur-steuerungsbau-und-inbetriebnahmen-wil-sg-st-gallen-sta-ch"
+          "automatiker-in-fur-steuerungsbau-und-inbetriebnahmen-wil-sg-st-gallen-sta-ch",
+          "automatiker-in-per-steuerungsbau-e-inbetriebnahmen-sta-personal-ag-wil-sg"
         ],
         "de": [
           "automatiker-in-fur-steuerungsbau-und-inbetriebnahmen-wil-sg-st-gallen-sta-ch"
+        ],
+        "en": [
+          "automatiker-in-fur-steuerungsbau-und-inbetriebnahmen-sta-personal-ag-wil-sg"
+        ],
+        "fr": [
+          "automatiker-in-fur-steuerungsbau-und-inbetriebnahmen-sta-personal-ag-wil-sg"
         ]
       },
       "previousSlugs": [
-        "automatiker-in-fur-steuerungsbau-und-inbetriebnahmen-wil-sg-st-gallen-sta-ch"
+        "automatiker-in-fur-steuerungsbau-und-inbetriebnahmen-wil-sg-st-gallen-sta-ch",
+        "automatiker-in-per-steuerungsbau-e-inbetriebnahmen-sta-personal-ag-wil-sg"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -124179,7 +124439,7 @@
       "validThrough": "2027-03-17T23:36:40.876Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:40.876Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-296cd42016d4",
@@ -125183,12 +125443,12 @@
     },
     {
       "id": "sta-755d7727c3b7",
-      "slug": "automatiker-in-per-schaltschranke-e-steuerungen-sta-personal-ag-schwyz",
+      "slug": "specialista-in-automazione-per-quadri-elettrici-e-sistemi-di-controllo-sta-personal-ag-schwyz-schwyz",
       "slugByLocale": {
         "de": "automatiker-in-fur-schaltschranke-und-steuerungen-schwyz-schwyz-sta-ch",
-        "it": "automatiker-in-per-schaltschranke-e-steuerungen-sta-personal-ag-schwyz",
-        "en": "automatiker-in-fur-schaltschranke-und-steuerungen-schwyz-schwyz-sta-ch",
-        "fr": "automatiker-in-fur-schaltschranke-und-steuerungen-schwyz-schwyz-sta-ch"
+        "it": "specialista-in-automazione-per-quadri-elettrici-e-sistemi-di-controllo-sta-personal-ag-schwyz-schwyz",
+        "en": "automation-engineer-for-control-cabinets-and-control-systems-sta-personal-ag-schwyz-schwyz",
+        "fr": "automaticien-automaticienne-pour-armoires-electriques-et-systemes-de-commande-sta-personal-ag-schwyz-schwyz"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -125235,11 +125495,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "automatiker-in-fur-schaltschranke-und-steuerungen-schwyz-schwyz-sta-ch",
+          "automatiker-in-per-schaltschranke-e-steuerungen-sta-personal-ag-schwyz"
+        ],
+        "en": [
+          "automatiker-in-fur-schaltschranke-und-steuerungen-schwyz-schwyz-sta-ch"
+        ],
+        "fr": [
           "automatiker-in-fur-schaltschranke-und-steuerungen-schwyz-schwyz-sta-ch"
         ]
       },
       "previousSlugs": [
-        "automatiker-in-fur-schaltschranke-und-steuerungen-schwyz-schwyz-sta-ch"
+        "automatiker-in-fur-schaltschranke-und-steuerungen-schwyz-schwyz-sta-ch",
+        "automatiker-in-per-schaltschranke-e-steuerungen-sta-personal-ag-schwyz"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -125260,7 +125528,7 @@
       "validThrough": "2027-03-16T23:36:40.870Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:40.870Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-d36e49a609e3",
@@ -125802,12 +126070,12 @@
     },
     {
       "id": "sta-dd0e3eb29ba6",
-      "slug": "automatiker-in-per-schaltanlagenbau-con-fuhrungsverantwortung-sta-personal-ag-zurich",
+      "slug": "tecnico-a-automazioni-per-la-costruzione-di-quadri-elettrici-con-responsabilita-di-direzione-sta-personal-ag-zurich",
       "slugByLocale": {
         "de": "automatiker-in-fur-schaltanlagenbau-mit-fuhrungsverantwortung-zurich-zurich-sta-ch",
-        "it": "automatiker-in-per-schaltanlagenbau-con-fuhrungsverantwortung-sta-personal-ag-zurich",
-        "en": "automatiker-in-fur-schaltanlagenbau-mit-fuhrungsverantwortung-zurich-zurich-sta-ch",
-        "fr": "automatiker-in-fur-schaltanlagenbau-mit-fuhrungsverantwortung-zurich-zurich-sta-ch"
+        "it": "tecnico-a-automazioni-per-la-costruzione-di-quadri-elettrici-con-responsabilita-di-direzione-sta-personal-ag-zurich",
+        "en": "automation-engineer-for-switchgear-construction-with-management-responsibility-sta-personal-ag-zurich-zurich",
+        "fr": "automaticien-ne-pour-la-construction-d-installations-de-commutation-avec-responsabilite-manageriale-sta-personal-ag"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -125854,11 +126122,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "automatiker-in-fur-schaltanlagenbau-mit-fuhrungsverantwortung-zurich-zurich-sta-ch",
+          "automatiker-in-per-schaltanlagenbau-con-fuhrungsverantwortung-sta-personal-ag-zurich"
+        ],
+        "en": [
+          "automatiker-in-fur-schaltanlagenbau-mit-fuhrungsverantwortung-zurich-zurich-sta-ch"
+        ],
+        "fr": [
           "automatiker-in-fur-schaltanlagenbau-mit-fuhrungsverantwortung-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "automatiker-in-fur-schaltanlagenbau-mit-fuhrungsverantwortung-zurich-zurich-sta-ch"
+        "automatiker-in-fur-schaltanlagenbau-mit-fuhrungsverantwortung-zurich-zurich-sta-ch",
+        "automatiker-in-per-schaltanlagenbau-con-fuhrungsverantwortung-sta-personal-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -125879,7 +126155,7 @@
       "validThrough": "2027-03-17T23:36:40.867Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:40.867Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-7dd4d1ecbcb9",
@@ -126427,12 +126703,12 @@
     },
     {
       "id": "sta-4b7d18928df4",
-      "slug": "automatiker-in-per-schalt-e-steuerungsbau-sta-personal-ag-sursee",
+      "slug": "tecnico-a-automazioni-per-la-costruzione-di-quadri-elettrici-e-sistemi-di-controllo-sta-personal-ag-sursee-luzern",
       "slugByLocale": {
         "de": "automatiker-in-fur-schalt-und-steuerungsbau-sta-personal-ag-sursee",
-        "it": "automatiker-in-per-schalt-e-steuerungsbau-sta-personal-ag-sursee",
-        "en": "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-sta-ch",
-        "fr": "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-sta-ch"
+        "it": "tecnico-a-automazioni-per-la-costruzione-di-quadri-elettrici-e-sistemi-di-controllo-sta-personal-ag-sursee-luzern",
+        "en": "automation-engineer-for-switchgear-and-control-system-construction-sta-personal-ag-sursee-luzern",
+        "fr": "automaticien-automaticienne-pour-la-construction-d-appareils-de-commutation-et-de-commande-sta-personal-ag-sursee-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -126479,14 +126755,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-sta-ch"
+          "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-sta-ch",
+          "automatiker-in-per-schalt-e-steuerungsbau-sta-personal-ag-sursee"
         ],
         "de": [
+          "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-sta-ch"
+        ],
+        "en": [
+          "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-sta-ch"
+        ],
+        "fr": [
           "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-sta-ch"
         ]
       },
       "previousSlugs": [
-        "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-sta-ch"
+        "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-sta-ch",
+        "automatiker-in-per-schalt-e-steuerungsbau-sta-personal-ag-sursee"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -126507,7 +126791,7 @@
       "validThrough": "2027-03-17T23:36:40.863Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:40.863Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-e396fcbca045",
@@ -127591,12 +127875,12 @@
     },
     {
       "id": "sta-655b4413545d",
-      "slug": "automatiker-in-per-maschinen-e-anlagentechnik-sta-personal-ag-willisau",
+      "slug": "tecnico-a-automazionista-per-la-tecnologia-di-macchine-e-impianti-sta-personal-ag-willisau-luzern",
       "slugByLocale": {
         "de": "automatiker-in-fur-maschinen-und-anlagentechnik-sta-personal-ag-willisau",
-        "it": "automatiker-in-per-maschinen-e-anlagentechnik-sta-personal-ag-willisau",
-        "en": "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-sta-ch",
-        "fr": "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-sta-ch"
+        "it": "tecnico-a-automazionista-per-la-tecnologia-di-macchine-e-impianti-sta-personal-ag-willisau-luzern",
+        "en": "automation-engineer-for-machinery-and-plant-engineering-sta-personal-ag-willisau-luzern",
+        "fr": "automaticien-ne-en-genie-mecanique-et-industriel-sta-personal-ag-willisau-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -127643,14 +127927,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-sta-ch"
+          "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-sta-ch",
+          "automatiker-in-per-maschinen-e-anlagentechnik-sta-personal-ag-willisau"
         ],
         "de": [
+          "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-sta-ch"
+        ],
+        "en": [
+          "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-sta-ch"
+        ],
+        "fr": [
           "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-sta-ch"
         ]
       },
       "previousSlugs": [
-        "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-sta-ch"
+        "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-sta-ch",
+        "automatiker-in-per-maschinen-e-anlagentechnik-sta-personal-ag-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -127671,7 +127963,7 @@
       "validThrough": "2027-03-17T23:36:40.856Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:40.856Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-2f3560b74616",
@@ -137294,12 +137586,12 @@
     },
     {
       "id": "sta-2b94d14f5205",
-      "slug": "anlagen-e-apparatebauer-in-per-edelstahlrohrsysteme-sta-personal-ag-wil-sg",
+      "slug": "costruttore-costruttrice-di-impianti-e-apparecchiature-per-sistemi-di-tubazioni-in-acciaio-inossidabile-sta-personal-ag",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-fur-edelstahlrohrsysteme-sta-personal-ag-wil-sg",
-        "it": "anlagen-e-apparatebauer-in-per-edelstahlrohrsysteme-sta-personal-ag-wil-sg",
-        "en": "anlagen-und-apparatebauer-in-fur-edelstahlrohrsysteme-sta-personal-ag-wil-sg",
-        "fr": "anlagen-und-apparatebauer-in-fur-edelstahlrohrsysteme-sta-personal-ag-wil-sg"
+        "it": "costruttore-costruttrice-di-impianti-e-apparecchiature-per-sistemi-di-tubazioni-in-acciaio-inossidabile-sta-personal-ag",
+        "en": "plant-and-equipment-engineer-for-stainless-steel-pipe-systems-sta-personal-ag-wil-sg-st-gallen",
+        "fr": "constructeur-constructrice-d-installations-et-d-appareils-pour-systemes-de-tuyauterie-en-acier-inoxydable-sta-personal"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -137346,14 +137638,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "anlagen-und-apparatebauer-in-fur-edelstahlrohrsysteme-wil-sg-st-gallen-sta-ch"
+          "anlagen-und-apparatebauer-in-fur-edelstahlrohrsysteme-wil-sg-st-gallen-sta-ch",
+          "anlagen-e-apparatebauer-in-per-edelstahlrohrsysteme-sta-personal-ag-wil-sg"
         ],
         "de": [
           "anlagen-und-apparatebauer-in-fur-edelstahlrohrsysteme-wil-sg-st-gallen-sta-ch"
+        ],
+        "en": [
+          "anlagen-und-apparatebauer-in-fur-edelstahlrohrsysteme-sta-personal-ag-wil-sg"
+        ],
+        "fr": [
+          "anlagen-und-apparatebauer-in-fur-edelstahlrohrsysteme-sta-personal-ag-wil-sg"
         ]
       },
       "previousSlugs": [
-        "anlagen-und-apparatebauer-in-fur-edelstahlrohrsysteme-wil-sg-st-gallen-sta-ch"
+        "anlagen-und-apparatebauer-in-fur-edelstahlrohrsysteme-wil-sg-st-gallen-sta-ch",
+        "anlagen-e-apparatebauer-in-per-edelstahlrohrsysteme-sta-personal-ag-wil-sg"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -137374,7 +137674,7 @@
       "validThrough": "2027-03-17T23:36:40.701Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:40.701Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-c7b11ae8333f",
@@ -137564,7 +137864,7 @@
       "slugByLocale": {
         "it": "costruttore-trice-di-impianti-e-apparecchiature-per-macchine-piegatrici-cnc-sta-personal-ag-wil-sg",
         "en": "plant-and-apparatus-builder-for-cnc-bending-machines-sta-personal-ag-wil-sg",
-        "de": "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch",
+        "de": "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-sta-personal-ag-wil-sg",
         "fr": "constructeur-trice-d-appareils-industriels-pour-machines-de-pliage-cnc-sta-personal-ag-wil-sg"
       },
       "company": "STA Personal AG",
@@ -137609,15 +137909,14 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-sta-personal-ag-wil-sg"
+          "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch"
         ],
         "it": [
           "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch"
         ]
       },
       "previousSlugs": [
-        "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch",
-        "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-sta-personal-ag-wil-sg"
+        "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch"
       ],
       "firstSeenAt": "2026-10-10T10:02:03.720Z",
       "salaryMin": 57500,
@@ -138267,12 +138566,12 @@
     },
     {
       "id": "sta-f5581c8fbecc",
-      "slug": "anlagen-e-apparatebauer-in-per-blechbearbeitung-sta-personal-ag-uster",
+      "slug": "costruttore-trice-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-sta-personal-ag-uster-zurich",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-fur-blechbearbeitung-uster-zurich-sta-ch",
-        "it": "anlagen-e-apparatebauer-in-per-blechbearbeitung-sta-personal-ag-uster",
-        "en": "anlagen-und-apparatebauer-in-fur-blechbearbeitung-uster-zurich-sta-ch",
-        "fr": "anlagen-und-apparatebauer-in-fur-blechbearbeitung-uster-zurich-sta-ch"
+        "it": "costruttore-trice-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-sta-personal-ag-uster-zurich",
+        "en": "plant-and-apparatus-fabricator-for-sheet-metal-fabrication-sta-personal-ag-uster-zurich",
+        "fr": "constructeur-trice-d-installations-et-d-appareils-pour-le-travail-de-la-tole-sta-personal-ag-uster-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -138319,21 +138618,25 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "en": [
-          "anlagen-und-apparatebauer-in-fur-blechbearbeitung-sta-personal-ag-uster"
+          "anlagen-und-apparatebauer-in-fur-blechbearbeitung-sta-personal-ag-uster",
+          "anlagen-und-apparatebauer-in-fur-blechbearbeitung-uster-zurich-sta-ch"
         ],
         "de": [
           "anlagen-und-apparatebauer-in-fur-blechbearbeitung-sta-personal-ag-uster"
         ],
         "fr": [
-          "anlagen-und-apparatebauer-in-fur-blechbearbeitung-sta-personal-ag-uster"
+          "anlagen-und-apparatebauer-in-fur-blechbearbeitung-sta-personal-ag-uster",
+          "anlagen-und-apparatebauer-in-fur-blechbearbeitung-uster-zurich-sta-ch"
         ],
         "it": [
-          "anlagen-und-apparatebauer-in-fur-blechbearbeitung-uster-zurich-sta-ch"
+          "anlagen-und-apparatebauer-in-fur-blechbearbeitung-uster-zurich-sta-ch",
+          "anlagen-e-apparatebauer-in-per-blechbearbeitung-sta-personal-ag-uster"
         ]
       },
       "previousSlugs": [
         "anlagen-und-apparatebauer-in-fur-blechbearbeitung-sta-personal-ag-uster",
-        "anlagen-und-apparatebauer-in-fur-blechbearbeitung-uster-zurich-sta-ch"
+        "anlagen-und-apparatebauer-in-fur-blechbearbeitung-uster-zurich-sta-ch",
+        "anlagen-e-apparatebauer-in-per-blechbearbeitung-sta-personal-ag-uster"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -138354,7 +138657,7 @@
       "validThrough": "2027-03-17T23:36:40.693Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T14:56:12.763Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-ebf0be53da69",
@@ -141828,12 +142131,12 @@
     },
     {
       "id": "sta-82ccf2b37c35",
-      "slug": "zimmermann-zimmerin-per-holz-e-dachkonstruktionen-sta-personal-ag-zofingen",
+      "slug": "carpentiere-a-per-strutture-in-legno-e-coperture-sta-personal-ag-zofingen-aargau",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-sta-ch",
-        "it": "zimmermann-zimmerin-per-holz-e-dachkonstruktionen-sta-personal-ag-zofingen",
-        "en": "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-sta-ch",
-        "fr": "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-sta-ch"
+        "it": "carpentiere-a-per-strutture-in-legno-e-coperture-sta-personal-ag-zofingen-aargau",
+        "en": "carpenter-for-timber-and-roof-structures-sta-personal-ag-zofingen-aargau",
+        "fr": "charpentier-charpentiere-pour-constructions-en-bois-et-de-toiture-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -141879,21 +142182,25 @@
       },
       "previousSlugsByLocale": {
         "en": [
-          "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-sta-personal-ag-zofingen"
+          "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-sta-personal-ag-zofingen",
+          "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-sta-ch"
         ],
         "de": [
           "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-sta-personal-ag-zofingen"
         ],
         "fr": [
-          "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-sta-personal-ag-zofingen"
+          "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-sta-personal-ag-zofingen",
+          "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-sta-ch"
         ],
         "it": [
-          "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-sta-ch"
+          "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-sta-ch",
+          "zimmermann-zimmerin-per-holz-e-dachkonstruktionen-sta-personal-ag-zofingen"
         ]
       },
       "previousSlugs": [
         "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-sta-personal-ag-zofingen",
-        "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-sta-ch"
+        "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-sta-ch",
+        "zimmermann-zimmerin-per-holz-e-dachkonstruktionen-sta-personal-ag-zofingen"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -141914,7 +142221,7 @@
       "validThrough": "2027-03-17T23:36:40.668Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T14:56:13.406Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-301daf8709a5",
@@ -142267,12 +142574,12 @@
     },
     {
       "id": "sta-02cf5a1f0406",
-      "slug": "produktionsmechaniker-in-cnc-fertigung-per-kurzdrehmaschinen-sta-personal-ag-liestal",
+      "slug": "meccanico-a-di-produzione-produzione-cnc-per-torni-corti-sta-personal-ag-liestal-basel-landschaft",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-sta-personal-ag-liestal",
-        "it": "produktionsmechaniker-in-cnc-fertigung-per-kurzdrehmaschinen-sta-personal-ag-liestal",
-        "en": "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-sta-personal-ag-liestal",
-        "fr": "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-sta-personal-ag-liestal"
+        "it": "meccanico-a-di-produzione-produzione-cnc-per-torni-corti-sta-personal-ag-liestal-basel-landschaft",
+        "en": "production-mechanic-cnc-production-for-short-lathes-sta-personal-ag-liestal-basel-landschaft",
+        "fr": "mecanicien-mecanicienne-de-production-fabrication-cnc-pour-tours-courts-sta-personal-ag-liestal-basel-landschaft"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -142319,14 +142626,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-liestal-basel-landschaft-sta"
+          "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-liestal-basel-landschaft-sta",
+          "produktionsmechaniker-in-cnc-fertigung-per-kurzdrehmaschinen-sta-personal-ag-liestal"
         ],
         "de": [
           "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-liestal-basel-landschaft-sta"
+        ],
+        "en": [
+          "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-sta-personal-ag-liestal"
+        ],
+        "fr": [
+          "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-sta-personal-ag-liestal"
         ]
       },
       "previousSlugs": [
-        "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-liestal-basel-landschaft-sta"
+        "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-liestal-basel-landschaft-sta",
+        "produktionsmechaniker-in-cnc-fertigung-per-kurzdrehmaschinen-sta-personal-ag-liestal"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -142347,7 +142662,7 @@
       "validThrough": "2027-03-17T23:36:40.666Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:40.666Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-5215745e69a6",
@@ -142441,12 +142756,12 @@
     },
     {
       "id": "sta-df217730e792",
-      "slug": "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-sta-personal-ag-liestal",
+      "slug": "polimeccanico-a-produzione-cnc-con-torni-corti-sta-personal-ag-liestal-basel-landschaft",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-sta-personal-ag-liestal",
-        "it": "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-sta-personal-ag-liestal",
-        "en": "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-sta-personal-ag-liestal",
-        "fr": "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-sta-personal-ag-liestal"
+        "it": "polimeccanico-a-produzione-cnc-con-torni-corti-sta-personal-ag-liestal-basel-landschaft",
+        "en": "polymechanic-cnc-production-with-short-bed-lathes-sta-personal-ag-liestal-basel-landschaft",
+        "fr": "polymecanicien-polymecanicienne-fabrication-cnc-avec-tours-courts-sta-personal-ag-liestal-basel-landschaft"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -142493,10 +142808,17 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-liestal-basel-landschaft-sta-ch"
+          "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-liestal-basel-landschaft-sta-ch",
+          "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-sta-personal-ag-liestal"
         ],
         "de": [
           "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-liestal-basel-landschaft-sta-ch"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-sta-personal-ag-liestal"
+        ],
+        "fr": [
+          "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-sta-personal-ag-liestal"
         ]
       },
       "previousSlugs": [
@@ -142521,7 +142843,7 @@
       "validThrough": "2027-03-17T23:36:40.665Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:40.665Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-6931d5f1cc2f",
@@ -142606,12 +142928,12 @@
     },
     {
       "id": "sta-db6f3083816c",
-      "slug": "metallbauer-in-per-werkstatt-e-stahlbau-sta-personal-ag-zofingen",
+      "slug": "fabbro-a-per-officina-e-costruzioni-in-acciaio-sta-personal-ag-zofingen-aargau",
       "slugByLocale": {
         "de": "metallbauer-in-fur-werkstatt-und-stahlbau-sta-personal-ag-zofingen",
-        "it": "metallbauer-in-per-werkstatt-e-stahlbau-sta-personal-ag-zofingen",
-        "en": "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-sta-ch",
-        "fr": "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-sta-ch"
+        "it": "fabbro-a-per-officina-e-costruzioni-in-acciaio-sta-personal-ag-zofingen-aargau",
+        "en": "metalworker-for-workshop-and-steel-construction-sta-personal-ag-zofingen-aargau",
+        "fr": "constructeur-constructrice-metallique-pour-atelier-et-construction-metallique-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -142658,14 +142980,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-sta-ch"
+          "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-sta-ch",
+          "metallbauer-in-per-werkstatt-e-stahlbau-sta-personal-ag-zofingen"
         ],
         "de": [
+          "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-sta-ch"
+        ],
+        "fr": [
           "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-sta-ch"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-sta-ch"
+        "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-sta-ch",
+        "metallbauer-in-per-werkstatt-e-stahlbau-sta-personal-ag-zofingen"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -142686,7 +143016,7 @@
       "validThrough": "2027-03-17T23:36:40.664Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:40.664Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-2aad47d6621e",
@@ -147296,12 +147626,12 @@
     },
     {
       "id": "sta-072741c79775",
-      "slug": "maler-in-per-werkstattarbeiten-sta-personal-ag-sursee",
+      "slug": "imbianchino-a-per-lavori-in-officina-sta-personal-ag-sursee-luzern",
       "slugByLocale": {
         "de": "maler-in-fur-werkstattarbeiten-sta-personal-ag-sursee",
-        "it": "maler-in-per-werkstattarbeiten-sta-personal-ag-sursee",
-        "en": "maler-in-fur-werkstattarbeiten-sta-personal-ag-sursee",
-        "fr": "maler-in-fur-werkstattarbeiten-sta-personal-ag-sursee"
+        "it": "imbianchino-a-per-lavori-in-officina-sta-personal-ag-sursee-luzern",
+        "en": "painter-for-workshop-work-sta-personal-ag-sursee-luzern",
+        "fr": "peintre-pour-travaux-d-atelier-sta-personal-ag-sursee-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -147348,14 +147678,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-werkstattarbeiten-sursee-luzern-sta-ch"
+          "maler-in-fur-werkstattarbeiten-sursee-luzern-sta-ch",
+          "maler-in-per-werkstattarbeiten-sta-personal-ag-sursee"
         ],
         "de": [
           "maler-in-fur-werkstattarbeiten-sursee-luzern-sta-ch"
+        ],
+        "en": [
+          "maler-in-fur-werkstattarbeiten-sta-personal-ag-sursee"
+        ],
+        "fr": [
+          "maler-in-fur-werkstattarbeiten-sta-personal-ag-sursee"
         ]
       },
       "previousSlugs": [
-        "maler-in-fur-werkstattarbeiten-sursee-luzern-sta-ch"
+        "maler-in-fur-werkstattarbeiten-sursee-luzern-sta-ch",
+        "maler-in-per-werkstattarbeiten-sta-personal-ag-sursee"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -147376,7 +147714,7 @@
       "validThrough": "2027-03-17T23:36:40.633Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:40.633Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-829ffb2789b5",
@@ -155560,12 +155898,12 @@
     },
     {
       "id": "sta-19de6e61a605",
-      "slug": "sanitarinstallateur-in-per-neu-e-umbauten-im-raum-willisau-sta-personal-ag-willisau",
+      "slug": "installatore-trice-di-impianti-sanitari-per-nuove-costruzioni-e-ristrutturazioni-nella-regione-di-willisau-sta-personal",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-neu-und-umbauten-im-raum-willisau-sta-personal-ag-willisau",
-        "it": "sanitarinstallateur-in-per-neu-e-umbauten-im-raum-willisau-sta-personal-ag-willisau",
-        "en": "sanitarinstallateur-in-fur-neu-und-umbauten-im-raum-willisau-sta-personal-ag-willisau",
-        "fr": "sanitarinstallateur-in-fur-neu-und-umbauten-im-raum-willisau-sta-personal-ag-willisau"
+        "it": "installatore-trice-di-impianti-sanitari-per-nuove-costruzioni-e-ristrutturazioni-nella-regione-di-willisau-sta-personal",
+        "en": "plumber-for-new-builds-and-renovations-in-the-willisau-area-sta-personal-ag-willisau-luzern",
+        "fr": "installateur-installatrice-sanitaire-pour-les-nouvelles-constructions-et-les-renovations-dans-la-region-de-willisau-sta"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -155612,14 +155950,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "sanitarinstallateur-in-fur-neu-und-umbauten-im-raum-willisau-willisau-luzern-sta-ch"
+          "sanitarinstallateur-in-fur-neu-und-umbauten-im-raum-willisau-willisau-luzern-sta-ch",
+          "sanitarinstallateur-in-per-neu-e-umbauten-im-raum-willisau-sta-personal-ag-willisau"
         ],
         "de": [
           "sanitarinstallateur-in-fur-neu-und-umbauten-im-raum-willisau-willisau-luzern-sta-ch"
+        ],
+        "en": [
+          "sanitarinstallateur-in-fur-neu-und-umbauten-im-raum-willisau-sta-personal-ag-willisau"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-fur-neu-und-umbauten-im-raum-willisau-sta-personal-ag-willisau"
         ]
       },
       "previousSlugs": [
-        "sanitarinstallateur-in-fur-neu-und-umbauten-im-raum-willisau-willisau-luzern-sta-ch"
+        "sanitarinstallateur-in-fur-neu-und-umbauten-im-raum-willisau-willisau-luzern-sta-ch",
+        "sanitarinstallateur-in-per-neu-e-umbauten-im-raum-willisau-sta-personal-ag-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -155640,7 +155986,7 @@
       "validThrough": "2027-03-17T23:36:40.544Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:40.544Z",
-      "translationHoldSince": "2026-12-18T23:38:38.856Z"
+      "translationHoldReleasedAt": "2026-12-19T09:09:00.883Z"
     },
     {
       "id": "sta-d8cb542144c4",

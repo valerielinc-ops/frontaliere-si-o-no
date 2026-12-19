@@ -1309,12 +1309,12 @@
     },
     {
       "id": "sanatorium-kilchberg-a41d34d5083b",
-      "slug": "berufsbildner-in-sanatorium-kilchberg-kilchberg",
+      "slug": "formatore-formatrice-professionale-sanatorium-kilchberg-kilchberg",
       "slugByLocale": {
         "de": "berufsbildner-in-sanatorium-kilchberg-kilchberg",
-        "it": "berufsbildner-in-sanatorium-kilchberg-kilchberg",
-        "en": "berufsbildner-in-sanatorium-kilchberg-kilchberg",
-        "fr": "berufsbildner-in-sanatorium-kilchberg-kilchberg"
+        "it": "formatore-formatrice-professionale-sanatorium-kilchberg-kilchberg",
+        "en": "vocational-trainer-sanatorium-kilchberg-kilchberg",
+        "fr": "formateur-trice-professionnel-le-sanatorium-kilchberg-kilchberg"
       },
       "company": "Sanatorium Kilchberg",
       "companyKey": "sanatorium-kilchberg",
@@ -1378,7 +1378,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:37:35.370Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:37:35.370Z"
+      "firstSeenAt": "2026-12-18T23:37:35.370Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "berufsbildner-in-sanatorium-kilchberg-kilchberg"
+        ],
+        "en": [
+          "berufsbildner-in-sanatorium-kilchberg-kilchberg"
+        ],
+        "fr": [
+          "berufsbildner-in-sanatorium-kilchberg-kilchberg"
+        ]
+      }
     },
     {
       "id": "sanatorium-kilchberg-fef0f8317de6",
@@ -1466,12 +1477,12 @@
     },
     {
       "id": "sanatorium-kilchberg-a3566c8a9193",
-      "slug": "pflegepraktikant-in-per-jahrespraktikum-sanatorium-kilchberg",
+      "slug": "tirocinante-infermieristico-a-per-tirocinio-annuale-sanatorium-kilchberg-kilchberg",
       "slugByLocale": {
         "de": "pflegepraktikant-in-fur-jahrespraktikum-sanatorium-kilchberg-kilchberg",
-        "it": "pflegepraktikant-in-per-jahrespraktikum-sanatorium-kilchberg",
-        "en": "pflegepraktikant-in-fur-jahrespraktikum-sanatorium-kilchberg-kilchberg",
-        "fr": "pflegepraktikant-in-fur-jahrespraktikum-sanatorium-kilchberg-kilchberg"
+        "it": "tirocinante-infermieristico-a-per-tirocinio-annuale-sanatorium-kilchberg-kilchberg",
+        "en": "nursing-intern-for-a-year-long-internship-sanatorium-kilchberg-kilchberg",
+        "fr": "stagiaire-en-soins-infirmiers-pour-un-stage-d-un-an-sanatorium-kilchberg-kilchberg"
       },
       "company": "Sanatorium Kilchberg",
       "companyKey": "sanatorium-kilchberg",
@@ -1520,11 +1531,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegepraktikant-in-fur-jahrespraktikum-sanatorium-kilchberg-kilchberg",
+          "pflegepraktikant-in-per-jahrespraktikum-sanatorium-kilchberg"
+        ],
+        "en": [
+          "pflegepraktikant-in-fur-jahrespraktikum-sanatorium-kilchberg-kilchberg"
+        ],
+        "fr": [
           "pflegepraktikant-in-fur-jahrespraktikum-sanatorium-kilchberg-kilchberg"
         ]
       },
       "previousSlugs": [
-        "pflegepraktikant-in-fur-jahrespraktikum-sanatorium-kilchberg-kilchberg"
+        "pflegepraktikant-in-fur-jahrespraktikum-sanatorium-kilchberg-kilchberg",
+        "pflegepraktikant-in-per-jahrespraktikum-sanatorium-kilchberg"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,

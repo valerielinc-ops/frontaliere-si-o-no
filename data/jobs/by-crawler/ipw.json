@@ -365,12 +365,12 @@
     },
     {
       "id": "ipw-2ee81fca46cb",
-      "slug": "pflegefachfrau-pflegefachmann-hf-ipw-winterthur",
+      "slug": "infermiera-infermiere-diplomata-o-sss-integrierte-psychiatrie-winterthur-ipw-winterthur",
       "slugByLocale": {
         "de": "pflegefachfrau-pflegefachmann-hf-ipw-winterthur",
-        "it": "pflegefachfrau-pflegefachmann-hf-ipw-winterthur",
-        "en": "pflegefachfrau-pflegefachmann-hf-ipw-winterthur",
-        "fr": "pflegefachfrau-pflegefachmann-hf-ipw-winterthur"
+        "it": "infermiera-infermiere-diplomata-o-sss-integrierte-psychiatrie-winterthur-ipw-winterthur",
+        "en": "registered-nurse-hf-integrierte-psychiatrie-winterthur-ipw-winterthur",
+        "fr": "infirmiere-infirmier-diplome-e-es-integrierte-psychiatrie-winterthur-ipw-winterthur"
       },
       "company": "Integrierte Psychiatrie Winterthur (ipw)",
       "companyKey": "ipw",
@@ -427,13 +427,16 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "infermiera-infermiera-specialista-hf-integrierte-psychiatrie-winterthur-ipw-winterthur"
+          "infermiera-infermiera-specialista-hf-integrierte-psychiatrie-winterthur-ipw-winterthur",
+          "pflegefachfrau-pflegefachmann-hf-ipw-winterthur"
         ],
         "en": [
-          "nurse-nurse-specialist-hf-integrierte-psychiatrie-winterthur-ipw-winterthur"
+          "nurse-nurse-specialist-hf-integrierte-psychiatrie-winterthur-ipw-winterthur",
+          "pflegefachfrau-pflegefachmann-hf-ipw-winterthur"
         ],
         "fr": [
-          "infirmiere-infirmiere-specialiste-hf-integrierte-psychiatrie-winterthur-ipw-winterthur"
+          "infirmiere-infirmiere-specialiste-hf-integrierte-psychiatrie-winterthur-ipw-winterthur",
+          "pflegefachfrau-pflegefachmann-hf-ipw-winterthur"
         ]
       },
       "salaryMin": 91500,

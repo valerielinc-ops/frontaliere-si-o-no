@@ -629,10 +629,10 @@
     },
     {
       "id": "provia-jobs-c2f8d0c8ab0c",
-      "slug": "finance-manager-senior-accountant-m-w-d-zurich-zurich-provia-jobs-ch",
+      "slug": "finanza-manager-senior-contabile-m-w-d-provia-executive-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "finance-manager-senior-accountant-m-w-d-zurich-zurich-provia-jobs-ch",
-        "it": "finance-manager-senior-accountant-m-w-d-zurich-zurich-provia-jobs-ch",
+        "it": "finanza-manager-senior-contabile-m-w-d-provia-executive-gmbh-zurich-zurich",
         "en": "finance-manager-senior-accountant-m-w-d-zurich-zurich-provia-jobs-ch",
         "fr": "finance-manager-senior-accountant-m-w-d-zurich-zurich-provia-jobs-ch"
       },
@@ -697,7 +697,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:09:04.778Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:09:04.778Z"
+      "firstSeenAt": "2026-12-19T00:09:04.778Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "finance-manager-senior-accountant-m-w-d-zurich-zurich-provia-jobs-ch"
+        ]
+      }
     },
     {
       "id": "provia-jobs-94c29939f37a",
@@ -1857,8 +1862,8 @@
       "slugByLocale": {
         "de": "projektleiter-in-luftungsreinigung-m-w-d-wettingen-aargau-provia-jobs-ch",
         "it": "responsabile-di-progetto-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen",
-        "en": "projektleiter-in-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen",
-        "fr": "projektleiter-in-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen"
+        "en": "project-manager-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen-aargau",
+        "fr": "chef-de-projet-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen-aargau"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -1908,10 +1913,17 @@
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-in-luftungsreinigung-m-w-d-wettingen-aargau-provia-jobs-ch"
+        ],
+        "en": [
+          "projektleiter-in-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen"
+        ],
+        "fr": [
+          "projektleiter-in-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-luftungsreinigung-m-w-d-wettingen-aargau-provia-jobs-ch"
+        "projektleiter-in-luftungsreinigung-m-w-d-wettingen-aargau-provia-jobs-ch",
+        "projektleiter-in-luftungsreinigung-m-w-d-provia-executive-gmbh-wettingen"
       ],
       "salaryMin": 85500,
       "salaryMax": 129500,

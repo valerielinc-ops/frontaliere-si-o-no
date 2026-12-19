@@ -8706,7 +8706,8 @@
           "group-manager-m-f-rolex-bienne-39bb90",
           "group-manager-m-f-rolex-bienne",
           "responsable-de-groupe-h-f-rolex-ch",
-          "responsable-de-groupe-h-f-rolex-ch-2"
+          "responsable-de-groupe-h-f-rolex-ch-2",
+          "responsable-de-groupe-h-f-rolex-ch-2-xgdqrs"
         ],
         "de": [
           "gruppenmanager-m-w-rolex-bienne",
@@ -11733,12 +11734,12 @@
     },
     {
       "id": "rolex-e7e4fba45b19",
-      "slug": "manager-produit-h-f-rolex-ch",
+      "slug": "product-manager-m-f-rolex-bienne",
       "slugByLocale": {
         "fr": "manager-produit-h-f-rolex-ch",
-        "it": "manager-produit-h-f-rolex-ch",
+        "it": "product-manager-m-f-rolex-bienne",
         "en": "manager-produit-h-f-rolex-ch",
-        "de": "manager-produit-h-f-rolex-ch"
+        "de": "produktmanager-m-w-rolex-bienne"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -11800,7 +11801,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:08:20.276Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:08:20.276Z"
+      "firstSeenAt": "2026-12-18T23:08:20.276Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manager-produit-h-f-rolex-ch"
+        ],
+        "de": [
+          "manager-produit-h-f-rolex-ch"
+        ]
+      }
     },
     {
       "id": "rolex-30081e6dc3f0",
@@ -12055,12 +12064,12 @@
     },
     {
       "id": "rolex-c0f94c921854",
-      "slug": "chef-de-projets-nouveaux-produits-h-f-rolex-ch",
+      "slug": "responsabile-dei-progetti-di-nuovi-prodotti-m-f-rolex-geneve",
       "slugByLocale": {
         "fr": "chef-de-projets-nouveaux-produits-h-f-rolex-ch",
-        "it": "chef-de-projets-nouveaux-produits-h-f-rolex-ch",
-        "en": "chef-de-projets-nouveaux-produits-h-f-rolex-ch",
-        "de": "chef-de-projets-nouveaux-produits-h-f-rolex-ch"
+        "it": "responsabile-dei-progetti-di-nuovi-prodotti-m-f-rolex-geneve",
+        "en": "new-product-project-manager-m-f-rolex-geneve",
+        "de": "projektleitung-fur-neue-produkte-m-w-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -12122,16 +12131,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:08:18.595Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-24T22:41:45.930Z"
+      "firstSeenAt": "2026-06-24T22:41:45.930Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-projets-nouveaux-produits-h-f-rolex-ch"
+        ],
+        "en": [
+          "chef-de-projets-nouveaux-produits-h-f-rolex-ch"
+        ],
+        "de": [
+          "chef-de-projets-nouveaux-produits-h-f-rolex-ch"
+        ]
+      }
     },
     {
       "id": "rolex-f8405f62e417",
-      "slug": "formateur-commercial-h-f-rolex-ch",
+      "slug": "formatore-commerciale-m-f-rolex-geneve",
       "slugByLocale": {
         "fr": "formateur-commercial-h-f-rolex-ch",
-        "it": "formateur-commercial-h-f-rolex-ch",
-        "en": "formateur-commercial-h-f-rolex-ch",
-        "de": "formateur-commercial-h-f-rolex-ch"
+        "it": "formatore-commerciale-m-f-rolex-geneve",
+        "en": "sales-trainer-m-f-rolex-geneve",
+        "de": "vertriebstrainer-m-w-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -12193,7 +12213,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:08:18.205Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:08:18.205Z"
+      "firstSeenAt": "2026-12-18T23:08:18.205Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "formateur-commercial-h-f-rolex-ch"
+        ],
+        "en": [
+          "formateur-commercial-h-f-rolex-ch"
+        ],
+        "de": [
+          "formateur-commercial-h-f-rolex-ch"
+        ]
+      }
     },
     {
       "id": "rolex-df624e0c73d9",
@@ -12202,7 +12233,7 @@
         "fr": "charge-d-industrialisation-h-f-rolex-ch",
         "it": "charge-d-industrialisation-h-f-rolex-bienne",
         "en": "charge-d-industrialisation-h-f-rolex-bienne",
-        "de": "charge-d-industrialisation-h-f-rolex-ch"
+        "de": "industrialisierungsbeauftragter-m-w-rolex-bienne"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -12249,6 +12280,9 @@
       "previousSlugsByLocale": {
         "it": [
           "charge-d-industrialisation-h-f-rolex-ch"
+        ],
+        "de": [
+          "charge-d-industrialisation-h-f-rolex-ch"
         ]
       },
       "previousSlugs": [
@@ -12275,12 +12309,12 @@
     },
     {
       "id": "rolex-b4e9c8a7bcdf",
-      "slug": "repondant-methodes-fraisage-h-f-rolex-ch",
+      "slug": "referente-metodi-di-fresatura-m-f-rolex-bienne",
       "slugByLocale": {
         "fr": "repondant-methodes-fraisage-h-f-rolex-ch",
-        "it": "repondant-methodes-fraisage-h-f-rolex-ch",
-        "en": "repondant-methodes-fraisage-h-f-rolex-ch",
-        "de": "repondant-methodes-fraisage-h-f-rolex-ch"
+        "it": "referente-metodi-di-fresatura-m-f-rolex-bienne",
+        "en": "milling-methods-representative-m-f-rolex-bienne",
+        "de": "methodenverantwortlicher-frasen-m-w-rolex-bienne"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -12342,7 +12376,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:08:17.427Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:08:17.427Z"
+      "firstSeenAt": "2026-12-18T23:08:17.427Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "repondant-methodes-fraisage-h-f-rolex-ch"
+        ],
+        "en": [
+          "repondant-methodes-fraisage-h-f-rolex-ch"
+        ],
+        "de": [
+          "repondant-methodes-fraisage-h-f-rolex-ch"
+        ]
+      }
     },
     {
       "id": "rolex-3316b72a69ab",
@@ -12424,12 +12469,12 @@
     },
     {
       "id": "rolex-85fe9184fb75",
-      "slug": "space-planner-h-f-rolex-ch",
+      "slug": "pianificatore-spaziale-m-f-rolex-fribourg",
       "slugByLocale": {
         "fr": "space-planner-h-f-rolex-ch",
-        "it": "space-planner-h-f-rolex-ch",
+        "it": "pianificatore-spaziale-m-f-rolex-fribourg",
         "en": "space-planner-h-f-rolex-ch",
-        "de": "space-planner-h-f-rolex-ch"
+        "de": "raumplaner-m-w-rolex-fribourg"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -12491,16 +12536,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:08:16.631Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-17T09:53:20.822Z"
+      "firstSeenAt": "2026-08-17T09:53:20.822Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "space-planner-h-f-rolex-ch"
+        ],
+        "de": [
+          "space-planner-h-f-rolex-ch"
+        ]
+      }
     },
     {
       "id": "rolex-9d8e2baf4b15",
-      "slug": "repondant-methodes-automaticien-h-f-rolex-ch",
+      "slug": "referente-metodi-tecnico-di-automazione-m-f-rolex-bienne",
       "slugByLocale": {
         "fr": "repondant-methodes-automaticien-h-f-rolex-ch",
-        "it": "repondant-methodes-automaticien-h-f-rolex-ch",
-        "en": "repondant-methodes-automaticien-h-f-rolex-ch",
-        "de": "repondant-methodes-automaticien-h-f-rolex-ch"
+        "it": "referente-metodi-tecnico-di-automazione-m-f-rolex-bienne",
+        "en": "automation-technician-methods-specialist-m-f-rolex-bienne",
+        "de": "methodenverantwortlicher-automatisierungstechnik-m-w-rolex-bienne"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -12562,7 +12615,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:08:16.191Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:08:16.191Z"
+      "firstSeenAt": "2026-12-18T23:08:16.191Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "repondant-methodes-automaticien-h-f-rolex-ch"
+        ],
+        "en": [
+          "repondant-methodes-automaticien-h-f-rolex-ch"
+        ],
+        "de": [
+          "repondant-methodes-automaticien-h-f-rolex-ch"
+        ]
+      }
     },
     {
       "id": "rolex-5b4f48eb6e31",
@@ -12818,9 +12882,9 @@
     },
     {
       "id": "rolex-6a7c258f8753",
-      "slug": "operatore-di-terminazione-multiuso-h-f-rolex-fribourg-88afb502ab",
+      "slug": "operatore-di-terminazione-multiuso-h-f-rolex-fribourg",
       "slugByLocale": {
-        "it": "operatore-di-terminazione-multiuso-h-f-rolex-fribourg-88afb502ab",
+        "it": "operatore-di-terminazione-multiuso-h-f-rolex-fribourg",
         "en": "multipurpose-termination-operator-h-f-rolex-fribourg",
         "de": "mehrzweck-terminierungsbetreiber-h-f-rolex-fribourg",
         "fr": "operateur-polyvalent-terminaison-h-f-rolex-ch"
@@ -12866,12 +12930,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "operateur-polyvalent-terminaison-h-f-rolex-ch",
-        "operatore-di-terminazione-multiuso-h-f-rolex-fribourg"
+        "operatore-di-terminazione-multiuso-h-f-rolex-fribourg-88afb502ab"
       ],
       "previousSlugsByLocale": {
         "it": [
           "operateur-polyvalent-terminaison-h-f-rolex-ch",
-          "operatore-di-terminazione-multiuso-h-f-rolex-fribourg"
+          "operatore-di-terminazione-multiuso-h-f-rolex-fribourg-88afb502ab"
         ],
         "en": [
           "operateur-polyvalent-terminaison-h-f-rolex-ch"

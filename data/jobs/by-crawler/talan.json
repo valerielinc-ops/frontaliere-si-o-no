@@ -610,12 +610,12 @@
     },
     {
       "id": "talan-bac3bd8e93a4",
-      "slug": "consultant-e-epm-talan-geneva-ge-switzerland",
+      "slug": "consulente-e-epm-talan-geneva-ge-switzerland",
       "slugByLocale": {
         "fr": "consultant-e-epm-talan-geneva-ge-switzerland",
-        "it": "consultant-e-epm-talan-geneva-ge-switzerland",
+        "it": "consulente-e-epm-talan-geneva-ge-switzerland",
         "en": "consultant-e-epm-talan-geneva-ge-switzerland",
-        "de": "consultant-e-epm-talan-geneva-ge-switzerland"
+        "de": "berater-e-epm-talan-geneva-ge-switzerland"
       },
       "company": "Talan",
       "companyKey": "talan",
@@ -679,7 +679,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-19T01:37:56.971Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:37:56.971Z"
+      "firstSeenAt": "2026-12-19T01:37:56.971Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "consultant-e-epm-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "consultant-e-epm-talan-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "talan-4ebabd9b282b",

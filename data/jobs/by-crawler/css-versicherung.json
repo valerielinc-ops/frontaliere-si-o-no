@@ -2207,12 +2207,12 @@
     },
     {
       "id": "css-versicherung-969686e1d1ea",
-      "slug": "kundenberater-in-privatkunden-langenthal-css-versicherung-langenthal",
+      "slug": "consulente-per-la-clientela-privata-langenthal-css-versicherung-langenthal",
       "slugByLocale": {
         "de": "kundenberater-in-privatkunden-langenthal-css-versicherung-langenthal",
-        "it": "kundenberater-in-privatkunden-langenthal-css-versicherung-langenthal",
-        "en": "kundenberater-in-privatkunden-langenthal-css-versicherung-langenthal",
-        "fr": "kundenberater-in-privatkunden-langenthal-css-versicherung-langenthal"
+        "it": "consulente-per-la-clientela-privata-langenthal-css-versicherung-langenthal",
+        "en": "private-client-advisor-langenthal-css-versicherung-langenthal",
+        "fr": "conseiller-ere-clientele-privee-a-langenthal-css-versicherung-langenthal"
       },
       "company": "CSS Versicherung",
       "companyKey": "css-versicherung",
@@ -2275,7 +2275,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:06:44.354Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:06:44.354Z"
+      "firstSeenAt": "2026-12-18T23:06:44.354Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-in-privatkunden-langenthal-css-versicherung-langenthal"
+        ],
+        "en": [
+          "kundenberater-in-privatkunden-langenthal-css-versicherung-langenthal"
+        ],
+        "fr": [
+          "kundenberater-in-privatkunden-langenthal-css-versicherung-langenthal"
+        ]
+      }
     },
     {
       "id": "css-versicherung-cbcc168b47a2",
@@ -2675,12 +2686,12 @@
     },
     {
       "id": "css-versicherung-8f1ef30a59b1",
-      "slug": "kundenberater-in-per-privatkunden-wohlen-css-versicherung-luzern",
+      "slug": "consulente-per-la-clientela-privata-wohlen-css-versicherung-luzern",
       "slugByLocale": {
         "de": "kundenberater-in-fur-privatkunden-wohlen-css-versicherung-luzern",
-        "it": "kundenberater-in-per-privatkunden-wohlen-css-versicherung-luzern",
-        "en": "kundenberater-in-fur-privatkunden-wohlen-css-versicherung-luzern",
-        "fr": "kundenberater-in-fur-privatkunden-wohlen-css-versicherung-luzern"
+        "it": "consulente-per-la-clientela-privata-wohlen-css-versicherung-luzern",
+        "en": "customer-advisor-for-private-clients-wohlen-css-versicherung-luzern",
+        "fr": "conseiller-ere-clientele-privee-a-wohlen-css-versicherung-luzern"
       },
       "company": "CSS Versicherung",
       "companyKey": "css-versicherung",
@@ -2729,11 +2740,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "kundenberater-in-fur-privatkunden-wohlen-css-versicherung-luzern",
+          "kundenberater-in-per-privatkunden-wohlen-css-versicherung-luzern"
+        ],
+        "en": [
+          "kundenberater-in-fur-privatkunden-wohlen-css-versicherung-luzern"
+        ],
+        "fr": [
           "kundenberater-in-fur-privatkunden-wohlen-css-versicherung-luzern"
         ]
       },
       "previousSlugs": [
-        "kundenberater-in-fur-privatkunden-wohlen-css-versicherung-luzern"
+        "kundenberater-in-fur-privatkunden-wohlen-css-versicherung-luzern",
+        "kundenberater-in-per-privatkunden-wohlen-css-versicherung-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -2835,12 +2854,12 @@
     },
     {
       "id": "css-versicherung-b9b01338577d",
-      "slug": "stagiaire-mpe-3-43-1-digital-learning-aout-2027-css-versicherung-lausanne",
+      "slug": "tirocinante-mpe-3-1-digital-learning-agosto-2027-css-lausanne",
       "slugByLocale": {
         "fr": "stagiaire-mpe-3-43-1-digital-learning-aout-2027-css-versicherung-lausanne",
-        "it": "stagiaire-mpe-3-43-1-digital-learning-aout-2027-css-versicherung-lausanne",
-        "en": "stagiaire-mpe-3-43-1-digital-learning-aout-2027-css-versicherung-lausanne",
-        "de": "stagiaire-mpe-3-43-1-digital-learning-aout-2027-css-versicherung-lausanne"
+        "it": "tirocinante-mpe-3-1-digital-learning-agosto-2027-css-lausanne",
+        "en": "mpe-intern-3-1-digital-learning-august-2027-css-lausanne",
+        "de": "praktikant-in-mpe-3-1-digital-learning-august-2027-css-lausanne"
       },
       "company": "CSS",
       "companyKey": "css-versicherung",
@@ -2903,16 +2922,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:06:40.614Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:06:40.614Z"
+      "firstSeenAt": "2026-12-18T23:06:40.614Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-mpe-3-43-1-digital-learning-aout-2027-css-versicherung-lausanne"
+        ],
+        "en": [
+          "stagiaire-mpe-3-43-1-digital-learning-aout-2027-css-versicherung-lausanne"
+        ],
+        "de": [
+          "stagiaire-mpe-3-43-1-digital-learning-aout-2027-css-versicherung-lausanne"
+        ]
+      }
     },
     {
       "id": "css-versicherung-40a3cadc7215",
-      "slug": "specialiste-medical-e-verification-de-prestations-spitex-soins-css-versicherung-lausanne",
+      "slug": "specialista-medico-a-nella-verifica-delle-prestazioni-spitex-assistenza-css-versicherung-lausanne-vennes",
       "slugByLocale": {
         "fr": "specialiste-medical-e-verification-de-prestations-spitex-soins-css-versicherung-lausanne",
-        "it": "specialiste-medical-e-verification-de-prestations-spitex-soins-css-versicherung-lausanne",
-        "en": "specialiste-medical-e-verification-de-prestations-spitex-soins-css-versicherung-lausanne",
-        "de": "specialiste-medical-e-verification-de-prestations-spitex-soins-css-versicherung-lausanne"
+        "it": "specialista-medico-a-nella-verifica-delle-prestazioni-spitex-assistenza-css-versicherung-lausanne-vennes",
+        "en": "medical-specialist-spitex-care-services-verification-css-versicherung-lausanne-vennes",
+        "de": "medizinische-r-spezialist-in-fur-die-prufung-von-spitex-pflegeleistungen-css-versicherung-lausanne-vennes"
       },
       "company": "CSS Versicherung",
       "companyKey": "css-versicherung",
@@ -2975,16 +3005,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:06:40.194Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:06:40.194Z"
+      "firstSeenAt": "2026-12-18T23:06:40.194Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "specialiste-medical-e-verification-de-prestations-spitex-soins-css-versicherung-lausanne"
+        ],
+        "en": [
+          "specialiste-medical-e-verification-de-prestations-spitex-soins-css-versicherung-lausanne"
+        ],
+        "de": [
+          "specialiste-medical-e-verification-de-prestations-spitex-soins-css-versicherung-lausanne"
+        ]
+      }
     },
     {
       "id": "css-versicherung-0254302d92b0",
-      "slug": "kundenberater-in-per-privatkunden-aarau-css-versicherung-aarau",
+      "slug": "consulente-per-la-clientela-privata-aarau-css-versicherung-aarau",
       "slugByLocale": {
         "de": "kundenberater-in-fur-privatkunden-aarau-css-versicherung-aarau",
-        "it": "kundenberater-in-per-privatkunden-aarau-css-versicherung-aarau",
-        "en": "kundenberater-in-fur-privatkunden-aarau-css-versicherung-aarau",
-        "fr": "kundenberater-in-fur-privatkunden-aarau-css-versicherung-aarau"
+        "it": "consulente-per-la-clientela-privata-aarau-css-versicherung-aarau",
+        "en": "customer-advisor-for-private-clients-aarau-css-versicherung-aarau",
+        "fr": "conseiller-ere-clientele-privee-a-aarau-css-versicherung-aarau"
       },
       "company": "CSS Versicherung",
       "companyKey": "css-versicherung",
@@ -3033,11 +3074,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "kundenberater-in-fur-privatkunden-aarau-css-versicherung-aarau",
+          "kundenberater-in-per-privatkunden-aarau-css-versicherung-aarau"
+        ],
+        "en": [
+          "kundenberater-in-fur-privatkunden-aarau-css-versicherung-aarau"
+        ],
+        "fr": [
           "kundenberater-in-fur-privatkunden-aarau-css-versicherung-aarau"
         ]
       },
       "previousSlugs": [
-        "kundenberater-in-fur-privatkunden-aarau-css-versicherung-aarau"
+        "kundenberater-in-fur-privatkunden-aarau-css-versicherung-aarau",
+        "kundenberater-in-per-privatkunden-aarau-css-versicherung-aarau"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,

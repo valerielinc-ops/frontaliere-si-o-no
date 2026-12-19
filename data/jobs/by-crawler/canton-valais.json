@@ -671,12 +671,12 @@
     },
     {
       "id": "canton-valais-897ded2db268",
-      "slug": "un-ou-une-specialiste-d-indemnites-de-chomage-100-canton-valais-ch",
+      "slug": "uno-a-specialista-in-indennita-di-disoccupazione-100-canton-du-valais-sion",
       "slugByLocale": {
         "fr": "un-ou-une-specialiste-d-indemnites-de-chomage-100-canton-valais-ch",
-        "it": "un-ou-une-specialiste-d-indemnites-de-chomage-100-canton-valais-ch",
-        "en": "un-ou-une-specialiste-d-indemnites-de-chomage-100-canton-valais-ch",
-        "de": "un-ou-une-specialiste-d-indemnites-de-chomage-100-canton-valais-ch"
+        "it": "uno-a-specialista-in-indennita-di-disoccupazione-100-canton-du-valais-sion",
+        "en": "unemployment-benefit-specialist-100-canton-du-valais-sion",
+        "de": "ein-e-spezialist-in-fur-arbeitslosenentschadigung-100-canton-du-valais-sion"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -739,7 +739,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:47:10.768Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:47:10.768Z"
+      "firstSeenAt": "2026-12-18T23:47:10.768Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-ou-une-specialiste-d-indemnites-de-chomage-100-canton-valais-ch"
+        ],
+        "en": [
+          "un-ou-une-specialiste-d-indemnites-de-chomage-100-canton-valais-ch"
+        ],
+        "de": [
+          "un-ou-une-specialiste-d-indemnites-de-chomage-100-canton-valais-ch"
+        ]
+      }
     },
     {
       "id": "canton-valais-53e5b235a1ec",

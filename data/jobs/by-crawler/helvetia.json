@@ -12408,10 +12408,10 @@
     },
     {
       "id": "helvetia-4dee95076451",
-      "slug": "conseiller-clients-tous-genres-region-la-broye-temps-plein-ou-partiel-helvetia-payerne",
+      "slug": "consulente-alla-clientela-tutti-i-generi-nella-regione-la-broye-a-tempo-pieno-o-parziale-helvetia-versicherungen-payerne",
       "slugByLocale": {
         "fr": "conseiller-clients-tous-genres-region-la-broye-temps-plein-ou-partiel-helvetia-payerne",
-        "it": "conseiller-clients-tous-genres-region-la-broye-temps-plein-ou-partiel-helvetia-payerne",
+        "it": "consulente-alla-clientela-tutti-i-generi-nella-regione-la-broye-a-tempo-pieno-o-parziale-helvetia-versicherungen-payerne",
         "en": "conseiller-clients-tous-genres-region-la-broye-temps-plein-ou-partiel-helvetia-payerne",
         "de": "conseiller-clients-tous-genres-region-la-broye-temps-plein-ou-partiel-helvetia-payerne"
       },
@@ -12476,7 +12476,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T00:57:52.453Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-14T21:09:36.536Z"
+      "firstSeenAt": "2026-10-14T21:09:36.536Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-clients-tous-genres-region-la-broye-temps-plein-ou-partiel-helvetia-payerne"
+        ]
+      }
     },
     {
       "id": "helvetia-c09d8306a061",

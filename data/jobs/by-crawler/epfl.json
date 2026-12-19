@@ -7296,12 +7296,12 @@
     },
     {
       "id": "epfl-7233a105c6d7",
-      "slug": "phd-position-in-management-at-epfl-epfl-lausanne",
+      "slug": "posizione-di-dottorato-di-ricerca-in-management-presso-l-epfl-epfl-lausanne",
       "slugByLocale": {
         "en": "phd-position-in-management-at-epfl-epfl-lausanne",
-        "it": "phd-position-in-management-at-epfl-epfl-lausanne",
-        "de": "phd-position-in-management-at-epfl-epfl-lausanne",
-        "fr": "phd-position-in-management-at-epfl-epfl-lausanne"
+        "it": "posizione-di-dottorato-di-ricerca-in-management-presso-l-epfl-epfl-lausanne",
+        "de": "doktorandenstelle-im-bereich-management-an-der-epfl-epfl-lausanne",
+        "fr": "poste-de-doctorant-en-management-a-l-epfl-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7367,16 +7367,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:37:24.826Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:37:24.826Z"
+      "firstSeenAt": "2026-12-18T23:37:24.826Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "phd-position-in-management-at-epfl-epfl-lausanne"
+        ],
+        "de": [
+          "phd-position-in-management-at-epfl-epfl-lausanne"
+        ],
+        "fr": [
+          "phd-position-in-management-at-epfl-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-edee2080ee53",
-      "slug": "knowledge-security-officer-epfl-lausanne",
+      "slug": "responsabile-della-sicurezza-delle-conoscenze-epfl-lausanne",
       "slugByLocale": {
         "en": "knowledge-security-officer-epfl-lausanne",
-        "it": "knowledge-security-officer-epfl-lausanne",
-        "de": "knowledge-security-officer-epfl-lausanne",
-        "fr": "knowledge-security-officer-epfl-lausanne"
+        "it": "responsabile-della-sicurezza-delle-conoscenze-epfl-lausanne",
+        "de": "beauftragte-r-fur-wissenssicherheit-epfl-lausanne",
+        "fr": "responsable-de-la-securite-des-connaissances-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7442,16 +7453,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:37:24.257Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:37:24.257Z"
+      "firstSeenAt": "2026-12-18T23:37:24.257Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "knowledge-security-officer-epfl-lausanne"
+        ],
+        "de": [
+          "knowledge-security-officer-epfl-lausanne"
+        ],
+        "fr": [
+          "knowledge-security-officer-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-46f2e53a7497",
-      "slug": "responsable-comptabilite-generale-epfl-lausanne",
+      "slug": "responsabile-della-contabilita-generale-epfl-lausanne",
       "slugByLocale": {
         "fr": "responsable-comptabilite-generale-epfl-lausanne",
-        "it": "responsable-comptabilite-generale-epfl-lausanne",
-        "en": "responsable-comptabilite-generale-epfl-lausanne",
-        "de": "responsable-comptabilite-generale-epfl-lausanne"
+        "it": "responsabile-della-contabilita-generale-epfl-lausanne",
+        "en": "general-accounting-manager-epfl-lausanne",
+        "de": "leiter-der-finanzbuchhaltung-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7517,16 +7539,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:37:23.703Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:37:23.703Z"
+      "firstSeenAt": "2026-12-18T23:37:23.703Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-comptabilite-generale-epfl-lausanne"
+        ],
+        "en": [
+          "responsable-comptabilite-generale-epfl-lausanne"
+        ],
+        "de": [
+          "responsable-comptabilite-generale-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-823d3d9d2e6b",
-      "slug": "conseiller-ere-pedagogique-pour-l-accreditation-des-programmes-epfl-lausanne",
+      "slug": "consulente-pedagogico-per-l-accreditamento-dei-programmi-epfl-lausanne",
       "slugByLocale": {
         "fr": "conseiller-ere-pedagogique-pour-l-accreditation-des-programmes-epfl-lausanne",
-        "it": "conseiller-ere-pedagogique-pour-l-accreditation-des-programmes-epfl-lausanne",
-        "en": "conseiller-ere-pedagogique-pour-l-accreditation-des-programmes-epfl-lausanne",
-        "de": "conseiller-ere-pedagogique-pour-l-accreditation-des-programmes-epfl-lausanne"
+        "it": "consulente-pedagogico-per-l-accreditamento-dei-programmi-epfl-lausanne",
+        "en": "educational-adviser-for-programme-accreditation-epfl-lausanne",
+        "de": "padagogischer-berater-padagogische-beraterin-fur-die-akkreditierung-von-studiengangen-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7592,7 +7625,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:37:23.097Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:37:23.097Z"
+      "firstSeenAt": "2026-12-18T23:37:23.097Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-pedagogique-pour-l-accreditation-des-programmes-epfl-lausanne"
+        ],
+        "en": [
+          "conseiller-ere-pedagogique-pour-l-accreditation-des-programmes-epfl-lausanne"
+        ],
+        "de": [
+          "conseiller-ere-pedagogique-pour-l-accreditation-des-programmes-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-3bb80ef33135",

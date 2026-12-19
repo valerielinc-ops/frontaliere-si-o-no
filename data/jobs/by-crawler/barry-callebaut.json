@@ -259,12 +259,12 @@
     },
     {
       "id": "barry-callebaut-40eab892d268",
-      "slug": "head-of-esg-barry-callebaut-ch",
+      "slug": "responsabile-esg-barry-callebaut-zurich",
       "slugByLocale": {
         "en": "head-of-esg-barry-callebaut-ch",
-        "it": "head-of-esg-barry-callebaut-ch",
-        "de": "head-of-esg-barry-callebaut-ch",
-        "fr": "head-of-esg-barry-callebaut-ch"
+        "it": "responsabile-esg-barry-callebaut-zurich",
+        "de": "leiter-esg-barry-callebaut-zurich",
+        "fr": "responsable-esg-barry-callebaut-zurich"
       },
       "company": "Barry Callebaut",
       "companyKey": "barry-callebaut",
@@ -327,7 +327,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T01:39:20.138Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:39:20.138Z"
+      "firstSeenAt": "2026-12-19T01:39:20.138Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-of-esg-barry-callebaut-ch"
+        ],
+        "de": [
+          "head-of-esg-barry-callebaut-ch"
+        ],
+        "fr": [
+          "head-of-esg-barry-callebaut-ch"
+        ]
+      }
     }
   ]
 }

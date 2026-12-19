@@ -919,7 +919,7 @@
         "it": "psichiatra-infantile-ensemble-hospitalier-de-la-cote-ehc-morges",
         "en": "pediatric-psychiatrist-ensemble-hospitalier-de-la-cote-ehc-morges",
         "de": "kinderpsychiater-ensemble-hospitalier-de-la-cote-ehc-morges",
-        "fr": "pedopsychiatre-ehc-vd-morges"
+        "fr": "pedopsychiatre-ensemble-hospitalier-de-la-cote-ehc-morges"
       },
       "company": "Ensemble hospitalier de la Côte (EHC)",
       "companyKey": "ehc-vd",
@@ -986,15 +986,14 @@
       },
       "previousSlugsByLocale": {
         "fr": [
-          "pedopsychiatre-ensemble-hospitalier-de-la-cote-ehc-morges"
+          "pedopsychiatre-ehc-vd-morges"
         ],
         "it": [
           "pedopsychiatre-ehc-vd-morges"
         ]
       },
       "previousSlugs": [
-        "pedopsychiatre-ehc-vd-morges",
-        "pedopsychiatre-ensemble-hospitalier-de-la-cote-ehc-morges"
+        "pedopsychiatre-ehc-vd-morges"
       ],
       "firstSeenAt": "2026-05-19T09:58:50.956Z",
       "salaryMin": 86500,
@@ -5628,10 +5627,10 @@
     },
     {
       "id": "ehc-vd-e647b33247ee",
-      "slug": "technicien-biomedical-f-h-ehc-vd-morges",
+      "slug": "tecnico-biomedico-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
       "slugByLocale": {
         "fr": "technicien-biomedical-f-h-ehc-vd-morges",
-        "it": "technicien-biomedical-f-h-ehc-vd-morges",
+        "it": "tecnico-biomedico-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
         "en": "technicien-biomedical-f-h-ehc-vd-morges",
         "de": "technicien-biomedical-f-h-ehc-vd-morges"
       },
@@ -5695,7 +5694,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:08:37.331Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T22:49:45.266Z"
+      "firstSeenAt": "2026-09-19T22:49:45.266Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-biomedical-f-h-ehc-vd-morges"
+        ]
+      }
     },
     {
       "id": "ehc-vd-1e2bc2008558",

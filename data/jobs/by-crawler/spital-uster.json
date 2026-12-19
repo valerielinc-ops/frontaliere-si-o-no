@@ -5152,12 +5152,12 @@
     },
     {
       "id": "spital-uster-aec73dac05a3",
-      "slug": "mitarbeiterin-collaboratore-trice-spezialreinigung-40-50-spital-uster",
+      "slug": "addetta-addetto-alle-pulizie-speciali-40-50-spital-uster-uster",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-spezialreinigung-40-50-spital-uster-ch",
-        "it": "mitarbeiterin-collaboratore-trice-spezialreinigung-40-50-spital-uster",
-        "en": "mitarbeiterin-mitarbeiter-spezialreinigung-40-50-spital-uster-ch",
-        "fr": "mitarbeiterin-mitarbeiter-spezialreinigung-40-50-spital-uster-ch"
+        "it": "addetta-addetto-alle-pulizie-speciali-40-50-spital-uster-uster",
+        "en": "special-cleaning-employee-40-50-spital-uster-uster",
+        "fr": "collaboratrice-collaborateur-en-nettoyage-specialise-40-50-spital-uster-uster"
       },
       "company": "Spital Uster",
       "companyKey": "spital-uster",
@@ -5206,11 +5206,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-spezialreinigung-40-50-spital-uster-ch",
+          "mitarbeiterin-collaboratore-trice-spezialreinigung-40-50-spital-uster"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-spezialreinigung-40-50-spital-uster-ch"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-spezialreinigung-40-50-spital-uster-ch"
         ]
       },
       "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-spezialreinigung-40-50-spital-uster-ch"
+        "mitarbeiterin-mitarbeiter-spezialreinigung-40-50-spital-uster-ch",
+        "mitarbeiterin-collaboratore-trice-spezialreinigung-40-50-spital-uster"
       ],
       "salaryMin": 36500,
       "salaryMax": 45800,
@@ -5247,12 +5255,12 @@
     },
     {
       "id": "spital-uster-05867e57aca3",
-      "slug": "medizinische-n-codierer-in-60-100-spital-uster-ch",
+      "slug": "codificatrice-codificatore-medico-a-60-100-spital-uster-uster",
       "slugByLocale": {
         "de": "medizinische-n-codierer-in-60-100-spital-uster-ch",
-        "it": "medizinische-n-codierer-in-60-100-spital-uster-ch",
-        "en": "medizinische-n-codierer-in-60-100-spital-uster-ch",
-        "fr": "medizinische-n-codierer-in-60-100-spital-uster-ch"
+        "it": "codificatrice-codificatore-medico-a-60-100-spital-uster-uster",
+        "en": "medical-coder-60-100-spital-uster-uster",
+        "fr": "codeuse-codeur-medical-60-100-spital-uster-uster"
       },
       "company": "Spital Uster",
       "companyKey": "spital-uster",
@@ -5330,7 +5338,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T23:08:17.212Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:08:17.212Z"
+      "firstSeenAt": "2026-12-18T23:08:17.212Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-n-codierer-in-60-100-spital-uster-ch"
+        ],
+        "en": [
+          "medizinische-n-codierer-in-60-100-spital-uster-ch"
+        ],
+        "fr": [
+          "medizinische-n-codierer-in-60-100-spital-uster-ch"
+        ]
+      }
     }
   ]
 }

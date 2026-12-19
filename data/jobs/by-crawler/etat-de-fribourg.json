@@ -10297,12 +10297,12 @@
     },
     {
       "id": "etat-de-fribourg-7d91176b1165",
-      "slug": "eingliederungsberater-in-business-partner-etat-de-fribourg-ch",
+      "slug": "consulente-per-l-integrazione-business-partner-etat-de-fribourg-givisiez",
       "slugByLocale": {
         "de": "eingliederungsberater-in-business-partner-etat-de-fribourg-ch",
-        "it": "eingliederungsberater-in-business-partner-etat-de-fribourg-ch",
-        "en": "eingliederungsberater-in-business-partner-etat-de-fribourg-ch",
-        "fr": "eingliederungsberater-in-business-partner-etat-de-fribourg-ch"
+        "it": "consulente-per-l-integrazione-business-partner-etat-de-fribourg-givisiez",
+        "en": "integration-adviser-business-partner-etat-de-fribourg-givisiez",
+        "fr": "conseiller-conseillere-en-insertion-business-partner-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10369,16 +10369,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:47:06.501Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-28T05:35:39.225Z"
+      "firstSeenAt": "2026-08-28T05:35:39.225Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "eingliederungsberater-in-business-partner-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "eingliederungsberater-in-business-partner-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "eingliederungsberater-in-business-partner-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-4a792fcee95b",
-      "slug": "conseiller-ere-en-reinsertion-professionnelle-business-partner-etat-de-fribourg-ch",
+      "slug": "consulente-per-il-reinserimento-professionale-business-partner-etat-de-fribourg-givisiez",
       "slugByLocale": {
         "fr": "conseiller-ere-en-reinsertion-professionnelle-business-partner-etat-de-fribourg-ch",
-        "it": "conseiller-ere-en-reinsertion-professionnelle-business-partner-etat-de-fribourg-ch",
-        "en": "conseiller-ere-en-reinsertion-professionnelle-business-partner-etat-de-fribourg-ch",
-        "de": "conseiller-ere-en-reinsertion-professionnelle-business-partner-etat-de-fribourg-ch"
+        "it": "consulente-per-il-reinserimento-professionale-business-partner-etat-de-fribourg-givisiez",
+        "en": "vocational-reintegration-counselor-business-partner-etat-de-fribourg-givisiez",
+        "de": "berater-in-fur-berufliche-wiedereingliederung-business-partner-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10445,16 +10456,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:47:05.911Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-28T05:35:34.039Z"
+      "firstSeenAt": "2026-08-28T05:35:34.039Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-en-reinsertion-professionnelle-business-partner-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "conseiller-ere-en-reinsertion-professionnelle-business-partner-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "conseiller-ere-en-reinsertion-professionnelle-business-partner-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-8617a4f1c6cb",
-      "slug": "sitel-ict-project-leader-etat-de-fribourg-ch",
+      "slug": "sitel-responsabile-del-progetto-ict-etat-de-fribourg-givisiez",
       "slugByLocale": {
         "fr": "sitel-ict-project-leader-etat-de-fribourg-ch",
-        "it": "sitel-ict-project-leader-etat-de-fribourg-ch",
+        "it": "sitel-responsabile-del-progetto-ict-etat-de-fribourg-givisiez",
         "en": "sitel-ict-project-leader-etat-de-fribourg-ch",
-        "de": "sitel-ict-project-leader-etat-de-fribourg-ch"
+        "de": "sitel-ict-projektleiter-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10521,7 +10543,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:47:05.301Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:47:05.301Z"
+      "firstSeenAt": "2026-12-18T23:47:05.301Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sitel-ict-project-leader-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "sitel-ict-project-leader-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-95cc1cc73dc1",
@@ -10529,8 +10559,8 @@
       "slugByLocale": {
         "fr": "architecte-de-domaine-ict-architect-etat-de-fribourg-ch",
         "it": "architecte-de-domaine-ict-architect-etat-de-fribourg-ch",
-        "en": "architecte-de-domaine-ict-architect-etat-de-fribourg-ch",
-        "de": "architecte-de-domaine-ict-architect-etat-de-fribourg-ch"
+        "en": "domain-architect-ict-architect-etat-de-fribourg-givisiez",
+        "de": "domain-architekt-ict-architect-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10597,7 +10627,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:47:04.698Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:47:04.698Z"
+      "firstSeenAt": "2026-12-18T23:47:04.698Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "architecte-de-domaine-ict-architect-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "architecte-de-domaine-ict-architect-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-1911d00df263",
@@ -10606,7 +10644,7 @@
         "fr": "architecte-de-solution-ict-architect-etat-de-fribourg-ch",
         "it": "architecte-de-solution-ict-architect-etat-de-fribourg-ch",
         "en": "architecte-de-solution-ict-architect-etat-de-fribourg-ch",
-        "de": "architecte-de-solution-ict-architect-etat-de-fribourg-ch"
+        "de": "losungsarchitekt-ict-architect-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10673,16 +10711,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:47:04.111Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:47:04.111Z"
+      "firstSeenAt": "2026-12-18T23:47:04.111Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "architecte-de-solution-ict-architect-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-de0fa51e201f",
-      "slug": "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-d-estavayer-etat-de",
+      "slug": "assistente-sociale-in-ambito-scolastico-1h-8h-bacino-del-co-di-estavayer-etat-de-fribourg-lully-fr",
       "slugByLocale": {
         "fr": "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-d-estavayer-etat-de",
-        "it": "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-d-estavayer-etat-de",
+        "it": "assistente-sociale-in-ambito-scolastico-1h-8h-bacino-del-co-di-estavayer-etat-de-fribourg-lully-fr",
         "en": "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-d-estavayer-etat-de",
-        "de": "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-d-estavayer-etat-de"
+        "de": "sozialarbeiter-in-im-schulischen-umfeld-1-std-8-std-einzugsgebiet-der-orientierungsschule-estavayer-etat-de-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10749,7 +10792,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:47:03.479Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:47:03.479Z"
+      "firstSeenAt": "2026-12-18T23:47:03.479Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-d-estavayer-etat-de"
+        ],
+        "de": [
+          "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-d-estavayer-etat-de"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-bcb7b2ff0923",
@@ -10757,8 +10808,8 @@
       "slugByLocale": {
         "fr": "employe-e-d-administration-etat-de-fribourg-ch",
         "it": "employe-e-d-administration-etat-de-fribourg-bulle-0be48b62fc",
-        "en": "employe-e-d-administration-etat-de-fribourg-ch",
-        "de": "employe-e-d-administration-etat-de-fribourg-ch"
+        "en": "administrative-employee-etat-de-fribourg-bulle",
+        "de": "mitarbeiter-in-in-der-verwaltung-etat-de-fribourg-bulle"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10831,6 +10882,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "employe-e-d-administration-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "employe-e-d-administration-etat-de-fribourg-ch"
+        ],
+        "de": [
           "employe-e-d-administration-etat-de-fribourg-ch"
         ]
       }
@@ -10913,12 +10970,12 @@
     },
     {
       "id": "etat-de-fribourg-b23e6f4e5794",
-      "slug": "professeur-e-hes-ordinaire-responsable-de-la-filiere-isc-etat-de-fribourg-ch",
+      "slug": "docente-universitario-a-ordinario-a-responsabile-del-corso-di-laurea-isc-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "fr": "professeur-e-hes-ordinaire-responsable-de-la-filiere-isc-etat-de-fribourg-ch",
-        "it": "professeur-e-hes-ordinaire-responsable-de-la-filiere-isc-etat-de-fribourg-ch",
-        "en": "professeur-e-hes-ordinaire-responsable-de-la-filiere-isc-etat-de-fribourg-ch",
-        "de": "professeur-e-hes-ordinaire-responsable-de-la-filiere-isc-etat-de-fribourg-ch"
+        "it": "docente-universitario-a-ordinario-a-responsabile-del-corso-di-laurea-isc-etat-de-fribourg-fribourg",
+        "en": "full-professor-at-a-university-of-applied-sciences-head-of-the-isc-programme-etat-de-fribourg-fribourg",
+        "de": "ordentlicher-ordentliche-professor-professorin-fh-verantwortliche-r-des-studiengangs-isc-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10985,7 +11042,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:47:01.601Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:47:01.601Z"
+      "firstSeenAt": "2026-12-18T23:47:01.601Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "professeur-e-hes-ordinaire-responsable-de-la-filiere-isc-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "professeur-e-hes-ordinaire-responsable-de-la-filiere-isc-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "professeur-e-hes-ordinaire-responsable-de-la-filiere-isc-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-a9a7015a5cf8",
@@ -10993,8 +11061,8 @@
       "slugByLocale": {
         "de": "ordentliche-r-professor-in-fh-leiter-in-des-studiengangs-iks-etat-de-fribourg-ch",
         "it": "ordentliche-r-professor-in-fh-responsabile-des-studiengangs-iks-etat-de-fribourg",
-        "en": "ordentliche-r-professor-in-fh-leiter-in-des-studiengangs-iks-etat-de-fribourg-ch",
-        "fr": "ordentliche-r-professor-in-fh-leiter-in-des-studiengangs-iks-etat-de-fribourg-ch"
+        "en": "full-professor-at-a-university-of-applied-sciences-head-of-the-ics-degree-programme-etat-de-fribourg-fribourg",
+        "fr": "professeur-e-ordinaire-hes-responsable-de-la-filiere-d-etudes-iks-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -11046,6 +11114,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ordentliche-r-professor-in-fh-leiter-in-des-studiengangs-iks-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "ordentliche-r-professor-in-fh-leiter-in-des-studiengangs-iks-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "ordentliche-r-professor-in-fh-leiter-in-des-studiengangs-iks-etat-de-fribourg-ch"
         ]
       },
       "previousSlugs": [
@@ -11073,12 +11147,12 @@
     },
     {
       "id": "etat-de-fribourg-146a955dc2db",
-      "slug": "substitut-e-du-prepose-etat-de-fribourg-ch",
+      "slug": "sostituto-a-dell-incaricato-etat-de-fribourg-bulle",
       "slugByLocale": {
         "fr": "substitut-e-du-prepose-etat-de-fribourg-ch",
-        "it": "substitut-e-du-prepose-etat-de-fribourg-ch",
-        "en": "substitut-e-du-prepose-etat-de-fribourg-ch",
-        "de": "substitut-e-du-prepose-etat-de-fribourg-ch"
+        "it": "sostituto-a-dell-incaricato-etat-de-fribourg-bulle",
+        "en": "deputy-clerk-etat-de-fribourg-bulle",
+        "de": "stellvertreter-in-des-der-beauftragten-etat-de-fribourg-bulle"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -11145,7 +11219,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:47:00.439Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:47:00.439Z"
+      "firstSeenAt": "2026-12-18T23:47:00.439Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "substitut-e-du-prepose-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "substitut-e-du-prepose-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "substitut-e-du-prepose-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-decc10b8fd6a",
@@ -12050,7 +12135,7 @@
     },
     {
       "id": "etat-de-fribourg-65523c0c80cb",
-      "slug": "personale-amministrativo-etat-de-fribourg-granges-paccot-bb0f521708",
+      "slug": "employe-e-d-administration-etat-de-fribourg-ch",
       "slugByLocale": {
         "it": "employe-e-d-administration-etat-de-fribourg-ch",
         "en": "employe-e-d-administration-etat-de-fribourg-ch",
@@ -12102,11 +12187,15 @@
       "pensumMax": 100,
       "pensum": "95-100%",
       "previousSlugs": [
-        "employe-e-d-administration-etat-de-fribourg-ch"
+        "employe-e-d-administration-etat-de-fribourg-ch",
+        "personale-amministrativo-etat-de-fribourg-granges-paccot-bb0f521708"
       ],
       "previousSlugsByLocale": {
         "fr": [
           "employe-e-d-administration-etat-de-fribourg-ch"
+        ],
+        "it": [
+          "personale-amministrativo-etat-de-fribourg-granges-paccot-bb0f521708"
         ]
       },
       "firstSeenAt": "2026-07-23T22:26:37.065Z",

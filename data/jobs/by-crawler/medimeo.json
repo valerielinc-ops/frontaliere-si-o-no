@@ -89,12 +89,12 @@
     },
     {
       "id": "medimeo-e35224c04432",
-      "slug": "oberarztin-oberarzt-alterspsychiatrie-80-100-ihr-neuanfang-mit-zurich-vor-der-haustur",
+      "slug": "primaria-primario-di-psichiatria-geriatrica-80-100-il-suo-nuovo-inizio-con-zurigo-a-due-passi-medimeo-ag-region-zurich",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-alterspsychiatrie-80-100-ihr-neuanfang-mit-zurich-vor-der-haustur",
-        "it": "oberarztin-oberarzt-alterspsychiatrie-80-100-ihr-neuanfang-mit-zurich-vor-der-haustur",
-        "en": "oberarztin-oberarzt-alterspsychiatrie-80-100-ihr-neuanfang-mit-zurich-vor-der-haustur",
-        "fr": "oberarztin-oberarzt-alterspsychiatrie-80-100-ihr-neuanfang-mit-zurich-vor-der-haustur"
+        "it": "primaria-primario-di-psichiatria-geriatrica-80-100-il-suo-nuovo-inizio-con-zurigo-a-due-passi-medimeo-ag-region-zurich",
+        "en": "senior-physician-in-geriatric-psychiatry-80-100-your-fresh-start-with-zurich-on-your-doorstep-medimeo-ag-region-zurich",
+        "fr": "medecin-chef-medecin-chef-en-psychiatrie-geriatrique-80-100-votre-nouveau-depart-avec-zurich-a-votre-porte-medimeo-ag"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -157,16 +157,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:48:56.962Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:48:56.962Z"
+      "firstSeenAt": "2026-12-18T23:48:56.962Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-alterspsychiatrie-80-100-ihr-neuanfang-mit-zurich-vor-der-haustur"
+        ],
+        "en": [
+          "oberarztin-oberarzt-alterspsychiatrie-80-100-ihr-neuanfang-mit-zurich-vor-der-haustur"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-alterspsychiatrie-80-100-ihr-neuanfang-mit-zurich-vor-der-haustur"
+        ]
+      }
     },
     {
       "id": "medimeo-3b841216504f",
-      "slug": "temporareinsatz-oberarztin-oberarzt-o-leitende-arztin-leitender-arzt-psychiatrie-70-100-con-option-auf-mehr-medimeo-ag-zurich",
+      "slug": "impiego-temporaneo-primario-a-o-medico-responsabile-di-psichiatria-70-100-con-possibilita-di-estensione-medimeo-ag",
       "slugByLocale": {
         "de": "temporareinsatz-oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-psychiatrie-70-100",
-        "it": "temporareinsatz-oberarztin-oberarzt-o-leitende-arztin-leitender-arzt-psychiatrie-70-100-con-option-auf-mehr-medimeo-ag-zurich",
-        "en": "temporareinsatz-oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-psychiatrie-70-100",
-        "fr": "temporareinsatz-oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-psychiatrie-70-100"
+        "it": "impiego-temporaneo-primario-a-o-medico-responsabile-di-psichiatria-70-100-con-possibilita-di-estensione-medimeo-ag",
+        "en": "temporary-position-senior-physician-or-head-physician-in-psychiatry-70-100-with-the-option-of-more-medimeo-ag-region",
+        "fr": "poste-temporaire-medecin-chef-medecin-cheffe-ou-medecin-responsable-medecin-responsable-en-psychiatrie-70-100-avec"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -213,11 +224,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "temporareinsatz-oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-psychiatrie-70-100",
+          "temporareinsatz-oberarztin-oberarzt-o-leitende-arztin-leitender-arzt-psychiatrie-70-100-con-option-auf-mehr-medimeo-ag-zurich"
+        ],
+        "en": [
+          "temporareinsatz-oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-psychiatrie-70-100"
+        ],
+        "fr": [
           "temporareinsatz-oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-psychiatrie-70-100"
         ]
       },
       "previousSlugs": [
-        "temporareinsatz-oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-psychiatrie-70-100"
+        "temporareinsatz-oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-psychiatrie-70-100",
+        "temporareinsatz-oberarztin-oberarzt-o-leitende-arztin-leitender-arzt-psychiatrie-70-100-con-option-auf-mehr-medimeo-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -241,12 +260,12 @@
     },
     {
       "id": "medimeo-67c15c53775d",
-      "slug": "oberarztin-oberarzt-gynakologie-e-geburtshilfe-80-100-vom-facharzt-zur-oberarztin-schritt-per-schritt-medimeo-ag-olten",
+      "slug": "medico-primario-medico-primario-di-ginecologia-e-ostetricia-80-100-dallo-specialista-al-medico-primario-passo-dopo-passo",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-gynakologie-und-geburtshilfe-80-100-vom-facharzt-zur-oberarztin",
-        "it": "oberarztin-oberarzt-gynakologie-e-geburtshilfe-80-100-vom-facharzt-zur-oberarztin-schritt-per-schritt-medimeo-ag-olten",
-        "en": "oberarztin-oberarzt-gynakologie-und-geburtshilfe-80-100-vom-facharzt-zur-oberarztin",
-        "fr": "oberarztin-oberarzt-gynakologie-und-geburtshilfe-80-100-vom-facharzt-zur-oberarztin"
+        "it": "medico-primario-medico-primario-di-ginecologia-e-ostetricia-80-100-dallo-specialista-al-medico-primario-passo-dopo-passo",
+        "en": "senior-physician-in-gynaecology-and-obstetrics-80-100-from-specialist-to-senior-physician-step-by-step-medimeo-ag-olten",
+        "fr": "medecin-chef-medecin-chef-en-gynecologie-et-obstetrique-80-100-du-medecin-specialiste-au-medecin-chef-etape-par-etape"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -293,11 +312,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "oberarztin-oberarzt-gynakologie-und-geburtshilfe-80-100-vom-facharzt-zur-oberarztin",
+          "oberarztin-oberarzt-gynakologie-e-geburtshilfe-80-100-vom-facharzt-zur-oberarztin-schritt-per-schritt-medimeo-ag-olten"
+        ],
+        "en": [
+          "oberarztin-oberarzt-gynakologie-und-geburtshilfe-80-100-vom-facharzt-zur-oberarztin"
+        ],
+        "fr": [
           "oberarztin-oberarzt-gynakologie-und-geburtshilfe-80-100-vom-facharzt-zur-oberarztin"
         ]
       },
       "previousSlugs": [
-        "oberarztin-oberarzt-gynakologie-und-geburtshilfe-80-100-vom-facharzt-zur-oberarztin"
+        "oberarztin-oberarzt-gynakologie-und-geburtshilfe-80-100-vom-facharzt-zur-oberarztin",
+        "oberarztin-oberarzt-gynakologie-e-geburtshilfe-80-100-vom-facharzt-zur-oberarztin-schritt-per-schritt-medimeo-ag-olten"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -321,12 +348,12 @@
     },
     {
       "id": "medimeo-ccc0d52ecd68",
-      "slug": "padiaterin-padiater-50-100-mit-medizinischer-leitung-olten-aargau-medimeo-ch",
+      "slug": "pediatra-50-100-con-direzione-medica-medimeo-ag-olten-aargau",
       "slugByLocale": {
         "de": "padiaterin-padiater-50-100-mit-medizinischer-leitung-olten-aargau-medimeo-ch",
-        "it": "padiaterin-padiater-50-100-mit-medizinischer-leitung-olten-aargau-medimeo-ch",
-        "en": "padiaterin-padiater-50-100-mit-medizinischer-leitung-olten-aargau-medimeo-ch",
-        "fr": "padiaterin-padiater-50-100-mit-medizinischer-leitung-olten-aargau-medimeo-ch"
+        "it": "pediatra-50-100-con-direzione-medica-medimeo-ag-olten-aargau",
+        "en": "paediatrician-50-100-with-medical-management-medimeo-ag-olten-aargau",
+        "fr": "pediatre-50-100-avec-direction-medicale-medimeo-ag-olten-aargau"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -389,16 +416,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:48:56.955Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:48:56.955Z"
+      "firstSeenAt": "2026-12-18T23:48:56.955Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "padiaterin-padiater-50-100-mit-medizinischer-leitung-olten-aargau-medimeo-ch"
+        ],
+        "en": [
+          "padiaterin-padiater-50-100-mit-medizinischer-leitung-olten-aargau-medimeo-ch"
+        ],
+        "fr": [
+          "padiaterin-padiater-50-100-mit-medizinischer-leitung-olten-aargau-medimeo-ch"
+        ]
+      }
     },
     {
       "id": "medimeo-18a27e2d0c95",
-      "slug": "leitende-arztin-leitender-arzt-geburtshilfe-e-pranataldiagnostik-80-100-pranatalmedizin-nahe-zurich-pragen-medimeo-ag-zurich",
+      "slug": "medico-primario-medico-primario-di-ostetricia-e-diagnosi-prenatale-80-100-dare-forma-alla-medicina-prenatale-vicino-a",
       "slugByLocale": {
         "de": "leitende-arztin-leitender-arzt-geburtshilfe-und-pranataldiagnostik-80-100-pranatalmedizin",
-        "it": "leitende-arztin-leitender-arzt-geburtshilfe-e-pranataldiagnostik-80-100-pranatalmedizin-nahe-zurich-pragen-medimeo-ag-zurich",
-        "en": "leitende-arztin-leitender-arzt-geburtshilfe-und-pranataldiagnostik-80-100-pranatalmedizin",
-        "fr": "leitende-arztin-leitender-arzt-geburtshilfe-und-pranataldiagnostik-80-100-pranatalmedizin"
+        "it": "medico-primario-medico-primario-di-ostetricia-e-diagnosi-prenatale-80-100-dare-forma-alla-medicina-prenatale-vicino-a",
+        "en": "head-physician-of-obstetrics-and-prenatal-diagnostics-80-100-shape-prenatal-medicine-near-zurich-medimeo-ag-region",
+        "fr": "medecin-chef-medecin-chef-en-obstetrique-et-diagnostic-prenatal-80-100-faconner-la-medecine-prenatale-pres-de-zurich"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -445,11 +483,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "leitende-arztin-leitender-arzt-geburtshilfe-und-pranataldiagnostik-80-100-pranatalmedizin",
+          "leitende-arztin-leitender-arzt-geburtshilfe-e-pranataldiagnostik-80-100-pranatalmedizin-nahe-zurich-pragen-medimeo-ag-zurich"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-geburtshilfe-und-pranataldiagnostik-80-100-pranatalmedizin"
+        ],
+        "fr": [
           "leitende-arztin-leitender-arzt-geburtshilfe-und-pranataldiagnostik-80-100-pranatalmedizin"
         ]
       },
       "previousSlugs": [
-        "leitende-arztin-leitender-arzt-geburtshilfe-und-pranataldiagnostik-80-100-pranatalmedizin"
+        "leitende-arztin-leitender-arzt-geburtshilfe-und-pranataldiagnostik-80-100-pranatalmedizin",
+        "leitende-arztin-leitender-arzt-geburtshilfe-e-pranataldiagnostik-80-100-pranatalmedizin-nahe-zurich-pragen-medimeo-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -473,12 +519,12 @@
     },
     {
       "id": "medimeo-402d6b8a027d",
-      "slug": "hausarzt-allgemeinmedizinerin-60-100-eigenstandig-arbeiten-ohne-betriebliches-risiko-olten",
+      "slug": "medico-di-famiglia-medico-di-medicina-generale-60-100-lavorare-in-autonomia-senza-rischi-d-impresa-medimeo-ag-olten",
       "slugByLocale": {
         "de": "hausarzt-allgemeinmedizinerin-60-100-eigenstandig-arbeiten-ohne-betriebliches-risiko-olten",
-        "it": "hausarzt-allgemeinmedizinerin-60-100-eigenstandig-arbeiten-ohne-betriebliches-risiko-olten",
-        "en": "hausarzt-allgemeinmedizinerin-60-100-eigenstandig-arbeiten-ohne-betriebliches-risiko-olten",
-        "fr": "hausarzt-allgemeinmedizinerin-60-100-eigenstandig-arbeiten-ohne-betriebliches-risiko-olten"
+        "it": "medico-di-famiglia-medico-di-medicina-generale-60-100-lavorare-in-autonomia-senza-rischi-d-impresa-medimeo-ag-olten",
+        "en": "family-doctor-general-practitioner-60-100-work-independently-without-business-risk-medimeo-ag-olten-aargau",
+        "fr": "medecin-de-famille-medecin-generaliste-60-100-travailler-de-maniere-autonome-sans-risque-entrepreneurial-medimeo-ag"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -541,16 +587,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:48:56.945Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-17T09:21:08.293Z"
+      "firstSeenAt": "2026-11-17T09:21:08.293Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hausarzt-allgemeinmedizinerin-60-100-eigenstandig-arbeiten-ohne-betriebliches-risiko-olten"
+        ],
+        "en": [
+          "hausarzt-allgemeinmedizinerin-60-100-eigenstandig-arbeiten-ohne-betriebliches-risiko-olten"
+        ],
+        "fr": [
+          "hausarzt-allgemeinmedizinerin-60-100-eigenstandig-arbeiten-ohne-betriebliches-risiko-olten"
+        ]
+      }
     },
     {
       "id": "medimeo-3062ba2dcaa4",
-      "slug": "arbeiten-nahe-der-grenze-facharztin-facharzt-per-allgemeine-innere-medizin-medimeo-ag-basel",
+      "slug": "lavorare-vicino-al-confine-specialista-in-medicina-interna-generale-medimeo-ag-region-basel",
       "slugByLocale": {
         "de": "arbeiten-nahe-der-grenze-facharztin-facharzt-fur-allgemeine-innere-medizin-region-basel",
-        "it": "arbeiten-nahe-der-grenze-facharztin-facharzt-per-allgemeine-innere-medizin-medimeo-ag-basel",
-        "en": "arbeiten-nahe-der-grenze-facharztin-facharzt-fur-allgemeine-innere-medizin-region-basel",
-        "fr": "arbeiten-nahe-der-grenze-facharztin-facharzt-fur-allgemeine-innere-medizin-region-basel"
+        "it": "lavorare-vicino-al-confine-specialista-in-medicina-interna-generale-medimeo-ag-region-basel",
+        "en": "working-near-the-border-specialist-in-general-internal-medicine-medimeo-ag-region-basel",
+        "fr": "travailler-pres-de-la-frontiere-medecin-specialiste-en-medecine-interne-generale-medimeo-ag-region-basel"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -597,11 +654,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "arbeiten-nahe-der-grenze-facharztin-facharzt-fur-allgemeine-innere-medizin-region-basel",
+          "arbeiten-nahe-der-grenze-facharztin-facharzt-per-allgemeine-innere-medizin-medimeo-ag-basel"
+        ],
+        "en": [
+          "arbeiten-nahe-der-grenze-facharztin-facharzt-fur-allgemeine-innere-medizin-region-basel"
+        ],
+        "fr": [
           "arbeiten-nahe-der-grenze-facharztin-facharzt-fur-allgemeine-innere-medizin-region-basel"
         ]
       },
       "previousSlugs": [
-        "arbeiten-nahe-der-grenze-facharztin-facharzt-fur-allgemeine-innere-medizin-region-basel"
+        "arbeiten-nahe-der-grenze-facharztin-facharzt-fur-allgemeine-innere-medizin-region-basel",
+        "arbeiten-nahe-der-grenze-facharztin-facharzt-per-allgemeine-innere-medizin-medimeo-ag-basel"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,

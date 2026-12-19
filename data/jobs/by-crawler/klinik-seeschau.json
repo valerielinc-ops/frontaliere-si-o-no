@@ -429,12 +429,12 @@
     },
     {
       "id": "klinik-seeschau-d8dba3389f2d",
-      "slug": "dipl-fachperson-op-technik-hf-klinik-seeschau-kreuzlingen",
+      "slug": "specialista-diplomato-a-in-tecnica-operatoria-hf-klinik-seeschau-kreuzlingen",
       "slugByLocale": {
         "de": "dipl-fachperson-op-technik-hf-klinik-seeschau-kreuzlingen",
-        "it": "dipl-fachperson-op-technik-hf-klinik-seeschau-kreuzlingen",
-        "en": "dipl-fachperson-op-technik-hf-klinik-seeschau-kreuzlingen",
-        "fr": "dipl-fachperson-op-technik-hf-klinik-seeschau-kreuzlingen"
+        "it": "specialista-diplomato-a-in-tecnica-operatoria-hf-klinik-seeschau-kreuzlingen",
+        "en": "certified-operating-room-technology-specialist-hf-klinik-seeschau-kreuzlingen",
+        "fr": "specialiste-diplome-e-en-technique-operatoire-es-klinik-seeschau-kreuzlingen"
       },
       "company": "Klinik Seeschau",
       "companyKey": "klinik-seeschau",
@@ -508,7 +508,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T23:03:07.742Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:03:07.742Z"
+      "firstSeenAt": "2026-12-18T23:03:07.742Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-fachperson-op-technik-hf-klinik-seeschau-kreuzlingen"
+        ],
+        "en": [
+          "dipl-fachperson-op-technik-hf-klinik-seeschau-kreuzlingen"
+        ],
+        "fr": [
+          "dipl-fachperson-op-technik-hf-klinik-seeschau-kreuzlingen"
+        ]
+      }
     }
   ]
 }

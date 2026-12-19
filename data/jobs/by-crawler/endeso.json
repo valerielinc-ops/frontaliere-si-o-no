@@ -295,7 +295,7 @@
       "id": "endeso-4245595cd864",
       "slug": "operatore-regionale-lucerna-endeso-gmbh-luzern",
       "slugByLocale": {
-        "de": "regionalbetreiber-luzern-luzern-endeso-ch",
+        "de": "regionalbetreiber-luzern-endeso-gmbh-luzern",
         "it": "operatore-regionale-lucerna-endeso-gmbh-luzern",
         "en": "regional-operator-lucerne-endeso-gmbh-luzern",
         "fr": "operateur-regional-lucerne-endeso-gmbh-luzern"
@@ -368,7 +368,7 @@
           "regionalbetreiber-luzern-endeso-gmbh-luzern"
         ],
         "de": [
-          "regionalbetreiber-luzern-endeso-gmbh-luzern"
+          "regionalbetreiber-luzern-luzern-endeso-ch"
         ],
         "fr": [
           "regionalbetreiber-luzern-endeso-gmbh-luzern"
@@ -383,7 +383,7 @@
       "id": "endeso-25a01cab78b0",
       "slug": "treno-operatore-regionale-endeso-gmbh-zug",
       "slugByLocale": {
-        "de": "regionalbetreiber-zug-zug-endeso-ch",
+        "de": "regionalbetreiber-zug-endeso-gmbh-zug",
         "it": "treno-operatore-regionale-endeso-gmbh-zug",
         "en": "regional-operator-train-endeso-gmbh-zug",
         "fr": "train-d-operateur-regional-endeso-gmbh-zug"
@@ -444,7 +444,6 @@
       "salaryMax": 106000,
       "salarySource": "estimated",
       "previousSlugs": [
-        "regionalbetreiber-zug-endeso-gmbh-zug",
         "regionalbetreiber-zug-zug-endeso-ch"
       ],
       "previousSlugsByLocale": {
@@ -452,7 +451,7 @@
           "regionalbetreiber-zug-zug-endeso-ch"
         ],
         "de": [
-          "regionalbetreiber-zug-endeso-gmbh-zug"
+          "regionalbetreiber-zug-zug-endeso-ch"
         ]
       },
       "streetAddressSource": "to-enrich",

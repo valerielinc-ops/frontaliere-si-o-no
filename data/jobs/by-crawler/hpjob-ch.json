@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "hpjob-ch-ffb42b803bd0",
-      "slug": "maschineneinrichter-profilieranlage-im-tagesbetrieb-hp-job-gmbh-oberriet-sg",
+      "slug": "attrezzista-dell-impianto-di-profilatura-nel-turno-diurno-hp-job-gmbh-oberriet-sg-st-gallen",
       "slugByLocale": {
         "de": "maschineneinrichter-profilieranlage-im-tagesbetrieb-oberriet-sg-st-gallen-hpjob-ch-ch",
-        "it": "maschineneinrichter-profilieranlage-im-tagesbetrieb-hp-job-gmbh-oberriet-sg",
-        "en": "maschineneinrichter-profilieranlage-im-tagesbetrieb-hp-job-gmbh-oberriet-sg",
-        "fr": "maschineneinrichter-profilieranlage-im-tagesbetrieb-hp-job-gmbh-oberriet-sg"
+        "it": "attrezzista-dell-impianto-di-profilatura-nel-turno-diurno-hp-job-gmbh-oberriet-sg-st-gallen",
+        "en": "machine-setter-for-profiling-system-in-day-shift-operation-hp-job-gmbh-oberriet-sg-st-gallen",
+        "fr": "regleur-de-machines-pour-l-installation-de-profilage-en-fonctionnement-de-jour-hp-job-gmbh-oberriet-sg-st-gallen"
       },
       "company": "HP Job GmbH",
       "companyKey": "hpjob-ch",
@@ -59,11 +59,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maschineneinrichter-profilieranlage-im-tagesbetrieb-oberriet-sg-st-gallen-hpjob-ch-ch"
+          "maschineneinrichter-profilieranlage-im-tagesbetrieb-oberriet-sg-st-gallen-hpjob-ch-ch",
+          "maschineneinrichter-profilieranlage-im-tagesbetrieb-hp-job-gmbh-oberriet-sg"
+        ],
+        "en": [
+          "maschineneinrichter-profilieranlage-im-tagesbetrieb-hp-job-gmbh-oberriet-sg"
+        ],
+        "fr": [
+          "maschineneinrichter-profilieranlage-im-tagesbetrieb-hp-job-gmbh-oberriet-sg"
         ]
       },
       "previousSlugs": [
-        "maschineneinrichter-profilieranlage-im-tagesbetrieb-oberriet-sg-st-gallen-hpjob-ch-ch"
+        "maschineneinrichter-profilieranlage-im-tagesbetrieb-oberriet-sg-st-gallen-hpjob-ch-ch",
+        "maschineneinrichter-profilieranlage-im-tagesbetrieb-hp-job-gmbh-oberriet-sg"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -85,12 +93,12 @@
     },
     {
       "id": "hpjob-ch-f69b03d2e90d",
-      "slug": "maschinenfuhrer-inliner-per-wellkartonverpackungen-hp-job-gmbh-weinfelden",
+      "slug": "operatore-di-macchina-inliner-per-imballaggi-in-cartone-ondulato-hp-job-gmbh-weinfelden-thurgau",
       "slugByLocale": {
         "de": "maschinenfuhrer-inliner-fur-wellkartonverpackungen-weinfelden-thurgau-hpjob-ch-ch",
-        "it": "maschinenfuhrer-inliner-per-wellkartonverpackungen-hp-job-gmbh-weinfelden",
-        "en": "maschinenfuhrer-inliner-fur-wellkartonverpackungen-hp-job-gmbh-weinfelden",
-        "fr": "maschinenfuhrer-inliner-fur-wellkartonverpackungen-hp-job-gmbh-weinfelden"
+        "it": "operatore-di-macchina-inliner-per-imballaggi-in-cartone-ondulato-hp-job-gmbh-weinfelden-thurgau",
+        "en": "inliner-machine-operator-for-corrugated-cardboard-packaging-hp-job-gmbh-weinfelden-thurgau",
+        "fr": "conducteur-de-machine-d-enduction-pour-emballages-en-carton-ondule-hp-job-gmbh-weinfelden-thurgau"
       },
       "company": "HP Job GmbH",
       "companyKey": "hpjob-ch",
@@ -139,11 +147,20 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maschinenfuhrer-inliner-fur-wellkartonverpackungen-weinfelden-thurgau-hpjob-ch-ch"
+          "maschinenfuhrer-inliner-fur-wellkartonverpackungen-weinfelden-thurgau-hpjob-ch-ch",
+          "maschinenfuhrer-inliner-per-wellkartonverpackungen-hp-job-gmbh-weinfelden"
+        ],
+        "en": [
+          "maschinenfuhrer-inliner-fur-wellkartonverpackungen-hp-job-gmbh-weinfelden"
+        ],
+        "fr": [
+          "maschinenfuhrer-inliner-fur-wellkartonverpackungen-hp-job-gmbh-weinfelden"
         ]
       },
       "previousSlugs": [
-        "maschinenfuhrer-inliner-fur-wellkartonverpackungen-weinfelden-thurgau-hpjob-ch-ch"
+        "maschinenfuhrer-inliner-fur-wellkartonverpackungen-weinfelden-thurgau-hpjob-ch-ch",
+        "maschinenfuhrer-inliner-per-wellkartonverpackungen-hp-job-gmbh-weinfelden",
+        "maschinenfuhrer-inliner-fur-wellkartonverpackungen-hp-job-gmbh-weinfelden"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -165,12 +182,12 @@
     },
     {
       "id": "hpjob-ch-4a03c9636a15",
-      "slug": "werkzeugscharfer-holzindustrie-hp-job-gmbh-gossau-sg",
+      "slug": "affilatrice-per-utensili-per-l-industria-del-legno-hp-job-gmbh-gossau-sg-st-gallen",
       "slugByLocale": {
         "de": "werkzeugscharfer-holzindustrie-gossau-sg-st-gallen-hpjob-ch-ch",
-        "it": "werkzeugscharfer-holzindustrie-hp-job-gmbh-gossau-sg",
-        "en": "werkzeugscharfer-holzindustrie-hp-job-gmbh-gossau-sg",
-        "fr": "werkzeugscharfer-holzindustrie-hp-job-gmbh-gossau-sg"
+        "it": "affilatrice-per-utensili-per-l-industria-del-legno-hp-job-gmbh-gossau-sg-st-gallen",
+        "en": "tool-sharpener-for-the-timber-industry-hp-job-gmbh-gossau-sg-st-gallen",
+        "fr": "affuteur-d-outils-pour-l-industrie-du-bois-hp-job-gmbh-gossau-sg-st-gallen"
       },
       "company": "HP Job GmbH",
       "companyKey": "hpjob-ch",
@@ -219,11 +236,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "werkzeugscharfer-holzindustrie-gossau-sg-st-gallen-hpjob-ch-ch"
+          "werkzeugscharfer-holzindustrie-gossau-sg-st-gallen-hpjob-ch-ch",
+          "werkzeugscharfer-holzindustrie-hp-job-gmbh-gossau-sg"
+        ],
+        "en": [
+          "werkzeugscharfer-holzindustrie-hp-job-gmbh-gossau-sg"
+        ],
+        "fr": [
+          "werkzeugscharfer-holzindustrie-hp-job-gmbh-gossau-sg"
         ]
       },
       "previousSlugs": [
-        "werkzeugscharfer-holzindustrie-gossau-sg-st-gallen-hpjob-ch-ch"
+        "werkzeugscharfer-holzindustrie-gossau-sg-st-gallen-hpjob-ch-ch",
+        "werkzeugscharfer-holzindustrie-hp-job-gmbh-gossau-sg"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,

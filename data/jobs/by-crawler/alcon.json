@@ -270,12 +270,12 @@
     },
     {
       "id": "alcon-b36b69b89674",
-      "slug": "sr-associate-ii-accounting-reporting-alcon-ch",
+      "slug": "associato-senior-ii-contabilita-e-rendicontazione-alcon-fribourg",
       "slugByLocale": {
         "en": "sr-associate-ii-accounting-reporting-alcon-ch",
-        "it": "sr-associate-ii-accounting-reporting-alcon-ch",
-        "de": "sr-associate-ii-accounting-reporting-alcon-ch",
-        "fr": "sr-associate-ii-accounting-reporting-alcon-ch"
+        "it": "associato-senior-ii-contabilita-e-rendicontazione-alcon-fribourg",
+        "de": "leitender-angestellter-ii-buchhaltung-und-berichtswesen-alcon-fribourg",
+        "fr": "collaborateur-principal-ii-comptabilite-et-reporting-alcon-fribourg"
       },
       "company": "Alcon",
       "companyKey": "alcon",
@@ -339,16 +339,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T23:13:59.022Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:13:59.022Z"
+      "firstSeenAt": "2026-12-18T23:13:59.022Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sr-associate-ii-accounting-reporting-alcon-ch"
+        ],
+        "de": [
+          "sr-associate-ii-accounting-reporting-alcon-ch"
+        ],
+        "fr": [
+          "sr-associate-ii-accounting-reporting-alcon-ch"
+        ]
+      }
     },
     {
       "id": "alcon-c5262adc31e4",
-      "slug": "sr-associate-business-planning-analysis-alcon-ch",
+      "slug": "associato-senior-pianificazione-e-analisi-aziendale-alcon-fribourg",
       "slugByLocale": {
         "en": "sr-associate-business-planning-analysis-alcon-ch",
-        "it": "sr-associate-business-planning-analysis-alcon-ch",
-        "de": "sr-associate-business-planning-analysis-alcon-ch",
-        "fr": "sr-associate-business-planning-analysis-alcon-ch"
+        "it": "associato-senior-pianificazione-e-analisi-aziendale-alcon-fribourg",
+        "de": "leitende-r-mitarbeiter-in-geschaftsplanung-und-analyse-alcon-fribourg",
+        "fr": "collaborateur-principal-planification-et-analyse-commerciales-alcon-fribourg"
       },
       "company": "Alcon",
       "companyKey": "alcon",
@@ -412,7 +423,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:13:58.447Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:13:58.447Z"
+      "firstSeenAt": "2026-12-18T23:13:58.447Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sr-associate-business-planning-analysis-alcon-ch"
+        ],
+        "de": [
+          "sr-associate-business-planning-analysis-alcon-ch"
+        ],
+        "fr": [
+          "sr-associate-business-planning-analysis-alcon-ch"
+        ]
+      }
     },
     {
       "id": "alcon-a810e5d06e06",

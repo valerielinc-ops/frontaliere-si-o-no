@@ -42,9 +42,9 @@
       },
       "slugByLocale": {
         "it": "montatore-di-cucine-ed-elettrodomestici-pemsa-bellinzona",
-        "en": "montatore-di-cucine-ed-elettrodomestici-pemsa-bellinzona",
-        "de": "montatore-di-cucine-ed-elettrodomestici-pemsa-bellinzona",
-        "fr": "montatore-di-cucine-ed-elettrodomestici-pemsa-bellinzona"
+        "en": "kitchen-and-appliance-fitter-pemsa-bellinzona",
+        "de": "kuchen-und-haushaltsgerate-monteur-pemsa-bellinzona",
+        "fr": "installateur-de-cuisines-et-d-appareils-electromenagers-pemsa-bellinzona"
       },
       "id": "pemsa-f5b35660bf24",
       "needsRetranslation": true,
@@ -68,7 +68,18 @@
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T23:50:45.694Z"
+      "firstSeenAt": "2026-12-18T23:50:45.694Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "montatore-di-cucine-ed-elettrodomestici-pemsa-bellinzona"
+        ],
+        "de": [
+          "montatore-di-cucine-ed-elettrodomestici-pemsa-bellinzona"
+        ],
+        "fr": [
+          "montatore-di-cucine-ed-elettrodomestici-pemsa-bellinzona"
+        ]
+      }
     },
     {
       "title": "Operatore specializzato nel taglio con fresatrice su binari.",

@@ -5267,7 +5267,7 @@
       "slug": "progetto-piombo-qc-m-lonza-visp",
       "slugByLocale": {
         "it": "progetto-piombo-qc-m-lonza-visp",
-        "en": "project-lead-qc-m-lonza-ch",
+        "en": "project-lead-qc-m-lonza-visp",
         "de": "projektleiter-qc-m-lonza-visp",
         "fr": "chef-de-projet-qc-m-lonza-visp"
       },
@@ -5313,7 +5313,7 @@
       "jobReqId": "R80107",
       "previousSlugsByLocale": {
         "en": [
-          "project-lead-qc-m-lonza-visp"
+          "project-lead-qc-m-lonza-ch"
         ],
         "it": [
           "project-lead-qc-m-lonza-ch"
@@ -5326,8 +5326,7 @@
         ]
       },
       "previousSlugs": [
-        "project-lead-qc-m-lonza-ch",
-        "project-lead-qc-m-lonza-visp"
+        "project-lead-qc-m-lonza-ch"
       ],
       "firstSeenAt": "2026-11-03T21:30:38.865Z",
       "salaryMin": 83500,
@@ -9444,10 +9443,10 @@
     },
     {
       "id": "lonza-188db4ba49e2",
-      "slug": "automation-technician-dps-growth-project-80-100-m-w-d-lonza-ch",
+      "slug": "tecnico-dell-automazione-dps-growth-project-80-100-m-f-d-lonza-stein",
       "slugByLocale": {
         "de": "automation-technician-dps-growth-project-80-100-m-w-d-lonza-ch",
-        "it": "automation-technician-dps-growth-project-80-100-m-w-d-lonza-ch",
+        "it": "tecnico-dell-automazione-dps-growth-project-80-100-m-f-d-lonza-stein",
         "en": "automation-technician-dps-growth-project-80-100-m-w-d-lonza-ch",
         "fr": "automation-technician-dps-growth-project-80-100-m-w-d-lonza-ch"
       },
@@ -9513,7 +9512,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T00:07:57.492Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-13T12:53:27.115Z"
+      "firstSeenAt": "2026-07-13T12:53:27.115Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automation-technician-dps-growth-project-80-100-m-w-d-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-80e81f66d474",
@@ -10192,8 +10196,8 @@
       "slugByLocale": {
         "en": "intern-supply-chain-management-80-100-lonza-ch",
         "it": "intern-supply-chain-management-80-100-lonza-ch",
-        "de": "intern-supply-chain-management-80-100-lonza-ch",
-        "fr": "intern-supply-chain-management-80-100-lonza-ch"
+        "de": "praktikant-lieferkette-management-80-100-lonza-visp",
+        "fr": "stagiaire-chaine-d-approvisionnement-management-80-100-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -10268,7 +10272,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-18T00:07:54.676Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:07:54.676Z"
+      "firstSeenAt": "2026-12-19T00:07:54.676Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "intern-supply-chain-management-80-100-lonza-ch"
+        ],
+        "fr": [
+          "intern-supply-chain-management-80-100-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-b1634f6355cd",
@@ -11000,12 +11012,12 @@
     },
     {
       "id": "lonza-060d87f7d75e",
-      "slug": "montagemechaniker-80-100-m-w-d-lonza-visp",
+      "slug": "meccanico-montatore-80-100-m-f-d-lonza-visp",
       "slugByLocale": {
         "de": "montagemechaniker-80-100-m-w-d-lonza-ch",
-        "it": "montagemechaniker-80-100-m-w-d-lonza-visp",
-        "en": "montagemechaniker-80-100-m-w-d-lonza-visp",
-        "fr": "montagemechaniker-80-100-m-w-d-lonza-visp"
+        "it": "meccanico-montatore-80-100-m-f-d-lonza-visp",
+        "en": "assembly-mechanic-80-100-m-f-d-lonza-visp-46788c",
+        "fr": "mecanicien-monteur-80-100-h-f-d-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -11052,11 +11064,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "montagemechaniker-80-100-m-w-d-lonza-ch-2"
+          "montagemechaniker-80-100-m-w-d-lonza-ch-2",
+          "montagemechaniker-80-100-m-w-d-lonza-visp"
+        ],
+        "en": [
+          "montagemechaniker-80-100-m-w-d-lonza-visp"
+        ],
+        "fr": [
+          "montagemechaniker-80-100-m-w-d-lonza-visp"
         ]
       },
       "previousSlugs": [
-        "montagemechaniker-80-100-m-w-d-lonza-ch-2"
+        "montagemechaniker-80-100-m-w-d-lonza-ch-2",
+        "montagemechaniker-80-100-m-w-d-lonza-visp"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -11356,8 +11376,8 @@
       "slugByLocale": {
         "en": "senior-supply-chain-planner-lonza-ch",
         "it": "senior-supply-chain-planner-lonza-ch",
-        "de": "senior-supply-chain-planner-lonza-ch",
-        "fr": "senior-supply-chain-planner-lonza-ch"
+        "de": "senior-lieferkette-planner-lonza-stein",
+        "fr": "senior-chaine-d-approvisionnement-planner-lonza-stein"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -11421,7 +11441,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T00:07:50.487Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:07:50.487Z"
+      "firstSeenAt": "2026-12-19T00:07:50.487Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "senior-supply-chain-planner-lonza-ch"
+        ],
+        "fr": [
+          "senior-supply-chain-planner-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-f0689faa7f38",
@@ -11679,12 +11707,12 @@
     },
     {
       "id": "lonza-85d8001221f7",
-      "slug": "senior-qa-expert-audit-management-80-100-lonza-ch",
+      "slug": "esperto-senior-di-qa-e-gestione-degli-audit-80-100-lonza-stein",
       "slugByLocale": {
         "en": "senior-qa-expert-audit-management-80-100-lonza-ch",
-        "it": "senior-qa-expert-audit-management-80-100-lonza-ch",
-        "de": "senior-qa-expert-audit-management-80-100-lonza-ch",
-        "fr": "senior-qa-expert-audit-management-80-100-lonza-ch"
+        "it": "esperto-senior-di-qa-e-gestione-degli-audit-80-100-lonza-stein",
+        "de": "senior-fachperson-fur-qa-auditmanagement-80-100-lonza-stein",
+        "fr": "expert-senior-en-assurance-qualite-et-gestion-des-audits-80-100-lonza-stein"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -11748,7 +11776,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T00:07:49.173Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-01T09:04:04.358Z"
+      "firstSeenAt": "2026-09-01T09:04:04.358Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-qa-expert-audit-management-80-100-lonza-ch"
+        ],
+        "de": [
+          "senior-qa-expert-audit-management-80-100-lonza-ch"
+        ],
+        "fr": [
+          "senior-qa-expert-audit-management-80-100-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-0263281599ef",
@@ -12882,7 +12921,7 @@
         "en": "team-lead-qa-compliance-pqs-m-f-d-80-100-lonza-ch",
         "it": "team-lead-qa-compliance-pqs-m-f-d-80-100-lonza-ch",
         "de": "team-lead-qa-compliance-pqs-m-f-d-80-100-lonza-ch",
-        "fr": "team-lead-qa-compliance-pqs-m-f-d-80-100-lonza-ch"
+        "fr": "chef-d-equipe-qa-compliance-pqs-m-f-d-80-100-lonza-stein"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -12946,7 +12985,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T00:07:44.400Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:07:44.400Z"
+      "firstSeenAt": "2026-12-19T00:07:44.400Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "team-lead-qa-compliance-pqs-m-f-d-80-100-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-6d04fccdf9f3",
@@ -15225,8 +15269,8 @@
       "slugByLocale": {
         "en": "team-lead-supply-chain-project-lead-80-100-m-f-d-lonza-ch",
         "it": "team-lead-supply-chain-project-lead-80-100-m-f-d-lonza-ch",
-        "de": "team-lead-supply-chain-project-lead-80-100-m-f-d-lonza-ch",
-        "fr": "team-lead-supply-chain-project-lead-80-100-m-f-d-lonza-ch"
+        "de": "teamleiter-lieferkette-project-lead-80-100-m-f-d-lonza-visp",
+        "fr": "chef-d-equipe-chaine-d-approvisionnement-project-lead-80-100-m-f-d-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -15301,7 +15345,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-07T00:07:35.893Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:07:35.893Z"
+      "firstSeenAt": "2026-12-19T00:07:35.893Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "team-lead-supply-chain-project-lead-80-100-m-f-d-lonza-ch"
+        ],
+        "fr": [
+          "team-lead-supply-chain-project-lead-80-100-m-f-d-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-2d7f2a512b51",
@@ -16184,12 +16236,12 @@
     },
     {
       "id": "lonza-f22d83999ead",
-      "slug": "logistics-specialist-80-100-m-w-d-lonza-ch",
+      "slug": "logistica-specialista-80-100-m-w-d-lonza-visp",
       "slugByLocale": {
         "de": "logistics-specialist-80-100-m-w-d-lonza-ch",
-        "it": "logistics-specialist-80-100-m-w-d-lonza-ch",
+        "it": "logistica-specialista-80-100-m-w-d-lonza-visp",
         "en": "logistics-specialist-80-100-m-w-d-lonza-ch",
-        "fr": "logistics-specialist-80-100-m-w-d-lonza-ch"
+        "fr": "logistique-specialiste-80-100-m-w-d-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -16264,7 +16316,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-10T00:07:32.382Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-18T21:39:54.400Z"
+      "firstSeenAt": "2026-08-18T21:39:54.400Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "logistics-specialist-80-100-m-w-d-lonza-ch"
+        ],
+        "fr": [
+          "logistics-specialist-80-100-m-w-d-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-70f21fb60d2e",
@@ -16603,12 +16663,12 @@
     },
     {
       "id": "lonza-e6de4ec885bb",
-      "slug": "logistics-specialist-80-100-m-w-d-lonza-ch-2",
+      "slug": "logistica-specialista-80-100-m-w-d-lonza-visp-bd38eb",
       "slugByLocale": {
         "de": "logistics-specialist-80-100-m-w-d-lonza-ch-j3xn28",
-        "it": "logistics-specialist-80-100-m-w-d-lonza-ch-2",
+        "it": "logistica-specialista-80-100-m-w-d-lonza-visp-bd38eb",
         "en": "logistics-specialist-80-100-m-w-d-lonza-ch-2",
-        "fr": "logistics-specialist-80-100-m-w-d-lonza-ch-2"
+        "fr": "logistique-specialiste-80-100-m-w-d-lonza-visp-bd38eb"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -16690,6 +16750,12 @@
       "previousSlugsByLocale": {
         "de": [
           "logistics-specialist-80-100-m-w-d-lonza-ch"
+        ],
+        "it": [
+          "logistics-specialist-80-100-m-w-d-lonza-ch-2"
+        ],
+        "fr": [
+          "logistics-specialist-80-100-m-w-d-lonza-ch-2"
         ]
       }
     },
@@ -16700,7 +16766,7 @@
         "de": "plant-engineer-or-plant-technician-80-100-m-w-d-lonza-ch",
         "it": "plant-engineer-or-plant-technician-80-100-m-w-d-lonza-ch",
         "en": "plant-engineer-or-plant-technician-80-100-m-w-d-lonza-ch",
-        "fr": "plant-engineer-or-plant-technician-80-100-m-w-d-lonza-ch"
+        "fr": "plant-ingenieur-or-plant-technicien-80-100-m-w-d-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -16774,7 +16840,12 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-10T00:07:30.482Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "fr": [
+          "plant-engineer-or-plant-technician-80-100-m-w-d-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-7155aa1de32b",
@@ -20908,9 +20979,9 @@
     },
     {
       "id": "lonza-1e6b5f23aab6",
-      "slug": "tecnico-a-di-laboratorio-analisi-80-100-m-f-d-lonza-visp-ece2fd86d5",
+      "slug": "tecnico-a-di-laboratorio-analisi-80-100-m-f-d-lonza-visp",
       "slugByLocale": {
-        "it": "tecnico-a-di-laboratorio-analisi-80-100-m-f-d-lonza-visp-ece2fd86d5",
+        "it": "tecnico-a-di-laboratorio-analisi-80-100-m-f-d-lonza-visp",
         "en": "laborant-in-analytik-80-100-f-m-d-lonza-ch",
         "de": "laborant-in-analytik-80-100-f-m-d-lonza-ch",
         "fr": "laborantin-e-en-analytique-80-100-h-f-d-lonza-visp"
@@ -20957,12 +21028,12 @@
       "jobReqId": "R78940",
       "previousSlugs": [
         "laborant-in-analytik-80-100-f-m-d-lonza-ch",
-        "tecnico-a-di-laboratorio-analisi-80-100-m-f-d-lonza-visp"
+        "tecnico-a-di-laboratorio-analisi-80-100-m-f-d-lonza-visp-ece2fd86d5"
       ],
       "previousSlugsByLocale": {
         "it": [
           "laborant-in-analytik-80-100-f-m-d-lonza-ch",
-          "tecnico-a-di-laboratorio-analisi-80-100-m-f-d-lonza-visp"
+          "tecnico-a-di-laboratorio-analisi-80-100-m-f-d-lonza-visp-ece2fd86d5"
         ],
         "fr": [
           "laborant-in-analytik-80-100-f-m-d-lonza-ch"
@@ -22364,9 +22435,9 @@
     },
     {
       "id": "lonza-7e24770c3ec9",
-      "slug": "ingegnere-cqv-specialista-in-qualificazione-e-validazione-80-100-m-f-d-lonza-visp-6fd691faff",
+      "slug": "ingegnere-cqv-specialista-in-qualificazione-e-validazione-80-100-m-f-d-lonza-visp",
       "slugByLocale": {
-        "it": "ingegnere-cqv-specialista-in-qualificazione-e-validazione-80-100-m-f-d-lonza-visp-6fd691faff",
+        "it": "ingegnere-cqv-specialista-in-qualificazione-e-validazione-80-100-m-f-d-lonza-visp",
         "en": "cqv-engineer-qualification-and-validation-specialist-80-100-m-f-d-lonza-visp",
         "de": "cqv-ingenieur-qualifizierungs-und-validierungsspezialist-80-100-m-w-d-lonza-ch",
         "fr": "ingenieur-cqv-specialiste-de-qualification-et-de-validation-80-100-h-f-d-lonza-visp"
@@ -22417,7 +22488,7 @@
         "cqv-ingenieur-qualifizierungs-e-validierungsspezialist-80-100-m-w-d-lonza-ch",
         "cqv-engineer-qualification-and-validation-specialist-80-100-m-f-d-lonza-ch",
         "ingenieur-du-vqc-specialiste-de-la-qualification-et-de-la-validation-80-100-m-f-d-lonza-ch",
-        "ingegnere-cqv-specialista-in-qualificazione-e-validazione-80-100-m-f-d-lonza-visp"
+        "ingegnere-cqv-specialista-in-qualificazione-e-validazione-80-100-m-f-d-lonza-visp-6fd691faff"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -22426,7 +22497,7 @@
           "cqv-ingenieur-qualifizierungs-e-validierungsspezialist-80-100-m-w-d-lonza-ch",
           "cqv-engineer-qualification-and-validation-specialist-80-100-m-f-d-lonza-ch",
           "ingenieur-du-vqc-specialiste-de-la-qualification-et-de-la-validation-80-100-m-f-d-lonza-ch",
-          "ingegnere-cqv-specialista-in-qualificazione-e-validazione-80-100-m-f-d-lonza-visp"
+          "ingegnere-cqv-specialista-in-qualificazione-e-validazione-80-100-m-f-d-lonza-visp-6fd691faff"
         ],
         "en": [
           "cqv-ingenieur-qualifizierungs-und-validierungsspezialist-80-100-m-w-d-lonza-ch",
@@ -23423,9 +23494,9 @@
     },
     {
       "id": "lonza-deace07d6cc2",
-      "slug": "logistica-specialista-biolog-80-100-m-w-d-lonza-visp-a381cb7312",
+      "slug": "logistica-specialista-biolog-80-100-m-w-d-lonza-visp",
       "slugByLocale": {
-        "it": "logistica-specialista-biolog-80-100-m-w-d-lonza-visp-a381cb7312",
+        "it": "logistica-specialista-biolog-80-100-m-w-d-lonza-visp",
         "en": "logistics-specialist-biolog-80-100-m-w-d-lonza-ch",
         "de": "logistics-specialist-biolog-80-100-m-w-d-lonza-ch",
         "fr": "logistique-specialiste-biolog-80-100-m-w-d-lonza-visp"
@@ -23472,12 +23543,12 @@
       "jobReqId": "R79733",
       "previousSlugs": [
         "logistics-specialist-biolog-80-100-m-w-d-lonza-ch",
-        "logistica-specialista-biolog-80-100-m-w-d-lonza-visp"
+        "logistica-specialista-biolog-80-100-m-w-d-lonza-visp-a381cb7312"
       ],
       "previousSlugsByLocale": {
         "it": [
           "logistics-specialist-biolog-80-100-m-w-d-lonza-ch",
-          "logistica-specialista-biolog-80-100-m-w-d-lonza-visp"
+          "logistica-specialista-biolog-80-100-m-w-d-lonza-visp-a381cb7312"
         ],
         "fr": [
           "logistics-specialist-biolog-80-100-m-w-d-lonza-ch"

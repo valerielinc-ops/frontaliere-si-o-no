@@ -91,12 +91,12 @@
     },
     {
       "id": "felfel-6f43f1cfe722",
-      "slug": "hr-generalist-60-80-maternity-cover-felfel-zurich",
+      "slug": "risorse-umane-generalist-60-80-sostituzione-maternita-felfel-zurich",
       "slugByLocale": {
         "en": "hr-generalist-60-80-maternity-cover-felfel-zurich",
-        "it": "hr-generalist-60-80-maternity-cover-felfel-zurich",
-        "de": "hr-generalist-60-80-maternity-cover-felfel-zurich",
-        "fr": "hr-generalist-60-80-maternity-cover-felfel-zurich"
+        "it": "risorse-umane-generalist-60-80-sostituzione-maternita-felfel-zurich",
+        "de": "personalwesen-generalist-60-80-mutterschaftsvertretung-felfel-zurich",
+        "fr": "ressources-humaines-generalist-60-80-remplacement-maternite-felfel-zurich"
       },
       "company": "FELFEL",
       "companyKey": "felfel",
@@ -160,16 +160,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T01:02:08.472Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:02:08.472Z"
+      "firstSeenAt": "2026-12-19T01:02:08.472Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-generalist-60-80-maternity-cover-felfel-zurich"
+        ],
+        "de": [
+          "hr-generalist-60-80-maternity-cover-felfel-zurich"
+        ],
+        "fr": [
+          "hr-generalist-60-80-maternity-cover-felfel-zurich"
+        ]
+      }
     },
     {
       "id": "felfel-77909dee9d74",
-      "slug": "hr-payroll-generalist-maternity-cover-felfel-zurich",
+      "slug": "risorse-umane-payroll-generalist-sostituzione-maternita-felfel-zurich",
       "slugByLocale": {
         "en": "hr-payroll-generalist-maternity-cover-felfel-zurich",
-        "it": "hr-payroll-generalist-maternity-cover-felfel-zurich",
-        "de": "hr-payroll-generalist-maternity-cover-felfel-zurich",
-        "fr": "hr-payroll-generalist-maternity-cover-felfel-zurich"
+        "it": "risorse-umane-payroll-generalist-sostituzione-maternita-felfel-zurich",
+        "de": "personalwesen-payroll-generalist-mutterschaftsvertretung-felfel-zurich",
+        "fr": "ressources-humaines-payroll-generalist-remplacement-maternite-felfel-zurich"
       },
       "company": "FELFEL",
       "companyKey": "felfel",
@@ -233,7 +244,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T01:02:08.466Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:02:08.466Z"
+      "firstSeenAt": "2026-12-19T01:02:08.466Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-payroll-generalist-maternity-cover-felfel-zurich"
+        ],
+        "de": [
+          "hr-payroll-generalist-maternity-cover-felfel-zurich"
+        ],
+        "fr": [
+          "hr-payroll-generalist-maternity-cover-felfel-zurich"
+        ]
+      }
     },
     {
       "id": "felfel-f89f06663d94",

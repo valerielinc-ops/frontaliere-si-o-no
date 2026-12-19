@@ -852,12 +852,12 @@
     },
     {
       "id": "nvidia-zurich-e156cb939215",
-      "slug": "research-scientist-intern-2027-nvidia-zurich-ch",
+      "slug": "ricerca-scientist-tirocinante-2027-nvidia-ufficio-zurich-zurich",
       "slugByLocale": {
         "en": "research-scientist-intern-2027-nvidia-zurich-ch",
-        "it": "research-scientist-intern-2027-nvidia-zurich-ch",
-        "de": "research-scientist-intern-2027-nvidia-zurich-ch",
-        "fr": "research-scientist-intern-2027-nvidia-zurich-ch"
+        "it": "ricerca-scientist-tirocinante-2027-nvidia-ufficio-zurich-zurich",
+        "de": "forschung-scientist-praktikant-2027-nvidia-ufficio-zurich-zurich",
+        "fr": "recherche-scientist-stagiaire-2027-nvidia-ufficio-zurich-zurich"
       },
       "company": "NVIDIA (ufficio Zurich)",
       "companyKey": "nvidia-zurich",
@@ -921,7 +921,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T23:40:33.916Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:40:33.916Z"
+      "firstSeenAt": "2026-12-18T23:40:33.916Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "research-scientist-intern-2027-nvidia-zurich-ch"
+        ],
+        "de": [
+          "research-scientist-intern-2027-nvidia-zurich-ch"
+        ],
+        "fr": [
+          "research-scientist-intern-2027-nvidia-zurich-ch"
+        ]
+      }
     },
     {
       "id": "nvidia-zurich-f37df3f43903",

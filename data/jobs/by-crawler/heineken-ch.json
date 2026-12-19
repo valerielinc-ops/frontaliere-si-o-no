@@ -624,12 +624,12 @@
     {
       "id": "heineken-ch-ec8e21f9dd83",
       "jobReqId": "170422",
-      "slug": "teamleader-planner-trading-articles-m-w-d-heineken-ch-luzern",
+      "slug": "team-leader-pianificazione-articoli-per-il-trading-m-f-d-heineken-switzerland-luzern",
       "slugByLocale": {
         "de": "teamleader-planner-trading-articles-m-w-d-heineken-ch-luzern",
-        "it": "teamleader-planner-trading-articles-m-w-d-heineken-ch-luzern",
+        "it": "team-leader-pianificazione-articoli-per-il-trading-m-f-d-heineken-switzerland-luzern",
         "en": "teamleader-planner-trading-articles-m-w-d-heineken-ch-luzern",
-        "fr": "teamleader-planner-trading-articles-m-w-d-heineken-ch-luzern"
+        "fr": "chef-d-equipe-planificateur-des-articles-de-negoce-h-f-d-heineken-switzerland-luzern"
       },
       "company": "Heineken Switzerland",
       "companyKey": "heineken-ch",
@@ -688,17 +688,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:02:39.049Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:02:39.049Z"
+      "firstSeenAt": "2026-12-18T23:02:39.049Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleader-planner-trading-articles-m-w-d-heineken-ch-luzern"
+        ],
+        "fr": [
+          "teamleader-planner-trading-articles-m-w-d-heineken-ch-luzern"
+        ]
+      }
     },
     {
       "id": "heineken-ch-3ff7d452092d",
       "jobReqId": "170421",
-      "slug": "demand-planerin-m-w-d-heineken-ch-luzern",
+      "slug": "pianificatore-trice-della-domanda-m-f-d-heineken-switzerland-luzern",
       "slugByLocale": {
         "de": "demand-planerin-m-w-d-heineken-ch-luzern",
-        "it": "demand-planerin-m-w-d-heineken-ch-luzern",
-        "en": "demand-planerin-m-w-d-heineken-ch-luzern",
-        "fr": "demand-planerin-m-w-d-heineken-ch-luzern"
+        "it": "pianificatore-trice-della-domanda-m-f-d-heineken-switzerland-luzern",
+        "en": "demand-planner-m-f-d-heineken-switzerland-luzern",
+        "fr": "planificateur-trice-de-la-demande-h-f-d-heineken-switzerland-luzern"
       },
       "company": "Heineken Switzerland",
       "companyKey": "heineken-ch",
@@ -757,17 +765,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:02:30.430Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:02:30.430Z"
+      "firstSeenAt": "2026-12-18T23:02:30.430Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "demand-planerin-m-w-d-heineken-ch-luzern"
+        ],
+        "en": [
+          "demand-planerin-m-w-d-heineken-ch-luzern"
+        ],
+        "fr": [
+          "demand-planerin-m-w-d-heineken-ch-luzern"
+        ]
+      }
     },
     {
       "id": "heineken-ch-80cde8b3b806",
       "jobReqId": "170486",
-      "slug": "logistikerin-m-w-d-heineken-switzerland-luzern",
+      "slug": "addetto-a-alla-logistica-m-f-d-heineken-switzerland-luzern",
       "slugByLocale": {
         "de": "logistikerin-m-w-d-heineken-ch-luzern",
-        "it": "logistikerin-m-w-d-heineken-switzerland-luzern",
-        "en": "logistikerin-m-w-d-heineken-switzerland-luzern",
-        "fr": "logistikerin-m-w-d-heineken-switzerland-luzern"
+        "it": "addetto-a-alla-logistica-m-f-d-heineken-switzerland-luzern",
+        "en": "logistics-specialist-m-f-d-heineken-switzerland-luzern",
+        "fr": "logisticien-ne-h-f-d-heineken-switzerland-luzern"
       },
       "company": "Heineken Switzerland",
       "companyKey": "heineken-ch",
@@ -811,11 +830,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "logistikerin-m-w-d-heineken-ch-luzern"
+          "logistikerin-m-w-d-heineken-ch-luzern",
+          "logistikerin-m-w-d-heineken-switzerland-luzern"
+        ],
+        "en": [
+          "logistikerin-m-w-d-heineken-switzerland-luzern"
+        ],
+        "fr": [
+          "logistikerin-m-w-d-heineken-switzerland-luzern"
         ]
       },
       "previousSlugs": [
-        "logistikerin-m-w-d-heineken-ch-luzern"
+        "logistikerin-m-w-d-heineken-ch-luzern",
+        "logistikerin-m-w-d-heineken-switzerland-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -839,12 +866,12 @@
     {
       "id": "heineken-ch-e37e4fe6dd43",
       "jobReqId": "170146",
-      "slug": "chauffeurin-m-w-d-heineken-ch-chur",
+      "slug": "autista-m-f-d-heineken-switzerland-chur",
       "slugByLocale": {
         "de": "chauffeurin-m-w-d-heineken-ch-chur",
-        "it": "chauffeurin-m-w-d-heineken-ch-chur",
-        "en": "chauffeurin-m-w-d-heineken-ch-chur",
-        "fr": "chauffeurin-m-w-d-heineken-ch-chur"
+        "it": "autista-m-f-d-heineken-switzerland-chur",
+        "en": "chauffeur-m-f-d-heineken-switzerland-chur",
+        "fr": "chauffeur-h-f-d-heineken-switzerland-chur"
       },
       "company": "Heineken Switzerland",
       "companyKey": "heineken-ch",
@@ -903,7 +930,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:02:15.938Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:02:15.938Z"
+      "firstSeenAt": "2026-12-18T23:02:15.938Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeurin-m-w-d-heineken-ch-chur"
+        ],
+        "en": [
+          "chauffeurin-m-w-d-heineken-ch-chur"
+        ],
+        "fr": [
+          "chauffeurin-m-w-d-heineken-ch-chur"
+        ]
+      }
     },
     {
       "id": "heineken-ch-a2a2ef235f05",

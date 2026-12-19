@@ -1191,9 +1191,9 @@
     },
     {
       "id": "ksgl-118a3d533d80",
-      "slug": "hr-business-partner-in-ksgl-glarus",
+      "slug": "partner-aziendale-delle-risorse-umane-kantonsspital-glarus-ksgl-glarus",
       "slugByLocale": {
-        "it": "hr-business-partner-in-ksgl-glarus",
+        "it": "partner-aziendale-delle-risorse-umane-kantonsspital-glarus-ksgl-glarus",
         "en": "hr-business-partner-in-ksgl-glarus",
         "de": "hr-business-partner-in-ksgl-glarus",
         "fr": "partenaire-rh-kantonsspital-glarus-ksgl-glarus"
@@ -1241,6 +1241,9 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
+          "hr-business-partner-in-ksgl-glarus"
+        ],
+        "it": [
           "hr-business-partner-in-ksgl-glarus"
         ]
       },

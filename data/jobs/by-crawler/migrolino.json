@@ -1951,10 +1951,10 @@
     },
     {
       "id": "migrolino-40ab938c79c5",
-      "slug": "verkaufsmitarbeiter-in-migrolino-meggen",
+      "slug": "addetto-a-alle-vendite-migrolino-meggen",
       "slugByLocale": {
         "de": "verkaufsmitarbeiter-in-migrolino-meggen",
-        "it": "verkaufsmitarbeiter-in-migrolino-meggen",
+        "it": "addetto-a-alle-vendite-migrolino-meggen",
         "en": "verkaufsmitarbeiter-in-migrolino-meggen",
         "fr": "verkaufsmitarbeiter-in-migrolino-meggen"
       },
@@ -2017,16 +2017,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:11:59.826Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsmitarbeiter-in-migrolino-meggen"
+        ]
+      }
     },
     {
       "id": "migrolino-df30c1a95554",
-      "slug": "verkaufsmitarbeiter-in-migrolino-kriens",
+      "slug": "addetto-a-alle-vendite-migrolino-kriens",
       "slugByLocale": {
         "de": "verkaufsmitarbeiter-in-migrolino-kriens",
-        "it": "verkaufsmitarbeiter-in-migrolino-kriens",
-        "en": "verkaufsmitarbeiter-in-migrolino-kriens",
-        "fr": "verkaufsmitarbeiter-in-migrolino-kriens"
+        "it": "addetto-a-alle-vendite-migrolino-kriens",
+        "en": "sales-associate-migrolino-kriens",
+        "fr": "collaborateur-trice-de-vente-migrolino-kriens"
       },
       "company": "migrolino",
       "companyKey": "migrolino",
@@ -2087,16 +2092,27 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:11:59.427Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsmitarbeiter-in-migrolino-kriens"
+        ],
+        "en": [
+          "verkaufsmitarbeiter-in-migrolino-kriens"
+        ],
+        "fr": [
+          "verkaufsmitarbeiter-in-migrolino-kriens"
+        ]
+      }
     },
     {
       "id": "migrolino-0f14509e6c21",
-      "slug": "koordination-unterhaltsmanagement-sachbearbeitung-facility-management-migrolino-suhr",
+      "slug": "coordinamento-della-gestione-della-manutenzione-impiegato-a-nella-gestione-delle-strutture-migrolino-suhr",
       "slugByLocale": {
         "de": "koordination-unterhaltsmanagement-sachbearbeitung-facility-management-migrolino-suhr",
-        "it": "koordination-unterhaltsmanagement-sachbearbeitung-facility-management-migrolino-suhr",
-        "en": "koordination-unterhaltsmanagement-sachbearbeitung-facility-management-migrolino-suhr",
-        "fr": "koordination-unterhaltsmanagement-sachbearbeitung-facility-management-migrolino-suhr"
+        "it": "coordinamento-della-gestione-della-manutenzione-impiegato-a-nella-gestione-delle-strutture-migrolino-suhr",
+        "en": "maintenance-management-coordination-facility-management-administration-migrolino-suhr",
+        "fr": "coordination-de-la-gestion-de-l-entretien-gestion-administrative-du-facility-management-migrolino-suhr"
       },
       "company": "migrolino",
       "companyKey": "migrolino",
@@ -2158,7 +2174,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:11:58.949Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:11:58.949Z"
+      "firstSeenAt": "2026-12-18T23:11:58.949Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "koordination-unterhaltsmanagement-sachbearbeitung-facility-management-migrolino-suhr"
+        ],
+        "en": [
+          "koordination-unterhaltsmanagement-sachbearbeitung-facility-management-migrolino-suhr"
+        ],
+        "fr": [
+          "koordination-unterhaltsmanagement-sachbearbeitung-facility-management-migrolino-suhr"
+        ]
+      }
     }
   ]
 }

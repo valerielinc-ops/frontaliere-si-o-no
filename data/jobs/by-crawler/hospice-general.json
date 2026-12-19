@@ -173,12 +173,12 @@
     },
     {
       "id": "hospice-general-be96bde5268b",
-      "slug": "chef-de-service-comptable-h-f-cdi-80-100-service-comptable-direction-des-finances-hospice",
+      "slug": "responsabile-dell-ufficio-contabilita-m-f-contratto-a-tempo-indeterminato-80-100-ufficio-contabilita-direzione",
       "slugByLocale": {
         "fr": "chef-de-service-comptable-h-f-cdi-80-100-service-comptable-direction-des-finances-hospice",
-        "it": "chef-de-service-comptable-h-f-cdi-80-100-service-comptable-direction-des-finances-hospice",
-        "en": "chef-de-service-comptable-h-f-cdi-80-100-service-comptable-direction-des-finances-hospice",
-        "de": "chef-de-service-comptable-h-f-cdi-80-100-service-comptable-direction-des-finances-hospice"
+        "it": "responsabile-dell-ufficio-contabilita-m-f-contratto-a-tempo-indeterminato-80-100-ufficio-contabilita-direzione",
+        "en": "head-of-accounting-department-m-f-permanent-contract-80-100-accounting-department-finance-directorate-hospice-general",
+        "de": "leiterin-der-buchhaltungsabteilung-m-w-unbefristeter-vertrag-80-100-buchhaltungsabteilung-finanzabteilung-hospice"
       },
       "company": "Hospice général",
       "companyKey": "hospice-general",
@@ -242,16 +242,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:48:28.842Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:48:28.842Z"
+      "firstSeenAt": "2026-12-18T23:48:28.842Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-service-comptable-h-f-cdi-80-100-service-comptable-direction-des-finances-hospice"
+        ],
+        "en": [
+          "chef-de-service-comptable-h-f-cdi-80-100-service-comptable-direction-des-finances-hospice"
+        ],
+        "de": [
+          "chef-de-service-comptable-h-f-cdi-80-100-service-comptable-direction-des-finances-hospice"
+        ]
+      }
     },
     {
       "id": "hospice-general-e408d13ce57c",
-      "slug": "product-owner-h-f-100-cdi-direction-immobilier-hospice-general-geneve-ge-switzerland",
+      "slug": "product-owner-m-f-100-contratto-a-tempo-indeterminato-direzione-immobiliare-hospice-general-geneve-ge-switzerland",
       "slugByLocale": {
         "fr": "product-owner-h-f-100-cdi-direction-immobilier-hospice-general-geneve-ge-switzerland",
-        "it": "product-owner-h-f-100-cdi-direction-immobilier-hospice-general-geneve-ge-switzerland",
-        "en": "product-owner-h-f-100-cdi-direction-immobilier-hospice-general-geneve-ge-switzerland",
-        "de": "product-owner-h-f-100-cdi-direction-immobilier-hospice-general-geneve-ge-switzerland"
+        "it": "product-owner-m-f-100-contratto-a-tempo-indeterminato-direzione-immobiliare-hospice-general-geneve-ge-switzerland",
+        "en": "product-owner-m-f-100-permanent-contract-property-department-hospice-general-geneve-ge-switzerland",
+        "de": "product-owner-m-w-100-unbefristeter-vertrag-abteilung-immobilien-hospice-general-geneve-ge-switzerland"
       },
       "company": "Hospice général",
       "companyKey": "hospice-general",
@@ -315,7 +326,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:48:28.839Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:48:28.839Z"
+      "firstSeenAt": "2026-12-18T23:48:28.839Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-owner-h-f-100-cdi-direction-immobilier-hospice-general-geneve-ge-switzerland"
+        ],
+        "en": [
+          "product-owner-h-f-100-cdi-direction-immobilier-hospice-general-geneve-ge-switzerland"
+        ],
+        "de": [
+          "product-owner-h-f-100-cdi-direction-immobilier-hospice-general-geneve-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "hospice-general-329d7bead44d",

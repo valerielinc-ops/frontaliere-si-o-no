@@ -2519,12 +2519,12 @@
     },
     {
       "id": "endress-hauser-17ea2e9b8f3e",
-      "slug": "head-of-corporate-taxes-f-m-d-endress-hauser-reinach",
+      "slug": "responsabile-delle-imposte-societarie-f-m-d-endress-hauser-reinach",
       "slugByLocale": {
-        "it": "head-of-corporate-taxes-f-m-d-endress-hauser-reinach",
+        "it": "responsabile-delle-imposte-societarie-f-m-d-endress-hauser-reinach",
         "en": "head-of-corporate-taxes-f-m-d-endress-hauser-reinach",
-        "de": "head-of-corporate-taxes-f-m-d-endress-hauser-reinach",
-        "fr": "head-of-corporate-taxes-f-m-d-endress-hauser-reinach"
+        "de": "leitung-unternehmenssteuern-m-w-d-endress-hauser-reinach",
+        "fr": "responsable-de-la-fiscalite-du-groupe-f-h-d-endress-hauser-reinach"
       },
       "company": "Endress+Hauser",
       "companyKey": "endress-hauser",
@@ -2584,7 +2584,18 @@
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T02:11:46.249Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-of-corporate-taxes-f-m-d-endress-hauser-reinach"
+        ],
+        "de": [
+          "head-of-corporate-taxes-f-m-d-endress-hauser-reinach"
+        ],
+        "fr": [
+          "head-of-corporate-taxes-f-m-d-endress-hauser-reinach"
+        ]
+      }
     },
     {
       "id": "endress-hauser-716d44e9609b",

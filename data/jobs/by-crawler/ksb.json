@@ -6231,11 +6231,11 @@
     },
     {
       "id": "ksb-1b0b7df29a09",
-      "slug": "ict-business-analyst-in-80-100-ksb-ch",
+      "slug": "analista-aziendale-ict-80-100-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "ict-business-analyst-in-80-100-m-w-d-ksb-ch",
         "fr": "analyste-des-affaires-tic-en-80-100-m-f-d-kantonsspital-baden-ksb-baden",
-        "it": "ict-business-analyst-in-80-100-ksb-ch",
+        "it": "analista-aziendale-ict-80-100-kantonsspital-baden-ksb-baden",
         "en": "ict-business-analyst-in-80-100-ksb-ch"
       },
       "company": "Kantonsspital Baden (KSB)",
@@ -6284,6 +6284,9 @@
       },
       "previousSlugsByLocale": {
         "de": [
+          "ict-business-analyst-in-80-100-ksb-ch"
+        ],
+        "it": [
           "ict-business-analyst-in-80-100-ksb-ch"
         ]
       },
@@ -6639,12 +6642,12 @@
     },
     {
       "id": "ksb-99c4f9046a6b",
-      "slug": "radiologiefachfrau-mann-leuggern-80-100-kantonsspital-baden-ksb-leuggern",
+      "slug": "tecnico-a-di-radiologia-leuggern-80-100-kantonsspital-baden-ksb-leuggern",
       "slugByLocale": {
         "de": "radiologiefachfrau-mann-leuggern-80-100-ksb-ch",
-        "it": "radiologiefachfrau-mann-leuggern-80-100-kantonsspital-baden-ksb-leuggern",
-        "en": "radiologiefachfrau-mann-leuggern-80-100-ksb-ch",
-        "fr": "radiologiefachfrau-mann-leuggern-80-100-ksb-ch"
+        "it": "tecnico-a-di-radiologia-leuggern-80-100-kantonsspital-baden-ksb-leuggern",
+        "en": "radiology-technologist-leuggern-80-100-kantonsspital-baden-ksb-leuggern",
+        "fr": "technicien-ne-en-radiologie-leuggern-80-100-kantonsspital-baden-ksb-leuggern"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -6692,11 +6695,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "radiologiefachfrau-mann-leuggern-80-100-ksb-ch",
+          "radiologiefachfrau-mann-leuggern-80-100-kantonsspital-baden-ksb-leuggern"
+        ],
+        "en": [
+          "radiologiefachfrau-mann-leuggern-80-100-ksb-ch"
+        ],
+        "fr": [
           "radiologiefachfrau-mann-leuggern-80-100-ksb-ch"
         ]
       },
       "previousSlugs": [
-        "radiologiefachfrau-mann-leuggern-80-100-ksb-ch"
+        "radiologiefachfrau-mann-leuggern-80-100-ksb-ch",
+        "radiologiefachfrau-mann-leuggern-80-100-kantonsspital-baden-ksb-leuggern"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,

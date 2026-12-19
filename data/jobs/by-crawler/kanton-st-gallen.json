@@ -7483,8 +7483,8 @@
       "slugByLocale": {
         "de": "eine-hauswartin-oder-einen-hauswart-m-w-d-kanton-st-gallen-ch",
         "it": "eine-hauswartin-o-einen-hauswart-m-w-d-kanton-st-gallen",
-        "en": "eine-hauswartin-oder-einen-hauswart-m-w-d-kanton-st-gallen-ch",
-        "fr": "eine-hauswartin-oder-einen-hauswart-m-w-d-kanton-st-gallen-ch"
+        "en": "a-caretaker-m-f-d-kanton-st-gallen-st-gallen",
+        "fr": "une-conciergerie-ou-un-concierge-h-f-d-kanton-st-gallen-st-gallen"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -7535,6 +7535,12 @@
       "previousSlugsByLocale": {
         "it": [
           "eine-hauswartin-oder-einen-hauswart-m-w-d-kanton-st-gallen-ch"
+        ],
+        "en": [
+          "eine-hauswartin-oder-einen-hauswart-m-w-d-kanton-st-gallen-ch"
+        ],
+        "fr": [
+          "eine-hauswartin-oder-einen-hauswart-m-w-d-kanton-st-gallen-ch"
         ]
       },
       "previousSlugs": [
@@ -7560,12 +7566,12 @@
     },
     {
       "id": "kanton-st-gallen-9a0a98311e76",
-      "slug": "mitarbeitende-n-strassenunterhaltsdienst-m-w-d-kanton-st-gallen-ch",
+      "slug": "addetto-a-al-servizio-di-manutenzione-stradale-m-f-d-kanton-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "mitarbeitende-n-strassenunterhaltsdienst-m-w-d-kanton-st-gallen-ch",
-        "it": "mitarbeitende-n-strassenunterhaltsdienst-m-w-d-kanton-st-gallen-ch",
-        "en": "mitarbeitende-n-strassenunterhaltsdienst-m-w-d-kanton-st-gallen-ch",
-        "fr": "mitarbeitende-n-strassenunterhaltsdienst-m-w-d-kanton-st-gallen-ch"
+        "it": "addetto-a-al-servizio-di-manutenzione-stradale-m-f-d-kanton-st-gallen-st-gallen",
+        "en": "road-maintenance-service-employee-m-f-d-kanton-st-gallen-st-gallen",
+        "fr": "collaborateur-trice-au-service-d-entretien-routier-h-f-d-kanton-st-gallen-st-gallen"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -7629,16 +7635,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T23:36:19.646Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-31T17:09:11.062Z"
+      "firstSeenAt": "2026-08-31T17:09:11.062Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeitende-n-strassenunterhaltsdienst-m-w-d-kanton-st-gallen-ch"
+        ],
+        "en": [
+          "mitarbeitende-n-strassenunterhaltsdienst-m-w-d-kanton-st-gallen-ch"
+        ],
+        "fr": [
+          "mitarbeitende-n-strassenunterhaltsdienst-m-w-d-kanton-st-gallen-ch"
+        ]
+      }
     },
     {
       "id": "kanton-st-gallen-a06a543461e1",
-      "slug": "sachbearbeiter-in-verkehrszulassung-m-w-d-kanton-st-gallen-ch",
+      "slug": "addetto-a-all-immatricolazione-m-f-d-kanton-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "sachbearbeiter-in-verkehrszulassung-m-w-d-kanton-st-gallen-ch",
-        "it": "sachbearbeiter-in-verkehrszulassung-m-w-d-kanton-st-gallen-ch",
-        "en": "sachbearbeiter-in-verkehrszulassung-m-w-d-kanton-st-gallen-ch",
-        "fr": "sachbearbeiter-in-verkehrszulassung-m-w-d-kanton-st-gallen-ch"
+        "it": "addetto-a-all-immatricolazione-m-f-d-kanton-st-gallen-st-gallen",
+        "en": "administrator-for-roadworthiness-certificates-m-f-d-kanton-st-gallen-st-gallen",
+        "fr": "gestionnaire-d-immatriculation-h-f-d-kanton-st-gallen-st-gallen"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -7702,16 +7719,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:36:18.981Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:36:18.981Z"
+      "firstSeenAt": "2026-12-18T23:36:18.981Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-verkehrszulassung-m-w-d-kanton-st-gallen-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-verkehrszulassung-m-w-d-kanton-st-gallen-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-verkehrszulassung-m-w-d-kanton-st-gallen-ch"
+        ]
+      }
     },
     {
       "id": "kanton-st-gallen-b4aa95d53dd5",
-      "slug": "gerichtsschreiber-in-kreisgericht-rorschach-m-w-d-kanton-st-gallen-ch",
+      "slug": "cancelliere-a-del-tribunale-distrettuale-di-rorschach-m-f-d-kanton-st-gallen-rorschach",
       "slugByLocale": {
         "de": "gerichtsschreiber-in-kreisgericht-rorschach-m-w-d-kanton-st-gallen-ch",
-        "it": "gerichtsschreiber-in-kreisgericht-rorschach-m-w-d-kanton-st-gallen-ch",
-        "en": "gerichtsschreiber-in-kreisgericht-rorschach-m-w-d-kanton-st-gallen-ch",
-        "fr": "gerichtsschreiber-in-kreisgericht-rorschach-m-w-d-kanton-st-gallen-ch"
+        "it": "cancelliere-a-del-tribunale-distrettuale-di-rorschach-m-f-d-kanton-st-gallen-rorschach",
+        "en": "court-clerk-district-court-of-rorschach-m-f-d-kanton-st-gallen-rorschach",
+        "fr": "greffier-greffiere-du-tribunal-de-district-de-rorschach-h-f-d-kanton-st-gallen-rorschach"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -7775,7 +7803,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T23:36:18.339Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-04T11:08:30.319Z"
+      "firstSeenAt": "2026-07-04T11:08:30.319Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gerichtsschreiber-in-kreisgericht-rorschach-m-w-d-kanton-st-gallen-ch"
+        ],
+        "en": [
+          "gerichtsschreiber-in-kreisgericht-rorschach-m-w-d-kanton-st-gallen-ch"
+        ],
+        "fr": [
+          "gerichtsschreiber-in-kreisgericht-rorschach-m-w-d-kanton-st-gallen-ch"
+        ]
+      }
     },
     {
       "id": "kanton-st-gallen-37b22c664f18",
@@ -7783,8 +7822,8 @@
       "slugByLocale": {
         "de": "bm-lehrpersonen-fur-deutschunterricht-kanton-st-gallen-ch",
         "it": "bm-lehrpersonen-per-deutschunterricht-kanton-st-gallen-rapperswil",
-        "en": "bm-lehrpersonen-fur-deutschunterricht-kanton-st-gallen-ch",
-        "fr": "bm-lehrpersonen-fur-deutschunterricht-kanton-st-gallen-ch"
+        "en": "bm-teachers-for-german-lessons-kanton-st-gallen-rapperswil",
+        "fr": "enseignants-de-l-em-pour-les-cours-d-allemand-kanton-st-gallen-rapperswil"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -7834,6 +7873,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "bm-lehrpersonen-fur-deutschunterricht-kanton-st-gallen-ch"
+        ],
+        "en": [
+          "bm-lehrpersonen-fur-deutschunterricht-kanton-st-gallen-ch"
+        ],
+        "fr": [
           "bm-lehrpersonen-fur-deutschunterricht-kanton-st-gallen-ch"
         ]
       },

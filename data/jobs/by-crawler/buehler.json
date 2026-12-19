@@ -1752,12 +1752,12 @@
     },
     {
       "id": "buehler-18096bf301f2",
-      "slug": "shipping-specialist-buehler-uzwil",
+      "slug": "shipping-specialista-buhler-group-uzwil",
       "slugByLocale": {
         "de": "shipping-specialist-buehler-uzwil",
-        "it": "shipping-specialist-buehler-uzwil",
-        "en": "shipping-specialist-buehler-uzwil",
-        "fr": "shipping-specialist-buehler-uzwil"
+        "it": "shipping-specialista-buhler-group-uzwil",
+        "en": "shipping-specialist-buhler-group-uzwil",
+        "fr": "shipping-specialiste-buhler-group-uzwil"
       },
       "company": "Bühler Group",
       "companyKey": "buehler",
@@ -1820,7 +1820,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T01:09:37.817Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-03T12:46:25.663Z"
+      "firstSeenAt": "2026-08-03T12:46:25.663Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "shipping-specialist-buehler-uzwil"
+        ],
+        "en": [
+          "shipping-specialist-buehler-uzwil"
+        ],
+        "fr": [
+          "shipping-specialist-buehler-uzwil"
+        ]
+      }
     }
   ]
 }

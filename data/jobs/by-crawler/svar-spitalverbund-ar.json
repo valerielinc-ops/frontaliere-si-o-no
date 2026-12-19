@@ -277,10 +277,10 @@
     },
     {
       "id": "svar-spitalverbund-ar-69207fa2ea8f",
-      "slug": "dipl-pflegefachperson-hf-gerontopsychiatrie-svar-spitalverbund-ar-herisau",
+      "slug": "infermiere-a-diplomato-a-hf-in-psicogeriatria-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-gerontopsychiatrie-svar-spitalverbund-ar-herisau",
-        "it": "dipl-pflegefachperson-hf-gerontopsychiatrie-svar-spitalverbund-ar-herisau",
+        "it": "infermiere-a-diplomato-a-hf-in-psicogeriatria-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "en": "dipl-pflegefachperson-hf-gerontopsychiatrie-svar-spitalverbund-ar-herisau",
         "fr": "dipl-pflegefachperson-hf-gerontopsychiatrie-svar-spitalverbund-ar-herisau"
       },
@@ -346,7 +346,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:01:55.013Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-11T13:33:11.167Z"
+      "firstSeenAt": "2026-09-11T13:33:11.167Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-gerontopsychiatrie-svar-spitalverbund-ar-herisau"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-663b033963d4",
@@ -579,7 +584,7 @@
       "slugByLocale": {
         "de": "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau",
         "it": "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau",
-        "en": "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau",
+        "en": "dipl-ergotherapeut-in-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "fr": "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
@@ -644,14 +649,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:01:53.382Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:01:53.382Z"
+      "firstSeenAt": "2026-12-19T00:01:53.382Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-63f750cb75db",
-      "slug": "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau",
+      "slug": "stagista-in-comunicazione-aziendale-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau",
-        "it": "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau",
+        "it": "stagista-in-comunicazione-aziendale-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "en": "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau",
         "fr": "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau"
       },
@@ -717,7 +727,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T00:01:52.937Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-10T23:04:50.660Z"
+      "firstSeenAt": "2026-09-10T23:04:50.660Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-b0dca2dacd7d",

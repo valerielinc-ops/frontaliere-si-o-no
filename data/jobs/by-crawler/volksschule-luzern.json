@@ -2801,8 +2801,8 @@
       "slugByLocale": {
         "de": "sozialpadagog-in-hf-fh-oder-fachperson-betreuung-efz-betreuung-unterlochli-zirka-30",
         "it": "sozialpadagog-in-hf-fh-o-fachperson-betreuung-cfc-betreuung-unterlochli-zirka-30-volksschule-stadt-luzern",
-        "en": "sozialpadagog-in-hf-fh-oder-fachperson-betreuung-efz-betreuung-unterlochli-zirka-30",
-        "fr": "sozialpadagog-in-hf-fh-oder-fachperson-betreuung-efz-betreuung-unterlochli-zirka-30"
+        "en": "social-pedagogue-hf-fh-or-care-specialist-efz-unterlochli-care-approximately-30-volksschule-stadt-luzern-luzern",
+        "fr": "educateur-educatrice-social-e-es-hes-ou-specialiste-de-l-encadrement-cfc-encadrement-unterlochli-environ-30-volksschule"
       },
       "company": "Volksschule Stadt Luzern",
       "companyKey": "volksschule-luzern",
@@ -2852,6 +2852,12 @@
       "previousSlugsByLocale": {
         "it": [
           "sozialpadagog-in-hf-fh-oder-fachperson-betreuung-efz-betreuung-unterlochli-zirka-30"
+        ],
+        "en": [
+          "sozialpadagog-in-hf-fh-oder-fachperson-betreuung-efz-betreuung-unterlochli-zirka-30"
+        ],
+        "fr": [
+          "sozialpadagog-in-hf-fh-oder-fachperson-betreuung-efz-betreuung-unterlochli-zirka-30"
         ]
       },
       "previousSlugs": [
@@ -2877,12 +2883,12 @@
     },
     {
       "id": "volksschule-luzern-1231b4ff2ee2",
-      "slug": "bereichsleiter-in-schulfuhrung-80-100-volksschule-luzern-luzern",
+      "slug": "responsabile-del-settore-gestione-scolastica-80-100-volksschule-stadt-luzern-luzern",
       "slugByLocale": {
         "de": "bereichsleiter-in-schulfuhrung-80-100-volksschule-luzern-luzern",
-        "it": "bereichsleiter-in-schulfuhrung-80-100-volksschule-luzern-luzern",
-        "en": "bereichsleiter-in-schulfuhrung-80-100-volksschule-luzern-luzern",
-        "fr": "bereichsleiter-in-schulfuhrung-80-100-volksschule-luzern-luzern"
+        "it": "responsabile-del-settore-gestione-scolastica-80-100-volksschule-stadt-luzern-luzern",
+        "en": "head-of-school-management-80-100-volksschule-stadt-luzern-luzern",
+        "fr": "responsable-du-service-de-direction-d-ecole-80-100-volksschule-stadt-luzern-luzern"
       },
       "company": "Volksschule Stadt Luzern",
       "companyKey": "volksschule-luzern",
@@ -2945,7 +2951,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:36:35.376Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:36:35.376Z"
+      "firstSeenAt": "2026-12-18T23:36:35.376Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bereichsleiter-in-schulfuhrung-80-100-volksschule-luzern-luzern"
+        ],
+        "en": [
+          "bereichsleiter-in-schulfuhrung-80-100-volksschule-luzern-luzern"
+        ],
+        "fr": [
+          "bereichsleiter-in-schulfuhrung-80-100-volksschule-luzern-luzern"
+        ]
+      }
     },
     {
       "id": "volksschule-luzern-c7eec2d8ffe4",

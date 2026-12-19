@@ -5292,12 +5292,12 @@
     },
     {
       "id": "kanton-aargau-35bf2764f521",
-      "slug": "projektleiterin-projektleiter-rettungswesen-80-kanton-aargau-aarau",
+      "slug": "responsabile-di-progetto-dei-servizi-di-soccorso-80-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "projektleiterin-projektleiter-rettungswesen-80-kanton-aargau-ch",
-        "it": "projektleiterin-projektleiter-rettungswesen-80-kanton-aargau-aarau",
-        "en": "projektleiterin-projektleiter-rettungswesen-80-kanton-aargau-ch",
-        "fr": "projektleiterin-projektleiter-rettungswesen-80-kanton-aargau-ch"
+        "it": "responsabile-di-progetto-dei-servizi-di-soccorso-80-kanton-aargau-aarau",
+        "en": "emergency-services-project-manager-80-kanton-aargau-aarau",
+        "fr": "cheffe-de-projet-chef-de-projet-dans-le-domaine-du-sauvetage-80-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -5347,11 +5347,19 @@
       "department": "Abteilung Gesundheit",
       "previousSlugsByLocale": {
         "it": [
+          "projektleiterin-projektleiter-rettungswesen-80-kanton-aargau-ch",
+          "projektleiterin-projektleiter-rettungswesen-80-kanton-aargau-aarau"
+        ],
+        "en": [
+          "projektleiterin-projektleiter-rettungswesen-80-kanton-aargau-ch"
+        ],
+        "fr": [
           "projektleiterin-projektleiter-rettungswesen-80-kanton-aargau-ch"
         ]
       },
       "previousSlugs": [
-        "projektleiterin-projektleiter-rettungswesen-80-kanton-aargau-ch"
+        "projektleiterin-projektleiter-rettungswesen-80-kanton-aargau-ch",
+        "projektleiterin-projektleiter-rettungswesen-80-kanton-aargau-aarau"
       ],
       "salaryMin": 49600,
       "salaryMax": 75200,
@@ -5960,12 +5968,12 @@
     },
     {
       "id": "kanton-aargau-569b51cfce4f",
-      "slug": "fachspezialistin-fachspezialist-sucht-50-kanton-aargau-ch",
+      "slug": "specialista-specialista-in-materia-di-dipendenze-50-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "fachspezialistin-fachspezialist-sucht-50-kanton-aargau-ch",
-        "it": "fachspezialistin-fachspezialist-sucht-50-kanton-aargau-ch",
-        "en": "fachspezialistin-fachspezialist-sucht-50-kanton-aargau-ch",
-        "fr": "fachspezialistin-fachspezialist-sucht-50-kanton-aargau-ch"
+        "it": "specialista-specialista-in-materia-di-dipendenze-50-kanton-aargau-aarau",
+        "en": "addiction-specialist-50-kanton-aargau-aarau",
+        "fr": "experte-expert-en-addictions-50-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6029,16 +6037,27 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T23:05:29.396Z"
+      "firstSeenAt": "2026-12-18T23:05:29.396Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialistin-fachspezialist-sucht-50-kanton-aargau-ch"
+        ],
+        "en": [
+          "fachspezialistin-fachspezialist-sucht-50-kanton-aargau-ch"
+        ],
+        "fr": [
+          "fachspezialistin-fachspezialist-sucht-50-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-00f733d1cac3",
-      "slug": "geschaftsfuhrerin-geschaftsfuhrer-kolas-80-100-kanton-aargau-ch",
+      "slug": "direttrice-direttore-generale-di-kolas-80-100-kanton-aargau-haus-der-kantone-bern",
       "slugByLocale": {
         "de": "geschaftsfuhrerin-geschaftsfuhrer-kolas-80-100-kanton-aargau-ch",
-        "it": "geschaftsfuhrerin-geschaftsfuhrer-kolas-80-100-kanton-aargau-ch",
-        "en": "geschaftsfuhrerin-geschaftsfuhrer-kolas-80-100-kanton-aargau-ch",
-        "fr": "geschaftsfuhrerin-geschaftsfuhrer-kolas-80-100-kanton-aargau-ch"
+        "it": "direttrice-direttore-generale-di-kolas-80-100-kanton-aargau-haus-der-kantone-bern",
+        "en": "managing-director-kolas-80-100-kanton-aargau-haus-der-kantone-bern",
+        "fr": "directrice-directeur-de-kolas-80-100-kanton-aargau-haus-der-kantone-bern"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6102,16 +6121,27 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T23:05:28.921Z"
+      "firstSeenAt": "2026-12-18T23:05:28.921Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "geschaftsfuhrerin-geschaftsfuhrer-kolas-80-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "geschaftsfuhrerin-geschaftsfuhrer-kolas-80-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "geschaftsfuhrerin-geschaftsfuhrer-kolas-80-100-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-b6436aa884d9",
-      "slug": "it-projektmanagerin-it-projektmanager-e-applikationsbetreuerin-applikationsbetreuer-80-100-kanton-aargau-aarau",
+      "slug": "project-manager-it-project-manager-it-e-addetta-addetto-all-assistenza-applicativa-80-100-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "it-projektmanagerin-it-projektmanager-und-applikationsbetreuerin-applikationsbetreuer-80",
-        "it": "it-projektmanagerin-it-projektmanager-e-applikationsbetreuerin-applikationsbetreuer-80-100-kanton-aargau-aarau",
-        "en": "it-projektmanagerin-it-projektmanager-und-applikationsbetreuerin-applikationsbetreuer-80",
-        "fr": "it-projektmanagerin-it-projektmanager-und-applikationsbetreuerin-applikationsbetreuer-80"
+        "it": "project-manager-it-project-manager-it-e-addetta-addetto-all-assistenza-applicativa-80-100-kanton-aargau-aarau",
+        "en": "it-project-manager-and-application-support-specialist-80-100-kanton-aargau-aarau",
+        "fr": "cheffe-de-projet-informatique-chef-de-projet-informatique-et-gestionnaire-d-applications-gestionnaire-d-applications-80"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6162,11 +6192,19 @@
       "department": "Abteilung Volksschule",
       "previousSlugsByLocale": {
         "it": [
+          "it-projektmanagerin-it-projektmanager-und-applikationsbetreuerin-applikationsbetreuer-80",
+          "it-projektmanagerin-it-projektmanager-e-applikationsbetreuerin-applikationsbetreuer-80-100-kanton-aargau-aarau"
+        ],
+        "en": [
+          "it-projektmanagerin-it-projektmanager-und-applikationsbetreuerin-applikationsbetreuer-80"
+        ],
+        "fr": [
           "it-projektmanagerin-it-projektmanager-und-applikationsbetreuerin-applikationsbetreuer-80"
         ]
       },
       "previousSlugs": [
-        "it-projektmanagerin-it-projektmanager-und-applikationsbetreuerin-applikationsbetreuer-80"
+        "it-projektmanagerin-it-projektmanager-und-applikationsbetreuerin-applikationsbetreuer-80",
+        "it-projektmanagerin-it-projektmanager-e-applikationsbetreuerin-applikationsbetreuer-80-100-kanton-aargau-aarau"
       ],
       "salaryMin": 64500,
       "salaryMax": 110000,
@@ -6187,12 +6225,12 @@
     },
     {
       "id": "kanton-aargau-2974b7d5a960",
-      "slug": "leiterin-leiter-kanzlei-80-100-kanton-aargau-aarau",
+      "slug": "direttrice-direttore-di-cancelleria-80-100-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "leiterin-leiter-kanzlei-80-100-kanton-aargau-ch",
-        "it": "leiterin-leiter-kanzlei-80-100-kanton-aargau-aarau",
-        "en": "leiterin-leiter-kanzlei-80-100-kanton-aargau-ch",
-        "fr": "leiterin-leiter-kanzlei-80-100-kanton-aargau-ch"
+        "it": "direttrice-direttore-di-cancelleria-80-100-kanton-aargau-aarau",
+        "en": "head-of-office-80-100-kanton-aargau-aarau",
+        "fr": "responsable-du-secretariat-80-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6243,11 +6281,19 @@
       "department": "Staatsanwaltschaft Aargau",
       "previousSlugsByLocale": {
         "it": [
+          "leiterin-leiter-kanzlei-80-100-kanton-aargau-ch",
+          "leiterin-leiter-kanzlei-80-100-kanton-aargau-aarau"
+        ],
+        "en": [
+          "leiterin-leiter-kanzlei-80-100-kanton-aargau-ch"
+        ],
+        "fr": [
           "leiterin-leiter-kanzlei-80-100-kanton-aargau-ch"
         ]
       },
       "previousSlugs": [
-        "leiterin-leiter-kanzlei-80-100-kanton-aargau-ch"
+        "leiterin-leiter-kanzlei-80-100-kanton-aargau-ch",
+        "leiterin-leiter-kanzlei-80-100-kanton-aargau-aarau"
       ],
       "salaryMin": 85500,
       "salaryMax": 129500,
@@ -6268,12 +6314,12 @@
     },
     {
       "id": "kanton-aargau-d299d48444bd",
-      "slug": "mitarbeiterin-collaboratore-trice-hausdienst-80-100-kanton-aargau-aarau",
+      "slug": "addetta-addetto-ai-servizi-generali-80-100-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-hausdienst-80-100-kanton-aargau-ch",
-        "it": "mitarbeiterin-collaboratore-trice-hausdienst-80-100-kanton-aargau-aarau",
-        "en": "mitarbeiterin-mitarbeiter-hausdienst-80-100-kanton-aargau-ch",
-        "fr": "mitarbeiterin-mitarbeiter-hausdienst-80-100-kanton-aargau-ch"
+        "it": "addetta-addetto-ai-servizi-generali-80-100-kanton-aargau-aarau",
+        "en": "building-services-employee-80-100-kanton-aargau-aarau",
+        "fr": "employee-employe-des-services-generaux-80-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6324,11 +6370,19 @@
       "department": "Abteilung Berufsbildung und Mittelschule",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-hausdienst-80-100-kanton-aargau-ch",
+          "mitarbeiterin-collaboratore-trice-hausdienst-80-100-kanton-aargau-aarau"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-hausdienst-80-100-kanton-aargau-ch"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-hausdienst-80-100-kanton-aargau-ch"
         ]
       },
       "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-hausdienst-80-100-kanton-aargau-ch"
+        "mitarbeiterin-mitarbeiter-hausdienst-80-100-kanton-aargau-ch",
+        "mitarbeiterin-collaboratore-trice-hausdienst-80-100-kanton-aargau-aarau"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -6349,12 +6403,12 @@
     },
     {
       "id": "kanton-aargau-11f80a27b115",
-      "slug": "applikationsmanagerin-applikationsmanager-50-70-kanton-aargau-ch",
+      "slug": "responsabile-delle-applicazioni-50-70-kanton-aargau-unterentfelden",
       "slugByLocale": {
         "de": "applikationsmanagerin-applikationsmanager-50-70-kanton-aargau-ch",
-        "it": "applikationsmanagerin-applikationsmanager-50-70-kanton-aargau-ch",
-        "en": "applikationsmanagerin-applikationsmanager-50-70-kanton-aargau-ch",
-        "fr": "applikationsmanagerin-applikationsmanager-50-70-kanton-aargau-ch"
+        "it": "responsabile-delle-applicazioni-50-70-kanton-aargau-unterentfelden",
+        "en": "application-manager-50-70-kanton-aargau-unterentfelden",
+        "fr": "responsable-des-applications-50-70-kanton-aargau-unterentfelden"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6418,7 +6472,18 @@
       "streetAddress": "Unterentfelden",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T23:05:26.716Z"
+      "firstSeenAt": "2026-12-18T23:05:26.716Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "applikationsmanagerin-applikationsmanager-50-70-kanton-aargau-ch"
+        ],
+        "en": [
+          "applikationsmanagerin-applikationsmanager-50-70-kanton-aargau-ch"
+        ],
+        "fr": [
+          "applikationsmanagerin-applikationsmanager-50-70-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-ef389d7b7663",
