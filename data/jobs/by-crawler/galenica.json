@@ -6315,7 +6315,7 @@
         "it": "assistente-farmacista-assistente-farmacista-m-f-d-galenica-galenica-granges-paccot",
         "en": "assistant-pharmacist-assistant-pharmacist-m-f-d-galenica-galenica-granges-paccot",
         "de": "assistenzapotheker-assistenzapotheker-m-w-d-galenica-galenica-granges-paccot",
-        "fr": "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-granges-paccot"
+        "fr": "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-granges-paccot"
       },
       "titleByLocale": {
         "it": "Assistente farmacista / Assistente farmacista (m/f/d)",
@@ -6327,8 +6327,7 @@
       "postingDateSource": "unknown",
       "id": "galenica-4101660956c2",
       "previousSlugs": [
-        "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-granges-paccot",
-        "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-granges-paccot"
+        "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-granges-paccot"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6341,7 +6340,7 @@
           "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-granges-paccot"
         ],
         "fr": [
-          "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-granges-paccot"
+          "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-granges-paccot"
         ]
       },
       "firstSeenAt": "2026-04-13T21:44:00.314Z",
@@ -25620,12 +25619,12 @@
       "postedDate": "",
       "source": "company-website",
       "sourceLang": "de",
-      "slug": "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zumikon",
+      "slug": "assistente-farmaceutico-assistente-farmaceutica-m-f-d-galenica-galenica-zumikon",
       "slugByLocale": {
-        "it": "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zumikon",
-        "en": "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zumikon",
+        "it": "assistente-farmaceutico-assistente-farmaceutica-m-f-d-galenica-galenica-zumikon",
+        "en": "pharmaceutical-assistant-m-f-d-galenica-galenica-zumikon",
         "de": "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zumikon",
-        "fr": "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zumikon"
+        "fr": "assistant-assistante-en-pharmacie-h-f-d-galenica-galenica-zumikon"
       },
       "titleByLocale": {
         "it": "Assistente farmaceutico / Assistente farmaceutica (m/f/d)",
@@ -25657,7 +25656,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-19T01:03:54.548Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:03:54.548Z"
+      "firstSeenAt": "2026-12-19T01:03:54.548Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zumikon"
+        ],
+        "en": [
+          "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zumikon"
+        ],
+        "fr": [
+          "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zumikon"
+        ]
+      }
     },
     {
       "title": "Technical Lead & Solution Architect Dynamics 365 (w/m/d)",

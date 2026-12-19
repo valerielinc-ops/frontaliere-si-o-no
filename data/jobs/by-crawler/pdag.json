@@ -7079,12 +7079,12 @@
     },
     {
       "id": "pdag-38b1ac6b006c",
-      "slug": "sekretarin-sekretar-per-zentrumsleitungen-pflege-e-leitung-fachtherapien-psychiatrische-dienste-aargau-pdag-windisch",
+      "slug": "segretaria-segretario-per-le-direzioni-dei-centri-di-cura-e-la-direzione-delle-terapie-specialistiche-psychiatrische",
       "slugByLocale": {
         "de": "sekretarin-sekretar-fur-zentrumsleitungen-pflege-und-leitung-fachtherapien-pdag-windisch",
-        "it": "sekretarin-sekretar-per-zentrumsleitungen-pflege-e-leitung-fachtherapien-psychiatrische-dienste-aargau-pdag-windisch",
-        "en": "sekretarin-sekretar-fur-zentrumsleitungen-pflege-und-leitung-fachtherapien-pdag-windisch",
-        "fr": "sekretarin-sekretar-fur-zentrumsleitungen-pflege-und-leitung-fachtherapien-pdag-windisch"
+        "it": "segretaria-segretario-per-le-direzioni-dei-centri-di-cura-e-la-direzione-delle-terapie-specialistiche-psychiatrische",
+        "en": "secretary-for-nursing-center-managers-and-head-of-specialist-therapies-psychiatrische-dienste-aargau-pdag-windisch",
+        "fr": "secretaire-pour-les-directions-des-centres-de-soins-et-la-direction-des-therapies-specialisees-psychiatrische-dienste"
       },
       "company": "Psychiatrische Dienste Aargau (PDAG)",
       "companyKey": "pdag",
@@ -7133,11 +7133,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sekretarin-sekretar-fur-zentrumsleitungen-pflege-und-leitung-fachtherapien-pdag-windisch",
+          "sekretarin-sekretar-per-zentrumsleitungen-pflege-e-leitung-fachtherapien-psychiatrische-dienste-aargau-pdag-windisch"
+        ],
+        "en": [
+          "sekretarin-sekretar-fur-zentrumsleitungen-pflege-und-leitung-fachtherapien-pdag-windisch"
+        ],
+        "fr": [
           "sekretarin-sekretar-fur-zentrumsleitungen-pflege-und-leitung-fachtherapien-pdag-windisch"
         ]
       },
       "previousSlugs": [
-        "sekretarin-sekretar-fur-zentrumsleitungen-pflege-und-leitung-fachtherapien-pdag-windisch"
+        "sekretarin-sekretar-fur-zentrumsleitungen-pflege-und-leitung-fachtherapien-pdag-windisch",
+        "sekretarin-sekretar-per-zentrumsleitungen-pflege-e-leitung-fachtherapien-psychiatrische-dienste-aargau-pdag-windisch"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,

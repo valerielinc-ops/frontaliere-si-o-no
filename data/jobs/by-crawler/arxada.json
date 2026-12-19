@@ -618,12 +618,12 @@
     },
     {
       "id": "arxada-fc078ba2a7d4",
-      "slug": "rohrschlosser-in-schweisser-in-anap-ab-august-2027-arxada-ch",
+      "slug": "tubista-saldatore-trice-anap-da-agosto-2027-arxada-visp",
       "slugByLocale": {
         "de": "rohrschlosser-in-schweisser-in-anap-ab-august-2027-arxada-ch",
-        "it": "rohrschlosser-in-schweisser-in-anap-ab-august-2027-arxada-ch",
-        "en": "rohrschlosser-in-schweisser-in-anap-ab-august-2027-arxada-ch",
-        "fr": "rohrschlosser-in-schweisser-in-anap-ab-august-2027-arxada-ch"
+        "it": "tubista-saldatore-trice-anap-da-agosto-2027-arxada-visp",
+        "en": "pipefitter-welder-anap-from-august-2027-arxada-visp",
+        "fr": "tuyauteur-tuyauteuse-soudeur-soudeuse-anap-a-partir-d-aout-2027-arxada-visp"
       },
       "company": "Arxada",
       "companyKey": "arxada",
@@ -698,7 +698,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T01:44:19.585Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:44:19.585Z"
+      "firstSeenAt": "2026-12-19T01:44:19.585Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "rohrschlosser-in-schweisser-in-anap-ab-august-2027-arxada-ch"
+        ],
+        "en": [
+          "rohrschlosser-in-schweisser-in-anap-ab-august-2027-arxada-ch"
+        ],
+        "fr": [
+          "rohrschlosser-in-schweisser-in-anap-ab-august-2027-arxada-ch"
+        ]
+      }
     },
     {
       "id": "arxada-301b1e6ccceb",

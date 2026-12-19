@@ -90,12 +90,12 @@
     },
     {
       "id": "medics-labor-02acae239835",
-      "slug": "leitende-r-biomedizinische-r-analytiker-in-med-mikrobiologie-medics-labor-bern",
+      "slug": "responsabile-analista-biomedico-a-in-microbiologia-medica-medics-labor-ag-bern",
       "slugByLocale": {
         "de": "leitende-r-biomedizinische-r-analytiker-in-med-mikrobiologie-medics-labor-bern",
-        "it": "leitende-r-biomedizinische-r-analytiker-in-med-mikrobiologie-medics-labor-bern",
-        "en": "leitende-r-biomedizinische-r-analytiker-in-med-mikrobiologie-medics-labor-bern",
-        "fr": "leitende-r-biomedizinische-r-analytiker-in-med-mikrobiologie-medics-labor-bern"
+        "it": "responsabile-analista-biomedico-a-in-microbiologia-medica-medics-labor-ag-bern",
+        "en": "head-biomedical-analyst-in-medical-microbiology-medics-labor-ag-bern",
+        "fr": "analyste-biomedical-e-en-chef-en-microbiologie-medicale-medics-labor-ag-bern"
       },
       "company": "Medics Labor AG",
       "companyKey": "medics-labor",
@@ -158,7 +158,18 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T01:37:49.177Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitende-r-biomedizinische-r-analytiker-in-med-mikrobiologie-medics-labor-bern"
+        ],
+        "en": [
+          "leitende-r-biomedizinische-r-analytiker-in-med-mikrobiologie-medics-labor-bern"
+        ],
+        "fr": [
+          "leitende-r-biomedizinische-r-analytiker-in-med-mikrobiologie-medics-labor-bern"
+        ]
+      }
     },
     {
       "id": "medics-labor-a5e240ae8d9b",

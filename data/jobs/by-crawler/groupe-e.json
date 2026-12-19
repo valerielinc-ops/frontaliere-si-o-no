@@ -3701,12 +3701,12 @@
     },
     {
       "id": "groupe-e-3bb3bc062eae",
-      "slug": "technicienne-ou-technicien-en-mobilite-electrique-bureau-technique-sud-80-100-groupe-e",
+      "slug": "tecnica-o-tecnico-della-mobilita-elettrica-ufficio-tecnico-sud-80-100-groupe-e-matran-mad-4",
       "slugByLocale": {
         "fr": "technicienne-ou-technicien-en-mobilite-electrique-bureau-technique-sud-80-100-groupe-e",
-        "it": "technicienne-ou-technicien-en-mobilite-electrique-bureau-technique-sud-80-100-groupe-e",
-        "en": "technicienne-ou-technicien-en-mobilite-electrique-bureau-technique-sud-80-100-groupe-e",
-        "de": "technicienne-ou-technicien-en-mobilite-electrique-bureau-technique-sud-80-100-groupe-e"
+        "it": "tecnica-o-tecnico-della-mobilita-elettrica-ufficio-tecnico-sud-80-100-groupe-e-matran-mad-4",
+        "en": "electric-mobility-technician-technical-office-south-80-100-groupe-e-matran-mad-4",
+        "de": "technikerin-oder-techniker-fur-elektromobilitat-im-technischen-buro-sud-80-100-groupe-e-matran-mad-4"
       },
       "company": "Groupe E",
       "companyKey": "groupe-e",
@@ -3769,7 +3769,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:07:07.671Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:07:07.671Z"
+      "firstSeenAt": "2026-12-19T01:07:07.671Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicienne-ou-technicien-en-mobilite-electrique-bureau-technique-sud-80-100-groupe-e"
+        ],
+        "en": [
+          "technicienne-ou-technicien-en-mobilite-electrique-bureau-technique-sud-80-100-groupe-e"
+        ],
+        "de": [
+          "technicienne-ou-technicien-en-mobilite-electrique-bureau-technique-sud-80-100-groupe-e"
+        ]
+      }
     }
   ]
 }

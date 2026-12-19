@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "mobiliar-9c1b269e2e30",
-      "slug": "gestionnaire-toutes-branches-du-service-des-sinistres-a-l-agence-generale-lausanne-nord-vaudois-f-h-die-mobiliar-gestionnaire",
+      "slug": "gestore-tutti-i-rami-del-servizio-sinistri-presso-l-agenzia-generale-di-losanna-nord-vaudois-m-f-die-mobiliar",
       "slugByLocale": {
         "fr": "gestionnaire-toutes-branches-du-service-des-sinistres-a-l-agence-generale-lausanne-nord",
-        "it": "gestionnaire-toutes-branches-du-service-des-sinistres-a-l-agence-generale-lausanne-nord-vaudois-f-h-die-mobiliar-gestionnaire",
-        "en": "gestionnaire-toutes-branches-du-service-des-sinistres-a-l-agence-generale-lausanne-nord",
-        "de": "gestionnaire-toutes-branches-du-service-des-sinistres-a-l-agence-generale-lausanne-nord"
+        "it": "gestore-tutti-i-rami-del-servizio-sinistri-presso-l-agenzia-generale-di-losanna-nord-vaudois-m-f-die-mobiliar",
+        "en": "all-lines-claims-manager-at-the-lausanne-nord-vaudois-general-agency-m-f-die-mobiliar-gestionnaire",
+        "de": "sachbearbeiter-in-fur-alle-sparten-der-schadenabteilung-in-der-generalagentur-lausanne-nord-vaudois-m-w-die-mobiliar"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -58,11 +58,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-toutes-branches-du-service-des-sinistres-a-l-agence-generale-lausanne-nord",
+          "gestionnaire-toutes-branches-du-service-des-sinistres-a-l-agence-generale-lausanne-nord-vaudois-f-h-die-mobiliar-gestionnaire"
+        ],
+        "en": [
+          "gestionnaire-toutes-branches-du-service-des-sinistres-a-l-agence-generale-lausanne-nord"
+        ],
+        "de": [
           "gestionnaire-toutes-branches-du-service-des-sinistres-a-l-agence-generale-lausanne-nord"
         ]
       },
       "previousSlugs": [
-        "gestionnaire-toutes-branches-du-service-des-sinistres-a-l-agence-generale-lausanne-nord"
+        "gestionnaire-toutes-branches-du-service-des-sinistres-a-l-agence-generale-lausanne-nord",
+        "gestionnaire-toutes-branches-du-service-des-sinistres-a-l-agence-generale-lausanne-nord-vaudois-f-h-die-mobiliar-gestionnaire"
       ],
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -85,12 +93,12 @@
     },
     {
       "id": "mobiliar-cdb00c83477c",
-      "slug": "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-m-w-d-die-mobiliar-gestionnaire",
+      "slug": "gestore-sinistri-tutti-i-rami-losanna-nord-vaudois-m-f-d-die-mobiliar-gestionnaire",
       "slugByLocale": {
         "fr": "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-f-h-d-mobiliar-ch",
-        "it": "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-m-w-d-die-mobiliar-gestionnaire",
-        "en": "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-f-h-d-mobiliar-ch",
-        "de": "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-f-h-d-mobiliar-ch"
+        "it": "gestore-sinistri-tutti-i-rami-losanna-nord-vaudois-m-f-d-die-mobiliar-gestionnaire",
+        "en": "all-lines-claims-handler-lausanne-nord-vaudois-m-f-d-die-mobiliar-gestionnaire",
+        "de": "schadensachbearbeiter-in-fur-alle-sparten-lausanne-nord-vaudois-m-w-d-die-mobiliar-gestionnaire"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -138,11 +146,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-f-h-d-mobiliar-ch",
+          "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-m-w-d-die-mobiliar-gestionnaire"
+        ],
+        "en": [
+          "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-f-h-d-mobiliar-ch"
+        ],
+        "de": [
           "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-f-h-d-mobiliar-ch"
         ]
       },
       "previousSlugs": [
-        "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-f-h-d-mobiliar-ch"
+        "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-f-h-d-mobiliar-ch",
+        "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-m-w-d-die-mobiliar-gestionnaire"
       ],
       "salaryMin": 49500,
       "salaryMax": 75000,

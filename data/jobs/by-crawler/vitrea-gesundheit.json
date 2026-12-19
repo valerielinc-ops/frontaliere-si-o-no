@@ -493,12 +493,12 @@
     },
     {
       "id": "vitrea-gesundheit-390ad1eba47a",
-      "slug": "student-in-per-la-interne-patientenbegleitung-ca-60-vitrea-gesundheit-tschugg",
+      "slug": "studente-studentessa-per-l-accompagnamento-interno-dei-pazienti-circa-il-60-vitrea-gesundheit-tschugg",
       "slugByLocale": {
         "de": "student-in-fur-die-interne-patientenbegleitung-ca-60-vitrea-gesundheit-tschugg",
-        "it": "student-in-per-la-interne-patientenbegleitung-ca-60-vitrea-gesundheit-tschugg",
-        "en": "student-in-fur-die-interne-patientenbegleitung-ca-60-vitrea-gesundheit-tschugg",
-        "fr": "student-in-fur-die-interne-patientenbegleitung-ca-60-vitrea-gesundheit-tschugg"
+        "it": "studente-studentessa-per-l-accompagnamento-interno-dei-pazienti-circa-il-60-vitrea-gesundheit-tschugg",
+        "en": "student-for-internal-patient-support-approx-60-vitrea-gesundheit-tschugg",
+        "fr": "etudiant-e-pour-l-accompagnement-interne-des-patients-a-environ-60-vitrea-gesundheit-tschugg"
       },
       "company": "Vitrea Gesundheit",
       "companyKey": "vitrea-gesundheit",
@@ -546,11 +546,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "student-in-fur-die-interne-patientenbegleitung-ca-60-vitrea-gesundheit-tschugg",
+          "student-in-per-la-interne-patientenbegleitung-ca-60-vitrea-gesundheit-tschugg"
+        ],
+        "en": [
+          "student-in-fur-die-interne-patientenbegleitung-ca-60-vitrea-gesundheit-tschugg"
+        ],
+        "fr": [
           "student-in-fur-die-interne-patientenbegleitung-ca-60-vitrea-gesundheit-tschugg"
         ]
       },
       "previousSlugs": [
-        "student-in-fur-die-interne-patientenbegleitung-ca-60-vitrea-gesundheit-tschugg"
+        "student-in-fur-die-interne-patientenbegleitung-ca-60-vitrea-gesundheit-tschugg",
+        "student-in-per-la-interne-patientenbegleitung-ca-60-vitrea-gesundheit-tschugg"
       ],
       "salaryMin": 51000,
       "salaryMax": 71400,
@@ -650,12 +658,12 @@
     },
     {
       "id": "vitrea-gesundheit-a20433706847",
-      "slug": "psychotherapeutin-a-50-vitrea-gesundheit-dussnang",
+      "slug": "psicoterapeuta-a-50-vitrea-gesundheit-dussnang",
       "slugByLocale": {
         "de": "psychotherapeutin-a-50-vitrea-gesundheit-dussnang",
-        "it": "psychotherapeutin-a-50-vitrea-gesundheit-dussnang",
-        "en": "psychotherapeutin-a-50-vitrea-gesundheit-dussnang",
-        "fr": "psychotherapeutin-a-50-vitrea-gesundheit-dussnang"
+        "it": "psicoterapeuta-a-50-vitrea-gesundheit-dussnang",
+        "en": "psychotherapist-a-50-vitrea-gesundheit-dussnang",
+        "fr": "psychotherapeute-a-50-vitrea-gesundheit-dussnang"
       },
       "company": "Vitrea Gesundheit",
       "companyKey": "vitrea-gesundheit",
@@ -718,16 +726,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T01:36:50.176Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:36:50.176Z"
+      "firstSeenAt": "2026-12-19T01:36:50.176Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychotherapeutin-a-50-vitrea-gesundheit-dussnang"
+        ],
+        "en": [
+          "psychotherapeutin-a-50-vitrea-gesundheit-dussnang"
+        ],
+        "fr": [
+          "psychotherapeutin-a-50-vitrea-gesundheit-dussnang"
+        ]
+      }
     },
     {
       "id": "vitrea-gesundheit-f45ab12dbc51",
-      "slug": "ergotherapeutin-a-60-100-vitrea-gesundheit-zihlschlacht-sitterdorf",
+      "slug": "terapista-occupazionale-a-60-100-vitrea-gesundheit-zihlschlacht-sitterdorf",
       "slugByLocale": {
         "de": "ergotherapeutin-a-60-100-vitrea-gesundheit-zihlschlacht-sitterdorf",
-        "it": "ergotherapeutin-a-60-100-vitrea-gesundheit-zihlschlacht-sitterdorf",
-        "en": "ergotherapeutin-a-60-100-vitrea-gesundheit-zihlschlacht-sitterdorf",
-        "fr": "ergotherapeutin-a-60-100-vitrea-gesundheit-zihlschlacht-sitterdorf"
+        "it": "terapista-occupazionale-a-60-100-vitrea-gesundheit-zihlschlacht-sitterdorf",
+        "en": "occupational-therapist-a-60-100-vitrea-gesundheit-zihlschlacht-sitterdorf",
+        "fr": "ergotherapeute-h-f-60-100-vitrea-gesundheit-zihlschlacht-sitterdorf"
       },
       "company": "Vitrea Gesundheit",
       "companyKey": "vitrea-gesundheit",
@@ -790,7 +809,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T01:36:49.250Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:36:49.250Z"
+      "firstSeenAt": "2026-12-19T01:36:49.250Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ergotherapeutin-a-60-100-vitrea-gesundheit-zihlschlacht-sitterdorf"
+        ],
+        "en": [
+          "ergotherapeutin-a-60-100-vitrea-gesundheit-zihlschlacht-sitterdorf"
+        ],
+        "fr": [
+          "ergotherapeutin-a-60-100-vitrea-gesundheit-zihlschlacht-sitterdorf"
+        ]
+      }
     },
     {
       "id": "vitrea-gesundheit-71f5de3ef2e7",

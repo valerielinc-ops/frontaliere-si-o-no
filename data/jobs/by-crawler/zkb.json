@@ -5406,12 +5406,12 @@
     },
     {
       "id": "zkb-afb11ff73370",
-      "slug": "relationship-manager-in-investment-funds-finanzdienstleister-schweiz-zkb-zurich",
+      "slug": "relationship-manager-fondi-d-investimento-fornitore-di-servizi-finanziari-in-svizzera-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "relationship-manager-in-investment-funds-finanzdienstleister-schweiz-zkb-zurich",
-        "it": "relationship-manager-in-investment-funds-finanzdienstleister-schweiz-zkb-zurich",
-        "en": "relationship-manager-in-investment-funds-finanzdienstleister-schweiz-zkb-zurich",
-        "fr": "relationship-manager-in-investment-funds-finanzdienstleister-schweiz-zkb-zurich"
+        "it": "relationship-manager-fondi-d-investimento-fornitore-di-servizi-finanziari-in-svizzera-zurcher-kantonalbank-zurich",
+        "en": "relationship-manager-investment-funds-financial-services-provider-switzerland-zurcher-kantonalbank-zurich",
+        "fr": "gestionnaire-de-relations-fonds-d-investissement-prestataire-de-services-financiers-en-suisse-zurcher-kantonalbank"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -5475,16 +5475,27 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-19T01:02:14.124Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:02:14.124Z"
+      "firstSeenAt": "2026-12-19T01:02:14.124Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "relationship-manager-in-investment-funds-finanzdienstleister-schweiz-zkb-zurich"
+        ],
+        "en": [
+          "relationship-manager-in-investment-funds-finanzdienstleister-schweiz-zkb-zurich"
+        ],
+        "fr": [
+          "relationship-manager-in-investment-funds-finanzdienstleister-schweiz-zkb-zurich"
+        ]
+      }
     },
     {
       "id": "zkb-8b1cea8b6a4d",
-      "slug": "teamleiter-in-privatkunden-zkb-dubendorf",
+      "slug": "responsabile-del-team-clienti-privati-zurcher-kantonalbank-dubendorf",
       "slugByLocale": {
         "de": "teamleiter-in-privatkunden-zkb-dubendorf",
-        "it": "teamleiter-in-privatkunden-zkb-dubendorf",
-        "en": "teamleiter-in-privatkunden-zkb-dubendorf",
-        "fr": "teamleiter-in-privatkunden-zkb-dubendorf"
+        "it": "responsabile-del-team-clienti-privati-zurcher-kantonalbank-dubendorf",
+        "en": "private-client-team-leader-zurcher-kantonalbank-dubendorf",
+        "fr": "responsable-d-equipe-clientele-privee-zurcher-kantonalbank-dubendorf"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -5548,7 +5559,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T01:02:13.767Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:02:13.767Z"
+      "firstSeenAt": "2026-12-19T01:02:13.767Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-privatkunden-zkb-dubendorf"
+        ],
+        "en": [
+          "teamleiter-in-privatkunden-zkb-dubendorf"
+        ],
+        "fr": [
+          "teamleiter-in-privatkunden-zkb-dubendorf"
+        ]
+      }
     },
     {
       "id": "zkb-6d1065ba32f2",

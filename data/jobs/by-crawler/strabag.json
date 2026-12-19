@@ -1176,12 +1176,12 @@
     },
     {
       "id": "strabag-500227dd5144",
-      "slug": "baumaschinenfuhrer-in-ingenieurtiefbau-strabag-thusis",
+      "slug": "conducente-di-macchine-edili-ingegneria-civile-sotterranea-strabag-ag-thusis",
       "slugByLocale": {
         "de": "baumaschinenfuhrer-in-ingenieurtiefbau-strabag-thusis",
-        "it": "baumaschinenfuhrer-in-ingenieurtiefbau-strabag-thusis",
-        "en": "baumaschinenfuhrer-in-ingenieurtiefbau-strabag-thusis",
-        "fr": "baumaschinenfuhrer-in-ingenieurtiefbau-strabag-thusis"
+        "it": "conducente-di-macchine-edili-ingegneria-civile-sotterranea-strabag-ag-thusis",
+        "en": "construction-machinery-operator-in-civil-engineering-strabag-ag-thusis",
+        "fr": "conducteur-conductrice-d-engins-de-chantier-en-genie-civil-strabag-ag-thusis"
       },
       "company": "STRABAG AG",
       "companyKey": "strabag",
@@ -1244,7 +1244,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T01:33:51.600Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:33:51.600Z"
+      "firstSeenAt": "2026-12-19T01:33:51.600Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "baumaschinenfuhrer-in-ingenieurtiefbau-strabag-thusis"
+        ],
+        "en": [
+          "baumaschinenfuhrer-in-ingenieurtiefbau-strabag-thusis"
+        ],
+        "fr": [
+          "baumaschinenfuhrer-in-ingenieurtiefbau-strabag-thusis"
+        ]
+      }
     },
     {
       "id": "strabag-f0898e28c9e2",

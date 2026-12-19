@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "mountains-ch-6d792f65e734",
-      "slug": "collaboratore-trice-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz",
+      "slug": "addetto-a-alla-contabilita-e-finanza-engadin-st-moritz-mountains-ag-7500-st-moritz",
       "slugByLocale": {
         "de": "mitarbeiter-in-finanz-amp-rechnungswesen-7500-st-moritz-mountains-ch-ch",
-        "it": "collaboratore-trice-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz",
-        "en": "mitarbeiter-in-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz",
-        "fr": "mitarbeiter-in-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz"
+        "it": "addetto-a-alla-contabilita-e-finanza-engadin-st-moritz-mountains-ag-7500-st-moritz",
+        "en": "finance-accounting-employee-engadin-st-moritz-mountains-ag-7500-st-moritz",
+        "fr": "collaborateur-collaboratrice-finances-et-comptabilite-engadin-st-moritz-mountains-ag-7500-st-moritz"
       },
       "company": "Engadin St. Moritz Mountains AG",
       "companyKey": "mountains-ch",
@@ -59,11 +59,20 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-finanz-amp-rechnungswesen-7500-st-moritz-mountains-ch-ch"
+          "mitarbeiter-in-finanz-amp-rechnungswesen-7500-st-moritz-mountains-ch-ch",
+          "collaboratore-trice-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz"
+        ],
+        "en": [
+          "mitarbeiter-in-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz"
+        ],
+        "fr": [
+          "mitarbeiter-in-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-finanz-amp-rechnungswesen-7500-st-moritz-mountains-ch-ch"
+        "mitarbeiter-in-finanz-amp-rechnungswesen-7500-st-moritz-mountains-ch-ch",
+        "collaboratore-trice-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz",
+        "mitarbeiter-in-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz"
       ],
       "salaryMin": 99000,
       "salaryMax": 174000,

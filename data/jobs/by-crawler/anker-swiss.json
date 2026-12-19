@@ -15971,12 +15971,12 @@
     },
     {
       "id": "anker-swiss-cfc8f17fc92e",
-      "slug": "zimmermann-100-anker-swiss-ticino-ag-lindau-cfc8f17f",
+      "slug": "carpentiere-edile-100-anker-swiss-ticino-ag-lindau-cfc8f17f",
       "slugByLocale": {
         "de": "zimmermann-100-anker-swiss-ticino-ag-lindau-cfc8f17f",
-        "it": "zimmermann-100-anker-swiss-ticino-ag-lindau-cfc8f17f",
-        "en": "zimmermann-100-anker-swiss-ticino-ag-lindau-cfc8f17f",
-        "fr": "zimmermann-100-anker-swiss-ticino-ag-lindau-cfc8f17f"
+        "it": "carpentiere-edile-100-anker-swiss-ticino-ag-lindau-cfc8f17f",
+        "en": "carpenter-100-anker-swiss-ticino-ag-lindau-cfc8f17f",
+        "fr": "charpentier-100-anker-swiss-ticino-ag-lindau-cfc8f17f"
       },
       "slugDisambiguator": "cfc8f17f",
       "company": "Anker Swiss Ticino AG",
@@ -16040,16 +16040,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:11:20.663Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:11:20.663Z"
+      "firstSeenAt": "2026-12-19T00:11:20.663Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zimmermann-100-anker-swiss-ticino-ag-lindau-cfc8f17f"
+        ],
+        "en": [
+          "zimmermann-100-anker-swiss-ticino-ag-lindau-cfc8f17f"
+        ],
+        "fr": [
+          "zimmermann-100-anker-swiss-ticino-ag-lindau-cfc8f17f"
+        ]
+      }
     },
     {
       "id": "anker-swiss-049dfa8e81be",
-      "slug": "lastwagenchauffeur-100-anker-swiss-ticino-ag-birmensdorf-zh-049dfa8e",
+      "slug": "autista-di-camion-100-anker-swiss-ticino-ag-birmensdorf-zh-049dfa8e",
       "slugByLocale": {
         "de": "lastwagenchauffeur-100-anker-swiss-ticino-ag-birmensdorf-zh-049dfa8e",
-        "it": "lastwagenchauffeur-100-anker-swiss-ticino-ag-birmensdorf-zh-049dfa8e",
-        "en": "lastwagenchauffeur-100-anker-swiss-ticino-ag-birmensdorf-zh-049dfa8e",
-        "fr": "lastwagenchauffeur-100-anker-swiss-ticino-ag-birmensdorf-zh-049dfa8e"
+        "it": "autista-di-camion-100-anker-swiss-ticino-ag-birmensdorf-zh-049dfa8e",
+        "en": "truck-driver-100-anker-swiss-ticino-ag-birmensdorf-zh-049dfa8e",
+        "fr": "chauffeur-de-camion-100-anker-swiss-ticino-ag-birmensdorf-zh-049dfa8e"
       },
       "slugDisambiguator": "049dfa8e",
       "company": "Anker Swiss Ticino AG",
@@ -16113,7 +16124,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:11:20.661Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:11:20.661Z"
+      "firstSeenAt": "2026-12-19T00:11:20.661Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lastwagenchauffeur-100-anker-swiss-ticino-ag-birmensdorf-zh-049dfa8e"
+        ],
+        "en": [
+          "lastwagenchauffeur-100-anker-swiss-ticino-ag-birmensdorf-zh-049dfa8e"
+        ],
+        "fr": [
+          "lastwagenchauffeur-100-anker-swiss-ticino-ag-birmensdorf-zh-049dfa8e"
+        ]
+      }
     },
     {
       "id": "anker-swiss-1249bb23bcc6",

@@ -710,12 +710,12 @@
     },
     {
       "id": "salina-reha-6e027cacfca4",
-      "slug": "fachfrau-mann-gesundheit-cfc-salina-rehaklinik-rheinfelden",
+      "slug": "operatrice-operatore-sociosanitario-afc-salina-rehaklinik-rheinfelden-rheinfelden",
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-efz-salina-rheinfelden",
-        "it": "fachfrau-mann-gesundheit-cfc-salina-rehaklinik-rheinfelden",
-        "en": "fachfrau-mann-gesundheit-efz-salina-rheinfelden",
-        "fr": "fachfrau-mann-gesundheit-efz-salina-rheinfelden"
+        "it": "operatrice-operatore-sociosanitario-afc-salina-rehaklinik-rheinfelden-rheinfelden",
+        "en": "healthcare-specialist-efz-salina-rehaklinik-rheinfelden-rheinfelden",
+        "fr": "assistante-assistant-en-soins-et-sante-communautaire-cfc-salina-rehaklinik-rheinfelden-rheinfelden"
       },
       "company": "Salina Rehaklinik Rheinfelden",
       "companyKey": "salina-reha",
@@ -763,11 +763,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-gesundheit-efz-salina-rheinfelden",
+          "fachfrau-mann-gesundheit-cfc-salina-rehaklinik-rheinfelden"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-efz-salina-rheinfelden"
+        ],
+        "fr": [
           "fachfrau-mann-gesundheit-efz-salina-rheinfelden"
         ]
       },
       "previousSlugs": [
-        "fachfrau-mann-gesundheit-efz-salina-rheinfelden"
+        "fachfrau-mann-gesundheit-efz-salina-rheinfelden",
+        "fachfrau-mann-gesundheit-cfc-salina-rehaklinik-rheinfelden"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,

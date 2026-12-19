@@ -3002,12 +3002,12 @@
     },
     {
       "id": "paraplegie-8caa9c79a504",
-      "slug": "pflegeexpertin-apn-atmung-beatmung-weaning-paraplegie-nottwil",
+      "slug": "esperta-infermieristica-apn-in-respirazione-ventilazione-e-svezzamento-schweizer-paraplegiker-gruppe-nottwil",
       "slugByLocale": {
         "de": "pflegeexpertin-apn-atmung-beatmung-weaning-paraplegie-nottwil",
-        "it": "pflegeexpertin-apn-atmung-beatmung-weaning-paraplegie-nottwil",
-        "en": "pflegeexpertin-apn-atmung-beatmung-weaning-paraplegie-nottwil",
-        "fr": "pflegeexpertin-apn-atmung-beatmung-weaning-paraplegie-nottwil"
+        "it": "esperta-infermieristica-apn-in-respirazione-ventilazione-e-svezzamento-schweizer-paraplegiker-gruppe-nottwil",
+        "en": "nursing-expert-apn-respiratory-care-ventilation-weaning-schweizer-paraplegiker-gruppe-nottwil",
+        "fr": "experte-en-soins-apn-respiration-ventilation-sevrage-ventilatoire-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
       "companyKey": "paraplegie",
@@ -3070,7 +3070,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-19T00:12:16.316Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:12:16.316Z"
+      "firstSeenAt": "2026-12-19T00:12:16.316Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegeexpertin-apn-atmung-beatmung-weaning-paraplegie-nottwil"
+        ],
+        "en": [
+          "pflegeexpertin-apn-atmung-beatmung-weaning-paraplegie-nottwil"
+        ],
+        "fr": [
+          "pflegeexpertin-apn-atmung-beatmung-weaning-paraplegie-nottwil"
+        ]
+      }
     },
     {
       "id": "paraplegie-0cf07e40ffef",

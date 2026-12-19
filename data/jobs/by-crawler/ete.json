@@ -1889,12 +1889,12 @@
     },
     {
       "id": "ete-bc67578c760c",
-      "slug": "disponent-transports-lourds-levages-m-w-d-emil-egger-ag-avenches",
+      "slug": "pianificatore-di-trasporti-pesanti-e-sollevamenti-m-f-emil-egger-ag-avenches-bc67578c",
       "slugByLocale": {
         "fr": "disponent-transports-lourds-038-levages-h-f-emil-egger-ag-avenches-bc67578c",
-        "it": "disponent-transports-lourds-levages-m-w-d-emil-egger-ag-avenches",
-        "en": "disponent-transports-lourds-038-levages-h-f-emil-egger-ag-avenches-bc67578c",
-        "de": "disponent-transports-lourds-038-levages-h-f-emil-egger-ag-avenches-bc67578c"
+        "it": "pianificatore-di-trasporti-pesanti-e-sollevamenti-m-f-emil-egger-ag-avenches-bc67578c",
+        "en": "heavy-transport-lifting-dispatcher-m-f-emil-egger-ag-avenches-bc67578c",
+        "de": "disponent-fur-schwertransporte-hebearbeiten-m-w-emil-egger-ag-avenches-bc67578c"
       },
       "slugDisambiguator": "bc67578c",
       "company": "Emil Egger AG",
@@ -1942,11 +1942,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "disponent-transports-lourds-038-levages-h-f-emil-egger-ag-avenches-bc67578c",
+          "disponent-transports-lourds-levages-m-w-d-emil-egger-ag-avenches"
+        ],
+        "en": [
+          "disponent-transports-lourds-038-levages-h-f-emil-egger-ag-avenches-bc67578c"
+        ],
+        "de": [
           "disponent-transports-lourds-038-levages-h-f-emil-egger-ag-avenches-bc67578c"
         ]
       },
       "previousSlugs": [
-        "disponent-transports-lourds-038-levages-h-f-emil-egger-ag-avenches-bc67578c"
+        "disponent-transports-lourds-038-levages-h-f-emil-egger-ag-avenches-bc67578c",
+        "disponent-transports-lourds-levages-m-w-d-emil-egger-ag-avenches"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -1970,12 +1978,12 @@
     },
     {
       "id": "ete-73aae500dacd",
-      "slug": "specialiste-en-demenagements-industriels-h-f-emil-egger-ag-avenches-73aae500",
+      "slug": "specialista-in-traslochi-industriali-m-f-emil-egger-ag-avenches-73aae500",
       "slugByLocale": {
         "fr": "specialiste-en-demenagements-industriels-h-f-emil-egger-ag-avenches-73aae500",
-        "it": "specialiste-en-demenagements-industriels-h-f-emil-egger-ag-avenches-73aae500",
-        "en": "specialiste-en-demenagements-industriels-h-f-emil-egger-ag-avenches-73aae500",
-        "de": "specialiste-en-demenagements-industriels-h-f-emil-egger-ag-avenches-73aae500"
+        "it": "specialista-in-traslochi-industriali-m-f-emil-egger-ag-avenches-73aae500",
+        "en": "industrial-relocation-specialist-m-f-emil-egger-ag-avenches-73aae500",
+        "de": "spezialist-fur-industrielle-umzuge-m-w-emil-egger-ag-avenches-73aae500"
       },
       "slugDisambiguator": "73aae500",
       "company": "Emil Egger AG",
@@ -2039,7 +2047,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:11:58.543Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:11:58.543Z"
+      "firstSeenAt": "2026-12-19T00:11:58.543Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "specialiste-en-demenagements-industriels-h-f-emil-egger-ag-avenches-73aae500"
+        ],
+        "en": [
+          "specialiste-en-demenagements-industriels-h-f-emil-egger-ag-avenches-73aae500"
+        ],
+        "de": [
+          "specialiste-en-demenagements-industriels-h-f-emil-egger-ag-avenches-73aae500"
+        ]
+      }
     },
     {
       "id": "ete-0b57b0906269",

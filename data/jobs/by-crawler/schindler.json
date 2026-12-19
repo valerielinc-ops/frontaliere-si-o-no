@@ -9203,7 +9203,7 @@
       "slug": "responsabile-del-consenso-ai-cookie-schindler-sion",
       "slugByLocale": {
         "it": "responsabile-del-consenso-ai-cookie-schindler-sion",
-        "en": "cookie-consent-manager-schindler-sion-qcokaf",
+        "en": "cookie-consent-manager-schindler-sion",
         "de": "cookie-einwilligungsmanager-schindler-sion",
         "fr": "gestionnaire-de-consentements-pour-les-cookies-schindler-sion"
       },
@@ -9263,7 +9263,7 @@
           "montatore-polimeccanico-cfc-elevatore-per-2027-schindler-sion"
         ],
         "en": [
-          "cookie-consent-manager-schindler-sion"
+          "cookie-consent-manager-schindler-sion-qcokaf"
         ]
       },
       "previousSlugs": [
@@ -9275,7 +9275,7 @@
         "polymechanisches-cfc-elevator-mounter-learning-fur-2027-schindler-sion",
         "polymechanische-fckw-aufzugshalterung-fur-2027-schindler-sion",
         "montatore-polimeccanico-cfc-elevatore-per-2027-schindler-sion",
-        "cookie-consent-manager-schindler-sion"
+        "cookie-consent-manager-schindler-sion-qcokaf"
       ],
       "firstSeenAt": "2026-08-24T21:32:06.358Z",
       "previousSlugCantonByLocale": {
@@ -9399,7 +9399,7 @@
       "slugByLocale": {
         "fr": "gestionnaire-de-consentements-pour-les-cookies-schindler-bussigny",
         "it": "responsabile-del-consenso-ai-cookie-schindler-bussigny",
-        "en": "cookie-consent-manager-schindler-bussigny-qcnbsr",
+        "en": "cookie-consent-manager-schindler-bussigny",
         "de": "cookie-einwilligungsmanager-schindler-bussigny"
       },
       "company": "Schindler",
@@ -9457,7 +9457,7 @@
           "swc-trade-apprendimento-dei-dipendenti-per-2027-schindler-bussigny"
         ],
         "en": [
-          "cookie-consent-manager-schindler-bussigny"
+          "cookie-consent-manager-schindler-bussigny-qcnbsr"
         ]
       },
       "previousSlugs": [
@@ -9468,7 +9468,7 @@
         "gestionnaire-de-consentements-pour-les-cookies-schindler-bussigny",
         "swc-trade-apprendimento-dei-dipendenti-per-2027-schindler-bussigny",
         "apprentissage-de-constructeur-d-appareils-industriels-cfc-monteur-d-ascenseurs-schindler-bussigny",
-        "cookie-consent-manager-schindler-bussigny"
+        "cookie-consent-manager-schindler-bussigny-qcnbsr"
       ],
       "firstSeenAt": "2026-08-24T21:32:05.582Z",
       "previousSlugCantonByLocale": {
@@ -10417,12 +10417,12 @@
     },
     {
       "id": "schindler-f0c1f453e155",
-      "slug": "conseiller-ere-commercial-e-en-modernisation-schindler-geneve",
+      "slug": "consulente-commerciale-per-la-modernizzazione-schindler-geneve",
       "slugByLocale": {
         "fr": "conseiller-ere-commercial-e-en-modernisation-schindler-geneve",
-        "it": "conseiller-ere-commercial-e-en-modernisation-schindler-geneve",
-        "en": "conseiller-ere-commercial-e-en-modernisation-schindler-geneve",
-        "de": "conseiller-ere-commercial-e-en-modernisation-schindler-geneve"
+        "it": "consulente-commerciale-per-la-modernizzazione-schindler-geneve",
+        "en": "commercial-adviser-for-modernisation-schindler-geneve",
+        "de": "kaufmannische-r-berater-in-fur-modernisierung-schindler-geneve"
       },
       "company": "Schindler",
       "companyKey": "schindler",
@@ -10486,16 +10486,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:13:05.324Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:13:05.324Z"
+      "firstSeenAt": "2026-12-19T01:13:05.324Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-commercial-e-en-modernisation-schindler-geneve"
+        ],
+        "en": [
+          "conseiller-ere-commercial-e-en-modernisation-schindler-geneve"
+        ],
+        "de": [
+          "conseiller-ere-commercial-e-en-modernisation-schindler-geneve"
+        ]
+      }
     },
     {
       "id": "schindler-1f6882315546",
-      "slug": "global-it-services-manager-m-f-d-80-100-schindler-ebikon",
+      "slug": "responsabile-dei-servizi-it-globali-m-f-d-80-100-schindler-ebikon",
       "slugByLocale": {
         "en": "global-it-services-manager-m-f-d-80-100-schindler-ebikon",
-        "it": "global-it-services-manager-m-f-d-80-100-schindler-ebikon",
+        "it": "responsabile-dei-servizi-it-globali-m-f-d-80-100-schindler-ebikon",
         "de": "global-it-services-manager-m-f-d-80-100-schindler-ebikon",
-        "fr": "global-it-services-manager-m-f-d-80-100-schindler-ebikon"
+        "fr": "responsable-des-services-informatiques-mondiaux-h-f-d-80-100-schindler-ebikon"
       },
       "company": "Schindler",
       "companyKey": "schindler",
@@ -10559,7 +10570,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:12:53.332Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:12:53.332Z"
+      "firstSeenAt": "2026-12-19T01:12:53.332Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-it-services-manager-m-f-d-80-100-schindler-ebikon"
+        ],
+        "fr": [
+          "global-it-services-manager-m-f-d-80-100-schindler-ebikon"
+        ]
+      }
     }
   ]
 }

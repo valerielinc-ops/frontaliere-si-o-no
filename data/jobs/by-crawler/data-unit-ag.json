@@ -282,7 +282,7 @@
         "de": "sap-cloud-erp-project-manager-m-w-d-sursee-data-unit-ag-ch",
         "it": "sap-cloud-erp-project-manager-m-w-d-sursee-data-unit-ag-ch",
         "en": "sap-cloud-erp-project-manager-m-w-d-sursee-data-unit-ag-ch",
-        "fr": "sap-cloud-erp-project-manager-m-w-d-sursee-data-unit-ag-ch"
+        "fr": "chef-de-projet-sap-cloud-erp-h-f-d-data-unit-ag-sursee"
       },
       "company": "DATA UNIT AG",
       "companyKey": "data-unit-ag",
@@ -359,7 +359,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-19T01:16:03.014Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:16:03.014Z"
+      "firstSeenAt": "2026-12-19T01:16:03.014Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "sap-cloud-erp-project-manager-m-w-d-sursee-data-unit-ag-ch"
+        ]
+      }
     },
     {
       "id": "data-unit-ag-a5300b3fd937",
