@@ -135,6 +135,19 @@ describe('loop clock table and cadence', () => {
     expect(loopClockOffsetMinutes(entry)).toBe(505);
   });
 
+  it('retries social explainer videos at 09:30 UTC, before the robot\'s 11:30 Zurich window', () => {
+    const entry = LOOP_CLOCK_ENTRIES.find(({ id }) => id === 'site-social-video-before-window')!;
+    expect(entry).toMatchObject({
+      repo: 'site',
+      workflow: 'social-explainer-video.yml',
+      everyMinutes: 1440,
+      introducedAt: '2026-12-20T09:30:00Z',
+    });
+    expect(entry.inputs).toEqual({ dry_run: 'false' });
+    // after the 08:25 slot, and with time to build two videos (about 35 min) before 10:30 UTC
+    expect(loopClockOffsetMinutes(entry)).toBe(570);
+  });
+
   it('retries social explainer videos daily at 12:40 UTC on the external clock', () => {
     const entry = LOOP_CLOCK_ENTRIES.find(({ id }) => id === 'site-social-video-recover')!;
     expect(entry).toMatchObject({
