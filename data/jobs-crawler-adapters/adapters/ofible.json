@@ -1,0 +1,13 @@
+{
+  "companyKey": "ofible",
+  "companyName": "Officine idroelettriche di Blenio (Ofible)",
+  "companyHost": "ofible.ch",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://www.ofible.ch/lavora-con-noi"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}

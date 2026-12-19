@@ -25,6 +25,9 @@ const fixtures = [
   ['ferrari-industria', '<div class="_text"><h2 class="wp-block-heading">Ruolo commerciale</h2><p>' + body + '</p></div>', 1, ''],
   ['spinelli', '<div class="accordion"><div class="accordion__header"><h2>Posizioni aperte</h2></div><div class="accordion__content"><h2>n. 1 Ruolo elettrico</h2></div><div class="accordion__footer"><p>' + body + '</p></div></div><div class="accordion"><div class="accordion__header"><h2>Apprendistato</h2></div><div class="accordion__content"><h2>Ruolo di apprendistato</h2></div></div>', 1, ''],
   ['alvad', '<p>Per potenziare l\'amministrazione necessitiamo di:</p><p><strong>-Ruolo amministrativo (grado d\'impiego: 80 – 100%)</strong></p><p>' + body + '</p><p>Verrà data risposta solo ai candidati idonei.</p><p><strong>Stage 52 settimane</strong></p><p>' + body + '</p><p>Verrà data risposta solo ai candidati idonei.</p>', 2, ''],
+  ['asutto', '<article class="sutto-careers-job-card"><h3>Ruolo elettrico</h3><a class="sutto-link" href="https://asutto.com/it-it/lavora-con-noi?job_id=7"></a></article>', 1, '<div class="sutto-careers-detail__description"><p>' + body + '</p></div>'],
+  ['sensibile', '<section><div><h2>Il Centro sta cercando:</h2></div><div class="margin-bottom"><div class="career12_title-wrapper"><h3>Un/Una Ruolo riabilitativo</h3></div></div><div class="w-richtext"><p>' + body + '</p></div></section>', 1, ''],
+  ['nefrocure', '<h4><span>Intro. <strong><span>&gt; Ruolo medico specializzato (con numero) &lt;</span></strong> ' + body + '</span></h4>', 1, ''],
 ] as const;
 
 it.each(fixtures)('%s mantiene URL, corpi, locale e identità', async (key, listing, count, detail) => {
@@ -125,7 +128,7 @@ it('interrompe a robots 403 e ai redirect della pagina', async () => {
 });
 
 it('ignora le regole CSS inline che jsdom non sa leggere', () => {
-  const html = '<style>@import url(//fonts.example.test/css?family=A&#038;subset=latin);</style>'
+  const html = '<style>@import url(//fonts.example.test/css?family=A&#038;subset=latin);</style >'
     + '<h2 class="section-main-title">Posizioni aperte</h2><div class="vc_row"><h2 class="section-main-title">Ruolo tecnico</h2><div class="wpb_text_column"><p>' + body + '</p></div></div>';
   expect(parseEmployerListings('fornoni', html)).toHaveLength(1);
 });
@@ -150,4 +153,13 @@ it('toglie solo gli elementi style veri, non il testo `<style>` dentro uno scrip
 it('non perde il markup quando `<style>` compare come testo in una textarea o in un commento', () => {
   const html = '<!-- <style> --><textarea><style></textarea><div class="_text"><h2 class="wp-block-heading">Ruolo A</h2><p>desc A</p></div><style>.x{}</style>';
   expect(parseEmployerListings('ferrari-industria', html).map((row: { title: string }) => row.title)).toEqual(['Ruolo A']);
+});
+
+it.each([
+  ['ingene', '<ul class="fusion-checklist"><li><a href="/wp/annuncio-ruolo.pdf">Ruolo di progetto</a></li><li><a href="/wp/altro.html">Non un PDF</a></li></ul>', 'https://ingene.ch/wp/annuncio-ruolo.pdf', 'Ruolo di progetto'],
+  ['regazzi', '<a href="/assets/Stellenangebote/ruolo.pdf"><span>Ruolo tecnico (100%)</span></a><a href="/assets/Datenschutz.pdf">Privacy</a>', 'https://www.regazzi.ch/assets/Stellenangebote/ruolo.pdf', 'Ruolo tecnico (100%)'],
+  ['ofima', '<div class="dfd-info-box"><div class="info-box-title">Ruolo di impianto</div><a class="full-box-link" href="https://www.ofima.ch/wp-content/uploads/ruolo.pdf"></a></div><div class="dfd-info-box"><div class="info-box-title">Informativa privacy per candidati</div><a class="full-box-link" href="https://www.ofima.ch/wp-content/uploads/informativa-privacy.pdf"></a></div>', 'https://www.ofima.ch/wp-content/uploads/ruolo.pdf', 'Ruolo di impianto'],
+] as const)('%s legge solo gli annunci PDF del proprio elenco', (key, html, url, title) => {
+  expect(parseEmployerListings(key, html)).toEqual([expect.objectContaining({ url, title })]);
+  expect(EMPLOYERS[key].pdf).toBe(true);
 });

@@ -1,0 +1,13 @@
+{
+  "companyKey": "ofima",
+  "companyName": "Officine idroelettriche della Maggia (Ofima)",
+  "companyHost": "ofima.ch",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://www.ofima.ch/lavora-con-noi"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}

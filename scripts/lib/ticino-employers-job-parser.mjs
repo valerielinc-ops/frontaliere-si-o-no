@@ -190,6 +190,41 @@ function alvadListings(doc) {
   return rows;
 }
 
+function pdfLinks(doc, selector, keep = () => true) {
+  return [...doc.querySelectorAll(selector)]
+    .filter((node) => /\.pdf(?:$|\?)/i.test(node.getAttribute('href') || '') && keep(node))
+    .map((node) => ({ title: titleOf(node.matches('.full-box-link') ? node.closest('.dfd-info-box')?.querySelector('.info-box-title') : node), href: node.getAttribute('href') }));
+}
+
+function ingeneListings(doc) {
+  return pdfLinks(doc, '.fusion-checklist a');
+}
+
+function regazziListings(doc) {
+  return pdfLinks(doc, 'a', (node) => /\/assets\/Stellenangebote\//i.test(node.getAttribute('href')));
+}
+
+function cableCompanyListings(doc) {
+  return pdfLinks(doc, 'a.full-box-link', (node) => !/informativa|protezione/i.test(node.getAttribute('href') + ' ' + titleOf(node.closest('.dfd-info-box'))));
+}
+
+function sensibileListings(doc) {
+  const heading = [...doc.querySelectorAll('h2')].find((node) => /sta cercando:?$/i.test(titleOf(node)));
+  const wrapper = heading?.parentElement?.parentElement;
+  return [...wrapper?.querySelectorAll('.career12_title-wrapper h3') ?? []].map((node) => ({
+    title: titleOf(node).replace(/^un\/una\s+/i, ''),
+    body: stripHtml(node.closest('.career12_title-wrapper')?.parentElement?.nextElementSibling?.innerHTML || ''),
+  }));
+}
+
+function nefrocureListings(doc) {
+  return [...doc.querySelectorAll('strong')].map((node) => {
+    const match = /^>\s*(.+?)\s*<$/.exec(titleOf(node));
+    const block = node.closest('h4');
+    return match && block ? { title: match[1], body: stripHtml(block.innerHTML) } : null;
+  }).filter(Boolean);
+}
+
 function deleaDetail(doc) {
   const script = doc.querySelector('article.jb-job [data-jb-html-source]');
   return { body: stripHtml(JSON.parse(script?.textContent || '""')) };
@@ -304,6 +339,56 @@ export const EMPLOYERS = {
     location: 'Locarno',
     listings: alvadListings,
   },
+  asutto: {
+    name: 'A. Sutto',
+    url: 'https://asutto.com/it-it/lavora-con-noi',
+    location: 'Lumino',
+    rows: 'article.sutto-careers-job-card',
+    link: 'a.sutto-link',
+    title: 'h3',
+    detail: '.sutto-careers-detail__description',
+  },
+  ingene: {
+    name: 'IngEne',
+    url: 'https://ingene.ch/it/chi-siamo/',
+    location: 'Cadenazzo',
+    listings: ingeneListings,
+    pdf: true,
+  },
+  regazzi: {
+    name: 'Regazzi',
+    url: 'https://www.regazzi.ch/de/rollladen-ueber-uns/jobs',
+    location: 'Gordola',
+    listings: regazziListings,
+    pdf: true,
+    detectLang: true,
+  },
+  ofima: {
+    name: 'Officine idroelettriche della Maggia (Ofima)',
+    url: 'https://www.ofima.ch/lavora-con-noi',
+    location: 'Locarno',
+    listings: cableCompanyListings,
+    pdf: true,
+  },
+  ofible: {
+    name: 'Officine idroelettriche di Blenio (Ofible)',
+    url: 'https://www.ofible.ch/lavora-con-noi',
+    location: 'Locarno',
+    listings: cableCompanyListings,
+    pdf: true,
+  },
+  sensibile: {
+    name: 'Centro Sensibile',
+    url: 'https://www.sensibile.ch/lavora-con-noi',
+    location: 'Biasca',
+    listings: sensibileListings,
+  },
+  nefrocure: {
+    name: 'Centro Dialisi Nefrocure',
+    url: 'https://nefrocure.ch/it/LAVORA%20CON%20NOI',
+    location: 'Lugano',
+    listings: nefrocureListings,
+  },
   'energy-vault': {
     name: 'Energy Vault',
     url: 'https://jobs.lever.co/EnergyVault',
@@ -375,7 +460,7 @@ export function parseEnergyVaultPostings(payload) {
 
 export function buildEmployerJob(key, row) {
   const config = EMPLOYERS[key];
-  const sourceLang = config.lever ? sourceLangOfBody(row.body, config.lang) : 'it';
+  const sourceLang = config.lever || config.detectLang ? sourceLangOfBody(row.body, config.lang || 'it') : 'it';
   const location = row.location || config.location;
   const canton = config.lever ? row.canton : 'TI';
   const slug = buildJobSlug(row.title, key + ' ' + location);

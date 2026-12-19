@@ -1,0 +1,13 @@
+{
+  "companyKey": "sensibile",
+  "companyName": "Centro Sensibile",
+  "companyHost": "sensibile.ch",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://www.sensibile.ch/lavora-con-noi"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}

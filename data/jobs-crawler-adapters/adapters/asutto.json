@@ -1,0 +1,13 @@
+{
+  "companyKey": "asutto",
+  "companyName": "A. Sutto",
+  "companyHost": "asutto.com",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://asutto.com/it-it/lavora-con-noi"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}
