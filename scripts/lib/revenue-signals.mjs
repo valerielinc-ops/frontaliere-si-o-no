@@ -31,8 +31,9 @@ export const DEFAULT_CONFIG = Object.freeze({
   thresholds: { consent: 0.4, fill: 0.35, revenue: 0.5, traffic: 0.5 },
   // Require persistence for noisy ratios; consent changes are evaluated sooner.
   persistence: { consent: 1, fill: 2, revenue: 2, traffic: 2 },
-  // The monitor closes its issue only after this many consecutive measured
-  // hourly runs without an alarm: the backlog gets a day to verify the cause.
+  // The monitor closes its issue only after this many consecutive complete
+  // hourly targets without an alarm, with at least one `ok` signal. Complete
+  // low-volume targets are neutral but do not count as recovery evidence.
   recoveryRuns: 24,
   // A report with no newly processed hour beyond this age is a distinct GA4
   // freshness alarm, not a traffic-zero alarm.

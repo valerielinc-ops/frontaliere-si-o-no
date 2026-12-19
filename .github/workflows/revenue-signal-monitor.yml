@@ -29,7 +29,9 @@ run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.loop_clock != '
 #   - status=alarm     → open or comment the fixed-title issue (dedup on the
 #                        first 60 chars; issue-triage routes it by the
 #                        `revenue` label, no fixer label set by hand);
-#   - status=recovered → 24 consecutive measured runs without alarm: resolve it;
+#   - status=recovered → 24 complete target evaluations without alarm or
+#     missing baselines, with at least one measured `ok` signal: resolve it;
+#     complete low-volume slots are neutral, not recovery evidence;
 #   - status=pending   → GA4 lag is neutral: neither open nor resolve the issue;
 #   - a run that cannot measure (credentials, API) fails and reports as
 #     `Workflow Failure: Revenue signal monitor`, closed by
@@ -154,8 +156,9 @@ jobs:
             --label revenue-signal-monitor \
             --workflow "${{ github.workflow }}"
 
-      # Closing half: only after 24 consecutive runs without an alarm, so the
-      # backlog has a day to verify the cause (a fixer may close it earlier).
+      # Closing half: only after 24 complete targets without an alarm or missing
+      # baselines, with at least one measured `ok` signal. Complete low-volume
+      # slots are neutral but do not prove recovery (a fixer may close it earlier).
       - name: Resolve the revenue issue after recovery
         if: steps.monitor.outputs.status == 'recovered' && github.event.inputs.current_hour == ''
         env:
