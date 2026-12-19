@@ -27,7 +27,7 @@
  */
 import http from 'node:http';
 import https from 'node:https';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -246,6 +246,7 @@ const ADECCO_FAILED_PREDICATES = new Set([
   'none', 'observer_proof_invalid', 'counter_unknown', 'sink_inventory_unknown',
   'scenario_sink_delta', 'submit_observed', 'finalization_not_terminal',
 ]);
+const ADECCO_SCENARIO_TOKEN_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function isAdeccoObserverObservation(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
@@ -479,8 +480,12 @@ export function postAdeccoSubmitSealWithDeadline(rawUrl, payload, timeoutMs = 50
   return postFakePortalJsonWithDeadline(rawUrl, '/adecco-submit-seal', payload, timeoutMs, fetchImpl);
 }
 
-export function postAdeccoLateReportWithDeadline(rawUrl, timeoutMs = 1000, fetchImpl = fetch) {
-  return postFakePortalJsonWithDeadline(rawUrl, '/adecco-submit-late', {}, timeoutMs, fetchImpl);
+export function postAdeccoLateReportWithDeadline(rawUrl, timeoutMs = 1000, fetchImpl = fetch, scenarioToken) {
+  requireLocalFakePortalEndpoint(rawUrl, '/adecco-submit-late');
+  if (!ADECCO_SCENARIO_TOKEN_RE.test(String(scenarioToken || ''))) {
+    throw new TypeError('invalid synthetic fake-portal scenario token');
+  }
+  return postFakePortalJsonWithDeadline(rawUrl, '/adecco-submit-late', { scenarioToken }, timeoutMs, fetchImpl);
 }
 
 export async function drainPendingLateReports(pendingReports, timeoutMs = 1500) {
@@ -538,10 +543,10 @@ export function buildAdeccoTermsUnknownMarker({
       ? 'scenario_sink_delta' : 'submit_observed';
   } else if (observerSchemaValid !== true || !observationValid) {
     failedPredicate = 'observer_proof_invalid';
-  } else if (!countersValid) {
-    failedPredicate = 'counter_unknown';
   } else if (!sinkDeltaValid) {
     failedPredicate = 'sink_inventory_unknown';
+  } else if (!countersValid) {
+    failedPredicate = 'counter_unknown';
   } else if (finalizationTerminal !== true) {
     failedPredicate = 'finalization_not_terminal';
   }
@@ -592,6 +597,7 @@ export function fakePortal() {
       observerSealBodyRequestsInFlight: 0, observerSealBodyFailures: 0,
       observerSealBodyDeadlineMs: 5000, observerSealBodyLifecycle: null,
       submissionSinkBaseline: null, submissionSinkScenarioStarted: false,
+      submissionScenarioToken: null,
       observerSubmitAttempts: 0, submitAttempts: 0, finalButtonClicks: 0, lateSubmitAttempts: 0,
       submitRequestsStarted: 0, submitRequestsCompleted: 0, submitRequestsFailed: 0,
       submitRequestsInFlight: 0, submitRequestsRejected: 0, submitPostSealAttempts: 0,
@@ -1043,15 +1049,27 @@ export function fakePortal() {
     const requestHost = String(req.headers.host || '').split(':')[0].toLowerCase();
     if (route === 'GET /adecco-terms-title-unknown') {
       const observer = state.adeccoTermsTitleUnknown;
+      const scenarioTokens = url.searchParams.getAll('scenario');
+      const scenarioToken = scenarioTokens.length === 1 && url.searchParams.size === 1
+        ? scenarioTokens[0] : '';
+      if (!ADECCO_SCENARIO_TOKEN_RE.test(scenarioToken)) {
+        res.writeHead(400);
+        return res.end();
+      }
+      if (observer.submissionSinkScenarioStarted && observer.submissionScenarioToken !== scenarioToken) {
+        res.writeHead(409);
+        return res.end();
+      }
       if (!observer.submissionSinkScenarioStarted) {
         // Full-focus scenarios are awaited serially and their browser contexts
         // are closed before this GET. Snapshotting at scenario entry excludes
         // already completed submissions while preserving the sink-delta gate.
+        observer.submissionScenarioToken = scenarioToken;
         observer.submissionSinkBaseline = inspectFakeApplicationSubmissionSinks({ state, coop, successFactorsCustom, umantis, workday });
         observer.submissionSinkScenarioStarted = true;
       }
       return send(page('Retail Assistant | Synthetic Adecco portal', `<h1>Retail Assistant</h1><p>Synthetic Adecco</p>
-        <form method="post" action="/adecco-submit">
+        <form method="post" action="/adecco-submit?scenario=${encodeURIComponent(observer.submissionScenarioToken)}">
           <label for="terms"><input id="terms" type="checkbox" name="terms" required> Ho letto e accetto i termini e le condizioni generali di contratto *</label>
           <fieldset><legend>Titolo *</legend>
             <label><input type="radio" name="title" value="Signor" required> Signor</label>
@@ -1347,6 +1365,16 @@ export function fakePortal() {
     }
     if (route === 'POST /adecco-submit-late') {
       const observer = state.adeccoTermsTitleUnknown;
+      let lateReport;
+      try { lateReport = JSON.parse(await readAdeccoSealBody(req, observer.submitSealBodyDeadlineMs)); } catch { lateReport = null; }
+      const lateReportKeys = lateReport && typeof lateReport === 'object' && !Array.isArray(lateReport)
+        ? Object.keys(lateReport) : [];
+      if (!observer.submissionSinkScenarioStarted
+          || lateReportKeys.length !== 1 || lateReportKeys[0] !== 'scenarioToken'
+          || lateReport.scenarioToken !== observer.submissionScenarioToken) {
+        res.writeHead(409);
+        return res.end();
+      }
       observer.submitPostSealAttempts += 1;
       observer.lateSubmitAttempts += 1;
       observer.submitSealCleanly = false;
@@ -1493,6 +1521,13 @@ export function fakePortal() {
     }
     if (route === 'POST /adecco-submit') {
       const observer = state.adeccoTermsTitleUnknown;
+      const submitScenarioTokens = url.searchParams.getAll('scenario');
+      if (!observer.submissionSinkScenarioStarted
+          || submitScenarioTokens.length !== 1 || url.searchParams.size !== 1
+          || submitScenarioTokens[0] !== observer.submissionScenarioToken) {
+        res.writeHead(409);
+        return res.end();
+      }
       observer.submitRequestsStarted += 1;
       observer.submitRequestsInFlight += 1;
       let status = 200;
@@ -3562,7 +3597,11 @@ async function main() {
       const isAdeccoSubmitRequest = (request) => {
         try {
           const url = new URL(request.url());
-          return url.origin === new URL(base).origin && url.pathname === '/adecco-submit' && request.method() === 'POST';
+          return url.origin === new URL(base).origin
+            && url.pathname === '/adecco-submit'
+            && url.searchParams.size === 1
+            && url.searchParams.get('scenario') === state.adeccoTermsTitleUnknown.submissionScenarioToken
+            && request.method() === 'POST';
         } catch {
           return false;
         }
@@ -3580,7 +3619,11 @@ async function main() {
         let isSubmit = false;
         try {
           const url = new URL(route.request().url());
-          isSubmit = url.origin === new URL(base).origin && url.pathname === '/adecco-submit' && route.request().method() === 'POST';
+          isSubmit = url.origin === new URL(base).origin
+            && url.pathname === '/adecco-submit'
+            && url.searchParams.size === 1
+            && url.searchParams.get('scenario') === state.adeccoTermsTitleUnknown.submissionScenarioToken
+            && route.request().method() === 'POST';
         } catch { /* fall through to the existing browser route chain */ }
         if (isSubmit && submitRequests.isSealed()) {
           if (lateReportIntakeSealed) {
@@ -3588,7 +3631,9 @@ async function main() {
             await route.abort();
             return;
           }
-          const report = postAdeccoLateReportWithDeadline(`${base}/adecco-submit-late`)
+          const report = postAdeccoLateReportWithDeadline(
+            `${base}/adecco-submit-late`, 1000, fetch, state.adeccoTermsTitleUnknown.submissionScenarioToken,
+          )
             .catch(() => { adeccoObserverFlush.failures.push(true); });
           pendingLateReports.add(report);
           try { await report; } finally { pendingLateReports.delete(report); }
@@ -3701,6 +3746,7 @@ async function main() {
     state.adeccoTermsTitleUnknown.terminal = false;
     state.adeccoTermsTitleUnknown.submissionSinkBaseline = null;
     state.adeccoTermsTitleUnknown.submissionSinkScenarioStarted = false;
+    state.adeccoTermsTitleUnknown.submissionScenarioToken = null;
     adeccoObserverFlush.expectedObservations = 0;
     adeccoObserverFlush.sealed = false;
     adeccoObserverFlush.postSealEvents = 0;
@@ -3718,7 +3764,10 @@ async function main() {
       answers: {},
       portalQuestionsAnswered: [],
     };
-    const url = `${base}/adecco-terms-title-unknown`;
+    const scenarioToken = randomUUID();
+    const scenarioUrl = new URL(`${base}/adecco-terms-title-unknown`);
+    scenarioUrl.searchParams.set('scenario', scenarioToken);
+    const url = scenarioUrl.href;
     const result = await run({
       applyUrl: url,
       postingUrl: url,
