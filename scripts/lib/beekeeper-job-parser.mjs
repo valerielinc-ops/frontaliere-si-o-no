@@ -41,6 +41,7 @@ export const BEEKEEPER_COMPANY_NAME = 'Beekeeper';
 export const BEEKEEPER_COMPANY_DOMAIN = 'beekeeper.io';
 
 const FEED_URL = 'https://job.lumapps.com/jobs.json';
+const JSON_FEED_VERSION = 'https://jsonfeed.org/version/1.1';
 
 const SECTOR = 'Tecnologia / Software';
 
@@ -123,7 +124,13 @@ async function fetchJobFeed() {
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    return Array.isArray(data?.items) ? data.items : [];
+    if (!data || typeof data !== 'object' || data.version !== JSON_FEED_VERSION) {
+      throw new Error(`Beekeeper JSON Feed response must declare version ${JSON_FEED_VERSION}`);
+    }
+    if (!Array.isArray(data.items)) {
+      throw new Error('Beekeeper JSON Feed response is missing its required items array');
+    }
+    return data.items;
   } finally {
     clearTimeout(timer);
   }
@@ -226,9 +233,8 @@ export async function fetchAllBeekeeperJobs() {
   console.log(`   Source: ${FEED_URL}\n`);
 
   const items = await fetchJobFeed();
-  if (!items || items.length === 0) {
-    console.warn('⚠️ No job feed items returned.');
-    return [];
+  if (items.length === 0) {
+    return markAuthoritativeEmptySnapshot([], `${FEED_URL} returned a valid JSON Feed with items=[]`);
   }
 
   // A row with an unknown country could be Swiss. Validate the entire source

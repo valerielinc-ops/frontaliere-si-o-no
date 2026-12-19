@@ -21,7 +21,11 @@ import {
 import { slugify, stripHtml, fetchHtml } from './crawler-template.mjs';
 import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
 import { classifyCountryValue } from './prospector/country-inventory.mjs';
-import { normalizeSwissCantonCode } from './target-swiss-locations.mjs';
+import {
+  isCantonOnlyLabel,
+  isKnownSwissMunicipalityInCanton,
+  normalizeSwissCantonCode,
+} from './target-swiss-locations.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { extractMicrodataDescription, extractJobPostingField } from './jobposting-jsonld.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
@@ -439,14 +443,8 @@ async function fetchJobListings() {
         throw new Error(`Implenia jobs API row ${id} has no workplace location evidence`);
       }
       const swissCandidate = locationCandidates.find((candidate) => candidate.location
-        && resolveSourceBackedSwissGeography({
-          location: candidate.location,
-          addressLocality: candidate.location,
-          addressRegion: candidate.addressRegion,
-          postalCode: candidate.postalCode,
-          streetAddress: candidate.streetAddress,
-          addressCountry: candidate.addressCountry,
-        }));
+        && !candidate.unresolvedCountryCollision
+        && resolveImpleniaSourceGeography(candidate));
       if (!swissCandidate) {
         throw new Error(
           `Implenia jobs API row ${id} has no verified Swiss location despite the jobLocationCountry=Schweiz facet; `
@@ -462,6 +460,7 @@ async function fetchJobListings() {
         title,
         url,
         location,
+        sourceLocality: swissCandidate.sourceLocality,
         addressRegion,
         addressCountry, // Explicit source evidence wins; the Schweiz facet fills only an absent country.
         postalCode,
@@ -566,6 +565,24 @@ function structuredRegion(source) {
   return values.map((value) => normalizeSwissCantonCode(value)).find(Boolean) || '';
 }
 
+function isAmbiguousCountryCantonCode(value) {
+  const token = normalizeSpace(value);
+  return /^[A-Z]{2}$/i.test(token)
+    && classifyCountryValue(token) === 'foreign'
+    && Boolean(normalizeSwissCantonCode(token));
+}
+
+function hasAmbiguousStructuredRegion(source) {
+  if (!source || typeof source !== 'object' || Array.isArray(source)) return false;
+  const values = REGION_FIELDS.flatMap((field) => countryValues(source[field]));
+  for (const container of [source.jobLocation, source.jobLocationShort, source.address, source.location]) {
+    if (container && typeof container === 'object') {
+      values.push(...REGION_FIELDS.flatMap((field) => countryValues(container[field])));
+    }
+  }
+  return values.some(isAmbiguousCountryCantonCode);
+}
+
 function textCountryEvidence(raw) {
   return String(raw || '')
     .split(/[,|;/()]+/)
@@ -619,25 +636,88 @@ function locationEntryText(entry) {
   return entry;
 }
 
-function parseLocationCandidates(jobLocationShort, row = {}) {
-  const entries = Array.isArray(jobLocationShort) ? jobLocationShort : [jobLocationShort];
-  return entries.map((entry) => parseLocation(entry, row));
+function structuredSourceLocality(source) {
+  if (!source || typeof source !== 'object' || Array.isArray(source)) return '';
+  const jobLocation = source.jobLocation && typeof source.jobLocation === 'object'
+    ? source.jobLocation
+    : source.jobLocationShort && typeof source.jobLocationShort === 'object'
+      ? source.jobLocationShort
+      : null;
+  const values = [
+    source.addressLocality,
+    source.city,
+    jobLocation?.addressLocality,
+    jobLocation?.city,
+    source.address?.addressLocality,
+    source.address?.city,
+  ];
+  const value = values.find((candidate) => typeof candidate === 'string' && candidate.trim());
+  return value ? normalizeSpace(value) : '';
 }
 
-function parseLocation(entry, row = {}) {
+function sourceLocalityFor(entry, row, location, allowRowCountryEvidence) {
+  const explicitLocality = structuredSourceLocality(entry)
+    || (allowRowCountryEvidence ? structuredSourceLocality(row) : '');
+  const sourceLocalityEvidence = explicitLocality || location;
+  // Preserve a canton-only label for contradiction checks, but do not
+  // promote it to the structured city/locality field.
+  const sourceLocality = isCantonOnlyLabel(sourceLocalityEvidence) ? '' : sourceLocalityEvidence;
+  return { sourceLocality, sourceLocalityEvidence };
+}
+
+function sourcePlaceMatchesCanton(value, canton) {
+  if (!value) return true;
+  if (isCantonOnlyLabel(value)) {
+    return normalizeSwissCantonCode(value) === normalizeSwissCantonCode(canton);
+  }
+  return isKnownSwissMunicipalityInCanton(value, canton, { allowOfficialLocality: true });
+}
+
+function resolveImpleniaSourceGeography(source) {
+  // Resolve from the workplace string and its structured region first. The
+  // locality must not choose the canton that will later be used to validate
+  // that same locality.
+  const geography = resolveSourceBackedSwissGeography({
+    location: source.location,
+    addressRegion: source.addressRegion,
+    postalCode: source.postalCode,
+    streetAddress: source.streetAddress,
+    addressCountry: source.addressCountry,
+  });
+  if (!geography) return null;
+  return sourcePlaceMatchesCanton(source.location, geography.canton)
+    && sourcePlaceMatchesCanton(source.sourceLocalityEvidence, geography.canton)
+    ? geography
+    : null;
+}
+
+function parseLocationCandidates(jobLocationShort, row = {}) {
+  const entries = Array.isArray(jobLocationShort) ? jobLocationShort : [jobLocationShort];
+  return entries.map((entry) => parseLocation(entry, row, { allowRowCountryEvidence: entries.length <= 1 }));
+}
+
+function parseLocation(entry, row = {}, { allowRowCountryEvidence = true } = {}) {
   const raw = normalizeSpace(stripHtml(String(locationEntryText(entry) || '')));
-  const sourceCountryEvidence = [
-    ...structuredCountryEvidence(row),
-    ...structuredCountryEvidence(entry),
-    ...textCountryEvidence(raw),
-  ];
+  const rowCountryEvidence = structuredCountryEvidence(row);
+  const entryCountryEvidence = [...structuredCountryEvidence(entry), ...textCountryEvidence(raw)];
+  const sourceCountryEvidence = [...rowCountryEvidence, ...entryCountryEvidence];
+  const hasExplicitSwissCountry = entryCountryEvidence.some((item) => item.classification === 'CH')
+    || (allowRowCountryEvidence && rowCountryEvidence.some((item) => item.classification === 'CH'));
+  const hasAmbiguousCountryCantonCode = entryCountryEvidence.some(
+    (item) => item.classification === 'ambiguous-canton-country',
+  ) || hasAmbiguousStructuredRegion(entry)
+    || (allowRowCountryEvidence && hasAmbiguousStructuredRegion(row));
+  const unresolvedCountryCollision = hasAmbiguousCountryCantonCode && !hasExplicitSwissCountry;
   const segments = raw.split(/[,|;/]+/).map((segment) => normalizeSpace(segment)).filter(Boolean);
   const textRegion = segments.map((segment) => normalizeSwissCantonCode(segment)).find(Boolean) || '';
-  const addressRegion = structuredRegion(entry) || structuredRegion(row) || textRegion;
+  const addressRegion = unresolvedCountryCollision
+    ? ''
+    : structuredRegion(entry) || (allowRowCountryEvidence ? structuredRegion(row) : '') || textRegion;
   const addressCountry = countryForGeography(sourceCountryEvidence);
   if (!raw || /^CHE,?\s*$/i.test(raw)) {
     return {
-      location: '', postalCode: '', streetAddress: '', addressRegion, addressCountry, sourceCountryEvidence,
+      location: '', postalCode: '', streetAddress: '', addressRegion, addressCountry,
+      sourceLocality: '', sourceLocalityEvidence: '', sourceCountryEvidence, unresolvedCountryCollision,
     };
   }
 
@@ -656,13 +736,16 @@ function parseLocation(entry, row = {}) {
       && !/^[A-Z]{2}$/.test(s)
       && !/^\d{4}$/.test(s)) || '';
     if (city) {
+      const locality = sourceLocalityFor(entry, row, city, allowRowCountryEvidence);
       return {
         location: city,
+        ...locality,
         postalCode: plz,
         streetAddress: '',
         addressRegion,
         addressCountry,
         sourceCountryEvidence,
+        unresolvedCountryCollision,
       };
     }
   }
@@ -673,25 +756,32 @@ function parseLocation(entry, row = {}) {
   const inline = raw.match(/(?:^|\s)(\d{4})\s+([^\d].*?)\s*$/);
   if (inline) {
     const streetAddress = normalizeSpace(raw.slice(0, inline.index));
+    const location = normalizeSpace(inline[2]);
+    const locality = sourceLocalityFor(entry, row, location, allowRowCountryEvidence);
     return {
-      location: normalizeSpace(inline[2]),
+      location,
+      ...locality,
       postalCode: inline[1],
       streetAddress,
       addressRegion,
       addressCountry,
       sourceCountryEvidence,
+      unresolvedCountryCollision,
     };
   }
 
   // Bare 4-digit postal code anywhere, city unknown → keep raw as location.
   const plzOnly = raw.match(/(?:^|\s)(\d{4})(?:\s|$)/);
+  const locality = sourceLocalityFor(entry, row, raw, allowRowCountryEvidence);
   return {
     location: raw,
+    ...locality,
     postalCode: plzOnly ? plzOnly[1] : '',
     streetAddress: '',
     addressRegion,
     addressCountry,
     sourceCountryEvidence,
+    unresolvedCountryCollision,
   };
 }
 
@@ -771,13 +861,7 @@ export async function fetchAllImpleniaJobs() {
     const matchKey = impleniaJobMatchKey(publicUrl);
     if (!matchKey) throw new Error(`Implenia row ${listing.jobReqId} has no stable detail URL`);
 
-    const geography = resolveSourceBackedSwissGeography({
-      location: listing.location,
-      addressLocality: listing.location,
-      addressRegion: listing.addressRegion,
-      postalCode: listing.postalCode,
-      addressCountry: listing.addressCountry,
-    });
+    const geography = resolveImpleniaSourceGeography(listing);
     if (!geography) {
       throw new Error(
         `Implenia row ${listing.jobReqId} has no resolvable Swiss workplace evidence matching `
@@ -828,7 +912,7 @@ export async function fetchAllImpleniaJobs() {
       crawledAt: new Date().toISOString(),
 
       // ── Recommended fields ──
-      addressLocality: location,
+      addressLocality: listing.sourceLocality,
       postalCode,
       streetAddress,
       addressRegion,
