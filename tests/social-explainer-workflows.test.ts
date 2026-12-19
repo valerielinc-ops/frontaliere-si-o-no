@@ -7,6 +7,7 @@ import YAML from 'yaml';
 
 import { PLAIN_WORD_RC_KEYS, RC_TO_ENV } from '../scripts/load-rc-env.mjs';
 import { queuePathFor } from '../scripts/lib/social-publish-queue.mjs';
+import { ALARM_TITLE } from '../scripts/lib/social-explainer-run.mjs';
 import {
   DEFAULT_SOCIAL_EXPLAINER_MODE,
   DEFAULT_SOCIAL_STORY_MODE,
@@ -285,6 +286,28 @@ describe('social-explainer-video.yml', () => {
     const fail = step('social-explainer-video.yml', /Fail the run/);
     expect(fail.if).toContain("steps.build.outcome == 'failure'");
     expect(indexOfStep('social-explainer-video.yml', fail)).toBeGreaterThan(indexOfStep('social-explainer-video.yml', commit));
+  });
+
+  it('gives gh a token in the build step, where the alarm is raised and resolved', () => {
+    // run 50465061170: without it gh refused, the lookup was "unreliable" and no issue was opened
+    const build = step('social-explainer-video.yml', /Build the videos/);
+    expect(build.env?.GH_TOKEN).toBe('${{ secrets.GITHUB_TOKEN }}');
+  });
+
+  it('raises the same alarm when a live run fails outside the build step', () => {
+    const alarm = step('social-explainer-video.yml', /Raise the alarm when the run failed outside the build/);
+    expect(alarm.if).toContain('failure()');
+    expect(alarm.if).toContain("env.SOCIAL_EXPLAINER_LIVE == 'true'");
+    // the build step already raised it, with the failed checks: never twice for one run
+    expect(alarm.if).toContain("steps.build.outcome != 'failure'");
+    expect(alarm['continue-on-error']).toBe(true);
+    expect(alarm.env?.GH_TOKEN).toBe('${{ secrets.GITHUB_TOKEN }}');
+    // the stable title of the build step's alarm, so the two land on ONE issue
+    expect(alarm.run).toContain(`--title "${ALARM_TITLE}"`);
+    expect(alarm.run).toContain('--exact-title');
+    expect(alarm.run).toContain('scripts/lib/github-issue-creator.mjs');
+    // last step, after the commit of the queue: a lost push is covered too
+    expect(indexOfStep('social-explainer-video.yml', alarm)).toBe(all.length - 1);
   });
 
   it('commits both queues in one commit, with credentials loaded before the push', () => {

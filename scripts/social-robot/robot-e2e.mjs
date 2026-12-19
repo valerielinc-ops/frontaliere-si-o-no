@@ -171,6 +171,8 @@ function tiktokPage({
   lateUnknownOverlay = false,
   unsavedDraft = false,
   prefilledCaption = 'video',
+  // TikTok Studio 2026-12: an upload card (no progressbar role) and the file name written into the caption WHILE the file travels
+  studioUpload = false,
   visibility = 'Tutti',
   username = 'frontaliereticino',
   music = false,
@@ -225,7 +227,9 @@ function tiktokPage({
 <main>
   ${captcha ? '<div id="captcha-verify-container"><p>Drag the slider to fit the puzzle</p></div>' : ''}
   <div id="upload"><input id="file" type="file" accept="${accept}"><p>Select a video to upload</p></div>
-  <div id="processing" data-e2e="upload-progress" role="progressbar" hidden>Processing video…</div>
+  ${studioUpload
+    ? '<div data-e2e="upload_status_container" id="upload-card" hidden><span>video.mp4</span><div id="upload-status" class="info-status info"><span data-icon="CloudUpload"></span><span id="upload-text">40%</span></div></div>'
+    : '<div id="processing" data-e2e="upload-progress" role="progressbar" hidden>Processing video…</div>'}
   <div id="editor" hidden>
     <div data-e2e="caption_container"><div class="public-DraftEditor-content" contenteditable="true" role="combobox" id="caption"></div><div id="hashtag-suggestions" role="listbox" hidden><div role="option">different-suggestion</div></div></div>
     <div data-e2e="video_visibility_container"><span>Who can view this post</span><button id="visibility" type="button" role="combobox"><span id="visibility-value">${visibility}</span></button><div id="visibility-options" role="listbox" hidden><div role="option">Tutti</div><div role="option">Amici</div><div role="option">Solo io</div></div></div>
@@ -291,7 +295,18 @@ $('tour-action')?.addEventListener('click', () => {
 });
 $('file').onchange = () => {
   count = $('file').files.length;
-  $('processing').hidden = false;
+  if (${studioUpload}) {
+    $('upload-card').hidden = false;
+    // the file name lands in front of whatever the caption holds, while the file is still uploading
+    setTimeout(() => { $('caption').innerText = 'video' + $('caption').innerText; }, 900);
+    setTimeout(() => {
+      $('upload-status').className = 'info-status success';
+      $('upload-status').innerHTML = '<span data-icon="CheckCircleFill"></span><span>Caricato</span>';
+      $('post').disabled = false;
+    }, 1500);
+  } else {
+    $('processing').hidden = false;
+  }
   setTimeout(() => {
     $('editor').hidden = false;
     $('caption').innerText = ${JSON.stringify(prefilledCaption)};
@@ -299,7 +314,7 @@ $('file').onchange = () => {
     if (${guidedTour}) $('react-joyride-portal').hidden = false;
     if (${unknownOverlay}) $('unknown-overlay').hidden = false;
   }, 400);
-  setTimeout(() => { $('processing').hidden = true; $('post').disabled = false; }, 1200);
+  if (!${studioUpload}) setTimeout(() => { $('processing').hidden = true; $('post').disabled = false; }, 1200);
 };
 $('caption').addEventListener('input', () => {
   const text = $('caption').innerText;
@@ -395,6 +410,7 @@ function fakePlatforms() {
       case '/ig-logged-out/': return send(302, '', 'text/plain', { location: '/accounts/login/' });
       case '/accounts/login/': return send(200, instagramLogin());
       case '/tiktokstudio/upload': return send(200, tiktokPage());
+      case '/tt-studio-upload/tiktokstudio/upload': return send(200, tiktokPage({ studioUpload: true, prefilledCaption: '' }));
       case '/tt-shell-retry/tiktokstudio/upload': {
         if (shellRetryPending) {
           shellRetryPending = false;
@@ -607,6 +623,11 @@ async function main() {
     r = await run('tiktok', `${base}/tt-shell-retry/tiktokstudio/upload`, { dryRun: true, label: 'tt-shell-retry' });
     check(r.result?.status === 'dry-run', `an SSR-only upload shell is recovered with one bounded reload (${r.error?.message || 'ok'})`);
     check(state.ttPosts.length === 0, 'the shell-retry dry run posts nothing');
+
+    r = await run('tiktok', `${base}/tt-studio-upload/tiktokstudio/upload`, { dryRun: true, label: 'tt-studio-upload' });
+    check(r.result?.status === 'dry-run', `the caption is written after the upload card says uploaded (${r.error?.message || 'ok'})`);
+    check(normalized(await tab.locator('#caption').innerText()) === normalized(CAPTION), 'the file name TikTok writes during the upload is not left in front of the caption');
+    check(state.ttPosts.length === 0, 'the upload-card dry run posts nothing');
 
     r = await run('tiktok', `${base}/tt-private/tiktokstudio/upload`, { dryRun: true, label: 'tt-private' });
     check(r.result?.status === 'dry-run', `a remembered private audience is switched to public before publishing (${r.error?.message || 'ok'})`);

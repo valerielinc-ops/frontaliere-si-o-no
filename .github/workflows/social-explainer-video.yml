@@ -205,6 +205,10 @@ jobs:
         env:
           CODEX_AUTH_BROKER_SOCKET: ${{ steps.setup_claude_haiku_fallback.outputs.codex_auth_broker_socket }}
           OUT_DIR: ${{ runner.temp }}/social-explainer
+          # The alarm (createAlarm → github-issue-creator → gh) runs inside this step:
+          # without a token gh refuses, the open-issue lookup is "unreliable" and the
+          # issue is never opened (run 50465061170) nor closed on recovery.
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           ARGS=("--out=$OUT_DIR")
@@ -299,3 +303,23 @@ jobs:
         run: |
           echo "::error::At least one explainer video was not built (see the build step). The recovery pass retries it."
           exit 1
+
+      # The build step raises the alarm itself, with the contents and the failed
+      # checks. A live run that breaks ANYWHERE ELSE (kit or ffmpeg install, the jobs
+      # dataset, the queue commit and push) never reaches that code, or reaches it
+      # and then loses the queue entries: same stable title, so one issue, deduplicated.
+      - name: Raise the alarm when the run failed outside the build
+        if: failure() && env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_LIVE == 'true' && steps.build.outcome != 'failure'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node scripts/lib/github-issue-creator.mjs \
+            --title "Robot social: video explainer non generato" \
+            --exact-title \
+            --description "Il giro dei video explainer si è fermato fuori dalla costruzione dei video (preparazione del kit, dataset delle offerte o commit della coda): un contenuto può essere rimasto senza video o senza voce in coda. Il passaggio di recupero riprova da solo. **Run:** $RUN_URL" \
+            --priority 2 \
+            --label Bug \
+            --workflow "Social Explainer Video"

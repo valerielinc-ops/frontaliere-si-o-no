@@ -245,6 +245,53 @@ describe('grafie reali di Whisper: decimale spezzato ed elisione senza apostrofo
   });
 });
 
+describe('«comma» di legge sentito come virgola: «articolo 1, comma 175» → «articolo 1,175»', () => {
+  const at = (text: string) => text.split(' ').map((w, i) => ({ text: w, start: i * 0.5, end: i * 0.5 + 0.4 }));
+  const run = (say: string, heard: string) => checkSpokenNumbers({ words: at(say), transcript: at(heard) } as any);
+  const say = "Vale per i redditi richiamati dall'articolo 1, comma 175, della legge 147/2013.";
+
+  it('«1,175» ritrova entrambi i numeri; con «comma» sentito come parola resta come prima', async () => {
+    for (const heard of ["Vale per i redditi richiamati dall'articolo 1,175, della legge 147/2013.", "Vale per i redditi richiamati dall'articolo 1,175 della legge 147/2013.", "Vale per i redditi richiamati dall'articolo 1, 175, della legge 147/2013.",
+      "Vale per i redditi richiamati dall'articolo 1 comma 175, della legge 147/2013.", "Vale per i redditi richiamati dall'articolo uno comma centosettantacinque, della legge 147/2013."]) {
+      const r = await run(say, heard);
+      expect(r.ok, `${heard} → ${r.detail}`).toBe(true);
+    }
+    expect((await run('Vedi art. 1, comma 175 della legge.', 'Vedi art. 1,175 della legge.')).ok).toBe(true);
+    expect((await run('Vedi articolo 1 comma 175 della legge.', 'Vedi articolo 1,175 della legge.')).ok).toBe(true);
+  });
+
+  it('il «comma» sentito come virgola non fa passare un numero diverso', async () => {
+    const r = await run(say, "Vale per i redditi richiamati dall'articolo 1,176, della legge 147/2013.");
+    expect(r.ok).toBe(false);
+    expect((await run(say, "Vale per i redditi richiamati dall'articolo 2,175, della legge 147/2013.")).ok).toBe(false);
+  });
+
+  it('un decimale vero «1,1%» sentito «1,175» NON è ritrovato', async () => {
+    expect((await run("poi vale l'1,1% dell'oro", "poi vale l'1,175% dell'oro")).ok).toBe(false);
+    expect((await run("poi vale l'1,1% dell'oro", 'poi vale 1,175 dell\'oro')).ok).toBe(false);
+  });
+
+  it('«1» e «175» lontani, senza «comma», sentiti «1,175»: non valgono', async () => {
+    const r = await run('Il 1 gennaio arrivano 175 domande.', 'Il 1,175 gennaio arrivano domande.');
+    expect(r.ok).toBe(false);
+    const r2 = await run('Il 1 gennaio arrivano 175 domande.', 'Il 1,175 domande.');
+    expect(r2.ok).toBe(false);
+    // numeri adiacenti ma senza «comma»: «1, 175» nel copione è un elenco, non un riferimento di legge
+    expect((await run('Servono 1, 175 euro.', 'Servono 1,175 euro.')).ok).toBe(false);
+  });
+
+  it('numberMentions: coppia solo nel copione e solo con «comma» in mezzo', () => {
+    const exp = numberMentions(['articolo', '1,', 'comma', '175,', 'della']);
+    expect(exp.map((m: any) => m.comma?.role)).toEqual(['first', 'second']);
+    expect(numberMentions(['il', '1', 'e', '175']).map((m: any) => m.comma)).toEqual([undefined, undefined]);
+    const heard = numberMentions(['articolo', '1,175'], { heard: true });
+    // il decimale resta com'è e nessun numero in più compare nell'elenco: la coppia sta sul sentito
+    expect(heard.map((m: any) => m.values)).toEqual([['1.175', '1175']]);
+    expect((heard[0] as any).commaPair).toEqual({ first: ['1'], second: ['175'] });
+    expect(vals('1,1', true)).toEqual(['1.1']);
+  });
+});
+
 describe('«sei» e «uno»: numero atteso dal copione, mai inventato dalle parole', () => {
   const run = (say: string, ...heard: string[]) => checkSpokenNumbers({ words: words(say), transcript: tr(...heard) });
   it('1) il copione ha 6 o 1 e la trascrizione dice «sei»/«uno»: ritrovato in quella posizione', async () => {

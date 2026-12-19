@@ -89,18 +89,20 @@ function completeElement(html, selector) {
   return element?.complete ? element.inner : null;
 }
 
-const EMPTY_BOARD_NOTICE_RE = /^<div>\s*Zurzeit sind keine Vakanzen verfügbar\.\s*<\/div>$/;
-
 function isEmptyPfisterBoard(html) {
   const body = visibleSnapshotHtml(html);
   const form = completeElement(body, BOARD_FORM_ACTION);
   if (!form || !/<option\s+value=["']pfister["']/i.test(form)
     || !/<option\s+value=["']service["']/i.test(form)
     || /(?:href\s*=\s*["']?[^"'\s>]*\/pub\/|<td\b[^>]*\bclass=["']position["'])/i.test(body)) return false;
-  const result = completeElement(form, 'id=["\']resultLenght["\']')?.trim();
-  // The tenant renders either nothing or its own single "no vacancies" notice
-  // (live 2026-12-19). Nothing else may sit in the result container.
-  return result === '' || EMPTY_BOARD_NOTICE_RE.test(result ?? '');
+  const result = completeElement(form, 'id=["\']resultLenght["\']');
+  if (result === null) return false;
+
+  // Refline now renders an explicit zero message in this field instead of
+  // leaving it empty. Keep the evidence exact and tenant-scoped; a missing or
+  // changed count remains ambiguous and cannot authorize retiring jobs.
+  const resultText = htmlToText(result).replace(/\s+/g, ' ').trim();
+  return resultText === '' || /^Zurzeit sind keine Vakanzen verfügbar\.?$/i.test(resultText);
 }
 
 async function fetchSnapshotEvidence(url, accept, timeoutMs) {
