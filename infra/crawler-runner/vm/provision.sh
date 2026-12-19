@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Crea le risorse GCP della VM crawler (una tantum; registro di cio' che esiste). Solo creazioni:
-# nessuna risorsa esistente viene modificata o cancellata. Richiede un gcloud con poteri sul progetto.
+# Crea le risorse GCP della VM crawler e allinea il tipo della VM esistente se spenta.
+# Richiede un gcloud con poteri sul progetto.
 #   CLOUDSDK_CONFIG=... infra/crawler-runner/vm/provision.sh
 # Gli Scheduler nascono IN PAUSA: li accende il proprietario con `gcloud scheduler jobs resume`.
 set -euo pipefail
@@ -13,6 +13,21 @@ RUNNER_SA="crawler-runner@$P.iam.gserviceaccount.com"
 STARTER_SA="crawler-vm-starter@$P.iam.gserviceaccount.com"
 ROLE=crawlerVmStarter
 
+# La ricerca deve riuscire: un errore di accesso non equivale a una VM assente.
+instance="$(gcloud compute instances list --project=$P --zones=$Z --filter="name=$VM" --format=json)"
+instance="$(jq -c --arg name "$VM" '.[] | select(.name == $name)' <<< "$instance")"
+if [[ -n "$instance" ]]; then
+  machine_type="$(jq -er '.machineType | split("/") | last' <<< "$instance")"
+  if [[ "$machine_type" != e2-highmem-8 ]]; then
+    status="$(jq -er .status <<< "$instance")"
+    if [[ "$status" != TERMINATED ]]; then
+      printf 'Impossibile migrare %s da %s a e2-highmem-8: stato %s, richiesto TERMINATED.\n' "$VM" "$machine_type" "$status" >&2
+      exit 1
+    fi
+    gcloud compute instances set-machine-type "$VM" --project=$P --zone=$Z --machine-type=e2-highmem-8
+  fi
+fi
+
 # 1. Service account che l'Scheduler usa per accendere la VM: SOLO compute.instances.start, SOLO su quell'istanza.
 #    Ruolo custom con un unico permesso, legato alla policy dell'ISTANZA (non del progetto): `instanceAdmin.v1`
 #    darebbe anche stop/delete/setMetadata/setServiceAccount, cioe' la presa del SA della VM.
@@ -22,16 +37,17 @@ gcloud iam roles describe $ROLE --project=$P >/dev/null 2>&1 \
   || gcloud iam roles create $ROLE --project=$P --title="Crawler VM starter" \
        --description="Solo compute.instances.start; si lega all'istanza crawler-vm" --permissions=compute.instances.start --stage=GA
 
-# 2. La VM: spot, STOP all'interruzione, e2-highmem-4 (32 GB: 3 gruppi da 7g a parallelismo 8), COS,
-#    disco balanced 50 GB, IP esterno effimero. Scelta motivata nel README (misure del 15-12).
-gcloud compute instances describe $VM --zone=$Z --project=$P >/dev/null 2>&1 || \
-gcloud compute instances create $VM --project=$P --zone=$Z \
-  --machine-type=e2-highmem-4 --provisioning-model=SPOT --instance-termination-action=STOP --maintenance-policy=TERMINATE \
-  --image-family=cos-stable --image-project=cos-cloud --boot-disk-size=50GB --boot-disk-type=pd-balanced \
-  --service-account="$RUNNER_SA" --scopes=cloud-platform \
-  --metadata=google-logging-enabled=true,block-project-ssh-keys=true \
-  --metadata-from-file=startup-script="$HERE/startup-script.sh" \
-  --labels=purpose=crawler-wave
+# 2. La VM: spot, STOP all'interruzione, e2-highmem-8 (64 GB: 5 gruppi da 9g con CAP 4), COS,
+#    disco balanced 50 GB, IP esterno effimero. Scelta motivata nel README.
+if [[ -z "$instance" ]]; then
+  gcloud compute instances create $VM --project=$P --zone=$Z \
+    --machine-type=e2-highmem-8 --provisioning-model=SPOT --instance-termination-action=STOP --maintenance-policy=TERMINATE \
+    --image-family=cos-stable --image-project=cos-cloud --boot-disk-size=50GB --boot-disk-type=pd-balanced \
+    --service-account="$RUNNER_SA" --scopes=cloud-platform \
+    --metadata=google-logging-enabled=true,block-project-ssh-keys=true \
+    --metadata-from-file=startup-script="$HERE/startup-script.sh" \
+    --labels=purpose=crawler-wave
+fi
 
 # 3. Il solo permesso di accensione, sull'istanza.
 gcloud compute instances add-iam-policy-binding $VM --zone=$Z --project=$P \

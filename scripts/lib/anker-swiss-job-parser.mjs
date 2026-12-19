@@ -50,49 +50,14 @@ function normalizeSpace(s = '') {
   return String(s || '').replace(/\s+/g, ' ').trim();
 }
 
-function hasAnkerSwissLocationEvidence(record = {}) {
-  const values = [
-    record?.location,
-    record?.addressLocality,
-    record?.addressRegion,
-    record?.addressCountry,
-    record?.country,
-    record?.postalCode,
-    record?.streetAddress,
-    ...(Array.isArray(record?.locationCandidates) ? record.locationCandidates : []),
-    ...(Array.isArray(record?.workplaceLabels) ? record.workplaceLabels : []),
-  ];
-  return values.some((value) => {
-    if (Array.isArray(value)) return value.some((entry) => hasAnkerSwissLocationEvidence(entry));
-    if (value && typeof value === 'object') return Object.values(value).some((entry) => (
-      String(entry || '').trim().length > 0
-    ));
-    return String(value || '').trim().length > 0;
-  });
-}
-
 /**
- * Anker's national board can publish a fully structured vacancy without a
- * workplace. Those rows are an intentional source filter: they cannot satisfy
- * the site's source-backed job geography contract, but they also must not make
- * an otherwise complete source snapshot look like parser drift. Require the
- * same absence of location evidence on the listing and detail response so a
- * detail-only extraction regression remains fail-closed.
+ * The board's Swiss filter may leak vacancies whose detail explicitly locates
+ * them abroad. Only that source-backed foreign geography is an accepted filter;
+ * a missing or unparseable workplace remains an incomplete snapshot.
  */
-export function isAnkerSwissExpectedDetailFilter({
-  reason,
-  row,
-  detail,
-  decision,
-  descriptionSufficient,
-} = {}) {
+export function isAnkerSwissExpectedDetailFilter({ reason, decision } = {}) {
   return reason === 'geography'
-    && !decision?.geography
-    && decision?.explicitlyForeign !== true
-    && detail?.hasStructuredVacancy === true
-    && descriptionSufficient === true
-    && !hasAnkerSwissLocationEvidence(row)
-    && !hasAnkerSwissLocationEvidence(detail);
+    && decision?.explicitlyForeign === true;
 }
 
 /* ── Company Matchers ──────────────────────────────────────── */
@@ -271,11 +236,55 @@ export function extractAnkerSwissDetailFields(html = '', pageUrl = '', opts = {}
 
 async function fetchJobListings() {
   const spec = loadSpec(ANKER_SWISS_KEY);
-  return runSpecInProduction(spec, {
+  const listings = await runSpecInProduction(spec, {
     hostDelayMs: ANKER_SWISS_HOST_DELAY_MS,
     detailExtractor: extractAnkerSwissDetailFields,
     isExpectedDetailFilter: isAnkerSwissExpectedDetailFilter,
   });
+  const detailDrop = listings?.detailDrop;
+  const expectedFilterCount = listings?.expectedFilterCount;
+  const expectedFilters = listings?.expectedFilters;
+  const expectedGeographyCount = expectedFilters?.source_geography;
+  const expectedTenantCount = expectedFilters?.tenant_scope;
+  const expectedNotFoundCount = expectedFilters?.detail_not_found;
+  const discoveredCount = listings?.discoveredCount;
+  // Thin but successfully read source bodies are an observed publication
+  // filter; reconcile their count without treating them as fetch failures.
+  const sourceBodyFloorFilteredCount = listings?.sourceBodyFloorFilteredCount;
+  if (!detailDrop
+    || !Number.isSafeInteger(detailDrop.dropped)
+    || detailDrop.dropped < 0
+    || detailDrop.dropped !== 0
+    || !Number.isSafeInteger(expectedFilterCount)
+    || expectedFilterCount < 0
+    || !Number.isSafeInteger(expectedGeographyCount)
+    || expectedGeographyCount < 0
+    || !Number.isSafeInteger(expectedTenantCount)
+    || expectedTenantCount < 0
+    || !Number.isSafeInteger(expectedNotFoundCount)
+    || expectedNotFoundCount < 0
+    || !Number.isSafeInteger(discoveredCount)
+    || discoveredCount < 0
+    || !Number.isSafeInteger(sourceBodyFloorFilteredCount)
+    || sourceBodyFloorFilteredCount < 0
+    || !expectedFilters
+    || expectedGeographyCount + expectedTenantCount + expectedNotFoundCount !== expectedFilterCount
+    || expectedTenantCount !== 0
+    || expectedNotFoundCount !== 0
+    || discoveredCount !== listings.length + expectedFilterCount + sourceBodyFloorFilteredCount) {
+    throw new Error(`Anker Swiss source snapshot is incomplete: ${JSON.stringify({
+      detailDrop,
+      expectedFilterCount,
+      expectedFilters,
+      expectedGeographyCount,
+      expectedTenantCount,
+      expectedNotFoundCount,
+      discoveredCount,
+      sourceBodyFloorFilteredCount,
+      outputCount: listings.length,
+    })}`);
+  }
+  return listings;
 }
 
 /**
@@ -298,17 +307,10 @@ export async function fetchAllAnkerSwissJobs() {
   console.log(`  📋 Listings found: ${listings.length}`);
 
   const jobs = [];
-  const skipped = {
-    missingTitle: 0,
-    missingGeography: 0,
-    missingDescription: 0,
-    missingUrl: 0,
-  };
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
     if (!title || title.length < 3) {
-      skipped.missingTitle++;
-      continue;
+      throw new Error(`Anker Swiss detail snapshot contains a vacancy without a valid title (${listing.url || '(missing URL)'})`);
     }
 
     // Structured address fields are authoritative when the prospector found
@@ -324,21 +326,18 @@ export async function fetchAllAnkerSwissJobs() {
     // Required structured-data geography must come from the vacancy source.
     // Missing, foreign or non-specific values are not replaced with an HQ.
     if (!geography) {
-      skipped.missingGeography++;
-      continue;
+      throw new Error(`Anker Swiss detail snapshot contains an unclassified location for "${title}" (${listing.url || '(missing URL)'})`);
     }
     const { location, canton } = geography;
     const descriptionHtml = listing.description || '';
     const descriptionText = stripHtml(descriptionHtml);
     if (!meetsSourceBodyFloor(descriptionText)) {
-      skipped.missingDescription++;
-      continue;
+      throw new Error(`Anker Swiss detail body is missing or incomplete for "${title}" (${listing.url || '(missing URL)'})`);
     }
     // The detail URL is the vacancy identity: falling back to the listing page
     // would give every posting the same `url`, `applyUrl` and `id` hash.
     if (!listing.url) {
-      skipped.missingUrl++;
-      continue;
+      throw new Error(`Anker Swiss vacancy "${title}" has no canonical detail URL`);
     }
     const publicUrl = listing.url;
     const employmentType = detectEmploymentType(listing.timeType || title);
@@ -397,11 +396,8 @@ export async function fetchAllAnkerSwissJobs() {
   }
 
   console.log(`  📍 Source-backed workplace rows: ${jobs.length}/${listings.length}`);
-  if (Object.values(skipped).some(Boolean)) {
-    console.warn(`  ⚠️ Skipped Anker listings: ${JSON.stringify(skipped)}`);
-  }
-  if (listings.length > 0 && jobs.length === 0) {
-    throw new Error(`Anker Swiss source returned ${listings.length} listings but no source-backed Swiss job was publishable`);
+  if (jobs.length !== listings.length) {
+    throw new Error(`Anker Swiss source returned ${listings.length} listings but only ${jobs.length} complete Swiss jobs`);
   }
   console.log(`\n📋 Total Anker Swiss Ticino AG jobs discovered: ${jobs.length}`);
   return copySpecFetchMetadata(jobs, listings || []);

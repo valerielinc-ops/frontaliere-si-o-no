@@ -220,6 +220,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs \
             --title "Border live-data degraded: stale wait-times or broken webcams" \
+            --exact-title \
             --description "## Border live-data watchdog tripped
 
           The 6-hourly watchdog (\`scripts/check-border-data-health.mjs\`) detected degraded live border data: a stale wait-time snapshot, an all-\`mock\` source fallback, and/or a broken Canton Ticino webcam.
@@ -250,6 +251,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs \
             --title "Border live-data degraded: stale wait-times or broken webcams" \
+            --exact-title \
             --workflow "${{ github.workflow }}" \
             --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             --resolve

@@ -21,6 +21,7 @@ import {
   DEFAULT_CONFIG,
   GA4_FRESHNESS_SIGNAL,
   ISSUE_TITLE,
+  SIGNALS,
   buildIssueBody,
   dateHourInZone,
   evaluateRevenueSignals,
@@ -182,6 +183,73 @@ describe('monitorDecision', () => {
     const hours = syntheticWeeks();
     for (const k of Object.keys(hours)) if (k < '2026092700') delete hours[k];
     expect(monitorDecision({ hours, currentHour: '2026092816' }).status).toBe('quiet');
+  });
+
+  it('recovers after 24 complete clean targets when low-volume slots are neutral', () => {
+    const hours = syntheticWeeks();
+    const currentHour = '2026092816';
+    let hasMeasuredSignal = false;
+    for (let back = 0; back < DEFAULT_CONFIG.recoveryRuns; back++) {
+      const runHour = shiftDateHour(currentHour, -back);
+      const evaluation = evaluateRevenueSignals({ hours, currentHour: runHour });
+      expect(evaluation.alarms).toEqual([]);
+      const signalChecks = evaluation.checks.filter((check) => SIGNALS[check.signal as keyof typeof SIGNALS]);
+      expect(signalChecks).toHaveLength(Object.keys(SIGNALS).length);
+      expect(signalChecks.every((check) => check.status === 'ok' || check.status === 'low_volume')).toBe(true);
+      hasMeasuredSignal ||= signalChecks.some((check) => check.status === 'ok');
+    }
+    expect(hasMeasuredSignal).toBe(true);
+    expect(monitorDecision({ hours, currentHour }).status).toBe('recovered');
+  });
+
+  it('does not treat a complete all-low-volume target as recovery evidence', () => {
+    const hours = syntheticWeeks();
+    const decision = monitorDecision({
+      hours,
+      currentHour: '2026092805',
+      config: { ...DEFAULT_CONFIG, recoveryRuns: 1 },
+    });
+    const signalChecks = decision.evaluation.checks.filter((check) => SIGNALS[check.signal as keyof typeof SIGNALS]);
+    expect(signalChecks).toHaveLength(Object.keys(SIGNALS).length);
+    expect(signalChecks.every((check) => check.status === 'low_volume')).toBe(true);
+    expect(decision.status).toBe('quiet');
+  });
+
+  it('keeps the revenue issue open when only one of the final 24 runs is measured', () => {
+    const hours = degrade(syntheticWeeks(), '2026092611', '2026092616', (c) => ({
+      ...c,
+      ad_consent_granted: 1,
+      ad_consent_denied: 0,
+    }));
+    const currentHour = '2026092814';
+
+    for (let back = 1; back < DEFAULT_CONFIG.recoveryRuns; back++) {
+      const runHour = shiftDateHour(currentHour, -back);
+      for (const signal of Object.values(SIGNALS)) {
+        const currentWindow = new Set(windowKeys(currentHour, DEFAULT_CONFIG[signal.window]));
+        const priorOnlyHours = windowKeys(runHour, DEFAULT_CONFIG[signal.window])
+          .filter((hour) => !currentWindow.has(hour));
+        for (const hour of priorOnlyHours) {
+          for (const week of DEFAULT_CONFIG.baselineWeeks.slice(0, 2)) {
+            delete hours[shiftDateHour(hour, -week * 168)];
+          }
+        }
+      }
+    }
+
+    const isMeasured = (evaluation: ReturnType<typeof evaluateRevenueSignals>) =>
+      evaluation.checks.some((check) => SIGNALS[check.signal as keyof typeof SIGNALS]
+        && (check.status === 'ok' || check.status === 'below_once'));
+    const isPending = (evaluation: ReturnType<typeof evaluateRevenueSignals>) =>
+      evaluation.checks.some((check) => check.status === 'pending' || check.status === 'incomplete');
+
+    expect(isMeasured(evaluateRevenueSignals({ hours, currentHour }))).toBe(true);
+    for (let back = 1; back < DEFAULT_CONFIG.recoveryRuns; back++) {
+      const evaluation = evaluateRevenueSignals({ hours, currentHour: shiftDateHour(currentHour, -back) });
+      expect(isMeasured(evaluation)).toBe(false);
+      expect(isPending(evaluation)).toBe(false);
+    }
+    expect(monitorDecision({ hours, currentHour }).status).toBe('watching');
   });
 });
 

@@ -372,6 +372,8 @@ async function fetchJobDetail(url) {
 async function fetchAllListingStubs() {
   const byUrl = new Map();
   let total = null;
+  let observedRows = 0;
+  let complete = false;
 
   for (let page = 0; page < MAX_PAGES; page++) {
     const offset = page * PAGE_SIZE;
@@ -388,25 +390,62 @@ async function fetchAllListingStubs() {
     }
 
     const legendMatch = html.match(/list-controls__text__legend[^>]*>([\s\S]{0,200}?)<\/div>/i);
-    if (legendMatch) {
-      const totalMatch = legendMatch[1].match(/of\s+(\d+)/i);
-      if (totalMatch) total = Number(totalMatch[1]);
+    if (!legendMatch) {
+      throw new Error(`Siemens listing page at offset=${offset} has no Avature result legend.`);
+    }
+    const legendText = normalizeSpace(stripHtml(legendMatch[1]));
+    const totalMatch = legendText.match(/\bof\s+([\d,]+)/i);
+    const zeroMatch = legendText.match(/\b0\s+results?\b/i);
+    const pageTotal = totalMatch ? Number(totalMatch[1].replaceAll(',', '')) : zeroMatch ? 0 : null;
+    if (pageTotal !== null && (!Number.isSafeInteger(pageTotal) || pageTotal < 0)) {
+      throw new Error(`Siemens Avature returned an invalid result total at offset=${offset}.`);
+    }
+    if (pageTotal !== null) {
+      if (total !== null && total !== pageTotal) {
+        throw new Error(`Siemens result total changed between pages (${total} → ${pageTotal}).`);
+      }
+      total = pageTotal;
+    } else if (total !== null) {
+      throw new Error(`Siemens Avature omitted its result total after advertising ${total} jobs.`);
     }
 
     const blocks = html.match(/<article class="article article--result[^"]*"[\s\S]*?<\/article>/gi) || [];
-    let added = 0;
-    for (const block of blocks) {
-      const stub = parseListingArticle(block);
-      if (!stub || byUrl.has(stub.url)) continue;
-      byUrl.set(stub.url, stub);
-      added++;
+    if (blocks.length > PAGE_SIZE) {
+      throw new Error(`Siemens returned ${blocks.length} rows for a ${PAGE_SIZE}-row page.`);
+    }
+    if (total !== null) {
+      const expectedPageSize = Math.min(PAGE_SIZE, total - observedRows);
+      if (expectedPageSize < 0 || blocks.length !== expectedPageSize) {
+        throw new Error(
+          `Siemens page at offset=${offset} returned ${blocks.length} rows; `
+          + `expected ${Math.max(0, expectedPageSize)} for total=${total}.`,
+        );
+      }
+    } else if (blocks.length === 0) {
+      throw new Error(`Siemens listing page at offset=${offset} is empty without an exact zero-result total.`);
     }
 
-    console.log(`  📄 page offset=${offset}: +${added} (collected ${byUrl.size}${total ? `/${total}` : ''})`);
+    for (const block of blocks) {
+      const stub = parseListingArticle(block);
+      if (!stub) throw new Error(`Siemens could not parse a listing row at offset=${offset}.`);
+      if (byUrl.has(stub.url)) throw new Error(`Siemens repeated listing ${stub.url} across pages.`);
+      byUrl.set(stub.url, stub);
+    }
+    observedRows += blocks.length;
 
-    if (blocks.length === 0 || added === 0) break;
-    if (total && byUrl.size >= total) break;
+    console.log(`  📄 page offset=${offset}: +${blocks.length} (collected ${observedRows}${total !== null ? `/${total}` : ''})`);
+
+    if (total !== null && observedRows === total) {
+      complete = true;
+      break;
+    }
+    if (total === null && blocks.length < PAGE_SIZE) {
+      complete = true;
+      break;
+    }
   }
+
+  if (!complete) throw new Error(`Siemens listing pagination reached the ${MAX_PAGES}-page safety cap before completion.`);
 
   return [...byUrl.values()];
 }

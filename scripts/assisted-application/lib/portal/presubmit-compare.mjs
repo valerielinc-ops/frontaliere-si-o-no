@@ -211,7 +211,7 @@ export function compareWanted(wantedEntries, fields) {
     const field = findSameField(fields, entry);
     const readable = field && (entry.kind === 'checkbox' ? typeof field.checked === 'boolean' : field.value != null);
     const result = readable ? compareEntry(entry, field) : { status: 'unknown' };
-    checks.push({ entry, status: result.status });
+    checks.push({ entry, field, status: result.status });
     if (!readable) continue;
     checked += 1;
     if (result.status === 'same') continue;
@@ -286,7 +286,7 @@ export async function comparePlannedValues({ mode, epoch, url, memory, extract, 
     mode,
     checked: outcome.checked,
     fields: outcome.checks.map(({ entry, status }) => ({
-      fieldId: entry.fieldId, kind: entry.kind, status,
+      fieldId: entry.fieldId, kind: entry.kind, status, required: Boolean(entry.required),
       method: corrected.get(entry)?.method ?? entry.method ?? null,
       rereadAfterTransition: corrected.has(entry) ? false : Boolean(entry.rereadAfterTransition),
     })),
@@ -294,6 +294,14 @@ export async function comparePlannedValues({ mode, epoch, url, memory, extract, 
     blocking: outcome.blocking.map((item) => publicFinding(item, values)),
     warnings: outcome.warnings.slice(0, 20).map((item) => publicFinding(item, values)),
   };
+  Object.defineProperty(evidence, 'presubmitReviewValues', {
+    configurable: true,
+    value: outcome.checks.flatMap(({ entry, field, status }, index) => status === 'different' ? [{
+      index,
+      approved: entry.kind === 'checkbox' ? entry.action === 'check' : entry.value,
+      reread: entry.kind === 'checkbox' ? field.checked : field.value,
+    }] : []),
+  });
   await memory.flush();
   if (outcome.blocking.length || outcome.warnings.length) {
     log(`pre-submit comparison: ${outcome.blocking.length} blocking, ${outcome.warnings.length} reported (${mode})`);

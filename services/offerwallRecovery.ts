@@ -79,6 +79,10 @@ export const OFFERWALL_GATE_SCHEDULED_WAIT_MS = 6000;
 const GATE_POLL_MS = 100;
 export const FUNDING_CHOICES_SCRIPT = 'script[src*="fundingchoicesmessages.google.com"]';
 
+function fundingChoicesFailed(script: Element | null): boolean {
+  return script?.getAttribute('data-failed') === '1';
+}
+
 /**
  * How long this click should wait for the gate: 0 when Funding Choices is not
  * coming on this page. It is coming when its script is in the document, or
@@ -88,8 +92,10 @@ export const FUNDING_CHOICES_SCRIPT = 'script[src*="fundingchoicesmessages.googl
  * the script exists (review of #10230).
  */
 export function offerwallGateWaitMs(resumed: boolean, win: Window = window): number {
+  const script = win.document.querySelector(FUNDING_CHOICES_SCRIPT);
+  if (fundingChoicesFailed(script)) return 0;
   if (resumed) return OFFERWALL_GATE_SCHEDULED_WAIT_MS;
-  if (win.document.querySelector(FUNDING_CHOICES_SCRIPT) !== null) return OFFERWALL_GATE_WAIT_MS;
+  if (script !== null) return OFFERWALL_GATE_WAIT_MS;
   const scheduled = Boolean((win as Window & { __ftFcConsentBridge?: unknown }).__ftFcConsentBridge);
   return scheduled ? OFFERWALL_GATE_SCHEDULED_WAIT_MS : 0;
 }
@@ -104,7 +110,8 @@ export function waitForOfferwallGate(
     let timer = 0;
     const check = (): boolean => {
       const status = offerwallGateStatus(win);
-      if (status === 'absent' && !signal?.aborted && Date.now() - startedAt < timeoutMs) return false;
+      if (status === 'absent' && !signal?.aborted && Date.now() - startedAt < timeoutMs
+          && !fundingChoicesFailed(win.document.querySelector(FUNDING_CHOICES_SCRIPT))) return false;
       win.clearInterval(timer);
       resolve(status);
       return true;

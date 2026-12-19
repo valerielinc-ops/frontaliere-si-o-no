@@ -2100,7 +2100,7 @@ if (isDirectRun) {
 
   const title = get('--title');
   if (!title) {
-    console.error('Usage: node github-issue-creator.mjs --title "..." [--description "..." | --description-file path] [--log-excerpt-file path] [--priority N] [--label Bug] [--workflow "Update Coop"] [--reopen-within-hours N | --no-reopen] [--build-sha SHA] [--consecutive-gate N] [--gate-window-hours H] [--signal-cosa "..."] [--signal-osservato V] [--signal-atteso V] [--signal-comando "..."] [--signal-evidenza "..."]* [--require-persisted] [--resolve [--reason completed|not_planned]]');
+    console.error('Usage: node github-issue-creator.mjs --title "..." [--description "..." | --description-file path] [--log-excerpt-file path] [--priority N] [--label Bug] [--workflow "Update Coop"] [--reopen-within-hours N | --no-reopen] [--exact-title] [--build-sha SHA] [--consecutive-gate N] [--gate-window-hours H] [--signal-cosa "..."] [--signal-osservato V] [--signal-atteso V] [--signal-comando "..."] [--signal-evidenza "..."]* [--require-persisted] [--resolve [--exact-title] [--reason completed|not_planned]]');
     process.exit(1);
   }
 
@@ -2132,6 +2132,7 @@ if (isDirectRun) {
       resolveGithubIssue(title, {
         workflow: get('--workflow'),
         runUrl: get('--run-url'),
+        exactTitle: args.includes('--exact-title'),
         // `?? ''`: a bare `--reason` must fail, not fall back to the default.
         ...(args.includes('--reason') ? { reason: get('--reason') ?? '' } : {}),
       });
@@ -2178,6 +2179,7 @@ if (isDirectRun) {
       return many.length > 0 ? many : (single ? [single] : ['bug']);
     })(),
     workflow: get('--workflow'),
+    exactTitle: args.includes('--exact-title'),
     // Absent flag → null → DEFAULT_REOPEN_WITHIN_HOURS. It must NOT collapse to
     // 0 here: `Number(undefined || 0)` was the line that kept every workflow
     // reporter on the always-a-new-issue path unless it spelled the flag out,

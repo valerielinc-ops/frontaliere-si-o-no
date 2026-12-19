@@ -14094,7 +14094,8 @@ function missingCandidatePortalRequirements(fields, candidate, candidateLocale =
   // CV text is evidence to review, not the candidate's confirmation of a
   // required current residence or permit status.
   const permitStatusPresent = Boolean(permitStatusFromCandidate(candidate, { includeProfileWorkPermit: false }));
-  const separateHouseNumber = requiredFields.some(field => residenceFieldRole(field?.label) === 'houseNumber');
+  // A bare «Nr.» / «N°» beside a street field is the house number too: the snapshot marks the pair (address-pair.mjs).
+  const separateHouseNumber = requiredFields.some(field => residenceFieldRole(field?.label) === 'houseNumber' || field?.addressPair === 'houseNumber');
 
   for (const field of requiredFields) {
     const label = folded(field.label);
@@ -14106,7 +14107,7 @@ function missingCandidatePortalRequirements(fields, candidate, candidateLocale =
       ...(Array.isArray(field?.labels) ? field.labels : [])].filter(Boolean).join(' ');
     const hasOperationalDefault = Boolean(operationalDefaultAnswer(operationalField, { facts: candidate.platformFacts }))
       || Boolean(operationalDefaultAnswer({ ...field, question: captionText, applicationQuestion: field.label || captionText }, { facts: candidate.platformFacts }));
-    const role = residenceFieldRole(field.label);
+    const role = residenceFieldRole(field.label) || (field.addressPair === 'houseNumber' ? 'houseNumber' : '');
     const candidateAnswer = candidateAnswerForField(candidate, field, {
       includeProfileWorkPermit: !(isPermitField(field.label) && asksHeldStatus(field.label)),
     });
@@ -15118,8 +15119,20 @@ export async function submitViaPortal(ctx) {
   const readPage = pageReader();
   const modelPageRoute = async () => {
     if (!page) return null;
-    return readPage(page.url(), {
-      text: await pageText(page).catch(() => ''), locale: ctx.language, candidate: ctx.candidate, ref: ctx.decisionRef || '',
+    const url = page.url();
+    const text = await pageText(page).catch(() => '');
+    return readPage(url, {
+      text, locale: ctx.language, candidate: ctx.candidate, ref: ctx.decisionRef || '',
+      observeRules: async () => {
+        const snapshot = await extractFields(page, NAVIGATION).catch(() => null);
+        const nextText = await pageText(page).catch(() => '');
+        if (!snapshot || !text || pageFingerprint(url, text) !== pageFingerprint(page.url(), nextText)) return {};
+        if (REFUSED_RE.test(nextText)) return { state: 'error' };
+        if (snapshot.fields?.some((field) => field.required && !field.value && isApplicationOwnedPortalField(field))) {
+          return { state: 'form' };
+        }
+        return {};
+      },
     }, ctx.decisionDeps || {});
   };
   // Pages (address and content) the model read as a form or a review step: the run plans and fills each once instead of stopping.

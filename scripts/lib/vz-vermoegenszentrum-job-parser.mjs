@@ -45,6 +45,8 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchJson } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -206,18 +208,35 @@ async function fetchJobListings() {
   let offset = 0;
   const collected = [];
 
-  // Bounded loop (safety cap) — exits as soon as a page returns < limit.
+  let total = null;
+  // Bounded loop (safety cap) — exits only after the source total reconciles.
   for (let page = 0; page < 50; page += 1) {
     const url = `${OHWS_JOBS_URL}?lang=${SOURCE_LANG}&offset=${offset}&limit=${limit}`;
     const data = await fetchJson(url);
     const batch = assertJsonListShape(data, { key: 'jobs', source: 'vz-vermoegenszentrum' });
+    const pageTotal = parseNonNegativeSourceCount(data?.total);
+    if (pageTotal === null) {
+      throw new Error(`VZ Prospective page at offset=${offset} omitted a valid total count`);
+    }
+    if (total !== null && pageTotal !== total) {
+      throw new Error(`VZ Prospective total changed during pagination: ${total} → ${pageTotal}`);
+    }
+    total = pageTotal;
+    const expected = Math.min(limit, total - collected.length);
+    if (batch.length !== expected) {
+      throw new Error(`VZ Prospective page at offset=${offset} returned ${batch.length}/${expected} expected listings (total=${total})`);
+    }
+    if (total === 0) {
+      return markAuthoritativeEmptySnapshot([], 'VZ Prospective API declared total=0 with an empty jobs array');
+    }
     collected.push(...batch);
-
-    const total = Number(data?.total) || collected.length;
+    if (collected.length === total) return collected;
     offset += limit;
-    if (batch.length < limit || collected.length >= total) break;
   }
 
+  if (total === null || collected.length !== total) {
+    throw new Error(`VZ Prospective pagination safety cap reached with ${collected.length}/${total ?? 'unknown'} listings`);
+  }
   return collected;
 }
 
@@ -233,9 +252,9 @@ export async function fetchAllVzVermoegenszentrumJobs({ existingJobs = [] } = {}
   console.log(`   Source: ${CAREER_URL}\n`);
 
   const listings = await fetchJobListings();
+  if (isAuthoritativeEmptySnapshot(listings)) return listings;
   if (!listings || listings.length === 0) {
-    console.warn('⚠️ No job listings returned.');
-    return [];
+    throw new Error('VZ Prospective returned no listings without a source-declared zero count');
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);

@@ -278,6 +278,26 @@ function houseNumberFromAddress(street, postalCode) {
   return marked || leading || (!roadTypeOnly && trailingMatch?.[1]) || '';
 }
 
+/**
+ * The street NAME of an address that carries its house number («Via Esempio 1» → «Via Esempio», «12 Rue de la Gare» → «Rue de la
+ * Gare», «Hauptstrasse Nr. 5a» → «Hauptstrasse»), for a form whose number has a field of its own. A street with no number is
+ * returned as it is. The number is the one `houseNumberFromAddress` reads, so the two fields of a page never disagree: what leaves
+ * the street field is exactly what the number field receives.
+ */
+export function streetNameWithoutNumber(street) {
+  const text = compact(street);
+  const number = houseNumberFromAddress(text, '');
+  if (!number) return text;
+  const escaped = number.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const stripped = text
+    .replace(new RegExp(`\\s*[,.]?\\s*(?:\\b(?:nr\\.?|n[°ºo]?|no\\.?|numero|numéro|civico|house\\s*(?:number|no)|street\\s*(?:number|no))\\s*\\.?\\s*)?${escaped}\\s*$`, 'iu'), '')
+    .replace(new RegExp(`^\\s*${escaped}\\s*[,.-]?\\s+`, 'iu'), '')
+    .replace(new RegExp(`\\s*[,.]?\\s*\\b(?:nr\\.?|n[°ºo]?|no\\.?|numero|numéro|civico|house\\s*(?:number|no)|street\\s*(?:number|no))\\s*\\.?\\s*${escaped}\\b`, 'iu'), '')
+    .replace(/[\s,.-]+$/u, '')
+    .trim();
+  return /\p{L}/u.test(stripped) ? stripped : text;
+}
+
 export function addressQuestionAnswer(candidate, topic, streetOverride = null) {
   // The normal browser path supplies candidateForForm(), where the residence
   // is under identity.address. Keep the planner safe for older/raw callers as

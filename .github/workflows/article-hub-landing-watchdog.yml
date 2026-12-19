@@ -176,6 +176,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs \
             --title "Article hub landing degraded: missing grid or stale article set" \
+            --exact-title \
             --description "## Article-hub landing watchdog tripped
 
           One or more of the eight handed-off article-hub landings — or one of their
@@ -240,6 +241,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs --resolve \
             --title "Article hub landing degraded: missing grid or stale article set" \
+            --exact-title \
             --workflow "${{ github.workflow }}" \
             --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
@@ -350,6 +352,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs \
             --title "Article hub landing degraded: missing grid or stale article set" \
+            --exact-title \
             --description "The article-hub watchdog found degraded served pages, but did not observe its exact recovery rerender complete successfully. An unrelated or manually completed rerender is not accepted as recovery.
 
           ### Probe report

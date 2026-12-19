@@ -122,6 +122,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs \
             --title "job_email_affinity: profilo di affinità dai clic non costruito" \
+            --exact-title \
             --workflow "${{ github.workflow }}" \
             --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             --resolve
@@ -134,6 +135,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs \
             --title "job_email_affinity: profilo di affinità dai clic non costruito" \
+            --exact-title \
             --description "## Il giro notturno del profilo di affinità è fallito
           **Run:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
           **Trigger:** ${{ github.event_name }}

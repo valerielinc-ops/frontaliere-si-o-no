@@ -1,4 +1,9 @@
-import { CHECK_ASSISTED_APPLICATION_FIT_URL, CREATE_ASSISTED_APPLICATION_CHECKOUT_URL } from './functionsBase';
+import {
+  CHECK_ASSISTED_APPLICATION_FIT_URL,
+  CREATE_ASSISTED_APPLICATION_CARD_SETUP_URL,
+  CREATE_ASSISTED_APPLICATION_CHECKOUT_URL,
+} from './functionsBase';
+import { fetchWithAttemptTimeout, PAYMENT_ATTEMPT_TIMEOUT_MS, retryTransientPaymentCall } from './assistedApplicationTransientRetry';
 import { isLikelyBot } from './botPatterns';
 import { isCrawlerVisitorAgent } from '@/functions/src/lib/returnVisit.js';
 import { withAssistedPaymentResponseShape } from './assistedApplicationResponseShape';
@@ -243,6 +248,22 @@ function persistentRequestKey(
   return generated;
 }
 
+async function loadAssistedApplicationAuth() {
+  const [{ getApp }, authModule] = await Promise.all([
+    import('@/services/firebase'),
+    import('firebase/auth'),
+  ]);
+  const auth = authModule.getAuth(await getApp());
+  return { auth, authModule };
+}
+
+/** Restore the existing session in idle. Anonymous sign-in stays in the checkout path. */
+export async function preloadAssistedApplicationAuth(): Promise<void> {
+  if (typeof window === 'undefined') return;
+  const { auth } = await loadAssistedApplicationAuth();
+  await auth.authStateReady?.();
+}
+
 /**
  * The upload rules need a Firebase owner. Prefer the existing account; when
  * the visitor is anonymous, use Firebase Anonymous Auth only for this funnel.
@@ -252,14 +273,10 @@ function persistentRequestKey(
 export async function ensureAssistedApplicationAuth(): Promise<any | null> {
   if (typeof window === 'undefined') return null;
 
-  const [{ getApp }, authModule] = await Promise.all([
-    import('@/services/firebase'),
-    import('firebase/auth'),
-  ]);
-  const auth = authModule.getAuth(await getApp());
+  const { auth, authModule } = await loadAssistedApplicationAuth();
   if (auth.currentUser) return auth.currentUser;
 
-  if (typeof auth.authStateReady === 'function') await auth.authStateReady();
+  await auth.authStateReady?.();
   if (auth.currentUser) return auth.currentUser;
 
   try {
@@ -273,6 +290,20 @@ export async function ensureAssistedApplicationAuth(): Promise<any | null> {
   }
 }
 
+/**
+ * Codes worth one more attempt only after an earlier attempt of this same call failed without an answer: the
+ * first request may still be finishing on the server, which then answers the repeat with a conflict.
+ */
+const CHECKOUT_IN_FLIGHT_CODES: ReadonlySet<string> = new Set(['assisted_application_request_conflict']);
+
+/**
+ * The concierge-proposal checkout waits for the fit analysis (up to 120 s by design): it has no client
+ * timeout, so it is never cut off and repeated while the first request is still working.
+ */
+function checkoutAttemptTimeoutMs(input: AssistedApplicationCheckoutInput): number {
+  return input.proposalId ? 0 : PAYMENT_ATTEMPT_TIMEOUT_MS;
+}
+
 export async function createAssistedApplicationCheckout(
   input: AssistedApplicationCheckoutInput,
   user: { uid?: string; getIdToken: () => Promise<string> },
@@ -280,33 +311,41 @@ export async function createAssistedApplicationCheckout(
   const token = await user.getIdToken();
   if (!token) throw checkoutError('assisted_application_auth_required');
 
+  // One key per user and job, persisted: every attempt below is the same request for the server, which
+  // answers a repeat with the same order, never with a second order or a second checkout.
   const requestKey = persistentRequestKey(input, user);
+  const body = JSON.stringify({ ...input, requestKey });
+  const timeoutMs = checkoutAttemptTimeoutMs(input);
 
-  let response: Response;
-  try {
-    response = await fetch(CREATE_ASSISTED_APPLICATION_CHECKOUT_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ ...input, requestKey }),
-    });
-  } catch {
-    throw checkoutError('network_error');
-  }
-  const data = await response.json().catch(() => ({}));
-  const isSumUpWidgetResponse = data?.paymentProvider === 'sumup'
-    && typeof data?.checkoutId === 'string'
-    && data.checkoutId.length > 0;
-  const isRedirectResponse = data?.paymentProvider !== 'sumup'
-    && typeof data?.url === 'string'
-    && data.url.length > 0;
-  if (!response.ok || !data?.ok || !data?.orderId || (!isSumUpWidgetResponse && !isRedirectResponse)) {
-    const code = safeErrorCode(data?.error) || (httpErrorCode(response.status) || 'invalid_response');
-    throw withAssistedPaymentResponseShape(checkoutError(code, response.status, checkoutDetails(data)), response.status, data);
-  }
-  return data as AssistedApplicationCheckoutResult;
+  const attemptOnce = async (): Promise<AssistedApplicationCheckoutResult> => {
+    let response: Response;
+    try {
+      response = await fetchWithAttemptTimeout(CREATE_ASSISTED_APPLICATION_CHECKOUT_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body,
+      }, timeoutMs);
+    } catch (error) {
+      throw checkoutError((error as { code?: string } | null)?.code === 'request_timeout' ? 'request_timeout' : 'network_error');
+    }
+    const data = await response.json().catch(() => ({}));
+    const isSumUpWidgetResponse = data?.paymentProvider === 'sumup'
+      && typeof data?.checkoutId === 'string'
+      && data.checkoutId.length > 0;
+    const isRedirectResponse = data?.paymentProvider !== 'sumup'
+      && typeof data?.url === 'string'
+      && data.url.length > 0;
+    if (!response.ok || !data?.ok || !data?.orderId || (!isSumUpWidgetResponse && !isRedirectResponse)) {
+      const code = safeErrorCode(data?.error) || (httpErrorCode(response.status) || 'invalid_response');
+      throw withAssistedPaymentResponseShape(checkoutError(code, response.status, checkoutDetails(data)), response.status, data);
+    }
+    return data as AssistedApplicationCheckoutResult;
+  };
+
+  return retryTransientPaymentCall(attemptOnce, { retryAfterTransient: CHECKOUT_IN_FLIGHT_CODES });
 }
 
 export interface AssistedApplicationFitVerdict {
@@ -383,12 +422,16 @@ export function warmAssistedApplicationCheckout(nowMs: number = Date.now()): boo
   } catch {
     // Storage may be unavailable.
   }
-  void fetch(CREATE_ASSISTED_APPLICATION_CHECKOUT_URL, {
-    method: 'GET',
-    mode: 'no-cors',
-    credentials: 'omit',
-    cache: 'no-store',
-    keepalive: true,
-  }).catch(() => undefined);
+  // The card registration function sits behind the second option: it is woken together with the checkout,
+  // else the first request to it (preflight included) pays a cold start of ~2-3 s right when the option opens.
+  for (const url of [CREATE_ASSISTED_APPLICATION_CHECKOUT_URL, CREATE_ASSISTED_APPLICATION_CARD_SETUP_URL]) {
+    void fetch(url, {
+      method: 'GET',
+      mode: 'no-cors',
+      credentials: 'omit',
+      cache: 'no-store',
+      keepalive: true,
+    }).catch(() => undefined);
+  }
   return true;
 }

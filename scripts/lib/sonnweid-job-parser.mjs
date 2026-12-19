@@ -140,7 +140,9 @@ export async function fetchAllSonnweidJobs() {
   }
   const rows = parseListing(listingHtml);
   console.log(`  ✓ listing: ${rows.length} jobs`);
-  if (!rows.length) return [];
+  if (!rows.length) {
+    throw new Error('Sonnweid listing returned no recognized jobs and no source-proven empty state');
+  }
 
   const jobs = [];
   for (let i = 0; i < rows.length; i += 1) {

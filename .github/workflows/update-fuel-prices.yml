@@ -267,6 +267,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs \
             --title "Dataset carburanti per cantone rifiutato (update-fuel-prices)" \
+            --exact-title \
             --description "## Dataset carburanti per cantone rifiutato o fallito
           **Run:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
           Lo step \`Build cantonal fuel dataset (P9b)\` è fallito: il file pubblicato \`data/fuel-prices-cantons.json\` resta quello precedente. Il log dello step elenca lo stato di ogni fonte e la copertura dei cantoni attesi." \
@@ -287,6 +288,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs --resolve \
             --title "Dataset carburanti per cantone rifiutato (update-fuel-prices)" \
+            --exact-title \
             --workflow "${{ github.workflow }}" \
             --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 

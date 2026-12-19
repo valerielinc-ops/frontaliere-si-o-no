@@ -17,6 +17,7 @@ import { slugify, stripHtml, fetchHtml } from './crawler-template.mjs';
 import { ISO_ALPHA2_COUNTRY_CODES } from './prospector/country-inventory.mjs';
 import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
 import { isKnownSwissMunicipalityInCanton } from './target-swiss-locations.mjs';
+import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import {
   detectSuccessFactorsKind,
   fetchSuccessFactorsJobs,
@@ -43,8 +44,8 @@ const CAREER_URL = 'https://www.swissre.com/careers/jobSearch.html';
 // listing is global, ~270 cards of which ~16 are Swiss on 2026-09-25). A run
 // that fetched every card cost ~320 × (fetch + DETAIL_FETCH_DELAY_MS) ≈ 6-9
 // min. The cap below is a safety valve against a listing-count
-// explosion, NOT a routine limiter: when it trips, every skipped job is
-// counted and reported loudly in the run log (no silent thinning).
+// explosion; reaching it aborts the snapshot because unseen detail pages
+// cannot be classified as Swiss or foreign.
 export const DETAIL_FETCH_DELAY_MS = 500;
 export const MAX_DETAIL_FETCHES = (() => {
   const raw = Number(process.env.SWISS_RE_MAX_DETAIL_FETCHES);
@@ -328,8 +329,7 @@ const SF_LOCATION_FILTERS = [];
 async function fetchJobListings() {
   const kind = detectSuccessFactorsKind(CAREER_URL);
   if (!kind) {
-    console.warn(`⚠️ URL not recognised as SuccessFactors: ${CAREER_URL}`);
-    return [];
+    throw new Error(`Swiss Re career URL is not recognised as SuccessFactors: ${CAREER_URL}`);
   }
   const out = [];
   try {
@@ -353,7 +353,7 @@ async function fetchJobListings() {
   } catch (err) {
     if (err instanceof SuccessFactorsAuthError) {
       console.error(`❌ SuccessFactors anti-bot block: ${err.message}`);
-      return [];
+      throw err;
     }
     throw err;
   }
@@ -373,8 +373,7 @@ export async function fetchAllSwissReJobs() {
 
   const listings = await fetchJobListings();
   if (!listings || listings.length === 0) {
-    console.warn('⚠️ No job listings returned.');
-    return [];
+    throw new Error('Swiss Re listing returned no rows without verified source-empty evidence.');
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
@@ -382,12 +381,12 @@ export async function fetchAllSwissReJobs() {
   const jobs = [];
   let detailOk = 0;
   let detailFailed = 0;
-  let detailSkipped = 0;
   const skippedForeign = new Map();
-  let skippedNoGeography = 0;
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3 || !listing.url) {
+      throw new Error(`Swiss Re source listing has no stable URL or usable title: ${JSON.stringify(listing)}`);
+    }
 
     const publicUrl = listing.url || CAREER_URL;
 
@@ -413,31 +412,37 @@ export async function fetchAllSwissReJobs() {
       } catch (err) {
         detailFailed += 1;
         console.warn(`  ⚠️ Detail fetch failed for ${publicUrl}: ${err?.message || err}`);
+        throw new Error(`Swiss Re candidate detail fetch failed for ${publicUrl}: ${err?.message || err}`, { cause: err });
       }
       await new Promise((r) => setTimeout(r, DETAIL_FETCH_DELAY_MS)); // Rate limiting
     } else {
-      detailSkipped += 1;
+      throw new Error(`Swiss Re detail-fetch safety cap (${MAX_DETAIL_FETCHES}) reached before classifying ${publicUrl}.`);
     }
 
     // Source-backed geography only: listing card first, then the detail
     // page's Location(s) line. No Zürich-HQ fallback — a row without a
-    // resolvable Swiss location is dropped (fail-closed, owner rule).
+    // resolvable Swiss location aborts the snapshot (fail-closed, owner rule).
     const detailLocation = normalizeSpace(detail?.location || '');
-    const geography = resolveSwissReGeography(listingLocation)
-      || resolveSwissReGeography(detailLocation);
+    const listingGeography = resolveSwissReGeography(listingLocation);
+    if (listingGeography && detailLocation && isSwissReLocationForeign(detailLocation)) {
+      throw new Error(`Swiss Re listing and detail locations conflict for ${publicUrl}: ${listingLocation} versus ${detailLocation}.`);
+    }
+    const geography = listingGeography || resolveSwissReGeography(detailLocation);
     if (!geography) {
       const evidence = listingLocation || detailLocation;
       if (evidence && isSwissReLocationForeign(evidence)) {
         skippedForeign.set(evidence, (skippedForeign.get(evidence) || 0) + 1);
       } else {
-        skippedNoGeography += 1;
-        console.warn(`  ⏭️  No Swiss location in listing or detail (${evidence || 'none'}): ${publicUrl}`);
+        throw new Error(`Swiss Re candidate ${publicUrl} has no source-backed Swiss or explicit foreign location (${evidence || 'none'}).`);
       }
       continue;
     }
     const { location, canton } = geography;
     const descriptionHtml = detail?.descriptionHtml || '';
     const descriptionText = stripHtml(descriptionHtml);
+    if (!meetsSourceBodyFloor(descriptionText)) {
+      throw new Error(`Swiss Re Swiss listing ${publicUrl} has no usable source description.`);
+    }
 
     const sourceLang = detectLang(descriptionText || title, 'it');
     const jobSlug = slugify(`${title} swiss-re ch`);
@@ -453,8 +458,8 @@ export async function fetchAllSwissReJobs() {
       companyDomain: SWISS_RE_COMPANY_DOMAIN,
       title,
       titleByLocale: { [sourceLang]: title },
-      description: descriptionText || `${title} — Swiss Re`,
-      descriptionByLocale: { [sourceLang]: descriptionText || `${title} — Swiss Re` },
+      description: descriptionText,
+      descriptionByLocale: { [sourceLang]: descriptionText },
       location,
       canton,
       url: publicUrl,
@@ -493,20 +498,7 @@ export async function fetchAllSwissReJobs() {
       .join('; ');
     console.log(`\n  ⏭️  Skipped ${foreignTotal} non-Swiss listings (${sample})`);
   }
-  if (skippedNoGeography > 0) {
-    console.warn(`  ⏭️  Skipped ${skippedNoGeography} listings without a resolvable Swiss location`);
-  }
-  console.log(
-    `\n  📄 Detail pages: ${detailOk} with description, ${detailFailed} failed/empty, ${detailSkipped} skipped`
-  );
-  if (detailSkipped > 0) {
-    // NOT a silent cap: every skipped job is visible here and falls back to
-    // the "<title> — Swiss Re" stub, which the parser-quality audit flags.
-    console.warn(
-      `  ⚠️ Detail-fetch cap hit: ${detailSkipped}/${listings.length} listings NOT enriched ` +
-        `(cap ${MAX_DETAIL_FETCHES}; raise SWISS_RE_MAX_DETAIL_FETCHES to cover all).`
-    );
-  }
+  console.log(`\n  📄 Detail pages: ${detailOk} with description, ${detailFailed} failed/empty`);
 
   console.log(`\n📋 Total Swiss Re jobs discovered: ${jobs.length}`);
   return jobs;

@@ -25,7 +25,7 @@
  * `off` never touches the network for a provider. `shadow` asks the model,
  * records the outcome next to the caller's `rules` outcome (never the text)
  * in `decision_shadow`, and answers `null` so the caller's behaviour does not
- * change. `on` answers.
+ * change. `on` answers and records the outcome for portal pages and inbox messages.
  *
  * The text is cleaned before it leaves (decisionRedaction.js), whatever the
  * caller does. Nothing here logs a key, a text or a provider message.
@@ -60,9 +60,9 @@ const SAME_THRESHOLD = Object.freeze({ default: 0.85, it: 0.85, en: 0.85, de: 0.
  * shares the conservative 0.85.
  */
 export const DECISION_USES = Object.freeze({
-  portal_page: Object.freeze({ setting: 'DECISION_USE_PORTAL_PAGE', maxChars: 6_000, thresholds: SAME_THRESHOLD }),
-  inbox: Object.freeze({ setting: 'DECISION_USE_INBOX', maxChars: 8_000, thresholds: SAME_THRESHOLD }),
-  crawler: Object.freeze({ setting: 'DECISION_USE_CRAWLER', maxChars: 8_000, thresholds: SAME_THRESHOLD }),
+  portal_page: Object.freeze({ setting: 'DECISION_USE_PORTAL_PAGE', maxChars: 6_000, thresholds: SAME_THRESHOLD, recordOn: true }),
+  inbox: Object.freeze({ setting: 'DECISION_USE_INBOX', maxChars: 8_000, thresholds: SAME_THRESHOLD, recordOn: true }),
+  crawler: Object.freeze({ setting: 'DECISION_USE_CRAWLER', maxChars: 8_000, thresholds: SAME_THRESHOLD, recordOn: false }),
 });
 
 export function parseDecisionMode(value) {
@@ -354,7 +354,7 @@ async function defaultShadowSink(records) {
 
 const outcomeText = (value) => (value === null || value === undefined ? null : String(value).slice(0, 60));
 
-function shadowRecords({ use, locale, questions, rules, outcome, textHash, ms, now, ref }) {
+function shadowRecords({ use, locale, questions, shadowQuestions, rules, outcome, textHash, ms, now, ref }) {
   const created = new Date(now());
   const expires = new Date(now() + DECISION_SHADOW_TTL_MS);
   return questions.map((question) => {
@@ -362,6 +362,7 @@ function shadowRecords({ use, locale, questions, rules, outcome, textHash, ms, n
     return {
       use,
       locale,
+      mode: shadowQuestions.has(question.name) ? 'shadow' : 'on',
       question: question.name,
       rules_outcome: outcomeText(rules?.[question.name]),
       model_outcome: model ? outcomeText(model.answer) : null,
@@ -455,12 +456,12 @@ async function decideChecked(input, deps) {
   const normalizedLocale = normalizeLocale(locale);
 
   const shadowQuestions = deps.shadowQuestions ?? new Set(mode === 'shadow' ? questions.map(({ name }) => name) : []);
-  const shadow = questions.filter(({ name }) => shadowQuestions.has(name));
-  if (shadow.length) {
+  const recorded = questions.filter(({ name }) => shadowQuestions.has(name) || (definition.recordOn && Object.hasOwn(outcome.answers ?? {}, name)));
+  if (recorded.length) {
     const textHash = createHash('sha256').update(cleaned).digest('hex').slice(0, 24);
     try {
       await (deps.shadowSink || defaultShadowSink)(
-        shadowRecords({ use, locale: normalizedLocale, questions: shadow, rules, outcome, textHash, ms, now, ref: input.ref }),
+        shadowRecords({ use, locale: normalizedLocale, questions: recorded, shadowQuestions, rules: shadowQuestions.size && input.observeRules ? await input.observeRules() : rules, outcome, textHash, ms, now, ref: input.ref }),
       );
     } catch {
       // The record is a measurement: losing one changes nothing for the caller.

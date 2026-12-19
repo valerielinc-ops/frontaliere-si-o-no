@@ -24,13 +24,17 @@ const UMANTIS_BASE = 'https://recruitingapp-' + UMANTIS_TENANT + '.umantis.com';
 
 function hasPublishableSourceBody(listing = {}) {
   const szas = listing?.szas || {};
-  return meetsSourceBodyFloor([
+  const body = [
     szas.sza_introduction,
     szas.sza_tasks,
     szas.sza_requirements,
     szas.sza_benefits,
     szas.sza_company_profil,
-  ].filter(Boolean).join('\n'));
+  ].filter(Boolean).join('\n');
+  if (!meetsSourceBodyFloor(body)) {
+    throw new Error('Inselspital source listing has no publishable body meeting the configured source floor');
+  }
+  return true;
 }
 
 function umantisVacancyId(listing = {}) {

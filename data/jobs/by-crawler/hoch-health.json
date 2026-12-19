@@ -8642,7 +8642,7 @@
       "slugByLocale": {
         "it": "infermiere-a-diplomato-a-imc-40-100-hoch-health-ostschweiz-uznach-155b71ad71",
         "en": "qualified-nurse-man-imc-40-100-hoch-health-ostschweiz-uznach",
-        "de": "dipl-pflegefachfrau-mann-imc-40-100-hoch-health-ostschweiz-uznach",
+        "de": "dipl-pflegefachfrau-mann-imc-40-100-hoch-health-uznach",
         "fr": "infirmiere-infirmiere-diplomee-imc-40-100-hoch-health-ostschweiz-uznach"
       },
       "company": "HOCH Health Ostschweiz",
@@ -8688,7 +8688,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-pflegefachfrau-mann-imc-40-100-hoch-health-uznach",
-        "infermiere-a-diplomato-a-imc-40-100-hoch-health-ostschweiz-uznach"
+        "infermiere-a-diplomato-a-imc-40-100-hoch-health-ostschweiz-uznach",
+        "dipl-pflegefachfrau-mann-imc-40-100-hoch-health-ostschweiz-uznach"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -8696,7 +8697,7 @@
           "infermiere-a-diplomato-a-imc-40-100-hoch-health-ostschweiz-uznach"
         ],
         "de": [
-          "dipl-pflegefachfrau-mann-imc-40-100-hoch-health-uznach"
+          "dipl-pflegefachfrau-mann-imc-40-100-hoch-health-ostschweiz-uznach"
         ]
       },
       "firstSeenAt": "2026-09-28T03:39:17.307Z",
@@ -16514,12 +16515,12 @@
     },
     {
       "id": "hoch-health-8b42acfa43e0",
-      "slug": "stationssekretar-in-50-hoch-health-wil",
+      "slug": "segretario-a-di-reparto-50-hoch-health-ostschweiz-wil",
       "slugByLocale": {
         "de": "stationssekretar-in-50-hoch-health-wil",
-        "it": "stationssekretar-in-50-hoch-health-wil",
-        "en": "stationssekretar-in-50-hoch-health-wil",
-        "fr": "stationssekretar-in-50-hoch-health-wil"
+        "it": "segretario-a-di-reparto-50-hoch-health-ostschweiz-wil",
+        "en": "ward-secretary-50-hoch-health-ostschweiz-wil",
+        "fr": "secretaire-de-service-50-hoch-health-ostschweiz-wil"
       },
       "company": "HOCH Health Ostschweiz",
       "companyKey": "hoch-health",
@@ -16527,9 +16528,9 @@
       "title": "Stationssekretär/in 50%",
       "titleByLocale": {
         "de": "Stationssekretär/in 50%",
-        "it": "Stationssekretär/in 50%",
-        "en": "Stationssekretär/in 50%",
-        "fr": "Stationssekretär/in 50%"
+        "it": "Segretario/a di reparto 50%",
+        "en": "Ward secretary 50%",
+        "fr": "Secrétaire de service 50 %"
       },
       "description": "Stationssekretär/in 50%\n\nInterdiszipliniäre medizinische Bettenstation\n\nArbeitsort Wil\n\nDeine Aufgaben und Perspektiven\n\n• Erledigung von medizinaltechnischen Verrichtungen (z.B. Durchführen Blutentnahmen und Richten Medikation)\n\n• Übernahme des Stationstelefons und Entgegennahme sämtlicher Anrufe\n\n• Zuständig für administrative und organisatorische Aufgaben des Pflegebereichs der Station (z.B. Bestellwesen, Inventur, etc.)\n\n• Zuständig für einen effizienten Informationsfluss im eigenen Verantwortungsbereich\n\nWas du für diese Stelle mitbringst\n\n• Abgeschlossene Ausbildung als Fachfrau/-mann Gesundheit, Dipl. Pflegefachfrau/-mann oder Medizinische/r Praxisassistent/in\n\n• Fundierte IT-Kenntnisse und Flair für die Administration\n\n• Flexible, teamorientierte, selbstständige, belastbare und verantwortungsvolle Persönlichkeit\n\n• Hohe Organisationfähigkeit, Sozialkompetenz und Dienstleistungskompetenz\n\nUnser Angebot an dich\n\n• Reguläre Arbeitszeiten von Montag bis Freitag von 07.00 Uhr bis 11.15 Uhr\n\n• Eine vielseitige und interessante Tätigkeit in einer familiären Umgebung\n\n• Selbstständiges Arbeiten in einem fachkompetenten und engagierten Team\n\n• Diverse Angebote für Mitarbeitende im Bereich Gesundheitsförderung, Job und Familie, Mobilität, diverse Vergünstigungen, etc.\n\nDeine Bewerbung\n\n• Eintritt per 01.04.2027 oder nach Vereinbarung\n\n• Mehr zu dieser spannenden Stelle erfährst du von Ramona Hollenstein, Stationsleiterin, Telefon  +41 71 914 62 56\n\n• Bei Fragen zum Bewerbungsprozess wendest du dich bitte an Lea Zolg, HR Business Partner, Telefon +41 71 494 38 17\n\nÜber uns\n\nGesundheitsversorgung ist unser Beruf und unsere Berufung. Als grösste Arbeitgeberin der Ostschweiz verpflichten wir uns, unseren Mitarbeitenden ein vielseitiges Arbeitsumfeld zu bieten. Wir fördern individuelle Entwicklung und leisten damit einen aktiven Beitrag für die gemeinsame Zukunft. Wir setzen auf Teamgeist, interdisziplinäre Zusammenarbeit und innovative Lösungen.\n\n#gerneperDu\n\nVereinbarkeit Beruf und Familie Vergünstigungen Möblierte Unterkünfte Betriebliches Gesundheitsmanagement Aus- und Fortbildung",
       "descriptionByLocale": {
@@ -16582,7 +16583,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:58:39.699Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:58:39.699Z"
+      "firstSeenAt": "2026-12-18T23:58:39.699Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stationssekretar-in-50-hoch-health-wil"
+        ],
+        "en": [
+          "stationssekretar-in-50-hoch-health-wil"
+        ],
+        "fr": [
+          "stationssekretar-in-50-hoch-health-wil"
+        ]
+      }
     },
     {
       "id": "hoch-health-5a0ed7f48388",
@@ -16590,8 +16602,8 @@
       "slugByLocale": {
         "de": "fachfrau-mann-hauswirtschaft-m-b-a-100-hoch-health-grabs",
         "it": "fachfrau-mann-hauswirtschaft-m-b-a-100-hoch-health-ostschweiz-grabs",
-        "en": "fachfrau-mann-hauswirtschaft-m-b-a-100-hoch-health-grabs",
-        "fr": "fachfrau-mann-hauswirtschaft-m-b-a-100-hoch-health-grabs"
+        "en": "housekeeping-specialist-m-b-a-100-hoch-health-ostschweiz-grabs",
+        "fr": "specialiste-en-economie-domestique-m-b-a-100-hoch-health-ostschweiz-grabs"
       },
       "company": "HOCH Health Ostschweiz",
       "companyKey": "hoch-health",
@@ -16599,9 +16611,9 @@
       "title": "Fachfrau/-mann Hauswirtschaft m.b.A. 100%",
       "titleByLocale": {
         "de": "Fachfrau/-mann Hauswirtschaft m.b.A. 100%",
-        "it": "Fachfrau/-mann Hauswirtschaft m.b.A. 100%",
-        "en": "Fachfrau/-mann Hauswirtschaft m.b.A. 100%",
-        "fr": "Fachfrau/-mann Hauswirtschaft m.b.A. 100%"
+        "it": "Specialista in economia domestica con attestato professionale 100%",
+        "en": "Housekeeping specialist m.b.A. 100%",
+        "fr": "Spécialiste en économie domestique m.b.A. 100%"
       },
       "description": "Fachfrau/-mann Hauswirtschaft m.b.A. 100%\n\nDepartement Immobilien & Betrieb, Facility Management\n\nArbeitsort Grabs\n\nStellenanzeige\n\nDeine Aufgaben und Perspektiven\n\n• Tagesverantwortung und Sicherstellung eines reibungslosen operativen Betriebs als direkte Ansprechperson für das Team\n\n• Stellvertretung der Gruppenleitung bei deren Abwesenheit\n\n• Fachliche Organisation, Koordination und Qualitätsüberwachung der täglichen Unterhalts-, Zwischen- und Grundreinigungen\n\n• Durchsetzen und Kontrollieren der Hygiene-, Sauberkeits- und Sicherheitsstandards gemäss Reinigungskonzept von HOCH Health Ostschweiz\n\n• Fachliche Begleitung, Förderung und Instruktion von Mitarbeitenden, Lernenden und Praktikantinnen/Praktikanten\n\n• Aktive, fachkundige Mitarbeit in allen Bereichen der Hauswirtschaft inklusive Bewirtschaftung und Bestellung von Reinigungsmitteln und Geräten\n\nWas du für diese Stelle mitbringst\n\n• Abgeschlossene Ausbildung als Fachfrau/-mann Hauswirtschaft EFZ oder Gebäudereiniger/in EFZ\n\n• Fundiertes Fachwissen im modernen Reinigungswesen sowie erste Erfahrung in der Teamführung\n\n• Gute, routinierte PC-Anwenderkenntnisse als wichtige Basis für die tägliche Organisation und Planung\n\n• Selbstständige, zuverlässige und exakte Arbeitsweise gepaart mit ausgeprägter Teamfähigkeit\n\n• Hohe Flexibilität für bereichsübergreifende Einsätze innerhalb der Hauswirtschaft (zwischen 05:30 und 22:00 Uhr) sowie an Wochenenden\n\n• Gute körperliche und psychische Belastbarkeit für eine körperlich fordernde Tätigkeit sowie gute Deutschkenntnisse (Niveau B1/B2)\n\nUnser Angebot an dich\n\n• Spannende und verantwortungsvolle Aufgaben in einem professionellen sowie familiären Arbeitsklima\n\n• Sicherer Arbeitsplatz in einem zukunftsorientierten und modernen Unternehmen\n\n• Anstellungsbedingungen und Vertrag nach kantonalen Richtlinien\n\n• Abwechslungsreiche Dienste mit einer frühzeitigen Dienstplanung\n\nDeine Bewerbung\n\n• Eintritt per sofort oder nach Vereinbarung. Diese Stelle ist auf ein Jahr befristet mit der Option auf Verlängerung.\n\n• Mehr zu dieser spannenden Stelle erfährst du von Livia Sieber, Gruppenleiterin Hauswirtschaft, Telefon  +41 81 772 57 09\n\n• Bei Fragen zum Bewerbungsprozess wendest du dich bitte an Anna Grenz, HR Business Partner, Telefon +41 71 494 24 55\n\nÜber uns\n\nGesundheitsversorgung ist unser Beruf und unsere Berufung. Als grösste Arbeitgeberin der Ostschweiz verpflichten wir uns, unseren Mitarbeitenden ein vielseitiges Arbeitsumfeld zu bieten. Wir fördern individuelle Entwicklung und leisten damit einen aktiven Beitrag für die gemeinsame Zukunft. Wir setzen auf Teamgeist, interdisziplinäre Zusammenarbeit und innovative Lösungen.\n\n#gerneperDu\n\nVereinbarkeit Beruf und Familie Vergünstigungen Möblierte Unterkünfte Betriebliches Gesundheitsmanagement Aus- und Fortbildung",
       "descriptionByLocale": {
@@ -16640,6 +16652,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-mann-hauswirtschaft-m-b-a-100-hoch-health-grabs"
+        ],
+        "en": [
+          "fachfrau-mann-hauswirtschaft-m-b-a-100-hoch-health-grabs"
+        ],
+        "fr": [
+          "fachfrau-mann-hauswirtschaft-m-b-a-100-hoch-health-grabs"
         ]
       },
       "previousSlugs": [
@@ -16665,12 +16683,12 @@
     },
     {
       "id": "hoch-health-bd337ba0db47",
-      "slug": "stationssekretar-in-60-hoch-health-uznach",
+      "slug": "segretario-a-di-reparto-60-hoch-health-ostschweiz-uznach",
       "slugByLocale": {
         "de": "stationssekretar-in-60-hoch-health-uznach",
-        "it": "stationssekretar-in-60-hoch-health-uznach",
-        "en": "stationssekretar-in-60-hoch-health-uznach",
-        "fr": "stationssekretar-in-60-hoch-health-uznach"
+        "it": "segretario-a-di-reparto-60-hoch-health-ostschweiz-uznach",
+        "en": "ward-secretary-60-hoch-health-ostschweiz-uznach",
+        "fr": "secretaire-de-station-60-hoch-health-ostschweiz-uznach"
       },
       "company": "HOCH Health Ostschweiz",
       "companyKey": "hoch-health",
@@ -16678,9 +16696,9 @@
       "title": "Stationssekretär/in 60%",
       "titleByLocale": {
         "de": "Stationssekretär/in 60%",
-        "it": "Stationssekretär/in 60%",
-        "en": "Stationssekretär/in 60%",
-        "fr": "Stationssekretär/in 60%"
+        "it": "Segretario/a di reparto 60%",
+        "en": "Ward secretary 60%",
+        "fr": "Secrétaire de station 60%"
       },
       "description": "Stationssekretär/in 60%\n\nAkutgeriatrie\n\nArbeitsort Uznach\n\nStellenanzeige\n\nDeine Aufgaben und Perspektiven\n\n• Empfang von Patientinnen und Patienten sowie Entgegennahme und Erledigung sämtlicher Anrufe auf der Station\n\n• Effiziente und sinnvolle Materialbewirtschaftung\n\n• Zuständig für administrative und organisatorische Aufgaben des Pflegebereichs der Station\n\n• Zuständig für einen effizienten Informationsfluss im eigenen Verantwortungsbereich\n\n• Unterstützen des Pflegepersonals bei anfallenden Pflegeaufgaben\n\nWas du für diese Stelle mitbringst\n\n• Abgeschlossene Ausbildung als Fachfrau/Fachmann Gesundheit\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift (mind. C1) sowie sehr gute PC-Kenntnisse\n\n• Selbstständigkeit, Teamfähigkeit und Verantwortungsbewusstsein\n\n• Flexible Persönlichkeit mit ausgeprägter Dienstleistungsorientierung\n\n• Engagement für konstruktive und interdisziplinäre Zusammenarbeit\n\nUnser Angebot an dich\n\n• Geregelte Arbeitszeiten Mittwoch bis Freitag von 07.00 Uhr bis 15.45 Uhr\n\n• Zusammenarbeit in einem aufgeschlossenen, motivierten und kollegialen Team\n\n• Abwechslungsreiche Herausforderungen in einem dynamischen Arbeitsumfeld\n\n• Verantwortungsvolle Tätigkeit, ein vielseitiges Aufgabengebiet sowie Gestaltungsmöglichkeiten, um deine Ideen einzubringen\n\n• Diverse Angebote für Mitarbeitende im Bereich Gesundheitsförderung, Job und Familie, Mobilität, diverse Vergünstigungen, etc.\n\nDeine Bewerbung\n\n• Eintritt per sofort oder nach Vereinbarung\n\n• Mehr zu dieser spannenden Stelle erfährst du von Mergime Muqa, Leiterin Bettenabteilungen, Telefon +41 55 285 52 10\n\n• Bei Fragen zum Bewerbungsprozess wendest du dich bitte an Lea Zolg, HR Business Partner, Telefon +41 71 494 38 17\n\nÜber uns\n\nGesundheitsversorgung ist unser Beruf und unsere Berufung. Als grösste Arbeitgeberin der Ostschweiz verpflichten wir uns, unseren Mitarbeitenden ein vielseitiges Arbeitsumfeld zu bieten. Wir fördern individuelle Entwicklung und leisten damit einen aktiven Beitrag für die gemeinsame Zukunft. Wir setzen auf Teamgeist, interdisziplinäre Zusammenarbeit und innovative Lösungen.\n\n#gerneperDu\n\nVereinbarkeit Beruf und Familie Vergünstigungen Möblierte Unterkünfte Betriebliches Gesundheitsmanagement Aus- und Fortbildung",
       "descriptionByLocale": {
@@ -16733,7 +16751,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:58:38.805Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:58:38.805Z"
+      "firstSeenAt": "2026-12-18T23:58:38.805Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stationssekretar-in-60-hoch-health-uznach"
+        ],
+        "en": [
+          "stationssekretar-in-60-hoch-health-uznach"
+        ],
+        "fr": [
+          "stationssekretar-in-60-hoch-health-uznach"
+        ]
+      }
     }
   ]
 }

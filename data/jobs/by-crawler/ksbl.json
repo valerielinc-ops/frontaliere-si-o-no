@@ -9061,12 +9061,12 @@
     },
     {
       "id": "ksbl-17e62d7e5b3c",
-      "slug": "sous-chefin-sous-chef-kuche-a-ksbl-liestal",
+      "slug": "seconda-chef-di-cucina-secondo-chef-di-cucina-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "sous-chefin-sous-chef-kuche-a-ksbl-liestal",
-        "it": "sous-chefin-sous-chef-kuche-a-ksbl-liestal",
-        "en": "sous-chefin-sous-chef-kuche-a-ksbl-liestal",
-        "fr": "sous-chefin-sous-chef-kuche-a-ksbl-liestal"
+        "it": "seconda-chef-di-cucina-secondo-chef-di-cucina-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "sous-chef-sous-chef-kitchen-a-kantonsspital-baselland-ksbl-liestal",
+        "fr": "sous-chef-sous-cheffe-de-cuisine-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -9074,9 +9074,9 @@
       "title": "Sous-Chefin / Sous-Chef Küche (a)",
       "titleByLocale": {
         "de": "Sous-Chefin / Sous-Chef Küche (a)",
-        "it": "Sous-Chefin / Sous-Chef Küche (a)",
-        "en": "Sous-Chefin / Sous-Chef Küche (a)",
-        "fr": "Sous-Chefin / Sous-Chef Küche (a)"
+        "it": "Seconda chef di cucina / Secondo chef di cucina (a)",
+        "en": "Sous Chef / Sous Chef, Kitchen (a)",
+        "fr": "Sous-chef / Sous-cheffe de cuisine (a)"
       },
       "description": "Eintritt per 1. März 2027 oder nach Vereinbarung · Liestal, Gastronomie · Stellenreferenz 13612 · Festanstellung\n\nAufgaben:\n• Verantwortung für die Produktion aller Mahlzeiten für Patient/innen, Mitarbeitende, Drittkunden und Gäste mittels der Produktionsmethode Cook and Chill\n• Einhaltung der GHP- und HACCP-Richtlinien\n• Einsatz in der kalten und warmen Küche\n• Personelle Führung der Produktionsmitarbeitende\n• Selbständige Durchführung von Anlässen wie Caterings, Banketten etc.\n• Mithilfe beim Einkauf von Lebensmitteln via HOGASHOP\n• Mithilfe bei administrativen Aufgaben\n• Unterstützung der Leitung Küche in allen fachlichen und personellen Belangen\n\nAnforderungen:\n• Abgeschlossene Kochlehre EFZ und Zusatzausbildung zur Diätköchin / zum Diätkoch (EFZ/FA)\n• Weitere Ausbildung zur Chefköchin / zum Chefkoch FA von Vorteil\n• Sehr gute EDV-Kenntnisse, idealerweise Kenntnisse der Software OrgaCard\n• Mehrjährige Berufserfahrung in der Gastronomie/Hotellerie oder in der Spital- und Gemeinschaftsgastronomie sowie fundierte Fachkenntnisse in der kalten und warmen Küche\n• Erfahrung in der Führung von Mitarbeitenden\n• Freude an der Teamarbeit und der interdisziplinären Zusammenarbeit Unser Angebot\n• Es handelt sich um eine interessante und abwechslungsreiche Tätigkeit, in welcher Sie Ihre Fähigkeiten gezielt einsetzen können und von einem motivierten und engagierten Umfeld unterstützt werden\n• Unter dem Dach des Kantonsspitals Baselland leben wir Teamgeist und Zusammengehörigkeitsgefühl aktiv und bewusst\n• Wir bieten vielfältige Aus- und Weiterbildungsmöglichkeiten\n• Die Vereinbarkeit von Familie und Beruf liegt uns am Herzen\n\nBenefits:\nRundum versorgt: vergünstigte Kita vor Ort, volle Erziehungszulagen, bezahlte Kurzabsenzen bei Notfall-Betreuung\n\nBereich: Gastronomie\n\nBeschäftigungsgrad: 100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
       "descriptionByLocale": {
@@ -9129,7 +9129,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:52:23.202Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:52:23.202Z"
+      "firstSeenAt": "2026-12-18T23:52:23.202Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sous-chefin-sous-chef-kuche-a-ksbl-liestal"
+        ],
+        "en": [
+          "sous-chefin-sous-chef-kuche-a-ksbl-liestal"
+        ],
+        "fr": [
+          "sous-chefin-sous-chef-kuche-a-ksbl-liestal"
+        ]
+      }
     }
   ]
 }

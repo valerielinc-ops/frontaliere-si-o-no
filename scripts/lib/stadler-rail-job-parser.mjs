@@ -35,6 +35,8 @@ import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { fetchHtml, slugify, stripHtml, normalizeDescriptionSpace, stripScriptsAndStyles } from './crawler-template.mjs';
 import { inferSwissTargetCanton, normalizeCantonCode } from './target-swiss-locations.mjs';
 import { isSuccessFactorsWidgetText, sanitizeSuccessFactorsField } from './successfactors-jobs2web-widget-guard.mjs';
+import { extractCsbTotal } from './successfactors-shared-job-parser-common.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -318,35 +320,53 @@ async function fetchJobListings() {
   const all = [];
   const seenIds = new Set();
   let startrow = 0;
+  let total = null;
   for (let page = 0; page < MAX_PAGES; page += 1) {
+    if (total !== null && all.length >= total) break;
     const url = `${SEARCH_URL}?q=&startrow=${startrow}`;
     console.log(`  📄 Fetching search page at startrow=${startrow}...`);
     let html;
     try {
       html = await fetchPage(url, timeoutMs, userAgent);
     } catch (err) {
-      if (startrow === 0) {
-        throw new Error(`Failed to fetch search page: ${err?.message || err}`);
-      }
-      console.warn(`  ⚠️ Pagination fetch failed at startrow=${startrow}, stopping.`);
-      break;
+      throw new Error(`Failed to fetch Stadler Rail search page at startrow=${startrow}: ${err?.message || err}`);
     }
+    const pageTotal = extractCsbTotal(html);
+    if (!Number.isSafeInteger(pageTotal) || pageTotal < 0) {
+      throw new Error(`Stadler Rail search page at startrow=${startrow} omitted a valid source result total`);
+    }
+    if (total !== null && pageTotal !== total) {
+      throw new Error(`Stadler Rail source total changed during pagination: ${total} → ${pageTotal}`);
+    }
+    total = pageTotal;
     const listings = parseSearchResults(html);
-    if (listings.length === 0) break;
-
-    let added = 0;
+    if (total === 0) {
+      if (listings.length !== 0 || all.length !== 0) throw new Error(`Stadler Rail declared total=0 but returned ${listings.length} listings`);
+      return markAuthoritativeEmptySnapshot([], 'Stadler Rail CSB search page declares zero results');
+    }
+    const expected = Math.min(PAGE_SIZE, total - all.length);
+    if (listings.length !== expected) {
+      throw new Error(`Stadler Rail search page at startrow=${startrow} returned ${listings.length}/${expected} expected rows (total=${total})`);
+    }
     for (const l of listings) {
-      if (seenIds.has(l.jobId)) continue;
+      if (!l.jobId) throw new Error(`Stadler Rail row at startrow=${startrow} has no stable job ID`);
+      if (seenIds.has(l.jobId)) throw new Error(`Stadler Rail pagination repeated job ${l.jobId} at startrow=${startrow}`);
       seenIds.add(l.jobId);
       all.push(l);
-      added += 1;
     }
-    // No new jobs on this page → we've reached the end (RMK clamps startrow).
-    if (added === 0) break;
-    if (listings.length < PAGE_SIZE) break;
+    if (all.length === total) break;
+    if (listings.length < PAGE_SIZE) {
+      throw new Error(`Stadler Rail search page ended early at startrow=${startrow}: fetched ${all.length}/${total}`);
+    }
+    if (page === MAX_PAGES - 1) {
+      throw new Error(`Stadler Rail pagination exceeded the ${MAX_PAGES}-page safety cap with ${all.length}/${total} listings`);
+    }
 
     startrow += PAGE_SIZE;
     await new Promise((r) => setTimeout(r, 500));
+  }
+  if (total === null || all.length !== total) {
+    throw new Error(`Stadler Rail pagination incomplete: fetched ${all.length}/${total ?? 'unknown'} listings`);
   }
   return all;
 }
@@ -366,10 +386,8 @@ export async function fetchAllStadlerRailJobs() {
   console.log(`   Source: ${SEARCH_URL} (SAP SuccessFactors RMK / jobs2web)\n`);
 
   const listings = await fetchJobListings();
-  if (!listings || listings.length === 0) {
-    console.warn('⚠️ No job listings returned.');
-    return [];
-  }
+  if (isAuthoritativeEmptySnapshot(listings)) return listings;
+  if (listings.length === 0) throw new Error('Stadler Rail returned no listings without source-declared zero results');
 
   console.log(`  📋 Listings found: ${listings.length}\n`);
 

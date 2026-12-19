@@ -58,7 +58,7 @@ describe('assisted application JobBoard handoff', () => {
     expect(jobBoardSource).not.toContain('RewardedApplicationPage');
     expect(jobBoardSource).not.toContain('rewardedApplicationHandoff');
     expect(jobBoardSource).toMatch(
-      /if \(!assistedApplicationJob \|\| isJobDetailView \|\| !authResolved\) return;[\s\S]*openDetail\(assistedApplicationJob, true\);/,
+      /if \(!assistedApplicationJob \|\| isSpontaneousJob\(assistedApplicationJob\) \|\| isJobDetailView \|\| !authResolved\) return;[\s\S]*openDetail\(assistedApplicationJob, true\);/,
     );
   });
 
@@ -235,7 +235,7 @@ describe('assisted application JobBoard handoff', () => {
       /const startAssistedCheckout = async \(job: JobListing, extra: Record<string, unknown> = \{\}\) => \{\s*if \(assistedCheckoutBusy \|\| assistedCheckoutInFlightRef\.current\) return;\s*const requestVersion = \+\+assistedCheckoutRequestVersionRef\.current;/,
     );
     expect(jobBoardSource).toMatch(
-      /assistedCheckoutInFlightRef\.current = true;\s*preloadSumUpPaymentWidget\(\);\s*setAssistedCheckoutBusy\(true\);/,
+      /assistedCheckoutInFlightRef\.current = true;\s*void preloadSumUpPaymentWidget\(\s*assistedApplicationPaymentProviderReady && assistedApplicationPaymentProvider === 'sumup' \? 'sumup' : undefined,\s*\);\s*setAssistedCheckoutBusy\(true\);/,
     );
     expect(jobBoardSource).toContain(
       "? 'assisted_application' : 'offerwall_fallback',",
@@ -262,7 +262,12 @@ describe('assisted application JobBoard handoff', () => {
     const start = jobBoardSource.indexOf('const warmAssistedCheckout = useCallback(');
     const end = jobBoardSource.indexOf('const retryUnifiedCheckout', start);
     const warm = jobBoardSource.slice(start, end);
-    expect(warm).toMatch(/assistedApplicationVariant !== 'assisted_application' \|\| shouldBypassAssistedApplicationExperiment \|\| !selectedJob\) return;/);
+    expect(warm).toContain("assistedApplicationVariant === 'rewarded_ad' && authResolved && hasAccess");
+    expect(warm).toContain('if (rewarded && !offerwallPaidFallbackEnabled) return;');
+    expect(warm).toContain("import('@/components/community/AssistedApplicationOffer')");
+    expect(warm).toContain('preloadAssistedApplicationAuth()');
+    expect(warm).toContain("preloadSumUpPaymentWidget('sumup')");
+    expect(warm).not.toContain('createAssistedApplicationCheckout(');
     expect(warm).toContain('requestIdleCallback');
     expect(jobBoardSource.match(/onPointerDown=\{warmAssistedCheckout\} onFocus=\{warmAssistedCheckout\}/g)?.length).toBeGreaterThanOrEqual(3);
   });
@@ -291,7 +296,7 @@ describe('assisted application JobBoard handoff', () => {
     );
     // The offers' code is loaded while the job is read, and a click never looks dead meanwhile.
     expect(jobBoardSource).toMatch(
-      /if \(!shouldPreloadRewardedApplicationAd\) return undefined;\s*const warm = \(\) => \{\s*void import\('@\/components\/community\/RewardedApplicationOffer'\)/,
+      /if \(rewarded\) void import\('@\/components\/community\/RewardedApplicationOffer'\)/,
     );
     expect(jobBoardSource).toContain('<Suspense fallback={applicationOfferCodeLoadingJsx}>\n   <RewardedApplicationOffer');
     expect(jobBoardSource).toContain('<Suspense fallback={applicationOfferCodeLoadingJsx}>\n   <AssistedApplicationOffer');

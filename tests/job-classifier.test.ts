@@ -21,7 +21,7 @@ vi.mock('../scripts/lib/firestore-admin.mjs', () => {
 });
 
 const {
-  classifierSettings, classifyClosedPage, classifyJobs, closedHint, openQuestions, resetClassifierState, setClassifierCache,
+  classifierSettings, classifyClosedPage, classifyJobs, closedHint, openQuestions, pageText, resetClassifierState, setClassifierCache,
 } = classifier;
 
 const KEY = 'sk-invented-key-0000';
@@ -104,7 +104,9 @@ describe('per-task modes', () => {
     expect(model.asked).toEqual([['category', 'level', 'crossborder']]);
     expect(first).toMatchObject({ category: 'sales', experienceLevel: 'mid' });
     expect(first).not.toHaveProperty('classifierHints');
-    expect(shadowSink.mock.calls[0][0].map((row: { question: string }) => row.question)).toEqual(['crossborder']);
+    expect(shadowSink.mock.calls[0][0]).toMatchObject([
+      { question: 'crossborder', mode: 'shadow' },
+    ]);
 
     const promoted = posting();
     await run([promoted], { ...env, DECISION_CRAWLER_TASKS: 'category:on,crossborder:on' }, { fetchImpl: model.fetchImpl, shadowSink });
@@ -355,6 +357,43 @@ describe('closed', () => {
     expect(net.fetchImpl.mock.calls.length).toBe(calls);
   });
 
+  it('ignores closure cues inside non-rendered blocks and preserves the visible posting', async () => {
+    const net = modelDouble({ closed: true });
+    const html = `<h1>Cassiere</h1>
+      <template><template>Posizione chiusa</template>Posizione chiusa</template>
+      <script>const status = "Posizione chiusa";</script>
+      <style>p::after { content: "Posizione chiusa"; }</style>
+      <noscript>Posizione chiusa</noscript>
+      <div hidden="false"><div>Posizione chiusa</div>Posizione chiusa</div>
+      <aside aria-hidden="TRUE"><span>Posizione chiusa</span></aside>
+      <div style="color:red; DISPLAY : none !important; display:block"><p>Posizione chiusa</p></div>
+      <div style="visibility: hidden">Posizione chiusa
+        <span style="visibility: visible">Candidati &amp; presentati.</span>
+      </div>
+      <p aria-hidden="false" style="display:none; display:block">Invia il CV.</p>`;
+
+    expect(pageText(html)).toBe('Cassiere Candidati & presentati. Invia il CV.');
+    expect(await classifyClosedPage({ html }, { env: ENV(), fetchImpl: net.fetchImpl }))
+      .toEqual({ closed: null, confidence: null, reason: 'no_cue' });
+    expect(net.fetchImpl).not.toHaveBeenCalled();
+
+    expect(await classifyClosedPage({ html: '<p>Posizione <b>chiusa</b>.</p>' }, { env: ENV(), fetchImpl: net.fetchImpl }))
+      .toMatchObject({ closed: true, reason: 'model' });
+    expect(net.fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the active Phenom page state through its startup visibility guard', () => {
+    const shell = '<body class="job-page" data-ph-id="inventato" style="visibility:hidden">';
+    expect(pageText(shell +
+      '<main ph-page-state="exists">Candidati ora.</main>' +
+      '<section class="hide" ph-page-state="expired">Posizione chiusa.</section>'))
+      .toBe('Candidati ora.');
+    expect(pageText(shell +
+      '<main class="hide" ph-page-state="exists">Candidati ora.</main>' +
+      '<section ph-page-state="expired">Posizione chiusa.</section>'))
+      .toBe('Posizione chiusa.');
+  });
+
   it('validateJobUrl: without closedHint nothing is read or asked; with it the posting stays valid and the suspicion travels apart', async () => {
     const net = modelDouble({ closed: true });
     const original = globalThis.fetch;
@@ -447,6 +486,7 @@ describe('samples of disagreements', () => {
     const records = [
       ...Array.from({ length: 80 }, (_, i) => record({ text_hash: `c${i}` })),
       record({ text_hash: 'c0' }),
+      record({ text_hash: 'active', mode: 'on' }),
       ...Array.from({ length: 5 }, (_, i) => record({ question: 'level', rules_outcome: null, model_outcome: 'mid', text_hash: `l${i}` })),
       ...Array.from({ length: 3 }, (_, i) => record({ question: 'spontaneous', rules_outcome: false, model_outcome: 'true', text_hash: `s${i}` })),
     ];

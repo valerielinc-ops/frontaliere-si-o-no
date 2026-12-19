@@ -523,9 +523,16 @@ describe('the recovery workflow', () => {
 
   it('applies only behind the recovery marker, or on the daily clock', () => {
     const steps = workflow.jobs.recover.steps;
-    const apply = steps.filter((step: any) => String(step.run || '').includes('--apply'));
+    const apply = steps.filter((step: any) => {
+      const run = String(step.run || '');
+      return run.includes('reconcile-review-questions.mjs') && run.includes('--apply');
+    });
     expect(apply).toHaveLength(1);
     expect(apply[0].if).toBe("${{ github.event_name == 'schedule' || steps.application_recovery.outputs.apply == 'true' }}");
+    // The daily readiness report writes switches, but only on the daily clock.
+    const switches = steps.filter((step: any) => String(step.run || '').includes('--apply-switches'));
+    expect(switches.length).toBeGreaterThan(0);
+    for (const step of switches) expect(step.if).toBe("github.event_name == 'schedule'");
     expect(steps.find((step: any) => step.id === 'application_recovery')?.run).toContain('resolve-application-recovery-marker.mjs');
   });
 });

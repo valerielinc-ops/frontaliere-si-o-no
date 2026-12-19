@@ -16,7 +16,7 @@
  * Actual mechanism (verified live 2026-07-03):
  *   1. Listing pages: GET https://jobs.css.ch/?lang={lang}&offset={N}&limit={L}
  *      returns an HTML fragment with `a.job-title[href*="/offene-stellen/"]`
- *      anchors. Paginate by offset until a page returns zero NEW links
+ *      anchors. Paginate by offset until the source returns a short page
  *      (72 open positions confirmed at limit=50: page 1 = 50, page 2 = 22).
  *   2. Each job detail page (https://jobs.css.ch/offene-stellen/{slug}/{id})
  *      embeds a single `<script type="application/ld+json">` schema.org
@@ -193,16 +193,17 @@ function resolveAddress(address = {}) {
  * Extract job detail URLs from one listing page's HTML.
  */
 function extractListingLinks(html = '') {
-  const links = new Set();
-  const re = /<a\s+class="job-title"[^>]*href="([^"]+)"/g;
+  const links = [];
+  const re = /<a\b(?=[^>]*\bclass="[^"]*\bjob-title\b[^"]*")[^>]*>/gi;
   let match;
   while ((match = re.exec(html)) !== null) {
-    const href = String(match[1] || '').trim();
-    if (href.includes('/offene-stellen/')) {
-      links.add(href.startsWith('http') ? href : new URL(href, CAREER_URL).toString());
-    }
+    const href = String(match[0].match(/\bhref="([^"]*)"/i)?.[1] || '').trim();
+    if (!href.includes('/offene-stellen/')) throw new Error(`CSS job-title row has no expected detail URL: ${href || '(missing href)'}`);
+    const url = href.startsWith('http') ? href : new URL(href, CAREER_URL).toString();
+    if (links.includes(url)) throw new Error(`CSS listing page repeated job URL ${url}`);
+    links.push(url);
   }
-  return [...links];
+  return links;
 }
 
 /**
@@ -212,6 +213,7 @@ function extractListingLinks(html = '') {
 async function collectAllJobUrls() {
   const seen = new Set();
   let offset = 0;
+  let complete = false;
 
   while (offset < MAX_OFFSET) {
     const listUrl = `${CAREER_URL}?lang=de&offset=${offset}&limit=${LIST_PAGE_SIZE}`;
@@ -224,20 +226,24 @@ async function collectAllJobUrls() {
     }
 
     const links = extractListingLinks(html);
-    if (!links.length) break;
-
-    let newCount = 0;
-    for (const link of links) {
-      if (!seen.has(link)) {
-        seen.add(link);
-        newCount += 1;
-      }
+    if (!links.length) {
+      throw new Error(`CSS listing page at offset=${offset} had no jobs before a short page proved the end`);
     }
-    if (newCount === 0) break; // fully duplicate page → pagination exhausted
-
+    if (links.length > LIST_PAGE_SIZE) {
+      throw new Error(`CSS listing page at offset=${offset} exceeded its ${LIST_PAGE_SIZE}-row page size`);
+    }
+    for (const link of links) {
+      if (seen.has(link)) throw new Error(`CSS pagination repeated job URL ${link} at offset=${offset}`);
+      seen.add(link);
+    }
+    if (links.length < LIST_PAGE_SIZE) {
+      complete = true;
+      break;
+    }
     offset += LIST_PAGE_SIZE;
     await new Promise((resolve) => setTimeout(resolve, REQUEST_DELAY_MS));
   }
+  if (!complete) throw new Error(`CSS pagination exceeded its ${MAX_OFFSET}-row safety cap`);
 
   return [...seen];
 }
@@ -273,18 +279,16 @@ export async function fetchAllCssVersicherungJobs() {
     try {
       html = await fetchHtml(jobUrl, { headers: { Accept: 'text/html,application/xhtml+xml' } });
     } catch (err) {
-      console.warn(`  ⚠️  Skipping ${jobUrl} — fetch failed: ${err?.message || err}`);
-      continue;
+      throw new Error(`CSS detail fetch failed for ${jobUrl}`, { cause: err });
     }
 
     const jsonLd = parseJobPostingJsonLd(html);
     if (!jsonLd) {
-      console.warn(`  ⚠️  Skipping ${jobUrl} — no JobPosting JSON-LD found`);
-      continue;
+      throw new Error(`CSS detail page ${jobUrl} is missing its JobPosting JSON-LD`);
     }
 
     const title = normalizeSpace(jsonLd.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) throw new Error(`CSS detail page ${jobUrl} has no usable JobPosting title`);
 
     const address = jsonLd.jobLocation?.address || {};
     const { city, canton, postalCode, streetAddress, region } = resolveAddress(address);

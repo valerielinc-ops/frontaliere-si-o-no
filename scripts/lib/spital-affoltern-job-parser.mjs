@@ -154,15 +154,11 @@ export async function fetchAllSpitalAffolternJobs() {
 
   const allRows = [];
   for (const portalId of PORTAL_IDS) {
-    try {
-      const portalUrl = `${DUALOO_BASE}/portal/${portalId}`;
-      const html = await fetchHtml(portalUrl);
-      const rows = parseDualooPortal(portalId, html);
-      console.log(`  ✓ ${portalId}: ${rows.length} jobs`);
-      allRows.push(...rows);
-    } catch (err) {
-      console.warn(`  ⚠️ portal ${portalId} failed: ${err?.message || err}`);
-    }
+    const portalUrl = `${DUALOO_BASE}/portal/${portalId}`;
+    const html = await fetchHtml(portalUrl);
+    const rows = parseDualooPortal(portalId, html);
+    console.log(`  ✓ ${portalId}: ${rows.length} jobs`);
+    allRows.push(...rows);
     await new Promise((r) => setTimeout(r, DETAIL_DELAY_MS));
   }
   // De-dupe: occasionally the same job is shown in multiple portals.
@@ -171,7 +167,9 @@ export async function fetchAllSpitalAffolternJobs() {
   const rows = Array.from(dedup.values());
   console.log(`\n  Total unique rows: ${rows.length}`);
 
-  if (!rows.length) return [];
+  if (!rows.length) {
+    throw new Error('Spital Affoltern Dualoo portals returned no recognized jobs and no source-proven empty state');
+  }
 
   const jobs = [];
   for (let i = 0; i < rows.length; i += 1) {

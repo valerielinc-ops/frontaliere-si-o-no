@@ -115,6 +115,7 @@ jobs:
           set -euo pipefail
           node scripts/lib/github-issue-creator.mjs \
             --title "Revenue AdSense: calo oltre il 20% sulla settimana precedente" \
+            --exact-title \
             --description-file adsense-hourly-issue.md \
             --priority "$PRIORITY" \
             --label Bug \
@@ -136,6 +137,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs --resolve \
             --title "Revenue AdSense: calo oltre il 20% sulla settimana precedente" \
+            --exact-title \
             --workflow "${{ github.workflow }}" \
             --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 

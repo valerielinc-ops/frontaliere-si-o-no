@@ -181,6 +181,7 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
   const comparing = compareMode !== 'off';
   const notes = new Map(); // host -> Map(fp -> {method: {ok, fail}})
   const deltas = new Map(); // host -> {methods: Map, failures: Map}
+  const choices = new WeakMap();
   const tried = new Map(); // `${host}|${kind}|${label}` -> Set(methods that failed in this run)
   const wanted = new Map(); // `${kind}|${label}|${name}` -> entry (kept in memory only)
   let pending = [];
@@ -227,7 +228,8 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
   const requeued = new Map(); // host -> payload
 
   const flush = async () => {
-    if (!store || (!remembering && !comparing)) return;
+    const saved = new Set();
+    if (!store || (!remembering && !comparing)) return saved;
     const hosts = new Set([...deltas.keys(), ...requeued.keys()]);
     for (const host of hosts) {
       const pendingDelta = deltas.get(host);
@@ -241,11 +243,13 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
       if (!payload.methods.length && !payload.failures.length) continue;
       try {
         await store.record(host, payload, now());
+        saved.add(host);
       } catch (error) {
         log(`field memory not saved${carried ? '' : ', will retry'}: ${String(error?.message || error).slice(0, 80)}`);
         if (!carried) requeued.set(host, payload);
       }
     }
+    return saved;
   };
 
   const prepare = async (host) => {
@@ -264,11 +268,19 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
   const methodFor = (host) => (field) => {
     const family = methodFamily(field);
     if (!family) return null;
-    if (memoryMode !== 'on') return DEFAULT_METHOD[family];
+    if (!remembering) return DEFAULT_METHOD[family];
     const failed = tried.get(triedKey(host, field)) || new Set();
     if (failed.size > MAX_FIELD_RETRIES) return DEFAULT_METHOD[family];
-    const order = orderedMethods(family, notes.get(host)?.get(controlFingerprint(field)) || {});
-    return order.find((method) => !failed.has(method)) || DEFAULT_METHOD[family];
+    const stats = notes.get(host)?.get(controlFingerprint(field)) || {};
+    const order = orderedMethods(family, stats);
+    const defaultMethod = DEFAULT_METHOD[family];
+    const proposed = order.find((method) => !failed.has(method)) || defaultMethod;
+    if (memoryMode === 'shadow' || proposed !== defaultMethod) {
+      choices.set(field, { mode: memoryMode, proposed, defaultMethod, priorFailures: stats[proposed]?.fail || 0 });
+    } else {
+      choices.delete(field);
+    }
+    return memoryMode === 'shadow' ? defaultMethod : proposed;
   };
 
   return {
@@ -299,6 +311,11 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
         const action = actions.find((item) => item.fieldId === result.fieldId);
         if (!field || !action || action.action === 'skip' || action.action === 'upload' || field.inputType === 'password') continue;
         if (!result.ok) {
+          const choice = choices.get(field);
+          if (choice) (evidence.fieldMemoryChecks ??= []).push({
+            fieldId: field.id, kind: field.kind, status: 'different',
+            method: result.method, applyFailed: true, rereadAfterTransition: false, choice,
+          });
           if (result.method) noteMethod(host, field, result.method, false);
           noteFailure(host, field, result.error);
           if (result.method) {
@@ -316,7 +333,7 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
           multiline: field.kind === 'textarea',
         };
         if (comparing) wanted.set(`${field.kind}|${labelKey(field)}|${field.name || ''}`, target);
-        pending.push({ host, field, target });
+        pending.push({ host, field, target, choice: choices.get(field) });
       }
     },
 
@@ -325,6 +342,7 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
       const entries = pending;
       pending = [];
       if (!entries.length) return;
+      const checks = [];
       for (const entry of entries) {
         const { target } = entry;
         const current = moved ? null : findSameField(snapshot?.fields || [], target);
@@ -332,14 +350,15 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
           ? typeof current.checked === 'boolean' : current.value != null));
         const comparison = target.rereadAfterTransition ? compareEntry(target, current) : { status: 'unknown' };
         if (!remembering) continue;
-        (evidence.fieldMemoryChecks ??= []).push({
-          fieldId: target.fieldId, kind: target.kind, status: comparison.status,
-          method: target.method, rereadAfterTransition: target.rereadAfterTransition,
-        });
         const cause = current?.invalid ? 'value_rejected'
           : comparison.status === 'different'
             ? (['value_missing', 'choice_differs'].includes(comparison.reason) ? 'value_lost' : 'value_mismatch')
             : '';
+        checks.push({ host: entry.host, check: {
+          fieldId: target.fieldId, kind: target.kind, status: cause ? 'different' : comparison.status,
+          method: target.method, rereadAfterTransition: target.rereadAfterTransition,
+          ...(entry.choice && { choice: entry.choice }),
+        } });
         if (cause || comparison.status === 'same') noteMethod(entry.host, entry.field, target.method, !cause);
         if (cause) {
           noteFailure(entry.host, entry.field, cause);
@@ -349,7 +368,13 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
           }
         }
       }
-      await flush();
+      const saved = await flush();
+      if (checks.length) {
+        (evidence.fieldMemoryChecks ??= []).push(...checks.map(({ host, check }) => ({
+          ...check,
+          ...(check.choice && { noteSaved: Boolean(check.method && check.status !== 'unknown' && saved.has(host)) }),
+        })));
+      }
     },
 
     /** The values wanted on the page `epoch`, for the comparison. Kept in memory only. */

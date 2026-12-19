@@ -110,6 +110,7 @@ jobs:
           # went through the helper. The count is in the body's first line.
           node scripts/lib/github-issue-creator.mjs \
             --title "[glossario-definitions] term pages shipping placeholder DefinedTerm.description" \
+            --exact-title \
             --description "$body" \
             --priority 4 \
             --label seo-audit \
@@ -125,6 +126,7 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs --resolve \
             --title "[glossario-definitions] term pages shipping placeholder DefinedTerm.description" \
+            --exact-title \
             --workflow "${{ github.workflow }}" \
             --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 

@@ -24,6 +24,7 @@
  *   - LUKS_KEY / _COMPANY_NAME / _COMPANY_DOMAIN constants
  */
 import { createProspectiveChParser } from './prospective-ch-job-parser-common.mjs';
+import { isLuksSharedMediumListing } from './luks-shared-medium.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -43,12 +44,7 @@ const parser = createProspectiveChParser({
   publicCareerUrl: 'https://www.luks.ch/karriere',
   defaultSourceLang: 'de',
   extraTrustedHosts: ['jobs.luks.ch', 'recruitment.luks.ch'],
-  filterListing: (listing) => {
-    const tags = Array.isArray(listing?.attributes?.['40'])
-      ? listing.attributes['40'].map((value) => String(value || '').toUpperCase())
-      : [];
-    return !tags.includes('KSNW');
-  },
+  filterListing: (listing) => isLuksSharedMediumListing(listing, 'LUKS'),
 });
 
 /* ── Public API ────────────────────────────────────────────── */
