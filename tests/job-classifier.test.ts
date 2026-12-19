@@ -93,6 +93,39 @@ describe('settings', () => {
   });
 });
 
+describe('per-task modes', () => {
+  it('batches live category and level with shadow crossborder, and promotes only the shadow cache entry', async () => {
+    const env = ENV({ DECISION_USE_CRAWLER: 'shadow', DECISION_CRAWLER_TASKS: 'category:on,crossborder' });
+    const posting = () => job({ description: 'Cerchiamo un addetto alle vendite. Domicilio in Svizzera richiesto.' });
+    const first = posting();
+    const model = modelDouble({ category: 'sales', level: 'mid', crossborder: false });
+    const shadowSink = vi.fn();
+    await run([first], env, { fetchImpl: model.fetchImpl, shadowSink });
+    expect(model.asked).toEqual([['category', 'level', 'crossborder']]);
+    expect(first).toMatchObject({ category: 'sales', experienceLevel: 'mid' });
+    expect(first).not.toHaveProperty('classifierHints');
+    expect(shadowSink.mock.calls[0][0].map((row: { question: string }) => row.question)).toEqual(['crossborder']);
+
+    const promoted = posting();
+    await run([promoted], { ...env, DECISION_CRAWLER_TASKS: 'category:on,crossborder:on' }, { fetchImpl: model.fetchImpl, shadowSink });
+    expect(model.asked[1]).toEqual(['crossborder']);
+    expect(promoted).toHaveProperty('classifierHints.crossBorder', 'unfit');
+  });
+
+  it('honours an explicit shadow closing task and the global off switch', async () => {
+    const page = { html: '<p>Diese Stelle ist nicht mehr verfügbar.</p>' };
+    const model = modelDouble({ closed: true });
+    const shadowSink = vi.fn();
+    const env = ENV({ DECISION_CRAWLER_TASKS: 'closed:shadow' });
+    expect((await classifyClosedPage(page, { env, fetchImpl: model.fetchImpl, shadowSink })).reason).toBe('shadow');
+    expect(shadowSink).toHaveBeenCalledOnce();
+    const off = { ...env, DECISION_USE_CRAWLER: 'off', DECISION_CRAWLER_TASKS: 'closed:on,category:on' };
+    expect((await classifyClosedPage(page, { env: off, fetchImpl: model.fetchImpl })).reason).toBe('off');
+    expect((await run([job()], off, { fetchImpl: model.fetchImpl })).asked).toBe(0);
+    expect(model.fetchImpl).toHaveBeenCalledOnce();
+  });
+});
+
 describe('where the rules do not decide', () => {
   const tasks = new Set(['spontaneous', 'language', 'category', 'crossborder']);
   const names = (target: unknown, mode = 'shadow') => openQuestions(target, { tasks, mode }).map((entry: { question: { name: string } }) => entry.question.name);

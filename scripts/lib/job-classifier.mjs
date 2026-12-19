@@ -6,6 +6,9 @@
  *   DECISION_USE_CRAWLER    `off` (default) | `shadow` | `on`: the general switch
  *   DECISION_CRAWLER_TASKS  comma list of the active tasks, default empty:
  *                           spontaneous, closed, language, category, crossborder
+ *     Suffix a task with :on or :shadow to override the general mode.
+ *     A bare task inherits the general mode. General off disables every task.
+ *     The category task controls both category and level.
  *   DECISION_CRAWLER_MAX_CALLS  calls to the model per process, default 200
  * plus the global ones of the model (DECISION_API_ENABLED=1, DECISION_API_KEY).
  *
@@ -86,16 +89,17 @@ function parseMode(value) {
 
 export function classifierSettings(env = process.env) {
   const mode = parseMode(env?.DECISION_USE_CRAWLER);
-  const tasks = new Set(
-    String(env?.DECISION_CRAWLER_TASKS ?? '')
-      .split(/[\s,;]+/u)
-      .map((task) => task.trim().toLowerCase())
-      .filter((task) => CLASSIFIER_TASKS.includes(task)),
-  );
+  const taskModes = new Map();
+  for (const token of String(env?.DECISION_CRAWLER_TASKS ?? '').toLowerCase().split(/[\s,;]+/u)) {
+    const [task, override = mode, ...extra] = token.split(':');
+    if (!CLASSIFIER_TASKS.includes(task) || extra.length || (token.includes(':') && parseMode(override) === 'off')) continue;
+    taskModes.set(task, mode === 'off' ? mode : override);
+  }
+  const tasks = new Set(taskModes.keys());
   const cap = Number.parseInt(String(env?.DECISION_CRAWLER_MAX_CALLS ?? ''), 10);
   const maxCalls = Number.isSafeInteger(cap) && cap > 0 ? cap : CLASSIFIER_DEFAULT_MAX_CALLS;
   const enabled = String(env?.DECISION_API_ENABLED ?? '').trim() === '1';
-  return { mode, tasks, maxCalls, active: mode !== 'off' && enabled && tasks.size > 0 };
+  return { mode, tasks, taskModes, maxCalls, active: mode !== 'off' && enabled && tasks.size > 0 };
 }
 
 // ---------------------------------------------------------------------------
@@ -296,9 +300,9 @@ function languageDoubt(job) {
  *
  * @returns {Array<{ question: object, rule: unknown, apply: (job: object, answer: unknown, context?: object) => boolean }>}
  */
-export function openQuestions(job, { tasks, mode }) {
+export function openQuestions(job, { tasks, mode, taskModes }) {
   const out = [];
-  const on = mode === 'on';
+  const languageOn = (taskModes?.get('language') ?? mode) === 'on';
   if (!job || typeof job !== 'object') return out;
   if (tasks.has('spontaneous') && !isSpontaneousApplicationTitle(job.title, { company: job.company })
     && WEAK_SPONTANEOUS_RE.test(`${clean(job.title)}\n${clean(job.description).slice(0, 400)}`)) {
@@ -324,7 +328,7 @@ export function openQuestions(job, { tasks, mode }) {
   if (tasks.has('language')) {
     const doubt = languageDoubt(job);
     const fillable = !SUPPORTED_LANGS.has(String(job.sourceLang ?? '').trim().toLowerCase());
-    if (doubt && (!on || fillable)) {
+    if (doubt && (!languageOn || fillable)) {
       out.push({
         question: QUESTIONS.language,
         rule: doubt.rule,
@@ -397,7 +401,7 @@ async function ask({ text, entries, locale, ref, settings, options }) {
   for (const entry of entries) {
     const hit = cache.get(cacheKey(textFingerprint, entry.question.name));
     // A `shadow` marker says «asked, answer not kept»: it answers nothing once the mode is `on`.
-    if (hit && typeof hit === 'object' && (settings.mode === 'shadow' || hit.mode === 'on')) {
+    if (hit && typeof hit === 'object' && (settings.taskModes.get(QUESTION_TASK[entry.question.name]) === 'shadow' || hit.mode === 'on')) {
       known[entry.question.name] = hit.mode === 'on' ? hit.answer ?? null : null;
       confidence[entry.question.name] = hit.confidence ?? null;
       cached += 1;
@@ -413,6 +417,7 @@ async function ask({ text, entries, locale, ref, settings, options }) {
     { text, questions: pending.map((entry) => entry.question), use: CLASSIFIER_USE, locale, rules },
     {
       mode: settings.mode,
+      shadowQuestions: new Set(pending.filter(({ question }) => settings.taskModes.get(QUESTION_TASK[question.name]) === 'shadow').map(({ question }) => question.name)),
       env: options?.env ?? process.env,
       readRemote: async () => '',
       fetchImpl: options?.fetchImpl,
@@ -427,7 +432,7 @@ async function ask({ text, entries, locale, ref, settings, options }) {
     // A refusal for a reason that will not change (shadow, below the threshold) is kept; an outage is retried next time.
     if (!answer || (answer.answer === null && answer.reason !== 'shadow' && answer.reason !== 'below_threshold')) continue;
     const value = answer.answer ?? null;
-    cache.set(cacheKey(textFingerprint, name), { mode: settings.mode, answer: value, confidence: answer.confidence ?? null, at: new Date((options?.now || Date.now)()).toISOString() });
+    cache.set(cacheKey(textFingerprint, name), { mode: settings.taskModes.get(QUESTION_TASK[name]), answer: value, confidence: answer.confidence ?? null, at: new Date((options?.now || Date.now)()).toISOString() });
     known[name] = value;
     confidence[name] = answer.confidence ?? null;
   }
@@ -467,7 +472,7 @@ export async function classifyJobs(jobs, options = {}) {
     }
     report.eligible = work.length;
     const context = { recordChannel: null };
-    if (settings.mode === 'on' && settings.tasks.has('spontaneous')) {
+    if (settings.taskModes.get('spontaneous') === 'on') {
       context.recordChannel = options.recordChannel
         || (await import('./spontaneous-channels.mjs').then((module) => module.recordSpontaneousChannel).catch(() => null));
     }
@@ -484,9 +489,9 @@ export async function classifyJobs(jobs, options = {}) {
         report.asked += result.asked;
         report.cached += result.cached;
         report.skipped += result.skipped;
-        if (settings.mode !== 'on') return;
         for (const entry of entries) {
           const name = entry.question.name;
+          if (settings.taskModes.get(QUESTION_TASK[name]) !== 'on') continue;
           if (name in result.known && result.known[name] !== null && entry.apply(job, result.known[name], context)) {
             const task = QUESTION_TASK[name];
             report.applied[task] = (report.applied[task] || 0) + 1;
@@ -543,7 +548,7 @@ export async function classifyClosedPage({ url = '', html = '', crawler = '' } =
       options,
     });
     const verdict = result.known.closed;
-    if (settings.mode !== 'on') return { closed: null, confidence: null, reason: 'shadow' };
+    if (settings.taskModes.get('closed') !== 'on') return { closed: null, confidence: null, reason: 'shadow' };
     return { closed: verdict === true, confidence: result.confidence.closed ?? null, reason: verdict === true ? 'model' : 'not_closed' };
   } catch {
     return { closed: null, confidence: null, reason: 'error' };
