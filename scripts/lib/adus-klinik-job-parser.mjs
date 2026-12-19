@@ -236,9 +236,20 @@ export function isProvenEmptyAdusBoard({ rssXml = '', careerHtml = '' } = {}) {
     || headings.filter(([level, text]) => level === '3' && text === 'Gerade keine offenen Stellen').length !== 1) {
     return false;
   }
-  // A vacancy of this tenant is linked as /jobs/<id>-<slug>; any such link
-  // contradicts the message.
-  return !/href\s*=\s*["'](?:https?:\/\/karriere\.adus-klinik\.ch)?\/jobs\/\d+/i.test(visible);
+  // A vacancy of this tenant is linked as /jobs/<id>-<slug>, in any href form
+  // (absolute, root-relative, relative). Resolve every link against the career
+  // page URL before looking at its path: any such link contradicts the message.
+  const base = new URL(CAREER_URL);
+  for (const match of visible.matchAll(/<a\b[^>]*?\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi)) {
+    let target;
+    try {
+      target = new URL(decodeEntities(match[1] ?? match[2] ?? match[3] ?? '').trim(), base);
+    } catch {
+      continue;
+    }
+    if (target.hostname === base.hostname && /^\/jobs\/\d+/.test(target.pathname)) return false;
+  }
+  return true;
 }
 
 /* ── ParsedJob builder ────────────────────────────────────── */
