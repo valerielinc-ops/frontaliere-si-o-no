@@ -51,11 +51,9 @@ import { realpathSync } from 'node:fs';
 import { isAggregate } from '../ci/check-issue-already-resolved.mjs';
 import { ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE } from './orchestrator-heartbeat-issue-contract.mjs';
 import {
-  ISSUE_FAMILY_LABEL as REVENUE_SIGNAL_ISSUE_FAMILY_LABEL,
   ISSUE_TITLE as REVENUE_SIGNAL_ISSUE_TITLE,
 } from './revenue-signals.mjs';
 import {
-  ISSUE_FAMILY_LABEL as TRACKING_HEALTH_ISSUE_FAMILY_LABEL,
   ISSUE_TITLE as TRACKING_HEALTH_ISSUE_TITLE,
 } from './tracking-health.mjs';
 
@@ -184,10 +182,11 @@ export function closingRefFor(issue) {
 
   const labels = labelNames(issue?.labels);
   const title = String(issue?.title ?? '');
-  const isTrackingHealthMonitorIssue = TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.test(title)
-    && labels.includes(TRACKING_HEALTH_ISSUE_FAMILY_LABEL);
-  const isRevenueSignalMonitorIssue = REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.test(title)
-    && labels.includes(REVENUE_SIGNAL_ISSUE_FAMILY_LABEL);
+  // The resolver steps query by exact title and do not require a label. Keep
+  // the PR classifier aligned with that ownership key so a removed label
+  // cannot make GitHub close a monitor-owned issue at merge.
+  const isTrackingHealthMonitorIssue = TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.test(title);
+  const isRevenueSignalMonitorIssue = REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.test(title);
   const hasExactTrackingMonitorTitle = TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.test(title);
   const hasExactRevenueMonitorTitle = REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.test(title);
   const isFollowUp = labels.includes('follow-up');

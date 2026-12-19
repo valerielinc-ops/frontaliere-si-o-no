@@ -145,7 +145,7 @@ describe('closingRefFor sulle issue di un monitor', () => {
       title: TRACKING_HEALTH_ISSUE_TITLE,
       body: '',
       labels: [],
-    })?.keyword).toBe('Closes');
+    })).toMatchObject({ line: 'Addresses #21585', keyword: 'Addresses' });
 
     const workflow = YAML.parse(
       await fs.readFile(path.join(REPO, TRACKING_HEALTH_WORKFLOW), 'utf8'),
@@ -179,7 +179,7 @@ describe('closingRefFor sulle issue di un monitor', () => {
       title: REVENUE_SIGNAL_ISSUE_TITLE,
       body: '',
       labels: [],
-    })?.keyword).toBe('Closes');
+    })).toMatchObject({ line: 'Addresses #21586', keyword: 'Addresses' });
 
     const workflow = YAML.parse(
       await fs.readFile(path.join(REPO, REVENUE_SIGNAL_WORKFLOW), 'utf8'),
