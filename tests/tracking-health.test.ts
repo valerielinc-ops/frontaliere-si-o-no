@@ -144,6 +144,10 @@ describe('tracking decision', () => {
   it('does not resolve from one clean target after the oldest retained alarm expires', () => {
     const t = days();
     t.ga4Hours['2026101419'] = { sessions: 20, events: 100 };
+    for (let k = '2026101515'; k <= '2026101518'; k = shiftDateHour(k, 1)) {
+      t.ga4Hours[k] = { sessions: 200, events: 1500 };
+      t.cfHours[k] = 900;
+    }
     // Keep the alarm's successors incomplete until it falls outside the replay
     // range; the latest three then contain only one comparable clean target.
     for (let k = '2026101420'; k < '2026101512'; k = shiftDateHour(k, 1)) delete t.cfHours[k];
