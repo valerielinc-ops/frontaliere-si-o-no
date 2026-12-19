@@ -103,12 +103,12 @@
     },
     {
       "id": "engadin-tourismus-eed9351c5a30",
-      "slug": "collaboratore-trice-finanz-rechnungswesen-60-100-engadin-tourismus-ag-st-moritz",
+      "slug": "impiegato-a-finanza-e-contabilita-60-100-engadin-tourismus-ag-st-moritz",
       "slugByLocale": {
         "de": "mitarbeiter-in-finanz-rechnungswesen-60-100-st-moritz-engadin-tourismus",
-        "it": "collaboratore-trice-finanz-rechnungswesen-60-100-engadin-tourismus-ag-st-moritz",
-        "en": "mitarbeiter-in-finanz-rechnungswesen-60-100-st-moritz-engadin-tourismus",
-        "fr": "mitarbeiter-in-finanz-rechnungswesen-60-100-st-moritz-engadin-tourismus"
+        "it": "impiegato-a-finanza-e-contabilita-60-100-engadin-tourismus-ag-st-moritz",
+        "en": "finance-accounting-employee-60-100-engadin-tourismus-ag-st-moritz",
+        "fr": "collaborateur-trice-en-finance-et-comptabilite-60-100-engadin-tourismus-ag-st-moritz"
       },
       "company": "Engadin Tourismus AG",
       "companyKey": "engadin-tourismus",
@@ -151,11 +151,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-finanz-rechnungswesen-60-100-st-moritz-engadin-tourismus",
+          "collaboratore-trice-finanz-rechnungswesen-60-100-engadin-tourismus-ag-st-moritz"
+        ],
+        "en": [
+          "mitarbeiter-in-finanz-rechnungswesen-60-100-st-moritz-engadin-tourismus"
+        ],
+        "fr": [
           "mitarbeiter-in-finanz-rechnungswesen-60-100-st-moritz-engadin-tourismus"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-finanz-rechnungswesen-60-100-st-moritz-engadin-tourismus"
+        "mitarbeiter-in-finanz-rechnungswesen-60-100-st-moritz-engadin-tourismus",
+        "collaboratore-trice-finanz-rechnungswesen-60-100-engadin-tourismus-ag-st-moritz"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -190,10 +198,10 @@
     },
     {
       "id": "engadin-tourismus-3966941d4320",
-      "slug": "lead-digital-100-m-w-d-st-moritz-engadin-tourismus",
+      "slug": "responsabile-del-digitale-100-m-f-d-engadin-tourismus-ag-st-moritz",
       "slugByLocale": {
         "de": "lead-digital-100-m-w-d-st-moritz-engadin-tourismus",
-        "it": "lead-digital-100-m-w-d-st-moritz-engadin-tourismus",
+        "it": "responsabile-del-digitale-100-m-f-d-engadin-tourismus-ag-st-moritz",
         "en": "lead-digital-100-m-w-d-st-moritz-engadin-tourismus",
         "fr": "lead-digital-100-m-w-d-st-moritz-engadin-tourismus"
       },
@@ -265,7 +273,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-19T00:14:39.344Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:14:39.344Z"
+      "firstSeenAt": "2026-12-19T00:14:39.344Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lead-digital-100-m-w-d-st-moritz-engadin-tourismus"
+        ]
+      }
     }
   ]
 }

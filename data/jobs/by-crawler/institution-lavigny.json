@@ -946,12 +946,12 @@
     },
     {
       "id": "institution-lavigny-5e6092bf5d90",
-      "slug": "controleur-se-de-gestion-a-100-institution-lavigny-lavigny",
+      "slug": "controllore-trice-di-gestione-al-100-institution-de-lavigny-lavigny",
       "slugByLocale": {
         "fr": "controleur-se-de-gestion-a-100-institution-lavigny-lavigny",
-        "it": "controleur-se-de-gestion-a-100-institution-lavigny-lavigny",
-        "en": "controleur-se-de-gestion-a-100-institution-lavigny-lavigny",
-        "de": "controleur-se-de-gestion-a-100-institution-lavigny-lavigny"
+        "it": "controllore-trice-di-gestione-al-100-institution-de-lavigny-lavigny",
+        "en": "management-accountant-full-time-institution-de-lavigny-lavigny",
+        "de": "controlling-sachbearbeiter-in-100-institution-de-lavigny-lavigny"
       },
       "company": "Institution de Lavigny",
       "companyKey": "institution-lavigny",
@@ -1015,7 +1015,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T01:40:13.815Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:40:13.815Z"
+      "firstSeenAt": "2026-12-19T01:40:13.815Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "controleur-se-de-gestion-a-100-institution-lavigny-lavigny"
+        ],
+        "en": [
+          "controleur-se-de-gestion-a-100-institution-lavigny-lavigny"
+        ],
+        "de": [
+          "controleur-se-de-gestion-a-100-institution-lavigny-lavigny"
+        ]
+      }
     }
   ]
 }

@@ -197,12 +197,12 @@
     },
     {
       "id": "klinik-aadorf-bcfd18f156ec",
-      "slug": "assistenzarztin-assistenzarzt-bzw-oberarztin-oberarzt-station-oase-w-m-d-klinik-aadorf",
+      "slug": "medica-assistente-medico-assistente-ovvero-medica-caposervizio-medico-caposervizio-reparto-oase-m-f-d-klinik-aadorf",
       "slugByLocale": {
         "de": "assistenzarztin-assistenzarzt-bzw-oberarztin-oberarzt-station-oase-w-m-d-klinik-aadorf",
-        "it": "assistenzarztin-assistenzarzt-bzw-oberarztin-oberarzt-station-oase-w-m-d-klinik-aadorf",
-        "en": "assistenzarztin-assistenzarzt-bzw-oberarztin-oberarzt-station-oase-w-m-d-klinik-aadorf",
-        "fr": "assistenzarztin-assistenzarzt-bzw-oberarztin-oberarzt-station-oase-w-m-d-klinik-aadorf"
+        "it": "medica-assistente-medico-assistente-ovvero-medica-caposervizio-medico-caposervizio-reparto-oase-m-f-d-klinik-aadorf",
+        "en": "resident-physician-attending-physician-oase-ward-m-f-d-klinik-aadorf-aadorf",
+        "fr": "medecin-assistante-medecin-assistant-ou-medecin-adjointe-medecin-adjoint-unite-oase-h-f-d-klinik-aadorf-aadorf"
       },
       "company": "Klinik Aadorf",
       "companyKey": "klinik-aadorf",
@@ -276,7 +276,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-19T01:04:22.994Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:04:22.994Z"
+      "firstSeenAt": "2026-12-19T01:04:22.994Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzarztin-assistenzarzt-bzw-oberarztin-oberarzt-station-oase-w-m-d-klinik-aadorf"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-bzw-oberarztin-oberarzt-station-oase-w-m-d-klinik-aadorf"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-bzw-oberarztin-oberarzt-station-oase-w-m-d-klinik-aadorf"
+        ]
+      }
     }
   ]
 }

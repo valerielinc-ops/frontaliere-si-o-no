@@ -8057,10 +8057,10 @@
     },
     {
       "id": "senevita-60f0a70f7f69",
-      "slug": "koch-kochin-senevita-be-burgdorf",
+      "slug": "cuoco-cuoca-senevita-be-burgdorf",
       "slugByLocale": {
         "de": "koch-kochin-senevita-be-burgdorf",
-        "it": "koch-kochin-senevita-be-burgdorf",
+        "it": "cuoco-cuoca-senevita-be-burgdorf",
         "en": "koch-kochin-senevita-be-burgdorf",
         "fr": "koch-kochin-senevita-be-burgdorf"
       },
@@ -8124,7 +8124,12 @@
       },
       "streetAddress": "BE Burgdorf",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-kochin-senevita-be-burgdorf"
+        ]
+      }
     },
     {
       "id": "senevita-d4d08471c3dd",

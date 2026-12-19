@@ -742,7 +742,8 @@
       "slugByLocale": {
         "it": "it-in-loco-mittelland-swiss-medical-network-bern",
         "de": "it-onsite-mittelland-swiss-medical-network",
-        "fr": "it-sur-place-mittelland-swiss-medical-network-bern"
+        "fr": "it-sur-place-mittelland-swiss-medical-network-bern",
+        "en": "it-is-onsite-swiss-medical-network-bern"
       },
       "slug": "it-in-loco-mittelland-swiss-medical-network-bern",
       "category": "technology",
@@ -770,7 +771,8 @@
           "it-onsite-mittelland-swiss-medical-network"
         ],
         "en": [
-          "it-onsite-mittelland-swiss-medical-network"
+          "it-onsite-mittelland-swiss-medical-network",
+          "it-in-loco-mittelland-swiss-medical-network-bern"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:17.520Z",
@@ -4678,7 +4680,8 @@
       "slugByLocale": {
         "it": "team-lead-administration-payroll-it-swiss-medical-network",
         "de": "teamleitung-administration-payroll-it-swiss-medical-network-chiasso",
-        "fr": "chef-d-equipe-administration-amp-remuneration-ti-swiss-medical-network-chiasso"
+        "fr": "chef-d-equipe-administration-amp-remuneration-ti-swiss-medical-network-chiasso",
+        "en": "300896-nn-payroll-swiss-medical-network-chiasso"
       },
       "slug": "team-lead-administration-payroll-it-swiss-medical-network",
       "category": "admin",
@@ -4716,6 +4719,11 @@
           "maxValue": 103000,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "en": [
+          "team-lead-administration-payroll-it-swiss-medical-network"
+        ]
       }
     },
     {
@@ -6768,9 +6776,12 @@
         "de": "Technischer Assistent im Operationssaal"
       },
       "slugByLocale": {
-        "fr": "assistant-e-technique-bloc-operatoire-swiss-medical-network"
+        "fr": "assistant-e-technique-bloc-operatoire-swiss-medical-network",
+        "it": "assistente-tecnico-di-sala-operatoria-swiss-medical-network-neuchatel",
+        "en": "operating-room-technical-assistant-swiss-medical-network-neuchatel",
+        "de": "technischer-assistent-im-operationssaal-swiss-medical-network-neuchatel"
       },
-      "slug": "assistant-e-technique-bloc-operatoire-swiss-medical-network",
+      "slug": "assistente-tecnico-di-sala-operatoria-swiss-medical-network-neuchatel",
       "category": "admin",
       "datePosted": "2026-12-17T08:25:50.297Z",
       "postedDate": "2026-12-17T08:25:50.297Z",
@@ -6803,6 +6814,17 @@
           "maxValue": 91500,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-technique-bloc-operatoire-swiss-medical-network"
+        ],
+        "en": [
+          "assistant-e-technique-bloc-operatoire-swiss-medical-network"
+        ],
+        "de": [
+          "assistant-e-technique-bloc-operatoire-swiss-medical-network"
+        ]
       }
     },
     {

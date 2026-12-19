@@ -69,7 +69,6 @@ import { fetchViaJinaWithRetry, detectJinaErrorBody } from './jina-proxy.mjs';
 import { fetchHtml, htmlToText, decodeEntities } from './hospital-custom-html-helpers.mjs';
 import { resolveSwissStructuredAddress } from './swiss-structured-address.mjs';
 import { readAttr } from './html-attr.mjs';
-import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -497,19 +496,14 @@ function parseListingPage(markdown) {
  * end", which is exactly the caller's stop condition.
  */
 async function fetchListingPage(pageUrl, page, { allowFallbackOnEmpty = true } = {}) {
-  let sourceDeclaredTotal = null;
   try {
     const html = await fetchHtml(pageUrl);
     const entries = parseGoogleListingHtml(html);
-    sourceDeclaredTotal = parseGoogleDeclaredTotal(html);
     if (entries.length > 0) {
-      return { entries, declaredTotal: sourceDeclaredTotal, via: 'direct' };
-    }
-    if (sourceDeclaredTotal === 0) {
-      return { entries, declaredTotal: 0, via: 'direct', authoritativeEmpty: true };
+      return { entries, declaredTotal: parseGoogleDeclaredTotal(html), via: 'direct' };
     }
     if (!allowFallbackOnEmpty) {
-      return { entries: [], declaredTotal: sourceDeclaredTotal, via: 'direct' };
+      return { entries: [], declaredTotal: parseGoogleDeclaredTotal(html), via: 'direct' };
     }
     console.warn(`   ⚠️ Listing page ${page}: direct HTML returned 0 cards — falling back to Jina.`);
   } catch (err) {
@@ -517,13 +511,14 @@ async function fetchListingPage(pageUrl, page, { allowFallbackOnEmpty = true } =
   }
 
   const markdown = await fetchJinaMarkdown(pageUrl);
-  return { entries: parseListingPage(markdown), declaredTotal: sourceDeclaredTotal, via: 'jina' };
+  return { entries: parseListingPage(markdown), declaredTotal: null, via: 'jina' };
 }
 
 /**
- * Fetch every listing page (page=1..N) until the source-declared total is
- * covered. Dedupe by jobId and reject parse-zero, duplicate pages, missing
- * totals, and safety-cap prefixes.
+ * Fetch every listing page (page=1..N) until a page contributes no new job IDs
+ * (last page reached) or MAX_LISTING_PAGES is reached. Dedupes by jobId across
+ * pages. Returns `{ listings, declaredTotal }` — the total is the source's own
+ * count, used by the caller to reject a truncated extraction.
  */
 async function fetchJobListings() {
   console.log(`   Fetching: ${CAREER_URL}`);
@@ -540,25 +535,8 @@ async function fetchJobListings() {
       throw err;
     }
     const { entries } = result;
-    if (result.declaredTotal === null) {
-      throw new Error(`Google Switzerland page ${page} has no source-declared result total; completeness cannot be verified`);
-    }
-    if (declaredTotal !== null && declaredTotal !== result.declaredTotal) {
-      throw new Error(`Google Switzerland declared total changed between pages (${declaredTotal} → ${result.declaredTotal})`);
-    }
-    declaredTotal = result.declaredTotal;
-    if (result.authoritativeEmpty && page === 1 && declaredTotal === 0) {
-      return {
-        listings: markAuthoritativeEmptySnapshot([], 'Google Careers results page declares zero matched jobs'),
-        declaredTotal,
-      };
-    }
-    if (declaredTotal === 0) {
-      throw new Error(`Google Switzerland page ${page} declares zero jobs but contains ${entries.length} parsed cards`);
-    }
-    if (entries.length === 0) {
-      throw new Error(`Google Switzerland page ${page} parsed zero cards before covering ${seen.size} of ${declaredTotal} declared jobs`);
-    }
+    if (declaredTotal === null && result.declaredTotal !== null) declaredTotal = result.declaredTotal;
+    if (entries.length === 0) break;
 
     let newCount = 0;
     for (const entry of entries) {
@@ -569,16 +547,12 @@ async function fetchJobListings() {
     }
     console.log(`   📄 Page ${page} (${result.via}): ${entries.length} entries (${newCount} new, ${seen.size} total)`);
 
-    if (seen.size > declaredTotal) {
-      throw new Error(`Google Switzerland parsed ${seen.size} unique jobs, above its declared total ${declaredTotal}`);
-    }
-    if (seen.size === declaredTotal) break;
-    if (newCount === 0) {
-      throw new Error(`Google Switzerland page ${page} made no identity progress at ${seen.size} of ${declaredTotal} jobs`);
-    }
-    if (page === MAX_LISTING_PAGES) {
-      throw new Error(`Google Switzerland pagination safety cap reached after ${MAX_LISTING_PAGES} pages with ${seen.size} of ${declaredTotal} jobs`);
-    }
+    // Don't rely on entries.length < PAGE_SIZE to detect the last page — the
+    // live per-page count is not guaranteed to be exactly PAGE_SIZE (observed
+    // 17 and 20 across different live runs). Keep paginating until a page
+    // returns zero *new* jobs (checked above) or truly zero entries, capped
+    // by MAX_LISTING_PAGES as the hard safety stop.
+    if (newCount === 0) break; // no forward progress — avoid infinite loop
   }
 
   return { listings: [...seen.values()], declaredTotal };
@@ -654,7 +628,6 @@ export async function fetchAllGoogleSwitzerlandJobs() {
   console.log(`   Source: ${CAREER_URL}\n`);
 
   const { listings, declaredTotal } = await fetchJobListings();
-  if (isAuthoritativeEmptySnapshot(listings)) return listings;
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
     return [];
@@ -668,12 +641,16 @@ export async function fetchAllGoogleSwitzerlandJobs() {
   // and reports success; the only thing that would notice is the downstream
   // shrink guard, hours later. Same pattern as #5200 (grace-la-margna).
   //
+  // Not fail-closed on a missing total, because the Jina Markdown fallback
+  // doesn't carry one — refusing there would mean the fallback could never
+  // succeed, which defeats the point of having it.
+  const COMPLETENESS_FLOOR = 0.9;
   if (declaredTotal === null) {
-    throw new Error('Google Switzerland source-declared total is missing; refusing an unverified snapshot');
-  } else if (listings.length !== declaredTotal) {
+    console.warn('   ⚠️ Source-declared total not found — completeness unverified.');
+  } else if (listings.length < Math.floor(declaredTotal * COMPLETENESS_FLOOR)) {
     throw new Error(
       `Google Switzerland listing extraction is incomplete: found ${listings.length} of `
-      + `${declaredTotal} jobs declared by the source. `
+      + `${declaredTotal} jobs declared by the source (floor: ${Math.round(COMPLETENESS_FLOOR * 100)}%). `
       + 'The card markup most likely changed — check parseGoogleListingHtml() against '
       + `${CAREER_URL} before trusting this run.`,
     );

@@ -5,7 +5,7 @@
   "jobs": [
     {
       "id": "company-9cki28",
-      "slug": "magaziner-in-verkauf-coop-landquart",
+      "slug": "magazziniere-a-vendita-coop-genossenschaft-landquart",
       "company": "Coop Genossenschaft",
       "title": "Magaziner:in Verkauf",
       "location": "Landquart",
@@ -45,10 +45,10 @@
       },
       "needsRetranslation": true,
       "slugByLocale": {
-        "it": "magaziner-in-vendita-coop-landquart-9cki28",
-        "en": "magaziner-in-sales-coop-landquart-9cki28",
+        "it": "magazziniere-a-vendita-coop-genossenschaft-landquart",
+        "en": "warehouse-worker-sales-coop-genossenschaft-landquart",
         "de": "magaziner-in-verkauf-coop-landquart-9cki28",
-        "fr": "magaziner-in-vente-coop-landquart-9cki28"
+        "fr": "magasinier-magasiniere-vente-coop-genossenschaft-landquart"
       },
       "requirementsByLocale": {
         "it": [],
@@ -83,7 +83,25 @@
           "maxValue": 106000,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "magaziner-in-vendita-coop-landquart-9cki28",
+          "magaziner-in-verkauf-coop-landquart"
+        ],
+        "en": [
+          "magaziner-in-sales-coop-landquart-9cki28"
+        ],
+        "fr": [
+          "magaziner-in-vente-coop-landquart-9cki28"
+        ]
+      },
+      "previousSlugs": [
+        "magaziner-in-vendita-coop-landquart-9cki28",
+        "magaziner-in-verkauf-coop-landquart",
+        "magaziner-in-sales-coop-landquart-9cki28",
+        "magaziner-in-vente-coop-landquart-9cki28"
+      ]
     },
     {
       "id": "company-pz62dm",
@@ -403,7 +421,7 @@
     },
     {
       "id": "company-5xyzae",
-      "slug": "mitarbeiter-in-verkauf-40-80-spatschicht-coop-pronto-regensdorf",
+      "slug": "addetto-a-alle-vendite-40-80-turno-pomeridiano-coop-genossenschaft-regensdorf",
       "company": "Coop Genossenschaft",
       "title": "Mitarbeiter:in Verkauf 40-80% (Spätschicht)",
       "location": "Regensdorf",
@@ -440,10 +458,10 @@
       },
       "needsRetranslation": true,
       "slugByLocale": {
-        "it": "addetto-a-alle-vendite-40-80-spatschicht-coop-pronto-regensdorf-5xyzae",
-        "en": "associate-sales-40-80-spatschicht-coop-pronto-regensdorf-5xyzae",
+        "it": "addetto-a-alle-vendite-40-80-turno-pomeridiano-coop-genossenschaft-regensdorf",
+        "en": "sales-assistant-40-80-late-shift-coop-genossenschaft-regensdorf",
         "de": "mitarbeiter-in-verkauf-40-80-spatschicht-coop-pronto-regensdorf-5xyzae",
-        "fr": "collaborateur-trice-vente-40-80-spatschicht-coop-pronto-regensdorf-5xyzae"
+        "fr": "employe-e-de-vente-40-80-equipe-du-soir-coop-genossenschaft-regensdorf"
       },
       "requirementsByLocale": {},
       "_sourceRevision": {
@@ -472,7 +490,25 @@
           "maxValue": 89200,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "addetto-a-alle-vendite-40-80-spatschicht-coop-pronto-regensdorf-5xyzae",
+          "mitarbeiter-in-verkauf-40-80-spatschicht-coop-pronto-regensdorf"
+        ],
+        "en": [
+          "associate-sales-40-80-spatschicht-coop-pronto-regensdorf-5xyzae"
+        ],
+        "fr": [
+          "collaborateur-trice-vente-40-80-spatschicht-coop-pronto-regensdorf-5xyzae"
+        ]
+      },
+      "previousSlugs": [
+        "addetto-a-alle-vendite-40-80-spatschicht-coop-pronto-regensdorf-5xyzae",
+        "mitarbeiter-in-verkauf-40-80-spatschicht-coop-pronto-regensdorf",
+        "associate-sales-40-80-spatschicht-coop-pronto-regensdorf-5xyzae",
+        "collaborateur-trice-vente-40-80-spatschicht-coop-pronto-regensdorf-5xyzae"
+      ]
     },
     {
       "id": "company-7uppng",
@@ -952,7 +988,7 @@
     },
     {
       "id": "company-p659ff",
-      "slug": "mitarbeiter-in-verkauf-40-80-fruhschicht-coop-pronto-regensdorf",
+      "slug": "addetto-a-alle-vendite-40-80-turno-di-mattina-coop-genossenschaft-regensdorf",
       "company": "Coop Genossenschaft",
       "title": "Mitarbeiter:in Verkauf 40-80% (Frühschicht)",
       "location": "Regensdorf",
@@ -989,10 +1025,10 @@
       },
       "needsRetranslation": true,
       "slugByLocale": {
-        "it": "addetto-a-alle-vendite-40-80-fruhschicht-coop-pronto-regensdorf-p659ff",
-        "en": "associate-sales-40-80-fruhschicht-coop-pronto-regensdorf-p659ff",
+        "it": "addetto-a-alle-vendite-40-80-turno-di-mattina-coop-genossenschaft-regensdorf",
+        "en": "sales-assistant-40-80-early-shift-coop-genossenschaft-regensdorf",
         "de": "mitarbeiter-in-verkauf-40-80-fruhschicht-coop-pronto-regensdorf-p659ff",
-        "fr": "collaborateur-trice-vente-40-80-fruhschicht-coop-pronto-regensdorf-p659ff"
+        "fr": "employe-e-de-vente-40-80-equipe-du-matin-coop-genossenschaft-regensdorf"
       },
       "requirementsByLocale": {},
       "_sourceRevision": {
@@ -1021,7 +1057,25 @@
           "maxValue": 89200,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "addetto-a-alle-vendite-40-80-fruhschicht-coop-pronto-regensdorf-p659ff",
+          "mitarbeiter-in-verkauf-40-80-fruhschicht-coop-pronto-regensdorf"
+        ],
+        "en": [
+          "associate-sales-40-80-fruhschicht-coop-pronto-regensdorf-p659ff"
+        ],
+        "fr": [
+          "collaborateur-trice-vente-40-80-fruhschicht-coop-pronto-regensdorf-p659ff"
+        ]
+      },
+      "previousSlugs": [
+        "addetto-a-alle-vendite-40-80-fruhschicht-coop-pronto-regensdorf-p659ff",
+        "mitarbeiter-in-verkauf-40-80-fruhschicht-coop-pronto-regensdorf",
+        "associate-sales-40-80-fruhschicht-coop-pronto-regensdorf-p659ff",
+        "collaborateur-trice-vente-40-80-fruhschicht-coop-pronto-regensdorf-p659ff"
+      ]
     },
     {
       "id": "company-kyb7b9",

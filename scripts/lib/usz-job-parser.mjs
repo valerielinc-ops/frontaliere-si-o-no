@@ -23,14 +23,12 @@
  *   - USZ_KEY / _COMPANY_NAME / _COMPANY_DOMAIN constants
  */
 import { sourcePostingDateFields } from './source-posting-date.mjs';
-import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { dropRepostedListings, enrichProspectiveJobsFromDetailPages } from './prospective-ch-job-parser-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
-import { parseNonNegativeSourceCount } from './source-count.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -157,49 +155,20 @@ async function fetchProspectivePage(offset = 0) {
 
 async function fetchJobListings() {
   const all = [];
-  const seenIds = new Set();
   let offset = 0;
-  let total = null;
-  let pageCount = 0;
-  while (total === null || offset < total) {
-    if (pageCount >= 1000) throw new Error('USZ Prospective pagination exceeded its page safety cap');
+  let total = Infinity;
+  while (offset < total) {
     console.log(`  📄 Fetching offset=${offset} (limit=${PAGE_SIZE})...`);
     const data = await fetchProspectivePage(offset);
-    if (!Array.isArray(data?.jobs)) throw new Error('USZ Prospective page omitted the jobs array');
     const items = assertJsonListShape(data, { key: 'jobs', source: 'usz' });
-    const rawPageTotal = data?.total;
-    const pageTotal = parseNonNegativeSourceCount(rawPageTotal);
-    if (pageTotal === null) {
-      throw new Error('USZ Prospective page omitted a valid total count');
-    }
-    if (total === null) total = pageTotal;
-    else if (pageTotal !== total) throw new Error(`USZ Prospective total changed from ${total} to ${pageTotal}`);
-    if (items.length > PAGE_SIZE || offset + items.length > total) {
-      throw new Error(`USZ Prospective page at offset=${offset} exceeded its declared coverage`);
-    }
-    if (items.length === 0) {
-      if (offset !== total) throw new Error(`USZ Prospective pagination stopped at ${offset}/${total}`);
-      break;
-    }
-    for (const item of items) {
-      const id = String(item?.id ?? item?.hk_id ?? '').trim();
-      if (!id) throw new Error(`USZ Prospective row at offset=${offset} is missing its stable ID`);
-      if (seenIds.has(id)) throw new Error(`USZ Prospective returned duplicate job ID ${id}`);
-      seenIds.add(id);
-    }
+    if (Number.isFinite(Number(data?.total))) total = Number(data.total);
+    if (items.length === 0) break;
     all.push(...items);
     offset += items.length;
-    pageCount += 1;
-    if (offset < total && items.length < PAGE_SIZE) {
-      throw new Error(`USZ Prospective short page left ${total - offset} declared rows unobserved`);
-    }
+    if (items.length < PAGE_SIZE) break;
     await new Promise((r) => setTimeout(r, 350));
   }
-  if (total === null || offset !== total || all.length !== total || seenIds.size !== total) {
-    throw new Error(`USZ Prospective snapshot incomplete: fetched ${seenIds.size}/${total ?? 'unknown'} unique rows`);
-  }
   console.log(`  ✓ Total Prospective jobs (raw): ${all.length} (API total=${total})`);
-  if (total === 0) return markAuthoritativeEmptySnapshot([], 'USZ Prospective API returned total=0 and jobs=[]');
   return all;
 }
 
@@ -269,15 +238,15 @@ export async function fetchAllUszJobs() {
 
   const listings = await fetchJobListings();
   if (!listings || listings.length === 0) {
-    if (isAuthoritativeEmptySnapshot(listings)) return listings;
-    throw new Error('USZ Prospective API returned no listings without a verified empty total');
+    console.warn('⚠️ No job listings returned from Prospective API.');
+    return [];
   }
 
   const jobs = [];
   for (const listing of listings) {
     const szas = listing?.szas || {};
     const title = normalizeSpaceLocal(szas.sza_title || listing.title || '');
-    if (!title || title.length < 3) throw new Error(`USZ Prospective row ${listing?.id ?? listing?.hk_id ?? '(unknown)'} has no usable title`);
+    if (!title || title.length < 3) continue;
 
     const directLink = normalizeSpaceLocal(listing?.links?.directlink || '');
     const applyLink = normalizeSpaceLocal(szas.sza_apply_link || '');

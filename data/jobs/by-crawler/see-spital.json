@@ -4745,8 +4745,8 @@
       "slugByLocale": {
         "de": "fachfrau-mann-apotheke-efz-see-spital-ch",
         "it": "fachfrau-mann-apotheke-cfc-see-spital-horgen",
-        "en": "fachfrau-mann-apotheke-efz-see-spital-ch",
-        "fr": "fachfrau-mann-apotheke-efz-see-spital-ch"
+        "en": "pharmacy-technician-efz-federal-vet-diploma-see-spital-horgen",
+        "fr": "specialiste-en-pharmacie-cfc-see-spital-horgen"
       },
       "company": "See-Spital",
       "companyKey": "see-spital",
@@ -4795,6 +4795,12 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-apotheke-efz-see-spital-ch"
+        ],
+        "en": [
+          "fachfrau-mann-apotheke-efz-see-spital-ch"
+        ],
+        "fr": [
           "fachfrau-mann-apotheke-efz-see-spital-ch"
         ]
       },

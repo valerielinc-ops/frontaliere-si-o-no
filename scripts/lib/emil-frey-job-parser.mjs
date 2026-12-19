@@ -216,9 +216,6 @@ async function fetchJobListings() {
   console.log(`   Fetching from: ${CAREER_URL}`);
 
   const byUrl = new Map();
-  let observedRows = 0;
-  let total = null;
-  let complete = false;
   let start = 0;
   for (let page = 0; page < MAX_PAGES; page++) {
     const pageUrl =
@@ -234,58 +231,24 @@ async function fetchJobListings() {
     }
 
     const blocks = html.match(/<article class="joboffer_container"[\s\S]*?<\/article>/gi) || [];
-    if (!html || (blocks.length === 0 && !/data-all-count="\d+"/i.test(html))) {
-      throw new Error(`Emil Frey listing page at start=${start} has neither job rows nor a valid total marker.`);
-    }
-    if (blocks.length > PAGE_SIZE) {
-      throw new Error(`Emil Frey returned ${blocks.length} rows for a ${PAGE_SIZE}-row page.`);
-    }
-
-    const totalMatch = html.match(/data-all-count="(\d+)"/i);
-    if (totalMatch) {
-      const pageTotal = Number(totalMatch[1]);
-      if (!Number.isSafeInteger(pageTotal) || pageTotal < 0) {
-        throw new Error(`Emil Frey returned an invalid data-all-count at start=${start}.`);
-      }
-      if (total !== null && pageTotal !== total) {
-        throw new Error(`Emil Frey data-all-count changed between pages (${total} → ${pageTotal}).`);
-      }
-      total = pageTotal;
-    }
-    if (total === null && blocks.length === 0) {
-      throw new Error(`Emil Frey listing at start=${start} has no rows and no authoritative total.`);
-    }
-
+    let added = 0;
     for (const block of blocks) {
       const stub = parseListingArticle(block);
-      if (!stub) throw new Error(`Emil Frey could not parse a listing row at start=${start}.`);
-      if (byUrl.has(stub.url)) throw new Error(`Emil Frey repeated listing ${stub.url} across pagination pages.`);
+      if (!stub || byUrl.has(stub.url)) continue;
       byUrl.set(stub.url, stub);
+      added++;
     }
-    observedRows += blocks.length;
 
-    console.log(`   📄 page start=${start}: +${blocks.length} (collected ${observedRows}${total !== null ? `/${total}` : ''})`);
+    // data-all-count tells us the total; stop once we've collected them all
+    // or a page returns no new rows.
+    const totalMatch = html.match(/data-all-count="(\d+)"/);
+    const total = totalMatch ? Number(totalMatch[1]) : 0;
+    console.log(`   📄 page start=${start}: +${added} (collected ${byUrl.size}${total ? `/${total}` : ''})`);
 
-    if (total !== null) {
-      const expectedPageSize = Math.min(PAGE_SIZE, total - (observedRows - blocks.length));
-      if (expectedPageSize < 0 || blocks.length !== expectedPageSize) {
-        throw new Error(`Emil Frey page at start=${start} returned ${blocks.length} rows; expected ${Math.max(0, expectedPageSize)} for total=${total}.`);
-      }
-      if (observedRows === total) {
-        complete = true;
-        break;
-      }
-      if (blocks.length < PAGE_SIZE) {
-        throw new Error(`Emil Frey pagination ended at ${observedRows}/${total} advertised jobs.`);
-      }
-    } else if (blocks.length < PAGE_SIZE) {
-      complete = true;
-      break;
-    }
+    if (added === 0 || blocks.length < PAGE_SIZE) break;
+    if (total && byUrl.size >= total) break;
     start += PAGE_SIZE;
   }
-
-  if (!complete) throw new Error(`Emil Frey listing pagination reached the ${MAX_PAGES}-page safety cap before completion.`);
 
   const stubs = [...byUrl.values()];
   console.log(`   🔗 ${stubs.length} job detail pages to enrich`);

@@ -93,7 +93,7 @@
         "en": "senior-finance-business-partner-m-f-d-rieter-wadenswil",
         "it": "senior-finance-business-partner-m-f-d-rieter-wadenswil",
         "de": "senior-finance-business-partner-m-f-d-rieter-wadenswil",
-        "fr": "senior-finance-business-partner-m-f-d-rieter-wadenswil"
+        "fr": "partenaire-financier-senior-h-f-d-rieter-wadenswil"
       },
       "company": "Rieter",
       "companyKey": "rieter",
@@ -157,7 +157,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T00:03:21.100Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:03:21.100Z"
+      "firstSeenAt": "2026-12-19T00:03:21.100Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "senior-finance-business-partner-m-f-d-rieter-wadenswil"
+        ]
+      }
     },
     {
       "id": "rieter-e55311f86845",

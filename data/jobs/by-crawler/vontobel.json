@@ -985,8 +985,8 @@
       "slugByLocale": {
         "en": "senior-account-manager-vontobel-ch",
         "it": "senior-account-manager-vontobel-ch",
-        "de": "senior-account-manager-vontobel-ch",
-        "fr": "senior-account-manager-vontobel-ch"
+        "de": "senior-kundenbetreuer-vontobel-zurich-splugenstrasse-5-c6f80f",
+        "fr": "gestionnaire-de-comptes-senior-vontobel-zurich-splugenstrasse-5"
       },
       "company": "Vontobel",
       "companyKey": "vontobel",
@@ -1050,7 +1050,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T01:37:11.329Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:37:11.329Z"
+      "firstSeenAt": "2026-12-19T01:37:11.329Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "senior-account-manager-vontobel-ch"
+        ],
+        "fr": [
+          "senior-account-manager-vontobel-ch"
+        ]
+      }
     },
     {
       "id": "vontobel-b0a84330a774",
@@ -1140,7 +1148,7 @@
       "slugByLocale": {
         "en": "senior-quant-rates-modelling-analyst-vontobel-ch",
         "it": "senior-quant-rates-modelling-analyst-vontobel-ch",
-        "de": "senior-quant-rates-modelling-analyst-vontobel-ch",
+        "de": "leitender-quant-analyst-fur-zinsmodellierung-vontobel-zurich-bleicherweg-21",
         "fr": "senior-quant-rates-modelling-analyst-vontobel-ch"
       },
       "company": "Vontobel",
@@ -1205,7 +1213,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T01:37:10.299Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:37:10.299Z"
+      "firstSeenAt": "2026-12-19T01:37:10.299Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "senior-quant-rates-modelling-analyst-vontobel-ch"
+        ]
+      }
     },
     {
       "id": "vontobel-cab4c3f4b26c",
@@ -1282,12 +1295,12 @@
     },
     {
       "id": "vontobel-88bbeb5237c2",
-      "slug": "senior-credit-officer-swiss-mortgages-vontobel-ch",
+      "slug": "responsabile-crediti-senior-per-i-mutui-svizzeri-vontobel-zurich-bleicherweg-21",
       "slugByLocale": {
         "en": "senior-credit-officer-swiss-mortgages-vontobel-ch",
-        "it": "senior-credit-officer-swiss-mortgages-vontobel-ch",
-        "de": "senior-credit-officer-swiss-mortgages-vontobel-ch",
-        "fr": "senior-credit-officer-swiss-mortgages-vontobel-ch"
+        "it": "responsabile-crediti-senior-per-i-mutui-svizzeri-vontobel-zurich-bleicherweg-21",
+        "de": "leitender-kreditbeauftragter-fur-schweizer-hypotheken-vontobel-zurich-bleicherweg-21",
+        "fr": "responsable-principal-des-credits-hypothecaires-suisses-vontobel-zurich-bleicherweg-21"
       },
       "company": "Vontobel",
       "companyKey": "vontobel",
@@ -1351,7 +1364,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T01:37:09.329Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:37:09.329Z"
+      "firstSeenAt": "2026-12-19T01:37:09.329Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-credit-officer-swiss-mortgages-vontobel-ch"
+        ],
+        "de": [
+          "senior-credit-officer-swiss-mortgages-vontobel-ch"
+        ],
+        "fr": [
+          "senior-credit-officer-swiss-mortgages-vontobel-ch"
+        ]
+      }
     },
     {
       "id": "vontobel-974122eb593e",
@@ -1440,7 +1464,7 @@
         "en": "senior-estate-planner-focus-romandie-80-100-vontobel-ch",
         "it": "senior-estate-planner-focus-romandie-80-100-vontobel-ch",
         "de": "senior-estate-planner-focus-romandie-80-100-vontobel-ch",
-        "fr": "senior-estate-planner-focus-romandie-80-100-vontobel-ch"
+        "fr": "responsable-principal-de-la-planification-successorale-focus-romandie-80-100-vontobel-zurich-gotthardstrasse-43"
       },
       "company": "Vontobel",
       "companyKey": "vontobel",
@@ -1504,7 +1528,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T01:37:08.385Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:37:08.385Z"
+      "firstSeenAt": "2026-12-19T01:37:08.385Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "senior-estate-planner-focus-romandie-80-100-vontobel-ch"
+        ]
+      }
     },
     {
       "id": "vontobel-2cbdb287ccbf",
@@ -1597,12 +1626,12 @@
     },
     {
       "id": "vontobel-02d2388b2456",
-      "slug": "portfolio-manager-vontobel-sfa-80-100-vontobel-ch",
+      "slug": "gestore-di-portafoglio-vontobel-sfa-80-100-vontobel-zurich-splugenstrasse-5",
       "slugByLocale": {
         "en": "portfolio-manager-vontobel-sfa-80-100-vontobel-ch",
-        "it": "portfolio-manager-vontobel-sfa-80-100-vontobel-ch",
-        "de": "portfolio-manager-vontobel-sfa-80-100-vontobel-ch",
-        "fr": "portfolio-manager-vontobel-sfa-80-100-vontobel-ch"
+        "it": "gestore-di-portafoglio-vontobel-sfa-80-100-vontobel-zurich-splugenstrasse-5",
+        "de": "portfoliomanager-vontobel-sfa-80-100-vontobel-zurich-splugenstrasse-5",
+        "fr": "gestionnaire-de-portefeuille-vontobel-sfa-80-100-vontobel-zurich-splugenstrasse-5"
       },
       "company": "Vontobel",
       "companyKey": "vontobel",
@@ -1666,7 +1695,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T01:37:07.414Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:37:07.414Z"
+      "firstSeenAt": "2026-12-19T01:37:07.414Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "portfolio-manager-vontobel-sfa-80-100-vontobel-ch"
+        ],
+        "de": [
+          "portfolio-manager-vontobel-sfa-80-100-vontobel-ch"
+        ],
+        "fr": [
+          "portfolio-manager-vontobel-sfa-80-100-vontobel-ch"
+        ]
+      }
     },
     {
       "id": "vontobel-4ad101dc9480",
@@ -1759,12 +1799,12 @@
     },
     {
       "id": "vontobel-5eedb901a07b",
-      "slug": "head-service-center-it-vontobel-ch",
+      "slug": "responsabile-del-centro-servizi-it-vontobel-zurich-splugenstrasse-5",
       "slugByLocale": {
         "en": "head-service-center-it-vontobel-ch",
-        "it": "head-service-center-it-vontobel-ch",
+        "it": "responsabile-del-centro-servizi-it-vontobel-zurich-splugenstrasse-5",
         "de": "head-service-center-it-vontobel-ch",
-        "fr": "head-service-center-it-vontobel-ch"
+        "fr": "responsable-du-centre-de-services-informatiques-vontobel-zurich-splugenstrasse-5"
       },
       "company": "Vontobel",
       "companyKey": "vontobel",
@@ -1828,16 +1868,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T01:37:06.522Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:37:06.522Z"
+      "firstSeenAt": "2026-12-19T01:37:06.522Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-service-center-it-vontobel-ch"
+        ],
+        "fr": [
+          "head-service-center-it-vontobel-ch"
+        ]
+      }
     },
     {
       "id": "vontobel-1ff2de741e36",
-      "slug": "transactional-regulatory-tax-working-student-vontobel-ch",
+      "slug": "imposte-transazionali-e-normative-studente-lavoratore-vontobel-zurich-bleicherweg-21",
       "slugByLocale": {
         "en": "transactional-regulatory-tax-working-student-vontobel-ch",
-        "it": "transactional-regulatory-tax-working-student-vontobel-ch",
-        "de": "transactional-regulatory-tax-working-student-vontobel-ch",
-        "fr": "transactional-regulatory-tax-working-student-vontobel-ch"
+        "it": "imposte-transazionali-e-normative-studente-lavoratore-vontobel-zurich-bleicherweg-21",
+        "de": "transaktions-und-regulierungssteuer-werkstudent-in-vontobel-zurich-bleicherweg-21",
+        "fr": "fiscalite-transactionnelle-et-reglementaire-etudiant-e-travaillant-vontobel-zurich-bleicherweg-21"
       },
       "company": "Vontobel",
       "companyKey": "vontobel",
@@ -1901,16 +1949,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:37:06.062Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:37:06.062Z"
+      "firstSeenAt": "2026-12-19T01:37:06.062Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "transactional-regulatory-tax-working-student-vontobel-ch"
+        ],
+        "de": [
+          "transactional-regulatory-tax-working-student-vontobel-ch"
+        ],
+        "fr": [
+          "transactional-regulatory-tax-working-student-vontobel-ch"
+        ]
+      }
     },
     {
       "id": "vontobel-ac1822e120e0",
-      "slug": "1st-level-front-support-specialist-1-year-fixed-term-position-vontobel-ch",
+      "slug": "specialista-del-supporto-di-primo-livello-posizione-a-tempo-determinato-di-1-anno-vontobel-zurich-genferstrasse-8",
       "slugByLocale": {
         "en": "1st-level-front-support-specialist-1-year-fixed-term-position-vontobel-ch",
-        "it": "1st-level-front-support-specialist-1-year-fixed-term-position-vontobel-ch",
-        "de": "1st-level-front-support-specialist-1-year-fixed-term-position-vontobel-ch",
-        "fr": "1st-level-front-support-specialist-1-year-fixed-term-position-vontobel-ch"
+        "it": "specialista-del-supporto-di-primo-livello-posizione-a-tempo-determinato-di-1-anno-vontobel-zurich-genferstrasse-8",
+        "de": "front-support-spezialist-in-der-ersten-ebene-befristete-stelle-fur-1-jahr-vontobel-zurich-genferstrasse-8",
+        "fr": "specialiste-du-support-de-premier-niveau-poste-a-duree-determinee-d-un-an-vontobel-zurich-genferstrasse-8"
       },
       "company": "Vontobel",
       "companyKey": "vontobel",
@@ -1974,7 +2033,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:37:05.613Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:37:05.613Z"
+      "firstSeenAt": "2026-12-19T01:37:05.613Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "1st-level-front-support-specialist-1-year-fixed-term-position-vontobel-ch"
+        ],
+        "de": [
+          "1st-level-front-support-specialist-1-year-fixed-term-position-vontobel-ch"
+        ],
+        "fr": [
+          "1st-level-front-support-specialist-1-year-fixed-term-position-vontobel-ch"
+        ]
+      }
     },
     {
       "id": "vontobel-45e0d2483db6",

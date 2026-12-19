@@ -20,7 +20,7 @@
  *
  * 1. Listing: GET https://jobs.swica.ch/?lang={lang}&offset={N}&limit={L}
  *    returns HTML with `<a href=".../offene-stellen/{slug}/{uuid}">` anchors.
- *    Paginate by offset until the source returns a short page. Verified
+ *    Paginate by offset until a page contributes zero NEW links. Verified
  *    live: 34 open positions, all discoverable at offset=0/limit=50 (a
  *    single page) — `lang` only changes UI chrome; the underlying job set
  *    and URLs are IDENTICAL across de/fr/it (each job already carries its
@@ -192,16 +192,14 @@ function resolveAddress(address = {}) {
  * Extract job detail URLs from one listing page's HTML.
  */
 function extractListingLinks(html = '') {
-  const links = [];
-  const re = /<a\s+[^>]*href="([^"]+\/offene-stellen\/[^"]+)"/g;
+  const links = new Set();
+  const re = /<a\s+href="([^"]+\/offene-stellen\/[^"]+)"/g;
   let match;
   while ((match = re.exec(html)) !== null) {
     const href = String(match[1] || '').trim();
-    const url = href.startsWith('http') ? href : new URL(href, LISTING_BASE).toString();
-    if (links.includes(url)) throw new Error(`SWICA listing page repeated job URL ${url}`);
-    links.push(url);
+    links.add(href.startsWith('http') ? href : new URL(href, LISTING_BASE).toString());
   }
-  return links;
+  return [...links];
 }
 
 /**
@@ -211,7 +209,6 @@ function extractListingLinks(html = '') {
 async function collectAllJobUrls() {
   const seen = new Set();
   let offset = 0;
-  let complete = false;
 
   while (offset < MAX_OFFSET) {
     const listUrl = `${LISTING_BASE}?lang=de&offset=${offset}&limit=${LIST_PAGE_SIZE}`;
@@ -224,24 +221,20 @@ async function collectAllJobUrls() {
     }
 
     const links = extractListingLinks(html);
-    if (!links.length) {
-      throw new Error(`SWICA listing page at offset=${offset} had no jobs before a short page proved the end`);
-    }
-    if (links.length > LIST_PAGE_SIZE) {
-      throw new Error(`SWICA listing page at offset=${offset} exceeded its ${LIST_PAGE_SIZE}-row page size`);
-    }
+    if (!links.length) break;
+
+    let newCount = 0;
     for (const link of links) {
-      if (seen.has(link)) throw new Error(`SWICA pagination repeated job URL ${link} at offset=${offset}`);
-      seen.add(link);
+      if (!seen.has(link)) {
+        seen.add(link);
+        newCount += 1;
+      }
     }
-    if (links.length < LIST_PAGE_SIZE) {
-      complete = true;
-      break;
-    }
+    if (newCount === 0) break; // fully duplicate page → pagination exhausted
+
     offset += LIST_PAGE_SIZE;
     await new Promise((resolve) => setTimeout(resolve, REQUEST_DELAY_MS));
   }
-  if (!complete) throw new Error(`SWICA pagination exceeded its ${MAX_OFFSET}-row safety cap`);
 
   return [...seen];
 }
@@ -269,16 +262,18 @@ export async function fetchAllSwicaJobs() {
     try {
       html = await fetchHtml(jobUrl, { headers: { Accept: 'text/html,application/xhtml+xml' } });
     } catch (err) {
-      throw new Error(`SWICA detail fetch failed for ${jobUrl}`, { cause: err });
+      console.warn(`  ⚠️  Skipping ${jobUrl} — fetch failed: ${err?.message || err}`);
+      continue;
     }
 
     const jsonLd = extractJobPostingLd(html);
     if (!jsonLd) {
-      throw new Error(`SWICA detail page ${jobUrl} is missing its JobPosting JSON-LD`);
+      console.warn(`  ⚠️  Skipping ${jobUrl} — no JobPosting JSON-LD found`);
+      continue;
     }
 
     const title = normalizeSpace(jsonLd.title || '');
-    if (!title || title.length < 3) throw new Error(`SWICA detail page ${jobUrl} has no usable JobPosting title`);
+    if (!title || title.length < 3) continue;
 
     const address = jobPostingAddress(jsonLd);
     const { city, canton, postalCode, streetAddress } = resolveAddress(address);

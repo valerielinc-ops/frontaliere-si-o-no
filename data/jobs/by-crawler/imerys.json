@@ -234,12 +234,12 @@
     },
     {
       "id": "imerys-8edc44c57bca",
-      "slug": "events-communication-specialist-fixed-term-maternity-leave-replacement-imerys-ch",
+      "slug": "specialista-in-eventi-e-comunicazione-a-tempo-determinato-sostituzione-per-congedo-di-maternita-imerys-bironico",
       "slugByLocale": {
         "en": "events-communication-specialist-fixed-term-maternity-leave-replacement-imerys-ch",
-        "it": "events-communication-specialist-fixed-term-maternity-leave-replacement-imerys-ch",
-        "de": "events-communication-specialist-fixed-term-maternity-leave-replacement-imerys-ch",
-        "fr": "events-communication-specialist-fixed-term-maternity-leave-replacement-imerys-ch"
+        "it": "specialista-in-eventi-e-comunicazione-a-tempo-determinato-sostituzione-per-congedo-di-maternita-imerys-bironico",
+        "de": "spezialist-in-fur-events-und-kommunikation-befristet-vertretung-in-elternzeit-imerys-bironico",
+        "fr": "specialiste-des-evenements-et-de-la-communication-cdd-remplacement-pour-conge-maternite-imerys-bironico"
       },
       "company": "Imerys",
       "companyKey": "imerys",
@@ -303,16 +303,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T01:38:24.059Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:38:24.059Z"
+      "firstSeenAt": "2026-12-19T01:38:24.059Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "events-communication-specialist-fixed-term-maternity-leave-replacement-imerys-ch"
+        ],
+        "de": [
+          "events-communication-specialist-fixed-term-maternity-leave-replacement-imerys-ch"
+        ],
+        "fr": [
+          "events-communication-specialist-fixed-term-maternity-leave-replacement-imerys-ch"
+        ]
+      }
     },
     {
       "id": "imerys-abf141f3848a",
-      "slug": "management-assistant-imerys-ch",
+      "slug": "assistente-alla-gestione-imerys-bironico",
       "slugByLocale": {
         "en": "management-assistant-imerys-ch",
-        "it": "management-assistant-imerys-ch",
+        "it": "assistente-alla-gestione-imerys-bironico",
         "de": "management-assistent-imerys-bironico",
-        "fr": "management-assistant-imerys-ch"
+        "fr": "assistant-de-direction-imerys-bironico"
       },
       "company": "Imerys",
       "companyKey": "imerys",
@@ -380,15 +391,21 @@
       "previousSlugsByLocale": {
         "de": [
           "management-assistant-imerys-ch"
+        ],
+        "it": [
+          "management-assistant-imerys-ch"
+        ],
+        "fr": [
+          "management-assistant-imerys-ch"
         ]
       }
     },
     {
       "id": "imerys-281bdf13c538",
-      "slug": "r-d-applications-development-assistant-imerys-ch",
+      "slug": "assistente-allo-sviluppo-delle-applicazioni-di-ricerca-e-sviluppo-imerys-bironico",
       "slugByLocale": {
         "en": "r-d-applications-development-assistant-imerys-ch",
-        "it": "r-d-applications-development-assistant-imerys-ch",
+        "it": "assistente-allo-sviluppo-delle-applicazioni-di-ricerca-e-sviluppo-imerys-bironico",
         "de": "r-d-applications-development-assistant-imerys-ch",
         "fr": "r-d-applications-development-assistant-imerys-ch"
       },
@@ -454,7 +471,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T01:38:23.029Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:38:23.029Z"
+      "firstSeenAt": "2026-12-19T01:38:23.029Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "r-d-applications-development-assistant-imerys-ch"
+        ]
+      }
     },
     {
       "id": "imerys-12137092fdf4",

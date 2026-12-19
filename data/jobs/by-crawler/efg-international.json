@@ -2564,7 +2564,7 @@
     },
     {
       "id": "efg-6651",
-      "slug": "business-risk-manager-pb-coo-brm-efg-zurich",
+      "slug": "responsabile-del-rischio-aziendale-pb-coo-brm-efg-international-ag-zurich",
       "company": "EFG International AG",
       "title": "Business Risk Manager - PB COO - BRM",
       "location": "Zurich",
@@ -2699,10 +2699,10 @@
       },
       "crawledAt": "2026-12-19T01:04:49.546Z",
       "slugByLocale": {
-        "it": "business-risk-manager-pb-coo-brm-efg-zurich",
+        "it": "responsabile-del-rischio-aziendale-pb-coo-brm-efg-international-ag-zurich",
         "en": "business-risk-manager-pb-coo-brm-efg-zurich",
         "de": "business-risk-manager-pb-coo-brm-efg-zurich",
-        "fr": "business-risk-manager-pb-coo-brm-efg-zurich"
+        "fr": "responsable-des-risques-d-entreprise-pb-coo-brm-efg-international-ag-zurich"
       },
       "addressLocality": "Zurich",
       "addressCountry": "CH",
@@ -2738,7 +2738,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-19T01:04:49.546Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:04:49.546Z"
+      "firstSeenAt": "2026-12-19T01:04:49.546Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-risk-manager-pb-coo-brm-efg-zurich"
+        ],
+        "fr": [
+          "business-risk-manager-pb-coo-brm-efg-zurich"
+        ]
+      }
     },
     {
       "id": "efg-6597",

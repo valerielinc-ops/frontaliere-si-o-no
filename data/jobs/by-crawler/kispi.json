@@ -3778,12 +3778,12 @@
     },
     {
       "id": "kispi-685d2cee3990",
-      "slug": "chefarzt-chefarztin-kinder-e-jugendradiologie-m-w-d-100-universitats-kinderspital-zurich",
+      "slug": "primario-primaria-di-radiologia-pediatrica-e-dell-adolescenza-m-f-d-100-universitats-kinderspital-zurich-zurich",
       "slugByLocale": {
         "de": "chefarzt-chefarztin-kinder-und-jugendradiologie-m-w-d-100-kispi-zurich",
-        "it": "chefarzt-chefarztin-kinder-e-jugendradiologie-m-w-d-100-universitats-kinderspital-zurich",
-        "en": "chefarzt-chefarztin-kinder-und-jugendradiologie-m-w-d-100-universitats-kinderspital-zurich-zurich",
-        "fr": "chefarzt-chefarztin-kinder-und-jugendradiologie-m-w-d-100-universitats-kinderspital-zurich-zurich"
+        "it": "primario-primaria-di-radiologia-pediatrica-e-dell-adolescenza-m-f-d-100-universitats-kinderspital-zurich-zurich",
+        "en": "head-of-pediatric-and-adolescent-radiology-m-f-d-100-universitats-kinderspital-zurich-zurich",
+        "fr": "medecin-chef-medecin-cheffe-en-radiologie-pediatrique-et-de-l-adolescent-h-f-d-100-universitats-kinderspital-8d4eb9"
       },
       "company": "Universitäts-Kinderspital Zürich",
       "companyKey": "kispi",
@@ -3832,11 +3832,20 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "chefarzt-chefarztin-kinder-und-jugendradiologie-m-w-d-100-kispi-zurich"
+          "chefarzt-chefarztin-kinder-und-jugendradiologie-m-w-d-100-kispi-zurich",
+          "chefarzt-chefarztin-kinder-e-jugendradiologie-m-w-d-100-universitats-kinderspital-zurich"
+        ],
+        "en": [
+          "chefarzt-chefarztin-kinder-und-jugendradiologie-m-w-d-100-universitats-kinderspital-zurich-zurich"
+        ],
+        "fr": [
+          "chefarzt-chefarztin-kinder-und-jugendradiologie-m-w-d-100-universitats-kinderspital-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "chefarzt-chefarztin-kinder-und-jugendradiologie-m-w-d-100-kispi-zurich"
+        "chefarzt-chefarztin-kinder-und-jugendradiologie-m-w-d-100-kispi-zurich",
+        "chefarzt-chefarztin-kinder-e-jugendradiologie-m-w-d-100-universitats-kinderspital-zurich",
+        "chefarzt-chefarztin-kinder-und-jugendradiologie-m-w-d-100-universitats-kinderspital-zurich-zurich"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,

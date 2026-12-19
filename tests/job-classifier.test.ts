@@ -104,7 +104,9 @@ describe('per-task modes', () => {
     expect(model.asked).toEqual([['category', 'level', 'crossborder']]);
     expect(first).toMatchObject({ category: 'sales', experienceLevel: 'mid' });
     expect(first).not.toHaveProperty('classifierHints');
-    expect(shadowSink.mock.calls[0][0].map((row: { question: string }) => row.question)).toEqual(['crossborder']);
+    expect(shadowSink.mock.calls[0][0]).toMatchObject([
+      { question: 'crossborder', mode: 'shadow' },
+    ]);
 
     const promoted = posting();
     await run([promoted], { ...env, DECISION_CRAWLER_TASKS: 'category:on,crossborder:on' }, { fetchImpl: model.fetchImpl, shadowSink });
@@ -484,6 +486,7 @@ describe('samples of disagreements', () => {
     const records = [
       ...Array.from({ length: 80 }, (_, i) => record({ text_hash: `c${i}` })),
       record({ text_hash: 'c0' }),
+      record({ text_hash: 'active', mode: 'on' }),
       ...Array.from({ length: 5 }, (_, i) => record({ question: 'level', rules_outcome: null, model_outcome: 'mid', text_hash: `l${i}` })),
       ...Array.from({ length: 3 }, (_, i) => record({ question: 'spontaneous', rules_outcome: false, model_outcome: 'true', text_hash: `s${i}` })),
     ];

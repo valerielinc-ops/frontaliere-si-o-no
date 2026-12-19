@@ -69,7 +69,7 @@ describe('the runner stops on a page it cannot name', () => {
   it.each([
     ['login', false, 'account'],
     ['captcha', false, 'captcha'],
-    ['error', false, 'portal_required_fields_unfilled'],
+    ['error', false, 'portal_refused'],
   ])('a page the model reads as %s stops with the more precise cause %s', async (read, sent, cause) => {
     const decide = vi.fn(async () => answers(read, sent));
     const f = fixture(decide);

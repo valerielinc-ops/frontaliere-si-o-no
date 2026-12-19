@@ -90,12 +90,12 @@
     },
     {
       "id": "siemens-healthineers-bd57ed29ffc3",
-      "slug": "manager-post-market-engineering-siemens-healthineers-ch",
+      "slug": "responsabile-ingegneria-post-commercializzazione-siemens-healthineers-baden",
       "slugByLocale": {
         "en": "manager-post-market-engineering-siemens-healthineers-ch",
-        "it": "manager-post-market-engineering-siemens-healthineers-ch",
+        "it": "responsabile-ingegneria-post-commercializzazione-siemens-healthineers-baden",
         "de": "manager-post-market-engineering-siemens-healthineers-ch",
-        "fr": "manager-post-market-engineering-siemens-healthineers-ch"
+        "fr": "responsable-ingenierie-post-commercialisation-siemens-healthineers-baden"
       },
       "company": "Siemens Healthineers",
       "companyKey": "siemens-healthineers",
@@ -159,7 +159,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T01:33:06.122Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:33:06.122Z"
+      "firstSeenAt": "2026-12-19T01:33:06.122Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manager-post-market-engineering-siemens-healthineers-ch"
+        ],
+        "fr": [
+          "manager-post-market-engineering-siemens-healthineers-ch"
+        ]
+      }
     },
     {
       "id": "siemens-healthineers-6c991f635426",

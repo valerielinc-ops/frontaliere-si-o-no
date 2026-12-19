@@ -720,10 +720,10 @@
     },
     {
       "id": "spital-oberengadin-1134f683bd71",
-      "slug": "fachfrau-fachmann-operationstechnik-saison-spital-oberengadin-samedan",
+      "slug": "tecnica-tecnico-di-sala-operatoria-stagionale-spital-oberengadin-samedan",
       "slugByLocale": {
         "de": "fachfrau-fachmann-operationstechnik-saison-spital-oberengadin-samedan",
-        "it": "fachfrau-fachmann-operationstechnik-saison-spital-oberengadin-samedan",
+        "it": "tecnica-tecnico-di-sala-operatoria-stagionale-spital-oberengadin-samedan",
         "en": "fachfrau-fachmann-operationstechnik-saison-spital-oberengadin-samedan",
         "fr": "fachfrau-fachmann-operationstechnik-saison-spital-oberengadin-samedan"
       },
@@ -805,7 +805,12 @@
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T00:12:09.063Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-operationstechnik-saison-spital-oberengadin-samedan"
+        ]
+      }
     },
     {
       "id": "spital-oberengadin-024dfef6c413",

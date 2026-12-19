@@ -334,12 +334,12 @@
     },
     {
       "id": "berner-klinik-montana-a9386bae1530",
-      "slug": "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana",
+      "slug": "personale-di-pool-assc-e-o-infermiere-a-30-60-berner-klinik-montana-crans-montana",
       "slugByLocale": {
         "fr": "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana",
-        "it": "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana",
-        "en": "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana",
-        "de": "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana"
+        "it": "personale-di-pool-assc-e-o-infermiere-a-30-60-berner-klinik-montana-crans-montana",
+        "en": "assc-pool-worker-and-or-nurse-30-60-berner-klinik-montana-crans-montana",
+        "de": "poolmitarbeiter-in-assc-und-oder-krankenpfleger-in-30-60-berner-klinik-montana-crans-montana"
       },
       "company": "Berner Klinik Montana",
       "companyKey": "berner-klinik-montana",
@@ -402,7 +402,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T01:42:36.227Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:42:36.227Z"
+      "firstSeenAt": "2026-12-19T01:42:36.227Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana"
+        ],
+        "en": [
+          "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana"
+        ],
+        "de": [
+          "pooliste-assc-et-ou-infirmier-ere-30-60-berner-klinik-montana-crans-montana"
+        ]
+      }
     },
     {
       "id": "berner-klinik-montana-872f2d025151",

@@ -1201,12 +1201,12 @@
     },
     {
       "id": "klinik-lengg-cd9ef753a98e",
-      "slug": "stellvertretende-stationsleitung-pflege-neurorehabilitation-klinik-lengg-zurich",
+      "slug": "vicecapo-reparto-di-assistenza-infermieristica-per-la-neuroriabilitazione-klinik-lengg-zurich",
       "slugByLocale": {
         "de": "stellvertretende-stationsleitung-pflege-neurorehabilitation-klinik-lengg-zurich",
-        "it": "stellvertretende-stationsleitung-pflege-neurorehabilitation-klinik-lengg-zurich",
-        "en": "stellvertretende-stationsleitung-pflege-neurorehabilitation-klinik-lengg-zurich",
-        "fr": "stellvertretende-stationsleitung-pflege-neurorehabilitation-klinik-lengg-zurich"
+        "it": "vicecapo-reparto-di-assistenza-infermieristica-per-la-neuroriabilitazione-klinik-lengg-zurich",
+        "en": "deputy-ward-manager-neurorehabilitation-nursing-klinik-lengg-zurich",
+        "fr": "chef-de-service-adjoint-des-soins-de-neuroreeducation-klinik-lengg-zurich"
       },
       "company": "Klinik Lengg",
       "companyKey": "klinik-lengg",
@@ -1269,7 +1269,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-19T01:33:30.672Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:33:30.672Z"
+      "firstSeenAt": "2026-12-19T01:33:30.672Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellvertretende-stationsleitung-pflege-neurorehabilitation-klinik-lengg-zurich"
+        ],
+        "en": [
+          "stellvertretende-stationsleitung-pflege-neurorehabilitation-klinik-lengg-zurich"
+        ],
+        "fr": [
+          "stellvertretende-stationsleitung-pflege-neurorehabilitation-klinik-lengg-zurich"
+        ]
+      }
     }
   ]
 }

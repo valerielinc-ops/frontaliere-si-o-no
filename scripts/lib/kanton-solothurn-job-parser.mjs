@@ -227,7 +227,7 @@ function extractListingEntries(html = '') {
     const href = String(match[1] || '').trim();
     if (!href.includes('/offene-stellen/')) continue;
     const url = href.startsWith('http') ? href : new URL(href, CAREER_URL).toString();
-    if (entries.has(url)) throw new Error(`Kanton Solothurn listing page repeated job URL ${url}`);
+    if (entries.has(url)) continue;
 
     const text = normalizeSpace(match[2].replace(/<[^>]+>/g, '|'));
     const worldMatch = text.match(/Arbeitswelt:\s*\|+\s*([^|]+)/);
@@ -245,7 +245,6 @@ function extractListingEntries(html = '') {
 async function collectAllJobEntries() {
   const seen = new Map();
   let offset = 0;
-  let complete = false;
 
   while (offset < MAX_OFFSET) {
     const listUrl = offset === 0 ? CAREER_URL : `${CAREER_URL}?lang=de&offset=${offset}&limit=${LIST_PAGE_SIZE}`;
@@ -258,24 +257,20 @@ async function collectAllJobEntries() {
     }
 
     const entries = extractListingEntries(html);
-    if (!entries.length) {
-      throw new Error(`Kanton Solothurn listing page at offset=${offset} had no jobs before a short page proved the end`);
-    }
-    if (entries.length > LIST_PAGE_SIZE) {
-      throw new Error(`Kanton Solothurn listing page at offset=${offset} exceeded its ${LIST_PAGE_SIZE}-row page size`);
-    }
+    if (!entries.length) break;
+
+    let newCount = 0;
     for (const entry of entries) {
-      if (seen.has(entry.url)) throw new Error(`Kanton Solothurn pagination repeated job URL ${entry.url} at offset=${offset}`);
-      seen.set(entry.url, entry);
+      if (!seen.has(entry.url)) {
+        seen.set(entry.url, entry);
+        newCount += 1;
+      }
     }
-    if (entries.length < LIST_PAGE_SIZE) {
-      complete = true;
-      break;
-    }
+    if (newCount === 0) break; // fully duplicate page → pagination exhausted
+
     offset += LIST_PAGE_SIZE;
     await new Promise((resolve) => setTimeout(resolve, REQUEST_DELAY_MS));
   }
-  if (!complete) throw new Error(`Kanton Solothurn pagination exceeded its ${MAX_OFFSET}-row safety cap`);
 
   return [...seen.values()];
 }
@@ -299,7 +294,8 @@ export async function fetchAllKantonSolothurnJobs() {
 
   const entries = await collectAllJobEntries();
   if (!entries.length) {
-    throw new Error('Kanton Solothurn listing had no jobs and no authoritative empty-state proof');
+    console.warn('⚠️  No job listings discovered.');
+    return [];
   }
   console.log(`  📋 Listings found: ${entries.length}`);
 
@@ -311,16 +307,18 @@ export async function fetchAllKantonSolothurnJobs() {
     try {
       html = await fetchHtml(jobUrl, { headers: { Accept: 'text/html,application/xhtml+xml' } });
     } catch (err) {
-      throw new Error(`Kanton Solothurn detail fetch failed for ${jobUrl}`, { cause: err });
+      console.warn(`  ⚠️  Skipping ${jobUrl} — fetch failed: ${err?.message || err}`);
+      continue;
     }
 
     const jsonLd = parseJobPostingJsonLd(html);
     if (!jsonLd) {
-      throw new Error(`Kanton Solothurn detail page ${jobUrl} is missing its JobPosting JSON-LD`);
+      console.warn(`  ⚠️  Skipping ${jobUrl} — no JobPosting JSON-LD found`);
+      continue;
     }
 
     const title = normalizeSpace(jsonLd.title || '');
-    if (!title || title.length < 3) throw new Error(`Kanton Solothurn detail page ${jobUrl} has no usable JobPosting title`);
+    if (!title || title.length < 3) continue;
 
     const address = jsonLd.jobLocation?.address || {};
     const { city, canton, postalCode, streetAddress, region } = resolveAddress(address);

@@ -1155,12 +1155,12 @@
     },
     {
       "id": "bethesda-spital-fcce9c9e7016",
-      "slug": "bereichsleiter-in-finanzen-80-100-bethesda-spital-basel",
+      "slug": "responsabile-del-settore-finanze-80-100-bethesda-spital-basel",
       "slugByLocale": {
         "de": "bereichsleiter-in-finanzen-80-100-bethesda-spital-basel",
-        "it": "bereichsleiter-in-finanzen-80-100-bethesda-spital-basel",
-        "en": "bereichsleiter-in-finanzen-80-100-bethesda-spital-basel",
-        "fr": "bereichsleiter-in-finanzen-80-100-bethesda-spital-basel"
+        "it": "responsabile-del-settore-finanze-80-100-bethesda-spital-basel",
+        "en": "head-of-finance-80-100-bethesda-spital-basel",
+        "fr": "responsable-de-secteur-finances-80-100-bethesda-spital-basel"
       },
       "company": "Bethesda Spital",
       "companyKey": "bethesda-spital",
@@ -1224,7 +1224,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:15:12.295Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:15:12.295Z"
+      "firstSeenAt": "2026-12-19T00:15:12.295Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bereichsleiter-in-finanzen-80-100-bethesda-spital-basel"
+        ],
+        "en": [
+          "bereichsleiter-in-finanzen-80-100-bethesda-spital-basel"
+        ],
+        "fr": [
+          "bereichsleiter-in-finanzen-80-100-bethesda-spital-basel"
+        ]
+      }
     }
   ]
 }

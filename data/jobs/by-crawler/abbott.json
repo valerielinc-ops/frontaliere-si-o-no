@@ -919,12 +919,12 @@
     },
     {
       "id": "abbott-27c078977faa",
-      "slug": "internship-m-f-d-future-talent-program-abbott-ch",
+      "slug": "stage-m-f-d-programma-future-talent-abbott-allschwil",
       "slugByLocale": {
         "en": "internship-m-f-d-future-talent-program-abbott-ch",
-        "it": "internship-m-f-d-future-talent-program-abbott-ch",
+        "it": "stage-m-f-d-programma-future-talent-abbott-allschwil",
         "de": "internship-m-f-d-future-talent-program-abbott-ch",
-        "fr": "internship-m-f-d-future-talent-program-abbott-ch"
+        "fr": "stage-h-f-d-programme-future-talent-abbott-allschwil"
       },
       "company": "Abbott",
       "companyKey": "abbott",
@@ -988,16 +988,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T02:01:37.669Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T02:01:37.669Z"
+      "firstSeenAt": "2026-12-19T02:01:37.669Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "internship-m-f-d-future-talent-program-abbott-ch"
+        ],
+        "fr": [
+          "internship-m-f-d-future-talent-program-abbott-ch"
+        ]
+      }
     },
     {
       "id": "abbott-172d5a3595d0",
-      "slug": "assistant-controller-fp-a-international-markets-abbott-ch",
+      "slug": "assistente-controller-fp-a-mercati-internazionali-abbott-zug",
       "slugByLocale": {
         "en": "assistant-controller-fp-a-international-markets-abbott-ch",
-        "it": "assistant-controller-fp-a-international-markets-abbott-ch",
+        "it": "assistente-controller-fp-a-mercati-internazionali-abbott-zug",
         "de": "assistant-controller-fp-a-international-markets-abbott-ch",
-        "fr": "assistant-controller-fp-a-international-markets-abbott-ch"
+        "fr": "controleur-adjoint-fp-a-marches-internationaux-abbott-zug"
       },
       "company": "Abbott",
       "companyKey": "abbott",
@@ -1061,16 +1069,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T02:01:37.261Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T02:01:37.261Z"
+      "firstSeenAt": "2026-12-19T02:01:37.261Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-controller-fp-a-international-markets-abbott-ch"
+        ],
+        "fr": [
+          "assistant-controller-fp-a-international-markets-abbott-ch"
+        ]
+      }
     },
     {
       "id": "abbott-885835eae76b",
-      "slug": "sales-therapy-consultant-vessel-closure-m-w-d-region-schweiz-gro-raum-zurich-aarau-luzern",
+      "slug": "sales-therapy-consultant-vessel-closure-m-f-d-regione-svizzera-area-metropolitana-di-zurigo-aarau-lucerna-o-berna-abbott",
       "slugByLocale": {
         "de": "sales-therapy-consultant-vessel-closure-m-w-d-region-schweiz-gro-raum-zurich-aarau-luzern",
-        "it": "sales-therapy-consultant-vessel-closure-m-w-d-region-schweiz-gro-raum-zurich-aarau-luzern",
-        "en": "sales-therapy-consultant-vessel-closure-m-w-d-region-schweiz-gro-raum-zurich-aarau-luzern",
-        "fr": "sales-therapy-consultant-vessel-closure-m-w-d-region-schweiz-gro-raum-zurich-aarau-luzern"
+        "it": "sales-therapy-consultant-vessel-closure-m-f-d-regione-svizzera-area-metropolitana-di-zurigo-aarau-lucerna-o-berna-abbott",
+        "en": "sales-therapy-consultant-vessel-closure-m-f-d-region-switzerland-greater-zurich-area-aarau-lucerne-or-bern-abbott-baar",
+        "fr": "conseiller-en-vente-et-en-therapie-vessel-closure-h-f-d-region-suisse-grande-region-de-zurich-aarau-lucerne-ou-berne"
       },
       "company": "Abbott",
       "companyKey": "abbott",
@@ -1134,16 +1150,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T02:01:36.846Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T02:01:36.846Z"
+      "firstSeenAt": "2026-12-19T02:01:36.846Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sales-therapy-consultant-vessel-closure-m-w-d-region-schweiz-gro-raum-zurich-aarau-luzern"
+        ],
+        "en": [
+          "sales-therapy-consultant-vessel-closure-m-w-d-region-schweiz-gro-raum-zurich-aarau-luzern"
+        ],
+        "fr": [
+          "sales-therapy-consultant-vessel-closure-m-w-d-region-schweiz-gro-raum-zurich-aarau-luzern"
+        ]
+      }
     },
     {
       "id": "abbott-358f12b9a2a2",
-      "slug": "territory-manager-neuromodulation-region-westschweiz-abbott-ch",
+      "slug": "responsabile-di-territorio-neuromodulazione-regione-svizzera-occidentale-abbott-baar",
       "slugByLocale": {
         "en": "territory-manager-neuromodulation-region-westschweiz-abbott-ch",
-        "it": "territory-manager-neuromodulation-region-westschweiz-abbott-ch",
+        "it": "responsabile-di-territorio-neuromodulazione-regione-svizzera-occidentale-abbott-baar",
         "de": "territory-manager-neuromodulation-region-westschweiz-abbott-ch",
-        "fr": "territory-manager-neuromodulation-region-westschweiz-abbott-ch"
+        "fr": "responsable-de-territoire-neuromodulation-region-suisse-romande-abbott-baar"
       },
       "company": "Abbott",
       "companyKey": "abbott",
@@ -1207,7 +1234,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T02:01:36.418Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T02:01:36.418Z"
+      "firstSeenAt": "2026-12-19T02:01:36.418Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "territory-manager-neuromodulation-region-westschweiz-abbott-ch"
+        ],
+        "fr": [
+          "territory-manager-neuromodulation-region-westschweiz-abbott-ch"
+        ]
+      }
     },
     {
       "id": "abbott-023e32ff1c58",

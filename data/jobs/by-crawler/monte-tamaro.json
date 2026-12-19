@@ -74,7 +74,7 @@
       "slugByLocale": {
         "it": "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera",
         "en": "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera",
-        "de": "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera",
+        "de": "mitarbeiter-seilrutsche-rodelbahn-allrounder-monte-tamaro-rivera",
         "fr": "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera"
       },
       "company": "Monte Tamaro",
@@ -131,7 +131,12 @@
       "streetAddress": "Rivera",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T09:22:44.434Z"
+      "firstSeenAt": "2026-12-19T09:22:44.434Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera"
+        ]
+      }
     },
     {
       "id": "monte-tamaro-5012ee0858cc2996",

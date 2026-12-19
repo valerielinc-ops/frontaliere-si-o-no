@@ -830,8 +830,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-hotellerie-60-80-nsn-medical-zurich",
         "it": "collaboratore-trice-hotellerie-60-80-nsn-medical-group-zurich",
-        "en": "mitarbeiter-in-hotellerie-60-80-nsn-medical-zurich",
-        "fr": "mitarbeiter-in-hotellerie-60-80-nsn-medical-zurich"
+        "en": "hospitality-staff-member-60-80-nsn-medical-group-zurich",
+        "fr": "employe-e-en-hotellerie-60-80-nsn-medical-group-zurich"
       },
       "company": "NSN Medical Group",
       "companyKey": "nsn-medical",
@@ -881,6 +881,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-hotellerie-60-80-nsn-medical-zurich"
+        ],
+        "en": [
+          "mitarbeiter-in-hotellerie-60-80-nsn-medical-zurich"
+        ],
+        "fr": [
+          "mitarbeiter-in-hotellerie-60-80-nsn-medical-zurich"
         ]
       },
       "previousSlugs": [
@@ -907,12 +913,12 @@
     },
     {
       "id": "nsn-medical-61319b5d75e2",
-      "slug": "dipl-pflegefachperson-onkologie-hf-fh-60-uster-nsn-medical-onkologie",
+      "slug": "professionista-infermieristico-a-diplomato-a-in-oncologia-hf-fh-60-uster-nsn-medical-group-onkologie",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-onkologie-hf-fh-60-uster-nsn-medical-onkologie",
-        "it": "dipl-pflegefachperson-onkologie-hf-fh-60-uster-nsn-medical-onkologie",
-        "en": "dipl-pflegefachperson-onkologie-hf-fh-60-uster-nsn-medical-onkologie",
-        "fr": "dipl-pflegefachperson-onkologie-hf-fh-60-uster-nsn-medical-onkologie"
+        "it": "professionista-infermieristico-a-diplomato-a-in-oncologia-hf-fh-60-uster-nsn-medical-group-onkologie",
+        "en": "diploma-nurse-oncology-hf-fh-60-uster-nsn-medical-group-onkologie",
+        "fr": "infirmier-ere-diplome-e-en-oncologie-es-hes-60-uster-nsn-medical-group-onkologie"
       },
       "company": "NSN Medical Group",
       "companyKey": "nsn-medical",
@@ -976,7 +982,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:03:21.893Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:03:21.893Z"
+      "firstSeenAt": "2026-12-19T01:03:21.893Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-onkologie-hf-fh-60-uster-nsn-medical-onkologie"
+        ],
+        "en": [
+          "dipl-pflegefachperson-onkologie-hf-fh-60-uster-nsn-medical-onkologie"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-onkologie-hf-fh-60-uster-nsn-medical-onkologie"
+        ]
+      }
     },
     {
       "id": "nsn-medical-f6ce5f68445e",

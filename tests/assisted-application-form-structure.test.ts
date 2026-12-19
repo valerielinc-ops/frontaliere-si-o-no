@@ -16,7 +16,7 @@ vi.mock('../scripts/assisted-application/lib/portal/diagnostics.mjs', async impo
 }));
 import { submitViaPortal } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { planPage } from '../scripts/assisted-application/lib/portal/plan.mjs';
-import { formStructureOf, FORM_STRUCTURE_LIMITS } from '../scripts/assisted-application/lib/portal/form-structure.mjs';
+import { formSignature, formStructureOf, recordFormStructure, FORM_STRUCTURE_LIMITS } from '../scripts/assisted-application/lib/portal/form-structure.mjs';
 
 // The structure of the page in the run's report: invented employer, role and candidate; nothing here is a real form.
 const title = 'Infrastructure Strategy Manager';
@@ -212,5 +212,154 @@ describe('the structure of the page in the run report', () => {
     const result = await f.run();
     expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'portal_needs_candidate' });
     expect(result.evidence.formStructure).toEqual({ skipped: 'error' });
+  });
+});
+
+describe('the pages of the form are kept, not only the last one', () => {
+  const pageOf = (url: string, labels: string[], buttons: any[] = [{ text: 'Next' }]) => snapshot(url, 'x', buttons, labels.map((label, i) => ({ id: `f${i}`, kind: 'text', inputType: 'text', label, required: i === 0, value: 'Ada Rossi', form: 0, frame: 0 })));
+  const buttonsOnly = (url: string, texts: string[]) => snapshot(url, 'x', texts.map((text) => ({ text })));
+
+  it('a page with only buttons does not erase the page with fields seen before', () => {
+    const evidence: any = {};
+    recordFormStructure(evidence, pageOf(applyUrl, ['First name', 'Email']), { candidate: CANDIDATE, job: JOB });
+    recordFormStructure(evidence, buttonsOnly(reviewUrl, ['Submit application', 'Back']), { candidate: CANDIDATE, job: JOB });
+    expect(evidence.formStructures).toHaveLength(1);
+    expect(evidence.formStructures[0].fields.map((field: any) => field.label)).toEqual(['First name', 'Email']);
+    expect(evidence.formStructure.fields).toHaveLength(2);
+    expect(evidence.formStructureLastButtons.buttons.map((button: any) => button.text)).toEqual(['Submit application', 'Back']);
+    expect(evidence.formStructureLastButtons).not.toHaveProperty('fields');
+    expect(evidence.formStructuresDropped).toBeUndefined();
+    expect(leaks(evidence)).toEqual([]);
+  });
+
+  it('the pages come in the order the runner sees them, and the last one with fields is formStructure', () => {
+    const evidence: any = {};
+    recordFormStructure(evidence, pageOf(applyUrl, ['First name']), {});
+    recordFormStructure(evidence, pageOf(profileUrl, ['Country', 'City']), {});
+    expect(evidence.formStructures.map((entry: any) => entry.fields[0].label)).toEqual(['First name', 'Country']);
+    expect(evidence.formStructure.fields[0].label).toBe('Country');
+  });
+
+  it('the same page seen twice has one entry, in its place, with the latest look', () => {
+    const evidence: any = {};
+    recordFormStructure(evidence, pageOf(applyUrl, ['First name', 'Email']), {});
+    recordFormStructure(evidence, pageOf(profileUrl, ['Country']), {});
+    recordFormStructure(evidence, pageOf(applyUrl, ['First name', 'Email'], [{ text: 'Continue' }]), {});
+    expect(evidence.formStructures).toHaveLength(2);
+    expect(evidence.formStructures[0].fields[0].label).toBe('First name');
+    expect(evidence.formStructures[0].buttons.map((button: any) => button.text)).toEqual(['Continue']);
+    expect(evidence.formStructures[1].fields[0].label).toBe('Country');
+    expect(evidence.formStructuresDropped).toBeUndefined();
+    expect(formSignature(evidence.formStructures[0])).toBe(evidence.formStructures[0].signature);
+    expect(evidence.formStructures[0].signature).toMatch(/^[a-p]{12}$/);
+  });
+
+  it('at most maxPages pages: the next ones do not enter and are counted', () => {
+    const evidence: any = {};
+    for (let i = 0; i < FORM_STRUCTURE_LIMITS.maxPages + 3; i++) recordFormStructure(evidence, pageOf(applyUrl, [`Question ${String.fromCharCode(97 + i)}`]), {});
+    expect(evidence.formStructures).toHaveLength(FORM_STRUCTURE_LIMITS.maxPages);
+    expect(evidence.formStructuresDropped).toBe(3);
+    expect(evidence.formStructures.at(-1).fields[0].label).toBe(`Question ${String.fromCharCode(97 + FORM_STRUCTURE_LIMITS.maxPages - 1)}`);
+    // A page already kept can still be seen again, and formStructure follows the last page.
+    recordFormStructure(evidence, pageOf(applyUrl, ['Question a']), {});
+    expect(evidence.formStructures).toHaveLength(FORM_STRUCTURE_LIMITS.maxPages);
+    expect(evidence.formStructuresDropped).toBe(3);
+    expect(evidence.formStructure.fields[0].label).toBe('Question a');
+    // A page that did not fit, seen again, is not counted again.
+    recordFormStructure(evidence, pageOf(applyUrl, [`Question ${String.fromCharCode(97 + FORM_STRUCTURE_LIMITS.maxPages)}`]), {});
+    expect(evidence.formStructuresDropped).toBe(3);
+  });
+
+  it('the total size holds: a page that would pass maxTotalBytes does not enter and is counted', () => {
+    const big = (tag: string) => snapshot(applyUrl, 'x', [], Array.from({ length: 150 }, (_, i) => ({ id: `f${i}`, kind: 'text', label: `${tag} ${i} ${'caption '.repeat(20)}`, context: 'c '.repeat(40), required: false })));
+    const evidence: any = {};
+    let tag = 0;
+    while (!evidence.formStructuresDropped && tag < FORM_STRUCTURE_LIMITS.maxPages) recordFormStructure(evidence, big(`T${String.fromCharCode(97 + tag++)}`), {});
+    expect(evidence.formStructuresDropped).toBe(1);
+    expect(evidence.formStructures.length).toBeLessThan(FORM_STRUCTURE_LIMITS.maxPages);
+    expect(Buffer.byteLength(JSON.stringify(evidence.formStructures))).toBeLessThanOrEqual(FORM_STRUCTURE_LIMITS.maxTotalBytes);
+    const before = JSON.stringify(evidence.formStructures);
+    recordFormStructure(evidence, big('Tz'), {});
+    expect(JSON.stringify(evidence.formStructures)).toBe(before);
+    expect(evidence.formStructuresDropped).toBe(2);
+    recordFormStructure(evidence, big('Tz'), {});
+    expect(evidence.formStructuresDropped).toBe(2);
+  });
+
+  it('a page that is not anonymous is counted, not kept: no entry, and the others are not stopped', () => {
+    const evidence: any = {};
+    const ctx = { job: { company: 'Acme SA', title } };
+    recordFormStructure(evidence, pageOf(applyUrl, ['First name']), ctx);
+    recordFormStructure(evidence, pageOf(profileUrl, ['Acme-SA careers']), ctx);
+    recordFormStructure(evidence, pageOf(reviewUrl, ['Country']), ctx);
+    expect(evidence.formStructures.map((entry: any) => entry.fields[0].label)).toEqual(['First name', 'Country']);
+    expect(evidence.formStructures.every((entry: any) => !entry.skipped)).toBe(true);
+    expect(evidence.formStructuresSkipped).toEqual({ not_anonymous: 1 });
+    expect(evidence.formStructure.fields[0].label).toBe('Country');
+    expect(JSON.stringify(evidence)).not.toMatch(/Acme-SA/);
+  });
+
+  it('pages that are not kept take no place from the useful pages seen after them, and each is counted once', () => {
+    const evidence: any = {};
+    const ctx = { job: { company: 'Acme SA', title } };
+    const bad = (i: number) => pageOf(applyUrl, [`Acme-SA question ${String.fromCharCode(97 + i)}`]);
+    for (let i = 0; i < FORM_STRUCTURE_LIMITS.maxPages + 2; i++) recordFormStructure(evidence, bad(i), ctx);
+    for (let i = 0; i < FORM_STRUCTURE_LIMITS.maxPages + 2; i++) recordFormStructure(evidence, bad(i), ctx);
+    const huge = snapshot(applyUrl, 'x', [], Array.from({ length: 150 }, (_, i) => ({ id: `f${i}`, kind: 'text', label: `Q${i} ${'long caption '.repeat(40)}`, context: 'c '.repeat(95), section: 's '.repeat(95), required: false })));
+    recordFormStructure(evidence, huge, ctx);
+    recordFormStructure(evidence, huge, ctx);
+    expect(evidence.formStructures).toBeUndefined();
+    expect(evidence.formStructuresSkipped).toEqual({ not_anonymous: FORM_STRUCTURE_LIMITS.maxPages + 2, too_large: 1 });
+    for (let i = 0; i < FORM_STRUCTURE_LIMITS.maxPages; i++) recordFormStructure(evidence, pageOf(applyUrl, [`Good question ${String.fromCharCode(97 + i)}`]), ctx);
+    expect(evidence.formStructures).toHaveLength(FORM_STRUCTURE_LIMITS.maxPages);
+    expect(evidence.formStructuresDropped).toBeUndefined();
+    expect(evidence.formStructure.fields[0].label).toBe(`Good question ${String.fromCharCode(97 + FORM_STRUCTURE_LIMITS.maxPages - 1)}`);
+  });
+
+  it('a page seen again that is no longer kept does not replace the good entry, nor the good formStructure', () => {
+    const evidence: any = {};
+    const ctx = { job: { company: 'Acme SA', title } };
+    // The same kinds and captions: the same page. The second time the employer shows in an option, which the signature does not read.
+    const again = (option: string) => snapshot(applyUrl, 'x', [{ text: 'Next' }], [{ id: 'f1', kind: 'select', label: 'Country', required: true, options: [{ label: option, value: 'x' }], form: 0, frame: 0 }]);
+    recordFormStructure(evidence, again('Switzerland'), ctx);
+    const good = JSON.stringify(evidence.formStructures);
+    expect(evidence.formStructure.fields[0].options).toEqual(['Switzerland']);
+    // The employer spelled as the cleaning does not know it: the page is not anonymous this time.
+    recordFormStructure(evidence, again('Acme-SA office'), ctx);
+    expect(JSON.stringify(evidence.formStructures)).toBe(good);
+    expect(evidence.formStructure.fields[0].options).toEqual(['Switzerland']);
+    expect(evidence.formStructure).not.toHaveProperty('skipped');
+    expect(evidence.formStructuresSkipped).toBeUndefined();
+    // Another page that is not kept, with a good structure already there: the marker goes nowhere.
+    recordFormStructure(evidence, pageOf(profileUrl, ['Acme-SA careers']), ctx);
+    expect(evidence.formStructure.fields[0].label).toBe('Country');
+    expect(evidence.formStructuresSkipped).toEqual({ not_anonymous: 1 });
+    // And a good look at the page still replaces it.
+    recordFormStructure(evidence, again('Italy'), ctx);
+    expect(evidence.formStructures).toHaveLength(1);
+    expect(evidence.formStructures[0].fields[0].options).toEqual(['Italy']);
+  });
+
+  it('the marker goes only where there was nothing: a first page that is not kept leaves it in formStructure, a good one replaces it', () => {
+    const evidence: any = {};
+    const ctx = { job: { company: 'Acme SA', title } };
+    recordFormStructure(evidence, pageOf(applyUrl, ['Acme-SA careers']), ctx);
+    expect(evidence.formStructure).toEqual({ skipped: 'not_anonymous', problems: 1 });
+    recordFormStructure(evidence, pageOf(profileUrl, ['Acme-SA jobs']), ctx);
+    expect(evidence.formStructure).toEqual({ skipped: 'not_anonymous', problems: 1 });
+    recordFormStructure(evidence, pageOf(reviewUrl, ['Country']), ctx);
+    expect(evidence.formStructure.fields[0].label).toBe('Country');
+    expect(evidence.formStructuresSkipped).toEqual({ not_anonymous: 2 });
+  });
+
+  it('a page with nothing on it changes nothing, and a failure never throws and never erases a page kept', () => {
+    const evidence: any = {};
+    recordFormStructure(evidence, pageOf(applyUrl, ['First name']), {});
+    const before = JSON.stringify(evidence);
+    recordFormStructure(evidence, snapshot(reviewUrl, 'x', []), {});
+    expect(JSON.stringify(evidence)).toBe(before);
+    expect(() => recordFormStructure(evidence, pageOf(profileUrl, ['Country']), { candidate: { get identity() { throw new Error('boom'); } } })).not.toThrow();
+    expect(evidence.formStructure.fields[0].label).toBe('First name');
+    expect(evidence.formStructures).toHaveLength(1);
   });
 });

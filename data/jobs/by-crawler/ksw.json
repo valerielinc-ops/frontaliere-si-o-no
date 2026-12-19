@@ -1483,12 +1483,12 @@
     },
     {
       "id": "ksw-622e2d6e00f8",
-      "slug": "spezialistin-spezialist-sap-organisationsmanagement-ksw-ch",
+      "slug": "specialista-sap-in-gestione-organizzativa-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "spezialistin-spezialist-sap-organisationsmanagement-ksw-ch",
-        "it": "spezialistin-spezialist-sap-organisationsmanagement-ksw-ch",
-        "en": "spezialistin-spezialist-sap-organisationsmanagement-ksw-ch",
-        "fr": "spezialistin-spezialist-sap-organisationsmanagement-ksw-ch"
+        "it": "specialista-sap-in-gestione-organizzativa-kantonsspital-winterthur-ksw-winterthur",
+        "en": "sap-organization-management-specialist-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "specialiste-sap-en-gestion-de-l-organisation-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -1552,7 +1552,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:58:12.052Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:58:12.052Z"
+      "firstSeenAt": "2026-12-19T00:58:12.052Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialistin-spezialist-sap-organisationsmanagement-ksw-ch"
+        ],
+        "en": [
+          "spezialistin-spezialist-sap-organisationsmanagement-ksw-ch"
+        ],
+        "fr": [
+          "spezialistin-spezialist-sap-organisationsmanagement-ksw-ch"
+        ]
+      }
     },
     {
       "id": "ksw-0bb7c33f37b6",
@@ -2075,8 +2086,8 @@
       "slugByLocale": {
         "de": "projektmitarbeiterin-projektmitarbeiter-ksw-ch",
         "it": "projektmitarbeiterin-projektmitarbeiter-kantonsspital-winterthur-ksw-winterthur",
-        "en": "projektmitarbeiterin-projektmitarbeiter-kantonsspital-winterthur-ksw-winterthur",
-        "fr": "projektmitarbeiterin-projektmitarbeiter-kantonsspital-winterthur-ksw-winterthur"
+        "en": "project-employee-project-employee-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "collaboratrice-collaborateur-de-projet-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -2126,6 +2137,12 @@
       "previousSlugsByLocale": {
         "it": [
           "projektmitarbeiterin-projektmitarbeiter-ksw-ch"
+        ],
+        "en": [
+          "projektmitarbeiterin-projektmitarbeiter-kantonsspital-winterthur-ksw-winterthur"
+        ],
+        "fr": [
+          "projektmitarbeiterin-projektmitarbeiter-kantonsspital-winterthur-ksw-winterthur"
         ]
       },
       "previousSlugs": [
@@ -2318,12 +2335,12 @@
     },
     {
       "id": "ksw-fa685884f8bc",
-      "slug": "pflegefachfrau-pflegefachmann-urologie-e-orthopala-kantonsspital-winterthur-ksw-winterthur",
+      "slug": "infermiera-specializzata-infermiere-specializzato-in-urologia-e-ortopedia-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "pflegefachfrau-pflegefachmann-urologie-und-orthopadie-ksw-ch",
-        "it": "pflegefachfrau-pflegefachmann-urologie-e-orthopala-kantonsspital-winterthur-ksw-winterthur",
-        "en": "pflegefachfrau-pflegefachmann-urologie-und-orthopadie-ksw-ch",
-        "fr": "pflegefachfrau-pflegefachmann-urologie-und-orthopadie-ksw-ch"
+        "it": "infermiera-specializzata-infermiere-specializzato-in-urologia-e-ortopedia-kantonsspital-winterthur-ksw-winterthur",
+        "en": "nurse-nurse-in-urology-and-orthopedics-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "infirmiere-diplomee-infirmier-diplome-en-urologie-et-orthopedie-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -2372,11 +2389,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachfrau-pflegefachmann-urologie-und-orthopadie-ksw-ch",
+          "pflegefachfrau-pflegefachmann-urologie-e-orthopala-kantonsspital-winterthur-ksw-winterthur"
+        ],
+        "en": [
+          "pflegefachfrau-pflegefachmann-urologie-und-orthopadie-ksw-ch"
+        ],
+        "fr": [
           "pflegefachfrau-pflegefachmann-urologie-und-orthopadie-ksw-ch"
         ]
       },
       "previousSlugs": [
-        "pflegefachfrau-pflegefachmann-urologie-und-orthopadie-ksw-ch"
+        "pflegefachfrau-pflegefachmann-urologie-und-orthopadie-ksw-ch",
+        "pflegefachfrau-pflegefachmann-urologie-e-orthopala-kantonsspital-winterthur-ksw-winterthur"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -3643,12 +3668,12 @@
     },
     {
       "id": "ksw-3cdaa8f98de5",
-      "slug": "oberarztin-oberarzt-hamatologie-ksw-ch",
+      "slug": "medico-a-senior-in-ematologia-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-hamatologie-ksw-ch",
-        "it": "oberarztin-oberarzt-hamatologie-ksw-ch",
-        "en": "oberarztin-oberarzt-hamatologie-ksw-ch",
-        "fr": "oberarztin-oberarzt-hamatologie-ksw-ch"
+        "it": "medico-a-senior-in-ematologia-kantonsspital-winterthur-ksw-winterthur",
+        "en": "senior-physician-senior-physician-in-hematology-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "medecin-cadre-en-hematologie-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -3712,16 +3737,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:58:12.046Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:58:12.046Z"
+      "firstSeenAt": "2026-12-19T00:58:12.046Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-hamatologie-ksw-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-hamatologie-ksw-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-hamatologie-ksw-ch"
+        ]
+      }
     },
     {
       "id": "ksw-164badc9c4b8",
-      "slug": "oberarztin-einen-oberarzt-mit-erweiterter-verantwortung-mit-entwicklung-zur-leitenden",
+      "slug": "medica-capoclinica-medico-capoclinico-con-responsabilita-estese-e-con-evoluzione-verso-il-ruolo-di-medica-responsabile",
       "slugByLocale": {
         "de": "oberarztin-einen-oberarzt-mit-erweiterter-verantwortung-mit-entwicklung-zur-leitenden",
-        "it": "oberarztin-einen-oberarzt-mit-erweiterter-verantwortung-mit-entwicklung-zur-leitenden",
-        "en": "oberarztin-einen-oberarzt-mit-erweiterter-verantwortung-mit-entwicklung-zur-leitenden",
-        "fr": "oberarztin-einen-oberarzt-mit-erweiterter-verantwortung-mit-entwicklung-zur-leitenden"
+        "it": "medica-capoclinica-medico-capoclinico-con-responsabilita-estese-e-con-evoluzione-verso-il-ruolo-di-medica-responsabile",
+        "en": "senior-physician-a-senior-physician-with-expanded-responsibilities-with-development-toward-chief-physician-kantonsspital",
+        "fr": "medecin-cadre-un-medecin-cadre-avec-responsabilites-elargies-avec-evolution-vers-un-poste-de-medecin-chef-medecin-cheffe"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -3785,7 +3821,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T00:58:12.046Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T00:58:12.046Z"
+      "firstSeenAt": "2026-12-19T00:58:12.046Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-einen-oberarzt-mit-erweiterter-verantwortung-mit-entwicklung-zur-leitenden"
+        ],
+        "en": [
+          "oberarztin-einen-oberarzt-mit-erweiterter-verantwortung-mit-entwicklung-zur-leitenden"
+        ],
+        "fr": [
+          "oberarztin-einen-oberarzt-mit-erweiterter-verantwortung-mit-entwicklung-zur-leitenden"
+        ]
+      }
     },
     {
       "id": "ksw-1a5c4f202860",

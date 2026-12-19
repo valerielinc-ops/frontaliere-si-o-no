@@ -958,12 +958,12 @@
     },
     {
       "id": "vista-259795fb5f2a",
-      "slug": "wissenschaftliche-r-collaboratore-trice-klinische-forschung-60-80-vista-augenpraxen-kliniken-binningen",
+      "slug": "collaboratore-trice-scientifico-a-per-la-ricerca-clinica-60-80-vista-augenpraxen-kliniken-binningen",
       "slugByLocale": {
         "de": "wissenschaftliche-r-mitarbeiter-in-klinische-forschung-60-80-vista-binningen",
-        "it": "wissenschaftliche-r-collaboratore-trice-klinische-forschung-60-80-vista-augenpraxen-kliniken-binningen",
-        "en": "wissenschaftliche-r-mitarbeiter-in-klinische-forschung-60-80-vista-binningen",
-        "fr": "wissenschaftliche-r-mitarbeiter-in-klinische-forschung-60-80-vista-binningen"
+        "it": "collaboratore-trice-scientifico-a-per-la-ricerca-clinica-60-80-vista-augenpraxen-kliniken-binningen",
+        "en": "research-assistant-in-clinical-research-60-80-vista-augenpraxen-kliniken-binningen",
+        "fr": "collaborateur-trice-scientifique-recherche-clinique-60-80-vista-augenpraxen-kliniken-binningen"
       },
       "company": "Vista Augenpraxen & Kliniken",
       "companyKey": "vista",
@@ -1016,11 +1016,19 @@
       "pensumMax": 80,
       "previousSlugsByLocale": {
         "it": [
+          "wissenschaftliche-r-mitarbeiter-in-klinische-forschung-60-80-vista-binningen",
+          "wissenschaftliche-r-collaboratore-trice-klinische-forschung-60-80-vista-augenpraxen-kliniken-binningen"
+        ],
+        "en": [
+          "wissenschaftliche-r-mitarbeiter-in-klinische-forschung-60-80-vista-binningen"
+        ],
+        "fr": [
           "wissenschaftliche-r-mitarbeiter-in-klinische-forschung-60-80-vista-binningen"
         ]
       },
       "previousSlugs": [
-        "wissenschaftliche-r-mitarbeiter-in-klinische-forschung-60-80-vista-binningen"
+        "wissenschaftliche-r-mitarbeiter-in-klinische-forschung-60-80-vista-binningen",
+        "wissenschaftliche-r-collaboratore-trice-klinische-forschung-60-80-vista-augenpraxen-kliniken-binningen"
       ],
       "salaryMin": 70400,
       "salaryMax": 98400,
@@ -1042,12 +1050,12 @@
     },
     {
       "id": "vista-11cf8eb89efe",
-      "slug": "springer-medizinische-praxisassistenz-o-augenoptiker-in-100-vista-augenpraxen-kliniken-binningen",
+      "slug": "sostituto-a-assistente-medico-a-ambulatoriale-o-ottico-a-100-vista-augenpraxen-kliniken-binningen",
       "slugByLocale": {
         "de": "springer-medizinische-praxisassistenz-oder-augenoptiker-in-100-vista-binningen",
-        "it": "springer-medizinische-praxisassistenz-o-augenoptiker-in-100-vista-augenpraxen-kliniken-binningen",
-        "en": "springer-medizinische-praxisassistenz-oder-augenoptiker-in-100-vista-binningen",
-        "fr": "springer-medizinische-praxisassistenz-oder-augenoptiker-in-100-vista-binningen"
+        "it": "sostituto-a-assistente-medico-a-ambulatoriale-o-ottico-a-100-vista-augenpraxen-kliniken-binningen",
+        "en": "locum-medical-practice-assistant-or-dispensing-optician-100-vista-augenpraxen-kliniken-binningen",
+        "fr": "remplacant-e-assistant-e-medical-e-ou-opticien-ne-100-vista-augenpraxen-kliniken-binningen"
       },
       "company": "Vista Augenpraxen & Kliniken",
       "companyKey": "vista",
@@ -1100,11 +1108,19 @@
       "pensumMax": 100,
       "previousSlugsByLocale": {
         "it": [
+          "springer-medizinische-praxisassistenz-oder-augenoptiker-in-100-vista-binningen",
+          "springer-medizinische-praxisassistenz-o-augenoptiker-in-100-vista-augenpraxen-kliniken-binningen"
+        ],
+        "en": [
+          "springer-medizinische-praxisassistenz-oder-augenoptiker-in-100-vista-binningen"
+        ],
+        "fr": [
           "springer-medizinische-praxisassistenz-oder-augenoptiker-in-100-vista-binningen"
         ]
       },
       "previousSlugs": [
-        "springer-medizinische-praxisassistenz-oder-augenoptiker-in-100-vista-binningen"
+        "springer-medizinische-praxisassistenz-oder-augenoptiker-in-100-vista-binningen",
+        "springer-medizinische-praxisassistenz-o-augenoptiker-in-100-vista-augenpraxen-kliniken-binningen"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
