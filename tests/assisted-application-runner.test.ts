@@ -24,6 +24,15 @@ import { PNG_1X1, pdfPaintsImage } from './helpers/pdfImages';
 import { safeErrorCode, takeFactCheck, writeDraft } from '../scripts/assisted-application/agent.mjs';
 import { permitOptions } from '../functions/src/lib/permitStatus.js';
 
+type JobRoomPrereadContext = Record<string, unknown> & {
+  job: Record<string, unknown> & {
+    jobRoomAdvertisementIdentityStatus: string;
+    jobRoomAdvertisementId: string;
+    jobRoomChannelResolved: boolean;
+    publishedPostingUrl: string;
+  };
+};
+
 const KEY = Buffer.alloc(32, 7);
 const ORDER_ID = 'order_RUN123';
 const CV_LINES = [
@@ -351,7 +360,13 @@ describe('draft mode', () => {
       throw new Error('verified Job-Room pre-read reached browser launch');
     });
     let actualPreread: Awaited<ReturnType<typeof readPortalRequirementsImpl>> | null = null;
-    const readPortalRequirements = vi.fn(async (ctx: Parameters<typeof readPortalRequirementsImpl>[0]) => {
+    const readPortalRequirements = vi.fn(async (ctx: JobRoomPrereadContext) => {
+      expect(ctx.job).toMatchObject({
+        jobRoomAdvertisementIdentityStatus: 'verified',
+        jobRoomAdvertisementId: id,
+        jobRoomChannelResolved: true,
+        publishedPostingUrl: jobUrl,
+      });
       actualPreread = await readPortalRequirementsImpl({
         ...ctx,
         launch: prereadLaunch,
