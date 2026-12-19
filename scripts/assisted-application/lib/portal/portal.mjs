@@ -1891,11 +1891,12 @@ export function portalStopDiagnosticsFrom({
   const candidateCount = Number.isSafeInteger(cta?.ctaCandidateCount) && cta.ctaCandidateCount >= 0 ? cta.ctaCandidateCount : undefined;
   const ownedCount = Number.isSafeInteger(cta?.ctaOwnedCount) && cta.ctaOwnedCount >= 0 ? cta.ctaOwnedCount : undefined;
   const ambiguousCount = Number.isSafeInteger(cta?.ctaAmbiguousCount) && cta.ctaAmbiguousCount >= 0 ? cta.ctaAmbiguousCount : undefined;
+  const conflictCount = Number.isSafeInteger(cta?.ctaConflictCount) && cta.ctaConflictCount >= 0 ? cta.ctaConflictCount : undefined;
   const ctaHop = Number.isSafeInteger(cta?.ctaHop) && cta.ctaHop >= 0 ? cta.ctaHop : undefined;
   const selectedActionMatchesOwnedEntry = cta?.selectedActionEvaluated === true
     ? cta.selectedActionMatchesOwnedEntry === true : undefined;
   const ctaBinding = cta?.selectedActionEvaluated === true
-    ? selectedActionMatchesOwnedEntry ? 'bound' : ambiguousCount > 0 ? 'ambiguous' : 'unbound'
+    ? selectedActionMatchesOwnedEntry ? 'bound' : ambiguousCount > 0 || conflictCount > 0 ? 'ambiguous' : 'unbound'
     : cta?.evaluated === true && candidateCount === 0 ? 'not_evaluated' : 'unknown';
   const postClickObserved = typeof cta?.postClickObserved === 'boolean' ? cta.postClickObserved : undefined;
   let postClickTarget = 'unknown';
@@ -1933,7 +1934,39 @@ export function portalStopDiagnosticsFrom({
     ...(candidateCount !== undefined ? { ctaCandidateCount: candidateCount } : {}),
     ...(ownedCount !== undefined ? { ctaOwnedCount: ownedCount } : {}),
     ...(ambiguousCount !== undefined ? { ctaAmbiguousCount: ambiguousCount } : {}),
+    ...(conflictCount !== undefined ? { ctaConflictCount: conflictCount } : {}),
   });
+}
+
+/** Keep the last evaluated CTA report when a reopen reaches a stop before it can inspect controls. */
+export function retainPortalNavigationDiagnostics(next, previous = null) {
+  return next && typeof next === 'object' ? next : previous || null;
+}
+
+/**
+ * Keep candidate-free CTA counts in disjoint diagnostic buckets. A known
+ * employer conflict takes precedence over route ownership for the same item.
+ */
+export function portalCtaDiagnosticCounts({ controls = [], ownedEntries = [], conflictingEntries = [] } = {}) {
+  const candidates = Array.isArray(controls) ? controls.slice(0, 30) : [];
+  const owned = new Set(Array.isArray(ownedEntries) ? ownedEntries : []);
+  const conflicting = conflictingEntries instanceof Set
+    ? conflictingEntries
+    : new Set(Array.isArray(conflictingEntries) ? conflictingEntries : []);
+  const conflictCount = candidates.filter(control => conflicting.has(control)).length;
+  const ownedCount = candidates.filter(control => owned.has(control) && !conflicting.has(control)).length;
+  return {
+    candidateCount: candidates.length,
+    ownedCount,
+    conflictCount,
+    ambiguousCount: candidates.length - ownedCount - conflictCount,
+  };
+}
+
+export function portalCtaSelectionMatchesOwnedEntry(selectedControl, ownedEntries = [], conflictingEntries = []) {
+  if (!selectedControl || !Array.isArray(ownedEntries) || !ownedEntries.includes(selectedControl)) return false;
+  if (conflictingEntries instanceof Set) return !conflictingEntries.has(selectedControl);
+  return Array.isArray(conflictingEntries) && !conflictingEntries.includes(selectedControl);
 }
 
 /**
@@ -5263,6 +5296,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
   const navigationDiagnostics = {
     candidateCount: null,
     ownedCount: null,
+    conflictCount: null,
     ambiguousCount: null,
     hop: null,
     phase: 'unknown',
@@ -5286,6 +5320,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
       stopNavigationDiagnostics: {
         ...(navigationDiagnostics.candidateCount !== null ? { ctaCandidateCount: navigationDiagnostics.candidateCount } : {}),
         ...(navigationDiagnostics.ownedCount !== null ? { ctaOwnedCount: navigationDiagnostics.ownedCount } : {}),
+        ...(navigationDiagnostics.conflictCount !== null ? { ctaConflictCount: navigationDiagnostics.conflictCount } : {}),
         ...(navigationDiagnostics.ambiguousCount !== null ? { ctaAmbiguousCount: navigationDiagnostics.ambiguousCount } : {}),
         ctaHop: navigationDiagnostics.hop,
         ctaPhase: navigationDiagnostics.phase,
@@ -5457,11 +5492,14 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     if (challenge?.challenged) snapshot = await extractFields(page, NAVIGATION).catch(() => snapshot);
     return true;
   };
-  const reportNavigation = ({ hop, phase, cookieStatus, controls = [], ownedEntries = [], entryResolution = null, selectedControlKind = 'none', linkVisible = false, selectedActionMatchesOwnedEntry = undefined }) => {
+  const reportNavigation = ({ hop, phase, cookieStatus, controls = [], ownedEntries = [], conflictingEntries = new Set(), entryResolution = null, selectedControlKind = 'none', linkVisible = false, selectedActionMatchesOwnedEntry = undefined }) => {
     const boundedCount = (value, max) => Math.min(max, Math.max(0, Number.isInteger(value) ? value : 0));
-    const candidateCount = boundedCount(controls.length, 30);
-    const ownedCount = boundedCount(ownedEntries.length, 30);
-    const conflictCount = boundedCount(entryResolution?.vacancyEmployerConflictCount, 20);
+    // These public counts describe a disjoint partition: an employer conflict
+    // takes precedence over route ownership, so the same CTA is never
+    // subtracted twice when computing ambiguity.
+    const { candidateCount, ownedCount, conflictCount, ambiguousCount } = portalCtaDiagnosticCounts({
+      controls, ownedEntries, conflictingEntries,
+    });
     if (['cookie_check', 'entry_selection', 'direct_route'].includes(phase)) {
       navigationDiagnostics.selectedActionEvaluated = false;
       navigationDiagnostics.selectedActionMatchesOwnedEntry = false;
@@ -5472,6 +5510,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     if (phase === 'direct_route') {
       navigationDiagnostics.candidateCount = null;
       navigationDiagnostics.ownedCount = null;
+      navigationDiagnostics.conflictCount = null;
       navigationDiagnostics.ambiguousCount = null;
       navigationDiagnostics.evaluated = false;
       navigationDiagnostics.selectedActionEvaluated = false;
@@ -5480,7 +5519,8 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
       navigationDiagnostics.evaluated = true;
       navigationDiagnostics.candidateCount = candidateCount;
       navigationDiagnostics.ownedCount = ownedCount;
-      navigationDiagnostics.ambiguousCount = boundedCount(Math.max(0, candidateCount - ownedCount - conflictCount), 30);
+      navigationDiagnostics.conflictCount = boundedCount(conflictCount, 30);
+      navigationDiagnostics.ambiguousCount = boundedCount(ambiguousCount, 30);
       if (phase === 'cookie_check') {
         navigationDiagnostics.selectedActionEvaluated = false;
         navigationDiagnostics.selectedActionMatchesOwnedEntry = false;
@@ -5505,8 +5545,9 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
         cookieStatus: ['none', 'dismissed', 'unresolved'].includes(cookieStatus) ? cookieStatus : 'unresolved',
         location,
         applicationControlCandidateCount: boundedCount(controls.length, 50),
-        applicationEntryControlCount: boundedCount(ownedEntries.length, 20),
-        ctaAmbiguousCount: boundedCount(Math.max(0, candidateCount - ownedCount - conflictCount), 30),
+        applicationEntryControlCount: boundedCount(ownedCount, 20),
+        ctaConflictCount: boundedCount(conflictCount, 30),
+        ctaAmbiguousCount: boundedCount(ambiguousCount, 30),
         ...(entryResolution ? { entryResolution } : {}),
         selectedControlKind: ['none', 'button', 'manual_button', 'link'].includes(selectedControlKind) ? selectedControlKind : 'none',
         linkVisible: linkVisible === true,
@@ -5616,8 +5657,9 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
       vacancyEmployerConflictCount: Math.min(20, entryContextChecks.filter((item) => item.otherEmployerDetected).length),
       vacancyContextMatchCount: Math.min(20, entryContextChecks.filter((item) => item.contextMatches).length),
     };
+    const conflictingEntries = new Set(applicationControls.filter((_, index) => entryContextChecks[index]?.otherEmployerDetected));
     const cookieStatus = ['none', 'dismissed', 'unresolved'].includes(cookies.status) ? cookies.status : 'unresolved';
-    reportNavigation({ hop: hop + 1, phase: 'cookie_check', cookieStatus, controls: applicationControls, ownedEntries, entryResolution });
+    reportNavigation({ hop: hop + 1, phase: 'cookie_check', cookieStatus, controls: applicationControls, ownedEntries, conflictingEntries, entryResolution });
     if (cookies.status === 'unresolved') return result({ handoff: 'cookie_preferences_unresolved' });
     const initialUmantisMount = await awaitUmantisApplicationMount(page, snapshot, stageContext);
     snapshot = initialUmantisMount.snapshot;
@@ -5711,7 +5753,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     const selectedControlKind = manual ? 'manual_button' : apply ? 'button' : linkVisible ? 'link' : 'none';
     const selectedEntryControl = manual || apply || (linkVisible ? linkEntry : null);
     const selectedActionMatchesOwnedEntry = selectedEntryControl
-      ? ownedEntries.includes(selectedEntryControl)
+      ? portalCtaSelectionMatchesOwnedEntry(selectedEntryControl, ownedEntries, conflictingEntries)
       : undefined;
     const customSuccessFactorsEntry = isSuccessFactorsCustomPostingRoute(snapshot, stageContext)
       && Boolean(manual || apply || (linkVisible && linkEntry))
@@ -5724,7 +5766,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
       if (selectedWorkdayControl) workdayEntryControlSignature = portalControlSignature(selectedWorkdayControl);
     }
     reportNavigation({
-      hop: hop + 1, phase: 'entry_selection', cookieStatus, controls: applicationControls, ownedEntries,
+      hop: hop + 1, phase: 'entry_selection', cookieStatus, controls: applicationControls, ownedEntries, conflictingEntries,
       entryResolution, selectedActionMatchesOwnedEntry,
       selectedControlKind, linkVisible,
     });
@@ -5890,7 +5932,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     brassRingApplicationEntryProven = pendingBrassRingEntryProven;
     applicationEntryUrl = page.url();
     reportNavigation({
-      hop: hop + 1, phase: 'after_click', cookieStatus, controls: applicationControls, ownedEntries,
+      hop: hop + 1, phase: 'after_click', cookieStatus, controls: applicationControls, ownedEntries, conflictingEntries, entryResolution,
       selectedControlKind, linkVisible, selectedActionMatchesOwnedEntry,
     });
   }
@@ -16016,7 +16058,7 @@ export async function submitViaPortal(ctx) {
           onPortalChallenge: targetPage => passAssistedPortalChallenge(targetPage, browser, log),
         });
         ({ page, snapshot } = reopened);
-        stopNavigationDiagnostics = reopened.stopNavigationDiagnostics || null;
+        stopNavigationDiagnostics = retainPortalNavigationDiagnostics(reopened.stopNavigationDiagnostics, stopNavigationDiagnostics);
         workdayApplicationEntryProven = workdayApplicationEntryProven || reopened.workdayApplicationEntryProven === true;
         enteredThroughApplicationEntry = enteredThroughApplicationEntry || reopened.enteredThroughApplicationEntry === true;
         if (reopened.applicationEntryUrl) applicationEntryUrl = reopened.applicationEntryUrl;
@@ -16672,7 +16714,7 @@ export async function submitViaPortal(ctx) {
             onPortalChallenge: targetPage => passAssistedPortalChallenge(targetPage, browser, log),
           });
           ({ page, snapshot } = reopened);
-          stopNavigationDiagnostics = reopened.stopNavigationDiagnostics || null;
+          stopNavigationDiagnostics = retainPortalNavigationDiagnostics(reopened.stopNavigationDiagnostics, stopNavigationDiagnostics);
           if (reopened.resolvedApplicationUrl) ctx.applyUrl = reopened.resolvedApplicationUrl;
           workdayApplicationEntryProven = workdayApplicationEntryProven || reopened.workdayApplicationEntryProven === true;
           if (!reopened.handoff) {
@@ -16885,7 +16927,7 @@ export async function submitViaPortal(ctx) {
             onPortalChallenge: targetPage => passAssistedPortalChallenge(targetPage, browser, log),
           });
           ({ page, snapshot } = reopened);
-          stopNavigationDiagnostics = reopened.stopNavigationDiagnostics || null;
+          stopNavigationDiagnostics = retainPortalNavigationDiagnostics(reopened.stopNavigationDiagnostics, stopNavigationDiagnostics);
           workdayApplicationEntryProven = workdayApplicationEntryProven || reopened.workdayApplicationEntryProven === true;
           evidence.entryClicked = evidence.entryClicked || reopened.enteredThroughApplicationEntry === true;
           if (reopened.resolvedPostingUrl) {
@@ -17093,7 +17135,7 @@ export async function submitViaPortal(ctx) {
             onPortalChallenge: targetPage => passAssistedPortalChallenge(targetPage, browser, log),
           });
           ({ page, snapshot } = reopened);
-          stopNavigationDiagnostics = reopened.stopNavigationDiagnostics || null;
+          stopNavigationDiagnostics = retainPortalNavigationDiagnostics(reopened.stopNavigationDiagnostics, stopNavigationDiagnostics);
           workdayApplicationEntryProven = workdayApplicationEntryProven || reopened.workdayApplicationEntryProven === true;
           evidence.entryClicked = evidence.entryClicked || reopened.enteredThroughApplicationEntry === true;
           if (reopened.resolvedPostingUrl) {

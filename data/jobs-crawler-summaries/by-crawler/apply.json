@@ -1,7 +1,7 @@
 {
   "key": "apply",
   "label": "LEITpuls AG",
-  "generatedAt": "2026-12-18T14:44:41.889Z",
+  "generatedAt": "2026-12-19T01:44:57.056Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 4563,
-  "avgDurationMs": 4563,
+  "durationMs": 10837,
+  "avgDurationMs": 10837,
   "durationHistory": [
-    4563
+    10837
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://apply.refline.ch/968123/1468/pub/5/index.html",
       "source": "LEITpuls AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-18T14:44:37.684Z",
+      "crawledAt": "2026-12-19T01:44:46.179Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "salaryMax": 160000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T14:44:37.684Z",
+      "validThrough": "2027-01-18T01:44:46.179Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -93,5 +93,5 @@
       }
     }
   ],
-  "codeCommit": "bae4f91f10574e594b53511279af3c224e4617f4"
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }

@@ -1,7 +1,7 @@
 {
   "key": "badrutts-palace",
   "label": "Badrutt's Palace Hotel",
-  "generatedAt": "2026-12-15T10:52:22.740Z",
+  "generatedAt": "2026-12-19T01:41:28.558Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -13,16 +13,17 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 31792,
-  "avgDurationMs": 31792,
+  "durationMs": 17953,
+  "avgDurationMs": 17953,
   "durationHistory": [
-    31792
+    17953
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "badrutts-palace-234443b572b2",
       "slug": "infermiera-m-f-d-anche-part-time-badrutt-s-palace-hotel-st-moritz",
@@ -35,7 +36,7 @@
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8101488-nurse-m-f-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-15T10:51:51.030Z",
+      "crawledAt": "2026-12-19T01:41:09.982Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -51,6 +52,7 @@
       "postedDate": "2026-07-21T10:29:35+02:00",
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.badruttscareers.com/en-GB/jobs/8101488-nurse-m-f-d",
+      "firstSeenAt": "2026-12-15T10:51:51.030Z",
       "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -69,19 +71,17 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-14T10:51:51.030Z",
+      "validThrough": "2027-01-18T01:41:09.982Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T10:51:51.030Z",
-      "_qualityScore": 99,
+      "_qualityScore": 87,
       "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 24,
+        "cleanliness": 17,
+        "richness": 20,
         "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -96,7 +96,7 @@
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8107575-director-of-brand-marketing-m-f-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-15T10:51:51.024Z",
+      "crawledAt": "2026-12-19T01:41:09.948Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -130,7 +130,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-14T10:51:51.024Z",
+      "validThrough": "2027-01-18T01:41:09.948Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 85,
       "_qualityBreakdown": {
@@ -152,7 +152,7 @@
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8158231-assistant-head-of-technical-services-m-w-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-15T10:51:51.007Z",
+      "crawledAt": "2026-12-19T01:41:09.852Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -186,7 +186,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-14T10:51:51.007Z",
+      "validThrough": "2027-01-18T01:41:09.852Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 87,
       "_qualityBreakdown": {
@@ -197,5 +197,5 @@
       }
     }
   ],
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }

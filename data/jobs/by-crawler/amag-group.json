@@ -1,7 +1,7 @@
 {
   "crawlerKey": "amag-group",
-  "assembledAt": "2026-12-18T14:47:25.150Z",
-  "runId": "179760486829960081",
+  "assembledAt": "2026-12-19T01:48:05.869Z",
+  "runId": "179763469029960578",
   "jobs": [
     {
       "title": "Apprendista meccanico/a di manutenzione d'auto AFC (m/f) - AMAG Sopraceneri e Coldrerio - estate 2027",
@@ -42,9 +42,9 @@
       },
       "slugByLocale": {
         "it": "apprendista-meccanico-a-di-manutenzione-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027",
-        "en": "apprendista-meccanico-a-di-manutenzione-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027",
-        "de": "apprendista-meccanico-a-di-manutenzione-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027",
-        "fr": "apprendista-meccanico-a-di-manutenzione-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027"
+        "en": "apprentice-meccanico-a-di-maintenance-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027-amag-group-tutti",
+        "de": "lernende-r-meccanico-a-di-wartung-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027-amag-group-tutti",
+        "fr": "apprenti-e-meccanico-a-di-maintenance-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027-amag-group-tutti"
       },
       "id": "amag-group-7759f313a006",
       "needsRetranslation": true,
@@ -62,12 +62,26 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-18T14:47:24.677Z",
+      "crawledAt": "2026-12-19T01:48:05.306Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Tutti",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T14:47:24.677Z"
+      "firstSeenAt": "2026-12-18T14:47:24.677Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "apprendista-meccanico-a-di-manutenzione-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027"
+        ],
+        "de": [
+          "apprendista-meccanico-a-di-manutenzione-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027"
+        ],
+        "fr": [
+          "apprendista-meccanico-a-di-manutenzione-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027"
+        ]
+      },
+      "previousSlugs": [
+        "apprendista-meccanico-a-di-manutenzione-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027"
+      ]
     },
     {
       "title": "Carrozziere lattoniere (f/m) - 100%",
@@ -146,7 +160,7 @@
         }
       },
       "postalCode": "6512",
-      "crawledAt": "2026-12-18T14:47:24.677Z",
+      "crawledAt": "2026-12-19T01:48:05.306Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
@@ -230,7 +244,7 @@
         }
       },
       "postalCode": "6512",
-      "crawledAt": "2026-12-18T14:47:24.677Z",
+      "crawledAt": "2026-12-19T01:48:05.306Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
@@ -296,7 +310,7 @@
         }
       },
       "postalCode": "6512",
-      "crawledAt": "2026-12-18T14:47:24.677Z",
+      "crawledAt": "2026-12-19T01:48:05.306Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
@@ -373,7 +387,7 @@
         }
       },
       "postalCode": "6596",
-      "crawledAt": "2026-12-18T14:47:24.677Z",
+      "crawledAt": "2026-12-19T01:48:05.306Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Gordola",
       "streetAddressSource": "to-enrich",
@@ -454,7 +468,7 @@
       "firstSeenAt": "2026-10-09T21:30:03.052Z",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-18T14:47:24.677Z",
+      "crawledAt": "2026-12-19T01:48:05.306Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.amag-group.ch/apprendista-impiegatoa-in-logistica-afc-2027-it-j23749.html"
     },
@@ -521,7 +535,7 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-18T14:47:24.677Z",
+      "crawledAt": "2026-12-19T01:48:05.306Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.amag-group.ch/apprendista-carrozzierea-verniciatore-trice-afc-mf-estate--it-j20676.html"
     },
@@ -588,7 +602,7 @@
       "streetAddress": "Tutti",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-18T14:47:24.677Z",
+      "crawledAt": "2026-12-19T01:48:05.306Z",
       "crawledAtSource": "slice-writer"
     }
   ]

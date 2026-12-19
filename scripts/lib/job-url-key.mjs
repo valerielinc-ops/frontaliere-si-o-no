@@ -378,6 +378,12 @@ export function lowerStripTrailingSlash(url) {
   return String(url || '').trim().replace(/\/+$/, '').toLowerCase();
 }
 
+// KSML moved from a query-param route to a path on the BKD portal.
+function ksmlDetailId(url) {
+  return url.match(/^https:\/\/(?:www\.)?ksml\.apps\.be\.ch\/ksml\/?\?q=stellen\/ad\/(\d+)(?:[&#]|$)/)?.[1]
+    || url.match(/^https:\/\/www\.bkd\.apps\.be\.ch\/ksml\/stellen\/ad\/(\d+)\/?(?:[?#]|$)/)?.[1];
+}
+
 /**
  * Variant 1 — crawl-time MERGE key.
  *
@@ -437,6 +443,9 @@ export function mergeUrlKey(url) {
 
   const leaf = u.split(/[?#]/)[0].split('/').filter(Boolean).pop() || '';
   const legacy = legacyMergeToken(u);
+
+  const ksmlId = ksmlDetailId(u);
+  if (ksmlId) return `req:ksml:${ksmlId}`;
 
   // Rule W — Workday requisition id (host-gated). The stable per-job token is the
   // leaf suffix after the first underscore (title text precedes it, freely renamed).
@@ -615,6 +624,9 @@ export function assembleUrlKey(url) {
 export function identityUrlKey(url) {
   const raw = String(url || '').replace(/\s+/g, ' ').trim();
   if (!raw) return '';
+
+  const ksmlId = ksmlDetailId(raw.toLowerCase());
+  if (ksmlId) return `https://www.ksml.apps.be.ch/ksml?q=stellen/ad/${ksmlId}`;
 
   try {
     const parsed = new URL(raw);

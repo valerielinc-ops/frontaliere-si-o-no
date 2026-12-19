@@ -451,14 +451,16 @@
         "losungsentwickler-board-international-chiasso-switzerland",
         "solution-sviluppatore-board-international-chiasso-switzerland",
         "solution-entwickler-board-international-chiasso-switzerland",
-        "solution-developpeur-board-international-chiasso-switzerland"
+        "solution-developpeur-board-international-chiasso-switzerland",
+        "solution-developer-board-international-chiasso-switzerland"
       ],
       "fr": [
         "solution-developer-fp-a-board-international-chiasso-switzerland",
         "developpeur-de-la-solution-board-international-chiasso-switzerland",
         "solution-sviluppatore-board-international-chiasso-switzerland",
         "solution-entwickler-board-international-chiasso-switzerland",
-        "solution-developpeur-board-international-chiasso-switzerland"
+        "solution-developpeur-board-international-chiasso-switzerland",
+        "solution-developer-board-international-chiasso-switzerland"
       ]
     },
     "postalCode": "6830",
@@ -479,7 +481,15 @@
         "firstSeenAt": "2026-05-17T09:46:35.164Z",
         "title": "Solution Developer, FP&A"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "de": {
+        "solution-developer-board-international-chiasso-switzerland": "TI"
+      },
+      "fr": {
+        "solution-developer-board-international-chiasso-switzerland": "TI"
+      }
+    }
   },
   {
     "slug": "sr-account-manager-board-international-zurich-zurich-switzerland",

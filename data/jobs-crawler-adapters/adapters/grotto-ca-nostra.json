@@ -1,0 +1,13 @@
+{
+  "companyKey": "grotto-ca-nostra",
+  "companyName": "Grotto Ca’ Nostra / Ristorante Cento",
+  "companyHost": "ca-nostra.ch",
+  "enabled": false,
+  "crawlerModes": [
+    "html"
+  ],
+  "seedUrls": [
+    "https://ca-nostra.ch/lavora-con-noi/"
+  ],
+  "notes": "Gestito dal crawler dedicato. Il crawler generico è disabilitato per evitare letture e annunci duplicati."
+}
