@@ -154,6 +154,25 @@ describe('parseListingPage', () => {
     expect(complete[0]).toMatchObject({ detailUrl: `https://www.lugano.ch${path}`, pdfUrl: '' });
   });
 
+  it('keeps both competitions when their detail links are in nested lists', () => {
+    const paths = [
+      '/concorsi/0123456789ABCDEF0123456789ABCDEF/operatore.html',
+      '/concorsi/1123456789ABCDEF0123456789ABCDEF/tecnico.html',
+    ];
+    const items = paths.map((path, index) => `
+      <li><strong>Concorso di prova ${index + 1}</strong>
+        <ul><li><a href="${path}">Scopri di più</a></li></ul>
+      </li>`).join('');
+    const html = `<main><div class="accordion concorsi">
+      <p>sono presenti 2 concorsi</p>
+      <div id="Posti_di_lavoro"><ul>${items}</ul></div>
+    </div></main>`;
+
+    const jobs = parseListingPage(html);
+    expect(jobs).toMatchObject({ length: 2, discoveredCount: 2, fetchOutcome: 'ok' });
+    expect(jobs.map((job) => job.detailUrl)).toEqual(paths.map((path) => `https://www.lugano.ch${path}`));
+  });
+
   it('uses only the official PDF that belongs to the detail identifier', () => {
     const id = '0123456789ABCDEF0123456789ABCDEF';
     const detailUrl = `https://www.lugano.ch/concorsi/${id}/operatore.html`;

@@ -123,6 +123,16 @@ function extractTopLevelListItems(html = '') {
   return items;
 }
 
+// The fragment starts just after the outer <ul> opening tag.
+function extractOuterListContent(fragment) {
+  let depth = 1;
+  for (const tag of fragment.matchAll(/<\/?ul\b[^>]*>/gi)) {
+    depth += tag[0][1] === '/' ? -1 : 1;
+    if (depth === 0) return fragment.slice(0, tag.index);
+  }
+  return '';
+}
+
 function extractListingContent(html = '') {
   const sanitized = stripScriptsAndStyles(html);
   const contentMatch = sanitized.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)
@@ -149,15 +159,16 @@ export function parseListingPage(html) {
   const seen = new Set();
   let listingEvidenceCount = 0;
   const listingHtml = extractListingContent(html);
-  const accordion = listingHtml.match(/<div\b[^>]*class=["'][^"']*\baccordion\s+concorsi\b[^"']*["'][^>]*>([\s\S]*?)<div\b[^>]*id=["']Posti_di_lavoro["'][^>]*>[\s\S]*?<ul\b[^>]*>([\s\S]*?)<\/ul>/i);
+  const accordion = listingHtml.match(/<div\b[^>]*class=["'][^"']*\baccordion\s+concorsi\b[^"']*["'][^>]*>([\s\S]*?)<div\b[^>]*id=["']Posti_di_lavoro["'][^>]*>[\s\S]*?<ul\b[^>]*>([\s\S]*)/i);
   const declaredCount = accordion?.[1].match(/\b(?:sono presenti|è presente)\s+(\d+)\s+concors[io]\b/i);
   const expectedCount = declaredCount ? Number(declaredCount[1]) : null;
+  const listContent = accordion ? extractOuterListContent(accordion[2]) : listingHtml;
 
   // Pattern 1: top-level list items with <strong> job titles
   // e.g. <li><strong>Architetto/a progettista</strong> ... Scadenza: 30.03.2026 ...
   // The CMS nests the document/action links in a second <ul>. A non-balanced
   // regex closes at the first nested </li> and loses the vacancy container.
-  for (const liHtml of extractTopLevelListItems(accordion?.[2] ?? listingHtml)) {
+  for (const liHtml of extractTopLevelListItems(listContent)) {
     const visibleText = stripHtml(liHtml);
     const links = [...liHtml.matchAll(/<a\b[^>]*\shref\s*=\s*["']([^"']+)["']/gi)]
       .map(([, href]) => href);
