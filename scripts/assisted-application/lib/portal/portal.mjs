@@ -2240,6 +2240,7 @@ const JOB_ROOM_HOSTS = new Set([
   'work.swiss', 'www.work.swiss',
 ]);
 const JOB_ROOM_PUBLIC_DETAIL_PATH_RE = /^\/job-search\/[^/]+\/?$/iu;
+const JOB_ROOM_ADVERTISEMENT_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu;
 const JOB_ROOM_EXTERNAL_APPLICATION_RE = /^(?:[•·▪›»→*–—-]\s*)*(?:andare all['’]annuncio esterno|go to (?:the )?external (?:job )?(?:posting|listing|offer|ad)|zum externen (?:inserat|(?:stellen|job)angebot)|zur externen (?:stellenausschreibung|stellenanzeige|jobanzeige|jobangebot)|(?:aller|accéder) à l['’](?:offre|annonce) externe|vers l['’](?:offre|annonce) externe)\b/iu;
 const PUBLIC_JOB_ALERT_ACTION_RE = /^(?:create(?:\s+(?:an|a))?(?:\s+job)?\s+alert|créer\s+une\s+alerte|benachrichtigung\s+erstellen|crea(?:re)?\s+un\s+avviso)\b/iu;
 const PUBLIC_JOB_ALERT_FIELD_RE = new RegExp([
@@ -2436,6 +2437,31 @@ function isJobRoomPublicPostingRoute(value) {
   }
 }
 
+function jobRoomAdvertisementIdFromUrl(value) {
+  if (!isJobRoomPublicPostingRoute(value)) return '';
+  try {
+    const url = new URL(String(value));
+    const id = url.pathname.match(/^\/job-search\/([^/]+)\/?$/iu)?.[1] || '';
+    return JOB_ROOM_ADVERTISEMENT_ID_RE.test(id) ? id.toLowerCase() : '';
+  } catch {
+    return '';
+  }
+}
+
+function jobRoomAdvertisementIdentityUnbound(ctx = {}) {
+  const job = ctx.job && typeof ctx.job === 'object' ? ctx.job : {};
+  const jobRoomSourceUrl = String(job.publishedPostingUrl || job.jobRoomPublishedPostingUrl || '').trim();
+  const jobRoomRelated = job.jobRoomChannelResolved === true
+    || isJobRoomPublicPostingRoute(jobRoomSourceUrl)
+    || isJobRoomPublicPostingRoute(ctx.postingUrl)
+    || isJobRoomPublicPostingRoute(ctx.applyUrl);
+  if (!jobRoomRelated) return false;
+
+  const id = String(job.jobRoomAdvertisementId || '').trim().toLowerCase();
+  if (job.jobRoomAdvertisementIdentityStatus !== 'verified' || !JOB_ROOM_ADVERTISEMENT_ID_RE.test(id)) return true;
+  return jobRoomAdvertisementIdFromUrl(jobRoomSourceUrl) !== id;
+}
+
 // Job-Room's public detail route calls the official employer handoff «external
 // posting», not «Apply». Keep that vocabulary out of the shared Apply matcher:
 // only this exact host, route fingerprint and one external HTTPS target may use it.
@@ -2444,7 +2470,10 @@ function isJobRoomExternalApplicationEntry(control, snapshot = {}, context = {})
     || control?.ariaHidden === true || control?.behindDialog === true
     || !isJobRoomExternalApplicationLabel(control)) return false;
   const pageUrl = String(snapshot?.url || '');
+  const expectedAdvertisementId = String(context?.jobRoomAdvertisementId || context?.job?.jobRoomAdvertisementId || '').trim().toLowerCase();
   if (!isJobRoomPublicPostingRoute(pageUrl)
+    || !JOB_ROOM_ADVERTISEMENT_ID_RE.test(expectedAdvertisementId)
+    || jobRoomAdvertisementIdFromUrl(pageUrl) !== expectedAdvertisementId
     || !samePostingAddress(pageUrl, context.postingUrl)
     || !samePostingAddress(pageUrl, context.applyUrl)
     || !isNonApplicationJobDetailSurface(snapshot)) return false;
@@ -4074,8 +4103,11 @@ function linkNavigationTarget(href, base) {
 }
 
 /** The sole explicit SECO link out of a Job-Room posting, or '' when it is absent or ambiguous. */
-export function jobRoomExternalAdTarget(snapshot = {}, currentUrl = snapshot?.url || '') {
-  if (!isJobRoomPublicPostingRoute(currentUrl)) return '';
+export function jobRoomExternalAdTarget(snapshot = {}, currentUrl = snapshot?.url || '', expectedAdvertisementId = '') {
+  const expectedId = String(expectedAdvertisementId || '').trim().toLowerCase();
+  if (!isJobRoomPublicPostingRoute(currentUrl)
+    || !JOB_ROOM_ADVERTISEMENT_ID_RE.test(expectedId)
+    || jobRoomAdvertisementIdFromUrl(currentUrl) !== expectedId) return '';
   const controls = [...(Array.isArray(snapshot.links) ? snapshot.links : []), ...(Array.isArray(snapshot.buttons) ? snapshot.buttons : [])];
   const targets = new Set();
   for (const control of controls) {
@@ -4093,8 +4125,11 @@ export function jobRoomExternalAdTarget(snapshot = {}, currentUrl = snapshot?.ur
   return targets.size === 1 ? [...targets][0] : '';
 }
 
-async function followJobRoomExternalAd(page, snapshot, { resolvePublicHost = resolvesToPublicHost } = {}) {
-  const target = jobRoomExternalAdTarget(snapshot, page?.url?.());
+async function followJobRoomExternalAd(page, snapshot, {
+  jobRoomAdvertisementId = '',
+  resolvePublicHost = resolvesToPublicHost,
+} = {}) {
+  const target = jobRoomExternalAdTarget(snapshot, page?.url?.(), jobRoomAdvertisementId);
   if (!target || !(await Promise.resolve().then(() => resolvePublicHost(target)).catch(() => false))) return null;
   const response = await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 60_000 });
   await settle(page);
@@ -4102,6 +4137,7 @@ async function followJobRoomExternalAd(page, snapshot, { resolvePublicHost = res
 }
 
 function jobRoomApiEntryProven(ctx = {}) {
+  if (jobRoomAdvertisementIdentityUnbound(ctx)) return false;
   if (ctx.job?.jobRoomChannelResolved !== true) return false;
   const sources = [ctx.job?.jobRoomApplyUrl, ctx.job?.jobRoomExternalUrl].filter(Boolean);
   return sources.some(source => [ctx.applyUrl, ctx.postingUrl].some(current => samePostingAddress(source, current)));
@@ -14214,6 +14250,16 @@ export async function readPortalRequirements(ctx) {
   const umantisApplyUrl = umantisApplicationEntryUrl(ctx);
   const stageApplyUrl = umantisApplyUrl || ctx.applyUrl;
   const channelType = portalChannelType(ctx);
+  if (jobRoomAdvertisementIdentityUnbound(ctx)) {
+    return {
+      questions: [],
+      documents: [],
+      handoff: 'posting_unbound',
+      portalContract: applicationContractFromPreflight({
+        channelType, applyUrl: ctx.applyUrl, sourceUrl: entryUrl, status: 'handoff', handoff: 'posting_unbound',
+      }),
+    };
+  }
   if (unprovenSuccessFactorsPostingEntryUrl(ctx) !== null) {
     return {
       questions: [],
@@ -14362,7 +14408,10 @@ export async function readPortalRequirements(ctx) {
     }
     let snapshot = await extractFields(page, NAVIGATION);
     let jobRoomExternalAdFollowed = false;
-    const jobRoomExternalAd = await followJobRoomExternalAd(page, snapshot, { resolvePublicHost });
+    const jobRoomExternalAd = await followJobRoomExternalAd(page, snapshot, {
+      jobRoomAdvertisementId: ctx.job?.jobRoomAdvertisementId,
+      resolvePublicHost,
+    });
     if (jobRoomExternalAd) {
       snapshot = jobRoomExternalAd.snapshot;
       formPostingUrl = jobRoomExternalAd.target;
@@ -14389,6 +14438,8 @@ export async function readPortalRequirements(ctx) {
     const sourceJobRoomEntryProven = jobRoomExternalApplicationEntryProven(snapshot, {
       applyUrl: stageApplyUrl,
       postingUrl: ctx.postingUrl || page.url(),
+      job: portalJob,
+      jobRoomAdvertisementId: ctx.job?.jobRoomAdvertisementId,
       allowSingleExternalApplicationEntry: true,
     });
     // A posting published as a document: its host page stands for it once the document is the order's.
@@ -14689,9 +14740,15 @@ function isApplicationOwnedPortalField(field) {
 }
 
 export async function submitViaPortal(ctx) {
-  const launch = ctx.launch || (() => launchPortalBrowser(ctx));
   const channelType = portalChannelType(ctx);
   const log = ctx.log || (() => {});
+  if (jobRoomAdvertisementIdentityUnbound(ctx)) {
+    return {
+      event: { type: 'submit_handoff', reason: 'posting_unbound' },
+      evidence: { steps: [], applyUrl: ctx.applyUrl },
+    };
+  }
+  const launch = ctx.launch || (() => launchPortalBrowser(ctx));
   // JOIN asks one question per page (e-mail, CV, details, links, permit, salary,
   // start date, the employer's own questions, review): 8 pages were not enough.
   const requestedMaxSteps = Number(ctx.maxSteps);
@@ -15206,6 +15263,7 @@ export async function submitViaPortal(ctx) {
     if (initialCookieState.status === 'unresolved') return await handoff('cookie_preferences_unresolved');
     let jobRoomExternalAdFollowed = false;
     const jobRoomExternalAd = await followJobRoomExternalAd(page, snapshot, {
+      jobRoomAdvertisementId: ctx.job?.jobRoomAdvertisementId,
       resolvePublicHost: value => resolvesToPublicHost(value, ctx.resolve),
     });
     if (jobRoomExternalAd) {
@@ -15277,6 +15335,8 @@ export async function submitViaPortal(ctx) {
     const initialJobRoomEntryProven = jobRoomExternalApplicationEntryProven(snapshot, {
       applyUrl: ctx.applyUrl,
       postingUrl: ctx.postingUrl || postingUrl,
+      job: portalJob,
+      jobRoomAdvertisementId: ctx.job?.jobRoomAdvertisementId,
       allowSingleExternalApplicationEntry: true,
     });
     // The posting's own data (its ATS's answer for this very address, posting-liveness.mjs) may name the

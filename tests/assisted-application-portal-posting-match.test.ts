@@ -364,7 +364,8 @@ describe('application form posting identity', () => {
 });
 
 describe('Job-Room external advertisement link', () => {
-  const currentUrl = 'https://www.lavoro.swiss/job-search/11111111-2222-3333-4444-555555555555';
+  const advertisementId = '11111111-2222-3333-4444-555555555555';
+  const currentUrl = `https://www.lavoro.swiss/job-search/${advertisementId}`;
   const externalUrl = 'https://team.jobs/de/jobs/123';
 
   it.each([
@@ -378,18 +379,39 @@ describe('Job-Room external advertisement link', () => {
     ["Accéder à l’annonce externe", 'buttons'],
   ])('recognizes the public external ad action in %s', (label, collection) => {
     const snapshot = { [collection]: [{ text: label, href: externalUrl }] };
-    expect(jobRoomExternalAdTarget(snapshot, currentUrl)).toBe(externalUrl);
+    expect(jobRoomExternalAdTarget(snapshot, currentUrl, advertisementId)).toBe(externalUrl);
   });
 
   it('does not guess when the external action is missing or ambiguous', () => {
-    expect(jobRoomExternalAdTarget({ links: [] }, currentUrl)).toBe('');
+    expect(jobRoomExternalAdTarget({ links: [] }, currentUrl, advertisementId)).toBe('');
     expect(jobRoomExternalAdTarget({ links: [
       { text: 'Go to the external job posting', href: 'https://job-room.ch/job-search' },
-    ] }, 'https://job-room.ch/job-search/123/')).toBe('');
+    ] }, 'https://job-room.ch/job-search/123/12345678-1234-1234-1234-123456789012', '12345678-1234-1234-1234-123456789012')).toBe('');
     expect(jobRoomExternalAdTarget({ links: [
       { text: 'Go to external ad', href: externalUrl },
       { text: 'Andare all’annuncio esterno', href: 'https://agency.jobs/posting/123' },
-    ] }, currentUrl)).toBe('');
+    ] }, currentUrl, advertisementId)).toBe('');
+  });
+
+  it('requires the expected advertisement identity to match the current Job-Room route', () => {
+    const snapshot = { links: [{ text: 'Go to external ad', href: externalUrl }] };
+    expect(jobRoomExternalAdTarget(snapshot, currentUrl, '')).toBe('');
+    expect(jobRoomExternalAdTarget(snapshot, currentUrl, 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee')).toBe('');
+    expect(jobRoomExternalAdTarget(snapshot,
+      'https://www.job-room.ch/job-search/aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee', advertisementId)).toBe('');
+  });
+
+  it('binds the special external action to the selected Job-Room advertisement in the caller context', () => {
+    const external = { text: 'Go to external ad', href: externalUrl };
+    const context = {
+      applyUrl: currentUrl,
+      postingUrl: currentUrl,
+      jobRoomAdvertisementId: advertisementId,
+      allowSingleExternalApplicationEntry: true,
+    };
+    const snapshot = { url: currentUrl, text: 'Selected role', fields: [], buttons: [], links: [external] };
+    expect(applicationEntryControls(snapshot, context)).toEqual([external]);
+    expect(applicationEntryControls(snapshot, { ...context, jobRoomAdvertisementId: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee' })).toEqual([]);
   });
 });
 

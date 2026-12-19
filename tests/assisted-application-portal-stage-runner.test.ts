@@ -2718,6 +2718,7 @@ describe('Fachkraft posting application transition', () => {
 describe('Job-Room resolved employer-site detail route entry', () => {
   it('clicks the repeated script CTA on the resolved employer detail route while ignoring unowned search inputs, and rejects a different employer', async () => {
     const jobRoomUrl = 'https://www.job-room.ch/job-search/aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
+    const jobRoomAdvertisementId = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
     const employerUrl = 'https://www.example-staffing.example/de-ch/jobsuche/operaia-o-assemblaggio-manuale-ticino/11111111-2222-4333-8444-555555555555';
     const quickApplyUrl = 'https://rcf.example-staffing.example/quick-apply/demo/111';
     const searchFields = [
@@ -2751,7 +2752,11 @@ describe('Job-Room resolved employer-site detail route entry', () => {
       applyUrl: employerUrl,
       postingUrl: jobRoomUrl,
       channelType: 'employer_site',
-      job: { title: "Operaio a addetto a all'assemblaggio manuale", company: 'Example Staffing', location: 'Locarno' },
+      job: {
+        title: "Operaio a addetto a all'assemblaggio manuale", company: 'Example Staffing', location: 'Locarno',
+        publishedPostingUrl: jobRoomUrl, jobRoomAdvertisementIdentityStatus: 'verified', jobRoomAdvertisementId,
+        jobRoomChannelResolved: true, jobRoomApplyUrl: employerUrl, jobRoomExternalUrl: employerUrl,
+      },
       buttonTransitions: {
         '[data-aa-id="cta1"]': () => { state.snapshot = quickApplyForm; },
       },
@@ -2769,11 +2774,46 @@ describe('Job-Room resolved employer-site detail route entry', () => {
       applyUrl: wrongEmployerUrl,
       postingUrl: jobRoomUrl,
       channelType: 'employer_site',
-      job: { title: "Operaio a addetto a all'assemblaggio manuale", company: 'Example Staffing', location: 'Locarno' },
+      job: {
+        title: "Operaio a addetto a all'assemblaggio manuale", company: 'Example Staffing', location: 'Locarno',
+        publishedPostingUrl: jobRoomUrl, jobRoomAdvertisementIdentityStatus: 'verified', jobRoomAdvertisementId,
+        jobRoomChannelResolved: true, jobRoomApplyUrl: employerUrl, jobRoomExternalUrl: employerUrl,
+      },
     });
     fWrong.codex.mockResolvedValue({ status: 'PARKED', reason: 'PARKED: stop', actions: [], questions: [] });
     const wrongCompany = await fWrong.run();
     expect(wrongCompany.evidence.entryClicked).toBe(false);
     expect(fWrong.openClick).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['missing identity', { jobRoomAdvertisementIdentityStatus: 'unknown', jobRoomAdvertisementId: '' }],
+    ['mismatched identity', { jobRoomAdvertisementIdentityStatus: 'verified', jobRoomAdvertisementId: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee' }],
+  ])('hands off before browser launch when the selected Job-Room identity is %s', async (_label, identity) => {
+    const selectedId = '11111111-2222-4333-8444-555555555555';
+    const selectedUrl = `https://www.job-room.ch/job-search/${selectedId}`;
+    const launch = vi.fn(async () => { throw new Error('unbound Job-Room source must not launch a browser'); });
+    const ctx = {
+      applyUrl: 'https://apply.example.test/form/selected',
+      postingUrl: 'https://apply.example.test/form/selected',
+      channelType: 'employer_site',
+      job: {
+        title: 'Selected role',
+        publishedPostingUrl: selectedUrl,
+        jobRoomChannelResolved: true,
+        jobRoomApplyUrl: 'https://apply.example.test/form/selected',
+        ...identity,
+      },
+      launch,
+    };
+
+    await expect(submitViaPortal(ctx)).resolves.toMatchObject({
+      event: { type: 'submit_handoff', reason: 'posting_unbound' },
+      evidence: { steps: [] },
+    });
+    const preread = await readPortalRequirements(ctx);
+
+    expect(preread).toMatchObject({ handoff: 'posting_unbound', portalContract: { status: 'handoff', handoff: 'posting_unbound' } });
+    expect(launch).not.toHaveBeenCalled();
   });
 });
