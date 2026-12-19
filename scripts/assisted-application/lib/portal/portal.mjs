@@ -2451,15 +2451,32 @@ function jobRoomAdvertisementIdFromUrl(value) {
 function jobRoomAdvertisementIdentityUnbound(ctx = {}) {
   const job = ctx.job && typeof ctx.job === 'object' ? ctx.job : {};
   const jobRoomSourceUrl = String(job.publishedPostingUrl || job.jobRoomPublishedPostingUrl || '').trim();
-  const jobRoomRelated = job.jobRoomChannelResolved === true
+  const identityStatus = job.jobRoomAdvertisementIdentityStatus;
+  const identityDeclared = identityStatus === 'verified' || identityStatus === 'unknown' || identityStatus === 'conflict';
+  const jobRoomRelated = identityDeclared || job.jobRoomChannelResolved === true
     || isJobRoomPublicPostingRoute(jobRoomSourceUrl)
     || isJobRoomPublicPostingRoute(ctx.postingUrl)
     || isJobRoomPublicPostingRoute(ctx.applyUrl);
   if (!jobRoomRelated) return false;
 
   const id = String(job.jobRoomAdvertisementId || '').trim().toLowerCase();
-  if (job.jobRoomAdvertisementIdentityStatus !== 'verified' || !JOB_ROOM_ADVERTISEMENT_ID_RE.test(id)) return true;
-  return jobRoomAdvertisementIdFromUrl(jobRoomSourceUrl) !== id;
+  if (identityStatus !== 'verified' || !JOB_ROOM_ADVERTISEMENT_ID_RE.test(id)
+    || jobRoomAdvertisementIdFromUrl(jobRoomSourceUrl) !== id) return true;
+
+  const currentAddresses = [ctx.postingUrl, ctx.applyUrl]
+    .filter((value) => typeof value === 'string' && value.trim());
+  if (currentAddresses.length === 0) return true;
+  const currentMatchesPublishedPosting = (value) => samePostingAddress(value, jobRoomSourceUrl);
+  if (job.jobRoomChannelResolved !== true) {
+    return currentAddresses.some((value) => !currentMatchesPublishedPosting(value));
+  }
+
+  const resolvedChannelAddresses = [job.jobRoomApplyUrl, job.jobRoomFormUrl, job.jobRoomExternalUrl]
+    .filter((value) => typeof value === 'string' && value.trim());
+  if (resolvedChannelAddresses.length === 0) return true;
+  const currentMatchesResolvedChannel = (value) => resolvedChannelAddresses.some((source) =>
+    value.trim() === source.trim() || samePostingAddress(value, source));
+  return currentAddresses.some((value) => !currentMatchesPublishedPosting(value) && !currentMatchesResolvedChannel(value));
 }
 
 // Job-Room's public detail route calls the official employer handoff «external

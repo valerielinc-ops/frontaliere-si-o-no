@@ -692,6 +692,22 @@ describe('job posting fetch', () => {
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ['external URL', 'https://careers.example.test/jobs/selected'],
+    ['malformed URL', 'not a URL'],
+  ])('keeps a namespaced Job-Room ID unknown when paired with a %s', async (_source, jobUrl) => {
+    const id = '11111111-2222-3333-4444-555555555555';
+    const fetchImpl = vi.fn(async () => new Response('', { status: 404 }));
+    const posting = await fetchJobPosting({ jobId: `seco-jobroom-${id}`, jobUrl }, { fetchImpl });
+
+    expect(posting).toMatchObject({
+      jobRoomAdvertisementIdentityStatus: 'unknown',
+      jobRoomChannelResolved: false,
+    });
+    expect(posting).not.toHaveProperty('jobRoomAdvertisementId');
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
   it('rejects conflicting Job-Room ids before fetching either advertisement', async () => {
     const sourceId = '11111111-2222-3333-4444-555555555555';
     const routeId = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
