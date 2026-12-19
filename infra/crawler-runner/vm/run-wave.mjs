@@ -550,7 +550,7 @@ export function makeBootRecorder({ gcs, now, note = () => {}, timeoutMs = 20000,
     object,
     get doc() { return doc; },
     /** Prima scrittura, subito dopo `decideWave`. */
-    open({ decision, config, manual, overrides }) {
+    open({ decision, config, manual, overrides, registerCurrentIgnoredReason }) {
       doc = {
         t: now.toISOString(),
         action: decision.action,
@@ -560,6 +560,7 @@ export function makeBootRecorder({ gcs, now, note = () => {}, timeoutMs = 20000,
         manual,
         overrides: Object.keys(overrides ?? {}),
         image: config.image || null,
+        ...(registerCurrentIgnoredReason && { registerCurrentIgnoredReason }),
       };
       return put();
     },
@@ -616,7 +617,17 @@ async function runBoot({ env, deps, recorder, startedMs }) {
   const currentState = current ? await gcs.getJson(`vm/waves/${current.waveId}.json`) : null;
   const decision = decideWave({ now, current, currentState, overrides, config });
   log('decisione', { ...decision, mode: config.mode, manual, groups: config.groups.length, concurrency: config.groupConcurrency });
-  await recorder.open({ decision, config, manual, overrides });
+  let registerCurrentIgnoredReason;
+  if (decision.action === 'new' && overrides.registerCurrent === true) {
+    const { groups = DEFAULT_CONFIG.groups, mode = DEFAULT_CONFIG.mode } = fileConfig;
+    if (config.mode !== mode) {
+      registerCurrentIgnoredReason = 'modo-diverso';
+    } else if (normalizeGroups(groups).some((group) => !config.groups.includes(group))) {
+      registerCurrentIgnoredReason = 'gruppi-incompleti';
+    }
+    if (registerCurrentIgnoredReason) log('registerCurrent-ignorato', { reason: registerCurrentIgnoredReason });
+  }
+  await recorder.open({ decision, config, manual, overrides, registerCurrentIgnoredReason });
   if (decision.action === 'idle') return 0;
 
   let waveId = decision.waveId;
@@ -631,9 +642,10 @@ async function runBoot({ env, deps, recorder, startedMs }) {
     waveId = waveIdFor(now);
     recorder.set({ waveId });
     state = newWaveState({ waveId, config, now, manual: decision.manual === true || manual });
-    // Un'ondata manuale non scrive `vm/current.json` (non deve spostare la pianificazione) salvo `registerCurrent: true`:
-    // cosi' decideWave la vede (nessuna ondata nelle 12 h successive, ripresa del retry se resta incompleta).
-    if (!state.manual || overrides.registerCurrent === true) await gcs.put('vm/current.json', { waveId, createdAt: state.createdAt });
+    // Solo una manuale completa puo' spostare la pianificazione con registerCurrent.
+    if (!state.manual || (overrides.registerCurrent === true && !registerCurrentIgnoredReason)) {
+      await gcs.put('vm/current.json', { waveId, createdAt: state.createdAt });
+    }
   }
   // In ripresa vale la configurazione dell'ondata: modo e immagine non cambiano a meta'.
   const effective = { ...config, mode: state.mode, image: state.image || config.image, siteCodeCommit: state.siteCodeCommit || config.siteCodeCommit };

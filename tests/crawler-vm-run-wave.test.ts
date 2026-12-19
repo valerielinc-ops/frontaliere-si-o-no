@@ -45,6 +45,14 @@ describe('configurazione della VM crawler', () => {
     expect(() => buildConfig({ image: IMAGE }, { memory: '5' })).toThrow(/memory/);
   });
 
+  it('fissa il regime di produzione nel file di configurazione', () => {
+    const fileConfig = JSON.parse(fs.readFileSync(new URL('../infra/crawler-runner/vm/config.json', import.meta.url), 'utf8'));
+    expect(fileConfig).toMatchObject({
+      groupConcurrency: 5,
+      env: { CRAWLER_RUNNER_MAX_PARALLEL_CAP: '4' },
+    });
+  });
+
   it("l'override di istanza vince sul file e fonde l'env", () => {
     const merged = buildConfig({ image: IMAGE, env: { A: '1' } }, { mode: 'commit', groups: '25,7', env: { B: '2' } });
     expect(merged.mode).toBe('commit');
@@ -456,6 +464,29 @@ describe('traccia su GCS di ogni boot (vm/boots/)', () => {
       seconds: expect.any(Number),
       exitCode: 0,
     });
+  });
+
+  it.each([
+    { overrides: { groups: ['01'] }, reason: 'gruppi-incompleti' },
+    { overrides: { groups: ['01', '03'] }, reason: 'gruppi-incompleti' },
+    { overrides: { mode: 'shadow' }, reason: 'modo-diverso' },
+  ])('ignora registerCurrent con override $overrides e ne registra il motivo', async ({ overrides, reason }) => {
+    const { code, records, puts } = await boot({
+      overrides: JSON.stringify({ ...overrides, registerCurrent: true }),
+      fileConfig: { image: IMAGE, mode: 'commit', groups: ['01', '02'] },
+    });
+    expect(code).toBe(0);
+    expect(puts).not.toContain('vm/current.json');
+    expect(records[0].doc).toMatchObject({ complete: true, registerCurrentIgnoredReason: reason });
+  });
+
+  it('registra una manuale con tutti i gruppi configurati in un ordine diverso e lo stesso modo', async () => {
+    const { code, objects, records } = await boot({
+      overrides: JSON.stringify({ groups: '2,1,01', mode: 'commit', registerCurrent: true }),
+      fileConfig: { image: IMAGE, mode: 'commit', groups: ['01', '02'] },
+    });
+    expect(code).toBe(0);
+    expect(JSON.parse(objects.get('vm/current.json'))).toMatchObject({ waveId: records[0].doc.waveId });
   });
 
   it('ondata nuova: il record riporta waveId, solo i NOMI degli override (mai i valori) e il riepilogo dei gruppi', async () => {
