@@ -30,15 +30,25 @@ import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 
 import {
+  ARTICLE_HUB_LANDING_WATCHDOG_CLOSE_TITLE_RE,
   ADSENSE_HOURLY_MONITOR_CLOSE_TITLE_RE,
+  BORDER_LIVE_DATA_WATCHDOG_CLOSE_TITLE_RE,
+  BUILD_JOB_EMAIL_AFFINITY_CLOSE_TITLE_RE,
   CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE,
   CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE,
   CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE,
+  DEPLOY_SKEW_MONITOR_CLOSE_TITLE_RE,
+  GLOSSARIO_DEFINITIONS_MONITOR_CLOSE_TITLE_RE,
+  HYDRATED_ARTICLE_PARITY_MONITOR_CLOSE_TITLE_RE,
   MONITOR_OWNED_CLOSE_TITLE_RE,
   PORTAL_STOP_MONITOR_CLOSE_TITLE_RE,
   PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE,
+  PLATE_AUCTION_READINESS_MONITOR_CLOSE_TITLE_RE,
   REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE,
   TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE,
+  SOCIAL_INSTAGRAM_SETUP_MONITOR_CLOSE_TITLE_RE,
+  SOCIAL_READINESS_CRASH_MONITOR_CLOSE_TITLE_RE,
+  UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE,
   closingRefFor,
 } from '../scripts/lib/pr-body-generator-contract.mjs';
 import { ISSUE_FAMILY_LABEL as REVENUE_SIGNAL_ISSUE_FAMILY_LABEL, ISSUE_TITLE as REVENUE_SIGNAL_ISSUE_TITLE } from '../scripts/lib/revenue-signals.mjs';
@@ -71,6 +81,22 @@ const REVENUE_SIGNAL_WORKFLOW = '.github/workflows/revenue-signal-monitor.yml';
 const TRACKING_HEALTH_WORKFLOW = '.github/workflows/tracking-health-monitor.yml';
 const ADSENSE_HOURLY_WORKFLOW = '.github/workflows/adsense-hourly-monitor.yml';
 const PHARMACY_DATA_HEALTH_WORKFLOW = '.github/workflows/pharmacy-data-health-monitor.yml';
+type LongTitleMonitorOwner = { issueNumber: number; title: string; matcher: RegExp; path: string; openTitle?: string };
+const LONG_TITLE_MONITOR_OWNERS: LongTitleMonitorOwner[] = [
+  { issueNumber: 22401, title: TRACKING_HEALTH_ISSUE_TITLE, matcher: TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE, path: TRACKING_HEALTH_WORKFLOW },
+  { issueNumber: 22403, title: 'Revenue AdSense: calo oltre il 20% sulla settimana precedente', matcher: ADSENSE_HOURLY_MONITOR_CLOSE_TITLE_RE, path: ADSENSE_HOURLY_WORKFLOW },
+  { issueNumber: 22404, title: 'Article hub landing degraded: missing grid or stale article set', matcher: ARTICLE_HUB_LANDING_WATCHDOG_CLOSE_TITLE_RE, path: '.github/workflows/article-hub-landing-watchdog.yml' },
+  { issueNumber: 22405, title: 'Border live-data degraded: stale wait-times or broken webcams', matcher: BORDER_LIVE_DATA_WATCHDOG_CLOSE_TITLE_RE, path: '.github/workflows/border-live-data-watchdog.yml' },
+  { issueNumber: 22406, title: 'job_email_affinity: profilo di affinità dai clic non costruito', matcher: BUILD_JOB_EMAIL_AFFINITY_CLOSE_TITLE_RE, path: '.github/workflows/build-job-email-affinity.yml' },
+  { issueNumber: 22407, title: 'Deploy skew IT+CH: moduli JS incoerenti visti da utenti reali', matcher: DEPLOY_SKEW_MONITOR_CLOSE_TITLE_RE, path: '.github/workflows/deploy-skew-monitor.yml' },
+  { issueNumber: 22408, title: '[glossario-definitions] term pages shipping placeholder DefinedTerm.description', matcher: GLOSSARIO_DEFINITIONS_MONITOR_CLOSE_TITLE_RE, path: '.github/workflows/glossario-definitions-monitor.yml' },
+  { issueNumber: 22409, title: 'Hydrated article parity: the hub renders articles the client does not have', matcher: HYDRATED_ARTICLE_PARITY_MONITOR_CLOSE_TITLE_RE, path: '.github/workflows/hydrated-article-parity.yml' },
+  { issueNumber: 22410, title: '[pharmacy-data-health] dato farmacie degradato (copertura/freschezza/fetch/conflitti)', matcher: PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE, path: PHARMACY_DATA_HEALTH_WORKFLOW },
+  { issueNumber: 22411, title: 'Plate-auction readiness probe crashed: blocked sources unwatched', matcher: PLATE_AUCTION_READINESS_MONITOR_CLOSE_TITLE_RE, path: '.github/workflows/refresh-plate-auctions.yml' },
+  { issueNumber: 22412, title: 'instagram publishing setup requires owner action — Meta identity or credentials', matcher: SOCIAL_INSTAGRAM_SETUP_MONITOR_CLOSE_TITLE_RE, path: '.github/workflows/social-publish-readiness-watch.yml', openTitle: '$CH publishing setup requires owner action — Meta identity or credentials' },
+  { issueNumber: 22413, title: 'Social readiness monitor crashed: social-publish-readiness-watch failing', matcher: SOCIAL_READINESS_CRASH_MONITOR_CLOSE_TITLE_RE, path: '.github/workflows/social-publish-readiness-watch.yml' },
+  { issueNumber: 22414, title: 'Dataset carburanti per cantone rifiutato (update-fuel-prices)', matcher: UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE, path: '.github/workflows/update-fuel-prices.yml' },
+];
 const CRAWLER_FAILURE_CLOSER_WORKFLOW = '.github/workflows/close-recovered-failure-issues.yml';
 const PORTAL_STOP_WORKFLOW = '.github/workflows/assisted-application-agent.yml';
 const ORCHESTRATOR_HEARTBEAT_SOURCE = 'scripts/ci/orchestrator-heartbeat.mjs';
@@ -231,6 +257,33 @@ describe('closingRefFor sulle issue di un monitor', () => {
       expect(opener?.run).toContain('--exact-title');
       expect(closer?.run).toContain('--exact-title');
     }
+  });
+
+  it.each(LONG_TITLE_MONITOR_OWNERS)('tratta solo il titolo monitor esatto come Addresses: $title', async (monitorOwner) => {
+    const issueNumber = monitorOwner.issueNumber;
+    expect(monitorOwner.matcher.test(monitorOwner.title)).toBe(true);
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(monitorOwner.title)).toBe(true);
+    expect(monitorOwner.matcher.test(`${monitorOwner.title} (duplicate)`)).toBe(false);
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(`${monitorOwner.title} (duplicate)`)).toBe(false);
+    expect(closingRefFor({ number: issueNumber, title: monitorOwner.title, body: '', labels: [] })).toMatchObject({
+      line: `Addresses #${issueNumber}`,
+      keyword: 'Addresses',
+      aggregate: false,
+    });
+    expect(closingRefFor({ number: issueNumber, title: `${monitorOwner.title} (duplicate)`, body: '', labels: [] })?.keyword).toBe('Closes');
+
+    const workflow = YAML.parse(await fs.readFile(path.join(REPO, monitorOwner.path), 'utf8')) as Workflow;
+    const steps = Object.values(workflow.jobs ?? {}).flatMap((job) => job.steps ?? []);
+    const openTitleArg = `--title "${monitorOwner.openTitle ?? monitorOwner.title}"`;
+    const resolveTitleArg = `--title "${monitorOwner.title}"`;
+    const opener = steps.find((step) => (step.run ?? '').includes(openTitleArg) && !(step.run ?? '').includes('--resolve'));
+    const closer = steps.find((step) => (step.run ?? '').includes(resolveTitleArg) && (step.run ?? '').includes('--resolve'));
+    expect(opener?.run).toContain('--exact-title');
+    expect(closer?.run).toContain('--exact-title');
+  });
+
+  it('copre i 13 workflow title-owned che richiedono exact-title opt-in', () => {
+    expect(LONG_TITLE_MONITOR_OWNERS).toHaveLength(13);
   });
 
   it('usa Addresses solo per i titoli esatti che il watchdog apre e risolve', async () => {
