@@ -2889,6 +2889,53 @@ describe('Job-Room resolved employer-site detail route entry', () => {
     expect(launch).toHaveBeenCalledOnce();
   });
 
+  it('normalizes the work.swiss explicit default port when verified source identity matches', async () => {
+    const id = '11111111-2222-4333-4444-555555555555';
+    const route = `https://www.work.swiss:443/job-search/${id}`;
+    const launch = vi.fn(async () => { throw new Error('verified work.swiss route reached browser launch'); });
+    const ctx = {
+      applyUrl: route,
+      postingUrl: route,
+      channelType: 'employer_site',
+      job: {
+        title: 'Selected role',
+        publishedPostingUrl: `https://www.work.swiss/job-search/${id}`,
+        jobRoomAdvertisementIdentityStatus: 'verified',
+        jobRoomAdvertisementId: id,
+        jobRoomChannelResolved: false,
+      },
+      launch,
+    };
+
+    await expect(submitViaPortal(ctx)).rejects.toThrow('verified work.swiss route reached browser launch');
+    expect(launch).toHaveBeenCalledOnce();
+  });
+
+  it('fails closed on a work.swiss non-default-port route before submission, lookup, or browser launch when identity is absent', async () => {
+    const id = '11111111-2222-4333-8444-555555555555';
+    const route = `https://www.work.swiss:8443/job-search/${id}`;
+    const launch = vi.fn(async () => { throw new Error('unverified Job-Room route must not launch a browser'); });
+    const fetchSpy = vi.fn(async () => { throw new Error('unverified Job-Room route must not start source lookup'); });
+    vi.stubGlobal('fetch', fetchSpy);
+    const ctx = {
+      applyUrl: route,
+      postingUrl: route,
+      channelType: 'employer_site',
+      job: {},
+      launch,
+    };
+
+    await expect(submitViaPortal(ctx)).resolves.toMatchObject({
+      event: { type: 'submit_handoff', reason: 'posting_unbound' },
+      evidence: { steps: [] },
+    });
+    const preread = await readPortalRequirements(ctx);
+
+    expect(preread).toMatchObject({ handoff: 'posting_unbound', portalContract: { status: 'handoff', handoff: 'posting_unbound' } });
+    expect(launch).not.toHaveBeenCalled();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
   it('hands off a verified Job-Room-looking route on a non-default HTTPS port before browser launch', async () => {
     const id = '11111111-2222-4333-8444-555555555555';
     const route = `https://www.job-room.ch:8443/job-search/${id}`;

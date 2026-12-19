@@ -2437,6 +2437,16 @@ function isJobRoomPublicPostingRoute(value) {
   }
 }
 
+export function isJobRoomCandidateRoute(value) {
+  try {
+    const url = new URL(String(value || ''));
+    return JOB_ROOM_HOSTS.has(url.hostname.toLowerCase())
+      && /^\/job-search(?:\/|$)/iu.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
 function jobRoomAdvertisementIdFromUrl(value) {
   if (!isJobRoomPublicPostingRoute(value)) return '';
   try {
@@ -2454,9 +2464,9 @@ function jobRoomAdvertisementIdentityUnbound(ctx = {}) {
   const identityStatus = job.jobRoomAdvertisementIdentityStatus;
   const identityDeclared = identityStatus === 'verified' || identityStatus === 'unknown' || identityStatus === 'conflict';
   const jobRoomRelated = identityDeclared || job.jobRoomChannelResolved === true
-    || isJobRoomPublicPostingRoute(jobRoomSourceUrl)
-    || isJobRoomPublicPostingRoute(ctx.postingUrl)
-    || isJobRoomPublicPostingRoute(ctx.applyUrl);
+    || isJobRoomCandidateRoute(jobRoomSourceUrl)
+    || isJobRoomCandidateRoute(ctx.postingUrl)
+    || isJobRoomCandidateRoute(ctx.applyUrl);
   if (!jobRoomRelated) return false;
 
   const id = String(job.jobRoomAdvertisementId || '').trim().toLowerCase();

@@ -39,7 +39,7 @@ import { chromeErrorPageFailure, emailInfrastructureFailure, navigationInfrastru
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { autoAnswersForPortalQuestions, candidateForForm, isPostingDocumentUrl, portalQuestionKey, postingAddressForPortal, submitViaPortal, successFactorsPostingRouteProof, keepsProvenSuccessFactorsModule, WAVE1_CHANNELS } from './portal/portal.mjs';
+import { autoAnswersForPortalQuestions, candidateForForm, isJobRoomCandidateRoute, isPostingDocumentUrl, portalQuestionKey, postingAddressForPortal, submitViaPortal, successFactorsPostingRouteProof, keepsProvenSuccessFactorsModule, WAVE1_CHANNELS } from './portal/portal.mjs';
 import { addressAnswerNeedsOwnership } from './portal/plan.mjs';
 import { checkPostingLiveness } from './posting-liveness.mjs';
 import { resolvePostingAddressOf, resolvePublishedPostingAddressOf } from './liveness.mjs';
@@ -651,18 +651,11 @@ export async function submitApplication(ctx) {
   const documentPostingRoute = publishedPostingUrl || channel.postingUrl || postingUrl;
   const keepsDocumentApplyPage = channel.type === 'employer_site' && isPostingDocumentUrl(documentPostingRoute)
     && /^https:\/\//i.test(applyUrl) && !isPostingDocumentUrl(applyUrl) && applyUrl !== documentPostingRoute;
-  const isJobRoomUrl = (value) => {
-    try {
-      return /^(?:www\.)?job-room\.ch$/i.test(new URL(String(value || '')).hostname);
-    } catch {
-      return false;
-    }
-  };
   const routeCandidate = publishedPostingUrl || channel.postingUrl || '';
   const keepsResolvedJobRoomChannel = draft.job?.jobRoomChannelResolved === true
     && /^https:\/\//i.test(applyUrl)
-    && !isJobRoomUrl(applyUrl)
-    && (!routeCandidate || isJobRoomUrl(routeCandidate));
+    && !isJobRoomCandidateRoute(applyUrl)
+    && (!routeCandidate || isJobRoomCandidateRoute(routeCandidate));
   if (reResolveFromPosting && !keepsDocumentApplyPage && (postingUrl || applyUrl)) {
     const routeUrl = keepsResolvedJobRoomChannel
       ? applyUrl

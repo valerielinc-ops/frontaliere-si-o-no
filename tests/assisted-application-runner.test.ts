@@ -1315,10 +1315,13 @@ describe('submit mode', () => {
     expect((runner.mock.calls as any)[0][0]).toMatchObject({ applyUrl: career, postingUrl: pdf, channelType: 'employer_site' });
   });
 
-  it('keeps an already resolved non-Job-Room employer_site applyUrl instead of reverting to job-room.ch', async () => {
+  it.each([
+    ['job-room.ch', 'https://www.job-room.ch'],
+    ['work.swiss', 'https://www.work.swiss'],
+  ])('keeps an already resolved non-Job-Room employer_site applyUrl for %s', async (_host, jobRoomBase) => {
     const jobId = 'hotel-de-la-paix-a5ed5d82';
     const jobRoomAdvertisementId = 'a5ed5d82-1111-2222-3333-444455556666';
-    const jobRoomUrl = `https://www.job-room.ch/job-search/${jobRoomAdvertisementId}`;
+    const jobRoomUrl = `${jobRoomBase}/job-search/${jobRoomAdvertisementId}`;
     const careerUrl = 'https://delapaix.ch/it/lavora-con-noi/';
     const detailUrl = `${JOB_DETAIL_BASE}/${encodeURIComponent(jobId)}.json`;
     const fetchImpl = vi.fn(async (url: string, init: any = {}) => {
