@@ -1,25 +1,28 @@
 {
   "key": "international-school-of-ticino",
   "label": "International School of Ticino",
-  "generatedAt": "2026-12-19T01:47:29.427Z",
+  "generatedAt": "2026-12-19T21:43:38.154Z",
   "total": 0,
-  "discovered": 546,
+  "discovered": 545,
   "parsed": 0,
-  "lastFetchOutcome": "selector_miss",
-  "authoritativeEmptySnapshot": false,
   "written": 0,
+  "lastFetchOutcome": "filtered_empty",
+  "abortKind": null,
+  "authoritativeEmptySnapshot": true,
+  "authoritativeSnapshotVerified": true,
+  "authoritativeEmptyEvidence": "https://jobs.inspirededu.com/search/?q=ticino (HTTP 200): There are currently no open positions matching \"ticino\".",
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 184783,
-  "avgDurationMs": 184783,
+  "durationMs": 1522,
+  "avgDurationMs": 1522,
   "durationHistory": [
-    184783
+    1522
   ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }

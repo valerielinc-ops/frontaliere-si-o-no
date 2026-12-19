@@ -1,7 +1,7 @@
 {
   "crawlerKey": "supsi-dti",
-  "assembledAt": "2026-12-19T01:38:13.372Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:39:51.112Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "company-l4ti2z",
@@ -35,7 +35,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-19T01:34:17.702Z",
+      "crawledAt": "2026-12-19T21:38:39.326Z",
       "firstSeenAt": "2026-09-01T07:37:53.290Z",
       "slugByLocale": {
         "it": "concorso-generale-personale-educativo-servizio-prima-infanzia-2026-supsi-dti-ticino",
@@ -140,9 +140,10 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T01:34:17.702Z",
+      "validThrough": "2027-01-18T21:38:39.326Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://www.supsi.ch/bando26_4001"
+      "sourceIdentity": "url:https://www.supsi.ch/bando26_4001",
+      "experienceLevel": "junior"
     },
     {
       "id": "company-l4u561",
@@ -185,7 +186,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-19T01:34:17.702Z",
+      "crawledAt": "2026-12-19T21:38:39.326Z",
       "firstSeenAt": "2026-10-28T09:37:15.628Z",
       "titleByLocale": {
         "it": "Dottoranda / Dottorando in Intelligenza Artificiale – Modellazione causale e sistemi multi-agente",
@@ -292,7 +293,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T01:34:17.702Z",
+      "validThrough": "2027-01-26T21:38:39.326Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "it": [
@@ -347,7 +348,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-19T01:34:17.702Z",
+      "crawledAt": "2026-12-19T21:38:39.326Z",
       "firstSeenAt": "2026-12-03T21:27:26.124Z",
       "titleByLocale": {
         "it": "Responsabile di sede SUPSInido Manno",
@@ -434,8 +435,9 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T01:34:17.702Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-03-03T21:38:39.326Z",
+      "validThroughSource": "last-observed-window",
+      "experienceLevel": "senior"
     },
     {
       "id": "company-l4ti40",
@@ -473,7 +475,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-19T01:34:17.702Z",
+      "crawledAt": "2026-12-19T21:38:39.326Z",
       "firstSeenAt": "2026-12-04T09:43:01.322Z",
       "titleByLocale": {
         "it": "Responsabile di sede SUPSInido Locarno",
@@ -560,8 +562,9 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-05T01:34:17.702Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-03-04T21:38:39.326Z",
+      "validThroughSource": "last-observed-window",
+      "experienceLevel": "senior"
     },
     {
       "id": "company-l4s85m",
@@ -595,7 +598,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-19T01:34:17.702Z",
+      "crawledAt": "2026-12-19T21:38:39.326Z",
       "firstSeenAt": "2026-12-04T21:30:33.579Z",
       "titleByLocale": {
         "it": "Collaboratrice scientifica / Collaboratore scientifico",
@@ -689,8 +692,9 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-05T01:34:17.702Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-03-04T21:38:39.326Z",
+      "validThroughSource": "last-observed-window",
+      "experienceLevel": "mid"
     },
     {
       "id": "company-l4sv3k",
@@ -729,7 +733,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-19T01:34:17.702Z",
+      "crawledAt": "2026-12-19T21:38:39.326Z",
       "firstSeenAt": "2026-12-05T10:10:03.832Z",
       "titleByLocale": {
         "it": "Docente-ricercatrice / Docente-ricercatore in didattica del tedesco",
@@ -840,9 +844,10 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-06T01:34:17.702Z",
+      "validThrough": "2027-03-05T21:38:39.326Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "needsRetranslation": true,
+      "experienceLevel": "mid"
     },
     {
       "id": "company-l4ti42",
@@ -879,7 +884,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-19T01:34:17.702Z",
+      "crawledAt": "2026-12-19T21:38:39.326Z",
       "firstSeenAt": "2026-12-19T01:34:17.702Z",
       "titleByLocale": {
         "en": "Transition and Transformation Manager",
@@ -982,8 +987,9 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T01:34:17.702Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-03-19T21:38:39.326Z",
+      "validThroughSource": "last-observed-window",
+      "experienceLevel": "senior"
     },
     {
       "id": "company-l4rl5h",
@@ -1019,7 +1025,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-19T01:34:17.702Z",
+      "crawledAt": "2026-12-19T21:38:39.326Z",
       "firstSeenAt": "2026-12-19T01:34:17.702Z",
       "titleByLocale": {
         "it": "Ricercatrice / Ricercatore in sistemi bioelettrochimici e produzione di metano",
@@ -1120,248 +1126,9 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T01:34:17.702Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "company-59ix8c",
-      "slug": "stagista-52-settimane-supsi-dti-manno",
-      "company": "SUPSI / DTI",
-      "title": "Stagista 52 settimane",
-      "location": "Manno",
-      "canton": "TI",
-      "category": "finance",
-      "contract": "part-time",
-      "currency": "CHF",
-      "description": "# Stagista 52 settimane\n\nLa Scuola universitaria professionale della Svizzera italiana (SUPSI), mette a concorso alcuni posti di\n\n## Stage 52 settimane\npresso il Dipartimento economia aziendale, sanità e sociale (DEASS) e l’ufficio Risorse umane (DIR) a Manno e il Dipartimento tecnologie innovative (DTI) a Lugano-Viganello. Grado di occupazione: 80%-100%. Entrata in funzione: luglio-agosto 2027, da concordare.\n\n## Ambito e scopo della posizione\nLo stage è destinato esclusivamente agli studenti attualmente iscritti al terzo anno di un Centro Professionale Commerciale della Svizzera italiana, che a partire dall’estate 2027 dovranno svolgere un anno di pratica professionale finalizzato all’ottenimento dell’Attestato federale di capacità con maturità professionale.\n\n## Responsabilità e attività\nLa persona selezionata sarà coinvolta principalmente in attività di supporto amministrativo, operando in autonomia e sotto la guida delle nostre formatrici/dei nostri formatori professionali. Avrà l’opportunità di applicare concretamente le competenze teoriche acquisite durante il percorso commerciale, contribuendo al raggiungimento degli obiettivi formativi previsti.\n\n## Le principali attività includono\n- Gestione e coordinamento della posta in entrata e in uscita, delle chiamate e delle comunicazioni via e-mail.\n- Elaborazione amministrativa delle fatture.\n- Gestione della cancelleria e del materiale d’ufficio.\n- Utilizzo dei sistemi gestionali interni per la gestione delle banche dati, della documentazione e dell’archivio.\n- Prenotazioni di sale riunioni e aule.\n- Supporto alla promozione e all’organizzazione di eventi e iniziative SUPSI.\n- Supporto amministrativo e organizzativo a diverse unità (Direzione, Servizio comunicazione, Servizio risorse umane, Segretariato della Formazione di base e continua, ecc.) nelle attività di competenza.\n- Accoglienza, assistenza e orientamento di ospiti.\n- Gestione delle richieste di studenti, collaboratori e ospiti esterni, garantendo un servizio di customer care professionale e orientato alle esigenze dell’utenza.\n\n## Requisiti\n- Competenze trasversali: precisione, senso dell’organizzazione e affidabilità, unite a buone capacità comunicative e relazionali. Predisposizione al lavoro in team e alla collaborazione, così come la capacità di operare in modo autonomo e responsabile.\n- Competenze digitali: buone conoscenze nell’uso dei programmi informatici e delle nuove tecnologie.\n- Competenze linguistiche: ottima conoscenza della lingua italiana, conoscenze scolastiche di una seconda lingua nazionale e/o dell’inglese.\n\n## La SUPSI offre\n- Un ambiente di lavoro dinamico e in evoluzione.\n- Inserimento all’interno di un team di lavoro a carattere partecipativo.\n\n## Candidatura\nSaranno prese in considerazione unicamente le candidature inoltrate entro il\n\n## 10 gennaio 2027\ntramite il formulario di candidatura dedicato. Le candidature saranno valutate di volta in volta e le candidate/i candidati che meglio risponderanno ai requisiti richiesti potranno essere convocati a colloquio già durante il periodo di pubblicazione del bando.\nLe candidature incomplete, inviate ad altri indirizzi o oltre il termine stabilito, non saranno considerate. Al momento della candidatura online è richiesto l’invio di una lettera di presentazione/motivazione, Curriculum Vitae e copia delle pagelle del CPC. Eventuale documentazione aggiuntiva (casellario giudiziale, copia di un documento di identità) potrà essere richiesta successivamente.\nInformazioni supplementari sulle mansioni possono essere richieste a\nLaurence Nydegger\n, Specialista risorse umane.\n\n## Il nostro impegno\nLa SUPSI crede che il futuro nasca dalla valorizzazione di prospettive diverse, esperienze uniche e da una cultura equa, inclusiva e rispettosa delle diversità.",
-      "requirements": [
-        "Competenze trasversali: precisione, senso dell’organizzazione e affidabilità, unite a buone capacità comunicative e relazionali. Predisposizione al lavoro in team e alla collaborazione, così come la capacità di operare in modo autonomo e responsabile.",
-        "Competenze digitali: buone conoscenze nell’uso dei programmi informatici e delle nuove tecnologie.",
-        "Competenze linguistiche: ottima conoscenza della lingua italiana, conoscenze scolastiche di una seconda lingua nazionale e/o dell’inglese."
-      ],
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://www.supsi.ch/stagista-52-settimane-supsi-26_9001-",
-      "applyUrl": "https://www.supsi.ch/stagista-52-settimane-supsi-26_9001-",
-      "source": "Company Careers Crawler",
-      "_targetScope": {
-        "type": "adapter_seed_meta",
-        "location": "Manno",
-        "canton": "TI"
-      },
-      "companyKey": "supsi-dti",
-      "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-15T14:28:09.920Z",
-      "firstSeenAt": "2026-09-04T13:40:19.667Z",
-      "titleByLocale": {
-        "it": "Stagista 52 settimane",
-        "en": "Stagist 52 weeks",
-        "de": "Stagist 52 Wochen",
-        "fr": "Stagiaire 52 semaines"
-      },
-      "descriptionByLocale": {
-        "it": "# Stagista 52 settimane\n\nLa Scuola universitaria professionale della Svizzera italiana (SUPSI), mette a concorso alcuni posti di\n\n## Stage 52 settimane\npresso il Dipartimento economia aziendale, sanità e sociale (DEASS) e l’ufficio Risorse umane (DIR) a Manno e il Dipartimento tecnologie innovative (DTI) a Lugano-Viganello. Grado di occupazione: 80%-100%. Entrata in funzione: luglio-agosto 2027, da concordare.\n\n## Ambito e scopo della posizione\nLo stage è destinato esclusivamente agli studenti attualmente iscritti al terzo anno di un Centro Professionale Commerciale della Svizzera italiana, che a partire dall’estate 2027 dovranno svolgere un anno di pratica professionale finalizzato all’ottenimento dell’Attestato federale di capacità con maturità professionale.\n\n## Responsabilità e attività\nLa persona selezionata sarà coinvolta principalmente in attività di supporto amministrativo, operando in autonomia e sotto la guida delle nostre formatrici/dei nostri formatori professionali. Avrà l’opportunità di applicare concretamente le competenze teoriche acquisite durante il percorso commerciale, contribuendo al raggiungimento degli obiettivi formativi previsti.\n\n## Le principali attività includono\n- Gestione e coordinamento della posta in entrata e in uscita, delle chiamate e delle comunicazioni via e-mail.\n- Elaborazione amministrativa delle fatture.\n- Gestione della cancelleria e del materiale d’ufficio.\n- Utilizzo dei sistemi gestionali interni per la gestione delle banche dati, della documentazione e dell’archivio.\n- Prenotazioni di sale riunioni e aule.\n- Supporto alla promozione e all’organizzazione di eventi e iniziative SUPSI.\n- Supporto amministrativo e organizzativo a diverse unità (Direzione, Servizio comunicazione, Servizio risorse umane, Segretariato della Formazione di base e continua, ecc.) nelle attività di competenza.\n- Accoglienza, assistenza e orientamento di ospiti.\n- Gestione delle richieste di studenti, collaboratori e ospiti esterni, garantendo un servizio di customer care professionale e orientato alle esigenze dell’utenza.\n\n## Requisiti\n- Competenze trasversali: precisione, senso dell’organizzazione e affidabilità, unite a buone capacità comunicative e relazionali. Predisposizione al lavoro in team e alla collaborazione, così come la capacità di operare in modo autonomo e responsabile.\n- Competenze digitali: buone conoscenze nell’uso dei programmi informatici e delle nuove tecnologie.\n- Competenze linguistiche: ottima conoscenza della lingua italiana, conoscenze scolastiche di una seconda lingua nazionale e/o dell’inglese.\n\n## La SUPSI offre\n- Un ambiente di lavoro dinamico e in evoluzione.\n- Inserimento all’interno di un team di lavoro a carattere partecipativo.\n\n## Candidatura\nSaranno prese in considerazione unicamente le candidature inoltrate entro il\n\n## 10 gennaio 2027\ntramite il formulario di candidatura dedicato. Le candidature saranno valutate di volta in volta e le candidate/i candidati che meglio risponderanno ai requisiti richiesti potranno essere convocati a colloquio già durante il periodo di pubblicazione del bando.\nLe candidature incomplete, inviate ad altri indirizzi o oltre il termine stabilito, non saranno considerate. Al momento della candidatura online è richiesto l’invio di una lettera di presentazione/motivazione, Curriculum Vitae e copia delle pagelle del CPC. Eventuale documentazione aggiuntiva (casellario giudiziale, copia di un documento di identità) potrà essere richiesta successivamente.\nInformazioni supplementari sulle mansioni possono essere richieste a\nLaurence Nydegger\n, Specialista risorse umane.\n\n## Il nostro impegno\nLa SUPSI crede che il futuro nasca dalla valorizzazione di prospettive diverse, esperienze uniche e da una cultura equa, inclusiva e rispettosa delle diversità.",
-        "en": "# Stagist 52 weeks\n\nThe Professional University School of Italian Switzerland (SUPSI), puts in competition some places\n\n## Stage 52 weeks\nat the Department of Business Economics, Health and Social (DEASS) and Human Resources (DIR) in Manno and the Department of Innovative Technologies (DTI) in Lugano-Viganello. Degree of employment: 80%-100%. Entry into operation: July-August 2027, to be agreed.\n\n## Scope and purpose of position\nThe internship is intended exclusively for students currently enrolled in the third year of a Swiss Business Professional Centre, which from summer 2027 will have to carry out a year of professional practice aimed at obtaining the Federal Certificate of Capacity with professional maturity.\n\n## Responsibility and activity\nThe selected person will be involved mainly in administrative support activities, operating independently and under the guidance of our trainers/trainers. It will have the opportunity to concretely apply the theoretical skills acquired during the business journey, contributing to the achievement of the expected formative objectives.\n\n## Main activities include\n- Management and coordination of incoming and outgoing mail, calls and communications via email.\n- Administrative processing of invoices.\n- Management of stationery and office material.\n- Use of internal management systems for managing databases, documentation and archives.\n- Reservation of meeting rooms and classrooms.\n- Support for the promotion and organization of SUPSI events and initiatives.\n- Administrative and organizational support for different units (Direction, Communication Service, Human Resource Service, Basic and Continuous Training Secretariat, etc.) in the activities of competence.\n- Welcome, assistance and orientation of guests.\n- Management of requests from students, collaborators and external guests, ensuring a professional and customer care service oriented to the needs of the user.\n\n## Requirements\n- Transversal skills: precision, sense of organization and reliability, combined with good communication and relational skills. Prepared for teamwork and collaboration, as well as the ability to operate independently and responsiblely.\n- Digital skills: good knowledge in the use of computer programs and new technologies.\n- Language skills: excellent knowledge of the Italian language, school knowledge of a second national language and/or English.\n\n## SUPSI offers\n- A dynamic and changing working environment.\n- Entering a participatory work team.\n\n## Application\nOnly applications submitted by the Commission will be considered\n\n## 10 January 2027\nthrough the application form. Applications will be evaluated from time to time and candidates who will best meet the requirements required may be convened at interview already during the period of publication of the notice.\nIncomplete applications, sent to other addresses or beyond the agreed deadline, will not be considered. When applying online, a presentation/motivation letter is required, Curriculum Vitae and a copy of the CPC bulletins. Additional documentation (judicial casebook, copy of an identity document) may be requested later.\nAdditional job information may be required\nLaurence Nydegger\n, Human Resource Specialist.\n\n## Our commitment\nSUPSI believes that the future stems from the valorisation of different perspectives, unique experiences and from a fair, inclusive and respectful culture of diversity.",
-        "de": "# Stagist 52 Wochen\n\nDie Professional University School of Italian Switzerland (SUPSI), stellt einige Orte in Konkurrenz\n\n## Phase 52 Wochen\nam Department of Business Economics, Health and Social (DEASS) und Human Resources (DIR) in Manno und am Department of Innovative Technologies (DTI) in Lugano-Viganello. Beschäftigungsgrad: 80%-100%. Inbetriebnahme: Juli bis August 2027, noch zu vereinbaren.\n\n## Anwendungsbereich und Zweck der Position\nDas Praktikum richtet sich ausschließlich an Studierende, die derzeit im dritten Jahr eines Swiss Business Professional Centre eingeschrieben sind, das ab Sommer 2027 ein Jahr Berufspraxis absolvieren muss, um das Federal Certificate of Capacity mit beruflicher Reife zu erhalten.\n\n## Verantwortung und Tätigkeit\nDie ausgewählte Person wird hauptsächlich an administrativen Unterstützungsaktivitäten beteiligt sein, die unabhängig und unter der Leitung unserer Trainer / Trainer arbeiten. Es wird die Möglichkeit haben, die während der Geschäftsreise erworbenen theoretischen Fähigkeiten konkret anzuwenden und zur Erreichung der erwarteten Bildungsziele beizutragen.\n\n## Hauptaktivitäten umfassen\n- Verwaltung und Koordination von eingehenden und ausgehenden Postsendungen, Anrufen und Kommunikationen per E-Mail.\n- Administrative Bearbeitung von Rechnungen.\n- Verwaltung von Schreib- und Büromaterial.\n- Nutzung interner Managementsysteme zur Verwaltung von Datenbanken, Dokumentationen und Archiven.\n- Reservierung von Besprechungsräumen und Klassenzimmern.\n- Unterstützung bei der Förderung und Organisation von SUPSI Veranstaltungen und Initiativen.\n- Administrative und organisatorische Unterstützung verschiedener Einheiten (Direktion, Kommunikationsdienst, Personaldienst, Sekretariat für Grund- und Weiterbildung usw.) bei der Kompetenztätigkeit.\n- Willkommen, Unterstützung und Orientierung der Gäste.\n- Verwaltung von Anfragen von Studenten, Mitarbeitern und externen Gästen, um einen professionellen und kundenorientierten Service zu gewährleisten.\n\n## Anforderungen\n- Transversale Fähigkeiten: Präzision, Organisationssinn und Zuverlässigkeit, kombiniert mit guter Kommunikation und relationalen Fähigkeiten. Bereit für Teamarbeit und Zusammenarbeit sowie die Fähigkeit, unabhängig und verantwortungsvoll zu arbeiten.\n- Digitale Fähigkeiten: gute Kenntnisse im Umgang mit Computerprogrammen und neuen Technologien.\n- Sprachkenntnisse: ausgezeichnete Kenntnisse der italienischen Sprache, Schulkenntnisse einer zweiten Landessprache und / oder Englisch.\n\n## SUPSI Angebote\n- Ein dynamisches und sich veränderndes Arbeitsumfeld.\n- Eintritt in ein partizipatives Arbeitsteam.\n\n## Antragstellung\nNur Anträge der Kommission werden berücksichtigt\n\n## 10. Januar 2027\ndurch das Antragsformular. Bewerbungen werden von Zeit zu Zeit bewertet und Kandidaten, die die geforderten Anforderungen am besten erfüllen, können bereits während des Zeitraums der Veröffentlichung der Bekanntmachung zu einem Gespräch einberufen werden.\nUnvollständige Anträge, die an andere Adressen oder über die vereinbarte Frist hinaus gesendet werden, werden nicht berücksichtigt. Bei der Online-Bewerbung ist ein Präsentations- / Motivationsschreiben, ein Curriculum Vitae und eine Kopie der CPC-Bulletins erforderlich. Zusätzliche Unterlagen (juristisches Fallbuch, Kopie eines Ausweisdokuments) können später angefordert werden.\nZusätzliche Jobinformationen können erforderlich sein\nLaurence Nydegger\nHuman Resource Specialist.\n\n## Unser Engagement\nSUPSI glaubt, dass die Zukunft aus der Aufwertung verschiedener Perspektiven, einzigartiger Erfahrungen und einer fairen, integrativen und respektvollen Kultur der Vielfalt resultiert.",
-        "fr": "# Stagiaire 52 semaines\n\nL'Ecole Universitaire Professionnelle de Suisse Italienne (SUPSI), met en concurrence certains endroits\n\n## Étape 52 semaines\nau Département de l'économie des affaires, de la santé et des affaires sociales (DEASS) et des ressources humaines (DIR) de Manno et au Département des technologies innovantes (DTI) de Lugano-Viganello. Degré d'emploi: 80 à 100 %. Entrée en vigueur : juillet-août 2027, à convenir.\n\n## Portée et objet de la position\nLe stage est destiné exclusivement aux étudiants actuellement inscrits en troisième année d'un Centre professionnel suisse des affaires, qui à partir de l'été 2027 devra effectuer une année de pratique professionnelle visant à obtenir le certificat fédéral de capacité à maturité professionnelle.\n\n## Responsabilité et activité\nLa personne sélectionnée sera principalement impliquée dans des activités de soutien administratif, fonctionnant de manière indépendante et sous la direction de nos formateurs/formateurs. Il aura la possibilité d'appliquer concrètement les compétences théoriques acquises pendant le voyage d'affaires, contribuant ainsi à la réalisation des objectifs de formation attendus.\n\n## Les principales activités comprennent:\n- Gestion et coordination du courrier entrant et sortant, des appels et des communications par courriel.\n- Traitement administratif des factures.\n- Gestion de la papeterie et du matériel de bureau.\n- Utilisation de systèmes de gestion interne pour la gestion des bases de données, de la documentation et des archives.\n- Réservation de salles de réunion et de salles de classe.\n- Appui à la promotion et à l'organisation d'événements et d'initiatives du SUPSI.\n- Appui administratif et organisationnel aux différentes unités (direction, Service de la communication, Service des ressources humaines, Secrétariat à la formation de base et continue, etc.) dans les activités de compétence.\n- Bienvenue, assistance et orientation des invités.\n- Gestion des demandes d'étudiants, de collaborateurs et d'invités externes, assurant un service professionnel et client orienté vers les besoins de l'utilisateur.\n\n## Exigences\n- Compétences transversales : précision, sens de l'organisation et fiabilité, combinées à de bonnes compétences en communication et en relation. Préparé pour le travail d'équipe et la collaboration, ainsi que la capacité de fonctionner de façon indépendante et responsable.\n- Compétences numériques : bonne connaissance de l'utilisation des programmes informatiques et des nouvelles technologies.\n- Compétences linguistiques: excellente connaissance de la langue italienne, connaissance scolaire d'une deuxième langue nationale et/ou de l'anglais.\n\n## Offres SUPSI\n- Un environnement de travail dynamique et changeant.\n- Entrer dans une équipe de travail participative.\n\n## Demande\nSeules les demandes soumises par le Conseil seront examinées.\n\n## 10 janvier 2027\npar le formulaire de demande. Les candidatures seront évaluées de temps à autre et les candidats qui répondront le mieux aux exigences requises pourront être convoqués à l'entrevue déjà pendant la période de publication de l'avis.\nLes demandes incomplètes, envoyées à d'autres adresses ou au-delà de la date limite convenue, ne seront pas prises en considération. Lors de la demande en ligne, une lettre de présentation/motivation est requise, Curriculum Vitae et une copie des bulletins CPC. Des documents supplémentaires (dossier judiciaire, copie d'un document d'identité) peuvent être demandés ultérieurement.\nDes informations supplémentaires sur l'emploi peuvent être requises\nLaurence Nydegger\n, Spécialiste des ressources humaines.\n\n## Notre engagement\nLa SUPSI estime que l'avenir découle de la valorisation de différentes perspectives, d'expériences uniques et d'une culture équitable, inclusive et respectueuse de la diversité."
-      },
-      "slugByLocale": {
-        "it": "stagista-52-settimane-supsi-dti-manno",
-        "en": "stagist-52-weeks-supsi-dti-manno",
-        "de": "stagist-52-wochen-supsi-dti-manno",
-        "fr": "stagiaire-52-semaines-supsi-dti-manno"
-      },
-      "requirementsByLocale": {
-        "it": [
-          "Competenze trasversali: precisione, senso dell’organizzazione e affidabilità, unite a buone capacità comunicative e relazionali. Predisposizione al lavoro in team e alla collaborazione, così come la capacità di operare in modo autonomo e responsabile.",
-          "Competenze digitali: buone conoscenze nell’uso dei programmi informatici e delle nuove tecnologie.",
-          "Competenze linguistiche: ottima conoscenza della lingua italiana, conoscenze scolastiche di una seconda lingua nazionale e/o dell’inglese."
-        ],
-        "de": [
-          "Competenze trasversali: precisione, senso dell’organizzazione e affidabilità, unite a buone capacità comunicative e relazionali. Predisposizione al lavoro in team e alla collaborazione, così come la capacità di operare in modo autonomo e responsabile.",
-          "Competenze digitali: buone conoscenze nell’uso dei programmi informatici e delle nuove tecnologie.",
-          "Competenze linguistiche: ottima conoscenza della lingua italiana, conoscenze scolastiche di una seconda lingua nazionale e/o dell’inglese."
-        ],
-        "fr": [
-          "Competenze trasversali: precisione, senso dell’organizzazione e affidabilità, unite a buone capacità comunicative e relazionali. Predisposizione al lavoro in team e alla collaborazione, così come la capacità di operare in modo autonomo e responsabile.",
-          "Competenze digitali: buone conoscenze nell’uso dei programmi informatici e delle nuove tecnologie.",
-          "Competenze linguistiche: ottima conoscenza della lingua italiana, conoscenze scolastiche di una seconda lingua nazionale e/o dell’inglese."
-        ],
-        "en": [
-          "Competenze trasversali: precisione, senso dell’organizzazione e affidabilità, unite a buone capacità comunicative e relazionali. Predisposizione al lavoro in team e alla collaborazione, così come la capacità di operare in modo autonomo e responsabile.",
-          "Competenze digitali: buone conoscenze nell’uso dei programmi informatici e delle nuove tecnologie.",
-          "Competenze linguistiche: ottima conoscenza della lingua italiana, conoscenze scolastiche di una seconda lingua nazionale e/o dell’inglese."
-        ]
-      },
-      "country": "CH",
-      "sourceLang": "it",
-      "salaryMin": 85500,
-      "salaryMax": 150000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85500,
-          "maxValue": 150000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Via Cantonale 2C",
-      "postalCode": "6928",
-      "addressLocality": "Manno",
-      "addressRegion": "TI",
-      "employmentType": "FULL_TIME",
-      "previousSlugsByLocale": {
-        "it": [
-          "stagist-52-weeks-supsi-dti-manno",
-          "stagist-52-wochen-supsi-dti-manno",
-          "stagiaire-52-semaines-supsi-dti-manno"
-        ],
-        "en": [
-          "stagista-52-settimane-supsi-dti-manno"
-        ],
-        "de": [
-          "stagista-52-settimane-supsi-dti-manno"
-        ],
-        "fr": [
-          "stagista-52-settimane-supsi-dti-manno"
-        ]
-      },
-      "previousSlugs": [
-        "stagist-52-weeks-supsi-dti-manno",
-        "stagist-52-wochen-supsi-dti-manno",
-        "stagiaire-52-semaines-supsi-dti-manno",
-        "stagista-52-settimane-supsi-dti-manno"
-      ],
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-14T14:28:09.920Z",
+      "validThrough": "2027-03-19T21:38:39.326Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://www.supsi.ch/stagista-52-settimane-supsi-26_9001-",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T01:34:17.696Z"
-    },
-    {
-      "id": "company-l4s84y",
-      "slug": "assistente-per-il-master-in-business-administration-supsi-dti-manno",
-      "company": "SUPSI / DTI",
-      "title": "Assistente per il Master in Business Administration",
-      "location": "Manno",
-      "canton": "TI",
-      "category": "finance",
-      "contract": "part-time",
-      "currency": "CHF",
-      "description": "# Assistente per il Master in Business Administration\n\nLa Scuola universitaria professionale della Svizzera Italiana (SUPSI), mette a concorso una posizione di\n\n## Assistente per il Master of Science in Business Administration\ncon Major in Innovation Management presso il\n\n## Dipartimento economia aziendale, sanità e sociale (DEASS)\ncon sede a Manno.\nGrado di occupazione: 100%. Entrata in funzione:\n\n## marzo 2027\no data da convenire.\n\n## Ambito e scopo della posizione\nNell’arco dei tre anni di attività presso il Master in Business Administration, l’assistente affianca il Responsabile del Corso di Laurea nella gestione e nello sviluppo delle attività del Master e accompagna le studentesse e gli studenti durante il loro percorso di studi.\nLa funzione costituisce al contempo un percorso di formazione e sviluppo professionale on the job, che permette di acquisire e consolidare competenze nell’ambito della gestione accademica, della didattica, della comunicazione e del coordinamento di progetti e stakeholder.\nLe attività e le responsabilità specifiche saranno progressivamente definite e sviluppate anche in funzione delle competenze, degli interessi e del potenziale professionale della persona selezionata, nel rispetto delle esigenze del Master e degli obiettivi formativi della funzione.\n\n## Responsabilità e attività\nLa persona selezionata contribuirà alle attività didattiche, organizzative e di sviluppo del Master e, in particolare, potrà essere coinvolta nelle seguenti attività:\n- supporto al Responsabile del Corso di Laurea nella gestione operativa e nello sviluppo del Master;\n- gestione e accompagnamento delle studentesse e degli studenti, fungendo da primo punto di contatto e facilitando l’orientamento delle richieste verso i diversi referenti;\n- supporto ai responsabili di modulo e ai docenti interni ed esterni nella preparazione e nell’organizzazione delle attività formative;\n- coordinamento operativo con il segretariato e con i diversi servizi e interlocutori interni alla SUPSI;\n- supporto alla gestione delle relazioni con aziende e organizzazioni partner, in particolare nell’ambito di tesi, progetti applicati e altre attività formative svolte in collaborazione con il territorio;\n- collaborazione alla preparazione di accordi, documentazione, rapporti e materiali relativi alle attività del Master;\n- supporto alle attività di comunicazione e promozione del Master, con particolare riferimento ai canali digitali e social media e al coinvolgimento della comunità studentesca;\n- collaborazione a progetti speciali e alle iniziative di miglioramento continuo e sviluppo del corso di laurea;\n- supporto allo sviluppo di iniziative di internazionalizzazione, quali mobilità brevi, collaborazioni e altre opportunità formative internazionali;\n- supporto alla gestione di elective, moduli speciali e altre attività che caratterizzano l’offerta formativa flessibile del Master;\n- collaborazione alle iniziative legate all’impiego delle tecnologie digitali e dell’intelligenza artificiale generativa nella didattica e nell’organizzazione delle attività formative.\n\nParallelamente all’attività professionale, la persona selezionata sarà tenuta a seguire un percorso di formazione da concordare (idealmente un Master consecutive), coerente con il proprio sviluppo professionale e compatibile con gli impegni della funzione.\n\n## Requisiti\n- La persona selezionata possiede un Bachelor of Science in Economia aziendale o un titolo universitario equivalente o affine. Il titolo deve essere stato conseguito al massimo da tre anni.\n- È interessata a sviluppare ulteriormente il proprio profilo professionale attraverso un percorso che combina esperienza lavorativa e formazione e dimostra interesse per il mondo della formazione universitaria, dell’innovazione e della gestione di progetti.\n- È disponibile a lavorare con orari flessibili e ad assumere mansioni diversificate, adattandosi alle differenti esigenze del Master.\n\n## Competenze trasversali\n: atteggiamento proattivo e orientamento al miglioramento continuo; spiccate capacità comunicative, relazionali e organizzative; predisposizione al lavoro in team e alla collaborazione con interlocutori differenti; capacità di lavorare in modo autonomo, gestire priorità e assumersi progressivamente responsabilità.\n\n## Competenze digitali\n: buone conoscenze degli strumenti informatici e delle tecnologie digitali. È richiesta dimestichezza nell’utilizzo dei principali strumenti di intelligenza artificiale generativa e interesse ad approfondirne le applicazioni in ambito formativo e organizzativo.\n\n## Competenze linguistiche\n: ottima conoscenza della lingua italiana; conoscenza dell’inglese e di una seconda lingua nazionale, entrambe almeno a livello B2.\nCostituiscono elementi di interesse esperienze maturate durante gli studi o in precedenti attività professionali nell’ambito della comunicazione digitale, della gestione di progetti, delle relazioni con aziende e stakeholder, delle esperienze internazionali o dell’organizzazione di attività formative.\n\n## La SUPSI offre\n- Un ambiente di lavoro dinamico e in continua evoluzione.\n- Un percorso di sviluppo professionale della durata di tre anni, caratterizzato dall’acquisizione progressiva di competenze e responsabilità.\n- Opportunità di sviluppo delle proprie competenze scientifiche, didattiche, organizzative e professionali.\n- Inserimento all’interno di un team di lavoro a carattere partecipativo e collaborazione con docenti, professionisti, aziende e organizzazioni del territorio.\n- Possibilità di partecipare a eventi, conferenze, giornate di studio e altre iniziative relative agli ambiti di attività del Master.\n- Sgravio sulla percentuale di occupazione per proseguire la propria formazione, in particolare attraverso un percorso di Master compatibile con l’attività professionale o attraverso altri progetti formativi da concordare.\n- Contratto di lavoro a tempo determinato della durata di tre anni.\n\n## Candidatura\nSaranno prese in considerazione unicamente le candidature inoltrate entro il\n\n## 17 gennaio 2027\ntramite il formulario di candidatura dedicato.\nLe candidature incomplete, inviate ad altri indirizzi o oltre il termine stabilito, non saranno considerate. Al momento della candidatura online è richiesto l’invio di lettera di presentazione/motivazione, Curriculum Vitae, diplomi, certificati e attestati di impiego. Eventuale documentazione aggiuntiva (casellario giudiziale, copia di un documento di identità) potrà essere richiesta successivamente.\nInformazioni supplementari possono essere richieste a:\ndeass.risorseumane@supsi.ch\n\n## Il nostro impegno\nLa SUPSI crede che il futuro nasca dalla valorizzazione di prospettive diverse, esperienze uniche e da una cultura equa, inclusiva e rispettosa delle diversità.",
-      "requirements": [
-        "La persona selezionata possiede un Bachelor of Science in Economia aziendale o un titolo universitario equivalente o affine. Il titolo deve essere stato conseguito al massimo da tre anni.",
-        "È interessata a sviluppare ulteriormente il proprio profilo professionale attraverso un percorso che combina esperienza lavorativa e formazione e dimostra interesse per il mondo della formazione universitaria, dell’innovazione e della gestione di progetti.",
-        "È disponibile a lavorare con orari flessibili e ad assumere mansioni diversificate, adattandosi alle differenti esigenze del Master."
-      ],
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://www.supsi.ch/bando26_2017",
-      "applyUrl": "https://www.supsi.ch/bando26_2017",
-      "source": "Company Careers Crawler",
-      "_targetScope": {
-        "type": "adapter_seed_meta",
-        "location": "Manno",
-        "canton": "TI"
-      },
-      "companyKey": "supsi-dti",
-      "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-15T14:28:09.920Z",
-      "firstSeenAt": "2026-12-04T21:30:33.579Z",
-      "titleByLocale": {
-        "it": "Assistente per il Master in Business Administration",
-        "en": "Master in Business Administration",
-        "de": "Master in Business Administration",
-        "fr": "Maîtrise en administration des affaires"
-      },
-      "descriptionByLocale": {
-        "it": "# Assistente per il Master in Business Administration\n\nLa Scuola universitaria professionale della Svizzera Italiana (SUPSI), mette a concorso una posizione di\n\n## Assistente per il Master of Science in Business Administration\ncon Major in Innovation Management presso il\n\n## Dipartimento economia aziendale, sanità e sociale (DEASS)\ncon sede a Manno.\nGrado di occupazione: 100%. Entrata in funzione:\n\n## marzo 2027\no data da convenire.\n\n## Ambito e scopo della posizione\nNell’arco dei tre anni di attività presso il Master in Business Administration, l’assistente affianca il Responsabile del Corso di Laurea nella gestione e nello sviluppo delle attività del Master e accompagna le studentesse e gli studenti durante il loro percorso di studi.\nLa funzione costituisce al contempo un percorso di formazione e sviluppo professionale on the job, che permette di acquisire e consolidare competenze nell’ambito della gestione accademica, della didattica, della comunicazione e del coordinamento di progetti e stakeholder.\nLe attività e le responsabilità specifiche saranno progressivamente definite e sviluppate anche in funzione delle competenze, degli interessi e del potenziale professionale della persona selezionata, nel rispetto delle esigenze del Master e degli obiettivi formativi della funzione.\n\n## Responsabilità e attività\nLa persona selezionata contribuirà alle attività didattiche, organizzative e di sviluppo del Master e, in particolare, potrà essere coinvolta nelle seguenti attività:\n- supporto al Responsabile del Corso di Laurea nella gestione operativa e nello sviluppo del Master;\n- gestione e accompagnamento delle studentesse e degli studenti, fungendo da primo punto di contatto e facilitando l’orientamento delle richieste verso i diversi referenti;\n- supporto ai responsabili di modulo e ai docenti interni ed esterni nella preparazione e nell’organizzazione delle attività formative;\n- coordinamento operativo con il segretariato e con i diversi servizi e interlocutori interni alla SUPSI;\n- supporto alla gestione delle relazioni con aziende e organizzazioni partner, in particolare nell’ambito di tesi, progetti applicati e altre attività formative svolte in collaborazione con il territorio;\n- collaborazione alla preparazione di accordi, documentazione, rapporti e materiali relativi alle attività del Master;\n- supporto alle attività di comunicazione e promozione del Master, con particolare riferimento ai canali digitali e social media e al coinvolgimento della comunità studentesca;\n- collaborazione a progetti speciali e alle iniziative di miglioramento continuo e sviluppo del corso di laurea;\n- supporto allo sviluppo di iniziative di internazionalizzazione, quali mobilità brevi, collaborazioni e altre opportunità formative internazionali;\n- supporto alla gestione di elective, moduli speciali e altre attività che caratterizzano l’offerta formativa flessibile del Master;\n- collaborazione alle iniziative legate all’impiego delle tecnologie digitali e dell’intelligenza artificiale generativa nella didattica e nell’organizzazione delle attività formative.\n\nParallelamente all’attività professionale, la persona selezionata sarà tenuta a seguire un percorso di formazione da concordare (idealmente un Master consecutive), coerente con il proprio sviluppo professionale e compatibile con gli impegni della funzione.\n\n## Requisiti\n- La persona selezionata possiede un Bachelor of Science in Economia aziendale o un titolo universitario equivalente o affine. Il titolo deve essere stato conseguito al massimo da tre anni.\n- È interessata a sviluppare ulteriormente il proprio profilo professionale attraverso un percorso che combina esperienza lavorativa e formazione e dimostra interesse per il mondo della formazione universitaria, dell’innovazione e della gestione di progetti.\n- È disponibile a lavorare con orari flessibili e ad assumere mansioni diversificate, adattandosi alle differenti esigenze del Master.\n\n## Competenze trasversali\n: atteggiamento proattivo e orientamento al miglioramento continuo; spiccate capacità comunicative, relazionali e organizzative; predisposizione al lavoro in team e alla collaborazione con interlocutori differenti; capacità di lavorare in modo autonomo, gestire priorità e assumersi progressivamente responsabilità.\n\n## Competenze digitali\n: buone conoscenze degli strumenti informatici e delle tecnologie digitali. È richiesta dimestichezza nell’utilizzo dei principali strumenti di intelligenza artificiale generativa e interesse ad approfondirne le applicazioni in ambito formativo e organizzativo.\n\n## Competenze linguistiche\n: ottima conoscenza della lingua italiana; conoscenza dell’inglese e di una seconda lingua nazionale, entrambe almeno a livello B2.\nCostituiscono elementi di interesse esperienze maturate durante gli studi o in precedenti attività professionali nell’ambito della comunicazione digitale, della gestione di progetti, delle relazioni con aziende e stakeholder, delle esperienze internazionali o dell’organizzazione di attività formative.\n\n## La SUPSI offre\n- Un ambiente di lavoro dinamico e in continua evoluzione.\n- Un percorso di sviluppo professionale della durata di tre anni, caratterizzato dall’acquisizione progressiva di competenze e responsabilità.\n- Opportunità di sviluppo delle proprie competenze scientifiche, didattiche, organizzative e professionali.\n- Inserimento all’interno di un team di lavoro a carattere partecipativo e collaborazione con docenti, professionisti, aziende e organizzazioni del territorio.\n- Possibilità di partecipare a eventi, conferenze, giornate di studio e altre iniziative relative agli ambiti di attività del Master.\n- Sgravio sulla percentuale di occupazione per proseguire la propria formazione, in particolare attraverso un percorso di Master compatibile con l’attività professionale o attraverso altri progetti formativi da concordare.\n- Contratto di lavoro a tempo determinato della durata di tre anni.\n\n## Candidatura\nSaranno prese in considerazione unicamente le candidature inoltrate entro il\n\n## 17 gennaio 2027\ntramite il formulario di candidatura dedicato.\nLe candidature incomplete, inviate ad altri indirizzi o oltre il termine stabilito, non saranno considerate. Al momento della candidatura online è richiesto l’invio di lettera di presentazione/motivazione, Curriculum Vitae, diplomi, certificati e attestati di impiego. Eventuale documentazione aggiuntiva (casellario giudiziale, copia di un documento di identità) potrà essere richiesta successivamente.\nInformazioni supplementari possono essere richieste a:\ndeass.risorseumane@supsi.ch\n\n## Il nostro impegno\nLa SUPSI crede che il futuro nasca dalla valorizzazione di prospettive diverse, esperienze uniche e da una cultura equa, inclusiva e rispettosa delle diversità.",
-        "en": "# Master in Business Administration\n\nThe Professional University School of Italian Switzerland (SUPSI), contests a position of\n\n## Assistant to the Master of Science in Business Administration\nwith Major in Innovation Management at\n\n## Department of Business, Health and Social Economy (DEASS)\nbased in Manno.\nDegree of employment: 100%. Entry into operation:\n\n## March 2027\nor date to be agreed.\n\n## Scope and purpose of position\nDuring the three years of activity at the Master in Business Administration, the assistant joins the Head of the Bachelor in the management and development of the Master’s activities and accompanies students and students during their course of studies.\nThe function is at the same time a path of training and professional development on the job, which allows to acquire and consolidate skills in the field of academic management, teaching, communication and coordination of projects and stakeholders.\nSpecific activities and responsibilities will be progressively defined and developed also according to the skills, interests and professional potential of the selected person, in compliance with the needs of the Master and the training objectives of the function.\n\n## Responsibility and activity\nThe selected person will contribute to the teaching, organizational and development activities of the Master and, in particular, may be involved in the following activities:\n- support to the Head of the Degree Course in Operational Management and Development of the Master;\n- management and accompaniment of students and students, acting as the first point of contact and facilitating the orientation of requests to the different referents;\n- support for module managers and internal and external teachers in the preparation and organization of training activities;\n- operational coordination with the Secretariat and with the various services and interlocutors within the SUPSI;\n- support for the management of relations with partner companies and organizations, in particular in the field of thesis, applied projects and other training activities carried out in collaboration with the territory;\n- collaboration with the preparation of agreements, documentation, reports and materials relating to the Master's activities;\n- support for the communication and promotion of the Master, with particular reference to digital and social media channels and the involvement of the student community;\n- collaboration with special projects and initiatives of continuous improvement and development of the degree program;\n- support for the development of internationalisation initiatives, such as short mobility, collaborations and other international training opportunities;\n- support for the management of electives, special modules and other activities that characterize the flexible training offer of the Master;\n- collaboration with initiatives related to the use of digital technologies and artificial intelligence generated in teaching and organizing training activities.\n\nIn parallel to professional activity, the selected person will be required to follow a training path to be agreed (ideally a consecutive Master), consistent with his professional development and compatible with the commitments of the function.\n\n## Requirements\n- The selected person has a Bachelor of Science in Business Economics or an equivalent or affine university degree. The title must have been achieved for three years.\n- She is interested in further developing her professional profile through a path that combines work experience and training and demonstrates interest in the world of university education, innovation and project management.\n- It is available to work with flexible hours and to take different tasks, adapting to the different needs of the Master.\n\n## Transversal skills\n: proactive attitude and orientation to continuous improvement; strong communication, relational and organizational skills; predisposition to teamwork and collaboration with different interlocutors; ability to work autonomously, manage priorities and assume responsibility progressively.\n\n## Digital skills\n: good knowledge of computer tools and digital technologies. It is necessary to familiarize yourself with the use of the main artificial intelligence tools and interest in deepening the applications in the educational and organizational field.\n\n## Language skills\n: excellent knowledge of the Italian language; knowledge of English and a second national language, both at least B2 level.\nThey constitute elements of interest experiences gained during studies or in previous professional activities in the context of digital communication, project management, relationships with companies and stakeholders, international experiences or organization of training activities.\n\n## SUPSI offers\n- A dynamic and constantly changing working environment.\n- A three-year professional development path, characterized by the progressive acquisition of skills and responsibilities.\n- Opportunities for the development of their scientific, educational, organizational and professional skills.\n- Within a participatory work team and collaboration with teachers, professionals, companies and local organizations.\n- Possibility to participate in events, conferences, study days and other initiatives related to the fields of activity of the Master.\n- Exploring the percentage of employment to continue its training, in particular through a Master course compatible with professional activity or through other training projects to be agreed.\n- Fixed-time work contract for three years.\n\n## Application\nOnly applications submitted by the Commission will be considered\n\n## 17 January 2027\nthrough the application form.\nIncomplete applications, sent to other addresses or beyond the agreed deadline, will not be considered. At the time of the online application is required to send a letter of presentation/motivation, Curriculum Vitae, diplomas, certificates and certificates of employment. Additional documentation (judicial casebook, copy of an identity document) may be requested later.\nAdditional information may be requested to:\ndeass.risorseumane@supsi.ch\n\n## Our commitment\nSUPSI believes that the future stems from the valorisation of different perspectives, unique experiences and from a fair, inclusive and respectful culture of diversity.",
-        "de": "# Master in Business Administration\n\nDie Professional University School of Italian Switzerland (SUPSI) bestreitet eine Position von\n\n## Assistent des Master of Science in Business Administration\nmit Major in Innovationsmanagement bei\n\n## Abteilung für Wirtschaft, Gesundheit und Sozialwirtschaft (DEASS)\nSitz in Manno.\nBeschäftigungsgrad: 100%. Inbetriebnahme:\n\n## März 2027\noder Datum vereinbart werden.\n\n## Anwendungsbereich und Zweck der Position\nWährend der dreijährigen Tätigkeit am Master in Business Administration schließt sich der Assistent dem Bachelor-Leiter in der Leitung und Entwicklung der Masteraktivitäten an und begleitet Studierende und Studierende während ihres Studiums.\nDie Funktion ist gleichzeitig ein Weg der Ausbildung und beruflichen Entwicklung am Arbeitsplatz, der es ermöglicht, Fähigkeiten im Bereich des akademischen Managements, der Lehre, der Kommunikation und der Koordination von Projekten und Stakeholdern zu erwerben und zu festigen.\nSpezifische Tätigkeiten und Verantwortlichkeiten werden schrittweise definiert und auch entsprechend den Fähigkeiten, Interessen und dem beruflichen Potenzial der ausgewählten Person in Übereinstimmung mit den Bedürfnissen des Masters und den Ausbildungszielen der Funktion entwickelt.\n\n## Verantwortung und Tätigkeit\nDie ausgewählte Person wird zu den Lehr-, Organisations- und Entwicklungsaktivitäten des Masters beitragen und insbesondere an folgenden Aktivitäten beteiligt sein:\n- Unterstützung des Leiters des Studiengangs Betriebsführung und -entwicklung des Masters;\n- Leitung und Begleitung von Studierenden und Studierenden als erste Anlaufstelle und Erleichterung der Orientierung der Anfragen an die verschiedenen Referenten;\n- Unterstützung von Modulmanagern und internen und externen Lehrern bei der Vorbereitung und Organisation von Schulungsmaßnahmen;\n- die operative Koordinierung mit dem Sekretariat und mit den verschiedenen Dienststellen und Gesprächspartnern innerhalb der SUPSI;\n- Unterstützung der Verwaltung der Beziehungen zu Partnerunternehmen und -organisationen, insbesondere im Bereich der Abschlussarbeit, der angewandten Projekte und anderer Schulungsmaßnahmen, die in Zusammenarbeit mit dem Gebiet durchgeführt werden;\n- Zusammenarbeit bei der Vorbereitung von Vereinbarungen, Dokumentationen, Berichten und Materialien im Zusammenhang mit den Tätigkeiten des Masters;\n- Unterstützung der Kommunikation und Förderung des Masters, insbesondere in Bezug auf digitale und soziale Medienkanäle und die Einbeziehung der Studentengemeinschaft;\n- Zusammenarbeit mit speziellen Projekten und Initiativen der kontinuierlichen Verbesserung und Entwicklung des Studiengangs;\n- Unterstützung der Entwicklung von Internationalisierungsinitiativen wie Kurzmobilität, Kooperationen und andere internationale Ausbildungsmöglichkeiten;\n- Unterstützung des Managements von Wahlfächern, speziellen Modulen und anderen Aktivitäten, die das flexible Ausbildungsangebot des Masters auszeichnen;\n- Zusammenarbeit mit Initiativen im Zusammenhang mit der Nutzung digitaler Technologien und künstlicher Intelligenz, die bei der Lehre und Organisation von Schulungsmaßnahmen entstehen.\n\nParallel zur beruflichen Tätigkeit muss die ausgewählte Person einen zu vereinbarenden Ausbildungsweg (idealerweise einen aufeinanderfolgenden Master) verfolgen, der mit seiner beruflichen Entwicklung vereinbar und mit den Verpflichtungen der Funktion vereinbar ist.\n\n## Anforderungen\n- Die ausgewählte Person hat einen Bachelor of Science in Betriebswirtschaft oder einen gleichwertigen oder affinen Hochschulabschluss. Der Titel muss für drei Jahre erreicht worden sein.\n- Sie interessiert sich für die Weiterentwicklung ihres beruflichen Profils durch einen Weg, der Berufserfahrung und Ausbildung kombiniert und Interesse an der Welt der universitären Bildung, Innovation und Projektmanagement zeigt.\n- Es steht zur Verfügung, um mit flexiblen Arbeitszeiten zu arbeiten und verschiedene Aufgaben zu übernehmen und sich an die unterschiedlichen Bedürfnisse des Meisters anzupassen.\n\n## Querschnittskompetenzen\n: proaktive Einstellung und Orientierung auf kontinuierliche Verbesserung; starke Kommunikation, relationale und organisatorische Fähigkeiten; Veranlagung für Teamarbeit und Zusammenarbeit mit verschiedenen Gesprächspartnern; Fähigkeit, autonom zu arbeiten, Prioritäten zu verwalten und schrittweise Verantwortung zu übernehmen.\n\n## Digitale Fähigkeiten\nGute Kenntnisse der Computer-Tools und digitale Technologien. Es ist notwendig, sich mit dem Einsatz der wichtigsten Werkzeuge der künstlichen Intelligenz vertraut zu machen und Interesse an der Vertiefung der Anwendungen im Bildungs- und Organisationsbereich.\n\n## Sprachkenntnisse\n: ausgezeichnete Kenntnisse der italienischen Sprache; Englischkenntnisse und eine zweite Landessprache, beide mindestens B2-Niveau.\nSie stellen Elemente von Interessenerfahrungen dar, die während des Studiums oder in früheren beruflichen Tätigkeiten im Rahmen der digitalen Kommunikation, des Projektmanagements, der Beziehungen zu Unternehmen und Stakeholdern, internationaler Erfahrungen oder der Organisation von Ausbildungsaktivitäten gesammelt wurden.\n\n## SUPSI Angebote\n- Ein dynamisches und sich ständig veränderndes Arbeitsumfeld.\n- Ein dreijähriger beruflicher Entwicklungsweg, der sich durch den schrittweisen Erwerb von Fähigkeiten und Verantwortlichkeiten auszeichnet.\n- Möglichkeiten für die Entwicklung ihrer wissenschaftlichen, pädagogischen, organisatorischen und beruflichen Fähigkeiten.\n- In einem partizipativen Arbeitsteam und in Zusammenarbeit mit Lehrern, Fachleuten, Unternehmen und lokalen Organisationen.\n- Möglichkeit, an Veranstaltungen, Konferenzen, Studientagen und anderen Initiativen im Zusammenhang mit den Tätigkeitsfeldern des Masters teilzunehmen.\n- Ermittlung des Prozentsatzes der Beschäftigung für die Fortsetzung der Ausbildung, insbesondere durch einen mit der beruflichen Tätigkeit vereinbaren Masterstudiengang oder durch andere zu vereinbarende Ausbildungsprojekte.\n- Befristeter Arbeitsvertrag für drei Jahre.\n\n## Antragstellung\nNur Anträge der Kommission werden berücksichtigt\n\n## 17. Januar 2027\ndurch das Antragsformular.\nUnvollständige Anträge, die an andere Adressen oder über die vereinbarte Frist hinaus gesendet werden, werden nicht berücksichtigt. Zum Zeitpunkt der Online-Bewerbung ist erforderlich, ein Präsentationsschreiben / Motivation, Curriculum Vitae, Diplome, Zertifikate und Arbeitsbescheinigungen zu senden. Zusätzliche Unterlagen (juristisches Fallbuch, Kopie eines Ausweisdokuments) können später angefordert werden.\nZusätzliche Informationen können angefordert werden, um\ndeass.risorseumane@supsi.ch\n\n## Unser Engagement\nSUPSI glaubt, dass die Zukunft aus der Aufwertung verschiedener Perspektiven, einzigartiger Erfahrungen und einer fairen, integrativen und respektvollen Kultur der Vielfalt resultiert.",
-        "fr": "# Maîtrise en administration des affaires\n\nL'Ecole Universitaire Professionnelle de Suisse Italienne (SUPSI), conteste une position de\n\n## Assistant de la maîtrise en administration des affaires\nen gestion de l'innovation\n\n## Département des affaires, de la santé et de l'économie sociale (DEASS)\nbasé à Manno.\nDegré d'emploi: 100%. Entrée en vigueur:\n\n## Mars 2027\nou date à convenir.\n\n## Portée et objet de la position\nAu cours des trois années d'activité à la maîtrise en administration des affaires, l'assistant rejoint le Chef du Bachelor dans la gestion et le développement des activités de la maîtrise et accompagne les étudiants et les étudiants au cours de leurs études.\nLa fonction est en même temps un parcours de formation et de perfectionnement professionnel sur le tas, qui permet d'acquérir et de consolider des compétences dans le domaine de la gestion académique, de l'enseignement, de la communication et de la coordination des projets et des parties prenantes.\nDes activités et des responsabilités spécifiques seront progressivement définies et développées également en fonction des compétences, des intérêts et du potentiel professionnel de la personne sélectionnée, conformément aux besoins du Master et aux objectifs de formation de la fonction.\n\n## Responsabilité et activité\nLa personne choisie contribuera aux activités d'enseignement, d'organisation et de développement du Maître et, en particulier, pourra participer aux activités suivantes:\n- soutien au chef du cours de maîtrise en gestion opérationnelle et développement du Master;\n- la gestion et l'accompagnement des étudiants et des étudiants, agissant comme premier point de contact et facilitant l'orientation des demandes aux différents référents;\n- soutien aux gestionnaires de modules et aux enseignants internes et externes dans la préparation et l'organisation des activités de formation;\n- la coordination opérationnelle avec le Secrétariat et les différents services et interlocuteurs au sein du SUPSI;\n- soutien à la gestion des relations avec les entreprises et organisations partenaires, notamment dans le domaine de la thèse, des projets appliqués et d'autres activités de formation menées en collaboration avec le territoire;\n- collaboration avec la préparation d'ententes, de documents, de rapports et de documents relatifs aux activités de la maîtrise;\n- le soutien à la communication et à la promotion du Master, notamment en ce qui concerne les médias numériques et sociaux et la participation de la communauté étudiante;\n- collaboration avec des projets spéciaux et des initiatives d'amélioration continue et d'élaboration du programme de diplômes;\n- soutien au développement d'initiatives d'internationalisation, telles que la mobilité courte, les collaborations et d'autres possibilités de formation internationale;\n- soutien à la gestion des choix, modules spéciaux et autres activités qui caractérisent l'offre de formation flexible du Maître;\n- collaboration avec des initiatives liées à l'utilisation des technologies numériques et de l'intelligence artificielle générées dans l'enseignement et l'organisation d'activités de formation.\n\nParallèlement à l'activité professionnelle, la personne sélectionnée devra suivre un parcours de formation à convenir (idéalement un Master consécutif), conforme à son perfectionnement professionnel et compatible avec les engagements de la fonction.\n\n## Exigences\n- La personne sélectionnée possède un baccalauréat en économie des affaires ou un diplôme universitaire équivalent ou d'affine. Le titre doit avoir été atteint pendant trois ans.\n- Elle souhaite développer davantage son profil professionnel grâce à un parcours qui combine expérience professionnelle et formation et démontre son intérêt pour le monde de l'enseignement universitaire, de l'innovation et de la gestion de projets.\n- Il est disponible pour travailler avec des heures flexibles et prendre différentes tâches, en s'adaptant aux différents besoins du Maître.\n\n## Compétences transversales\n: attitude proactive et orientation vers l'amélioration continue; communication forte, compétences relationnelles et organisationnelles; prédisposition au travail d'équipe et à la collaboration avec différents interlocuteurs; capacité de travailler de manière autonome, de gérer les priorités et d'assumer progressivement les responsabilités.\n\n## Compétences numériques\n: bonne connaissance des outils informatiques et des technologies numériques. Il est nécessaire de se familiariser avec l'utilisation des principaux outils d'intelligence artificielle et l'intérêt à approfondir les applications dans le domaine éducatif et organisationnel.\n\n## Compétences linguistiques\n: excellente connaissance de la langue italienne ; connaissance de l'anglais et d'une deuxième langue nationale, au moins au niveau B2.\nIls constituent des éléments d'expérience d'intérêt acquise au cours d'études ou d'activités professionnelles antérieures dans le contexte de la communication numérique, de la gestion de projets, des relations avec les entreprises et les parties prenantes, des expériences internationales ou de l'organisation d'activités de formation.\n\n## Offres SUPSI\n- Un environnement de travail dynamique et en constante évolution.\n- Un parcours de perfectionnement professionnel de trois ans, caractérisé par l'acquisition progressive de compétences et de responsabilités.\n- Possibilités de développer leurs compétences scientifiques, éducatives, organisationnelles et professionnelles.\n- Au sein d'une équipe de travail participative et en collaboration avec des enseignants, des professionnels, des entreprises et des organisations locales.\n- Possibilité de participer à des événements, conférences, journées d'étude et autres initiatives liées aux domaines d'activité du Maître.\n- Explorer le pourcentage d'emplois pour poursuivre sa formation, notamment par un master compatible avec l'activité professionnelle ou par d'autres projets de formation à convenir.\n- Contrat de travail à temps fixe pour trois ans.\n\n## Demande\nSeules les demandes soumises par le Conseil seront examinées.\n\n## 17 janvier 2027\npar le formulaire de demande.\nLes demandes incomplètes, envoyées à d'autres adresses ou au-delà de la date limite convenue, ne seront pas prises en considération. Au moment de la demande en ligne, il faut envoyer une lettre de présentation/motivation, Curriculum Vitae, diplômes, certificats et certificats d'emploi. Des documents supplémentaires (dossier judiciaire, copie d'un document d'identité) peuvent être demandés ultérieurement.\nDes renseignements supplémentaires peuvent être demandés à:\nDeass.risorseumane@supsi.ch\n\n## Notre engagement\nLa SUPSI estime que l'avenir découle de la valorisation de différentes perspectives, d'expériences uniques et d'une culture équitable, inclusive et respectueuse de la diversité."
-      },
-      "slugByLocale": {
-        "it": "assistente-per-il-master-in-business-administration-supsi-dti-manno",
-        "en": "assistente-per-il-master-in-business-administration-supsi-dti-manno",
-        "de": "assistente-per-il-master-in-business-administration-supsi-dti-manno",
-        "fr": "maitrise-en-administration-des-affaires-supsi-dti-manno"
-      },
-      "requirementsByLocale": {
-        "it": [
-          "La persona selezionata possiede un Bachelor of Science in Economia aziendale o un titolo universitario equivalente o affine. Il titolo deve essere stato conseguito al massimo da tre anni.",
-          "È interessata a sviluppare ulteriormente il proprio profilo professionale attraverso un percorso che combina esperienza lavorativa e formazione e dimostra interesse per il mondo della formazione universitaria, dell’innovazione e della gestione di progetti.",
-          "È disponibile a lavorare con orari flessibili e ad assumere mansioni diversificate, adattandosi alle differenti esigenze del Master."
-        ],
-        "en": [
-          "La persona selezionata possiede un Bachelor of Science in Economia aziendale o un titolo universitario equivalente o affine. Il titolo deve essere stato conseguito al massimo da tre anni.",
-          "È interessata a sviluppare ulteriormente il proprio profilo professionale attraverso un percorso che combina esperienza lavorativa e formazione e dimostra interesse per il mondo della formazione universitaria, dell’innovazione e della gestione di progetti.",
-          "È disponibile a lavorare con orari flessibili e ad assumere mansioni diversificate, adattandosi alle differenti esigenze del Master."
-        ],
-        "de": [
-          "La persona selezionata possiede un Bachelor of Science in Economia aziendale o un titolo universitario equivalente o affine. Il titolo deve essere stato conseguito al massimo da tre anni.",
-          "È interessata a sviluppare ulteriormente il proprio profilo professionale attraverso un percorso che combina esperienza lavorativa e formazione e dimostra interesse per il mondo della formazione universitaria, dell’innovazione e della gestione di progetti.",
-          "È disponibile a lavorare con orari flessibili e ad assumere mansioni diversificate, adattandosi alle differenti esigenze del Master."
-        ],
-        "fr": [
-          "La persona selezionata possiede un Bachelor of Science in Economia aziendale o un titolo universitario equivalente o affine. Il titolo deve essere stato conseguito al massimo da tre anni.",
-          "È interessata a sviluppare ulteriormente il proprio profilo professionale attraverso un percorso che combina esperienza lavorativa e formazione e dimostra interesse per il mondo della formazione universitaria, dell’innovazione e della gestione di progetti.",
-          "È disponibile a lavorare con orari flessibili e ad assumere mansioni diversificate, adattandosi alle differenti esigenze del Master."
-        ]
-      },
-      "country": "CH",
-      "previousSlugsByLocale": {
-        "it": [
-          "assistente-per-il-master-in-business-administration-supsi-manno-l4s84y",
-          "assistente-per-il-master-in-business-administration-supsi-manno"
-        ],
-        "en": [
-          "assistente-per-il-master-in-business-administration-supsi-manno-l4s84y"
-        ],
-        "de": [
-          "assistente-per-il-master-in-business-administration-supsi-manno-l4s84y"
-        ],
-        "fr": [
-          "assistente-per-il-master-in-business-administration-supsi-manno-l4s84y",
-          "assistente-per-il-master-in-business-administration-supsi-dti-manno"
-        ]
-      },
-      "previousSlugs": [
-        "assistente-per-il-master-in-business-administration-supsi-manno-l4s84y",
-        "assistente-per-il-master-in-business-administration-supsi-manno",
-        "assistente-per-il-master-in-business-administration-supsi-dti-manno"
-      ],
-      "sourceLang": "it",
-      "salaryMin": 85500,
-      "salaryMax": 150000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85500,
-          "maxValue": 150000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Via Cantonale 2C",
-      "postalCode": "6928",
-      "addressLocality": "Manno",
-      "addressRegion": "TI",
-      "employmentType": "FULL_TIME",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-05T14:28:09.920Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T01:34:17.697Z"
+      "experienceLevel": "mid"
     }
   ]
 }

@@ -870,14 +870,17 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-22T09:39:14.445Z",
     "previousSlugs": [
-      "valet-100-w-m-i-buergenstock-hotels-obburgen"
+      "valet-100-w-m-i-buergenstock-hotels-obburgen",
+      "valet-100-f-m-i-burgenstock-hotels-ag-obburgen"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "valet-100-w-m-i-buergenstock-hotels-obburgen"
+        "valet-100-w-m-i-buergenstock-hotels-obburgen",
+        "valet-100-f-m-i-burgenstock-hotels-ag-obburgen"
       ],
       "en": [
-        "valet-100-w-m-i-buergenstock-hotels-obburgen"
+        "valet-100-w-m-i-buergenstock-hotels-obburgen",
+        "valet-100-w-m-i-burgenstock-hotels-ag-obburgen"
       ],
       "fr": [
         "valet-100-w-m-i-buergenstock-hotels-obburgen"
@@ -890,7 +893,15 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://recruitingapp-2850.umantis.com/vacancies/615/description/1",
-    "firstSeenAt": "2026-06-01T13:52:37.643Z"
+    "firstSeenAt": "2026-06-01T13:52:37.643Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "valet-100-f-m-i-burgenstock-hotels-ag-obburgen": "NW"
+      },
+      "en": {
+        "valet-100-w-m-i-burgenstock-hotels-ag-obburgen": "NW"
+      }
+    }
   },
   {
     "id": "buergenstock-hotels-435c41c727f9",
@@ -7072,7 +7083,9 @@
       "floor-vorgesetzter-100-w-m-i-burgenstock-hotels-ag-obburgen",
       "housekeeping-floor-supervisore-100-w-m-d-burgenstock-hotels-ag-obburgen",
       "housekeeping-floor-superviseur-100-w-m-d-burgenstock-hotels-ag-obburgen",
-      "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen-2970f0df"
+      "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen-2970f0df",
+      "f-b-superviseur-100-w-m-i-burgenstock-hotels-ag-obburgen",
+      "f-b-superviseur-100-w-m-i-burgenstock-hotels-ag-obburgen-42b6239b"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -9699,7 +9712,11 @@
         "floristin-w-m-i-buergenstock-hotels-obburgen-8611287d": "NW",
         "fleuriste-f-m-i-burgenstock-hotels-ag-obburgen-92a93e66": "NW"
       }
-    }
+    },
+    "previousSlugs": [
+      "fiorista-f-m-i-burgenstock-hotels-ag-obburgen-c1c020b0",
+      "fiorista-f-m-i-burgenstock-hotels-ag-obburgen"
+    ]
   },
   {
     "slug": "chef-de-partie-im-burgenstock-resort-100-w-m-i-buergenstock-hotels-obburgen",
@@ -10564,7 +10581,8 @@
       "spa-wellness-attendant-100-w-m-i-buergenstock-hotels-obburgen-f55162b0",
       "spa-wellness-attendant-100-w-m-i-buergenstock-hotels-obburgen-3d0edf10",
       "spa-wellness-attendant-100-w-m-i-buergenstock-hotels-obburgen-e02d188d",
-      "centro-benessere-100-f-m-i-burgenstock-hotels-ag-obburgen-c764b599"
+      "centro-benessere-100-f-m-i-burgenstock-hotels-ag-obburgen-c764b599",
+      "centro-benessere-100-f-m-i-burgenstock-hotels-ag-obburgen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -11570,7 +11588,10 @@
       "fr": {
         "spa-service-agent-w-m-i-100-buergenstock-hotels-obburgen": "NW"
       }
-    }
+    },
+    "previousSlugs": [
+      "spa-service-agent-w-m-i-100-buergenstock-hotels-obburgen"
+    ]
   },
   {
     "slug": "spa-service-agent-w-m-i-100-buergenstock-hotels-obburgen-5a1b1fcf",

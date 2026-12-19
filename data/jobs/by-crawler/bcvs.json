@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bcvs",
-  "assembledAt": "2026-12-19T01:44:10.009Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T21:44:14.546Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "bcvs-9887e8d5b2a3",
@@ -10,7 +10,7 @@
         "it": "gestionnaire-back-office-credits-banque-cantonale-du-valais-sion",
         "en": "gestionnaire-back-office-credits-bcvs-sion",
         "de": "gestionnaire-back-office-credits-bcvs-sion",
-        "fr": "gestionnaire-back-office-credits-banque-cantonale-du-valais-sion"
+        "fr": "gestionnaire-back-office-credits-bcvs-sion"
       },
       "company": "Banque Cantonale du Valais",
       "companyKey": "bcvs",
@@ -34,12 +34,12 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/gestionnaire-back-office-credits-2513",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:43:48.787Z",
+      "crawledAt": "2026-12-19T21:42:58.567Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "finance",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -69,7 +69,7 @@
       },
       "previousSlugsByLocale": {
         "fr": [
-          "gestionnaire-back-office-credits-bcvs-sion"
+          "gestionnaire-back-office-credits-banque-cantonale-du-valais-sion"
         ],
         "it": [
           "gestionnaire-back-office-credits-bcvs-sion",
@@ -78,19 +78,20 @@
       },
       "previousSlugs": [
         "gestionnaire-back-office-credits-bcvs-sion",
-        "back-office-manager-credits-banque-cantonale-du-valais-sion"
+        "back-office-manager-credits-banque-cantonale-du-valais-sion",
+        "gestionnaire-back-office-credits-banque-cantonale-du-valais-sion"
       ],
       "firstSeenAt": "2026-04-13T10:04:10.904Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 174500,
+      "salaryMax": 306000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 174500,
+          "maxValue": 306000,
           "unitText": "YEAR"
         }
       },
@@ -108,7 +109,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T01:43:48.787Z",
+      "validThrough": "2027-01-18T21:42:58.567Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -142,12 +143,12 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/expert-ia-2693",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:43:48.394Z",
+      "crawledAt": "2026-12-19T21:42:58.184Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -182,16 +183,16 @@
         ]
       },
       "firstSeenAt": "2026-10-02T09:30:19.972Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 63000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 63000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -209,7 +210,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T01:43:48.394Z",
+      "validThrough": "2027-01-18T21:42:58.184Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -243,12 +244,12 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/conseiller-ere-clientele-des-prives-individuelle-2671",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:43:48.002Z",
+      "crawledAt": "2026-12-19T21:42:57.801Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "finance",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -293,16 +294,16 @@
         ]
       },
       "firstSeenAt": "2026-10-15T09:30:54.893Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 104500,
+      "salaryMax": 183500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 104500,
+          "maxValue": 183500,
           "unitText": "YEAR"
         }
       },
@@ -320,7 +321,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T01:43:48.002Z",
+      "validThrough": "2027-01-18T21:42:57.801Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -354,12 +355,12 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/specialiste-tresorerie-devises-1-2732",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:43:47.594Z",
+      "crawledAt": "2026-12-19T21:42:57.417Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "finance",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -399,16 +400,16 @@
         ]
       },
       "firstSeenAt": "2026-11-02T21:52:44.369Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 104500,
+      "salaryMax": 183500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 104500,
+          "maxValue": 183500,
           "unitText": "YEAR"
         }
       },
@@ -426,7 +427,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T01:43:47.594Z",
+      "validThrough": "2027-02-01T21:42:57.417Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -460,7 +461,7 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/gerant-e-dimmeubles-2743",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:43:47.188Z",
+      "crawledAt": "2026-12-19T21:42:57.025Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -539,7 +540,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-12T01:43:47.188Z",
+      "validThrough": "2027-02-11T21:42:57.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -573,12 +574,12 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/responsable-data-ia-2691",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:43:46.775Z",
+      "crawledAt": "2026-12-19T21:42:56.634Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "tech",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "senior",
@@ -611,16 +612,16 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:29:52.591Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 97500,
+      "salaryMax": 165500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 97500,
+          "maxValue": 165500,
           "unitText": "YEAR"
         }
       },
@@ -638,7 +639,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T01:43:46.775Z",
+      "validThrough": "2027-01-18T21:42:56.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -672,7 +673,7 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/chef-fe-de-projets-it-business-analyste-2752",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:43:46.377Z",
+      "crawledAt": "2026-12-19T21:42:56.251Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -743,7 +744,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T01:43:46.377Z",
+      "validThrough": "2027-01-18T21:42:56.251Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -752,7 +753,7 @@
       "slugByLocale": {
         "it": "consulente-per-clienti-privati-banque-cantonale-du-valais-visp",
         "en": "private-customer-advisor-banque-cantonale-du-valais-visp",
-        "de": "privatkundenberater-in-bcvs-visp",
+        "de": "privatkundenberater-in-banque-cantonale-du-valais-visp",
         "fr": "conseiller-ere-clientele-privee-banque-cantonale-du-valais-visp"
       },
       "company": "Banque Cantonale du Valais",
@@ -777,12 +778,12 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/privatkundenberater-in-2762",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:43:45.983Z",
+      "crawledAt": "2026-12-19T21:42:55.867Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "finance",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -809,30 +810,30 @@
           "privatkundenberater-in-banque-cantonale-du-valais-visp"
         ],
         "de": [
-          "privatkundenberater-in-banque-cantonale-du-valais-visp"
+          "privatkundenberater-in-bcvs-visp"
         ],
         "fr": [
           "privatkundenberater-in-banque-cantonale-du-valais-visp"
         ]
       },
       "firstSeenAt": "2026-11-27T21:34:59.227Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 104500,
+      "salaryMax": 183500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 104500,
+          "maxValue": 183500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "3930",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T01:43:45.983Z",
+      "validThrough": "2027-02-25T21:42:55.867Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -842,7 +843,7 @@
         "it": "centro-commerciale-advisor-ere-clientele-banque-cantonale-du-valais-sion",
         "en": "conseiller-ere-clientele-sales-center-bcvs-sion",
         "de": "advisor-ere-clientele-verkaufszentrum-banque-cantonale-du-valais-sion",
-        "fr": "conseiller-ere-clientele-sales-center-bcvs-sion"
+        "fr": "conseiller-ere-clientele-sales-center-banque-cantonale-du-valais-sion"
       },
       "company": "Banque Cantonale du Valais",
       "companyKey": "bcvs",
@@ -866,7 +867,7 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/conseiller-ere-clientele-sales-center-2766",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:43:45.570Z",
+      "crawledAt": "2026-12-19T21:42:55.484Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -895,8 +896,7 @@
       ],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "conseiller-ere-clientele-sales-center-bcvs-sion",
-        "conseiller-ere-clientele-sales-center-banque-cantonale-du-valais-sion"
+        "conseiller-ere-clientele-sales-center-bcvs-sion"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -906,7 +906,7 @@
           "conseiller-ere-clientele-sales-center-bcvs-sion"
         ],
         "fr": [
-          "conseiller-ere-clientele-sales-center-banque-cantonale-du-valais-sion"
+          "conseiller-ere-clientele-sales-center-bcvs-sion"
         ]
       },
       "firstSeenAt": "2026-12-02T15:08:59.548Z",
@@ -937,7 +937,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T01:43:45.570Z",
+      "validThrough": "2027-03-02T21:42:55.484Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -947,7 +947,7 @@
         "it": "trader-trading-desk-banque-cantonale-du-valais-sion",
         "en": "trading-desk-trader-banque-cantonale-du-valais-sion",
         "de": "handler-in-trading-desk-banque-cantonale-du-valais-sion",
-        "fr": "negociant-e-trading-desk-bcvs-sion"
+        "fr": "negociant-e-trading-desk-banque-cantonale-du-valais-sion"
       },
       "company": "Banque Cantonale du Valais",
       "companyKey": "bcvs",
@@ -971,12 +971,12 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/negociant-e-trading-desk-2777",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:43:45.145Z",
+      "crawledAt": "2026-12-19T21:42:55.101Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "finance",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1004,6 +1004,9 @@
           "Vous avez d'excellentes capacités de communication et vous proposez des améliorations de manière constructive."
         ]
       },
+      "previousSlugs": [
+        "negociant-e-trading-desk-bcvs-sion"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "negociant-e-trading-desk-bcvs-sion"
@@ -1013,23 +1016,23 @@
         ],
         "de": [
           "negociant-e-trading-desk-bcvs-sion"
+        ],
+        "fr": [
+          "negociant-e-trading-desk-bcvs-sion"
         ]
       },
-      "previousSlugs": [
-        "negociant-e-trading-desk-bcvs-sion"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T02:38:22.771Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 104500,
+      "salaryMax": 183500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 104500,
+          "maxValue": 183500,
           "unitText": "YEAR"
         }
       },
@@ -1047,7 +1050,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T01:43:45.145Z",
+      "validThrough": "2027-03-18T21:42:55.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1057,7 +1060,7 @@
         "it": "responsabile-prodotti-banque-cantonale-du-valais-sion",
         "en": "finished-product-manager-banque-cantonale-du-valais-sion",
         "de": "produktmanager-banque-cantonale-du-valais-sion",
-        "fr": "responsable-produits-bcvs-sion"
+        "fr": "responsable-produits-banque-cantonale-du-valais-sion"
       },
       "company": "Banque Cantonale du Valais",
       "companyKey": "bcvs",
@@ -1081,12 +1084,12 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/responsable-produits-2779",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T01:43:44.734Z",
+      "crawledAt": "2026-12-19T21:42:54.716Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "finance",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "senior",
@@ -1105,6 +1108,9 @@
         "Vous coordonnerez les projets liés aux produits, suivrez leur performance et garantirez la conformité réglementaire, la qualité et la maîtrise des risques."
       ],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "responsable-produits-bcvs-sion"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "responsable-produits-bcvs-sion"
@@ -1114,23 +1120,23 @@
         ],
         "de": [
           "responsable-produits-bcvs-sion"
+        ],
+        "fr": [
+          "responsable-produits-bcvs-sion"
         ]
       },
-      "previousSlugs": [
-        "responsable-produits-bcvs-sion"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T02:38:22.379Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 174500,
+      "salaryMax": 306000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 174500,
+          "maxValue": 306000,
           "unitText": "YEAR"
         }
       },
@@ -1148,7 +1154,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T01:43:44.734Z",
+      "validThrough": "2027-03-18T21:42:54.716Z",
       "validThroughSource": "last-observed-window"
     }
   ]
