@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-19T13:23:00.159Z",
+  "updatedAt": "2026-12-19T13:23:57.555Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -607267,12 +607267,12 @@
     },
     "formacomm@lausanne": {
       "key": "formacomm@lausanne",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-23T04:10:33.386Z",
-      "updatedAt": "2026-12-18T13:19:00.755Z",
+      "updatedAt": "2026-12-19T13:23:57.448Z",
       "name": "formacomm Sàrl",
       "city": "Lausanne",
       "zip": "1003",
@@ -607668,7 +607668,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "22200",
-      "promotionBranch": "prospector/promote-2026-12-18"
+      "promotionBranch": "prospector/promote-2026-12-18",
+      "promotedAt": "2026-12-18T13:48:56Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2026-12-19T01:46:12.836Z",
+      "firstCrawlerJobCount": 1
     },
     "formafix@hittnau": {
       "key": "formafix@hittnau",
@@ -1306690,12 +1306696,12 @@
     },
     "provia-executive@spreitenbach": {
       "key": "provia-executive@spreitenbach",
-      "status": "awaiting_first_crawl",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-09-04T08:08:04.947Z",
-      "updatedAt": "2026-12-18T13:18:28.101Z",
+      "updatedAt": "2026-12-19T13:23:57.451Z",
       "name": "Provia Executive GmbH",
       "city": "Spreitenbach",
       "zip": "8957",
@@ -1307411,11 +1307417,11 @@
       "promotionPr": "22089",
       "promotionBranch": "prospector/promote-2026-12-17",
       "promotedAt": "2026-12-18T08:56:48Z",
-      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputStatus": "published",
       "firstCrawlerOutputAttention": false,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerOutputAt": "2026-12-19T00:11:10.785Z",
+      "firstCrawlerJobCount": 34
     },
     "provia-personal@spreitenbach": {
       "key": "provia-personal@spreitenbach",
@@ -2482041,12 +2482047,12 @@
     },
     "vicollective@zurich": {
       "key": "vicollective@zurich",
-      "status": "awaiting_first_crawl",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-08T14:38:14.473Z",
-      "updatedAt": "2026-12-18T13:18:28.101Z",
+      "updatedAt": "2026-12-19T13:23:57.451Z",
       "name": "ViCOLLECTIVE AG",
       "secoEmployerName": "ViCOLLECTIVE AG",
       "secoEmployerClassification": "direct",
@@ -2482385,11 +2482391,11 @@
       "promotionPr": "22089",
       "promotionBranch": "prospector/promote-2026-12-17",
       "promotedAt": "2026-12-18T08:56:48Z",
-      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputStatus": "published",
       "firstCrawlerOutputAttention": false,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerOutputAt": "2026-12-18T23:17:26.546Z",
+      "firstCrawlerJobCount": 2
     },
     "workmanagement@thalwil": {
       "key": "workmanagement@thalwil",
