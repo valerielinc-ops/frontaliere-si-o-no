@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 34,
+  "count": 40,
   "channels": [
     {
       "employerKey": "afry",
@@ -30,6 +30,21 @@
       "evidence": "page",
       "lastSeenAt": "2026-12-18T02:29:12.662Z",
       "lastVerifiedAt": "2026-12-18T11:44:00.334Z",
+      "status": "active"
+    },
+    {
+      "employerKey": "breitling",
+      "companyKey": "breitling",
+      "company": "Breitling",
+      "url": "https://careers.breitling.com/job/talent-pool-squadonamission/540-en_GB",
+      "canton": "",
+      "location": "La Chaux-de-Fonds, NE",
+      "titleLang": "",
+      "sourceCrawler": "breitling",
+      "firstSeenAt": "2026-12-19T21:32:35.589Z",
+      "evidence": "feed",
+      "lastSeenAt": "2026-12-19T21:32:35.589Z",
+      "lastVerifiedAt": "2026-12-20T11:16:23.429Z",
       "status": "active"
     },
     {
@@ -258,6 +273,21 @@
       "status": "active"
     },
     {
+      "employerKey": "klinik-barmelweid",
+      "companyKey": "klinik-barmelweid",
+      "company": "Klinik Barmelweid",
+      "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab1a268817b7e0168f08d561747e4",
+      "canton": "",
+      "location": "Barmelweid",
+      "titleLang": "de",
+      "sourceCrawler": "klinik-barmelweid",
+      "firstSeenAt": "2026-12-18T02:12:02.680Z",
+      "evidence": "page",
+      "lastSeenAt": "2026-12-18T02:12:02.680Z",
+      "lastVerifiedAt": "2026-12-20T11:16:23.429Z",
+      "status": "active"
+    },
+    {
       "employerKey": "landi-albis-genossenschaft",
       "companyKey": "volg-fenaco",
       "company": "LANDI Albis Genossenschaft",
@@ -333,6 +363,51 @@
       "status": "active"
     },
     {
+      "employerKey": "liebherr",
+      "companyKey": "liebherr",
+      "company": "Liebherr",
+      "url": "https://careers.liebherr.com/job/Bulle-Initativbewerbung/724771801/",
+      "canton": "",
+      "location": "Bulle",
+      "titleLang": "",
+      "sourceCrawler": "liebherr",
+      "firstSeenAt": "2026-12-19T21:19:01.218Z",
+      "evidence": "feed",
+      "lastSeenAt": "2026-12-19T21:19:01.218Z",
+      "lastVerifiedAt": "2026-12-20T11:16:23.429Z",
+      "status": "active"
+    },
+    {
+      "employerKey": "ospedale-malcantonese-oscam-fondazione-giuseppe-rossi",
+      "companyKey": "oscam-castelrotto",
+      "company": "Ospedale Malcantonese OSCAM (Fondazione Giuseppe Rossi)",
+      "url": "https://www.oscam.ch/wp-content/uploads/2025/01/Concorso-generale-2025-per-medici-assistenti.pdf",
+      "canton": "",
+      "location": "Castelrotto",
+      "titleLang": "",
+      "sourceCrawler": "oscam-castelrotto",
+      "firstSeenAt": "2026-12-19T21:51:25.581Z",
+      "evidence": "feed",
+      "lastSeenAt": "2026-12-19T21:51:25.581Z",
+      "lastVerifiedAt": "2026-12-20T11:16:23.429Z",
+      "status": "active"
+    },
+    {
+      "employerKey": "p3b-ag",
+      "companyKey": "p3b-ch",
+      "company": "p3b ag",
+      "url": "https://www.p3b.ch/jobs/spontan-blindbewerbung-fuer-informatiker-innen",
+      "canton": "",
+      "location": "Bern",
+      "titleLang": "",
+      "sourceCrawler": "p3b-ch",
+      "firstSeenAt": "2026-12-19T22:10:00.862Z",
+      "evidence": "page",
+      "lastSeenAt": "2026-12-19T22:10:00.862Z",
+      "lastVerifiedAt": "2026-12-20T11:16:23.429Z",
+      "status": "active"
+    },
+    {
       "employerKey": "pemsa",
       "companyKey": "pemsa",
       "company": "PEMSA",
@@ -390,6 +465,21 @@
       "evidence": "page",
       "lastSeenAt": "2026-12-19T00:57:25.697Z",
       "lastVerifiedAt": "2026-12-19T11:06:26.941Z",
+      "status": "active"
+    },
+    {
+      "employerKey": "sonova",
+      "companyKey": "sonova",
+      "company": "Sonova",
+      "url": "https://jobs.sonova.com/job/Staefa-EPFL-2026-Talent-Community-Future-Opportunities/1446996733/",
+      "canton": "",
+      "location": "Staefa, Switzerland",
+      "titleLang": "",
+      "sourceCrawler": "sonova",
+      "firstSeenAt": "2026-12-19T21:27:52.792Z",
+      "evidence": "feed",
+      "lastSeenAt": "2026-12-19T21:27:52.792Z",
+      "lastVerifiedAt": "2026-12-20T11:16:23.429Z",
       "status": "active"
     },
     {
