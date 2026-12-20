@@ -16,23 +16,24 @@ import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 import { researchContacts } from '../../functions/src/applicationContactsResearch.js';
-import { readPublicPage, resolveEmployerDomain, searchPeopleWithCodex } from './lib/contacts.mjs';
+import { readPublicPage, officialPageReader, resolveEmployerDomain, searchPeopleWithCodex } from './lib/contacts.mjs';
 
 /**
  * @param {Array<{company:string, jobUrl?:string, jobTitle?:string, location?:string, language?:string}>} employers
  * @returns {Promise<{employers:number, withContact:number, withoutContact:number, failed:number, people:number, rejected:Record<string, number>}>}
  */
-export async function measureCoverage(employers, { search, readPage }) {
-  const report = { employers: 0, withContact: 0, withoutContact: 0, failed: 0, people: 0, peopleBySource: { posting: 0, other: 0 }, employersBySource: { posting: 0, other: 0 }, rejected: {} };
+export async function measureCoverage(employers, { search, readPage, makeOfficialReader = readPage === readPublicPage ? officialPageReader : () => null }) {
+  const report = { employers: 0, withContact: 0, withoutContact: 0, failed: 0, people: 0, peopleBySource: { posting: 0, official_page: 0, other: 0 }, employersBySource: { posting: 0, official_page: 0, other: 0 }, rejected: {} };
   for (const employer of employers) {
     const company = String(employer?.company || '').trim();
     if (!company) continue;
     report.employers += 1;
+    const employerDomain = await resolveEmployerDomain({ ...employer, companyName: company });
     const result = await researchContacts({
       order: { companyName: company, jobUrl: employer.jobUrl, jobId: employer.jobId, applyUrl: employer.applyUrl, jobTitle: employer.jobTitle || '', location: employer.location || '' },
       draft: { language: employer.language || 'it' },
       search, readPage, dryRun: true,
-      employerDomain: await resolveEmployerDomain({ ...employer, companyName: company }),
+      employerDomain, readOfficialPage: makeOfficialReader(employerDomain),
     });
     if (result.status === 'failed') report.failed += 1;
     else if (result.found > 0) report.withContact += 1;
@@ -40,9 +41,12 @@ export async function measureCoverage(employers, { search, readPage }) {
     report.people += result.found;
     const posting = result.posting || 0;
     report.peopleBySource.posting += posting;
-    report.peopleBySource.other += result.found - posting;
+    const official = result.officialPage || 0;
+    report.peopleBySource.official_page += official;
+    report.peopleBySource.other += result.found - posting - official;
     if (posting) report.employersBySource.posting += 1;
-    else if (result.found) report.employersBySource.other += 1;
+    if (official) report.employersBySource.official_page += 1;
+    if (result.found > posting + official) report.employersBySource.other += 1;
     for (const [reason, count] of Object.entries(result.rejected)) report.rejected[reason] = (report.rejected[reason] || 0) + count;
   }
   return report;

@@ -12,6 +12,7 @@
  *
  * Nothing here logs a name, a role, a link or a message.
  */
+import { aiInputBlock, isAllowed, robotsFromResponse } from '../../lib/robots-policy.mjs';
 import net from 'node:net';
 import { parse as parseHtml } from 'parse5';
 import { readFileSync } from 'node:fs';
@@ -59,7 +60,7 @@ const MESSAGE_SCHEMA = {
   type: 'object', additionalProperties: false, required: ['message'], properties: { message: { type: 'string' } },
 };
 
-export function searchPrompt({ company, jobTitle, location, employerDomain = '' }) {
+export function searchPrompt({ company, jobTitle, location, employerDomain = '', targeted = false }) {
   const data = JSON.stringify({ company, jobTitle, location, employerDomain });
   return `You help a job candidate find who to contact at an employer, using ONLY public web pages.
 
@@ -69,9 +70,10 @@ ${data}
 Find up to 6 real people named on public web pages who are one of: the head of the area this job belongs to, the head of the department, or (at most one) someone in human resources / recruiting.
 
 Search order:
-1. Start from the employerDomain if provided. Otherwise use the employer name and location to identify its official site. Open the homepage and follow relevant navigation or footer links.
+${targeted ? `1. Search the employer domain and the department implied by the job title.
+2. If that gives no verified lead, search the role and location with the employer name. Use public, recent sources and respect robots.txt. Do not open pages on the employer domain. Return URLs from search results for the protected reader to verify.` : `1. Start from the employerDomain if provided. Otherwise use the employer name and location to identify its official site. Open the homepage and follow relevant navigation or footer links.
 2. Open up to four distinct public employer pages. Prioritize the team, leadership or relevant department, then HR/recruiting or recent employer announcements. Use labels and site searches in the local language: chi siamo, direzione, organigramma, team, über uns, Geschäftsleitung, Kontakt, Impressum, équipe, direction, carrières, actualités. If navigation gives no leads, use a site-restricted search with these terms and open the best results. Prefer current staff listings and employer announcements over search snippets.
-3. Use recent external coverage for roles still missing. Open each source before proposing it. Skip pages requiring login and stop visiting a host if it rate-limits you.
+3. Use recent external coverage for roles still missing. Open each source before proposing it. Skip pages requiring login and stop visiting a host if it rate-limits you.`}
 
 Rules:
 - On the employer's own pages, look for a heading, staff card or department listing that clearly identifies the person and their role at this employer.
@@ -159,7 +161,7 @@ export function publicContactEvidence({ html, finalUrl }) {
   });
   const visibleDate = text.match(/(?:^|\n)(?:pubblicat[oa] il|published(?: on)?|publié le|veröffentlicht am)\s*:?\s*(\d{4}-\d{2}-\d{2})\b/i)?.[1];
   const publishedOn = [...new Set([...dates, ...(visibleDate ? [visibleDate] : [])])];
-  return { text, finalUrl, ...pageAttribution(html, finalUrl), publishedOn: publishedOn.length === 1 ? publishedOn[0] : null };
+  return { text, finalUrl, ...pageAttribution(html, finalUrl), publicationDates: publishedOn, publishedOn: publishedOn.length === 1 ? publishedOn[0] : null };
 }
 
 function pageAttribution(html, finalUrl) {
@@ -169,6 +171,8 @@ function pageAttribution(html, finalUrl) {
     return location ? htmlToText(html.slice(location.startOffset, location.endOffset).replace(/[\r\n]+/g, ' ')) : '';
   };
   const sections = [];
+  const links = [];
+  const contactUnits = [];
   const siteNames = [];
   const ownerFooters = [];
   let title = '';
@@ -217,6 +221,20 @@ function pageAttribution(html, finalUrl) {
     for (const child of Object.values(item)) visitJson(child);
   }
   function collect(node) {
+    if (['script', 'style', 'template', 'noscript'].includes(node.tagName) && node.tagName !== 'script'
+      || node.attrs?.some(({ name, value }) => name === 'hidden' || (name === 'aria-hidden' && value === 'true'))) return;
+    if (node.tagName === 'a' && attrs(node, 'href') && links.length < 500) {
+      links.push({ href: attrs(node, 'href'), label: content(node) });
+    }
+    if (/^(?:article|div|li|p|tr|section)$/.test(node.tagName || '') && contactUnits.length < 500) {
+      const children = (node.childNodes || []).filter((child) => child.tagName);
+      if (children.length >= 2 && children.length <= 4
+        && children.every((child) => !child.childNodes?.some((entry) => /^(?:div|p|li|section|article|h[1-6])$/.test(entry.tagName || ''))
+          && !child.attrs?.some(({ name, value }) => name === 'hidden' || (name === 'aria-hidden' && value === 'true')))) {
+        const fields = children.map(content);
+        if (fields.every((field) => field && field.length <= 120)) contactUnits.push(fields);
+      }
+    }
     if (node.tagName === 'main') mains.push(node);
     if (node.tagName === 'script' && attrs(node, 'type').toLowerCase() === 'application/ld+json') {
       try {
@@ -247,11 +265,51 @@ function pageAttribution(html, finalUrl) {
   const scope = articles.length === 1 ? { childNodes: articles[0].childNodes } : main;
   const postingText = scope ? bodyText(scope).slice(0, PAGE_MAX_CHARS) : '';
   const postingBody = headings.length === 1 ? { heading: headings[0], text: postingText } : null;
-  return { title, siteNames, ownerFooters, sections, jobPostings, postingBody, hasPostingApply,
+  return { title, siteNames, ownerFooters, sections, jobPostings, postingBody, hasPostingApply, links, contactUnits,
     pageDomain: directEmployerDomain(finalUrl) };
 }
 
 export const readPublicPage = async (url) => publicContactEvidence(await fetchPublicPage(url));
+
+export function officialPageReader(domain, { fetchPage = fetchPublicPage, wait = sleep } = {}) {
+  const robots = new Map();
+  let remaining = 3;
+  let stopped = false;
+  const inDomain = (url) => url.hostname === domain || url.hostname.endsWith(`.${domain}`);
+  return async (url) => {
+    if (stopped || !remaining) return null;
+    try {
+      return publicContactEvidence(await fetchPage(url, {
+        beforeRequest: async (target) => {
+          if (!remaining || !inDomain(target)) return false;
+          if (!robots.has(target.origin)) {
+            const policy = await fetchPage(new URL('/robots.txt', target).href, { maxRedirects: 0 })
+              .then(({ html }) => robotsFromResponse(200, html))
+              .catch((error) => {
+                if (![404, 410].includes(error?.status)) throw error;
+                return robotsFromResponse(error.status, '');
+              });
+            robots.set(target.origin, policy.parsed);
+          }
+          const policy = robots.get(target.origin);
+          const verdict = isAllowed(policy, 'FrontaliereTicino-AssistedApplication', target);
+          if (!verdict.allowed || aiInputBlock(policy, ['GPTBot', 'ClaudeBot'], target)) return false;
+          const delay = Math.max(1000, (verdict.crawlDelay || 0) * 1000);
+          if (delay > 10_000) return false;
+          await wait(delay);
+          remaining -= 1;
+          return true;
+        },
+      }));
+    } catch (error) {
+      if (error?.status === 429 || error?.status === 503) {
+        stopped = true;
+        throw error;
+      }
+      return null;
+    }
+  };
+}
 
 const EXTRA_SHARED_DOMAINS = new Set([
   'work.swiss',
@@ -360,9 +418,10 @@ export async function findContactsAfterSend({
     const order = await waitForSubmitted(orderRef, { wait });
     if (!order) return { status: 'not_submitted' };
     const { requestCodexBrokerJson } = requestJson ? { requestCodexBrokerJson: requestJson } : await import('../../lib/ai-models.mjs');
+    const employerDomain = await resolveEmployerDomain(order, db, draft);
     const result = await researchContacts({
       db, orderId, order, draft, mode, search, readPage,
-      employerDomain: await resolveEmployerDomain(order, db, draft),
+      employerDomain, readOfficialPage: officialPageReader(employerDomain),
       writeMessage: messageWriter({ requestJson: requestCodexBrokerJson }),
       nowMs: nowMs(),
     });
