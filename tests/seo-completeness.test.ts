@@ -1,11 +1,11 @@
 /**
  * SEO Completeness Test — Prevents shipping new pages without proper SEO setup.
  *
- * Verifies that EVERY routable page has:
- * 1. SEO_METADATA entry (title, description, canonical, structuredData)
- * 2. Structured data with valid @type (Google/Bing/AI compliance)
- * 3. Sitemap entry (public/sitemap.xml — all 4 locales + hreflang)
- * 4. IndexNow submission (scripts/submit-indexnow.js)
+ * Verifies that the routes in the shared SEO inventory have:
+ * 1. SEO_METADATA entry (title, description, canonical)
+ * 2. Structured data with valid @type where the page declares JSON-LD
+ * 3. Sitemap entry when indexable (public/sitemap.xml — all 4 locales + hreflang)
+ * 4. IndexNow submission when indexable (scripts/submit-indexnow.js)
  * 5. Breadcrumb coverage in seoService.ts
  * 6. getSeoSection mapping in router.ts
  *
@@ -16,7 +16,9 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import {
   buildPath,
+  getPasteLinkApplicationPath,
   getSeoSection,
+  parsePath,
   preloadBlogData,
   preloadSwissData,
   ALL_CALCOLATORE_SUBTABS,
@@ -516,6 +518,16 @@ describe('SEO Completeness — every page has proper SEO setup', () => {
       allSeoKeys.add(getSeoSection(route));
     }
 
+    // Paste-link application pages are real SPA routes with their own SEO key,
+    // but ship noindex until PASTE_LINK_APPLICATION is enabled. They are
+    // intentionally excluded from ALL_ROUTES because that inventory also
+    // imposes public-sitemap and IndexNow requirements. Exercise route → SEO
+    // reachability here without adding them to those unrelated inventories.
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const { route } = parsePath(getPasteLinkApplicationPath(locale));
+      allSeoKeys.add(getSeoSection(route));
+    }
+
     // Keys that are used as parent metadata or for internal routing purposes.
     // Section landing keys (calcolatore, guide, fisco, vita) are used by the static
     // page generator to build SEO-optimised section index pages (/calcola-stipendio,
@@ -844,10 +856,13 @@ describe('Structured data — Google/Bing compliance rules', () => {
 
   it('no structuredData URLs contain undefined or null', () => {
     for (const [key, meta] of Object.entries(SEO_METADATA)) {
+      if (!Object.prototype.hasOwnProperty.call(meta, 'structuredData')) continue;
+      expect(meta.structuredData, `${key}: structuredData is explicitly null`).not.toBeNull();
       const json = JSON.stringify(meta.structuredData);
-      expect(json).not.toContain('undefined');
+      expect(json, `${key}: structuredData is explicitly undefined`).toBeDefined();
+      expect(json ?? '').not.toContain('undefined');
       expect(
-        /:\s*null\b|\[\s*null\b|\bnull\s*]/.test(json),
+        /:\s*null\b|\[\s*null\b|\bnull\s*]/.test(json ?? ''),
         `${key}: structuredData contains a real null value`
       ).toBe(false);
     }
@@ -855,8 +870,11 @@ describe('Structured data — Google/Bing compliance rules', () => {
 
   it('all structuredData URLs use the correct BASE_URL', () => {
     for (const [key, meta] of Object.entries(SEO_METADATA)) {
+      if (!Object.prototype.hasOwnProperty.call(meta, 'structuredData')) continue;
+      expect(meta.structuredData, `${key}: structuredData is explicitly null`).not.toBeNull();
       const json = JSON.stringify(meta.structuredData);
-      if (json.includes('http')) {
+      expect(json, `${key}: structuredData is explicitly undefined`).toBeDefined();
+      if (json?.includes('http')) {
         const urlMatches = json.match(/https?:\/\/[^"]+/g) || [];
         for (const url of urlMatches) {
           // Match on the HOST, not on the URL string.
