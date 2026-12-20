@@ -758,7 +758,7 @@ function jobOgFallbackFile(rootDir) {
 function missingJobOgCards(failures) {
   return failures.flatMap(({ url, status, ids }) => {
     const match = /^\/og\/jobs\/([a-z0-9][a-z0-9._-]*)\.webp$/iu.exec(url.pathname);
-    if (url.origin !== CDN_ASSET_ORIGIN || status !== 404 || !match ||
+    if (url.origin !== CDN_ASSET_ORIGIN || (status !== 404 && status !== 410) || !match ||
       match[1] === "archive-landing-card") return [];
     return [{ slug: match[1], key: url.pathname.slice(1), ids }];
   });

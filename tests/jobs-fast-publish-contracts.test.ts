@@ -177,6 +177,23 @@ describe("jobs fast-publish missing assets", () => {
     }
   });
 
+  it("adds a gone CDN job OG card to the fallback inventory", async () => {
+    const root = mkdtempSync(join(tmpdir(), "jobs-fast-assets-"));
+    const request = vi.fn(async (url: URL) => new Response(null, {
+      status: url.pathname.endsWith("/missing-card.webp") ? 410 : 200,
+    }));
+    try {
+      symlinkSync(resolve("scripts"), join(root, "scripts"), "dir");
+      const result = await prepareFastJobAssets(root, receipt, [], withAssets(root), join(root, "scratch"), true, request);
+      expect(request.mock.calls.some(([url]) => url.pathname === "/og/jobs/archive-landing-card.webp")).toBe(true);
+      expect(readFileSync(join(result.offloadedDist, "offerta/index.html"), "utf8"))
+        .toContain("https://cdn.frontaliereticino.ch/og/jobs/archive-landing-card.webp");
+      expect([...result.deferredIds]).toEqual([]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("removes a deferred destination from related cards while retaining healthy links", () => {
     const deferred = "https://frontaliereticino.ch/offerta/";
     const healthy = "https://frontaliereticino.ch/altra-offerta/";
