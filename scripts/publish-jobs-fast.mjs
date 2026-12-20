@@ -805,7 +805,7 @@ export function writeDryRunParityDiff(live, rendered, directory) {
   };
 }
 
-export function normalizeJobHtmlForParity(live, rendered) {
+export function normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs) {
   // Retain every byte outside the renderer-owned list of related vacancies.
   const related = /<section class=(?:"related"|related)><h2>[^<]*<\/h2><ul class=(?:"rul"|rul)>[\s\S]*?<\/ul><\/section>/u;
   const liveWithoutChallenge = live.replace(/<script>([\s\S]*?)<\/script>/giu, (script, body, offset) => {
@@ -821,7 +821,19 @@ export function normalizeJobHtmlForParity(live, rendered) {
   const edgeRendered = head && isArticlesApiBaseInjectionActive()
     ? rendered.slice(0, head.end) + articlesApiBaseScriptTag() + rendered.slice(head.end)
     : rendered;
-  return { live: liveWithoutChallenge.replace(related, ""), rendered: edgeRendered.replace(related, "") };
+  const renderedRelated = edgeRendered.match(related)?.[0] || "";
+  const renderedRelatedHrefs = scanMarkupStartTags(renderedRelated, "a")
+    .filter(({ raw }) => readAttr(raw, "class") === "rja")
+    .map(({ raw }) => readAttr(raw, "href"));
+  // Only ignore snapshot drift once the current selection agrees with the HTML.
+  // Missing, replaced and reordered rendered links retain their comparison block.
+  const relatedMatchesPlan = Array.isArray(expectedRelatedHrefs) &&
+    JSON.stringify(renderedRelatedHrefs) === JSON.stringify(expectedRelatedHrefs);
+  return {
+    live: liveWithoutChallenge.replace(related, ""),
+    rendered: relatedMatchesPlan ? edgeRendered.replace(related, "") : edgeRendered,
+    relatedMatchesPlan,
+  };
 }
 
 async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offloadedDist, tempDir) {
@@ -836,15 +848,15 @@ async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offload
       );
     const live = await fetchLiveText(`${BASE_URL}${sample.path}`);
     const expected = fs.readFileSync(routeToDistFile(offloadedDist, sample.path), "utf8");
-    const comparison = normalizeJobHtmlForParity(live, expected);
-    if (comparison.live !== comparison.rendered) {
+    const comparison = normalizeJobHtmlForParity(live, expected, sample.relatedHrefs);
+    if (!comparison.relatedMatchesPlan || comparison.live !== comparison.rendered) {
       const directory = process.env.JOBS_FAST_PARITY_ARTIFACT_DIR || path.join(tempDir, "parity-diff");
       fs.mkdirSync(directory, { recursive: true });
       fs.writeFileSync(path.join(directory, "live.html"), live);
       fs.writeFileSync(path.join(directory, "rendered.html"), expected);
       const { byteOffset, liveBytes, renderedBytes, changedBlocks, liveContext, renderedContext } =
         writeDryRunParityDiff(comparison.live, comparison.rendered, path.join(directory, "comparison"));
-      console.error(`[jobs-fast] parity diff (normalized) locale=${locale} path=${sample.path} first_byte_offset=${byteOffset} live_bytes=${liveBytes} rendered_bytes=${renderedBytes} changed_blocks=${changedBlocks}`);
+      console.error(`[jobs-fast] parity diff (normalized) locale=${locale} path=${sample.path} related_matches_plan=${comparison.relatedMatchesPlan} first_byte_offset=${byteOffset} live_bytes=${liveBytes} rendered_bytes=${renderedBytes} changed_blocks=${changedBlocks}`);
       console.error(`[jobs-fast] parity live context=${JSON.stringify(liveContext)}`);
       console.error(`[jobs-fast] parity rendered context=${JSON.stringify(renderedContext)}`);
       throw new Error(

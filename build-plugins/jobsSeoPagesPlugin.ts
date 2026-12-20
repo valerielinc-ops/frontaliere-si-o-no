@@ -4861,7 +4861,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   maybeForceJobsSeoHtmlGc();
  };
 
- const fastLaneRenderedPages: Array<{ id: string; locale: string; path: string }> = [];
+ const fastLaneRenderedPages: Array<{ id: string; locale: string; path: string; relatedHrefs: string[] }> = [];
  for (let activeJobIndex = 0; activeJobIndex < activeJobsToRender.length; activeJobIndex++) {
   if (activeJobIndex % CANONICAL_FALLBACK_JOB_BATCH_SIZE === 0) {
    await precomputeCanonicalFallbackWorkerBatch(
@@ -5164,6 +5164,19 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   },
  );
  let html: string;
+ // Related jobs cross-link block — densifies BFS reachability so the
+ // ~2400 job-detail pages are reachable from the city/sector hubs even
+ // when those hubs only embed top-30 cards. Selection: same category
+ // OR same location, sorted with a deterministic salt of the slug to
+ // distribute outbound links across the whole job graph rather than
+ // always picking the same freshest jobs (which would leave deeper
+ // listings orphaned). Cap held at 6 (1.5× the original 4) — high
+ // enough to keep the orphan pool reachable at ~8.2k edges
+ // (6 × 1370 reachable details), while keeping the related list focused.
+ const related = perJob_related.flatMap((relatedJob: any) => {
+  const href = activeCanonicalJobHref(relatedJob, locale);
+  return href ? [{ job: relatedJob, href }] : [];
+ });
  if (!activeReuse?.hit || jobsSeoReuse?.shouldRender(activeReuse)) {
  const localizedTitle = stripLiteralMarkdownFromTitle(localizedJobDisplayTitle(job, locale));
  const jobLocation = perJob_jobLocation;
@@ -5351,19 +5364,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  recordPhase('canonical-fallback', __tPh_canonical);
  const logoUrl = perJob_logoUrl;
  const __tPh_related = phaseTimer();
- // Related jobs cross-link block — densifies BFS reachability so the
- // ~2400 job-detail pages are reachable from the city/sector hubs even
- // when those hubs only embed top-30 cards. Selection: same category
- // OR same location, sorted with a deterministic salt of the slug to
- // distribute outbound links across the whole job graph rather than
- // always picking the same freshest jobs (which would leave deeper
- // listings orphaned). Cap held at 6 (1.5× the original 4) — high
- // enough to keep the orphan pool reachable at ~8.2k edges
- // (6 × 1370 reachable details), while keeping the related list focused.
- const related = perJob_related.flatMap((relatedJob: any) => {
-  const href = activeCanonicalJobHref(relatedJob, locale);
-  return href ? [{ job: relatedJob, href }] : [];
- });
  // close related-pool phase (selection done); relatedHtml render goes into
  // the same bucket so the bucket measures the full cross-link block cost.
  const relatedHtml = related
@@ -6050,7 +6050,7 @@ ${staticAnalyticsHtml}
  jobsSeoReuse?.finish(activeReuse, html);
  activeJobPostingCoverage.record(locale, canonicalPath, html);
  if (options.fastLaneResultFile) {
-  fastLaneRenderedPages.push({ id: stableJobId(job), locale, path: canonicalPath });
+  fastLaneRenderedPages.push({ id: stableJobId(job), locale, path: canonicalPath, relatedHrefs: related.map(({ href }) => href) });
  }
  activeJobDirs.add(canonicalPath.slice(1).replace(/\/+$/, ''));
  _md(outDir);

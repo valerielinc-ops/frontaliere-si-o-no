@@ -42,23 +42,35 @@ const employerLink = '<p class=cbl><a href="/aziende/endress-hauser/">Endress+Ha
 
 describe("jobs fast-publish parity diagnostics", () => {
   it("compares the real page shape after the edge bootstrap and ignores only related jobs and the edge challenge", () => {
+    const expectedRelatedHrefs = ["/cerca-lavoro-basilea/esempio/", "/cerca-lavoro-basilea/altra-offerta/"];
     const fixedRender = renderedJobParityFixture.replace("<section", `${employerLink}\n<section`);
-    const match = normalizeJobHtmlForParity(liveJobParityFixture, fixedRender);
+    const match = normalizeJobHtmlForParity(liveJobParityFixture, fixedRender, expectedRelatedHrefs);
+    expect(match.relatedMatchesPlan).toBe(true);
     expect(match.live).toBe(match.rendered);
     expect(match.rendered).toContain("window.__ARTICLES_API_BASE__");
     expect(match.live).toContain(employerLink);
     expect(match.live).not.toContain("class=rj");
     expect(match.live).not.toContain("window.__CF$cv$params");
 
-    const missingEmployer = normalizeJobHtmlForParity(liveJobParityFixture, renderedJobParityFixture);
+    const missingEmployer = normalizeJobHtmlForParity(liveJobParityFixture, renderedJobParityFixture, expectedRelatedHrefs);
     expect(missingEmployer.live).not.toBe(missingEmployer.rendered);
 
     const unrelatedScript = liveJobParityFixture.replace(
       "/cdn-cgi/challenge-platform/scripts/jsd/main.js",
       "/assets/site-support.js",
     );
-    const changed = normalizeJobHtmlForParity(unrelatedScript, fixedRender);
+    const changed = normalizeJobHtmlForParity(unrelatedScript, fixedRender, expectedRelatedHrefs);
     expect(changed.live).not.toBe(changed.rendered);
+
+    for (const broken of [
+      fixedRender.replace(' href="/cerca-lavoro-basilea/esempio/"', ''),
+      fixedRender.replace('/cerca-lavoro-basilea/esempio/', '/cerca-lavoro-basilea/sbagliato/'),
+      fixedRender.replace(/<li class=rj>.*?<\/li>/, ''),
+    ]) {
+      const badLink = normalizeJobHtmlForParity(liveJobParityFixture, broken, expectedRelatedHrefs);
+      expect(badLink.relatedMatchesPlan).toBe(false);
+      expect(badLink.live).not.toBe(badLink.rendered);
+    }
   });
 
   it("reports the first UTF-8 byte, contextual snippets and changed blocks, and saves both versions", () => {
