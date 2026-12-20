@@ -166,6 +166,7 @@ import {
   writeSummaryCrawlerSlice,
   registerCrawlerSummaryGuard,
   markCrawlerSummaryAbortKind,
+  normalizeCrawlerFailureDiagnostic,
   assembleJobsDataset,
   readExistingCrawlerJobs,
 } from '../assemble-jobs-dataset.mjs';
@@ -1200,6 +1201,11 @@ export async function runStandardCrawlerPipeline(config) {
       if (Number.isInteger(err?.specDiscoveredCount)) {
         counts.discovered = err.specDiscoveredCount;
       }
+      Object.assign(
+        counts,
+        { failureStage: 'unknown', failureKind: 'unknown' },
+        normalizeCrawlerFailureDiagnostic(err),
+      );
       counts.parsed = 0;
       counts.lastFetchOutcome = 'selector_miss';
       console.warn(
@@ -1344,6 +1350,7 @@ export async function runStandardCrawlerPipeline(config) {
       parsed: counts.parsed,
       lastFetchOutcome: 'filtered_empty',
       fetchReceipt: counts.fetchReceipt,
+      ...normalizeCrawlerFailureDiagnostic(counts),
       authoritativeEmptySnapshot: false,
       sourceBodyFailureCount: counts.sourceBodyFailures.length,
       sourceBodyFailures: counts.sourceBodyFailures,
@@ -1736,6 +1743,7 @@ export async function runStandardCrawlerPipeline(config) {
     parsed: counts.parsed,
     lastFetchOutcome: counts.lastFetchOutcome,
     fetchReceipt: counts.fetchReceipt,
+    ...normalizeCrawlerFailureDiagnostic(counts),
     sourceBodyFailureCount: counts.sourceBodyFailures.length,
     sourceBodyFailures: counts.sourceBodyFailures,
     written: sliceJobs.length,

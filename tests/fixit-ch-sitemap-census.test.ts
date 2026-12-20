@@ -145,6 +145,20 @@ function installCensus(options: CensusOptions = {}) {
   return fixture;
 }
 
+function expectListingFailure(
+  operation: Promise<unknown>,
+  failureStage: string,
+  failureKind: string,
+  failureStatus?: number,
+) {
+  return expect(operation).rejects.toMatchObject({
+    specListingFailure: true,
+    failureStage,
+    failureKind,
+    ...(failureStatus !== undefined ? { failureStatus } : {}),
+  });
+}
+
 beforeEach(() => {
   vi.clearAllMocks();
   installCensus();
@@ -175,15 +189,45 @@ describe('Fixit source-owned sitemap census', () => {
   it('rejects an empty locale index before treating the missing jobs partition as an empty census', async () => {
     installCensus({ emptyIndex: ['en'] });
 
-    await expect(discoverFixitChSitemapSnapshot()).rejects.toMatchObject({ specListingFailure: true });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'locale_index', 'empty_partition');
   });
 
   it('rejects duplicate and unknown index children', async () => {
     installCensus({ extraIndexChildren: { de: ['pages'] } });
-    await expect(discoverFixitChSitemapSnapshot()).rejects.toMatchObject({ specListingFailure: true });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'locale_index', 'duplicate_partition');
 
     installCensus({ extraIndexChildren: { de: ['careers'] } });
-    await expect(discoverFixitChSitemapSnapshot()).rejects.toMatchObject({ specListingFailure: true });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'locale_index', 'unknown_partition');
+  });
+
+  it('classifies an invalid crawler spec without source-provided text', async () => {
+    await expectListingFailure(
+      discoverFixitChSitemapSnapshot({ spec: { seedUrls: [`${ORIGIN}/sitemap.xml`] } }),
+      'crawler_spec',
+      'invalid_spec',
+    );
+  });
+
+  it('records robots fetch failures as a stage and kind without requiring an HTTP status', async () => {
+    mocks.politeFetch.mockResolvedValueOnce({ ok: false, body: '' });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'robots_fetch', 'no_response');
+
+    mocks.politeFetch.mockResolvedValueOnce({
+      ok: false,
+      status: 403,
+      body: '',
+      blockedByRobots: true,
+    });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'robots_fetch', 'policy_blocked', 403);
+  });
+
+  it('classifies blank and malformed sitemap responses at their source stage', async () => {
+    mocks.politeFetch.mockResolvedValueOnce({ ok: true, status: 200, body: '  ' });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'robots_fetch', 'empty_response', 200);
+
+    const fixture = installCensus();
+    fixture.responses.set(ROOTS.de, { ok: true, status: 200, body: '<sitemapindex>' });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'locale_index', 'malformed_xml');
   });
 
   it('rejects a new, unreviewed locale root route declared by robots.txt', async () => {
@@ -194,13 +238,25 @@ describe('Fixit source-owned sitemap census', () => {
       fixture.responses.get(url) || { ok: false, status: 404, body: '' }
     ));
 
-    await expect(discoverFixitChSitemapSnapshot()).rejects.toMatchObject({ specListingFailure: true });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'robots_inventory', 'unknown_locale');
   });
 
   it('rejects an unsupported locale prefix in the German pages partition', async () => {
     installCensus({ dePageUrls: [`${ORIGIN}/es/stellen`] });
 
-    await expect(discoverFixitChSitemapSnapshot()).rejects.toMatchObject({ specListingFailure: true });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'pages_partition', 'out_of_route');
+  });
+
+  it('reports page and job partition fetch failures separately from content checks', async () => {
+    const pages = installCensus();
+    const pagesChild = ROOTS.de + '?sitemap=pages&cHash=' + '0'.repeat(32);
+    pages.responses.set(pagesChild, { ok: false, status: 502, body: '' });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'pages_partition_fetch', 'http_error', 502);
+
+    const jobs = installCensus();
+    const jobsChild = ROOTS.de + '?sitemap=fixitjobs&cHash=' + '0'.repeat(31) + '2';
+    jobs.responses.set(jobsChild, { ok: false, status: 503, body: '' });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'jobs_partition_fetch', 'http_error', 503);
   });
 
   it('rejects sitemap challenges, HTTP errors, and truncated XML responses', async () => {
@@ -209,7 +265,7 @@ describe('Fixit source-owned sitemap census', () => {
     mocks.politeFetch.mockImplementation(async (url: string) => (
       challenge.responses.get(url) || { ok: false, status: 404, body: '' }
     ));
-    await expect(discoverFixitChSitemapSnapshot()).rejects.toMatchObject({ specListingFailure: true });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'locale_index', 'unexpected_xml_root');
 
     const truncatedRobots = makeCensus();
     truncatedRobots.responses.set(`${ORIGIN}/robots.txt`, {
@@ -221,14 +277,14 @@ describe('Fixit source-owned sitemap census', () => {
     mocks.politeFetch.mockImplementation(async (url: string) => (
       truncatedRobots.responses.get(url) || { ok: false, status: 404, body: '' }
     ));
-    await expect(discoverFixitChSitemapSnapshot()).rejects.toMatchObject({ specListingFailure: true });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'robots_fetch', 'truncated_response', 200);
 
     const failed = makeCensus();
     failed.responses.set(ROOTS.fr, { ok: false, status: 503, body: '' });
     mocks.politeFetch.mockImplementation(async (url: string) => (
       failed.responses.get(url) || { ok: false, status: 404, body: '' }
     ));
-    await expect(discoverFixitChSitemapSnapshot()).rejects.toMatchObject({ specListingFailure: true });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'locale_index_fetch', 'http_error', 503);
 
     const truncated = makeCensus();
     truncated.responses.set(ROOTS.de, {
@@ -240,13 +296,13 @@ describe('Fixit source-owned sitemap census', () => {
     mocks.politeFetch.mockImplementation(async (url: string) => (
       truncated.responses.get(url) || { ok: false, status: 404, body: '' }
     ));
-    await expect(discoverFixitChSitemapSnapshot()).rejects.toMatchObject({ specListingFailure: true });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'locale_index', 'truncated_response', 200);
   });
 
   it('rejects a sitemap URL outside the reviewed detail routes', async () => {
     installCensus({ deJobs: [`${ORIGIN}/karriere/jobs/v2/position/new-route`] });
 
-    await expect(discoverFixitChSitemapSnapshot()).rejects.toMatchObject({ specListingFailure: true });
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'jobs_partition', 'out_of_route');
   });
 
   it('requires runtime and parser output to match all four source URLs exactly', async () => {
@@ -267,6 +323,8 @@ describe('Fixit source-owned sitemap census', () => {
     await expect(fetchAllFixitChJobs()).rejects.toMatchObject({
       specListingFailure: true,
       specDiscoveredCount: 4,
+      failureStage: 'runtime_census',
+      failureKind: 'census_mismatch',
     });
 
     installCensus();
@@ -284,5 +342,9 @@ describe('Fixit source-owned sitemap census', () => {
     });
     expect(mocks.readExistingCrawlerJobs).toHaveBeenCalled();
     expect(mocks.writeJobsCrawlerSliceVerified).not.toHaveBeenCalled();
+    expect(mocks.registerCrawlerSummaryGuard.mock.calls.at(-1)?.[2]).toMatchObject({
+      failureStage: 'parser_output',
+      failureKind: 'census_mismatch',
+    });
   });
 });
