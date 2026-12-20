@@ -1184,7 +1184,19 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:43:13.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "venditore-venditore-k-kiosk-10-ore-valora-group-uetendorf": "BE",
+          "verkauferin-verkaufer-k-kiosk-10-std-valora-uetendorf": "BE"
+        },
+        "en": {
+          "seller-seller-k-kiosk-10-hours-valora-group-uetendorf-67dd1a": "BE"
+        },
+        "fr": {
+          "kiosque-vendeur-vendeur-k-10-heures-valora-group-uetendorf-67dd1a": "BE"
+        }
+      }
     },
     {
       "id": "valora-766be938f5e9",
@@ -1268,106 +1280,6 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-19T22:43:13.284Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "valora-15fe425ea82d",
-      "slug": "venditore-venditore-k-kiosk-10-ore-valora-group-uetendorf",
-      "slugByLocale": {
-        "it": "venditore-venditore-k-kiosk-10-ore-valora-group-uetendorf",
-        "en": "seller-seller-k-kiosk-10-hours-valora-group-uetendorf-67dd1a",
-        "de": "verkauferin-verkaufer-k-kiosk-10-std-valora-uetendorf",
-        "fr": "kiosque-vendeur-vendeur-k-10-heures-valora-group-uetendorf-67dd1a"
-      },
-      "company": "Valora Group",
-      "companyKey": "valora",
-      "companyDomain": "valora.com",
-      "title": "Verkäuferin/Verkäufer k kiosk 10 Std.",
-      "titleByLocale": {
-        "it": "Addetto/a di vendita k kiosk 10 ore",
-        "en": "Sales Assistant k kiosk 10 hrs",
-        "de": "Verkäuferin/Verkäufer k kiosk 10 Std.",
-        "fr": "Vendeur/Vendeuse k kiosk 10 h"
-      },
-      "description": "Ist verkaufen Deine Leidenschaft? Dann haben wir die perfekte Gelegenheit für Dich. Für unseren k kiosk in Uetendorf suchen wir ab sofort Verstärkung für 10 Stunden/Woche im Stundenlohn. Dafür bist Du verantwortlich\n• Freundliche und professionelle Beratung und Verkauf im Bereich Food und Non-Food\n• Warenbewirtschaftung und Umsetzung der Verkaufsförderungsmassnahmen\n• Kassiertätigkeit und Abwicklung von Bestellungen\n• Attraktive Warenpräsentation und Sicherstellung eines sauberen und ordentlichen Arbeitsplatzes\n• Einhaltung und Umsetzung der gesetzlichen Standards im Verkauf Das zeichnet Dich aus\n• Zuverlässig, flexibel, motiviert und belastbar\n• Berufserfahrung im Detailhandel oder ähnlichem Bereich (Hotellerie oder Gastronomie)\n• Begeisterungsfähig und serviceorientiert\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Teamplayer mit schneller Auffassungsgabe Das bieten wir Dir\n• Teil des führenden Foodvenience-Anbieters und Glücksbringer für unsere Kundschaft zu sein\n• Weiterentwicklungsmöglichkeiten und spannende Online-Trainings auf unserer Valora Academy\n• Ein dynamisches Umfeld\n• Flexible Schichtmodelle\n• Nachtzuschläge ab 20 Uhr sowie Sonn- und Feiertagszuschläge\n• Einen Mitarbeiterrabatt mit dem Du in unseren Stores nach Herzenslust Shoppen kannst",
-      "descriptionByLocale": {
-        "it": "Vendere è la tua passione? Allora abbiamo l'opportunità perfetta per te.\n\nPer il nostro chiosco k a Uetendorf, ora cerchiamo rinforzi per 10 ore a settimana a un salario orario.\n\nCompiti\n\nSei responsabile di:\n\n- Consulenza amichevole e professionale e offerte nei settori alimentare e non alimentare\n- Gestione dell'inventario e attuazione di misure di promozione delle vendite\n- Attività di cassiera ed elaborazione degli ordini\n- Presentazione attraente dei prodotti e garanzia di un ambiente di lavoro pulito e ordinato\n- Conformità e attuazione degli standard legali nelle vendite\n\nCosa ti distingue\n\n- Affidabile, flessibile, motivato e resiliente\n- Esperienza professionale nel commercio al dettaglio o in un settore simile (albergo o gastronomia)\n- Entusiasta e orientato al servizio\n- Eccellenti competenze tedesche, sia orali che scritte.\n- Giocatore di squadra con rapida comprensione\n\nCiò che ti offriamo\n\n- Far parte del principale fornitore di prodotti alimentari e un portafortuna per i nostri clienti\n- Opportunità di ulteriore sviluppo e formazione online entusiasmante presso la nostra Valora Academy\n- Un ambiente dinamico\n- Modelli di turni flessibili\n- Supplementi notturni dalle 20:00 nonché supplementi domenicali e festivi\n- Uno sconto per dipendenti che ti permette di fare acquisti a piacimento nei nostri negozi",
-        "en": "Is selling your passion? Then we have the perfect opportunity for you.\n\nFor our k kiosk in Uetendorf, we are now looking for reinforcements for 10 hours/week at an hourly wage.\n\nTasks\n\nYou are responsible for:\n\n- Friendly and professional advice and sales in the food and non-food sectors\n- Inventory management and implementation of sales promotion measures\n- Cashier activities and order processing\n- Attractive product presentation and ensuring a clean and tidy workplace\n- Compliance with and implementation of legal standards in sales\n\nWhat sets you apart\n\n- Reliable, flexible, motivated, and resilient\n- Professional experience in retail or a similar field (hotel or gastronomy)\n- Enthusiastic and service-oriented\n- Excellent German skills, both spoken and written.\n- Team player with quick grasp\n\nWhat we offer you\n\n- To be part of the leading foodvenience provider and a lucky charm for our customers\n- Opportunities for further development and exciting online training at our Valora Academy\n- A dynamic environment\n- Flexible shift models\n- Night surcharges from 8 p.m. as well as Sunday and holiday surcharges\n- An employee discount that lets you shop to your heart's content in our stores",
-        "de": "Ist verkaufen Deine Leidenschaft? Dann haben wir die perfekte Gelegenheit für Dich. Für unseren k kiosk in Uetendorf suchen wir ab sofort Verstärkung für 10 Stunden/Woche im Stundenlohn. Dafür bist Du verantwortlich\n• Freundliche und professionelle Beratung und Verkauf im Bereich Food und Non-Food\n• Warenbewirtschaftung und Umsetzung der Verkaufsförderungsmassnahmen\n• Kassiertätigkeit und Abwicklung von Bestellungen\n• Attraktive Warenpräsentation und Sicherstellung eines sauberen und ordentlichen Arbeitsplatzes\n• Einhaltung und Umsetzung der gesetzlichen Standards im Verkauf Das zeichnet Dich aus\n• Zuverlässig, flexibel, motiviert und belastbar\n• Berufserfahrung im Detailhandel oder ähnlichem Bereich (Hotellerie oder Gastronomie)\n• Begeisterungsfähig und serviceorientiert\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Teamplayer mit schneller Auffassungsgabe Das bieten wir Dir\n• Teil des führenden Foodvenience-Anbieters und Glücksbringer für unsere Kundschaft zu sein\n• Weiterentwicklungsmöglichkeiten und spannende Online-Trainings auf unserer Valora Academy\n• Ein dynamisches Umfeld\n• Flexible Schichtmodelle\n• Nachtzuschläge ab 20 Uhr sowie Sonn- und Feiertagszuschläge\n• Einen Mitarbeiterrabatt mit dem Du in unseren Stores nach Herzenslust Shoppen kannst",
-        "fr": "La vente est ta passion ? Alors nous avons l’opportunité parfaite pour vous.\n\nPour notre kiosque k à Uetendorf, nous recherchons maintenant des renforts pour 10 heures par semaine à un salaire horaire.\n\nTâches\n\nVous êtes responsable de :\n\n- Conseils et ventes amicaux et professionnels dans les secteurs de l’alimentation et des non-alimentaires\n- Gestion des stocks et mise en œuvre de mesures de promotion des ventes\n- Activités de caisse et traitement des commandes\n- Présentation attrayante des produits et garantie d’un lieu de travail propre et ordonné\n- Respect et mise en œuvre des normes légales en vente\n\nCe qui te distingue\n\n- Fiable, flexible, motivé et résilient\n- Expérience professionnelle dans le commerce de détail ou un domaine similaire (hôtellerie ou gastronomie)\n- Enthousiaste et orienté vers le service\n- Excellentes compétences en allemand, à la fois oralement et écrit.\n- Joueur d’équipe avec une compréhension rapide\n\nCe que nous vous proposons\n\n- Faire partie du principal fournisseur de produits alimentaires et porter chance à nos clients\n- Opportunités de développement futur et formation en ligne passionnante à notre Académie Valora\n- Un environnement dynamique\n- Modèles de créneaux flexibles\n- Suppléments de nuit à partir de 20h ainsi que suppléments du dimanche et des jours fériés\n- Une remise employé qui vous permet de faire vos achats à votre guise dans nos magasins"
-      },
-      "location": "Uetendorf",
-      "canton": "BE",
-      "url": "https://career.valora.com/en/job/21040/verkauferin-verkaufer-k-kiosk-10-std",
-      "source": "Valora Group Dedicated Parser (Custom)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:43:13.280Z",
-      "addressLocality": "Uetendorf",
-      "addressRegion": "Bern",
-      "streetAddress": "Dorfstrasse 21",
-      "postalCode": "3661",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Vendita",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Retail / Foodvenience",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-26",
-      "postedDate": "2026-10-26",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruitingapp-2538.umantis.com/Vacancies/21040/Application/CheckLogin/1?lang=ger&DesignID=10004",
-      "jobReqId": "21040",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Affidabile, flessibile, motivato e resistente allo stress",
-          "Esperienza nel dettaglio o in settori simili (hotellerie o ristorazione)",
-          "Capacità di entusiasmarsi ed orientamento al servizio",
-          "Ottime conoscenze del tedesco parlata e scritto",
-          "Spirit di squadra con rapida capacità di comprensione"
-        ],
-        "en": [
-          "Reliable, flexible, motivated and resilient",
-          "Experience in retail or a similar field (hotel or catering)",
-          "Enthusiastic and service-oriented",
-          "Very good German, spoken and written",
-          "Team player with a quick grasp of things"
-        ],
-        "fr": [
-          "Fiable, flexible, motivé et résistant au stress",
-          "Expérience dans le commerce de détail ou un domaine similaire (hôtellerie ou restauration)",
-          "Capable d'enthousiasme et orienté vers le service",
-          "Très bonnes connaissances en allemand, oral et écrit",
-          "Esprit d'équipe avec une grande capacité de compréhension"
-        ]
-      },
-      "previousSlugs": [
-        "verkauferin-verkaufer-k-kiosk-10-std-valora-uetendorf"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "verkauferin-verkaufer-k-kiosk-10-std-valora-uetendorf"
-        ]
-      },
-      "firstSeenAt": "2026-10-29T14:33:01.439Z",
-      "salaryMin": 77500,
-      "salaryMax": 118500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 118500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T22:43:13.280Z",
       "validThroughSource": "last-observed-window"
     },
     {

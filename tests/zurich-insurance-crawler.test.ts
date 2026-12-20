@@ -380,17 +380,35 @@ describe('Zurich Insurance Switzerland crawler', () => {
     expect(merged.url).toBe('https://www.careers.zurich.com/job/Swiss-Role-01/1371000001/');
   });
   it('counts an unresolvable Swiss location as a reject and keeps publishing the other rows', async () => {
-    const page = pageWithRows(pageOne, [rowOne, unresolvableRowTwo], 2);
+    const validRows = [1, 3, 4, 5].map((id) => rowForReqId(pageOne, String(1371000000 + id)));
+    const page = pageWithRows(pageOne, [...validRows, unresolvableRowTwo], 5);
     const crawler = await prepareZurichInsuranceCrawler({
       fetchPage: twoRowFetch(page),
       detailDelayMs: 0,
     });
     const jobs = await crawler.fetchJobs();
 
-    expect(jobs).toHaveLength(1);
-    expect(jobs.discoveredCount).toBe(2);
+    expect(jobs).toHaveLength(4);
+    expect(jobs.discoveredCount).toBe(5);
+    expect(jobs.locationExclusions).toEqual({ count: 1, reasons: { 'location-unverifiable': 1 } });
     expect(jobs.unresolvedLocationCount).toBe(1);
     expect(jobs[0].id).toBe(`${ZURICH_INSURANCE_KEY}-1371000001`);
+  });
+
+  it('rejects one unresolved posting out of two', async () => {
+    const page = pageWithRows(pageOne, [rowOne, unresolvableRowTwo], 2);
+    const crawler = await prepareZurichInsuranceCrawler({ fetchPage: twoRowFetch(page), detailDelayMs: 0 });
+    await expect(crawler.fetchJobs()).rejects.toThrow(/location exclusion limit.*excluded=1\/2/);
+  });
+
+  it('rejects conflicting locations in the verification read', async () => {
+    const initial = pageWithRows(pageOne, [withListingLocation(rowOne, 'Zürich, CH')], 1);
+    const verification = pageWithRows(pageOne, [withListingLocation(rowOne, 'Lugano, CH')], 1);
+    let reads = 0;
+    await expect(fetchZurichInsuranceListings({
+      fetchPage: async () => reads++ === 0 ? initial : verification,
+      snapshotAttempts: 1,
+    })).rejects.toThrow(/location evidence conflicts/);
   });
 
   it('fails loud on the aggregate when no discovered row resolves to a Swiss city', async () => {
@@ -405,7 +423,7 @@ describe('Zurich Insurance Switzerland crawler', () => {
     });
 
     await expect(crawler.fetchJobs()).rejects.toThrow(
-      /unresolved Swiss locations: 2\/2 row\(s\).*Neverland-am-See, CH/,
+      /location exclusion limit.*excluded=2\/2/,
     );
   });
 });

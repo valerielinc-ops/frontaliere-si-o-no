@@ -1,6 +1,6 @@
 {
   "crawlerKey": "givaudan",
-  "assembledAt": "2026-12-19T21:41:15.335Z",
+  "assembledAt": "2026-12-20T10:53:39.078Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -138,7 +138,8 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "fachkraft-naturals-m-w-d-givaudan-ch"
+        "fachkraft-naturals-m-w-d-givaudan-ch",
+        "fachkraft-naturals-m-w-d-givaudan-dubendorf"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -149,6 +150,9 @@
         ],
         "fr": [
           "fachkraft-naturals-m-w-d-givaudan-ch"
+        ],
+        "de": [
+          "fachkraft-naturals-m-w-d-givaudan-dubendorf"
         ]
       },
       "firstSeenAt": "2026-12-18T02:36:04.873Z",
@@ -1285,7 +1289,8 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "footprint-intern-m-wd-givaudan-ch"
+        "footprint-intern-m-wd-givaudan-ch",
+        "footprint-intern-m-wd-givaudan-vernier"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1296,6 +1301,9 @@
         ],
         "fr": [
           "footprint-intern-m-wd-givaudan-ch"
+        ],
+        "en": [
+          "footprint-intern-m-wd-givaudan-vernier"
         ]
       },
       "needsRetranslation": true,

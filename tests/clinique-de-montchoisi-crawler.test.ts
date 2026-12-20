@@ -95,7 +95,7 @@ describe('Clinique de Montchoisi crawler parser', () => {
       location: 'Lausanne',
       canton: 'VD',
       url: 'https://jobs.smartrecruiters.com/SwissMedicalNetwork1/123-test',
-      source: 'Clinique de Montchoisi Dedicated Parser (SMN clinic=CDM)',
+      source: 'Clinique de Montchoisi Dedicated Parser (SMN public board CDM)',
       sourceLang: 'fr',
       crawledAt: new Date().toISOString(),
     };

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { reportLoopIssue, resolveLoopIssue } from '../lib/loop-fleet-issue.mjs';
+import { LOOP_ISSUE_BINDINGS, reportLoopIssue, resolveLoopIssue } from '../lib/loop-fleet-issue.mjs';
 import {
   AUTONOMY_ORDER,
   actionClassForPolicy,
@@ -17,11 +17,12 @@ import {
   validateActionClassAgainstPolicy,
   validateLoopRegistry,
 } from '../lib/loop-fleet-contract.mjs';
-import { buildValidatedLoopOutcome } from '../lib/loop-fleet-outcome.mjs';
+import { buildLoopOutcomeCandidate } from '../lib/loop-fleet-outcome.mjs';
 
 export const LOOP_ID = 'L5';
-const ISSUE_TITLE = 'L5 Decision Moments: surface freshness or next action is not measurable';
-const ISSUE_WORKFLOW = 'Loop L5 Decision Moments';
+const LOOP_ISSUE = LOOP_ISSUE_BINDINGS.L5;
+const ISSUE_TITLE = LOOP_ISSUE.loopTitles[0];
+const ISSUE_WORKFLOW = LOOP_ISSUE.workflow;
 export const DEFAULT_FUEL_PATH = path.join('data', 'fuel-prices.json');
 export const DEFAULT_BORDER_PATH = path.join('data', 'border-wait-current.json');
 export const DEFAULT_PHARMACY_PATH = path.join('data', 'pharmacies-ticino-complete.json');
@@ -491,7 +492,7 @@ function buildDecisionMomentOutcome({ source, verdict, policy, registry, now }) 
     : (verdict.quality === 'stale' || outcomeQuality === 'stale'
       ? 'stale'
       : (verdict.quality === 'unmeasurable' || outcomeQuality === 'unmeasurable' ? 'unmeasurable' : 'partial'));
-  const outcome = buildValidatedLoopOutcome({
+  const outcome = buildLoopOutcomeCandidate({
     registry,
     loopId: LOOP_ID,
     quality: status,
@@ -683,7 +684,7 @@ export async function runL5({
     sourceSnapshot: observation.sourceSnapshot,
     observationWindow: observation.observationWindow,
     cohort: observation.cohort,
-    decision: verdict.ok ? 'observing' : 'candidate',
+    decision: outcome.independent ? 'candidate' : (verdict.ok ? 'observing' : 'candidate'),
     reason: verdict.reason,
     actionClass,
     rollbackPlan: 'remove runner-local stale labels/bridge recommendations; leave published surfaces unchanged',

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "bkw",
-  "assembledAt": "2026-12-19T21:42:51.380Z",
+  "assembledAt": "2026-12-20T10:44:05.130Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -2726,20 +2726,28 @@
         "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-d3a7557363",
         "electrical-installer-efz-all-genders-bkw-urdorf",
         "installateur-rice-electricien-ne-cfc-tous-bkw-urdorf",
-        "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-96a6fea43a"
+        "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-96a6fea43a",
+        "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-c5b0da672e",
+        "elektroinstallateur-in-efz-alle-bkw-ch-2",
+        "electrical-installer-efz-all-genders-bkw-urdorf-77e26c",
+        "installateur-trice-electricien-ne-cfc-tous-genres-bkw-urdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-efz-alle-bkw-ch",
           "elektroinstallateur-in-efz-alle-bkw-ch-iesrb3",
           "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-d3a7557363",
-          "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-96a6fea43a"
+          "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-96a6fea43a",
+          "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-c5b0da672e",
+          "elektroinstallateur-in-efz-alle-bkw-ch-2"
         ],
         "en": [
-          "electrical-installer-efz-all-genders-bkw-urdorf"
+          "electrical-installer-efz-all-genders-bkw-urdorf",
+          "electrical-installer-efz-all-genders-bkw-urdorf-77e26c"
         ],
         "fr": [
-          "installateur-rice-electricien-ne-cfc-tous-bkw-urdorf"
+          "installateur-rice-electricien-ne-cfc-tous-bkw-urdorf",
+          "installateur-trice-electricien-ne-cfc-tous-genres-bkw-urdorf"
         ]
       },
       "firstSeenAt": "2026-08-28T05:20:33.614Z",
@@ -2758,7 +2766,23 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T21:40:54.734Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-d3a7557363": "ZH",
+          "elektroinstallateur-in-efz-alle-bkw-ch": "ZH",
+          "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-c5b0da672e": "ZH",
+          "elektroinstallateur-in-efz-alle-bkw-ch-2": "ZH"
+        },
+        "en": {
+          "electrical-installer-efz-all-genders-bkw-urdorf": "ZH",
+          "electrical-installer-efz-all-genders-bkw-urdorf-77e26c": "ZH"
+        },
+        "fr": {
+          "installateur-rice-electricien-ne-cfc-tous-bkw-urdorf": "ZH",
+          "installateur-trice-electricien-ne-cfc-tous-genres-bkw-urdorf": "ZH"
+        }
+      }
     },
     {
       "id": "bkw-562ceee819bd",
@@ -3120,7 +3144,8 @@
         "specialiste-en-genie-tous-bkw-oberkirch",
         "specialista-in-ingegneria-tutti-bkw-oberkirch",
         "specialist-engineering-all-bkw-oberkirch",
-        "specialiste-en-ingenierie-tous-bkw-oberkirch"
+        "specialiste-en-ingenierie-tous-bkw-oberkirch",
+        "spezialist-in-engineering-alle-bkw-ch-06j0xi"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3141,7 +3166,8 @@
           "specialist-engineering-all-bkw-oberkirch"
         ],
         "de": [
-          "spezialist-in-engineering-alle-bkw-ch-wzuyga"
+          "spezialist-in-engineering-alle-bkw-ch-wzuyga",
+          "spezialist-in-engineering-alle-bkw-ch-06j0xi"
         ],
         "fr": [
           "specialiste-en-ingenierie-tous-bkw-oberkirch",
@@ -3164,88 +3190,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T21:40:54.719Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bkw-acc27b6b93f1",
-      "slug": "ingegneria-specialistica-tutti-bkw-oberkirch",
-      "slugByLocale": {
-        "it": "ingegneria-specialistica-tutti-bkw-oberkirch",
-        "en": "specialist-engineering-all-bkw-oberkirch",
-        "de": "spezialist-in-engineering-alle-bkw-ch-06j0xi",
-        "fr": "specialiste-en-ingenierie-tous-bkw-oberkirch"
-      },
-      "company": "BKW",
-      "companyKey": "bkw",
-      "companyDomain": "bkw.ch",
-      "title": "Spezialist:in Engineering (alle)",
-      "titleByLocale": {
-        "it": "Spezialist:in Engineering (alle)",
-        "en": "Engineering Specialist (all genders)",
-        "de": "Spezialist:in Engineering (alle)",
-        "fr": "Spécialiste en ingénierie (tous genres)"
-      },
-      "description": "Wir machen Lebensräume lebenswert.\n\n## für SCADA-Leitsysteme\nDie pi-System GmbH ist eine erfolgreiche Partnerin auf dem Gebiet der integralen Gebäudeautomation mit Sitz in Oberkirch. Unser Leitgedanke ist dabei die Energieeffizienz: sparsamer Umgang mit Energien und nachhaltige Lösungen.\n\n## Deine Aufgaben\n• Du entwickelst und optimierst SCADA-Leitsysteme auf Basis des Tridium-Niagara-Frameworks.\n• Du installierst und konfigurierst SCADA-Leitsystem und nimmst diese in Betrieb.\n• Des Weiteren implementierst du dynamische Prinzipschemen und Anlagegrafiken und setzt Bedien-, Alarm- und Navigationskonzepte um.\n• Du arbeitest aktiv mit bei der Integration von ZEV- und E-Mobility-Lösungen auf unseren Cloud-Plattformen.\n• Du unterstützt die Projektleitung bei technischen Abklärungen mit internen und externen Partnern und bist für die Projektaufnahme, Inbetriebnahme sowie das Testen bei Kunden verantwortlich.\n• Du wirkst bei der Erstellung technischer Dokumentationen mit und stellst sicher, dass die festgelegten Qualitätskriterien eingehalten werden.\n• Nach deiner Einarbeitung übernimmst du gelegentlich Pikettdienste (ca. 3 Wochen/Jahr)\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufsausbildung im Bereich Automation, Elektroinstallation oder Elektrotechnik/Elektronik sowie eine Weiterbildung auf Stufe FH/HF.\n• Vorzugsweise hast du bereits Erfahrung mit SCADA-Leitsystemen und/oder Tridium Niagara gesammelt und/oder bringst Erfahrungen im HLKS-/MSRL-Umfeld mit.\n• Zu deinen Stärken gehören eine strukturierte sowie selbstständige Arbeitsweise, und du bist anpassungsfähig sowie flexibel.\n• Analytisches Denkvermögen sowie proaktives Denken und Handeln zeichnen dich aus.\n• Gute Deutschkenntnisse sowie sicheres technisches Englisch runden dein Profil ab.\n• Führerausweis Kategorie B bringst du mit.\nWir wünschen keine Anfragen von Personaldienstleistern.\n• Firma pi-System GmbH\n• Arbeitsort Länggasse 3, 6208 Oberkirch\n• Pensum 80-100%\n• Berufsfeld Gebäudeautomation\n• Anstellungsart Unbefristeter Vertrag\n• Referenznummer A-27389\n\n## Darauf kannst du dich freuen\nSinnvolle Tätigkeit Wir leisten einen wertvollen Beitrag für Gesellschaft und Umwelt. Wir schätzen Vielfalt und stehen für ein verbindendes und wertschätzendes Arbeitsumfeld ein.\nVergütung & Sozialleistungen Wir vergüten am Markt und bieten attraktive Sozial- sowie Salärnebenleistungen. Die Vergütung orientiert sich an der Funktion und der relevanten Erfahrung.\nArbeitszeit & Urlaub Mit unseren flexiblen Arbeitsmodellen können unsere Mitarbeitenden Beruf und Freizeit gut verbinden. Zum Beispiel mit Jahresarbeitszeit oder Remote Working.\nKarriere & Weiterbildung Bei uns stehen viele Türen offen. Wir fördern Fach- und Führungslaufbahnen gleichermassen und setzen auf massgeschneiderte Aus- und Weiterbildungsmöglichkeiten.\nWeitere Vorteile Wir bieten unseren Mitarbeitenden eine Reihe weiteren Vorteilen in Form von Vergünstigungen bei Drittfirmen.\nFür einzelne Stellen (z.B. befristete Anstellungen) können abweichende Anstellungsbedingungen gelten.\nArbeitsort\n\n## Über uns\nDie pi-System GmbH ist ein erfolgreicher Partner auf dem Gebiet der integralen Gebäudeautomation mit Sitz in Oberkirch. Unser Leitgedanke ist dabei die Energieeffizienz: sparsamer Umgang mit Energien und nachhaltige Lösungen.\nMehr entdecken\nWir leben in der BKW Gruppe eine Willkommenskultur, die alle Menschen einschliesst. Bei uns sind alle willkommen, unabhängig von Faktoren wie Alter, Geschlecht, sozialer oder ethnischer Herkunft, Hautfarbe, Nationalität, Sprache, sexueller Orientierung und Identität oder Religion.",
-      "descriptionByLocale": {
-        "it": "Facciamo habitat che vale la pena vivere.\n\n## Per sistemi di guida SCADA\npi-System GmbH è un partner di successo nel campo dell'automazione costruttiva integrale con sede a Oberkirch. Il nostro principio guida è l'efficienza energetica: l'uso economico di energia e soluzioni sostenibili.\n\n## I tuoi compiti\n• Sviluppi e ottimizza i sistemi di controllo SCADA basati sul framework Tridium Niagara.\n• È possibile installare e configurare il sistema di controllo SCADA e metterlo in funzione.\n• Inoltre, si implementano schemi di principio dinamico e grafica di investimento e implementare concetti operativi, di allarme e di navigazione.\n• Sei attivamente coinvolto nell'integrazione di ZEV e soluzioni di e-mobility sulle nostre piattaforme cloud.\n• L'utente supporta la gestione del progetto in chiarimenti tecnici con partner interni ed esterni e si assume la responsabilità di avviare, commissionare e testare i progetti con i clienti.\n• Contribuisci alla creazione di documentazione tecnica e assicurati che vengano rispettati i criteri di qualità specificati.\n• Dopo l'allenamento, occasionalmente si assume servizi di piketting (circa 3 settimane / anno)\n\n## Lo porti con te.\n• L'utente ha completato la formazione professionale nel campo dell'automazione, dell'installazione elettrica o dell'ingegneria elettrica/elettronica, nonché l'ulteriore formazione a livello FH/HF.\n• Preferibilmente, avete già acquisito esperienza con i sistemi di controllo SCADA e/o Tridium Niagara e/o portare esperienza nell'ambiente HVAC/MSRL.\n• I tuoi punti di forza includono un modo di lavoro strutturato e indipendente, e sei adattabile e flessibile.\n• Le capacità di pensiero analitico così come il pensiero proattivo e l'azione ti distinguono.\n• Buona conoscenza dell'inglese tecnico tedesco e sicuro completa il tuo profilo.\n• La patente di categoria B che porti.\nNon vogliamo richieste da fornitori di servizi di personale.\n• Azienda pi-System GmbH\n• Ubicazione Länggasse 3, 6208 Oberkirch\n• Ammortizzatore 80-100 %\n• Settore professionale automazione dell'edilizia\n• Tipo di lavoro Contratto di durata illimitata\n• Riferimento A-27389\n\n## Non vedo l'ora.\nattività significativa Facciamo un prezioso contributo alla società e all'ambiente. Valoriamo la diversità e ci aspettiamo per un ambiente di lavoro di collegamento e di apprezzamento.\nComplimentiamo sul mercato e offriamo benefici sociali e salariali attraenti. La remunerazione si basa sulla funzione e sulla relativa esperienza.\nOre lavorative e vacanze Con i nostri modelli di lavoro flessibili, i nostri dipendenti possono combinare il lavoro e il tempo libero bene. Ad esempio, con orari di lavoro annuali o lavoro remoto.\nCarriera & ulteriore formazione Con noi molte porte sono aperte. Promuoviamo ugualmente carriere specialistiche e gestionali e ci concentriamo sulla formazione su misura e ulteriori opportunità di istruzione.\nOffriamo ai nostri dipendenti una serie di altri vantaggi sotto forma di vantaggi a società terze.\nPer le posizioni individuali (ad esempio l'occupazione temporanea), possono essere applicate diverse condizioni di lavoro.\nLuogo di lavoro\n\n## Informazioni su di noi\npi-System GmbH è un partner di successo nel campo dell'automazione costruttiva integrale con sede a Oberkirch. Il nostro principio guida è l'efficienza energetica: l'uso economico di energia e soluzioni sostenibili.\nScopri di più\nNel Gruppo BKW viviamo una cultura di benvenuto che comprende tutte le persone. Accogliamo tutti, indipendentemente da fattori quali età, genere, origine sociale o etnica, colore, nazionalità, lingua, orientamento sessuale e identità o religione.",
-        "en": "We make habitats worth living.\n\n## For SCADA guidance systems\npi-System GmbH is a successful partner in the field of integral building automation based in Oberkirch. Our guiding principle is energy efficiency: economical use of energy and sustainable solutions.\n\n## Your tasks\n• You develop and optimize SCADA control systems based on the Tridium Niagara framework.\n• You install and configure SCADA control system and put it into operation.\n• Furthermore, you implement dynamic principle schemes and investment graphics and implement operating, alarm and navigation concepts.\n• You are actively involved in the integration of ZEV and e-mobility solutions on our cloud platforms.\n• You support project management in technical clarifications with internal and external partners and are responsible for project initiation, commissioning and testing with customers.\n• You contribute to the creation of technical documentation and ensure that the specified quality criteria are adhered to.\n• After your training, you occasionally take on piketting services (about 3 weeks / year)\n\n## You bring that with you\n• You have completed vocational training in the field of automation, electrical installation or electrical engineering/electronics as well as further education at FH/HF level.\n• Preferably, you have already gained experience with SCADA control systems and/or Tridium Niagara and/or bring experience in the HVAC/MSRL environment.\n• Your strengths include a structured and independent way of working, and you are adaptable and flexible.\n• Analytical thinking skills as well as proactive thinking and acting distinguish you.\n• Good knowledge of German and secure technical English round off your profile.\n• Category B driver's license you bring.\nWe do not want requests from personnel service providers.\n• Company pi-System GmbH\n• Location Länggasse 3, 6208 Oberkirch\n• Pensum 80-100 %\n• Professional field Building automation\n• Type of employment Contract of unlimited duration\n• Reference A-27389\n\n## You can look forward to it.\nmeaningful activity We make a valuable contribution to society and the environment. We value diversity and stand for a connecting and appreciative working environment.\nWe compensate on the market and offer attractive social and salary benefits. The remuneration is based on the function and the relevant experience.\nWorking hours & holidays With our flexible working models, our employees can combine work and leisure well. For example, with annual working hours or remote working.\nCareer & further education With us many doors are open. We promote specialist and management careers equally and focus on tailor-made training and further education opportunities.\nWe offer our employees a number of other advantages in the form of benefits at third-party companies.\nFor individual positions (e.g. temporary employment), different employment conditions may apply.\nPlace of work\n\n## About us\npi-System GmbH is a successful partner in the field of integral building automation based in Oberkirch. Our guiding principle is energy efficiency: economical use of energy and sustainable solutions.\nDiscover more\nIn the BKW Group we live a welcome culture that includes all people. We welcome everyone, regardless of factors such as age, gender, social or ethnic origin, colour, nationality, language, sexual orientation and identity or religion.",
-        "de": "Wir machen Lebensräume lebenswert.\n\n## für SCADA-Leitsysteme\nDie pi-System GmbH ist eine erfolgreiche Partnerin auf dem Gebiet der integralen Gebäudeautomation mit Sitz in Oberkirch. Unser Leitgedanke ist dabei die Energieeffizienz: sparsamer Umgang mit Energien und nachhaltige Lösungen.\n\n## Deine Aufgaben\n• Du entwickelst und optimierst SCADA-Leitsysteme auf Basis des Tridium-Niagara-Frameworks.\n• Du installierst und konfigurierst SCADA-Leitsystem und nimmst diese in Betrieb.\n• Des Weiteren implementierst du dynamische Prinzipschemen und Anlagegrafiken und setzt Bedien-, Alarm- und Navigationskonzepte um.\n• Du arbeitest aktiv mit bei der Integration von ZEV- und E-Mobility-Lösungen auf unseren Cloud-Plattformen.\n• Du unterstützt die Projektleitung bei technischen Abklärungen mit internen und externen Partnern und bist für die Projektaufnahme, Inbetriebnahme sowie das Testen bei Kunden verantwortlich.\n• Du wirkst bei der Erstellung technischer Dokumentationen mit und stellst sicher, dass die festgelegten Qualitätskriterien eingehalten werden.\n• Nach deiner Einarbeitung übernimmst du gelegentlich Pikettdienste (ca. 3 Wochen/Jahr)\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufsausbildung im Bereich Automation, Elektroinstallation oder Elektrotechnik/Elektronik sowie eine Weiterbildung auf Stufe FH/HF.\n• Vorzugsweise hast du bereits Erfahrung mit SCADA-Leitsystemen und/oder Tridium Niagara gesammelt und/oder bringst Erfahrungen im HLKS-/MSRL-Umfeld mit.\n• Zu deinen Stärken gehören eine strukturierte sowie selbstständige Arbeitsweise, und du bist anpassungsfähig sowie flexibel.\n• Analytisches Denkvermögen sowie proaktives Denken und Handeln zeichnen dich aus.\n• Gute Deutschkenntnisse sowie sicheres technisches Englisch runden dein Profil ab.\n• Führerausweis Kategorie B bringst du mit.\nWir wünschen keine Anfragen von Personaldienstleistern.\n• Firma pi-System GmbH\n• Arbeitsort Länggasse 3, 6208 Oberkirch\n• Pensum 80-100%\n• Berufsfeld Gebäudeautomation\n• Anstellungsart Unbefristeter Vertrag\n• Referenznummer A-27389\n\n## Darauf kannst du dich freuen\nSinnvolle Tätigkeit Wir leisten einen wertvollen Beitrag für Gesellschaft und Umwelt. Wir schätzen Vielfalt und stehen für ein verbindendes und wertschätzendes Arbeitsumfeld ein.\nVergütung & Sozialleistungen Wir vergüten am Markt und bieten attraktive Sozial- sowie Salärnebenleistungen. Die Vergütung orientiert sich an der Funktion und der relevanten Erfahrung.\nArbeitszeit & Urlaub Mit unseren flexiblen Arbeitsmodellen können unsere Mitarbeitenden Beruf und Freizeit gut verbinden. Zum Beispiel mit Jahresarbeitszeit oder Remote Working.\nKarriere & Weiterbildung Bei uns stehen viele Türen offen. Wir fördern Fach- und Führungslaufbahnen gleichermassen und setzen auf massgeschneiderte Aus- und Weiterbildungsmöglichkeiten.\nWeitere Vorteile Wir bieten unseren Mitarbeitenden eine Reihe weiteren Vorteilen in Form von Vergünstigungen bei Drittfirmen.\nFür einzelne Stellen (z.B. befristete Anstellungen) können abweichende Anstellungsbedingungen gelten.\nArbeitsort\n\n## Über uns\nDie pi-System GmbH ist ein erfolgreicher Partner auf dem Gebiet der integralen Gebäudeautomation mit Sitz in Oberkirch. Unser Leitgedanke ist dabei die Energieeffizienz: sparsamer Umgang mit Energien und nachhaltige Lösungen.\nMehr entdecken\nWir leben in der BKW Gruppe eine Willkommenskultur, die alle Menschen einschliesst. Bei uns sind alle willkommen, unabhängig von Faktoren wie Alter, Geschlecht, sozialer oder ethnischer Herkunft, Hautfarbe, Nationalität, Sprache, sexueller Orientierung und Identität oder Religion.",
-        "fr": "Nous faisons des habitats qui valent la peine de vivre.\n\n## Pour les systèmes de guidage SCADA\nPi-System GmbH est un partenaire de succès dans le domaine de l'automatisation intégrale du bâtiment basée à Oberkirch. Notre principe directeur est l'efficacité énergétique : utilisation économique de l'énergie et solutions durables.\n\n## Vos tâches\n• Vous développez et optimisez les systèmes de contrôle SCADA basés sur le cadre Tridium Niagara.\n• Vous installez et configurez le système de contrôle SCADA et le mettez en service.\n• De plus, vous appliquez des schémas de principes dynamiques et des graphiques d'investissement et appliquez des concepts d'exploitation, d'alarme et de navigation.\n• Vous participez activement à l'intégration des solutions ZEV et e-mobility sur nos plateformes cloud.\n• Vous soutenez la gestion de projet dans des clarifications techniques avec des partenaires internes et externes et êtes responsable de l'initiation du projet, de la mise en service et des essais avec les clients.\n• Vous contribuez à la création de la documentation technique et vous assurez que les critères de qualité spécifiés sont respectés.\n• Après votre formation, vous prenez occasionnellement des services de piquetage (environ 3 semaines / année)\n\n## Apporte ça avec toi.\n• Vous avez suivi une formation professionnelle dans le domaine de l'automatisation, de l'installation électrique ou du génie électrique/électronique, ainsi qu'une formation continue au niveau FH/HF.\n• De préférence, vous avez déjà acquis de l'expérience avec les systèmes de commande SCADA et/ou Tridium Niagara et/ou apportez de l'expérience dans l'environnement CVC/MSRL.\n• Vos forces comprennent une façon de travailler structurée et indépendante, et vous êtes adaptable et flexible.\n• Les capacités de pensée analytique ainsi que la pensée proactive et l'action vous distinguent.\n• Bonne connaissance de l'allemand et de l'anglais technique sécurisé complètent votre profil.\n• Permis de conduire de catégorie B que vous apportez.\nNous ne voulons pas de demandes de fournisseurs de services de personnel.\n• Société pi-System GmbH\n• Lieu Länggasse 3, 6208 Oberkirch\n• Pensum 80-100 %\n• Automatisation des bâtiments\n• Type d'emploi Contrat de durée illimitée\n• Référence A-27389\n\n## Vous pouvez attendre avec impatience.\nune activité significative Nous apportons une contribution précieuse à la société et à l'environnement. Nous valorisons la diversité et défendons un environnement de travail connectif et apprécié.\nNous compensons sur le marché et offrons des avantages sociaux et salariaux attrayants. La rémunération est fondée sur la fonction et l'expérience pertinente.\nHeures de travail et jours fériés Avec nos modèles de travail flexibles, nos employés peuvent bien combiner le travail et les loisirs. Par exemple, avec des heures de travail annuelles ou à distance.\nCarrière & formation continue Avec nous, de nombreuses portes sont ouvertes. Nous promouvons les carrières de spécialistes et de gestionnaires sur un pied d'égalité et nous nous concentrons sur les possibilités de formation et de perfectionnement sur mesure.\nNous offrons à nos employés un certain nombre d'autres avantages sous forme d'avantages dans des entreprises tierces.\nPour les postes individuels (p. ex. emploi temporaire), des conditions d'emploi différentes peuvent s'appliquer.\nLieu de travail\n\n## Sur nous\nPi-System GmbH est un partenaire de succès dans le domaine de l'automatisation intégrale du bâtiment basée à Oberkirch. Notre principe directeur est l'efficacité énergétique : utilisation économique de l'énergie et solutions durables.\nEn savoir plus\nDans le groupe BKW, nous vivons une culture d'accueil qui inclut tous les gens. Nous souhaitons la bienvenue à tous, quels que soient l'âge, le sexe, l'origine sociale ou ethnique, la couleur, la nationalité, la langue, l'orientation sexuelle, l'identité ou la religion."
-      },
-      "location": "Oberkirch",
-      "canton": "LU",
-      "url": "https://job.bkw.com/offene-stellen/spezialist-in-engineering-alle/c249e145-25e0-46ff-8a32-7e8e21f2e0c3",
-      "source": "BKW Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:40:54.716Z",
-      "addressLocality": "Oberkirch",
-      "postalCode": "6208",
-      "addressRegion": "Luzern",
-      "streetAddress": "Länggasse 3",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Energy / Buildings / Infrastructure (utilities & engineering services)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-08-27",
-      "postedDate": "2026-08-27",
-      "postingDateSource": "reported",
-      "applyUrl": "https://job.bkw.com/offene-stellen/spezialist-in-engineering-alle/c249e145-25e0-46ff-8a32-7e8e21f2e0c3",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "spezialist-in-engineering-alle-bkw-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "spezialist-in-engineering-alle-bkw-ch"
-        ],
-        "de": [
-          "spezialist-in-engineering-alle-bkw-ch"
-        ]
-      },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-08-28T05:20:33.571Z",
-      "salaryMin": 78500,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 78500,
-          "maxValue": 119000,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "ingegneria-specialistica-tutti-bkw-oberkirch": "LU",
+          "spezialist-in-engineering-alle-bkw-ch": "LU"
+        },
+        "en": {
+          "specialist-engineering-all-bkw-oberkirch": "LU"
+        },
+        "de": {
+          "spezialist-in-engineering-alle-bkw-ch-06j0xi": "LU"
+        },
+        "fr": {
+          "specialiste-en-ingenierie-tous-bkw-oberkirch": "LU"
         }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:40:54.716Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "bkw-9374b9282a4f",
@@ -5656,84 +5616,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T21:40:54.640Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bkw-00bc049564e0",
-      "slug": "hr-business-partner-alle-bkw-ch",
-      "slugByLocale": {
-        "it": "hr-business-partner-alle-bkw-ch",
-        "en": "hr-business-partner-alle-bkw-ch",
-        "de": "senior-hr-business-partner-alle-bkw-ch",
-        "fr": "partenaire-principal-des-rh-tous-bkw-bulle"
-      },
-      "company": "BKW",
-      "companyKey": "bkw",
-      "companyDomain": "bkw.ch",
-      "title": "HR Business Partner (alle)",
-      "titleByLocale": {
-        "it": "Risorse Umane Business Partner (alle)",
-        "en": "HR Business Partner (all)",
-        "de": "HR Business Partner (alle)",
-        "fr": "Ressources Humaines Business Partner (alle)"
-      },
-      "description": "Du möchtest strategische HR-Themen mitgestalten und gleichzeitig nahe am Business sein? In dieser Rolle übernimmst du die Betreuung unserer Gesellschaften in der Romandie und unterstützt Geschäftsleitungen und Führungskräfte als Sparringspartner in strategischen wie auch operativen Fragestellungen.\n\n## Deine Aufgaben\n• Umfassende Betreuung und Beratung der Geschäftsleitungen und Führungskräfte unserer Gesellschaften in der Westschweiz während des gesamten HR-Lebenszyklus.\n• Verantwortung für strategische und operative HR-Themen, von der Rekrutierung über das Talent- und Nachfolgemanagement bis hin zu komplexen Personal- und Führungsfragen.\n• Begleitung und Umsetzung von Transformationen, Organisationsentwicklungen sowie Integrationen und Akquisitionen.\n• Unterstützung und Coaching von Führungskräften in arbeitsrechtlichen Fragestellungen, bei Konfliktsituationen sowie Trennungen.\n• Rekrutierung von Fach- und Führungskräften sowie Mitwirkung bei der Besetzung von Schlüsselpositionen.\n• Erarbeitung von HR-Aktionsplänen für die Gesellschaften, für die Sie verantwortlich sind.\n• Leitung von bereichs- und standortübergreifenden HR-Projekten\n• Entwickeln von HR-Aktionsplänen für die betreuten Gesellschaften\n\n## Das bringst du mit\n• Höhere Ausbildung mit Spezialisierung im Bereich Human Resources.\n• Mehrjährige Erfahrung als HR Business Partner in einem anspruchsvollen und dynamischen Unternehmensumfeld.\n• Nachgewiesene Erfahrung in der Beratung von Geschäftsleitungen und Führungskräften zu strategischen und operativen HR-Themen.\n• Praxiserfahrung im Change Management, in der Organisationsentwicklung sowie im Talent- und Performance-Management.\n• Fundierte Kenntnisse des schweizerischen Arbeitsrechts sowie hohe Kompetenz im Umgang mit komplexen HR-Situationen.\nWir wünschen keine Anfragen von Personaldienstleistern.\n• Arbeitsort Rue de l'Etang 8, 1630 Bulle\n• Pensum 80-100%\n• Berufsfeld HR / Personalwesen\n• Position Fachverantwortung\n• Anstellungsart Unbefristeter Vertrag\n• Referenznummer A-27470\n\n## Darauf kannst du dich freuen\nSinnvolle Tätigkeit Wir leisten einen wertvollen Beitrag für Gesellschaft und Umwelt. Wir schätzen Vielfalt und stehen für ein verbindendes und wertschätzendes Arbeitsumfeld ein.\nVergütung & Sozialleistungen Wir vergüten am Markt und bieten attraktive Sozial- sowie Salärnebenleistungen. Die Vergütung orientiert sich an der Funktion und der relevanten Erfahrung.\nKarriere & Weiterbildung Bei uns stehen viele Türen offen. Wir fördern Fach- und Führungslaufbahnen gleichermassen und setzen auf massgeschneiderte Aus- und Weiterbildungsmöglichkeiten.\nWeitere Vorteile Wir bieten unseren Mitarbeitenden eine Reihe weiteren Vorteilen in Form von Vergünstigungen bei Drittfirmen.\nFür einzelne Stellen (z.B. befristete Anstellungen) können abweichende Anstellungsbedingungen gelten.\nArbeitsort\n\n## Über uns\nGebäudetechnik aus einem Guss – dafür steht die BKW Building Solutions. Unsere Unternehmen planen, realisieren und warten umfassende Lösungen rund um Gebäudetechnik, Informations- und Kommunikationstechnologien. In den Bereichen Elektro, Solar, Heizung, Lüftung, Klima, Kälte, Sanitär, Gebäudeautomation sowie IT. Die Vielseitigkeit ist das, was uns einzigartig macht. Vereint in der führenden Gebäudetechnikgruppe der Schweiz.\nMehr entdecken\nWir leben in der BKW Gruppe eine Willkommenskultur, die alle Menschen einschliesst. Bei uns sind alle willkommen, unabhängig von Faktoren wie Alter, Geschlecht, sozialer oder ethnischer Herkunft, Hautfarbe, Nationalität, Sprache, sexueller Orientierung und Identität oder Religion.",
-      "descriptionByLocale": {
-        "it": "Vuoi contribuire a modellare gli argomenti strategici delle risorse umane e allo stesso tempo essere vicino al business? In questo ruolo, si prende il controllo del supporto delle nostre aziende in Romandie e la gestione del supporto e dirigenti come partner risparmiatore in questioni strategiche e operative.\n\n## I tuoi compiti\n• Supporto completo e consulenza alla gestione e ai dirigenti delle nostre aziende nella Svizzera occidentale durante l'intero ciclo di vita delle risorse umane.\n• Responsabilità per temi strategici e operativi delle risorse umane, dal reclutamento al talento e alla gestione della successione a complessi problemi di HR e leadership.\n• Supporto e implementazione di trasformazioni, sviluppi organizzativi, integrazioni e acquisizioni.\n• Sostegno e formazione dei dirigenti in materia di diritto del lavoro, situazioni di conflitto e separazioni.\n• Assunzione di specialisti e manager, nonché la partecipazione a posizioni chiave di riempimento.\n• Sviluppa piani di azione HR per le aziende per le quali sei responsabile.\n• Gestione dei progetti HR cross-departmental e cross-location\n• Sviluppo dei piani d'azione HR per le aziende in gestione\n\n## Lo porti con te.\n• Istruzione superiore con specializzazione in Risorse Umane.\n• Diversi anni di esperienza come HR Business Partner in un ambiente aziendale esigente e dinamico.\n• Esperienza dimostrata nella consulenza di management e dirigenti su temi strategici e operativi delle risorse umane.\n• Esperienza pratica nella gestione del cambiamento, nello sviluppo organizzativo e nella gestione del talento e delle prestazioni.\n• Conoscenza approfondita del diritto del lavoro svizzero e alta competenza nel trattare situazioni di HR complesse.\nNon vogliamo richieste da fornitori di servizi di personale.\n• Luogo di lavoro Rue de l'Etang 8, 1630 Bulle\n• Ammortizzatore 80-100 %\n• Campo professionale HR / Risorse umane\n• Posizione della responsabilità professionale\n• Tipo di lavoro Contratto di durata illimitata\n• Riferimento A-27470\n\n## Non vedo l'ora.\nattività significativa Facciamo un prezioso contributo alla società e all'ambiente. Valoriamo la diversità e ci aspettiamo per un ambiente di lavoro di collegamento e di apprezzamento.\nComplimentiamo sul mercato e offriamo benefici sociali e salariali attraenti. La remunerazione si basa sulla funzione e sulla relativa esperienza.\nCarriera & ulteriore formazione Con noi molte porte sono aperte. Promuoviamo ugualmente carriere specialistiche e gestionali e ci concentriamo sulla formazione su misura e ulteriori opportunità di istruzione.\nOffriamo ai nostri dipendenti una serie di altri vantaggi sotto forma di vantaggi a società terze.\nPer le posizioni individuali (ad esempio l'occupazione temporanea), possono essere applicate diverse condizioni di lavoro.\nLuogo di lavoro\n\n## Informazioni su di noi\nTecnologia di costruzione da un'unica fonte: ecco cosa rappresenta BKW Building Solutions. Le nostre aziende progettano, implementano e mantengono soluzioni complete per la costruzione di tecnologie, informazioni e tecnologie di comunicazione. Nelle aree di elettrico, solare, riscaldamento, ventilazione, aria condizionata, raffreddamento, sanificazione, automazione edile e IT. La diversità è ciò che ci rende unici. Unito nel principale gruppo di tecnologie per l'edilizia in Svizzera.\nScopri di più\nNel Gruppo BKW viviamo una cultura di benvenuto che comprende tutte le persone. Accogliamo tutti, indipendentemente da fattori quali età, genere, origine sociale o etnica, colore, nazionalità, lingua, orientamento sessuale e identità o religione.",
-        "en": "Do you want to help shape strategic HR topics and at the same time be close to business? In this role, you take over the support of our companies in Romandie and support management and executives as a sparring partner in strategic as well as operational issues.\n\n## Your tasks\n• Comprehensive support and advice to the management and executives of our companies in Western Switzerland during the entire HR life cycle.\n• Responsibility for strategic and operational HR topics, from recruitment to talent and succession management to complex HR and leadership issues.\n• Support and implementation of transformations, organizational developments as well as integrations and acquisitions.\n• Support and coaching of executives in labour law issues, conflict situations and separations.\n• Recruitment of specialists and managers as well as participation in filling key positions.\n• Develop HR action plans for the companies for which you are responsible.\n• Management of cross-departmental and cross-location HR projects\n• Development of HR action plans for the companies under management\n\n## You bring that with you\n• Higher education with specialization in Human Resources.\n• Several years of experience as an HR Business Partner in a demanding and dynamic corporate environment.\n• Proven experience in advising management and executives on strategic and operational HR topics.\n• Practical experience in change management, organizational development and talent and performance management.\n• In-depth knowledge of Swiss labour law as well as high competence in dealing with complex HR situations.\nWe do not want requests from personnel service providers.\n• Place of work Rue de l'Etang 8, 1630 Bulle\n• Pensum 80-100 %\n• Professional field HR / Human Resources\n• Position of professional responsibility\n• Type of employment Contract of unlimited duration\n• Reference A-27470\n\n## You can look forward to it.\nmeaningful activity We make a valuable contribution to society and the environment. We value diversity and stand for a connecting and appreciative working environment.\nWe compensate on the market and offer attractive social and salary benefits. The remuneration is based on the function and the relevant experience.\nCareer & further education With us many doors are open. We promote specialist and management careers equally and focus on tailor-made training and further education opportunities.\nWe offer our employees a number of other advantages in the form of benefits at third-party companies.\nFor individual positions (e.g. temporary employment), different employment conditions may apply.\nPlace of work\n\n## About us\nBuilding technology from a single source – this is what BKW Building Solutions stands for. Our companies plan, implement and maintain comprehensive solutions for building technology, information and communication technologies. In the areas of electrical, solar, heating, ventilation, air conditioning, cooling, sanitation, building automation and IT. Diversity is what makes us unique. United in the leading building technology group in Switzerland.\nDiscover more\nIn the BKW Group we live a welcome culture that includes all people. We welcome everyone, regardless of factors such as age, gender, social or ethnic origin, colour, nationality, language, sexual orientation and identity or religion.",
-        "de": "Du möchtest strategische HR-Themen mitgestalten und gleichzeitig nahe am Business sein? In dieser Rolle übernimmst du die Betreuung unserer Gesellschaften in der Romandie und unterstützt Geschäftsleitungen und Führungskräfte als Sparringspartner in strategischen wie auch operativen Fragestellungen.\n\n## Deine Aufgaben\n• Umfassende Betreuung und Beratung der Geschäftsleitungen und Führungskräfte unserer Gesellschaften in der Westschweiz während des gesamten HR-Lebenszyklus.\n• Verantwortung für strategische und operative HR-Themen, von der Rekrutierung über das Talent- und Nachfolgemanagement bis hin zu komplexen Personal- und Führungsfragen.\n• Begleitung und Umsetzung von Transformationen, Organisationsentwicklungen sowie Integrationen und Akquisitionen.\n• Unterstützung und Coaching von Führungskräften in arbeitsrechtlichen Fragestellungen, bei Konfliktsituationen sowie Trennungen.\n• Rekrutierung von Fach- und Führungskräften sowie Mitwirkung bei der Besetzung von Schlüsselpositionen.\n• Erarbeitung von HR-Aktionsplänen für die Gesellschaften, für die Sie verantwortlich sind.\n• Leitung von bereichs- und standortübergreifenden HR-Projekten\n• Entwickeln von HR-Aktionsplänen für die betreuten Gesellschaften\n\n## Das bringst du mit\n• Höhere Ausbildung mit Spezialisierung im Bereich Human Resources.\n• Mehrjährige Erfahrung als HR Business Partner in einem anspruchsvollen und dynamischen Unternehmensumfeld.\n• Nachgewiesene Erfahrung in der Beratung von Geschäftsleitungen und Führungskräften zu strategischen und operativen HR-Themen.\n• Praxiserfahrung im Change Management, in der Organisationsentwicklung sowie im Talent- und Performance-Management.\n• Fundierte Kenntnisse des schweizerischen Arbeitsrechts sowie hohe Kompetenz im Umgang mit komplexen HR-Situationen.\nWir wünschen keine Anfragen von Personaldienstleistern.\n• Arbeitsort Rue de l'Etang 8, 1630 Bulle\n• Pensum 80-100%\n• Berufsfeld HR / Personalwesen\n• Position Fachverantwortung\n• Anstellungsart Unbefristeter Vertrag\n• Referenznummer A-27470\n\n## Darauf kannst du dich freuen\nSinnvolle Tätigkeit Wir leisten einen wertvollen Beitrag für Gesellschaft und Umwelt. Wir schätzen Vielfalt und stehen für ein verbindendes und wertschätzendes Arbeitsumfeld ein.\nVergütung & Sozialleistungen Wir vergüten am Markt und bieten attraktive Sozial- sowie Salärnebenleistungen. Die Vergütung orientiert sich an der Funktion und der relevanten Erfahrung.\nKarriere & Weiterbildung Bei uns stehen viele Türen offen. Wir fördern Fach- und Führungslaufbahnen gleichermassen und setzen auf massgeschneiderte Aus- und Weiterbildungsmöglichkeiten.\nWeitere Vorteile Wir bieten unseren Mitarbeitenden eine Reihe weiteren Vorteilen in Form von Vergünstigungen bei Drittfirmen.\nFür einzelne Stellen (z.B. befristete Anstellungen) können abweichende Anstellungsbedingungen gelten.\nArbeitsort\n\n## Über uns\nGebäudetechnik aus einem Guss – dafür steht die BKW Building Solutions. Unsere Unternehmen planen, realisieren und warten umfassende Lösungen rund um Gebäudetechnik, Informations- und Kommunikationstechnologien. In den Bereichen Elektro, Solar, Heizung, Lüftung, Klima, Kälte, Sanitär, Gebäudeautomation sowie IT. Die Vielseitigkeit ist das, was uns einzigartig macht. Vereint in der führenden Gebäudetechnikgruppe der Schweiz.\nMehr entdecken\nWir leben in der BKW Gruppe eine Willkommenskultur, die alle Menschen einschliesst. Bei uns sind alle willkommen, unabhängig von Faktoren wie Alter, Geschlecht, sozialer oder ethnischer Herkunft, Hautfarbe, Nationalität, Sprache, sexueller Orientierung und Identität oder Religion.",
-        "fr": "Voulez-vous aider à façonner les sujets stratégiques des RH et en même temps être proche des affaires? Dans ce rôle, vous prenez en charge le soutien de nos entreprises en Romandie et soutenez la direction et les dirigeants en tant que partenaire de partage dans les questions stratégiques et opérationnelles.\n\n## Vos tâches\n• Soutien et conseils complets aux dirigeants et dirigeants de nos entreprises en Suisse occidentale pendant tout le cycle de vie des RH.\n• Responsabilité en matière de RH stratégiques et opérationnelles, du recrutement à la gestion des talents et de la relève à des questions complexes de RH et de leadership.\n• Appui et mise en œuvre des transformations, développements organisationnels, intégrations et acquisitions.\n• Soutien et encadrement des cadres dans les questions de droit du travail, les situations de conflit et les séparations.\n• Recrutement de spécialistes et de gestionnaires ainsi que participation à des postes clés.\n• Élaborer des plans d'action RH pour les entreprises dont vous êtes responsable.\n• Gestion des projets de RH interdépartementaux et interlocaux\n• Élaboration de plans d'action RH pour les entreprises sous gestion\n\n## Apporte ça avec toi.\n• Enseignement supérieur avec spécialisation en ressources humaines.\n• Plusieurs années d'expérience en tant que partenaire d'affaires RH dans un environnement organisationnel exigeant et dynamique.\n• Expérience éprouvée en conseillant la direction et les cadres supérieurs sur les questions de RH stratégiques et opérationnelles.\n• Expérience pratique en gestion du changement, développement organisationnel et gestion des talents et du rendement.\n• Une connaissance approfondie du droit du travail suisse ainsi qu'une grande compétence dans le traitement de situations complexes de RH.\nNous ne voulons pas de demandes de fournisseurs de services de personnel.\n• Lieu de travail Rue de l'Etang 8, 1630 Bulle\n• Pensum 80-100 %\n• Secteur professionnel RH / Ressources humaines\n• Position de responsabilité professionnelle\n• Type d'emploi Contrat de durée illimitée\n• Référence A-27470\n\n## Vous pouvez attendre avec impatience.\nune activité significative Nous apportons une contribution précieuse à la société et à l'environnement. Nous valorisons la diversité et défendons un environnement de travail connectif et apprécié.\nNous compensons sur le marché et offrons des avantages sociaux et salariaux attrayants. La rémunération est fondée sur la fonction et l'expérience pertinente.\nCarrière & formation continue Avec nous, de nombreuses portes sont ouvertes. Nous promouvons les carrières de spécialistes et de gestionnaires sur un pied d'égalité et nous nous concentrons sur les possibilités de formation et de perfectionnement sur mesure.\nNous offrons à nos employés un certain nombre d'autres avantages sous forme d'avantages dans des entreprises tierces.\nPour les postes individuels (p. ex. emploi temporaire), des conditions d'emploi différentes peuvent s'appliquer.\nLieu de travail\n\n## Sur nous\nConstruire la technologie à partir d'une seule source – voilà ce que BKW Building Solutions représente. Nos entreprises planifient, mettent en œuvre et maintiennent des solutions complètes pour la construction de technologies, d'information et de communication. Dans les domaines de l'électricité, du solaire, du chauffage, de la ventilation, de la climatisation, du refroidissement, de l'assainissement, de l'automatisation des bâtiments et de l'informatique. La diversité est ce qui nous rend uniques. Unis dans le premier groupe de technologie du bâtiment en Suisse.\nEn savoir plus\nDans le groupe BKW, nous vivons une culture d'accueil qui inclut tous les gens. Nous souhaitons la bienvenue à tous, quels que soient l'âge, le sexe, l'origine sociale ou ethnique, la couleur, la nationalité, la langue, l'orientation sexuelle, l'identité ou la religion."
-      },
-      "location": "Bulle",
-      "canton": "FR",
-      "url": "https://job.bkw.com/offene-stellen/hr-business-partner-alle/cf11af01-40ec-4fec-a1bf-3f819520c2c6",
-      "source": "BKW Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:40:54.638Z",
-      "addressLocality": "Bulle",
-      "postalCode": "1630",
-      "addressRegion": "Fribourg",
-      "streetAddress": "Rue de l'Etang 8",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Risorse Umane",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Energy / Buildings / Infrastructure (utilities & engineering services)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-09",
-      "postedDate": "2026-09-09",
-      "postingDateSource": "reported",
-      "applyUrl": "https://job.bkw.com/offene-stellen/hr-business-partner-alle/cf11af01-40ec-4fec-a1bf-3f819520c2c6",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "hr-business-partner-alle-bkw-ch"
-      ],
-      "previousSlugsByLocale": {
-        "de": [
-          "hr-business-partner-alle-bkw-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-09T13:46:08.094Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "hr-business-partner-alle-bkw-ch": "FR"
+        },
+        "en": {
+          "hr-business-partner-alle-bkw-ch": "FR"
+        },
+        "de": {
+          "senior-hr-business-partner-alle-bkw-ch": "FR",
+          "hr-business-partner-alle-bkw-ch": "FR"
+        },
+        "fr": {
+          "partenaire-principal-des-rh-tous-bkw-bulle": "FR"
         }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:40:54.638Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "bkw-5d8394f229b4",
@@ -16761,84 +16659,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "bkw-94e0d15f1c97",
-      "slug": "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-d3a7557363",
-      "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-d3a7557363",
-        "en": "electrical-installer-efz-all-genders-bkw-urdorf",
-        "de": "elektroinstallateur-in-efz-alle-bkw-ch",
-        "fr": "installateur-rice-electricien-ne-cfc-tous-bkw-urdorf"
-      },
-      "company": "BKW",
-      "companyKey": "bkw",
-      "companyDomain": "bkw.ch",
-      "title": "Elektroinstallateur:in EFZ (alle)",
-      "titleByLocale": {
-        "it": "Installatore/trice elettrico/a:in CFC (alle)",
-        "en": "Elektroinstallateur:in EFZ (alle)",
-        "de": "Elektroinstallateur:in EFZ (alle)",
-        "fr": "Elektroinstallateur:in EFZ (alle)"
-      },
-      "description": "## Wir machen Lebensräume lebenswert.\nInstallationen jeder Grösse sind unser Spezialgebiet. Mit rund 440 Mitarbeitenden an 10 Standorten verteilt arbeiten wir mit höchster Leistungsbereitschaft und stetiger Innovation. Bist du bereit mit uns zusammen bewährte Qualitätsarbeit zu leisten und für sichere und stabile Verbindungen zu sorgen?\n\n## Deine Aufgaben\n• Du bist verantwortlich für das fach- und termingerechte Ausführen von Kundenaufträgen.\n• Die Installation von Stark- und Schwachstromanlagen an Neubauten und Umbauprojekten gehört ebenfalls zu deinen Hauptaufgaben.\n• Unterhaltsarbeiten an Telefon-, EDV- und Starkstrom-Anlagen runden dein Zuständigkeitsgebiet ab.\n\n## Das bringst du mit\n• Du hast eine abgeschlossene Grundausbildung als Elektroinstallateur:in.\n• Idealerweise verfügst du über einige Jahre Berufserfahrung.\n• Hohes Qualitätsbewusstsein und Kundenorientierung sowie Flexibilität und Belastbarkeit zeichnen dein Wesen aus.\n• Du hast eine zuverlässige, selbstständige und zielorientierte Arbeitsweise, wie auch sicheres Auftreten und gute Umgangsformen.\n• Deine Bereitschaft zur Weiterbildung und Weiterentwicklung, der Führerschein Kat. B und gute PC- Kenntnisse runden dein Profil ab.\nWir wünschen keine Anfragen von Personaldienstleistern.\n• Firma swisspro AG\n• Arbeitsort In der Luberzen 1, 8902 Urdorf\n• Pensum 80-100%\n• Berufsfeld Elektro\n• Anstellungsart Unbefristeter Vertrag\n• Referenznummer A-27762\n\n## Darauf kannst du dich freuen\nSinnvolle Tätigkeit Wir leisten einen wertvollen Beitrag für Gesellschaft und Umwelt. Wir schätzen Vielfalt und stehen für ein verbindendes und wertschätzendes Arbeitsumfeld ein.\nVergütung & Sozialleistungen Wir vergüten am Markt und bieten attraktive Sozial- sowie Salärnebenleistungen. Die Vergütung orientiert sich an der Funktion und der relevanten Erfahrung.\nKarriere & Weiterbildung Bei uns stehen viele Türen offen. Wir fördern Fach- und Führungslaufbahnen gleichermassen und setzen auf massgeschneiderte Aus- und Weiterbildungsmöglichkeiten.\nWeitere Vorteile Wir bieten unseren Mitarbeitenden eine Reihe weiteren Vorteilen in Form von Vergünstigungen bei Drittfirmen.\nFür einzelne Stellen (z.B. befristete Anstellungen) können abweichende Anstellungsbedingungen gelten.\nArbeitsort\n\n## Über uns\nDie swisspro ist der perfekte Partner für massgeschneiderte Lösungen rund um Beratung, Realisierung, Wartung und Betrieb von Elektrotechnik, Kommunikation, ICT und Automation – ob KMU oder Grossunternehmen. Mit unserer langjährigen Erfahrung, unserem grossen Know-how und den modernsten Technologien unterstützen wir unsere Kunden ganzheitlich, kompetent und zuverlässig, damit sie sich um ihr Kerngeschäft kümmern können.\nMehr entdecken\nWir leben in der BKW Gruppe eine Willkommenskultur, die alle Menschen einschliesst. Bei uns sind alle willkommen, unabhängig von Faktoren wie Alter, Geschlecht, sozialer oder ethnischer Herkunft, Hautfarbe, Nationalität, Sprache, sexueller Orientierung und Identität oder Religion.",
-      "descriptionByLocale": {
-        "it": "## Facciamo habitat che vale la pena vivere.\nLe installazioni di qualsiasi dimensione sono la nostra specialità. Con circa 440 dipendenti in 10 sedi, lavoriamo con il più alto livello di impegno e innovazione costante. Siete pronti a fare un lavoro di qualità collaudato insieme a noi e garantire connessioni sicure e stabili?\n\n## I tuoi compiti\n• Sei responsabile dell'esecuzione professionale e tempestiva degli ordini del cliente.\n• L'installazione di impianti ad alta e bassa potenza su nuovi edifici e progetti di conversione è anche uno dei vostri compiti principali.\n• I lavori di manutenzione su impianti telefonici, informatici e di energia completano la vostra area di responsabilità.\n\n## Lo porti con te.\n• Hai completato la formazione di base come installatore elettrico:in.\n• Idealmente, avrete diversi anni di esperienza professionale.\n• La consapevolezza di alta qualità e l'orientamento del cliente, nonché la flessibilità e la resilienza caratterizzano il vostro essere.\n• Hai un modo di lavorare affidabile, indipendente e mirato, oltre ad un aspetto sicuro e buone maniere.\n• La vostra disponibilità per l'ulteriore formazione e lo sviluppo, la patente di guida Cat. B e buona conoscenza del PC completano il vostro profilo.\nNon vogliamo richieste da fornitori di servizi di personale.\n• Società swisspro AG\n• Luogo di lavoro Nel Luberzen 1, 8902 Urdorf\n• Ammortizzatore 80-100 %\n• Campo professionale elettrico\n• Tipo di lavoro Contratto di durata illimitata\n• Riferimento A-27762\n\n## Non vedo l'ora.\nattività significativa Facciamo un prezioso contributo alla società e all'ambiente. Valoriamo la diversità e ci aspettiamo per un ambiente di lavoro di collegamento e di apprezzamento.\nComplimentiamo sul mercato e offriamo benefici sociali e salariali attraenti. La remunerazione si basa sulla funzione e sulla relativa esperienza.\nCarriera & ulteriore formazione Con noi molte porte sono aperte. Promuoviamo ugualmente carriere specialistiche e gestionali e ci concentriamo sulla formazione su misura e ulteriori opportunità di istruzione.\nOffriamo ai nostri dipendenti una serie di altri vantaggi sotto forma di vantaggi a società terze.\nPer le posizioni individuali (ad esempio l'occupazione temporanea), possono essere applicate diverse condizioni di lavoro.\nLuogo di lavoro\n\n## Informazioni su di noi\nswisspro è il partner ideale per soluzioni su misura per la consulenza, l'implementazione, la manutenzione e il funzionamento dell'ingegneria elettrica, della comunicazione, dell'ICT e dell'automazione, sia PMI che grandi aziende. Con i nostri molti anni di esperienza, il nostro vasto know-how e le ultime tecnologie, supportiamo i nostri clienti in modo olistico, competente e affidabile in modo che possano prendersi cura del loro core business.\nScopri di più\nNel Gruppo BKW viviamo una cultura di benvenuto che comprende tutte le persone. Accogliamo tutti, indipendentemente da fattori quali età, genere, origine sociale o etnica, colore, nazionalità, lingua, orientamento sessuale e identità o religione.",
-        "en": "## We make habitats worth living.\nInstallations of any size are our specialty. With around 440 employees at 10 locations, we work with the highest level of commitment and constant innovation. Are you ready to do proven quality work together with us and ensure secure and stable connections?\n\n## Your tasks\n• You are responsible for the professional and timely execution of customer orders.\n• The installation of high and low power plants on new buildings and conversion projects is also one of your main tasks.\n• Maintenance work on telephone, computer and power plants round off your area of responsibility.\n\n## You bring that with you\n• You have completed basic training as an electrical installer:in.\n• Ideally, you will have several years of professional experience.\n• High quality awareness and customer orientation as well as flexibility and resilience characterize your being.\n• You have a reliable, independent and goal-oriented way of working, as well as a safe appearance and good manners.\n• Your readiness for further education and development, the driving license Cat. B and good PC knowledge round off your profile.\nWe do not want requests from personnel service providers.\n• Company swisspro AG\n• Place of work In the Luberzen 1, 8902 Urdorf\n• Pensum 80-100 %\n• Professional field Electrical\n• Type of employment Contract of unlimited duration\n• Reference A-27762\n\n## You can look forward to it.\nmeaningful activity We make a valuable contribution to society and the environment. We value diversity and stand for a connecting and appreciative working environment.\nWe compensate on the market and offer attractive social and salary benefits. The remuneration is based on the function and the relevant experience.\nCareer & further education With us many doors are open. We promote specialist and management careers equally and focus on tailor-made training and further education opportunities.\nWe offer our employees a number of other advantages in the form of benefits at third-party companies.\nFor individual positions (e.g. temporary employment), different employment conditions may apply.\nPlace of work\n\n## About us\nswisspro is the perfect partner for tailor-made solutions for consulting, implementation, maintenance and operation of electrical engineering, communication, ICT and automation – whether SMEs or large companies. With our many years of experience, our extensive know-how and the latest technologies, we support our customers holistically, competently and reliably so that they can take care of their core business.\nDiscover more\nIn the BKW Group we live a welcome culture that includes all people. We welcome everyone, regardless of factors such as age, gender, social or ethnic origin, colour, nationality, language, sexual orientation and identity or religion.",
-        "de": "## Wir machen Lebensräume lebenswert.\nInstallationen jeder Grösse sind unser Spezialgebiet. Mit rund 440 Mitarbeitenden an 10 Standorten verteilt arbeiten wir mit höchster Leistungsbereitschaft und stetiger Innovation. Bist du bereit mit uns zusammen bewährte Qualitätsarbeit zu leisten und für sichere und stabile Verbindungen zu sorgen?\n\n## Deine Aufgaben\n• Du bist verantwortlich für das fach- und termingerechte Ausführen von Kundenaufträgen.\n• Die Installation von Stark- und Schwachstromanlagen an Neubauten und Umbauprojekten gehört ebenfalls zu deinen Hauptaufgaben.\n• Unterhaltsarbeiten an Telefon-, EDV- und Starkstrom-Anlagen runden dein Zuständigkeitsgebiet ab.\n\n## Das bringst du mit\n• Du hast eine abgeschlossene Grundausbildung als Elektroinstallateur:in.\n• Idealerweise verfügst du über einige Jahre Berufserfahrung.\n• Hohes Qualitätsbewusstsein und Kundenorientierung sowie Flexibilität und Belastbarkeit zeichnen dein Wesen aus.\n• Du hast eine zuverlässige, selbstständige und zielorientierte Arbeitsweise, wie auch sicheres Auftreten und gute Umgangsformen.\n• Deine Bereitschaft zur Weiterbildung und Weiterentwicklung, der Führerschein Kat. B und gute PC- Kenntnisse runden dein Profil ab.\nWir wünschen keine Anfragen von Personaldienstleistern.\n• Firma swisspro AG\n• Arbeitsort In der Luberzen 1, 8902 Urdorf\n• Pensum 80-100%\n• Berufsfeld Elektro\n• Anstellungsart Unbefristeter Vertrag\n• Referenznummer A-27762\n\n## Darauf kannst du dich freuen\nSinnvolle Tätigkeit Wir leisten einen wertvollen Beitrag für Gesellschaft und Umwelt. Wir schätzen Vielfalt und stehen für ein verbindendes und wertschätzendes Arbeitsumfeld ein.\nVergütung & Sozialleistungen Wir vergüten am Markt und bieten attraktive Sozial- sowie Salärnebenleistungen. Die Vergütung orientiert sich an der Funktion und der relevanten Erfahrung.\nKarriere & Weiterbildung Bei uns stehen viele Türen offen. Wir fördern Fach- und Führungslaufbahnen gleichermassen und setzen auf massgeschneiderte Aus- und Weiterbildungsmöglichkeiten.\nWeitere Vorteile Wir bieten unseren Mitarbeitenden eine Reihe weiteren Vorteilen in Form von Vergünstigungen bei Drittfirmen.\nFür einzelne Stellen (z.B. befristete Anstellungen) können abweichende Anstellungsbedingungen gelten.\nArbeitsort\n\n## Über uns\nDie swisspro ist der perfekte Partner für massgeschneiderte Lösungen rund um Beratung, Realisierung, Wartung und Betrieb von Elektrotechnik, Kommunikation, ICT und Automation – ob KMU oder Grossunternehmen. Mit unserer langjährigen Erfahrung, unserem grossen Know-how und den modernsten Technologien unterstützen wir unsere Kunden ganzheitlich, kompetent und zuverlässig, damit sie sich um ihr Kerngeschäft kümmern können.\nMehr entdecken\nWir leben in der BKW Gruppe eine Willkommenskultur, die alle Menschen einschliesst. Bei uns sind alle willkommen, unabhängig von Faktoren wie Alter, Geschlecht, sozialer oder ethnischer Herkunft, Hautfarbe, Nationalität, Sprache, sexueller Orientierung und Identität oder Religion.",
-        "fr": "## Nous faisons des habitats qui valent la peine de vivre.\nLes installations de toute taille sont notre spécialité. Avec environ 440 employés sur 10 sites, nous travaillons avec le plus haut niveau d'engagement et d'innovation constante. Êtes-vous prêt à faire un travail de qualité éprouvé avec nous et assurer des connexions sûres et stables?\n\n## Vos tâches\n• Vous êtes responsable de l'exécution professionnelle et opportune des commandes des clients.\n• L'installation de centrales électriques hautes et basses sur de nouveaux bâtiments et projets de conversion est également l'une de vos principales tâches.\n• Les travaux d'entretien du téléphone, des ordinateurs et des centrales électriques complètent votre zone de responsabilité.\n\n## Apporte ça avec toi.\n• Vous avez terminé la formation de base comme installateur électrique:in.\n• Idéalement, vous aurez plusieurs années d'expérience professionnelle.\n• La sensibilisation et l'orientation client de haute qualité ainsi que la flexibilité et la résilience caractérisent votre être.\n• Vous avez une façon fiable, indépendante et orientée vers le but de travailler, ainsi qu'une apparence sûre et de bonnes manières.\n• Votre préparation pour l'éducation et le développement, le permis de conduire Cat. B et de bonnes connaissances PC complètent votre profil.\nNous ne voulons pas de demandes de fournisseurs de services de personnel.\n• Société swisspro AG\n• Lieu de travail Dans le Luberzen 1, 8902 Urdorf\n• Pensum 80-100 %\n• Secteur professionnel\n• Type d'emploi Contrat de durée illimitée\n• Référence A-27762\n\n## Vous pouvez attendre avec impatience.\nune activité significative Nous apportons une contribution précieuse à la société et à l'environnement. Nous valorisons la diversité et défendons un environnement de travail connectif et apprécié.\nNous compensons sur le marché et offrons des avantages sociaux et salariaux attrayants. La rémunération est fondée sur la fonction et l'expérience pertinente.\nCarrière & formation continue Avec nous, de nombreuses portes sont ouvertes. Nous promouvons les carrières de spécialistes et de gestionnaires sur un pied d'égalité et nous nous concentrons sur les possibilités de formation et de perfectionnement sur mesure.\nNous offrons à nos employés un certain nombre d'autres avantages sous forme d'avantages dans des entreprises tierces.\nPour les postes individuels (p. ex. emploi temporaire), des conditions d'emploi différentes peuvent s'appliquer.\nLieu de travail\n\n## Sur nous\nswisspro est le partenaire idéal pour des solutions sur mesure pour le conseil, la mise en œuvre, la maintenance et le fonctionnement de l'ingénierie électrique, de la communication, des TIC et de l'automatisation – PME ou grandes entreprises. Avec nos nombreuses années d'expérience, notre vaste savoir-faire et les dernières technologies, nous soutenons nos clients de manière holistique, compétente et fiable afin qu'ils puissent s'occuper de leur activité principale.\nEn savoir plus\nDans le groupe BKW, nous vivons une culture d'accueil qui inclut tous les gens. Nous souhaitons la bienvenue à tous, quels que soient l'âge, le sexe, l'origine sociale ou ethnique, la couleur, la nationalité, la langue, l'orientation sexuelle, l'identité ou la religion."
-      },
-      "location": "Urdorf",
-      "canton": "ZH",
-      "url": "https://job.bkw.com/offene-stellen/elektroinstallateur-in-efz-alle/cc5edba7-70ee-4a22-9574-6a41304f459d",
-      "source": "BKW Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:40:54.448Z",
-      "addressLocality": "Urdorf",
-      "postalCode": "8902",
-      "addressRegion": "Zürich",
-      "streetAddress": "In der Luberzen 1",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Tecnica",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Energy / Buildings / Infrastructure (utilities & engineering services)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-20",
-      "postedDate": "2026-10-20",
-      "postingDateSource": "reported",
-      "applyUrl": "https://job.bkw.com/offene-stellen/elektroinstallateur-in-efz-alle/cc5edba7-70ee-4a22-9574-6a41304f459d",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "elektroinstallateur-in-efz-alle-bkw-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "elektroinstallateur-in-efz-alle-bkw-ch"
-        ]
-      },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-08-28T05:20:33.614Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:40:54.448Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "bkw-cae46057878b",
       "slug": "installatore-trice-elettrico-a-in-cfc-alle-bkw-baar",
       "slugByLocale": {
@@ -17382,13 +17202,25 @@
       "previousSlugs": [
         "bauleiter-in-elektro-alle-bkw-ch",
         "bauleiter-in-elektro-alle-bkw-ch-2",
-        "direttore-trice-lavori-elektro-alle-bkw-urdorf-f8145d4677"
+        "direttore-trice-lavori-elektro-alle-bkw-urdorf-f8145d4677",
+        "direttore-trice-lavori-elektro-alle-bkw-urdorf-985d4e23f6",
+        "electrical-site-manager-all-genders-bkw-urdorf-8e9fdf",
+        "responsable-de-chantier-en-electricite-tous-genres-bkw-urdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
           "bauleiter-in-elektro-alle-bkw-ch",
           "bauleiter-in-elektro-alle-bkw-ch-2",
-          "direttore-trice-lavori-elektro-alle-bkw-urdorf-f8145d4677"
+          "direttore-trice-lavori-elektro-alle-bkw-urdorf-f8145d4677",
+          "direttore-trice-lavori-elektro-alle-bkw-urdorf-985d4e23f6"
+        ],
+        "en": [
+          "electrical-site-manager-all-genders-bkw-urdorf-8e9fdf",
+          "bauleiter-in-elektro-alle-bkw-ch-2"
+        ],
+        "fr": [
+          "responsable-de-chantier-en-electricite-tous-genres-bkw-urdorf",
+          "bauleiter-in-elektro-alle-bkw-ch-2"
         ]
       },
       "firstSeenAt": "2026-06-10T07:58:50.624Z",
@@ -17407,7 +17239,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T21:40:54.433Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "direttore-trice-lavori-elektro-alle-bkw-urdorf-985d4e23f6": "ZH",
+          "bauleiter-in-elektro-alle-bkw-ch-2": "ZH"
+        },
+        "en": {
+          "electrical-site-manager-all-genders-bkw-urdorf-8e9fdf": "ZH",
+          "bauleiter-in-elektro-alle-bkw-ch-2": "ZH"
+        },
+        "fr": {
+          "responsable-de-chantier-en-electricite-tous-genres-bkw-urdorf": "ZH",
+          "bauleiter-in-elektro-alle-bkw-ch-2": "ZH"
+        }
+      }
     },
     {
       "id": "bkw-bcf4991a9992",
@@ -20377,7 +20223,7 @@
         "it": "imparare-l-installatore-sanitario-cfc-tutti-bkw-bulle",
         "en": "learning-installer-sanitary-cfc-all-bkw-bulle",
         "de": "lernen-installateur-sanitar-cfc-alle-bkw-bulle",
-        "fr": "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-bulle"
+        "fr": "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-ch"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -20507,7 +20353,7 @@
           "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-bulle"
         ],
         "fr": [
-          "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-ch"
+          "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-bulle"
         ]
       },
       "firstSeenAt": "2026-09-19T22:51:27.729Z",
@@ -26347,91 +26193,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "bkw-d3e0a225ef67",
-      "slug": "direttore-trice-lavori-elektro-alle-bkw-urdorf-985d4e23f6",
-      "slugByLocale": {
-        "it": "direttore-trice-lavori-elektro-alle-bkw-urdorf-985d4e23f6",
-        "en": "electrical-site-manager-all-genders-bkw-urdorf-8e9fdf",
-        "de": "bauleiter-in-elektro-alle-bkw-ch",
-        "fr": "responsable-de-chantier-en-electricite-tous-genres-bkw-urdorf"
-      },
-      "company": "BKW",
-      "companyKey": "bkw",
-      "companyDomain": "bkw.ch",
-      "title": "Bauleiter:in Elektro (alle)",
-      "titleByLocale": {
-        "it": "Direttore/trice lavori Elektro (alle)",
-        "en": "Electrical Site Manager (all genders)",
-        "de": "Bauleiter:in Elektro (alle)",
-        "fr": "Responsable de chantier en électricité (tous genres)"
-      },
-      "description": "## Wir machen Lebensräume lebenswert.\nMit rund 440 Mitarbeitenden an 10 Standorten verteilt arbeiten wir mit höchster Leistungsbereitschaft und stetiger Innovation. Bist du bereit mit einem motivierten Team und den modernsten Technologien Verantwortung zu übernehmen und zu unserem Unternehmenserfolg beizutragen?\n\n## Deine Aufgaben\n• Du bist verantwortlich für Schwach- und Starkstrominstallationen in Aus- und Umbauten bei Kunden in verschiedenen Branchen wie Banken, Verwaltungen, Öffentliche Hand oder Industrie.\n• Dabei übernimmst du die Führung eines Installations-Teams (Arbeitsvorbereitungen, Personaleinteilung, etc.).\n• Abklärungen mit Architekten und Fachplanern, sowie die Führung und Kontrolle des Rapportwesens sind ebenfalls Teil deines Aufgabengebiets.\n• Die Sicherstellung und Einhaltung der Arbeitssicherheit runden dein Zuständigkeitsprofil ab.\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufslehre als Elektroinstallateur:in EFZ und bringst idealerweise eine Weiterbildung zum Sicherheitsberater oder Bauleiter EIT mit.\n• Zusätzlich bringst du einige Jahre Berufs- und Führungserfahrung mit.\n• Flexibilität und Einsatzfreude kombiniert mit einem hohen Verantwortungsbewusstsein sowie einer selbständigen Arbeitsweise und Durchsetzungsvermögen zeichnen dein Wesen aus.\n• Du hast Freude daran, Verantwortung übernehmen und dein Team kompetent zu führen.\n• Neben sehr guten Deutschkenntnissen besitzt du ebenfalls gute PC-Anwenderkenntnisse und den Führerschein Kat. B.\nWir wünschen keine Anfragen von Personaldienstleistern.\n• Firma swisspro AG\n• Arbeitsort Pfäffikon SZ\n• Pensum 80-100%\n• Berufsfeld Elektro\n• Anstellungsart Unbefristeter Vertrag\n• Referenznummer A-28082\n\n## Darauf kannst du dich freuen\nSinnvolle Tätigkeit Du arbeitest an Lösungen, die tagtäglich gebraucht werden. Mit deiner Arbeit leistest du einen spürbaren Beitrag für Gesellschaft, Umwelt und die Zukunft von uns allen.\nVergütung & Sozialleistungen Als wirtschaftlich starkes und verlässliches Unternehmen bietet die BKW dir marktgerechte Anstellungsbedingungen und stabile Rahmenbedingungen – heute und in Zukunft.\nArbeitszeit & Urlaub Unser Ansporn ist es, dir Flexibilität zu bieten, damit du Beruf und Privatleben bestmöglich in Einklang bringen kannst. Wo immer möglich, schaffen wir dafür die passenden Arbeitsmodelle.\nKarriere & Weiterbildung Dir eröffnen sich Wege, die dich voranbringen. Du entwickelst dich fachlich und persönlich weiter – mit neuen Aufgaben, Technologien und Perspektiven.\nFamilie & Beruf Unterschiedliche Hintergründe, Perspektiven und Erfahrungen machen unsere Teams stärker. Wertschätzung, Vertrauen und Zusammenhalt prägen die Zusammenarbeit.\nArbeitssicherheit & Gesundheit Bei uns stehen die Menschen und ihre Gesundheit an erster Stelle. Hohe Sicherheitsstandards und verantwortungsvolles Handeln sind fest im Arbeitsalltag verankert.\nWeitere Vorteile Die Grösse und Vielfalt der BKW eröffnen dir zahlreiche Möglichkeiten. Ob regional oder international, spezialisiert oder interdisziplinär – du findest Wege, die zu dir passen.\nFür einzelne Stellen (z.B. befristete Anstellungen) können abweichende Anstellungsbedingungen gelten.\nArbeitsort\n\n## Über uns\nDie swisspro ist der perfekte Partner für massgeschneiderte Lösungen rund um Beratung, Realisierung, Wartung und Betrieb von Elektrotechnik, Kommunikation, ICT und Automation – ob KMU oder Grossunternehmen. Mit unserer langjährigen Erfahrung, unserem grossen Know-how und den modernsten Technologien unterstützen wir unsere Kunden ganzheitlich, kompetent und zuverlässig, damit sie sich um ihr Kerngeschäft kümmern können.\nMehr entdecken\nWir leben in der BKW Gruppe eine Willkommenskultur, die alle Menschen einschliesst. Bei uns sind alle willkommen, unabhängig von Faktoren wie Alter, Geschlecht, sozialer oder ethnischer Herkunft, Hautfarbe, Nationalität, Sprache, sexueller Orientierung und Identität oder Religion.",
-      "descriptionByLocale": {
-        "it": "## Rendiamo gli spazi abitativi luoghi in cui è bello vivere.\nCon circa 440 dipendenti distribuiti in 10 sedi, lavoriamo con il massimo impegno e all’insegna dell’innovazione continua. Sei disponibile ad assumerti responsabilità insieme a un team motivato e con le tecnologie più moderne, e a contribuire al successo della nostra azienda?\n\n## Le tue mansioni\n• Sei responsabile degli impianti elettrici a corrente debole e forte nelle nuove costruzioni e nelle ristrutturazioni presso clienti di diversi settori, come banche, amministrazioni, enti pubblici o industria.\n• Ti occupi inoltre di guidare un team di installazione (preparazione dei lavori, assegnazione del personale, ecc.).\n• Anche i chiarimenti con architetti e progettisti specializzati, nonché la gestione e il controllo dei rapporti, rientrano nelle tue mansioni.\n• Completano il tuo profilo di responsabilità la garanzia e il rispetto della sicurezza sul lavoro.\n\n## Cosa porti con te\n• Hai completato un apprendistato professionale come installatore elettricista AFC e, idealmente, hai seguito una formazione continua come consulente in materia di sicurezza o capocantiere EIT.\n• Hai inoltre maturato alcuni anni di esperienza professionale e nella gestione di team.\n• Ti contraddistinguono la flessibilità e la motivazione, unite a un forte senso di responsabilità, a un modo di lavorare autonomo e alla capacità di affermarti.\n• Ti piace assumerti responsabilità e guidare il tuo team con competenza.\n• Oltre a un'ottima conoscenza del tedesco, hai buone competenze informatiche e la patente di categoria B.\nNon desideriamo ricevere richieste da agenzie di collocamento.\n• Azienda swisspro AG\n• Luogo di lavoro Pfäffikon SZ\n• Percentuale d’impiego 80-100%\n• Settore professionale Elettrotecnica\n• Tipo di contratto Contratto a tempo indeterminato\n• Numero di riferimento A-28082\n\n## Ecco cosa ti aspetta\nUn’attività significativa Lavorerai a soluzioni utili ogni giorno. Con il tuo lavoro darai un contributo concreto alla società, all’ambiente e al futuro di tutti noi.\nRetribuzione e prestazioni sociali In quanto azienda solida e affidabile, BKW ti offre condizioni di assunzione in linea con il mercato e un quadro stabile, oggi e in futuro.\nOrario di lavoro e ferie Il nostro obiettivo è offrirti flessibilità, affinché tu possa conciliare al meglio la vita professionale e quella privata. Ove possibile, creiamo modelli di lavoro adeguati.\nCarriera e formazione continua Ti si aprono nuove opportunità per progredire. Crescerai professionalmente e personalmente, confrontandoti con nuove mansioni, tecnologie e prospettive.\nFamiglia e lavoro Background, prospettive ed esperienze diversi rendono i nostri team più forti. Stima, fiducia e coesione caratterizzano la collaborazione.\nSicurezza sul lavoro e salute Per noi le persone e la loro salute vengono al primo posto. Elevati standard di sicurezza e un comportamento responsabile sono parte integrante della vita lavorativa quotidiana.\nAltri vantaggi Le dimensioni e la varietà di BKW ti offrono numerose opportunità. A livello regionale o internazionale, in un ambito specialistico o interdisciplinare: troverai percorsi adatti a te.\nPer singole posizioni (ad es. impieghi a tempo determinato) possono applicarsi condizioni di assunzione diverse.\nLuogo di lavoro\n\n## Chi siamo\nswisspro è il partner ideale per soluzioni su misura nei settori della consulenza, realizzazione, manutenzione e gestione di impianti elettrotecnici, comunicazioni, ICT e automazione, per PMI e grandi aziende. Grazie alla nostra pluriennale esperienza, al nostro vasto know-how e alle tecnologie più moderne, supportiamo i nostri clienti in modo completo, competente e affidabile, affinché possano concentrarsi sul loro core business.\nScopri di più\nNel gruppo BKW promuoviamo una cultura dell’accoglienza che include tutte le persone. Da noi tutti sono benvenuti, indipendentemente da fattori quali età, genere, origine sociale o etnica, colore della pelle, nazionalità, lingua, orientamento e identità sessuale o religione.",
-        "en": "## We make living spaces worth living in.\nWith around 440 employees working across 10 locations, we are committed to achieving the highest standards and continuously innovating. Are you ready to take on responsibility with a motivated team and the latest technologies, and contribute to our company's success?\n\n## Your tasks\n• You are responsible for low- and high-voltage electrical installations in new builds and renovations for customers in various sectors, such as banks, public authorities, the public sector and industry.\n• You will also lead an installation team (work preparation, staff scheduling, etc.).\n• Clarifying matters with architects and specialist planners, as well as managing and checking work reports, are also part of your responsibilities.\n• Ensuring compliance with occupational safety requirements rounds out your responsibilities.\n\n## What you bring\n• You have completed an apprenticeship as an electrician EFZ and ideally have further training as a safety advisor or construction manager EIT.\n• You also have several years of professional and management experience.\n• Flexibility and enthusiasm for the work, combined with a strong sense of responsibility, an independent working style and assertiveness, are among your qualities.\n• You enjoy taking on responsibility and leading your team competently.\n• In addition to very good German skills, you also have good PC skills and a Category B driving licence.\nWe kindly ask recruitment agencies not to contact us.\n• Company swisspro AG\n• Work location Pfäffikon SZ\n• Workload 80-100%\n• Professional field Electrical engineering\n• Type of employment Permanent contract\n• Reference number A-28082\n\n## What you can look forward to\nMeaningful work You work on solutions that are needed every day. Through your work, you make a tangible contribution to society, the environment, and the future we all share.\nCompensation & benefits As a financially strong and reliable company, BKW offers you market-competitive employment terms and stable conditions—today and in the future.\nWorking hours & vacation Our goal is to offer you flexibility so you can achieve the best possible balance between work and personal life. Wherever possible, we create suitable work arrangements to make that happen.\nCareer & professional development Opportunities open up that help you move forward. You continue to develop professionally and personally—with new tasks, technologies, and perspectives.\nFamily & work Different backgrounds, perspectives, and experiences make our teams stronger. Appreciation, trust, and solidarity shape the way we work together.\nOccupational safety & health At our company, people and their health come first. High safety standards and responsible conduct are firmly embedded in everyday work.\nFurther benefits The size and diversity of BKW open up numerous opportunities for you. Whether regional or international, specialized or interdisciplinary—you can find a path that suits you.\nDifferent employment terms may apply to certain positions (e.g. fixed-term employment).\nWork location\n\n## About us\nswisspro is the perfect partner for tailor-made solutions in consulting, implementation, maintenance, and operation of electrical engineering, communications, ICT, and automation—whether for SMEs or large companies. With our many years of experience, extensive expertise, and the latest technologies, we support our customers comprehensively, competently, and reliably so they can focus on their core business.\nDiscover more\nIn the BKW Group, we foster a culture of welcome that includes everyone. Everyone is welcome here, regardless of factors such as age, gender, social or ethnic origin, skin color, nationality, language, sexual orientation and identity, or religion.",
-        "de": "## Wir machen Lebensräume lebenswert.\nMit rund 440 Mitarbeitenden an 10 Standorten verteilt arbeiten wir mit höchster Leistungsbereitschaft und stetiger Innovation. Bist du bereit mit einem motivierten Team und den modernsten Technologien Verantwortung zu übernehmen und zu unserem Unternehmenserfolg beizutragen?\n\n## Deine Aufgaben\n• Du bist verantwortlich für Schwach- und Starkstrominstallationen in Aus- und Umbauten bei Kunden in verschiedenen Branchen wie Banken, Verwaltungen, Öffentliche Hand oder Industrie.\n• Dabei übernimmst du die Führung eines Installations-Teams (Arbeitsvorbereitungen, Personaleinteilung, etc.).\n• Abklärungen mit Architekten und Fachplanern, sowie die Führung und Kontrolle des Rapportwesens sind ebenfalls Teil deines Aufgabengebiets.\n• Die Sicherstellung und Einhaltung der Arbeitssicherheit runden dein Zuständigkeitsprofil ab.\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufslehre als Elektroinstallateur:in EFZ und bringst idealerweise eine Weiterbildung zum Sicherheitsberater oder Bauleiter EIT mit.\n• Zusätzlich bringst du einige Jahre Berufs- und Führungserfahrung mit.\n• Flexibilität und Einsatzfreude kombiniert mit einem hohen Verantwortungsbewusstsein sowie einer selbständigen Arbeitsweise und Durchsetzungsvermögen zeichnen dein Wesen aus.\n• Du hast Freude daran, Verantwortung übernehmen und dein Team kompetent zu führen.\n• Neben sehr guten Deutschkenntnissen besitzt du ebenfalls gute PC-Anwenderkenntnisse und den Führerschein Kat. B.\nWir wünschen keine Anfragen von Personaldienstleistern.\n• Firma swisspro AG\n• Arbeitsort Pfäffikon SZ\n• Pensum 80-100%\n• Berufsfeld Elektro\n• Anstellungsart Unbefristeter Vertrag\n• Referenznummer A-28082\n\n## Darauf kannst du dich freuen\nSinnvolle Tätigkeit Du arbeitest an Lösungen, die tagtäglich gebraucht werden. Mit deiner Arbeit leistest du einen spürbaren Beitrag für Gesellschaft, Umwelt und die Zukunft von uns allen.\nVergütung & Sozialleistungen Als wirtschaftlich starkes und verlässliches Unternehmen bietet die BKW dir marktgerechte Anstellungsbedingungen und stabile Rahmenbedingungen – heute und in Zukunft.\nArbeitszeit & Urlaub Unser Ansporn ist es, dir Flexibilität zu bieten, damit du Beruf und Privatleben bestmöglich in Einklang bringen kannst. Wo immer möglich, schaffen wir dafür die passenden Arbeitsmodelle.\nKarriere & Weiterbildung Dir eröffnen sich Wege, die dich voranbringen. Du entwickelst dich fachlich und persönlich weiter – mit neuen Aufgaben, Technologien und Perspektiven.\nFamilie & Beruf Unterschiedliche Hintergründe, Perspektiven und Erfahrungen machen unsere Teams stärker. Wertschätzung, Vertrauen und Zusammenhalt prägen die Zusammenarbeit.\nArbeitssicherheit & Gesundheit Bei uns stehen die Menschen und ihre Gesundheit an erster Stelle. Hohe Sicherheitsstandards und verantwortungsvolles Handeln sind fest im Arbeitsalltag verankert.\nWeitere Vorteile Die Grösse und Vielfalt der BKW eröffnen dir zahlreiche Möglichkeiten. Ob regional oder international, spezialisiert oder interdisziplinär – du findest Wege, die zu dir passen.\nFür einzelne Stellen (z.B. befristete Anstellungen) können abweichende Anstellungsbedingungen gelten.\nArbeitsort\n\n## Über uns\nDie swisspro ist der perfekte Partner für massgeschneiderte Lösungen rund um Beratung, Realisierung, Wartung und Betrieb von Elektrotechnik, Kommunikation, ICT und Automation – ob KMU oder Grossunternehmen. Mit unserer langjährigen Erfahrung, unserem grossen Know-how und den modernsten Technologien unterstützen wir unsere Kunden ganzheitlich, kompetent und zuverlässig, damit sie sich um ihr Kerngeschäft kümmern können.\nMehr entdecken\nWir leben in der BKW Gruppe eine Willkommenskultur, die alle Menschen einschliesst. Bei uns sind alle willkommen, unabhängig von Faktoren wie Alter, Geschlecht, sozialer oder ethnischer Herkunft, Hautfarbe, Nationalität, Sprache, sexueller Orientierung und Identität oder Religion.",
-        "fr": "## Nous rendons les espaces de vie agréables à vivre.\nAvec environ 440 collaborateurs répartis sur 10 sites, nous travaillons avec un engagement sans faille et en innovant constamment. Êtes-vous prêt à prendre des responsabilités et à contribuer au succès de notre entreprise aux côtés d’une équipe motivée et grâce aux technologies les plus modernes ?\n\n## Vos tâches\n• Vous êtes responsable des installations à courant faible et à courant fort dans le cadre de constructions et de transformations chez des clients de différents secteurs, tels que les banques, les administrations, les pouvoirs publics ou l’industrie.\n• Vous dirigez une équipe d’installation (préparation des travaux, répartition du personnel, etc.).\n• Les clarifications avec les architectes et les planificateurs spécialisés, ainsi que la gestion et le contrôle des rapports, font également partie de votre domaine d’activité.\n• Garantir et respecter la sécurité au travail complète votre domaine de responsabilité.\n\n## Ce que vous apportez\n• Vous disposez d’un apprentissage professionnel achevé d’installateur·rice-électricien·ne CFC et avez idéalement suivi une formation complémentaire de conseiller·ère en sécurité ou de chef·fe de chantier EIT.\n• Vous avez également plusieurs années d’expérience professionnelle et de direction.\n• Votre flexibilité et votre engagement, associés à un sens élevé des responsabilités, à une méthode de travail autonome et à votre capacité à vous imposer, caractérisent votre personnalité.\n• Vous aimez assumer des responsabilités et diriger votre équipe avec compétence.\n• Outre une très bonne maîtrise de l’allemand, vous possédez également de bonnes connaissances pratiques en informatique et le permis de conduire catégorie B.\nNous ne souhaitons recevoir aucune demande de la part de prestataires de services de recrutement.\n• Entreprise swisspro AG\n• Lieu de travail Pfäffikon SZ\n• Taux d’activité 80-100%\n• Domaine professionnel Électricité\n• Type d’engagement Contrat à durée indéterminée\n• Numéro de référence A-28082\n\n## Voici ce qui vous attend\nActivité porteuse de sens Vous travaillez sur des solutions dont on a besoin au quotidien. Votre travail apporte une contribution tangible à la société, à l’environnement et à l’avenir de nous tous.\nRémunération et prestations sociales En tant qu’entreprise économiquement solide et fiable, BKW vous offre des conditions d’emploi conformes au marché et un cadre stable – aujourd’hui et à l’avenir.\nTemps de travail et vacances Notre objectif est de vous offrir de la flexibilité afin que vous puissiez concilier au mieux vie professionnelle et vie privée. Dans la mesure du possible, nous créons les modèles de travail adaptés à cet effet.\nCarrière et formation continue Des voies qui vous font progresser s’ouvrent à vous. Vous évoluez sur le plan professionnel et personnel grâce à de nouvelles tâches, technologies et perspectives.\nFamille et travail La diversité des parcours, des perspectives et des expériences renforce nos équipes. L’estime, la confiance et la cohésion caractérisent la collaboration.\nSécurité au travail et santé Chez nous, les personnes et leur santé sont prioritaires. Des normes de sécurité élevées et un comportement responsable sont fermement ancrés dans le quotidien professionnel.\nAutres avantages La taille et la diversité de BKW vous ouvrent de nombreuses possibilités. Que ce soit à l’échelle régionale ou internationale, dans un domaine spécialisé ou interdisciplinaire, vous trouverez des voies qui vous correspondent.\nDes conditions d’emploi différentes peuvent s’appliquer pour certains postes (p. ex. les engagements à durée déterminée).\nLieu de travail\n\n## À propos de nous\nswisspro est le partenaire idéal pour des solutions sur mesure dans les domaines du conseil, de la réalisation, de la maintenance et de l’exploitation en électrotechnique, communication, TIC et automatisation – que ce soit pour une PME ou une grande entreprise. Forts de notre longue expérience, de notre vaste savoir-faire et des technologies les plus modernes, nous accompagnons nos clients de manière globale, compétente et fiable, afin qu’ils puissent se consacrer à leur cœur de métier.\nDécouvrir davantage\nAu sein du groupe BKW, nous cultivons une culture d’accueil qui inclut toutes les personnes. Chez nous, toutes les personnes sont les bienvenues, quels que soient leur âge, leur genre, leur origine sociale ou ethnique, leur couleur de peau, leur nationalité, leur langue, leur orientation et leur identité sexuelles ou leur religion."
-      },
-      "location": "Urdorf",
-      "canton": "ZH",
-      "url": "https://job.bkw.com/offene-stellen/bauleiter-in-elektro-alle/46dbcf11-370d-4b90-8e3d-969e2dc6811c",
-      "source": "BKW Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:40:54.178Z",
-      "addressLocality": "Urdorf",
-      "postalCode": "8902",
-      "addressRegion": "Urdorf",
-      "streetAddress": "In der Luberzen 1",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Tecnica",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Energy / Buildings / Infrastructure (utilities & engineering services)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18",
-      "postedDate": "2026-12-18",
-      "postingDateSource": "reported",
-      "applyUrl": "https://job.bkw.com/offene-stellen/bauleiter-in-elektro-alle/46dbcf11-370d-4b90-8e3d-969e2dc6811c",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "bauleiter-in-elektro-alle-bkw-ch-2",
-        "direttore-trice-lavori-elektro-alle-bkw-urdorf"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "bauleiter-in-elektro-alle-bkw-ch-2",
-          "direttore-trice-lavori-elektro-alle-bkw-urdorf"
-        ],
-        "en": [
-          "bauleiter-in-elektro-alle-bkw-ch-2"
-        ],
-        "fr": [
-          "bauleiter-in-elektro-alle-bkw-ch-2"
-        ]
-      },
-      "firstSeenAt": "2026-06-10T07:58:50.624Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:40:54.178Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "bkw-d62b0837d77b",
       "slug": "business-support-administration-finanza-alle-bkw-bern",
       "slugByLocale": {
@@ -26513,96 +26274,11 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "bkw-8539ffdd28be",
-      "slug": "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-c5b0da672e",
-      "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-c5b0da672e",
-        "en": "electrical-installer-efz-all-genders-bkw-urdorf-77e26c",
-        "de": "elektroinstallateur-in-efz-alle-bkw-ch",
-        "fr": "installateur-trice-electricien-ne-cfc-tous-genres-bkw-urdorf"
-      },
-      "company": "BKW",
-      "companyKey": "bkw",
-      "companyDomain": "bkw.ch",
-      "title": "Elektroinstallateur:in EFZ (alle)",
-      "titleByLocale": {
-        "it": "Installatore/trice elettrico/a:in CFC (alle)",
-        "en": "Electrical installer EFZ (all genders)",
-        "de": "Elektroinstallateur:in EFZ (alle)",
-        "fr": "Installateur·trice-électricien·ne CFC (tous genres)"
-      },
-      "description": "## Wir machen Lebensräume lebenswert.\nInstallationen jeder Grösse sind unser Spezialgebiet. Mit rund 440 Mitarbeitenden an 10 Standorten verteilt arbeiten wir mit höchster Leistungsbereitschaft und stetiger Innovation. Bist du bereit mit uns zusammen bewährte Qualitätsarbeit zu leisten und für sichere und stabile Verbindungen zu sorgen?\n\n## Deine Aufgaben\n• Du bist verantwortlich für das fach- und termingerechte Ausführen von Kundenaufträgen.\n• Die Installation von Stark- und Schwachstromanlagen an Neubauten und Umbauprojekten gehört ebenfalls zu deinen Hauptaufgaben.\n• Unterhaltsarbeiten an Telefon-, EDV- und Starkstrom-Anlagen runden dein Zuständigkeitsgebiet ab.\n\n## Das bringst du mit\n• Du hast eine abgeschlossene Grundausbildung als Elektroinstallateur:in.\n• Idealerweise verfügst du über einige Jahre Berufserfahrung.\n• Hohes Qualitätsbewusstsein und Kundenorientierung sowie Flexibilität und Belastbarkeit zeichnen dein Wesen aus.\n• Du hast eine Zuverlässige, selbstständige und zielorientierte Arbeitsweise, wie auch sicheres Auftreten und gute Umgangsformen.\n• Deine Bereitschaft zur Weiterbildung und Weiterentwicklung, der Führerschein Kat. B und gute PC- Kenntnisse runden dein Profil ab.\nWir wünschen keine Anfragen von Personaldienstleistern.\n• Firma swisspro AG\n• Arbeitsort Pfäffikon SZ\n• Pensum 80-100%\n• Berufsfeld Elektro\n• Anstellungsart Unbefristeter Vertrag\n• Referenznummer A-28085\n\n## Darauf kannst du dich freuen\nSinnvolle Tätigkeit Du arbeitest an Lösungen, die tagtäglich gebraucht werden. Mit deiner Arbeit leistest du einen spürbaren Beitrag für Gesellschaft, Umwelt und die Zukunft von uns allen.\nVergütung & Sozialleistungen Als wirtschaftlich starkes und verlässliches Unternehmen bietet die BKW dir marktgerechte Anstellungsbedingungen und stabile Rahmenbedingungen – heute und in Zukunft.\nArbeitszeit & Urlaub Unser Ansporn ist es, dir Flexibilität zu bieten, damit du Beruf und Privatleben bestmöglich in Einklang bringen kannst. Wo immer möglich, schaffen wir dafür die passenden Arbeitsmodelle.\nKarriere & Weiterbildung Dir eröffnen sich Wege, die dich voranbringen. Du entwickelst dich fachlich und persönlich weiter – mit neuen Aufgaben, Technologien und Perspektiven.\nFamilie & Beruf Unterschiedliche Hintergründe, Perspektiven und Erfahrungen machen unsere Teams stärker. Wertschätzung, Vertrauen und Zusammenhalt prägen die Zusammenarbeit.\nArbeitssicherheit & Gesundheit Bei uns stehen die Menschen und ihre Gesundheit an erster Stelle. Hohe Sicherheitsstandards und verantwortungsvolles Handeln sind fest im Arbeitsalltag verankert.\nWeitere Vorteile Die Grösse und Vielfalt der BKW eröffnen dir zahlreiche Möglichkeiten. Ob regional oder international, spezialisiert oder interdisziplinär – du findest Wege, die zu dir passen.\nFür einzelne Stellen (z.B. befristete Anstellungen) können abweichende Anstellungsbedingungen gelten.\nArbeitsort\n\n## Über uns\nDie swisspro ist der perfekte Partner für massgeschneiderte Lösungen rund um Beratung, Realisierung, Wartung und Betrieb von Elektrotechnik, Kommunikation, ICT und Automation – ob KMU oder Grossunternehmen. Mit unserer langjährigen Erfahrung, unserem grossen Know-how und den modernsten Technologien unterstützen wir unsere Kunden ganzheitlich, kompetent und zuverlässig, damit sie sich um ihr Kerngeschäft kümmern können.\nMehr entdecken\nWir leben in der BKW Gruppe eine Willkommenskultur, die alle Menschen einschliesst. Bei uns sind alle willkommen, unabhängig von Faktoren wie Alter, Geschlecht, sozialer oder ethnischer Herkunft, Hautfarbe, Nationalität, Sprache, sexueller Orientierung und Identität oder Religion.",
-      "descriptionByLocale": {
-        "de": "## Wir machen Lebensräume lebenswert.\nInstallationen jeder Grösse sind unser Spezialgebiet. Mit rund 440 Mitarbeitenden an 10 Standorten verteilt arbeiten wir mit höchster Leistungsbereitschaft und stetiger Innovation. Bist du bereit mit uns zusammen bewährte Qualitätsarbeit zu leisten und für sichere und stabile Verbindungen zu sorgen?\n\n## Deine Aufgaben\n• Du bist verantwortlich für das fach- und termingerechte Ausführen von Kundenaufträgen.\n• Die Installation von Stark- und Schwachstromanlagen an Neubauten und Umbauprojekten gehört ebenfalls zu deinen Hauptaufgaben.\n• Unterhaltsarbeiten an Telefon-, EDV- und Starkstrom-Anlagen runden dein Zuständigkeitsgebiet ab.\n\n## Das bringst du mit\n• Du hast eine abgeschlossene Grundausbildung als Elektroinstallateur:in.\n• Idealerweise verfügst du über einige Jahre Berufserfahrung.\n• Hohes Qualitätsbewusstsein und Kundenorientierung sowie Flexibilität und Belastbarkeit zeichnen dein Wesen aus.\n• Du hast eine Zuverlässige, selbstständige und zielorientierte Arbeitsweise, wie auch sicheres Auftreten und gute Umgangsformen.\n• Deine Bereitschaft zur Weiterbildung und Weiterentwicklung, der Führerschein Kat. B und gute PC- Kenntnisse runden dein Profil ab.\nWir wünschen keine Anfragen von Personaldienstleistern.\n• Firma swisspro AG\n• Arbeitsort Pfäffikon SZ\n• Pensum 80-100%\n• Berufsfeld Elektro\n• Anstellungsart Unbefristeter Vertrag\n• Referenznummer A-28085\n\n## Darauf kannst du dich freuen\nSinnvolle Tätigkeit Du arbeitest an Lösungen, die tagtäglich gebraucht werden. Mit deiner Arbeit leistest du einen spürbaren Beitrag für Gesellschaft, Umwelt und die Zukunft von uns allen.\nVergütung & Sozialleistungen Als wirtschaftlich starkes und verlässliches Unternehmen bietet die BKW dir marktgerechte Anstellungsbedingungen und stabile Rahmenbedingungen – heute und in Zukunft.\nArbeitszeit & Urlaub Unser Ansporn ist es, dir Flexibilität zu bieten, damit du Beruf und Privatleben bestmöglich in Einklang bringen kannst. Wo immer möglich, schaffen wir dafür die passenden Arbeitsmodelle.\nKarriere & Weiterbildung Dir eröffnen sich Wege, die dich voranbringen. Du entwickelst dich fachlich und persönlich weiter – mit neuen Aufgaben, Technologien und Perspektiven.\nFamilie & Beruf Unterschiedliche Hintergründe, Perspektiven und Erfahrungen machen unsere Teams stärker. Wertschätzung, Vertrauen und Zusammenhalt prägen die Zusammenarbeit.\nArbeitssicherheit & Gesundheit Bei uns stehen die Menschen und ihre Gesundheit an erster Stelle. Hohe Sicherheitsstandards und verantwortungsvolles Handeln sind fest im Arbeitsalltag verankert.\nWeitere Vorteile Die Grösse und Vielfalt der BKW eröffnen dir zahlreiche Möglichkeiten. Ob regional oder international, spezialisiert oder interdisziplinär – du findest Wege, die zu dir passen.\nFür einzelne Stellen (z.B. befristete Anstellungen) können abweichende Anstellungsbedingungen gelten.\nArbeitsort\n\n## Über uns\nDie swisspro ist der perfekte Partner für massgeschneiderte Lösungen rund um Beratung, Realisierung, Wartung und Betrieb von Elektrotechnik, Kommunikation, ICT und Automation – ob KMU oder Grossunternehmen. Mit unserer langjährigen Erfahrung, unserem grossen Know-how und den modernsten Technologien unterstützen wir unsere Kunden ganzheitlich, kompetent und zuverlässig, damit sie sich um ihr Kerngeschäft kümmern können.\nMehr entdecken\nWir leben in der BKW Gruppe eine Willkommenskultur, die alle Menschen einschliesst. Bei uns sind alle willkommen, unabhängig von Faktoren wie Alter, Geschlecht, sozialer oder ethnischer Herkunft, Hautfarbe, Nationalität, Sprache, sexueller Orientierung und Identität oder Religion.",
-        "it": "## Rendiamo vivibili gli spazi in cui viviamo.\nLe installazioni di ogni dimensione sono la nostra specialità. Con circa 440 collaboratori distribuiti in 10 sedi, lavoriamo con il massimo impegno e innovando costantemente. Sei pronto/a a svolgere insieme a noi un lavoro di qualità comprovata e a garantire collegamenti sicuri e stabili?\n\n## Le tue mansioni\n• Sei responsabile dell’esecuzione a regola d’arte e nei tempi previsti degli ordini dei clienti.\n• L’installazione di impianti a corrente forte e debole in nuove costruzioni e progetti di ristrutturazione rientra tra le tue mansioni principali.\n• I lavori di manutenzione su impianti telefonici, informatici e a corrente forte completano il tuo ambito di responsabilità.\n\n## Cosa porti con te\n• Hai completato una formazione di base come installatore/installatrice elettrico/a.\n• Idealmente, hai maturato alcuni anni di esperienza professionale.\n• Ti contraddistinguono una spiccata attenzione alla qualità e all’orientamento al cliente, oltre a flessibilità e capacità di lavorare sotto pressione.\n• Hai un metodo di lavoro affidabile, autonomo e orientato agli obiettivi, oltre a una presenza sicura e buone maniere.\n• La disponibilità a seguire corsi di formazione continua e a crescere professionalmente, la patente di guida categoria B e buone conoscenze informatiche completano il tuo profilo.\nNon desideriamo ricevere candidature da agenzie di reclutamento.\n• Azienda swisspro AG\n• Sede di lavoro Pfäffikon SZ\n• Percentuale di impiego 80-100%\n• Settore professionale Elettrotecnica\n• Tipo di contratto Contratto a tempo indeterminato\n• Numero di riferimento A-28085\n\n## Ecco cosa ti aspetta\nAttività significativa Lavori a soluzioni utili ogni giorno. Con il tuo lavoro dai un contributo concreto alla società, all’ambiente e al futuro di tutti noi.\nRetribuzione & prestazioni sociali In quanto azienda solida dal punto di vista economico e affidabile, BKW ti offre condizioni di lavoro in linea con il mercato e condizioni quadro stabili – oggi e in futuro.\nOrario di lavoro & ferie Il nostro obiettivo è offrirti flessibilità, affinché tu possa conciliare al meglio il lavoro e la vita privata. Ove possibile, creiamo modelli di lavoro adeguati.\nCarriera & formazione continua Ti si aprono nuove strade per progredire. Continui a crescere professionalmente e personalmente grazie a nuove mansioni, tecnologie e prospettive.\nFamiglia & lavoro Percorsi, prospettive ed esperienze diversi rendono più forti i nostri team. Stima, fiducia e spirito di squadra caratterizzano la collaborazione.\nSicurezza sul lavoro e salute Da noi le persone e la loro salute sono al primo posto. Elevati standard di sicurezza e un comportamento responsabile sono saldamente radicati nella vita lavorativa quotidiana.\nUlteriori vantaggi La dimensione e la varietà di BKW ti aprono numerose possibilità. Che sia a livello regionale o internazionale, in un ambito specialistico o interdisciplinare, troverai percorsi adatti a te.\nPer singole posizioni (ad es. assunzioni a tempo determinato) possono applicarsi condizioni di impiego diverse.\nSede di lavoro\n\n## Chi siamo\nswisspro è il partner perfetto per soluzioni su misura nell’ambito della consulenza, realizzazione, manutenzione e gestione di elettrotecnica, comunicazione, ICT e automazione, sia per PMI sia per grandi aziende. Grazie alla nostra pluriennale esperienza, al nostro ampio know-how e alle tecnologie più moderne, supportiamo i nostri clienti in modo olistico, competente e affidabile, affinché possano concentrarsi sul loro core business.\nScopri di più\nNel gruppo BKW promuoviamo una cultura dell’accoglienza che include tutte le persone. Da noi tutti sono i benvenuti, indipendentemente da fattori quali età, genere, origine sociale o etnica, colore della pelle, nazionalità, lingua, orientamento e identità sessuale o religione.",
-        "en": "## We make living spaces worth living in.\nInstallations of every size are our specialty. With around 440 employees working across 10 locations, we bring the highest level of commitment and continuous innovation. Are you ready to join us in delivering proven quality work and ensuring safe, stable connections?\n\n## Your responsibilities\n• You are responsible for completing customer orders professionally and on time.\n• Installing power and low-current systems in new buildings and renovation projects is also one of your main responsibilities.\n• Maintenance work on telephone, IT and power systems rounds out your responsibilities.\n\n## What you bring\n• You have completed basic vocational training as an electrical installer.\n• Ideally, you have several years of professional experience.\n• A strong commitment to quality and customer service, as well as flexibility and resilience, are part of who you are.\n• You have a reliable, independent and goal-oriented approach to work, as well as a confident manner and good interpersonal skills.\n• Your willingness to pursue further training and development, a Category B driver's license and good PC skills round out your profile.\nWe ask recruitment agencies not to contact us.\n• Company swisspro AG\n• Location Pfäffikon SZ\n• Workload 80-100%\n• Field Electrical\n• Employment type Permanent contract\n• Reference number A-28085\n\n## What you can look forward to\nMeaningful work You work on solutions that are needed every day. Through your work, you make a tangible contribution to society, the environment and the future of us all.\nCompensation & benefits As a financially strong and reliable company, BKW offers you market-competitive employment conditions and stability—today and in the future.\nWorking hours & vacation We are committed to offering you flexibility so that you can balance your professional and personal life as well as possible. Wherever possible, we create suitable work models for this.\nCareer & professional development You will find opportunities to move forward. You will grow professionally and personally through new responsibilities, technologies and perspectives.\nFamily & work Different backgrounds, perspectives and experiences make our teams stronger. Appreciation, trust and solidarity shape the way we work together.\nOccupational Safety & Health The people and their health come first for us. High safety standards and responsible conduct are firmly embedded in everyday work.\nAdditional benefits BKW’s size and diversity open up numerous opportunities for you. Whether regional or international, specialized or interdisciplinary—you’ll find paths that suit you.\nDifferent employment conditions may apply to certain positions (e.g. temporary appointments).\nWork location\n\n## About us\nswisspro is the perfect partner for tailor-made solutions in consulting, implementation, maintenance and operation of electrical engineering, communications, ICT and automation—whether for an SME or a large company. With our many years of experience, extensive expertise and state-of-the-art technologies, we support our customers comprehensively, competently and reliably, so they can focus on their core business.\nDiscover more\nWe foster a welcoming culture in the BKW Group that includes everyone. Everyone is welcome here, regardless of factors such as age, gender, social or ethnic origin, skin color, nationality, language, sexual orientation and identity, or religion.",
-        "fr": "## Nous rendons les espaces de vie agréables à vivre.\nLes installations de toutes tailles sont notre spécialité. Avec près de 440 collaborateurs répartis sur 10 sites, nous travaillons avec un engagement maximal et dans un esprit d’innovation constante. Souhaitez-vous contribuer avec nous à réaliser un travail de qualité qui a fait ses preuves et à garantir des raccordements sûrs et stables ?\n\n## Vos tâches\n• Vous êtes responsable de l’exécution des commandes clients dans les règles de l’art et dans les délais.\n• L’installation de systèmes à courant fort et faible dans des constructions neuves et des projets de rénovation fait également partie de vos principales tâches.\n• Les travaux d’entretien des installations téléphoniques, informatiques et à courant fort complètent votre domaine de responsabilité.\n\n## Ce que vous apportez\n• Vous avez achevé une formation professionnelle initiale en installation électrique.\n• Idéalement, vous avez plusieurs années d’expérience professionnelle.\n• Une grande conscience de la qualité et une orientation client, ainsi que la flexibilité et la résistance au stress, caractérisent votre personnalité.\n• Vous avez une méthode de travail fiable, autonome et axée sur les objectifs, ainsi qu’une présentation assurée et de bonnes manières.\n• Votre volonté de vous former et de vous développer, votre permis de conduire catégorie B et vos bonnes connaissances en informatique complètent votre profil.\nNous ne souhaitons recevoir aucune demande de la part d’agences de placement.\n• Entreprise swisspro AG\n• Lieu de travail Pfäffikon SZ\n• Taux d’activité 80-100%\n• Domaine professionnel Électricité\n• Type d’engagement Contrat à durée indéterminée\n• Numéro de référence A-28085\n\n## Voici ce qui vous attend\nActivité utile Vous travaillez sur des solutions utilisées au quotidien. Grâce à votre travail, vous apportez une contribution concrète à la société, à l’environnement et à notre avenir commun.\nRémunération & prestations sociales En tant qu’entreprise solide sur le plan économique et fiable, BKW vous propose des conditions d’engagement conformes au marché et un cadre stable – aujourd’hui et à l’avenir.\nTemps de travail & vacances Notre ambition est de vous offrir de la flexibilité afin que vous puissiez concilier au mieux votre vie professionnelle et votre vie privée. Dans la mesure du possible, nous créons les modèles de travail adaptés.\nCarrière & formation continue Des voies qui vous font progresser s’ouvrent à vous. Vous développez vos compétences professionnelles et personnelles – grâce à de nouvelles tâches, technologies et perspectives.\nFamille & vie professionnelle Des origines, des perspectives et des expériences différentes renforcent nos équipes. L’estime, la confiance et la solidarité caractérisent notre collaboration.\nSécurité au travail et santé Les personnes et leur santé sont au premier plan chez nous. Des normes de sécurité élevées et un comportement responsable sont solidement ancrés dans le quotidien professionnel.\nAutres avantages La taille et la diversité de BKW vous offrent de nombreuses possibilités. Que ce soit au niveau régional ou international, dans un domaine spécialisé ou interdisciplinaire, vous trouverez des voies qui vous correspondent.\nDes conditions d’engagement différentes peuvent s’appliquer à certains postes (p. ex. les emplois à durée déterminée).\nLieu de travail\n\n## À propos de nous\nswisspro est le partenaire idéal pour des solutions sur mesure dans les domaines du conseil, de la réalisation, de la maintenance et de l’exploitation de l’électrotechnique, de la communication, des TIC et de l’automatisation, que ce soit pour les PME ou les grandes entreprises. Grâce à notre longue expérience, à notre vaste savoir-faire et aux technologies les plus modernes, nous accompagnons nos clients de manière globale, compétente et fiable, afin qu’ils puissent se consacrer à leur cœur de métier.\nEn découvrir davantage\nAu sein du groupe BKW, nous cultivons une culture d’accueil qui inclut tout le monde. Tout le monde est bienvenu chez nous, quels que soient notamment l’âge, le genre, l’origine sociale ou ethnique, la couleur de peau, la nationalité, la langue, l’orientation sexuelle et l’identité ou la religion."
-      },
-      "location": "Urdorf",
-      "canton": "ZH",
-      "url": "https://job.bkw.com/offene-stellen/elektroinstallateur-in-efz-alle/145bfcf6-3aec-465f-acbc-3988693532dc",
-      "source": "BKW Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:40:54.144Z",
-      "addressLocality": "Urdorf",
-      "postalCode": "8902",
-      "addressRegion": "Urdorf",
-      "streetAddress": "In der Luberzen 1",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Tecnica",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Energy / Buildings / Infrastructure (utilities & engineering services)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18",
-      "postedDate": "2026-12-18",
-      "postingDateSource": "reported",
-      "applyUrl": "https://job.bkw.com/offene-stellen/elektroinstallateur-in-efz-alle/145bfcf6-3aec-465f-acbc-3988693532dc",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "elektroinstallateur-in-efz-alle-bkw-ch-2",
-          "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf"
-        ],
-        "en": [
-          "elektroinstallateur-in-efz-alle-bkw-ch-2"
-        ],
-        "fr": [
-          "elektroinstallateur-in-efz-alle-bkw-ch-2"
-        ]
-      },
-      "previousSlugs": [
-        "elektroinstallateur-in-efz-alle-bkw-ch-2",
-        "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf"
-      ],
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:40:54.144Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-28T05:20:33.614Z"
-    },
-    {
       "id": "bkw-ee4cbe8973bd",
       "slug": "business-support-organisation-coordination-tutti-bkw-bern",
       "slugByLocale": {
         "it": "business-support-organisation-coordination-tutti-bkw-bern",
-        "en": "business-support-organisation-coordination-alle-bkw-ch",
+        "en": "business-support-organization-coordination-all-bkw-bern",
         "de": "business-support-organisation-coordination-alle-bkw-ch",
         "fr": "organisation-et-coordination-du-support-aux-entreprises-tous-bkw-bern"
       },
@@ -26653,6 +26329,9 @@
           "business-support-organisation-coordination-alle-bkw-ch"
         ],
         "it": [
+          "business-support-organisation-coordination-alle-bkw-ch"
+        ],
+        "en": [
           "business-support-organisation-coordination-alle-bkw-ch"
         ]
       },
@@ -26741,6 +26420,9 @@
         ],
         "fr": [
           "servicetechniker-in-alle-bkw-uster"
+        ],
+        "de": [
+          "servicetechniker-in-alle-bkw-uster"
         ]
       },
       "firstSeenAt": "2026-12-19T01:12:57.249Z",
@@ -26822,10 +26504,14 @@
         ],
         "fr": [
           "chefmonteur-bkw-ch"
+        ],
+        "de": [
+          "chefmonteur-bkw-kerns"
         ]
       },
       "previousSlugs": [
-        "chefmonteur-bkw-ch"
+        "chefmonteur-bkw-ch",
+        "chefmonteur-bkw-kerns"
       ],
       "firstSeenAt": "2026-12-19T01:12:57.243Z",
       "salaryMin": 96000,

@@ -1,0 +1,27 @@
+{
+  "companyKey": "kellerproexpert-ch",
+  "companyName": "Keller Proexpert GmbH",
+  "companyHost": "kellerproexpert.ch",
+  "verifiedEmployerDomain": "kellerproexpert.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.kellerproexpert.ch/stellen"
+  ],
+  "detailTemplate": "/stellen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 8,
+  "sampleTitles": [
+    "AVOR / Projektleiter Schreinerei",
+    "Elektroingenieur St.Gallen",
+    "Hochbauzeichner EFZ in St.Gallen / Zürich",
+    "Hochbauzeichner/in, Zeichner Fachrichtung Architektur EFZ",
+    "Leiter Ausführung / Bauleiter"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-20T13:14:47.042Z",
+  "candidateKey": "keller-proexpert@kreuzlingen"
+}

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "matterhorn-gotthard-bahn",
-  "assembledAt": "2026-12-19T21:59:53.052Z",
+  "assembledAt": "2026-12-20T11:06:00.899Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -601,9 +601,9 @@
     },
     {
       "id": "matterhorn-gotthard-bahn-48bd64e02099",
-      "slug": "testa-di-sicurezza-m-f-d-80-100-matterhorn-gotthard-bahn-brig",
+      "slug": "responsabile-della-sicurezza-m-f-d-80-100-matterhorn-gotthard-bahn-brig",
       "slugByLocale": {
-        "it": "testa-di-sicurezza-m-f-d-80-100-matterhorn-gotthard-bahn-brig",
+        "it": "responsabile-della-sicurezza-m-f-d-80-100-matterhorn-gotthard-bahn-brig",
         "en": "head-of-security-m-f-d-80-100-matterhorn-gotthard-bahn-brig",
         "de": "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-ch",
         "fr": "chef-de-la-securite-h-f-d-80-100-matterhorn-gotthard-bahn-brig"
@@ -668,12 +668,14 @@
       },
       "previousSlugs": [
         "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-ch",
-        "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-brig"
+        "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-brig",
+        "testa-di-sicurezza-m-f-d-80-100-matterhorn-gotthard-bahn-brig"
       ],
       "previousSlugsByLocale": {
         "it": [
           "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-ch",
-          "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-brig"
+          "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-brig",
+          "testa-di-sicurezza-m-f-d-80-100-matterhorn-gotthard-bahn-brig"
         ],
         "en": [
           "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-ch"
@@ -832,7 +834,7 @@
       "slugByLocale": {
         "it": "magazzino-diagnostico-m-f-d-matterhorn-gotthard-bahn-brig",
         "en": "diagnostic-rolling-stock-m-f-d-matterhorn-gotthard-bahn-brig",
-        "de": "diagnostiker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch",
+        "de": "diagnostiker-m-w-d-matterhorn-gotthard-bahn-brig",
         "fr": "materiel-roulant-diagnostique-h-f-d-matterhorn-gotthard-bahn-brig"
       },
       "company": "Matterhorn Gotthard Bahn",
@@ -928,6 +930,9 @@
           "diagnostiker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch"
         ],
         "fr": [
+          "diagnostiker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch"
+        ],
+        "de": [
           "diagnostiker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch"
         ]
       },

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "heitzmann-ch",
-  "assembledAt": "2026-12-19T22:25:23.747Z",
+  "assembledAt": "2026-12-20T10:56:36.749Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -92,7 +92,7 @@
       "slugByLocale": {
         "it": "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern",
         "en": "service-technician-m-f-heitzmann-ag-6105-schachen-luzern",
-        "de": "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch",
+        "de": "servicetechniker-m-w-heitzmann-ag-schachen",
         "fr": "technicien-de-service-h-f-heitzmann-ag-6105-schachen-luzern"
       },
       "company": "Heitzmann AG",
@@ -152,6 +152,9 @@
         ],
         "fr": [
           "servicetechniker-m-w-heitzmann-ag-schachen"
+        ],
+        "de": [
+          "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch"
         ]
       },
       "firstSeenAt": "2026-12-16T23:41:33.879Z",

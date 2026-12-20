@@ -1,6 +1,6 @@
 {
   "crawlerKey": "unibe",
-  "assembledAt": "2026-12-19T21:31:58.748Z",
+  "assembledAt": "2026-12-20T11:24:23.639Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -258,7 +258,7 @@
       "id": "unibe-d4c50183341b",
       "slug": "wissenschaftliche-assistenz-universitat-bern-bern",
       "slugByLocale": {
-        "de": "wissenschaftliche-assistenz-unibe-bern",
+        "de": "wissenschaftliche-assistenz-universitat-bern-bern",
         "it": "wissenschaftliche-assistenz-universitat-bern-bern",
         "en": "wissenschaftliche-assistenz-universitat-bern-bern",
         "fr": "wissenschaftliche-assistenz-universitat-bern-bern"
@@ -309,11 +309,36 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "wissenschaftliche-assistenz-unibe-bern",
+          "assistente-scientifico-universitat-bern-bern",
+          "assistenza-scientifica-universitat-bern-bern-36c8349de5",
+          "wissenschaftliche-assistenz-unibe-bern-2",
+          "assistenza-scientifica-universitat-bern-bern"
+        ],
+        "fr": [
+          "assistant-e-scientifique-universitat-bern-bern",
+          "assistant-scientifique-universitat-bern-bern"
+        ],
+        "de": [
           "wissenschaftliche-assistenz-unibe-bern"
+        ],
+        "en": [
+          "research-assistant-universitat-bern",
+          "research-assistant-universitat-bern-bern",
+          "academic-assistant-universitat-bern-bern"
         ]
       },
       "previousSlugs": [
-        "wissenschaftliche-assistenz-unibe-bern"
+        "wissenschaftliche-assistenz-unibe-bern",
+        "assistant-e-scientifique-universitat-bern-bern",
+        "assistente-scientifico-universitat-bern-bern",
+        "research-assistant-universitat-bern",
+        "research-assistant-universitat-bern-bern",
+        "assistenza-scientifica-universitat-bern-bern-36c8349de5",
+        "wissenschaftliche-assistenz-unibe-bern-2",
+        "assistenza-scientifica-universitat-bern-bern",
+        "academic-assistant-universitat-bern-bern",
+        "assistant-scientifique-universitat-bern-bern"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -331,7 +356,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T21:27:53.054Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T23:13:09.252Z"
+      "firstSeenAt": "2026-09-19T23:13:09.252Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "assistente-scientifico-universitat-bern-bern": "BE",
+          "wissenschaftliche-assistenz-unibe-bern": "BE",
+          "assistenza-scientifica-universitat-bern-bern-36c8349de5": "BE",
+          "wissenschaftliche-assistenz-unibe-bern-2": "BE",
+          "assistenza-scientifica-universitat-bern-bern": "BE"
+        },
+        "en": {
+          "research-assistant-universitat-bern": "BE",
+          "research-assistant-universitat-bern-bern": "BE",
+          "academic-assistant-universitat-bern-bern": "BE"
+        },
+        "de": {
+          "wissenschaftliche-assistenz-unibe-bern": "BE"
+        },
+        "fr": {
+          "assistant-e-scientifique-universitat-bern-bern": "BE",
+          "assistant-scientifique-universitat-bern-bern": "BE"
+        }
+      }
     },
     {
       "id": "unibe-6491a9212a82",
@@ -580,118 +626,6 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:27:53.047Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "unibe-0990b04e4a08",
-      "slug": "assistente-scientifico-universitat-bern-bern",
-      "slugByLocale": {
-        "it": "assistente-scientifico-universitat-bern-bern",
-        "en": "research-assistant-universitat-bern",
-        "de": "wissenschaftliche-assistenz-unibe-bern",
-        "fr": "assistant-e-scientifique-universitat-bern-bern"
-      },
-      "company": "Universität Bern",
-      "companyKey": "unibe",
-      "companyDomain": "unibe.ch",
-      "title": "Wissenschaftliche Assistenz",
-      "titleByLocale": {
-        "it": "Assistente scientifico",
-        "en": "Research Assistant",
-        "de": "Wissenschaftliche Assistenz",
-        "fr": "Assistant(e) scientifique"
-      },
-      "description": "Die UniBE ist renommiert.\nBei uns profitieren Sie vom guten Ruf einer traditionsreichen Institution in der ganzen Welt.\n\n## Ihre Aufgaben\n• Sämtliche Aufgaben einer wissenschaftlichen Assistenz, insbesondere Unterstützung der Professur in Lehre und Forschung\n• Betreuung von Studierenden\n• Unterstützung bei der Vorbereitung und Durchführung der Lehrveranstaltungen und Prüfungen (Protokollieren mündlicher Prüfungen, Korrektur schriftlicher Prüfungen)\n• Betreuung von Seminar- und Masterarbeiten\n• Mitarbeit bei wissenschaftlichen Veranstaltungen\n\n## Das bringen Sie mit\n• Guter bis sehr guter juristischer Bachelor- und Masterabschluss\n• Engagierte und teamfähige Persönlichkeit\n• Interesse am Verfassen einer Dissertation\n• Vertrautheit und Geschick im Umgang mit Recherchearbeiten\n• Freude an wissenschaftlicher Arbeit\n• Selbständige und exakte Arbeitsweise\n• Stilsicherheit in deutscher Sprache\nGesunde Unternehmenskultur und gutes Arbeitsklima\nBewerbung und Kontakt\nBei uns schaffen Sie Wert.\nFür sich und die Gesellschaft.\n\n## Über uns\nAm Institut für Steuerrecht forschen, lehren und publizieren wir zum schweizerischen und internationalen Steuerrecht.\nIhre Aufgaben\n\n## Das bringen Sie mit\nJob-Abo\nBewerbungsablauf\n\n## Ihre Benefits\nZentrale Lage im Herzen von Bern\nInspirierendes Arbeitsumfeld\nGrosser Gestaltungsfreiraum im akademischen Umfeld\nIhre Benefits\n\n## Arbeiten an der UniBE\nDie Universität Bern bietet nicht nur spannende Aufgaben, sondern auch ein Umfeld, das Entwicklung, Vielfalt und Chancengleichheit aktiv fördert. Entdecken Sie, was uns als Arbeitgeberin auszeichnet und wie Sie bei uns weiterkommen.\nKarriereseite\nOffene Stellen",
-      "descriptionByLocale": {
-        "it": "UniBE è rinomata.\nCon noi beneficerete della buona reputazione di un'istituzione tradizionale in tutto il mondo.\n\nI tuoi compiti\n• Tutti i compiti di un assistente scientifico, in particolare supportare la cattedra nell'insegnamento e nella ricerca\n• Supervisione degli studenti\n• Supporto nella preparazione e svolgimento di corsi ed esami (registrazione esami orali, correzione esami scritti)\n• Supervisione di tesi seminariali e magistrali\n• Partecipazione ad eventi scientifici\n\nQuesto è quello che porti con te\n• Laurea triennale e magistrale in giurisprudenza da buona a molto buona\n• Impegnato e giocatore di squadra\n• Interessato a scrivere una tesi\n• Familiarità e abilità con il lavoro di ricerca\n• Piacere del lavoro scientifico\n• Modo di lavorare indipendente e preciso\n• Fiducia elegante in tedesco\nCultura aziendale sana e buona atmosfera lavorativa\nApplicazione e contatto\nCon noi crei valore.\nPer sé stessi e per la società.\n\nChi siamo\nAll'Istituto di diritto tributario effettuiamo ricerche, insegniamo e pubblichiamo sul diritto tributario svizzero e internazionale.\nI tuoi compiti\n\nQuesto è quello che porti con te\nAbbonamento al lavoro\nProcesso di candidatura\n\nI tuoi vantaggi\nPosizione centrale nel cuore di Berna\nAmbiente di lavoro ispirante\nGrande libertà progettuale in ambito accademico\nI tuoi vantaggi\n\nLavorare presso UniBE\nL'Università di Berna non offre solo compiti entusiasmanti, ma anche un ambiente che promuove attivamente lo sviluppo, la diversità e le pari opportunità. Scopri cosa ci distingue come datore di lavoro e come puoi andare avanti con noi.\nPagina carriera\nPosti vacanti",
-        "en": "UniBE is renowned.\nWith us you benefit from the good reputation of a traditional institution throughout the world.\n\nYour tasks\n• All tasks of a scientific assistant, in particular supporting the professorship in teaching and research\n• Supervision of students\n• Support in the preparation and implementation of courses and examinations (recording oral examinations, correcting written examinations)\n• Supervision of seminar and master's theses\n• Participation in scientific events\n\nThis is what you bring with you\n• Good to very good legal bachelor's and master's degrees\n• Committed and team player\n• Interested in writing a dissertation\n• Familiarity and skill with research work\n• Enjoyment of scientific work\n• Independent and precise way of working\n• Stylish confidence in German\nHealthy corporate culture and good working atmosphere\nApplication and contact\nWith us, you create value.\nFor themselves and society.\n\nAbout Us\nAt the Institute for Tax Law we research, teach and publish on Swiss and international tax law.\nYour tasks\n\nThis is what you bring with you\nJob subscription\nApplication process\n\nYour benefits\nCentral location in the heart of Bern\nInspiring work environment\nGreat freedom for design in the academic environment\nYour benefits\n\nWorking at UniBE\nThe University of Bern not only offers exciting tasks but also an environment that actively promotes development, diversity, and equal opportunities. Discover what sets us apart as an employer and how you can move forward with us.\nCareer page\nVacancies",
-        "de": "Die UniBE ist renommiert.\nBei uns profitieren Sie vom guten Ruf einer traditionsreichen Institution in der ganzen Welt.\n\n## Ihre Aufgaben\n• Sämtliche Aufgaben einer wissenschaftlichen Assistenz, insbesondere Unterstützung der Professur in Lehre und Forschung\n• Betreuung von Studierenden\n• Unterstützung bei der Vorbereitung und Durchführung der Lehrveranstaltungen und Prüfungen (Protokollieren mündlicher Prüfungen, Korrektur schriftlicher Prüfungen)\n• Betreuung von Seminar- und Masterarbeiten\n• Mitarbeit bei wissenschaftlichen Veranstaltungen\n\n## Das bringen Sie mit\n• Guter bis sehr guter juristischer Bachelor- und Masterabschluss\n• Engagierte und teamfähige Persönlichkeit\n• Interesse am Verfassen einer Dissertation\n• Vertrautheit und Geschick im Umgang mit Recherchearbeiten\n• Freude an wissenschaftlicher Arbeit\n• Selbständige und exakte Arbeitsweise\n• Stilsicherheit in deutscher Sprache\nGesunde Unternehmenskultur und gutes Arbeitsklima\nBewerbung und Kontakt\nBei uns schaffen Sie Wert.\nFür sich und die Gesellschaft.\n\n## Über uns\nAm Institut für Steuerrecht forschen, lehren und publizieren wir zum schweizerischen und internationalen Steuerrecht.\nIhre Aufgaben\n\n## Das bringen Sie mit\nJob-Abo\nBewerbungsablauf\n\n## Ihre Benefits\nZentrale Lage im Herzen von Bern\nInspirierendes Arbeitsumfeld\nGrosser Gestaltungsfreiraum im akademischen Umfeld\nIhre Benefits\n\n## Arbeiten an der UniBE\nDie Universität Bern bietet nicht nur spannende Aufgaben, sondern auch ein Umfeld, das Entwicklung, Vielfalt und Chancengleichheit aktiv fördert. Entdecken Sie, was uns als Arbeitgeberin auszeichnet und wie Sie bei uns weiterkommen.\nKarriereseite\nOffene Stellen",
-        "fr": "UniBE est réputé.\nAvec nous, vous bénéficiez de la bonne réputation d’une institution traditionnelle à travers le monde.\n\nVos tâches\n• Toutes tâches d'assistant scientifique, notamment de soutien au professorat en enseignement et recherche\n• Encadrement des étudiants\n• Accompagnement dans la préparation et le déroulement des cours et examens (enregistrement des examens oraux, correction des examens écrits)\n• Encadrement de séminaires et de mémoires de master\n• Participation à des événements scientifiques\n\nC'est ce que tu apportes avec toi\n• Bon à très bon baccalauréat et maîtrise en droit\n• Engagé et joueur d'équipe\n• Intéressé par la rédaction d'une thèse\n• Familiarité et compétence avec les travaux de recherche\n• Le plaisir du travail scientifique\n• Méthode de travail indépendante et précise\n• Confiance élégante en allemand\nCulture d'entreprise saine et bonne ambiance de travail\nDemande et Contact\nAvec nous, vous créez de la valeur.\nPour eux-mêmes et pour la société.\n\nÀ propos de nous\nÀ l'Institut de droit fiscal, nous recherchons, enseignons et publions sur le droit fiscal suisse et international.\nVos tâches\n\nC'est ce que tu apportes avec toi\nAbonnement à l'emploi\nProcessus de candidature\n\nVos avantages\nEmplacement central au coeur de Berne\nEnvironnement de travail inspirant\nGrande liberté de conception en milieu académique\nVos avantages\n\nTravailler chez UniBE\nL'Université de Berne offre non seulement des tâches passionnantes, mais aussi un environnement qui favorise activement le développement, la diversité et l'égalité des chances. Découvrez ce qui nous distingue en tant qu'employeur et comment vous pouvez avancer avec nous.\nPage carrière\nPostes vacants"
-      },
-      "needsRetranslation": false,
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://jobs.unibe.ch/offene-stellen/wissenschaftliche-assistenz/0fa2fca3-bdcc-4ce6-bef0-a9cabb864957",
-      "source": "Universität Bern Dedicated Parser (Prospective medium 1001892)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:27:53.046Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "streetAddress": "Bern",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-10",
-      "postedDate": "2026-11-10",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.unibe.ch/offene-stellen/wissenschaftliche-assistenz/0fa2fca3-bdcc-4ce6-bef0-a9cabb864957",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Buona o molto buona laurea triennale e magistrale in giurisprudenza",
-          "Personalità impegnata e capace di lavorare in team",
-          "Interesse per la stesura di una tesi di dottorato",
-          "Conoscenza e abilità nel lavoro di ricerca",
-          "Piacere per il lavoro scientifico",
-          "Modo di lavorare autonomo ed esatto",
-          "Sicurezza di stile nella lingua tedesca",
-          "Laurea triennale e magistrale in giurisprudenza da buona a molto buona"
-        ],
-        "en": [
-          "Good to very good bachelor's and master's degree in law",
-          "Committed and team-oriented personality",
-          "Interest in writing a doctoral thesis",
-          "Familiarity and skill in research work",
-          "Enjoyment of academic work",
-          "Independent and precise way of working",
-          "Stylistic command of the German language",
-          "Good to very good legal bachelor's and master's degrees"
-        ],
-        "fr": [
-          "Bonne à très bonne licence et master en droit",
-          "Personnalité engagée et dotée d'un esprit d'équipe",
-          "Intérêt pour la rédaction d'une thèse de doctorat",
-          "Connaissance et habileté dans le travail de recherche",
-          "Plaisir du travail scientifique",
-          "Méthode de travail autonome et exacte",
-          "Sûreté de style en langue allemande"
-        ]
-      },
-      "previousSlugs": [
-        "wissenschaftliche-assistenz-unibe-bern",
-        "research-assistant-universitat-bern-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "wissenschaftliche-assistenz-unibe-bern"
-        ],
-        "en": [
-          "research-assistant-universitat-bern-bern"
-        ]
-      },
-      "firstSeenAt": "2026-09-19T23:13:09.252Z",
-      "salaryMin": 85000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:27:53.046Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3010,117 +2944,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "unibe-d373c9cd32b9",
-      "slug": "assistenza-scientifica-universitat-bern-bern-36c8349de5",
-      "slugByLocale": {
-        "it": "assistenza-scientifica-universitat-bern-bern-36c8349de5",
-        "en": "academic-assistant-universitat-bern-bern",
-        "de": "wissenschaftliche-assistenz-unibe-bern",
-        "fr": "assistant-scientifique-universitat-bern-bern"
-      },
-      "company": "Universität Bern",
-      "companyKey": "unibe",
-      "companyDomain": "unibe.ch",
-      "title": "Wissenschaftliche Assistenz",
-      "titleByLocale": {
-        "it": "Assistenza scientifica",
-        "en": "Academic Assistant",
-        "de": "Wissenschaftliche Assistenz",
-        "fr": "Assistant scientifique"
-      },
-      "description": "<b>Die UniBE ist vernetzt.</b><br/>Bei uns sind Sie Teil einer internationalen Gemeinschaft und profitieren von der interdisziplinären Zusammenarbeit.\n\nAufgaben:\n• Sehr gute juristische Bachelor- und Masterabschlüsse.\n\n• Interesse am Verfassen einer Dissertation.\n\n• Vertrautheit und Geschick im Umgang mit Recherchearbeiten (Rechtsprechung, Literatur und Materialien).\n\n• Freude an wissenschaftlicher Arbeit.\n\n• Besonderes Interesse am Zivilprozess- und Zwangsvollstreckungsrecht.\n\n• Stilsicherheit in deutscher Sprache; Fremdsprachenkenntnisse erwünscht.\n\n• EDV-Anwenderkenntnisse, insbesondere Umgang mit komplexen Word- und Exceldokumenten.\n\nAnforderungen:\n• Dynamisches Institut mit starker Forschungsorientierung.\n\n• Vielseitige Tätigkeit in einem jungen und motivierten Team.\n\n• Attraktiver Arbeitsplatz in unmittelbarer Nähe des Hauptbahnhofes Bern.\n\n• Anstellungsbedingungen sowie Besoldung nach kantonalen Richtlinien.\n\nWir bieten:\nKollaboratives Umfeld und ambitioniertes Team",
-      "descriptionByLocale": {
-        "it": "UniBE è una rete.\nDa noi fa parte di una comunità internazionale e trae vantaggio dalla collaborazione interdisciplinare.\n\nRequisiti\n• Molto buoni titoli di studio in diritto (laurea bachelor e master).\n• Interesse alla redazione di una tesi di dottorato.\n• Conoscenza e abilità nel lavoro di ricerca (giurisprudenza, letteratura e materiali).\n• Piacere per il lavoro scientifico.\n• Interesse particolare per il diritto processuale civile e per il diritto di esecuzione forzata.\n• Sicurezza di stile in lingua tedesca; conoscenze di lingue straniere desiderate.\n• Conoscenze informatiche, in particolare il trattamento di documenti complessi di Word ed Excel.\n\nOffriamo\n• Istituto dinamico con una forte orientamento alla ricerca.\n• Attività varia in un equipo giovane e motivato.\n• Postazione di lavoro attraente in immediata prossimità della stazione centrale di Berna.\n• Condizioni di impiego e retribuzione secondo le direttive cantonali.\nAmbiente collaborativo ed equipo ambizioso\nCandidatura e contatto\nLa preghiamo di inviare la sua candidatura a Delphine Blanc\nDa noi crea valore.\nPer sé e per la società.\n\nCompiti\n• Tutti i compiti di una assistenza scientifica; in particolare sostegno del professore nell'insegnamento e nella ricerca.\n• Accompagnamento degli studenti.\n• Sostegno nella preparazione e nello svolgimento delle lezioni e\n• degli esami (redigazione dei verbali degli esami orali, correzione degli esami scritti).\n• Collaborazione a manifestazioni scientifiche.\nRequisiti\n\nOffriamo\nAbbonamento per l'offerta di lavoro\nProcedura di candidatura\n\nI suoi vantaggi\nPosizione centrale nel cuore di Berna\nAmbiente di lavoro ispirante\nLavoro orientato all'equipe\nI suoi vantaggi\n\nCalcolatore di salario\nIl suo salario lordo a un grado d'impiego di è compreso tra e franchi all'anno (incluso il 13° salario mensile). Il salario esatto dipende dalla sua esperienza e dalle sue competenze. In un colloquio personale chiariremo insieme tutte le domande relative al salario e alle condizioni di impiego.\n\nLavorare a UniBE\nL'Università di Berna offre non solo compiti interessanti, ma anche un ambiente che promuove attivamente lo sviluppo, la diversità e la parità di opportunità. Scopra ciò che ci distingue come datrice di lavoro e come può fare carriera da noi.\nPagina di carriera\nPosti vacanti",
-        "en": "The UniBE is networked.\nWith us you are part of an international community and benefit from interdisciplinary collaboration.\n\nRequirements\n• Very good legal bachelor's and master's degrees.\n• Interested in writing a dissertation.\n• Familiarity and skill in dealing with research (case law, literature and materials).\n• Enjoyment of scientific work.\n• Particular interest in civil procedure and enforcement law.\n• Confidence in style in German; Knowledge of foreign languages ​​desired.\n• Computer user skills, especially dealing with complex Word and Excel documents.\n\nWe offer\n• Dynamic institute with a strong research focus.\n• Versatile work in a young and motivated team.\n• Attractive workplace in the immediate vicinity of Bern main station.\n• Conditions of employment and remuneration according to cantonal guidelines.\nCollaborative environment and ambitious team\nApplication and contact\nPlease send your application to Delphine Blanc\nWith us you create value.\nFor yourself and society.\n\nTasks\n• All tasks of a scientific assistant; in particular, support for the professor in teaching and research.\n• Support for students.\n• Support in preparing and conducting the courses and\n• Examinations (recording oral exams, proofreading written exams).\n• Participation in scientific events.\nRequirements\n\nWe offer\nJob subscription\nApplication process\n\nYour benefits\nCentral location in the heart of Bern\nInspiring work environment\nTeam-oriented work\nYour benefits\n\npayroll calculator\nYour gross salary at an employment level of is in the range and francs per year (including 13th monthly salary). The exact salary depends on your experience and skills. In a personal conversation, we will clarify all questions about salary and employment conditions together.\n\nWorking at UniBE\nThe University of Bern not only offers exciting tasks but also an environment that actively promotes development, diversity, and equal opportunities. Discover what sets us apart as an employer and how you can move forward with us.\nCareer page\nOpen positions",
-        "de": "<b>Die UniBE ist vernetzt.</b><br/>Bei uns sind Sie Teil einer internationalen Gemeinschaft und profitieren von der interdisziplinären Zusammenarbeit.\n\nAufgaben:\n• Sehr gute juristische Bachelor- und Masterabschlüsse.\n\n• Interesse am Verfassen einer Dissertation.\n\n• Vertrautheit und Geschick im Umgang mit Recherchearbeiten (Rechtsprechung, Literatur und Materialien).\n\n• Freude an wissenschaftlicher Arbeit.\n\n• Besonderes Interesse am Zivilprozess- und Zwangsvollstreckungsrecht.\n\n• Stilsicherheit in deutscher Sprache; Fremdsprachenkenntnisse erwünscht.\n\n• EDV-Anwenderkenntnisse, insbesondere Umgang mit komplexen Word- und Exceldokumenten.\n\nAnforderungen:\n• Dynamisches Institut mit starker Forschungsorientierung.\n\n• Vielseitige Tätigkeit in einem jungen und motivierten Team.\n\n• Attraktiver Arbeitsplatz in unmittelbarer Nähe des Hauptbahnhofes Bern.\n\n• Anstellungsbedingungen sowie Besoldung nach kantonalen Richtlinien.\n\nWir bieten:\nKollaboratives Umfeld und ambitioniertes Team",
-        "fr": "L'UniBE est en réseau.\nAvec nous, vous faites partie d’une communauté internationale et bénéficiez d’une collaboration interdisciplinaire.\n\nExigences\n• Très bons diplômes de licence et de maîtrise en droit.\n• Intéressé par la rédaction d'une thèse.\n• Familiarité et compétence dans le traitement de la recherche (jurisprudence, littérature et matériaux).\n• Plaisir du travail scientifique.\n• Intérêt particulier pour la procédure civile et le droit de l'exécution.\n• Confiance dans le style en allemand ; Connaissance des langues étrangères souhaitée.\n• Compétences des utilisateurs informatiques, notamment la gestion de documents complexes Word et Excel.\n\nNous proposons\n• Institut dynamique avec un fort axé sur la recherche.\n• Travail polyvalent au sein d'une équipe jeune et motivée.\n• Lieu de travail attractif à proximité de la gare centrale de Berne.\n• Conditions d'emploi et rémunération selon les directives cantonales.\nEnvironnement collaboratif et équipe ambitieuse\nDemande et Contact\nVeuillez envoyer votre candidature à Delphine Blanc\nAvec nous, vous créez de la valeur.\nPour vous et la société.\n\nTâches\n• Toutes les tâches d'un assistant de recherche ; en particulier, soutenir le professeur dans l'enseignement et la recherche.\n• Encadrement des étudiants.\n• Accompagnement dans la préparation et la mise en œuvre des cours et\n• Examens (enregistrement des examens oraux, correction des examens écrits).\n• Participation à des événements scientifiques.\nExigences\n\nNous offrons\nAbonnement à l'emploi\nProcessus de candidature\n\nVos avantages\nEmplacement central au coeur de Berne\nEnvironnement de travail inspirant\nTravail en équipe\nVos avantages\n\ncalculateur de paie\nVotre salaire brut à un niveau d'emploi se situe dans la fourchette de francs par an (y compris le 13e salaire mensuel). Le salaire exact dépend de votre expérience et de vos compétences. Dans une conversation personnelle, nous clarifierons ensemble toutes les questions concernant le salaire et les conditions d'emploi.\n\nTravailler chez UniBE\nL'Université de Berne offre non seulement des tâches passionnantes, mais aussi un environnement qui favorise activement le développement, la diversité et l'égalité des chances. Découvrez ce qui nous distingue en tant qu'employeur et comment vous pouvez avancer avec nous.\nPage carrière\nPostes vacants"
-      },
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://jobs.unibe.ch/offene-stellen/wissenschaftliche-assistenz/b1d214bb-215b-4b63-a082-b4cc18daef85",
-      "source": "Universität Bern Dedicated Parser (Prospective medium 1001892)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:27:53.009Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "streetAddress": "Bern",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-09",
-      "postedDate": "2026-12-09",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.unibe.ch/offene-stellen/wissenschaftliche-assistenz/b1d214bb-215b-4b63-a082-b4cc18daef85",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Molto buoni titoli di studio in diritto (bachelor e master)",
-          "Interesse alla redazione di una tesi di dottorato",
-          "Conoscenza e abilità nel lavoro di ricerca (giurisprudenza, letteratura e materiali)",
-          "Piacere per il lavoro scientifico",
-          "Interesse particolare per il diritto processuale civile e per l'esecuzione forzata",
-          "Sicurezza di stile in lingua tedesca; conoscenze di lingue straniere desiderate",
-          "Conoscenze informatiche, in particolare documenti complessi di Word ed Excel"
-        ],
-        "en": [
-          "Very good law bachelor's and master's degrees",
-          "Interest in writing a doctoral thesis",
-          "Familiarity and skill in research work (case law, literature and materials)",
-          "Enjoyment of academic work",
-          "Particular interest in civil procedure and debt enforcement law",
-          "Stylistic accuracy in German; knowledge of foreign languages desirable",
-          "IT skills, in particular handling complex Word and Excel documents",
-          "Very good legal bachelor's and master's degrees."
-        ],
-        "fr": [
-          "Très bons diplômes universitaires en droit (bachelor et master)",
-          "Intérêt pour la rédaction d'une thèse de doctorat",
-          "Connaissance et habileté dans le travail de recherche (jurisprudence, littérature et matériaux)",
-          "Plaisir du travail scientifique",
-          "Intérêt particulier pour le droit de la procédure civile et le droit d'exécution forcée",
-          "Sûreté de style en langue allemande ; connaissances en langues étrangères souhaitées",
-          "Connaissances informatiques, en particulier documents complexes Word et Excel",
-          "Compétences des utilisateurs informatiques, notamment la gestion de documents complexes Word et Excel."
-        ]
-      },
-      "previousSlugs": [
-        "wissenschaftliche-assistenz-unibe-bern-2",
-        "assistenza-scientifica-universitat-bern-bern",
-        "wissenschaftliche-assistenz-unibe-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "wissenschaftliche-assistenz-unibe-bern-2",
-          "assistenza-scientifica-universitat-bern-bern",
-          "wissenschaftliche-assistenz-unibe-bern"
-        ]
-      },
-      "firstSeenAt": "2026-09-19T23:13:09.252Z",
-      "salaryMin": 85000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T21:27:53.009Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "unibe-8627c238cf2f",
       "slug": "collaboratore-trice-studentesco-a-per-lo-sviluppo-dei-curricula-universitat-bern-bern",
       "slugByLocale": {
@@ -4104,12 +3927,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "hilfsassistenz-unibe-bern",
-        "assistenza-universitat-bern-bern"
+        "assistenza-universitat-bern-bern",
+        "assistenza-universitat-bern-bern-4c4ee4c8c0"
       ],
       "previousSlugsByLocale": {
         "it": [
           "hilfsassistenz-unibe-bern",
-          "assistenza-universitat-bern-bern"
+          "assistenza-universitat-bern-bern",
+          "assistenza-universitat-bern-bern-4c4ee4c8c0"
         ],
         "en": [
           "hilfsassistenz-unibe-bern"
@@ -4134,7 +3959,14 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:27:52.987Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "assistenza-universitat-bern-bern-4c4ee4c8c0": "BE",
+          "hilfsassistenz-unibe-bern": "BE",
+          "assistenza-universitat-bern-bern": "BE"
+        }
+      }
     },
     {
       "id": "unibe-63749a2e06ad",
@@ -5050,86 +4882,6 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:27:52.965Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "unibe-0507467ba4f4",
-      "slug": "assistenza-universitat-bern-bern-4c4ee4c8c0",
-      "slugByLocale": {
-        "it": "assistenza-universitat-bern-bern-4c4ee4c8c0",
-        "en": "assistance-universitat-bern-bern",
-        "de": "hilfsassistenz-unibe-bern",
-        "fr": "concours-universitat-bern-bern"
-      },
-      "company": "Universität Bern",
-      "companyKey": "unibe",
-      "companyDomain": "unibe.ch",
-      "title": "Hilfsassistenz",
-      "titleByLocale": {
-        "it": "Assistenza",
-        "en": "Assistance",
-        "de": "Hilfsassistenz",
-        "fr": "Concours"
-      },
-      "description": "<b>Die UniBE ist ambitioniert.</b><br/>Bei uns erbringen Sie Spitzenleistungen und messen sich mit den Besten.\n\nAufgaben:\nDer Schwerpunkt der Stelle liegt auf der operativen Betreuung der Kohortenstudie im klinischen Alltag an ganzen oder halben Tagen. Die Tätigkeit beinhaltet standardisierte Abläufe und eignet sich besonders für Personen, die gerne strukturiert und organisiert arbeiten und Freude am Umgang mit Patient:innen haben. Konkret beinhaltet dies:\n\n• Mitarbeit in einem spannenden und dynamischen Projekt an der Schnittstelle zwischen Patient:innenversorgung und universitärer Forschung\n\n• Empfang von täglich ca. 15 Patient:innen zur Unterstützung beim Ausfüllen digitaler Fragebögen zu Gewichtsverlauf, Ernährung, körperlicher Aktivität und psychischer Gesundheit\n\n• Information der Patient:innen über die Studie und Einholen der Einwilligungserklärungen zur Studienteilnahme\n\n• Dateneingabe und Datenpflege\n\n• Die Möglichkeit, Einblicke in die klinische Forschung, Studienorganisation und Projektkoordination zu erhalten, einschliesslich einer Einarbeitung in die Programme EPIC und REDCap\n\n• Je nach Interesse punktuelle Mitarbeit bei Weiterentwicklungs- und Qualitätsprojekten innerhalb der Studie\n\n• Ein wertschätzendes und interdisziplinäres Arbeitsumfeld am Universitätsspital Bern\n\nAnforderungen:\n• Freude am direkten Kontakt mit Patient:innen und Arbeit im Team\n\n• Hohe Zuverlässigkeit sowie strukturierte und selbständige Arbeitsweise\n\n• Freude an und Erfahrung mit präzisen organisatorischen und administrativen Tätigkeiten\n\n• Sehr sorgfältiger Umgang mit sensiblen Daten\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift; weitere Sprachen sind von Vorteil\n\n• Eingeschrieben an einer Schweizer Hochschule während der gesamten Anstellungszeit\n\nWir bieten:\nInternationales Renommee",
-      "descriptionByLocale": {
-        "it": "<b> UniBE è ambizioso. </b> Con noi si esegue le migliori prestazioni e competere con il meglio.\n\nCompiti:\nIl focus della posizione è sulla supervisione operativa dello studio coorte nella vita quotidiana clinica su interi o mezze giorni. L'attività comprende processi standardizzati ed è particolarmente adatta per le persone che amano lavorare strutturato e organizzato e godere di trattare con i pazienti. In particolare, questo include:\n\n• Collaborazione in un progetto emozionante e dinamico all'interfaccia tra la cura del paziente e la ricerca universitaria\n\n• Ricevimento giornaliero ca. 15 pazienti per aiutare a completare i questionari digitali sulla progressione del peso, la nutrizione, l'attività fisica e la salute mentale\n\n• Informazioni per i pazienti: addetti allo studio e all'ottenimento di dichiarazioni di consenso per la partecipazione allo studio\n\n• Input e manutenzione dei dati\n\n• L'opportunità di approfondire la ricerca clinica, l'organizzazione di studio e il coordinamento dei progetti, compresa la conoscenza dei programmi EPIC e REDCap\n\n• A seconda dell'interesse, cooperazione specifica in ulteriori progetti di sviluppo e di qualità all'interno dello studio\n\n• Un ambiente di lavoro apprezzativo e interdisciplinare all'Ospedale Universitario Berna\n\nRequisiti\n• Gioia di contatto diretto con i pazienti: dentro e lavorare in un team\n\n• Alta affidabilità e metodi di lavoro strutturati e indipendenti\n\n• Divertimento ed esperienza con precise attività organizzative e amministrative\n\n• Gestione molto attenta dei dati sensibili\n\n• Molto buona conoscenza del tedesco in parola e scrittura; Altre lingue sono benefiche\n\n• Iscritta all'università svizzera durante l'intero periodo di occupazione\n\nOffriamo:\nreputazione internazionale",
-        "en": "<b>UniBE is ambitious. </b><br/>With us you perform top performance and compete with the best.\n\nTasks:\nThe focus of the position is on the operative supervision of the cohort study in clinical everyday life on whole or half days. The activity includes standardized processes and is particularly suitable for people who like to work structured and organized and enjoy dealing with patients. Specifically, this includes:\n\n• Collaboration in an exciting and dynamic project at the interface between patient care and university research\n\n• Reception of daily approx. 15 patients to help complete digital questionnaires on weight progression, nutrition, physical activity and mental health\n\n• Information for patients: insiders about the study and obtaining declarations of consent for study participation\n\n• Data input and maintenance\n\n• The opportunity to gain insights into clinical research, study organisation and project coordination, including familiarisation with the EPIC and REDCap programmes\n\n• Depending on the interest, specific cooperation in further development and quality projects within the study\n\n• An appreciative and interdisciplinary working environment at the University Hospital Bern\n\nRequirements\n• Joy of direct contact with patients: inside and work in a team\n\n• High reliability as well as structured and independent working methods\n\n• Enjoyment and experience with precise organizational and administrative activities\n\n• Very careful handling of sensitive data\n\n• Very good knowledge of German in word and writing; Other languages are beneficial\n\n• Enrolled at a Swiss university during the entire period of employment\n\nWe offer:\nInternational reputation",
-        "de": "<b>Die UniBE ist ambitioniert.</b><br/>Bei uns erbringen Sie Spitzenleistungen und messen sich mit den Besten.\n\nAufgaben:\nDer Schwerpunkt der Stelle liegt auf der operativen Betreuung der Kohortenstudie im klinischen Alltag an ganzen oder halben Tagen. Die Tätigkeit beinhaltet standardisierte Abläufe und eignet sich besonders für Personen, die gerne strukturiert und organisiert arbeiten und Freude am Umgang mit Patient:innen haben. Konkret beinhaltet dies:\n\n• Mitarbeit in einem spannenden und dynamischen Projekt an der Schnittstelle zwischen Patient:innenversorgung und universitärer Forschung\n\n• Empfang von täglich ca. 15 Patient:innen zur Unterstützung beim Ausfüllen digitaler Fragebögen zu Gewichtsverlauf, Ernährung, körperlicher Aktivität und psychischer Gesundheit\n\n• Information der Patient:innen über die Studie und Einholen der Einwilligungserklärungen zur Studienteilnahme\n\n• Dateneingabe und Datenpflege\n\n• Die Möglichkeit, Einblicke in die klinische Forschung, Studienorganisation und Projektkoordination zu erhalten, einschliesslich einer Einarbeitung in die Programme EPIC und REDCap\n\n• Je nach Interesse punktuelle Mitarbeit bei Weiterentwicklungs- und Qualitätsprojekten innerhalb der Studie\n\n• Ein wertschätzendes und interdisziplinäres Arbeitsumfeld am Universitätsspital Bern\n\nAnforderungen:\n• Freude am direkten Kontakt mit Patient:innen und Arbeit im Team\n\n• Hohe Zuverlässigkeit sowie strukturierte und selbständige Arbeitsweise\n\n• Freude an und Erfahrung mit präzisen organisatorischen und administrativen Tätigkeiten\n\n• Sehr sorgfältiger Umgang mit sensiblen Daten\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift; weitere Sprachen sind von Vorteil\n\n• Eingeschrieben an einer Schweizer Hochschule während der gesamten Anstellungszeit\n\nWir bieten:\nInternationales Renommee",
-        "fr": "<b>UniBE est ambitieux. </b><br/> Avec nous, vous effectuez des performances supérieures et rivalisez avec les meilleurs.\n\nTâches :\nL'accent est mis sur la surveillance opérationnelle de l'étude de cohorte dans la vie quotidienne clinique en tout ou en une demi-journée. L'activité comprend des processus normalisés et convient particulièrement aux personnes qui aiment travailler structurés et organisés et qui aiment traiter avec les patients. Plus précisément, cela comprend :\n\n• Collaboration dans un projet passionnant et dynamique à l'interface entre les soins aux patients et la recherche universitaire\n\n• Réception de tous les jours approx. 15 patients pour aider à remplir des questionnaires numériques sur la progression du poids, la nutrition, l'activité physique et la santé mentale\n\n• Informations pour les patients: initiés à l'étude et obtention de déclarations de consentement à la participation à l'étude\n\n• Entrée et maintenance des données\n\n• L'occasion de mieux comprendre la recherche clinique, l'organisation des études et la coordination des projets, y compris la familiarisation avec les programmes EPIC et REDCap\n\n• En fonction de l'intérêt, la coopération spécifique pour le développement et la qualité des projets de l'étude\n\n• Un environnement de travail reconnaissant et interdisciplinaire à l'Hôpital Universitaire de Berne\n\nExigences\n• Joy du contact direct avec les patients: à l'intérieur et travailler en équipe\n\n• Haute fiabilité et méthodes de travail structurées et indépendantes\n\n• Appréciation et expérience avec des activités organisationnelles et administratives précises\n\n• Traitement très prudent des données sensibles\n\n• Très bonne connaissance de l'allemand en paroles et en écriture; D'autres langues sont bénéfiques\n\n• Inscription dans une université suisse pendant toute la période d'emploi\n\nNous offrons:\nRéputation internationale"
-      },
-      "needsRetranslation": false,
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://jobs.unibe.ch/offene-stellen/hilfsassistenz/e52ffb37-aec7-432b-916b-10159961665f",
-      "source": "Universität Bern Dedicated Parser (Prospective medium 1001892)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:27:52.962Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "streetAddress": "Bern",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18",
-      "postedDate": "2026-12-18",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.unibe.ch/offene-stellen/hilfsassistenz/e52ffb37-aec7-432b-916b-10159961665f",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "hilfsassistenz-unibe-bern",
-        "assistenza-universitat-bern-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "hilfsassistenz-unibe-bern",
-          "assistenza-universitat-bern-bern"
-        ]
-      },
-      "firstSeenAt": "2026-08-19T22:08:26.942Z",
-      "salaryMin": 85000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:27:52.962Z",
       "validThroughSource": "last-observed-window"
     },
     {

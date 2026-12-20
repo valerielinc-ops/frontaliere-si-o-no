@@ -1,6 +1,6 @@
 {
   "crawlerKey": "pbl",
-  "assembledAt": "2026-12-19T22:57:29.824Z",
+  "assembledAt": "2026-12-20T11:09:13.719Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -761,7 +761,19 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T22:57:20.256Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "medico-senior-m-f-d-80-100-psychiatrie-baselland-liestal": "BL",
+          "oberarzt-oberarztin-m-w-d-80-100-pbl-liestal": "BL"
+        },
+        "en": {
+          "senior-physician-m-f-d-80-100-psychiatrie-baselland-liestal-218ced": "BL"
+        },
+        "fr": {
+          "medecin-principal-h-f-d-80-100-psychiatrie-baselland-liestal-218ced": "BL"
+        }
+      }
     },
     {
       "id": "pbl-32640bcec304",
@@ -1631,7 +1643,19 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T22:57:17.092Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "specialista-sanitario-m-f-d-80-100-psychiatrie-baselland-liestal-791f23": "BL",
+          "fachfrau-fachmann-gesundheit-m-w-d-80-100-pbl-liestal": "BL"
+        },
+        "en": {
+          "health-specialist-m-f-d-80-100-psychiatrie-baselland-liestal-791f23": "BL"
+        },
+        "fr": {
+          "specialiste-de-la-sante-h-f-d-80-100-psychiatrie-baselland-liestal-791f23": "BL"
+        }
+      }
     },
     {
       "id": "pbl-e952d6e9baae",
@@ -1727,214 +1751,6 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T22:57:16.714Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "pbl-85c8d29e310c",
-      "slug": "specialista-sanitario-m-f-d-80-100-psychiatrie-baselland-liestal-791f23",
-      "slugByLocale": {
-        "it": "specialista-sanitario-m-f-d-80-100-psychiatrie-baselland-liestal-791f23",
-        "en": "health-specialist-m-f-d-80-100-psychiatrie-baselland-liestal-791f23",
-        "de": "fachfrau-fachmann-gesundheit-m-w-d-80-100-pbl-liestal",
-        "fr": "specialiste-de-la-sante-h-f-d-80-100-psychiatrie-baselland-liestal-791f23"
-      },
-      "company": "Psychiatrie Baselland",
-      "companyKey": "pbl",
-      "companyDomain": "pbl.ch",
-      "title": "Fachfrau / Fachmann Gesundheit (m/w/d) 80-100 %",
-      "titleByLocale": {
-        "it": "Salute (m/f/d) 80-100%",
-        "en": "Health (m/f/d) 80-100%",
-        "de": "Fachfrau / Fachmann Gesundheit (m/w/d) 80-100 %",
-        "fr": "Santé (h/f/d) 80-100 %"
-      },
-      "description": "## Gemeinsam.\nFür das, was\nwirklich zählt\nPsychiatrie Baselland\n\n## Schwerpunkt Abhängigkeitserkrankungen\nGestalte Psychiatrie mit – menschlich, professionell, wirkungsvoll.\n\n## Ihre Aufgaben\n• Ganzheitliche Pflege und Betreuung von Patientinnen und Patienten mit akuten psychischen Erkrankungen\n• Begleitung und Unterstützung in akuten Krankheitsphasen und Krisensituationen\n• Aktive Mitgestaltung eines therapeutischen und unterstützenden Milieus\n• Umsetzung der im Behandlungsplan festgelegten pflegerischen und milieutherapeutischen Massnahmen\n• Mitwirkung bei Eintritten und Austritten sowie bei der Gestaltung des therapeutischen Alltags\n• Enge Zusammenarbeit mit verschiedenen Berufsgruppen im Rahmen der interprofessionellen Behandlung\n\n## Ihr Profil\n• Abgeschlossenes, vom SRK anerkanntes Diplom als Fachangestellte Gesundheit\n• Idealerweise Erfahrung in der psychiatrischen Pflege\n• Interesse und Freude an der Arbeit mit suchterkrankten Menschen mit somatischen und psychiatrischen Störungsbildern\n• Teamfähigkeit und Bereitschaft zur interprofessionellen Zusammenarbeit\n• Offene und reflektierte Haltung gegenüber neuen Herausforderungen\n\n## Stellenantritt\nDie Stelle ist per sofort oder nach Vereinbarung zu besetzen.\nUnsere Benefits\n\n## Über uns\nDie Psychiatrie Baselland (PBL) zählt zu den führenden psychiatrischen Institutionen in der Nordwestschweiz. Sie bietet umfassende ambulante, tagesklinische, aufsuchende (Home Treatment) und stationäre Therapien für Erwachsene sowie Kinder und Jugendliche. Psychisch und mehrfach beeinträchtigte Menschen unterstützt sie in den Bereichen Wohnen, Arbeit und Tagesgestaltung (www.inclusioplus.ch). Zudem hält sie eine Beteiligung an der WorkMed AG, dem Zentrum Arbeit und psychische Gesundheit. Die PBL beschäftigt an mehreren Standorten im Kanton Basel-Landschaft rund 1'300 Mitarbeitende und behandelt, betreut und berät pro Jahr über 15'000 Patientinnen und Patienten (www.pbl.ch).\n\n## Unser Angebot\nWir bieten Ihnen eine selbständige, interessante und vielseitige Arbeit in einem lebhaften Betrieb und menschenfreundlichen Umfeld. Sie arbeiten in einem motivierten Team, das Sie bei Anliegen rund um Ihre Tätigkeit unterstützt. Unser gegenseitiger Umgang ist durch Wertschätzung geprägt. Unsere Mitarbeitenden fördern wir und ermöglichen ihnen, ihr Potenzial bestmöglich zu entfalten.\nmehr\nIhr Arbeitsort\n\n## Psychiatrie Baselland, Bienentalstrasse 7, Postfach 599, 4410 Liestal\nPsychiatrie Baselland, Bienentalstrasse 7, Postfach 599, 4410 Liestal",
-      "descriptionByLocale": {
-        "it": "Insieme.\nPer quello\nconta davvero\nPsichiatria di Basilea\n\nConcentrarsi sulle dipendenze\nContribuire a dare forma alla psichiatria: umana, professionale, efficace.\n\nI tuoi compiti\n• Cura e supporto olistico per i pazienti con malattie mentali acute\n• Accompagnamento e sostegno nelle fasi acute della malattia e nelle situazioni di crisi\n• Partecipazione attiva alla creazione di un ambiente terapeutico e di supporto\n• Attuazione delle misure infermieristiche e di terapia ambientale specificate nel piano di trattamento\n• Partecipazione alle ammissioni e alle partenze nonché all'organizzazione della vita terapeutica quotidiana\n• Stretta collaborazione con diversi gruppi professionali nell'ambito del trattamento interprofessionale\n\nIl tuo profilo\n• Diploma di specialista sanitario riconosciuto dalla CRS\n• Idealmente esperienza nell'assistenza infermieristica psichiatrica\n• Interesse e piacere nel lavorare con persone che lottano con dipendenze e disturbi somatici e psichiatrici\n• Capacità di lavoro di squadra e disponibilità alla collaborazione interprofessionale\n• Atteggiamento aperto e riflessivo verso le nuove sfide\n\nInizio della posizione\nLa posizione è da ricoprire immediatamente o su appuntamento.\nI nostri vantaggi\n\nChi siamo\nLa Psichiatria di Basilea Campagna (PBL) è una delle istituzioni psichiatriche più importanti della Svizzera nordoccidentale. Offre terapie ambulatoriali, diurne, di assistenza domiciliare e ospedaliere complete per adulti, bambini e adolescenti. Supporta le persone con disabilità mentali e multiple negli ambiti della vita, del lavoro e delle attività quotidiane (www.inclusioplus.ch). Detiene inoltre una partecipazione nella WorkMed AG, il Centro per il lavoro e la salute mentale. La PBL impiega circa 1.300 collaboratori in diverse località del Canton Basilea Campagna e ogni anno cura, assiste e consiglia oltre 15.000 pazienti (www.pbl.ch).\n\nla nostra gamma\nTi offriamo un lavoro indipendente, interessante e vario in un'azienda vivace e in un ambiente a misura d'uomo. Lavorerai in un team motivato che ti supporterà con questioni relative al tuo lavoro. Le nostre interazioni reciproche sono caratterizzate dall’apprezzamento. Supportiamo i nostri dipendenti e consentiamo loro di sviluppare il proprio potenziale al meglio delle loro capacità.\nDi più\nIl tuo posto di lavoro\n\nPsichiatria Basilea Campagna, Bienentalstrasse 7, casella postale 599, 4410 Liestal\nPsychiatry Baselland, Bienentalstrasse 7, P.O. Box 599, 4410 Liestal",
-        "en": "Together.\nFor what\nreally counts\nBaselland Psychiatry\n\nFocus on addictions\nHelp shape psychiatry – humane, professional, effective.\n\nYour tasks\n• Holistic care and support for patients with acute mental illnesses\n• Support and support during acute illness phases and crisis situations\n• Active participation in shaping a therapeutic and supportive environment\n• Implementation of the nursing and milieu therapeutic measures specified in the treatment plan\n• Participation in admissions and departures as well as in the organization of everyday therapeutic life\n• Close collaboration with various professional groups within the framework of interprofessional treatment\n\nYour profile\n• Completed diploma as a health specialist recognized by the SRK\n• Ideally experience in psychiatric nursing\n• Interest and enjoyment in working with addicted people with somatic and psychiatric disorders\n• Ability to work in a team and willingness to work interprofessionally\n• Open and reflective attitude towards new challenges\n\nStart of job\nThe position is to be filled immediately or by appointment.\nOur benefits\n\nAbout Us\nThe Baselland Psychiatry (PBL) is one of the leading psychiatric institutions in northwestern Switzerland. It offers comprehensive outpatient, day clinic, outreach (home treatment) and inpatient therapies for adults as well as children and adolescents. She supports people with mental and multiple disabilities in the areas of living, work and day-to-day activities (www.inclusioplus.ch). She also holds a stake in WorkMed AG, the Center for Work and Mental Health. The PBL employs around 1,300 people at several locations in the canton of Basel-Landschaft and treats, cares for and advises over 15,000 patients every year (www.pbl.ch).\n\nour range\nWe offer you independent, interesting and varied work in a lively company and people-friendly environment. You will work in a motivated team that will support you with issues relating to your work. Our interactions with one another are characterized by appreciation. We support our employees and enable them to develop their potential to the best of their ability.\nmore\nYour place of work\n\nBaselland Psychiatry, Bienentalstrasse 7, PO Box 599, 4410 Liestal\nBaselland Psychiatry, Bienentalstrasse 7, PO Box 599, 4410 Liestal",
-        "de": "## Gemeinsam.\nFür das, was\nwirklich zählt\nPsychiatrie Baselland\n\n## Schwerpunkt Abhängigkeitserkrankungen\nGestalte Psychiatrie mit – menschlich, professionell, wirkungsvoll.\n\n## Ihre Aufgaben\n• Ganzheitliche Pflege und Betreuung von Patientinnen und Patienten mit akuten psychischen Erkrankungen\n• Begleitung und Unterstützung in akuten Krankheitsphasen und Krisensituationen\n• Aktive Mitgestaltung eines therapeutischen und unterstützenden Milieus\n• Umsetzung der im Behandlungsplan festgelegten pflegerischen und milieutherapeutischen Massnahmen\n• Mitwirkung bei Eintritten und Austritten sowie bei der Gestaltung des therapeutischen Alltags\n• Enge Zusammenarbeit mit verschiedenen Berufsgruppen im Rahmen der interprofessionellen Behandlung\n\n## Ihr Profil\n• Abgeschlossenes, vom SRK anerkanntes Diplom als Fachangestellte Gesundheit\n• Idealerweise Erfahrung in der psychiatrischen Pflege\n• Interesse und Freude an der Arbeit mit suchterkrankten Menschen mit somatischen und psychiatrischen Störungsbildern\n• Teamfähigkeit und Bereitschaft zur interprofessionellen Zusammenarbeit\n• Offene und reflektierte Haltung gegenüber neuen Herausforderungen\n\n## Stellenantritt\nDie Stelle ist per sofort oder nach Vereinbarung zu besetzen.\nUnsere Benefits\n\n## Über uns\nDie Psychiatrie Baselland (PBL) zählt zu den führenden psychiatrischen Institutionen in der Nordwestschweiz. Sie bietet umfassende ambulante, tagesklinische, aufsuchende (Home Treatment) und stationäre Therapien für Erwachsene sowie Kinder und Jugendliche. Psychisch und mehrfach beeinträchtigte Menschen unterstützt sie in den Bereichen Wohnen, Arbeit und Tagesgestaltung (www.inclusioplus.ch). Zudem hält sie eine Beteiligung an der WorkMed AG, dem Zentrum Arbeit und psychische Gesundheit. Die PBL beschäftigt an mehreren Standorten im Kanton Basel-Landschaft rund 1'300 Mitarbeitende und behandelt, betreut und berät pro Jahr über 15'000 Patientinnen und Patienten (www.pbl.ch).\n\n## Unser Angebot\nWir bieten Ihnen eine selbständige, interessante und vielseitige Arbeit in einem lebhaften Betrieb und menschenfreundlichen Umfeld. Sie arbeiten in einem motivierten Team, das Sie bei Anliegen rund um Ihre Tätigkeit unterstützt. Unser gegenseitiger Umgang ist durch Wertschätzung geprägt. Unsere Mitarbeitenden fördern wir und ermöglichen ihnen, ihr Potenzial bestmöglich zu entfalten.\nmehr\nIhr Arbeitsort\n\n## Psychiatrie Baselland, Bienentalstrasse 7, Postfach 599, 4410 Liestal\nPsychiatrie Baselland, Bienentalstrasse 7, Postfach 599, 4410 Liestal",
-        "fr": "Ensemble.\nPour quoi\nça compte vraiment\nPsychiatrie de Bâle-Campagne\n\nFocus sur les addictions\nContribuez à façonner la psychiatrie – humaine, professionnelle et efficace.\n\nVos tâches\n• Soins et soutien holistiques pour les patients souffrant de maladies mentales aiguës\n• Accompagnement et soutien dans les phases aiguës de la maladie et les situations de crise\n• Participation active à la construction d'un environnement thérapeutique et de soutien\n• Mise en œuvre des mesures de soins infirmiers et d'environnementothérapie précisées dans le plan de traitement\n• Participation aux admissions et aux départs ainsi qu'à l'organisation de la vie thérapeutique quotidienne\n• Collaboration étroite avec différents regroupements professionnels dans le cadre d'une prise en charge interprofessionnelle\n\nVotre profil\n• Diplôme complété de spécialiste de la santé reconnu par le SRK\n• Idéalement expérience en soins infirmiers psychiatriques\n• Intérêt et plaisir à travailler avec des personnes dépendantes souffrant de troubles somatiques et psychiatriques\n• Compétences en travail d'équipe et volonté de collaboration interprofessionnelle\n• Attitude ouverte et réfléchie face aux nouveaux défis\n\nDébut du travail\nLe poste est à pourvoir immédiatement ou sur rendez-vous.\nNos avantages\n\nÀ propos de nous\nLa Psychiatrie de Bâle-Campagne (PBL) est l'une des principales institutions psychiatriques du nord-ouest de la Suisse. Il propose des thérapies complètes en ambulatoire, en clinique de jour, de proximité (traitement à domicile) et en milieu hospitalier pour les adultes ainsi que pour les enfants et les adolescents. Elle soutient les personnes atteintes de handicaps mentaux et multiples dans les domaines de la vie, du travail et des activités quotidiennes (www.inclusioplus.ch). Elle détient également une participation dans WorkMed AG, le Centre pour le travail et la santé mentale. Le PBL emploie environ 1300 personnes sur plusieurs sites du canton de Bâle-Campagne et traite, soigne et conseille chaque année plus de 15000 patients (www.pbl.ch).\n\nnotre gamme\nNous vous proposons un travail indépendant, intéressant et varié dans une entreprise dynamique et un environnement convivial. Vous travaillerez au sein d'une équipe motivée qui vous accompagnera sur les problématiques liées à votre travail. Nos interactions les uns avec les autres sont caractérisées par l’appréciation. Nous accompagnons nos collaborateurs et leur permettons de développer leur potentiel au mieux de leurs capacités.\nplus\nVotre lieu de travail\n\nPsychiatry Baselland, Bienentalstrasse 7, P.O. Box 599, 4410 Liestal\nPsychiatry Baselland, Bienentalstrasse 7, P.O. Box 599, 4410 Liestal"
-      },
-      "needsRetranslation": false,
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://jobs.pbl.ch/offene-stellen/fachfrau-fachmann-gesundheit-m-w-d/7d5fd07a-aefa-4daf-9e93-75802d253a3a",
-      "source": "Psychiatrie Baselland Dedicated Parser (SSR + career detail)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:57:16.310Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-01",
-      "postedDate": "2026-09-01",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.pbl.ch/apply/ats/7d5fd07a-aefa-4daf-9e93-75802d253a3a",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Diploma completato e riconosciuto dalla Croce Rossa Svizzera (SRK) di addetto/a alla cura (Fachangestellte Gesundheit)",
-          "Idealmente esperienza nella cura psichiatrica",
-          "Interesse e piacere di lavorare con persone con malattie da dipendenza e quadri di disturbo somatici e psichiatrici",
-          "Capacità di lavorare in squadra e disponibilità alla collaborazione interprofessionale",
-          "Atteggiamento aperto e riflessivo di fronte a nuove sfide",
-          "Idealmente esperienza nell'assistenza infermieristica psichiatrica"
-        ],
-        "en": [
-          "Completed diploma as a healthcare specialist (Fachangestellte Gesundheit) recognised by the Swiss Red Cross (SRK)",
-          "Ideally experience in psychiatric care",
-          "Interest in and enjoyment of working with people with addiction disorders and somatic and psychiatric conditions",
-          "Teamwork skills and willingness to work interprofessionally",
-          "Open and reflective attitude towards new challenges",
-          "Ideally experience in psychiatric nursing"
-        ],
-        "fr": [
-          "Idéalement de l'expérience dans les soins psychiatriques",
-          "Esprit d'équipe et disponibilité pour la collaboration interprofessionnelle",
-          "Attitude ouverte et réflexive face aux nouveaux défis"
-        ]
-      },
-      "previousSlugs": [
-        "fachfrau-fachmann-gesundheit-m-w-d-80-100-pbl-liestal"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachfrau-fachmann-gesundheit-m-w-d-80-100-pbl-liestal"
-        ]
-      },
-      "firstSeenAt": "2026-08-17T09:59:00.004Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Psychiatrie Baselland",
-        "streetAddress": "Bienentalstrasse 7",
-        "postalCode": "4410",
-        "addressLocality": "Liestal",
-        "addressRegion": "BL",
-        "checkedAt": "2026-10-31T20:50:33.393Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Bienentalstrasse 7",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T22:57:16.310Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "pbl-790e9e6f2da4",
-      "slug": "medico-senior-m-f-d-80-100-psychiatrie-baselland-liestal",
-      "slugByLocale": {
-        "it": "medico-senior-m-f-d-80-100-psychiatrie-baselland-liestal",
-        "en": "senior-physician-m-f-d-80-100-psychiatrie-baselland-liestal-218ced",
-        "de": "oberarzt-oberarztin-m-w-d-80-100-pbl-liestal",
-        "fr": "medecin-principal-h-f-d-80-100-psychiatrie-baselland-liestal-218ced"
-      },
-      "company": "Psychiatrie Baselland",
-      "companyKey": "pbl",
-      "companyDomain": "pbl.ch",
-      "title": "Oberarzt / Oberärztin (m/w/d) 80-100 %",
-      "titleByLocale": {
-        "it": "Medico esperto (m/f/d) 80-100%",
-        "en": "Senior physician (m/f/d) 80-100%",
-        "de": "Oberarzt / Oberärztin (m/w/d) 80-100 %",
-        "fr": "Médecin-chef (h/f/d) 80-100 %"
-      },
-      "description": "## Gemeinsam.\nFür das, was\nwirklich zählt\nPsychiatrie Baselland\nErwachsenenpsychiatrie stationär\n\n## Ihre Aufgaben\n• Ärztliche Gesamtverantwortung für Diagnostik und Behandlung in einem multiprofessionellen Team\n• Klinisch-diagnostische Beurteilung, Indikationsstellung, Verantwortung für die Therapieplanung, -durchführung und -evaluation\n• Weiterbildung von Assistenzärztinnen/Assistenzärzten und Psychologinnen/Psychologen\n• Weiterentwicklung und Umsetzung von Behandlungsangeboten und -konzepten in Zusammenarbeit mit Vorgesetzten und dem multiprofessionellen Behandlungsteam\n\n## Ihr Profil\n• Sie verfügen über ein abgeschlossenes Studium der Humanmedizin und eine MEBEKO-Anerkennung\n• Ihr Facharzttitel Psychiatrie und Psychotherapie ist bereits erworben oder in greifbarer Nähe\n• Die Zusammenarbeit in einem multiprofessionellen Team bereitet Ihnen Freude und inspiriert Sie\n• Sie verfügen über eine schnelle Auffassungsgabe, können gut organisieren, sind selbständig und verantwortungsbewusst\n• Deutsch beherrschen Sie sicher und drücken sich klar und präzise aus\n\n## Stellenantritt\nDie Stelle ist per sofort oder nach Vereinbarung zu besetzen.\n\n## Spezielles Angebot\n• Mind. 25 Ferientage plus 5 Tage für die Beteiligung an oberärztlichen Hintergrunddiensten und 5 Tage für Fortbildungen\n• Möglichkeit zur Beteiligung an studentischer Lehre\nUnsere Benefits\n\n## Über uns\nDie Psychiatrie Baselland (PBL) zählt zu den führenden psychiatrischen Institutionen in der Nordwestschweiz. Sie bietet umfassende ambulante, tagesklinische, aufsuchende (Home Treatment) und stationäre Therapien für Erwachsene sowie Kinder und Jugendliche. Psychisch und mehrfach beeinträchtigte Menschen unterstützt sie in den Bereichen Wohnen, Arbeit und Tagesgestaltung (www.inclusioplus.ch). Zudem hält sie eine Beteiligung an der WorkMed AG, dem Zentrum Arbeit und psychische Gesundheit. Die PBL beschäftigt an mehreren Standorten im Kanton Basel-Landschaft rund 1'300 Mitarbeitende und behandelt, betreut und berät pro Jahr über 15'000 Patientinnen und Patienten (www.pbl.ch).\n\n## Unser Angebot\nWir bieten Ihnen eine selbständige, interessante und vielseitige Arbeit in einem lebhaften Betrieb und menschenfreundlichen Umfeld. Sie arbeiten in einem motivierten Team, das Sie bei Anliegen rund um Ihre Tätigkeit unterstützt. Unser gegenseitiger Umgang ist durch Wertschätzung geprägt. Unsere Mitarbeitenden fördern wir und ermöglichen ihnen, ihr Potenzial bestmöglich zu entfalten.\nmehr\nIhr Arbeitsort\n\n## Psychiatrie Baselland, Bienentalstrasse 7, Postfach 599, 4410 Liestal\nPsychiatrie Baselland, Bienentalstrasse 7, Postfach 599, 4410 Liestal",
-      "descriptionByLocale": {
-        "it": "Insieme.\nPer quello\nconta davvero\nPsichiatria di Basilea\nDegente psichiatrico adulto\n\nI tuoi compiti\n• Responsabilità medica complessiva della diagnosi e del trattamento in un team multiprofessionale\n• Valutazione diagnostico-clinica, indicazione, responsabilità della pianificazione, implementazione e valutazione della terapia\n• Formazione continua di assistenti medici e psicologi\n• Ulteriore sviluppo e implementazione di offerte e concetti di trattamento in collaborazione con i superiori e il team di trattamento multiprofessionale\n\nIl tuo profilo\n• Hai una laurea completata in medicina umana e un riconoscimento MEBEKO\n• Il tuo titolo di specialista in psichiatria e psicoterapia è già stato acquisito o è a portata di mano\n• Lavorare in un team multiprofessionale ti dà gioia e ti ispira\n• Hai capacità di comprensione rapida, sai organizzarti bene, sei indipendente e responsabile\n• Hai una padronanza sicura del tedesco e ti esprimi in modo chiaro e preciso\n\nInizio della posizione\nLa posizione deve essere coperta immediatamente o su accordo.\n\nOfferta speciale\n• Almeno 25 giorni di ferie più 5 giorni per la partecipazione ai servizi di background medico per seniori e 5 giorni per formazione ulteriore\n• Opportunità di partecipare agli studenti di insegnamento\nI nostri vantaggi\n\nChi siamo\nLa Psichiatria di Basilea Campagna (PBL) è una delle istituzioni psichiatriche più importanti della Svizzera nordoccidentale. Offre terapie ambulatoriali, diurne, di assistenza domiciliare e ospedaliere complete per adulti, bambini e adolescenti. Supporta le persone con disabilità mentali e multiple negli ambiti della vita, del lavoro e delle attività quotidiane (www.inclusioplus.ch). Detiene inoltre una partecipazione nella WorkMed AG, il Centro per il lavoro e la salute mentale. La PBL impiega circa 1.300 collaboratori in diverse località del Canton Basilea Campagna e ogni anno cura, assiste e consiglia oltre 15.000 pazienti (www.pbl.ch).\n\nLa nostra offerta\nTi offriamo un lavoro indipendente, interessante e variegante in un'azienda vivace e in un ambiente amico delle persone. Lavori in un team motivato che ti supporta con le preoccupazioni relative alle tue attività. La nostra interazione reciproca è caratterizzata dall'apprezzamento. Sosteniamo i nostri dipendenti e permettiamo loro di realizzare appieno il loro potenziale.\naltro\nIl tuo luogo di lavoro\n\nPsichiatria Basilea Campagna, Bienentalstrasse 7, casella postale 599, 4410 Liestal\nPsichiatria Basilea Campagna, Bienentalstrasse 7, casella postale 599, 4410 Liestal",
-        "en": "Together.\nFor what\nreally counts\nBaselland Psychiatry\nAdult psychiatric inpatient\n\nYour tasks\n• Overall medical responsibility for diagnostics and treatment in a multiprofessional team\n• Clinical diagnostic assessment, indication, responsibility for therapy planning, implementation and evaluation\n• Further training of assistant doctors and psychologists\n• Further development and implementation of treatment offers and concepts in collaboration with superiors and the multi-professional treatment team\n\nYour profile\n• You have a completed degree in human medicine and MEBEKO recognition\n• Your specialist title in psychiatry and psychotherapy has already been acquired or is within reach\n• Working in a multi-professional team brings you joy and inspires you\n• You have quick comprehension skills, can organize well, are independent and responsible\n• You are confident in German and express yourself clearly and precisely\n\nStart of Position\nThe position is to be filled immediately or by agreement.\n\nSpecial offer\n• Min. 25 days of vacation plus 5 days for participation in senior medical background services and 5 days for further training\n• Opportunity to participate in student teaching\nOur benefits\n\nAbout Us\nThe Baselland Psychiatry (PBL) is one of the leading psychiatric institutions in northwestern Switzerland. It offers comprehensive outpatient, day clinic, outreach (home treatment) and inpatient therapies for adults as well as children and adolescents. She supports people with mental and multiple disabilities in the areas of living, work and day-to-day activities (www.inclusioplus.ch). She also holds a stake in WorkMed AG, the Center for Work and Mental Health. The PBL employs around 1,300 people at several locations in the canton of Basel-Landschaft and treats, cares for and advises over 15,000 patients every year (www.pbl.ch).\n\nour range\nWe offer you independent, interesting and varied work in a lively company and people-friendly environment. You will work in a motivated team that will support you with issues relating to your work. Our interactions with one another are characterized by appreciation. We support our employees and enable them to develop their potential to the best of their ability.\nmore\nYour place of work\n\nBaselland Psychiatry, Bienentalstrasse 7, PO Box 599, 4410 Liestal\nPsychiatry Baselland, Bienentalstrasse 7, P.O. Box 599, 4410 Liestal",
-        "de": "## Gemeinsam.\nFür das, was\nwirklich zählt\nPsychiatrie Baselland\nErwachsenenpsychiatrie stationär\n\n## Ihre Aufgaben\n• Ärztliche Gesamtverantwortung für Diagnostik und Behandlung in einem multiprofessionellen Team\n• Klinisch-diagnostische Beurteilung, Indikationsstellung, Verantwortung für die Therapieplanung, -durchführung und -evaluation\n• Weiterbildung von Assistenzärztinnen/Assistenzärzten und Psychologinnen/Psychologen\n• Weiterentwicklung und Umsetzung von Behandlungsangeboten und -konzepten in Zusammenarbeit mit Vorgesetzten und dem multiprofessionellen Behandlungsteam\n\n## Ihr Profil\n• Sie verfügen über ein abgeschlossenes Studium der Humanmedizin und eine MEBEKO-Anerkennung\n• Ihr Facharzttitel Psychiatrie und Psychotherapie ist bereits erworben oder in greifbarer Nähe\n• Die Zusammenarbeit in einem multiprofessionellen Team bereitet Ihnen Freude und inspiriert Sie\n• Sie verfügen über eine schnelle Auffassungsgabe, können gut organisieren, sind selbständig und verantwortungsbewusst\n• Deutsch beherrschen Sie sicher und drücken sich klar und präzise aus\n\n## Stellenantritt\nDie Stelle ist per sofort oder nach Vereinbarung zu besetzen.\n\n## Spezielles Angebot\n• Mind. 25 Ferientage plus 5 Tage für die Beteiligung an oberärztlichen Hintergrunddiensten und 5 Tage für Fortbildungen\n• Möglichkeit zur Beteiligung an studentischer Lehre\nUnsere Benefits\n\n## Über uns\nDie Psychiatrie Baselland (PBL) zählt zu den führenden psychiatrischen Institutionen in der Nordwestschweiz. Sie bietet umfassende ambulante, tagesklinische, aufsuchende (Home Treatment) und stationäre Therapien für Erwachsene sowie Kinder und Jugendliche. Psychisch und mehrfach beeinträchtigte Menschen unterstützt sie in den Bereichen Wohnen, Arbeit und Tagesgestaltung (www.inclusioplus.ch). Zudem hält sie eine Beteiligung an der WorkMed AG, dem Zentrum Arbeit und psychische Gesundheit. Die PBL beschäftigt an mehreren Standorten im Kanton Basel-Landschaft rund 1'300 Mitarbeitende und behandelt, betreut und berät pro Jahr über 15'000 Patientinnen und Patienten (www.pbl.ch).\n\n## Unser Angebot\nWir bieten Ihnen eine selbständige, interessante und vielseitige Arbeit in einem lebhaften Betrieb und menschenfreundlichen Umfeld. Sie arbeiten in einem motivierten Team, das Sie bei Anliegen rund um Ihre Tätigkeit unterstützt. Unser gegenseitiger Umgang ist durch Wertschätzung geprägt. Unsere Mitarbeitenden fördern wir und ermöglichen ihnen, ihr Potenzial bestmöglich zu entfalten.\nmehr\nIhr Arbeitsort\n\n## Psychiatrie Baselland, Bienentalstrasse 7, Postfach 599, 4410 Liestal\nPsychiatrie Baselland, Bienentalstrasse 7, Postfach 599, 4410 Liestal",
-        "fr": "Ensemble.\nPour quoi\nça compte vraiment\nPsychiatrie de Bâle-Campagne\nPatient adulte hospitalisé en psychiatrie\n\nVos tâches\n• Responsabilité médicale globale pour le diagnostic et le traitement au sein d'une équipe multiprofessionnelle\n• Évaluation clinique-diagnostique, indication, responsabilité de la planification, de la mise en œuvre et de l'évaluation de la thérapie\n• Formation complémentaire des médecins assistants et des psychologues\n• Poursuite du développement et de la mise en œuvre d'offres et de concepts de traitement en collaboration avec les supérieurs et l'équipe de traitement multiprofessionnelle\n\nVotre profil\n• Vous êtes titulaire d'un diplôme en médecine humaine et d'une reconnaissance MEBEKO\n• Votre titre de spécialiste en psychiatrie et psychothérapie est déjà acquis ou est à portée de main\n• Travailler dans une équipe multiprofessionnelle vous apporte de la joie et vous inspire\n• Vous avez des capacités de compréhension rapides, savez vous organiser, êtes indépendant et responsable\n• Vous maîtrisez parfaitement l'allemand et vous exprimez de manière claire et précise.\n\nDébut du travail\nLe poste doit être pourvu immédiatement ou par accord.\n\nOffre spéciale\n• Au moins 25 jours de congés plus 5 jours pour la participation aux services de formation médicale pour seniors et 5 jours pour la formation complémentaire\n• Possibilité de participer à l'enseignement des étudiants\nNos avantages\n\nÀ propos de nous\nLa Psychiatrie de Bâle-Campagne (PBL) est l'une des principales institutions psychiatriques du nord-ouest de la Suisse. Il propose des thérapies complètes en ambulatoire, en clinique de jour, de proximité (traitement à domicile) et en milieu hospitalier pour les adultes ainsi que pour les enfants et les adolescents. Elle soutient les personnes atteintes de handicaps mentaux et multiples dans les domaines de la vie, du travail et des activités quotidiennes (www.inclusioplus.ch). Elle détient également une participation dans WorkMed AG, le Centre pour le travail et la santé mentale. Le PBL emploie environ 1300 personnes sur plusieurs sites du canton de Bâle-Campagne et traite, soigne et conseille chaque année plus de 15000 patients (www.pbl.ch).\n\nnotre gamme\nNous vous proposons un travail indépendant, intéressant et varié dans une entreprise dynamique et un environnement convivial. Vous travaillerez au sein d'une équipe motivée qui vous accompagnera sur les problématiques liées à votre travail. Nos interactions les uns avec les autres sont caractérisées par l’appréciation. Nous accompagnons nos collaborateurs et leur permettons de développer leur potentiel au mieux de leurs capacités.\nplus\nVotre lieu de travail\n\nPsychiatrie bâloise, Bienentalstrasse 7, case postale 599, 4410 Liestal\nPsychiatrie bâloise, Bienentalstrasse 7, case postale 599, 4410 Liestal"
-      },
-      "needsRetranslation": false,
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://jobs.pbl.ch/offene-stellen/oberarzt-oberaerztin-m-w-d/441e67bd-62b4-499f-afd2-71e0b77b99a5",
-      "source": "Psychiatrie Baselland Dedicated Parser (SSR + career detail)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:57:15.932Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-09",
-      "postedDate": "2026-09-09",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.pbl.ch/apply/ats/441e67bd-62b4-499f-afd2-71e0b77b99a5",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Hai una laurea completata in medicina umana e un riconoscimento MEBEKO"
-        ],
-        "en": [
-          "You have a completed degree in human medicine and MEBEKO recognition",
-          "You have quick comprehension skills, can organize well, are independent and responsible"
-        ]
-      },
-      "previousSlugs": [
-        "oberarzt-oberarztin-m-w-d-80-100-pbl-liestal"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "oberarzt-oberarztin-m-w-d-80-100-pbl-liestal"
-        ]
-      },
-      "firstSeenAt": "2026-06-15T15:10:43.723Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
-          "unitText": "YEAR"
-        }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Psychiatrie Baselland",
-        "streetAddress": "Bienentalstrasse 7",
-        "postalCode": "4410",
-        "addressLocality": "Liestal",
-        "addressRegion": "BL",
-        "checkedAt": "2026-10-31T20:50:33.393Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Bienentalstrasse 7",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T22:57:15.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3138,7 +2954,7 @@
       "slugByLocale": {
         "it": "sub-assistente-m-f-d-100-psychiatrie-baselland-liestal",
         "en": "assistant-doctor-m-f-d-100-psychiatrie-baselland-liestal",
-        "de": "unterassistentin-unterassistent-m-w-d-100-psychiatrie-baselland-liestal",
+        "de": "unterassistentin-unterassistent-m-w-d-100-pbl-liestal",
         "fr": "assistant-e-medecin-h-f-d-100-psychiatrie-baselland-liestal"
       },
       "company": "Psychiatrie Baselland",
@@ -3197,7 +3013,7 @@
       },
       "previousSlugsByLocale": {
         "de": [
-          "unterassistentin-unterassistent-m-w-d-100-pbl-liestal"
+          "unterassistentin-unterassistent-m-w-d-100-psychiatrie-baselland-liestal"
         ],
         "it": [
           "unterassistentin-unterassistent-m-w-d-100-pbl-liestal",
@@ -3208,7 +3024,8 @@
       "previousSlugs": [
         "unterassistentin-unterassistent-m-w-d-100-pbl-liestal",
         "sottodottore-sottodottoressa-m-f-d-100-psychiatrie-baselland-liestal",
-        "sottodottore-sottodottoressa-m-f-d-100-psychiatrie-baselland-liestal-bc087bfd5a"
+        "sottodottore-sottodottoressa-m-f-d-100-psychiatrie-baselland-liestal-bc087bfd5a",
+        "unterassistentin-unterassistent-m-w-d-100-psychiatrie-baselland-liestal"
       ],
       "firstSeenAt": "2026-05-19T20:46:22.284Z",
       "salaryMin": 88000,

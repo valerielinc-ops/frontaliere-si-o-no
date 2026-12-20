@@ -60,6 +60,8 @@ import {
   AXA_CAREERS_CRAWL_DELAY_MS,
 } from './lib/axa-job-parser.mjs';
 import { exitCrawlerOnError, fetchHtml } from './lib/crawler-template.mjs';
+import { assertSourceRelayReady } from './lib/source-relay-fetch.mjs';
+import { fetchAxaJibeListingJson } from './lib/axa-jibe-transport.mjs';
 import { inferAnyCanton, rescueSwissCityFromText } from './lib/target-swiss-locations.mjs';
 import { jobUrlHost } from './lib/job-url-host.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
@@ -131,7 +133,7 @@ function isTrustedDomain(url = '') {
   return host === COMPANY_HOST || host === COMPANY_DOMAIN || host.endsWith(`.${COMPANY_DOMAIN}`);
 }
 
-async function fetchText(url, retries = 2) {
+async function fetchDetailText(url, retries = 2) {
   // Delegates to the shared resilient fetchHtml (retry/backoff + clean-IP proxy
   // fallback + 200-challenge rescue). The `retries` param is retained for the
   // call-site signature; backoff is now handled inside fetchHtml.
@@ -156,7 +158,7 @@ async function fetchAllListings() {
   const rows = await fetchAxaJibeListings({
     fetchJson: async (url) => {
       console.log(`\n📋 Fetching listing: ${url}`);
-      return JSON.parse(await fetchText(url));
+      return fetchAxaJibeListingJson(url, { timeoutMs: TIMEOUT_MS });
     },
     pageSize: LISTING_PAGE_SIZE,
     maxPages: LISTING_MAX_PAGES,
@@ -182,7 +184,7 @@ async function enrichWithDetails(listings) {
     const item = toFetch[index];
     let detail = null;
     try {
-      detail = parseAxaJibeDetailPage(await fetchText(item.detailUrl));
+      detail = parseAxaJibeDetailPage(await fetchDetailText(item.detailUrl));
     } catch (err) {
       console.log(`  ⚠️ Detail fetch failed for ${item.title}: ${err.message}`);
     }
@@ -458,6 +460,7 @@ async function main() {
   console.log('═══════════════════════════════════════════════');
   console.log(`  Careers page: ${CAREERS_URL}\n`);
 
+  assertSourceRelayReady();
   const listings = await fetchAllListings();
   if (listings.length === 0) {
     console.log('⚠️ No Swiss listings found on careers.axa.com — skipping.');

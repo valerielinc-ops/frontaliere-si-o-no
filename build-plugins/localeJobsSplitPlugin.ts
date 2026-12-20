@@ -329,6 +329,7 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
  if (j.id) entry.id = j.id;
  if (j.slug) entry.slug = j.slug;
  if (j.slugByLocale) entry.slugByLocale = j.slugByLocale;
+ if (LOCALES.some((locale) => locale === j.sourceLang)) entry.sourceLang = j.sourceLang;
  if (j.canton) entry.canton = j.canton;
  if (Array.isArray(j.previousSlugs) && j.previousSlugs.length) entry.previousSlugs = j.previousSlugs;
  if (j.previousSlugsByLocale) entry.previousSlugsByLocale = j.previousSlugsByLocale;

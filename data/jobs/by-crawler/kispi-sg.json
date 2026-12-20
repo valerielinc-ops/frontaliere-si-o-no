@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kispi-sg",
-  "assembledAt": "2026-12-19T21:57:14.895Z",
+  "assembledAt": "2026-12-20T10:59:55.132Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -289,7 +289,7 @@
       "slugByLocale": {
         "it": "medico-assistente-capo-o-primario-di-nefrologia-pediatrica-40-80-ostschweizer-kinderspital-st-gallen",
         "en": "senior-assistant-physician-or-senior-physician-pediatric-nephrology-40-80-ostschweizer-kinderspital-st-gallen",
-        "de": "oberassistenzarztin-arzt-oder-oberarztin-arzt-padiatrische-nephrologie-40-80-ostschweizer-kinderspital-st-gallen",
+        "de": "oberassistenzarztin-arzt-oder-oberarztin-arzt-padiatrische-nephrologie-40-80-kispi-sg-st",
         "fr": "medecin-chef-en-nephrologie-pediatrique-40-a-80-ostschweizer-kinderspital-st-gallen"
       },
       "company": "Ostschweizer Kinderspital",
@@ -355,7 +355,7 @@
         "de": [
           "oberarztin-oberarzt-padiatrische-rehabilitation-und-intervention-80-100-kispi-sg-st-gallen",
           "oberarztin-oberarzt-padiatrische-endokrinologie-diabetologie-70-kispi-sg-st-gallen",
-          "oberassistenzarztin-arzt-oder-oberarztin-arzt-padiatrische-nephrologie-40-80-kispi-sg-st"
+          "oberassistenzarztin-arzt-oder-oberarztin-arzt-padiatrische-nephrologie-40-80-ostschweizer-kinderspital-st-gallen"
         ],
         "it": [
           "primario-riabilitazione-e-intervento-pediatrico-80-100-ostschweizer-kinderspital-st-gallen",
@@ -396,7 +396,8 @@
         "medecin-chef-fe-endocrinologie-diabetologie-pediatrique-70-ostschweizer-kinderspital-st-gallen",
         "primario-primaria-endocrinologia-diabetologia-pediatrica-70-ostschweizer-kinderspital-st-gallen",
         "oberarztin-oberarzt-padiatrische-endokrinologie-diabetologie-70-ostschweizer-kinderspital-st-gallen",
-        "oberassistenzarztin-arzt-oder-oberarztin-arzt-padiatrische-nephrologie-40-80-kispi-sg-st"
+        "oberassistenzarztin-arzt-oder-oberarztin-arzt-padiatrische-nephrologie-40-80-kispi-sg-st",
+        "oberassistenzarztin-arzt-oder-oberarztin-arzt-padiatrische-nephrologie-40-80-ostschweizer-kinderspital-st-gallen"
       ],
       "firstSeenAt": "2026-06-11T11:20:41.310Z",
       "salaryMin": 88400,
@@ -1173,7 +1174,7 @@
       "slugByLocale": {
         "it": "specialista-della-cura-afc-fage-90-100-ostschweizer-kinderspital-st-gallen",
         "en": "healthcare-specialist-efz-fage-90-100-ostschweizer-kinderspital-st-gallen",
-        "de": "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen",
+        "de": "fachperson-gesundheit-efz-fage-90-100-ostschweizer-kinderspital-st-gallen",
         "fr": "specialiste-en-sante-afc-fage-90-100-ostschweizer-kinderspital-st-gallen"
       },
       "company": "Ostschweizer Kinderspital",
@@ -1250,6 +1251,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen"
+        ],
+        "de": [
           "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen"
         ]
       },
@@ -1834,7 +1838,7 @@
       "slugByLocale": {
         "it": "infermiere-a-di-diploma-hf-fh-ostschweizer-kinderspital-st-gallen",
         "en": "registered-nurse-hf-fh-ostschweizer-kinderspital-st-gallen",
-        "de": "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen",
+        "de": "dipl-pflegefachperson-hf-fh-ostschweizer-kinderspital-st-gallen",
         "fr": "infirmier-ere-diplome-e-hf-fh-ostschweizer-kinderspital-st-gallen"
       },
       "company": "Ostschweizer Kinderspital",
@@ -1902,6 +1906,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen"
+        ],
+        "de": [
           "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen"
         ]
       },

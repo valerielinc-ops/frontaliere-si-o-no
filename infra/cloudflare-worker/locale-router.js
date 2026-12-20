@@ -62,6 +62,7 @@
  *   their versioned release key comes from edge/sections/registry.json.
  */
 
+import { hasOffensiveTerm } from '../../scripts/lib/offensive-term-guard.mjs';
 import { JOB_CANON_VACANCY_SHARD_PROOF, readJobCanonVacancyProof, verifyOriginBodyStream } from './job-canon-vacancy-proof.js';
 import { WEEKLY_EMPLOYERS_LEGACY_REDIRECTS } from '../../build-plugins/shared/weeklyEmployersRoutes.mjs';
 import { PHARMACY_DUTY_CITY_REDIRECTS } from '../../scripts/lib/pharmacySections.mjs';
@@ -715,7 +716,7 @@ export function splitPrivateUnsubParams(searchParams) {
 //   Articles use their own, shorter ARTICLE_SHARD_NEGATIVE_TTL (60 s).
 //
 //   No other layer the Worker controls may hold a job-URL 404, or the 301 to
-//   the hub that recoverExpiredJobToCantonRoot derives from it, longer than
+//   the hub that recoverMissingJobToCantonRoot derives from it, longer than
 //   JOB_SHARD_NEGATIVE_TTL: the Cache API alias entry
 //   (JOB_ALIAS_NEGATIVE_CACHE_TTL) and the Cache-Control of those responses
 //   (JOB_NOT_FOUND_CACHE_CONTROL) are tied to it, and
@@ -1791,6 +1792,9 @@ async function recoverCantonDriftOrphan(url, locale, aliasCacheKey, ctx, buildId
       Location: exactTarget.destination + url.search + url.hash, 'Cache-Control': 'no-store',
     } });
   }
+  // The current inventory owns this exact route even before its page arrives.
+  // Leave the short hub redirect to the last 404 recovery.
+  if (!m[2] && isActiveJobAtCantonRoot(entry, locale, exactPath.slice(0, -m[1].length - 1))) return null;
   const canonical = jobCanonTarget(entry, slug, locale);
   if (!canonical) return CANTON_DRIFT_CANONICAL_NULL; // unknown/expired slug for this locale → soft 404 fallback
   // Never 301 to the path we are already on (avoids a redirect loop).
@@ -3782,6 +3786,12 @@ async function recoverFuelStationAlias(url, origin) {
   });
 }
 
+function isActiveJobAtCantonRoot(entry, locale, sectionRoot) {
+  return isPlainObject(entry.activeCantonRoots)
+    && Object.hasOwn(entry.activeCantonRoots, locale)
+    && entry.activeCantonRoots[locale] === sectionRoot;
+}
+
 // Whether `slug` is a job the registry has ever tracked: the /job-canon shard is
 // built from the all-known-job-slugs registry (an accumulator keeping every slug,
 // including pruned/expired vacancies). Same URL and cache options as
@@ -3798,6 +3808,7 @@ async function jobCanonSlugState(slug, buildId, probe, requestMap, locale, secti
   }
   const entry = Object.hasOwn(mapResult.map, slug) ? mapResult.map[slug] : null;
   if (!isPlainObject(entry)) return 'unknown';
+  if (isActiveJobAtCantonRoot(entry, locale, sectionRoot)) return 'active';
   // Scoped entries authorize only their exact canton roots. Other entries
   // retain the historical registry-wide fallback.
   if (Object.hasOwn(entry, 'cantonRootRedirects')) {
@@ -3809,16 +3820,15 @@ async function jobCanonSlugState(slug, buildId, probe, requestMap, locale, secti
           || !JOB_DETAIL_RE.test(root + slug);
       })) return 'unknown';
   }
-  if (Object.hasOwn(entry, 'exactVacancyRedirects')
+  if (!Object.hasOwn(entry, 'cantonRootRedirects')
+    && (Object.hasOwn(entry, 'exactVacancyRedirects') || Object.hasOwn(entry, 'activeCantonRoots'))
     && !['it', 'en', 'de', 'fr', 'alias'].some((key) => Object.hasOwn(entry, key))) return 'unknown';
   return 'known';
 }
 
-// Returns a 301 Response to the canton section root when the requested path is a
-// job-detail 404 for a slug the registry KNOWS (an expired/pruned vacancy whose
-// page is gone and that has no other canonical — recoverCantonDriftOrphan above
-// already handled the known slug WITH a live successor URL). This is the
-// pre-existing behaviour for expired jobs (#3015) and is kept unchanged.
+// For a job-detail 404, redirect to the live canton section root. A current
+// route positively attested by the inventory gets a temporary 302 while its
+// page is missing. Historical entries keep the permanent #3015 redirect.
 //
 // An UNKNOWN slug (never tracked: a typo, an invented URL, a scanner probe) no
 // longer gets this redirect: a 301 from any invented job URL to a listing is a
@@ -3826,7 +3836,7 @@ async function jobCanonSlugState(slug, buildId, probe, requestMap, locale, secti
 // (renderNotFoundPage). Guarded by redirectTargetIsLive because the canton
 // segment is free-form. Runs LAST in the 404 chain — JOB_DETAIL_RE also matches
 // company-hub shaped slugs, handled (more specifically) above.
-async function recoverExpiredJobToCantonRoot(url, origin, buildId, requestMap = null) {
+async function recoverMissingJobToCantonRoot(url, origin, buildId, requestMap = null) {
   const m = url.pathname.match(JOB_DETAIL_RE);
   // Numeric-suffix aliases require a registry-confirmed vacancy above; an
   // unknown slug must not turn into a guessed directory/board redirect.
@@ -3839,11 +3849,11 @@ async function recoverExpiredJobToCantonRoot(url, origin, buildId, requestMap = 
   const probe = {};
   const slugState = await jobCanonSlugState(lowerSegment(m[1]), buildId, probe, requestMap, matchSection(url.pathname)?.locale, sectionRoot);
   if (slugState === 'unavailable') return aliasVerificationUnavailable(url, 'expired-job-slug', probe);
-  if (slugState !== 'known') return null; // unknown slug → real 404, not a soft one
+  if (slugState !== 'known' && slugState !== 'active') return null; // unknown slug → real 404, not a soft one
   if (!(await redirectTargetIsLive(sectionRoot, origin))) return null; // unverified → 404
   const location = sectionRoot + url.search + url.hash;
   return new Response(null, {
-    status: 301,
+    status: slugState === 'active' ? 302 : 301,
     headers: { Location: location, 'Cache-Control': JOB_NOT_FOUND_CACHE_CONTROL },
   });
 }
@@ -5325,13 +5335,12 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
     }
     const paginationRedirect = recoverLegacyPagination(url);
     if (paginationRedirect) return paginationRedirect;
-    // #3015: last-resort — a registry-known expired job-detail slug (not a
-    // canton drift, not a company/pagination shape) — guarded 301 to the canton
-    // section root. Unknown slugs (and unknown `ricerca-*` clusters) stay 404.
-    const expiredJobRedirect = jobCanonMarker?.kind === 'available'
-      ? await recoverExpiredJobToCantonRoot(url, origin, jobCanonBuildId, jobCanonRequestMap)
+    // Last resort: a registry-known job-detail slug may use the live canton
+    // root. Unknown slugs (and unknown `ricerca-*` clusters) stay 404.
+    const missingJobRedirect = jobCanonMarker?.kind === 'available'
+      ? await recoverMissingJobToCantonRoot(url, origin, jobCanonBuildId, jobCanonRequestMap)
       : null;
-    if (expiredJobRedirect) return expiredJobRedirect;
+    if (missingJobRedirect) return missingJobRedirect;
   }
 
   // Stamp Cache-Control on 404s too so crawler re-fetches of dead URLs are
@@ -5935,13 +5944,54 @@ function endRequestProfile(profile, url, response) {
   }
 }
 
+// A retained stub, section alias or origin slash redirect can bypass 404 recovery.
+async function verifyJobResponse(request, url, response, ctx) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return response;
+  const redirect = response.status >= 300 && response.status < 400;
+  const location = redirect ? response.headers.get('Location') : url.href;
+  if ((response.status !== 200 && !redirect) || !location) return response;
+  let destination;
+  let slug;
+  try {
+    destination = new URL(location, url);
+    const match = JOB_DETAIL_RE.exec(destination.pathname);
+    if (!match) return response;
+    slug = lowerSegment(match[1]);
+  } catch {
+    return response;
+  }
+  const route = matchSection(destination.pathname);
+  if (!route || (destination.hostname !== url.hostname && destination.hostname !== 'frontaliereticino.ch')
+    || !hasOffensiveTerm(slug, route.locale)) return response;
+  const marker = await fetchJobCanonBuildId();
+  if (marker.kind !== 'available') {
+    discardBody(response);
+    return aliasVerificationUnavailable(url, 'job-response-location', { cause: 'marker-unavailable' });
+  }
+  const requestMap = {};
+  const result = await fetchJobCanonMapForRequest(slug, marker.buildId, requestMap);
+  if (result.kind === 'unavailable') {
+    discardBody(response);
+    return aliasVerificationUnavailable(url, 'job-response-location', result.failure);
+  }
+  const entry = result.kind === 'map' ? result.map[slug] : null;
+  const target = jobCanonTarget(entry, slug, route.locale);
+  if (target === destination.pathname.replace(/\/+$/, '') + '/') return response;
+  discardBody(response);
+  if (target && !hasOffensiveTerm(target.split('/').filter(Boolean).pop(), route.locale)) {
+    const repaired = await recoverCantonDriftOrphan(destination, route.locale, null, ctx, marker.buildId, requestMap);
+    if (repaired instanceof Response) return repaired;
+  }
+  return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
+}
+
 export default {
   async fetch(inbound, env, ctx) {
     const url = new URL(inbound.url);
     const profile = beginRequestProfile();
     let response;
     try {
-      response = await handleRouterRequest(inbound, env, ctx);
+      response = await verifyJobResponse(inbound, url, await handleRouterRequest(inbound, env, ctx), ctx);
       return response;
     } finally {
       endRequestProfile(profile, url, response);

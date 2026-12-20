@@ -717,6 +717,14 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
                     <CvLink order={order} />
                   </DataRow>
                   <DataRow label="Email al candidato" className="sm:col-span-2 lg:col-span-4">
+                    {order.submissionCharge?.deadlineAt && (
+                      <p className="mb-3 text-sm text-body">
+                        Scadenza del sollecito il {new Date(order.submissionCharge.deadlineAt).toLocaleDateString('it-CH', { timeZone: 'Europe/Zurich' })}
+                        {' · '}{order.submissionCharge.dunningClosedAt ? 'Sollecito chiuso'
+                          : order.submissionCharge.deadlineAt <= Date.now() ? 'Scadenza passata'
+                          : `Giorni rimasti: ${Math.ceil((order.submissionCharge.deadlineAt - Date.now()) / 86_400_000)}`}
+                      </p>
+                    )}
                     <CandidateEmails emails={order.candidateEmails || []} />
                   </DataRow>
                 </dl>

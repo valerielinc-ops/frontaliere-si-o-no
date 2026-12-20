@@ -1,6 +1,6 @@
 {
   "crawlerKey": "nord-anglia",
-  "assembledAt": "2026-12-19T17:44:58.976Z",
+  "assembledAt": "2026-12-20T11:08:34.561Z",
   "runId": "179770206929961701",
   "jobs": [
     {
@@ -1339,7 +1339,7 @@
       "slug": "genitore-domestico-part-time-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
         "it": "genitore-domestico-part-time-nord-anglia-education-switzerland-geneve",
-        "en": "part-time-house-parent-nord-anglia-geneva",
+        "en": "part-time-house-parent-nord-anglia-education-switzerland-geneve",
         "de": "teilzeit-hauselternteil-nord-anglia-education-switzerland-geneve",
         "fr": "parent-a-domicile-a-temps-partiel-nord-anglia-education-switzerland-geneve"
       },
@@ -1401,15 +1401,14 @@
       },
       "previousSlugsByLocale": {
         "en": [
-          "part-time-house-parent-nord-anglia-education-switzerland-geneve"
+          "part-time-house-parent-nord-anglia-geneva"
         ],
         "it": [
           "part-time-house-parent-nord-anglia-geneva"
         ]
       },
       "previousSlugs": [
-        "part-time-house-parent-nord-anglia-geneva",
-        "part-time-house-parent-nord-anglia-education-switzerland-geneve"
+        "part-time-house-parent-nord-anglia-geneva"
       ],
       "firstSeenAt": "2026-12-15T10:34:42.811Z",
       "salaryMin": 51100,
@@ -1431,10 +1430,10 @@
     },
     {
       "id": "nord-anglia-30bfae95436c",
-      "slug": "assistente-aggiunto-nord-anglia-education-switzerland-geneva",
+      "slug": "assistente-aggiunto-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
-        "it": "assistente-aggiunto-nord-anglia-education-switzerland-geneva",
-        "en": "administrative-assistant-50-nord-anglia-geneva",
+        "it": "assistente-aggiunto-nord-anglia-education-switzerland-geneve",
+        "en": "administrative-assistant-50-nord-anglia-education-switzerland-geneve",
         "de": "administrative-assistent-50-nord-anglia-education-switzerland-geneva",
         "fr": "assistante-administrative-nord-anglia-education-switzerland-geneva"
       },
@@ -1483,10 +1482,11 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "administrative-assistant-50-nord-anglia-education-switzerland-geneve"
+          "administrative-assistant-50-nord-anglia-geneva"
         ],
         "it": [
-          "administrative-assistant-50-nord-anglia-geneva"
+          "administrative-assistant-50-nord-anglia-geneva",
+          "assistente-aggiunto-nord-anglia-education-switzerland-geneva"
         ],
         "de": [
           "administrative-assistant-50-nord-anglia-geneva"
@@ -1497,7 +1497,7 @@
       },
       "previousSlugs": [
         "administrative-assistant-50-nord-anglia-geneva",
-        "administrative-assistant-50-nord-anglia-education-switzerland-geneve"
+        "assistente-aggiunto-nord-anglia-education-switzerland-geneva"
       ],
       "firstSeenAt": "2026-12-18T14:42:26.544Z",
       "salaryMin": 25600,
@@ -1519,10 +1519,10 @@
     },
     {
       "id": "nord-anglia-d6fd57b78461",
-      "slug": "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneva",
+      "slug": "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
-        "it": "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneva",
-        "en": "activity-leader-on-call-nord-anglia-geneva",
+        "it": "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneve",
+        "en": "activity-leader-on-call-nord-anglia-education-switzerland-geneve",
         "de": "aktivitatsleiter-auf-abruf-nord-anglia-education-switzerland-geneva",
         "fr": "responsable-d-activite-de-garde-nord-anglia-education-switzerland-geneva"
       },
@@ -1571,10 +1571,11 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "activity-leader-on-call-nord-anglia-education-switzerland-geneve"
+          "activity-leader-on-call-nord-anglia-geneva"
         ],
         "it": [
-          "activity-leader-on-call-nord-anglia-geneva"
+          "activity-leader-on-call-nord-anglia-geneva",
+          "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneva"
         ],
         "de": [
           "activity-leader-on-call-nord-anglia-geneva"
@@ -1585,7 +1586,7 @@
       },
       "previousSlugs": [
         "activity-leader-on-call-nord-anglia-geneva",
-        "activity-leader-on-call-nord-anglia-education-switzerland-geneve"
+        "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneva"
       ],
       "firstSeenAt": "2026-12-18T14:42:26.524Z",
       "salaryMin": 77500,

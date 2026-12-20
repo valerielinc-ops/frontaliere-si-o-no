@@ -1,6 +1,6 @@
 {
   "crawlerKey": "emmi",
-  "assembledAt": "2026-12-19T22:54:13.946Z",
+  "assembledAt": "2026-12-20T10:50:17.539Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -3489,7 +3489,7 @@
       "slugByLocale": {
         "it": "operatore-dell-impianto-di-imbottigliamento-emmi-suhr-aargau",
         "en": "bottling-plant-operator-emmi-suhr-aargau",
-        "de": "anlagenfuhrer-in-abfullung-emmi-ch",
+        "de": "anlagenfuhrer-in-abfullung-emmi-suhr",
         "fr": "exploitant-de-l-usine-d-embouteillage-emmi-suhr-aargau"
       },
       "company": "Emmi",
@@ -3549,8 +3549,7 @@
         "operatore-trice-d-impianto-di-imbottigliamento-emmi-suhr-aargau",
         "filling-plant-operator-emmi-suhr",
         "operateur-rice-de-ligne-de-remplissage-emmi-suhr-aargau",
-        "anlagenfuhrer-in-abfullung-emmi-ch",
-        "anlagenfuhrer-in-abfullung-emmi-suhr"
+        "anlagenfuhrer-in-abfullung-emmi-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3564,7 +3563,7 @@
           "anlagenfuhrer-in-abfullung-emmi-ch"
         ],
         "de": [
-          "anlagenfuhrer-in-abfullung-emmi-suhr"
+          "anlagenfuhrer-in-abfullung-emmi-ch"
         ],
         "fr": [
           "operateur-rice-d-installation-de-remplissage-emmi-suhr-aargau",
@@ -3596,7 +3595,7 @@
       "slugByLocale": {
         "it": "operatore-di-impianti-misto-emmi-suhr",
         "en": "mixed-plant-operator-emmi-suhr",
-        "de": "anlagenfuhrer-in-mischerei-emmi-ch",
+        "de": "anlagenfuhrer-in-mischerei-emmi-suhr",
         "fr": "operateur-d-installations-mixtes-emmi-suhr"
       },
       "company": "Emmi",
@@ -3653,15 +3652,14 @@
         ]
       },
       "previousSlugs": [
-        "anlagenfuhrer-in-mischerei-emmi-ch",
-        "anlagenfuhrer-in-mischerei-emmi-suhr"
+        "anlagenfuhrer-in-mischerei-emmi-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "anlagenfuhrer-in-mischerei-emmi-ch"
         ],
         "de": [
-          "anlagenfuhrer-in-mischerei-emmi-suhr"
+          "anlagenfuhrer-in-mischerei-emmi-ch"
         ]
       },
       "needsRetranslation": true,
@@ -4098,7 +4096,7 @@
       "slugByLocale": {
         "it": "operatore-trice-di-impianti-emmi-frenkendorf",
         "en": "plant-operator-emmi-frenkendorf",
-        "de": "lebensmitteltechnologe-oder-lebensmitteltechnologin-emmi-ch",
+        "de": "lebensmitteltechnologe-oder-lebensmitteltechnologin-emmi-frenkendorf",
         "fr": "operateur-trice-d-installation-emmi-frenkendorf"
       },
       "company": "Emmi",
@@ -4176,7 +4174,8 @@
         "de": [
           "anlagenfuhrer-in-emmi-ch",
           "anlagenfuhrer-in-100-emmi-ch",
-          "anlagenfuhrer-in-100-emmi-frenkendorf"
+          "anlagenfuhrer-in-100-emmi-frenkendorf",
+          "lebensmitteltechnologe-oder-lebensmitteltechnologin-emmi-ch"
         ],
         "fr": [
           "anlagenfuhrer-in-emmi-ch",
@@ -4207,7 +4206,7 @@
       "slugByLocale": {
         "it": "tecnico-a-di-automazione-elettricista-industriale-emmi-kirchberg",
         "en": "automatiker-in-betriebselektriker-in-emmi-kirchberg",
-        "de": "automatiker-in-betriebselektriker-in-emmi-ch",
+        "de": "automatiker-in-betriebselektriker-in-emmi-kirchberg",
         "fr": "automatiker-in-betriebselektriker-in-emmi-kirchberg"
       },
       "company": "Emmi",
@@ -4277,7 +4276,7 @@
           "automatiker-in-betriebselektriker-in-emmi-kirchberg"
         ],
         "de": [
-          "automatiker-in-betriebselektriker-in-emmi-kirchberg"
+          "automatiker-in-betriebselektriker-in-emmi-ch"
         ],
         "fr": [
           "automaticien-ne-electricien-ne-d-exploitation-emmi-kirchberg"
@@ -4307,7 +4306,7 @@
       "slugByLocale": {
         "it": "leader-di-squadra-liquido-emmi-suhr-aargau",
         "en": "team-leader-liquid-emmi-suhr-aargau",
-        "de": "teamleiter-in-flussig-emmi-ch",
+        "de": "teamleiter-in-flussig-emmi-suhr",
         "fr": "chef-d-equipe-liquide-emmi-suhr-aargau"
       },
       "company": "Emmi",
@@ -4383,7 +4382,8 @@
         ],
         "de": [
           "teamleiter-flussig-emmi-ch",
-          "teamleiter-flussig-emmi-suhr"
+          "teamleiter-flussig-emmi-suhr",
+          "teamleiter-in-flussig-emmi-ch"
         ],
         "fr": [
           "teamleiter-flussig-emmi-ch"
@@ -4601,7 +4601,7 @@
       "slugByLocale": {
         "it": "addetta-alle-vendite-emmi-emmen-luzern",
         "en": "sales-assistant-emmi-emmen-luzern",
-        "de": "mitarbeiterin-verkauf-emmi-ch",
+        "de": "mitarbeiterin-verkauf-emmi-emmen",
         "fr": "collaboratrice-de-vente-emmi-emmen-luzern"
       },
       "company": "Emmi",
@@ -4676,7 +4676,7 @@
           "mitarbeiterin-sales-emmi-emmen-luzern"
         ],
         "de": [
-          "mitarbeiterin-verkauf-emmi-emmen"
+          "mitarbeiterin-verkauf-emmi-ch"
         ],
         "fr": [
           "mitarbeiterin-verkauf-emmi-emmen",
@@ -4707,7 +4707,7 @@
       "slugByLocale": {
         "it": "tecnologo-del-latte-tecnologo-del-latte-emmi-landquart-graubunden",
         "en": "milk-technologist-milk-technologist-emmi-landquart-graubunden",
-        "de": "milchtechnologe-milchtechnologin-emmi-ch",
+        "de": "milchtechnologe-milchtechnologin-emmi-landquart",
         "fr": "technologue-technologue-du-lait-emmi-landquart-graubunden"
       },
       "company": "Emmi",
@@ -4780,7 +4780,7 @@
           "milchtechnologe-milchtechnologin-emmi-landquart"
         ],
         "de": [
-          "milchtechnologe-milchtechnologin-emmi-landquart"
+          "milchtechnologe-milchtechnologin-emmi-ch"
         ],
         "fr": [
           "milchtechnologe-milchtechnologin-emmi-landquart"
@@ -5186,7 +5186,7 @@
       "slugByLocale": {
         "it": "meccanico-a-di-manutenzione-emmi-dagmersellen",
         "en": "operational-mechanic-emmi-dagmersellen",
-        "de": "betriebsmechaniker-in-emmi-ch",
+        "de": "betriebsmechaniker-in-emmi-dagmersellen",
         "fr": "mecanicien-ne-d-exploitation-emmi-dagmersellen"
       },
       "company": "Emmi",
@@ -5238,8 +5238,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "betriebsmechaniker-in-emmi-ch-2",
-        "betriebsmechaniker-in-emmi-ch",
-        "betriebsmechaniker-in-emmi-dagmersellen"
+        "betriebsmechaniker-in-emmi-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5247,7 +5246,7 @@
           "betriebsmechaniker-in-emmi-ch"
         ],
         "de": [
-          "betriebsmechaniker-in-emmi-dagmersellen"
+          "betriebsmechaniker-in-emmi-ch"
         ]
       },
       "firstSeenAt": "2026-09-01T14:17:24.053Z",
@@ -5997,7 +5996,7 @@
       "slugByLocale": {
         "it": "operatore-operatrice-di-impianto-per-porzioni-emmi-kirchberg",
         "en": "portioning-line-operator-emmi-kirchberg",
-        "de": "anlagenfuhrer-in-portionen-emmi-ch",
+        "de": "anlagenfuhrer-in-portionen-emmi-kirchberg",
         "fr": "operateur-operatrice-d-installation-portions-emmi-kirchberg"
       },
       "company": "Emmi",
@@ -6055,8 +6054,7 @@
         ]
       },
       "previousSlugs": [
-        "anlagenfuhrer-in-portionen-emmi-ch",
-        "anlagenfuhrer-in-portionen-emmi-kirchberg"
+        "anlagenfuhrer-in-portionen-emmi-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6066,7 +6064,7 @@
           "anlagenfuhrer-in-portionen-emmi-ch"
         ],
         "de": [
-          "anlagenfuhrer-in-portionen-emmi-kirchberg"
+          "anlagenfuhrer-in-portionen-emmi-ch"
         ],
         "fr": [
           "anlagenfuhrer-in-portionen-emmi-ch"
@@ -6187,7 +6185,7 @@
       "slugByLocale": {
         "it": "maschinenfuhrer-in-emmi-emmen",
         "en": "maschinenfuhrer-in-emmi-emmen",
-        "de": "maschinenfuhrer-in-emmi-ch",
+        "de": "maschinenfuhrer-in-emmi-emmen",
         "fr": "maschinenfuhrer-in-emmi-emmen"
       },
       "company": "Emmi",
@@ -6253,6 +6251,9 @@
       "previousSlugsByLocale": {
         "it": [
           "maschinenfuhrer-in-emmi-ch"
+        ],
+        "de": [
+          "maschinenfuhrer-in-emmi-ch"
         ]
       },
       "firstSeenAt": "2026-06-18T12:13:27.095Z",
@@ -6279,7 +6280,7 @@
       "slugByLocale": {
         "it": "operatore-trice-di-impianti-caseari-emmi-dagmersellen-luzern",
         "en": "cheesemaking-plant-operator-emmi-dagmersellen-luzern",
-        "de": "anlagenfuhrer-in-kasereiberei-emmi-ch",
+        "de": "anlagenfuhrer-in-kasereiberei-emmi-dagmersellen",
         "fr": "conducteur-trice-d-installation-de-fromagerie-emmi-dagmersellen-luzern"
       },
       "company": "Emmi",
@@ -6346,6 +6347,9 @@
           "anlagenfuhrer-in-kasereiberei-emmi-ch"
         ],
         "fr": [
+          "anlagenfuhrer-in-kasereiberei-emmi-ch"
+        ],
+        "de": [
           "anlagenfuhrer-in-kasereiberei-emmi-ch"
         ]
       },
@@ -6566,7 +6570,7 @@
       "slugByLocale": {
         "it": "addetto-a-temporaneo-a-alla-produzione-emmi-emmen-luzern",
         "en": "temporary-worker-in-production-emmi-emmen-luzern",
-        "de": "aushilfsmitarbeiter-in-produktion-emmi-ch",
+        "de": "aushilfsmitarbeiter-in-produktion-emmi-emmen",
         "fr": "employe-e-interimaire-production-emmi-emmen-luzern"
       },
       "company": "Emmi",
@@ -6635,6 +6639,9 @@
         ],
         "fr": [
           "aushilfsmitarbeiter-in-produktion-emmi-emmen"
+        ],
+        "de": [
+          "aushilfsmitarbeiter-in-produktion-emmi-ch"
         ]
       },
       "firstSeenAt": "2026-12-16T22:55:50.100Z",
@@ -6958,7 +6965,7 @@
       "slugByLocale": {
         "it": "operatore-trice-di-impianto-per-il-confezionamento-secondario-emmi-suhr-aargau",
         "en": "anlagenfuhrer-in-weiterverpackung-emmi-suhr",
-        "de": "anlagenfuhrer-in-weiterverpackung-emmi-ch",
+        "de": "anlagenfuhrer-in-weiterverpackung-emmi-suhr",
         "fr": "anlagenfuhrer-in-weiterverpackung-emmi-suhr"
       },
       "company": "Emmi",
@@ -7019,6 +7026,9 @@
         "it": [
           "anlagenfuhrer-in-weiterverpackung-emmi-ch",
           "anlagenfuhrer-in-weiterverpackung-emmi-suhr"
+        ],
+        "de": [
+          "anlagenfuhrer-in-weiterverpackung-emmi-ch"
         ]
       },
       "firstSeenAt": "2026-10-30T09:32:43.317Z",
@@ -7142,7 +7152,7 @@
       "slugByLocale": {
         "it": "operatore-operatrice-di-impianto-di-essiccazione-emmi-dagmersellen-luzern",
         "en": "drying-plant-operator-emmi-dagmersellen-luzern",
-        "de": "anlagenfuhrer-in-trocknung-emmi-ch",
+        "de": "anlagenfuhrer-in-trocknung-emmi-dagmersellen",
         "fr": "operateur-rice-d-installation-de-sechage-emmi-dagmersellen-luzern"
       },
       "company": "Emmi",
@@ -7213,6 +7223,9 @@
         ],
         "fr": [
           "anlagenfuhrer-in-trocknung-emmi-ch"
+        ],
+        "de": [
+          "anlagenfuhrer-in-trocknung-emmi-ch"
         ]
       },
       "firstSeenAt": "2026-06-23T11:48:07.368Z",
@@ -7239,7 +7252,7 @@
       "slugByLocale": {
         "it": "operatore-operatrice-alle-macchine-per-l-imbottigliamento-del-latte-emmi-bischofszell-thurgau",
         "en": "machine-operator-milk-bottling-emmi-bischofszell-thurgau",
-        "de": "maschinenfuhrer-in-milchabfullung-emmi-ch",
+        "de": "maschinenfuhrer-in-milchabfullung-emmi-bischofszell",
         "fr": "conducteur-rice-de-machines-pour-le-conditionnement-du-lait-emmi-bischofszell-thurgau"
       },
       "company": "Emmi",
@@ -7310,6 +7323,9 @@
         ],
         "fr": [
           "maschinenfuhrer-in-milchabfullung-emmi-bischofszell"
+        ],
+        "de": [
+          "maschinenfuhrer-in-milchabfullung-emmi-ch"
         ]
       },
       "firstSeenAt": "2026-10-16T21:19:12.704Z",

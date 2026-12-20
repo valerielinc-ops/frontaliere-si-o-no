@@ -1,6 +1,6 @@
 {
   "crawlerKey": "postfinance",
-  "assembledAt": "2026-12-19T22:35:43.138Z",
+  "assembledAt": "2026-12-20T11:12:13.664Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -475,7 +475,7 @@
       "slugByLocale": {
         "it": "proprietario-dell-architettura-m-f-d-postfinance-bern",
         "en": "architecture-owner-m-f-d-postfinance-bern",
-        "de": "architecture-owner-w-m-d-postfinance",
+        "de": "architecture-owner-w-m-d-postfinance-bern",
         "fr": "proprietaire-de-l-architecture-h-f-d-postfinance-bern"
       },
       "sourceLang": "de",
@@ -502,7 +502,7 @@
       "id": "postfinance-db3ae37bd0a1",
       "previousSlugsByLocale": {
         "de": [
-          "architecture-owner-w-m-d-postfinance-bern"
+          "architecture-owner-w-m-d-postfinance"
         ],
         "it": [
           "architecture-owner-w-m-d-postfinance"
@@ -515,8 +515,7 @@
         ]
       },
       "previousSlugs": [
-        "architecture-owner-w-m-d-postfinance",
-        "architecture-owner-w-m-d-postfinance-bern"
+        "architecture-owner-w-m-d-postfinance"
       ],
       "firstSeenAt": "2026-11-23T09:51:59.547Z",
       "salaryMin": 73000,
@@ -1163,7 +1162,7 @@
       "slugByLocale": {
         "it": "account-manager-per-clienti-aziendali-postfinance-zurich-oerlikon",
         "en": "corporate-account-manager-postfinance-zurich-oerlikon",
-        "de": "accountmanager-in-firmenkunden-postfinance",
+        "de": "accountmanager-in-firmenkunden-postfinance-zurich-oerlikon",
         "fr": "gestionnaire-de-comptes-clients-entreprises-postfinance-zurich-oerlikon"
       },
       "sourceLang": "de",
@@ -1190,7 +1189,7 @@
       "id": "postfinance-057b318c04d5",
       "previousSlugsByLocale": {
         "de": [
-          "accountmanager-in-firmenkunden-postfinance-zurich-oerlikon"
+          "accountmanager-in-firmenkunden-postfinance"
         ],
         "it": [
           "accountmanager-in-firmenkunden-postfinance"
@@ -1203,8 +1202,7 @@
         ]
       },
       "previousSlugs": [
-        "accountmanager-in-firmenkunden-postfinance",
-        "accountmanager-in-firmenkunden-postfinance-zurich-oerlikon"
+        "accountmanager-in-firmenkunden-postfinance"
       ],
       "firstSeenAt": "2026-12-03T21:40:53.772Z",
       "salaryMin": 117000,
@@ -1693,7 +1691,7 @@
       "slugByLocale": {
         "it": "security-ingegnere-postfinance-bern",
         "en": "security-engineer-postfinance",
-        "de": "security-engineer-postfinance",
+        "de": "security-engineer-postfinance-bern",
         "fr": "security-ingenieur-postfinance-bern"
       },
       "sourceLang": "de",
@@ -1720,7 +1718,7 @@
       "id": "postfinance-63b72555a402",
       "previousSlugsByLocale": {
         "de": [
-          "security-engineer-postfinance-bern"
+          "security-engineer-postfinance"
         ],
         "it": [
           "security-engineer-postfinance"
@@ -1730,8 +1728,7 @@
         ]
       },
       "previousSlugs": [
-        "security-engineer-postfinance",
-        "security-engineer-postfinance-bern"
+        "security-engineer-postfinance"
       ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-15T19:04:03.063Z",
@@ -1869,7 +1866,7 @@
       "slugByLocale": {
         "it": "responsabile-della-compliance-postfinance-bern",
         "en": "compliance-officer-postfinance",
-        "de": "compliance-officer-postfinance",
+        "de": "compliance-officer-postfinance-bern",
         "fr": "responsable-de-la-conformite-postfinance-bern"
       },
       "sourceLang": "de",
@@ -1896,7 +1893,7 @@
       "id": "postfinance-099c7b9b5d21",
       "previousSlugsByLocale": {
         "de": [
-          "compliance-officer-postfinance-bern"
+          "compliance-officer-postfinance"
         ],
         "it": [
           "compliance-officer-postfinance"
@@ -1906,8 +1903,7 @@
         ]
       },
       "previousSlugs": [
-        "compliance-officer-postfinance",
-        "compliance-officer-postfinance-bern"
+        "compliance-officer-postfinance"
       ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-15T19:04:01.775Z",

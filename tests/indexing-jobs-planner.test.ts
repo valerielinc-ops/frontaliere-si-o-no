@@ -263,7 +263,7 @@ describe('planSubmissions', () => {
     expect(backlogRank(job('/cerca-lavoro-ticino/x/'))).toBeLessThan(backlogRank(job('/cerca-lavoro-zurigo/x/')));
   });
 
-  it('new beats priority, which beats delete; then the remaining tiers keep their order', () => {
+  it('new and priority precede the backlog, and deletions run last', () => {
     const l = seeded();
     const day1 = '2026-10-25';
     observeSitemap(l, [
@@ -273,9 +273,11 @@ describe('planSubmissions', () => {
       { loc: job('/cerca-lavoro-vaud/brand-new/'), lastmod: '2026-10-25' },
     ], day1); // old-ti left the sitemaps
     const plan = planSubmissions(l, { today: day1, max: 10, priority: [job('/cerca-lavoro-zurigo/old-zh/'), job('/not/in/ledger/')] });
-    expect(plan.slice(0, 3).map((p) => [p.tier, p.type, p.url])).toEqual([
+    expect(plan.map((p) => [p.tier, p.type, p.url])).toEqual([
       ['new', 'URL_UPDATED', job('/cerca-lavoro-vaud/brand-new/')],
       ['priority', 'URL_UPDATED', job('/cerca-lavoro-zurigo/old-zh/')],
+      ['backlog', 'URL_UPDATED', job('/cerca-lavoro-berna/recent/')],
+      ['backlog', 'URL_UPDATED', job('/en/find-jobs-ticino/old-ti-en/')],
       ['delete', 'URL_DELETED', job('/cerca-lavoro-ticino/old-ti/')],
     ]);
     // A priority URL that is not an active sitemap job is never sent.
@@ -284,15 +286,16 @@ describe('planSubmissions', () => {
     expect(new Set(plan.map((p) => p.url)).size).toBe(plan.length);
   });
 
-  it('every expired job is planned as URL_DELETED before any update, once', () => {
+  it('every expired job is planned once as URL_DELETED after the backlog', () => {
     const l = createLedger(day0);
     const many = Array.from({ length: 40 }, (_, i) => ({ loc: job(`/cerca-lavoro-ticino/gone-${i}/`), lastmod: null }));
     observeSitemap(l, [...many, { loc: job('/cerca-lavoro-ticino/still-here/'), lastmod: '2026-10-01' }], day0);
     observeSitemap(l, [{ loc: job('/cerca-lavoro-ticino/still-here/'), lastmod: '2026-10-01' }], '2026-10-25');
     const plan = planSubmissions(l, { today: '2026-10-25', max: 20 });
-    expect(plan.slice(0, 40).every((p) => p.type === 'URL_DELETED')).toBe(true);
-    expect(plan[40]).toMatchObject({ tier: 'backlog', url: job('/cerca-lavoro-ticino/still-here/') });
-    for (const item of plan.slice(0, 40)) recordOutcome(l, item, 'sent', '2026-10-25');
+    expect(plan[0]).toMatchObject({ tier: 'backlog', url: job('/cerca-lavoro-ticino/still-here/') });
+    expect(plan.slice(1)).toHaveLength(40);
+    expect(plan.slice(1).every((p) => p.type === 'URL_DELETED')).toBe(true);
+    for (const item of plan.slice(1)) recordOutcome(l, item, 'sent', '2026-10-25');
     expect(planSubmissions(l, { today: '2026-10-26', max: 20 }).some((p) => p.type === 'URL_DELETED')).toBe(false);
   });
 
@@ -457,8 +460,8 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
 
   it('uses the language the job was written in when the source knows it, Italian otherwise', () => {
     const entries = fourLocales('one', '2026-12-04').map((e) => ({ ...e, sourceLang: 'de' }));
-    const { l, groups } = seed(entries);
-    expect(planSubmissions(l, { today, max: 10, groups }).find((p) => p.tier === 'new')?.url)
+    const { l } = seed(entries);
+    expect(planSubmissions(l, { today, max: 10, groups: buildJobGroups(entries, new Set()) }).find((p) => p.tier === 'new')?.url)
       .toBe(job('/de/jobs-im-tessin/one-de/'));
     const unknown = seed(fourLocales('two', '2026-12-04').map((e) => ({ ...e, sourceLang: 'xx' })));
     expect(planSubmissions(unknown.l, { today, max: 10, groups: unknown.groups }).find((p) => p.tier === 'new')?.url)

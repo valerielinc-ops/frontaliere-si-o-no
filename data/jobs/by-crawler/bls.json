@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "bls-51b460542d68",
-      "slug": "automobilmechatroniker-in-bls-ag-givisiez",
+      "slug": "meccatronica-automobilistica-bls-ag-givisiez",
       "slugByLocale": {
-        "it": "automobilmechatroniker-in-bls-ag-givisiez",
-        "en": "automobilmechatroniker-in-bls-ag-givisiez",
+        "it": "meccatronica-automobilistica-bls-ag-givisiez",
+        "en": "automotive-mechatronics-in-bls-ag-givisiez",
         "de": "automobilmechatroniker-in-bls-ch",
-        "fr": "automobilmechatroniker-in-bls-ag-givisiez"
+        "fr": "mecatronique-automobile-en-bls-ag-givisiez"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -69,12 +69,20 @@
       },
       "previousSlugs": [
         "automobilmechatroniker-in-bls-ch-2",
-        "automobilmechatroniker-in-bls-ch"
+        "automobilmechatroniker-in-bls-ch",
+        "automobilmechatroniker-in-bls-ag-givisiez"
       ],
       "previousSlugsByLocale": {
         "it": [
           "automobilmechatroniker-in-bls-ch-2",
-          "automobilmechatroniker-in-bls-ch"
+          "automobilmechatroniker-in-bls-ch",
+          "automobilmechatroniker-in-bls-ag-givisiez"
+        ],
+        "en": [
+          "automobilmechatroniker-in-bls-ag-givisiez"
+        ],
+        "fr": [
+          "automobilmechatroniker-in-bls-ag-givisiez"
         ]
       },
       "needsRetranslation": true,
@@ -98,12 +106,12 @@
     },
     {
       "id": "bls-f2231b46dc4b",
-      "slug": "automatiker-in-bls-ch-3",
+      "slug": "tecnico-a-dell-automazione-bls-ag-givisiez",
       "slugByLocale": {
-        "it": "automatiker-in-bls-ch-3",
-        "en": "automatiker-in-bls-ch-3",
+        "it": "tecnico-a-dell-automazione-bls-ag-givisiez",
+        "en": "automatic-in-bls-ag-givisiez",
         "de": "automatiker-in-bls-ch",
-        "fr": "automatiker-in-bls-ch-3"
+        "fr": "automatique-in-bls-ag-givisiez"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -176,7 +184,21 @@
       },
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "previousSlugsByLocale": {
+        "it": [
+          "automatiker-in-bls-ch-3"
+        ],
+        "en": [
+          "automatiker-in-bls-ch-3"
+        ],
+        "fr": [
+          "automatiker-in-bls-ch-3"
+        ]
+      },
+      "previousSlugs": [
+        "automatiker-in-bls-ch-3"
+      ]
     },
     {
       "id": "bls-41c8dee85efc",
@@ -271,12 +293,12 @@
     },
     {
       "id": "bls-4c9d688c1511",
-      "slug": "automobilmechatroniker-in-bls-ag-spiez",
+      "slug": "meccatronica-automobilistica-bls-ag-spiez",
       "slugByLocale": {
-        "it": "automobilmechatroniker-in-bls-ag-spiez",
-        "en": "automobilmechatroniker-in-bls-ag-spiez",
+        "it": "meccatronica-automobilistica-bls-ag-spiez",
+        "en": "automotive-mechatronics-in-bls-ag-spiez",
         "de": "automobilmechatroniker-in-bls-ch",
-        "fr": "automobilmechatroniker-in-bls-ag-spiez"
+        "fr": "mecatronique-automobile-en-bls-ag-spiez"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -334,11 +356,19 @@
         ]
       },
       "previousSlugs": [
-        "automobilmechatroniker-in-bls-ch"
+        "automobilmechatroniker-in-bls-ch",
+        "automobilmechatroniker-in-bls-ag-spiez"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "automobilmechatroniker-in-bls-ch"
+          "automobilmechatroniker-in-bls-ch",
+          "automobilmechatroniker-in-bls-ag-spiez"
+        ],
+        "en": [
+          "automobilmechatroniker-in-bls-ag-spiez"
+        ],
+        "fr": [
+          "automobilmechatroniker-in-bls-ag-spiez"
         ]
       },
       "needsRetranslation": true,
@@ -362,12 +392,12 @@
     },
     {
       "id": "bls-07ed7cb18ad8",
-      "slug": "baumaschinenmechaniker-in-bls-ag-spiez",
+      "slug": "meccanico-delle-macchine-da-costruzione-bls-ag-spiez",
       "slugByLocale": {
-        "it": "baumaschinenmechaniker-in-bls-ag-spiez",
-        "en": "baumaschinenmechaniker-in-bls-ag-spiez",
+        "it": "meccanico-delle-macchine-da-costruzione-bls-ag-spiez",
+        "en": "construction-machinery-mechanic-in-bls-ag-spiez",
         "de": "baumaschinenmechaniker-in-bls-ch",
-        "fr": "baumaschinenmechaniker-in-bls-ag-spiez"
+        "fr": "mecanicien-des-machines-de-construction-bls-ag-spiez"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -427,11 +457,19 @@
         ]
       },
       "previousSlugs": [
-        "baumaschinenmechaniker-in-bls-ch"
+        "baumaschinenmechaniker-in-bls-ch",
+        "baumaschinenmechaniker-in-bls-ag-spiez"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "baumaschinenmechaniker-in-bls-ch"
+          "baumaschinenmechaniker-in-bls-ch",
+          "baumaschinenmechaniker-in-bls-ag-spiez"
+        ],
+        "en": [
+          "baumaschinenmechaniker-in-bls-ag-spiez"
+        ],
+        "fr": [
+          "baumaschinenmechaniker-in-bls-ag-spiez"
         ]
       },
       "needsRetranslation": true,
@@ -455,12 +493,12 @@
     },
     {
       "id": "bls-a787d55c973b",
-      "slug": "automatiker-in-bls-ch-2",
+      "slug": "tecnico-a-dell-automazione-bls-ag-spiez",
       "slugByLocale": {
-        "it": "automatiker-in-bls-ch-2",
-        "en": "automatiker-in-bls-ch-2",
+        "it": "tecnico-a-dell-automazione-bls-ag-spiez",
+        "en": "automatic-in-bls-ag-spiez",
         "de": "automatiker-in-bls-ch",
-        "fr": "automatiker-in-bls-ch-2"
+        "fr": "automatique-in-bls-ag-spiez"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -536,7 +574,21 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "previousSlugsByLocale": {
+        "it": [
+          "automatiker-in-bls-ch-2"
+        ],
+        "en": [
+          "automatiker-in-bls-ch-2"
+        ],
+        "fr": [
+          "automatiker-in-bls-ch-2"
+        ]
+      },
+      "previousSlugs": [
+        "automatiker-in-bls-ch-2"
+      ]
     },
     {
       "id": "bls-11d6a28966e3",
@@ -1710,7 +1762,6 @@
           "operator-in-bahntechnik-quereinstieg-bls-ch"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-06-09T11:01:37.323Z",
       "salaryMin": 71000,
       "salaryMax": 95500,
@@ -2003,7 +2054,6 @@
           "senior-sap-applikations-manager-in-bw-bls-ch"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-06-25T21:56:35.717Z",
       "salaryMin": 113000,
       "salaryMax": 192000,

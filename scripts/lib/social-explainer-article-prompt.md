@@ -24,7 +24,9 @@ COME LO CONTROLLA IL SISTEMA (non è una questione di gusto: il copione con un g
 - RIFIUTATO: «{{HOOK_REFUSED_NO_STAKES}}» ({{HOOK_REFUSED_NO_STAKES_BECAUSE}}): meglio «Il bonus bici non è per tutti: servono 8 mesi di lavoro.» (ha una cifra).
 Scrivi i tre ganci in modo che passino TUTTI il controllo, non solo quello che scegli: il revisore può metterne un altro in apertura.
 
-## Passo 2 — le scene (da {{SCENES_MIN}} a {{SCENES_MAX}}, {{MIN_WORDS}}-{{MAX_WORDS}} parole di parlato in tutto: il video deve stare sotto i {{STORY_SECONDS}} secondi, perché esce anche come storia; oltre {{MAX_WORDS}} parole il copione viene scartato)
+## Passo 2 — le scene
+
+Scrivi da {{SCENES_MIN}} a {{SCENES_MAX}} scene e punta a {{DRAFT_WORD_TARGET}} parole di parlato in tutto. Prima di rispondere, conta le parole dei campi `say`, compreso il gancio scelto. Il controllo accetta {{MIN_WORDS}}-{{MAX_WORDS}} parole e il video deve stare sotto i {{STORY_SECONDS}} secondi perché esce anche come storia.
 1. `hook`: il gancio scelto.
 2. Almeno un NUMERO GRANDE: una scena `number` (o `percent`) con il dato più importante della fonte, un importo, un tetto, una percentuale.
 3. Da 2 a 3 altri FATTI della fonte, ciascuno in una scena propria e di un tipo diverso dalle altre.

@@ -4,8 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { sourcePostingDateFields, sourceRssPostingDateFields, mergeSourcePostingDates } from '../scripts/lib/source-posting-date.mjs';
 import { parseTplListingPage } from '../scripts/lib/tpl-lugano-job-parser.mjs';
 import { buildTplJobRow, mergeTplJobRows, buildTplAdapterSeedFields } from '../scripts/update-tpl-lugano-jobs.mjs';
-import { normalizeSmnApiPosting } from '../scripts/lib/swiss-medical-network-job-parser.mjs';
-import { buildJobFromApi as buildSmnJob } from '../scripts/update-swiss-medical-network-jobs.mjs';
+import { buildJobFromPublicDetail as buildSmnJob } from '../scripts/update-swiss-medical-network-jobs.mjs';
 import { parseMticDetailPage } from '../scripts/lib/mtic-job-parser.mjs';
 import { parseGreenhouseJobs } from '../scripts/lib/vir-biotechnology-job-parser.mjs';
 import { parseAtomEntries, parseRssItems } from '../scripts/lib/stadt-chur-feed-parser.mjs';
@@ -26,11 +25,16 @@ function declaration(file: string, name: string, dependencies: Record<string, un
 }
 
 describe('source publication dates across crawler families', () => {
-  it('carries a public SmartRecruiters release through normalization without using modification time', () => {
+  it('carries the public JobPosting datePosted and fails closed when it is absent', () => {
     const releasedDate = new Date(Date.now() - 7 * 86400000).toISOString();
-    const raw = { id: '123', name: 'Infirmier', location: { city: 'Lugano', country: 'CH' }, releasedDate };
-    expect(buildSmnJob(normalizeSmnApiPosting(raw), 'Texte du poste')).toMatchObject({ datePosted: releasedDate, postedDate: releasedDate, postingDateSource: 'reported' });
-    expect(buildSmnJob(normalizeSmnApiPosting({ ...raw, releasedDate: '', updatedAt: releasedDate }), 'Texte du poste')).toMatchObject(unknown);
+    const detail = {
+      id: '123', publicUrl: 'https://jobs.smartrecruiters.com/SwissMedicalNetwork1/123-infirmier',
+      title: 'Infirmier', description: 'Description publiée sur la page officielle.', datePosted: releasedDate,
+      employmentType: 'FULL_TIME', hiringOrganizationName: 'Swiss Medical Network',
+      addressLocality: 'Lugano', addressRegion: 'TI', postalCode: '6900', streetAddress: 'Via Peri 1',
+    };
+    expect(buildSmnJob(detail)).toMatchObject({ datePosted: releasedDate, postedDate: releasedDate, postingDateSource: 'reported' });
+    expect(() => buildSmnJob({ ...detail, datePosted: '' })).toThrow(/no valid employer-reported datePosted/);
   });
 
   it('reads the TPL publication column, never its adjacent closing date, through build and adapter', () => {

@@ -5,6 +5,7 @@ import {
   DECISION_USES,
   decide,
   decisionThreshold,
+  firestoreShadowSink,
   parseDecisionMode,
   resetDecisionModelState,
 } from '../functions/src/lib/decisionModel.js';
@@ -325,5 +326,53 @@ describe('decide: what leaves and what is logged', () => {
     const noKey = await run({ DECISION_USE_PORTAL_PAGE: 'on', DECISION_API_ENABLED: '1' }, { fetchImpl: none.fetchImpl });
     expect(noKey.state.reason).toBe('provider_unavailable');
     expect(none.fetchImpl).not.toHaveBeenCalled();
+  });
+});
+
+describe('Firestore shadow rows', () => {
+  it('preserves the first row and saves new questions during a retry', async () => {
+    const stored = new Map();
+    const sink = firestoreShadowSink({
+      collection: () => ({
+        doc: (id: string) => ({
+          create: async (record: object) => {
+            if (stored.has(id)) throw Object.assign(new Error('duplicate'), { code: 6 });
+            stored.set(id, record);
+          },
+        }),
+      }),
+    });
+    const state = { page_key: 'fixture-page', mode: 'shadow', question: 'state', model_outcome: 'form' };
+    const sent = { ...state, question: 'sent', model_outcome: 'false' };
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    try {
+      await sink([state]);
+      await sink([{ ...state, model_outcome: 'error' }, sent]);
+      expect([...stored.values()]).toEqual([state, sent]);
+      expect(info).toHaveBeenCalledExactlyOnceWith('decision_model: shadow_duplicates=1');
+    } finally {
+      info.mockRestore();
+    }
+  });
+
+  it('counts every create failure and logs only aggregate counts', async () => {
+    const failures = [new Error('private diagnostic A'), new Error('private diagnostic B')];
+    const create = vi.fn()
+      .mockRejectedValueOnce(failures[0])
+      .mockRejectedValueOnce(Object.assign(new Error('duplicate'), { code: 6 }))
+      .mockRejectedValueOnce(failures[1]);
+    const sink = firestoreShadowSink({ collection: () => ({ doc: () => ({ create }) }) });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    try {
+      await expect(sink(['state', 'method', 'sent'].map(question => ({
+        page_key: 'fixture-page', mode: 'shadow', question,
+      })))).rejects.toMatchObject({ errors: failures });
+      expect(warn).toHaveBeenCalledExactlyOnceWith('decision_model: shadow_create_failures=2');
+      expect(info).toHaveBeenCalledExactlyOnceWith('decision_model: shadow_duplicates=1');
+    } finally {
+      warn.mockRestore();
+      info.mockRestore();
+    }
   });
 });

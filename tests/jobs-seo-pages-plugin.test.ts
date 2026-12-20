@@ -1,3 +1,7 @@
+import { repairOffensiveJobsInPlace } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { publicJobSlugHistory, safeJobDisplayTitle } from '../scripts/lib/offensive-term-guard.mjs';
+import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow } from '../build-plugins/shared/expiredSliceOverflow';
+import { jobCanonTarget } from '../infra/cloudflare-worker/locale-router.js';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -352,6 +356,58 @@ describe('expired translated slug aliases', () => {
     expect(expiredOffensiveAliasTarget(archive, old, 'en', () => false)).toBe(`/en/find-jobs-ticino/${clean}/`);
     expect(expiredOffensiveAliasTarget(archive, old, 'de', () => false)).toBe(`/de/jobs-im-tessin/${clean}/`);
     expect(expiredOffensiveAliasTarget(archive, old, 'fr', () => false)).toBe(`/fr/trouver-emploi-tessin/${clean}/`);
+  });
+
+  it('recovers an archived translation with no row id or locality in the old leaf', () => {
+    const bad = 'pedophile-pour-la-classe-example-12345';
+    const original = 'logopadin-example-bern-12345';
+    const posting = {
+      title: 'Logopädin',
+      sourceLang: 'de',
+      sourceIdentity: 'url:https://example.invalid/listings/12345',
+      company: 'Example',
+      canton: 'BE',
+      location: 'Bern',
+      slug: original,
+      slugByLocale: { de: original, fr: bad },
+      titleByLocale: { de: 'Logopädin', fr: 'Pédophile pour la classe' },
+    };
+    expect(repairOffensiveJobsInPlace([posting], { preferSourceSlug: true }))
+      .toEqual({ records: 1, titles: 1, slugs: 1 });
+    expect(posting.titleByLocale.fr).toBe('Logopädin');
+    const rows = new Map<string, typeof posting>();
+    const overflow = new ExpiredSliceOverflow<typeof posting>();
+    const owners = new ExpiredArchiveOwnerIndex(rows, overflow, () => true);
+    try {
+      owners.add([posting], 0, () => 0, undefined, (row, slug) => {
+        if (slug === bad) owners.observeRedirectClaim(row, slug);
+      });
+      expect(owners.matches(posting, bad)).toBe(false);
+      expect(owners.matches(overflow.get(original)!, original)).toBe(true);
+      const claim = owners.redirectClaim(bad)!;
+      const target = expiredOffensiveAliasTarget(claim, bad, 'fr', () => false);
+      expect(target).toBe(`/fr/trouver-emploi-berne/${original}/`);
+      expect(jobCanonTarget({ alias: { fr: target } }, bad, 'fr')).toBe(target);
+      expect(JSON.stringify(publicJobSlugHistory(posting))).not.toContain('pedophil');
+      expect(safeJobDisplayTitle('Pédophile', 'fr', undefined, 'Référence non vérifiée'))
+        .toBe('Référence non vérifiée');
+      owners.observeRedirectClaim({ ...posting, sourceIdentity: 'url:https://example.invalid/listings/98765' }, bad);
+      expect(owners.redirectClaim(bad)).toBeUndefined();
+    } finally {
+      overflow.close();
+    }
+  });
+
+  it('preserves terminology documented in the employer title', () => {
+    const posting = {
+      ...archive,
+      title: 'Murder investigator',
+      originalTitle: 'Murder investigator',
+      slugByLocale: { en: old },
+    };
+    expect(repairOffensiveJobsInPlace([posting], { preferSourceSlug: true }).records).toBe(0);
+    expect(safeJobDisplayTitle('Murder investigator', 'en', posting, '')).toBe(posting.title);
+    expect(publicJobSlugHistory(posting).previousSlugsByLocale).toEqual({ en: [old] });
   });
 
   it('keeps the historic page when an active job claims the archive target as a previous slug', () => {

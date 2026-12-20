@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  extractYoustyOpenApprenticeships,
   extractYoustyWidgetApplicationUrl,
   htmlFragmentToMarkdown,
   parseYoustyApprenticeshipHtml,
@@ -33,6 +34,26 @@ const SAMPLE_HTML = `
   </body>
 </html>
 `;
+
+const COMPANY_URL = 'https://www.yousty.ch/de-CH/lehrstellen/firmen/2234171-a-b-buersten-technik-ag';
+const COMPANY_NAME = 'A+B Bürsten-Technik AG';
+const COMPANY_SPEC = { companyName: COMPANY_NAME, seedUrls: [COMPANY_URL] };
+const COMPANY_ROWS = [
+  ['12473241-logistiker-in-efz-wattwil-sg-a-b-buersten-technik-ag', 'Logistiker/in EFZ, Wattwil'],
+  ['12473242-produktionsmechaniker-in-efz-wattwil-sg-a-b-buersten-technik-ag', 'Produktionsmechaniker/in EFZ, Wattwil'],
+  ['12779894-anlagenfuehrer-in-efz-wattwil-sg-a-b-buersten-technik-ag', 'Anlagenführer/in EFZ, Wattwil'],
+  ['12473240-kaufmann-frau-kv-efz-dienstleistung-und-administration-da-wattwil-sg-a-b-buersten-technik-ag', 'Kaufmann/-frau (KV) EFZ Dienstleistung und Administration DA, Wattwil'],
+];
+
+function companyRows(rows = COMPANY_ROWS) {
+  return rows.map(([slug, title]) => `<li><a href="/de-CH/lehrstellen/profile/${slug}">${title}</a></li>`).join('');
+}
+
+function companyListing({ employer = COMPANY_NAME, openHeading = `Offene Lehrstellen bei ${COMPANY_NAME}`, rows = COMPANY_ROWS, beforeOpen = '', betweenHeadingAndList = '', afterOpen = '' } = {}) {
+  return `<html><head><link rel="canonical" href="${COMPANY_URL}"></head><body>
+    <noscript><h1>${employer}</h1>${beforeOpen}<h2>${openHeading}</h2>${betweenHeadingAndList}<ul>${companyRows(rows)}</ul>${afterOpen}</noscript>
+  </body></html>`;
+}
 
 describe('parseYoustyApprenticeshipHtml', () => {
   it('extracts the real apprenticeship description from the noscript block', () => {
@@ -230,6 +251,91 @@ describe('parseYoustyApprenticeshipHtml', () => {
     const html = `${shell}<noscript><h2>Lehrstellenbeschreibung</h2><div><p>${'Eine abwechslungsreiche Lehrstelle mit guter Ausbildung. '.repeat(20)}</p></div></noscript>`;
 
     expect(parseYoustyApprenticeshipHtml(html).description).toContain('Eine abwechslungsreiche Lehrstelle mit guter Ausbildung.');
+  });
+});
+
+describe('extractYoustyOpenApprenticeships', () => {
+  it('reads only the source-owned open list when the later SEO section repeats its links', () => {
+    const html = companyListing().replace('</body></html>', `
+      <section data-seo-links>
+        <h2>Alle Lehrstellen bei ${COMPANY_NAME}</h2><ul>${companyRows()}</ul>
+      </section></body></html>`);
+
+    const result = extractYoustyOpenApprenticeships(html, COMPANY_URL, COMPANY_SPEC);
+    expect(result).toHaveLength(4);
+    expect(result.map(({ title, url }) => [title, url])).toEqual(COMPANY_ROWS.map(([slug, title]) => [
+      title,
+      `https://www.yousty.ch/de-CH/lehrstellen/profile/${slug}`,
+    ]));
+    expect(result.every((row) => row.urlExplicit === true)).toBe(true);
+  });
+
+  it('continues to accept the source-owned open block when the old boundary heading follows it', () => {
+    const html = companyListing({
+      rows: [COMPANY_ROWS[0]],
+      afterOpen: `<h2>Alle Lehrstellen bei ${COMPANY_NAME}</h2>`,
+    });
+
+    expect(extractYoustyOpenApprenticeships(html, COMPANY_URL, COMPANY_SPEC)).toHaveLength(1);
+  });
+
+  it('counts source rows before deduplication and rejects duplicate detail identity', () => {
+    const html = companyListing({ rows: [COMPANY_ROWS[0], COMPANY_ROWS[0]] });
+
+    expect(() => extractYoustyOpenApprenticeships(html, COMPANY_URL, COMPANY_SPEC))
+      .toThrow(/malformed or duplicate row/);
+  });
+
+  it('fails closed when the employer heading does not attest the configured company', () => {
+    const html = companyListing({ employer: 'A different employer AG' });
+
+    expect(() => extractYoustyOpenApprenticeships(html, COMPANY_URL, COMPANY_SPEC))
+      .toThrow(/company profile or open apprenticeships block is unverified/);
+  });
+
+  it('fails closed when the company H1 is duplicated inside the source block', () => {
+    const html = companyListing({ beforeOpen: `<h1>${COMPANY_NAME}</h1>` });
+
+    expect(() => extractYoustyOpenApprenticeships(html, COMPANY_URL, COMPANY_SPEC))
+      .toThrow(/company profile or open apprenticeships block is unverified/);
+  });
+
+  it('fails closed when the open heading is absent, duplicated, or separated from the list', () => {
+    const missing = companyListing({ openHeading: `Alle Lehrstellen bei ${COMPANY_NAME}` });
+    const duplicated = companyListing({ afterOpen: `<h2>Offene Lehrstellen bei ${COMPANY_NAME}</h2>` });
+    const separated = companyListing({ betweenHeadingAndList: '<p>Aktuell offene Lehrstellen</p>' });
+
+    for (const html of [missing, duplicated, separated]) {
+      expect(() => extractYoustyOpenApprenticeships(html, COMPANY_URL, COMPANY_SPEC))
+        .toThrow(/company profile or open apprenticeships block is unverified/);
+    }
+  });
+
+  it('fails closed for an empty open list without a source-owned empty marker', () => {
+    const html = companyListing({ rows: [] });
+
+    expect(() => extractYoustyOpenApprenticeships(html, COMPANY_URL, COMPANY_SPEC))
+      .toThrow(/company profile or open apprenticeships block is unverified/);
+  });
+
+  it('rejects a source row without a title instead of promoting an unknown vacancy', () => {
+    const html = `<html><head><link rel="canonical" href="${COMPANY_URL}"></head><body>
+      <noscript><h1>${COMPANY_NAME}</h1><h2>Offene Lehrstellen bei ${COMPANY_NAME}</h2>
+        <ul><li><a href="/de-CH/lehrstellen/profile/12473241-logistiker-in-efz-wattwil-sg-a-b-buersten-technik-ag"></a></li></ul>
+      </noscript></body></html>`;
+
+    expect(() => extractYoustyOpenApprenticeships(html, COMPANY_URL, COMPANY_SPEC))
+      .toThrow(/malformed or duplicate row/);
+  });
+
+  it('rejects a detail URL outside the native Yousty tenant and profile route', () => {
+    const html = `<html><head><link rel="canonical" href="${COMPANY_URL}"></head><body>
+      <noscript><h1>${COMPANY_NAME}</h1><h2>Offene Lehrstellen bei ${COMPANY_NAME}</h2>
+        <ul><li><a href="https://evil.yousty.ch/de-CH/lehrstellen/profile/1234-example">Role</a></li></ul>
+      </noscript></body></html>`;
+
+    expect(() => extractYoustyOpenApprenticeships(html, COMPANY_URL, COMPANY_SPEC))
+      .toThrow(/malformed or duplicate row/);
   });
 });
 

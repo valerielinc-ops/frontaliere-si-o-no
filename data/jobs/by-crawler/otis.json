@@ -1,16 +1,16 @@
 {
   "crawlerKey": "otis",
-  "assembledAt": "2026-12-19T22:26:15.551Z",
+  "assembledAt": "2026-12-20T11:09:26.852Z",
   "runId": "179771402329961900",
   "jobs": [
     {
       "id": "otis-7b4717d13a07",
-      "slug": "supervisor-mod-bex-otis-vernier",
+      "slug": "supervisore-mod-bex-otis-sa-vernier",
       "slugByLocale": {
         "fr": "supervisor-mod-bex-otis-vernier",
-        "it": "supervisor-mod-bex-otis-vernier",
+        "it": "supervisore-mod-bex-otis-sa-vernier",
         "en": "supervisor-mod-bex-otis-vernier",
-        "de": "supervisor-mod-bex-otis-vernier"
+        "de": "vorgesetzter-mod-bex-otis-sa-vernier"
       },
       "company": "Otis SA",
       "companyKey": "otis-sa",
@@ -70,7 +70,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:26:07.081Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:26:07.081Z"
+      "firstSeenAt": "2026-12-19T22:26:07.081Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "supervisor-mod-bex-otis-vernier"
+        ],
+        "de": [
+          "supervisor-mod-bex-otis-vernier"
+        ]
+      },
+      "previousSlugs": [
+        "supervisor-mod-bex-otis-vernier"
+      ]
     },
     {
       "id": "otis-15b9323901e7",

@@ -663,14 +663,36 @@ describe('portal field extraction', () => {
   });
 
   it('keeps a concrete action identity across snapshots', () => {
-    const first = extract('<button type="button">Manage consent</button>');
+    const first = extract('<form><button type="button">Choose region</button><button type="button">Choose language</button></form>');
     const second = extractFieldsInPage();
     expect(first.buttons[0]).toMatchObject({
       documentInstance: expect.any(String),
       controlInstance: expect.any(String),
+      formInstance: expect.any(String),
     });
     expect(second.buttons[0].documentInstance).toBe(first.buttons[0].documentInstance);
     expect(second.buttons[0].controlInstance).toBe(first.buttons[0].controlInstance);
+    expect(first.buttons[0].formInstance).toBe(first.buttons[1].formInstance);
+    expect(second.buttons[0].formInstance).toBe(first.buttons[0].formInstance);
+    expect(second.buttons[1].formInstance).toBe(first.buttons[1].formInstance);
+    expect(second.buttons[0].formId).toBe(first.buttons[0].formId);
+  });
+
+  it('binds each action snapshot to its selected frame URL, separate from the top-level page URL', async () => {
+    const pageUrl = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/job/Zurich/Role_R-42/apply/applyManually';
+    const frameUrl = 'https://wd3.myworkdayjobs.com/en-US/Tenant/application?step=1';
+    const inFrame = extract('<form><button type="button">Continue</button></form>', frameUrl, { channelType: 'workday' });
+    const frame = {
+      url: () => frameUrl,
+      evaluate: async (fn: Function) => fn === extractFieldsInPage ? inFrame : null,
+    };
+    const page = { url: () => pageUrl, frames: () => [frame], context: () => null };
+
+    const snapshot = await extractFields(page as any, { listboxOptions: false, channelType: 'workday' });
+
+    expect(snapshot.url).toBe(pageUrl);
+    expect(snapshot.frames).toEqual(expect.arrayContaining([expect.objectContaining({ index: 0, url: frameUrl })]));
+    expect(snapshot.buttons.find((button: any) => button.text === 'Continue')).toMatchObject({ frame: 0, pageUrl, frameUrl });
   });
 
   it('opens Yellowshark’s Manage consent surface before its apply control', async () => {

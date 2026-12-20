@@ -354,7 +354,9 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
  * @param {Object} [options] — { method, headers, body, timeoutMs, returnResponse }
  *   When `returnResponse` is true, resolve with `{ data, response }` so a
  *   caller can inspect response headers without changing the default JSON-only
- *   contract.
+ *   contract. If JSON parsing fails, the thrown error carries the same
+ *   `response` and the consumed `responseBody` for a caller that must classify
+ *   an HTTP 200 challenge separately from an invalid source payload.
  */
 export async function fetchJson(url, options = {}) {
   const timeoutMs = options.timeoutMs || Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
@@ -391,6 +393,11 @@ export async function fetchJson(url, options = {}) {
         const err = new Error(`Invalid JSON from ${url}: ${parseErr?.message || parseErr}`);
         err.retryable = true;
         err.cause = parseErr;
+        if (options.returnResponse) {
+          err.status = res.status;
+          err.response = res;
+          err.responseBody = text;
+        }
         throw err;
       }
     } finally {
@@ -1019,10 +1026,10 @@ export async function runStandardCrawlerPipeline(config) {
   // `written === 0`) and check-crawler-health calls a broken crawler healthy.
   // `counts.lastFetchOutcome` (issue #7897) is the run's own verdict on WHY it
   // ended up empty, when its parser can tell: `ok`, `anti_bot_block`,
-  // `selector_miss`, `filtered_empty`, `connection_error`, `exhausted_retry`
-  // or `feed_endpoint_unavailable`. `discovered`/`parsed` let the monitor
-  // INFER a cause by comparing counts; this reports one observed at the
-  // fetch/parse boundary, which is the only place an anti-bot block and a dead
+  // `selector_miss`, `filtered_empty`, `connection_error`, `exhausted_retry`,
+  // `robots_disallowed` or `feed_endpoint_unavailable`. `discovered`/`parsed`
+  // let the monitor INFER a cause by comparing counts; this reports one observed
+  // at the fetch/parse boundary, which is the only place an anti-bot block and a dead
   // selector are distinguishable at all. It rides the same `counts` object so
   // the exit-guard slice carries it too — the zero-match boundary is precisely
   // the run whose cause matters most. Parsers that don't set `.fetchOutcome`
@@ -1092,6 +1099,22 @@ export async function runStandardCrawlerPipeline(config) {
       return finishWithoutPublish({ kind: WORKDAY_COOLDOWN_ABORT_KIND });
     }
     counts.fetchReceipt = normalizeCrawlerFetchReceipt(err?.specFetchReceipt);
+    // A robots-disallowed source is a deterministic source-policy boundary,
+    // not a transient transport failure. The producer has already checked
+    // source policy without requesting the path; preserve the slice and carry
+    // the typed outcome so crawler-health can point to the required source
+    // contract instead of interpreting this as an empty feed.
+    if (err?.fetchOutcome === 'robots_disallowed') {
+      counts.discovered = 0;
+      counts.parsed = 0;
+      counts.lastFetchOutcome = 'robots_disallowed';
+      counts.abortKind = 'robots-disallowed';
+      console.warn(
+        `\n⚠️ ${companyLabel}: configured listing path is disallowed by robots; no request made. `
+        + 'Keeping the existing slice until an authorized source contract is available.',
+      );
+      return finishWithoutPublish({ kind: 'robots-disallowed' });
+    }
     // Connection-level fetch failure = the runner's datacenter egress could not
     // reach an otherwise-healthy source (transient IP-reputation / egress block,
     // ~1-3% of fetches per wave; sites return 200 from a clean IP). This is
@@ -1715,6 +1738,7 @@ export async function runStandardCrawlerPipeline(config) {
     sourceBodyFailureCount: counts.sourceBodyFailures.length,
     sourceBodyFailures: counts.sourceBodyFailures,
     written: sliceJobs.length,
+    ...(fetchMetadata.locationExclusions?.count > 0 ? { locationExclusions: fetchMetadata.locationExclusions } : {}),
     ...detailDropSummaryFields(counts.detailDrop),
     ...flapSummaryFields(flap),
     ...(partialSnapshotValidated ? { snapshotCoverage: 'partial' } : {}),

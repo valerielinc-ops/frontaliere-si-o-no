@@ -9,39 +9,28 @@ import {
   buildSmnClinicDescriptionFields,
   suggestDirectoryLabels,
 } from '../scripts/lib/smn-clinic-job-parser.mjs';
-import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 import {
   matchesHopitalDeMoutierPosting,
 } from '../scripts/lib/hopital-de-moutier-job-parser.mjs';
 import {
   matchesKlinikSiloahPosting,
 } from '../scripts/lib/klinik-siloah-job-parser.mjs';
-import {
-  fetchSmartRecruitersDepartments,
-} from '../scripts/lib/ats-clients/smartrecruiters-client.mjs';
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
 /**
- * Since July 2026 the SMN clinic factory filters the SmartRecruiters
- * postings API (tenant SwissMedicalNetwork1) by ATS department label —
- * the legacy swissmedical.net `?clinic=XXX` HTML filter drifted to
- * Brands and silently returned zero tiles (issues #3857, #3859).
+ * Clinic matching consumes the hospital label on the official unfiltered
+ * Swiss Medical Network board card. It does not read ATS metadata.
  */
 
 function posting(overrides: Record<string, unknown> = {}) {
   return {
     id: '744000136408530',
-    name: 'Chef de clinique en Pédopsychiatrie',
-    releasedDate: '2026-07-08T08:31:20.127Z',
-    location: { city: 'Moutier', region: 'JU', country: 'ch', postalCode: '2740' },
-    department: { id: '5486128', label: 'Hôpital de Moutier' },
-    customField: [
-      { fieldLabel: 'Department', valueLabel: 'Hôpital de Moutier' },
-      { fieldLabel: 'Brands', valueLabel: "Réseau de l'Arc" },
-    ],
+    title: 'Chef de clinique en Pédopsychiatrie',
+    location: 'Moutier',
+    hospital: 'Hôpital de Moutier',
     ...overrides,
   };
 }
@@ -64,21 +53,19 @@ describe('normalizeClinicLabel', () => {
 });
 
 describe('extractPostingDepartmentLabels', () => {
-  it('collects structured department and Department custom field (deduped)', () => {
+  it('reads only the exact public hospital label', () => {
     expect(extractPostingDepartmentLabels(posting())).toEqual(['hopital de moutier']);
   });
 
-  it('keeps distinct labels from both sources', () => {
-    const labels = extractPostingDepartmentLabels(posting({
+  it('does not infer ownership from API-shaped department or brand fields', () => {
+    expect(extractPostingDepartmentLabels({
       department: { label: 'Privatklinik Siloah' },
       customField: [{ fieldLabel: 'Department', valueLabel: "Réseau de l'Arc" }],
-    }));
-    expect(labels).toContain('privatklinik siloah');
-    expect(labels).toContain('reseau de l arc');
+    })).toEqual([]);
   });
 
   it('ignores other custom fields and missing data', () => {
-    expect(extractPostingDepartmentLabels({ customField: [{ fieldLabel: 'Brands', valueLabel: 'X' }] })).toEqual([]);
+    expect(extractPostingDepartmentLabels({ hospital: '', customField: [{ fieldLabel: 'Brands', valueLabel: 'X' }] })).toEqual([]);
     expect(extractPostingDepartmentLabels({})).toEqual([]);
     expect(extractPostingDepartmentLabels(undefined as unknown as object)).toEqual([]);
   });
@@ -94,18 +81,17 @@ describe('createSmnClinicParser — matchesClinicPosting', () => {
     defaultPostalCode: '1206',
   });
 
-  it('matches by department label, diacritic/punctuation-insensitive', () => {
+  it('matches by public hospital label, diacritic/punctuation-insensitive', () => {
     expect(parser.matchesClinicPosting(posting({
-      department: { label: 'Clinique Generale Beaulieu' },
-      customField: [],
+      hospital: 'Clinique Generale Beaulieu',
     }))).toBe(true);
   });
 
-  it('matches via the Department custom field when structured department differs', () => {
+  it('ignores ATS metadata when the public hospital label differs', () => {
     expect(parser.matchesClinicPosting(posting({
-      department: { label: 'Something Else' },
+      hospital: 'Something Else',
       customField: [{ fieldLabel: 'Department', valueLabel: 'Clinique Générale-Beaulieu' }],
-    }))).toBe(true);
+    }))).toBe(false);
   });
 
   it('rejects other clinics and empty postings', () => {
@@ -115,9 +101,17 @@ describe('createSmnClinicParser — matchesClinicPosting', () => {
 
   it('does not match Brands custom field values', () => {
     expect(parser.matchesClinicPosting(posting({
-      department: { label: 'Other' },
+      hospital: 'Other',
       customField: [{ fieldLabel: 'Brands', valueLabel: 'Clinique Générale-Beaulieu' }],
     }))).toBe(false);
+  });
+
+  it('matches stored jobs only on exact normalized company key or company name', () => {
+    expect(parser.isCompanyJob({ companyKey: 'test-clinic', company: 'Clinique Générale-Beaulieu' })).toBe(true);
+    expect(parser.isCompanyJob({ company: 'Clinique Generale Beaulieu' })).toBe(true);
+    expect(parser.isCompanyJob({ company: 'Clinique Générale-Beaulieu Radiologie' })).toBe(false);
+    expect(parser.isCompanyJob({ companyKey: 'test-clinic-other', company: 'Clinique Générale-Beaulieu' })).toBe(false);
+    expect(parser.isCompanyJob({ companyKey: 'test-clinic', company: 'Privatklinik Siloah' })).toBe(false);
   });
 });
 
@@ -128,8 +122,7 @@ describe('Hôpital de Moutier clinic attribution (issue #3857)', () => {
 
   it("matches network department Réseau de l'Arc only in Moutier city", () => {
     const rdaMoutier = posting({
-      department: { label: "Réseau de l'Arc" },
-      customField: [{ fieldLabel: 'Department', valueLabel: "Réseau de l'Arc" }],
+      hospital: "Réseau de l'Arc",
     });
     expect(matchesHopitalDeMoutierPosting(rdaMoutier)).toBe(true);
   });
@@ -137,9 +130,8 @@ describe('Hôpital de Moutier clinic attribution (issue #3857)', () => {
   it("rejects Réseau de l'Arc postings in other cities (Saint-Imier, Biel, Bellelay)", () => {
     for (const city of ['Saint-Imier', 'Biel', 'Bellelay']) {
       const rdaElsewhere = posting({
-        department: { label: "Réseau de l'Arc" },
-        customField: [{ fieldLabel: 'Department', valueLabel: "Réseau de l'Arc" }],
-        location: { city, country: 'ch' },
+        hospital: "Réseau de l'Arc",
+        location: city,
       });
       expect(matchesHopitalDeMoutierPosting(rdaElsewhere)).toBe(false);
     }
@@ -147,8 +139,7 @@ describe('Hôpital de Moutier clinic attribution (issue #3857)', () => {
 
   it('rejects sister-clinic departments even in Moutier context', () => {
     expect(matchesHopitalDeMoutierPosting(posting({
-      department: { label: 'Medizinisches Zentrum Biel' },
-      customField: [{ fieldLabel: 'Department', valueLabel: 'Medizinisches Zentrum Biel' }],
+      hospital: 'Medizinisches Zentrum Biel',
     }))).toBe(false);
   });
 });
@@ -156,18 +147,16 @@ describe('Hôpital de Moutier clinic attribution (issue #3857)', () => {
 describe('Privatklinik Siloah clinic attribution (issue #3859)', () => {
   it('matches only its own department', () => {
     expect(matchesKlinikSiloahPosting(posting({
-      department: { label: 'Privatklinik Siloah' },
-      customField: [{ fieldLabel: 'Department', valueLabel: 'Privatklinik Siloah' }],
-      location: { city: 'Gümligen', country: 'ch' },
+      hospital: 'Privatklinik Siloah',
+      location: 'Gümligen',
     }))).toBe(true);
   });
 
   it('rejects the Siloah sister units (distinct departments)', () => {
     for (const label of ['Ärztezentrum Siloah Liebefeld', 'Ärztezentrum Siloah Murten']) {
       expect(matchesKlinikSiloahPosting(posting({
-        department: { label },
-        customField: [{ fieldLabel: 'Department', valueLabel: label }],
-        location: { city: 'Liebefeld', country: 'ch' },
+        hospital: label,
+        location: 'Liebefeld',
       }))).toBe(false);
     }
   });
@@ -318,154 +307,6 @@ describe('classifyZeroMatchRun (drift vs empty board, issue #7320)', () => {
   });
 });
 
-describe('fetchSmartRecruitersDepartments completeness', () => {
-  const jsonResponse = (body: unknown) => ({
-    ok: true,
-    status: 200,
-    statusText: 'OK',
-    json: async () => body,
-  });
-
-  it('counts archived and blank rows toward totalFound', async () => {
-    const fetchMock = vi.fn()
-      .mockResolvedValueOnce(jsonResponse({
-        totalFound: 4,
-        content: [
-          { id: 1, label: 'Active one' },
-          { id: 2, label: 'Archived one', archived: true },
-        ],
-      }))
-      .mockResolvedValueOnce(jsonResponse({
-        totalFound: 4,
-        content: [
-          { id: 3, label: '' },
-          { id: 4, label: 'Active two' },
-        ],
-      }));
-    vi.stubGlobal('fetch', fetchMock);
-
-    await expect(fetchSmartRecruitersDepartments('SwissMedicalNetwork1'))
-      .resolves.toEqual({
-        departments: [
-          { id: 1, label: 'Active one', archived: false },
-          { id: 4, label: 'Active two', archived: false },
-        ],
-        complete: true,
-      });
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-  });
-
-  it('declares a non-empty partial directory incomplete after an empty page', async () => {
-    const fetchMock = vi.fn()
-      .mockResolvedValueOnce(jsonResponse({
-        totalFound: 40,
-        content: Array.from({ length: 20 }, (_, index) => ({
-          id: index + 1,
-          label: `Department ${index + 1}`,
-        })),
-      }))
-      .mockResolvedValueOnce(jsonResponse({
-        error: 'degraded envelope',
-      }));
-    vi.stubGlobal('fetch', fetchMock);
-
-    const result = await fetchSmartRecruitersDepartments('SwissMedicalNetwork1');
-
-    expect(result.complete).toBe(false);
-    expect(result.departments).toHaveLength(20);
-    const directoryLabels = result.complete
-      ? new Set(result.departments.map(({ label }) => normalizeClinicLabel(label)))
-      : null;
-    expect(classifyZeroMatchRun({
-      targets: ['clinic missing from partial directory'],
-      seenLabels: new Set(['motionlab']),
-      directoryLabels,
-    })).toBe('unverified');
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-  });
-});
-
-describe('createSmnClinicParser zero-match evidence', () => {
-  const jsonResponse = (body: unknown) => ({
-    ok: true,
-    status: 200,
-    statusText: 'OK',
-    json: async () => body,
-  });
-
-  it('still checks the directory when a city-scoped label appears outside home city', async () => {
-    const fetchMock = vi.fn()
-      .mockResolvedValueOnce(jsonResponse({
-        totalFound: 1,
-        content: [posting({
-          department: { label: "Réseau de l'Arc" },
-          customField: [{ fieldLabel: 'Department', valueLabel: "Réseau de l'Arc" }],
-          location: { city: 'Saint-Imier', country: 'ch' },
-        })],
-      }))
-      .mockResolvedValueOnce(jsonResponse({
-        totalFound: 1,
-        content: [{ id: 'renamed', label: 'Centre médical Moutier' }],
-      }));
-    vi.stubGlobal('fetch', fetchMock);
-
-    const parser = createSmnClinicParser({
-      companyKey: 'hopital-de-moutier',
-      companyName: 'Hôpital de Moutier',
-      clinicCode: 'MOU',
-      companyDomain: 'swissmedical.net',
-      defaultCanton: 'JU',
-      defaultCity: 'Moutier',
-      defaultPostalCode: '2740',
-      cityScopedDepartmentLabels: ["Réseau de l'Arc"],
-    });
-
-    const result = await parser.fetchAllJobs();
-
-    expect(result.jobs).toEqual([]);
-    expect(result.fetchOutcome).toBe('selector_miss');
-    expect(isAuthoritativeEmptySnapshot(result.jobs)).toBe(false);
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-  });
-
-  it('stamps a proven zero when the complete directory keeps the clinic department active', async () => {
-    const fetchMock = vi.fn()
-      .mockResolvedValueOnce(jsonResponse({
-        totalFound: 1,
-        content: [posting({
-          department: { label: 'Réseau de l’Arc' },
-          customField: [{ fieldLabel: 'Department', valueLabel: 'Réseau de l’Arc' }],
-          location: { city: 'Genève', country: 'ch' },
-        })],
-      }))
-      .mockResolvedValueOnce(jsonResponse({
-        totalFound: 1,
-        content: [{ id: 'cdf', label: 'Clinique Générale Ste-Anne', archived: false }],
-      }));
-    vi.stubGlobal('fetch', fetchMock);
-
-    const parser = createSmnClinicParser({
-      companyKey: 'clinique-generale-ste-anne',
-      companyName: 'Clinique Générale Ste-Anne',
-      clinicCode: 'CDF',
-      companyDomain: 'swissmedical.net',
-      defaultCanton: 'FR',
-      defaultCity: 'Fribourg',
-      defaultPostalCode: '1700',
-      defaultSourceLang: 'fr',
-      lang: 'fr',
-    });
-
-    const result = await parser.fetchAllJobs();
-
-    expect(result.jobs).toEqual([]);
-    expect(isAuthoritativeEmptySnapshot(result.jobs)).toBe(true);
-    expect(result.jobs.authoritativeEmptyEvidence).toContain('complete department directory');
-    expect(result.fetchOutcome).toBe('ok');
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-  });
-});
-
 describe('suggestDirectoryLabels', () => {
   const directory = [
     { label: 'Centre Médical Montchoisi' },
@@ -533,7 +374,7 @@ describe('buildSmnClinicFetchResult (metadata survives array transforms, issue #
 describe('buildSmnClinicDescriptionFields (the posting text, never a substitute paragraph)', () => {
   it('keeps a short real posting instead of replacing it (the factory used to require 30 words)', () => {
     const fields = buildSmnClinicDescriptionFields(
-      posting({ jobAd: { sections: { jobDescription: { text: '<p>Nous recherchons un chef de clinique en pédopsychiatrie pour notre service ambulatoire.</p>' } } } }),
+      posting({ description: 'Nous recherchons un chef de clinique en pédopsychiatrie pour notre service ambulatoire.' }),
       { title: 'Chef de clinique en Pédopsychiatrie', defaultSourceLang: 'fr' },
     );
     expect(fields.description).toBe('Nous recherchons un chef de clinique en pédopsychiatrie pour notre service ambulatoire.');
@@ -545,22 +386,5 @@ describe('buildSmnClinicDescriptionFields (the posting text, never a substitute 
     const fields = buildSmnClinicDescriptionFields(posting(), { title: 'Chef de clinique en Pédopsychiatrie', defaultSourceLang: 'fr' });
     expect(fields.description).toBe('');
     expect(JSON.stringify(fields)).not.toMatch(/Poste ouvert|Offene Stelle|Posizione aperta|premier groupe hospitalier/);
-  });
-});
-
-
-describe('SMN clinic publication evidence', () => {
-  it('uses raw public releasedDate, never normalized creation time or crawl time', async () => {
-    const publication = new Date(Date.now() - 5 * 86400000).toISOString();
-    const future = new Date(Date.now() + 86400000).toISOString();
-    const parser = createSmnClinicParser({ companyKey: 'test-clinic', companyName: 'Hôpital de Moutier', clinicCode: 'MOU', defaultCanton: 'JU', defaultCity: 'Moutier', defaultPostalCode: '2740' });
-    for (const releasedDate of [publication, '', 'invalid', future]) {
-      const raw = posting({ releasedDate, createdOn: publication, jobAd: { sections: { jobDescription: { text: '<p>Source vacancy description.</p>' } } } });
-      vi.stubGlobal('fetch', vi.fn(async (url) => new Response(JSON.stringify(String(url).includes('/postings?') ? { totalFound: 1, content: [raw] } : raw), { headers: { 'content-type': 'application/json' } })));
-      const result = await parser.fetchAllJobs();
-      expect(result.jobs[0]).toMatchObject(releasedDate === publication
-        ? { datePosted: publication, postedDate: publication, postingDateSource: 'reported' }
-        : { datePosted: '', postedDate: '', postingDateSource: 'unknown' });
-    }
   });
 });

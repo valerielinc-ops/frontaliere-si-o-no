@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T11:06:26.777Z",
+  "updatedAt": "2026-12-20T11:16:23.315Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -2081,167 +2081,6 @@
         "jobUrl": "https://jobs.lever.co/anybotics/b8d4bf79-20ea-44b0-84e2-cd644dc8e58a",
         "checkedAt": "2026-12-17T18:21:03.228Z",
         "stage": "Industrialization / Electronics Test Engineer",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn URL",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Other website",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Nationality",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Afghanistan",
-              "Albania",
-              "Algeria",
-              "Andorra",
-              "Angola",
-              "Antigua and Barbuda",
-              "Argentina",
-              "Armenia",
-              "Australia",
-              "Austria",
-              "Azerbaijan",
-              "Bahamas",
-              "Bahrain",
-              "Bangladesh",
-              "Barbados",
-              "Belarus",
-              "Belgium",
-              "Belize",
-              "Benin",
-              "Bhutan",
-              "Bolivia",
-              "Bosnia and Herzegovina",
-              "Botswana",
-              "Brazil",
-              "Brunei",
-              "Bulgaria",
-              "Burkina Faso",
-              "Burundi",
-              "Cabo Verde",
-              "Cambodia",
-              "Cameroon",
-              "Canada",
-              "Central African Republic",
-              "Chad",
-              "Chile",
-              "China",
-              "Colombia",
-              "Comoros",
-              "Congo (Congo-Brazzaville)"
-            ]
-          },
-          {
-            "label": "Work Permit",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "No Permit",
-              "B",
-              "C",
-              "L",
-              "Swiss Citizen"
-            ]
-          },
-          {
-            "label": "When are you able to start?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Upload Letter of Motivation",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Upload Reference Letters",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Upload Grade Transcript",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Other Uploads",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Yes, ANYbotics can contact me about future job opportunities for up to 2 years",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
-    "lever:anybotics-472a1d92eda0:73edb82b8963": {
-      "provider": "lever",
-      "jobId": "anybotics-472a1d92eda0",
-      "jobSlug": "solution-architetto-power-utilities-anybotics-zurich",
-      "jobUrl": "https://jobs.lever.co/anybotics/d5ae4dd1-c48d-41da-ba50-60ce3b44ceb0",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.lever.co/anybotics/d5ae4dd1-c48d-41da-ba50-60ce3b44ceb0/apply",
-        "jobUrl": "https://jobs.lever.co/anybotics/d5ae4dd1-c48d-41da-ba50-60ce3b44ceb0",
-        "checkedAt": "2026-12-17T18:20:58.741Z",
-        "stage": "Solution Architect - Power & Utilities",
         "fields": [
           {
             "label": "Resume/CV",
@@ -20264,8 +20103,8 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.eu.lever.co/engelvoelkers/240930ab-8370-4948-a7a8-7f560c687f1e/apply",
         "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/240930ab-8370-4948-a7a8-7f560c687f1e/apply",
-        "checkedAt": "2026-11-18T14:38:42.943Z",
-        "stage": "Immobilienberater:In (m/w/d) 100% - Liestal",
+        "checkedAt": "2026-12-20T11:16:17.101Z",
+        "stage": "Immobilienberater:In (m/w/d) 100% | Liestal",
         "fields": [
           {
             "label": "Resume/CV",
@@ -23604,7 +23443,7 @@
         "provider": "workable",
         "sourceUrl": "https://apply.workable.com/sophia-genetics/j/D2178F935F/",
         "jobUrl": "https://apply.workable.com/sophia-genetics/j/D2178F935F/",
-        "checkedAt": "2026-11-19T14:46:03.514Z",
+        "checkedAt": "2026-12-20T11:16:07.917Z",
         "stage": "",
         "fields": [
           {
@@ -23777,167 +23616,6 @@
         ]
       }
     },
-    "lever:anybotics-29b6d719d330:8a066c2e374b": {
-      "provider": "lever",
-      "jobId": "anybotics-29b6d719d330",
-      "jobSlug": "senior-industrialization-engineer-anybotics-ch",
-      "jobUrl": "https://jobs.lever.co/anybotics/9cf13987-8abc-4678-a0f0-c524dcf08c3e",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.lever.co/anybotics/9cf13987-8abc-4678-a0f0-c524dcf08c3e/apply",
-        "jobUrl": "https://jobs.lever.co/anybotics/9cf13987-8abc-4678-a0f0-c524dcf08c3e",
-        "checkedAt": "2026-11-19T14:46:03.539Z",
-        "stage": "Senior Industrialization Engineer",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn URL",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Other website",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Nationality",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Afghanistan",
-              "Albania",
-              "Algeria",
-              "Andorra",
-              "Angola",
-              "Antigua and Barbuda",
-              "Argentina",
-              "Armenia",
-              "Australia",
-              "Austria",
-              "Azerbaijan",
-              "Bahamas",
-              "Bahrain",
-              "Bangladesh",
-              "Barbados",
-              "Belarus",
-              "Belgium",
-              "Belize",
-              "Benin",
-              "Bhutan",
-              "Bolivia",
-              "Bosnia and Herzegovina",
-              "Botswana",
-              "Brazil",
-              "Brunei",
-              "Bulgaria",
-              "Burkina Faso",
-              "Burundi",
-              "Cabo Verde",
-              "Cambodia",
-              "Cameroon",
-              "Canada",
-              "Central African Republic",
-              "Chad",
-              "Chile",
-              "China",
-              "Colombia",
-              "Comoros",
-              "Congo (Congo-Brazzaville)"
-            ]
-          },
-          {
-            "label": "Work Permit",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "No Permit",
-              "B",
-              "C",
-              "L",
-              "Swiss Citizen"
-            ]
-          },
-          {
-            "label": "When are you able to start?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Upload Letter of Motivation",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Upload Reference Letters",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Upload Grade Transcript",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Other Uploads",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Yes, ANYbotics can contact me about future job opportunities for up to 2 years",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
     "lever:sonarsource-e0df4cbca93e:ebcc9d1b7a38": {
       "provider": "lever",
       "jobId": "sonarsource-e0df4cbca93e",
@@ -23947,7 +23625,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/sonarsource/a0535931-bce3-4159-b43d-15ca3eb4d17f/apply",
         "jobUrl": "https://jobs.lever.co/sonarsource/a0535931-bce3-4159-b43d-15ca3eb4d17f",
-        "checkedAt": "2026-11-19T14:46:06.256Z",
+        "checkedAt": "2026-12-20T11:16:07.942Z",
         "stage": "Research Engineer",
         "fields": [
           {
@@ -24109,7 +23787,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/tsmg/f1d09940-046d-48c4-ba66-c4db0b91f4af/apply",
         "jobUrl": "https://jobs.lever.co/tsmg/f1d09940-046d-48c4-ba66-c4db0b91f4af/apply",
-        "checkedAt": "2026-11-19T14:46:08.181Z",
+        "checkedAt": "2026-12-20T11:16:12.999Z",
         "stage": "Depot Specialist (Robotaxi Fleet Operations) / Depotmitarbeiter autonome Fahrzeuge",
         "fields": [
           {
@@ -24337,7 +24015,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/tsmg/64fe4432-c141-44cc-9f6e-344608a44ad4/apply",
         "jobUrl": "https://jobs.lever.co/tsmg/64fe4432-c141-44cc-9f6e-344608a44ad4/apply",
-        "checkedAt": "2026-11-19T14:46:06.263Z",
+        "checkedAt": "2026-12-20T11:16:10.822Z",
         "stage": "Senior Teleoperations Lead",
         "fields": [
           {
@@ -24451,7 +24129,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/tsmg/c23075ac-37a6-4782-aee5-2af3d39c51c7/apply",
         "jobUrl": "https://jobs.lever.co/tsmg/c23075ac-37a6-4782-aee5-2af3d39c51c7/apply",
-        "checkedAt": "2026-11-19T14:46:11.901Z",
+        "checkedAt": "2026-12-20T11:16:15.047Z",
         "stage": "Driver / Data Collector in Chalais, Switzerland",
         "fields": [
           {
@@ -27535,130 +27213,6 @@
             "required": true,
             "kind": "question",
             "section": "Details"
-          }
-        ]
-      }
-    },
-    "recruitee:climeworks-d84bc9ab4a81:5675bb7173c3": {
-      "provider": "recruitee",
-      "jobId": "climeworks-d84bc9ab4a81",
-      "jobSlug": "payroll-specialist-100-climeworks-zurich",
-      "jobUrl": "https://climeworks.recruitee.com/o/payroll-specialist-100",
-      "snapshot": {
-        "provider": "recruitee",
-        "sourceUrl": "https://climeworks.recruitee.com/o/payroll-specialist-100",
-        "jobUrl": "https://climeworks.recruitee.com/o/payroll-specialist-100",
-        "checkedAt": "2026-12-03T05:39:54.064Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Cover letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "We’re very keen to learn more about your motivation. Why would you like to join Climeworks and what sparked your interest to apply for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Why do you think you are a good fit for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "As of when are you available / What is your notice period?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What would be your salary expectations for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "In which time zone is your place of residence located? (UTC+-?) In case we are looking for an interview date, this information will make our planning process easier.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Degrees and Certificates",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Further documents (cover letter, work certificates, etc.)",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Citizens of EU and EFTA states are granted easier access to a Swiss work permit. Are you a) citizen of an EU / EFTA country or b) do you already have a Swiss work permit?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "If you answered the previous question with \"b\" and already have a Swiss work permit, we kindly ask you to attach a copy.",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Through which channel did you first learn about our job opportunity?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Company website (climeworks.com)",
-              "LinkedIn",
-              "Google",
-              "Indeed",
-              "Jobs.ch",
-              "Jobscout",
-              "Stepstone",
-              "Job fair or similar",
-              "Referral",
-              "Your network",
-              "Other"
-            ]
-          },
-          {
-            "label": "I confirm to have read the Privacy Notice.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "consent"
           }
         ]
       }
@@ -35163,166 +34717,6 @@
         ]
       }
     },
-    "lever:anybotics-d7c16e9a2b40:3ea9d2a819ff": {
-      "provider": "lever",
-      "jobId": "anybotics-d7c16e9a2b40",
-      "jobSlug": "technical-product-manager-industrial-ai-anybotics-ch",
-      "jobUrl": "https://jobs.lever.co/anybotics/b9d79106-1af6-4ab0-9658-7343c3e21072",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.lever.co/anybotics/b9d79106-1af6-4ab0-9658-7343c3e21072/apply",
-        "jobUrl": "https://jobs.lever.co/anybotics/b9d79106-1af6-4ab0-9658-7343c3e21072",
-        "checkedAt": "2026-12-18T02:12:27.176Z",
-        "stage": "Technical Product Manager – Industrial AI",
-        "fields": [
-          {
-            "label": "Which location are you applying for?",
-            "type": "select",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Zurich",
-              "Barcelona, Catalonia"
-            ]
-          },
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn URL",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Other website",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Yes, ANYbotics can contact me about future job opportunities for up to 2 years",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
-    "lever:anybotics-f4b9f2228800:afea4fed696f": {
-      "provider": "lever",
-      "jobId": "anybotics-f4b9f2228800",
-      "jobSlug": "technical-product-manager-workflow-integration-anybotics-ch",
-      "jobUrl": "https://jobs.lever.co/anybotics/c5f50297-bf3c-423a-b2f8-f22a65f1e7f2",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.lever.co/anybotics/c5f50297-bf3c-423a-b2f8-f22a65f1e7f2/apply",
-        "jobUrl": "https://jobs.lever.co/anybotics/c5f50297-bf3c-423a-b2f8-f22a65f1e7f2",
-        "checkedAt": "2026-12-18T02:12:28.808Z",
-        "stage": "Technical Product Manager - Workflow Integration",
-        "fields": [
-          {
-            "label": "Which location are you applying for?",
-            "type": "select",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Zurich",
-              "Barcelona, Catalonia"
-            ]
-          },
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn URL",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Other website",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Yes, ANYbotics can contact me about future job opportunities for up to 2 years",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
     "recruitee:climeworks-47b3e9a35b28:eac8c3e51e04": {
       "provider": "recruitee",
       "jobId": "climeworks-47b3e9a35b28",
@@ -38897,6 +38291,180 @@
           }
         ]
       }
+    },
+    "lever:energy-vault-74c8bc093e0073eb:74c8bc093e00": {
+      "provider": "lever",
+      "jobId": "energy-vault-74c8bc093e0073eb",
+      "jobSlug": "project-engineer-bess-energy-vault-lugano",
+      "jobUrl": "https://jobs.lever.co/EnergyVault/f218122f-1146-4ce9-b240-2b24760dbc20",
+      "snapshot": {
+        "provider": "lever",
+        "sourceUrl": "https://jobs.lever.co/EnergyVault/f218122f-1146-4ce9-b240-2b24760dbc20/apply",
+        "jobUrl": "https://jobs.lever.co/EnergyVault/f218122f-1146-4ce9-b240-2b24760dbc20",
+        "checkedAt": "2026-12-20T11:16:07.940Z",
+        "stage": "Project Engineer BESS",
+        "fields": [
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Current location",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Current company",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Twitter URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "GitHub URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Portfolio URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Other website",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "By applying for this position, your data will be processed according to applicable data privacy laws. Energy Vault's Privacy Policy",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "lever:energy-vault-681962a21b6a9332:681962a21b6a": {
+      "provider": "lever",
+      "jobId": "energy-vault-681962a21b6a9332",
+      "jobSlug": "project-manager-sistemi-di-accumulo-a-batteria-energy-vault-switzerland-remote",
+      "jobUrl": "https://jobs.lever.co/EnergyVault/c9ddb64a-da54-4fc0-a9ac-c33f8815bb1f",
+      "snapshot": {
+        "provider": "lever",
+        "sourceUrl": "https://jobs.lever.co/EnergyVault/c9ddb64a-da54-4fc0-a9ac-c33f8815bb1f/apply",
+        "jobUrl": "https://jobs.lever.co/EnergyVault/c9ddb64a-da54-4fc0-a9ac-c33f8815bb1f",
+        "checkedAt": "2026-12-20T11:16:07.939Z",
+        "stage": "Projektmanager Batteriespeichersysteme",
+        "fields": [
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Current location",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Current company",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Twitter URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "GitHub URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Portfolio URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Other website",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "By applying for this position, your data will be processed according to applicable data privacy laws. Energy Vault's Privacy Policy",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          }
+        ]
+      }
     }
   },
   "attempts": {
@@ -39122,14 +38690,6 @@
       "nextAttemptAt": "2027-01-16T18:21:04.452Z",
       "attemptCount": 2,
       "outcome": "empty"
-    },
-    "lever:anybotics-472a1d92eda0:73edb82b8963": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.lever.co/anybotics/d5ae4dd1-c48d-41da-ba50-60ce3b44ceb0",
-      "attemptedAt": "2026-12-17T18:20:58.741Z",
-      "nextAttemptAt": "2027-01-16T18:21:00.929Z",
-      "attemptCount": 2,
-      "outcome": "captured"
     },
     "workable:guess-europe-b99d2f27b054:9d00992b0e78": {
       "provider": "workable",
@@ -39382,10 +38942,10 @@
     "lever:engel-voelkers-dc86f06ac0d9:2a1e342a8adf": {
       "provider": "lever",
       "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/240930ab-8370-4948-a7a8-7f560c687f1e/apply",
-      "attemptedAt": "2026-12-19T11:05:34.658Z",
-      "nextAttemptAt": "2026-12-20T11:05:39.897Z",
-      "attemptCount": 3,
-      "outcome": "error"
+      "attemptedAt": "2026-12-20T11:16:17.101Z",
+      "nextAttemptAt": "2027-01-19T11:16:23.312Z",
+      "attemptCount": 4,
+      "outcome": "captured"
     },
     "lever:engel-voelkers-b138e8e2c828:3fb7648b8349": {
       "provider": "lever",
@@ -39942,9 +39502,9 @@
     "lever:tsmg-654c035d4a0e:a5c3095140f3": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/c23075ac-37a6-4782-aee5-2af3d39c51c7/apply",
-      "attemptedAt": "2026-11-19T14:46:11.901Z",
-      "nextAttemptAt": "2026-12-19T14:46:17.706Z",
-      "attemptCount": 3,
+      "attemptedAt": "2026-12-20T11:16:15.047Z",
+      "nextAttemptAt": "2027-01-19T11:16:21.158Z",
+      "attemptCount": 4,
       "outcome": "captured"
     },
     "lever:tsmg-6a04dffef213:a9be05e5816d": {
@@ -40486,9 +40046,9 @@
     "lever:tsmg-c8a8c7b3131c:3a7f072ed670": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/64fe4432-c141-44cc-9f6e-344608a44ad4/apply",
-      "attemptedAt": "2026-11-19T14:46:06.263Z",
-      "nextAttemptAt": "2026-12-19T14:46:15.907Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-12-20T11:16:10.822Z",
+      "nextAttemptAt": "2027-01-19T11:16:19.117Z",
+      "attemptCount": 3,
       "outcome": "captured"
     },
     "lever:tsmg-e21223e81cc5:8ce64985db3f": {
@@ -40526,10 +40086,10 @@
     "lever:tsmg-e684d37e5366:87adeb953f2f": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/8a5a86c7-5d55-4cec-a437-3274d386bc3a/apply",
-      "attemptedAt": "2026-11-19T14:46:10.012Z",
-      "nextAttemptAt": "2026-12-19T14:46:13.770Z",
-      "attemptCount": 2,
-      "outcome": "captured"
+      "attemptedAt": "2026-12-20T11:16:15.042Z",
+      "nextAttemptAt": "2026-12-21T11:16:19.119Z",
+      "attemptCount": 3,
+      "outcome": "error"
     },
     "lever:tsmg-e6915a873efe:2eda2b8040c5": {
       "provider": "lever",
@@ -40590,9 +40150,9 @@
     "lever:tsmg-d0b4c202d05f:32271af075e9": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/f1d09940-046d-48c4-ba66-c4db0b91f4af/apply",
-      "attemptedAt": "2026-11-19T14:46:08.181Z",
-      "nextAttemptAt": "2026-12-19T14:46:11.901Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-12-20T11:16:12.999Z",
+      "nextAttemptAt": "2027-01-19T11:16:17.101Z",
+      "attemptCount": 3,
       "outcome": "captured"
     },
     "lever:tsmg-fe5319561a8a:daf57f5bd3af": {
@@ -40622,25 +40182,17 @@
     "workable:sophia-genetics-2fdf182c1cc8:6ad4ab2e599a": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/sophia-genetics/j/D2178F935F",
-      "attemptedAt": "2026-11-19T14:46:03.514Z",
-      "nextAttemptAt": "2026-12-19T14:46:06.263Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
-    "lever:anybotics-29b6d719d330:8a066c2e374b": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.lever.co/anybotics/9cf13987-8abc-4678-a0f0-c524dcf08c3e",
-      "attemptedAt": "2026-11-19T14:46:03.539Z",
-      "nextAttemptAt": "2026-12-19T14:46:08.181Z",
-      "attemptCount": 1,
+      "attemptedAt": "2026-12-20T11:16:07.917Z",
+      "nextAttemptAt": "2027-01-19T11:16:15.047Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "lever:sonarsource-e0df4cbca93e:ebcc9d1b7a38": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/sonarsource/a0535931-bce3-4159-b43d-15ca3eb4d17f",
-      "attemptedAt": "2026-11-19T14:46:06.256Z",
-      "nextAttemptAt": "2026-12-19T14:46:10.011Z",
-      "attemptCount": 1,
+      "attemptedAt": "2026-12-20T11:16:07.942Z",
+      "nextAttemptAt": "2027-01-19T11:16:12.999Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "lever:engel-voelkers-746d369d82ae:9a9f1b6f5291": {
@@ -40840,14 +40392,6 @@
       "jobUrl": "https://apply.workable.com/debiopharm/j/C796856137",
       "attemptedAt": "2026-12-03T05:39:51.085Z",
       "nextAttemptAt": "2027-01-02T05:39:51.337Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
-    "recruitee:climeworks-d84bc9ab4a81:5675bb7173c3": {
-      "provider": "recruitee",
-      "jobUrl": "https://climeworks.recruitee.com/o/payroll-specialist-100",
-      "attemptedAt": "2026-12-03T05:39:54.064Z",
-      "nextAttemptAt": "2027-01-02T05:39:54.074Z",
       "attemptCount": 1,
       "outcome": "captured"
     },
@@ -41395,22 +40939,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "lever:anybotics-d7c16e9a2b40:3ea9d2a819ff": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.lever.co/anybotics/b9d79106-1af6-4ab0-9658-7343c3e21072",
-      "attemptedAt": "2026-12-18T02:12:27.176Z",
-      "nextAttemptAt": "2027-01-17T02:12:29.879Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
-    "lever:anybotics-f4b9f2228800:afea4fed696f": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.lever.co/anybotics/c5f50297-bf3c-423a-b2f8-f22a65f1e7f2",
-      "attemptedAt": "2026-12-18T02:12:28.808Z",
-      "nextAttemptAt": "2027-01-17T02:12:30.797Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
     "lever:sonarsource-cc43024835c3:3ee1c0e340ec": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/sonarsource/9b2baf03-3694-4c12-a240-4fa2af08376d",
@@ -41648,6 +41176,22 @@
       "jobUrl": "https://careers.mkspamp.com/jobs/8893060-intern-sales-6-to-9-months",
       "attemptedAt": "2026-12-19T11:05:05.609Z",
       "nextAttemptAt": "2027-01-18T11:05:07.407Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "lever:energy-vault-74c8bc093e0073eb:74c8bc093e00": {
+      "provider": "lever",
+      "jobUrl": "https://jobs.lever.co/EnergyVault/f218122f-1146-4ce9-b240-2b24760dbc20",
+      "attemptedAt": "2026-12-20T11:16:07.940Z",
+      "nextAttemptAt": "2027-01-19T11:16:10.822Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "lever:energy-vault-681962a21b6a9332:681962a21b6a": {
+      "provider": "lever",
+      "jobUrl": "https://jobs.lever.co/EnergyVault/c9ddb64a-da54-4fc0-a9ac-c33f8815bb1f",
+      "attemptedAt": "2026-12-20T11:16:07.939Z",
+      "nextAttemptAt": "2027-01-19T11:16:15.042Z",
       "attemptCount": 1,
       "outcome": "captured"
     }

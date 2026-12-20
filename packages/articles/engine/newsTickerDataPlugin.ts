@@ -202,8 +202,9 @@ export function generateNewsTickerModule(
   fs: typeof import('node:fs'),
   np: typeof import('node:path'),
   rootDir: string,
+  publishedOverride?: GeneratedTickerArticle[] | null,
 ): string {
-  const published = readPublishedTicker(fs, np, rootDir);
+  const published = publishedOverride ?? readPublishedTicker(fs, np, rootDir);
   const articles = published ?? computeTickerArticles(fs, np, rootDir);
   if (articles.length === 0) {
     // Fail loud at build time: an empty ticker payload means the article
@@ -225,13 +226,18 @@ export function generateNewsTickerModule(
   ].join('\n');
 }
 
-export function newsTickerDataPlugin(rootDir: string): Plugin {
+export function newsTickerDataPlugin(
+  rootDir: string,
+  fetchPublishedTicker?: () => Promise<GeneratedTickerArticle[] | null>,
+): Plugin {
   let targetPath: string | null = null;
+  let publishedTicker: Promise<GeneratedTickerArticle[] | null> | undefined;
   return {
     name: 'news-ticker-data',
     // No `apply` restriction: NewsFeed needs the payload in dev serve,
     // FAST_BUILD and full builds alike.
-    async configResolved() {
+    async configResolved(config) {
+      publishedTicker = config.command === 'build' ? fetchPublishedTicker?.() : undefined;
       const np = await import('node:path');
       targetPath = np.resolve(rootDir, TICKER_MODULE_REL).replace(/\\/g, '/');
     },
@@ -241,7 +247,7 @@ export function newsTickerDataPlugin(rootDir: string): Plugin {
       if (cleanId !== targetPath) return null;
       const fs = await import('node:fs');
       const np = await import('node:path');
-      return generateNewsTickerModule(fs, np, rootDir);
+      return generateNewsTickerModule(fs, np, rootDir, await publishedTicker);
     },
   };
 }

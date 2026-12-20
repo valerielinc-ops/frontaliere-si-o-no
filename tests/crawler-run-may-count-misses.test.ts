@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  abortKindForFetchOutcome,
   CRAWLER_FETCH_FAILURE_OUTCOMES,
   CRAWLER_FETCH_OUTCOMES,
   runMayCountMisses,
@@ -7,6 +8,10 @@ import {
 import { CRAWLER_GRACE_PERIOD_MAX_MISSES } from '../scripts/lib/crawler-grace-policy.mjs';
 
 describe('runMayCountMisses', () => {
+  it('maps a robots-disallowed source outcome to its deterministic fetch-boundary abort', () => {
+    expect(abortKindForFetchOutcome('robots_disallowed')).toBe('robots-disallowed');
+  });
+
   it('counts a successful crawl that listed jobs', () => {
     expect(runMayCountMisses({ observedCount: 12 })).toBe(true);
     expect(runMayCountMisses({ observedCount: 1, fetchOutcome: 'ok', fetchFailureCount: 0 })).toBe(true);
@@ -19,6 +24,16 @@ describe('runMayCountMisses', () => {
     expect(runMayCountMisses({})).toBe(false);
     expect(runMayCountMisses({ observedCount: Number.NaN })).toBe(false);
     expect(runMayCountMisses({ observedCount: -3 })).toBe(false);
+  });
+
+  it('counts a complete source-proven zero under the existing miss grace', () => {
+    expect(runMayCountMisses({ observedCount: 0, sourceProvenEmptySnapshot: true })).toBe(true);
+    expect(runMayCountMisses({
+      observedCount: 0,
+      sourceProvenEmptySnapshot: true,
+      fetchOutcome: 'exhausted_retry',
+    })).toBe(false);
+    expect(runMayCountMisses({ observedCount: 1, sourceProvenEmptySnapshot: true })).toBe(true);
   });
 
   it.each([...CRAWLER_FETCH_FAILURE_OUTCOMES])('never counts a run that reports %s', (fetchOutcome) => {

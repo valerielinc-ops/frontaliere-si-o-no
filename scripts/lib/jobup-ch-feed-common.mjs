@@ -29,6 +29,7 @@
  *   - Pôle Santé Pays-d'Enhaut, Château-d'Oex (key `hpe`)
  *   - Étab. Hospitaliers Nord Vaudois, Yverdon (key `ehnv`)
  */
+import { settleVacancyLocations, VacancyLocationError } from './vacancy-location-exclusion.mjs';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
@@ -625,7 +626,7 @@ export function createJobupChFeedParser(config) {
 
     if (!items.length) return [];
 
-    const jobs = [];
+    const settled = [];
     const seenLinks = new Set();
     let detailHits = 0;
     // A feed row whose `lieu` the source itself places outside the configured
@@ -675,16 +676,14 @@ export function createJobupChFeedParser(config) {
       const canton = geography?.canton || '';
       quarantine.observe();
       if (!location || !canton) {
-        // Only a `lieu` the source itself places outside Switzerland is an
-        // exclusion of THAT row (quarantine, publish the siblings). A missing,
-        // unparsed or ambiguous `lieu` — 'Suisse romande', a multi-canton
-        // homonym, an unsupported postal prefix — is the run failing to place
-        // a row nobody ruled out, so the batch stays atomic (#7459 review).
-        if (!decision.explicitlyForeign) {
-          console.log(`     ⚠ source location unresolved for ${link}: lieu '${rawLieu || '(empty)'}' could not be placed`);
-          return [];
+        if (decision.explicitlyForeign) {
+          quarantine.reject(link, 'source location rejected: source places this row outside Switzerland');
+          settled.push({ status: 'fulfilled', value: null });
+        } else {
+          const vacancyId = createHash('sha1').update(link).digest('hex').slice(0, 12);
+          const code = rawLieu ? 'unverifiable' : 'missing';
+          settled.push({ status: 'rejected', reason: new VacancyLocationError(vacancyId, code) });
         }
-        quarantine.reject(link, 'source location rejected: source places this row outside Switzerland');
         continue;
       }
       const postalCode = lieu.postal;
@@ -696,6 +695,7 @@ export function createJobupChFeedParser(config) {
       } catch (err) {
         if (!isJobupDetailNotFoundError(err)) throw err;
         quarantine.reject(link, 'JobUp detail page returned its official not-found page');
+        settled.push({ status: 'fulfilled', value: null });
         continue;
       }
       const detailDescription = typeof detail === 'string' ? detail : detail.description;
@@ -715,7 +715,7 @@ export function createJobupChFeedParser(config) {
         ? sourcePostingDateFields(typeof detail === 'object' ? detail.rawPostedDate : '')
         : sourcePostingDateFields('');
 
-      jobs.push({
+      const job = {
         id: `${companyKey}-${urlHash}`,
         slug: jobSlug,
         slugByLocale: { [sourceLang]: jobSlug },
@@ -757,11 +757,17 @@ export function createJobupChFeedParser(config) {
         applyUrl: link,
         requirements: [],
         requirementsByLocale: { [sourceLang]: [] },
-      });
+      };
+      settled.push({ status: 'fulfilled', value: job });
     }
 
+    if (!settled.length) return [];
+    const { values, locationExclusions } = settleVacancyLocations(companyKey, settled);
+    const jobs = values.filter(Boolean);
     console.log(`\n📋 Total ${companyName} jobs discovered: ${jobs.length} (${detailHits}/${items.length} with rich detail content)`);
-    return quarantine.settle(jobs);
+    const publishable = quarantine.settle(jobs);
+    if (publishable.length && locationExclusions.count) publishable.locationExclusions = locationExclusions;
+    return publishable;
   }
 
   return { fetchAllJobs, isCompanyJob, isTrustedDomain };

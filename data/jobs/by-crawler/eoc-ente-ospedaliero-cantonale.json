@@ -1,6 +1,6 @@
 {
   "crawlerKey": "eoc-ente-ospedaliero-cantonale",
-  "assembledAt": "2026-12-19T21:56:07.779Z",
+  "assembledAt": "2026-12-20T10:49:38.759Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -1579,7 +1579,7 @@
     },
     {
       "id": "company-fefqfp",
-      "slug": "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona",
+      "slug": "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfp",
       "company": "EOC – Ente Ospedaliero Cantonale",
       "title": "Preparatore/trice di medicamenti sterili (50%)",
       "location": "Bellinzona",
@@ -1660,9 +1660,16 @@
         ],
         "fr": [
           "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfp"
+        ],
+        "it": [
+          "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona"
         ]
       },
-      "sourceLang": "it"
+      "sourceLang": "it",
+      "previousSlugs": [
+        "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfp",
+        "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona"
+      ]
     },
     {
       "id": "company-fefqfq",
@@ -1766,7 +1773,7 @@
     },
     {
       "id": "company-fefqfo",
-      "slug": "impiegato-a-amministrativo-a-80-100-eoc-ente-ospedaliero-cantonale-bellinzona",
+      "slug": "impiegato-a-amministrativo-a-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfo",
       "company": "EOC – Ente Ospedaliero Cantonale",
       "title": "Impiegato/a amministrativo/a (80-100%)",
       "location": "Bellinzona",
@@ -1839,7 +1846,15 @@
         }
       },
       "sourceLang": "it",
-      "experienceLevel": "junior"
+      "experienceLevel": "junior",
+      "previousSlugsByLocale": {
+        "it": [
+          "impiegato-a-amministrativo-a-80-100-eoc-ente-ospedaliero-cantonale-bellinzona"
+        ]
+      },
+      "previousSlugs": [
+        "impiegato-a-amministrativo-a-80-100-eoc-ente-ospedaliero-cantonale-bellinzona"
+      ]
     },
     {
       "id": "company-fefp1q",

@@ -369,7 +369,9 @@
         "dipl-pflegefachperson-hf-40-100-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
         "dipl-care-professional-hf-40-100-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
         "dipl-soins-professionnels-hf-40-100-h-f-d-gesundheitszentrum-fricktal-rheinfelden",
-        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89u9b0"
+        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89u9b0",
+        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q",
+        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89uasi"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -391,7 +393,8 @@
           "dipl-pflegefachperson-hf-40-100-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
           "dipl-nurse-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
           "diplomato-a-in-assistenza-infermieristica-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
-          "diplomato-a-della-professione-infermieristica-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden"
+          "diplomato-a-della-professione-infermieristica-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q"
         ],
         "en": [
           "dipl-care-professional-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
@@ -401,7 +404,9 @@
         ],
         "de": [
           "dipl-pflegefachperson-hf-40-100-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89u9b0"
+          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89u9b0",
+          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q",
+          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89uasi"
         ],
         "fr": [
           "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden",
@@ -437,7 +442,30 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T00:06:49.989Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG",
+          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
+          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q": "AG",
+          "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG",
+          "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
+        },
+        "en": {
+          "dipl-care-professional-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG",
+          "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG",
+          "dipl-care-professional-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
+        },
+        "de": {
+          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q": "AG",
+          "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG",
+          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89uasi": "AG"
+        },
+        "fr": {
+          "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG",
+          "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
+        }
+      }
     },
     {
       "id": "gesundheitszentrum-fricktal-bcfb0d4f9ff1",
@@ -539,7 +567,19 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T00:06:47.967Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "dipl-professionista-m-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3": "AG",
+          "dipl-pflegefachperson-w-m-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
+        },
+        "en": {
+          "dipl-care-professional-m-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3": "AG"
+        },
+        "fr": {
+          "dipl-professionnel-de-soins-h-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3": "AG"
+        }
+      }
     },
     {
       "id": "gesundheitszentrum-fricktal-81b2678d02f3",
@@ -1073,7 +1113,19 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T00:06:38.991Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "assistente-ambulatoriale-medico-mpa-afc-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
+          "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
+        },
+        "en": {
+          "medical-practice-assistant-mpa-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
+        },
+        "fr": {
+          "assistant-e-medical-e-au-cabinet-medical-mpa-cfc-h-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
+        }
+      }
     },
     {
       "id": "gesundheitszentrum-fricktal-ab5b0957ab60",
@@ -1188,7 +1240,19 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T00:06:36.987Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "esperto-certificato-in-infermieristica-di-anestesia-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
+          "dipl-expert-in-anasthesiepflege-m-w-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
+        },
+        "en": {
+          "certified-expert-in-anaesthesia-nursing-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
+        },
+        "fr": {
+          "expert-certifie-en-soins-infirmiers-en-anesthesie-h-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
+        }
+      }
     },
     {
       "id": "gesundheitszentrum-fricktal-366373203181",
@@ -1471,120 +1535,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "gesundheitszentrum-fricktal-f233a1a05822",
-      "slug": "assistente-ambulatoriale-medico-mpa-afc-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
-      "slugByLocale": {
-        "it": "assistente-ambulatoriale-medico-mpa-afc-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
-        "en": "medical-practice-assistant-mpa-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
-        "de": "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "assistant-e-medical-e-au-cabinet-medical-mpa-cfc-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
-      },
-      "company": "Gesundheitszentrum Fricktal",
-      "companyKey": "gesundheitszentrum-fricktal",
-      "companyDomain": "gzf.ch",
-      "title": "Medizinische:r Praxisassistent:in (MPA) EFZ (m/w/d)",
-      "titleByLocale": {
-        "it": "Assistente medico di studio (MPA) CFP (m/f/d)",
-        "en": "Medical Practice Assistant (MPA) EFZ (m/f/d)",
-        "de": "Medizinische:r Praxisassistent:in (MPA) EFZ (m/w/d)",
-        "fr": "Assistant(e) médical(e) de cabinet (MPA) AFC (m/f/d)"
-      },
-      "description": "Gesundheitszentrum Fricktal AG | online seit : 23.10.2026\n\nArbeitsort : IAVO Frick\n\nDu schätzt den persönlichen Kontakt zu den Patient:innen und eine individuelle Betreuung ist dir wichtig? Labor, Triage, Sprechstundenassistenz, Infusionen - die Vielfältigkeit des Berufes einer MPA bereitet dir Freude? Du bleibst in hektischen Situationen ruhig? Möchtest du Teil eines wachsenden Verbunds aus modernen Praxen und Mitglied des gesamten GZF-Teams werden? Dann bist du bei uns genau richtig! Wir freuen uns auf deine Verstärkung.\n\n• Du betreust unsere Patientinnen und Patienten vor, während und nach der Untersuchung mit hoher Fachkompetenz und Einfühlungsvermögen\n• Du koordinierst, planst und assistierst die Sprechstunden und bringst dabei deine ausgeprägte organisatorische Stärke ein\n• Du führst eigenständig Blutentnahmen, Laboranalysen, Infusionstherapien sowie weitere Untersuchungen wie EKG, 24h-Blutdruckmessung und Lungenfunktionstests durch\n• Du führst Röntgenbilder durch und gewährleistest dabei eine sorgfältige, sichere und qualitativ hochwertige Bildgebung\n• Du übernimmst administrative Aufgaben, erstellst Abrechnungen nach TARDOC und arbeitest routiniert mit der Praxissoftware Axenita\n• Telefonische Anfragen beantwortest du kompetent und serviceorientiert – stets mit einem freundlichen Auftreten und einem hohen Mass an Kundenorientierung\n\n• Du verfügst über eine abgeschlossene Ausbildung als Medizinische:r Praxisassistent:in EFZ oder eine gleichwertige Qualifikation\n• Du bringst mehrjährige Berufserfahrung im Praxisalltag mit und bleibst auch in unerwarteten Situationen ruhig und souverän\n• Du kommunizierst klar, empathisch und professionell dank deiner sehr guten Deutschkenntnisse in Wort und Schrift\n• Du wirst als offene, herzliche Persönlichkeit wahrgenommen, die gerne im Team arbeitet und ebenso Freude an selbstständigem Arbeit hat\n• Du fühlst dich in einem lebendigen Praxisumfeld wohl, reagierst flexibel auf wechselnde Anforderungen und trägst aktiv zu einem positiven, kollegialen Arbeitsklima bei\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
-      "descriptionByLocale": {
-        "it": "Fricktal Health Center AG | online da: 23.10.2026\n\nLuogo di lavoro: IAVO Frick\n\nDescrizione\n\nAttribuisci valore al contatto personale con i pazienti e per te è importante l'assistenza individuale? Laboratorio, triage, assistenza consultativa, infusioni – la diversità della professione MPA ti porta gioia? Rimani calmo in situazioni frenetiche? Vuoi far parte di una rete in crescita di pratiche moderne e diventare membro dell'intero team GZF? Allora sei perfettamente con noi! Attendiamo con interesse i tuoi rinforzi.\n\nCompiti\n\n- Ti prendi cura dei nostri pazienti prima, durante e dopo l'esame con grande competenza ed empatia\n- Coordini, pianifichi e assisti le ore di consultazione, mettendo in primo piano le tue solide capacità organizzative\n- Esegui autonomamente campioni di sangue, analisi di laboratorio, terapie infusionali, oltre ad altri esami come ECG, misurazioni della pressione sanguigna 24 ore e test della funzionalità polmonare\n- Eseguirai radiografie, garantendo immagini accurate, sicure e di alta qualità\n- Ti occuperai di compiti amministrativi, creerai fatture secondo TARDOC e lavorerai regolarmente con il software dello studio Axenita\n- Rispondi alle domande telefoniche in modo competente e orientato al servizio, sempre con un atteggiamento amichevole e un elevato grado di orientamento al cliente\n\nRequisiti\n\n- Hai completato la formazione come assistente di studio medico EFZ o una qualifica equivalente\n- Hai diversi anni di esperienza professionale nella pratica quotidiana e rimani calmo e fiducioso anche in situazioni inaspettate\n- Comunichi in modo chiaro, empatico e professionale grazie alla tua ottima conoscenza del tedesco, sia parlato che scritto\n- Sarai percepito come una personalità aperta e calorosa a cui piace lavorare in squadra e anche lavorare in modo indipendente\n- Ti senti a tuo agio in un ambiente di lavoro vivace, reagisci in modo flessibile alle mutevoli esigenze e contribuisci attivamente a un'atmosfera di lavoro positiva e collegiale\n\ncontatto\n\nhttp://www.gzf.ch\n\nSono interessato e vorrei candidarmi\n\nIndietro",
-        "en": "Fricktal Health Center AG | online since: 23.10.2026\n\nWorkplace: IAVO Frick\n\nDescription\n\nDo you value personal contact with patients, and is individual care important to you? Laboratory, triage, consultation assistance, infusions – does the diversity of the MPA profession bring you joy? Do you stay calm in hectic situations? Do you want to become part of a growing network of modern practices and a member of the entire GZF team? Then you are exactly right with us! We look forward to your reinforcements.\n\nTasks\n\n- You care for our patients before, during, and after the examination with high expertise and empathy\n- You coordinate, plan, and assist the consultation hours, bringing your strong organizational skills to the fore\n- You independently perform blood samples, laboratory analyses, infusion therapies, as well as other examinations such as ECG, 24-hour blood pressure measurements, and lung function tests\n- You will perform x-rays, ensuring careful, safe and high-quality imaging\n- You will take on administrative tasks, create invoices according to TARDOC and work routinely with the Axenita practice software\n- You answer telephone inquiries competently and service-oriented - always with a friendly demeanor and a high degree of customer orientation\n\nRequirements\n\n- You have completed training as a medical practice assistant EFZ or an equivalent qualification\n- You have several years of professional experience in everyday practice and remain calm and confident even in unexpected situations\n- You communicate clearly, empathetically and professionally thanks to your very good knowledge of German, both spoken and written\n- You will be perceived as an open, warm personality who enjoys working in a team and also enjoys working independently\n- You feel comfortable in a lively practice environment, react flexibly to changing requirements and actively contribute to a positive, collegial working atmosphere\n\ncontact\n\nhttp://www.gzf.ch\n\nI am interested and would like to apply\n\nBack",
-        "de": "Gesundheitszentrum Fricktal AG | online seit : 23.10.2026\n\nArbeitsort : IAVO Frick\n\nDu schätzt den persönlichen Kontakt zu den Patient:innen und eine individuelle Betreuung ist dir wichtig? Labor, Triage, Sprechstundenassistenz, Infusionen - die Vielfältigkeit des Berufes einer MPA bereitet dir Freude? Du bleibst in hektischen Situationen ruhig? Möchtest du Teil eines wachsenden Verbunds aus modernen Praxen und Mitglied des gesamten GZF-Teams werden? Dann bist du bei uns genau richtig! Wir freuen uns auf deine Verstärkung.\n\n• Du betreust unsere Patientinnen und Patienten vor, während und nach der Untersuchung mit hoher Fachkompetenz und Einfühlungsvermögen\n• Du koordinierst, planst und assistierst die Sprechstunden und bringst dabei deine ausgeprägte organisatorische Stärke ein\n• Du führst eigenständig Blutentnahmen, Laboranalysen, Infusionstherapien sowie weitere Untersuchungen wie EKG, 24h-Blutdruckmessung und Lungenfunktionstests durch\n• Du führst Röntgenbilder durch und gewährleistest dabei eine sorgfältige, sichere und qualitativ hochwertige Bildgebung\n• Du übernimmst administrative Aufgaben, erstellst Abrechnungen nach TARDOC und arbeitest routiniert mit der Praxissoftware Axenita\n• Telefonische Anfragen beantwortest du kompetent und serviceorientiert – stets mit einem freundlichen Auftreten und einem hohen Mass an Kundenorientierung\n\n• Du verfügst über eine abgeschlossene Ausbildung als Medizinische:r Praxisassistent:in EFZ oder eine gleichwertige Qualifikation\n• Du bringst mehrjährige Berufserfahrung im Praxisalltag mit und bleibst auch in unerwarteten Situationen ruhig und souverän\n• Du kommunizierst klar, empathisch und professionell dank deiner sehr guten Deutschkenntnisse in Wort und Schrift\n• Du wirst als offene, herzliche Persönlichkeit wahrgenommen, die gerne im Team arbeitet und ebenso Freude an selbstständigem Arbeit hat\n• Du fühlst dich in einem lebendigen Praxisumfeld wohl, reagierst flexibel auf wechselnde Anforderungen und trägst aktiv zu einem positiven, kollegialen Arbeitsklima bei\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
-        "fr": "Fricktal Health Center AG | en ligne depuis : 23.10.2026\n\nLieu de travail : IAVO Frick\n\nDescription\n\nValorisez-vous le contact personnel avec les patients, et les soins individuels sont-ils importants pour vous? Laboratoire, triage, assistance en consultation, perfusions – la diversité de la profession MPA vous apporte-t-elle de la joie? Restez-vous calme dans des situations mouvementées? Souhaitez-vous faire partie d'un réseau croissant de cabinets modernes et faire partie de toute l'équipe GZF? Alors vous êtes exactement parmi nous ! Nous attendons vos renforts avec impatience.\n\nTâches\n\n- Vous prenez soin de nos patients avant, pendant et après l'examen avec une grande expertise et empathie\n- Vous coordonnez, planifiez et assistez les heures de consultation, mettant en avant vos solides compétences organisationnelles\n- Vous effectuez de manière indépendante des échantillons sanguins, des analyses de laboratoire, des thérapies de perfusion, ainsi que d'autres examens tels que l'ECG, les mesures de tension artérielle sur 24 heures et les tests de fonction pulmonaire\n- Vous effectuez des radiographies et assurez une imagerie soignée, sûre et de haute qualité\n- Vous assumerez des tâches administratives, créerez des factures selon TARDOC et travaillerez régulièrement avec le logiciel de cabinet Axenita.\n- Vous répondez aux demandes téléphoniques de manière compétente et orientée vers le service - toujours avec une attitude amicale et une grande orientation client\n\nExigences\n\n- Vous avez suivi une formation d'assistant de cabinet médical EFZ ou un diplôme équivalent\n- Vous disposez de plusieurs années d'expérience professionnelle dans la pratique quotidienne et restez calme et confiant même dans des situations inattendues\n- Vous communiquez de manière claire, empathique et professionnelle grâce à votre très bonne connaissance de l'allemand, tant parlé qu'écrit.\n- Vous serez perçu comme une personnalité ouverte et chaleureuse qui aime travailler en équipe et qui aime également travailler de manière autonome.\n- Vous vous sentez à l'aise dans un environnement de pratique dynamique, réagissez avec flexibilité aux exigences changeantes et contribuez activement à une atmosphère de travail positive et collégiale.\n\ncontact\n\nhttp://www.gzf.ch\n\nJe suis intéressé et souhaite postuler\n\nDos"
-      },
-      "needsRetranslation": false,
-      "location": "Rheinfelden",
-      "canton": "AG",
-      "url": "https://recruitingapp-2924.umantis.com/Vacancies/2148/Description/1",
-      "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:06:28.993Z",
-      "addressLocality": "Rheinfelden",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4310",
-      "category": "Sanità / Ospedali",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2924.umantis.com/Vacancies/2148/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Formazione completata come assistente medico di studio (MPA) CFP o qualifica equivalente",
-          "Pluriennale esperienza nella vita quotidiana di uno studio medico",
-          "Calma e sicurezza anche in situazioni impreviste",
-          "Ottime conoscenze del tedesco parlata e scritto per una comunicazione chiara, empatica e professionale",
-          "Personalità aperta e cordiale, attitudine al lavoro di squadra e all'autonomia",
-          "Comfort in un ambiente di studio dinamico, flessibilità e contributo a un clima di lavoro positivo"
-        ],
-        "en": [
-          "Completed training as a Medical Practice Assistant EFZ or equivalent qualification",
-          "Several years of professional experience in everyday practice life",
-          "Calm and composed, even in unexpected situations",
-          "Very good German skills, spoken and written, for clear, empathetic and professional communication",
-          "Open, warm-hearted personality who enjoys teamwork as well as independent work",
-          "At home in a dynamic practice environment, flexible and committed to a positive, collegial atmosphere"
-        ],
-        "fr": [
-          "Formation d'assistant(e) médical(e) de cabinet AFC terminée ou qualification équivalente",
-          "Plusieurs années d'expérience dans la vie quotidienne d'un cabinet",
-          "Calme et assurance, même dans les situations imprévues",
-          "Très bonnes connaissances en allemand, oral et écrit, pour une communication claire, empathique et professionnelle",
-          "Personnalité ouverte et chaleureuse, aimant le travail en équipe comme le travail autonome",
-          "À l'aise dans un environnement de cabinet dynamique, flexible et force d'un climat de travail positif"
-        ]
-      },
-      "previousSlugs": [
-        "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
-        ]
-      },
-      "firstSeenAt": "2026-09-23T23:40:56.813Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Gesundheitszentrum Fricktal",
-        "streetAddress": "Riburgerstrasse 12",
-        "postalCode": "4310",
-        "addressLocality": "Rheinfelden",
-        "addressRegion": "AG",
-        "checkedAt": "2026-10-31T20:48:52.002Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Riburgerstrasse 12",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T00:06:28.993Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "gesundheitszentrum-fricktal-b4a471395959",
       "slug": "consulente-specializzato-a-in-diabete-gesundheitszentrum-fricktal-rheinfelden",
       "slugByLocale": {
@@ -1679,122 +1629,6 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-27T00:06:26.974Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "gesundheitszentrum-fricktal-c250bb95783f",
-      "slug": "esperto-certificato-in-infermieristica-di-anestesia-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
-      "slugByLocale": {
-        "it": "esperto-certificato-in-infermieristica-di-anestesia-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
-        "en": "certified-expert-in-anaesthesia-nursing-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
-        "de": "dipl-expert-in-anasthesiepflege-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "expert-certifie-en-soins-infirmiers-en-anesthesie-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
-      },
-      "company": "Gesundheitszentrum Fricktal",
-      "companyKey": "gesundheitszentrum-fricktal",
-      "companyDomain": "gzf.ch",
-      "title": "Dipl. Expert:in Anästhesiepflege (m/w/d)",
-      "titleByLocale": {
-        "it": "Dipl. Esperto/a in cura anestesiologica (m/f)",
-        "en": "Dipl. Specialist in Anaesthesia Nursing (m/f)",
-        "de": "Dipl. Expert:in Anästhesiepflege (m/w/d)",
-        "fr": "Expert(e) diplômé(e) en soins anesthésiques (m/f)"
-      },
-      "description": "Gesundheitszentrum Fricktal AG | online seit : 03.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nUnser herzliches, rund 28‑köpfiges Pflegeteam gibt jeden Tag sein Bestes für eine optimale perioperative Versorgung – und vielleicht bald mit dir an unserer Seite. Du schätzt die Zusammenarbeit über Fachgrenzen hinweg, denkst gerne vernetzt und fühlst dich dort wohl, wo an zwei modernen Standorten mit topaktueller Infrastruktur echte Abwechslung entsteht? Dann könnten wir perfekt zueinander passen. Wir freuen uns sehr darauf, dich kennenzulernen und gemeinsam weiterzuwachsen.\n\n• Du führst Anästhesien (Regional- & Vollnarkosen) eigenständig durch bzw. überwachst diese\n• Du betreust Patientinnen und Patienten kompetent während des gesamten perioperativen Prozesses\n• Du assistierst bei ärztlich geleiteten Anästhesien und setzt medizinische Verordnungen sicher um\n• Du bereitest Materialien, Geräte und Medikamente fachgerecht vor und stellst deren Funktionsfähigkeit sicher\n• Du stellst einen reibungslosen Ablauf des OP-Programms sicher und hältst Qualitätsstandards ein\n\n• Du hast die Ausbildung zur Dipl. Expertin / zum Dipl. Experten Anästhesiepflege NDS HF (CH Anerkennung vorausgesetzt)\n• Du verfügst über aktuelles Fachwissen und idealerweise Erfahrung in verschiedenen anästhesiologischen Bereichen\n• Du arbeitest selbstständig, verantwortungsbewusst, exakt und behältst in anspruchsvollen Situationen die Ruhe\n• Du bist belastbar, flexibel und schätzt die interdisziplinäre Zusammenarbeit\n• Du gehst einfühlsam und professionell mit Patientinnen und Patienten um und kommunizierst klar im Team\n• Du bringst Engagement sowie eine strukturierte, vorausschauende Arbeitsweise mit\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
-      "descriptionByLocale": {
-        "it": "Fricktal Health Center AG | online da: 03.11.2026\n\nLuogo di lavoro: GZF Rheinfelden\n\nIl nostro team infermieristico caloroso di circa 28 persone dà ogni giorno il meglio per una cura perioperatoria ottimale – e magari presto con te al nostro fianco. Valorizziamo la collaborazione oltre i confini professionali, vi piace pensare in modo connesso e vi sentite a vostro agio dove nasce una vera varietà in due sedi moderne con infrastrutture all'avanguardia? Allora potremmo essere la coppia perfetta. Non vediamo l'ora di incontrarti e di crescere insieme.\n\n• Somministri autonomamente l'anestesia (anestesia regionale e generale) e la supervisioni\n• Fornisci cure competenti ai pazienti durante tutto il processo perioperatorio\n• Assisti con l'anestesia supervisionata dal medico e metti in pratica con sicurezza le prescrizioni mediche\n• Prepari materiali, attrezzature e farmaci in modo professionale e ne garantisci il funzionamento\n• Ti assicuri che il programma chirurgico funzioni senza intoppi e mantenga gli standard di qualità\n\n• Hai completato la formazione per diventare un esperto qualificato nella cura dell'anestesia NDS HF (è richiesto il riconoscimento CH)\n• Possiedi conoscenze specialistiche attuali e possibilmente esperienza in diverse aree anestesiologiche\n• Lavori in modo indipendente, responsabile, preciso e mantieni la calma in situazioni impegnative\n• Sei resiliente, flessibile e apprezzi la collaborazione interdisciplinare\n• Tratti i pazienti in modo sensibile e professionale e comunichi chiaramente all'interno del team\n• Porti impegno e un modo di lavorare strutturato e lungimirante\n\nhttp://www.gzf.ch\n\nSono interessato e vorrei candidarmi\n\nIndietro",
-        "en": "Fricktal Health Center AG | online since: 03.11.2026\n\nWorkplace: GZF Rheinfelden\n\nOur warm-hearted nursing team of around 28 people gives their best every day for optimal perioperative care – and perhaps soon with you by our side. Do you value collaboration across professional boundaries, enjoy thinking in a connected way, and feel comfortable where real variety arises at two modern locations with state-of-the-art infrastructure? Then we could be a perfect match. We are very much looking forward to meeting you and growing together.\n\n• You independently administer anesthesia (regional & general anesthesia) and supervise them\n• You provide competent care for patients throughout the entire perioperative process\n• You assist with medically supervised anesthesia and confidently implement medical prescriptions\n• You prepare materials, equipment and medication professionally and ensure their functionality\n• You ensure that the surgical program runs smoothly and maintain quality standards\n\n• You have completed training to become a qualified expert in anesthesia care NDS HF (CH recognition required)\n• You have current specialist knowledge and ideally experience in various anesthesiological areas\n• You work independently, responsibly, precisely and remain calm in demanding situations\n• You are resilient, flexible and value interdisciplinary collaboration\n• You deal with patients sensitively and professionally and communicate clearly within the team\n• You bring commitment and a structured, forward-looking way of working\n\nhttp://www.gzf.ch\n\nI am interested and would like to apply\n\nBack",
-        "de": "Gesundheitszentrum Fricktal AG | online seit : 03.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nUnser herzliches, rund 28‑köpfiges Pflegeteam gibt jeden Tag sein Bestes für eine optimale perioperative Versorgung – und vielleicht bald mit dir an unserer Seite. Du schätzt die Zusammenarbeit über Fachgrenzen hinweg, denkst gerne vernetzt und fühlst dich dort wohl, wo an zwei modernen Standorten mit topaktueller Infrastruktur echte Abwechslung entsteht? Dann könnten wir perfekt zueinander passen. Wir freuen uns sehr darauf, dich kennenzulernen und gemeinsam weiterzuwachsen.\n\n• Du führst Anästhesien (Regional- & Vollnarkosen) eigenständig durch bzw. überwachst diese\n• Du betreust Patientinnen und Patienten kompetent während des gesamten perioperativen Prozesses\n• Du assistierst bei ärztlich geleiteten Anästhesien und setzt medizinische Verordnungen sicher um\n• Du bereitest Materialien, Geräte und Medikamente fachgerecht vor und stellst deren Funktionsfähigkeit sicher\n• Du stellst einen reibungslosen Ablauf des OP-Programms sicher und hältst Qualitätsstandards ein\n\n• Du hast die Ausbildung zur Dipl. Expertin / zum Dipl. Experten Anästhesiepflege NDS HF (CH Anerkennung vorausgesetzt)\n• Du verfügst über aktuelles Fachwissen und idealerweise Erfahrung in verschiedenen anästhesiologischen Bereichen\n• Du arbeitest selbstständig, verantwortungsbewusst, exakt und behältst in anspruchsvollen Situationen die Ruhe\n• Du bist belastbar, flexibel und schätzt die interdisziplinäre Zusammenarbeit\n• Du gehst einfühlsam und professionell mit Patientinnen und Patienten um und kommunizierst klar im Team\n• Du bringst Engagement sowie eine strukturierte, vorausschauende Arbeitsweise mit\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
-        "fr": "Fricktal Health Center AG | en ligne depuis : 03.11.2026\n\nLieu de travail : GZF Rheinfelden\n\nNotre équipe infirmière chaleureuse d'environ 28 personnes donne chaque jour le meilleur d'elle-même pour des soins périopératoires optimaux – et peut-être bientôt avec vous à nos côtés. Appréciez-vous la collaboration au-delà des frontières professionnelles, aimez-vous penser de manière connectée et vous sentez-vous à l'aise là où une véritable variété naît dans deux sites modernes dotés d'infrastructures de pointe? Nous pourrions alors être le duo parfait. Nous avons très hâte de vous rencontrer et de grandir ensemble.\n\n• Vous administrez indépendamment l'anesthésie (anesthésie régionale et générale) et les supervisez\n• Vous fournissez des soins compétents aux patients tout au long du processus périopératoire\n• Vous assistez à l'anesthésie médicalement supervisée et mettez en œuvre les prescriptions médicales avec assurance\n• Vous préparez les matériaux, équipements et médicaments de manière professionnelle et assurez leur fonctionnalité\n• Vous assurez le bon déroulement du programme chirurgical et maintenez les standards de qualité\n\n• Vous avez suivi une formation pour devenir expert qualifié en soins d'anesthésie NDS HF (reconnaissance CH requise)\n• Vous possédez des connaissances spécialisées actuelles et idéalement une expérience dans divers domaines anesthésiologiques\n• Vous travaillez de manière autonome, responsable, précise et restez calme dans des situations exigeantes\n• Vous êtes résilient, flexible et valorisez la collaboration interdisciplinaire\n• Vous traitez les patients avec sensibilité et professionnalisme et communiquez clairement au sein de l’équipe\n• Vous apportez de l’engagement et une manière de travailler structurée et tournée vers l’avenir\n\nhttp://www.gzf.ch\n\nJe suis intéressé et souhaite postuler\n\nDos"
-      },
-      "needsRetranslation": false,
-      "location": "Rheinfelden",
-      "canton": "AG",
-      "url": "https://recruitingapp-2924.umantis.com/Vacancies/2193/Description/1",
-      "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:06:25.001Z",
-      "addressLocality": "Rheinfelden",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4310",
-      "category": "Sanità / Ospedali",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2924.umantis.com/Vacancies/2193/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Formazione di Dipl. Expertin / Dipl. Experte Anästhesiepflege NDS HF (riconoscimento CH richiesto)",
-          "Conoscenze specialistiche aggiornate e, idealmente, esperienza in diversi ambiti anestesiologici",
-          "Autonomia, senso di responsabilità, precisione e calma nelle situazioni impegnative",
-          "Resilienza, flessibilità e apprezzamento per la collaborazione interdisciplinare",
-          "Approccio empatico e professionale verso i pazienti e comunicazione chiara nel team",
-          "Impegno e modo di lavorare strutturato e previsionale",
-          "Possiedi conoscenze specialistiche attuali e possibilmente esperienza in diverse aree anestesiologiche"
-        ],
-        "en": [
-          "Training as Dipl. Expertin / Dipl. Experte Anästhesiepflege NDS HF (CH recognition required)",
-          "Up-to-date specialist knowledge and, ideally, experience in various anaesthesiology areas",
-          "Independent, responsible and precise working style with composure in demanding situations",
-          "Resilience, flexibility and appreciation of interdisciplinary collaboration",
-          "Empathetic and professional handling of patients and clear communication within the team",
-          "Commitment and a structured, forward-looking way of working",
-          "You have current specialist knowledge and ideally experience in various anesthesiological areas"
-        ],
-        "fr": [
-          "Formation d'Expert(e) diplômé(e) en soins anesthésiques NDS HF (reconnaissance CH requise)",
-          "Connaissances spécialisées actualisées et, idéalement, expérience dans différents domaines anesthésiologiques",
-          "Travail autonome, responsable et exact, avec calme dans les situations exigeantes",
-          "Solide, flexible et sensible à la collaboration interdisciplinaire",
-          "Empathie et professionnalisme envers les patients, communication claire au sein de l'équipe",
-          "Engagement et mode de travail structuré et prévoyant"
-        ]
-      },
-      "previousSlugs": [
-        "dipl-expert-in-anasthesiepflege-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-expert-in-anasthesiepflege-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
-        ]
-      },
-      "firstSeenAt": "2026-09-10T23:05:35.604Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Gesundheitszentrum Fricktal",
-        "streetAddress": "Riburgerstrasse 12",
-        "postalCode": "4310",
-        "addressLocality": "Rheinfelden",
-        "addressRegion": "AG",
-        "checkedAt": "2026-10-31T20:48:52.002Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Riburgerstrasse 12",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T00:06:25.001Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2084,117 +1918,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "gesundheitszentrum-fricktal-8cc6ec264747",
-      "slug": "dipl-professionista-m-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3",
-      "slugByLocale": {
-        "it": "dipl-professionista-m-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3",
-        "en": "dipl-care-professional-m-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3",
-        "de": "dipl-pflegefachperson-w-m-d-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "dipl-professionnel-de-soins-h-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3"
-      },
-      "company": "Gesundheitszentrum Fricktal",
-      "companyKey": "gesundheitszentrum-fricktal",
-      "companyDomain": "gzf.ch",
-      "title": "Dipl. Pflegefachperson (w/m/d)",
-      "titleByLocale": {
-        "it": "Infermiere diplomato/a (w/m/d)",
-        "en": "Diploma Nursing Specialist (m/f/d)",
-        "de": "Dipl. Pflegefachperson (w/m/d)",
-        "fr": "Infirmier(ère) diplômé(e) (h/f/d)"
-      },
-      "description": "Gesundheitszentrum Fricktal AG | online seit : 13.11.2026\n\nArbeitsort : GZF Laufenburg\n\nIn der Seora – Leben im Alter an den beiden Standorten in Laufenburg und Rheinfelden stehen die Bedürfnisse sowie die Selbst- und Mitbestimmung unserer Bewohner:innen im Zentrum. In deinem Seora Team arbeiten Kolleg:innen aus verschiedenen Berufsgruppen – Pflegende, Mitarbeitende der Aktivierung und des Bewohnerservices – respektvoll und auf Augenhöhe zusammen. Gemeinsam sorgt ihr dafür, dass unsere Bewohner:innen in einer familiären Atmosphäre persönlich und herzlich betreut werden – immer unter Berücksichtigung ihrer individuellen Bedürfnisse und Lebensgeschichte. Dank der unmittelbaren Nähe zum Akutspital ist an beiden Standorten rund um die Uhr für qualifizierte ärztliche Hilfe und medizinische Betreuung gesorgt und die interdisziplinäre Zusammenarbeit u.a. mit Case Management und Physiotherapie wird täglich gelebt. Seora ist ein Teil des GZF.\n\n• Du pflegst und betreust unsere Bewohner:innen individuell und gehst auf deren Bedürfnisse und Wünsche ein\n• Du übernimmst die Verantwortung für den dir zugeteilten Bereich\n• Du führst selbständig und verantwortungsbewusst die Pflegedokumentationen durch\n• Du hilfst und unterstützt unsere Lernenden bei deren Aufgaben\n\n• Du hast eine Ausbildung als Dipl. Pflegefachperson und bringst von Vorteil einige Jahre Berufserfahrung mit\n• Du hast Freude im Umgang mit älteren und dementen Menschen\n• Du arbeitest gerne selbständig und fühlst dich wohl im Team\n• Bereitschaft zur Schichtarbeit und Wochenenddienst, jedoch keine Nachtwache\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
-      "descriptionByLocale": {
-        "it": "Centro sanitario Fricktal AG | online dal: 13 novembre 2026\n\nLuogo di lavoro: GZF Laufenburg\n\nDescrizione\n\nPresso Seora – Living in Older Age nelle due sedi di Laufenburg e Rheinfelden l'attenzione è rivolta ai bisogni, all'autodeterminazione e alla codeterminazione dei nostri residenti. Nel tuo team Seora, colleghi di diversi gruppi professionali - infermieri, addetti all'attivazione e addetti ai servizi residenti - lavorano insieme rispettosamente e su un piano di parità. Insieme farete in modo che i nostri residenti ricevano un'assistenza personale e calorosa in un'atmosfera familiare, tenendo sempre conto delle loro esigenze individuali e delle loro storie di vita. Grazie all'immediata vicinanza all'ospedale per acuti, in entrambe le sedi vengono forniti assistenza e cure mediche qualificate 24 ore su 24 e viene praticata quotidianamente la collaborazione interdisciplinare con, tra le altre cose, la gestione dei casi e la fisioterapia. Seora fa parte della GZF.\n\nCompiti\n\n- Ti prendi cura e sostieni i nostri residenti individualmente e rispondi ai loro bisogni e desideri\n- Ti assumi la responsabilità dell'area che ti è stata assegnata\n- Esegui la documentazione assistenziale in modo indipendente e responsabile\n- Aiuti e supporti i nostri studenti con i loro compiti\n\nRequisiti\n\n- Hai una formazione come specialista infermieristico qualificato e hai diversi anni di esperienza professionale\n- Ti piace avere a che fare con gli anziani e con le persone affette da demenza\n- Ti piace lavorare in modo indipendente e ti senti a tuo agio in una squadra\n- Disponibilità a lavorare su turni e nei fine settimana, ma non al servizio di guardia notturna\n\ncontatto\n\nhttp://www.gzf.ch\n\nSono interessato e vorrei candidarmi\n\nIndietro",
-        "en": "Health Center Fricktal AG | online since: November 13, 2026\n\nPlace of work: GZF Laufenburg\n\nDescription\n\nAt Seora – Living in Older Age at the two locations in Laufenburg and Rheinfelden, the focus is on the needs and the self-determination and co-determination of our residents. In your Seora team, colleagues from different professional groups - nurses, activation and resident service employees - work together respectfully and on an equal footing. Together you will ensure that our residents receive personal and warm care in a family atmosphere - always taking their individual needs and life stories into account. Thanks to the immediate proximity to the acute hospital, qualified medical help and care is provided around the clock at both locations and interdisciplinary collaboration with, among other things, case management and physiotherapy is practiced on a daily basis. Seora is part of the GZF.\n\nTasks\n\n- You care for and support our residents individually and respond to their needs and wishes\n- You take responsibility for the area assigned to you\n- You carry out the care documentation independently and responsibly\n- You help and support our learners with their tasks\n\nRequirements\n\n- You have training as a qualified nursing specialist and have several years of professional experience\n- You enjoy dealing with older people and people with dementia\n- You enjoy working independently and feel comfortable in a team\n- Willingness to work shifts and weekends, but no night watch\n\ncontact\n\nhttp://www.gzf.ch\n\nI am interested and would like to apply\n\nBack",
-        "de": "Gesundheitszentrum Fricktal AG | online seit : 13.11.2026\n\nArbeitsort : GZF Laufenburg\n\nIn der Seora – Leben im Alter an den beiden Standorten in Laufenburg und Rheinfelden stehen die Bedürfnisse sowie die Selbst- und Mitbestimmung unserer Bewohner:innen im Zentrum. In deinem Seora Team arbeiten Kolleg:innen aus verschiedenen Berufsgruppen – Pflegende, Mitarbeitende der Aktivierung und des Bewohnerservices – respektvoll und auf Augenhöhe zusammen. Gemeinsam sorgt ihr dafür, dass unsere Bewohner:innen in einer familiären Atmosphäre persönlich und herzlich betreut werden – immer unter Berücksichtigung ihrer individuellen Bedürfnisse und Lebensgeschichte. Dank der unmittelbaren Nähe zum Akutspital ist an beiden Standorten rund um die Uhr für qualifizierte ärztliche Hilfe und medizinische Betreuung gesorgt und die interdisziplinäre Zusammenarbeit u.a. mit Case Management und Physiotherapie wird täglich gelebt. Seora ist ein Teil des GZF.\n\n• Du pflegst und betreust unsere Bewohner:innen individuell und gehst auf deren Bedürfnisse und Wünsche ein\n• Du übernimmst die Verantwortung für den dir zugeteilten Bereich\n• Du führst selbständig und verantwortungsbewusst die Pflegedokumentationen durch\n• Du hilfst und unterstützt unsere Lernenden bei deren Aufgaben\n\n• Du hast eine Ausbildung als Dipl. Pflegefachperson und bringst von Vorteil einige Jahre Berufserfahrung mit\n• Du hast Freude im Umgang mit älteren und dementen Menschen\n• Du arbeitest gerne selbständig und fühlst dich wohl im Team\n• Bereitschaft zur Schichtarbeit und Wochenenddienst, jedoch keine Nachtwache\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
-        "fr": "Centre de santé Fricktal AG | en ligne depuis : 13 novembre 2026\n\nLieu de travail : GZF Laufenburg\n\nDescription\n\nChez Seora – Vivre à un âge avancé, sur les deux sites de Laufenburg et Rheinfelden, l'accent est mis sur les besoins ainsi que sur l'autodétermination et la codétermination de nos résidents. Dans votre équipe Seora, des collègues de différents groupes professionnels - infirmiers, employés d'activation et de service aux résidents - travaillent ensemble dans le respect et sur un pied d'égalité. Ensemble, vous veillerez à ce que nos résidents reçoivent des soins personnalisés et chaleureux dans une atmosphère familiale, en tenant toujours compte de leurs besoins individuels et de leur histoire de vie. Grâce à la proximité immédiate de l'hôpital de soins aigus, une aide et des soins médicaux qualifiés sont fournis 24 heures sur 24 sur les deux sites et une collaboration interdisciplinaire avec, entre autres, la gestion de cas et la physiothérapie est pratiquée quotidiennement. Seora fait partie du GZF.\n\nTâches\n\n- Vous prenez soin et soutenez nos résidents individuellement et répondez à leurs besoins et souhaits\n- Vous assumez la responsabilité du domaine qui vous est attribué\n- Vous effectuez la documentation de soins de manière indépendante et responsable\n- Vous aidez et soutenez nos apprenants dans leurs tâches\n\nExigences\n\n- Vous avez une formation d'infirmière spécialisée qualifiée et disposez de plusieurs années d'expérience professionnelle\n- Vous aimez travailler avec des personnes âgées et des personnes atteintes de démence\n- Vous aimez travailler de manière autonome et vous sentez à l'aise en équipe\n- Volonté de travailler par quarts et le week-end, mais pas de quart de nuit\n\ncontact\n\nhttp://www.gzf.ch\n\nJe suis intéressé et souhaite postuler\n\nDos"
-      },
-      "location": "Rheinfelden",
-      "canton": "AG",
-      "url": "https://recruitingapp-2924.umantis.com/Vacancies/2478/Description/1",
-      "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:06:17.019Z",
-      "addressLocality": "Rheinfelden",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4310",
-      "category": "Sanità / Ospedali",
-      "department": "Pflegeheim 3. OG",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2924.umantis.com/Vacancies/2478/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Formazione come Dipl. Pflegefachperson (persona in cure diplomata/a)",
-          "Alcuni anni di esperienza professionale sono un vantaggio",
-          "Piacere nel rapporto con persone anziane e con demenza",
-          "Capacità di lavorare in autonomia e buon lavoro di squadra",
-          "Disponibilità al lavoro a turni e nel fine settimana, nessun servizio notturno"
-        ],
-        "en": [
-          "Training as a Dipl. Pflegefachperson (diploma nursing specialist)",
-          "A few years of professional experience are an advantage",
-          "Enjoy working with elderly people and people with dementia",
-          "Happy to work independently and comfortable in a team",
-          "Willing to work shifts and weekend duty, but no night duty"
-        ],
-        "fr": [
-          "Formation de personne en soins diplômée (Dipl. Pflegefachperson)",
-          "Quelques années d'expérience professionnelle sont un atout",
-          "Le plaisir d'accompagner des personnes âgées et atteintes de démence",
-          "Aime travailler de manière autonome et se sent bien en équipe",
-          "Disponibilité pour le travail posté et les services du week-end, mais pas de garde de nuit"
-        ]
-      },
-      "previousSlugs": [
-        "dipl-pflegefachperson-w-m-d-gesundheitszentrum-fricktal-rheinfelden"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachperson-w-m-d-gesundheitszentrum-fricktal-rheinfelden"
-        ]
-      },
-      "firstSeenAt": "2026-09-29T21:18:21.536Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Gesundheitszentrum Fricktal",
-        "streetAddress": "Riburgerstrasse 12",
-        "postalCode": "4310",
-        "addressLocality": "Rheinfelden",
-        "addressRegion": "AG",
-        "checkedAt": "2026-10-31T20:48:52.002Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Riburgerstrasse 12",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T00:06:17.019Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "gesundheitszentrum-fricktal-fa8dfaf86a33",
       "slug": "dipl-operazioni-specialistiche-ingegneria-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
       "slugByLocale": {
@@ -2287,120 +2010,6 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-24T00:06:14.906Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "gesundheitszentrum-fricktal-3c84488378bc",
-      "slug": "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
-      "slugByLocale": {
-        "it": "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
-        "en": "dipl-care-professional-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
-        "de": "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0"
-      },
-      "company": "Gesundheitszentrum Fricktal",
-      "companyKey": "gesundheitszentrum-fricktal",
-      "companyDomain": "gzf.ch",
-      "title": "Dipl. Pflegefachperson HF (m/w/d)",
-      "titleByLocale": {
-        "it": "Dipl. Specialista Infermieristico HF (m/f/d)",
-        "en": "Dipl. Nursing Specialist HF (m/f/d)",
-        "de": "Dipl. Pflegefachperson HF (m/w/d)",
-        "fr": "Dipl. Spécialiste en soins infirmiers HF (h/f/d)"
-      },
-      "description": "Gesundheitszentrum Fricktal AG | online seit : 27.11.2026\n\nDu pflegst ältere Menschen mit viel Herzblut und arbeitest mit Freude in einem interdisziplinären Team? Dann bist du bei uns genau richtig – unser Pflegeteam freut sich auf deine Verstärkung!\n\n• Du übernimmst gerne die Verantwortung und Organisation einer Pflegegruppe\n• Du versorgst Patientinnen und Patienten täglich zu deren Bedürfnissen, welche für dich an erster Stelle stehen\n• Du gewährleistest einen vollständigen Pflegeprozess von Eintritt bis Austritt anhand vom Konzept der Akutgeriatrie\n• Du arbeitetest gerne auf Augenhöhe im intra- und interprofessionellem Team\n• Du bist mitverantwortlich für eine hochstehende Pflegequalität und die Erreichung der Abteilungsziele\n\n• eine abgeschlossene Berufsausbildung als Dipl. Pflegefachperson HF oder äquivalent (DN II / Gesundheits- und Krankenpflege etc.)\n• Berufserfahrung im Akutbereich ist von Vorteil\n• einen hohen Dienstleistungsgedanken, sowie eine zuverlässige, sorgfältige und selbstständige Arbeitsweise, verbunden mit Teamgeist und Organisationstalent\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
-      "descriptionByLocale": {
-        "it": "Centro sanitario Fricktal AG | online dal: 27 novembre 2026\n\nDescrizione\n\nTi prendi cura delle persone anziane con molta passione e ti piace lavorare in un team interdisciplinare? Allora sei nel posto giusto: il nostro team infermieristico non vede l'ora di supportarti!\n\nCompiti\n\n- Sei felice di assumerti la responsabilità e l'organizzazione di un gruppo di assistenza\n- Ogni giorno fornisci ai pazienti le loro esigenze, che sono la tua massima priorità\n- Ti assicuri un processo di cura completo dall'ingresso all'uscita basato sul concetto di geriatria acuta\n- Ti piaceva lavorare alla pari di persone sia in team intra- che interprofessionali\n- Condividi la responsabilità di mantenere un'assistenza di alta qualità e di raggiungere gli obiettivi del dipartimento\n\nRequisiti\n\n- Formazione professionale completata come infermiere qualificato HF o equivalente (DN II / sanità e infermieristica ecc.)\n- L'esperienza professionale nel contesto delle cure acute è un vantaggio\n- un elevato livello di servizio, nonché un modo di lavorare affidabile, attento e indipendente, unito allo spirito di squadra e al talento organizzativo\n\ncontatto\n\nhttp://www.gzf.ch\n\nSono interessato e vorrei candidarmi\n\nIndietro",
-        "en": "Health Center Fricktal AG | online since: November 27, 2026\n\nDescription\n\nDo you care for older people with a lot of passion and enjoy working in an interdisciplinary team? Then you've come to the right place - our nursing team looks forward to supporting you!\n\nTasks\n\n- You are happy to take on the responsibility and organization of a care group\n- You provide patients with their needs every day, which are your top priority\n- You ensure a complete care process from entry to exit based on the concept of acute geriatrics\n- You enjoyed working at eye level in an intra- and interprofessional team\n- You share responsibility for maintaining high-quality care and achieving the department's goals\n\nRequirements\n\n- a completed vocational training as a Dipl. Nursing Professional HF or equivalent (DN II / Health and Nursing etc.)\n- Professional experience in the acute care setting is an advantage\n- a high level of service, as well as a reliable, careful and independent way of working, combined with team spirit and organizational talent\n\ncontact\n\nhttp://www.gzf.ch\n\nI am interested and would like to apply\n\nBack",
-        "de": "Gesundheitszentrum Fricktal AG | online seit : 27.11.2026\n\nDu pflegst ältere Menschen mit viel Herzblut und arbeitest mit Freude in einem interdisziplinären Team? Dann bist du bei uns genau richtig – unser Pflegeteam freut sich auf deine Verstärkung!\n\n• Du übernimmst gerne die Verantwortung und Organisation einer Pflegegruppe\n• Du versorgst Patientinnen und Patienten täglich zu deren Bedürfnissen, welche für dich an erster Stelle stehen\n• Du gewährleistest einen vollständigen Pflegeprozess von Eintritt bis Austritt anhand vom Konzept der Akutgeriatrie\n• Du arbeitetest gerne auf Augenhöhe im intra- und interprofessionellem Team\n• Du bist mitverantwortlich für eine hochstehende Pflegequalität und die Erreichung der Abteilungsziele\n\n• eine abgeschlossene Berufsausbildung als Dipl. Pflegefachperson HF oder äquivalent (DN II / Gesundheits- und Krankenpflege etc.)\n• Berufserfahrung im Akutbereich ist von Vorteil\n• einen hohen Dienstleistungsgedanken, sowie eine zuverlässige, sorgfältige und selbstständige Arbeitsweise, verbunden mit Teamgeist und Organisationstalent\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
-        "fr": "Centre de santé Fricktal AG | en ligne depuis : 27 novembre 2026\n\nDescription\n\nVous vous occupez des personnes âgées avec beaucoup de passion et aimez travailler au sein d’une équipe interdisciplinaire ? Alors vous êtes au bon endroit : notre équipe soignante se réjouit de vous soutenir !\n\nTâches\n\n- Vous êtes heureux d'assumer la responsabilité et l'organisation d'un groupe de soins\n- Vous répondez quotidiennement aux besoins des patients, qui sont votre priorité absolue\n- Vous assurez un parcours de soins complet de l’entrée à la sortie basé sur le concept de gériatrie aiguë\n- Vous avez apprécié travailler sur un pied d'égalité dans des équipes intra- et interprofessionnelles\n- Vous partagez la responsabilité de maintenir des soins de haute qualité et d'atteindre les objectifs du département\n\nExigences\n\n- Formation professionnelle terminée en tant qu'infirmière qualifiée HF ou équivalente (DN II / santé et soins infirmiers, etc.)\n- Une expérience professionnelle dans le milieu des soins aigus est un avantage\n- un haut niveau de service, ainsi qu'une manière de travailler fiable, soignée et indépendante, combinée à un esprit d'équipe et un talent d'organisation\n\ncontact\n\nhttp://www.gzf.ch\n\nJe suis intéressé et souhaite postuler\n\nDos"
-      },
-      "needsRetranslation": false,
-      "location": "Rheinfelden",
-      "canton": "AG",
-      "url": "https://recruitingapp-2924.umantis.com/Vacancies/2392/Description/1",
-      "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:06:12.994Z",
-      "addressLocality": "Rheinfelden",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4310",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2924.umantis.com/Vacancies/2392/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Esperienza professionale in ambito acuto è un vantaggio",
-          "Forte senso di servizio",
-          "Modo di lavoro affidabile, accurato e autonomo",
-          "Spirito di squadra e talento organizzativo"
-        ],
-        "en": [
-          "Completed vocational training as a Dipl. Pflegefachperson HF or equivalent (DN II / general and hospital nursing, etc.)",
-          "Professional experience in the acute sector is an advantage",
-          "Strong service orientation",
-          "Reliable, careful and independent way of working",
-          "Team spirit and organisational talent"
-        ],
-        "fr": [
-          "Une expérience professionnelle dans le domaine aigu est un atout",
-          "Un fort sens du service",
-          "Une manière de travail fiable, soigneuse et autonome",
-          "Esprit d'équipe et talent d'organisation"
-        ]
-      },
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q"
-        ],
-        "de": [
-          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q"
-        ]
-      },
-      "firstSeenAt": "2026-09-02T13:36:29.491Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Gesundheitszentrum Fricktal",
-        "streetAddress": "Riburgerstrasse 12",
-        "postalCode": "4310",
-        "addressLocality": "Rheinfelden",
-        "addressRegion": "AG",
-        "checkedAt": "2026-10-31T20:48:52.002Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Riburgerstrasse 12",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T00:06:12.994Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3256,118 +2865,6 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-05T00:05:54.997Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "gesundheitszentrum-fricktal-2bce12dbf4d6",
-      "slug": "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
-      "slugByLocale": {
-        "it": "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
-        "en": "dipl-care-professional-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
-        "de": "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
-      },
-      "company": "Gesundheitszentrum Fricktal",
-      "companyKey": "gesundheitszentrum-fricktal",
-      "companyDomain": "gzf.ch",
-      "title": "Dipl. Pflegefachperson HF (m/w/d)",
-      "titleByLocale": {
-        "it": "Infermiere/a diplomato/a HF (m/f/d)",
-        "en": "Registered Nurse HF (m/f/d)",
-        "de": "Dipl. Pflegefachperson HF (m/w/d)",
-        "fr": "Infirmier/infirmière dipl. ES (h/f/d)"
-      },
-      "description": "Gesundheitszentrum Fricktal AG | online seit : 07.12.2026\n\nArbeitsort : GZF Rheinfelden\n\nDu arbeitest mit Freude auf einer lebhaften, interdisziplinären Abteilung? Dann bist du bei uns genau richtig – wir betreuen vorwiegend Patient:innen aus den Disziplinen Traumatologie, Orthopädie, Handchirurgie, der Klinik «ALTIUS» und der Klinik «SportOrtho im Salmenpark» sowie aus den Disziplinen Medizin und Viszeralchirurgie. Auf deine Verstärkung freuen wir uns!\n\n• Du übernimmst gerne die Verantwortung und Organisation einer Pflegegruppe\n• Du versorgst Patientinnen und Patienten täglich zu deren Bedürfnissen, welche für dich an erster Stelle stehen\n• Du gewährleistest einen vollständigen Pflegeprozess von Eintritt bis Austritt\n• Du bist mitverantwortlich für eine hochstehende Pflegequalität und die Erreichung der Abteilungsziele\n\n• Eine abgeschlossene Berufsausbildung als Dipl. Pflegefachperson HF oder äquivalent (DN II / Gesundheits- und Krankenpflege etc.)\n• Berufserfahrung im Akutbereich ist von Vorteil\n• Einen hohen Dienstleistungsgedanken, sowie eine zuverlässige, sorgfältige und selbstständige Arbeitsweise, verbunden mit Teamgeist und Organisationstalent\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
-      "descriptionByLocale": {
-        "it": "Centro sanitario Fricktal AG\n\nOnline da: 07.12.2026\n\nLuogo di lavoro: GZF Rheinfelden\n\nDescrizione\n\nTi piace lavorare in un dipartimento vivace e interdisciplinare? Allora hai perfettamente ragione con noi – ci prendiamo cura principalmente di pazienti provenienti dalle discipline della traumatologia, ortopedia, chirurgia della mano, della clinica \"ALTIUS\" e della clinica \"SportOrtho im Salmenpark\", così come delle discipline della medicina e della chirurgia viscerale. Attendiamo con interesse il tuo rinforzo!\n\nCompiti\n\n- Sei felice di assumerti la responsabilità e l'organizzazione di un gruppo di assistenza\n- Ogni giorno fornisci ai pazienti le loro esigenze, che sono la tua massima priorità\n- Garantisci un processo di assistenza completo dall'ingresso all'uscita\n- Sei corresponsabile dell'assistenza di alta qualità e del raggiungimento degli obiettivi del dipartimento\n\nRequisiti\n\n- Formazione professionale completata come infermiere qualificato HF o equivalente (DN II / sanità e infermieristica ecc.)\n- L'esperienza professionale nel contesto delle cure acute è un vantaggio\n- Un forte atteggiamento di servicolo, così come un modo di lavorare affidabile, attento e indipendente, combinato con spirito di squadra e talento organizzativo\n\nContatto\n\nhttp://www.gzf.ch\n\nSono interessato e vorrei candidarmi\n\nIndietro",
-        "en": "Fricktal Health Center AG\n\nonline since: 07.12.2026\n\nWorkplace: GZF Rheinfelden\n\nDescription\n\nDo you enjoy working in a lively, interdisciplinary department? Then you are exactly right with us – we primarily care for patients from the disciplines of traumatology, orthopedics, hand surgery, the \"ALTIUS\" clinic and the \"SportOrtho im Salmenpark\" clinic, as well as from the disciplines of medicine and visceral surgery. We look forward to your reinforcement!\n\nTasks\n\n- You are happy to take on the responsibility and organization of a care group\n- You provide patients with their needs every day, which are your top priority\n- You ensure a complete care process from entry to exit\n- You are jointly responsible for high quality care and the achievement of department goals\n\nRequirements\n\n- Completed vocational training as a qualified nurse HF or equivalent (DN II / health and nursing etc.)\n- Professional experience in the acute care setting is an advantage\n- A strong service mindset, as well as a reliable, careful, and independent way of working, combined with team spirit and organizational talent\n\nContact\n\nhttp://www.gzf.ch\n\nI am interested and would like to apply\n\nBack",
-        "de": "Gesundheitszentrum Fricktal AG | online seit : 07.12.2026\n\nArbeitsort : GZF Rheinfelden\n\nDu arbeitest mit Freude auf einer lebhaften, interdisziplinären Abteilung? Dann bist du bei uns genau richtig – wir betreuen vorwiegend Patient:innen aus den Disziplinen Traumatologie, Orthopädie, Handchirurgie, der Klinik «ALTIUS» und der Klinik «SportOrtho im Salmenpark» sowie aus den Disziplinen Medizin und Viszeralchirurgie. Auf deine Verstärkung freuen wir uns!\n\n• Du übernimmst gerne die Verantwortung und Organisation einer Pflegegruppe\n• Du versorgst Patientinnen und Patienten täglich zu deren Bedürfnissen, welche für dich an erster Stelle stehen\n• Du gewährleistest einen vollständigen Pflegeprozess von Eintritt bis Austritt\n• Du bist mitverantwortlich für eine hochstehende Pflegequalität und die Erreichung der Abteilungsziele\n\n• Eine abgeschlossene Berufsausbildung als Dipl. Pflegefachperson HF oder äquivalent (DN II / Gesundheits- und Krankenpflege etc.)\n• Berufserfahrung im Akutbereich ist von Vorteil\n• Einen hohen Dienstleistungsgedanken, sowie eine zuverlässige, sorgfältige und selbstständige Arbeitsweise, verbunden mit Teamgeist und Organisationstalent\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
-        "fr": "Centre de santé Fricktal AG\n\nEn ligne depuis : 07.12.2026\n\nLieu de travail : GZF Rheinfelden\n\nDescription\n\nAimez-vous travailler dans un département dynamique et interdisciplinaire? Alors vous avez parfaitement raison avec nous – nous prenons principalement en charge des patients issus des disciplines de traumatologie, orthopédie, chirurgie de la main, de la clinique « ALTIUS » et de la clinique « SportOrtho im Salmenpark », ainsi que des disciplines de médecine et de chirurgie viscérale. Nous attendons avec impatience votre soutien !\n\nTâches\n\n- Vous êtes heureux d'assumer la responsabilité et l'organisation d'un groupe de soins\n- Vous répondez quotidiennement aux besoins des patients, qui sont votre priorité absolue\n- Vous assurez un parcours de soins complet de l’entrée à la sortie\n- Vous êtes conjointement responsable de la qualité des soins et de l'atteinte des objectifs du service.\n\nExigences\n\n- Formation professionnelle terminée en tant qu'infirmière qualifiée HF ou équivalente (DN II / santé et soins infirmiers, etc.)\n- Une expérience professionnelle dans le milieu des soins aigus est un avantage\n- Une philosophie de service de haut niveau, ainsi qu'une manière de travailler fiable, soignée et indépendante, combinées à un esprit d'équipe et un talent organisationnel\n\ncontact\n\nhttp://www.gzf.ch\n\nJe suis intéressé et souhaite postuler\n\nDos"
-      },
-      "location": "Rheinfelden",
-      "canton": "AG",
-      "url": "https://recruitingapp-2924.umantis.com/Vacancies/2495/Description/1",
-      "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T00:05:52.994Z",
-      "addressLocality": "Rheinfelden",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4310",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2924.umantis.com/Vacancies/2495/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Esperienza professionale in area acuta: un vantaggio",
-          "Forte spirito di servizio",
-          "Modo di lavorare affidabile, accurato e autonomo",
-          "Spirito di squadra e talento organizzativo"
-        ],
-        "en": [
-          "Completed vocational training as a registered nurse HF or equivalent (DN II / nursing and patient care, etc.)",
-          "Professional experience in acute care is an advantage",
-          "Strong service mindset",
-          "Reliable, meticulous and independent way of working",
-          "Team spirit and organisational talent"
-        ],
-        "fr": [
-          "Expérience professionnelle dans le domaine aigu : un atout",
-          "Fort esprit de service",
-          "Manière de travail fiable, soigneuse et autonome",
-          "Esprit d'équipe et talent organisationnel"
-        ]
-      },
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89uasi"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
-        ],
-        "de": [
-          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89uasi"
-        ]
-      },
-      "firstSeenAt": "2026-09-02T13:36:29.491Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Gesundheitszentrum Fricktal",
-        "streetAddress": "Riburgerstrasse 12",
-        "postalCode": "4310",
-        "addressLocality": "Rheinfelden",
-        "addressRegion": "AG",
-        "checkedAt": "2026-10-31T20:48:52.002Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Riburgerstrasse 12",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T00:05:52.994Z",
       "validThroughSource": "last-observed-window"
     },
     {

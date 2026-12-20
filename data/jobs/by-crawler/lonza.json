@@ -1,6 +1,6 @@
 {
   "crawlerKey": "lonza",
-  "assembledAt": "2026-12-19T21:12:27.210Z",
+  "assembledAt": "2026-12-20T11:04:43.918Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -201,7 +201,19 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:10:32.171Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "bio-operatore-p1p2-4-schicht-m-w-d-lonza-visp": "VS",
+          "bio-operator-p1p2-4-schicht-m-w-d-lonza-ch": "VS"
+        },
+        "en": {
+          "bio-operator-p1p2-4-shift-operation-all-genders-lonza-visp": "VS"
+        },
+        "fr": {
+          "bio-operateur-p1p2-4-schicht-m-w-d-lonza-visp": "VS"
+        }
+      }
     },
     {
       "id": "lonza-27da164dac6a",
@@ -582,95 +594,6 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:10:30.935Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "lonza-a0c278de97e0",
-      "slug": "bio-operatore-p1p2-4-schicht-m-w-d-lonza-visp",
-      "slugByLocale": {
-        "it": "bio-operatore-p1p2-4-schicht-m-w-d-lonza-visp",
-        "en": "bio-operator-p1p2-4-shift-operation-all-genders-lonza-visp",
-        "de": "bio-operator-p1p2-4-schicht-m-w-d-lonza-ch",
-        "fr": "bio-operateur-p1p2-4-schicht-m-w-d-lonza-visp"
-      },
-      "company": "Lonza",
-      "companyKey": "lonza",
-      "companyDomain": "lonza.com",
-      "title": "BIO Operator P1P2 4 Schicht (m/w/d)",
-      "titleByLocale": {
-        "it": "BIO Operatore P1P2 4 Schicht (m/w/d)",
-        "en": "BIO Operator P1P2 4 Shift (m/f/d)",
-        "de": "BIO Operator P1P2 4 Schicht (m/w/d)",
-        "fr": "BIO Opérateur P1P2 4 Schicht (m/w/d)"
-      },
-      "description": "Der tatsächliche Ort dieser Stelle befindet sich in Visp, Schweiz. Berechtigten Bewerbern und ihren Familien steht bei Bedarf Unterstützung beim Umzug zur Verfügung.\n\nWas auf Sie wartet\n\n• Eine agile Karriere und eine dynamische Arbeitskultur\n\n• Ein integratives und ethisches Arbeitsumfeld\n\n• Vergütungsprogramme, die hohe Leistung anerkennen\n\n• Eine Vielzahl von Benefits, abhängig von Funktion und Standort\n\nDie vollständige Liste unserer globalen Benefits finden Sie hier:\nhttps://www.lonza.com/careers/benefits\n\nIhre Aufgaben\n\n• Selbstständiges Fahren der ihm vertrauten Teile der Produktionsanlage gemäss Vorgabedokumenten (Herstellungsprotokolle/ Bedienungsanleitungen / Arbeitsanweisungen / SOP)\n\n• Sichere und richtige Arbeitsausführung unter Einhaltung der Sicherheitsvorschriften unter Berücksichtigung der cGMP Qualitätsanforderungen\n\n• Verantwortung für Sauberkeit und Ordnung am Arbeitsplatz sowie den zugewiesenen Räumen und Lagern\n\n• Erledigen von Überwachungs-, Instandhaltungs-, und Reinigungsarbeiten sowie das Melden und Beheben von Mängeln und Störungen in der Anlage inklusive deren Dokumentation\n\n• Jeder Mitarbeiter / in ist als gleichwertiges Teammitglied durch Seine / Ihre aktive Mithilfe an kontinuierlichen Verbesserungsprozessen  beteiligt\n\nWas wir suchen\n\n• Abgeschlossene Berufsausbildung  vorausgesetzt\n\n• Chemische oder pharmatechnologische Ausbildung sowie GMP und / oder BICO Ausbildung von Vorteil\n\n• Gute Deutschkenntnisse in Wort, Schrift und Verständnis\n\n• Akkurate Arbeits- und Dokumentationsweise\n\n• Ausführung der Arbeiten mit hohem Sicherheits- und Qualitätsbewusstsein\n\n• Bereitschaft zur Schichtarbeit ( 4 Schicht-Betrieb) mit Flexibilität bei der Arbeitseinteilung\n\nÜber Lonza\n\nBei Lonza sind unsere Mitarbeitenden unsere grösste Stärke. An über 30 Standorten auf fünf Kontinenten arbeiten unsere global vernetzten Teams täglich zusammen, um die Medikamente von morgen herzustellen.\nUnsere Grundwerte – Zusammenarbeit, Verantwortlichkeit, Exzellenz, Leidenschaft und Integrität – spiegeln wider, wer wir sind und wie wir zusammenarbeiten.\nInnovation entsteht durch Vielfalt. Deshalb schätzen wir unterschiedliche Perspektiven und fördern ein integratives Arbeitsumfeld für alle Mitarbeitenden. Wenn Sie bereit sind, die Ideen unserer Kunden in wirksame Therapien umzusetzen, freuen wir uns, Sie an Bord begrüssen zu dürfen.\n\nBereit, die Zukunft der Life Sciences zu gestalten? Jetzt bewerben.",
-      "descriptionByLocale": {
-        "it": "La posizione attuale di questa località è a Visp, Svizzera. I candidati ammissibili e le loro famiglie saranno assistiti in movimento, se necessario.\n\nCosa ti aspetta\n\n• Una cura Agile e la cultura del lavoro dinamica\n\n• Un ambiente di lavoro inclusivo ed etico\n\n• Programmi di compensazione che riconoscono alte prestazioni\n\n• Una varietà di vantaggi, a seconda della funzione e della posizione\n\nL'elenco completo dei nostri vantaggi globali può essere trovato qui:\nhttps://www.lonza.com/careers/benefits\n\nI loro compiti\n\n• Guida indipendente delle parti dell'impianto di produzione a lui familiare in conformità con le specifiche (protocolli di produzione/istruzioni di lavoro/SOP)\n\n• Prestazioni di lavoro sicure e corrette nel rispetto delle normative di sicurezza tenendo conto dei requisiti di qualità cGMP\n\n• Responsabilità per la pulizia e l'ordine sul posto di lavoro e camere e magazzini assegnati\n\n• Completano il monitoraggio, la manutenzione e la pulizia, nonché la segnalazione e la correzione di difetti e difetti nell'impianto, compresa la loro documentazione\n\n• Ogni dipendente è coinvolto come membro del team pari attraverso la sua collaborazione attiva nei processi di miglioramento continuo\n\nCosa stiamo cercando\n\n• Formazione professionale completa soggetta a:\n\n• Formazione chimica o farmacotecnologica nonché formazione GMP e/o BICO utile\n\n• Buona conoscenza del tedesco in parole, scrittura e comprensione\n\n• Funzionamento accurato e documentazione\n\n• Esecuzione del lavoro con elevata sicurezza e consapevolezza della qualità\n\n• Prontezza per il lavoro a turni (4 turni) con flessibilità nella divisione del lavoro\n\nInformazioni su Lonza\n\nA Lonza, i nostri dipendenti sono la nostra massima forza. In più di 30 sedi in cinque continenti, i nostri team di rete a livello globale lavorano insieme ogni giorno per produrre i farmaci di domani.\nI nostri valori fondamentali – collaborazione, responsabilità, eccellenza, passione e integrità – riflettono chi siamo e come lavoriamo insieme.\nL'innovazione deriva dalla diversità. Ecco perché valutiamo prospettive diverse e promuoviamo un ambiente di lavoro integrativo per tutti i dipendenti. Se siete pronti a tradurre le idee dei nostri clienti in terapie efficaci, non vediamo l'ora di accogliervi a bordo.\n\nPronto a plasmare il futuro delle scienze della vita? Applica ora.",
-        "en": "The actual location of this location is in Visp, Switzerland. Eligible applicants and their families will be assisted in moving if needed.\n\nWhat is waiting for you\n\n• An Agile Career and Dynamic Work Culture\n\n• An inclusive and ethical working environment\n\n• Compensation programs that recognize high performance\n\n• A variety of benefits, depending on function and location\n\nThe full list of our global benefits can be found here:\nhttps://www.lonza.com/careers/benefits\n\nTheir tasks\n\n• Independent driving of the parts of the production plant familiar to him in accordance with specifications (production protocols/operating instructions/work instructions/SOP)\n\n• Safe and correct work performance in compliance with safety regulations taking into account the cGMP quality requirements\n\n• Responsibility for cleanliness and order in the workplace and assigned rooms and warehouses\n\n• Completing monitoring, maintenance and cleaning work as well as reporting and correcting defects and faults in the plant, including their documentation\n\n• Every employee is involved as an equal team member through his / her active cooperation in continuous improvement processes\n\nWhat we are looking for\n\n• Completed vocational training subject to:\n\n• Chemical or pharmatechnological training as well as GMP and/or BICO training beneficial\n\n• Good knowledge of German in words, writing and understanding\n\n• Accurate working and documentation\n\n• Execution of work with high safety and quality awareness\n\n• Readiness for shift work (4 shift operation) with flexibility in work division\n\nAbout Lonza\n\nAt Lonza, our employees are our greatest strength. At more than 30 locations on five continents, our globally networked teams work together every day to produce the medicines of tomorrow.\nOur core values – collaboration, accountability, excellence, passion and integrity – reflect who we are and how we work together.\nInnovation comes from diversity. That is why we value different perspectives and promote an integrative working environment for all employees. If you are ready to translate our customers’ ideas into effective therapies, we look forward to welcoming you on board.\n\nReady to shape the future of life sciences? Apply now.",
-        "de": "Der tatsächliche Ort dieser Stelle befindet sich in Visp, Schweiz. Berechtigten Bewerbern und ihren Familien steht bei Bedarf Unterstützung beim Umzug zur Verfügung.\n\nWas auf Sie wartet\n\n• Eine agile Karriere und eine dynamische Arbeitskultur\n\n• Ein integratives und ethisches Arbeitsumfeld\n\n• Vergütungsprogramme, die hohe Leistung anerkennen\n\n• Eine Vielzahl von Benefits, abhängig von Funktion und Standort\n\nDie vollständige Liste unserer globalen Benefits finden Sie hier:\nhttps://www.lonza.com/careers/benefits\n\nIhre Aufgaben\n\n• Selbstständiges Fahren der ihm vertrauten Teile der Produktionsanlage gemäss Vorgabedokumenten (Herstellungsprotokolle/ Bedienungsanleitungen / Arbeitsanweisungen / SOP)\n\n• Sichere und richtige Arbeitsausführung unter Einhaltung der Sicherheitsvorschriften unter Berücksichtigung der cGMP Qualitätsanforderungen\n\n• Verantwortung für Sauberkeit und Ordnung am Arbeitsplatz sowie den zugewiesenen Räumen und Lagern\n\n• Erledigen von Überwachungs-, Instandhaltungs-, und Reinigungsarbeiten sowie das Melden und Beheben von Mängeln und Störungen in der Anlage inklusive deren Dokumentation\n\n• Jeder Mitarbeiter / in ist als gleichwertiges Teammitglied durch Seine / Ihre aktive Mithilfe an kontinuierlichen Verbesserungsprozessen beteiligt\n\nWas wir suchen\n\n• Abgeschlossene Berufsausbildung vorausgesetzt\n\n• Chemische oder pharmatechnologische Ausbildung sowie GMP und / oder BICO Ausbildung von Vorteil\n\n• Gute Deutschkenntnisse in Wort, Schrift und Verständnis\n\n• Akkurate Arbeits- und Dokumentationsweise\n\n• Ausführung der Arbeiten mit hohem Sicherheits- und Qualitätsbewusstsein\n\n• Bereitschaft zur Schichtarbeit ( 4 Schicht-Betrieb) mit Flexibilität bei der Arbeitseinteilung\n\nÜber Lonza\n\nBei Lonza sind unsere Mitarbeitenden unsere grösste Stärke. An über 30 Standorten auf fünf Kontinenten arbeiten unsere global vernetzten Teams täglich zusammen, um die Medikamente von morgen herzustellen.\nUnsere Grundwerte – Zusammenarbeit, Verantwortlichkeit, Exzellenz, Leidenschaft und Integrität – spiegeln wider, wer wir sind und wie wir zusammenarbeiten.\nInnovation entsteht durch Vielfalt. Deshalb schätzen wir unterschiedliche Perspektiven und fördern ein integratives Arbeitsumfeld für alle Mitarbeitenden. Wenn Sie bereit sind, die Ideen unserer Kunden in wirksame Therapien umzusetzen, freuen wir uns, Sie an Bord begrüssen zu dürfen.\n\nBereit, die Zukunft der Life Sciences zu gestalten? Jetzt bewerben.",
-        "fr": "L'emplacement actuel de cet emplacement est à Viège, Suisse. Les candidats admissibles et leurs familles seront aidés à déménager si nécessaire.\n\nCe qui vous attend\n\n• Une carrière agile et une culture de travail dynamique\n\n• Un environnement de travail inclusif et éthique\n\n• Programmes de rémunération qui reconnaissent le rendement élevé\n\n• Divers avantages selon la fonction et l'emplacement\n\nLa liste complète de nos avantages mondiaux se trouve ici:\nhttps://www.lonza.com/careers/ benefits\n\nLeurs tâches\n\n• Conduite indépendante des parties de l'usine de production qui lui sont familières conformément aux spécifications (protocoles de production/instructions d'exploitation/instructions de travail/SOP)\n\n• Des performances de travail sûres et correctes en conformité avec les règlements de sécurité, en tenant compte des exigences de qualité des BPFc\n\n• Responsabilité de la propreté et de l'ordre sur le lieu de travail et les locaux et entrepôts affectés\n\n• Achèvement des travaux de surveillance, d'entretien et de nettoyage, ainsi que la notification et la correction des défauts et des défauts de l'usine, y compris leur documentation\n\n• Chaque employé est impliqué en tant que membre égal de l'équipe par sa coopération active dans les processus d'amélioration continue\n\nCe que nous cherchons\n\n• Formation professionnelle complétée sous réserve:\n\n• Formation en chimie ou en pharmacotechnie ainsi qu'en BPF et/ou en BICO\n\n• Bonne connaissance de l'allemand en paroles, écriture et compréhension\n\n• Travail et documentation précis\n\n• Exécution du travail avec une haute sécurité et une sensibilisation à la qualité\n\n• Préparation au travail posté (4 postes) avec flexibilité dans la division du travail\n\nÀ propos de Lonza\n\nÀ Lonza, nos employés sont notre plus grande force. Dans plus de 30 sites sur cinq continents, nos équipes en réseau mondial travaillent tous les jours pour produire les médicaments de demain.\nNos valeurs fondamentales – collaboration, responsabilité, excellence, passion et intégrité – reflètent qui nous sommes et comment nous travaillons ensemble.\nL'innovation vient de la diversité. C'est pourquoi nous accordons une grande valeur à différentes perspectives et favorisons un environnement de travail intégratif pour tous les employés. Si vous êtes prêt à traduire nos idées de clients en thérapies efficaces, nous sommes impatients de vous accueillir à bord.\n\nPrêt à façonner l'avenir des sciences de la vie? Demande maintenant."
-      },
-      "requirements": [],
-      "requirementsByLocale": {},
-      "location": "Visp",
-      "canton": "VS",
-      "addressLocality": "Visp",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "general",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "MID",
-      "sector": "Farmaceutica / Biotecnologia",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-05-08",
-      "postedDate": "2026-05-08",
-      "postingDateSource": "reported",
-      "url": "https://lonza.wd3.myworkdayjobs.com/en/Lonza_Careers/job/CH---Visp/BIO-Operator-P1P2-4-Schicht--m-w-d-_R76304-1",
-      "applyUrl": "https://lonza.wd3.myworkdayjobs.com/en/Lonza_Careers/job/CH---Visp/BIO-Operator-P1P2-4-Schicht--m-w-d-_R76304-1",
-      "source": "Lonza Dedicated Parser (Workday)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:10:30.626Z",
-      "jobReqId": "R76304",
-      "previousSlugs": [
-        "bio-operator-p1p2-4-schicht-m-w-d-lonza-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "bio-operator-p1p2-4-schicht-m-w-d-lonza-ch"
-        ]
-      },
-      "firstSeenAt": "2026-06-19T22:15:50.163Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3930",
-      "addressRegion": "VS",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Lonza",
-        "streetAddress": "Lonzastrasse",
-        "postalCode": "3930",
-        "addressLocality": "Visp",
-        "addressRegion": "VS",
-        "checkedAt": "2026-10-31T20:49:54.688Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Lonzastrasse",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T21:10:30.626Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3676,10 +3599,26 @@
       "crawledAt": "2026-12-19T21:10:20.378Z",
       "jobReqId": "R79901",
       "previousSlugs": [
-        "technology-transfer-lead-80-100-lonza-ch"
+        "technology-transfer-lead-80-100-lonza-ch",
+        "trasferimento-di-tecnologia-piombo-80-100-lonza-ch",
+        "technology-transfer-lead-80-100-lonza-ch-j4cxz9",
+        "technologietransfer-lead-80-100-lonza-ch",
+        "transfert-de-technologie-plomb-80-100-lonza-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "technology-transfer-lead-80-100-lonza-ch",
+          "trasferimento-di-tecnologia-piombo-80-100-lonza-ch"
+        ],
+        "en": [
+          "technology-transfer-lead-80-100-lonza-ch-j4cxz9"
+        ],
+        "de": [
+          "technologietransfer-lead-80-100-lonza-ch",
+          "technology-transfer-lead-80-100-lonza-ch"
+        ],
+        "fr": [
+          "transfert-de-technologie-plomb-80-100-lonza-ch",
           "technology-transfer-lead-80-100-lonza-ch"
         ]
       },
@@ -3702,7 +3641,24 @@
       "streetAddress": "Stein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:10:20.378Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "trasferimento-di-tecnologia-piombo-80-100-lonza-ch": "AG",
+          "technology-transfer-lead-80-100-lonza-ch": "AG"
+        },
+        "en": {
+          "technology-transfer-lead-80-100-lonza-ch-j4cxz9": "AG"
+        },
+        "de": {
+          "technologietransfer-lead-80-100-lonza-ch": "AG",
+          "technology-transfer-lead-80-100-lonza-ch": "AG"
+        },
+        "fr": {
+          "transfert-de-technologie-plomb-80-100-lonza-ch": "AG",
+          "technology-transfer-lead-80-100-lonza-ch": "AG"
+        }
+      }
     },
     {
       "id": "lonza-dd3fc972da2d",
@@ -5235,7 +5191,9 @@
         "anlagen-und-apparatebauer-rohrbau-efz-80-100-m-w-d-lonza-ch-3",
         "anlagen-e-apparatebau-rohrbau-80-100-m-w-d-lonza-ch",
         "plant-and-apparatus-manufacturer-rohrbau-efz-80-100-m-w-d-lonza-ch",
-        "fabricant-d-installations-et-d-appareils-rohrbau-efz-80-100-m-w-d-lonza-ch"
+        "fabricant-d-installations-et-d-appareils-rohrbau-efz-80-100-m-w-d-lonza-ch",
+        "anlagen-e-apparatebauer-rohrbau-cfc-80-100-m-w-d-lonza-ch-j4fh2b",
+        "anlagen-e-apparatebau-rohrbau-80-100-m-w-d-lonza-ch-j4fh2b"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5250,7 +5208,9 @@
           "anlagen-e-apparatebauer-rohrbau-cfc-80-100-m-w-d-lonza-ch-j4fip2",
           "anlagen-und-apparatebau-rohrbau-80-100-m-w-d-lonza-ch",
           "anlagen-und-apparatebauer-rohrbau-efz-80-100-m-w-d-lonza-ch-3",
-          "anlagen-e-apparatebau-rohrbau-80-100-m-w-d-lonza-ch"
+          "anlagen-e-apparatebau-rohrbau-80-100-m-w-d-lonza-ch",
+          "anlagen-e-apparatebauer-rohrbau-cfc-80-100-m-w-d-lonza-ch-j4fh2b",
+          "anlagen-e-apparatebau-rohrbau-80-100-m-w-d-lonza-ch-j4fh2b"
         ],
         "en": [
           "anlagen-und-apparatebauer-rohrbau-efz-80-100-m-w-d-lonza-ch",
@@ -5293,7 +5253,21 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-01T21:10:15.084Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "anlagen-e-apparatebauer-rohrbau-cfc-80-100-m-w-d-lonza-ch": "VS",
+          "anlagen-und-apparatebauer-rohrbau-efz-80-100-m-w-d-lonza-ch": "VS",
+          "anlagen-e-apparatebauer-rohrbau-cfc-80-100-m-w-d-lonza-ch-j4fh2b": "VS",
+          "anlagen-e-apparatebau-rohrbau-80-100-m-w-d-lonza-ch-j4fh2b": "VS"
+        },
+        "en": {
+          "plant-and-apparatus-manufacturer-rohrbau-efz-80-100-m-w-d-lonza-ch": "VS"
+        },
+        "fr": {
+          "fabricant-d-installations-et-d-appareils-rohrbau-efz-80-100-m-w-d-lonza-ch": "VS"
+        }
+      }
     },
     {
       "id": "lonza-354b91e5320a",
@@ -6944,17 +6918,28 @@
       "jobReqId": "R80371",
       "previousSlugs": [
         "montagemechaniker-80-100-m-w-d-lonza-ch",
-        "montagemechaniker-80-100-m-w-d-lonza-visp"
+        "montagemechaniker-80-100-m-w-d-lonza-visp",
+        "meccanico-montatore-80-100-m-f-d-lonza-visp",
+        "montagemechaniker-80-100-m-w-d-lonza-ch-2",
+        "assembly-mechanic-80-100-m-f-d-lonza-visp-46788c",
+        "mecanicien-monteur-80-100-h-f-d-lonza-visp"
       ],
       "previousSlugsByLocale": {
         "it": [
           "montagemechaniker-80-100-m-w-d-lonza-ch",
-          "montagemechaniker-80-100-m-w-d-lonza-visp"
+          "montagemechaniker-80-100-m-w-d-lonza-visp",
+          "meccanico-montatore-80-100-m-f-d-lonza-visp",
+          "montagemechaniker-80-100-m-w-d-lonza-ch-2"
         ],
         "en": [
-          "montagemechaniker-80-100-m-w-d-lonza-visp"
+          "montagemechaniker-80-100-m-w-d-lonza-visp",
+          "assembly-mechanic-80-100-m-f-d-lonza-visp-46788c"
         ],
         "fr": [
+          "montagemechaniker-80-100-m-w-d-lonza-visp",
+          "mecanicien-monteur-80-100-h-f-d-lonza-visp"
+        ],
+        "de": [
           "montagemechaniker-80-100-m-w-d-lonza-visp"
         ]
       },
@@ -6988,7 +6973,25 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-26T21:10:09.474Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "meccanico-montatore-80-100-m-f-d-lonza-visp": "VS",
+          "montagemechaniker-80-100-m-w-d-lonza-ch-2": "VS",
+          "montagemechaniker-80-100-m-w-d-lonza-visp": "VS"
+        },
+        "en": {
+          "assembly-mechanic-80-100-m-f-d-lonza-visp-46788c": "VS",
+          "montagemechaniker-80-100-m-w-d-lonza-visp": "VS"
+        },
+        "de": {
+          "montagemechaniker-80-100-m-w-d-lonza-visp": "VS"
+        },
+        "fr": {
+          "mecanicien-monteur-80-100-h-f-d-lonza-visp": "VS",
+          "montagemechaniker-80-100-m-w-d-lonza-visp": "VS"
+        }
+      }
     },
     {
       "id": "lonza-f2a7a6a398da",
@@ -7094,100 +7097,21 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:10:09.162Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "lonza-2fa31316f515",
-      "slug": "anlagen-e-apparatebauer-rohrbau-cfc-80-100-m-w-d-lonza-ch",
-      "slugByLocale": {
-        "it": "anlagen-e-apparatebauer-rohrbau-cfc-80-100-m-w-d-lonza-ch",
-        "en": "plant-and-apparatus-manufacturer-rohrbau-efz-80-100-m-w-d-lonza-ch",
-        "de": "anlagen-und-apparatebauer-rohrbau-efz-80-100-m-w-d-lonza-ch",
-        "fr": "fabricant-d-installations-et-d-appareils-rohrbau-efz-80-100-m-w-d-lonza-ch"
-      },
-      "company": "Lonza",
-      "companyKey": "lonza",
-      "companyDomain": "lonza.com",
-      "title": "Anlagen- und Apparatebauer Rohrbau EFZ 80-100% (m/w/d)",
-      "titleByLocale": {
-        "it": "Costruttore/trice di impianti e apparecchi, costruzione di tubazioni AFC 80-100% (m/f/d)",
-        "en": "Plant and Apparatus Builder, Pipe Construction EFZ 80-100% (m/f/d)",
-        "de": "Anlagen- und Apparatebauer Rohrbau EFZ 80-100% (m/w/d)",
-        "fr": "Constructeur d’installations et d’appareils, construction de tuyauteries CFC 80-100% (h/f/d)"
-      },
-      "description": "Umzugsunterstützung steht berechtigen Kandidaten und ihren Familien bei Bedarf zur Verfügung.\n\nWerde Teil unseres Werkstatt-Teams als Anlagen- und Apparatebauer!\n\nIn dieser abwechslungsreichen Funktion übernimmst du anspruchsvolle Arbeiten im Bereich Rohrbau sowie die reaktive, proaktive und präventive Instandhaltung unserer Produktionsanlagen. Mit deinem handwerklichen Geschick und deinem technischen Fachwissen stellst du die sichere und zuverlässige Funktion unserer Rohrleitungssysteme sicher. So leistest du einen wichtigen Beitrag zur hohen Anlagenverfügbarkeit, Produktqualität sowie zur Einhaltung unserer Qualitäts-, Sicherheits- und Compliance-Standards am Standort Visp.\n\nWas wir dir bieten:\n\n• Eine agile Karriere und eine dynamische Arbeitskultur\n\n• Einen integrativen und ethischen Arbeitsplatz\n\n• Vergütungsprogramme, die hohe Leistung anerkennen\n\n• Neben einem wettbewerbsfähigen Gehalt erwarten dich zahlreiche Vorteile in den Bereichen Lifestyle, Familie und Freizeit. Die vollständige Liste unserer globalen Leistungen findest du auch unter: https://bit.ly/3wjkoFi\n\nDeine Aufgaben:\n\n• Fachgerechtes und wirtschaftliches Ausmessen, Herstellen und Montieren von anspruchsvollen Rohrleitungen und Stützsystemen im Rohrleitungsbau\n\n• Erstellen von Isometrien und Rohrleitungssegmenten entsprechend den technischen Vorgaben und Projektanforderungen\n\n• Planen und Organisieren der Arbeitsabläufe anhand von R&I‑Fliessbildern,  bei Projektarbeiten und Anlagenanpassungen\n\n• Anwenden von PED‑Richtlinien sowie Arbeiten nach internen Rohrklassen, Werknormen und qualitätssichernden Vorgaben\n\nDein Profil:\n\n• Abgeschlossene Ausbildung zum Anlagen- und Apparatebauer EFZ in Rohrleitungsbau, Rohrschlosser, Heizungsmonteur oder Sanitär-Installateur\n\n• Mehrjährige Berufserfahrung als Rohrschlosser oder Vorrichter von Vorteil\n\n• Bereitschaft zu kontinuierlicher Weiterbildung\n\n• Freude an abteilungsübergreifender Arbeit sowie selbstständiges und flexibles Arbeiten im Team\n\n• Zuverlässigkeit, Belastbarkeit sowie unternehmerisches Handeln und offene, direkte Kommunikation\n\n• Deutschkenntnisse in Wort und Schrift, Englischkenntnisse von Vorteil\n\nBei Lonza sind unsere Mitarbeiter unsere grösste Stärke. An über 30 Standorten auf fünf Kontinenten arbeiten unsere global vernetzten Teams täglich zusammen, um die Medikamente von morgen herzustellen. Unsere Grundwerte: Zusammenarbeit, Verantwortlichkeit, Exzellenz, Leidenschaft und Integrität spiegeln wider, wer wir sind und wie wir zusammenarbeiten. Die Ideen jedes Einzelnen, ob gross oder klein, haben das Potenzial, Millionen von Leben zu verbessern, und genau daran möchten wir Sie teilhaben lassen.\n\nInnovation gedeiht, wenn Menschen unterschiedlichster Herkunft ihre einzigartigen Perspektiven einbringen. Bei Lonza schätzen wir Vielfalt und setzen uns für ein integratives Umfeld für alle Mitarbeiter ein. Wenn Sie bereit sind, die bahnbrechenden Ideen unserer Kunden in praktikable Therapien umzusetzen, freuen wir uns, Sie an Bord begrüssen zu dürfen.\n\nBereit die Zukunft der Life Sciences zu gestalten? Jetzt bewerben!",
-      "descriptionByLocale": {
-        "it": "Il supporto di trasferimento è disponibile per i candidati idonei e le loro famiglie come necessario.\n\nDiventa parte del nostro team di officina come produttore di impianti e apparati!\n\nIn questa variegata funzione, si assumerà un lavoro impegnativo nel campo della costruzione di tubi, nonché la manutenzione reattiva, proattiva e preventiva delle nostre strutture produttive. Con la vostra maestria artigianale e tecnica, assicurate il funzionamento sicuro e affidabile dei nostri sistemi di tubazioni. In questo modo, si fornisce un contributo importante per l'elevata disponibilità degli impianti, la qualità del prodotto e il rispetto dei nostri standard di qualità, sicurezza e conformità al sito Visp.\n\nCosa ti offriamo:\n\n• Una cura Agile e la cultura del lavoro dinamica\n\n• Un luogo di lavoro inclusivo ed etico\n\n• Programmi di compensazione che riconoscono alte prestazioni\n\n• Oltre a uno stipendio competitivo, si può aspettare numerosi benefici nelle aree di stile di vita, famiglia e tempo libero. L'elenco completo dei nostri servizi globali è disponibile anche su: https://bit.ly/3wjkoFi\n\nI vostri compiti:\n\n• Misurazione professionale ed economica, produzione e assemblaggio di oleodotti e sistemi di supporto impegnativi nella costruzione di tubazioni\n\n• Creazione di segmenti isometrici e pipeline secondo specifiche tecniche e requisiti di progetto\n\n• Pianificazione e organizzazione dei flussi di lavoro in base alle immagini di flusso R&I, al lavoro di progetto e alle regolazioni delle piante\n\n• Applicare le linee guida PED e lavorare secondo le classi di tubi interni, gli standard di fabbrica e le specifiche di garanzia della qualità\n\nIl tuo profilo:\n\n• Formazione completa per il produttore di impianti e apparecchiature EFZ nella costruzione di tubazioni, fabbro di tubi, installatore di riscaldamento o installatore sanitario\n\n• Diversi anni di esperienza professionale come un fabbro di tubi o pretendente vantaggioso\n\n• Prontezza per la formazione continua\n\n• Godetevi il lavoro cross-departmental e il lavoro indipendente e flessibile in un team\n\n• Affidabilità, resilienza e attività imprenditoriale e comunicazione aperta e diretta\n\n• Le competenze linguistiche tedesche nelle parole e nella scrittura, le competenze inglesi sono vantaggiose\n\nA Lonza, i nostri dipendenti sono la nostra massima forza. In più di 30 sedi in cinque continenti, i nostri team di rete a livello globale lavorano insieme ogni giorno per produrre i farmaci di domani. I nostri valori fondamentali: collaborazione, responsabilità, eccellenza, passione e integrità riflettono chi siamo e come lavoriamo insieme. Le idee di tutti, grandi o piccole, hanno il potenziale di migliorare milioni di vite, ed è esattamente ciò che vogliamo che tu condivida.\n\nL'innovazione prospera quando le persone di diversa provenienza portano nelle loro prospettive uniche. A Lonza, apprezziamo la diversità e ci impegniamo in un ambiente inclusivo per tutti i dipendenti. Se siete pronti a tradurre le idee innovative dei nostri clienti in terapie valide, non vediamo l'ora di accogliervi a bordo.\n\nPronto a plasmare il futuro delle scienze della vita? Applica subito!",
-        "en": "Relocation support is available to eligible candidates and their families as needed.\n\nBecome part of our workshop team as a plant and apparatus manufacturer!\n\nIn this varied function, you will take on challenging work in the field of pipe construction as well as the reactive, proactive and preventive maintenance of our production facilities. With your craftsmanship and technical expertise, you ensure the safe and reliable functioning of our piping systems. In this way, you make an important contribution to high plant availability, product quality and compliance with our quality, safety and compliance standards at the Visp site.\n\nWhat we offer you:\n\n• An Agile Career and Dynamic Work Culture\n\n• An inclusive and ethical workplace\n\n• Compensation programs that recognize high performance\n\n• In addition to a competitive salary, you can expect numerous benefits in the areas of lifestyle, family and leisure. The full list of our global services can also be found at: https://bit.ly/3wjkoFi\n\nYour tasks:\n\n• Professional and economical measurement, production and assembly of demanding pipelines and support systems in pipeline construction\n\n• Creation of isometrics and pipeline segments according to technical specifications and project requirements\n\n• Planning and organizing workflows based on R&I flow pictures, project work and plant adjustments\n\n• Applying PED guidelines as well as work according to internal pipe classes, factory standards and quality assurance specifications\n\nYour profile:\n\n• Completed training for plant and apparatus manufacturer EFZ in pipeline construction, pipe locksmith, heating installer or sanitary installer\n\n• Several years of professional experience as a pipe locksmith or pretender advantageous\n\n• Readiness for continuous training\n\n• Enjoy cross-departmental work as well as independent and flexible working in a team\n\n• Reliability, resilience as well as entrepreneurial activity and open, direct communication\n\n• German language skills in words and writing, English skills are advantageous\n\nAt Lonza, our employees are our greatest strength. At more than 30 locations on five continents, our globally networked teams work together every day to produce the medicines of tomorrow. Our core values: collaboration, accountability, excellence, passion and integrity reflect who we are and how we work together. Everyone’s ideas, big or small, have the potential to improve millions of lives, and that’s exactly what we want you to share.\n\nInnovation thrives when people from different backgrounds bring in their unique perspectives. At Lonza, we value diversity and are committed to an inclusive environment for all employees. If you are ready to translate our customers’ groundbreaking ideas into viable therapies, we look forward to welcoming you on board.\n\nReady to shape the future of life sciences? Apply now!",
-        "de": "Umzugsunterstützung steht berechtigen Kandidaten und ihren Familien bei Bedarf zur Verfügung.\n\nWerde Teil unseres Werkstatt-Teams als Anlagen- und Apparatebauer!\n\nIn dieser abwechslungsreichen Funktion übernimmst du anspruchsvolle Arbeiten im Bereich Rohrbau sowie die reaktive, proaktive und präventive Instandhaltung unserer Produktionsanlagen. Mit deinem handwerklichen Geschick und deinem technischen Fachwissen stellst du die sichere und zuverlässige Funktion unserer Rohrleitungssysteme sicher. So leistest du einen wichtigen Beitrag zur hohen Anlagenverfügbarkeit, Produktqualität sowie zur Einhaltung unserer Qualitäts-, Sicherheits- und Compliance-Standards am Standort Visp.\n\nWas wir dir bieten:\n\n• Eine agile Karriere und eine dynamische Arbeitskultur\n\n• Einen integrativen und ethischen Arbeitsplatz\n\n• Vergütungsprogramme, die hohe Leistung anerkennen\n\n• Neben einem wettbewerbsfähigen Gehalt erwarten dich zahlreiche Vorteile in den Bereichen Lifestyle, Familie und Freizeit. Die vollständige Liste unserer globalen Leistungen findest du auch unter: https://bit.ly/3wjkoFi\n\nDeine Aufgaben:\n\n• Fachgerechtes und wirtschaftliches Ausmessen, Herstellen und Montieren von anspruchsvollen Rohrleitungen und Stützsystemen im Rohrleitungsbau\n\n• Erstellen von Isometrien und Rohrleitungssegmenten entsprechend den technischen Vorgaben und Projektanforderungen\n\n• Planen und Organisieren der Arbeitsabläufe anhand von R&I‑Fliessbildern, bei Projektarbeiten und Anlagenanpassungen\n\n• Anwenden von PED‑Richtlinien sowie Arbeiten nach internen Rohrklassen, Werknormen und qualitätssichernden Vorgaben\n\nDein Profil:\n\n• Abgeschlossene Ausbildung zum Anlagen- und Apparatebauer EFZ in Rohrleitungsbau, Rohrschlosser, Heizungsmonteur oder Sanitär-Installateur\n\n• Mehrjährige Berufserfahrung als Rohrschlosser oder Vorrichter von Vorteil\n\n• Bereitschaft zu kontinuierlicher Weiterbildung\n\n• Freude an abteilungsübergreifender Arbeit sowie selbstständiges und flexibles Arbeiten im Team\n\n• Zuverlässigkeit, Belastbarkeit sowie unternehmerisches Handeln und offene, direkte Kommunikation\n\n• Deutschkenntnisse in Wort und Schrift, Englischkenntnisse von Vorteil\n\nBei Lonza sind unsere Mitarbeiter unsere grösste Stärke. An über 30 Standorten auf fünf Kontinenten arbeiten unsere global vernetzten Teams täglich zusammen, um die Medikamente von morgen herzustellen. Unsere Grundwerte: Zusammenarbeit, Verantwortlichkeit, Exzellenz, Leidenschaft und Integrität spiegeln wider, wer wir sind und wie wir zusammenarbeiten. Die Ideen jedes Einzelnen, ob gross oder klein, haben das Potenzial, Millionen von Leben zu verbessern, und genau daran möchten wir Sie teilhaben lassen.\n\nInnovation gedeiht, wenn Menschen unterschiedlichster Herkunft ihre einzigartigen Perspektiven einbringen. Bei Lonza schätzen wir Vielfalt und setzen uns für ein integratives Umfeld für alle Mitarbeiter ein. Wenn Sie bereit sind, die bahnbrechenden Ideen unserer Kunden in praktikable Therapien umzusetzen, freuen wir uns, Sie an Bord begrüssen zu dürfen.\n\nBereit die Zukunft der Life Sciences zu gestalten? Jetzt bewerben!",
-        "fr": "Le soutien à la réinstallation est offert aux candidats admissibles et à leur famille au besoin.\n\nFaites partie de notre équipe d'atelier en tant que fabricant d'installations et d'appareils!\n\nDans cette fonction variée, vous allez entreprendre des travaux difficiles dans le domaine de la construction de tuyaux ainsi que l'entretien réactif, proactif et préventif de nos installations de production. Avec votre savoir-faire et votre expertise technique, vous assurez le fonctionnement sûr et fiable de nos systèmes de tuyauterie. De cette façon, vous apportez une contribution importante à la disponibilité élevée des installations, à la qualité des produits et au respect de nos normes de qualité, de sécurité et de conformité sur le site de Viège.\n\nCe que nous vous offrons:\n\n• Une carrière agile et une culture de travail dynamique\n\n• Un milieu de travail inclusif et éthique\n\n• Programmes de rémunération qui reconnaissent le rendement élevé\n\n• En plus d'un salaire compétitif, vous pouvez vous attendre à de nombreux avantages dans les domaines du mode de vie, de la famille et des loisirs. La liste complète de nos services mondiaux peut également être consultée à l'adresse suivante: https://bit.ly/3wjkoFi\n\nVos tâches :\n\n• Mesure, production et assemblage professionnels et économiques de pipelines exigeants et de systèmes de soutien dans la construction de pipelines\n\n• Création de segments isométriques et de pipelines selon les spécifications techniques et les exigences du projet\n\n• Planification et organisation des workflows en fonction des images de flux de R-I, des travaux de projet et des ajustements des installations\n\n• Appliquer les directives de la PED ainsi que le travail selon les classes de tubes internes, les normes d'usine et les spécifications d'assurance qualité\n\nVotre profil:\n\n• Formation complète du fabricant d'installations et d'appareils EFZ dans la construction de pipelines, le serrurier, l'installateur de chauffage ou l'installateur sanitaire\n\n• Plusieurs années d'expérience professionnelle en tant que serrurier de pipe ou prétendant avantageux\n\n• Préparation à la formation continue\n\n• Profitez du travail interministériel ainsi que du travail indépendant et flexible en équipe\n\n• Fiabilité, résilience, activité entrepreneuriale et communication ouverte et directe\n\n• Compétences en langue allemande en mots et écriture, compétences en anglais sont avantageux\n\nÀ Lonza, nos employés sont notre plus grande force. Dans plus de 30 sites sur cinq continents, nos équipes en réseau mondial travaillent tous les jours pour produire les médicaments de demain. Nos valeurs fondamentales : collaboration, responsabilité, excellence, passion et intégrité reflètent qui nous sommes et comment nous travaillons ensemble. Les idées de tout le monde, grandes ou petites, ont le potentiel d'améliorer des millions de vies, et c'est exactement ce que nous voulons que vous partagez.\n\nL'innovation prospère lorsque des personnes de différents horizons apportent leurs perspectives uniques. Chez Lonza, nous apprécions la diversité et nous nous engageons à créer un environnement inclusif pour tous les employés. Si vous êtes prêt à traduire nos clients en thérapies viables, nous sommes impatients de vous accueillir à bord.\n\nPrêt à façonner l'avenir des sciences de la vie? Postulez !"
-      },
-      "requirements": [],
-      "requirementsByLocale": {},
-      "location": "Visp",
-      "canton": "VS",
-      "addressLocality": "Visp",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "hr",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "MID",
-      "sector": "Farmaceutica / Biotecnologia",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-10",
-      "postedDate": "2026-11-10",
-      "postingDateSource": "reported",
-      "url": "https://lonza.wd3.myworkdayjobs.com/en/Lonza_Careers/job/CH---Visp/Anlagen--und-Apparatebau---Rohrbau--80-100---m-w-d-_R74597",
-      "applyUrl": "https://lonza.wd3.myworkdayjobs.com/en/Lonza_Careers/job/CH---Visp/Anlagen--und-Apparatebau---Rohrbau--80-100---m-w-d-_R74597",
-      "source": "Lonza Dedicated Parser (Workday)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:10:08.847Z",
-      "jobReqId": "R74597",
-      "previousSlugs": [
-        "anlagen-und-apparatebauer-rohrbau-efz-80-100-m-w-d-lonza-ch",
-        "anlagen-e-apparatebauer-rohrbau-cfc-80-100-m-w-d-lonza-ch-j4fh2b",
-        "anlagen-e-apparatebau-rohrbau-80-100-m-w-d-lonza-ch-j4fh2b"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "anlagen-und-apparatebauer-rohrbau-efz-80-100-m-w-d-lonza-ch",
-          "anlagen-e-apparatebauer-rohrbau-cfc-80-100-m-w-d-lonza-ch-j4fh2b",
-          "anlagen-e-apparatebau-rohrbau-80-100-m-w-d-lonza-ch-j4fh2b"
-        ]
-      },
-      "firstSeenAt": "2026-07-11T10:38:00.996Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "deltav-automation-ingegnere-80-100-m-f-d-lonza-visp": "VS",
+          "deltav-automation-engineer-80-100-m-f-d-lonza-ch": "VS"
+        },
+        "de": {
+          "deltav-automation-ingenieur-80-100-m-f-d-lonza-visp": "VS",
+          "deltav-automation-engineer-80-100-m-f-d-lonza-ch": "VS"
+        },
+        "fr": {
+          "deltav-automation-ingenieur-80-100-m-f-d-lonza-visp": "VS",
+          "deltav-automation-engineer-80-100-m-f-d-lonza-ch": "VS"
         }
-      },
-      "postalCode": "3930",
-      "addressRegion": "VS",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Lonza",
-        "streetAddress": "Lonzastrasse",
-        "postalCode": "3930",
-        "addressLocality": "Visp",
-        "addressRegion": "VS",
-        "checkedAt": "2026-10-31T20:49:54.688Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Lonzastrasse",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-08T21:10:08.847Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "lonza-f3fb48a56d02",
@@ -10306,100 +10230,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "lonza-2e04f0b438d1",
-      "slug": "trasferimento-di-tecnologia-piombo-80-100-lonza-ch",
-      "slugByLocale": {
-        "it": "trasferimento-di-tecnologia-piombo-80-100-lonza-ch",
-        "en": "technology-transfer-lead-80-100-lonza-ch",
-        "de": "technologietransfer-lead-80-100-lonza-ch",
-        "fr": "transfert-de-technologie-plomb-80-100-lonza-ch"
-      },
-      "company": "Lonza",
-      "companyKey": "lonza",
-      "companyDomain": "lonza.com",
-      "title": "Technology Transfer Lead 80-100%",
-      "titleByLocale": {
-        "it": "Trasferimento di tecnologia Piombo 80-100%",
-        "en": "Technology Transfer Lead 80-100%",
-        "de": "Technologietransfer Lead 80-100%",
-        "fr": "Transfert de technologie plomb 80-100%"
-      },
-      "description": "The actual location of this job is in Stein, AG, Switzerland. Relocation assistance is available for eligible candidates and their families, if needed.\n\nLead end-to-end technical transfer activities for sterile GMP manufacturing, managing timelines, risks, documentation, and process implementation. Contribute to regulatory readiness and continuous improvement while ensuring compliance with all applicable quality and health & safety requirements. Check out Your Career in Drug Product  Services at Lonza!\n\nThis role is primarily based on site. Working together in person supports close, real‑time collaboration and the technical precision needed to manufacture medicines to the highest quality and safety standards. We offer flexibility to work remotely for no more than 20% of your time. Requests are considered on a case‑by‑case basis, in line with business needs.\n\nWhat you will get:\n\n• An agile career and a dynamic work culture.\n\n• An inclusive and ethical workplace.\n\n• Compensation programs that recognize high performance.\n\nIn addition to a competitive salary, you can expect numerous lifestyle, family, and leisure benefits.\nThe full list of our global benefits can be found here: https://www.lonza.com/careers/benefits\nOur local benefits: 3cf206339e0e4e41a77e8c806138c2b5\n\nWhat you will do:\nEnsure all activities are performed according to current quality, regulatory and health and safety standards.\n\n• You lead technical transfer activities for sterile GMP drug product manufacturing projects\n\n• You manage drug product transfers from clinical development through first commercial launch\n\n• You define project scope, timelines, risks, and milestones, and track progress effectively\n\n• You lead process setup, scale-up, and implementation at GMP manufacturing sites\n\n• You prepare and maintain technical transfer and process implementation documentation\n\n• You drive GMP change management and handle deviations and CAPAs when required.\n\n• You support regulatory documentation, inspections, audits, and customer interactions.\n\nWhat we are looking for:\n\n• Ph.D. or Master in pharmaceutical sciences, pharmaceutical engineering, chemistry, biochemistry, or related fields or similar qualification\n\n• Significant experience in biotech / pharma industry\n\n• Knowledge of technical issues and requirements for drug product technical transfers.\n\n• Know-how in aseptic product manufacture for protein drug products including lyophilization process highly desirable including knowledge on ADCs/highly potent drug product manufacturing.\n\n• Good leadership and interpersonal skills; proven ability as team player and ability to manage cross-functional teams.\n\n• Very good planning and organizing skills, including project management and risk management skills\n\n• Excellent communication skills and command of English both written and oral\n\nAbout Lonza\nAt Lonza, our people are our greatest strength. With 30+ sites across five continents, our globally connected teams work together every day to manufacture the medicines of tomorrow. Our core values of Collaboration, Accountability, Excellence, Passion and Integrity reflect who we are and how we work together. Everyone’s ideas, big or small, have the potential to improve millions of lives, and that’s the kind of work we want you to be part of.\n\nInnovation thrives when people from all backgrounds bring their unique perspectives to the table. At Lonza, we value diversity and are committed to creating an inclusive environment for all employees. If you’re ready to help turn our customers’ breakthrough ideas into viable therapies, we look forward to welcoming you on board.\n\nReady to shape the future of life sciences? Apply now.",
-      "descriptionByLocale": {
-        "it": "La posizione attuale di questo lavoro è a Stein, in Svizzera.\n\nPer il nostro successo Drug Product (DP) ramo focalizzato situato a Basilea e Stein, Svizzera, abbiamo interessanti opportunità. Entra a far parte di un gruppo che consente ai propri clienti di affrontare alcune delle più grandi sfide nel trattamento dei pazienti e di unirsi a noi applicando la posizione Technology Transfer Lead.\n\nCosa otterrai:\n\n• Una carriera agile e una cultura del lavoro dinamica\n\n• Un luogo di lavoro inclusivo ed etico\n\n• Programmi di compensazione che riconoscono alte prestazioni\n\nCosa farai:\nAssicurarsi che tutte le attività siano eseguite in base agli attuali standard qualitativi, normativi e sanitari e di sicurezza.\n\n• Lei conduce attività di trasferimento tecnico per progetti di produzione sterile di prodotti farmaceutici GMP\n\n• Gestisci i trasferimenti di prodotti di droga dallo sviluppo clinico attraverso il primo lancio commerciale\n\n• Definisci la portata del progetto, le linee temporali, i rischi e le pietre miliari, e traccia i progressi in modo efficace\n\n• Condurre la configurazione del processo, la scala e l'implementazione nei siti di produzione GMP\n\n• Preparare e mantenere il trasferimento tecnico e la documentazione di implementazione del processo\n\n• Guida la gestione dei cambiamenti GMP e gestisci deviazioni e CAPAs quando necessario.\n\n• Supporti documentazione, ispezioni, audit e interazioni con i clienti.\n\nCosa stiamo cercando:\n\n• Ph.D. o Master in scienze farmaceutiche, ingegneria farmaceutica, chimica, biochimica, o campi correlati o qualifica simile\n\n• Esperienza significativa nel settore biotecnologico/farmaco\n\n• Conoscenza delle questioni tecniche e dei requisiti per i trasferimenti tecnici dei prodotti farmaceutici.\n\n• Know-how nella produzione di prodotti asettici per i prodotti della droga proteica, tra cui il processo di lyophilization altamente desiderabile, comprese le conoscenze sulla produzione di prodotti farmaceutici ADCs / molto potente.\n\n• Buona leadership e competenze interpersonali; comprovata capacità di giocatore di squadra e capacità di gestire squadre interfunzionali.\n\n• Molto buone capacità di pianificazione e di organizzazione, tra cui la gestione del progetto e le competenze di gestione del rischio\n\n• Eccellente capacità di comunicazione e comando dell'inglese sia scritto che orale\n\nInformazioni su Lonza\nA Lonza, la nostra gente e' la nostra piu' grande forza. Con 30+ siti in cinque continenti, i nostri team collegati a livello globale lavorano insieme ogni giorno per produrre i farmaci di domani. I nostri valori fondamentali di collaborazione, responsabilità, eccellenza, passione e integrità riflettono chi siamo e come lavoriamo insieme. Le idee di tutti, grandi o piccole, hanno il potenziale di migliorare milioni di vite, e questo è il tipo di lavoro di cui vogliamo che tu faccia parte.\n\nL'innovazione prospera quando le persone di tutti gli sfondi portano le loro prospettive uniche al tavolo. A Lonza, apprezziamo la diversità e ci impegniamo a creare un ambiente inclusivo per tutti i dipendenti. Se siete pronti ad aiutare a trasformare le idee innovative dei nostri clienti in terapie valide, non vediamo l'ora di accogliervi a bordo.\n\nPronto a plasmare il futuro delle scienze della vita? Applichi subito.\n\nLonza è leader globale nella produzione di farmaci e biotecnologie. L'azienda gestisce importanti stabilimenti produttivi a Visp (Valais), Basilea e Stein (Aargau), Svizzera.",
-        "en": "The actual location of this job is in Stein, AG, Switzerland. Relocation assistance is available for eligible candidates and their families, if needed.\n\nLead end-to-end technical transfer activities for sterile GMP manufacturing, managing timelines, risks, documentation, and process implementation. Contribute to regulatory readiness and continuous improvement while ensuring compliance with all applicable quality and health & safety requirements. Check out Your Career in Drug Product Services at Lonza!\n\nThis role is primarily based on site. Working together in person supports close, real‑time collaboration and the technical precision needed to manufacture medicines to the highest quality and safety standards. We offer flexibility to work remotely for no more than 20% of your time. Requests are considered on a case‑by‑case basis, in line with business needs.\n\nWhat you will get:\n\n• An agile career and a dynamic work culture.\n\n• An inclusive and ethical workplace.\n\n• Compensation programs that recognize high performance.\n\nIn addition to a competitive salary, you can expect numerous lifestyle, family, and leisure benefits.\nThe full list of our global benefits can be found here: https://www.lonza.com/careers/benefits\nOur local benefits: 3cf206339e0e4e41a77e8c806138c2b5\n\nWhat you will do:\nEnsure all activities are performed according to current quality, regulatory and health and safety standards.\n\n• You lead technical transfer activities for sterile GMP drug product manufacturing projects\n\n• You manage drug product transfers from clinical development through first commercial launch\n\n• You define project scope, timelines, risks, and milestones, and track progress effectively\n\n• You lead process setup, scale-up, and implementation at GMP manufacturing sites\n\n• You prepare and maintain technical transfer and process implementation documentation\n\n• You drive GMP change management and handle deviations and CAPAs when required.\n\n• You support regulatory documentation, inspections, audits, and customer interactions.\n\nWhat we are looking for:\n\n• Ph.D. or Master in pharmaceutical sciences, pharmaceutical engineering, chemistry, biochemistry, or related fields or similar qualification\n\n• Significant experience in biotech / pharma industry\n\n• Knowledge of technical issues and requirements for drug product technical transfers.\n\n• Know-how in aseptic product manufacture for protein drug products including lyophilization process highly desirable including knowledge on ADCs/highly potent drug product manufacturing.\n\n• Good leadership and interpersonal skills; proven ability as team player and ability to manage cross-functional teams.\n\n• Very good planning and organizing skills, including project management and risk management skills\n\n• Excellent communication skills and command of English both written and oral\n\nAbout Lonza\nAt Lonza, our people are our greatest strength. With 30+ sites across five continents, our globally connected teams work together every day to manufacture the medicines of tomorrow. Our core values of Collaboration, Accountability, Excellence, Passion and Integrity reflect who we are and how we work together. Everyone’s ideas, big or small, have the potential to improve millions of lives, and that’s the kind of work we want you to be part of.\n\nInnovation thrives when people from all backgrounds bring their unique perspectives to the table. At Lonza, we value diversity and are committed to creating an inclusive environment for all employees. If you’re ready to help turn our customers’ breakthrough ideas into viable therapies, we look forward to welcoming you on board.\n\nReady to shape the future of life sciences? Apply now.",
-        "de": "Der tatsächliche Standort dieses Jobs ist in Stein, Schweiz.\n\nFür unsere erfolgreiche Drug Product (DP) Niederlassung in Basel und Stein, Schweiz, haben wir spannende Möglichkeiten. Werden Sie Teil einer Gruppe, die es ihren Kunden ermöglicht, einige der größten Herausforderungen in der Patientenbehandlung zu meistern, und bewerben Sie sich bei uns für die Position Technology Transfer Lead.\n\nWas Sie bekommen werden:\n\n• Eine agile Karriere und eine dynamische Arbeitskultur\n\n• Ein inklusiver und ethischer Arbeitsplatz\n\n• Vergütungsprogramme, die hohe Leistung erkennen\n\nWas Sie tun werden:\nSicherstellen, dass alle Aktivitäten gemäß den aktuellen Qualitäts-, Regulierungs- und Gesundheits- und Sicherheitsstandards durchgeführt werden.\n\n• Sie leiten technische Transferaktivitäten für sterile GMP Arzneimittelproduktionsprojekte\n\n• Sie verwalten Arzneimitteltransfers von der klinischen Entwicklung bis zum ersten kommerziellen Start\n\n• Sie definieren Projektumfang, Zeitpläne, Risiken und Meilensteine und verfolgen den Fortschritt effektiv\n\n• Sie leiten die Prozesseinrichtung, -skalierung und -implementierung an GMP-Produktionsstandorten\n\n• Sie erstellen und pflegen technische Transfer- und Prozessimplementierungsdokumentation\n\n• Sie steuern das GMP Change Management und behandeln bei Bedarf Abweichungen und CAPAs.\n\n• Sie unterstützen regulatorische Dokumentation, Inspektionen, Audits und Kundeninteraktionen.\n\nWas wir suchen:\n\n• Ph.D. oder Master in Pharmawissenschaften, Pharmatechnik, Chemie, Biochemie oder verwandten Bereichen oder ähnlichen Qualifikationen\n\n• Bedeutende Erfahrung in der Biotech / Pharmaindustrie\n\n• Kenntnis der technischen Fragen und Anforderungen für technische Arzneimitteltransfers.\n\n• Know-how in der aseptischen Produktherstellung für Proteinarzneimittelprodukte einschließlich Lyophilisierungsprozess sehr wünschenswert, einschließlich Wissen über ADCs / hochpotente Arzneimittelherstellung.\n\n• Gute Führung und zwischenmenschliche Fähigkeiten; nachgewiesene Fähigkeit als Teamplayer und Fähigkeit, funktionsübergreifende Teams zu verwalten.\n\n• Sehr gute Planungs- und Organisationsfähigkeiten, einschließlich Projektmanagement- und Risikomanagementfähigkeiten\n\n• Hervorragende Kommunikationsfähigkeiten und Englischkenntnisse sowohl schriftlich als auch mündlich\n\nÜber Lonza\nBei Lonza sind unsere Mitarbeiter unsere größte Stärke. Mit mehr als 30 Standorten auf fünf Kontinenten arbeiten unsere weltweit vernetzten Teams täglich zusammen, um die Medikamente von morgen herzustellen. Unsere Kernwerte Zusammenarbeit, Verantwortlichkeit, Exzellenz, Leidenschaft und Integrität spiegeln wider, wer wir sind und wie wir zusammenarbeiten. Alle Ideen, ob groß oder klein, haben das Potenzial, Millionen von Leben zu verbessern, und das ist die Art von Arbeit, an der Sie teilnehmen sollen.\n\nInnovation gedeiht, wenn Menschen mit allen Hintergründen ihre einzigartigen Perspektiven einbringen. Bei Lonza legen wir Wert auf Vielfalt und setzen uns dafür ein, ein integratives Umfeld für alle Mitarbeiter zu schaffen. Wenn Sie bereit sind, die bahnbrechenden Ideen unserer Kunden in praktikable Therapien umzuwandeln, freuen wir uns darauf, Sie an Bord begrüßen zu dürfen.\n\nBereit, die Zukunft der Biowissenschaften zu gestalten? Jetzt bewerben.\n\nLonza ist weltweit führend in der Pharma- und Biotech-Fertigung. Das Unternehmen betreibt große Produktionsstätten in Visp (Valais), Basel, und Stein (Aargau), Schweiz.",
-        "fr": "L'emplacement réel de ce travail est à Stein, Suisse.\n\nPour notre succursale de produits médicamenteux (DP) à succès située à Bâle et Stein, en Suisse, nous avons des opportunités passionnantes. Faites partie d'un groupe qui permet à ses clients de relever certains des plus grands défis dans le traitement des patients et rejoignez-nous en postulant au poste de responsable du transfert de technologie.\n\nCe que vous obtiendrez :\n\n• Une carrière agile et une culture de travail dynamique\n\n• Un milieu de travail inclusif et éthique\n\n• Programmes de rémunération qui reconnaissent le rendement élevé\n\nCe que vous ferez :\nVeiller à ce que toutes les activités soient exécutées conformément aux normes actuelles en matière de qualité, de réglementation et de santé et de sécurité.\n\n• Vous dirigez des activités de transfert technique pour des projets de fabrication de médicaments BPF stériles\n\n• Vous gérez les transferts de produits pharmaceutiques depuis le développement clinique jusqu'au premier lancement commercial\n\n• Vous définissez la portée du projet, les échéanciers, les risques et les jalons et suivez efficacement les progrès réalisés.\n\n• Vous dirigez la configuration, l'échelle et l'implémentation des processus sur les sites de fabrication de GMP\n\n• Vous préparez et maintenez la documentation de transfert technique et de mise en oeuvre des processus\n\n• Vous conduisez la gestion du changement de BPF et manipulez les écarts et les APC au besoin.\n\n• Vous soutenez la documentation réglementaire, les inspections, les audits et les interactions avec les clients.\n\nCe que nous cherchons:\n\n• Doctorat ou maîtrise en sciences pharmaceutiques, génie pharmaceutique, chimie, biochimie ou domaines connexes ou qualification similaire\n\n• Expérience significative dans l'industrie biotechnologique / pharmaceutique\n\n• Connaissance des questions techniques et des exigences relatives aux transferts techniques de produits pharmaceutiques.\n\n• Savoir-faire dans la fabrication de produits aseptiques pour les produits pharmaceutiques protéiques, y compris le processus de lyophilisation hautement souhaitable, y compris les connaissances sur les CAD/la fabrication de produits pharmaceutiques hautement puissants.\n\n• Bonnes compétences en leadership et en relations interpersonnelles; aptitude éprouvée en tant que joueur d'équipe et capacité à gérer des équipes interfonctionnelles.\n\n• Très bonnes compétences en planification et en organisation, y compris en gestion de projet et en gestion des risques\n\n• Excellente capacité de communication et maîtrise de l'anglais à la fois écrite et orale\n\nÀ propos de Lonza\nÀ Lonza, notre peuple est notre plus grande force. Avec plus de 30 sites sur cinq continents, nos équipes connectées à l'échelle mondiale travaillent tous les jours pour fabriquer les médicaments de demain. Nos valeurs fondamentales de collaboration, de responsabilisation, d'excellence, de passion et d'intégrité reflètent qui nous sommes et comment nous travaillons ensemble. Les idées de tout le monde, grandes ou petites, ont le potentiel d'améliorer des millions de vies, et c'est le genre de travail auquel nous voulons que vous participiez.\n\nL'innovation prospère lorsque les gens de tous les horizons apportent leurs points de vue uniques à la table. Chez Lonza, nous apprécions la diversité et nous nous engageons à créer un environnement inclusif pour tous les employés. Si vous êtes prêt à aider nos clients à transformer des idées révolutionnaires en thérapies viables, nous nous réjouissons de vous accueillir à bord.\n\nPrêt à façonner l'avenir des sciences de la vie? Demande maintenant.\n\nLonza est un leader mondial dans la fabrication de produits pharmaceutiques et de biotechnologies. La société exploite d'importantes installations de production à Viège (Valais), Bâle et Stein (Argovie), Suisse."
-      },
-      "requirements": [],
-      "requirementsByLocale": {},
-      "location": "Stein",
-      "canton": "AG",
-      "addressLocality": "Stein",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "management",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "SENIOR",
-      "sector": "Farmaceutica / Biotecnologia",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-08-10",
-      "postedDate": "2026-08-10",
-      "postingDateSource": "reported",
-      "url": "https://lonza.wd3.myworkdayjobs.com/en/Lonza_Careers/job/CH---Stein/Technology-Transfer-Lead-80-100-_R78445",
-      "applyUrl": "https://lonza.wd3.myworkdayjobs.com/en/Lonza_Careers/job/CH---Stein/Technology-Transfer-Lead-80-100-_R78445",
-      "source": "Lonza Dedicated Parser (Workday)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:09:57.954Z",
-      "jobReqId": "R78445",
-      "previousSlugs": [
-        "technology-transfer-lead-80-100-lonza-ch",
-        "technology-transfer-lead-80-100-lonza-ch-j4cxz9",
-        "trasferimento-di-tecnologia-piombo-80-100-lonza-stein",
-        "technologietransfer-lead-80-100-lonza-stein",
-        "transfert-de-technologie-plomb-80-100-lonza-stein"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "technology-transfer-lead-80-100-lonza-ch",
-          "trasferimento-di-tecnologia-piombo-80-100-lonza-stein"
-        ],
-        "en": [
-          "technology-transfer-lead-80-100-lonza-ch-j4cxz9"
-        ],
-        "de": [
-          "technology-transfer-lead-80-100-lonza-ch",
-          "technologietransfer-lead-80-100-lonza-stein"
-        ],
-        "fr": [
-          "technology-transfer-lead-80-100-lonza-ch",
-          "transfert-de-technologie-plomb-80-100-lonza-stein"
-        ]
-      },
-      "firstSeenAt": "2026-08-10T21:45:10.293Z",
-      "salaryMin": 85500,
-      "salaryMax": 129500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85500,
-          "maxValue": 129500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "4332",
-      "addressRegion": "AG",
-      "streetAddress": "Stein",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:09:57.954Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "lonza-362939645319",
       "slug": "customer-coordinatore-80-100-lonza-stein",
       "slugByLocale": {
@@ -10887,107 +10717,6 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-21T21:09:56.389Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "lonza-060d87f7d75e",
-      "slug": "meccanico-montatore-80-100-m-f-d-lonza-visp",
-      "slugByLocale": {
-        "it": "meccanico-montatore-80-100-m-f-d-lonza-visp",
-        "en": "assembly-mechanic-80-100-m-f-d-lonza-visp-46788c",
-        "de": "montagemechaniker-80-100-m-w-d-lonza-visp",
-        "fr": "mecanicien-monteur-80-100-h-f-d-lonza-visp"
-      },
-      "company": "Lonza",
-      "companyKey": "lonza",
-      "companyDomain": "lonza.com",
-      "title": "Montagemechaniker 80-100% (m/w/d)",
-      "titleByLocale": {
-        "it": "Meccanico montatore 80-100% (m/f/d)",
-        "en": "Assembly Mechanic 80-100% (m/f/d)",
-        "de": "Montagemechaniker 80-100% (m/w/d)",
-        "fr": "Mécanicien monteur 80-100% (h/f/d)"
-      },
-      "description": "Sofern erforderlich, steht berechtigten Kandidaten und ihren Familien Unterstützung beim Umzug zur Verfügung.\n\nDu liebst Mechanik, arbeitest gerne an technischen Lösungen und möchtest mit deiner Arbeit etwas bewegen? Dann werde Teil unseres Werkstatt-Teams bei Lonza in Visp!\n\nAls Montagemechaniker sorgst du dafür, dass Maschinen und Anlagenteile fachgerecht montiert und instand gehalten werden und unsere Anlagen bei Störungen schnell wieder einsatzbereit sind. Dich erwartet ein vielseitiges technisches Umfeld, in dem dein Know-how gefragt ist und Teamarbeit zählt.\n\nWas wir bieten:\n\n• Eine agile Karriere und eine dynamische Arbeitskultur\n\n• Ein integrativer und ethischer Arbeitsplatz\n\n• Vergütungsprogramme, die hohe Leistung anerkennen\n\n• Neben einem wettbewerbsfähigen Gehalt erwarten Dich zahlreiche Vorteile in den Bereichen Lifestyle, Familie und Freizeit. Die vollständige Liste unserer globalen Leistungen findest Du unter: Benefits - Visp\n\nDeine Aufgaben:\n\n• Prüfung, Wartung und Montage von Regelarmaturen und Sicherheitsventilen\n\n• Durchführung von Materialprüfungen (Röntgen, Emaille usw.)\n\n• Analyse und Behebung von Anlagenstörungen\n\n• Mitarbeit im Pikettdienst zur Sicherstellung der Anlagenverfügbarkeit\n\n• Beraten und Unterstützen der Auftraggeber\n\n• Koordinieren der Arbeitsabläufe in Abstimmung mit dem Teamleiter und den Auftraggebern\n\n• Anwenden gängiger Tools wie SAP, Cornerstone und DMS\n\n• Übernehmen von Pikettdienst bei Bedarf\n\nDein Profil:\n\n• Abgeschlossene Ausbildung als Polymechaniker EFZ, Anlagen- und Apparatebauer EFZ oder in einem verwandten Beruf\n\n• Mehrjährige Berufserfahrung in der Montage und Instandhaltung von Maschinen und Anlagen von Vorteil\n\n• Bereitschaft zur kontinuierlichen Weiterbildung\n\n• Freude an abteilungsübergreifender Zusammenarbeit sowie an selbstständigem und flexiblem Arbeiten im Team\n\n• Zuverlässigkeit, Belastbarkeit, unternehmerisches Handeln sowie eine offene und direkte Kommunikation\n\n• Gute Deutschkenntnisse in Wort und Schrift, Englischkenntnisse von Vorteil\n\nBei Lonza sind unsere Mitarbeiter unsere grösste Stärke. An über 30 Standorten auf fünf Kontinenten arbeiten unsere global vernetzten Teams täglich zusammen, um die Medikamente von morgen herzustellen. Unsere Grundwerte: Zusammenarbeit, Verantwortlichkeit, Exzellenz, Leidenschaft und Integrität spiegeln wider, wer wir sind und wie wir zusammenarbeiten. Die Ideen jedes Einzelnen, ob gross oder klein, haben das Potenzial, Millionen von Leben zu verbessern, und genau daran möchten wir Sie teilhaben lassen.\n\nInnovation gedeiht, wenn Menschen unterschiedlichster Herkunft ihre einzigartigen Perspektiven einbringen. Bei Lonza schätzen wir Vielfalt und setzen uns für ein integratives Umfeld für alle Mitarbeiter ein. Wenn Sie bereit sind, die bahnbrechenden Ideen unserer Kunden in praktikable Therapien umzusetzen, freuen wir uns, Sie an Bord begrüssen zu dürfen.\n\nBereit die Zukunft der Life Sciences zu gestalten? Jetzt bewerben!",
-      "descriptionByLocale": {
-        "it": "Se necessario, i candidati idonei e le loro famiglie saranno assistiti in movimento.\n\nAmi la meccanica, come lavorare su soluzioni tecniche e vuoi fare la differenza con il tuo lavoro? Allora entra a far parte del nostro team di workshop a Lonza in Visp!\n\nCome meccanico di assemblaggio, si assicura che macchine e parti di impianto sono professionalmente montate e mantenute e che le nostre piante sono rapidamente pronte per l'uso in caso di guasti. Ci si può aspettare un ambiente tecnico versatile in cui il vostro know-how è richiesto e il lavoro di squadra conta.\n\nCosa offriamo:\n\n• Una cura Agile e la cultura del lavoro dinamica\n\n• Un luogo di lavoro inclusivo ed etico\n\n• Programmi di compensazione che riconoscono alte prestazioni\n\n• Oltre a uno stipendio competitivo, si può aspettare numerosi vantaggi nelle aree di stile di vita, famiglia e tempo libero. L'elenco completo dei nostri servizi globali è disponibile presso: Benefits - Visp\n\nI vostri compiti:\n\n• Test, manutenzione e installazione di valvole di controllo e valvole di sicurezza\n\n• Esecuzione di test di materiale (raggi X, smalto, ecc.)\n\n• Analisi e correzione dei malfunzionamenti delle piante\n\n• Cooperazione nel Pikettdienst per garantire la disponibilità degli impianti\n\n• Consulenza e supporto di entità contrattuali\n\n• Coordinamento dei flussi di lavoro in coordinamento con il team leader e i clienti\n\n• Applicare strumenti comuni come SAP, Cornerstone e DMS\n\n• Prelevare il servizio pikett se necessario\n\nIl tuo profilo:\n\n• Formazione completa come EFZ polimeccanico, produttore di impianti e apparecchi EFZ o in una professione correlata\n\n• Diversi anni di esperienza professionale nel montaggio e manutenzione di macchine e impianti sono vantaggiosi\n\n• Prontezza per la formazione continua\n\n• Goditi la cooperazione trasversale e il lavoro indipendente e flessibile in un team\n\n• Affidabilità, resilienza, attività imprenditoriale e comunicazione aperta e diretta\n\n• Buone competenze tedesche nelle parole e nella scrittura, le competenze inglesi sono vantaggiose\n\nA Lonza, i nostri dipendenti sono la nostra massima forza. In più di 30 sedi in cinque continenti, i nostri team di rete a livello globale lavorano insieme ogni giorno per produrre i farmaci di domani. I nostri valori fondamentali: collaborazione, responsabilità, eccellenza, passione e integrità riflettono chi siamo e come lavoriamo insieme. Le idee di tutti, grandi o piccole, hanno il potenziale di migliorare milioni di vite, ed è esattamente ciò che vogliamo che tu condivida.\n\nL'innovazione prospera quando le persone di diversa provenienza portano nelle loro prospettive uniche. A Lonza, apprezziamo la diversità e ci impegniamo in un ambiente inclusivo per tutti i dipendenti. Se siete pronti a tradurre le idee innovative dei nostri clienti in terapie valide, non vediamo l'ora di accogliervi a bordo.\n\nPronto a plasmare il futuro delle scienze della vita? Applica subito!",
-        "en": "Where necessary, eligible candidates and their families will be assisted in moving.\n\nYou love mechanics, like working on technical solutions and want to make a difference with your work? Then become part of our workshop team at Lonza in Visp!\n\nAs an assembly mechanic, you ensure that machines and plant parts are professionally mounted and maintained and that our plants are quickly ready for use in the event of faults. You can expect a versatile technical environment in which your know-how is in demand and teamwork counts.\n\nWhat we offer:\n\n• An Agile Career and Dynamic Work Culture\n\n• An inclusive and ethical workplace\n\n• Compensation programs that recognize high performance\n\n• In addition to a competitive salary, you can expect numerous advantages in the areas of lifestyle, family and leisure. The full list of our global services can be found at: Benefits - Visp\n\nYour tasks:\n\n• Testing, maintenance and installation of control valves and safety valves\n\n• Performing material testing (X-rays, enamel, etc.)\n\n• Analysis and correction of plant malfunctions\n\n• Cooperation in the Pikettdienst to ensure plant availability\n\n• Advising and supporting contracting entities\n\n• Coordinating workflows in coordination with the team leader and clients\n\n• Apply common tools such as SAP, Cornerstone and DMS\n\n• Taking over pikett service if necessary\n\nYour profile:\n\n• Completed training as a polymechanic EFZ, plant and apparatus manufacturer EFZ or in a related profession\n\n• Several years of professional experience in the assembly and maintenance of machines and plants are advantageous\n\n• Readiness for continuous training\n\n• Enjoy cross-departmental cooperation as well as independent and flexible working in a team\n\n• Reliability, resilience, entrepreneurial activity and open and direct communication\n\n• Good German skills in words and writing, English skills are advantageous\n\nAt Lonza, our employees are our greatest strength. At more than 30 locations on five continents, our globally networked teams work together every day to produce the medicines of tomorrow. Our core values: collaboration, accountability, excellence, passion and integrity reflect who we are and how we work together. Everyone’s ideas, big or small, have the potential to improve millions of lives, and that’s exactly what we want you to share.\n\nInnovation thrives when people from different backgrounds bring in their unique perspectives. At Lonza, we value diversity and are committed to an inclusive environment for all employees. If you are ready to translate our customers’ groundbreaking ideas into viable therapies, we look forward to welcoming you on board.\n\nReady to shape the future of life sciences? Apply now!",
-        "de": "Sofern erforderlich, steht berechtigten Kandidaten und ihren Familien Unterstützung beim Umzug zur Verfügung.\n\nDu liebst Mechanik, arbeitest gerne an technischen Lösungen und möchtest mit deiner Arbeit etwas bewegen? Dann werde Teil unseres Werkstatt-Teams bei Lonza in Visp!\n\nAls Montagemechaniker sorgst du dafür, dass Maschinen und Anlagenteile fachgerecht montiert und instand gehalten werden und unsere Anlagen bei Störungen schnell wieder einsatzbereit sind. Dich erwartet ein vielseitiges technisches Umfeld, in dem dein Know-how gefragt ist und Teamarbeit zählt.\n\nWas wir bieten:\n\n• Eine agile Karriere und eine dynamische Arbeitskultur\n\n• Ein integrativer und ethischer Arbeitsplatz\n\n• Vergütungsprogramme, die hohe Leistung anerkennen\n\n• Neben einem wettbewerbsfähigen Gehalt erwarten Dich zahlreiche Vorteile in den Bereichen Lifestyle, Familie und Freizeit. Die vollständige Liste unserer globalen Leistungen findest Du unter: Benefits - Visp\n\nDeine Aufgaben:\n\n• Prüfung, Wartung und Montage von Regelarmaturen und Sicherheitsventilen\n\n• Durchführung von Materialprüfungen (Röntgen, Emaille usw.)\n\n• Analyse und Behebung von Anlagenstörungen\n\n• Mitarbeit im Pikettdienst zur Sicherstellung der Anlagenverfügbarkeit\n\n• Beraten und Unterstützen der Auftraggeber\n\n• Koordinieren der Arbeitsabläufe in Abstimmung mit dem Teamleiter und den Auftraggebern\n\n• Anwenden gängiger Tools wie SAP, Cornerstone und DMS\n\n• Übernehmen von Pikettdienst bei Bedarf\n\nDein Profil:\n\n• Abgeschlossene Ausbildung als Polymechaniker EFZ, Anlagen- und Apparatebauer EFZ oder in einem verwandten Beruf\n\n• Mehrjährige Berufserfahrung in der Montage und Instandhaltung von Maschinen und Anlagen von Vorteil\n\n• Bereitschaft zur kontinuierlichen Weiterbildung\n\n• Freude an abteilungsübergreifender Zusammenarbeit sowie an selbstständigem und flexiblem Arbeiten im Team\n\n• Zuverlässigkeit, Belastbarkeit, unternehmerisches Handeln sowie eine offene und direkte Kommunikation\n\n• Gute Deutschkenntnisse in Wort und Schrift, Englischkenntnisse von Vorteil\n\nBei Lonza sind unsere Mitarbeiter unsere grösste Stärke. An über 30 Standorten auf fünf Kontinenten arbeiten unsere global vernetzten Teams täglich zusammen, um die Medikamente von morgen herzustellen. Unsere Grundwerte: Zusammenarbeit, Verantwortlichkeit, Exzellenz, Leidenschaft und Integrität spiegeln wider, wer wir sind und wie wir zusammenarbeiten. Die Ideen jedes Einzelnen, ob gross oder klein, haben das Potenzial, Millionen von Leben zu verbessern, und genau daran möchten wir Sie teilhaben lassen.\n\nInnovation gedeiht, wenn Menschen unterschiedlichster Herkunft ihre einzigartigen Perspektiven einbringen. Bei Lonza schätzen wir Vielfalt und setzen uns für ein integratives Umfeld für alle Mitarbeiter ein. Wenn Sie bereit sind, die bahnbrechenden Ideen unserer Kunden in praktikable Therapien umzusetzen, freuen wir uns, Sie an Bord begrüssen zu dürfen.\n\nBereit die Zukunft der Life Sciences zu gestalten? Jetzt bewerben!",
-        "fr": "Au besoin, les candidats admissibles et leur famille seront aidés à déménager.\n\nVous aimez la mécanique, comme travailler sur des solutions techniques et vouloir faire une différence avec votre travail? Faites ensuite partie de notre équipe d'ateliers à Lonza à Viège !\n\nEn tant que mécanicien d'assemblage, vous veillez à ce que les machines et les pièces d'usine soient montées et entretenues professionnellement et à ce que nos installations soient rapidement prêtes à être utilisées en cas de défaillance. Vous pouvez vous attendre à un environnement technique polyvalent dans lequel votre savoir-faire est en demande et le travail d'équipe compte.\n\nCe que nous offrons:\n\n• Une carrière agile et une culture de travail dynamique\n\n• Un milieu de travail inclusif et éthique\n\n• Programmes de rémunération qui reconnaissent le rendement élevé\n\n• En plus d'un salaire compétitif, vous pouvez vous attendre à de nombreux avantages dans les domaines du style de vie, de la famille et des loisirs. La liste complète de nos services mondiaux se trouve à l'adresse: Avantages - Visp\n\nVos tâches :\n\n• Essai, entretien et installation de vannes de commande et de soupapes de sécurité\n\n• Effectuer des essais de matériaux (rayons X, émail, etc.)\n\n• Analyse et correction des défaillances des installations\n\n• Coopération dans le Pikettdienst pour assurer la disponibilité des installations\n\n• Conseils et appui aux entités adjudicatrices\n\n• Coordination des flux de travail en coordination avec le chef d'équipe et les clients\n\n• Appliquer des outils communs tels que SAP, Cornerstone et DMS\n\n• Prise en charge du service Pikett si nécessaire\n\nVotre profil:\n\n• Formation complétée en tant que polymécanique EFZ, fabricant d'installations et d'appareils EFZ ou dans une profession connexe\n\n• Plusieurs années d'expérience professionnelle dans l'assemblage et la maintenance des machines et des installations sont avantageuses\n\n• Préparation à la formation continue\n\n• Profitez de la coopération interministérielle ainsi que du travail indépendant et flexible en équipe\n\n• Fiabilité, résilience, activité entrepreneuriale et communication ouverte et directe\n\n• Bonnes compétences en allemand dans les mots et l'écriture, compétences en anglais sont avantageux\n\nÀ Lonza, nos employés sont notre plus grande force. Dans plus de 30 sites sur cinq continents, nos équipes en réseau mondial travaillent tous les jours pour produire les médicaments de demain. Nos valeurs fondamentales : collaboration, responsabilité, excellence, passion et intégrité reflètent qui nous sommes et comment nous travaillons ensemble. Les idées de tout le monde, grandes ou petites, ont le potentiel d'améliorer des millions de vies, et c'est exactement ce que nous voulons que vous partagez.\n\nL'innovation prospère lorsque des personnes de différents horizons apportent leurs perspectives uniques. Chez Lonza, nous apprécions la diversité et nous nous engageons à créer un environnement inclusif pour tous les employés. Si vous êtes prêt à traduire nos clients en thérapies viables, nous sommes impatients de vous accueillir à bord.\n\nPrêt à façonner l'avenir des sciences de la vie? Postulez !"
-      },
-      "requirements": [],
-      "requirementsByLocale": {},
-      "location": "Visp",
-      "canton": "VS",
-      "addressLocality": "Visp",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "maintenance",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "MID",
-      "sector": "Farmaceutica / Biotecnologia",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-23",
-      "postedDate": "2026-11-23",
-      "postingDateSource": "reported",
-      "url": "https://lonza.wd3.myworkdayjobs.com/en/Lonza_Careers/job/CH---Visp/Montagemechaniker-80-100---m-w-d-_R80840",
-      "applyUrl": "https://lonza.wd3.myworkdayjobs.com/en/Lonza_Careers/job/CH---Visp/Montagemechaniker-80-100---m-w-d-_R80840",
-      "source": "Lonza Dedicated Parser (Workday)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:09:56.082Z",
-      "jobReqId": "R80840",
-      "previousSlugs": [
-        "montagemechaniker-80-100-m-w-d-lonza-ch-2",
-        "montagemechaniker-80-100-m-w-d-lonza-visp",
-        "montagemechaniker-80-100-m-w-d-lonza-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "montagemechaniker-80-100-m-w-d-lonza-ch-2",
-          "montagemechaniker-80-100-m-w-d-lonza-visp"
-        ],
-        "en": [
-          "montagemechaniker-80-100-m-w-d-lonza-visp"
-        ],
-        "fr": [
-          "montagemechaniker-80-100-m-w-d-lonza-visp"
-        ],
-        "de": [
-          "montagemechaniker-80-100-m-w-d-lonza-ch"
-        ]
-      },
-      "firstSeenAt": "2026-10-28T09:20:57.623Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3930",
-      "addressRegion": "VS",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Lonza",
-        "streetAddress": "Lonzastrasse",
-        "postalCode": "3930",
-        "addressLocality": "Visp",
-        "addressRegion": "VS",
-        "checkedAt": "2026-10-31T20:49:54.688Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Lonzastrasse",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-21T21:09:56.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15276,101 +15005,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "lonza-2d7f2a512b51",
-      "slug": "deltav-automation-ingegnere-80-100-m-f-d-lonza-visp",
-      "slugByLocale": {
-        "it": "deltav-automation-ingegnere-80-100-m-f-d-lonza-visp",
-        "en": "deltav-automation-engineer-80-100-m-f-d-lonza-ch",
-        "de": "deltav-automation-ingenieur-80-100-m-f-d-lonza-visp",
-        "fr": "deltav-automation-ingenieur-80-100-m-f-d-lonza-visp"
-      },
-      "company": "Lonza",
-      "companyKey": "lonza",
-      "companyDomain": "lonza.com",
-      "title": "DeltaV Automation Engineer 80-100% (m/f/d)",
-      "titleByLocale": {
-        "it": "DeltaV Automation Ingegnere 80-100% (m/f/d)",
-        "en": "DeltaV Automation Engineer 80-100% (m/f/d)",
-        "de": "DeltaV Automation Ingenieur 80-100% (m/f/d)",
-        "fr": "DeltaV Automation Ingénieur 80-100% (m/f/d)"
-      },
-      "description": "Relocation assistance is available for eligible candidates and their families, if needed.\n\nThe site in Visp, Switzerland is growing and, for our Biologics organization, we are seeking an Automation Engineer (m/f/d) to join the Orca Automation Team.\n\nIn this role, you will support the automated systems used within the Orca manufacturing facility, with a particular focus on DeltaV and MES/Syncade. You will work closely with Manufacturing, Process Engineering, MSAT, QA and other supporting functions to ensure automation solutions are reliable, compliant and meet the needs of manufacturing.\n\nThe role covers the full automation lifecycle, including recipe development and maintenance, implementation of automation changes, troubleshooting and production support, GMP documentation, testing, deviation/CAPA support and continuous improvement.\n\nWhat you will get:\n\n• An agile career and a dynamic work culture\n\n• An inclusive and ethical workplace\n\n• Compensation programs that recognize high performance\n\n• In addition to a competitive salary, you can expect numerous lifestyle, family, and leisure benefits. The full list of our local tailored benefits in Visp: Benefits - Visp\n\nKey responsibilities:\n\n• Support the DeltaV and MES/Syncade systems within the Orca manufacturing facility to ensure reliable operation and continued support of manufacturing.\n\n• Develop, modify and maintain DeltaV and MES recipes, including associated recipe objects and configurations required for production.\n\n• Implement automation changes through the full lifecycle, including requirements, design, configuration, testing, documentation and deployment.\n\n• Support new product introductions and manufacturing campaigns, ensuring the required automation and recipe changes are implemented and tested.\n\n• Create and maintain GMP-compliant automation documentation, including Functional Specifications, Software Test Cases, assessments and SOPs.\n\n• Provide automation support for production issues and troubleshooting, working with Manufacturing and other functions to identify root causes and implement sustainable solutions.\n\n• Support deviations, CAPAs, TCRs and change controls, including assessment and implementation of required automation actions.\n\n• Perform and coordinate testing of DeltaV, MES and associated automation changes prior to implementation in production.\n\n• Work closely with Manufacturing, Process Engineering, MSAT, QA, IT and other technical teams to translate process and operational requirements into automation solutions.\n\n• Support the standardization and continuous improvement of DeltaV and MES solutions, including the use of standard and reusable automation and recipe objects.\n\n• Identify and implement improvements to system reliability, operational efficiency and maintainability.\n\n• Ensure all automation activities comply with applicable GMP, data integrity, quality, safety and site requirements.\n\n• Support knowledge sharing, standard ways of working and continuous improvement within the Orca Automation team.\n\n• Provide support outside normal working hours in exceptional circumstances where required to minimize impact to manufacturing.\n\nKey requirements:\n\n• Bachelor’s or Master’s degree in Automation, Engineering, Biotechnology, Process Engineering, Computer Science or another relevant technical discipline.\n\n• Experience with industrial automation, process control or manufacturing systems, ideally within pharmaceutical or biotechnology manufacturing.\n\n• Experience with Emerson DeltaV and/or Syncade MES is highly desirable.\n\n• Experience with recipe development and batch manufacturing systems would be an advantage.\n\n• Understanding of working within a GMP-regulated environment, including change control, testing and documentation.\n\n• Strong troubleshooting and problem-solving skills with an ability to systematically investigate automation and production issues.\n\n• Ability to understand manufacturing processes and translate operational requirements into appropriate automation solutions.\n\n• Structured and well-organized approach, with an ability to manage multiple activities and priorities.\n\n• Strong collaboration and communication skills, with the ability to work effectively with Manufacturing, Process Engineering, MSAT, QA, IT and other stakeholders.\n\n• Solution-oriented mindset with an interest in continuous improvement, standardization and optimization.\n\n• Ability to work independently while contributing effectively within the wider Orca Automation team.\n\nAbout Lonza:\n\nAt Lonza, our people are our greatest strength. With 30+ sites across five continents, our globally connected teams work together every day to manufacture the medicines of tomorrow. Our core values of Collaboration, Accountability, Excellence, Passion and Integrity reflect who we are and how we work together. Everyone’s ideas, big or small, have the potential to improve millions of lives, and that’s the kind of work we want you to be part of.\n\nInnovation thrives when people from all backgrounds bring their unique perspectives to the table. At Lonza, we value diversity and are committed to creating an inclusive environment for all employees. If you’re ready to help turn our customers’ breakthrough ideas into viable therapies, we look forward to welcoming you on board.\n\nReady to shape the future of life sciences? Apply now.",
-      "descriptionByLocale": {
-        "it": "Se necessario, è disponibile assistenza per il trasferimento per i candidati idonei e le loro famiglie.\n\nIl sito di Visp, in Svizzera, è in crescita e, per la nostra organizzazione Biologics, cerchiamo un/una ingegnere dell'automazione (m/f/d) da inserire nell'Orca Automation Team.\n\nIn questo ruolo, supporterai i sistemi automatizzati utilizzati nello stabilimento di produzione Orca, con particolare attenzione a DeltaV e MES/Syncade. Lavorerai a stretto contatto con Produzione, Ingegneria di processo, MSAT, QA e altre funzioni di supporto per garantire che le soluzioni di automazione siano affidabili, conformi e rispondano alle esigenze della produzione.\n\nIl ruolo copre l'intero ciclo di vita dell'automazione, compresi lo sviluppo e la manutenzione delle ricette, l'implementazione delle modifiche all'automazione, la risoluzione dei problemi e il supporto alla produzione, la documentazione GMP, i test, il supporto per deviazioni/CAPA e il miglioramento continuo.\n\nCosa otterrai:\n\n• Una carriera agile e una cultura lavorativa dinamica\n\n• Un ambiente di lavoro inclusivo ed etico\n\n• Programmi retributivi che premiano le prestazioni elevate\n\n• Oltre a uno stipendio competitivo, potrai beneficiare di numerosi vantaggi legati allo stile di vita, alla famiglia e al tempo libero. L'elenco completo dei nostri vantaggi locali personalizzati a Visp: Vantaggi - Visp\n\nResponsabilità principali:\n\n• Supportare i sistemi DeltaV e MES/Syncade nello stabilimento di produzione Orca per garantirne il funzionamento affidabile e il supporto continuo alla produzione.\n\n• Sviluppare, modificare e mantenere le ricette DeltaV e MES, compresi gli oggetti ricetta associati e le configurazioni necessarie alla produzione.\n\n• Implementare le modifiche all'automazione durante l'intero ciclo di vita, compresi requisiti, progettazione, configurazione, test, documentazione e messa in produzione.\n\n• Supportare l'introduzione di nuovi prodotti e le campagne di produzione, garantendo che le modifiche necessarie all'automazione e alle ricette siano implementate e testate.\n\n• Creare e mantenere la documentazione di automazione conforme alle GMP, comprese le specifiche funzionali, i casi di test software, le valutazioni e le SOP.\n\n• Fornire supporto per l'automazione in caso di problemi di produzione e durante la risoluzione dei problemi, collaborando con Produzione e altre funzioni per individuare le cause principali e implementare soluzioni durature.\n\n• Supportare deviazioni, CAPA, TCR e controlli delle modifiche, comprese la valutazione e l'implementazione delle azioni di automazione necessarie.\n\n• Eseguire e coordinare i test di DeltaV, MES e delle relative modifiche all'automazione prima della loro implementazione in produzione.\n\n• Lavorare a stretto contatto con Produzione, Ingegneria di processo, MSAT, QA, IT e altri team tecnici per tradurre i requisiti di processo e operativi in soluzioni di automazione.\n\n• Supportare la standardizzazione e il miglioramento continuo delle soluzioni DeltaV e MES, incluso l’utilizzo di oggetti di automazione e di ricetta standard e riutilizzabili.\n\n• Individuare e implementare miglioramenti all’affidabilità del sistema, all’efficienza operativa e alla manutenibilità.\n\n• Garantire che tutte le attività di automazione siano conformi ai requisiti applicabili in materia di GMP, integrità dei dati, qualità, sicurezza e sito.\n\n• Supportare la condivisione delle conoscenze, le modalità di lavoro standard e il miglioramento continuo all’interno del team Orca Automation.\n\n• Fornire supporto al di fuori del normale orario di lavoro in circostanze eccezionali, ove necessario, per ridurre al minimo l’impatto sulla produzione.\n\nRequisiti chiave:\n\n• Laurea triennale o magistrale in Automazione, Ingegneria, Biotecnologie, Ingegneria di processo, Informatica o un’altra disciplina tecnica pertinente.\n\n• Esperienza nell’automazione industriale, nel controllo dei processi o nei sistemi di produzione, preferibilmente nel settore farmaceutico o biotecnologico.\n\n• È altamente auspicabile avere esperienza con Emerson DeltaV e/o Syncade MES.\n\n• L'esperienza nello sviluppo di ricette e nei sistemi di produzione in lotti costituirebbe un vantaggio.\n\n• Comprensione del lavoro in un ambiente regolamentato dalle GMP, inclusi il controllo delle modifiche, i test e la documentazione.\n\n• Ottime capacità di diagnosi e risoluzione dei problemi, con la capacità di indagare sistematicamente sulle problematiche relative all'automazione e alla produzione.\n\n• Capacità di comprendere i processi di produzione e tradurre i requisiti operativi in soluzioni di automazione adeguate.\n\n• Approccio strutturato e ben organizzato, con la capacità di gestire più attività e priorità.\n\n• Ottime capacità di collaborazione e comunicazione, con la capacità di lavorare efficacemente con Manufacturing, Process Engineering, MSAT, QA, IT e altri stakeholder.\n\n• Mentalità orientata alle soluzioni e interesse per il miglioramento continuo, la standardizzazione e l'ottimizzazione.\n\n• Capacità di lavorare in autonomia contribuendo efficacemente al più ampio team Orca Automation.\n\nInformazioni su Lonza:\n\nIn Lonza, le persone sono la nostra risorsa più preziosa. Con oltre 30 siti distribuiti su cinque continenti, i nostri team connessi a livello globale collaborano ogni giorno per produrre i medicinali di domani. I nostri valori fondamentali — Collaborazione, Responsabilità, Eccellenza, Passione e Integrità — riflettono chi siamo e come lavoriamo insieme. Le idee di tutti, grandi o piccole, possono contribuire a migliorare milioni di vite: è questo il tipo di lavoro a cui vogliamo che tu partecipi.\n\nL'innovazione prospera quando persone con esperienze diverse portano al tavolo prospettive uniche. In Lonza, valorizziamo la diversità e ci impegniamo a creare un ambiente inclusivo per tutti i dipendenti. Se sei pronto ad aiutare a trasformare le idee rivoluzionarie dei nostri clienti in terapie praticabili, non vediamo l'ora di darti il benvenuto.\n\nPronto a plasmare il futuro delle scienze della vita? Candidati ora.",
-        "en": "Relocation assistance is available for eligible candidates and their families, if needed.\n\nThe site in Visp, Switzerland is growing and, for our Biologics organization, we are seeking an Automation Engineer (m/f/d) to join the Orca Automation Team.\n\nIn this role, you will support the automated systems used within the Orca manufacturing facility, with a particular focus on DeltaV and MES/Syncade. You will work closely with Manufacturing, Process Engineering, MSAT, QA and other supporting functions to ensure automation solutions are reliable, compliant and meet the needs of manufacturing.\n\nThe role covers the full automation lifecycle, including recipe development and maintenance, implementation of automation changes, troubleshooting and production support, GMP documentation, testing, deviation/CAPA support and continuous improvement.\n\nWhat you will get:\n\n• An agile career and a dynamic work culture\n\n• An inclusive and ethical workplace\n\n• Compensation programs that recognize high performance\n\n• In addition to a competitive salary, you can expect numerous lifestyle, family, and leisure benefits. The full list of our local tailored benefits in Visp: Benefits - Visp\n\nKey responsibilities:\n\n• Support the DeltaV and MES/Syncade systems within the Orca manufacturing facility to ensure reliable operation and continued support of manufacturing.\n\n• Develop, modify and maintain DeltaV and MES recipes, including associated recipe objects and configurations required for production.\n\n• Implement automation changes through the full lifecycle, including requirements, design, configuration, testing, documentation and deployment.\n\n• Support new product introductions and manufacturing campaigns, ensuring the required automation and recipe changes are implemented and tested.\n\n• Create and maintain GMP-compliant automation documentation, including Functional Specifications, Software Test Cases, assessments and SOPs.\n\n• Provide automation support for production issues and troubleshooting, working with Manufacturing and other functions to identify root causes and implement sustainable solutions.\n\n• Support deviations, CAPAs, TCRs and change controls, including assessment and implementation of required automation actions.\n\n• Perform and coordinate testing of DeltaV, MES and associated automation changes prior to implementation in production.\n\n• Work closely with Manufacturing, Process Engineering, MSAT, QA, IT and other technical teams to translate process and operational requirements into automation solutions.\n\n• Support the standardization and continuous improvement of DeltaV and MES solutions, including the use of standard and reusable automation and recipe objects.\n\n• Identify and implement improvements to system reliability, operational efficiency and maintainability.\n\n• Ensure all automation activities comply with applicable GMP, data integrity, quality, safety and site requirements.\n\n• Support knowledge sharing, standard ways of working and continuous improvement within the Orca Automation team.\n\n• Provide support outside normal working hours in exceptional circumstances where required to minimize impact to manufacturing.\n\nKey requirements:\n\n• Bachelor’s or Master’s degree in Automation, Engineering, Biotechnology, Process Engineering, Computer Science or another relevant technical discipline.\n\n• Experience with industrial automation, process control or manufacturing systems, ideally within pharmaceutical or biotechnology manufacturing.\n\n• Experience with Emerson DeltaV and/or Syncade MES is highly desirable.\n\n• Experience with recipe development and batch manufacturing systems would be an advantage.\n\n• Understanding of working within a GMP-regulated environment, including change control, testing and documentation.\n\n• Strong troubleshooting and problem-solving skills with an ability to systematically investigate automation and production issues.\n\n• Ability to understand manufacturing processes and translate operational requirements into appropriate automation solutions.\n\n• Structured and well-organized approach, with an ability to manage multiple activities and priorities.\n\n• Strong collaboration and communication skills, with the ability to work effectively with Manufacturing, Process Engineering, MSAT, QA, IT and other stakeholders.\n\n• Solution-oriented mindset with an interest in continuous improvement, standardization and optimization.\n\n• Ability to work independently while contributing effectively within the wider Orca Automation team.\n\nAbout Lonza:\n\nAt Lonza, our people are our greatest strength. With 30+ sites across five continents, our globally connected teams work together every day to manufacture the medicines of tomorrow. Our core values of Collaboration, Accountability, Excellence, Passion and Integrity reflect who we are and how we work together. Everyone’s ideas, big or small, have the potential to improve millions of lives, and that’s the kind of work we want you to be part of.\n\nInnovation thrives when people from all backgrounds bring their unique perspectives to the table. At Lonza, we value diversity and are committed to creating an inclusive environment for all employees. If you’re ready to help turn our customers’ breakthrough ideas into viable therapies, we look forward to welcoming you on board.\n\nReady to shape the future of life sciences? Apply now.",
-        "de": "Berechtigten Personen und ihren Familien steht bei Bedarf Unterstützung beim Umzug zur Verfügung.\n\nDer Standort in Visp, Schweiz, wächst, und für unsere Biologics-Organisation suchen wir eine Fachkraft für Automatisierungstechnik (m/w/d) zur Verstärkung des Orca Automation Teams.\n\nIn dieser Rolle unterstützen Sie die automatisierten Systeme in der Orca-Produktionsanlage, mit besonderem Schwerpunkt auf DeltaV und MES/Syncade. Sie arbeiten eng mit den Bereichen Produktion, Prozessengineering, MSAT, QA und anderen unterstützenden Funktionen zusammen, um sicherzustellen, dass Automatisierungslösungen zuverlässig und konform sind und den Anforderungen der Produktion entsprechen.\n\nDie Rolle umfasst den gesamten Lebenszyklus der Automatisierung, einschließlich Rezeptentwicklung und -pflege, Umsetzung von Änderungen an der Automatisierung, Fehlerbehebung und Produktionsunterstützung, GMP-Dokumentation, Tests, Unterstützung bei Abweichungen/CAPA sowie kontinuierlicher Verbesserung.\n\nWas Sie erwartet:\n\n• Eine agile Karriere und eine dynamische Arbeitskultur\n\n• Ein inklusiver und ethischer Arbeitsplatz\n\n• Vergütungsprogramme, die hohe Leistungen anerkennen\n\n• Zusätzlich zu einem wettbewerbsfähigen Gehalt erwarten Sie zahlreiche Vorteile in den Bereichen Lifestyle, Familie und Freizeit. Die vollständige Liste unserer lokal zugeschnittenen Zusatzleistungen in Visp: Vorteile - Visp\n\nHauptaufgaben:\n\n• Unterstützen Sie die Systeme DeltaV und MES/Syncade innerhalb der Orca-Produktionsanlage, um einen zuverlässigen Betrieb und die kontinuierliche Unterstützung der Produktion sicherzustellen.\n\n• Entwickeln, ändern und warten Sie DeltaV- und MES-Rezepturen, einschließlich der zugehörigen Rezepturobjekte und Konfigurationen, die für die Produktion erforderlich sind.\n\n• Setzen Sie Automatisierungsänderungen über den gesamten Lebenszyklus um, einschließlich Anforderungen, Design, Konfiguration, Tests, Dokumentation und Bereitstellung.\n\n• Unterstützen Sie die Einführung neuer Produkte und Produktionskampagnen und stellen Sie sicher, dass die erforderlichen Automatisierungs- und Rezepturänderungen umgesetzt und getestet werden.\n\n• Erstellen und pflegen Sie GMP-konforme Automatisierungsdokumentation, einschließlich Funktionsspezifikationen, Software-Testfällen, Bewertungen und SOPs.\n\n• Unterstützen Sie die Produktion bei Problemen und der Fehlerbehebung im Bereich Automatisierung. Arbeiten Sie dabei mit der Fertigung und anderen Funktionen zusammen, um Ursachen zu ermitteln und nachhaltige Lösungen umzusetzen.\n\n• Unterstützen Sie Abweichungen, CAPAs, TCRs und Änderungssteuerungen, einschließlich der Bewertung und Umsetzung erforderlicher Automatisierungsmaßnahmen.\n\n• Führen Sie Tests von DeltaV, MES und zugehörigen Automatisierungsänderungen vor ihrer Umsetzung in der Produktion durch und koordinieren Sie diese.\n\n• Arbeiten Sie eng mit der Fertigung, der Prozessentwicklung, MSAT, QA, IT und anderen technischen Teams zusammen, um Prozess- und Betriebsanforderungen in Automatisierungslösungen zu überführen.\n\n• Unterstützen Sie die Standardisierung und kontinuierliche Verbesserung von DeltaV- und MES-Lösungen, einschließlich der Verwendung standardisierter und wiederverwendbarer Automatisierungs- und Rezepturobjekte.\n\n• Ermitteln und realisieren Sie Verbesserungen bei Systemzuverlässigkeit, betrieblicher Effizienz und Wartbarkeit.\n\n• Stellen Sie sicher, dass alle Automatisierungsaktivitäten die geltenden GMP-, Datenintegritäts-, Qualitäts-, Sicherheits- und Standortanforderungen erfüllen.\n\n• Unterstützen Sie den Wissensaustausch, einheitliche Arbeitsweisen und die kontinuierliche Verbesserung innerhalb des Orca-Automatisierungsteams.\n\n• Leisten Sie bei Bedarf in Ausnahmefällen außerhalb der regulären Arbeitszeiten Unterstützung, um die Auswirkungen auf die Produktion zu minimieren.\n\nWichtige Anforderungen:\n\n• Bachelor- oder Masterabschluss in Automatisierungstechnik, Ingenieurwesen, Biotechnologie, Verfahrenstechnik, Informatik oder einer anderen einschlägigen technischen Fachrichtung.\n\n• Erfahrung mit industrieller Automatisierung, Prozesssteuerung oder Produktionssystemen, idealerweise in der pharmazeutischen oder biotechnologischen Herstellung.\n\n• Erfahrung mit Emerson DeltaV und/oder Syncade MES ist sehr wünschenswert.\n\n• Erfahrung mit der Rezepturentwicklung und Batch-Produktionssystemen ist von Vorteil.\n\n• Verständnis für die Arbeit in einer GMP-regulierten Umgebung, einschließlich Änderungssteuerung, Tests und Dokumentation.\n\n• Ausgeprägte Fähigkeiten in der Fehlerbehebung und Problemlösung sowie die Fähigkeit, Automatisierungs- und Produktionsprobleme systematisch zu untersuchen.\n\n• Fähigkeit, Produktionsprozesse zu verstehen und betriebliche Anforderungen in geeignete Automatisierungslösungen zu überführen.\n\n• Strukturierter und gut organisierter Ansatz mit der Fähigkeit, mehrere Tätigkeiten und Prioritäten zu bewältigen.\n\n• Ausgeprägte Fähigkeiten in Zusammenarbeit und Kommunikation sowie die Fähigkeit, effektiv mit den Bereichen Fertigung, Verfahrenstechnik, MSAT, QA, IT und anderen Stakeholdern zusammenzuarbeiten.\n\n• Lösungsorientierte Denkweise und Interesse an kontinuierlicher Verbesserung, Standardisierung und Optimierung.\n\n• Fähigkeit, selbstständig zu arbeiten und gleichzeitig effektiv zum übergreifenden Orca-Automation-Team beizutragen.\n\nÜber Lonza:\n\nBei Lonza sind unsere Mitarbeitenden unsere größte Stärke. Mit 30+ Standorten auf fünf Kontinenten arbeiten unsere global vernetzten Teams jeden Tag zusammen, um die Medikamente von morgen herzustellen. Unsere zentralen Werte – Zusammenarbeit, Verantwortlichkeit, Exzellenz, Leidenschaft und Integrität – spiegeln wider, wer wir sind und wie wir zusammenarbeiten. Die Ideen aller, ob groß oder klein, können das Leben von Millionen Menschen verbessern, und genau an dieser Art von Arbeit möchten wir Sie teilhaben lassen.\n\nInnovation gedeiht, wenn Menschen mit unterschiedlichen Hintergründen ihre einzigartigen Perspektiven einbringen. Bei Lonza schätzen wir Vielfalt und setzen uns dafür ein, ein inklusives Umfeld für alle Mitarbeitenden zu schaffen. Wenn Sie bereit sind, die bahnbrechenden Ideen unserer Kunden in praktikable Therapien umzusetzen, freuen wir uns darauf, Sie an Bord willkommen zu heißen.\n\nSind Sie bereit, die Zukunft der Lebenswissenschaften mitzugestalten? Bewerben Sie sich jetzt.",
-        "fr": "Une aide à la relocalisation est disponible pour les candidats admissibles et leur famille, si nécessaire.\n\nLe site de Visp, en Suisse, est en pleine croissance et, pour notre organisation Biologics, nous recherchons un ingénieur en automatisation (h/f/d) pour rejoindre l’équipe Orca Automation.\n\nDans ce rôle, vous accompagnerez les systèmes automatisés utilisés dans l’usine de fabrication Orca, en mettant particulièrement l’accent sur DeltaV et MES/Syncade. Vous travaillerez en étroite collaboration avec les équipes de production, d’ingénierie des procédés, MSAT, QA et les autres fonctions de soutien afin de garantir que les solutions d’automatisation sont fiables, conformes et répondent aux besoins de la production.\n\nCe rôle couvre l’ensemble du cycle de vie de l’automatisation, notamment le développement et la maintenance des recettes, la mise en œuvre des modifications d’automatisation, le dépannage et l’assistance à la production, la documentation BPF, les tests, l’assistance en matière de déviations/CAPA et l’amélioration continue.\n\nCe que vous obtiendrez :\n\n• Une carrière évolutive et une culture de travail dynamique\n\n• Un milieu de travail inclusif et éthique\n\n• Des programmes de rémunération qui récompensent les performances élevées\n\n• En plus d’un salaire compétitif, vous pouvez bénéficier de nombreux avantages liés au mode de vie, à la famille et aux loisirs. La liste complète de nos avantages locaux adaptés à Visp : Avantages - Visp\n\nPrincipales responsabilités :\n\n• Assurer le soutien des systèmes DeltaV et MES/Syncade au sein de l’usine de fabrication Orca afin de garantir un fonctionnement fiable et un soutien continu à la production.\n\n• Développer, modifier et maintenir les recettes DeltaV et MES, y compris les objets de recette associés et les configurations nécessaires à la production.\n\n• Mettre en œuvre les modifications d’automatisation tout au long de leur cycle de vie, y compris les exigences, la conception, la configuration, les tests, la documentation et le déploiement.\n\n• Soutenir les introductions de nouveaux produits et les campagnes de production, en veillant à ce que les modifications requises de l’automatisation et des recettes soient mises en œuvre et testées.\n\n• Créer et maintenir une documentation d’automatisation conforme aux BPF, notamment les spécifications fonctionnelles, les cas de test logiciel, les évaluations et les procédures opératoires normalisées (SOP).\n\n• Fournir un soutien en automatisation pour les problèmes de production et leur dépannage, en travaillant avec la Production et les autres fonctions afin d’identifier les causes profondes et de mettre en œuvre des solutions durables.\n\n• Soutenir les déviations, les CAPA, les TCR et les contrôles des modifications, y compris l’évaluation et la mise en œuvre des actions d’automatisation requises.\n\n• Effectuer et coordonner les tests de DeltaV, de MES et des modifications d’automatisation associées avant leur mise en œuvre en production.\n\n• Travailler en étroite collaboration avec la Production, l’ingénierie des procédés, MSAT, l’assurance qualité, l’informatique et les autres équipes techniques pour traduire les exigences liées aux procédés et aux opérations en solutions d’automatisation.\n\n• Soutenir la standardisation et l’amélioration continue des solutions DeltaV et MES, notamment par l’utilisation d’objets d’automatisation et de recette standardisés et réutilisables.\n\n• Identifier et mettre en œuvre des améliorations de la fiabilité des systèmes, de l’efficacité opérationnelle et de la maintenabilité.\n\n• Veiller à ce que toutes les activités d’automatisation soient conformes aux exigences applicables en matière de BPF, d’intégrité des données, de qualité, de sécurité et aux exigences du site.\n\n• Soutenir le partage des connaissances, les méthodes de travail standardisées et l’amélioration continue au sein de l’équipe Orca Automation.\n\n• Fournir un soutien en dehors des heures normales de travail dans des circonstances exceptionnelles, lorsque cela est nécessaire pour réduire au minimum les répercussions sur la production.\n\nPrincipales exigences :\n\n• Diplôme de licence ou de master en automatisation, ingénierie, biotechnologie, ingénierie des procédés, informatique ou dans une autre discipline technique pertinente.\n\n• Expérience en automatisation industrielle, en contrôle des procédés ou en systèmes de production, idéalement dans le secteur pharmaceutique ou la fabrication de produits biotechnologiques.\n\n• Une expérience avec Emerson DeltaV et/ou Syncade MES est fortement souhaitée.\n\n• Une expérience en élaboration de recettes et en systèmes de fabrication par lots serait un atout.\n\n• Compréhension du travail dans un environnement réglementé par les BPF, notamment en ce qui concerne le contrôle des modifications, les tests et la documentation.\n\n• Solides compétences en dépannage et en résolution de problèmes, avec la capacité d’enquêter de façon systématique sur les problèmes d’automatisation et de production.\n\n• Capacité à comprendre les procédés de fabrication et à traduire les exigences opérationnelles en solutions d’automatisation adaptées.\n\n• Méthode de travail structurée et organisée, avec la capacité de gérer plusieurs activités et priorités.\n\n• Excellentes compétences en collaboration et en communication, avec la capacité de travailler efficacement avec la Production, l’ingénierie des procédés, MSAT, l’assurance qualité, l’informatique et les autres parties prenantes.\n\n• Esprit axé sur les solutions et intérêt pour l’amélioration continue, la standardisation et l’optimisation.\n\n• Capacité à travailler de manière autonome tout en contribuant efficacement au sein de l’ensemble de l’équipe Orca Automation.\n\nÀ propos de Lonza :\n\nChez Lonza, notre personnel est notre plus grande force. Avec 30+ sites répartis sur cinq continents, nos équipes connectées à l’échelle mondiale travaillent ensemble chaque jour pour fabriquer les médicaments de demain. Nos valeurs fondamentales — Collaboration, Responsabilité, Excellence, Passion et Intégrité — reflètent qui nous sommes et la manière dont nous travaillons ensemble. Les idées de chacun, grandes ou petites, peuvent améliorer la vie de millions de personnes, et c’est le type de travail auquel nous voulons que vous preniez part.\n\nL’innovation s’épanouit lorsque des personnes de tous horizons apportent leurs points de vue uniques. Chez Lonza, nous valorisons la diversité et nous nous engageons à créer un environnement inclusif pour tous les employés. Si vous êtes prêt à contribuer à transformer les idées révolutionnaires de nos clients en thérapies viables, nous avons hâte de vous accueillir parmi nous.\n\nVous souhaitez façonner l’avenir des sciences de la vie ? Postulez dès maintenant."
-      },
-      "requirements": [],
-      "requirementsByLocale": {},
-      "location": "Visp",
-      "canton": "VS",
-      "addressLocality": "Visp",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "technology",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "MID",
-      "sector": "Farmaceutica / Biotecnologia",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-07",
-      "postedDate": "2026-12-07",
-      "postingDateSource": "reported",
-      "url": "https://lonza.wd3.myworkdayjobs.com/en/Lonza_Careers/job/CH---Visp/DeltaV-Automation-Engineer-80-100---m-f-d-_R80612",
-      "applyUrl": "https://lonza.wd3.myworkdayjobs.com/en/Lonza_Careers/job/CH---Visp/DeltaV-Automation-Engineer-80-100---m-f-d-_R80612",
-      "source": "Lonza Dedicated Parser (Workday)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:09:41.039Z",
-      "jobReqId": "R80612",
-      "firstSeenAt": "2026-06-15T23:25:39.455Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "deltav-automation-engineer-80-100-m-f-d-lonza-ch"
-        ],
-        "de": [
-          "deltav-automation-engineer-80-100-m-f-d-lonza-ch"
-        ],
-        "fr": [
-          "deltav-automation-engineer-80-100-m-f-d-lonza-ch"
-        ]
-      },
-      "previousSlugs": [
-        "deltav-automation-engineer-80-100-m-f-d-lonza-ch"
-      ],
-      "salaryMin": 63000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3930",
-      "addressRegion": "VS",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Lonza",
-        "streetAddress": "Lonzastrasse",
-        "postalCode": "3930",
-        "addressLocality": "Visp",
-        "addressRegion": "VS",
-        "checkedAt": "2026-10-31T20:49:54.688Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Lonzastrasse",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-07T21:09:41.039Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "lonza-98469a40e604",
       "slug": "responsabile-plant-engineering-80-100-m-f-d-lonza-ch",
       "slugByLocale": {
@@ -17077,18 +16711,30 @@
       "previousSlugsByLocale": {
         "it": [
           "cqv-engineer-80-100-m-f-d-lonza-ch",
-          "cqv-ingegnere-80-100-m-f-d-lonza-visp"
+          "cqv-ingegnere-80-100-m-f-d-lonza-visp",
+          "cqv-ingegnere-80-100-m-f-d-lonza-visp-761ff06d48",
+          "cqv-engineer-80-100-m-f-d-lonza-ch-2"
         ],
         "de": [
-          "cqv-engineer-80-100-m-f-d-lonza-ch"
+          "cqv-engineer-80-100-m-f-d-lonza-ch",
+          "cqv-engineer-80-100-m-f-d-lonza-ch-2"
         ],
         "fr": [
-          "cqv-engineer-80-100-m-f-d-lonza-ch"
+          "cqv-engineer-80-100-m-f-d-lonza-ch",
+          "cqv-engineer-80-100-m-f-d-lonza-ch-2"
+        ],
+        "en": [
+          "cqv-engineer-80-100-m-f-d-lonza-visp",
+          "cqv-engineer-80-100-m-f-d-lonza-ch-j3xjz1"
         ]
       },
       "previousSlugs": [
         "cqv-engineer-80-100-m-f-d-lonza-ch",
-        "cqv-ingegnere-80-100-m-f-d-lonza-visp"
+        "cqv-ingegnere-80-100-m-f-d-lonza-visp",
+        "cqv-ingegnere-80-100-m-f-d-lonza-visp-761ff06d48",
+        "cqv-engineer-80-100-m-f-d-lonza-ch-2",
+        "cqv-engineer-80-100-m-f-d-lonza-visp",
+        "cqv-engineer-80-100-m-f-d-lonza-ch-j3xjz1"
       ],
       "salaryMin": 63000,
       "salaryMax": 107500,
@@ -17119,110 +16765,24 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-11T21:09:35.097Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "lonza-400baef2b673",
-      "slug": "cqv-ingegnere-80-100-m-f-d-lonza-visp-761ff06d48",
-      "slugByLocale": {
-        "it": "cqv-ingegnere-80-100-m-f-d-lonza-visp-761ff06d48",
-        "en": "cqv-engineer-80-100-m-f-d-lonza-visp",
-        "de": "cqv-ingenieur-80-100-m-f-d-lonza-visp",
-        "fr": "cqv-ingenieur-80-100-m-f-d-lonza-visp"
-      },
-      "company": "Lonza",
-      "companyKey": "lonza",
-      "companyDomain": "lonza.com",
-      "title": "CQV Engineer 80-100% (m/f/d)",
-      "titleByLocale": {
-        "it": "CQV Ingegnere 80-100% (m/f/d)",
-        "en": "CQV Engineer 80-100% (m/f/d)",
-        "de": "CQV Ingenieur 80-100% (m/f/d)",
-        "fr": "CQV Ingénieur 80-100% (m/f/d)"
-      },
-      "description": "The actual location of this job is in Visp, Switzerland. Relocation assistance is available for eligible candidates and their families, if needed.\n\nJoin our team at Lonza in Visp, Switzerland as a CQV Engineer / Qualification & Validation Engineer (m/f/d). Work alongside an outstanding team dedicated to maintaining flawless operations and premier standards. This role provides an exciting chance to contribute to our dynamic environment, directly improving the quality and efficiency of our processes. Take part in qualifying and validating brand-new process engineering equipment and facilities, promoting continuous improvement and innovation.\n\nYour Career with Lonza in Visp, Switzerland\n\nWhat you will get:\n\n• An agile career and a dynamic work culture\n\n• An inclusive and ethical workplace\n\n• Compensation programs that recognize high performance\n\n• In addition to a competitive salary, you can expect numerous lifestyle, family, and leisure benefits. The full list of our local tailored benefits in Visp: Benefits - Visp\n\nWhat you will do:\n\n• Develop and maintain commissioning and qualification documents for new plants, including PQs for critical systems and ongoing SLC support post-implementation.\n\n• Supervise and resolve deviations, manage changes (GEP and GMP), and implement CAPAs effectively.\n\n• Coordinate efforts between internal teams and external service providers and suppliers to ensure seamless project execution.\n\n• Present qualification documents during audits and inspections, showcasing the outstanding standards maintained.\n\nWhat we are looking for:\n\n• Graduate from a technical school (HF) / university of applied sciences (FH) or hold a university degree\n\n• Proven experience in a regulated GMP environment, specifically in commissioning, qualification, and validation of systems like refrigerators, freezers, clean media, and process engineering equipment\n\n• Strong proficiency in MS Office; familiarity with COMOS, DMS, Kneat, TrackWise, and SAP is advantageous\n\n• Proficient in both written and spoken German and/or English\n\n• Demonstrate independent, flexible work habits, with excellent communication skills and a structured, focused approach to tasks.\n\n• Open to new ideas, agile in thinking, and proactive in problem-solving.\n\nAbout Lonza:\n\nAt Lonza, our people are our greatest strength. With 30+ sites across five continents, our globally connected teams work together every day to manufacture the medicines of tomorrow. Our core values of Collaboration, Accountability, Excellence, Passion and Integrity reflect who we are and how we work together. Everyone’s ideas, big or small, have the potential to improve millions of lives, and that’s the kind of work we want you to be part of.\n\nInnovation thrives when people from all backgrounds bring their unique perspectives to the table. At Lonza, we value diversity and are committed to creating an inclusive environment for all employees. If you’re ready to help turn our customers’ breakthrough ideas into viable therapies, we look forward to welcoming you on board.\n\nReady to shape the future of life sciences? Apply now.",
-      "descriptionByLocale": {
-        "it": "La posizione attuale di questo lavoro è a Visp, in Svizzera. L'assistenza di trasferimento è disponibile per i candidati idonei e le loro famiglie, se necessario.\n\nUnisciti al nostro team di Lonza in Visp, Svizzera come Ingegnere CQV / Ingegnere di Qualificazione & Validazione (m/f/d). Lavorare insieme a un team eccezionale dedicato al mantenimento di operazioni e standard di premier impeccabile. Questo ruolo offre un'emozionante possibilità di contribuire al nostro ambiente dinamico, migliorando direttamente la qualità e l'efficienza dei nostri processi. Partecipa a qualificare e convalidare attrezzature e strutture di ingegneria di nuovi processi, promuovendo il miglioramento continuo e l'innovazione.\n\nLa tua carriera con Lonza in Visp, Svizzera\n\nCosa otterrai:\n\n• Una carriera agile e una cultura del lavoro dinamica\n\n• Un luogo di lavoro inclusivo ed etico\n\n• Programmi di compensazione che riconoscono alte prestazioni\n\n• Oltre a uno stipendio competitivo, si può aspettare numerosi lifestyle, famiglia e benefici per il tempo libero. L'elenco completo dei nostri vantaggi su misura in Visp: Vantaggi - Visp\n\nCosa farai:\n\n• Sviluppare e mantenere documenti di messa in servizio e di qualificazione per nuovi impianti, tra cui PQ per sistemi critici e supporto SLC in corso post-implementazione.\n\n• Superare e risolvere deviazioni, gestire i cambiamenti (GEP e GMP), e implementare CAPAs in modo efficace.\n\n• Coordinate gli sforzi tra team interni e fornitori di servizi esterni e fornitori per garantire l'esecuzione di progetti senza soluzione di continuità.\n\n• Documenti di qualificazione presenti durante gli audit e le ispezioni, che mostrano gli standard eccezionali mantenuti.\n\nCosa stiamo cercando:\n\n• Laureato in una scuola tecnica (HF) / università di scienze applicate (FH) o tenere una laurea\n\n• Esperienza comprovata in un ambiente GMP regolamentato, in particolare nella messa in servizio, nella qualificazione e nella validazione di sistemi come frigoriferi, congelatori, mezzi puliti e attrezzature di ingegneria di processo\n\n• Forte competenza in MS Office; la familiarità con COMOS, DMS, Kneat, TrackWise e SAP è vantaggiosa\n\n• Proficiente sia scritto che parlato tedesco e/o inglese\n\n• Dimostrare abitudini di lavoro indipendenti e flessibili, con eccellenti capacità di comunicazione e un approccio strutturato e focalizzato ai compiti.\n\n• Aperto a nuove idee, agile nel pensiero e proattivo nella risoluzione dei problemi.\n\nInformazioni su Lonza:\n\nA Lonza, il nostro popolo è la nostra più grande forza. Con 30+ siti in cinque continenti, i nostri team collegati a livello globale lavorano insieme ogni giorno per produrre i farmaci di domani. I nostri valori fondamentali di collaborazione, responsabilità, eccellenza, passione e integrità riflettono chi siamo e come lavoriamo insieme. Le idee di tutti, grandi o piccole, hanno il potenziale di migliorare milioni di vite, e questo è il tipo di lavoro di cui vogliamo che tu faccia parte.\n\nL'innovazione prospera quando le persone di tutti gli sfondi portano le loro prospettive uniche al tavolo. A Lonza, apprezziamo la diversità e ci impegniamo a creare un ambiente inclusivo per tutti i dipendenti. Se siete pronti ad aiutare a trasformare le idee innovative dei nostri clienti in terapie valide, non vediamo l'ora di accogliervi a bordo.\n\nPronto a plasmare il futuro delle scienze della vita? Applica ora.",
-        "en": "The actual location of this job is in Visp, Switzerland. Relocation assistance is available for eligible candidates and their families, if needed.\n\nJoin our team at Lonza in Visp, Switzerland as a CQV Engineer / Qualification & Validation Engineer (m/f/d). Work alongside an outstanding team dedicated to maintaining flawless operations and premier standards. This role provides an exciting chance to contribute to our dynamic environment, directly improving the quality and efficiency of our processes. Take part in qualifying and validating brand-new process engineering equipment and facilities, promoting continuous improvement and innovation.\n\nYour Career with Lonza in Visp, Switzerland\n\nWhat you will get:\n\n• An agile career and a dynamic work culture\n\n• An inclusive and ethical workplace\n\n• Compensation programs that recognize high performance\n\n• In addition to a competitive salary, you can expect numerous lifestyle, family, and leisure benefits. The full list of our local tailored benefits in Visp: Benefits - Visp\n\nWhat you will do:\n\n• Develop and maintain commissioning and qualification documents for new plants, including PQs for critical systems and ongoing SLC support post-implementation.\n\n• Supervise and resolve deviations, manage changes (GEP and GMP), and implement CAPAs effectively.\n\n• Coordinate efforts between internal teams and external service providers and suppliers to ensure seamless project execution.\n\n• Present qualification documents during audits and inspections, showcasing the outstanding standards maintained.\n\nWhat we are looking for:\n\n• Graduate from a technical school (HF) / university of applied sciences (FH) or hold a university degree\n\n• Proven experience in a regulated GMP environment, specifically in commissioning, qualification, and validation of systems like refrigerators, freezers, clean media, and process engineering equipment\n\n• Strong proficiency in MS Office; familiarity with COMOS, DMS, Kneat, TrackWise, and SAP is advantageous\n\n• Proficient in both written and spoken German and/or English\n\n• Demonstrate independent, flexible work habits, with excellent communication skills and a structured, focused approach to tasks.\n\n• Open to new ideas, agile in thinking, and proactive in problem-solving.\n\nAbout Lonza:\n\nAt Lonza, our people are our greatest strength. With 30+ sites across five continents, our globally connected teams work together every day to manufacture the medicines of tomorrow. Our core values of Collaboration, Accountability, Excellence, Passion and Integrity reflect who we are and how we work together. Everyone’s ideas, big or small, have the potential to improve millions of lives, and that’s the kind of work we want you to be part of.\n\nInnovation thrives when people from all backgrounds bring their unique perspectives to the table. At Lonza, we value diversity and are committed to creating an inclusive environment for all employees. If you’re ready to help turn our customers’ breakthrough ideas into viable therapies, we look forward to welcoming you on board.\n\nReady to shape the future of life sciences? Apply now.",
-        "de": "Der eigentliche Standort dieses Jobs ist in Visp, Schweiz. Umzugshilfe ist für berechtigte Kandidaten und ihre Familien zur Verfügung, wenn nötig.\n\nTreten Sie unserem Team bei Lonza in Visp, Schweiz, als CQV Engineer / Qualification & Validation Engineer (m/w/d) bei. Arbeiten Sie mit einem hervorragenden Team zusammen, das sich der Aufrechterhaltung eines einwandfreien Betriebs und erstklassiger Standards widmet. Diese Rolle bietet eine spannende Chance, zu unserem dynamischen Umfeld beizutragen und die Qualität und Effizienz unserer Prozesse direkt zu verbessern. Beteiligen Sie sich an der Qualifizierung und Validierung brandneuer verfahrenstechnischer Geräte und Anlagen und fördern Sie kontinuierliche Verbesserungen und Innovationen.\n\nIhre Karriere bei Lonza in Visp, Schweiz\n\nWas Sie bekommen werden:\n\n• Eine agile Karriere und eine dynamische Arbeitskultur\n\n• Ein inklusiver und ethischer Arbeitsplatz\n\n• Vergütungsprogramme, die hohe Leistung erkennen\n\n• Neben einem wettbewerbsfähigen Gehalt können Sie zahlreiche Lifestyle-, Familien- und Freizeitvorteile erwarten. Die vollständige Liste unserer lokalen maßgeschneiderten Vorteile in Visp: Vorteile - Visp\n\nWas Sie tun werden:\n\n• Entwicklung und Pflege von Inbetriebnahme- und Qualifizierungsdokumenten für neue Anlagen, einschließlich PQs für kritische Systeme und laufender SLC-Unterstützung nach der Implementierung.\n\n• Beaufsichtigen und beheben Sie Abweichungen, verwalten Sie Änderungen (GEP und GMP) und implementieren Sie CAPAs effektiv.\n\n• Koordinieren Sie die Bemühungen zwischen internen Teams und externen Dienstleistern und Lieferanten, um eine nahtlose Projektabwicklung zu gewährleisten.\n\n• Präsentieren Sie Qualifikationsdokumente während Audits und Inspektionen, die die herausragenden Standards zeigen.\n\nWas wir suchen:\n\n• Absolvent einer Fachschule (HF) / Fachhochschule (FH) oder Hochschulabschluss\n\n• Nachgewiesene Erfahrung in einer regulierten GMP-Umgebung, insbesondere bei der Inbetriebnahme, Qualifizierung und Validierung von Systemen wie Kühlschränken, Gefriergeräten, sauberen Medien und verfahrenstechnischen Geräten\n\n• Starke Kenntnisse in MS Office; Vertrautheit mit COMOS, DMS, Kneat, TrackWise und SAP ist vorteilhaft\n\n• Kenntnisse in geschriebenem und gesprochenem Deutsch und/oder Englisch\n\n• Demonstrieren Sie unabhängige, flexible Arbeitsgewohnheiten mit hervorragenden Kommunikationsfähigkeiten und einer strukturierten, fokussierten Herangehensweise an Aufgaben.\n\n• Offen für neue Ideen, agil im Denken und proaktiv in der Problemlösung.\n\nÜber Lonza:\n\nBei Lonza sind unsere Mitarbeiter unsere größte Stärke. Mit mehr als 30 Standorten auf fünf Kontinenten arbeiten unsere weltweit vernetzten Teams jeden Tag zusammen, um die Medikamente von morgen herzustellen. Unsere Grundwerte Zusammenarbeit, Verantwortlichkeit, Exzellenz, Leidenschaft und Integrität spiegeln wider, wer wir sind und wie wir zusammenarbeiten. Alle Ideen, ob groß oder klein, haben das Potenzial, Millionen von Leben zu verbessern, und das ist die Art von Arbeit, an der Sie teilnehmen sollen.\n\nInnovation gedeiht, wenn Menschen mit allen Hintergründen ihre einzigartigen Perspektiven auf den Tisch bringen. Bei Lonza legen wir Wert auf Vielfalt und setzen uns dafür ein, ein integratives Umfeld für alle Mitarbeiter zu schaffen. Wenn Sie bereit sind, die bahnbrechenden Ideen unserer Kunden in praktikable Therapien umzuwandeln, freuen wir uns darauf, Sie an Bord begrüßen zu dürfen.\n\nBereit, die Zukunft der Biowissenschaften zu gestalten? Jetzt bewerben.",
-        "fr": "L'emplacement réel de ce travail est à Viège, Suisse. L'aide à la réinstallation est offerte aux candidats admissibles et à leur famille, au besoin.\n\nRejoignez notre équipe à Lonza à Viège, Suisse en tant qu'ingénieur CQV / Ingénieur de qualification et de validation (h/f/d). Travaillez avec une équipe exceptionnelle dédiée au maintien d'opérations impeccables et de normes de premier plan. Ce rôle offre une chance passionnante de contribuer à notre environnement dynamique, améliorant directement la qualité et l'efficacité de nos processus. Participez à la qualification et à la validation des tout nouveaux équipements et installations d'ingénierie des procédés, en favorisant l'amélioration continue et l'innovation.\n\nVotre carrière avec Lonza en Viège, Suisse\n\nCe que vous obtiendrez:\n\n• Une carrière agile et une culture de travail dynamique\n\n• Un milieu de travail inclusif et éthique\n\n• Programmes de rémunération qui reconnaissent le rendement élevé\n\n• En plus d'un salaire compétitif, vous pouvez vous attendre à de nombreuses prestations de vie de famille et de loisirs. La liste complète de nos avantages locaux en Viège: Avantages - Viège\n\nCe que vous ferez:\n\n• Élaborer et tenir à jour des documents de mise en service et de qualification pour les nouvelles installations, y compris les PQ pour les systèmes critiques et le soutien continu des CPS après la mise en oeuvre.\n\n• Superviser et résoudre les écarts, gérer les changements (GEP et BPF) et mettre en oeuvre efficacement les CAPA.\n\n• Coordonner les efforts entre les équipes internes et les fournisseurs et fournisseurs de services externes afin d'assurer une exécution de projet transparente.\n\n• Présenter les documents de qualification lors des vérifications et des inspections, en mettant en évidence les normes en suspens.\n\nCe que nous cherchons:\n\n• Diplômé d'une école technique (HF) / université des sciences appliquées (FH) ou titulaire d'un diplôme universitaire\n\n• Expérience éprouvée dans un environnement réglementé de BPF, en particulier dans la mise en service, la qualification et la validation de systèmes tels que réfrigérateurs, congélateurs, milieux propres et équipements d'ingénierie des procédés\n\n• Forte maîtrise du bureau de la SM; la connaissance de COMOS, DMS, Kneat, TrackWise et SAP est avantageuse\n\n• Compétence en allemand et/ou anglais écrits et parlés\n\n• Démontrer des habitudes de travail indépendantes et flexibles, avec d'excellentes compétences en communication et une approche structurée et ciblée des tâches.\n\n• Ouvert à de nouvelles idées, agile dans la pensée et proactif dans la résolution de problèmes.\n\nÀ propos de Lonza:\n\nÀ Lonza, notre peuple est notre plus grande force. Avec plus de 30 sites répartis sur cinq continents, nos équipes connectées à l'échelle mondiale travaillent tous les jours pour fabriquer les médicaments de demain. Nos valeurs fondamentales de collaboration, de responsabilisation, d'excellence, de passion et d'intégrité reflètent qui nous sommes et comment nous travaillons ensemble. Les idées de tout le monde, grandes ou petites, ont le potentiel d'améliorer des millions de vies, et ça, c'est le genre de travail auquel nous voulons que vous participiez.\n\nL'innovation prospère lorsque des gens de tous les horizons apportent leurs points de vue uniques à la table. Chez Lonza, nous apprécions la diversité et nous nous engageons à créer un environnement inclusif pour tous les employés. Si vous êtes prêt à aider nos clients à transformer des idées révolutionnaires en thérapies viables, nous avons hâte de vous accueillir à bord.\n\nPrêt à façonner l'avenir des sciences de la vie? Demande maintenant."
-      },
-      "requirements": [],
-      "requirementsByLocale": {},
-      "location": "Visp",
-      "canton": "VS",
-      "addressLocality": "Visp",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "technology",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "MID",
-      "sector": "Farmaceutica / Biotecnologia",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-11",
-      "postedDate": "2026-12-11",
-      "postingDateSource": "reported",
-      "url": "https://lonza.wd3.myworkdayjobs.com/en/Lonza_Careers/job/CH---Visp/CQV-Engineer-80-100---m-f-d-_R81786",
-      "applyUrl": "https://lonza.wd3.myworkdayjobs.com/en/Lonza_Careers/job/CH---Visp/CQV-Engineer-80-100---m-f-d-_R81786",
-      "source": "Lonza Dedicated Parser (Workday)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:09:34.789Z",
-      "jobReqId": "R81786",
-      "previousSlugs": [
-        "cqv-engineer-80-100-m-f-d-lonza-ch",
-        "cqv-engineer-80-100-m-f-d-lonza-ch-2",
-        "cqv-engineer-80-100-m-f-d-lonza-ch-j3xjz1",
-        "cqv-ingegnere-80-100-m-f-d-lonza-visp"
-      ],
-      "previousSlugsByLocale": {
-        "en": [
-          "cqv-engineer-80-100-m-f-d-lonza-ch",
-          "cqv-engineer-80-100-m-f-d-lonza-ch-j3xjz1"
-        ],
-        "it": [
-          "cqv-engineer-80-100-m-f-d-lonza-ch-2",
-          "cqv-ingegnere-80-100-m-f-d-lonza-visp"
-        ],
-        "de": [
-          "cqv-engineer-80-100-m-f-d-lonza-ch-2"
-        ],
-        "fr": [
-          "cqv-engineer-80-100-m-f-d-lonza-ch-2"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T00:07:29.173Z",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "cqv-ingegnere-80-100-m-f-d-lonza-visp-761ff06d48": "VS",
+          "cqv-engineer-80-100-m-f-d-lonza-ch-2": "VS",
+          "cqv-ingegnere-80-100-m-f-d-lonza-visp": "VS"
+        },
+        "en": {
+          "cqv-engineer-80-100-m-f-d-lonza-visp": "VS",
+          "cqv-engineer-80-100-m-f-d-lonza-ch-j3xjz1": "VS"
+        },
+        "de": {
+          "cqv-engineer-80-100-m-f-d-lonza-ch-2": "VS"
+        },
+        "fr": {
+          "cqv-engineer-80-100-m-f-d-lonza-ch-2": "VS"
         }
-      },
-      "postalCode": "3930",
-      "addressRegion": "VS",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Lonza",
-        "streetAddress": "Lonzastrasse",
-        "postalCode": "3930",
-        "addressLocality": "Visp",
-        "addressRegion": "VS",
-        "checkedAt": "2026-10-31T20:49:54.688Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Lonzastrasse",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-11T21:09:34.789Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "lonza-4eada083286a",
@@ -19542,12 +19102,12 @@
     },
     {
       "id": "lonza-2522b251e1a8",
-      "slug": "intern-process-science-and-manufacturing-support-80-100-lonza-ch",
+      "slug": "tirocinante-process-science-and-manufacturing-support-80-100-lonza-visp",
       "slugByLocale": {
         "en": "intern-process-science-and-manufacturing-support-80-100-lonza-ch",
-        "it": "intern-process-science-and-manufacturing-support-80-100-lonza-ch",
-        "de": "intern-process-science-and-manufacturing-support-80-100-lonza-ch",
-        "fr": "intern-process-science-and-manufacturing-support-80-100-lonza-ch"
+        "it": "tirocinante-process-science-and-manufacturing-support-80-100-lonza-visp",
+        "de": "praktikant-process-science-and-manufacturing-support-80-100-lonza-visp",
+        "fr": "stagiaire-process-science-and-manufacturing-support-80-100-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -19621,16 +19181,30 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T21:09:26.363Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:09:26.363Z"
+      "firstSeenAt": "2026-12-19T21:09:26.363Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "intern-process-science-and-manufacturing-support-80-100-lonza-ch"
+        ],
+        "de": [
+          "intern-process-science-and-manufacturing-support-80-100-lonza-ch"
+        ],
+        "fr": [
+          "intern-process-science-and-manufacturing-support-80-100-lonza-ch"
+        ]
+      },
+      "previousSlugs": [
+        "intern-process-science-and-manufacturing-support-80-100-lonza-ch"
+      ]
     },
     {
       "id": "lonza-48b7e86d2a9c",
-      "slug": "intern-data-management-and-process-monitoring-80-100-lonza-ch",
+      "slug": "tirocinante-data-management-and-process-monitoring-80-100-lonza-visp",
       "slugByLocale": {
         "en": "intern-data-management-and-process-monitoring-80-100-lonza-ch",
-        "it": "intern-data-management-and-process-monitoring-80-100-lonza-ch",
-        "de": "intern-data-management-and-process-monitoring-80-100-lonza-ch",
-        "fr": "intern-data-management-and-process-monitoring-80-100-lonza-ch"
+        "it": "tirocinante-data-management-and-process-monitoring-80-100-lonza-visp",
+        "de": "praktikant-data-management-and-process-monitoring-80-100-lonza-visp",
+        "fr": "stagiaire-data-management-and-process-monitoring-80-100-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -19704,7 +19278,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T21:09:26.055Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:09:26.055Z"
+      "firstSeenAt": "2026-12-19T21:09:26.055Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "intern-data-management-and-process-monitoring-80-100-lonza-ch"
+        ],
+        "de": [
+          "intern-data-management-and-process-monitoring-80-100-lonza-ch"
+        ],
+        "fr": [
+          "intern-data-management-and-process-monitoring-80-100-lonza-ch"
+        ]
+      },
+      "previousSlugs": [
+        "intern-data-management-and-process-monitoring-80-100-lonza-ch"
+      ]
     },
     {
       "id": "lonza-56be2aacb6cd",
@@ -19952,10 +19540,10 @@
     },
     {
       "id": "lonza-50f32d6979a5",
-      "slug": "head-of-supply-chain-planning-m-f-d-lonza-ch",
+      "slug": "responsabile-supply-chain-planning-m-f-d-lonza-visp",
       "slugByLocale": {
         "en": "head-of-supply-chain-planning-m-f-d-lonza-ch",
-        "it": "head-of-supply-chain-planning-m-f-d-lonza-ch",
+        "it": "responsabile-supply-chain-planning-m-f-d-lonza-visp",
         "de": "leiter-lieferkette-planning-m-f-d-lonza-visp",
         "fr": "responsable-chaine-d-approvisionnement-planning-m-f-d-lonza-visp"
       },
@@ -20038,8 +19626,14 @@
         ],
         "fr": [
           "head-of-supply-chain-planning-m-f-d-lonza-ch"
+        ],
+        "it": [
+          "head-of-supply-chain-planning-m-f-d-lonza-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "head-of-supply-chain-planning-m-f-d-lonza-ch"
+      ]
     },
     {
       "id": "lonza-035f5dc4c23f",

@@ -16,6 +16,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { LOOP_ISSUE_BINDINGS, resolveLoopIssue } from '../lib/loop-fleet-issue.mjs';
 import { validateLoopOutcomeProvenance } from '../lib/loop-fleet-outcome.mjs';
 import {
   actionAutonomy,
@@ -27,6 +28,7 @@ import {
   buildObservation,
   findLoopPolicy,
   OUTCOME_STATES,
+  text,
   validateActionClassAgainstPolicy,
   validateDecisionLifecycle,
   validateOutcomeAgainstPolicy,
@@ -35,10 +37,6 @@ import {
 
 const DEFAULT_REGISTRY_PATH = path.join('data', 'loop-fleet', 'loop-registry.json');
 const LOOP_ID_PATTERN = /^L\d+$/u;
-
-function text(value) {
-  return typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
-}
 
 function integer(value) {
   return Number.isInteger(value) && value >= 0;
@@ -826,9 +824,25 @@ export async function main({ argv = process.argv.slice(2), logger = console } = 
     reportPath: valueAfter(argv, '--report'),
   };
   const result = recordLoopEvidence(options);
+  const loopIssue = LOOP_ISSUE_BINDINGS[result.summary.loopId];
+  const issueResolution = loopIssue && process.env.ISSUE_ENABLED === 'true'
+    ? await resolveLoopIssue({
+      loopId: result.summary.loopId,
+      loopTitles: loopIssue.loopTitles,
+      workflow: loopIssue.workflow,
+      canonicalHealth: result.health,
+      eventName: result.health.execution.event,
+    })
+    : null;
+  if (issueResolution) {
+    result.summary.issueResolution = issueResolution;
+    fs.writeFileSync(path.join(path.resolve(options.reportDir), 'loop-fleet-evidence.json'), `${JSON.stringify(result.summary, null, 2)}\n`);
+  }
   logger.log(JSON.stringify(result.summary, null, 2));
-  if (!result.summary.evidenceComplete || !result.summary.policyCompliant) process.exitCode = 2;
-  return result;
+  if (!result.summary.evidenceComplete
+      || !result.summary.policyCompliant
+      || (loopIssue && !result.health.ok)) process.exitCode = 2;
+  return { ...result, issueResolution };
 }
 
 if ((() => { try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; } })()) {

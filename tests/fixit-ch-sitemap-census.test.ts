@@ -22,6 +22,8 @@ vi.mock('../scripts/assemble-jobs-dataset.mjs', async (importOriginal) => {
   return {
     ...actual,
     readExistingCrawlerJobs: mocks.readExistingCrawlerJobs,
+    registerCrawlerSummaryGuard: vi.fn(),
+    writeSummaryCrawlerSlice: vi.fn(),
     writeJobsCrawlerSliceVerified: mocks.writeJobsCrawlerSliceVerified,
   };
 });
@@ -49,6 +51,7 @@ const ROBOTS = [
 
 type CensusOptions = {
   deJobs?: string[];
+  dePageUrls?: string[];
   frJobs?: string[];
   extraIndexChildren?: Record<string, string[]>;
   omitPages?: string[];
@@ -101,8 +104,10 @@ function makeCensus(options: CensusOptions = {}) {
       const childUrl = `${ROOTS[locale]}?sitemap=${partition}&cHash=${chash}`;
       if (partition === 'pages') {
         if (options.omitPages?.includes(locale)) continue;
-        const pageUrl = locale === 'de' ? `${ORIGIN}/` : `${ORIGIN}/${locale}/`;
-        responses.set(childUrl, { ok: true, status: 200, body: xmlLocs('urlset', [pageUrl]) });
+        const pageUrls = locale === 'de'
+          ? options.dePageUrls || [`${ORIGIN}/`]
+          : [`${ORIGIN}/${locale}/`];
+        responses.set(childUrl, { ok: true, status: 200, body: xmlLocs('urlset', pageUrls) });
       } else if (partition === 'fixitjobs') {
         const urls = expectedUrls[locale as 'de' | 'fr'];
         responses.set(childUrl, { ok: true, status: 200, body: xmlLocs('urlset', urls) });
@@ -188,6 +193,12 @@ describe('Fixit source-owned sitemap census', () => {
     mocks.politeFetch.mockImplementation(async (url: string) => (
       fixture.responses.get(url) || { ok: false, status: 404, body: '' }
     ));
+
+    await expect(discoverFixitChSitemapSnapshot()).rejects.toMatchObject({ specListingFailure: true });
+  });
+
+  it('rejects an unsupported locale prefix in the German pages partition', async () => {
+    installCensus({ dePageUrls: [`${ORIGIN}/es/stellen`] });
 
     await expect(discoverFixitChSitemapSnapshot()).rejects.toMatchObject({ specListingFailure: true });
   });

@@ -2515,7 +2515,8 @@
         "specialista-della-pulizia-m-f-d-kanton-st-gallen-wil-92d436",
         "fachperson-hauswirtschaft-m-w-d-kanton-st-gallen-ch-2",
         "housekeeping-specialist-m-f-d-kanton-st-gallen-wil-92d436",
-        "specialiste-du-menage-h-f-d-kanton-st-gallen-wil-92d436"
+        "specialiste-du-menage-h-f-d-kanton-st-gallen-wil-92d436",
+        "fachperson-hauswirtschaft-m-w-d-kanton-st-gallen-ch-x4tvzq"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2533,7 +2534,8 @@
           "fachperson-hauswirtschaft-m-w-d-kanton-st-gallen-ch-2"
         ],
         "de": [
-          "fachperson-hauswirtschaft-m-w-d-kanton-st-gallen-ch-fca0216f"
+          "fachperson-hauswirtschaft-m-w-d-kanton-st-gallen-ch-fca0216f",
+          "fachperson-hauswirtschaft-m-w-d-kanton-st-gallen-ch-x4tvzq"
         ],
         "fr": [
           "fachperson-hauswirtschaft-m-w-d-kanton-st-gallen-ch",
@@ -2557,7 +2559,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:36:30.327Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "specialista-della-pulizia-m-f-d-kanton-st-gallen-wil-92d436": "SG",
+          "fachperson-hauswirtschaft-m-w-d-kanton-st-gallen-ch": "SG"
+        },
+        "en": {
+          "housekeeping-specialist-m-f-d-kanton-st-gallen-wil-92d436": "SG"
+        },
+        "de": {
+          "fachperson-hauswirtschaft-m-w-d-kanton-st-gallen-ch-x4tvzq": "SG"
+        },
+        "fr": {
+          "specialiste-du-menage-h-f-d-kanton-st-gallen-wil-92d436": "SG"
+        }
+      }
     },
     {
       "id": "kanton-st-gallen-a447b8e98ea3",
@@ -2642,88 +2659,6 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-15T22:36:29.344Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "kanton-st-gallen-d666badf1567",
-      "slug": "specialista-della-pulizia-m-f-d-kanton-st-gallen-wil-92d436",
-      "slugByLocale": {
-        "it": "specialista-della-pulizia-m-f-d-kanton-st-gallen-wil-92d436",
-        "en": "housekeeping-specialist-m-f-d-kanton-st-gallen-wil-92d436",
-        "de": "fachperson-hauswirtschaft-m-w-d-kanton-st-gallen-ch-x4tvzq",
-        "fr": "specialiste-du-menage-h-f-d-kanton-st-gallen-wil-92d436"
-      },
-      "company": "Kanton St. Gallen",
-      "companyKey": "kanton-st-gallen",
-      "companyDomain": "sg.ch",
-      "title": "Fachperson Hauswirtschaft (m/w/d)",
-      "titleByLocale": {
-        "it": "Specialista delle pulizie (m/f/d)",
-        "en": "Housekeeping specialist (m/f/d)",
-        "de": "Fachperson Hauswirtschaft (m/w/d)",
-        "fr": "Spécialiste en économie domestique (h/f/d)"
-      },
-      "description": "Das Migrationsamt bewegt sich täglich im spannenden politischen Umfeld sämtlicher Migrationsfragen. Wir sind zuständig für die ausländerrechtlichen Bewilligungen, vollziehen das eidgenössische Ausländer- und Asylrecht, stellen die biometrischen Schweizerpässe und Ausländerausweise aus und sorgen in unseren Asylzentren für Betreuung und Integration.\n\nWas dich erwartet:\n\n• Du übernimmst gemeinsam mit einer Kollegin die Verantwortung für den Bereich Hauswirtschaft und stellst in deinem zugeteilten Wohnbereich Sauberkeit, Ordnung sowie die Einhaltung der Hygiene- und Qualitätsstandards sicher\n• Du planst und koordinierst die anfallenden hauswirtschaftlichen Arbeiten\n• Du leitest und begleitest Bewohnende bei hauswirtschaftlichen Tätigkeiten, förderst ihre Arbeitskompetenzen und vermittelst eine positive Arbeitskultur\n• Du arbeitest bei Umgebungsarbeiten mit und unterstützt den bereichsübergreifenden Zentrumsbetrieb\n\nWas dich auszeichnet:\n\n• Abgeschlossene Berufsausbildung im Bereich Hauswirtschaft, Hotellerie, Facility Services oder eine vergleichbare Qualifikation\n• Fähigkeit, Menschen anzuleiten, zu motivieren und klare Erwartungen zu vermitteln\n• Selbständige und strukturierte Arbeitsweise sowie Flexibilität bei wechselnden Aufgaben\n• Teamfähigkeit und Freude an der Zusammenarbeit mit Menschen aus unterschiedlichen Kulturen\n• Organisationstalent, Belastbarkeit und Verantwortungsbewusstsein\n• Gute Deutsch- und EDV-Kenntnisse; Führerausweis der Kat. B von Vorteil\n\nWas wir bieten:\n\n• Geregelte Arbeitszeiten von Montag bis Freitag, überwiegend von 08:00 bis 17:00 Uhr, ohne Pikettdienst\n• Eine sinnstiftende und abwechslungsreiche Tätigkeit mit hoher Eigenverantwortung\n• Die Möglichkeit, Menschen in ihrem Integrationsprozess aktiv zu begleiten und zu fördern\n• Die Zusammenarbeit in einem engagierten, interdisziplinären Team\n• Attraktive Anstellungsbedingungen mit umfassenden Sozialleistungen, vielfältigen Weiterbildungsmöglichkeiten und vergünstigtem Ostwind-Abo\n• Einen zentral gelegenen Arbeitsplatz im Herzen von Wil",
-      "descriptionByLocale": {
-        "it": "Descrizione\nL'Ufficio Migrazione opera quotidianamente nell'entusiasmante contesto politico di tutte le questioni migratorie. Siamo responsabili del rilascio dei permessi ai sensi della legge sull'immigrazione, dell'applicazione della legge federale sull'immigrazione e dell'asilo, del rilascio dei passaporti e delle carte d'identità svizzere biometriche, nonché della fornitura di assistenza e integrazione nei nostri centri d'asilo.\n\nCompiti\n- Insieme a un collega, ti prenderai la responsabilità dell'area di pulizia e garantirai la pulizia, l'ordine e il rispetto degli standard igienici e di qualità nell'area abitativa assegnata\n- Pianifichi e coordini il lavoro domestico necessario\n- Guidi e accompagni i residenti nelle faccende domestiche, promuovi le loro capacità lavorative e trasmetti una cultura del lavoro positiva\n- Lavorerai su lavori ambientali e supporterai le operazioni del centro interdipartimentale\n\nRequisiti\n- Formazione professionale completata nel campo delle pulizie, gestione alberghiera, servizi di strutture o qualifica comparabile\n- Capacità di guidare, motivare e comunicare aspettative chiare alle persone\n- Modo di lavorare indipendente e strutturato, nonché flessibilità con compiti mutevoli\n- Capacità di lavorare in gruppo e piacere di lavorare con persone di culture diverse\n- Talento organizzativo, resilienza e senso di responsabilità\n- Buone competenze in tedesco e IT; Patente di guida di categoria B è un vantaggio\n\nOffriamo\n- Orario di lavoro regolare dal lunedì al venerdì, prevalentemente dalle 8:00 alle 17:00, senza servizio di guardia\n- Un lavoro significativo e vario con un alto livello di responsabilità personale\n- L’opportunità di accompagnare e sostenere attivamente le persone nel loro processo di integrazione\n- Collaborazione in un team impegnato e interdisciplinare\n- Condizioni di lavoro interessanti con prestazioni sociali complete, un'ampia gamma di opportunità di formazione continua e un abbonamento Ostwind scontato\n- Un posto di lavoro in posizione centrale nel cuore di Wil",
-        "en": "Description\nThe Migration Office operates daily in the exciting political environment of all migration issues. We are responsible for granting permits under immigration law, enforcing federal immigration and asylum law, issuing biometric Swiss passports and identity cards, and providing care and integration in our asylum centers.\n\nTasks\n- Together with a colleague, you will take responsibility for the housekeeping area and ensure cleanliness, order, and compliance with hygiene and quality standards in your assigned living area\n- You plan and coordinate the necessary domestic work\n- You lead and accompany residents in household tasks, promote their work skills and convey a positive work culture\n- You will work on environmental work and support cross-departmental center operations\n\nRequirements\n- Completed vocational training in the field of housekeeping, hotel management, facility services or a comparable qualification\n- Ability to lead, motivate and communicate clear expectations to people\n- Independent and structured way of working as well as flexibility with changing tasks\n- Ability to work in a team and enjoy working with people from different cultures\n- Organizational talent, resilience and sense of responsibility\n- Good German and computer skills; Category B driving license is an advantage\n\nWe offer\n- Regular working hours from Monday to Friday, mainly from 8:00 a.m. to 5:00 p.m., without on-call duty\n- A meaningful and varied job with a high level of personal responsibility\n- The opportunity to actively accompany and support people in their integration process\n- Collaboration in a committed, interdisciplinary team\n- Attractive employment conditions with comprehensive social benefits, a wide range of further training opportunities and a discounted Ostwind subscription\n- A centrally located workplace in the heart of Wil",
-        "de": "Das Migrationsamt bewegt sich täglich im spannenden politischen Umfeld sämtlicher Migrationsfragen. Wir sind zuständig für die ausländerrechtlichen Bewilligungen, vollziehen das eidgenössische Ausländer- und Asylrecht, stellen die biometrischen Schweizerpässe und Ausländerausweise aus und sorgen in unseren Asylzentren für Betreuung und Integration.\n\nWas dich erwartet:\n\n• Du übernimmst gemeinsam mit einer Kollegin die Verantwortung für den Bereich Hauswirtschaft und stellst in deinem zugeteilten Wohnbereich Sauberkeit, Ordnung sowie die Einhaltung der Hygiene- und Qualitätsstandards sicher\n• Du planst und koordinierst die anfallenden hauswirtschaftlichen Arbeiten\n• Du leitest und begleitest Bewohnende bei hauswirtschaftlichen Tätigkeiten, förderst ihre Arbeitskompetenzen und vermittelst eine positive Arbeitskultur\n• Du arbeitest bei Umgebungsarbeiten mit und unterstützt den bereichsübergreifenden Zentrumsbetrieb\n\nWas dich auszeichnet:\n\n• Abgeschlossene Berufsausbildung im Bereich Hauswirtschaft, Hotellerie, Facility Services oder eine vergleichbare Qualifikation\n• Fähigkeit, Menschen anzuleiten, zu motivieren und klare Erwartungen zu vermitteln\n• Selbständige und strukturierte Arbeitsweise sowie Flexibilität bei wechselnden Aufgaben\n• Teamfähigkeit und Freude an der Zusammenarbeit mit Menschen aus unterschiedlichen Kulturen\n• Organisationstalent, Belastbarkeit und Verantwortungsbewusstsein\n• Gute Deutsch- und EDV-Kenntnisse; Führerausweis der Kat. B von Vorteil\n\nWas wir bieten:\n\n• Geregelte Arbeitszeiten von Montag bis Freitag, überwiegend von 08:00 bis 17:00 Uhr, ohne Pikettdienst\n• Eine sinnstiftende und abwechslungsreiche Tätigkeit mit hoher Eigenverantwortung\n• Die Möglichkeit, Menschen in ihrem Integrationsprozess aktiv zu begleiten und zu fördern\n• Die Zusammenarbeit in einem engagierten, interdisziplinären Team\n• Attraktive Anstellungsbedingungen mit umfassenden Sozialleistungen, vielfältigen Weiterbildungsmöglichkeiten und vergünstigtem Ostwind-Abo\n• Einen zentral gelegenen Arbeitsplatz im Herzen von Wil",
-        "fr": "Description\nLe Bureau de la migration opère quotidiennement dans l'environnement politique passionnant de toutes les questions migratoires. Nous sommes responsables de délivrer les permis en vertu de la loi sur l'immigration, de faire respecter la loi fédérale sur l'immigration et l'asile, de délivrer les passeports et cartes d'identité suisses biométriques, ainsi que de fournir des soins et de l'intégration dans nos centres d'asile.\n\nTâches\n- Avec un collègue, vous prendrez la responsabilité de l'espace de ménage et veillerez à la propreté, à l'ordre et au respect des normes d'hygiène et de qualité dans votre espace de vie assigné\n- Vous planifiez et coordonnez les travaux domestiques nécessaires\n- Vous dirigez et accompagnez les résidents dans les tâches ménagères, valorisez leurs compétences professionnelles et véhiculez une culture de travail positive\n- Vous interviendrez sur les travaux environnementaux et soutiendrez les opérations transversales des centres\n\nExigences\n- Formation professionnelle terminée dans le domaine de l'entretien ménager, de la gestion hôtelière, des services aux installations ou qualification comparable\n- Capacité à diriger, motiver et communiquer des attentes claires aux gens\n- Mode de travail indépendant et structuré ainsi que flexibilité face aux changements de tâches\n- Capacité à travailler en équipe et aimer travailler avec des personnes de cultures différentes\n- Talent organisationnel, résilience et sens des responsabilités\n- Bonnes compétences en allemand et en informatique ; Permis de conduire de catégorie B est un avantage\n\nNous proposons\n- Horaires réguliers de travail du lundi au vendredi, principalement de 8h00 à 17h00, sans garde\n- Un travail enrichissant et varié avec un haut niveau de responsabilité personnelle\n- L’opportunité d’accompagner et de soutenir activement les personnes dans leur processus d’intégration\n- Collaboration au sein d'une équipe engagée et interdisciplinaire\n- Des conditions de travail attractives avec des prestations sociales complètes, un large éventail de possibilités de formation continue et un abonnement Ostwind à prix réduit\n- Un lieu de travail situé au centre de Wil"
-      },
-      "needsRetranslation": false,
-      "location": "Wil",
-      "canton": "SG",
-      "url": "https://recruitingapp-2800.umantis.com/Vacancies/6614/Description/1",
-      "source": "Kanton St. Gallen Dedicated Parser (Umantis tenant 2800)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:36:28.319Z",
-      "addressLocality": "Wil",
-      "addressRegion": "SG",
-      "streetAddress": "Lämmlisbrunnenstrasse 54",
-      "postalCode": "9500",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ospitalità",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "workload": "80-100%",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2800.umantis.com/Vacancies/6614/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "fachperson-hauswirtschaft-m-w-d-kanton-st-gallen-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachperson-hauswirtschaft-m-w-d-kanton-st-gallen-ch"
-        ],
-        "de": [
-          "fachperson-hauswirtschaft-m-w-d-kanton-st-gallen-ch"
-        ]
-      },
-      "firstSeenAt": "2026-08-20T21:51:15.248Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T22:36:28.319Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2872,20 +2807,26 @@
       },
       "previousSlugs": [
         "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch",
-        "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch-x4tvxv"
+        "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch-x4tvxv",
+        "cancelliere-a-del-tribunale-circondariale-rheintal-m-f-d-kanton-st-gallen-altstatten",
+        "court-clerk-rheintal-district-court-m-f-d-kanton-st-gallen-altstatten-0fb6c1",
+        "greffier-iere-du-tribunal-de-district-de-rheintal-h-f-d-kanton-st-gallen-altstatten"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch"
+          "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch",
+          "cancelliere-a-del-tribunale-circondariale-rheintal-m-f-d-kanton-st-gallen-altstatten"
         ],
         "en": [
-          "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch"
+          "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch",
+          "court-clerk-rheintal-district-court-m-f-d-kanton-st-gallen-altstatten-0fb6c1"
         ],
         "de": [
           "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch-x4tvxv"
         ],
         "fr": [
-          "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch"
+          "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch",
+          "greffier-iere-du-tribunal-de-district-de-rheintal-h-f-d-kanton-st-gallen-altstatten"
         ]
       },
       "firstSeenAt": "2026-11-20T09:30:18.627Z",
@@ -2904,7 +2845,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-18T22:36:26.386Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "cancelliere-a-del-tribunale-circondariale-rheintal-m-f-d-kanton-st-gallen-altstatten": "SG",
+          "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch": "SG"
+        },
+        "en": {
+          "court-clerk-rheintal-district-court-m-f-d-kanton-st-gallen-altstatten-0fb6c1": "SG",
+          "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch": "SG"
+        },
+        "fr": {
+          "greffier-iere-du-tribunal-de-district-de-rheintal-h-f-d-kanton-st-gallen-altstatten": "SG",
+          "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch": "SG"
+        }
+      }
     },
     {
       "id": "kanton-st-gallen-9a97ffdffd83",
@@ -4836,93 +4791,19 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T22:36:03.373Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "kanton-st-gallen-2e00feedf459",
-      "slug": "lehrperson-per-englisch-m-w-d-kanton-st-gallen-kantonsschule-sargans",
-      "slugByLocale": {
-        "it": "lehrperson-per-englisch-m-w-d-kanton-st-gallen-kantonsschule-sargans",
-        "en": "lehrperson-fur-englisch-m-w-d-kanton-st-gallen-ch-2",
-        "de": "lehrperson-fur-englisch-m-w-d-kanton-st-gallen-ch",
-        "fr": "lehrperson-fur-englisch-m-w-d-kanton-st-gallen-ch-2"
-      },
-      "company": "Kanton St. Gallen",
-      "companyKey": "kanton-st-gallen",
-      "companyDomain": "sg.ch",
-      "title": "Lehrperson für Englisch (m/w/d)",
-      "titleByLocale": {
-        "it": "Insegnante di inglese (m/f/d)",
-        "en": "English teacher (m/f/d)",
-        "de": "Lehrperson für Englisch (m/w/d)",
-        "fr": "Professeur d'anglais (h/f/d)"
-      },
-      "description": "Die Interstaatliche Maturitätsschule für Erwachsene St.Gallen/Sargans (ISME) wird von den Kantonen SG, AI, AR, GR und dem Fürstentum Liechtenstein getragen.\n\nWas Sie erwartet:\nDie ISME führt die drei Lehrgänge Gymnasiale Matura, Passerelle und Vorkurs PH und ermöglicht ihren ca. 600 Studierenden den Zugang zu Universitäten und Hochschulen auf dem zweiten Bildungsweg.\n\nWas Sie auszeichnet:\n\n• kompetente, engagierte und teamorientierte Lehrperson\n• abgeschlossenes Hochschulstudium (Master) im Fachbereich\n• Lehrbefähigung auf Sekundarstufe II oder das Interesse, diese zu erwerben\n\nWas wir bieten:\n\n• attraktiver Lehrauftrag für den Unterricht mit Erwachsenen\n• Anstellungsbedingungen nach kantonalen Richtlinien\n• Möglichkeit für eine längerfristige Anstellung\n• Das Pensum am Schulort Sargans kann mit einem zusätzlichen Pensum am Schulort St.Gallen ergänzt werden.\n\nKontakt: Gerne erteilt Ihnen der Rektor René Stadler weitere Auskünfte.",
-      "descriptionByLocale": {
-        "it": "La Scuola interstatale per adulti San Gallo/Sargans (ISME) è sostenuta dai cantoni SG, AI, AR, GR e dal Principato del Liechtenstein.\n\nCosa aspettarsi:\nL'ISME gestisce i tre corsi Gymnasiale Matura, Passerelle e Vorkurs PH e consente ai suoi circa 600 studenti l'accesso alle università e ai college del secondo percorso formativo.\n\nCosa ti distingue:\n\n• Insegnante competente, impegnata e orientata al team\n• Laurea universitaria (Master) completata nel dipartimento\n• Abilitazione all'insegnamento della scuola secondaria di II livello o interesse ad acquisirla\n\nCosa offriamo:\n\n• incarico di insegnamento attraente per lezioni con adulti\n• Condizioni di lavoro secondo le direttive cantonali\n• Possibilità di impiego a lungo termine\n• Il carico di lavoro presso la sede scolastica di Sargans può essere integrato con un carico di lavoro aggiuntivo presso la sede scolastica di San Gallo.\n\nContatto: Il Rettore René Stadler sarà lieto di fornirvi ulteriori informazioni.",
-        "en": "The Interstate Matura School for Adults St.Gallen/Sargans (ISME) is supported by the cantons of SG, AI, AR, GR and the Principality of Liechtenstein.\n\nWhat to expect:\nThe ISME runs the three courses Gymnasiale Matura, Passerelle and Vorkurs PH and enables its approximately 600 students access to universities and colleges on the second educational path.\n\nWhat sets you apart:\n\n• Competent, committed and team-oriented teacher\n• Completed university degree (Master) in the department\n• Teaching qualification at secondary level II or the interest in acquiring this\n\nWhat we offer:\n\n• attractive teaching assignment for lessons with adults\n• Conditions of employment according to cantonal guidelines\n• Possibility for long-term employment\n• The workload at the Sargans school location can be supplemented with an additional workload at the St.Gallen school location.\n\nContact: Rector René Stadler will be happy to provide you with further information.",
-        "de": "Die Interstaatliche Maturitätsschule für Erwachsene St.Gallen/Sargans (ISME) wird von den Kantonen SG, AI, AR, GR und dem Fürstentum Liechtenstein getragen.\n\nWas Sie erwartet:\nDie ISME führt die drei Lehrgänge Gymnasiale Matura, Passerelle und Vorkurs PH und ermöglicht ihren ca. 600 Studierenden den Zugang zu Universitäten und Hochschulen auf dem zweiten Bildungsweg.\n\nWas Sie auszeichnet:\n\n• kompetente, engagierte und teamorientierte Lehrperson\n• abgeschlossenes Hochschulstudium (Master) im Fachbereich\n• Lehrbefähigung auf Sekundarstufe II oder das Interesse, diese zu erwerben\n\nWas wir bieten:\n\n• attraktiver Lehrauftrag für den Unterricht mit Erwachsenen\n• Anstellungsbedingungen nach kantonalen Richtlinien\n• Möglichkeit für eine längerfristige Anstellung\n• Das Pensum am Schulort Sargans kann mit einem zusätzlichen Pensum am Schulort St.Gallen ergänzt werden.\n\nKontakt: Gerne erteilt Ihnen der Rektor René Stadler weitere Auskünfte.",
-        "fr": "L'Interstate Matura School for Adults St.Gallen/Sargans (ISME) est soutenue par les cantons SG, AI, AR, GR et la Principauté du Liechtenstein.\n\nÀ quoi s'attendre :\nL'ISME gère les trois cours Gymnasiale Matura, Passerelle et Vorkurs PH et permet à ses quelque 600 étudiants d'accéder aux universités et collèges du deuxième parcours éducatif.\n\nCe qui vous distingue :\n\n• Professeur compétent, engagé et ayant l'esprit d'équipe\n• Diplôme universitaire complété (Master) dans le département\n• Qualification d’enseignant au niveau secondaire II ou intérêt à l’acquérir\n\nCe que nous proposons :\n\n• mission pédagogique attrayante pour les cours avec des adultes\n• Conditions de travail selon les directives cantonales\n• Possibilité d'emploi à long terme\n• La charge de travail sur le site scolaire de Sargans peut être complétée par une charge de travail supplémentaire sur le site scolaire de Saint-Gall.\n\nContact : Le recteur René Stadler se fera un plaisir de vous fournir de plus amples informations."
-      },
-      "needsRetranslation": false,
-      "location": "Kantonsschule Sargans",
-      "canton": "SG",
-      "url": "https://recruitingapp-2800.umantis.com/Vacancies/6683/Description/1",
-      "source": "Kanton St. Gallen Dedicated Parser (Umantis tenant 2800)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:36:02.315Z",
-      "addressLocality": "Kantonsschule Sargans",
-      "addressRegion": "SG",
-      "streetAddress": "Lämmlisbrunnenstrasse 54",
-      "postalCode": "9001",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Formazione",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "workload": "25-30%",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2800.umantis.com/Vacancies/6683/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Laurea universitaria (Master) completata nel dipartimento"
-        ],
-        "en": [
-          "Completed university degree (Master) in the department"
-        ]
-      },
-      "previousSlugs": [
-        "lehrperson-fur-englisch-m-w-d-kanton-st-gallen-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "lehrperson-fur-englisch-m-w-d-kanton-st-gallen-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-08T21:19:57.289Z",
-      "salaryMin": 48500,
-      "salaryMax": 89500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 48500,
-          "maxValue": 89500,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "lehrperson-per-englisch-m-w-d-kanton-st-gallen-kantonsschule-sargans": "SG",
+          "lehrperson-fur-englisch-m-w-d-kanton-st-gallen-ch": "SG"
+        },
+        "en": {
+          "lehrperson-fur-englisch-m-w-d-kanton-st-gallen-ch-2": "SG"
+        },
+        "fr": {
+          "lehrperson-fur-englisch-m-w-d-kanton-st-gallen-ch-2": "SG"
         }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T22:36:02.315Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "kanton-st-gallen-073052e91d0d",
@@ -6561,91 +6442,6 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:35:49.268Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "kanton-st-gallen-952afd2e9d10",
-      "slug": "cancelliere-a-del-tribunale-circondariale-rheintal-m-f-d-kanton-st-gallen-altstatten",
-      "slugByLocale": {
-        "it": "cancelliere-a-del-tribunale-circondariale-rheintal-m-f-d-kanton-st-gallen-altstatten",
-        "en": "court-clerk-rheintal-district-court-m-f-d-kanton-st-gallen-altstatten-0fb6c1",
-        "de": "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch",
-        "fr": "greffier-iere-du-tribunal-de-district-de-rheintal-h-f-d-kanton-st-gallen-altstatten"
-      },
-      "company": "Kanton St. Gallen",
-      "companyKey": "kanton-st-gallen",
-      "companyDomain": "sg.ch",
-      "title": "Gerichtsschreiber/in Kreisgericht Rheintal (m/w/d)",
-      "titleByLocale": {
-        "it": "Cancelliere/a del Tribunale circondariale Rheintal (m/f/d)",
-        "en": "Court Clerk, Rheintal District Court (m/f/d)",
-        "de": "Gerichtsschreiber/in Kreisgericht Rheintal (m/w/d)",
-        "fr": "Greffier/ière du tribunal de district de Rheintal (h/f/d)"
-      },
-      "description": "Das Kreisgericht Rheintal in Altstätten ist erste Instanz in Zivil- und Strafsachen. Je nach Zuständigkeit urteilt ein Einzelrichter/eine Einzelrichterin oder das Gericht in einer Besetzung mit drei oder fünf Richtern oder Richterinnen. Das Kreisgericht beschäftigt bisher rund 24 Mitarbeitende.\n\nWas Sie erwartet:\n\n• Einsatz in der 1. Abteilung (Strafrecht und SchKG)\n• enge Zusammenarbeit mit der verfahrensleitenden Richterin oder dem verfahrensleitenden Richter bei der Vorbereitung von Gerichtsverhandlungen\n• Antragsrecht und beratende Stimme bei der Entscheidfällung\n• Erarbeiten von Referaten und Entscheiden unter der Verantwortung der Verfahrensleitung\n• Abklärung von Rechtsfragen und Erteilung von Auskünften an Parteien und Anwälte\n• Protokollieren der Verhandlungen und Beweisaufnahmen\n\nWas Sie auszeichnet:\n\n• abgeschlossenes juristisches Studium, Anwaltspatent von Vorteil\n• praktische Erfahrungen in der Rechtspflege, idealerweise bei einem Gericht, der Staatsanwaltschaft oder in der Advokatur\n• effiziente, speditive und exakte Arbeitsweise\n• Freude an kollegialer Zusammenarbeit und Austausch im Team\n• Diskretion\n\nWas wir bieten:\n\n• interessante und verantwortungsvolle Tätigkeit\n• zeitgemässe Anstellungsbedingungen\n• flexible Arbeitszeiten und Möglichkeit für Homeoffice\n• attraktive Aus- und Weiterbildungsmöglichkeiten\n• kollegiales Team\n\nKontakt: Kreisgericht Rheintal",
-      "descriptionByLocale": {
-        "it": "La Corte distrettuale di Rheintal ad Altstätten è la prima istanza in materia civile e penale. A seconda della giurisdizione, un giudice unico o il giudice dirigono in una composizione di tre o cinque giudici. Finora, il tribunale distrettuale impiega circa 24 persone.\n\nCosa aspettarsi:\n\n• Deployment nella 1a Divisione (legge elettorale e SchKG)\n• stretta collaborazione con il giudice incaricato del procedimento nella preparazione delle prove\n• Diritto di domanda e di voto consultivo nel processo decisionale\n• Preparazione di unità e decisioni a carico della gestione della procedura\n• Chiarificazione delle questioni giuridiche e fornitura di informazioni alle parti e agli avvocati\n• Registrazione dei procedimenti e delle prove\n\nCosa lo distingue:\n\n• Studi legali completi, brevetto del avvocato vantaggioso\n• Esperienza pratica nell'amministrazione della giustizia, idealmente in un tribunale, l'ufficio del pubblico ministero o in advocacy\n• metodo di lavoro efficiente, previsionale e preciso\n• Godere di collaborazione e scambio collaborativo in un team\n• Discreto\n\nCosa offriamo:\n\n• Attività interessante e responsabile\n• Condizioni di lavoro attuali\n• Orario di lavoro flessibile e possibilità di ufficio domestico\n• Opportunità di formazione e di istruzione interessanti\n• Squadra Collegica\n\nContatto: Corte distrettuale di Rheintal",
-        "en": "The Rheintal District Court in Altstätten is the first instance in civil and criminal matters. Depending on the jurisdiction, a single judge or the court shall rule in a composition of three or five judges. So far, the district court employs around 24 people.\n\nWhat to expect:\n\n• Deployment in the 1st Division (Criminal Law and SchKG)\n• close cooperation with the Judge in charge of the proceedings in the preparation of trials\n• Right of application and advisory vote in decision-making\n• Preparation of units and decisions under the responsibility of the procedure management\n• Clarification of legal questions and provision of information to parties and lawyers\n• Records of proceedings and evidence\n\nWhat sets it apart:\n\n• Completed legal studies, attorney's patent advantageous\n• Practical experience in the administration of justice, ideally in a court, the public prosecutor’s office or in advocacy\n• efficient, forward-looking and precise working method\n• Enjoying collaborative cooperation and exchange in a team\n• Discretion\n\nWhat we offer:\n\n• Interesting and responsible activity\n• Current employment conditions\n• Flexible working hours and possibility for home office\n• Attractive training and education opportunities\n• Collegial team\n\nContact: Rheintal District Court",
-        "de": "Das Kreisgericht Rheintal in Altstätten ist erste Instanz in Zivil- und Strafsachen. Je nach Zuständigkeit urteilt ein Einzelrichter/eine Einzelrichterin oder das Gericht in einer Besetzung mit drei oder fünf Richtern oder Richterinnen. Das Kreisgericht beschäftigt bisher rund 24 Mitarbeitende.\n\nWas Sie erwartet:\n\n• Einsatz in der 1. Abteilung (Strafrecht und SchKG)\n• enge Zusammenarbeit mit der verfahrensleitenden Richterin oder dem verfahrensleitenden Richter bei der Vorbereitung von Gerichtsverhandlungen\n• Antragsrecht und beratende Stimme bei der Entscheidfällung\n• Erarbeiten von Referaten und Entscheiden unter der Verantwortung der Verfahrensleitung\n• Abklärung von Rechtsfragen und Erteilung von Auskünften an Parteien und Anwälte\n• Protokollieren der Verhandlungen und Beweisaufnahmen\n\nWas Sie auszeichnet:\n\n• abgeschlossenes juristisches Studium, Anwaltspatent von Vorteil\n• praktische Erfahrungen in der Rechtspflege, idealerweise bei einem Gericht, der Staatsanwaltschaft oder in der Advokatur\n• effiziente, speditive und exakte Arbeitsweise\n• Freude an kollegialer Zusammenarbeit und Austausch im Team\n• Diskretion\n\nWas wir bieten:\n\n• interessante und verantwortungsvolle Tätigkeit\n• zeitgemässe Anstellungsbedingungen\n• flexible Arbeitszeiten und Möglichkeit für Homeoffice\n• attraktive Aus- und Weiterbildungsmöglichkeiten\n• kollegiales Team\n\nKontakt: Kreisgericht Rheintal",
-        "fr": "Le tribunal de district de Rheintal à Altstätten est la première instance en matière civile et pénale. Selon la juridiction, un seul juge ou le tribunal statue sur une composition de trois ou cinq juges. Jusqu'à présent, le tribunal de district emploie environ 24 personnes.\n\nÀ quoi s'attendre :\n\n• Déploiement dans la 1ère Division (Droit pénal et SchKG)\n• coopération étroite avec le juge chargé de la préparation des procès\n• Droit d'application et de vote consultatif dans la prise de décisions\n• Préparation des unités et des décisions sous la responsabilité de la gestion des procédures\n• Clarification des questions juridiques et fourniture d'informations aux parties et aux avocats\n• Comptes rendus des débats et des éléments de preuve\n\nCe qui le distingue:\n\n• Études juridiques terminées, brevet d'avocat avantageux\n• Expérience pratique dans l'administration de la justice, idéalement dans un tribunal, le ministère public ou dans la défense\n• méthode de travail efficace, tournée vers l'avenir et précise\n• Profitez de la coopération et de l'échange en équipe\n• Discrétion\n\nCe que nous offrons:\n\n• Activité intéressante et responsable\n• Conditions d'emploi actuelles\n• Horaires de travail flexibles et possibilité de bureau à domicile\n• Possibilités de formation et d'éducation intéressantes\n• Équipe collégiale\n\nPersonne-ressource: tribunal de district de Rheintal"
-      },
-      "needsRetranslation": false,
-      "location": "Altstätten",
-      "canton": "SG",
-      "url": "https://recruitingapp-2800.umantis.com/Vacancies/6701/Description/1",
-      "source": "Kanton St. Gallen Dedicated Parser (Umantis tenant 2800)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:35:48.636Z",
-      "addressLocality": "Altstätten",
-      "addressRegion": "SG",
-      "streetAddress": "Lämmlisbrunnenstrasse 54",
-      "postalCode": "9450",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Legale",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "workload": "100%",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2800.umantis.com/Vacancies/6701/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch"
-        ],
-        "en": [
-          "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch"
-        ],
-        "fr": [
-          "gerichtsschreiber-in-kreisgericht-rheintal-m-w-d-kanton-st-gallen-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-20T09:30:18.627Z",
-      "salaryMin": 65000,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 65000,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T22:35:48.636Z",
       "validThroughSource": "last-observed-window"
     },
     {

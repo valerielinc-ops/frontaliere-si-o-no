@@ -124,8 +124,8 @@ const MAX_CRAWLER_SNAPSHOT_AGE_MS = 48 * 60 * 60 * 1000;
  * - Denner and migrolino have dedicated crawlers on the shared Migros portal;
  *   their brand-exclusive postings belong to those company identities, not to
  *   the broad `migros-ticino` group slice.
- * - `villa-im-park` owns the PKV-branded postings from the shared
- *   `SwissMedicalNetwork1` SmartRecruiters tenant, not the umbrella slice.
+ * - `villa-im-park` owns only postings whose official public-board
+ *   `.hospital` label is exactly `Privatklinik Villa im Park`.
  *
  * The audit elects `keeper` from the current cardinality, so direction is not
  * stable: a temporarily larger dedicated slice can reverse keeper/witness.

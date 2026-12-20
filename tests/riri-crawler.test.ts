@@ -1,7 +1,8 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import {
   RIRI_KEY,
   RIRI_COMPANY_NAME,
+  fetchAllRiriJobs,
   isRiriJob,
   isTrustedDomain,
 } from '../scripts/lib/riri-job-parser.mjs';
@@ -12,6 +13,26 @@ describe('Riri Group crawler parser', () => {
   it('exports valid company key and name', () => {
     expect(RIRI_KEY).toBe('riri');
     expect(RIRI_COMPANY_NAME).toBe('Riri Group');
+  });
+
+  it('fails closed before requesting the robots-disallowed feed and emits a typed receipt', async () => {
+    const networkFetch = vi.fn();
+    vi.stubGlobal('fetch', networkFetch);
+    try {
+      await expect(fetchAllRiriJobs()).rejects.toMatchObject({
+        fetchOutcome: 'robots_disallowed',
+        specFetchReceipt: {
+          specKey: 'riri',
+          pages: 0,
+          httpStatuses: [],
+          listingTerminalStatus: null,
+          fetchOutcome: 'robots_disallowed',
+        },
+      });
+      expect(networkFetch).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   // ── isCompanyJob ──

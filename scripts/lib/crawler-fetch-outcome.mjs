@@ -41,6 +41,10 @@ export const CRAWLER_FETCH_OUTCOMES = new Set([
   // The source answered with retryable HTTP statuses until the response retry
   // budget was exhausted. Unlike a connection error, the server was observed.
   'exhausted_retry',
+  // The source's robots policy disallows this listing path. The crawler did
+  // not request the page, so the result is neither an empty source nor a
+  // transport failure; it needs a permitted source contract before recovery.
+  'robots_disallowed',
   // The expected feed host answered with a redirect/HTML maintenance page.
   // This is an upstream endpoint outage, not malformed XML or selector drift.
   'feed_endpoint_unavailable',
@@ -57,6 +61,7 @@ export const CRAWLER_FETCH_FAILURE_OUTCOMES = new Set([
   'selector_miss',
   'connection_error',
   'exhausted_retry',
+  'robots_disallowed',
   'feed_endpoint_unavailable',
 ]);
 
@@ -98,6 +103,9 @@ export const CRAWLER_ABORT_KINDS = new Set([
   // The source answered with retryable HTTP statuses until its response retry
   // budget was exhausted. Keep this separate from failures with no response.
   'retryable-http-response',
+  // The source's robots policy disallowed the configured listing path; no
+  // request was sent and no source-level zero was observed.
+  'robots-disallowed',
   'crash',
   // More than MISSING_DETAIL_URL_MAX_RATIO of the stored slice lost its
   // per-vacancy detail URL in this read; the old slice is kept untouched.
@@ -137,19 +145,23 @@ export function fetchOutcomeAllowsStampedEmpty(value) {
  * not list?
  *
  * Only a successful, plausible observation of the source may: it listed at
- * least one job, reported no failed fetch (transport error, timeout, block,
- * retry budget exhausted, feed outage, selector drift) and counted no failed
- * request (`fetchFailureCount` absent means none was reported). Anything else says nothing about whether the missing jobs are still
- * on the source, so the merge keeps them with their streak UNCHANGED (neither
- * advanced nor cleared). The reading is fail-closed: an outcome outside the
- * vocabulary is a producer bug and does not count either.
+ * at least one job or the caller supplied source-specific proof of a complete
+ * zero-job census, reported no failed fetch (transport error, timeout, block,
+ * retry budget exhausted, feed outage, selector drift, or `robots_disallowed`)
+ * and counted no failed request (`fetchFailureCount` absent means none was
+ * reported). Anything else says nothing about whether the missing jobs are
+ * still on the source, so the merge keeps them with their streak UNCHANGED
+ * (neither advanced nor cleared). The reading is fail-closed: an outcome
+ * outside the vocabulary is a producer bug and does not count either.
  *
- * @param {{ observedCount?: unknown, fetchOutcome?: unknown, fetchFailureCount?: unknown }} [run]
+ * @param {{ observedCount?: unknown, sourceProvenEmptySnapshot?: unknown, fetchOutcome?: unknown, fetchFailureCount?: unknown }} [run]
  * @returns {boolean}
  */
-export function runMayCountMisses({ observedCount, fetchOutcome = null, fetchFailureCount = 0 } = {}) {
-  return Number.isSafeInteger(observedCount)
-    && observedCount > 0
+export function runMayCountMisses({ observedCount, sourceProvenEmptySnapshot = false, fetchOutcome = null, fetchFailureCount = 0 } = {}) {
+  const validCount = Number.isSafeInteger(observedCount);
+  const observedJobs = validCount && observedCount > 0;
+  const observedSourceZero = sourceProvenEmptySnapshot === true && validCount && observedCount === 0;
+  return (observedJobs || observedSourceZero)
     && (fetchFailureCount ?? 0) === 0
     && fetchOutcomeAllowsStampedEmpty(fetchOutcome);
 }
@@ -181,7 +193,7 @@ export function isSuccessfulFilteredEmptyOutcome(value, discoveredCount, outputC
  * reading it as evidence would let a typo (`selector-miss`) flip a verdict.
  *
  * @param {unknown} value
- * @returns {'ok'|'anti_bot_block'|'selector_miss'|'filtered_empty'|'connection_error'|'exhausted_retry'|'feed_endpoint_unavailable'|null}
+ * @returns {'ok'|'anti_bot_block'|'selector_miss'|'filtered_empty'|'connection_error'|'exhausted_retry'|'robots_disallowed'|'feed_endpoint_unavailable'|null}
  */
 export function normalizeFetchOutcome(value) {
   return typeof value === 'string' && CRAWLER_FETCH_OUTCOMES.has(value) ? value : null;
@@ -192,7 +204,7 @@ export function normalizeFetchOutcome(value) {
  *
  * @param {unknown} value
  * @param {unknown} [fetchOutcome]
- * @returns {'no-jobs-parsed'|'connection-level-fetch'|'retryable-http-response'|'workday-rate-limit-cooldown'|'crash'|'missing-detail-url'|'thin-source-all'|'source-extraction-failed'|null}
+ * @returns {'no-jobs-parsed'|'connection-level-fetch'|'retryable-http-response'|'robots-disallowed'|'workday-rate-limit-cooldown'|'crash'|'missing-detail-url'|'thin-source-all'|'source-extraction-failed'|null}
  */
 export function normalizeAbortKind(value, fetchOutcome = null) {
   const normalized = typeof value === 'string' && CRAWLER_ABORT_KINDS.has(value)
@@ -214,21 +226,25 @@ export function normalizeAbortKind(value, fetchOutcome = null) {
  * Map a fetch outcome to its early-exit cause, when it has one.
  *
  * @param {unknown} value
- * @returns {'retryable-http-response'|'connection-level-fetch'|null}
+ * @returns {'retryable-http-response'|'connection-level-fetch'|'robots-disallowed'|null}
  */
 export function abortKindForFetchOutcome(value) {
   if (value === 'exhausted_retry') return 'retryable-http-response';
+  if (value === 'robots_disallowed') return 'robots-disallowed';
   return CRAWLER_TRANSPORT_FAILURE_OUTCOMES.has(value)
     ? 'connection-level-fetch'
     : null;
 }
 
 /**
- * Both kinds are early exits at the fetch boundary, despite different evidence.
+ * These typed kinds are early exits at the fetch boundary despite different
+ * evidence. `robots-disallowed` means policy blocked the request before HTTP.
  *
  * @param {unknown} value
  * @returns {boolean}
  */
 export function isFetchBoundaryAbortKind(value) {
-  return value === 'connection-level-fetch' || value === 'retryable-http-response';
+  return value === 'connection-level-fetch'
+    || value === 'retryable-http-response'
+    || value === 'robots-disallowed';
 }

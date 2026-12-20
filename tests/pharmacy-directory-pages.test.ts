@@ -165,51 +165,70 @@ describe('pharmacy directory static pages', () => {
 
   it('keeps duty-week model indexability fail-closed and tied to the sitemap', async () => {
     const root = makeTempRoot();
-    await runCloseBundle(root);
+    const buildId = Math.max(Date.parse(dutiesJson._fetchedAt), Date.parse(catalogueJson._fetchedAt)) + 60_000;
+    const buildNow = new Date(buildId);
 
-    const descriptor = pharmacyPageDescriptors().find((candidate) => candidate.kind === 'duty-week');
-    const hubDescriptor = pharmacyPageDescriptors().find((candidate) => candidate.kind === 'duty-hub');
-    expect(descriptor).toBeDefined();
-    expect(hubDescriptor).toBeDefined();
-    const now = new Date(Math.max(Date.parse(dutiesJson._fetchedAt), Date.parse(catalogueJson._fetchedAt)) + 60_000);
-    const current = buildPharmacyDirectoryPage(descriptor!, 'it', root, dutiesJson as unknown as PharmacyDutiesDataset, now);
-    const nextWeek = new Date(`${descriptor!.weekStart}T00:00:00Z`);
-    nextWeek.setUTCDate(nextWeek.getUTCDate() + 7);
-    const validDescriptor = { ...descriptor!, weekStart: nextWeek.toISOString().slice(0, 10) };
-    const valid = buildPharmacyDirectoryPage(validDescriptor, 'it', root, dutiesJson as unknown as PharmacyDutiesDataset, now);
-    expect(valid.indexable).toBe(true);
-    expect(robotsOf(valid.html).replace(/\s+/g, '')).toBe('index,follow');
-    expect(valid.html).toContain('"@type":"ItemList"');
+    vi.useFakeTimers();
+    vi.stubEnv('DEPLOY_BUILD_ID', String(buildId));
+    vi.stubEnv('BUILD_LOCALE', 'it');
+    vi.setSystemTime(buildNow);
+    vi.resetModules();
+    try {
+      const pharmacyBuild = await import('../build-plugins/pharmacyDirectoryPagesPlugin');
+      const plugin = pharmacyBuild.pharmacyDirectoryPagesPlugin(root) as unknown as {
+        closeBundle: () => Promise<void>;
+      };
+      await plugin.closeBundle();
 
-    const hub = buildPharmacyDirectoryPage(hubDescriptor!, 'it', root, dutiesJson as unknown as PharmacyDutiesDataset, now);
-    expect(hub.indexable).toBe(true);
-    expect(robotsOf(hub.html).replace(/\s+/g, '')).toBe('index,follow');
-    expect(hub.html).toContain('"@type":"ItemList"');
+      const descriptors = pharmacyBuild.pharmacyPageDescriptors();
+      const descriptor = descriptors.find((candidate) => candidate.kind === 'duty-week');
+      const hubDescriptor = descriptors.find((candidate) => candidate.kind === 'duty-hub');
+      expect(descriptor).toBeDefined();
+      expect(hubDescriptor).toBeDefined();
+      expect(descriptor!.weekStart).toBe(currentDutyWeekStart(buildNow));
+      const current = pharmacyBuild.buildPharmacyDirectoryPage(descriptor!, 'it', root, dutiesJson as unknown as PharmacyDutiesDataset, buildNow);
+      const nextWeek = new Date(`${descriptor!.weekStart}T00:00:00Z`);
+      nextWeek.setUTCDate(nextWeek.getUTCDate() + 7);
+      const validDescriptor = { ...descriptor!, weekStart: nextWeek.toISOString().slice(0, 10) };
+      const valid = pharmacyBuild.buildPharmacyDirectoryPage(validDescriptor, 'it', root, dutiesJson as unknown as PharmacyDutiesDataset, buildNow);
+      expect(valid.indexable).toBe(true);
+      expect(robotsOf(valid.html).replace(/\s+/g, '')).toBe('index,follow');
+      expect(valid.html).toContain('"@type":"ItemList"');
 
-    const sitemap = fs.readFileSync(path.join(root, 'dist', 'sitemap-farmacie.xml'), 'utf8');
-    const sitemapRoutes = new Set(
-      [...sitemap.matchAll(/<loc>[^<]+<\/loc>/g)].map((match) => new URL(match[0].slice(5, -6)).pathname),
-    );
-    expect(sitemapRoutes.has(current.path)).toBe(current.indexable);
-    expect(sitemapRoutes.has(hub.path)).toBe(true);
-    // A listing has no date of its own; a single pharmacy has its verification day.
-    expect(sitemap).toContain(`<loc>https://frontaliereticino.ch${hub.path}</loc><changefreq>`);
-    expect(sitemap).toMatch(/<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod><changefreq>/);
+      const hub = pharmacyBuild.buildPharmacyDirectoryPage(hubDescriptor!, 'it', root, dutiesJson as unknown as PharmacyDutiesDataset, buildNow);
+      expect(hub.indexable).toBe(true);
+      expect(robotsOf(hub.html).replace(/\s+/g, '')).toBe('index,follow');
+      expect(hub.html).toContain('"@type":"ItemList"');
 
-    const tampered = {
-      ...dutiesJson,
-      _release: { ...dutiesJson._release, state: 'partial' },
-    } as unknown as PharmacyDutiesDataset;
-    const guarded = buildPharmacyDirectoryPage(validDescriptor, 'it', root, tampered, now);
-    expect(guarded.indexable).toBe(false);
-    expect(robotsOf(guarded.html).replace(/\s+/g, '')).toBe('noindex,follow');
-    expect(guarded.html).not.toContain('"@type":"ItemList"');
+      const sitemap = fs.readFileSync(path.join(root, 'dist', 'sitemap-farmacie.xml'), 'utf8');
+      const sitemapRoutes = new Set(
+        [...sitemap.matchAll(/<loc>[^<]+<\/loc>/g)].map((match) => new URL(match[0].slice(5, -6)).pathname),
+      );
+      expect(sitemapRoutes.has(current.path)).toBe(current.indexable);
+      expect(sitemapRoutes.has(hub.path)).toBe(true);
+      // A listing has no date of its own; a single pharmacy has its verification day.
+      expect(sitemap).toContain(`<loc>https://frontaliereticino.ch${hub.path}</loc><changefreq>`);
+      expect(sitemap).toMatch(/<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod><changefreq>/);
 
-    const guardedHub = buildPharmacyDirectoryPage(hubDescriptor!, 'it', root, tampered, now);
-    expect(guardedHub.indexable).toBe(false);
-    expect(robotsOf(guardedHub.html).replace(/\s+/g, '')).toBe('noindex,follow');
-    expect(guardedHub.html).not.toContain('"@type":"CollectionPage"');
-    expect(guardedHub.html).not.toContain('"@type":"ItemList"');
+      const tampered = {
+        ...dutiesJson,
+        _release: { ...dutiesJson._release, state: 'partial' },
+      } as unknown as PharmacyDutiesDataset;
+      const guarded = pharmacyBuild.buildPharmacyDirectoryPage(validDescriptor, 'it', root, tampered, buildNow);
+      expect(guarded.indexable).toBe(false);
+      expect(robotsOf(guarded.html).replace(/\s+/g, '')).toBe('noindex,follow');
+      expect(guarded.html).not.toContain('"@type":"ItemList"');
+
+      const guardedHub = pharmacyBuild.buildPharmacyDirectoryPage(hubDescriptor!, 'it', root, tampered, buildNow);
+      expect(guardedHub.indexable).toBe(false);
+      expect(robotsOf(guardedHub.html).replace(/\s+/g, '')).toBe('noindex,follow');
+      expect(guardedHub.html).not.toContain('"@type":"CollectionPage"');
+      expect(guardedHub.html).not.toContain('"@type":"ItemList"');
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
   });
 
   it('keeps the French weekly artifact aligned with the Italian sitemap across Zurich midnight', async () => {

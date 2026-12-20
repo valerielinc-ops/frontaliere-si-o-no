@@ -1,6 +1,6 @@
 {
   "crawlerKey": "puk-zuerich",
-  "assembledAt": "2026-12-19T22:24:32.686Z",
+  "assembledAt": "2026-12-20T11:12:32.671Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -195,7 +195,7 @@
       "slugByLocale": {
         "it": "dipendente-studentesco-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "student-employee-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "studentische-mitarbeiterin-studentischer-mitarbeiter-puk-zuerich-zurich",
+        "de": "studentische-mitarbeiterin-studentischer-mitarbeiter-psychiatrische-universitatsklinik-zurich-zurich",
         "fr": "employe-etudiant-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -249,6 +249,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "studentische-mitarbeiterin-studentischer-mitarbeiter-puk-zuerich-zurich"
+        ],
+        "de": [
           "studentische-mitarbeiterin-studentischer-mitarbeiter-puk-zuerich-zurich"
         ]
       },
@@ -457,7 +460,7 @@
       "slugByLocale": {
         "it": "lavoratore-sociale-lavoratore-sociale-nella-formazione-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "social-worker-social-worker-in-training-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "sozialarbeiterin-sozialarbeiter-in-ausbildung-puk-zuerich-zurich",
+        "de": "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich",
         "fr": "travailleurs-sociaux-travailleurs-sociaux-en-formation-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -519,7 +522,7 @@
           "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich"
         ],
         "de": [
-          "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich"
+          "sozialarbeiterin-sozialarbeiter-in-ausbildung-puk-zuerich-zurich"
         ],
         "fr": [
           "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich"
@@ -549,7 +552,7 @@
       "slugByLocale": {
         "it": "psicologo-psicologi-centro-per-i-disturbi-da-dipendenze-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "psychologist-center-for-dependency-diseases-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "psychologin-psychologen-zentrum-fur-abhangigkeitserkrankungen-puk-zuerich-zurich",
+        "de": "psychologin-psychologen-zentrum-fur-abhangigkeitserkrankungen-psychiatrische-universitatsklinik-zurich-zurich",
         "fr": "psychologue-centre-des-maladies-de-la-dependance-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -616,7 +619,7 @@
           "psychologin-psychologen-zentrum-fur-abhangigkeitserkrankungen-psychiatrische-universitatsklinik-zurich-zurich"
         ],
         "de": [
-          "psychologin-psychologen-zentrum-fur-abhangigkeitserkrankungen-psychiatrische-universitatsklinik-zurich-zurich"
+          "psychologin-psychologen-zentrum-fur-abhangigkeitserkrankungen-puk-zuerich-zurich"
         ],
         "fr": [
           "psychologin-psychologen-zentrum-fur-abhangigkeitserkrankungen-psychiatrische-universitatsklinik-zurich-zurich"
@@ -647,7 +650,7 @@
       "slugByLocale": {
         "it": "psicologo-psicologo-psychiatrische-universitatsklinik-zurich-winterthur",
         "en": "psychologist-psychologist-psychiatrische-universitatsklinik-zurich-winterthur",
-        "de": "psychologin-psychologen-puk-zuerich-zurich",
+        "de": "psychologin-psychologen-psychiatrische-universitatsklinik-zurich-zurich",
         "fr": "psychologue-psychologue-psychiatrische-universitatsklinik-zurich-winterthur"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -710,7 +713,8 @@
         ],
         "de": [
           "psychologin-psychologen-psychiatrische-universitatsklinik-zurich-winterthur",
-          "psychologin-psychologen-puk-zuerich-winterthur"
+          "psychologin-psychologen-puk-zuerich-winterthur",
+          "psychologin-psychologen-puk-zuerich-zurich"
         ],
         "fr": [
           "psychologin-psychologen-puk-zuerich-winterthur"
@@ -741,7 +745,7 @@
       "slugByLocale": {
         "it": "psicologa-psicologo-oppure-medica-medico-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "psychologist-psychologist-or-doctor-doctor-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "psychologin-psychologe-oder-arztin-arzt-puk-zuerich-zurich",
+        "de": "psychologin-psychologe-oder-arztin-arzt-psychiatrische-universitatsklinik-zurich-zurich",
         "fr": "psychologue-psychologue-ou-medecin-medecin-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -791,8 +795,7 @@
       "pensum": "80%",
       "previousSlugs": [
         "psychologin-psychologe-oder-arztin-arzt-puk-zuerich-zurich",
-        "psychologin-psychologe-o-arztin-arzt-psychiatrische-universitatsklinik-zurich",
-        "psychologin-psychologe-oder-arztin-arzt-psychiatrische-universitatsklinik-zurich-zurich"
+        "psychologin-psychologe-o-arztin-arzt-psychiatrische-universitatsklinik-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -803,7 +806,7 @@
           "psychologin-psychologe-oder-arztin-arzt-puk-zuerich-zurich"
         ],
         "de": [
-          "psychologin-psychologe-oder-arztin-arzt-psychiatrische-universitatsklinik-zurich-zurich"
+          "psychologin-psychologe-oder-arztin-arzt-puk-zuerich-zurich"
         ],
         "fr": [
           "psychologin-psychologe-oder-arztin-arzt-puk-zuerich-zurich"
@@ -1013,7 +1016,7 @@
       "slugByLocale": {
         "it": "psicologo-a-post-laurea-pg-psychiatrische-universitatsklinik-zurich-rheinau",
         "en": "postgraduate-pg-psychologist-psychiatrische-universitatsklinik-zurich-rheinau",
-        "de": "postgraduierte-pg-psychologin-psychologen-puk-zuerich-rheinau",
+        "de": "postgraduierte-pg-psychologin-psychologen-psychiatrische-universitatsklinik-zurich-rheinau",
         "fr": "psychologue-s-de-troisieme-cycle-pg-psychiatrische-universitatsklinik-zurich-rheinau"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -1069,6 +1072,9 @@
           "postgraduierte-pg-psychologin-psychologen-puk-zuerich-rheinau"
         ],
         "fr": [
+          "postgraduierte-pg-psychologin-psychologen-puk-zuerich-rheinau"
+        ],
+        "de": [
           "postgraduierte-pg-psychologin-psychologen-puk-zuerich-rheinau"
         ]
       },
@@ -1304,7 +1310,7 @@
       "slugByLocale": {
         "it": "medica-capoclinica-medico-capoclinico-psichiatria-geriatrica-e-psicoterapia-psychiatrische-universitatsklinik-zurich",
         "en": "senior-physician-elderly-psychiatry-and-psychotherapy-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich",
+        "de": "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich",
         "fr": "medecin-principal-psychiatrie-agee-et-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -1366,7 +1372,7 @@
           "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
         ],
         "de": [
-          "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
+          "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich"
         ],
         "fr": [
           "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
@@ -1488,7 +1494,7 @@
       "slugByLocale": {
         "it": "medica-dirigente-medico-dirigente-reparto-c2-per-disturbi-affettivi-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "senior-physician-station-c2-for-affective-disorders-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "oberarztin-oberarzt-station-fur-affektive-storungen-puk-zuerich-zurich",
+        "de": "oberarztin-oberarzt-station-fur-affektive-storungen-psychiatrische-universitatsklinik-zurich-zurich",
         "fr": "medecin-principal-station-c2-pour-troubles-affectifs-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -1540,8 +1546,7 @@
       "previousSlugs": [
         "oberarztin-oberarzt-station-c2-fur-affektive-storungen-puk-zuerich-zurich",
         "oberarztin-oberarzt-station-c2-per-affektive-storungen-psychiatrische-universitatsklinik-zurich",
-        "oberarztin-oberarzt-station-fur-affektive-storungen-puk-zuerich-zurich",
-        "oberarztin-oberarzt-station-fur-affektive-storungen-psychiatrische-universitatsklinik-zurich-zurich"
+        "oberarztin-oberarzt-station-fur-affektive-storungen-puk-zuerich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1554,7 +1559,7 @@
         ],
         "de": [
           "oberarztin-oberarzt-station-c2-fur-affektive-storungen-puk-zuerich-zurich",
-          "oberarztin-oberarzt-station-fur-affektive-storungen-psychiatrische-universitatsklinik-zurich-zurich"
+          "oberarztin-oberarzt-station-fur-affektive-storungen-puk-zuerich-zurich"
         ],
         "fr": [
           "oberarztin-oberarzt-station-c2-fur-affektive-storungen-puk-zuerich-zurich"
@@ -1684,7 +1689,7 @@
       "slugByLocale": {
         "it": "medica-dirigente-medico-dirigente-reparto-di-psicoterapia-c0-per-donne-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "senior-physician-psychotherapy-station-c0-for-women-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "oberarztin-oberarzt-psychotherapie-station-fur-frauen-puk-zuerich-zurich",
+        "de": "oberarztin-oberarzt-psychotherapie-station-fur-frauen-psychiatrische-universitatsklinik-zurich-zurich",
         "fr": "medecin-principal-station-de-psychotherapie-c0-pour-femmes-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -1736,8 +1741,7 @@
       "previousSlugs": [
         "oberarztin-oberarzt-psychotherapie-station-c0-fur-frauen-puk-zuerich-zurich",
         "oberarztin-oberarzt-psychotherapie-station-c0-per-frauen-psychiatrische-universitatsklinik-zurich",
-        "oberarztin-oberarzt-psychotherapie-station-fur-frauen-puk-zuerich-zurich",
-        "oberarztin-oberarzt-psychotherapie-station-fur-frauen-psychiatrische-universitatsklinik-zurich-zurich"
+        "oberarztin-oberarzt-psychotherapie-station-fur-frauen-puk-zuerich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1750,7 +1754,7 @@
         ],
         "de": [
           "oberarztin-oberarzt-psychotherapie-station-c0-fur-frauen-puk-zuerich-zurich",
-          "oberarztin-oberarzt-psychotherapie-station-fur-frauen-psychiatrische-universitatsklinik-zurich-zurich"
+          "oberarztin-oberarzt-psychotherapie-station-fur-frauen-puk-zuerich-zurich"
         ],
         "fr": [
           "oberarztin-oberarzt-psychotherapie-station-c0-fur-frauen-puk-zuerich-zurich"
@@ -2301,7 +2305,7 @@
       "slugByLocale": {
         "it": "addetta-addetto-alla-reception-e-al-centralino-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "employee-reception-and-telephone-exchange-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-puk-zuerich-zurich",
+        "de": "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-psychiatrische-universitatsklinik-zurich-zurich",
         "fr": "reception-des-employes-et-echange-telephonique-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -2364,7 +2368,7 @@
           "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-psychiatrische-universitatsklinik-zurich-zurich"
         ],
         "de": [
-          "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-psychiatrische-universitatsklinik-zurich-zurich"
+          "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-puk-zuerich-zurich"
         ],
         "fr": [
           "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-psychiatrische-universitatsklinik-zurich-zurich"
@@ -2658,7 +2662,7 @@
       "slugByLocale": {
         "it": "responsabile-dei-servizi-hr-amministrazione-hr-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "head-of-hr-services-hr-administration-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "leiterin-hr-services-hr-administration-puk-zuerich-zurich",
+        "de": "leiterin-hr-services-hr-administration-psychiatrische-universitatsklinik-zurich-zurich",
         "fr": "responsable-des-services-rh-administration-rh-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -2708,8 +2712,7 @@
       "pensumMax": 100,
       "pensum": "100%",
       "previousSlugs": [
-        "leiterin-hr-services-hr-administration-puk-zuerich-zurich",
-        "leiterin-hr-services-hr-administration-psychiatrische-universitatsklinik-zurich-zurich"
+        "leiterin-hr-services-hr-administration-puk-zuerich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2719,7 +2722,7 @@
           "leiterin-hr-services-hr-administration-puk-zuerich-zurich"
         ],
         "de": [
-          "leiterin-hr-services-hr-administration-psychiatrische-universitatsklinik-zurich-zurich"
+          "leiterin-hr-services-hr-administration-puk-zuerich-zurich"
         ],
         "fr": [
           "leiterin-hr-services-hr-administration-puk-zuerich-zurich"
@@ -3523,7 +3526,7 @@
       "slugByLocale": {
         "it": "risorse-umane-assistentin-risorse-umane-assistent-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "hr-assistant-hr-assistant-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "hr-assistentin-hr-assistent-puk-zuerich-zurich",
+        "de": "hr-assistentin-hr-assistent-psychiatrische-universitatsklinik-zurich-zurich",
         "fr": "ressources-humaines-assistentin-ressources-humaines-assistent-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -3572,8 +3575,7 @@
       "pensumMax": 100,
       "pensum": "100%",
       "previousSlugs": [
-        "hr-assistentin-hr-assistent-puk-zuerich-zurich",
-        "hr-assistentin-hr-assistent-psychiatrische-universitatsklinik-zurich-zurich"
+        "hr-assistentin-hr-assistent-puk-zuerich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3583,7 +3585,7 @@
           "hr-assistentin-hr-assistent-puk-zuerich-zurich"
         ],
         "de": [
-          "hr-assistentin-hr-assistent-psychiatrische-universitatsklinik-zurich-zurich"
+          "hr-assistentin-hr-assistent-puk-zuerich-zurich"
         ],
         "fr": [
           "hr-assistentin-hr-assistent-puk-zuerich-zurich"
@@ -3801,7 +3803,7 @@
       "slugByLocale": {
         "it": "responsabile-di-settore-prevenzione-delle-infezioni-e-igiene-ospedaliera-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "head-of-infection-prevention-and-hospital-hygiene-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "fachverantwortung-infektionspravention-und-spitalhygiene-puk-zuerich-zurich",
+        "de": "fachverantwortung-infektionspravention-und-spitalhygiene-psychiatrische-universitatsklinik-zurich-zurich",
         "fr": "responsable-de-la-prevention-des-infections-et-de-l-hygiene-hospitaliere-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -3851,15 +3853,14 @@
       "pensumMax": 40,
       "pensum": "40%",
       "previousSlugs": [
-        "fachverantwortung-infektionspravention-und-spitalhygiene-puk-zuerich-zurich",
-        "fachverantwortung-infektionspravention-und-spitalhygiene-psychiatrische-universitatsklinik-zurich-zurich"
+        "fachverantwortung-infektionspravention-und-spitalhygiene-puk-zuerich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
           "fachverantwortung-infektionspravention-und-spitalhygiene-puk-zuerich-zurich"
         ],
         "de": [
-          "fachverantwortung-infektionspravention-und-spitalhygiene-psychiatrische-universitatsklinik-zurich-zurich"
+          "fachverantwortung-infektionspravention-und-spitalhygiene-puk-zuerich-zurich"
         ]
       },
       "firstSeenAt": "2026-09-25T14:42:53.943Z",
@@ -4638,7 +4639,7 @@
       "slugByLocale": {
         "it": "responsabile-i-della-pianificazione-psychiatrische-universitatsklinik-zurich-rheinau",
         "en": "dispatcher-s-psychiatrische-universitatsklinik-zurich-rheinau",
-        "de": "disponentin-disponenten-puk-zuerich-rheinau",
+        "de": "disponentin-disponenten-psychiatrische-universitatsklinik-zurich-rheinau",
         "fr": "gestionnaire-gestionnaires-psychiatrische-universitatsklinik-zurich-rheinau"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -4699,6 +4700,9 @@
           "disponentin-disponenten-puk-zuerich-rheinau"
         ],
         "fr": [
+          "disponentin-disponenten-puk-zuerich-rheinau"
+        ],
+        "de": [
           "disponentin-disponenten-puk-zuerich-rheinau"
         ]
       },
@@ -5003,7 +5007,7 @@
       "slugByLocale": {
         "it": "infermiera-diplomata-infermiere-diplomato-centro-di-psichiatria-sociale-kiz-psychiatrische-universitatsklinik-zurich",
         "en": "dipl-nursing-specialist-centre-for-social-psychiatry-kiz-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-puk-zuerich-zurich",
+        "de": "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-psychiatrische-universitatsklinik-zurich-zurich",
         "fr": "dipl-specialiste-des-soins-infirmiers-centre-de-psychiatrie-sociale-kiz-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -5054,8 +5058,7 @@
       "pensum": "70%",
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-puk-zuerich-zurich",
-        "dipl-pflegefachfrau-pflegefachmann-zentrum-per-soziale-psychiatrie-kiz-psychiatrische-universitatsklinik-zurich",
-        "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-psychiatrische-universitatsklinik-zurich-zurich"
+        "dipl-pflegefachfrau-pflegefachmann-zentrum-per-soziale-psychiatrie-kiz-psychiatrische-universitatsklinik-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5066,7 +5069,7 @@
           "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-puk-zuerich-zurich"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-psychiatrische-universitatsklinik-zurich-zurich"
+          "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-puk-zuerich-zurich"
         ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-puk-zuerich-zurich"
@@ -5653,7 +5656,7 @@
       "slugByLocale": {
         "it": "dipl-specialista-infermieristico-focus-malattie-di-dipendenza-nella-vecchiaia-psychiatrische-universitatsklinik-zurich",
         "en": "dipl-nursing-specialist-focus-dependency-diseases-in-old-age-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-puk",
+        "de": "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-psychiatrische-universitatsklinik",
         "fr": "dipl-specialiste-des-soins-infirmiers-centre-d-interet-maladies-liees-a-la-dependance-chez-les-personnes-agees"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -5715,7 +5718,7 @@
           "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-psychiatrische-universitatsklinik"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-psychiatrische-universitatsklinik"
+          "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-puk"
         ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-psychiatrische-universitatsklinik"
@@ -5746,7 +5749,7 @@
       "slugByLocale": {
         "it": "dipl-infermiera-infermiera-stazione-di-misura-psychiatrische-universitatsklinik-zurich-rheinau",
         "en": "dipl-nurse-nurse-specialist-station-of-measurement-psychiatrische-universitatsklinik-zurich-rheinau",
-        "de": "dipl-pflegefachfrau-pflegefachmann-massnahmestation-puk-zuerich-rheinau",
+        "de": "dipl-pflegefachfrau-pflegefachmann-massnahmestation-psychiatrische-universitatsklinik-zurich-rheinau",
         "fr": "dipl-infirmiere-infirmiere-specialiste-poste-de-mesure-psychiatrische-universitatsklinik-zurich-rheinau"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -5808,7 +5811,7 @@
           "dipl-pflegefachfrau-pflegefachmann-massnahmestation-psychiatrische-universitatsklinik-zurich-rheinau"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-massnahmestation-psychiatrische-universitatsklinik-zurich-rheinau"
+          "dipl-pflegefachfrau-pflegefachmann-massnahmestation-puk-zuerich-rheinau"
         ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-massnahmestation-psychiatrische-universitatsklinik-zurich-rheinau"
@@ -5839,7 +5842,7 @@
       "slugByLocale": {
         "it": "dipl-infermieristica-professionale-trattamento-casa-psychiatrische-universitatsklinik-zurich-zurich-d5b7076638",
         "en": "dipl-nursing-professional-home-treatment-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "dipl-pflegefachfrau-pflegefachmann-home-treatment-puk-zuerich-zurich",
+        "de": "dipl-pflegefachfrau-pflegefachmann-home-treatment-psychiatrische-universitatsklinik-zurich-zurich",
         "fr": "dipl-specialiste-des-soins-infirmiers-soins-a-domicile-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -5890,8 +5893,7 @@
       "pensum": "100%",
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-home-treatment-puk-zuerich-zurich",
-        "dipl-infermieristica-professionale-trattamento-casa-psychiatrische-universitatsklinik-zurich-zurich",
-        "dipl-pflegefachfrau-pflegefachmann-home-treatment-psychiatrische-universitatsklinik-zurich-zurich"
+        "dipl-infermieristica-professionale-trattamento-casa-psychiatrische-universitatsklinik-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5899,7 +5901,7 @@
           "dipl-infermieristica-professionale-trattamento-casa-psychiatrische-universitatsklinik-zurich-zurich"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-home-treatment-psychiatrische-universitatsklinik-zurich-zurich"
+          "dipl-pflegefachfrau-pflegefachmann-home-treatment-puk-zuerich-zurich"
         ]
       },
       "firstSeenAt": "2026-11-09T21:19:41.424Z",
@@ -5927,7 +5929,7 @@
       "slugByLocale": {
         "it": "infermiera-diplomata-infermiere-diplomato-reparto-di-cure-acute-per-adolescenti-psychiatrische-universitatsklinik-zurich",
         "en": "qualified-nurse-acute-ward-for-adolescents-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "dipl-pflegefachfrau-pflegefachmann-akutstation-jugendliche-puk-zuerich-zurich",
+        "de": "dipl-pflegefachfrau-pflegefachmann-akutstation-jugendliche-psychiatrische-universitatsklinik-zurich-zurich",
         "fr": "infirmiere-diplomee-infirmier-diplome-unite-de-soins-aigus-pour-adolescents-psychiatrische-universitatsklinik-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -5986,6 +5988,9 @@
           "dipl-pflegefachfrau-pflegefachmann-akutstation-jugendliche-puk-zuerich-zurich"
         ],
         "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-akutstation-jugendliche-puk-zuerich-zurich"
+        ],
+        "de": [
           "dipl-pflegefachfrau-pflegefachmann-akutstation-jugendliche-puk-zuerich-zurich"
         ]
       },
@@ -6292,7 +6297,7 @@
       "slugByLocale": {
         "it": "infermiera-diplomata-infermiere-diplomato-reparto-per-disturbi-psicotici-psychiatrische-universitatsklinik-zurich",
         "en": "registered-nurse-ward-for-psychotic-disorders-psychiatrische-universitatsklinik-zurich-rheinau",
-        "de": "dipl-pflegefachfrau-dipl-pflegefachmann-station-fur-psychotische-storungen-puk-zuerich",
+        "de": "dipl-pflegefachfrau-dipl-pflegefachmann-station-fur-psychotische-storungen-psychiatrische-universitatsklinik-zurich",
         "fr": "infirmiere-diplomee-infirmier-diplome-service-pour-troubles-psychotiques-psychiatrische-universitatsklinik-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -6371,6 +6376,9 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-dipl-pflegefachmann-station-fur-psychotische-storungen-puk-zuerich"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-station-fur-psychotische-storungen-puk-zuerich"
         ]
       },
       "firstSeenAt": "2026-09-08T23:16:34.364Z",
@@ -6398,7 +6406,7 @@
       "slugByLocale": {
         "it": "dietetico-chef-nella-posizione-di-rheinau-senza-ora-di-camera-vicino-a-schaffhausen-psychiatrische-universitatsklinik",
         "en": "dietetic-chef-at-the-rheinau-location-without-room-hour-near-schaffhausen-psychiatrische-universitatsklinik-zurich",
-        "de": "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-puk",
+        "de": "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-psychiatrische-universitatsklinik-zurich",
         "fr": "chef-dietetique-a-l-emplacement-de-rheinau-sans-heure-de-chambre-pres-de-schaffhausen-psychiatrische-universitatsklinik"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -6448,8 +6456,7 @@
       "pensumMax": 50,
       "pensum": "50%",
       "previousSlugs": [
-        "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-puk",
-        "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-psychiatrische-universitatsklinik-zurich"
+        "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-puk"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6459,7 +6466,7 @@
           "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-puk"
         ],
         "de": [
-          "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-psychiatrische-universitatsklinik-zurich"
+          "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-puk"
         ],
         "fr": [
           "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-puk"
@@ -6490,7 +6497,7 @@
       "slugByLocale": {
         "it": "primaria-primario-vicedirettrice-vicedirettore-della-clinica-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "chief-physician-deputy-clinic-director-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "chefarztin-chefarzt-stv-klinikdirektorin-stv-klinikdirektor-puk-zuerich-zurich",
+        "de": "chefarztin-chefarzt-stv-klinikdirektorin-stv-klinikdirektor-psychiatrische-universitatsklinik-zurich-zurich",
         "fr": "medecin-cheffe-medecin-chef-directrice-adjointe-de-la-clinique-directeur-adjoint-de-la-clinique-psychiatrische"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -6552,6 +6559,9 @@
         ],
         "fr": [
           "chefarztin-chefarzt-stv-klinikdirektorin-stv-klinikdirektor-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
+        "de": [
+          "chefarztin-chefarzt-stv-klinikdirektorin-stv-klinikdirektor-puk-zuerich-zurich"
         ]
       },
       "firstSeenAt": "2026-12-18T23:36:55.246Z",
@@ -6855,7 +6865,7 @@
       "slugByLocale": {
         "it": "assistente-psicologo-assistente-psicologo-psychiatrische-universitatsklinik-zurich-rheinau",
         "en": "assistant-psychologist-assistant-psychologist-psychiatrische-universitatsklinik-zurich-rheinau",
-        "de": "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau",
+        "de": "assistenzpsychologin-assistenzpsychologen-psychiatrische-universitatsklinik-zurich-rheinau",
         "fr": "assistant-psychologue-assistant-psychologue-psychiatrische-universitatsklinik-zurich-rheinau"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -6935,7 +6945,7 @@
         ],
         "de": [
           "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau-c24fab34",
-          "assistenzpsychologin-assistenzpsychologen-psychiatrische-universitatsklinik-zurich-rheinau"
+          "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau"
         ],
         "fr": [
           "assistenzpsychologin-assistenzpsychologen-psychiatrische-universitatsklinik-zurich-rheinau"

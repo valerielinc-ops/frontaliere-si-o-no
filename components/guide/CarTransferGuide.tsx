@@ -205,7 +205,12 @@ const CarTransferGuide: React.FC = () => {
  {t('carTransfer.customs.taxTitle')}
  </h4>
  <p className="text-sm text-link mb-3">{t('carTransfer.customs.taxDesc')}</p>
- <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+ <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+ <div className="bg-surface rounded-lg p-3 border border-accent-border">
+ <div className="text-xs text-link font-semibold">{t('carTransfer.customs.vehicleTaxLabel')}</div>
+ <div className="text-xl font-bold text-strong">4%</div>
+ <div className="text-xs text-muted">{t('carTransfer.customs.vehicleTaxNote')}</div>
+ </div>
  <div className="bg-surface rounded-lg p-3 border border-accent-border">
  <div className="text-xs text-link font-semibold">{t('carTransfer.customs.ivaLabel')}</div>
  <div className="text-xl font-bold text-strong">8.1%</div>
@@ -483,7 +488,10 @@ const CarTransferGuide: React.FC = () => {
  { header: t('carTransfer.costs.notes'), accessor: 'note' },
  ]}
  rows={[
- { item: t('carTransfer.costs.row1Item'), amount: t('carTransfer.costs.row1Amount'), note: t('carTransfer.costs.row1Note') },
+ { item: t('carTransfer.costs.vehicleTaxItem'), amount: t('carTransfer.costs.vehicleTaxAmount'), note: t('carTransfer.costs.vehicleTaxNote') },
+ { item: t('carTransfer.costs.importVatItem'), amount: t('carTransfer.costs.importVatAmount'), note: t('carTransfer.costs.importVatNote') },
+ { item: t('carTransfer.costs.customsDutyItem'), amount: t('carTransfer.costs.customsDutyAmount'), note: t('carTransfer.costs.customsDutyNote') },
+ { item: t('carTransfer.costs.assessmentProofItem'), amount: t('carTransfer.costs.assessmentProofAmount'), note: t('carTransfer.costs.assessmentProofNote') },
  { item: t('carTransfer.costs.row2Item'), amount: 'CHF 60\u2013100', note: t('carTransfer.costs.row2Note') },
  { item: t('carTransfer.costs.row3Item'), amount: 'CHF 30\u201350', note: t('carTransfer.costs.row3Note') },
  { item: t('carTransfer.costs.row4Item'), amount: 'CHF 50\u201380', note: t('carTransfer.costs.row4Note') },
@@ -492,14 +500,7 @@ const CarTransferGuide: React.FC = () => {
  { item: t('carTransfer.costs.row7Item'), amount: 'CHF 35', note: t('carTransfer.costs.row7Note') },
  ]}
  />
-
- <div className="mt-4 bg-accent-subtle rounded-xl p-4">
- <div className="flex justify-between items-center">
- <span className="font-bold text-accent">{t('carTransfer.costs.total')}</span>
- <span className="text-xl font-bold text-accent">{t('carTransfer.costs.totalAmount')}</span>
- </div>
- <p className="text-xs text-accent mt-1">{t('carTransfer.costs.totalNote')}</p>
- </div>
+ <p className="mt-4 rounded-xl bg-accent-subtle p-4 text-sm text-accent">{t('carTransfer.costs.noUniversalTotal')}</p>
  </div>
  </div>
  )}
@@ -577,7 +578,9 @@ const CarTransferGuide: React.FC = () => {
  <h3 className="text-lg font-bold font-display text-strong mb-4">{t('carTransfer.links.title')}</h3>
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
  {[
- { label: t('carTransfer.links.bazg'), url: 'https://www.bazg.admin.ch/it' },
+ { label: t('carTransfer.links.bazg'), url: 'https://www.bazg.admin.ch/it/importazione-veicolo-svizzera-doganali-tasse/' },
+ { label: t('carTransfer.links.bazgMove'), url: 'https://www.bazg.admin.ch/it/sdoganamento-veicoli-trasloco/' },
+ { label: t('carTransfer.links.seco'), url: 'https://www.seco.admin.ch/it/abolizione-dazi-industriali/' },
  { label: t('carTransfer.links.sc'), url: 'https://www4.ti.ch/di/sc' },
  { label: t('carTransfer.links.asa'), url: 'https://www.asa.ch/it/' },
  { label: t('carTransfer.links.tcs'), url: 'https://www.tcs.ch/it/' },

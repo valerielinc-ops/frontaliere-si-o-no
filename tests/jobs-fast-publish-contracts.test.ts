@@ -1,5 +1,7 @@
-import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { describe, expect, it, vi } from "vitest";
 import {
   buildFastLaneExpectedPagePlan,
   buildFastLaneRequestHeaders,
@@ -7,9 +9,11 @@ import {
   canonicalPathsForFastLaneJob,
   extractFirstPartyAssetUrls,
   hasGoogleAnalyticsRuntime,
+  prepareOffloadedPages,
   previousJobSitemapEntriesToRemove,
   selectBatch,
   validateFullBuildActiveJobAlternates,
+  writeDryRunParityDiff,
 } from "../scripts/publish-jobs-fast.mjs";
 import { discoverFastPublishJobs } from "../scripts/lib/jobs-fast-publish-state.mjs";
 import { dedupeListingInventoryById } from "../scripts/lib/listing-inventory-identity.mjs";
@@ -30,6 +34,53 @@ function resolveFixtureJobCanton<
 >(job: Job): string {
   return job.canton;
 }
+describe("jobs fast-publish parity diagnostics", () => {
+  it("reports the first UTF-8 byte, contextual snippets and changed blocks, and saves both versions", () => {
+    const directory = mkdtempSync(join(tmpdir(), "jobs-fast-diff-"));
+    const prefix = "à".repeat(450);
+    const live = `${prefix}old\nunchanged\nlast\n`;
+    const rendered = `${prefix}new\nunchanged\nfinal\n`;
+    try {
+      expect(writeDryRunParityDiff(live, rendered, directory)).toEqual({
+        byteOffset: 900,
+        liveBytes: Buffer.byteLength(live),
+        renderedBytes: Buffer.byteLength(rendered),
+        changedBlocks: 2,
+        liveContext: live.slice(50),
+        renderedContext: rendered.slice(50),
+      });
+      expect(readFileSync(join(directory, "live.html"), "utf8")).toBe(live);
+      expect(readFileSync(join(directory, "rendered.html"), "utf8")).toBe(rendered);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("uses the workspace deferred OG fallback list when offloading the parity copy", () => {
+    const root = mkdtempSync(join(tmpdir(), "jobs-fast-offload-"));
+    vi.stubEnv("JOB_OG_DEFERRED_FALLBACKS_FILE", undefined);
+    try {
+      const sourceDist = join(root, "raw");
+      const route = "/cerca-lavoro-ticino/example/";
+      const pageFile = join(sourceDist, route, "index.html");
+      const fallbackList = join(root, ".cache", "og-jobs", ".deferred-fallbacks.json");
+      mkdirSync(dirname(pageFile), { recursive: true });
+      mkdirSync(dirname(fallbackList), { recursive: true });
+      symlinkSync(resolve("scripts"), join(root, "scripts"), "dir");
+      const html = '<html><head><meta property="og:image" content="https://frontaliereticino.ch/og/jobs/example.webp"></head></html>';
+      writeFileSync(pageFile, html);
+      writeFileSync(fallbackList, '["example"]');
+
+      const offloadedDist = prepareOffloadedPages(root, [{ path: route }], sourceDist, join(root, "scratch"));
+      const actual = readFileSync(join(offloadedDist, route, "index.html"), "utf8");
+      expect(actual).toContain("https://cdn.frontaliereticino.ch/og/jobs/archive-landing-card.webp");
+      expect(readFileSync(pageFile, "utf8")).toBe(html);
+    } finally {
+      vi.unstubAllEnvs();
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
 
 describe("jobs fast-publish HTML asset contract", () => {
   it("deduplicates an eligible repeated stable ID before the fast-publish state guard", async () => {
@@ -430,6 +481,11 @@ describe("jobs fast-publish HTML asset contract", () => {
     expect(
       hasGoogleAnalyticsRuntime(
         '<script type="module" src="/assets/index-entry.js"></script>',
+      ),
+    ).toBe(true);
+    expect(
+      hasGoogleAnalyticsRuntime(
+        '<script type="module" src="https://cdn.frontaliereticino.ch/assets/index-entry.js"></script>',
       ),
     ).toBe(true);
     expect(

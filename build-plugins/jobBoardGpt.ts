@@ -97,7 +97,7 @@ export const GPT_LOADER_CONTENT = `${FC_JOBBOARD_OFFERWALL_GATE_JS}(function(){
   var CONSENT_GRANTED=${consentGranted};
   var queued=false;
   var createLoader=${serializeStaticFunction(new NodeURL('../services/adScriptLoader.ts', import.meta.url), 'createAdScriptLoader')};
-  var emit=${serializeStaticFunction(new NodeURL('../services/adDiagnostics.ts', import.meta.url), 'emitAdDiagnostic')};
+  var emit=${serializeStaticFunction(new NodeURL('../services/ga4TrafficParams.ts', import.meta.url), 'emitAdDiagnostic')};
   function hasConsent(){
     try{return (window.__ftAdsConsentDecision||window.localStorage.getItem(CONSENT_KEY))===CONSENT_GRANTED;}catch(e){return false;}
   }

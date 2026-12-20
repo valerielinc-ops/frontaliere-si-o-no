@@ -403,17 +403,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "postauto-chauffeur-in-postauto-schiers"
+        "postauto-chauffeur-in-postauto-schiers",
+        "autista-di-autopostale-postauto-ag-schiers-2e494283",
+        "postauto-chauffeur-in-postauto-ag-schiers-2e494283",
+        "postauto-driver-postauto-ag-schiers-2e494283",
+        "chauffeur-chauffeuse-de-carpostal-postauto-ag-schiers-2e494283"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "postauto-chauffeur-in-postauto-schiers"
+          "postauto-chauffeur-in-postauto-schiers",
+          "autista-di-autopostale-postauto-ag-schiers-2e494283",
+          "postauto-chauffeur-in-postauto-ag-schiers-2e494283"
         ],
         "en": [
-          "postauto-chauffeur-in-postauto-schiers"
+          "postauto-chauffeur-in-postauto-schiers",
+          "postauto-driver-postauto-ag-schiers-2e494283"
         ],
         "fr": [
-          "postauto-chauffeur-in-postauto-schiers"
+          "postauto-chauffeur-in-postauto-schiers",
+          "chauffeur-chauffeuse-de-carpostal-postauto-ag-schiers-2e494283"
+        ],
+        "de": [
+          "postauto-chauffeur-in-postauto-ag-schiers-2e494283"
         ]
       },
       "firstSeenAt": "2026-12-02T15:24:34.141Z",
@@ -431,7 +442,22 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "autista-di-autopostale-postauto-ag-schiers-2e494283": "GR",
+          "postauto-chauffeur-in-postauto-ag-schiers-2e494283": "GR"
+        },
+        "en": {
+          "postauto-driver-postauto-ag-schiers-2e494283": "GR"
+        },
+        "de": {
+          "postauto-chauffeur-in-postauto-ag-schiers-2e494283": "GR"
+        },
+        "fr": {
+          "chauffeur-chauffeuse-de-carpostal-postauto-ag-schiers-2e494283": "GR"
+        }
+      }
     },
     {
       "id": "postauto-e915a52694f4",
@@ -824,11 +850,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "postauto-fahrer-in-postauto-brig"
+        "postauto-fahrer-in-postauto-brig",
+        "autista-postauto-postauto-ag-brig-e4d3259d",
+        "postauto-fahrer-in-postauto-ag-brig-e4d3259d",
+        "postauto-driver-postauto-ag-brig",
+        "conducteur-rice-de-postauto-postauto-ag-brig-e4d3259d"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "postauto-fahrer-in-postauto-brig"
+          "postauto-fahrer-in-postauto-brig",
+          "autista-postauto-postauto-ag-brig-e4d3259d",
+          "postauto-fahrer-in-postauto-ag-brig-e4d3259d"
+        ],
+        "en": [
+          "postauto-driver-postauto-ag-brig",
+          "postauto-fahrer-in-postauto-ag-brig-e4d3259d"
+        ],
+        "de": [
+          "postauto-fahrer-in-postauto-ag-brig-e4d3259d"
+        ],
+        "fr": [
+          "conducteur-rice-de-postauto-postauto-ag-brig-e4d3259d",
+          "postauto-fahrer-in-postauto-ag-brig-e4d3259d"
         ]
       },
       "firstSeenAt": "2026-11-03T09:51:44.673Z",
@@ -846,7 +889,24 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "autista-postauto-postauto-ag-brig-e4d3259d": "VS",
+          "postauto-fahrer-in-postauto-ag-brig-e4d3259d": "VS"
+        },
+        "en": {
+          "postauto-driver-postauto-ag-brig": "VS",
+          "postauto-fahrer-in-postauto-ag-brig-e4d3259d": "VS"
+        },
+        "de": {
+          "postauto-fahrer-in-postauto-ag-brig-e4d3259d": "VS"
+        },
+        "fr": {
+          "conducteur-rice-de-postauto-postauto-ag-brig-e4d3259d": "VS",
+          "postauto-fahrer-in-postauto-ag-brig-e4d3259d": "VS"
+        }
+      }
     },
     {
       "id": "postauto-470735d94766",
@@ -903,17 +963,30 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "postauto-fahrer-in-postauto-laax-gr"
+        "postauto-fahrer-in-postauto-laax-gr",
+        "autista-postauto-postauto-ag-laax-gr-b7411065",
+        "postauto-fahrer-in-postauto-ag-laax-gr-b7411065",
+        "postauto-driver-postauto-ag-laax-gr-b7411065",
+        "conducteur-rice-de-postauto-postauto-ag-laax-gr-b7411065"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "postauto-fahrer-in-postauto-laax-gr"
+          "postauto-fahrer-in-postauto-laax-gr",
+          "autista-postauto-postauto-ag-laax-gr-b7411065",
+          "postauto-fahrer-in-postauto-ag-laax-gr-b7411065"
         ],
         "en": [
-          "postauto-fahrer-in-postauto-laax-gr"
+          "postauto-fahrer-in-postauto-laax-gr",
+          "postauto-driver-postauto-ag-laax-gr-b7411065",
+          "postauto-fahrer-in-postauto-ag-laax-gr-b7411065"
         ],
         "fr": [
-          "postauto-fahrer-in-postauto-laax-gr"
+          "postauto-fahrer-in-postauto-laax-gr",
+          "conducteur-rice-de-postauto-postauto-ag-laax-gr-b7411065",
+          "postauto-fahrer-in-postauto-ag-laax-gr-b7411065"
+        ],
+        "de": [
+          "postauto-fahrer-in-postauto-ag-laax-gr-b7411065"
         ]
       },
       "salaryMin": 57500,
@@ -930,7 +1003,24 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "autista-postauto-postauto-ag-laax-gr-b7411065": "GR",
+          "postauto-fahrer-in-postauto-ag-laax-gr-b7411065": "GR"
+        },
+        "en": {
+          "postauto-driver-postauto-ag-laax-gr-b7411065": "GR",
+          "postauto-fahrer-in-postauto-ag-laax-gr-b7411065": "GR"
+        },
+        "de": {
+          "postauto-fahrer-in-postauto-ag-laax-gr-b7411065": "GR"
+        },
+        "fr": {
+          "conducteur-rice-de-postauto-postauto-ag-laax-gr-b7411065": "GR",
+          "postauto-fahrer-in-postauto-ag-laax-gr-b7411065": "GR"
+        }
+      }
     }
   ]
 }

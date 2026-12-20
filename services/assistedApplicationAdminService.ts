@@ -284,6 +284,8 @@ export interface AssistedApplicationAdminOrder {
     lastError: string | null;
     dueAt: number | null;
     chargedAt: number | null;
+    deadlineAt?: number | null;
+    dunningClosedAt?: number | null;
   } | null;
   authorizedAt?: string | null;
   /** What the candidate accepted (`paymentAuthorization.amountCents`), the amount of the single charge. */

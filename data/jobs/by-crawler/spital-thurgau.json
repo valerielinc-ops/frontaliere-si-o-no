@@ -3243,7 +3243,22 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:19:29.888Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "dipl-infermieristica-professionale-hf-fh-spital-thurgau-stgag-kantonsspital-munsterlingen-91eff4": "TG",
+          "dipl-pflegefachmann-frau-hf-fh-stgag-ch": "TG"
+        },
+        "en": {
+          "dipl-nursing-professional-hf-fh-spital-thurgau-stgag-kantonsspital-munsterlingen-91eff4": "TG"
+        },
+        "de": {
+          "dipl-pflegefachmann-frau-hf-fh-stgag-ch": "TG"
+        },
+        "fr": {
+          "dipl-soins-infirmiers-professionnels-hf-fh-spital-thurgau-stgag-kantonsspital-munsterlingen-91eff4": "TG"
+        }
+      }
     },
     {
       "id": "spital-thurgau-8524020cff3e",
@@ -5415,7 +5430,19 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:19:13.504Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "dipl-specialista-hf-fh-medizin-spital-thurgau-stgag-kantonsspital-munsterlingen": "TG",
+          "dipl-pflegefachmann-frau-hf-fh-medizin-stgag-ch": "TG"
+        },
+        "en": {
+          "dipl-nursing-specialist-hf-fh-medizin-spital-thurgau-stgag-kantonsspital-munsterlingen": "TG"
+        },
+        "fr": {
+          "dipl-specialiste-des-soins-infirmiers-hf-fh-medizin-spital-thurgau-stgag-kantonsspital-munsterlingen": "TG"
+        }
+      }
     },
     {
       "id": "spital-thurgau-d4f4b04b1193",
@@ -5764,86 +5791,19 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:19:10.762Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "spital-thurgau-284923941835",
-      "slug": "dipl-specialista-hf-fh-medizin-spital-thurgau-stgag-kantonsspital-munsterlingen",
-      "slugByLocale": {
-        "it": "dipl-specialista-hf-fh-medizin-spital-thurgau-stgag-kantonsspital-munsterlingen",
-        "en": "dipl-nursing-specialist-hf-fh-medizin-spital-thurgau-stgag-kantonsspital-munsterlingen",
-        "de": "dipl-pflegefachmann-frau-hf-fh-medizin-stgag-ch",
-        "fr": "dipl-specialiste-des-soins-infirmiers-hf-fh-medizin-spital-thurgau-stgag-kantonsspital-munsterlingen"
-      },
-      "company": "Spital Thurgau (STGAG)",
-      "companyKey": "spital-thurgau",
-      "companyDomain": "stgag.ch",
-      "title": "Dipl. Pflegefachmann/-frau HF/FH Medizin",
-      "titleByLocale": {
-        "it": "Dipl. Infermiere/a HF/FH Medicina",
-        "en": "Dipl. Nurse HF/FH Medicine",
-        "de": "Dipl. Pflegefachmann/-frau HF/FH Medizin",
-        "fr": "Dipl. Infirmier/infirmière HF/FH Médecine"
-      },
-      "description": "Für unsere spezialisierte Station für Innere Medizin / Akutgeriatrie mit 20 Betten suchen wir zur Ergänzung des Pflegeteams nach Vereinbarung eine/n\n\nDipl. Pflegefachmann/-frau HF/FH Medizin\n\n60-100%\n\nInnerhalb der Medizinischen Klinik schätzen wir das Miteinander auf Augenhöhe und den persönlichen Kontakt im interprofessionellen Behandlungsteam. Wir bieten dir eine abwechslungsreiche und spannende Aufgabe, in der du dein pflegerisches Fachwissen und deine Erfahrungen in der Begleitung und Betreuung von Patientinnen und Patienten gezielt einbringen kannst.\n\nDu darfst dich auf ein erfahrenes Führungsteam, die enge fachliche Begleitung durch Fachexpertinnen auf der Station sowie eine gezielte, Ihren Bedürfnissen entsprechende Einführung freuen.\n\nDu übernimmst\n• Verantwortung für die professionelle, ganzheitliche Pflege und Betreuung unserer Patienten/-innen und deren Angehörigen\n• Umsetzung des Pflegeprozesses vom Eintritt bis zum Austritt im Sinne der Bezugspflege\n• Unterstützung der Patient/-innen im Wiedererlangen ihrer Selbständigkeit und ihrer Alltagskompetenzen\n• Förderung und Begleitung von Studierenden und Auszubildenden\n• Ziel- und lösungsorientierte Zusammenarbeit im interprofessionellen Behandlungsteam\n\nDu bringst mit\n• Grundausbildung als diplomierte Pflegefachperson HF/FH und Berufserfahrung im Akutspital\n• Idealerweise Erfahrung in der Pflege und Betreuung von älteren Menschen im Akutspital\n• Hohes Verantwortungsbewusstsein, Belastbarkeit und selbständige Arbeitsweise\n• Prozess- und lösungsorientiertes Denken und verantwortungsbewusstes Handeln für ein engagiertes, eingespieltes Behandlungsteam\n\nDas Kantonsspital Münsterlingen stellt sich vor\n\nDie Kantonsspitäler Frauenfeld & Münsterlingen gehören zur Spital Thurgau AG, einer Tochtergesellschaft der thurmed Gruppe.\nUnsere Akutspitäler versorgen jährlich rund 32'000 stationäre Patientinnen und Patienten und bieten ein umfassendes Leistungsangebot in einer hochwertigen Infrastruktur.\nDie Spital Thurgau ist eine der grössten und erfolgreichsten Spitalgruppen der Schweiz und zählt rund 4100 Mitarbeitende an verschiedensten Unternehmensstandorten.\nWir bieten attraktive Arbeitsumgebungen, interdisziplinäre Zusammenarbeit und gezielte Entwicklungsmöglichkeiten. Werde auch du Teil unserer Erfolgsgeschichte!\n\n• Standort: Kantonsspital Münsterlingen\n• Abteilung: Pflege (inkl. Hebamme)\n• Bereich: Kantonsspital Münsterlingen\n• Pensum: Vollzeit, Teilzeit möglich\n• Anstellungsverhältnis: Unbefristet",
-      "descriptionByLocale": {
-        "it": "Descrizione\n\nPer il nostro reparto specializzato in medicina interna/geriatria acuta con 20 posti letto, cerchiamo, per completare il team infermieristico, un/una\n\nInfermiere/a diplomato/a SSS/SUPSI in medicina\n\n60-100%\n\nAll'interno della Clinica medica apprezziamo la collaborazione su un piano di parità e il contatto personale nel team di cura interprofessionale. Ti offriamo un compito vario e stimolante, in cui potrai mettere a frutto in modo mirato le tue competenze infermieristiche e la tua esperienza nell'accompagnamento e nell'assistenza dei pazienti.\n\nPotrai contare su un team dirigente esperto, su un attento accompagnamento professionale da parte di esperte del reparto e su un periodo di inserimento mirato e adeguato alle tue esigenze.\n\nDoveri\n\n- Responsabilità per l'assistenza e la cura professionali e olistiche dei nostri pazienti e dei loro familiari\n- Attuazione del processo assistenziale dall'ammissione alla dimissione nell'ambito dell'assistenza di riferimento\n- Supporto ai pazienti nel recupero della propria autonomia e delle proprie competenze quotidiane\n- Sostegno e accompagnamento di studenti e apprendisti\n- Collaborazione orientata agli obiettivi e alle soluzioni all'interno del team di trattamento interprofessionale\n\nRequisiti\n\n- Formazione di base come infermiere/a diplomato/a SSS/SUPSI e esperienza professionale in un ospedale per pazienti acuti\n- Idealmente, esperienza nell'assistenza e nella cura delle persone anziane in ospedale per pazienti acuti\n- Forte senso di responsabilità, resistenza allo stress e capacità di lavorare in autonomia\n- Pensiero orientato ai processi e alle soluzioni e comportamento responsabile per un team di trattamento impegnato e ben affiatato\n\nOffriamo\n\n- L'Ospedale cantonale di Münsterlingen si presenta\n- Gli Ospedali cantonali di Frauenfeld e Münsterlingen fanno parte di Spital Thurgau AG, una società controllata del Gruppo thurmed.\n- I nostri ospedali di cura acuta assistono ogni anno circa 32'000 pazienti ricoverati e offrono una gamma completa di servizi in un'infrastruttura di alta qualità.\n- Spital Thurgau è uno dei gruppi ospedalieri più grandi e di maggior successo della Svizzera e conta circa 4100 collaboratori in diverse sedi aziendali.\n- Offriamo ambienti di lavoro stimolanti, collaborazione interdisciplinare e opportunità di sviluppo mirate. Entra anche tu a far parte della nostra storia di successo!\n\nContatto\n\n- Standort: Kantonsspital Münsterlingen\n- Reparto: assistenza infermieristica (incl. ostetricia)\n- Area: Ospedale cantonale di Münsterlingen\n- Percentuale di occupazione: tempo pieno, possibilità di tempo parziale\n- Rapporto di lavoro: a tempo indeterminato",
-        "en": "Description\n\nFor our specialized unit for internal medicine / acute acuderiatry with 20 beds we are looking for an agreement to supplement the nursing team\n\nDipl. Pflegesfachmann/-frau HF/FH Medizin\n\n60-100%\n\nWithin the Medical Clinic, we value the interaction at eye level and the personal contact in the interprofessional treatment team. We offer you a varied and exciting task in which you can contribute your nursing expertise and your experience in the supervision and care of patients.\n\nYou can look forward to an experienced management team, close professional support by experts at the station as well as a targeted introduction corresponding to your needs.\n\nTasks\n\n- Responsibility for the professional, holistic care and care of our patients and their relatives\n- Implementation of the care process from entry to exit in the sense of reference care\n- Support for patients in regaining their independence and their everyday competences\n- Support and support for students and trainees\n- Target- and solution-oriented cooperation in the interprof-essional treatment team\n\nRequirements\n\n- Basic training as a qualified nursing specialist HF/FH and professional experience in acute hospital\n- Ideally experience in the care and care of elderly people in acute hospital\n- High awareness of responsibility, resilience and independent working methods\n- Process and solution-oriented thinking and responsible action for a committed, well-established treatment team\n\nWe offer\n\n- The Münsterlingen Cantonal Hospital introduces itself\n- The cantonal hospitals Frauenfeld & Münsterlingen belong to the Spital Thurgau AG, a subsidiary of thurmed Group.\n- Our acute hospitals provide approximately 32,000 inpatients per year and offer a comprehensive range of services in a high-quality infrastructure.\n- The Spital Thurgau is one of the largest and most successful hospital groups in Switzerland and has around 4100 employees at various corporate locations.\n- We offer attractive working environments, interdisciplinary cooperation and targeted development opportunities. Become part of our success story!\n\nContact\n\n- Standort: Kantonsspital Münsterlingen\n- Department: Care (incl. midwife)\n- Area: Münsterlingen Cantonal Hospital\n- Penalty: full time, part time possible\n- Employment relationship: Permanent",
-        "de": "Für unsere spezialisierte Station für Innere Medizin / Akutgeriatrie mit 20 Betten suchen wir zur Ergänzung des Pflegeteams nach Vereinbarung eine/n\n\nDipl. Pflegefachmann/-frau HF/FH Medizin\n\n60-100%\n\nInnerhalb der Medizinischen Klinik schätzen wir das Miteinander auf Augenhöhe und den persönlichen Kontakt im interprofessionellen Behandlungsteam. Wir bieten dir eine abwechslungsreiche und spannende Aufgabe, in der du dein pflegerisches Fachwissen und deine Erfahrungen in der Begleitung und Betreuung von Patientinnen und Patienten gezielt einbringen kannst.\n\nDu darfst dich auf ein erfahrenes Führungsteam, die enge fachliche Begleitung durch Fachexpertinnen auf der Station sowie eine gezielte, Ihren Bedürfnissen entsprechende Einführung freuen.\n\nDu übernimmst\n• Verantwortung für die professionelle, ganzheitliche Pflege und Betreuung unserer Patienten/-innen und deren Angehörigen\n• Umsetzung des Pflegeprozesses vom Eintritt bis zum Austritt im Sinne der Bezugspflege\n• Unterstützung der Patient/-innen im Wiedererlangen ihrer Selbständigkeit und ihrer Alltagskompetenzen\n• Förderung und Begleitung von Studierenden und Auszubildenden\n• Ziel- und lösungsorientierte Zusammenarbeit im interprofessionellen Behandlungsteam\n\nDu bringst mit\n• Grundausbildung als diplomierte Pflegefachperson HF/FH und Berufserfahrung im Akutspital\n• Idealerweise Erfahrung in der Pflege und Betreuung von älteren Menschen im Akutspital\n• Hohes Verantwortungsbewusstsein, Belastbarkeit und selbständige Arbeitsweise\n• Prozess- und lösungsorientiertes Denken und verantwortungsbewusstes Handeln für ein engagiertes, eingespieltes Behandlungsteam\n\nDas Kantonsspital Münsterlingen stellt sich vor\n\nDie Kantonsspitäler Frauenfeld & Münsterlingen gehören zur Spital Thurgau AG, einer Tochtergesellschaft der thurmed Gruppe.\nUnsere Akutspitäler versorgen jährlich rund 32'000 stationäre Patientinnen und Patienten und bieten ein umfassendes Leistungsangebot in einer hochwertigen Infrastruktur.\nDie Spital Thurgau ist eine der grössten und erfolgreichsten Spitalgruppen der Schweiz und zählt rund 4100 Mitarbeitende an verschiedensten Unternehmensstandorten.\nWir bieten attraktive Arbeitsumgebungen, interdisziplinäre Zusammenarbeit und gezielte Entwicklungsmöglichkeiten. Werde auch du Teil unserer Erfolgsgeschichte!\n\n• Standort: Kantonsspital Münsterlingen\n• Abteilung: Pflege (inkl. Hebamme)\n• Bereich: Kantonsspital Münsterlingen\n• Pensum: Vollzeit, Teilzeit möglich\n• Anstellungsverhältnis: Unbefristet",
-        "fr": "Désignation des marchandises\n\nPour notre unité spécialisée en médecine interne / acuderiatrie aiguë avec 20 lits, nous recherchons un accord pour compléter l'équipe infirmière\n\nDipl. Pflegesfachmann/-frau HF/FH Medizin\n\n60-100%\n\nAu sein de la clinique médicale, nous apprécions l'interaction au niveau des yeux et le contact personnel dans l'équipe de traitement interprofessionnel. Nous vous offrons une tâche variée et passionnante dans laquelle vous pouvez apporter votre expertise en soins infirmiers et votre expérience dans la supervision et les soins des patients.\n\nVous pouvez vous attendre à une équipe de gestion expérimentée, un soutien professionnel étroit par des experts de la station ainsi qu'une introduction ciblée correspondant à vos besoins.\n\nTâches\n\n- Responsabilité des soins professionnels et holistiques de nos patients et de leurs proches\n- Mise en œuvre du processus de prise en charge de l'entrée à la sortie au sens de la prise en charge de référence\n- Soutien aux patients pour retrouver leur indépendance et leurs compétences quotidiennes\n- Soutien et soutien aux étudiants et aux stagiaires\n- Coopération ciblée et orientée vers la solution dans l'équipe interprofessionnelle de traitement\n\nBesoins\n\n- Formation de base en tant que spécialiste en soins infirmiers HF/FH et expérience professionnelle dans les hôpitaux de soins actifs\n- Expérience idéale dans les soins et soins aux personnes âgées dans les hôpitaux de crise\n- Une grande sensibilisation aux responsabilités, à la résilience et aux méthodes de travail indépendantes\n- Une réflexion axée sur les processus et les solutions et une action responsable pour une équipe de traitement engagée et bien établie\n\nNous offrons\n\n- L'Hôpital cantonal de Münsterlingen se présente\n- Les hôpitaux cantonaux Frauenfeld & Münsterlingen appartiennent à Spital Thurgau AG, filiale du groupe thurmed.\n- Nos hôpitaux actifs offrent environ 32 000 patients hospitalisés par an et offrent une gamme complète de services dans une infrastructure de haute qualité.\n- Le Spital Thurgau est l'un des groupes hospitaliers les plus importants et les plus réussis en Suisse et compte environ 4100 employés dans divers lieux d'affaires.\n- Nous offrons des environnements de travail attrayants, une coopération interdisciplinaire et des opportunités de développement ciblées.\n\nPersonne à contacter\n\n- Standort: Kantonsspital Münsterlingen\n- Département: Soins (y compris sage-femme)\n- Région : Hôpital cantonal de Münsterlingen\n- Peine: temps plein, temps partiel possible\n- Relation de travail: Permanent"
-      },
-      "location": "Kantonsspital Münsterlingen",
-      "canton": "TG",
-      "url": "https://rekrutierung.stgag.ch/Vacancies/3270/Description/1?lang=ger",
-      "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:19:10.093Z",
-      "addressLocality": "Kantonsspital Münsterlingen",
-      "addressRegion": "TG",
-      "postalCode": "8596",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-23",
-      "postedDate": "2026-09-23",
-      "postingDateSource": "reported",
-      "applyUrl": "https://rekrutierung.stgag.ch/Vacancies/3270/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Pflege (inkl. Hebamme)",
-      "contractDuration": "permanent",
-      "previousSlugs": [
-        "dipl-pflegefachmann-frau-hf-fh-medizin-stgag-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachmann-frau-hf-fh-medizin-stgag-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-17T03:47:05.708Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "dipl-pflegefachmann-frau-hf-fh-ambulatorium-onkologie-spital-thurgau-stgag-kantonsspital-munsterlingen": "TG",
+          "dipl-pflegefachmann-frau-hf-fh-ambulatorium-onkologie-stgag-ch": "TG"
+        },
+        "en": {
+          "registered-nurse-hf-fh-oncology-outpatient-clinic-spital-thurgau-stgag-kantonsspital-munsterlingen": "TG"
+        },
+        "fr": {
+          "infirmier-iere-diplome-e-es-hes-unite-ambulatoire-d-oncologie-spital-thurgau-stgag-kantonsspital-munsterlingen": "TG"
         }
-      },
-      "streetAddress": "Kantonsspital Münsterlingen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T22:19:10.093Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "spital-thurgau-af3a24f74b98",
@@ -6029,85 +5989,6 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:19:08.669Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "spital-thurgau-a1f294f4637b",
-      "slug": "dipl-infermieristica-professionale-hf-fh-spital-thurgau-stgag-kantonsspital-munsterlingen-91eff4",
-      "slugByLocale": {
-        "it": "dipl-infermieristica-professionale-hf-fh-spital-thurgau-stgag-kantonsspital-munsterlingen-91eff4",
-        "en": "dipl-nursing-professional-hf-fh-spital-thurgau-stgag-kantonsspital-munsterlingen-91eff4",
-        "de": "dipl-pflegefachmann-frau-hf-fh-stgag-ch",
-        "fr": "dipl-soins-infirmiers-professionnels-hf-fh-spital-thurgau-stgag-kantonsspital-munsterlingen-91eff4"
-      },
-      "company": "Spital Thurgau (STGAG)",
-      "companyKey": "spital-thurgau",
-      "companyDomain": "stgag.ch",
-      "title": "Dipl. Pflegefachmann/-frau HF / FH",
-      "titleByLocale": {
-        "it": "Infermiere/a diplomato/a SSS / SUPSI",
-        "en": "Graduate Nurse HF/FH",
-        "de": "Dipl. Pflegefachmann/-frau HF / FH",
-        "fr": "Infirmier/infirmière diplômé(e) HES / ES"
-      },
-      "description": "Suchst du ein Arbeitsumfeld, dass dir ermöglicht 4 bis 6 Stunden am Tag arbeiten zu können? Dein Familienleben lässt sich gut kombinieren mit Halbtageseinsätzen?\n\nWir suchen nach Vereinbarung eine/n\n\nDipl. Pflegefachmann/-frau HF / FH\n\n30-60%\n\nWünschst du dir eine sinnhafte Arbeit mit Möglichkeit zur beruflichen und menschlichen Entfaltung? Bei uns wirst du fündig! Ausserdem wird dein Beitrag nicht nur zum Unternehmenserfolg beisteuern, sondern auch einen positiven Einfluss auf die Aussenwelt haben.\n\nDu übernimmst\n• die Ausführung einer professionellen Pflege und Betreuung unserer Patienten/-innen und deren Angehörigen\n• Verantwortung für den Pflegeprozess eines Patienten vom Eintritt bis zum Austritt im Sinne der Bezugspflege\n• Ziel- und lösungsorientiertes Arbeiten im interdisziplinären Behandlungsteam\n• Anleitung und Begleitung von Lernenden und neuen Mitarbeitern\n\nDu bringst mit\n• Abgeschlossene Berufsausbildung als Pflegefachperson HF / FH\n• Idealerweise mehrjährige praktische Erfahrung in der Pflege in einem chirurgischen und/oder orthopädischen Fachbereich\n• Erfahrung in einem Schweizer Akutspital\n• Kreativität, Initiative und Belastbarkeit\n• Freude an der interdisziplinären Arbeit im Team\n• Lösungsorientiertes, vernetztes Denken sowie hohes Verantwortungsbewusstsein\n\nDas Kantonsspital Münsterlingen stellt sich vor\n\nDie Kantonsspitäler Frauenfeld & Münsterlingen gehören zur Spital Thurgau AG, einer Tochtergesellschaft der thurmed Gruppe.\nUnsere Akutspitäler versorgen jährlich rund 32'000 stationäre Patientinnen und Patienten und bieten ein umfassendes Leistungsangebot in einer hochwertigen Infrastruktur.\nDie Spital Thurgau ist eine der grössten und erfolgreichsten Spitalgruppen der Schweiz und zählt rund 4'100 Mitarbeitende an verschiedensten Unternehmensstandorten.\nWir bieten attraktive Arbeitsumgebungen, interdisziplinäre Zusammenarbeit und gezielte Entwicklungsmöglichkeiten. Werden auch Sie Teil unserer Erfolgsgeschichte!\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Kantonsspital Münsterlingen\n• Abteilung: Pflege (inkl. Hebamme)\n• Bereich: Kantonsspital Münsterlingen\n• Pensum: Teilzeit, Vollzeit möglich\n• Anstellungsverhältnis: Unbefristet",
-      "descriptionByLocale": {
-        "it": "Descrizione\nSei alla ricerca di un ambiente di lavoro che ti consenta di lavorare da 4 a 6 ore al giorno? La tua vita familiare si concilia bene con turni di mezza giornata?\n\nCerchiamo, su appuntamento, un/una\n\nInfermiere/a diplomato/a SSS / SUPSI\n\n30-60%\n\nDesideri un lavoro significativo con la possibilità di crescere professionalmente e umanamente? Da noi la troverai! Inoltre, il tuo contributo non solo concorrerrà al successo dell'azienda, ma avrà anche un impatto positivo sul mondo esterno.\n\nDoveri\n- l'erogazione di assistenza e cura professionali ai nostri pazienti e ai loro familiari\n- Responsabilità del processo assistenziale di un paziente dal ricovero alla dimissione nell'ambito dell'assistenza primaria\n- Lavoro orientato agli obiettivi e alle soluzioni all'interno del team di trattamento interdisciplinare\n- Formazione e accompagnamento di apprendisti e nuovi collaboratori\n\nRequisiti\n- Formazione professionale conclusa come infermiere/a diplomato/a SSI / SUPSI\n- Idealmente, diversi anni di esperienza pratica nell'assistenza infermieristica in un reparto di chirurgia e/o ortopedia\n- Esperienza in un ospedale svizzero per pazienti acuti\n- Creatività, spirito di iniziativa e resilienza\n- Disponibilità a lavorare in gruppo\n- Approccio orientato alle soluzioni, pensiero sistemico e spiccato senso di responsabilità\n\nOffriamo\nPresentazione dell'Ospedale cantonale di Münsterlingen\n\nGli Ospedali cantonali di Frauenfeld e Münsterlingen fanno parte di Spital Thurgau AG, una società affiliata del Gruppo thurmed.\nI nostri ospedali di cure acute assistono ogni anno circa 32'000 pazienti ricoverati e offrono una gamma completa di servizi in un'infrastruttura di alta qualità.\nSpital Thurgau è uno dei gruppi ospedalieri più grandi e di maggior successo della Svizzera e conta circa 4.100 dipendenti in diverse sedi aziendali.\nOffriamo ambienti di lavoro stimolanti, collaborazione interdisciplinare e opportunità di sviluppo mirate. Entra anche tu a far parte della nostra storia di successo!\n\nContatto\n- Preferiamo le candidature dirette; si prega gli intermediari di lavoro di astenersi dal contattarci.\n- Standort: Kantonsspital Münsterlingen\n- Reparto: Assistenza infermieristica (incl. ostetricia)\n- Area: Ospedale cantonale di Münsterlingen\n- Percentuale di occupazione: part-time, possibilità di full-time\n- Rapporto di lavoro: a tempo indeterminato",
-        "en": "Description\nAre you looking for a working environment that allows you to work 4 to 6 hours a day? Your family life can be combined well with half-day assignments?\n\nWe are looking for an agreement\n\nGraduate Nurse HF/FH\n\n30-60%\n\nWould you like to have a sinister work with the possibility of professional and human development? With us you will find something! In addition, your contribution will not only contribute to the company's success, but also have a positive influence on the outside world.\n\nTasks\n- the execution of professional care and care for our patients and their relatives\n- Responsibility for the care process of a patient from the beginning to the exit in the sense of reference care\n- Target- and solution-oriented work in the interdisciplinary treatment team\n- Guidance and support for learners and new employees\n\nRequirements\n- Completed vocational training as a nursing specialist HF / FH\n- Ideally, several years of practical experience in the care in a surgical and/or orthopedic department\n- Experience in a Swiss acute hospital\n- Creativity, initiative and resilience\n- Joy of the interdisciplinary work in the team\n- Solution-oriented, networked thinking and high awareness of responsibility\n\nWe offer\nThe Münsterlingen Cantonal Hospital introduces itself\n\nThe cantonal hospitals Frauenfeld & Münsterlingen belong to the Spital Thurgau AG, a subsidiary of thurmed Group.\nOur acute hospitals provide approximately 32,000 inpatients per year and offer a comprehensive range of services in a high-quality infrastructure.\nThe Spital Thurgau is one of the largest and most successful hospital groups in Switzerland and has around 4,100 employees at various corporate locations.\nWe offer attractive working environments, interdisciplinary cooperation and targeted development opportunities. Become part of our success story!\n\nContact\n- We prefer direct applications, job intermediaries please refrain from contacting us.\n- Standort: Kantonsspital Münsterlingen\n- Department: Care (incl. midwife)\n- Area: Münsterlingen Cantonal Hospital\n- Penalty: part-time, full-time possible\n- Employment relationship: Permanent",
-        "de": "Suchst du ein Arbeitsumfeld, dass dir ermöglicht 4 bis 6 Stunden am Tag arbeiten zu können? Dein Familienleben lässt sich gut kombinieren mit Halbtageseinsätzen?\n\nWir suchen nach Vereinbarung eine/n\n\nDipl. Pflegefachmann/-frau HF / FH\n\n30-60%\n\nWünschst du dir eine sinnhafte Arbeit mit Möglichkeit zur beruflichen und menschlichen Entfaltung? Bei uns wirst du fündig! Ausserdem wird dein Beitrag nicht nur zum Unternehmenserfolg beisteuern, sondern auch einen positiven Einfluss auf die Aussenwelt haben.\n\nDu übernimmst\n• die Ausführung einer professionellen Pflege und Betreuung unserer Patienten/-innen und deren Angehörigen\n• Verantwortung für den Pflegeprozess eines Patienten vom Eintritt bis zum Austritt im Sinne der Bezugspflege\n• Ziel- und lösungsorientiertes Arbeiten im interdisziplinären Behandlungsteam\n• Anleitung und Begleitung von Lernenden und neuen Mitarbeitern\n\nDu bringst mit\n• Abgeschlossene Berufsausbildung als Pflegefachperson HF / FH\n• Idealerweise mehrjährige praktische Erfahrung in der Pflege in einem chirurgischen und/oder orthopädischen Fachbereich\n• Erfahrung in einem Schweizer Akutspital\n• Kreativität, Initiative und Belastbarkeit\n• Freude an der interdisziplinären Arbeit im Team\n• Lösungsorientiertes, vernetztes Denken sowie hohes Verantwortungsbewusstsein\n\nDas Kantonsspital Münsterlingen stellt sich vor\n\nDie Kantonsspitäler Frauenfeld & Münsterlingen gehören zur Spital Thurgau AG, einer Tochtergesellschaft der thurmed Gruppe.\nUnsere Akutspitäler versorgen jährlich rund 32'000 stationäre Patientinnen und Patienten und bieten ein umfassendes Leistungsangebot in einer hochwertigen Infrastruktur.\nDie Spital Thurgau ist eine der grössten und erfolgreichsten Spitalgruppen der Schweiz und zählt rund 4'100 Mitarbeitende an verschiedensten Unternehmensstandorten.\nWir bieten attraktive Arbeitsumgebungen, interdisziplinäre Zusammenarbeit und gezielte Entwicklungsmöglichkeiten. Werden auch Sie Teil unserer Erfolgsgeschichte!\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Kantonsspital Münsterlingen\n• Abteilung: Pflege (inkl. Hebamme)\n• Bereich: Kantonsspital Münsterlingen\n• Pensum: Teilzeit, Vollzeit möglich\n• Anstellungsverhältnis: Unbefristet",
-        "fr": "Désignation des marchandises\nVous recherchez un environnement de travail qui vous permet de travailler 4 à 6 heures par jour? Votre vie familiale peut être bien combinée avec des affectations d'une demi-journée?\n\nNous cherchons un accord\n\nInfirmier/infirmière diplômé(e) HES / ES\n\n30-60%\n\nVous souhaitez avoir un travail sinistre avec la possibilité de développement professionnel et humain? Avec nous vous trouverez quelque chose! En outre, votre contribution ne contribuera pas seulement au succès de l'entreprise, mais aura également une influence positive sur le monde extérieur.\n\nTâches\n- l'exécution des soins et soins professionnels pour nos patients et leurs proches\n- Responsabilité du processus de soins d'un patient du début à la sortie au sens des soins de référence\n- Travail ciblé et axé sur la solution dans l'équipe de traitement interdisciplinaire\n- Orientation et soutien pour les apprenants et les nouveaux employés\n\nBesoins\n- Formation professionnelle terminée en tant que spécialiste des soins infirmiers HF / FH\n- Idéalement, plusieurs années d'expérience pratique dans les soins dans un service chirurgical et/ou orthopédique\n- Expérience dans un hôpital suisse aigu\n- Créativité, initiative et résilience\n- Joy du travail interdisciplinaire dans l'équipe\n- Une réflexion axée sur la solution, en réseau et une grande sensibilisation aux responsabilités\n\nNous offrons\nL'Hôpital cantonal de Münsterlingen se présente\n\nLes hôpitaux cantonaux Frauenfeld & Münsterlingen appartiennent à Spital Thurgau AG, filiale du groupe thurmed.\nNos hôpitaux actifs offrent environ 32 000 patients hospitalisés par an et offrent une gamme complète de services dans une infrastructure de haute qualité.\nLe Spital Thurgau est l'un des groupes hospitaliers les plus importants et les plus réussis en Suisse et compte environ 4 100 employés dans divers lieux d'affaires.\nNous offrons des environnements de travail attrayants, une coopération interdisciplinaire et des opportunités de développement ciblées.\n\nPersonne à contacter\n- Nous préférons les candidatures directes, les intermédiaires d'emploi s'il vous plaît ne pas nous contacter.\n- Standort: Kantonsspital Münsterlingen\n- Département: Soins (y compris sage-femme)\n- Région : Hôpital cantonal de Münsterlingen\n- Peine: à temps partiel, à temps plein possible\n- Relation de travail: Permanent"
-      },
-      "location": "Kantonsspital Münsterlingen",
-      "canton": "TG",
-      "url": "https://rekrutierung.stgag.ch/Vacancies/2794/Description/1?lang=ger",
-      "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:19:07.947Z",
-      "addressLocality": "Kantonsspital Münsterlingen",
-      "addressRegion": "TG",
-      "postalCode": "8596",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-23",
-      "postedDate": "2026-09-23",
-      "postingDateSource": "reported",
-      "applyUrl": "https://rekrutierung.stgag.ch/Vacancies/2794/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Pflege (inkl. Hebamme)",
-      "contractDuration": "permanent",
-      "previousSlugs": [
-        "dipl-pflegefachmann-frau-hf-fh-stgag-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachmann-frau-hf-fh-stgag-ch"
-        ]
-      },
-      "firstSeenAt": "2026-07-02T22:38:11.533Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Kantonsspital Münsterlingen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T22:19:07.947Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6893,85 +6774,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "spital-thurgau-7881c7b4305e",
-      "slug": "dipl-pflegefachmann-frau-hf-fh-ambulatorium-onkologie-spital-thurgau-stgag-kantonsspital-munsterlingen",
-      "slugByLocale": {
-        "it": "dipl-pflegefachmann-frau-hf-fh-ambulatorium-onkologie-spital-thurgau-stgag-kantonsspital-munsterlingen",
-        "en": "registered-nurse-hf-fh-oncology-outpatient-clinic-spital-thurgau-stgag-kantonsspital-munsterlingen",
-        "de": "dipl-pflegefachmann-frau-hf-fh-ambulatorium-onkologie-stgag-ch",
-        "fr": "infirmier-iere-diplome-e-es-hes-unite-ambulatoire-d-oncologie-spital-thurgau-stgag-kantonsspital-munsterlingen"
-      },
-      "company": "Spital Thurgau (STGAG)",
-      "companyKey": "spital-thurgau",
-      "companyDomain": "stgag.ch",
-      "title": "Dipl. Pflegefachmann/-frau HF/FH Ambulatorium Onkologie",
-      "titleByLocale": {
-        "it": "Infermiere/Infermiere HF/FH Ambulatorio di Oncologia",
-        "en": "Registered Nurse HF/FH Oncology Outpatient Clinic",
-        "de": "Dipl. Pflegefachmann/-frau HF/FH Ambulatorium Onkologie",
-        "fr": "Infirmier/Infirmière HF/FH Ambulatoire d'Oncologie"
-      },
-      "description": "In den beiden Onkologischen Ambulatorien an den Standorten Münsterlingen und Frauenfeld finden jährlich 27'000 Konsultationen von Patient/-innen mit einer Tumorerkrankung statt. Die beiden Ambulatorien sind Bestandteil des nach der Deutschen Krebsgesellschaft (DKG) zertifizierten Tumorzentrums Thurgau.\n\nZur Ergänzung der Teams der beiden Standorte suchen wir nach Vereinbarung eine/-n\n\nDipl. Pflegefachmann/-frau HF/FH Ambulatorium Onkologie\n\n60-100%\n\nInnerhalb unserer Klinik schätzen wir das Miteinander auf Augenhöhe und den persönlichen Kontakt im interprofessionellen Behandlungsteam. Wir bieten dir eine abwechslungsreiche und spannende Aufgabe, in der du dein pflegerisches Fachwissen und deine Erfahrungen in der Begleitung von onkologischen Patienten/-innen aktiv umsetzten kannst.\n\nDu darfst dich auf ein erfahrenes Führungsteam, die enge fachliche Begleitung durch Fachexperten/-innen sowie eine gezielte, deinen Bedürfnissen entsprechende Einführung freuen. Nach fundierter Einarbeitung an einem der beiden Standorte erfolgt nach Absprache ein Einsatz an beiden Standorten.\n\nDu übernimmst\n• Betreuung und Begleitung von ambulanten onkologischen und/oder hämatoonkologische Patienten/-innen mit medikamentöser Tumortherapie\n• Verabreichung von antitumoralen Therapien nach geltenden Qualitätsstandards und Richtlinien\n• Überwachung des Therapieverlaufs und frühzeitiges Erkennen sowie Einleiten von Massnahmen bei Nebenwirkungen oder Komplikationen\n• Begleitung und Unterstützung von Patienten/-innen und Angehörige bei der Bewältigung der vielfältigen Symptome und Auswirkungen ihrer Erkrankung bzw. deren Therapie\n• Durchführung von pflegerischen Assessments zur Symptomkontrolle\n• Patientenedukation und Beratung zur Therapie und Nebenwirkungsmanagement\n• Selbstständige Planung, Durchführung und Evaluation der Pflege im Rahmen des Pflegeprozesses\n\nDu bringst mit\n• Diplom als Dipl. Pflegefachmann/-frau HF/FH mit mehrjähriger Berufserfahrung in der Onkologie\n• Idealerweise eine fachvertiefende Weiterbildung in onkologischer Fachpflege (NDS Onkologie, CAS in Onkologischer Pflege oder äquivalent)\n• Fundierte Kenntnisse in der Verabreichung und Überwachung von antitumoraler Therapien sowie supportiver Behandlungen\n• Hohe Fach- und Sozialkompetenzen im Umgang mit onkologischen Patienten/-innen und deren Angehörigen\n• Ausgeprägtes Verantwortungsbewusstsein, Professionalität, Flexibilität und Selbständigkeit, um sich auf rasch verändernde Situationen einzulassen\n• Prozess- und lösungsorientiertes Denken und verantwortungsbewusstes Handeln für ein engagiertes, eingespieltes Behandlungsteam\n\nDas Kantonsspital Münsterlingen stellt sich vor\n\nDie Kantonsspitäler Frauenfeld & Münsterlingen gehören zur Spital Thurgau AG, einer Tochtergesellschaft der thurmed Gruppe.\nUnsere Akutspitäler versorgen jährlich rund 32'000 stationäre Patientinnen und Patienten und bieten ein umfassendes Leistungsangebot in einer hochwertigen Infrastruktur.\nDie Spital Thurgau ist eine der grössten und erfolgreichsten Spitalgruppen der Schweiz und zählt rund 4'100 Mitarbeitende an verschiedensten Unternehmensstandorten.\nWir bieten attraktive Arbeitsumgebungen, interdisziplinäre Zusammenarbeit und gezielte Entwicklungsmöglichkeiten. Werden auch Sie Teil unserer Erfolgsgeschichte!\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Kantonsspital Münsterlingen\n• Abteilung: Pflege (inkl. Hebamme)\n• Bereich: Kantonsspital Münsterlingen\n• Pensum: Vollzeit, Teilzeit möglich\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.12.2026",
-      "descriptionByLocale": {
-        "it": "Nei due ambulatori oncologici delle sedi di Münsterlingen e Frauenfeld si svolgono ogni anno 27'000 visite a pazienti affetti da tumore. I due ambulatori fanno parte del Centro Oncologico di Turgovia, certificato dalla Società tedesca di oncologia (DKG).\n\nPer integrare i team delle due sedi, cerchiamo, previo accordo, un/una\n\nDipl. Pflegefachmann/-frau HF/FH A bululatorium Oncologia\n\n60-100%\n\nAll'interno della nostra clinica apprezziamo la collaborazione su un piano di parità e il contatto personale nel team di cura interprofessionale. Ti offriamo un incarico vario e stimolante, in cui potrai mettere attivamente in pratica le tue competenze infermieristiche e la tua esperienza nell'assistenza ai pazienti oncologici.\n\nPotrai contare su un team dirigenziale esperto, su un'assistenza professionale attenta da parte di esperti del settore e su un inserimento mirato e adeguato alle tue esigenze. Dopo un'accurata formazione in una delle due sedi, seguirà, previo accordo, un impiego in entrambe le sedi.\n\nTu ti occupi di\n• Assistenza e accompagnamento di pazienti oncologici e/o emato-oncologici ambulatoriali sottoposti a terapia antitumorale farmacologica\n• Somministrazione di terapie antitumorali secondo gli standard di qualità e le linee guida vigenti\n• Monitoraggio dell'andamento della terapia e individuazione precoce, nonché adozione di misure in caso di effetti collaterali o complicazioni\n• Accompagnamento e sostegno ai pazienti e ai loro familiari nella gestione dei molteplici sintomi e degli effetti della loro malattia o della relativa terapia\n• Esecuzione di valutazioni infermieristiche per il controllo dei sintomi\n• Educazione del paziente e consulenza sulla terapia e sulla gestione degli effetti collaterali\n• Pianificazione, attuazione e valutazione autonome dell'assistenza nell'ambito del processo assistenziale\n\nCosa porti con te\n• Diploma di infermiere/infermiera diplomato/a SSS/SUPSI con diversi anni di esperienza professionale in oncologia\n• Idealmente, una formazione specialistica avanzata in assistenza infermieristica oncologica (NDS Oncologia, CAS in Assistenza infermieristica oncologica o equivalente)\n• Conoscenze approfondite della somministrazione e del monitoraggio delle terapie antitumorali e dei trattamenti di supporto\n• Elevate competenze professionali e relazionali nel rapporto con i pazienti oncologici e i loro familiari\n• Forte senso di responsabilità, professionalità, flessibilità e autonomia per affrontare situazioni in rapida evoluzione\n• Pensiero orientato ai processi e alle soluzioni e azione responsabile per un team di trattamento impegnato e ben affiatato\n\nL'Ospedale cantonale di Münsterlingen si presenta\n\nGli Ospedali cantonali di Frauenfeld e Münsterlingen fanno parte di Spital Thurgau AG, una società controllata del Gruppo thurmed.\nI nostri ospedali di cure acute assistono ogni anno circa 32'000 pazienti ricoverati e offrono una gamma completa di servizi in un'infrastruttura di alta qualità.\nSpital Thurgau è uno dei gruppi ospedalieri più grandi e di maggior successo della Svizzera e conta circa 4.100 dipendenti in diverse sedi aziendali.\nOffriamo ambienti di lavoro stimolanti, collaborazione interdisciplinare e opportunità di sviluppo mirate. Entra anche tu a far parte della nostra storia di successo!\n\nPreferiamo le candidature dirette; si prega gli intermediari di lavoro di astenersi dal contattarci.\n\n• Standort: Kantonsspital Münsterlingen\n• Reparto: assistenza infermieristica (incl. ostetricia)\n• Area: Ospedale cantonale di Münsterlingen\n• Percentuale di occupazione: tempo pieno, possibilità di tempo parziale\n• Rapporto di lavoro: a tempo indeterminato\n• Data di assunzione: 01/12/2026",
-        "en": "The two oncological ambulatory units at the Münsterlingen and Frauenfeld sites are responsible for 27,000 consultations with patients with a tumour disease each year. Both ambulatory units are part of the Tumor Center, which is certified by the German Cancer Society (DKG).\n\nTo complement the teams of the two locations, we are looking for an agreement to\n\nDipl. Pflegefachmann/-frau HF/FH Ambululatorium Oncology\n\n60-100%\n\nWithin our clinic, we value the interaction at eye level and the personal contact in the interprofessional treatment team. We offer you a varied and exciting task in which you can actively implement your nursing expertise and experience in the accompaniment of oncological patients.\n\nYou can look forward to an experienced management team, close professional support by experts as well as a targeted introduction corresponding to your needs. After a thorough training at one of the two locations, an assignment is carried out at both locations after consultation.\n\nYou take over\n• Care and support of outpatient oncological and/or haematooncological patients with drug-related tumour therapy\n• Administration of antitumoural therapies according to applicable quality standards and guidelines\n• Monitoring of the course of therapy and early detection and initiation of measures for adverse reactions or complications\n• Support and support of patients and relatives in coping with the various symptoms and effects of their disease or their therapy\n• Conduct of cosmetic and symptom control of the patients\n• Patient treatment and advice on therapy and side effects management\n• Self-employed planning, implementation and evaluation of care in the context of the care process\n\nYou bring with you\n• Diploma as a graduate nursing specialist HF/FH with several years of professional experience in oncology\n• Ideally, a professional in-depth training in oncological care (NDS oncology, CAS in oncological care or equivalent)\n• A well-founded knowledge of the administration and monitoring of anti-tumoural therapies and of the treatment of the baby's skin\n• High technical and social competences in the handling of oncological patients and their relatives\n• A high level of responsibility, professionalism, flexibility and independence to engage in rapidly changing situations\n• Process and solution-oriented thinking and responsible action for a committed, well-established treatment team\n\nThe Münsterlingen Cantonal Hospital introduces itself\n\nThe cantonal hospitals Frauenfeld & Münsterlingen belong to the Spital Thurgau AG, a subsidiary of thurmed Group.\nOur acute hospitals provide approximately 32,000 inpatients per year and offer a comprehensive range of services in a high-quality infrastructure.\nThe Spital Thurgau is one of the largest and most successful hospital groups in Switzerland and has around 4,100 employees at various corporate locations.\nWe offer attractive working environments, interdisciplinary cooperation and targeted development opportunities. Become part of our success story!\n\nWe prefer direct applications, job intermediaries please refrain from contacting us.\n\n• Standort: Kantonsspital Münsterlingen\n• Department: Care (incl. midwife)\n• Area: Münsterlingen Cantonal Hospital\n• Penalty: full time, part time possible\n• Employment relationship: Permanent\n• Date of entry: 01.12.2026",
-        "de": "In den beiden Onkologischen Ambulatorien an den Standorten Münsterlingen und Frauenfeld finden jährlich 27'000 Konsultationen von Patient/-innen mit einer Tumorerkrankung statt. Die beiden Ambulatorien sind Bestandteil des nach der Deutschen Krebsgesellschaft (DKG) zertifizierten Tumorzentrums Thurgau.\n\nZur Ergänzung der Teams der beiden Standorte suchen wir nach Vereinbarung eine/-n\n\nDipl. Pflegefachmann/-frau HF/FH Ambulatorium Onkologie\n\n60-100%\n\nInnerhalb unserer Klinik schätzen wir das Miteinander auf Augenhöhe und den persönlichen Kontakt im interprofessionellen Behandlungsteam. Wir bieten dir eine abwechslungsreiche und spannende Aufgabe, in der du dein pflegerisches Fachwissen und deine Erfahrungen in der Begleitung von onkologischen Patienten/-innen aktiv umsetzten kannst.\n\nDu darfst dich auf ein erfahrenes Führungsteam, die enge fachliche Begleitung durch Fachexperten/-innen sowie eine gezielte, deinen Bedürfnissen entsprechende Einführung freuen. Nach fundierter Einarbeitung an einem der beiden Standorte erfolgt nach Absprache ein Einsatz an beiden Standorten.\n\nDu übernimmst\n• Betreuung und Begleitung von ambulanten onkologischen und/oder hämatoonkologische Patienten/-innen mit medikamentöser Tumortherapie\n• Verabreichung von antitumoralen Therapien nach geltenden Qualitätsstandards und Richtlinien\n• Überwachung des Therapieverlaufs und frühzeitiges Erkennen sowie Einleiten von Massnahmen bei Nebenwirkungen oder Komplikationen\n• Begleitung und Unterstützung von Patienten/-innen und Angehörige bei der Bewältigung der vielfältigen Symptome und Auswirkungen ihrer Erkrankung bzw. deren Therapie\n• Durchführung von pflegerischen Assessments zur Symptomkontrolle\n• Patientenedukation und Beratung zur Therapie und Nebenwirkungsmanagement\n• Selbstständige Planung, Durchführung und Evaluation der Pflege im Rahmen des Pflegeprozesses\n\nDu bringst mit\n• Diplom als Dipl. Pflegefachmann/-frau HF/FH mit mehrjähriger Berufserfahrung in der Onkologie\n• Idealerweise eine fachvertiefende Weiterbildung in onkologischer Fachpflege (NDS Onkologie, CAS in Onkologischer Pflege oder äquivalent)\n• Fundierte Kenntnisse in der Verabreichung und Überwachung von antitumoraler Therapien sowie supportiver Behandlungen\n• Hohe Fach- und Sozialkompetenzen im Umgang mit onkologischen Patienten/-innen und deren Angehörigen\n• Ausgeprägtes Verantwortungsbewusstsein, Professionalität, Flexibilität und Selbständigkeit, um sich auf rasch verändernde Situationen einzulassen\n• Prozess- und lösungsorientiertes Denken und verantwortungsbewusstes Handeln für ein engagiertes, eingespieltes Behandlungsteam\n\nDas Kantonsspital Münsterlingen stellt sich vor\n\nDie Kantonsspitäler Frauenfeld & Münsterlingen gehören zur Spital Thurgau AG, einer Tochtergesellschaft der thurmed Gruppe.\nUnsere Akutspitäler versorgen jährlich rund 32'000 stationäre Patientinnen und Patienten und bieten ein umfassendes Leistungsangebot in einer hochwertigen Infrastruktur.\nDie Spital Thurgau ist eine der grössten und erfolgreichsten Spitalgruppen der Schweiz und zählt rund 4'100 Mitarbeitende an verschiedensten Unternehmensstandorten.\nWir bieten attraktive Arbeitsumgebungen, interdisziplinäre Zusammenarbeit und gezielte Entwicklungsmöglichkeiten. Werden auch Sie Teil unserer Erfolgsgeschichte!\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Kantonsspital Münsterlingen\n• Abteilung: Pflege (inkl. Hebamme)\n• Bereich: Kantonsspital Münsterlingen\n• Pensum: Vollzeit, Teilzeit möglich\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.12.2026",
-        "fr": "Les deux unités d'ambulance oncologique des sites de Münsterlingen et de Frauenfeld sont responsables de 27 000 consultations auprès de patients atteints d'une maladie tumorale chaque année. Les deux unités d'ambulance font partie du Centre Tumoral, certifié par la Société allemande du cancer (DKG).\n\nPour compléter les équipes des deux sites, nous cherchons un accord pour\n\nDipl. Pflegefachmann/-frau HF/FH Ambulululateur Oncologie\n\n60-100%\n\nAu sein de notre clinique, nous apprécions l'interaction au niveau des yeux et le contact personnel dans l'équipe de traitement interprofessionnel. Nous vous offrons une tâche variée et passionnante dans laquelle vous pouvez mettre en œuvre activement votre expertise et votre expérience en soins infirmiers dans l'accompaniment des patients oncologiques.\n\nVous pouvez vous attendre à une équipe de gestion expérimentée, un soutien professionnel étroit par des experts ainsi qu'une introduction ciblée correspondant à vos besoins. Après une formation approfondie dans l'un des deux lieux, une affectation est effectuée aux deux lieux après consultation.\n\nTu prends le relais\n• Soins et soutien des patients externes atteints de tumeurs liées au médicament\n• Administration de thérapies antitumorales selon les normes et les lignes directrices de qualité applicables\n• Suivi du déroulement du traitement et détection précoce et mise en place de mesures pour les effets indésirables ou les complications\n• Soutien et soutien des patients et des membres de leur famille pour faire face aux divers symptômes et effets de leur maladie ou de leur traitement\n• Conduite du contrôle cosmétique et des symptômes des patients\n• Traitement et conseils pour le patient sur la thérapie et la gestion des effets secondaires\n• Planification, mise en œuvre et évaluation des soins dans le cadre du processus de prise en charge des travailleurs indépendants\n\nTu amènes avec toi\n• Diplôme de spécialiste en sciences infirmières diplômé HF/FH avec plusieurs années d'expérience professionnelle en oncologie\n• Idéalement, une formation professionnelle approfondie en soins oncologiques (oncologie des PDN, soins oncologiques des SAE ou équivalent)\n• Connaissances bien fondées de l'administration et du suivi des traitements antitumoraux et du traitement de la peau du bébé\n• Hautes compétences techniques et sociales dans le traitement des patients oncologiques et de leurs proches\n• Un haut niveau de responsabilité, de professionnalisme, de flexibilité et d'indépendance pour s'engager dans des situations en évolution rapide\n• Une réflexion axée sur les processus et les solutions et une action responsable pour une équipe de traitement engagée et bien établie\n\nL'Hôpital cantonal de Münsterlingen se présente\n\nLes hôpitaux cantonaux Frauenfeld & Münsterlingen appartiennent à Spital Thurgau AG, filiale du groupe thurmed.\nNos hôpitaux actifs offrent environ 32 000 patients hospitalisés par an et offrent une gamme complète de services dans une infrastructure de haute qualité.\nLe Spital Thurgau est l'un des groupes hospitaliers les plus importants et les plus réussis en Suisse et compte environ 4 100 employés dans divers lieux d'affaires.\nNous offrons des environnements de travail attrayants, une coopération interdisciplinaire et des opportunités de développement ciblées.\n\nNous préférons les candidatures directes, les intermédiaires d'emploi s'il vous plaît ne pas nous contacter.\n\n• Standort: Kantonsspital Münsterlingen\n• Département: Soins (y compris sage-femme)\n• Région : Hôpital cantonal de Münsterlingen\n• Peine: temps plein, temps partiel possible\n• Relation de travail: Permanent\n• Date d'entrée: 01.12.2026"
-      },
-      "location": "Kantonsspital Münsterlingen",
-      "canton": "TG",
-      "url": "https://rekrutierung.stgag.ch/Vacancies/3829/Description/1?lang=ger",
-      "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:19:02.059Z",
-      "addressLocality": "Kantonsspital Münsterlingen",
-      "addressRegion": "TG",
-      "postalCode": "8596",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-12",
-      "postedDate": "2026-10-12",
-      "postingDateSource": "reported",
-      "applyUrl": "https://rekrutierung.stgag.ch/Vacancies/3829/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Pflege (inkl. Hebamme)",
-      "contractDuration": "permanent",
-      "previousSlugs": [
-        "dipl-pflegefachmann-frau-hf-fh-ambulatorium-onkologie-stgag-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachmann-frau-hf-fh-ambulatorium-onkologie-stgag-ch"
-        ]
-      },
-      "firstSeenAt": "2026-05-17T11:05:42.133Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Kantonsspital Münsterlingen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T22:19:02.059Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "spital-thurgau-ddc36d33f53d",
       "slug": "medico-senior-superior-psichiatric-day-clinic-romanshorn-spital-thurgau-stgag-romanshorn",
       "slugByLocale": {
@@ -7603,7 +7405,22 @@
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:18:57.189Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-spital-thurgau-stgag-munsterlingen": "TG",
+          "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch": "TG"
+        },
+        "en": {
+          "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-spital-thurgau-stgag-munsterlingen": "TG"
+        },
+        "de": {
+          "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch": "TG"
+        },
+        "fr": {
+          "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-spital-thurgau-stgag-munsterlingen": "TG"
+        }
+      }
     },
     {
       "id": "spital-thurgau-ed5eec8724db",
@@ -9972,85 +9789,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "spital-thurgau-c22e229f70f1",
-      "slug": "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-spital-thurgau-stgag-munsterlingen",
-      "slugByLocale": {
-        "it": "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-spital-thurgau-stgag-munsterlingen",
-        "en": "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-spital-thurgau-stgag-munsterlingen",
-        "de": "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch",
-        "fr": "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-spital-thurgau-stgag-munsterlingen"
-      },
-      "company": "Spital Thurgau (STGAG)",
-      "companyKey": "spital-thurgau",
-      "companyDomain": "stgag.ch",
-      "title": "Dipl. Pflegefachmann/-frau (HF/FH) Drogenentzug & Therapie",
-      "titleByLocale": {
-        "it": "Infermiere/a diplomato/a (SSS/SUP) per la disintossicazione e la terapia delle dipendenze",
-        "en": "Dipl. Registered Nurse (HF/FH) Drug Withdrawal & Therapy",
-        "de": "Dipl. Pflegefachmann/-frau (HF/FH) Drogenentzug & Therapie",
-        "fr": "Infirmier·ère diplômé·e (ES/HES) en sevrage des drogues et thérapie"
-      },
-      "description": "Hast du Lust mit Menschen zu arbeiten, die etwas an ihrer Lebenssituation ändern wollen? Siehst du den Menschen und nicht die Diagnose?\n\nWir suchen per 1. Januar 2027 oder nach Vereinbarung eine/n\n\nDipl. Pflegefachmann/-frau (HF/FH) Drogenentzug & Therapie\n\n40-60%\n\nAuf der Station für Drogenentzug und Therapie S2 wird seit Jahren Innovation und moderne Suchtmedizin gelebt und gefördert. Wir schaffen ein Klima in dem sich die Betroffenen wohlfühlen, offen mit ihrer Suchterkrankung umgehen und die ersten Schritte in die Genesung machen dürfen. Wir arbeiten nach dem Münsterlinger Modell der Suchtbehandlung MM-S.\n\nDu übernimmst\n• Professionelle Betreuung unserer Patienten/-innen ggf. als Bezugsperson im Pflegeprozess von Ein- bis Austritt in einem multiprofessionellen Team\n• Gestaltung einer milieutherapeutischen Umgebung mit dem Schwerpunkt Beziehungsgestaltung\n• Enge, hierarchieflache und interprofessionelle Zusammenarbeit im Kern- und Behandlungsteam\n• Mitgestalten von psychoedukativen Gruppen\n• Mitarbeit am und Mitgestaltung des Therapiekonzeptes und des -angebotes\n• Unterstützung Lernende/-r in der Erreichung ihrer praktischen Ausbildungsziele\n\nDu bringst mit\n• Abgeschlossene Pflegefachausbildung (HF, PsyKP, AKP, DN ll)\n• Selbstständiges Arbeiten, hohe Verlässlichkeit\n• Empathie, Sozialkompetenzen und Belastbarkeit\n• Freude an der Arbeit in einem multiprofessionellen Team\n• Aktives Mitgestalten eines positiven Arbeitsklimas\n• Offener und partizipativer Kommunikationsstil\n• Einfühlungsvermögen im Umgang mit psychisch kranken Menschen\n• Wir sind offen für Menschen mit eigener Genesungserfahrung\n\nDie Psychiatrischen Dienste Thurgau stellen sich vor\n\nDie Psychiatrische Klinik Münsterlingen (PKM) ist zusammen mit der Ambulanten Erwachsenenpsychiatrie (AEP) für die psychiatrische und psychotherapeutische Versorgung der erwachsenen Bevölkerung im Thurgau zuständig. Mit über 280 Betten und spezialisierten Angeboten in den Schwerpunktbereichen Psychotherapie, Allgemein- und Akutpsychiatrie, Abhängigkeitserkrankungen, Alterspsychiatrie und Forensik bieten wir evidenzbasierte und qualitativ optimale Therapien für das gesamte Spektrum von psychiatrischen Erkrankungen an. Eine wertschätzende Kultur verbunden mit einer hervorragenden Aus- und Weiterbildung machen die PKM als Teil der Psychiatrischen Dienste Thurgau zu einer höchst attraktiven Arbeitgeberin.\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Psychiatrische Klinik, Münsterlingen\n• Abteilung: Pflege (inkl. Hebamme)\n• Bereich: Psychiatrische Dienste Thurgau\n• Pensum: Teilzeit, Vollzeit möglich\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.01.2027",
-      "descriptionByLocale": {
-        "it": "Vuoi lavorare con persone che vogliono cambiare qualcosa sulla loro situazione di vita? Vedi la persona e non la diagnosi?\n\nStiamo cercando uno o più entro il 1 ° gennaio 2027 o per accordo\n\nDipl. Infermieristica professionale (HF/FH) trattamento farmacologico\n\n40-60%\n\nSulla Stazione per la Deprivazione e la Terapia S2 l'innovazione e la medicina moderna della dipendenza è stata vissuta e promossa da anni. Creiamo un clima in cui le persone colpite si sentono a proprio agio, possono affrontare apertamente la loro dipendenza e prendere i primi passi verso il recupero. Lavoriamo secondo il modello Münsterlinger del trattamento di dipendenza MM-S.\n\nPrendi il tuo posto\n• Cura professionale dei nostri pazienti come caregiver nel processo di cura dall'ingresso all'uscita in un team multi-professionale\n• Progettare un ambiente milieutherapeutico con un focus sul design delle relazioni\n• Cooperazione stretta, gerarchica e interprofessionale nel team core e trattamento\n• Contribuire a gruppi psicoeducativi\n• Collaborazione e co-creazione del concetto di terapia e offerta\n• Sostenere gli studenti nel raggiungimento dei loro obiettivi pratici di formazione\n\nPorta con te\n• Formazione completa (HF, PsyKP, AKP, DN ll)\n• Lavorare in modo indipendente, alta affidabilità\n• Empatia, capacità sociali e resilienza\n• Godetevi il lavoro in un team multi-professionale\n• Partecipazione attiva alla definizione di un ambiente di lavoro positivo\n• Stile di comunicazione aperto e partecipativo\n• Empatia nel trattare le persone mentalmente malate\n• Siamo aperti alle persone con la loro esperienza di recupero\n\nI servizi psichiatrici Thurgau si presentano\n\nLa Clinica Psichiatrica Münsterlingen (PKM) insieme alla Psichiatria Adulta Estetica (AEP) è responsabile della cura psichiatrica e psicoterapeutica della popolazione adulta a Thurgau. Con oltre 280 letti e offerte specializzate nelle aree di psicoterapia, psichiatria generale e acuta, disturbi della dipendenza, psichiatria dell'età e forense, offriamo terapie basate su prove e qualitativamente ottimali per l'intero spettro di malattie psichiatrici. Una cultura apprezzativa combinata con un'eccellente istruzione e formazione rendono PKM un datore di lavoro altamente attraente come parte dei servizi psichiatrici Thurgau.\n\nPreferiamo applicazioni dirette, agenti di lavoro si prega di astenersi dal contatto.\n\n• Ubicazione: Clinica Psichiatrica, Münsterlingen\n• Dipartimento: Cura (compresa l'ostetrica)\n• Dipartimento: Servizi psichiatrici Thurgau\n• Pensum: tempo parziale, tempo pieno possibile\n• Occupazione: permanente\n• Data di entrata: 01.01.2027",
-        "en": "Do you want to work with people who want to change something about their life situation? Do you see the person and not the diagnosis?\n\nWe are looking for one or more by 1 January 2027 or by agreement\n\nDipl. Nursing professional (HF/FH) drug withdrawal & therapy\n\n40-60%\n\nOn the Station for Drug Deprivation and Therapy S2 innovation and modern addiction medicine has been lived and promoted for years. We create a climate in which those affected feel comfortable, can openly deal with their addiction and take the first steps towards recovery. We work according to the Münsterlinger model of addiction treatment MM-S.\n\nYou take over\n• Professional care of our patients as a caregiver in the care process from entry to exit in a multi-professional team\n• Designing a milieutherapeutic environment with a focus on relationship design\n• Close, hierarchical and interprofessional cooperation in the core and treatment team\n• Contributing to Psychoeducational Groups\n• Collaboration in and co-creation of the therapy concept and offer\n• Support learners in achieving their practical training objectives\n\nYou bring with you\n• Completed nursing training (HF, PsyKP, AKP, DN ll)\n• Working independently, high reliability\n• Empathy, social skills and resilience\n• Enjoy working in a multi-professional team\n• Active participation in shaping a positive working environment\n• Open and participatory communication style\n• Empathy in dealing with mentally ill people\n• We are open to people with their own recovery experience\n\nThe Psychiatric Services Thurgau introduce themselves\n\nThe Psychiatric Clinic Münsterlingen (PKM) together with the Outpatient Adult Psychiatry (AEP) is responsible for the psychiatric and psychotherapeutic care of the adult population in Thurgau. With over 280 beds and specialized offerings in the areas of psychotherapy, general and acute psychiatry, addiction disorders, age psychiatry and forensics, we offer evidence-based and qualitatively optimal therapies for the entire spectrum of psychiatric diseases. An appreciative culture combined with excellent education and training make PKM a highly attractive employer as part of the Psychiatric Services Thurgau.\n\nWe prefer direct applications, job agents please refrain from contacting.\n\n• Location: Psychiatric Clinic, Münsterlingen\n• Department: Care (including midwife)\n• Department: Psychiatric Services Thurgau\n• Pensum: Part-time, full-time possible\n• Employment: Permanent\n• Entry date: 01.01.2027",
-        "de": "Hast du Lust mit Menschen zu arbeiten, die etwas an ihrer Lebenssituation ändern wollen? Siehst du den Menschen und nicht die Diagnose?\n\nWir suchen per 1. Januar 2027 oder nach Vereinbarung eine/n\n\nDipl. Pflegefachmann/-frau (HF/FH) Drogenentzug & Therapie\n\n40-60%\n\nAuf der Station für Drogenentzug und Therapie S2 wird seit Jahren Innovation und moderne Suchtmedizin gelebt und gefördert. Wir schaffen ein Klima in dem sich die Betroffenen wohlfühlen, offen mit ihrer Suchterkrankung umgehen und die ersten Schritte in die Genesung machen dürfen. Wir arbeiten nach dem Münsterlinger Modell der Suchtbehandlung MM-S.\n\nDu übernimmst\n• Professionelle Betreuung unserer Patienten/-innen ggf. als Bezugsperson im Pflegeprozess von Ein- bis Austritt in einem multiprofessionellen Team\n• Gestaltung einer milieutherapeutischen Umgebung mit dem Schwerpunkt Beziehungsgestaltung\n• Enge, hierarchieflache und interprofessionelle Zusammenarbeit im Kern- und Behandlungsteam\n• Mitgestalten von psychoedukativen Gruppen\n• Mitarbeit am und Mitgestaltung des Therapiekonzeptes und des -angebotes\n• Unterstützung Lernende/-r in der Erreichung ihrer praktischen Ausbildungsziele\n\nDu bringst mit\n• Abgeschlossene Pflegefachausbildung (HF, PsyKP, AKP, DN ll)\n• Selbstständiges Arbeiten, hohe Verlässlichkeit\n• Empathie, Sozialkompetenzen und Belastbarkeit\n• Freude an der Arbeit in einem multiprofessionellen Team\n• Aktives Mitgestalten eines positiven Arbeitsklimas\n• Offener und partizipativer Kommunikationsstil\n• Einfühlungsvermögen im Umgang mit psychisch kranken Menschen\n• Wir sind offen für Menschen mit eigener Genesungserfahrung\n\nDie Psychiatrischen Dienste Thurgau stellen sich vor\n\nDie Psychiatrische Klinik Münsterlingen (PKM) ist zusammen mit der Ambulanten Erwachsenenpsychiatrie (AEP) für die psychiatrische und psychotherapeutische Versorgung der erwachsenen Bevölkerung im Thurgau zuständig. Mit über 280 Betten und spezialisierten Angeboten in den Schwerpunktbereichen Psychotherapie, Allgemein- und Akutpsychiatrie, Abhängigkeitserkrankungen, Alterspsychiatrie und Forensik bieten wir evidenzbasierte und qualitativ optimale Therapien für das gesamte Spektrum von psychiatrischen Erkrankungen an. Eine wertschätzende Kultur verbunden mit einer hervorragenden Aus- und Weiterbildung machen die PKM als Teil der Psychiatrischen Dienste Thurgau zu einer höchst attraktiven Arbeitgeberin.\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Psychiatrische Klinik, Münsterlingen\n• Abteilung: Pflege (inkl. Hebamme)\n• Bereich: Psychiatrische Dienste Thurgau\n• Pensum: Teilzeit, Vollzeit möglich\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.01.2027",
-        "fr": "Voulez-vous travailler avec des gens qui veulent changer quelque chose au sujet de leur situation de vie? Voyez-vous la personne et non le diagnostic ?\n\nNous sommes à la recherche d'un ou plusieurs avant le 1er janvier 2027 ou par accord\n\nDipl. Retrait et thérapie des médicaments par des professionnels de l'infirmière (HF/FH)\n\n40-60%\n\nSur la Station pour la privation de drogues et la thérapie S2 l'innovation et la médecine moderne de la toxicomanie est vécue et promue depuis des années. Nous créons un climat dans lequel les personnes touchées se sentent à l'aise, peuvent ouvertement gérer leur dépendance et prendre les premiers pas vers la guérison. Nous travaillons selon le modèle Münsterlinger de traitement de la toxicomanie MM-S.\n\nTu prends le relais\n• Soins professionnels de nos patients en tant que soignant dans le processus de soins de l'entrée à la sortie dans une équipe multiprofessionnelle\n• Concevoir un environnement milieuthérapeutique axé sur la conception de relations\n• Coopération étroite, hiérarchique et interprofessionnelle au sein de l'équipe de base et de traitement\n• Contribuer aux groupes psychoéducatifs\n• Collaboration et co-création du concept et de l'offre thérapeutiques\n• Aider les apprenants à atteindre leurs objectifs de formation pratique\n\nTu amènes avec toi\n• Formation infirmière terminée (HF, PsyKP, AKP, DN ll)\n• Travailler de manière indépendante, haute fiabilité\n• Empathie, compétences sociales et résilience\n• Profitez de travailler dans une équipe multi-professionnelle\n• Participation active à la formation d'un environnement de travail positif\n• Style de communication ouvert et participatif\n• Empathie face aux malades mentaux\n• Nous sommes ouverts aux personnes ayant leur propre expérience de récupération\n\nLes services psychiatriques Thurgau se présentent\n\nLa Clinique Psychiatrique Münsterlingen (PKM) et l'Adult Psychiatry Outpatient (AEP) sont responsables des soins psychiatriques et psychothérapeutiques de la population adulte de Thurgau. Avec plus de 280 lits et des offres spécialisées dans les domaines de la psychothérapie, la psychiatrie générale et aiguë, les troubles de la toxicomanie, la psychiatrie de l'âge et la médecine légale, nous offrons des thérapies fondées sur des données probantes et qualitativement optimales pour l'ensemble du spectre des maladies psychiatriques. Une culture reconnaissante combinée à une excellente éducation et formation font de PKM un employeur très attrayant dans le cadre des Services psychiatriques Thurgau.\n\nNous préférons les candidatures directes, les agents d'emploi s'il vous plaît ne pas contacter.\n\n• Lieu: Clinique psychiatrique, Münsterlingen\n• Département: Soins (y compris la sage-femme)\n• Département: Services psychiatriques Thurgau\n• Pensum: Temps partiel, temps plein possible\n• Emploi permanent\n• Date d'entrée: 01.01.2027"
-      },
-      "location": "Münsterlingen",
-      "canton": "TG",
-      "url": "https://rekrutierung.stgag.ch/Vacancies/3902/Description/1?lang=ger",
-      "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:18:38.167Z",
-      "addressLocality": "Münsterlingen",
-      "addressRegion": "TG",
-      "postalCode": "8596",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-17",
-      "postedDate": "2026-11-17",
-      "postingDateSource": "reported",
-      "applyUrl": "https://rekrutierung.stgag.ch/Vacancies/3902/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Pflege (inkl. Hebamme)",
-      "contractDuration": "permanent",
-      "previousSlugs": [
-        "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-13T13:56:48.096Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Münsterlingen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:18:38.167Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "spital-thurgau-ccde56d4d674",
       "slug": "dipl-esperto-dipl-cura-esperto-anestesia-nds-hf-spital-thurgau-stgag-kantonsspital-frauenfeld",
       "slugByLocale": {
@@ -12217,7 +11955,8 @@
         "dipl-services-de-medecine-legale-spital-thurgau-stgag-munsterlingen",
         "dipl-pflegefachmann-frau-forensik-stgag-ch-2",
         "dipl-pflegefachmann-frau-forensik-spital-thurgau-stgag-munsterlingen-r13v9m",
-        "dipl-pflegefachmann-frau-forensik-spital-thurgau-stgag-munsterlingen-r136ul"
+        "dipl-pflegefachmann-frau-forensik-spital-thurgau-stgag-munsterlingen-r136ul",
+        "dipl-pflegefachmann-frau-forensik-spital-thurgau-stgag-munsterlingen-r14fca"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -12226,7 +11965,8 @@
           "dipl-services-de-medecine-legale-spital-thurgau-stgag-munsterlingen",
           "dipl-pflegefachmann-frau-forensik-stgag-ch-2",
           "dipl-pflegefachmann-frau-forensik-spital-thurgau-stgag-munsterlingen",
-          "dipl-pflegefachmann-frau-forensik-spital-thurgau-stgag-munsterlingen-r136ul"
+          "dipl-pflegefachmann-frau-forensik-spital-thurgau-stgag-munsterlingen-r136ul",
+          "dipl-pflegefachmann-frau-forensik-spital-thurgau-stgag-munsterlingen-r14fca"
         ],
         "en": [
           "dipl-nursing-professional-forensics-spital-thurgau-stgag-munsterlingen"
@@ -12254,88 +11994,20 @@
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:18:21.024Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "spital-thurgau-422f0cc4c8e3",
-      "slug": "dipl-pflegefachmann-frau-forensik-spital-thurgau-stgag-munsterlingen",
-      "slugByLocale": {
-        "it": "dipl-pflegefachmann-frau-forensik-spital-thurgau-stgag-munsterlingen",
-        "en": "dipl-nursing-professional-forensics-spital-thurgau-stgag-munsterlingen",
-        "de": "dipl-pflegefachmann-frau-forensik-stgag-ch",
-        "fr": "dipl-services-de-medecine-legale-spital-thurgau-stgag-munsterlingen"
-      },
-      "company": "Spital Thurgau (STGAG)",
-      "companyKey": "spital-thurgau",
-      "companyDomain": "stgag.ch",
-      "title": "Dipl. Pflegefachmann/-frau Forensik",
-      "titleByLocale": {
-        "it": "Infermiere/o diplomato/a in Psichiatria Forense",
-        "en": "Registered Nurse in Forensic Psychiatry",
-        "de": "Dipl. Pflegefachmann/-frau Forensik",
-        "fr": "Infirmier/ère diplômé(e) en psychiatrie forensique"
-      },
-      "description": "Für die Station Forensik 3 suchen wir nach Vereinbarung eine/n\n\nDipl. Pflegefachmann/-frau Forensik\n\n50-100%\n\nBei uns kommst du in ein multiprofessionelles Team, in dem du unsere Patienten auf ihrem Weg in ein Leben nach der Massnahme hin begleitest. In deiner Bezugspflegearbeit sind sie in alle Prozesse der Behandlung mit eingebunden. Ein regelmässiger und wertschätzender Austausch im Team sowie mit den Patienten ist uns ein grosses Anliegen. Deine fachliche Qualifikation kannst du durch Fort- und Weiterbildungen stets auf einem hohen Niveau halten.\nWir freuen uns auf deine Bewerbung!\n\nDu übernimmst\n• Die Professionelle Pflege und Betreuung unserer Patienten/-innen\n• Als Bezugsperson die Planung/Durchführung aller Schritte des Pflegeprozesses\n• Mitwirkung bei massnahmerelevanten Entscheidungen wie Lockerungen und Ausgangsregelungen\n• Planung und Durchführung von milieutherapeutischen Aktivitäten\n• Koordination der Abläufe und Aufgaben mit vor- und nachbetreuenden Institutionen und Personen\n\nDu bringst mit\n• Abgeschlossene Ausbildung als Pflegefachmann/-frau HF/FH mit Schwerpunkt Psychiatrie, Berufserfahrung von Vorteil\n• Engagement für persönliche Fort- oder Weiterbildung zur Erhaltung eines aktuellen Wissensstandes\n• Flexibilität, Selbstständigkeit, Belastbarkeit und Teamfähigkeit\n• Mitgestalten eines positiven Arbeitsklimas\n• Eine offene, personenbezogene, partizipative Kommunikationskompetenz\n\nDie Psychiatrischen Dienste Thurgau stellen sich vor\n\nDie Psychiatrischen Dienste Thurgau (PDT) bestehen aus der Psychiatrischen Klinik Münsterlingen, der Ambulanten Erwachsenenpsychiatrie und dem Kinderund Jugendpsychiatrischen Dienst. Die PDT gehören zur erfolgreichen Spital Thurgau AG mit über 4'100 Mitarbeitenden. Unternehmensstandorte befinden sich in Münsterlingen, Weinfelden, Kreuzlingen, Frauenfeld und Romanshorn. Wir bieten attraktive Arbeitsumgebungen, interdisziplinäre Zusammenarbeit und gezielte Entwicklungsmöglichkeiten.\n\nDie Psychiatrischen Dienste Thurgau PDT bieten im Kanton eine integrierte psychiatrische Versorgung aller Altersstufen und für alle Störungsbilder an. Du arbeitest auf einer der drei Forensik Stationen, auf welcher vorwiegend Patienten/-innen nach Artikel 59 STGB, bei entsprechender Indikationsstellung auch nach Artikel 60 STGB untergebracht sind. Die Station bietet eine fördernde und aktivierende Tagesstruktur und strebt einen konstruktiven, gewaltfreien und wertschätzenden Umgang miteinander an.\n\n• Standort: Psychiatrische Klinik, Münsterlingen\n• Abteilung: Pflege (inkl. Hebamme)\n• Bereich: Psychiatrische Dienste Thurgau\n• Pensum: Vollzeit\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.02.2027",
-      "descriptionByLocale": {
-        "it": "Descrizione\n\nPer il reparto di psichiatria forense 3 cerchiamo, su appuntamento, un/a\n\nInfermiere/a diplomato/a in psichiatria forense\n\n50-100%\n\nDa noi entrerai a far parte di un team multiprofessionale, in cui accompagnerai i nostri pazienti nel loro percorso verso una vita dopo il trattamento. Nel tuo lavoro di assistenza di riferimento, sei coinvolto in tutti i processi del trattamento. Per noi è molto importante uno scambio regolare e rispettoso all'interno del team e con i pazienti. Grazie ai corsi di perfezionamento e di formazione continua, puoi mantenere costantemente le tue qualifiche professionali a un livello elevato.\nSAREMO LIETI DI RICEVERE LA TUA CANDIDATURA\n\nDoveri\n\n- L'assistenza e la cura professionale dei nostri pazienti\n- In qualità di referente, pianificazione/attuazione di tutte le fasi del processo assistenziale\n- Partecipazione alle decisioni relative alle misure, come gli allentamenti e le regole per le uscite\n- Pianificazione e attuazione di attività di terapia ambientale\n- Coordinamento delle procedure e dei compiti con le istituzioni e le persone che si occupano dell'assistenza preliminare e successiva\n\nRequisiti\n\n- Formazione completa come infermiere/a SSS/SUPSI con specializzazione in psichiatria, esperienza professionale costituisce titolo preferenziale\n- Impegno nel perfezionamento o nell'aggiornamento personale per mantenere un livello di conoscenze aggiornato\n- Flessibilità, autonomia, resistenza allo stress e capacità di lavorare in team\n- Contribuire a creare un clima di lavoro positivo\n- Una competenza comunicativa aperta, personale e partecipativa\n\nI Servizi psichiatrici del Canton Turgovia si presentano\n\nI Servizi psichiatrici del Canton Turgovia (PDT) comprendono la Clinica psichiatrica di Münsterlingen, il Servizio psichiatrico ambulatoriale per adulti e il Servizio psichiatrico per bambini e adolescenti. I PDT fanno parte della rinomata Spital Thurgau AG, che conta oltre 4'100 collaboratori. Le sedi dell'azienda si trovano a Münsterlingen, Weinfelden, Kreuzlingen, Frauenfeld e Romanshorn. Offriamo ambienti di lavoro stimolanti, collaborazione interdisciplinare e opportunità di sviluppo mirate.\n\nI Servizi psichiatrici del Canton Turgovia PDT offrono nel Canton Turgovia un'assistenza psichiatrica integrata per tutte le fasce d'età e per tutti i tipi di disturbi. Lavorerai in uno dei tre reparti forensi, in cui sono ricoverati principalmente pazienti ai sensi dell'articolo 59 del Codice penale svizzero (CP) e, in presenza di un'indicazione corrispondente, anche ai sensi dell'articolo 60 del CP. Il reparto offre una struttura giornaliera stimolante e attivante e persegue un approccio costruttivo, non violento e rispettoso nei confronti degli altri.\n\nContatto\n\n- Standort: Psychiatrische Klinik, Münsterlingen\n- Reparto: assistenza infermieristica (incl. ostetricia)\n- Settore: Servizi psichiatrici del Canton Turgovia\n- Grado di occupazione: tempo pieno\n- Rapporto di lavoro: a tempo indeterminato\n- Data di assunzione: 01/02/2027",
-        "en": "Description\n\nFor the Forensik 3 station we are looking for an agreement\n\nGraduate Nurse, Forensics\n\n50-100%\n\nYou will come to a multiprof-essionelles team where you will accompany our patients on their way to life after the measure. In your care work they are involved in all processes of treatment. A regular and appreciative exchange in the team as well as with the patients is a big concern for us. Your professional qualification can always keep you at a high level through further training and further training.\nWe look forward to receiving your application!\n\nTasks\n\n- Professional care and care of our patients\n- As a reference person, the planning/implementation of all steps of the care process\n- Participation in decisions relevant to action such as relaxation and starting rules\n- Planning and implementation of milieu therapeutic activities\n- Coordination of processes and tasks with pre- and post-supervisory institutions and persons\n\nRequirements\n\n- Completed training as a nursing specialist HF/FH with a focus on psychiatry, professional experience of advantage\n- Commitment to personal further education or training to maintain a current level of knowledge\n- Flexibility, independence, resilience and teamwork\n- Contributing to a positive working environment\n- An open, personal, participatory communication competence\n\nThe Psychiatric Services of the Thurgau\n\nThe Psychiatric Services of the Thurgau (PDT) consist of the Psychiatric Clinic of Münsterlingen, the outpatients of adults ofpsychiatry and the children and youth ofpsychiatric service. The PDT belong to the successful Spital of the Thurgau AG with over 4,100 employees. Corporate locations are in Münsterlingen, Weinfelden, Kreuzlingen, Frauenfeld and Michelhorn. We offer attractive working environments, interdisciplinary cooperation and targeted development opportunities.\n\nThe Psychiatric Services of the Thugau PDT offer an integrated psy-chiatric care for all ages and for all types of disorders. You work at one of the three forensics stations, where patients are mainly accommodated according to Article 59 STGB, with appropriate indication also according to Article 60 STGB. The station offers a stimulating and activating day structure and strives for a constructive, nonviolent and value-seeking approach to each other.\n\nContact\n\n- Standort: Psychiatrische Klinik, Münsterlingen\n- Department: Care (incl. midwife)\n- Area: Psychiatric services of the Thurgau\n- Penalty: Full-time\n- Employment relationship: Permanent\n- Date of entry: 01.02.2027",
-        "de": "Für die Station Forensik 3 suchen wir nach Vereinbarung eine/n\n\nDipl. Pflegefachmann/-frau Forensik\n\n50-100%\n\nBei uns kommst du in ein multiprofessionelles Team, in dem du unsere Patienten auf ihrem Weg in ein Leben nach der Massnahme hin begleitest. In deiner Bezugspflegearbeit sind sie in alle Prozesse der Behandlung mit eingebunden. Ein regelmässiger und wertschätzender Austausch im Team sowie mit den Patienten ist uns ein grosses Anliegen. Deine fachliche Qualifikation kannst du durch Fort- und Weiterbildungen stets auf einem hohen Niveau halten.\nWir freuen uns auf deine Bewerbung!\n\nDu übernimmst\n• Die Professionelle Pflege und Betreuung unserer Patienten/-innen\n• Als Bezugsperson die Planung/Durchführung aller Schritte des Pflegeprozesses\n• Mitwirkung bei massnahmerelevanten Entscheidungen wie Lockerungen und Ausgangsregelungen\n• Planung und Durchführung von milieutherapeutischen Aktivitäten\n• Koordination der Abläufe und Aufgaben mit vor- und nachbetreuenden Institutionen und Personen\n\nDu bringst mit\n• Abgeschlossene Ausbildung als Pflegefachmann/-frau HF/FH mit Schwerpunkt Psychiatrie, Berufserfahrung von Vorteil\n• Engagement für persönliche Fort- oder Weiterbildung zur Erhaltung eines aktuellen Wissensstandes\n• Flexibilität, Selbstständigkeit, Belastbarkeit und Teamfähigkeit\n• Mitgestalten eines positiven Arbeitsklimas\n• Eine offene, personenbezogene, partizipative Kommunikationskompetenz\n\nDie Psychiatrischen Dienste Thurgau stellen sich vor\n\nDie Psychiatrischen Dienste Thurgau (PDT) bestehen aus der Psychiatrischen Klinik Münsterlingen, der Ambulanten Erwachsenenpsychiatrie und dem Kinderund Jugendpsychiatrischen Dienst. Die PDT gehören zur erfolgreichen Spital Thurgau AG mit über 4'100 Mitarbeitenden. Unternehmensstandorte befinden sich in Münsterlingen, Weinfelden, Kreuzlingen, Frauenfeld und Romanshorn. Wir bieten attraktive Arbeitsumgebungen, interdisziplinäre Zusammenarbeit und gezielte Entwicklungsmöglichkeiten.\n\nDie Psychiatrischen Dienste Thurgau PDT bieten im Kanton eine integrierte psychiatrische Versorgung aller Altersstufen und für alle Störungsbilder an. Du arbeitest auf einer der drei Forensik Stationen, auf welcher vorwiegend Patienten/-innen nach Artikel 59 STGB, bei entsprechender Indikationsstellung auch nach Artikel 60 STGB untergebracht sind. Die Station bietet eine fördernde und aktivierende Tagesstruktur und strebt einen konstruktiven, gewaltfreien und wertschätzenden Umgang miteinander an.\n\n• Standort: Psychiatrische Klinik, Münsterlingen\n• Abteilung: Pflege (inkl. Hebamme)\n• Bereich: Psychiatrische Dienste Thurgau\n• Pensum: Vollzeit\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.02.2027",
-        "fr": "Désignation des marchandises\n\nPour la station Forensik 3, nous cherchons un accord\n\nInfirmier/infirmière diplômé(e) en soins infirmiers médico-légaux\n\n50-100%\n\nVous allez venir à une équipe multiprof-essionelles où vous accompagnerez nos patients sur leur chemin de la vie après la mesure. Dans votre travail de soins ils sont impliqués dans tous les processus de traitement. Un échange régulier et appréciatif dans l'équipe ainsi que avec les patients est une grande préoccupation pour nous. Votre qualification professionnelle peut toujours vous maintenir à un niveau élevé grâce à la formation continue et la formation continue.\nNous avons hâte de recevoir votre candidature!\n\nTâches\n\n- Soins professionnels et soins à nos patients\n- En tant que personne de référence, la planification/mise en oeuvre de toutes les étapes du processus de soins\n- Participation aux décisions relatives à des actions telles que l'assouplissement et les règles de départ\n- Planification et mise en œuvre des activités thérapeutiques en milieu\n- Coordination des processus et des tâches avec les institutions et les personnes pré- et post-supervisoires\n\nBesoins\n\n- Formation complète en tant que spécialiste en soins infirmiers HF/FH avec un accent sur la psychiatrie, expérience professionnelle d'avantage\n- Engagement à poursuivre des études ou une formation personnelles pour maintenir un niveau de connaissances actuel\n- Flexibilité, indépendance, résilience et travail d'équipe\n- Contribuer à un environnement de travail positif\n- Une compétence de communication ouverte, personnelle et participative\n\nLes Services Psychiatriques du Thurgau\n\nLes services psychiatriques du Thurgau (PDT) sont constitués de la clinique psychiatrique de Münsterlingen, les patients externes des adultes de psychiatrie et les enfants et les jeunes du service psychiatrique. Le PDT appartient à l'épital réussi de la Thurgau AG avec plus de 4 100 employés. Les sites d'entreprise sont à Münsterlingen, Weinfelden, Kreuzlingen, Frauenfeld et Michelhorn. Nous offrons des environnements de travail attrayants, la coopération interdisciplinaire et des opportunités de développement ciblées.\n\nLes Services Psychiatriques de la PDT Thugau offrent un soin psychiatrique intégré pour tous les âges et pour tous les types de troubles. Vous travaillez dans l'un des trois postes de médecine légale, où les patients sont principalement logés selon l'article 59 STGB, avec une indication appropriée également selon l'article 60 STGB. La station offre une structure de jour stimulante et activatrice et s'efforce d'une approche constructive, non violente et de recherche de valeur l'un à l'autre.\n\nPersonne à contacter\n\n- Standort: Psychiatrische Klinik, Münsterlingen\n- Département: Soins (y compris sage-femme)\n- Domaine: Services psychiatriques du Thurgau\n- Peine: à temps plein\n- Relation de travail: Permanent\n- Date d'entrée: 01.02.2027"
-      },
-      "location": "Münsterlingen",
-      "canton": "TG",
-      "url": "https://rekrutierung.stgag.ch/Vacancies/1641/Description/1?lang=ger",
-      "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:18:20.352Z",
-      "addressLocality": "Münsterlingen",
-      "addressRegion": "TG",
-      "postalCode": "8596",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-08",
-      "postedDate": "2026-12-08",
-      "postingDateSource": "reported",
-      "applyUrl": "https://rekrutierung.stgag.ch/Vacancies/1641/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Pflege (inkl. Hebamme)",
-      "contractDuration": "permanent",
-      "previousSlugs": [
-        "dipl-pflegefachmann-frau-forensik-stgag-ch",
-        "dipl-pflegefachmann-frau-forensik-spital-thurgau-stgag-munsterlingen-r14fca"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachmann-frau-forensik-stgag-ch",
-          "dipl-pflegefachmann-frau-forensik-spital-thurgau-stgag-munsterlingen-r14fca"
-        ]
-      },
-      "firstSeenAt": "2026-05-18T22:46:00.094Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "dipl-pflegefachmann-frau-forensik-spital-thurgau-stgag-munsterlingen": "TG",
+          "dipl-pflegefachmann-frau-forensik-stgag-ch": "TG",
+          "dipl-pflegefachmann-frau-forensik-spital-thurgau-stgag-munsterlingen-r14fca": "TG"
+        },
+        "en": {
+          "dipl-nursing-professional-forensics-spital-thurgau-stgag-munsterlingen": "TG"
+        },
+        "fr": {
+          "dipl-services-de-medecine-legale-spital-thurgau-stgag-munsterlingen": "TG"
         }
-      },
-      "streetAddress": "Münsterlingen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:18:20.352Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "spital-thurgau-99f55f32a2e9",

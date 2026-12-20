@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hausmanager-ch",
-  "assembledAt": "2026-12-19T22:44:30.002Z",
+  "assembledAt": "2026-12-20T10:56:34.656Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "operatore-trice-specializzato-a-in-pulizia-di-manutenzione-speciale-20-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
         "en": "maintenance-special-cleaning-specialist-20-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen",
-        "de": "fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d-6060-sarnen-hausmanager-ch-ch",
+        "de": "fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und",
         "fr": "collaborateur-trice-specialise-e-en-nettoyage-d-entretien-et-nettoyage-specialise-h-f-d-paul-hegglin-gmbh-fur"
       },
       "company": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen",
@@ -71,6 +71,9 @@
         ],
         "fr": [
           "fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und"
+        ],
+        "de": [
+          "fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d-6060-sarnen-hausmanager-ch-ch"
         ]
       },
       "firstSeenAt": "2026-12-16T22:30:22.548Z",
@@ -96,9 +99,9 @@
       "slug": "specialista-manutenzione-specialistica-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
       "slugByLocale": {
         "it": "specialista-manutenzione-specialistica-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
-        "en": "specialist-specialist-maintenance-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060",
+        "en": "specialist-specialist-maintenance-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
         "de": "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
-        "fr": "specialiste-maintenance-specialisee-80-100-h-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060"
+        "fr": "specialiste-maintenance-specialisee-80-100-h-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen"
       },
       "company": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen",
       "companyKey": "hausmanager-ch",
@@ -152,16 +155,20 @@
           "specialista-manutenzione-specialistica-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060"
         ],
         "en": [
-          "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen"
+          "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
+          "specialist-specialist-maintenance-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060"
         ],
         "fr": [
-          "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen"
+          "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
+          "specialiste-maintenance-specialisee-80-100-h-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060"
         ]
       },
       "previousSlugs": [
         "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-6060-sarnen-hausmanager-ch-ch",
         "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
-        "specialista-manutenzione-specialistica-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060"
+        "specialista-manutenzione-specialistica-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060",
+        "specialist-specialist-maintenance-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060",
+        "specialiste-maintenance-specialisee-80-100-h-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060"
       ],
       "firstSeenAt": "2026-12-16T22:30:22.545Z",
       "salaryMin": 69500,
@@ -183,11 +190,11 @@
     },
     {
       "id": "hausmanager-ch-74cd6756fc16",
-      "slug": "addetto-a-alla-manutenzione-dei-giardini-ow-nw-lu-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und",
+      "slug": "addetto-a-alla-manutenzione-dei-giardini-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
       "slugByLocale": {
-        "it": "addetto-a-alla-manutenzione-dei-giardini-ow-nw-lu-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und",
-        "en": "garden-maintenance-employee-ow-nw-lu-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060",
-        "de": "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-6060-sarnen-hausmanager-ch-ch",
+        "it": "addetto-a-alla-manutenzione-dei-giardini-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
+        "en": "garden-maintenance-employee-ow-nw-lu-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
+        "de": "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen",
         "fr": "collaborateur-trice-a-l-entretien-des-espaces-verts-ow-nw-lu-80-100-h-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt"
       },
       "company": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen",
@@ -235,18 +242,25 @@
       "previousSlugs": [
         "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-6060-sarnen-hausmanager-ch-ch",
         "collaboratore-trice-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
-        "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen"
+        "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen",
+        "addetto-a-alla-manutenzione-dei-giardini-ow-nw-lu-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und",
+        "garden-maintenance-employee-ow-nw-lu-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060"
       ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-6060-sarnen-hausmanager-ch-ch",
-          "collaboratore-trice-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen"
+          "collaboratore-trice-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
+          "addetto-a-alla-manutenzione-dei-giardini-ow-nw-lu-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und"
         ],
         "en": [
-          "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen"
+          "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen",
+          "garden-maintenance-employee-ow-nw-lu-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060"
         ],
         "fr": [
           "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen"
+        ],
+        "de": [
+          "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-6060-sarnen-hausmanager-ch-ch"
         ]
       },
       "firstSeenAt": "2026-12-16T22:30:22.543Z",
@@ -273,7 +287,7 @@
       "slugByLocale": {
         "it": "specialista-della-manutenzione-aziendale-servizi-tecnici-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
         "en": "facility-maintenance-specialist-works-department-ow-nw-lu-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und",
-        "de": "fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d-6060-sarnen-hausmanager",
+        "de": "fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und",
         "fr": "agent-e-d-exploitation-service-technique-ow-nw-lu-80-100-h-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und"
       },
       "company": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen",
@@ -335,6 +349,9 @@
         ],
         "fr": [
           "fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und"
+        ],
+        "de": [
+          "fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d-6060-sarnen-hausmanager"
         ]
       },
       "firstSeenAt": "2026-12-16T22:30:22.536Z",
@@ -361,7 +378,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-specializzato-a-nelle-pulizie-di-manutenzione-40-80-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
         "en": "maintenance-cleaning-specialist-40-80-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060-sarnen",
-        "de": "fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d-6060-sarnen-hausmanager-ch-ch",
+        "de": "fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen",
         "fr": "collaborateur-trice-specialise-e-en-nettoyage-d-entretien-40-80-h-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und"
       },
       "company": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen",
@@ -423,6 +440,9 @@
         ],
         "fr": [
           "fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen"
+        ],
+        "de": [
+          "fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d-6060-sarnen-hausmanager-ch-ch"
         ]
       },
       "firstSeenAt": "2026-12-16T22:30:22.530Z",

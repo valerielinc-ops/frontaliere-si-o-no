@@ -1,7 +1,7 @@
 {
   "key": "cippatrasporti",
   "label": "Cippà Trasporti SA",
-  "generatedAt": "2026-12-19T09:28:58.371Z",
+  "generatedAt": "2026-12-20T09:28:25.003Z",
   "total": 0,
   "discovered": 0,
   "parsed": 0,
@@ -15,73 +15,16 @@
   "authoritativeEmptySnapshot": true,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 1405,
-  "avgDurationMs": 1405,
+  "durationMs": 1667,
+  "avgDurationMs": 1667,
   "durationHistory": [
-    1405
+    1667
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "cippatrasporti-c38396f76831",
-      "slug": "servizio-clienti-transport-specialista-cippa-trasporti-sa-chiasso",
-      "company": "Cippà Trasporti SA",
-      "companyKey": "cippatrasporti",
-      "companyDomain": "cippatrasporti.altamiraweb.com",
-      "title": "Customer Service Transport Specialist",
-      "location": "Chiasso",
-      "canton": "TI",
-      "url": "https://cippatrasporti.altamiraweb.com/annunci-lavoro/Customer-Service-Transport-Specialist-Commerciale-Trasporti-Chiasso-672753984.htm",
-      "source": "Cippà Trasporti SA Dedicated Parser",
-      "sourceLang": "it",
-      "crawledAt": "2026-12-08T21:20:51.995Z",
-      "addressLocality": "Chiasso",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Logistica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Logistica e trasporti",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-07-02T09:03:54+02:00",
-      "postedDate": "2026-07-02T09:03:54+02:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://cippatrasporti.altamiraweb.com/annunci-lavoro/Customer-Service-Transport-Specialist-Commerciale-Trasporti-Chiasso-672753984.htm",
-      "firstSeenAt": "2026-08-24T10:37:33.453Z",
-      "salaryMin": 49500,
-      "salaryMax": 75000,
-      "salarySource": "estimated",
-      "postalCode": "6830",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Cippà Trasporti SA",
-        "streetAddress": "Via Maestri Comacini 7",
-        "postalCode": "6830",
-        "addressLocality": "Chiasso",
-        "addressRegion": "TI",
-        "checkedAt": "2026-10-31T20:48:02.284Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Via Maestri Comacini 7",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-07T21:20:51.995Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 93,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "c2cb18639cfa8ef22cd4fc686e0e16697ed9e9af"
+  "codeCommit": "bf159daf8854309f7a5638b5f0710bdeed67af69"
 }

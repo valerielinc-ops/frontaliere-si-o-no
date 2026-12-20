@@ -670,27 +670,95 @@ function migrateHistoryTitleLocale(history, currentJobs) {
     const stats = safeArray(entry.titleStats);
     if (stats.length === 0) continue;
 
-    const merged = new Map();
+    const groups = new Map();
     for (const item of stats) {
       const itName = titleMap.get(item.name) || item.name;
-      const itKey = slugifyTerm(itName) || item.key;
-      const existing = merged.get(itKey);
-      if (existing) {
-        existing.addedKeys = Array.from(new Set([...existing.addedKeys, ...safeArray(item.addedKeys)]));
-        existing.updatedKeys = Array.from(new Set([...existing.updatedKeys, ...safeArray(item.updatedKeys)]));
-        existing.removedKeys = Array.from(new Set([...existing.removedKeys, ...safeArray(item.removedKeys)]));
-      } else {
-        merged.set(itKey, {
-          key: itKey,
-          name: itName,
-          url: `${JOB_BOARD_AGGREGATE_URL}/ricerca-${itKey}`,
-          addedKeys: [...safeArray(item.addedKeys)],
-          updatedKeys: [...safeArray(item.updatedKeys)],
-          removedKeys: [...safeArray(item.removedKeys)],
-        });
-      }
+      const itKey = slugifyTerm(itName) || item.key || '';
+      const group = groups.get(itKey) || [];
+      group.push({ item, itName });
+      groups.set(itKey, group);
     }
-    entry.titleStats = Array.from(merged.values());
+
+    const actionCount = (item, action) => Math.max(
+      safeArray(item?.[`${action}Keys`]).length,
+      Number.isFinite(Number(item?.[`${action}Count`]))
+        ? Math.max(0, Number(item[`${action}Count`]))
+        : 0,
+    );
+    const hasUnrecoverableCount = (item, action) => (
+      actionCount(item, action) > safeArray(item?.[`${action}Keys`]).length
+    );
+    const hasUnprovenTitleIdentity = (item) => safeArray(item?.addedKeys).length === 0
+      && ['updated', 'removed'].some((action) => actionCount(item, action) > 0);
+    const canMergeGroup = (group) => ['updated', 'removed'].every((action) => {
+      const activeItems = group.filter(({ item }) => actionCount(item, action) > 0);
+      return activeItems.length < 2
+        || activeItems.every(({ item }) => !hasUnrecoverableCount(item, action));
+    });
+
+    // A compacted count has no job keys with which to prove whether two raw
+    // titles contributed the same actions. Keep those rows under their
+    // original identities instead of choosing max (loss) or sum (duplicates).
+    const preservedGroups = new Set(
+      [...groups.entries()]
+        .filter(([, group]) => !canMergeGroup(group)
+          || group.some(({ item }) => hasUnprovenTitleIdentity(item)))
+        .map(([key]) => key),
+    );
+
+    // A preserved raw key can collide with another group's localized key.
+    // Keep that group raw too, and repeat until every emitted key is unique.
+    let expanded;
+    do {
+      expanded = false;
+      const preservedKeys = new Set();
+      for (const key of preservedGroups) {
+        for (const { item } of groups.get(key) || []) {
+          const originalKey = String(item?.key || '');
+          if (originalKey) preservedKeys.add(originalKey);
+        }
+      }
+      for (const [key, group] of groups) {
+        if (!preservedGroups.has(key) && preservedKeys.has(String(key))) {
+          preservedGroups.add(key);
+          expanded = true;
+        }
+      }
+    } while (expanded);
+
+    const migrated = [];
+    for (const [itKey, group] of groups) {
+      if (preservedGroups.has(itKey)) {
+        migrated.push(...group.map(({ item }) => ({ ...item })));
+        continue;
+      }
+
+      const first = group[0];
+      const merged = {
+        ...first.item,
+        key: itKey,
+        name: first.itName,
+        url: `${JOB_BOARD_AGGREGATE_URL}/ricerca-${itKey}`,
+        addedKeys: [],
+        updatedKeys: [],
+        removedKeys: [],
+      };
+      let updatedCount = 0;
+      let removedCount = 0;
+      for (const { item } of group) {
+        merged.addedKeys = Array.from(new Set([...merged.addedKeys, ...safeArray(item?.addedKeys)]));
+        merged.updatedKeys = Array.from(new Set([...merged.updatedKeys, ...safeArray(item?.updatedKeys)]));
+        merged.removedKeys = Array.from(new Set([...merged.removedKeys, ...safeArray(item?.removedKeys)]));
+        updatedCount = Math.max(updatedCount, actionCount(item, 'updated'));
+        removedCount = Math.max(removedCount, actionCount(item, 'removed'));
+      }
+      if (updatedCount > 0) merged.updatedCount = Math.max(updatedCount, merged.updatedKeys.length);
+      else delete merged.updatedCount;
+      if (removedCount > 0) merged.removedCount = Math.max(removedCount, merged.removedKeys.length);
+      else delete merged.removedCount;
+      migrated.push(merged);
+    }
+    entry.titleStats = migrated;
   }
 }
 

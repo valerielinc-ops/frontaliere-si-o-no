@@ -80,6 +80,16 @@ describe('crawler fetch retry/backoff', () => {
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
+  it('exhausts retries and throws after persistent 429 rate limiting', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(htmlResponse(429, ''));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(
+      fetchHtml('https://example.test/page', { retries: 2, retryBaseMs: 0 }),
+    ).rejects.toThrow(/HTTP 429/);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
   it('honours retries: 0 (no retry)', async () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(503, {}));
     vi.stubGlobal('fetch', fetchMock);
@@ -114,6 +124,28 @@ describe('crawler fetch retry/backoff', () => {
     ).rejects.toThrow(/Invalid JSON/);
     // 1 initial attempt + 2 retries — still fails loudly, no silent data wipe.
     expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('carries the HTTP response and invalid JSON body when returnResponse is requested', async () => {
+    const body = '<html><title>Just a moment...</title></html>';
+    const response = {
+      ok: true,
+      status: 200,
+      url: 'https://example.test/api',
+      headers: { get: (name: string) => (name.toLowerCase() === 'content-type' ? 'text/html; charset=utf-8' : null) },
+      text: async () => body,
+    } as unknown as Response;
+    vi.stubGlobal('fetch', vi.fn(async () => response));
+
+    await expect(fetchJson('https://example.test/api', {
+      returnResponse: true,
+      retries: 0,
+      retryBaseMs: 0,
+    })).rejects.toMatchObject({
+      status: 200,
+      response,
+      responseBody: body,
+    });
   });
 });
 

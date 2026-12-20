@@ -117,7 +117,7 @@ describe('KONE crawler — Workday source (tenant kone, site Careers)', () => {
 
     mockKoneWorkday({
       faceted: { total: 0, jobPostings: [], facets: [] },
-      unfiltered: { total: 883, jobPostings: [], facets: SWISS_FACET.facets },
+      unfiltered: SWISS_FACET,
     });
     expect(isAuthoritativeEmptySnapshot(await fetchAllKoneJobs())).toBe(false);
   });

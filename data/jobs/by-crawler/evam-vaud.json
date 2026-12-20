@@ -820,11 +820,11 @@
     },
     {
       "id": "evam-vaud-8861426",
-      "slug": "intendant-e-100-cdi-evam-vaud-ch-2",
+      "slug": "intendente-100-contratto-a-tempo-indeterminato-evam-sainte-croix",
       "slugByLocale": {
-        "it": "intendant-e-100-cdi-evam-vaud-ch-2",
-        "en": "intendant-e-100-cdi-evam-vaud-ch-2",
-        "de": "intendant-e-100-cdi-evam-vaud-ch-2",
+        "it": "intendente-100-contratto-a-tempo-indeterminato-evam-sainte-croix",
+        "en": "facilities-manager-100-permanent-contract-evam-sainte-croix",
+        "de": "hauswart-in-100-unbefristete-anstellung-evam-sainte-croix",
         "fr": "intendant-e-100-cdi-evam-vaud-ch"
       },
       "company": "EVAM",
@@ -884,14 +884,28 @@
       "applyUrl": "https://emploi.evam.ch/jobs/8861426-intendant-e-100-cdi",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T22:59:32.411Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "intendant-e-100-cdi-evam-vaud-ch-2"
+        ],
+        "en": [
+          "intendant-e-100-cdi-evam-vaud-ch-2"
+        ],
+        "de": [
+          "intendant-e-100-cdi-evam-vaud-ch-2"
+        ]
+      },
+      "previousSlugs": [
+        "intendant-e-100-cdi-evam-vaud-ch-2"
+      ]
     },
     {
       "id": "evam-vaud-8872986",
-      "slug": "assistant-e-social-e-100-cdi-evam-vaud-ch-2",
+      "slug": "assistente-sociale-100-contratto-a-tempo-indeterminato-evam-lausanne",
       "slugByLocale": {
-        "it": "assistant-e-social-e-100-cdi-evam-vaud-ch-2",
-        "en": "assistant-e-social-e-100-cdi-evam-vaud-ch-2",
+        "it": "assistente-sociale-100-contratto-a-tempo-indeterminato-evam-lausanne",
+        "en": "social-worker-100-permanent-contract-evam-lausanne",
         "de": "assistant-e-social-e-100-cdi-evam-vaud-ch-2",
         "fr": "assistant-e-social-e-100-cdi-evam-vaud-ch"
       },
@@ -952,7 +966,15 @@
       "applyUrl": "https://emploi.evam.ch/jobs/8872986-assistant-e-social-e-100-cdi",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T22:59:32.364Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-social-e-100-cdi-evam-vaud-ch-2"
+        ],
+        "en": [
+          "assistant-e-social-e-100-cdi-evam-vaud-ch-2"
+        ]
+      }
     },
     {
       "id": "evam-vaud-8873409",

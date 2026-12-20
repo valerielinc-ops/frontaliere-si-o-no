@@ -7,71 +7,71 @@
       "matureAt": "2026-07-31",
       "state": "failing",
       "lastValue": {
-        "rate": 0.013558454847787157,
-        "created": 53,
-        "shown": 3909,
+        "rate": 0.01262002743484225,
+        "created": 46,
+        "shown": 3645,
         "ctaSurfaceNotSetShare": 0,
         "surfaceBreakdown": [
           {
             "surface": "inline_card",
-            "shown": 1999,
-            "click": 21,
+            "shown": 1857,
+            "click": 18,
             "authHandoff": 0,
-            "skipped": 1,
-            "created": 9,
-            "rate": 0.004502251125562781
+            "skipped": 0,
+            "created": 5,
+            "rate": 0.0026925148088314485
           },
           {
             "surface": "job_detail_button",
-            "shown": 67,
-            "click": 2,
+            "shown": 50,
+            "click": 1,
             "authHandoff": 0,
-            "skipped": 33,
-            "created": 2,
-            "rate": 0.029850746268656716
+            "skipped": 29,
+            "created": 1,
+            "rate": 0.02
           },
           {
             "surface": "job_detail_prompt",
-            "shown": 1419,
-            "click": 1040,
+            "shown": 1310,
+            "click": 977,
             "authHandoff": 0,
-            "skipped": 83,
-            "created": 36,
-            "rate": 0.02536997885835095
+            "skipped": 74,
+            "created": 33,
+            "rate": 0.025190839694656488
           },
           {
             "surface": "job_board_filters",
-            "shown": 1780,
-            "click": 10,
-            "authHandoff": 7,
+            "shown": 1651,
+            "click": 9,
+            "authHandoff": 6,
             "skipped": 18,
-            "created": 3,
-            "rate": 0.0016853932584269663
+            "created": 4,
+            "rate": 0.0024227740763173833
           },
           {
             "surface": "job_match_pill",
-            "shown": 443,
-            "click": 4,
+            "shown": 427,
+            "click": 2,
             "authHandoff": 0,
             "skipped": 0,
-            "created": 4,
-            "rate": 0.009029345372460496
+            "created": 2,
+            "rate": 0.00468384074941452
           },
           {
             "surface": "sticky_banner",
-            "shown": 475,
+            "shown": 407,
             "click": 51,
             "authHandoff": 2,
             "skipped": 16,
-            "created": 1,
-            "rate": 0.002105263157894737
+            "created": 2,
+            "rate": 0.004914004914004914
           },
           {
             "surface": "end_card",
-            "shown": 789,
-            "click": 3,
+            "shown": 725,
+            "click": 4,
             "authHandoff": 0,
-            "skipped": 16,
+            "skipped": 19,
             "created": 0,
             "rate": 0
           }
@@ -79,36 +79,110 @@
         "dropPointBreakdown": [
           {
             "surface": "inline_card",
-            "shown": 1999,
-            "click": 21,
+            "shown": 1857,
+            "click": 18,
             "authHandoff": 0,
-            "skipped": 1,
-            "created": 9,
-            "rate": 0.004502251125562781,
+            "skipped": 0,
+            "created": 5,
+            "rate": 0.0026925148088314485,
+            "clickErrorUsers": 1,
+            "replayStartedUsers": null,
+            "replaySucceededUsers": null,
+            "replayFailedUsers": null,
+            "createdReplayUsers": null,
+            "clickActions": {
+              "open": 12,
+              "accept": 10,
+              "success": 5,
+              "error": 1
+            },
+            "authStages": null,
+            "skipReasons": {},
+            "authPaths": null
+          },
+          {
+            "surface": "job_detail_button",
+            "shown": 50,
+            "click": 1,
+            "authHandoff": 0,
+            "skipped": 29,
+            "created": 1,
+            "rate": 0.02,
             "clickErrorUsers": 0,
             "replayStartedUsers": null,
             "replaySucceededUsers": null,
             "replayFailedUsers": null,
             "createdReplayUsers": null,
             "clickActions": {
-              "accept": 14,
-              "open": 11,
-              "success": 9
+              "accept": 1,
+              "success": 1
             },
             "authStages": null,
             "skipReasons": {
-              "get_alerts_failed": 1
+              "already_subscribed": 29
             },
             "authPaths": null
           },
           {
-            "surface": "job_detail_button",
-            "shown": 67,
+            "surface": "job_detail_prompt",
+            "shown": 1310,
+            "click": 977,
+            "authHandoff": 0,
+            "skipped": 74,
+            "created": 33,
+            "rate": 0.025190839694656488,
+            "clickErrorUsers": 2,
+            "replayStartedUsers": null,
+            "replaySucceededUsers": null,
+            "replayFailedUsers": null,
+            "createdReplayUsers": null,
+            "clickActions": {
+              "dismiss": 945,
+              "accept": 36,
+              "success": 33,
+              "error": 2
+            },
+            "authStages": null,
+            "skipReasons": {
+              "already_subscribed": 66,
+              "gating_capped": 8,
+              "no_auth": 1
+            },
+            "authPaths": null
+          },
+          {
+            "surface": "job_board_filters",
+            "shown": 1651,
+            "click": 9,
+            "authHandoff": 6,
+            "skipped": 18,
+            "created": 4,
+            "rate": 0.0024227740763173833,
+            "clickErrorUsers": 0,
+            "replayStartedUsers": null,
+            "replaySucceededUsers": null,
+            "replayFailedUsers": null,
+            "createdReplayUsers": null,
+            "clickActions": {
+              "open": 6,
+              "success": 4,
+              "accept": 3
+            },
+            "authStages": null,
+            "skipReasons": {
+              "already_subscribed": 17,
+              "quota_full": 1
+            },
+            "authPaths": null
+          },
+          {
+            "surface": "job_match_pill",
+            "shown": 427,
             "click": 2,
             "authHandoff": 0,
-            "skipped": 33,
+            "skipped": 0,
             "created": 2,
-            "rate": 0.029850746268656716,
+            "rate": 0.00468384074941452,
             "clickErrorUsers": 0,
             "replayStartedUsers": null,
             "replaySucceededUsers": null,
@@ -116,82 +190,7 @@
             "createdReplayUsers": null,
             "clickActions": {
               "accept": 2,
-              "success": 1
-            },
-            "authStages": null,
-            "skipReasons": {
-              "already_subscribed": 33
-            },
-            "authPaths": null
-          },
-          {
-            "surface": "job_detail_prompt",
-            "shown": 1419,
-            "click": 1040,
-            "authHandoff": 0,
-            "skipped": 83,
-            "created": 36,
-            "rate": 0.02536997885835095,
-            "clickErrorUsers": 5,
-            "replayStartedUsers": null,
-            "replaySucceededUsers": null,
-            "replayFailedUsers": null,
-            "createdReplayUsers": null,
-            "clickActions": {
-              "dismiss": 1001,
-              "accept": 44,
-              "success": 36,
-              "error": 5
-            },
-            "authStages": null,
-            "skipReasons": {
-              "already_subscribed": 74,
-              "gating_capped": 10,
-              "no_auth": 1,
-              "quota_full": 1
-            },
-            "authPaths": null
-          },
-          {
-            "surface": "job_board_filters",
-            "shown": 1780,
-            "click": 10,
-            "authHandoff": 7,
-            "skipped": 18,
-            "created": 3,
-            "rate": 0.0016853932584269663,
-            "clickErrorUsers": 0,
-            "replayStartedUsers": null,
-            "replaySucceededUsers": null,
-            "replayFailedUsers": null,
-            "createdReplayUsers": null,
-            "clickActions": {
-              "open": 7,
-              "accept": 3,
-              "success": 3
-            },
-            "authStages": null,
-            "skipReasons": {
-              "already_subscribed": 18
-            },
-            "authPaths": null
-          },
-          {
-            "surface": "job_match_pill",
-            "shown": 443,
-            "click": 4,
-            "authHandoff": 0,
-            "skipped": 0,
-            "created": 4,
-            "rate": 0.009029345372460496,
-            "clickErrorUsers": 0,
-            "replayStartedUsers": null,
-            "replaySucceededUsers": null,
-            "replayFailedUsers": null,
-            "createdReplayUsers": null,
-            "clickActions": {
-              "accept": 4,
-              "success": 4
+              "success": 2
             },
             "authStages": null,
             "skipReasons": {},
@@ -199,12 +198,12 @@
           },
           {
             "surface": "sticky_banner",
-            "shown": 475,
+            "shown": 407,
             "click": 51,
             "authHandoff": 2,
             "skipped": 16,
-            "created": 1,
-            "rate": 0.002105263157894737,
+            "created": 2,
+            "rate": 0.004914004914004914,
             "clickErrorUsers": 0,
             "replayStartedUsers": null,
             "replaySucceededUsers": null,
@@ -213,7 +212,7 @@
             "clickActions": {
               "dismiss": 49,
               "open": 2,
-              "success": 1
+              "success": 2
             },
             "authStages": null,
             "skipReasons": {
@@ -223,10 +222,10 @@
           },
           {
             "surface": "end_card",
-            "shown": 789,
-            "click": 3,
+            "shown": 725,
+            "click": 4,
             "authHandoff": 0,
-            "skipped": 16,
+            "skipped": 19,
             "created": 0,
             "rate": 0,
             "clickErrorUsers": 0,
@@ -235,12 +234,12 @@
             "replayFailedUsers": null,
             "createdReplayUsers": null,
             "clickActions": {
-              "open": 3,
+              "open": 4,
               "accept": 1
             },
             "authStages": null,
             "skipReasons": {
-              "already_subscribed": 16
+              "already_subscribed": 19
             },
             "authPaths": null
           }
@@ -262,9 +261,9 @@
           }
         }
       },
-      "detail": "53/3909 utenti = 1.36%, cta_surface (not set) 0.00% [GA4]\n\nLe righe per superficie possono sovrapporsi; l’aggregato è calcolato separatamente.\n\n| cta_surface | shown users | created users | rate |\n| --- | ---: | ---: | ---: |\n| aggregate | 3909 | 53 | 1.36% |\n| inline_card | 1999 | 9 | 0.45% |\n| job_detail_button | 67 | 2 | 2.99% |\n| job_detail_prompt | 1419 | 36 | 2.54% |\n| job_board_filters | 1780 | 3 | 0.17% |\n| job_match_pill | 443 | 4 | 0.90% |\n| sticky_banner | 475 | 1 | 0.21% |\n| end_card | 789 | 0 | 0.00% |\n\nDiagnostica drop-point GA4 per utenti; le righe per superficie possono sovrapporsi.\n\n| cta_surface | click | auth handoff | skip | click error | replay start | replay ok | replay fail | created replay |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| inline_card | 21 | 0 | 1 | 0 | n/a | n/a | n/a | n/a |\n| job_detail_button | 2 | 0 | 33 | 0 | n/a | n/a | n/a | n/a |\n| job_detail_prompt | 1040 | 0 | 83 | 5 | n/a | n/a | n/a | n/a |\n| job_board_filters | 10 | 7 | 18 | 0 | n/a | n/a | n/a | n/a |\n| job_match_pill | 4 | 0 | 0 | 0 | n/a | n/a | n/a | n/a |\n| sticky_banner | 51 | 2 | 16 | 0 | n/a | n/a | n/a | n/a |\n| end_card | 3 | 0 | 16 | 0 | n/a | n/a | n/a | n/a |\n\nDettagli delle categorie diagnostiche GA4; anche queste popolazioni possono sovrapporsi.\n\n| cta_surface | click actions | auth stages | skip reasons | create auth path |\n| --- | --- | --- | --- | --- |\n| inline_card | accept=14, open=11, success=9 | n/a | get_alerts_failed=1 | n/a |\n| job_detail_button | accept=2, success=1 | n/a | already_subscribed=33 | n/a |\n| job_detail_prompt | accept=44, dismiss=1001, error=5, success=36 | n/a | already_subscribed=74, gating_capped=10, no_auth=1, quota_full=1 | n/a |\n| job_board_filters | accept=3, open=7, success=3 | n/a | already_subscribed=18 | n/a |\n| job_match_pill | accept=4, success=4 | n/a | 0 | n/a |\n| sticky_banner | dismiss=49, open=2, success=1 | n/a | already_subscribed=16 | n/a |\n| end_card | accept=1, open=3 | n/a | already_subscribed=16 | n/a |\n\nDimensioni diagnostiche GA4 non disponibili: authStages: dimensione customEvent:auth_stage non registrata; authPaths: dimensione customEvent:alert_auth_path non registrata",
+      "detail": "46/3645 utenti = 1.26%, cta_surface (not set) 0.00% [GA4]\n\nLe righe per superficie possono sovrapporsi; l’aggregato è calcolato separatamente.\n\n| cta_surface | shown users | created users | rate |\n| --- | ---: | ---: | ---: |\n| aggregate | 3645 | 46 | 1.26% |\n| inline_card | 1857 | 5 | 0.27% |\n| job_detail_button | 50 | 1 | 2.00% |\n| job_detail_prompt | 1310 | 33 | 2.52% |\n| job_board_filters | 1651 | 4 | 0.24% |\n| job_match_pill | 427 | 2 | 0.47% |\n| sticky_banner | 407 | 2 | 0.49% |\n| end_card | 725 | 0 | 0.00% |\n\nDiagnostica drop-point GA4 per utenti; le righe per superficie possono sovrapporsi.\n\n| cta_surface | click | auth handoff | skip | click error | replay start | replay ok | replay fail | created replay |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| inline_card | 18 | 0 | 0 | 1 | n/a | n/a | n/a | n/a |\n| job_detail_button | 1 | 0 | 29 | 0 | n/a | n/a | n/a | n/a |\n| job_detail_prompt | 977 | 0 | 74 | 2 | n/a | n/a | n/a | n/a |\n| job_board_filters | 9 | 6 | 18 | 0 | n/a | n/a | n/a | n/a |\n| job_match_pill | 2 | 0 | 0 | 0 | n/a | n/a | n/a | n/a |\n| sticky_banner | 51 | 2 | 16 | 0 | n/a | n/a | n/a | n/a |\n| end_card | 4 | 0 | 19 | 0 | n/a | n/a | n/a | n/a |\n\nDettagli delle categorie diagnostiche GA4; anche queste popolazioni possono sovrapporsi.\n\n| cta_surface | click actions | auth stages | skip reasons | create auth path |\n| --- | --- | --- | --- | --- |\n| inline_card | accept=10, error=1, open=12, success=5 | n/a | 0 | n/a |\n| job_detail_button | accept=1, success=1 | n/a | already_subscribed=29 | n/a |\n| job_detail_prompt | accept=36, dismiss=945, error=2, success=33 | n/a | already_subscribed=66, gating_capped=8, no_auth=1 | n/a |\n| job_board_filters | accept=3, open=6, success=4 | n/a | already_subscribed=17, quota_full=1 | n/a |\n| job_match_pill | accept=2, success=2 | n/a | 0 | n/a |\n| sticky_banner | dismiss=49, open=2, success=2 | n/a | already_subscribed=16 | n/a |\n| end_card | accept=1, open=4 | n/a | already_subscribed=19 | n/a |\n\nDimensioni diagnostiche GA4 non disponibili: authStages: dimensione customEvent:auth_stage non registrata; authPaths: dimensione customEvent:alert_auth_path non registrata",
       "targetDescription": ">= 5% (utenti job_alert_created / utenti job_alert_cta_shown, 14gg, GA4)",
-      "lastCheckAt": "2026-12-13T20:19:23.211Z",
+      "lastCheckAt": "2026-12-20T11:08:21.130Z",
       "note": "sorgente non misurabile: posthog ingested < 500 events/day on 9 of 14 complete day(s) in the 14d window: 2026-08-21 (10), 2026-08-22 (15), 2026-08-23 (14), 2026-08-24 (29), 2026-08-25 (26), 2026-08-26 (21), 2026-08-27 (11), 2026-08-28 (12), 2026-08-29 (11)"
     },
     "dead_clicks_reduction": {
@@ -278,7 +277,7 @@
       },
       "detail": "0 $dead_click (14gg)",
       "targetDescription": "< 5991 $dead_click events (14gg, -50% su baseline riproporzionata da 25.675/30gg)",
-      "lastCheckAt": "2026-12-13T20:19:23.211Z",
+      "lastCheckAt": "2026-12-20T11:08:21.130Z",
       "passedAt": "2026-08-09T06:13:33.259Z",
       "note": "nessun equivalente GA4 — sorgente PostHog ritirata dai monitor (decisione H9 2026-10-05): $dead_click e' autocapture nativo PostHog; il dead_click custom in GA4 e' un'altra metrica"
     },
@@ -305,7 +304,7 @@
       "issueRef": "#4307",
       "matureAt": "2026-08-16",
       "state": "unmeasurable",
-      "lastCheckAt": "2026-12-13T20:19:23.211Z",
+      "lastCheckAt": "2026-12-20T11:08:21.130Z",
       "note": "nessun equivalente GA4 — sorgente PostHog ritirata dai monitor (decisione H9 2026-10-05): funnel per sessione senza dimensione session id in GA4 (dimensioni EVENT piene, decisione H4)"
     },
     "canton_hub_positions": {
@@ -386,6 +385,6 @@
       "passedAt": "2026-10-18T09:53:19.235Z"
     }
   },
-  "generatedAt": "2026-12-13T20:19:23.211Z",
+  "generatedAt": "2026-12-20T11:08:21.130Z",
   "campaignStart": "2026-07-17"
 }

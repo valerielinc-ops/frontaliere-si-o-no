@@ -1,6 +1,6 @@
 {
   "crawlerKey": "sta",
-  "assembledAt": "2026-12-19T21:40:14.146Z",
+  "assembledAt": "2026-12-20T11:19:22.038Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -48469,7 +48469,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugs": [
         "polymechaniker-in-cnc-fertigung-fur-festanstellung-sta-personal-ag-sursee",
         "polymechaniker-in-cnc-fertigung-per-festanstellung-sta-personal-ag-sursee",
@@ -72619,7 +72618,7 @@
       "slugByLocale": {
         "it": "pittore-project-manager-per-progetti-di-espansione-sta-personal-ag-dielsdorf-zurich",
         "en": "painter-project-manager-for-expansion-projects-sta-personal-ag-dielsdorf-zurich",
-        "de": "maler-in-projektleiter-in-fur-ausbauprojekte-sta-personal-ag-dielsdorf",
+        "de": "maler-in-projektleiter-in-fur-ausbauprojekte-dielsdorf-zurich-sta-ch",
         "fr": "peintre-chef-de-projet-pour-projets-d-expansion-sta-personal-ag-dielsdorf-zurich"
       },
       "company": "STA Personal AG",
@@ -72664,7 +72663,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "maler-in-projektleiter-in-fur-ausbauprojekte-dielsdorf-zurich-sta-ch"
+          "maler-in-projektleiter-in-fur-ausbauprojekte-sta-personal-ag-dielsdorf"
         ],
         "it": [
           "maler-in-projektleiter-in-fur-ausbauprojekte-dielsdorf-zurich-sta-ch",
@@ -72689,7 +72688,8 @@
         "peintre-responsable-de-projet-pour-des-projets-de-second-uvre-sta-personal-ag-dielsdorf-zurich",
         "maler-in-responsabile-di-progetto-per-ausbauprojekte-sta-personal-ag-dielsdorf",
         "maler-in-project-manager-fur-ausbauprojekte-sta-personal-ag-dielsdorf-zurich",
-        "maler-in-chef-de-projet-fur-ausbauprojekte-sta-personal-ag-dielsdorf-zurich"
+        "maler-in-chef-de-projet-fur-ausbauprojekte-sta-personal-ag-dielsdorf-zurich",
+        "maler-in-projektleiter-in-fur-ausbauprojekte-sta-personal-ag-dielsdorf"
       ],
       "firstSeenAt": "2026-11-20T10:18:34.442Z",
       "salaryMin": 101500,
@@ -74896,7 +74896,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugs": [
         "logistiker-in-fur-festanstellung-sta-personal-ag-lenzburg",
         "logistiker-in-per-festanstellung-sta-personal-ag-lenzburg",
@@ -86674,7 +86673,7 @@
       "slugByLocale": {
         "it": "giardiniere-caposquadra-con-responsabilita-in-cantiere-sta-personal-ag-bulach-zurich",
         "en": "gardener-foreman-with-construction-site-responsibility-sta-personal-ag-bulach-zurich",
-        "de": "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-sta-personal-ag-bulach",
+        "de": "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-bulach-zurich-sta-ch",
         "fr": "jardinier-chef-charge-de-chantier-sta-personal-ag-bulach-zurich"
       },
       "company": "STA Personal AG",
@@ -86719,7 +86718,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-bulach-zurich-sta-ch"
+          "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-sta-personal-ag-bulach"
         ],
         "it": [
           "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-bulach-zurich-sta-ch",
@@ -106410,7 +106409,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugs": [
         "installateur-trice-electricien-ne-pour-travaux-de-service-et-de-reparation-sta-personal-ag-zurich-zurich",
         "elektroinstallateur-in-fur-service-und-reparaturarbeiten-zurich-zurich-sta-ch"
@@ -107317,7 +107315,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-per-service-e-reparaturen-sta-personal-ag-uster",
         "en": "electrical-installer-for-service-and-repairs-sta-personal-ag-uster",
-        "de": "elektroinstallateur-in-fur-service-und-reparaturen-sta-personal-ag-uster",
+        "de": "elektroinstallateur-in-fur-service-und-reparaturen-uster-zurich-sta-ch",
         "fr": "installateur-rice-electricien-ne-pour-le-service-et-les-reparations-sta-personal-ag-uster"
       },
       "company": "STA Personal AG",
@@ -107370,7 +107368,7 @@
           "electrical-installer-fur-service-und-reparaturen-sta-personal-ag-uster-zurich"
         ],
         "de": [
-          "elektroinstallateur-in-fur-service-und-reparaturen-uster-zurich-sta-ch"
+          "elektroinstallateur-in-fur-service-und-reparaturen-sta-personal-ag-uster"
         ],
         "fr": [
           "installateur-installatrice-electricien-electricienne-pour-l-entretien-et-les-reparations-sta-personal-ag-uster-zurich",
@@ -136301,7 +136299,7 @@
       "slugByLocale": {
         "it": "costruttore-trice-di-impianti-e-apparecchiature-per-macchine-piegatrici-cnc-sta-personal-ag-wil-sg",
         "en": "plant-and-apparatus-builder-for-cnc-bending-machines-sta-personal-ag-wil-sg",
-        "de": "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-sta-personal-ag-wil-sg",
+        "de": "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch",
         "fr": "constructeur-trice-d-appareils-industriels-pour-machines-de-pliage-cnc-sta-personal-ag-wil-sg"
       },
       "company": "STA Personal AG",
@@ -136346,14 +136344,15 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch"
+          "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-sta-personal-ag-wil-sg"
         ],
         "it": [
           "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch"
         ]
       },
       "previousSlugs": [
-        "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch"
+        "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch",
+        "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-sta-personal-ag-wil-sg"
       ],
       "firstSeenAt": "2026-10-10T10:02:03.720Z",
       "salaryMin": 57500,
@@ -137594,7 +137593,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugs": [
         "costruttore-trice-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-sta-personal-ag-baden",
         "costruttore-trice-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-sta-personal-ag-baden-2c95ac9a76",

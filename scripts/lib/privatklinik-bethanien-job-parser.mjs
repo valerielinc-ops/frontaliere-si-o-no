@@ -2,12 +2,8 @@
 /**
  * Privatklinik Bethanien (Zürich, ZH) — SMN clinic PKB.
  *
- * Acute private hospital of Swiss Medical Network in Zürich. Listing
- * endpoint:
- *
- *   https://www.swissmedical.net/de/karriere/stellenangebote?clinic=PKB
- *
- * Jobs route through SmartRecruiters (SwissMedicalNetwork1 tenant).
+ * Acute private hospital of Swiss Medical Network in Zürich. The shared parser
+ * uses the unfiltered public board and linked JobPosting details.
  * Address verified against the public clinic page
  * https://www.swissmedical.net/de/spitaeler/bethanien
  * (Toblerstrasse 51, 8044 Zürich).
@@ -25,9 +21,6 @@ const parser = createSmnClinicParser({
   companyDomain: PRIVATKLINIK_BETHANIEN_COMPANY_DOMAIN,
   defaultCanton: 'ZH',
   defaultCity: 'Zürich',
-  defaultPostalCode: '8044',
-  streetAddress: 'Toblerstrasse 51, 8044 Zürich',
-  publicCareerUrl: 'https://www.swissmedical.net/de/karriere/stellenangebote?clinic=PKB',
   defaultSourceLang: 'de',
 });
 

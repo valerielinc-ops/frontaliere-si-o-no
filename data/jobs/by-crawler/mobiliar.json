@@ -1,6 +1,6 @@
 {
   "crawlerKey": "mobiliar",
-  "assembledAt": "2026-12-19T22:03:04.973Z",
+  "assembledAt": "2026-12-20T11:07:32.167Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -3751,9 +3751,9 @@
     },
     {
       "id": "mobiliar-cdb00c83477c",
-      "slug": "gestore-sinistri-tutti-i-rami-losanna-nord-vaudois-m-f-d-die-mobiliar-gestionnaire",
+      "slug": "gestore-sinistri-tutti-i-rami-losanna-nord-vaudois-m-w-d-die-mobiliar-gestionnaire",
       "slugByLocale": {
-        "it": "gestore-sinistri-tutti-i-rami-losanna-nord-vaudois-m-f-d-die-mobiliar-gestionnaire",
+        "it": "gestore-sinistri-tutti-i-rami-losanna-nord-vaudois-m-w-d-die-mobiliar-gestionnaire",
         "en": "all-lines-claims-handler-lausanne-nord-vaudois-m-f-d-die-mobiliar-gestionnaire",
         "de": "schadensachbearbeiter-in-fur-alle-sparten-lausanne-nord-vaudois-m-w-d-die-mobiliar-gestionnaire",
         "fr": "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-f-h-d-mobiliar-ch"
@@ -3801,12 +3801,14 @@
       "sfJobId": "1458473474",
       "previousSlugs": [
         "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-f-h-d-mobiliar-ch",
-        "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-m-w-d-die-mobiliar-gestionnaire"
+        "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-m-w-d-die-mobiliar-gestionnaire",
+        "gestore-sinistri-tutti-i-rami-losanna-nord-vaudois-m-f-d-die-mobiliar-gestionnaire"
       ],
       "previousSlugsByLocale": {
         "it": [
           "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-f-h-d-mobiliar-ch",
-          "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-m-w-d-die-mobiliar-gestionnaire"
+          "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-m-w-d-die-mobiliar-gestionnaire",
+          "gestore-sinistri-tutti-i-rami-losanna-nord-vaudois-m-f-d-die-mobiliar-gestionnaire"
         ],
         "en": [
           "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-f-h-d-mobiliar-ch"
@@ -4886,7 +4888,7 @@
       "slugByLocale": {
         "it": "specialista-di-danni-m-f-die-mobiliar-glattpark",
         "en": "schadenspezialist-w-m-die-mobiliar-glattpark",
-        "de": "schadenspezialist-w-m-mobiliar-ch",
+        "de": "schadenspezialist-w-m-die-mobiliar-glattpark",
         "fr": "schadenspezialist-w-m-die-mobiliar-glattpark"
       },
       "company": "die Mobiliar",
@@ -4954,7 +4956,7 @@
           "schadenspezialist-w-m-die-mobiliar-glattpark"
         ],
         "de": [
-          "schadenspezialist-w-m-die-mobiliar-glattpark"
+          "schadenspezialist-w-m-mobiliar-ch"
         ]
       },
       "firstSeenAt": "2026-12-04T09:16:41.869Z",
@@ -5044,18 +5046,29 @@
       "sfJobId": "1458355774",
       "previousSlugs": [
         "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch",
-        "leiter-vendita-m-w-d-agenzia-generale-oberwallis-die-mobiliar-brig"
+        "leiter-vendita-m-w-d-agenzia-generale-oberwallis-die-mobiliar-brig",
+        "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d",
+        "head-of-sales-m-f-d-general-agency-upper-valais-die-mobiliar-brig-7986104d",
+        "responsable-des-ventes-h-f-d-agence-generale-du-haut-valais-die-mobiliar-brig-7986104d"
       ],
       "previousSlugsByLocale": {
         "it": [
           "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch",
-          "leiter-vendita-m-w-d-agenzia-generale-oberwallis-die-mobiliar-brig"
+          "leiter-vendita-m-w-d-agenzia-generale-oberwallis-die-mobiliar-brig",
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d"
         ],
         "en": [
-          "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch"
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch",
+          "head-of-sales-m-f-d-general-agency-upper-valais-die-mobiliar-brig-7986104d",
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d"
         ],
         "fr": [
-          "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch"
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch",
+          "responsable-des-ventes-h-f-d-agence-generale-du-haut-valais-die-mobiliar-brig-7986104d",
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d"
+        ],
+        "de": [
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d"
         ]
       },
       "firstSeenAt": "2026-12-03T21:18:31.476Z",
@@ -5077,7 +5090,24 @@
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:59:59.494Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "leiter-vendita-m-w-d-agenzia-generale-oberwallis-die-mobiliar-brig": "VS",
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d": "VS"
+        },
+        "en": {
+          "head-of-sales-m-f-d-general-agency-upper-valais-die-mobiliar-brig-7986104d": "VS",
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d": "VS"
+        },
+        "de": {
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d": "VS"
+        },
+        "fr": {
+          "responsable-des-ventes-h-f-d-agence-generale-du-haut-valais-die-mobiliar-brig-7986104d": "VS",
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-die-mobiliar-brig-7986104d": "VS"
+        }
+      }
     },
     {
       "id": "mobiliar-477016372adf",

@@ -15,7 +15,7 @@
  *
  * Run: npx vitest run tests/jobs-sitemap-filters.test.ts
  */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
   isActiveJobLocaleIndexable,
@@ -349,7 +349,7 @@ describe('pending translation: sitemap eligibility per locale', () => {
   });
 
   const fr = 'Nous recherchons une personne pour notre équipe. Vous assurez le suivi des dossiers et vous préparez les documents pour les clients. '.repeat(5);
-  const itBody = 'Cerchiamo una persona per il nostro gruppo. La persona segue le richieste dei clienti e prepara i documenti per le nuove pratiche. '.repeat(5);
+  const itBody = 'La figura selezionata svolgerà le attività amministrative e gestirà le richieste degli utenti. Sono richieste competenze informatiche e almeno due anni di esperienza nella gestione delle pratiche. La persona collaborerà con gli altri uffici per migliorare la qualità del servizio e curerà la formazione dei nuovi colleghi. '.repeat(2);
   const en = 'We are looking for someone to join our team. You will work with our customers and prepare the documents for the new orders. '.repeat(5);
   const de = 'Wir suchen eine Person für unser Team. Sie betreuen die Kunden und bereiten die Unterlagen für die neuen Aufträge vor. '.repeat(5);
   const frenchJob: SitemapJob = {
@@ -361,17 +361,18 @@ describe('pending translation: sitemap eligibility per locale', () => {
   const alternatesFor = (job: SitemapJob, locales: ActiveJobSitemapLocale[]) =>
     activeJobSitemapAlternates(new Map(locales.map((locale) => [locale, url(locale)])), pendingTranslationSourceLocale(job), '');
 
-  it('lists IT, EN and FR from a French posting whose German title is English', () => {
+  it('lists the German page with German prose even when its title is flagged as English', () => {
     const locales = listedLocales(frenchJob);
-    expect(locales).toEqual(['it', 'en', 'fr']);
+    expect(locales).toEqual(['it', 'en', 'de', 'fr']);
     expect(alternatesFor(frenchJob, locales)).toEqual([
       { hreflang: 'it', href: url('it') },
       { hreflang: 'en', href: url('en') },
+      { hreflang: 'de', href: url('de') },
       { hreflang: 'fr', href: url('fr') },
       { hreflang: 'x-default', href: url('it') },
     ]);
     const withoutIt = listedLocales(frenchJob, { it: { effectiveCanonicalUrl: url('fr') } });
-    expect(withoutIt).toEqual(['en', 'fr']);
+    expect(withoutIt).toEqual(['en', 'de', 'fr']);
     expect(alternatesFor(frenchJob, withoutIt).at(-1)).toEqual({ hreflang: 'x-default', href: url('fr') });
     expect(LOCALES.filter((locale) => isNewJobLocaleSitemapEligible(frenchJob, locale))).toEqual(['fr']);
   });
@@ -412,8 +413,22 @@ describe('pending translation: sitemap eligibility per locale', () => {
   });
 
   it('accepts a shared short title when its description is translated', () => {
-    const job = { ...frenchJob, titleByLocale: { it: 'Crew', en: 'Crew', fr: 'Crew' } };
-    expect(listedLocales(job)).toEqual(['it', 'en', 'fr']);
+    const job = { ...frenchJob, titleByLocale: { it: 'Crew', en: 'Crew', de: 'Crew', fr: 'Crew' } };
+    expect(listedLocales(job)).toEqual(['it', 'en', 'de', 'fr']);
+  });
+
+  it('records source and short descriptions as exclusions and title flags as diagnostics only', () => {
+    const recordPendingContentDiagnostic = vi.fn();
+    const check = (job: SitemapJob) => isActiveJobLocaleSitemapEligible(job, 'de', {
+      ...decisionFor('de'),
+      recordPendingContentDiagnostic,
+    });
+    expect(check(frenchJob)).toBe(true);
+    expect(check({ ...frenchJob, descriptionByLocale: { fr, de: fr } })).toBe(false);
+    expect(check({ ...frenchJob, descriptionByLocale: { fr, de: descriptionWithWords(49) } })).toBe(false);
+    expect(recordPendingContentDiagnostic.mock.calls).toEqual([
+      ['titleWouldExclude'], ['sourceDescription'], ['shortDescription'],
+    ]);
   });
 
   it('produces the same sitemap rows for unflagged jobs as the previous Italian group rule', () => {
@@ -491,7 +506,12 @@ describe('pending translation: sitemap eligibility per locale', () => {
     expect(source).toContain('...(!hasItalian ? { changefreq: NO_ITALIAN_JOB_SITEMAP_CHANGEFREQ } : {})');
     expect(source).toContain("changefreq: group.changefreq ?? 'weekly'");
     expect(source).toContain('formatNewJobsCoverageLog(newJobsCoverage.summary(), NEW_JOBS_WINDOW_HOURS)');
-    // The fast lane keeps the Italian-group rule: it never lists a pending source job.
-    expect(source).toMatch(/fastLaneSitemapEntries = activeJobsToRender\.flatMap\(\(job\) => \{\s*if \(!isActiveJobSitemapEligible\(job\)\) return \[\];/);
+    const fastLaneEntries = source.slice(
+      source.indexOf('const fastLaneSitemapEntries = activeJobsToRender.flatMap'),
+      source.indexOf('const newJobAlternates = newJobFirstSeen'),
+    );
+    expect(fastLaneEntries).toContain('if (jobSitemapLocOwner.get(`${BASE_URL}${path}`) === job) paths.set(locale, path);');
+    expect(fastLaneEntries).toContain('if (paths.size === 0) return [];');
+    expect(fastLaneEntries).toContain('const newJobFirstSeen = itUrl && isActiveJobSitemapEligible(job)');
   });
 });

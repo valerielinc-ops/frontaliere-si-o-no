@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ehc-vd",
-  "assembledAt": "2026-12-19T21:17:25.352Z",
+  "assembledAt": "2026-12-20T10:48:39.726Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -949,7 +949,7 @@
         "it": "psichiatra-infantile-ensemble-hospitalier-de-la-cote-ehc-morges",
         "en": "pediatric-psychiatrist-ensemble-hospitalier-de-la-cote-ehc-morges",
         "de": "kinderpsychiater-ensemble-hospitalier-de-la-cote-ehc-morges",
-        "fr": "pedopsychiatre-ensemble-hospitalier-de-la-cote-ehc-morges"
+        "fr": "pedopsychiatre-ehc-vd-morges"
       },
       "company": "Ensemble hospitalier de la Côte (EHC)",
       "companyKey": "ehc-vd",
@@ -1016,14 +1016,15 @@
       },
       "previousSlugsByLocale": {
         "fr": [
-          "pedopsychiatre-ehc-vd-morges"
+          "pedopsychiatre-ensemble-hospitalier-de-la-cote-ehc-morges"
         ],
         "it": [
           "pedopsychiatre-ehc-vd-morges"
         ]
       },
       "previousSlugs": [
-        "pedopsychiatre-ehc-vd-morges"
+        "pedopsychiatre-ehc-vd-morges",
+        "pedopsychiatre-ensemble-hospitalier-de-la-cote-ehc-morges"
       ],
       "firstSeenAt": "2026-05-19T09:58:50.956Z",
       "salaryMin": 86500,
@@ -5728,11 +5729,11 @@
     },
     {
       "id": "ehc-vd-1e2bc2008558",
-      "slug": "receptionniste-ehc-vd-morges",
+      "slug": "receptionist-ensemble-hospitalier-de-la-cote-ehc-morges",
       "slugByLocale": {
-        "it": "receptionniste-ehc-vd-morges",
+        "it": "receptionist-ensemble-hospitalier-de-la-cote-ehc-morges",
         "en": "receptionniste-ehc-vd-morges",
-        "de": "receptionniste-ehc-vd-morges",
+        "de": "rezeptionist-in-ensemble-hospitalier-de-la-cote-ehc-morges",
         "fr": "receptionniste-ensemble-hospitalier-de-la-cote-ehc-morges"
       },
       "company": "Ensemble hospitalier de la Côte (EHC)",
@@ -5778,6 +5779,12 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
+          "receptionniste-ehc-vd-morges"
+        ],
+        "it": [
+          "receptionniste-ehc-vd-morges"
+        ],
+        "de": [
           "receptionniste-ehc-vd-morges"
         ]
       },

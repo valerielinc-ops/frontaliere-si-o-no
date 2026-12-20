@@ -6,8 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ARTICLES_API_BASE } from '../lib/articles-api-base.mjs';
-import { reportLoopIssue, resolveLoopIssue } from '../lib/loop-fleet-issue.mjs';
-import { buildValidatedLoopOutcome } from '../lib/loop-fleet-outcome.mjs';
+import { LOOP_ISSUE_BINDINGS, reportLoopIssue, resolveLoopIssue } from '../lib/loop-fleet-issue.mjs';
+import { buildLoopOutcomeCandidate } from '../lib/loop-fleet-outcome.mjs';
 import {
   actionClassForPolicy,
   buildDecision,
@@ -17,8 +17,9 @@ import {
 } from '../lib/loop-fleet-contract.mjs';
 
 export const LOOP_ID = 'L0';
-const ISSUE_TITLE = 'L0 Data Truth: corpus manifest is not usable';
-const ISSUE_WORKFLOW = 'Loop L0 Data Truth';
+const LOOP_ISSUE = LOOP_ISSUE_BINDINGS.L0;
+const ISSUE_TITLE = LOOP_ISSUE.loopTitles[0];
+const ISSUE_WORKFLOW = LOOP_ISSUE.workflow;
 export const DEFAULT_REGISTRY_PATH = path.join('data', 'loop-fleet', 'loop-registry.json');
 export const DEFAULT_MAX_AGE_HOURS = 48;
 export const REQUIRED_COUNTS = Object.freeze([
@@ -250,7 +251,7 @@ export async function runL0({
     quality: verdict.quality,
     recordedAt: now.toISOString(),
   });
-  observation.outcome = buildValidatedLoopOutcome({
+  observation.outcome = buildLoopOutcomeCandidate({
     registry: loopRegistry,
     loopId: LOOP_ID,
     quality: verdict.quality,
@@ -271,7 +272,7 @@ export async function runL0({
     sourceSnapshot: observation.sourceSnapshot,
     observationWindow: observation.observationWindow,
     cohort: observation.cohort,
-    decision: verdict.ok ? 'observing' : 'candidate',
+    decision: observation.outcome.independent ? 'candidate' : (verdict.ok ? 'observing' : 'candidate'),
     reason: verdict.reason,
     actionClass,
     rollbackPlan: 'discard runner-local quarantine evidence; keep the previous published surface',

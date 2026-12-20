@@ -61,8 +61,8 @@ describe('Homepage calculator — result-first monetization', () => {
 });
 
 describe('Homepage desktop banner — LCP chunk boundary', () => {
-  it('keeps the GPT/manual-ad implementation out of the calculator entry chunk', () => {
-    const source = read('components/tabs/CalcolatoreTabContent.tsx');
+  it('keeps the GPT/manual-ad implementation lazy from the above-fold shell', () => {
+    const source = read('components/tabs/CalculatorAboveFold.tsx');
 
     expect(source).not.toMatch(/import\s+DesktopTopBanner\s+from\s+['"]@\/components\/shared\/DesktopTopBanner['"]/);
     expect(source).toMatch(/const DesktopTopBanner\s*=\s*lazyRetry\(\(\)\s*=>\s*import\(['"]@\/components\/shared\/DesktopTopBanner['"]\)\)/);

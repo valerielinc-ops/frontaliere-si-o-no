@@ -15,10 +15,11 @@
  * - un commento (marker di ricorrenza) solo quando la FIRMA del motivo cambia;
  *   vale per ogni evento, `push` compreso: una regressione introdotta da un
  *   merge si vede subito, lo stesso motivo ripetuto no;
- * - la chiusura arriva dopo `LOOP_OK_STREAK` verdetti ok CONSECUTIVI di run
- *   `schedule`. Tre push in dieci minuti non sono tre misure indipendenti e un
- *   `workflow_dispatch` non è una misura di cadenza: lì lo streak non avanza.
- *   Un verdetto non ok, di qualunque evento, lo azzera;
+ * - la chiusura arriva dopo `LOOP_OK_STREAK` outcome canonici misurati e
+ *   consecutivi di run `schedule`. Tre push in dieci minuti non sono tre
+ *   misure indipendenti e un `workflow_dispatch` non è una misura di cadenza:
+ *   lì lo streak non avanza. Un outcome non misurato non avanza lo streak;
+ *   un verdetto non ok, di qualunque evento, lo azzera;
  * - una sola issue aperta per loop: se la classe (titolo) cambia, quella del
  *   titolo precedente viene chiusa `not planned` con rimando. Niente retitle.
  *
@@ -46,6 +47,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { text } from './loop-fleet-contract.mjs';
 import {
   createGithubIssue,
   resolveGithubIssueByNumber,
@@ -81,6 +83,42 @@ export const FIXER_ROUTING_LABELS = Object.freeze([
 /** Titolo ESATTO del digest che `needs-human-sweep.yml` tiene aperto. */
 export const OWNER_DIGEST_TITLE = '🧭 Decisioni del proprietario — digest';
 export const COHORT_UNREACHABLE_MARKER = 'LOOP_COHORT_UNREACHABLE';
+
+/**
+ * Lo stato di queste issue è risolto solo dal recorder, dopo la verifica della
+ * health record e della provenance dell'outcome. I producer conservano i dati
+ * del tracker, ma il loro verdetto di dominio non basta per avanzare lo streak.
+ */
+export const LOOP_ISSUE_BINDINGS = Object.freeze({
+  L0: Object.freeze({
+    loopTitles: Object.freeze(['L0 Data Truth: corpus manifest is not usable']),
+    workflow: 'Loop L0 Data Truth',
+  }),
+  L1: Object.freeze({
+    loopTitles: Object.freeze(['L1 Reliability: telemetry cannot support a safe decision']),
+    workflow: 'Loop L1 Reliability',
+  }),
+  L4: Object.freeze({
+    loopTitles: Object.freeze(['L4 Alert to Return: consent or return outcome is not measurable']),
+    workflow: 'Loop L4 Alert to Return',
+  }),
+  L5: Object.freeze({
+    loopTitles: Object.freeze(['L5 Decision Moments: surface freshness or next action is not measurable']),
+    workflow: 'Loop L5 Decision Moments',
+  }),
+  L6: Object.freeze({
+    loopTitles: Object.freeze(['L6 Content Factuality: independent source verdict is missing or invalid']),
+    workflow: 'Loop L6 Content Learning and Factuality',
+  }),
+  L7: Object.freeze({
+    loopTitles: Object.freeze(['L7 Experiment Allocator: outcome or guardrail ledger is not trustworthy']),
+    workflow: 'Loop L7 Experiment Allocator',
+  }),
+  L8: Object.freeze({
+    loopTitles: Object.freeze(['L8 Revenue Attribution: approved money is not reconciled']),
+    workflow: 'Loop L8 Revenue and Attribution Reconciliation',
+  }),
+});
 
 const DATA_PREFIX = '<!-- LOOP_STATE:data ';
 const DATA_SUFFIX = ' -->';
@@ -128,6 +166,7 @@ export function parseLoopState(body) {
       ...data,
       signature: typeof data.signature === 'string' ? data.signature : null,
       okStreak: Number.isInteger(okStreak) && okStreak >= 0 ? okStreak : 0,
+      ...(Number.isInteger(data.resolutionGateVersion) ? { resolutionGateVersion: data.resolutionGateVersion } : {}),
       pinnedByLoopLib: data.pinnedByLoopLib === true,
     };
   } catch {
@@ -198,6 +237,9 @@ export function renderLoopStateBlock(state) {
     updatedAt: state.updatedAt ?? null,
     event: state.event ?? null,
     pinnedByLoopLib: state.pinnedByLoopLib === true,
+    ...(Object.hasOwn(LOOP_ISSUE_BINDINGS, state.loopId)
+      ? { resolutionGateVersion: state.resolutionGateVersion ?? 1 }
+      : {}),
     ...(awaiting ? { sample: state.sample, etaDays: state.sample.etaDays ?? null } : {}),
   };
   const lines = [
@@ -214,7 +256,7 @@ export function renderLoopStateBlock(state) {
     `- Firma del motivo: \`${data.signature ?? 'unknown'}\``,
     `- Ultima run: ${state.runUrl || '_non disponibile_'}${data.event ? ` (evento \`${data.event}\`)` : ''}`,
     `- Aggiornato: ${data.updatedAt ?? '_non disponibile_'}`,
-    `- okStreak: ${data.okStreak} di ${LOOP_OK_STREAK} verdetti ok consecutivi di run \`${SCHEDULE_EVENT}\` necessari alla chiusura`,
+    `- okStreak: ${data.okStreak} di ${LOOP_OK_STREAK} outcome canonici misurati consecutivi di run \`${SCHEDULE_EVENT}\` necessari alla chiusura`,
     // La firma contiene solo lettere, `#` e spazi: dentro non può comparire `--`.
     `${DATA_PREFIX}${JSON.stringify(data).replace(/--/gu, '\\u002d\\u002d')}${DATA_SUFFIX}`,
     LOOP_STATE_END,
@@ -487,6 +529,7 @@ export async function reportLoopIssue(params = {}, deps = {}) {
     reason,
     signature,
     okStreak: 0,
+    ...(Object.hasOwn(LOOP_ISSUE_BINDINGS, loopId) ? { resolutionGateVersion: 1 } : {}),
     pinnedByLoopLib: false,
     runUrl: explicitRunUrl ?? runUrlFromEnv(ctx.env),
     event: explicitEvent ?? ctx.env.GITHUB_EVENT_NAME ?? null,
@@ -624,17 +667,17 @@ function reconcileCreatedIssue(ctx, number, state, { reopened = false } = {}) {
 }
 
 /**
- * Riporta un verdetto ok. Avanza `okStreak` solo per run `schedule` e chiude
- * la issue quando arriva a `LOOP_OK_STREAK`; sotto soglia aggiorna il
- * contatore nel corpo senza commentare. Non lancia mai: un verdetto ok non
- * diventa rosso per una scrittura di contabilità, e lo streak non avanzato
- * fa ritentare la run successiva.
+ * Riporta un outcome canonico misurato. Per i loop con binding di issue,
+ * avanza `okStreak` solo dopo avere validato l'health record e solo per run
+ * `schedule`; per gli altri conserva il contratto precedente. Sotto soglia
+ * aggiorna il contatore nel corpo senza commentare.
  */
 export async function resolveLoopIssue(params = {}, deps = {}) {
   const {
     loopId = null,
     loopTitles = [],
     workflow,
+    canonicalHealth = null,
     runUrl: explicitRunUrl = null,
     eventName: explicitEvent = null,
   } = params;
@@ -642,6 +685,21 @@ export async function resolveLoopIssue(params = {}, deps = {}) {
   if (ctx.env.ENABLE_FAILURE_REPORT === 'false') return null;
   const event = explicitEvent ?? ctx.env.GITHUB_EVENT_NAME ?? null;
   const outcome = { advanced: [], closed: [], persisted: true, event };
+  if (Object.hasOwn(LOOP_ISSUE_BINDINGS, loopId)) {
+    if (!canonicalHealth) return { ...outcome, skipped: 'canonical-health-not-recorded-yet' };
+    if (!canonicalHealthMatchesRun(loopId, canonicalHealth, ctx.env)) {
+      return { ...outcome, skipped: 'canonical-health-does-not-match-current-run' };
+    }
+    if (!canonicalHealthAllowsResolution(loopId, canonicalHealth)) {
+      return resetCanonicalOutcomeStreak(ctx, {
+        loopId,
+        loopTitles,
+        runUrl: explicitRunUrl ?? runUrlFromEnv(ctx.env),
+        event,
+        health: canonicalHealth,
+      });
+    }
+  }
   if (event !== SCHEDULE_EVENT) return { ...outcome, skipped: 'event-is-not-schedule' };
 
   const runUrl = explicitRunUrl ?? runUrlFromEnv(ctx.env);
@@ -654,7 +712,11 @@ export async function resolveLoopIssue(params = {}, deps = {}) {
     const issue = open[0];
     if (!issue) continue;
     const previous = parseLoopState(issue.body);
-    const okStreak = (previous?.okStreak ?? 0) + 1;
+    const requiresCanonicalOutcome = Object.hasOwn(LOOP_ISSUE_BINDINGS, loopId);
+    const previousStreak = requiresCanonicalOutcome && previous?.resolutionGateVersion !== 1
+      ? 0
+      : (previous?.okStreak ?? 0);
+    const okStreak = previousStreak + 1;
     // Uscita da `awaiting-sample` verso ok: il `keep-open` messo dalla
     // libreria cade, così la issue torna instradabile se il loop si rompe.
     const plan = pinPlan({ labels: labelNames(issue), previous, loopState: LOOP_STATE_OK });
@@ -680,9 +742,10 @@ export async function resolveLoopIssue(params = {}, deps = {}) {
     const written = editBody(ctx, issue.number, upsertLoopStateBlock(REPLACE_LEGACY_ISSUE_BODY_LOOPS.has(loopId) ? '' : issue.body, {
       loopId: loopId ?? previous?.loopId ?? null,
       ok: true,
-      reason: `verdetto ok (${okStreak} di ${LOOP_OK_STREAK}); la issue resta aperta fino al terzo consecutivo`,
+      reason: `outcome canonico ok (${okStreak} di ${LOOP_OK_STREAK}); la issue resta aperta fino al terzo consecutivo`,
       signature: REPLACE_LEGACY_ISSUE_BODY_LOOPS.has(loopId) ? null : previous?.signature ?? null,
       okStreak,
+      ...(requiresCanonicalOutcome ? { resolutionGateVersion: 1 } : {}),
       pinnedByLoopLib: plan.pinnedByLoopLib,
       runUrl,
       event,
@@ -692,4 +755,67 @@ export async function resolveLoopIssue(params = {}, deps = {}) {
     else outcome.persisted = false;
   }
   return outcome;
+}
+
+function canonicalHealthMatchesRun(loopId, health, env) {
+  if (!health || health.recordType !== 'health' || health.loopId !== loopId) return false;
+  const runId = text(env.GITHUB_RUN_ID);
+  const sha = text(env.GITHUB_SHA);
+  if (runId && String(health.execution?.runId || '') !== runId) return false;
+  if (sha && String(health.execution?.sha || '') !== sha) return false;
+  return true;
+}
+
+function canonicalHealthAllowsResolution(loopId, health) {
+  if (!health || health.recordType !== 'health' || health.loopId !== loopId) return false;
+  if (health.ok !== true
+      || health.evidenceComplete !== true
+      || health.policyCompliant !== true
+      || health.outcomePolicyCompliant !== true
+      || health.lifecycleCompliant !== true) return false;
+  const outcome = health.outcome;
+  if (!outcome
+      || !['observed', 'zero'].includes(outcome.status)
+      || outcome.independent !== true
+      || !Array.isArray(outcome.missingFields)
+      || outcome.missingFields.length !== 0) return false;
+  if (health.outcomeProvenance?.ok !== true || health.outcomeProvenance?.measuredClaim !== true) return false;
+  return true;
+}
+
+function resetCanonicalOutcomeStreak(ctx, { loopId, loopTitles, runUrl, event, health }) {
+  const result = { advanced: [], closed: [], reset: [], persisted: true, event };
+  const outcomeStatus = text(health?.outcome?.status) || 'unmeasurable';
+  const reason = `outcome canonico non misurato (${outcomeStatus}); streak azzerato`;
+  for (const title of uniqueTitles(null, loopTitles)) {
+    const open = findOpenIssues(ctx, title);
+    if (open === null) {
+      result.persisted = false;
+      continue;
+    }
+    const issue = open[0];
+    if (!issue) continue;
+    const previous = parseLoopState(issue.body);
+    if (previous?.okStreak === 0 && previous.resolutionGateVersion === 1) continue;
+    const loopState = previous?.state === LOOP_STATE_AWAITING_SAMPLE
+      ? LOOP_STATE_AWAITING_SAMPLE
+      : LOOP_STATE_FAILING;
+    const written = editBody(ctx, issue.number, upsertLoopStateBlock(issue.body, {
+      loopId,
+      ok: false,
+      loopState,
+      sample: previous?.sample ?? null,
+      reason,
+      signature: reasonSignature(reason),
+      okStreak: 0,
+      resolutionGateVersion: 1,
+      pinnedByLoopLib: previous?.pinnedByLoopLib === true,
+      runUrl,
+      event,
+      updatedAt: ctx.now().toISOString(),
+    }));
+    if (written) result.reset.push(issue.number);
+    else result.persisted = false;
+  }
+  return { ...result, skipped: 'canonical-measured-outcome-not-validated' };
 }

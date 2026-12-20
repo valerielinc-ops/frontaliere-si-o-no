@@ -37,21 +37,27 @@ import {
   CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE,
   CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE,
   CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE,
+  CRAWLER_DATA_QUALITY_STALE_ACTIVE_MONITOR_CLOSE_TITLE_RE,
   DEPLOY_SKEW_MONITOR_CLOSE_TITLE_RE,
   GLOSSARIO_DEFINITIONS_MONITOR_CLOSE_TITLE_RE,
   HYDRATED_ARTICLE_PARITY_MONITOR_CLOSE_TITLE_RE,
   LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE,
+  LOOP_L4_ALERT_RETURN_MONITOR_CLOSE_TITLE_RE,
   MONITOR_OWNED_CLOSE_TITLE_RE,
   PORTAL_STOP_MONITOR_CLOSE_TITLE_RE,
   PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE,
   PLATE_AUCTION_READINESS_MONITOR_CLOSE_TITLE_RE,
   REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE,
+  SEO_CTR_TEMPLATE_MONITOR_CLOSE_TITLE_RE,
   TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE,
   SOCIAL_INSTAGRAM_SETUP_MONITOR_CLOSE_TITLE_RE,
   SOCIAL_READINESS_CRASH_MONITOR_CLOSE_TITLE_RE,
   UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE,
   closingRefFor,
 } from '../scripts/lib/pr-body-generator-contract.mjs';
+import { CAR_TRANSFER_GROWTH_CTR_ISSUE_IDENTITY } from '../scripts/lib/seo-ctr-page-acceptance-identity.mjs';
+import { LOOP_ISSUE_BINDINGS } from '../scripts/lib/loop-fleet-issue.mjs';
+import { CORPUS_RUNNER_LABEL } from '../scripts/lib/classify-issue.mjs';
 import { ISSUE_FAMILY_LABEL as REVENUE_SIGNAL_ISSUE_FAMILY_LABEL, ISSUE_TITLE as REVENUE_SIGNAL_ISSUE_TITLE } from '../scripts/lib/revenue-signals.mjs';
 import { ISSUE_FAMILY_LABEL as TRACKING_HEALTH_ISSUE_FAMILY_LABEL, ISSUE_TITLE as TRACKING_HEALTH_ISSUE_TITLE } from '../scripts/lib/tracking-health.mjs';
 import { ISSUE_TITLE_PREFIX as LIVE_DATA_TEST_ISSUE_TITLE_PREFIX, issueTitleFor as liveDataTestIssueTitleFor } from '../scripts/ci/report-live-data-test-files.mjs';
@@ -84,6 +90,7 @@ const REVENUE_SIGNAL_WORKFLOW = '.github/workflows/revenue-signal-monitor.yml';
 const TRACKING_HEALTH_WORKFLOW = '.github/workflows/tracking-health-monitor.yml';
 const ADSENSE_HOURLY_WORKFLOW = '.github/workflows/adsense-hourly-monitor.yml';
 const PHARMACY_DATA_HEALTH_WORKFLOW = '.github/workflows/pharmacy-data-health-monitor.yml';
+const SEO_CTR_MONITOR_SOURCE = 'scripts/monitor-seo-ctr-by-template.mjs';
 type LongTitleMonitorOwner = { issueNumber: number; title: string; matcher: RegExp; path: string; openTitle?: string };
 const LONG_TITLE_MONITOR_OWNERS: LongTitleMonitorOwner[] = [
   { issueNumber: 22401, title: TRACKING_HEALTH_ISSUE_TITLE, matcher: TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE, path: TRACKING_HEALTH_WORKFLOW },
@@ -101,11 +108,12 @@ const LONG_TITLE_MONITOR_OWNERS: LongTitleMonitorOwner[] = [
   { issueNumber: 22414, title: 'Dataset carburanti per cantone rifiutato (update-fuel-prices)', matcher: UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE, path: '.github/workflows/update-fuel-prices.yml' },
 ];
 const CRAWLER_FAILURE_CLOSER_WORKFLOW = '.github/workflows/close-recovered-failure-issues.yml';
+const CRAWLER_DATA_QUALITY_WORKFLOW = '.github/workflows/crawler-data-quality-audit.yml';
 const PORTAL_STOP_WORKFLOW = '.github/workflows/assisted-application-agent.yml';
 const ORCHESTRATOR_HEARTBEAT_SOURCE = 'scripts/ci/orchestrator-heartbeat.mjs';
 const ORCHESTRATOR_HEARTBEAT_WORKFLOW = '.github/workflows/orchestrator-heartbeat.yml';
 
-type Step = { name?: string; run?: string; if?: string; with?: Record<string, unknown> };
+type Step = { name?: string; run?: string; if?: string; env?: Record<string, unknown>; with?: Record<string, unknown> };
 type Workflow = { on?: Record<string, unknown>; jobs?: Record<string, { steps?: Step[] }> };
 
 async function monitorWorkflow(): Promise<Workflow> {
@@ -157,6 +165,22 @@ function closerTitleRegexSource(run: string): string | null {
 describe('closingRefFor sulle issue di un monitor', () => {
   const crawlerHealth = [{ name: 'crawler-health' }];
 
+  it('usa Addresses per L4 finché il loop non chiude dopo tre outcome schedule misurati', async () => {
+    const title = LOOP_ISSUE_BINDINGS.L4.loopTitles[0];
+    expect(LOOP_L4_ALERT_RETURN_MONITOR_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(closingRefFor({ number: 21001, title, body: '', labels: [] })).toMatchObject({
+      line: 'Addresses #21001',
+      keyword: 'Addresses',
+      aggregate: false,
+    });
+    expect(closingRefFor({ number: 21001, title: `${title} (duplicate)`, body: '', labels: [] })?.keyword).toBe('Closes');
+
+    const loopScript = await fs.readFile(path.join(REPO, 'scripts/ci/loop-l4-alert-return.mjs'), 'utf8');
+    expect(loopScript).toContain('const LOOP_ISSUE = LOOP_ISSUE_BINDINGS.L4;');
+    expect(loopScript).toContain('resolveIssueImpl({ loopId: LOOP_ID, loopTitles: [ISSUE_TITLE]');
+  });
+
   it('usa Addresses per le issue per-file del monitor live-data, solo sul titolo/path esatto', async () => {
     const file = 'tests/crawler-regression-quality-guards.test.ts';
     const title = liveDataTestIssueTitleFor(file);
@@ -194,6 +218,44 @@ describe('closingRefFor sulle issue di un monitor', () => {
     const perFileReporter = steps.find((step) => step.run?.includes('scripts/ci/report-live-data-test-files.mjs'));
     expect(perFileReporter?.if).toContain("steps.vitest.outcome == 'success'");
     expect(perFileReporter?.if).toContain("steps.vitest.outcome == 'failure'");
+  });
+
+  it('usa Addresses solo per l’allarme stale data-quality risolto dall’audit misurato', async () => {
+    const title = '[data-quality] housekeeping: record attivi non ricrawlati da 60 giorni';
+    expect(CRAWLER_DATA_QUALITY_STALE_ACTIVE_MONITOR_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(closingRefFor({
+      number: 21738,
+      title,
+      body: '<!-- crawler-data-quality:active-records-stale-over-60-days -->',
+      labels: [{ name: 'crawler-data-quality' }],
+    })).toMatchObject({ line: 'Addresses #21738', keyword: 'Addresses', aggregate: false });
+
+    const duplicateTitle = `${title} (duplicate)`;
+    expect(CRAWLER_DATA_QUALITY_STALE_ACTIVE_MONITOR_CLOSE_TITLE_RE.test(duplicateTitle)).toBe(false);
+    expect(closingRefFor({ number: 21738, title: duplicateTitle, body: '', labels: [] })?.keyword).toBe('Closes');
+
+    const workflow = YAML.parse(
+      await fs.readFile(path.join(REPO, CRAWLER_DATA_QUALITY_WORKFLOW), 'utf8'),
+    ) as Workflow;
+    const steps = Object.values(workflow.jobs ?? {}).flatMap((job) => job.steps ?? []);
+    expect(workflow.on?.schedule).toBeTruthy();
+    expect(steps.some((step) => (
+      step.run?.includes('scripts/ci/crawler-data-quality-candidates.mjs')
+      && step.run.includes('--execute true')
+    ))).toBe(true);
+    const packetBuilder = steps.find((step) => step.name === 'Build bounded data-quality action packet');
+    expect(packetBuilder?.env?.SOURCE_REF).toBe('${{ github.ref }}');
+    expect(packetBuilder?.run).toContain('--source-ref "$SOURCE_REF"');
+
+    const candidateSource = await fs.readFile(
+      path.join(REPO, 'scripts/ci/crawler-data-quality-candidates.mjs'),
+      'utf8',
+    );
+    expect(candidateSource).toContain(`title: '${title}'`);
+    expect(candidateSource).toContain("key: 'active-records-stale-over-60-days'");
+    expect(candidateSource).toContain("report?.sourceRef !== 'refs/heads/main'");
+    expect(candidateSource).toContain("action.kind === 'close'");
   });
 
   it('usa Addresses solo per il titolo tracking esatto risolto dopo recovered', async () => {
@@ -299,6 +361,64 @@ describe('closingRefFor sulle issue di un monitor', () => {
       expect(opener?.run).toContain('--exact-title');
       expect(closer?.run).toContain('--exact-title');
     }
+  });
+
+  it('usa Addresses per i titoli SEO CTR del monitor e conserva il closer sulla recovery misurata', async () => {
+    const title = 'SEO CTR sotto soglia: template Farmacie (directory)';
+    expect(SEO_CTR_TEMPLATE_MONITOR_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(closingRefFor({ number: 21249, title, body: '', labels: [] })).toMatchObject({
+      line: 'Addresses #21249',
+      keyword: 'Addresses',
+      aggregate: false,
+    });
+
+    for (const unrelatedTitle of [
+      'SEO CTR sotto soglia',
+      'SEO CTR sotto soglia: famiglia Farmacie (directory)',
+      'SEO CTR: famiglia ad alto volume non censita nel registro (farmacie)',
+      'SEO CTR sotto soglia: template ',
+      'SEO template Farmacie (directory)',
+    ]) {
+      expect(SEO_CTR_TEMPLATE_MONITOR_CLOSE_TITLE_RE.test(unrelatedTitle)).toBe(false);
+      expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(unrelatedTitle)).toBe(false);
+      expect(closingRefFor({ number: 21249, title: unrelatedTitle, body: '', labels: [] })?.keyword).toBe('Closes');
+    }
+
+    const source = await fs.readFile(path.join(REPO, SEO_CTR_MONITOR_SOURCE), 'utf8');
+    expect(source).toContain('return `SEO CTR sotto soglia: template ${family.label}`');
+    expect(source).toContain('title: ctrBelowTargetTitle(family),');
+    expect(source).toContain('await resolveGithubIssue(ctrBelowTargetTitle(family), { exactTitle: true, workflow: \'SEO CTR by template\' });');
+    expect(source).toContain('if (ctrFamilyRecovered({ counted, ctr, target }))');
+    expect(source).toContain('else await closeRecoveredFamilyIssue(family);');
+  });
+
+  it('usa Addresses solo per #21488 con titolo e URL esatti del closer page-specifico', async () => {
+    const { issueNumber, issueTitle, path: issuePath, url } = CAR_TRANSFER_GROWTH_CTR_ISSUE_IDENTITY;
+    const issueBody = `Pagina monitorata: \`${issuePath}\``;
+    expect(closingRefFor({ number: issueNumber, title: issueTitle, body: issueBody })).toMatchObject({
+      line: `Addresses #${issueNumber}`,
+      keyword: 'Addresses',
+      aggregate: false,
+    });
+    expect(closingRefFor({ number: issueNumber + 1, title: issueTitle, body: issueBody })?.keyword).toBe('Closes');
+    expect(closingRefFor({ number: issueNumber, title: `${issueTitle} (duplicate)`, body: issueBody })?.keyword).toBe('Closes');
+    expect(closingRefFor({ number: issueNumber, title: issueTitle, body: issuePath }).keyword).toBe('Closes');
+    expect(closingRefFor({ number: issueNumber, title: issueTitle, body: `\`${issuePath}child/\`` })?.keyword).toBe('Closes');
+
+    const monitor = await fs.readFile(path.join(REPO, SEO_CTR_MONITOR_SOURCE), 'utf8');
+    const acceptance = await fs.readFile(path.join(REPO, 'scripts/lib/seo-ctr-page-acceptance.mjs'), 'utf8');
+    expect(monitor).toContain('resolveGithubIssueByNumber(CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.issueNumber');
+    expect(monitor).toContain("queryRegex: '.*'");
+    expect(monitor).toContain("process.env.GITHUB_REF === 'refs/heads/main'");
+    expect(monitor).toContain('pageUrlEquals: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.url');
+    expect(monitor).toContain("{ segments: ['operator'], minImpressions: MIN_PAGE_IMPRESSIONS }");
+    expect(monitor).toContain('segmentFamilyRows(');
+    expect(monitor).toContain('await evaluateCarTransferGrowthIssue({ state, nowIso });');
+    expect(monitor).not.toContain('segmentation.segments.operator?.impressions');
+    expect(acceptance).toContain('CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.expectedCtr');
+    expect(acceptance).toContain('minimumPostMergeWindowSpanDays');
+    expect(url).toContain(issuePath);
   });
 
   it.each(LONG_TITLE_MONITOR_OWNERS)('tratta solo il titolo monitor esatto come Addresses: $title', async (monitorOwner) => {
@@ -457,6 +577,32 @@ describe('closingRefFor sulle issue di un monitor', () => {
       health: { crawlers: { [target.key]: { lastSuccessfulRunAt: '2026-12-18T00:00:00.000Z', status: 'broken' } } },
       sinceMs,
     })).toMatchObject({ action: 'keep' });
+  });
+
+  it('emette Addresses per gli alert del corpus runner e lo lega al filtro del closer', async () => {
+    const title = 'Workflow Failure: Corpus backup (R2 offsite)';
+    const issue = {
+      number: 22403,
+      title,
+      body: '',
+      labels: [{ name: CORPUS_RUNNER_LABEL }],
+    };
+    expect(closingRefFor(issue)).toMatchObject({
+      line: 'Addresses #22403',
+      keyword: 'Addresses',
+      aggregate: false,
+      reason: expect.stringContaining('runner Cloud Run esterno'),
+    });
+    expect(crawlerFailureCloser.isGitHubActionsFailureIssue(issue)).toBe(false);
+    expect(closingRefFor({
+      ...issue,
+      labels: [{ name: 'Corpus-Runner' }],
+    })?.keyword).toBe('Addresses');
+    expect(closingRefFor({ ...issue, labels: [] })?.keyword).toBe('Closes');
+    expect(closingRefFor({
+      ...issue,
+      labels: [{ name: `${CORPUS_RUNNER_LABEL}-shadow` }],
+    })?.keyword).toBe('Closes');
   });
 
   it('emette Addresses per portal-stop e lega il closer alla recovery key esatta', async () => {

@@ -1,0 +1,24 @@
+{
+  "companyKey": "toumi-ch",
+  "companyName": "2me toumi ag",
+  "companyHost": "toumi.ch",
+  "verifiedEmployerDomain": "toumi.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://toumi.ch/offene-stellen"
+  ],
+  "detailTemplate": "/hubfs/Jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Projektleiter Bauschadstoffdiagnostik 80-100% (m/w/d)",
+    "Bauschadstoffdiagnostiker 80-100% (m/w/d)"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-20T13:17:21.380Z",
+  "candidateKey": "2me-toumi@biel-bienne"
+}

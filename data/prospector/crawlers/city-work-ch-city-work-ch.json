@@ -1,0 +1,27 @@
+{
+  "companyKey": "city-work-ch-city-work-ch",
+  "companyName": "city-work ag Wil",
+  "companyHost": "city-work.ch",
+  "verifiedEmployerDomain": "city-work.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://city-work.ch/jobsuche/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 7,
+  "sampleTitles": [
+    "Job ansehen",
+    "Job ansehen",
+    "Job ansehen",
+    "Job ansehen",
+    "Job ansehen"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-20T13:14:10.191Z",
+  "candidateKey": "city-work.ch"
+}

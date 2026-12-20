@@ -4,7 +4,7 @@ import { repairJobTranslationSemanticsInPlace } from './job-title-semantic-repai
 import { losslessSlugTitle, slugDropsSourceWords } from './job-title-identity.mjs';
 import { jobSlugsUnpublished, mayReplacePublishedSlug, slugWasServed } from './published-slug-stability.mjs';
 import { stripEntityArtifactTokens } from './entity-artifact-slug.mjs';
-import { introducesOffensiveTerm } from './offensive-term-guard.mjs';
+import { introducesOffensiveTerm, jobOffensiveSourceTitle } from './offensive-term-guard.mjs';
 import { decode as decodeHTML } from 'html-entities';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -8374,6 +8374,7 @@ function carryLocaleTextFromSameSourceTitle(fresh, previous) {
  * @param {object}   [opts]
  * @param {Function} [opts.matchKey] – (job) => string – key for matching (default: stable URL/requisition key; ETA role discriminator is added only for collisions)
  * @param {boolean}  [opts.retainMissingJobs=true] – Keep unmatched jobs under the grace-period policy
+ * @param {boolean}  [opts.sourceProvenEmptySnapshot=false] – A source-specific complete census observed zero jobs; count it under the existing miss grace
  * @param {number}   [opts.nowMs] – Clock for the 60-day crawledAt retirement cap
  * @param {string|null} [opts.fetchOutcome] – The run's self-reported fetch outcome; a failure outcome (see crawler-fetch-outcome.mjs) stops unmatched jobs being charged a miss
  * @param {number}   [opts.fetchFailureCount] – Failed requests this run counted; above 0 stops unmatched jobs being charged a miss
@@ -8742,13 +8743,16 @@ export function mergePreserveLocaleData(existingJobs, freshJobs, opts = {}) {
   // the active slice even on miss 1: miss-streak grace never advanced for
   // EOC/JYSK rows that stayed "known" without a recrawl heartbeat.
   //
-  // Only a successful, plausible crawl may charge a miss. An empty batch (the
-  // fetch failed, was blocked, timed out or parsed nothing) or a run that
-  // reports a failed fetch (`opts.fetchOutcome`, `opts.fetchFailureCount`)
-  // never observed the source, so the unmatched jobs are kept with their
-  // streak untouched: neither advanced towards retirement nor cleared.
+  // Only a successful, plausible crawl may charge a miss. An ordinary empty
+  // batch (the fetch failed, was blocked, timed out or parsed nothing) never
+  // observed the source. A source-specific complete census that proves zero
+  // jobs counts as one successful observation under the existing miss grace,
+  // rather than retiring the slice immediately. Failed fetch evidence still
+  // makes either path uncountable.
+  const sourceObservedEmpty = opts.sourceProvenEmptySnapshot === true && freshJobs.length === 0;
   const missesCountable = runMayCountMisses({
     observedCount: freshJobs.length,
+    sourceProvenEmptySnapshot: sourceObservedEmpty,
     fetchOutcome: opts.fetchOutcome,
     fetchFailureCount: opts.fetchFailureCount,
   });
@@ -8960,11 +8964,11 @@ function resolveOffensiveSourceLang(job, hint) {
  * Repair the offensive machine translations of one job, in place.
  *
  * @param {object} job
- * @param {{ sourceLang?: string, claims?: Map<string, Set<string>>, count?: boolean }} [opts]
+ * @param {{ sourceLang?: string, claims?: Map<string, Set<string>>, count?: boolean, preferSourceSlug?: boolean }} [opts]
  *   `claims` (buildLocaleSlugClaims) makes a new slug avoid another job's route
  * @returns {{ titles: number, slugs: number }} locale slots repaired
  */
-export function repairOffensiveJobLocales(job, { sourceLang, claims, count = true } = {}) {
+export function repairOffensiveJobLocales(job, { sourceLang, claims, count = true, preferSourceSlug = false } = {}) {
   const result = { titles: 0, slugs: 0 };
   if (!job || typeof job !== 'object') return result;
   const titles = job.titleByLocale && typeof job.titleByLocale === 'object' ? job.titleByLocale : null;
@@ -8972,8 +8976,8 @@ export function repairOffensiveJobLocales(job, { sourceLang, claims, count = tru
   if (!titles && !slugs) return result;
 
   const src = resolveOffensiveSourceLang(job, sourceLang);
-  const sourceTitle = String(titles?.[src] || job.title || '').trim();
-  const sourceText = [job.title, titles?.[src]].filter(Boolean).join(' ');
+  const sourceTitle = String(job.originalTitle || job.title || titles?.[src] || '').trim();
+  const sourceText = jobOffensiveSourceTitle({ ...job, sourceLang: src });
   const sourceSlug = String(slugs?.[src] || '').trim();
   const owner = String(job.id || job.slug || '');
   const company = String(job.company || '').trim();
@@ -8981,7 +8985,6 @@ export function repairOffensiveJobLocales(job, { sourceLang, claims, count = tru
   const disambiguator = String(job.slugDisambiguator || '').trim();
 
   for (const locale of DEFAULT_LOCALES) {
-    if (locale === src) continue;
     const title = String(titles?.[locale] || '').trim();
     const slug = String(slugs?.[locale] || '').trim();
     const titleBad = Boolean(title) && sourceTitle && introducesOffensiveTerm(title, locale, sourceText);
@@ -9005,7 +9008,7 @@ export function repairOffensiveJobLocales(job, { sourceLang, claims, count = tru
     const clean = (candidate) => Boolean(candidate)
       && !introducesOffensiveTerm(candidate, locale, sourceText);
     let next = '';
-    if (!titleBad && clean(fromTitle())) next = fromTitle();
+    if (!preferSourceSlug && !titleBad && clean(fromTitle())) next = fromTitle();
     else if (clean(sourceSlug)) next = sourceSlug;
     else if (clean(fromTitle())) next = fromTitle();
     if (!next) continue;
@@ -9041,12 +9044,12 @@ export function repairOffensiveJobLocales(job, { sourceLang, claims, count = tru
  * @param {object[]} jobs
  * @returns {{ records: number, slugs: number, titles: number }}
  */
-export function repairOffensiveJobsInPlace(jobs) {
+export function repairOffensiveJobsInPlace(jobs, options = {}) {
   const total = { records: 0, slugs: 0, titles: 0 };
   if (!Array.isArray(jobs) || jobs.length === 0) return total;
   const claims = buildLocaleSlugClaims(jobs);
   for (const job of jobs) {
-    const r = repairOffensiveJobLocales(job, { claims });
+    const r = repairOffensiveJobLocales(job, { ...options, claims });
     if (r.titles + r.slugs > 0) {
       total.records += 1;
       total.slugs += r.slugs;

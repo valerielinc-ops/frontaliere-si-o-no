@@ -3,11 +3,7 @@
  * Clinique de Montchoisi (Lausanne, VD) — SMN clinic CDM.
  *
  * Acute private hospital of Swiss Medical Network in Lausanne (Vaud).
- * Listing endpoint:
- *
- *   https://www.swissmedical.net/fr/carriere/offres-emploi?clinic=CDM
- *
- * Jobs route through SmartRecruiters (SwissMedicalNetwork1 tenant).
+ * The shared parser uses the unfiltered public board and linked JobPosting details.
  */
 import { createSmnClinicParser } from './smn-clinic-job-parser.mjs';
 
@@ -22,11 +18,7 @@ const parser = createSmnClinicParser({
   companyDomain: CLINIQUE_DE_MONTCHOISI_COMPANY_DOMAIN,
   defaultCanton: 'VD',
   defaultCity: 'Lausanne',
-  defaultPostalCode: '1006',
-  streetAddress: 'Chemin des Allinges 10, 1006 Lausanne',
-  publicCareerUrl: 'https://www.swissmedical.net/fr/carriere/offres-emploi?clinic=CDM',
   defaultSourceLang: 'fr',
-  lang: 'fr',
 });
 
 export const fetchAllCliniqueDeMontchoisiJobs = parser.fetchAllJobs;

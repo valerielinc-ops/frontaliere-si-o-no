@@ -333,7 +333,26 @@ async function askProvider(provider, args, now) {
 /** The sink that writes to Firestore with an already built `db` (the Admin SDK instance the caller owns). */
 export function firestoreShadowSink(db) {
   return async (records) => {
-    await Promise.all(records.map((record) => db.collection(DECISION_SHADOW_COLLECTION).add(record)));
+    const collection = db.collection(DECISION_SHADOW_COLLECTION);
+    if (records.every((record) => record.page_key && record.mode === 'shadow')) {
+      let duplicates = 0;
+      const writes = await Promise.allSettled(records.map(async (record) => {
+        try {
+          await collection.doc(`${record.page_key}-${record.question}`).create(record);
+        } catch (error) {
+          if (error?.code !== 6) throw error;
+          duplicates++;
+        }
+      }));
+      if (duplicates) console.info(`decision_model: shadow_duplicates=${duplicates}`);
+      const failures = writes.filter((write) => write.status === 'rejected');
+      if (failures.length) {
+        console.warn(`decision_model: shadow_create_failures=${failures.length}`);
+        throw new AggregateError(failures.map(({ reason }) => reason), 'Shadow row creation failed');
+      }
+    } else {
+      await Promise.all(records.map((record) => collection.add(record)));
+    }
   };
 }
 
@@ -354,7 +373,7 @@ async function defaultShadowSink(records) {
 
 const outcomeText = (value) => (value === null || value === undefined ? null : String(value).slice(0, 60));
 
-function shadowRecords({ use, locale, questions, shadowQuestions, rules, outcome, textHash, ms, now, ref }) {
+function shadowRecords({ use, locale, questions, shadowQuestions, rules, outcome, textHash, ms, now, ref, pageKey, routeOutcome }) {
   const created = new Date(now());
   const expires = new Date(now() + DECISION_SHADOW_TTL_MS);
   return questions.map((question) => {
@@ -372,6 +391,7 @@ function shadowRecords({ use, locale, questions, shadowQuestions, rules, outcome
       ms,
       text_hash: textHash,
       ref: typeof ref === 'string' && ref ? ref.slice(0, 128) : null,
+      ...(pageKey && { page_key: pageKey, route_outcome: routeOutcome || null }),
       created_at: created,
       expires_at: expires,
     };
@@ -415,6 +435,7 @@ async function decideChecked(input, deps) {
 
   const read = settingReader(deps);
   const mode = deps.mode !== undefined ? parseDecisionMode(deps.mode) : parseDecisionMode(await read(definition.setting));
+  if ((input.shadowOnly && mode !== 'shadow') || (input.activeOnly && mode === 'shadow')) return nullAnswers(input.questions, 'off');
   if (mode === 'off') return nullAnswers(questions, 'off');
   if (await read('DECISION_API_ENABLED') !== '1') return nullAnswers(questions, 'disabled');
 
@@ -461,7 +482,7 @@ async function decideChecked(input, deps) {
     const textHash = createHash('sha256').update(cleaned).digest('hex').slice(0, 24);
     try {
       await (deps.shadowSink || defaultShadowSink)(
-        shadowRecords({ use, locale: normalizedLocale, questions: recorded, shadowQuestions, rules: shadowQuestions.size && input.observeRules ? await input.observeRules() : rules, outcome, textHash, ms, now, ref: input.ref }),
+        shadowRecords({ use, locale: normalizedLocale, questions: recorded, shadowQuestions, rules: shadowQuestions.size && input.observeRules ? await input.observeRules() : rules, outcome, textHash, ms, now, ref: input.ref, pageKey: input.pageKey, routeOutcome: input.routeOutcome }),
       );
     } catch {
       // The record is a measurement: losing one changes nothing for the caller.

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kanton-gr",
-  "assembledAt": "2026-12-19T21:33:50.481Z",
+  "assembledAt": "2026-12-20T10:58:34.338Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -927,7 +927,7 @@
       "slugByLocale": {
         "it": "apprendistato-come-automobil-mechatroniker-in-cfc-personenwagen-kantonale-verwaltung-graubunden-scuol",
         "en": "apprenticeship-as-an-automotive-mechatronics-engineer-in-efz-passenger-car-kantonale-verwaltung-graubunden-scuol",
-        "de": "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kantonale-verwaltung-graubunden-scuol",
+        "de": "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch",
         "fr": "apprentissage-en-tant-qu-ingenieur-mecatronique-automobile-en-efz-voiture-de-tourisme-kantonale-verwaltung-graubunden"
       },
       "company": "Kantonale Verwaltung Graubünden",
@@ -973,7 +973,8 @@
       "department": "Tiefbauamt Graubünden, Bezirk 4 Scuol",
       "applicationDeadline": "2027-07-31",
       "previousSlugs": [
-        "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch"
+        "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch",
+        "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kantonale-verwaltung-graubunden-scuol"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -983,7 +984,7 @@
           "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch"
         ],
         "de": [
-          "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch"
+          "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kantonale-verwaltung-graubunden-scuol"
         ],
         "fr": [
           "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch"
@@ -2031,7 +2032,7 @@
         "it": "dipl-pflegefachperson-hf-kantonale-verwaltung-graubunden-cazis",
         "en": "dipl-pflegefachperson-hf-kantonale-verwaltung-graubunden-cazis",
         "de": "dipl-pflegefachperson-hf-kanton-gr-ch",
-        "fr": "dipl-pflegefachperson-hf-kantonale-verwaltung-graubunden-cazis"
+        "fr": "infirmier-diplome-es-kantonale-verwaltung-graubunden-cazis"
       },
       "company": "Kantonale Verwaltung Graubünden",
       "companyKey": "kanton-gr",
@@ -2084,6 +2085,9 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-kanton-gr-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-kantonale-verwaltung-graubunden-cazis"
         ]
       },
       "firstSeenAt": "2026-09-10T23:05:16.194Z",
@@ -2448,12 +2452,12 @@
     },
     {
       "id": "kanton-gr-3622c96791a3",
-      "slug": "applikationsmanager-in-gever-kantonale-verwaltung-graubunden-chur",
+      "slug": "responsabile-delle-applicazioni-gever-kantonale-verwaltung-graubunden-chur",
       "slugByLocale": {
-        "it": "applikationsmanager-in-gever-kantonale-verwaltung-graubunden-chur",
-        "en": "applikationsmanager-in-gever-kantonale-verwaltung-graubunden-chur",
+        "it": "responsabile-delle-applicazioni-gever-kantonale-verwaltung-graubunden-chur",
+        "en": "application-manager-gever-kantonale-verwaltung-graubunden-chur",
         "de": "applikationsmanager-in-gever-kanton-gr-ch",
-        "fr": "applikationsmanager-in-gever-kantonale-verwaltung-graubunden-chur"
+        "fr": "gestionnaire-d-applications-gever-kantonale-verwaltung-graubunden-chur"
       },
       "company": "Kantonale Verwaltung Graubünden",
       "companyKey": "kanton-gr",
@@ -2501,11 +2505,19 @@
       "pensumMax": 100,
       "pensum": "60-100%",
       "previousSlugs": [
-        "applikationsmanager-in-gever-kanton-gr-ch"
+        "applikationsmanager-in-gever-kanton-gr-ch",
+        "applikationsmanager-in-gever-kantonale-verwaltung-graubunden-chur"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "applikationsmanager-in-gever-kanton-gr-ch"
+          "applikationsmanager-in-gever-kanton-gr-ch",
+          "applikationsmanager-in-gever-kantonale-verwaltung-graubunden-chur"
+        ],
+        "en": [
+          "applikationsmanager-in-gever-kantonale-verwaltung-graubunden-chur"
+        ],
+        "fr": [
+          "applikationsmanager-in-gever-kantonale-verwaltung-graubunden-chur"
         ]
       },
       "firstSeenAt": "2026-12-18T01:46:48.537Z",
@@ -3910,7 +3922,7 @@
       "slug": "milchtechnologin-milchtechnologe-kantonale-verwaltung-graubunden-landquart",
       "slugByLocale": {
         "it": "milchtechnologin-milchtechnologe-kantonale-verwaltung-graubunden-landquart",
-        "en": "milchtechnologin-milchtechnologe-kantonale-verwaltung-graubunden-landquart",
+        "en": "milk-technologist-milk-technologist-kantonale-verwaltung-graubunden-landquart",
         "de": "milchtechnologin-milchtechnologe-kanton-gr-ch",
         "fr": "milchtechnologin-milchtechnologe-kantonale-verwaltung-graubunden-landquart"
       },
@@ -3965,6 +3977,9 @@
       "previousSlugsByLocale": {
         "it": [
           "milchtechnologin-milchtechnologe-kanton-gr-ch"
+        ],
+        "en": [
+          "milchtechnologin-milchtechnologe-kantonale-verwaltung-graubunden-landquart"
         ]
       },
       "salaryMin": 57500,
@@ -4076,7 +4091,7 @@
       "slug": "stellvertretende-r-generalsekretar-in-kantonale-verwaltung-graubunden-chur",
       "slugByLocale": {
         "it": "stellvertretende-r-generalsekretar-in-kantonale-verwaltung-graubunden-chur",
-        "en": "stellvertretende-r-generalsekretar-in-kantonale-verwaltung-graubunden-chur",
+        "en": "deputy-secretary-general-kantonale-verwaltung-graubunden-chur",
         "de": "stellvertretende-r-generalsekretar-in-kanton-gr-ch",
         "fr": "stellvertretende-r-generalsekretar-in-kantonale-verwaltung-graubunden-chur"
       },
@@ -4131,6 +4146,9 @@
       "previousSlugsByLocale": {
         "it": [
           "stellvertretende-r-generalsekretar-in-kanton-gr-ch"
+        ],
+        "en": [
+          "stellvertretende-r-generalsekretar-in-kantonale-verwaltung-graubunden-chur"
         ]
       },
       "firstSeenAt": "2026-11-26T21:15:06.347Z",

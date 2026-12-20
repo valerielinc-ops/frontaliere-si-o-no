@@ -1,6 +1,6 @@
 {
   "crawlerKey": "swica",
-  "assembledAt": "2026-12-19T21:57:42.591Z",
+  "assembledAt": "2026-12-20T11:21:53.739Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -868,10 +868,10 @@
     },
     {
       "id": "swica-840ec7e4c5d4",
-      "slug": "apprendistato-come-impiegata-o-di-commercio-afc-assicurazioni-malattia-e-sociali-2027-swica-gesundheitsorganisation-bern",
+      "slug": "apprendistato-di-impiegata-impiegato-di-commercio-cfp-assicurazioni-malattia-e-sociali-2027-swica",
       "slugByLocale": {
-        "it": "apprendistato-come-impiegata-o-di-commercio-afc-assicurazioni-malattia-e-sociali-2027-swica-gesundheitsorganisation-bern",
-        "en": "apprenticeship-as-a-commercial-employee-efz-health-and-social-insurance-2027-swica-gesundheitsorganisation-bern",
+        "it": "apprendistato-di-impiegata-impiegato-di-commercio-cfp-assicurazioni-malattia-e-sociali-2027-swica",
+        "en": "apprenticeship-as-business-professional-efz-health-and-social-insurance-2027-swica-gesundheitsorganisation-bern",
         "de": "lehre-als-kauffrau-kaufmann-efz-34-kranken-und-sozialversicherungen-34-2027-swica-bern",
         "fr": "apprenti-e-en-commerce-efz-assurances-maladie-et-sociales-2027-swica-gesundheitsorganisation-bern"
       },
@@ -943,16 +943,20 @@
         "lehre-als-kauffrau-kaufmann-efz-34-kranken-und-sozialversicherungen-34-2027-swica-bern",
         "apprendistato-come-kauffrau-kaufmann-cfc-kranken-e-sozialversicherungen-2027-swica-gesundheitsorganisation-bern",
         "apprendistato-come-kauffrau-kaufmann-cfc-kranken-e-sozialversicherungen-2027-swica-gesundheitsorganisation-bern-19ebaf4b7f",
-        "apprentissage-d-employee-employe-de-commerce-cfc-assurances-maladie-et-assurances-sociales-2027-swica"
+        "apprentissage-d-employee-employe-de-commerce-cfc-assurances-maladie-et-assurances-sociales-2027-swica",
+        "apprendistato-come-impiegata-o-di-commercio-afc-assicurazioni-malattia-e-sociali-2027-swica-gesundheitsorganisation-bern",
+        "apprenticeship-as-a-commercial-employee-efz-health-and-social-insurance-2027-swica-gesundheitsorganisation-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "lehre-als-kauffrau-kaufmann-efz-34-kranken-und-sozialversicherungen-34-2027-swica-bern",
           "apprendistato-come-kauffrau-kaufmann-cfc-kranken-e-sozialversicherungen-2027-swica-gesundheitsorganisation-bern",
-          "apprendistato-come-kauffrau-kaufmann-cfc-kranken-e-sozialversicherungen-2027-swica-gesundheitsorganisation-bern-19ebaf4b7f"
+          "apprendistato-come-kauffrau-kaufmann-cfc-kranken-e-sozialversicherungen-2027-swica-gesundheitsorganisation-bern-19ebaf4b7f",
+          "apprendistato-come-impiegata-o-di-commercio-afc-assicurazioni-malattia-e-sociali-2027-swica-gesundheitsorganisation-bern"
         ],
         "en": [
-          "lehre-als-kauffrau-kaufmann-efz-34-kranken-und-sozialversicherungen-34-2027-swica-bern"
+          "lehre-als-kauffrau-kaufmann-efz-34-kranken-und-sozialversicherungen-34-2027-swica-bern",
+          "apprenticeship-as-a-commercial-employee-efz-health-and-social-insurance-2027-swica-gesundheitsorganisation-bern"
         ],
         "fr": [
           "lehre-als-kauffrau-kaufmann-efz-34-kranken-und-sozialversicherungen-34-2027-swica-bern",
@@ -1100,7 +1104,7 @@
       "slugByLocale": {
         "it": "psicologo-senior-tutti-sante24-winterthur",
         "en": "senior-psychologist-all-sante24-winterthur",
-        "de": "oberpsychologin-oberpsychologe-alle-swica-winterthur",
+        "de": "oberpsychologin-oberpsychologe-alle-sante24-winterthur",
         "fr": "psychologue-principal-tous-sante24-winterthur"
       },
       "company": "santé24",
@@ -1158,7 +1162,7 @@
           "oberpsychologin-oberpsychologe-alle-sante24-winterthur"
         ],
         "de": [
-          "oberpsychologin-oberpsychologe-alle-sante24-winterthur"
+          "oberpsychologin-oberpsychologe-alle-swica-winterthur"
         ],
         "fr": [
           "oberpsychologin-oberpsychologe-alle-sante24-winterthur"

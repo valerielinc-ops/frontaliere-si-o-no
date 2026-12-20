@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
+import { RECOVERED_WORKFLOW_FAILURE_ISSUE_TITLE_RE } from '../lib/github-actions-failure-title-contract.mjs';
 /**
  * close-recovered-failure-issues.mjs — zero-Claude reconciler.
  *
@@ -176,8 +177,11 @@ const DRY_RUN = process.argv.includes('--dry-run');
 // issues; new timeout reports resolve the name through the stable workflow id. For
 // `Crawler` prefixes (post-consolidation), group 2 is instead the literal `Run <slug>`
 // background-step identifier — see the module docstring above.
-export const TITLE_RE = /^(?:Workflow|Crawler|CI) Failure: (.+)$/;
+export const TITLE_RE = RECOVERED_WORKFLOW_FAILURE_ISSUE_TITLE_RE;
 export const CRAWLER_STEP_RE = /^Run (.+)$/;
+// Kept local because this reconciler is an identical corpus-loop twin with a
+// deliberately bounded import graph.
+const CORPUS_RUNNER_ISSUE_LABEL = 'corpus-runner';
 const REPO = process.env.GH_REPO || process.env.GITHUB_REPOSITORY || '';
 // I crawler vengono ancora definiti nel sito, ma dopo la migrazione cross-repo le
 // loro run possono vivere nel corpus. Il workflow del sito imposta questo override;
@@ -189,6 +193,21 @@ export const CORPUS_ACCOUNT_PAUSED = process.env.CORPUS_ACCOUNT_PAUSED === 'true
 const CRAWLER_RUN_GH_TOKEN = process.env.CRAWLER_RUN_GH_TOKEN
   || process.env.CORPUS_GITHUB_PAT
   || '';
+
+/**
+ * The generic reconciler owns GitHub Actions histories. Cloud Run corpus-runner
+ * alarms share a failure-title prefix but have a separate owner and recovery
+ * signal; they must not be looked up as Actions workflows by title.
+ */
+export function isGitHubActionsFailureIssue(issue) {
+  if (!TITLE_RE.test(String(issue?.title ?? ''))) return false;
+  const labels = Array.isArray(issue?.labels)
+    ? issue.labels.map((label) => (typeof label === 'string' ? label : label?.name))
+      .filter((label) => typeof label === 'string')
+      .map((label) => label.trim().toLowerCase())
+    : [];
+  return !labels.includes(CORPUS_RUNNER_ISSUE_LABEL);
+}
 
 function isCrossRepositoryRun(repo, issueRepo = REPO, runRepo = CRAWLER_RUN_REPO) {
   return Boolean(repo && runRepo && repo === runRepo && repo !== issueRepo);
@@ -494,6 +513,22 @@ export const RECOVERY_REQUIRED_JOBS = Object.freeze({
     'validate-dist / validate-dist-postbuild',
     'validate-live / validate-live',
   ]),
+  // L4 can finish green when path filters skip its export, audit, and evidence
+  // recorder. A wrapper success only proves recovery when the audit job ran.
+  'Loop L4 alert to return': Object.freeze([
+    'audit',
+  ]),
+});
+
+/** Named evidence steps that must succeed together in one job of the latest attempt. */
+export const RECOVERY_REQUIRED_STEPS = Object.freeze({
+  'Loop L4 alert to return': Object.freeze({
+    audit: Object.freeze([
+      'Export fresh L4 outcomes',
+      'Audit alert to return',
+      'Record canonical L4 evidence',
+    ]),
+  }),
 });
 /** Fallimenti tollerati nella finestra: 1 è quello che ha aperto la issue. */
 export const DEFAULT_MAX_RECURRENCES = 1;
@@ -864,8 +899,8 @@ function listFailureIssues() {
     '--json', 'number,title,body,createdAt,labels', ...repoFlag(),
   ]);
   return JSON.parse(out)
-    .map((i) => ({ issue: i, m: TITLE_RE.exec(i.title) }))
-    .filter(({ m }) => m)
+    .filter(isGitHubActionsFailureIssue)
+    .map((issue) => ({ issue, m: TITLE_RE.exec(issue.title) }))
     .map(({ issue, m }) => ({
       number: issue.number,
       title: issue.title,
@@ -1308,7 +1343,7 @@ function readRunJobs(databaseId, repo = REPO, token) {
   const key = `${repo || ''}\n${databaseId}`;
   if (runJobsMemo.has(key)) return runJobsMemo.get(key);
   const out = gh(
-    ['api', `repos/${repo || '{owner}/{repo}'}/actions/runs/${databaseId}/jobs?per_page=100`],
+    ['api', `repos/${repo || '{owner}/{repo}'}/actions/runs/${databaseId}/jobs?filter=latest&per_page=100`],
     { allowFailure: true, token },
   );
   let data = null;
@@ -1486,14 +1521,34 @@ export function dropSkippedRuns(runs) {
   return runs.filter((r) => r?.conclusion !== 'skipped');
 }
 
-/** True when a workflow's required recovery jobs all completed successfully. */
+/** True when a workflow's required jobs and named evidence steps completed successfully. */
 export function hasRequiredRecoveryJobs(workflowName, jobsPayload) {
   const required = RECOVERY_REQUIRED_JOBS[workflowName];
   if (!required) return true;
   if (!Array.isArray(jobsPayload?.jobs)) return false;
-  return required.every((name) => jobsPayload.jobs.some((job) => (
+  if (!required.every((name) => jobsPayload.jobs.some((job) => (
     job?.name === name && job?.conclusion === 'success'
-  )));
+  )))) return false;
+
+  const requiredStepsByJob = RECOVERY_REQUIRED_STEPS[workflowName];
+  if (!requiredStepsByJob) return true;
+  const totalCount = Number(jobsPayload.total_count);
+  if (!Number.isInteger(totalCount) || totalCount !== jobsPayload.jobs.length) return false;
+
+  return Object.entries(requiredStepsByJob).every(([jobName, requiredSteps]) => {
+    const matchingJobs = jobsPayload.jobs.filter((job) => job?.name === jobName);
+    if (matchingJobs.length !== 1) return false;
+    const [job] = matchingJobs;
+    if (job?.status !== 'completed' || job?.conclusion !== 'success' || !Array.isArray(job.steps)) {
+      return false;
+    }
+    return requiredSteps.every((stepName) => {
+      const matchingSteps = job.steps.filter((step) => step?.name === stepName);
+      return matchingSteps.length === 1
+        && matchingSteps[0]?.status === 'completed'
+        && matchingSteps[0]?.conclusion === 'success';
+    });
+  });
 }
 
 /**

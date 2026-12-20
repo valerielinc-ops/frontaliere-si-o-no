@@ -1,13 +1,13 @@
 {
   "crawlerKey": "kidston-ch",
-  "assembledAt": "2026-12-19T23:01:40.417Z",
+  "assembledAt": "2026-12-20T11:01:23.761Z",
   "runId": "179771402329961900",
   "jobs": [
     {
       "id": "kidston-ch-00fc418aecb7",
-      "slug": "junior-tester-50-regione-di-berna-temporary-kidston-people-gmbh-bern",
+      "slug": "junior-tester-50-regione-di-berna-temporary-kidston-people-gmbh-zurich",
       "slugByLocale": {
-        "it": "junior-tester-50-regione-di-berna-temporary-kidston-people-gmbh-bern",
+        "it": "junior-tester-50-regione-di-berna-temporary-kidston-people-gmbh-zurich",
         "en": "junior-tester-50-bern-region-temporary-kidston-people-gmbh-bern",
         "de": "junior-tester-50-bern-region-temporar-zurich-region-kidston-ch-ch",
         "fr": "testeur-junior-50-region-de-berne-kidston-people-gmbh-bern"
@@ -56,12 +56,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "junior-tester-50-bern-region-temporar-bern-region-kidston-ch-ch",
-        "junior-tester-50-bern-region-temporar-zurich-region-kidston-ch-ch"
+        "junior-tester-50-bern-region-temporar-zurich-region-kidston-ch-ch",
+        "junior-tester-50-regione-di-berna-temporary-kidston-people-gmbh-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "junior-tester-50-bern-region-temporar-bern-region-kidston-ch-ch",
-          "junior-tester-50-bern-region-temporar-zurich-region-kidston-ch-ch"
+          "junior-tester-50-bern-region-temporar-zurich-region-kidston-ch-ch",
+          "junior-tester-50-regione-di-berna-temporary-kidston-people-gmbh-bern"
         ],
         "en": [
           "junior-tester-50-bern-region-temporar-bern-region-kidston-ch-ch"
@@ -93,9 +95,9 @@
     },
     {
       "id": "kidston-ch-585399fd26a6",
-      "slug": "ict-business-owner-iam-regione-di-berna-permanente-kidston-people-gmbh-bern",
+      "slug": "ict-business-owner-iam-regione-di-berna-permanente-kidston-people-gmbh-zurich",
       "slugByLocale": {
-        "it": "ict-business-owner-iam-regione-di-berna-permanente-kidston-people-gmbh-bern",
+        "it": "ict-business-owner-iam-regione-di-berna-permanente-kidston-people-gmbh-zurich",
         "en": "ict-business-owner-iam-bern-region-permanent-bern-region-kidston-ch-ch",
         "de": "ict-business-owner-iam-bern-region-permanent-zurich-region-kidston-ch-ch",
         "fr": "proprietaire-d-entreprise-iam-bern-region-de-berne-permanent-kidston-people-gmbh-bern"
@@ -144,12 +146,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "ict-business-owner-iam-bern-region-permanent-bern-region-kidston-ch-ch",
-        "ict-business-owner-iam-bern-region-permanent-zurich-region-kidston-ch-ch"
+        "ict-business-owner-iam-bern-region-permanent-zurich-region-kidston-ch-ch",
+        "ict-business-owner-iam-regione-di-berna-permanente-kidston-people-gmbh-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "ict-business-owner-iam-bern-region-permanent-bern-region-kidston-ch-ch",
-          "ict-business-owner-iam-bern-region-permanent-zurich-region-kidston-ch-ch"
+          "ict-business-owner-iam-bern-region-permanent-zurich-region-kidston-ch-ch",
+          "ict-business-owner-iam-regione-di-berna-permanente-kidston-people-gmbh-bern"
         ],
         "de": [
           "ict-business-owner-iam-bern-region-permanent-bern-region-kidston-ch-ch"
@@ -363,11 +367,11 @@
     },
     {
       "id": "kidston-ch-a3de18ad8035",
-      "slug": "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-bern",
+      "slug": "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-zurich",
       "slugByLocale": {
-        "it": "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-bern",
+        "it": "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-zurich",
         "en": "commercial-employee-survey-west-switzerland-temporary-kidston-people-gmbh-bern",
-        "de": "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch",
+        "de": "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-zurich",
         "fr": "collaborateur-trice-commercial-e-en-enquete-suisse-occidentale-temporaire-kidston-people-gmbh-bern"
       },
       "company": "Kidston People GmbH",
@@ -416,20 +420,23 @@
         "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
         "kaufm-collaboratore-trice-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
         "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
-        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch"
+        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch",
+        "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
           "kaufm-collaboratore-trice-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
-          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch"
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch",
+          "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-bern"
         ],
         "en": [
           "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern"
         ],
         "de": [
           "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
-          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern"
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch"
         ],
         "fr": [
           "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern"
@@ -456,11 +463,11 @@
     },
     {
       "id": "kidston-ch-2835e96f2a18",
-      "slug": "responsabile-senior-di-progetto-ict-iam-80-100-svizzera-settentrionale-bs-b-temporaneo-kidston-people-gmbh-bern",
+      "slug": "responsabile-senior-di-progetto-ict-iam-80-100-svizzera-settentrionale-bs-b-temporaneo-kidston-people-gmbh-zurich",
       "slugByLocale": {
-        "it": "responsabile-senior-di-progetto-ict-iam-80-100-svizzera-settentrionale-bs-b-temporaneo-kidston-people-gmbh-bern",
+        "it": "responsabile-senior-di-progetto-ict-iam-80-100-svizzera-settentrionale-bs-b-temporaneo-kidston-people-gmbh-zurich",
         "en": "senior-ict-project-manager-iam-80-100-northern-switzerland-bs-b-temporary-kidston-people-gmbh-bern-region",
-        "de": "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-zurich-region-kidston-ch",
+        "de": "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich",
         "fr": "chef-fe-de-projet-senior-ict-iam-80-100-suisse-du-nord-bs-b-temporaire-kidston-people-gmbh-bern-region"
       },
       "company": "Kidston People GmbH",
@@ -509,20 +516,23 @@
         "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
         "senior-ict-responsabile-di-progetto-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
         "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
-        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-zurich-region-kidston-ch"
+        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-zurich-region-kidston-ch",
+        "responsabile-senior-di-progetto-ict-iam-80-100-svizzera-settentrionale-bs-b-temporaneo-kidston-people-gmbh-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
           "senior-ict-responsabile-di-progetto-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
-          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-zurich-region-kidston-ch"
+          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-zurich-region-kidston-ch",
+          "responsabile-senior-di-progetto-ict-iam-80-100-svizzera-settentrionale-bs-b-temporaneo-kidston-people-gmbh-bern"
         ],
         "en": [
           "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch"
         ],
         "de": [
           "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
-          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern"
+          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
+          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-zurich-region-kidston-ch"
         ],
         "fr": [
           "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch"
@@ -643,7 +653,7 @@
       "slugByLocale": {
         "it": "responsabile-di-progetto-software-60-80-svizzera-settentrionale-bs-b-a-tempo-determinato-kidston-people-gmbh-zurich",
         "en": "software-project-manager-60-80-northern-switzerland-basel-stadt-temporary-kidston-people-gmbh-zurich-region",
-        "de": "software-projektleiter-60-80-nordschweiz-bs-b-temporar-zurich-region-kidston-ch-ch",
+        "de": "software-projektleiter-60-80-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich",
         "fr": "chef-de-projet-logiciel-60-80-suisse-septentrionale-bs-b-temporaire-kidston-people-gmbh-zurich-region"
       },
       "company": "Kidston People GmbH",
@@ -701,6 +711,9 @@
           "software-projektleiter-60-80-nordschweiz-bs-b-temporar-zurich-region-kidston-ch-ch"
         ],
         "fr": [
+          "software-projektleiter-60-80-nordschweiz-bs-b-temporar-zurich-region-kidston-ch-ch"
+        ],
+        "de": [
           "software-projektleiter-60-80-nordschweiz-bs-b-temporar-zurich-region-kidston-ch-ch"
         ]
       },

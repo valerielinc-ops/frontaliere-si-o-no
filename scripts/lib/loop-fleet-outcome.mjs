@@ -11,6 +11,7 @@ import {
   OUTCOME_STATES,
   buildOutcome,
   findLoopPolicy,
+  text,
 } from './loop-fleet-contract.mjs';
 
 function finite(value) {
@@ -27,10 +28,6 @@ function object(value) {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value));
 }
 
-function text(value) {
-  return typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
-}
-
 function measuredStatus(value) {
   return value === 'observed' || value === 'zero';
 }
@@ -41,6 +38,65 @@ function exactSourceRefs(actual, expected) {
     && actual.length === expected.length
     && actual.every((sourceRef) => typeof sourceRef === 'string' && expected.includes(sourceRef))
     && expected.every((sourceRef) => actual.includes(sourceRef));
+}
+
+/**
+ * Build the producer's measured-outcome candidate for the canonical recorder.
+ * The recorder adds the execution-bound decision identity and validates the
+ * complete provenance chain before treating this candidate as independent.
+ */
+export function buildLoopOutcomeCandidate({
+  registry,
+  loopId,
+  quality,
+  independent = false,
+  numerator = null,
+  denominator = null,
+  observedAt = null,
+  reason,
+  now = new Date(),
+} = {}) {
+  const policy = findLoopPolicy(registry, loopId);
+  const requestedStatus = OUTCOME_STATES.includes(quality) ? quality : 'unmeasurable';
+  const timestamp = iso(observedAt);
+  const candidateNumerator = finite(numerator);
+  const candidateDenominator = finite(denominator);
+  const fieldsPresent = [
+    timestamp ? 'generatedAt' : null,
+    candidateNumerator !== null ? 'numerator' : null,
+    candidateDenominator !== null ? 'denominator' : null,
+  ].filter(Boolean);
+  const allRequiredFieldsPresent = policy.outcome.requiredFields.every((field) => fieldsPresent.includes(field));
+  const measured = measuredStatus(requestedStatus)
+    && independent === true
+    && allRequiredFieldsPresent;
+  const status = measured
+    ? requestedStatus
+    : (measuredStatus(requestedStatus) ? 'partial' : requestedStatus);
+  const requiredFieldsPresent = [
+    timestamp ? 'generatedAt' : null,
+    measured ? 'numerator' : null,
+    measured ? 'denominator' : null,
+  ].filter(Boolean);
+  const missingFields = policy.outcome.requiredFields.filter((field) => !requiredFieldsPresent.includes(field));
+
+  return buildOutcome({
+    outcomeId: policy.outcome.outcomeId,
+    status,
+    independent: measured,
+    sourceRefs: policy.outcome.sourceRefs,
+    primaryMetric: policy.primaryMetric,
+    numerator: measured ? candidateNumerator : null,
+    denominator: measured ? candidateDenominator : null,
+    requiredFieldsPresent,
+    missingFields,
+    reason: measured || !measuredStatus(requestedStatus)
+      ? reason
+      : `${reason}; independent outcome candidate is incomplete`,
+    observedAt: timestamp,
+    allowNumeratorExceedDenominator: policy.outcome.allowNumeratorExceedDenominator,
+    recordedAt: now.toISOString(),
+  });
 }
 
 /**

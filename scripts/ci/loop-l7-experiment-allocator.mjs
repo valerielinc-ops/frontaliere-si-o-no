@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { reportLoopIssue, resolveLoopIssue } from '../lib/loop-fleet-issue.mjs';
+import { LOOP_ISSUE_BINDINGS, reportLoopIssue, resolveLoopIssue } from '../lib/loop-fleet-issue.mjs';
 import {
   actionClassForPolicy,
   buildDecision,
@@ -20,8 +20,9 @@ import { buildValidatedLoopOutcome } from '../lib/loop-fleet-outcome.mjs';
 import { readL7ActiveExperiments } from './export-l7-experiment-outcomes.mjs';
 
 export const LOOP_ID = 'L7';
-const ISSUE_TITLE = 'L7 Experiment Allocator: outcome or guardrail ledger is not trustworthy';
-const ISSUE_WORKFLOW = 'Loop L7 Experiment Allocator';
+const LOOP_ISSUE = LOOP_ISSUE_BINDINGS.L7;
+const ISSUE_TITLE = LOOP_ISSUE.loopTitles[0];
+const ISSUE_WORKFLOW = LOOP_ISSUE.workflow;
 export const DEFAULT_CANDIDATES_PATH = path.join('data', 'experimental-candidates.json');
 export const DEFAULT_OUTCOME_PATH = path.join('data', 'experiment-outcomes.json');
 export const DEFAULT_REGISTRY_PATH = path.join('data', 'loop-fleet', 'loop-registry.json');
@@ -639,6 +640,10 @@ function buildExperimentOutcome({ source, verdict, policy, registry, plan, now }
     contaminatedAssignments: integer(outcomeSnapshot.contaminatedAssignments) ? outcomeSnapshot.contaminatedAssignments : null,
   };
   const explicitIndependent = source?.independent === true;
+  // A source-owned `independent` flag and ledger metadata are not enough to
+  // promote an outcome. The validated common builder verifies the direct
+  // candidate/source/decision chain when the source supplies it.
+  const outcomeEvidence = object(source?.outcomeProvenance) ? source.outcomeProvenance : null;
   const ledgerStatus = outcomeLedgerStatus(outcomeSnapshot);
   const metadataComplete = Boolean(
     outcomeSnapshot.preRegistration
@@ -665,6 +670,7 @@ function buildExperimentOutcome({ source, verdict, policy, registry, plan, now }
     numerator: reportedValues.primaryOutcomes,
     denominator: reportedValues.eligibleCohort,
     observedAt: generatedAt?.toISOString() || null,
+    evidence: outcomeEvidence,
     reason: measured
       ? 'explicit independent experiment ledger with persistent assignment, guardrails and expiry'
       : (outcomeSnapshot.idle === true
@@ -888,7 +894,7 @@ export async function runL7({
     sourceSnapshot: observation.sourceSnapshot,
     observationWindow: observation.observationWindow,
     cohort: observation.cohort,
-    decision: verdict.ok ? 'observing' : 'candidate',
+    decision: outcome.independent ? 'candidate' : (verdict.ok ? 'observing' : 'candidate'),
     reason: verdict.reason,
     actionClass,
     rollbackPlan: 'discard runner-local allocation recommendations; stop/restore only through the registered canary owner and expiry policy',

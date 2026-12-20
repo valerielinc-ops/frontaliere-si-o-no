@@ -1,0 +1,24 @@
+{
+  "companyKey": "starrag-com",
+  "companyName": "Starrag AG",
+  "companyHost": "starrag.com",
+  "verifiedEmployerDomain": "starrag.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.starrag.com/en-us/frontend/default/application?application_id=28"
+  ],
+  "detailTemplate": "/en-us/p/career/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Education",
+    "Contact Person"
+  ],
+  "canton": "SG",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-20T13:14:24.348Z",
+  "candidateKey": "starrag@rorschacherberg"
+}

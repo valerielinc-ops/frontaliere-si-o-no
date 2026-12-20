@@ -1,14 +1,14 @@
 {
   "crawlerKey": "seiro",
-  "assembledAt": "2026-12-19T22:10:45.698Z",
+  "assembledAt": "2026-12-20T11:15:31.845Z",
   "runId": "179771402329961900",
   "jobs": [
     {
       "id": "seiro-6d21a7a96140",
-      "slug": "facharztin-facharzt-psychiatrie-e-psychotherapie-zurich-seiro-gmbh-zurich",
+      "slug": "medico-specialista-in-psichiatria-e-psicoterapia-zurigo-seiro-seiro-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "facharztin-facharzt-psychiatrie-und-psychotherapie-zurich-seiro-zurich-zurich-seiro-ch",
-        "it": "facharztin-facharzt-psychiatrie-e-psychotherapie-zurich-seiro-gmbh-zurich",
+        "it": "medico-specialista-in-psichiatria-e-psicoterapia-zurigo-seiro-seiro-gmbh-zurich-zurich",
         "en": "facharztin-facharzt-psychiatrie-und-psychotherapie-zurich-seiro-zurich-zurich-seiro-ch",
         "fr": "facharztin-facharzt-psychiatrie-und-psychotherapie-zurich-seiro-zurich-zurich-seiro-ch"
       },
@@ -55,14 +55,15 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "facharztin-facharzt-psychiatrie-und-psychotherapie-zurich-seiro-zurich-zurich-seiro-ch"
+          "facharztin-facharzt-psychiatrie-und-psychotherapie-zurich-seiro-zurich-zurich-seiro-ch",
+          "facharztin-facharzt-psychiatrie-e-psychotherapie-zurich-seiro-gmbh-zurich"
         ]
       },
       "previousSlugs": [
-        "facharztin-facharzt-psychiatrie-und-psychotherapie-zurich-seiro-zurich-zurich-seiro-ch"
+        "facharztin-facharzt-psychiatrie-und-psychotherapie-zurich-seiro-zurich-zurich-seiro-ch",
+        "facharztin-facharzt-psychiatrie-e-psychotherapie-zurich-seiro-gmbh-zurich"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -85,12 +86,12 @@
     },
     {
       "id": "seiro-c55ba6208b38",
-      "slug": "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-e-immunologie-aarau-seiro-gmbh-aarau",
+      "slug": "medica-vice-responsabile-medico-vice-responsabile-in-reumatologia-e-immunologia-aarau-seiro-seiro-gmbh-aarau-aargau",
       "slugByLocale": {
         "de": "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau",
-        "it": "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-e-immunologie-aarau-seiro-gmbh-aarau",
-        "en": "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau",
-        "fr": "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau"
+        "it": "medica-vice-responsabile-medico-vice-responsabile-in-reumatologia-e-immunologia-aarau-seiro-seiro-gmbh-aarau-aargau",
+        "en": "deputy-senior-physician-deputy-senior-physician-rheumatology-and-immunology-aarau-seiro-seiro-gmbh-aarau-aargau",
+        "fr": "medecin-chef-fe-adjoint-e-en-rhumatologie-et-immunologie-aarau-seiro-seiro-gmbh-aarau-aargau"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -135,14 +136,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau",
+          "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-e-immunologie-aarau-seiro-gmbh-aarau"
+        ],
+        "en": [
+          "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau"
+        ],
+        "fr": [
           "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau"
         ]
       },
       "previousSlugs": [
-        "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau"
+        "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-und-immunologie-aarau-seiro-aarau",
+        "stv-leitende-arztin-stv-leitender-arzt-rheumatologie-e-immunologie-aarau-seiro-gmbh-aarau"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -624,10 +632,10 @@
     },
     {
       "id": "seiro-dc31644c6383",
-      "slug": "facharztin-facharzt-psychiatrie-rorschach-seiro-rorschach-sankt-gallen-seiro-ch",
+      "slug": "specialista-specialista-psichiatria-rorschach-seiro-seiro-gmbh-rorschach-sankt-gallen",
       "slugByLocale": {
         "de": "facharztin-facharzt-psychiatrie-rorschach-seiro-rorschach-sankt-gallen-seiro-ch",
-        "it": "facharztin-facharzt-psychiatrie-rorschach-seiro-rorschach-sankt-gallen-seiro-ch",
+        "it": "specialista-specialista-psichiatria-rorschach-seiro-seiro-gmbh-rorschach-sankt-gallen",
         "en": "facharztin-facharzt-psychiatrie-rorschach-seiro-rorschach-sankt-gallen-seiro-ch",
         "fr": "facharztin-facharzt-psychiatrie-rorschach-seiro-rorschach-sankt-gallen-seiro-ch"
       },
@@ -691,7 +699,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:09:44.757Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-22T21:24:10.490Z"
+      "firstSeenAt": "2026-10-22T21:24:10.490Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-psychiatrie-rorschach-seiro-rorschach-sankt-gallen-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-979a7626d86d",
@@ -766,8 +779,15 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch"
+        ],
+        "de": [
+          "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-seiro-gmbh-muri"
         ]
-      }
+      },
+      "previousSlugs": [
+        "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch",
+        "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-seiro-gmbh-muri"
+      ]
     },
     {
       "id": "seiro-c027482453b5",
@@ -830,6 +850,9 @@
         ],
         "it": [
           "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-reichenburg-schwyz-seiro",
+          "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg"
+        ],
+        "de": [
           "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg"
         ]
       },
@@ -917,6 +940,9 @@
         ],
         "it": [
           "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-bubikon-zurich-seiro-ch",
+          "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon"
+        ],
+        "de": [
           "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon"
         ]
       },
@@ -1117,7 +1143,7 @@
       "slugByLocale": {
         "it": "medico-senior-psichiatria-infantile-senior-winterthur-seiro-seiro-gmbh-winterthur-zurich",
         "en": "senior-physician-senior-physician-child-psychiatry-winterthur-seiro-seiro-gmbh-winterthur-zurich",
-        "de": "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-winterthur-zurich-seiro-ch",
+        "de": "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur",
         "fr": "medecin-superieur-medecin-superieur-pedopsychiatrie-winterthur-seiro-seiro-gmbh-winterthur-zurich"
       },
       "company": "SEIRO GmbH",
@@ -1174,7 +1200,7 @@
           "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
         ],
         "de": [
-          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
+          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-winterthur-zurich-seiro-ch"
         ],
         "fr": [
           "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
@@ -1597,10 +1623,14 @@
       "previousSlugsByLocale": {
         "it": [
           "facharztin-facharzt-psychiatrie-ambulatorium-uster-seiro-uster-zurich-seiro-ch"
+        ],
+        "de": [
+          "facharztin-facharzt-psychiatrie-ambulatorium-uster-seiro-seiro-gmbh-uster"
         ]
       },
       "previousSlugs": [
-        "facharztin-facharzt-psychiatrie-ambulatorium-uster-seiro-uster-zurich-seiro-ch"
+        "facharztin-facharzt-psychiatrie-ambulatorium-uster-seiro-uster-zurich-seiro-ch",
+        "facharztin-facharzt-psychiatrie-ambulatorium-uster-seiro-seiro-gmbh-uster"
       ],
       "firstSeenAt": "2026-10-23T09:46:36.117Z",
       "salaryMin": 91500,

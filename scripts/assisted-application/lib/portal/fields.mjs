@@ -1773,7 +1773,7 @@ function nativeQuestionText(value, counter = null) {
   // semantic `<button>` (the visible value can be «cliccando qui»). Keep it
   // in the action snapshot; portal.mjs applies the stricter route-bound
   // provenance check before it is ever clicked.
-  const BUTTONS = 'button, input[type="submit"], input[type="button"], a[role="button"], a[href], [role="button"], a[role="menuitem"]';
+  const BUTTONS = 'button, input[type="submit"], input[type="image"], input[type="button"], a[role="button"], a[href], [role="button"], a[role="menuitem"]';
   const actionLink = (element) => element.tagName === 'A' && (Boolean(element.closest('.css_button')) || element.classList.contains('button') || element.classList.contains('btn'));
   // SuccessFactors Career Site Builder renders «Jetzt bewerben» as a dropdown
   // toggle; the actual entries («Jetzt bewerben», «Apply with LinkedIn») are
@@ -1856,19 +1856,26 @@ function nativeQuestionText(value, counter = null) {
     && ![...element.querySelectorAll('div, span, p, li, a')].some(submitControlShape);
   const actionControl = (element) => element.tagName !== 'A' || element.getAttribute('role') === 'button' || actionLink(element)
     || openedMenuItem(element);
-  const buttonName = (element) => [
-    // `innerText` is the rendered label in a browser. JSDOM does not expose
-    // it, so inspect text content before accessibility attributes; normalize
-    // each candidate first so whitespace does not hide a later useful value.
-    element.innerText,
-    element.textContent,
-    element.value,
-    element.getAttribute('aria-label'),
-    element.getAttribute('title'),
-    // SuccessFactors attachment controls can have no visible glyph text; their
-    // accessible name points to visually hidden text through `aria-labelledby`.
-    (element.getAttribute('aria-labelledby') || '').split(/\s+/).map(textOf).filter(Boolean).join(' '),
-  ].map(clean).find(Boolean) || '';
+  const buttonName = (element) => {
+    const imageSubmit = element.matches('input[type="image"]');
+    const imageLabels = imageSubmit
+      ? [element.getAttribute('alt'), ...[...(element.labels || [])].map(textOf)]
+      : [];
+    return [
+      ...imageLabels,
+      // `innerText` is the rendered label in a browser. JSDOM does not expose
+      // it, so inspect text content before accessibility attributes; normalize
+      // each candidate first so whitespace does not hide a later useful value.
+      element.innerText,
+      element.textContent,
+      element.value,
+      element.getAttribute('aria-label'),
+      element.getAttribute('title'),
+      // SuccessFactors attachment controls can have no visible glyph text; their
+      // accessible name points to visually hidden text through `aria-labelledby`.
+      (element.getAttribute('aria-labelledby') || '').split(/\s+/).map(textOf).filter(Boolean).join(' '),
+    ].map(clean).find(Boolean) || '';
+  };
   const pinpointFormChrome = (element) => {
     if (!pinpointApplicantBinding) return false;
     const form = element.form || element.closest?.('form');
@@ -1881,6 +1888,15 @@ function nativeQuestionText(value, counter = null) {
       .map(textOf)
       .filter(Boolean)
       .join(' ');
+    if (element.matches('input[type="image"]')) {
+      return clean([
+        labelledBy,
+        element.getAttribute('aria-label'),
+        element.getAttribute('alt'),
+        ...[...(element.labels || [])].map(textOf),
+        element.getAttribute('title'),
+      ].filter(Boolean).join(' '));
+    }
     return clean(labelledBy || element.getAttribute('aria-label') || element.getAttribute('title') || '');
   };
   const VACANCY_CARD_SELECTOR = 'article, li, [role="listitem"], [data-job-id], [data-vacancy-id], [data-posting-id], [class*="job-card"], [class*="job-listing"], [class*="job-detail"], [class*="vacancy-card"], [class*="vacancy-listing"], [class*="vacancy-detail"]';
@@ -2030,7 +2046,48 @@ function nativeQuestionText(value, counter = null) {
       disabled: Boolean(element.disabled) || element.getAttribute('aria-disabled') === 'true'
         || element.classList.contains('ui-state-disabled'),
       href: element.tagName === 'A' && /^https?:/.test(element.href || '') ? element.href : '',
-      formId: element.form || element.closest('form') ? idFor(element.form || element.closest('form')) : '',
+      ...(() => {
+        const ownerForm = element.form || element.closest('form') || null;
+        const hasSubmitterFormAction = element.hasAttribute('formaction');
+        const submitterFormActionAttribute = hasSubmitterFormAction ? element.getAttribute('formaction') : null;
+        const hasSubmitterFormMethod = element.hasAttribute('formmethod');
+        const submitterFormMethodAttribute = hasSubmitterFormMethod ? element.getAttribute('formmethod') : null;
+        const hasSubmitterFormTarget = element.hasAttribute('formtarget');
+        const submitterFormTargetAttribute = hasSubmitterFormTarget ? element.getAttribute('formtarget') : null;
+        const formAction = ownerForm ? String(ownerForm.action || '') : '';
+        const submitterFormAction = hasSubmitterFormAction
+          ? (typeof element.formAction === 'string'
+            ? String(element.formAction || new URL(submitterFormActionAttribute || '', document.baseURI).href)
+            : new URL(submitterFormActionAttribute || '', document.baseURI).href)
+          : formAction;
+        const formMethod = ownerForm ? String(ownerForm.method || 'get').toLowerCase() : '';
+        const submitterFormMethod = hasSubmitterFormMethod
+          ? String(element.formMethod || formMethod || 'get').toLowerCase()
+          : formMethod;
+        const formTarget = ownerForm ? String(ownerForm.target || '').toLowerCase() : '';
+        const submitterFormTarget = hasSubmitterFormTarget
+          ? String(element.formTarget || '').toLowerCase()
+          : formTarget;
+        return {
+          formId: ownerForm ? idFor(ownerForm) : '',
+          formInstance: ownerForm ? controlInstanceFor(ownerForm) : '',
+          formAction,
+          formActionAttribute: ownerForm ? ownerForm.getAttribute('action') : null,
+          formMethod,
+          formMethodAttribute: ownerForm ? ownerForm.getAttribute('method') : null,
+          formTarget,
+          formTargetAttribute: ownerForm ? ownerForm.getAttribute('target') : null,
+          hasSubmitterFormAction,
+          submitterFormActionAttribute,
+          submitterFormAction,
+          hasSubmitterFormMethod,
+          submitterFormMethodAttribute,
+          submitterFormMethod,
+          hasSubmitterFormTarget,
+          submitterFormTargetAttribute,
+          submitterFormTarget,
+        };
+      })(),
       ...(isSiteChromeControl(element) || pinpointFormChrome(element) ? { chrome: true } : {}),
       ...(disclosureToggle(element) ? { popup: true } : {}),
       ...(openedMenuItem(element) ? { menuItem: true } : {}),
@@ -2182,9 +2239,41 @@ function nativeQuestionText(value, counter = null) {
     return foreign;
   })();
   const inApplicationScope = (item) => !item?.formId || !foreignFormIds.has(item.formId);
+  const transient = (node) => node.matches('[role="alert" i], [aria-live], progress, [role="progressbar" i]')
+    || [...node.attributes].some(({ name, value }) =>
+      /error|invalid|valid|progress|step-indicator/i.test(name)
+      || (/^(?:class|id|data-)/i.test(name) && /error|invalid|valid|progress|step-indicator/i.test(value)));
+  const stableText = (node) => {
+    if (node.nodeType === 3) return node.textContent;
+    if (node.nodeType !== 1 || transient(node) || node.matches('[hidden], [aria-hidden="true"], script, style, select, textarea')) return '';
+    return [...node.childNodes].map(stableText).join('');
+  };
+  const stableElement = (node) => {
+    for (let parent = node; parent; parent = parent.parentElement) {
+      if (transient(parent)) return false;
+    }
+    return visible(node);
+  };
+  const stableLabel = (node) => stableElement(node) ? stableText(node) : '';
+  const normalizeShadowText = (text) => clean(text
+    .replace(/\b(?:pagina|page|seite|step|passo|étape)\s*\d+\s*(?:di|of|von|sur|de|\/)\s*\d+\b/giu, '')
+    .replace(/(?<![\p{L}\p{N}])\d+(?![\p{L}\p{N}])/gu, ' '));
+  const shadowLabels = [
+    ...[...document.querySelectorAll('label')].map(stableLabel),
+    ...[...document.querySelectorAll('input, select, textarea, [role][aria-label], [role][aria-labelledby]')]
+      .filter(stableElement).flatMap((control) => [
+        control.getAttribute('aria-label'),
+        ...(control.getAttribute('aria-labelledby') || '').split(/\s+/)
+          .map((id) => document.getElementById(id)).filter(Boolean).map(stableLabel),
+      ]),
+  ].filter(Boolean).map(normalizeShadowText).filter(Boolean);
+  const shadowText = [...document.querySelectorAll('h1, h2, h3, legend')]
+    .map(stableLabel).map(normalizeShadowText).filter(Boolean).concat(shadowLabels).join(' ');
   return {
     url: location.href,
     pageMarker,
+    shadowText,
+    shadowLabels,
     workdayApplicationSurface,
     title: document.title,
     fields: foreignFormIds.size ? fields.filter(inApplicationScope) : fields,
@@ -2373,6 +2462,8 @@ export async function extractFields(page, { listboxOptions = true, channelType =
   const result = { url: page.url(), pageMarker: '', workdayApplicationSurface: false, fields: [], buttons: [], links: [], chromeControlLabels: [], dialogs: [], captcha: false, passwordVisible: false, errors: [], text: '', frames: [] };
   const context = typeof page.context === 'function' ? page.context() : null;
   const pageMarkers = [];
+  const shadowText = [];
+  const shadowLabels = [];
   const effectiveChannelType = String(channelType || portalChannelTypes.get(context) || '').trim();
   for (const [index, frame] of frames.entries()) {
     if (index > 0 && isTurnstileFrame(frame.url())) {
@@ -2406,6 +2497,8 @@ export async function extractFields(page, { listboxOptions = true, channelType =
     if (index === 0 || snapshot.fields.length > 0 || snapshot.buttons.length > 0) {
       // A portal can keep the application inside an iframe while the parent
       // URL and the iframe's control labels stay the same across wizard steps.
+      shadowText.push(snapshot.shadowText || '');
+      shadowLabels.push(...(snapshot.shadowLabels || []));
       pageMarkers.push({
         frame: index,
         url: snapshot.url || '',
@@ -2413,7 +2506,15 @@ export async function extractFields(page, { listboxOptions = true, channelType =
       });
     }
     result.fields.push(...snapshot.fields.map((field) => ({ ...field, frame: index })));
-    result.buttons.push(...snapshot.buttons.map((button) => ({ ...button, frame: index })));
+    result.buttons.push(...snapshot.buttons.map((button) => ({
+      ...button,
+      frame: index,
+      // Bind later dispatch to the same URL observed by the in-frame snapshot.
+      frameUrl: String(snapshot.url || ''),
+      // Keep the page route from the same extraction; a later live URL is not
+      // evidence that this control still belongs to the selected posting.
+      pageUrl: String(result.url || ''),
+    })));
     result.links.push(...(snapshot.links || []).map((link) => ({ ...link, frame: index })));
     result.chromeControlLabels.push(...(snapshot.chromeControlLabels || []));
     result.dialogs.push(...(snapshot.dialogs || []).map((dialog) => ({ ...dialog, frame: index })));
@@ -2429,6 +2530,9 @@ export async function extractFields(page, { listboxOptions = true, channelType =
   // «Strasse» beside a «Hausnummer»: each field learns that the other exists (the planner sends the street name only).
   markStreetHouseNumberPairs(result.fields);
   result.pageMarker = JSON.stringify(pageMarkers);
+  result.shadowPageMarkers = pageMarkers;
+  result.shadowText = shadowText.filter(Boolean).join(' ');
+  result.shadowLabels = shadowLabels;
   result.chromeControlLabels = [...new Set(result.chromeControlLabels)];
   if (!result.chromeControlLabels.length) delete result.chromeControlLabels;
   return result;
