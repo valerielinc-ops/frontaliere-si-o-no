@@ -45,7 +45,7 @@ describe('Swiss Medical Network umbrella ownership', () => {
       hospital: 'Swiss Medical Network',
       location: 'Genolier',
     };
-    expect(isDedicatedClinicOwnedPosting(networkPosting)).toBe(false);
+    expect(isDedicatedClinicOwnedPosting(networkPosting, new Set(['744000100000000']))).toBe(false);
   });
 
   it('applies every dedicated clinic matcher before any slice snapshot exists', () => {

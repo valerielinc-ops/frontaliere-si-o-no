@@ -129,7 +129,9 @@ function detectExperienceLevel(title = '') {
  * dedicated clinic. Stored slice ids are not evidence about current source
  * ownership and cannot override the live card.
  */
-export function isDedicatedClinicOwnedPosting(card) {
+export function isDedicatedClinicOwnedPosting(card, _legacySliceIds = null) {
+  // The second argument is deliberately ignored for call-site compatibility:
+  // only this live card's exact source-owned `.hospital` label proves ownership.
   return DEDICATED_CLINIC_MATCHERS.some((matches) => matches(card));
 }
 
