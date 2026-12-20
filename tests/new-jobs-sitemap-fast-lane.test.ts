@@ -1,8 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { EDGE_PUSHED_FILES, resolveEdgePushedFileEntry } from '../infra/cloudflare-worker/locale-router.js';
 import { selectedEntries } from '../scripts/publish-edge-files.mjs';
-import { newJobsSitemapBlocksForRun } from '../scripts/publish-jobs-fast.mjs';
+import { newlyListedJobUrls, newJobsSitemapBlocksForRun } from '../scripts/publish-jobs-fast.mjs';
 import { NEW_JOBS_SITEMAP_PATH, renderNewJobsSitemapEntry } from '../scripts/lib/new-jobs-sitemap.mjs';
+
+import { submitNewJobsSitemap } from '../scripts/lib/new-jobs-search-notify.mjs';
 
 const BASE = 'https://frontaliereticino.ch';
 const block = (path: string) =>
@@ -58,5 +60,38 @@ describe('newJobsSitemapBlocksForRun', () => {
     const foreign = { sitemapEntries: [{ newJobBlocks: [{ loc: 'https://example.com/it/', block: block('/it/') }] }] };
     expect(newJobsSitemapBlocksForRun(foreign, new Set(['/it/']))).toEqual([]);
     expect(newJobsSitemapBlocksForRun({}, new Set(['/it/']))).toEqual([]);
+  });
+});
+
+
+describe('new-job publish notifications', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it('only selects URLs from this run that were newly listed and survived live verification', () => {
+    const blocks = newJobsSitemapBlocksForRun(receipt, new Set(['/it/', '/en/x/', '/de/x/']));
+    const live = new Set([`${BASE}/it/`, `${BASE}/en/x/`, `${BASE}/unrelated/`]);
+    expect(newlyListedJobUrls(blocks, block('/it/'), live)).toEqual([`${BASE}/en/x/`]);
+  });
+
+  it('submits the new-job sitemap once to the domain property', async () => {
+    const fetchMock = vi.fn(async () => new Response(null, { status: 204 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    await expect(submitNewJobsSitemap('test-token')).resolves.toBe(true);
+    expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
+      `https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Afrontaliereticino.ch/sitemaps/${encodeURIComponent(BASE + NEW_JOBS_SITEMAP_PATH)}`,
+      expect.objectContaining({ method: 'PUT', headers: { Authorization: 'Bearer test-token' } }),
+    );
+    expect(log).toHaveBeenCalledWith(expect.stringContaining('HTTP 204'));
+  });
+
+  it('warns and resolves on Search Console rejection', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 403 })));
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await expect(submitNewJobsSitemap('test-token')).resolves.toBe(false);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('HTTP 403'));
   });
 });

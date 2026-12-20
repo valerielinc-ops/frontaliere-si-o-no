@@ -21,6 +21,7 @@ import { createSign } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { CORE_SITEMAPS } from './lib/sitemap-files.mjs';
+import { submitNewJobsSitemap } from './lib/new-jobs-search-notify.mjs';
 import { utcDaysBefore } from './lib/analytics-settled-window.mjs';
 
 const SITE_URL = 'https://frontaliereticino.ch';
@@ -514,10 +515,13 @@ async function main() {
     }
 
     if (!accessToken) {
-      log('ℹ️', 'No credentials available (GOOGLE_APPLICATION_CREDENTIALS or GSC_* env vars) — skip');
+      log('⚠️', 'No credentials available (GOOGLE_APPLICATION_CREDENTIALS or GSC_* env vars) — skip');
       process.exit(0);
     }
     console.log('');
+
+    // The new jobs sitemap is explicitly registered on the domain property.
+    await submitNewJobsSitemap(accessToken);
 
     // Detect which site property is registered in GSC
     await detectSiteProperty(accessToken);
