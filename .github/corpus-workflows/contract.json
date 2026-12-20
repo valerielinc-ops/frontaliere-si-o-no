@@ -14,17 +14,17 @@
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 761,
+  "crawlerCount": 758,
   "crawlerRosterCardinality": {
     "sourceCommit": "8731ed47021329d2bea7f4fb22c1eb9662d76691",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 761
+    "crawlerCount": 758
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:449a077d3fc6bf34d5e02d9b918b67cdcc2398e0d25e904602dd8417001a8553",
+    "rosterDigest": "sha256:c27f9b14ddc2cecc96b026f84f4f71204bfb1a982b17b59a2286cca29ce5428b",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -240,9 +240,6 @@
     "scripts/update-debiopharm-jobs.mjs",
     "scripts/update-decathlon-jobs.mjs",
     "scripts/update-deillon-delley-architectes-jobs.mjs",
-    "scripts/update-dekra-arbeit-ch-2-jobs.mjs",
-    "scripts/update-dekra-arbeit-ch-3-jobs.mjs",
-    "scripts/update-dekra-arbeit-ch-dekra-arbeit-ch-jobs.mjs",
     "scripts/update-dekra-arbeit-ch-jobs.mjs",
     "scripts/update-delea-angelo-jobs.mjs",
     "scripts/update-deloitte-jobs.mjs",
@@ -1521,8 +1518,8 @@
     {
       "file": "crawler-group-19.yml",
       "sourceLogic": "crawler-group-19-logic.yml",
-      "sourceSha256": "288cae002352b867289ace1623ea5c00bc7ba209e03e4be3d97700c0752fe701",
-      "artifactSha256": "c5b54490e671d243a892edc4febf2130c91893721ae7bb8ba4b2c93c931ddfee",
+      "sourceSha256": "4aab8b8fd2047dc722060289d1755db6b868d65222263aa4448da35f6bb8bd58",
+      "artifactSha256": "ae099689e05ff39e198bb90c4841e25c07cab8b2c354cad1e0401625a2214aba",
       "generatorSha256": "7439b767eda9113ba13f09a1b8e080978c5e09c2edea8753d95066a927fd85e3",
       "members": [
         "migros",
@@ -1557,15 +1554,14 @@
         "hanseisenring",
         "proplaning-ag",
         "corealis-consulting-ag",
-        "lifetech",
-        "dekra-arbeit-ch-dekra-arbeit-ch"
+        "lifetech"
       ]
     },
     {
       "file": "crawler-group-20.yml",
       "sourceLogic": "crawler-group-20-logic.yml",
-      "sourceSha256": "03b3a54258020d1bb95fe2db26c46dcf2d5890f09c2e4551a29d49142dfca31c",
-      "artifactSha256": "e9c4049ddca50791291c9c77d12afbe19e1e45166f97ff9ccdcbd059aca79734",
+      "sourceSha256": "7a66df8ae82ae4d2a90ab05d367cf6e677ec2b4cb1932471fb5bf516baaa2af2",
+      "artifactSha256": "226dd19c898d4ee6c14ad4042d4bc38be49cbc987d47823158730cf7ed3ec5f3",
       "generatorSha256": "7439b767eda9113ba13f09a1b8e080978c5e09c2edea8753d95066a927fd85e3",
       "members": [
         "ottos",
@@ -1600,15 +1596,14 @@
         "csem",
         "absolut-liv-ch",
         "climeco-ch",
-        "isotech-ticino",
-        "dekra-arbeit-ch-3"
+        "isotech-ticino"
       ]
     },
     {
       "file": "crawler-group-21.yml",
       "sourceLogic": "crawler-group-21-logic.yml",
-      "sourceSha256": "11fe03f6e8acba53e4b0cf106e55ec742956fb0e0ea07db82d87511ad84e9bc0",
-      "artifactSha256": "e994f7fe7f221bf47ac088d3ac6653b69caa6732a7ae45d2dc5362e39f5cd508",
+      "sourceSha256": "2ea6734d52ce77f399478de56247902c2ccb0013d8e4e77a4bc580b871774020",
+      "artifactSha256": "3b1a01181ac32ea5af7cc510043d442b0de199b7e764384fd29cfb55c9fc7a2e",
       "generatorSha256": "7439b767eda9113ba13f09a1b8e080978c5e09c2edea8753d95066a927fd85e3",
       "members": [
         "orell-fuessli-thalia",
@@ -1643,8 +1638,7 @@
         "medimeo-ch",
         "policelavaux-ch",
         "bernertagesschulen-ch",
-        "info-centro",
-        "dekra-arbeit-ch-2"
+        "info-centro"
       ]
     },
     {

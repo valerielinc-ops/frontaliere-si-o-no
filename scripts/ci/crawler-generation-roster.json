@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 761,
+  "crawlerCount": 758,
   "groups": {
     "10": [
       "atec-personal",
@@ -322,7 +322,6 @@
       "corealis-consulting-ag",
       "cseb",
       "csl-behring",
-      "dekra-arbeit-ch-dekra-arbeit-ch",
       "forel-klinik",
       "goline",
       "grace-la-margna",
@@ -360,7 +359,6 @@
       "climeco-ch",
       "clinique-de-la-plaine",
       "csem",
-      "dekra-arbeit-ch-3",
       "georg-fischer",
       "givaudan",
       "hrc",
@@ -393,7 +391,6 @@
       "bps-suisse",
       "cambiavalute",
       "clinique-le-noirmont",
-      "dekra-arbeit-ch-2",
       "dormakaba",
       "flury-stiftung",
       "galderma",
@@ -1007,9 +1004,6 @@
     "decathlon": "data/jobs/by-crawler/decathlon.json",
     "deillon-delley-architectes": "data/jobs/by-crawler/deillon-delley-architectes.json",
     "dekra-arbeit-ch": "data/jobs/by-crawler/dekra-arbeit-ch.json",
-    "dekra-arbeit-ch-2": "data/jobs/by-crawler/dekra-arbeit-ch-2.json",
-    "dekra-arbeit-ch-3": "data/jobs/by-crawler/dekra-arbeit-ch-3.json",
-    "dekra-arbeit-ch-dekra-arbeit-ch": "data/jobs/by-crawler/dekra-arbeit-ch-dekra-arbeit-ch.json",
     "delea-angelo": "data/jobs/by-crawler/delea-angelo.json",
     "deloitte": "data/jobs/by-crawler/deloitte.json",
     "delvitech-sa": "data/jobs/by-crawler/delvitech-sa.json",
@@ -1578,5 +1572,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:449a077d3fc6bf34d5e02d9b918b67cdcc2398e0d25e904602dd8417001a8553"
+  "digest": "sha256:c27f9b14ddc2cecc96b026f84f4f71204bfb1a982b17b59a2286cca29ce5428b"
 }
