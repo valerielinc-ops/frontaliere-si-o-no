@@ -318,6 +318,44 @@ function object(value) {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value));
 }
 
+const L7_IDLE_METRIC_FIELDS = Object.freeze([
+  'eligibleCohort',
+  'assignments',
+  'exposures',
+  'primaryOutcomes',
+  'guardrailBreaches',
+  'persistentAssignments',
+  'contaminatedAssignments',
+  'durationDays',
+]);
+
+function isValidatedL7IdleResult(loopId, result) {
+  if (loopId !== 'L7'
+      || result?.loopId !== 'L7'
+      || result?.operationalState !== 'idle'
+      || result?.ok !== true
+      || result?.quality !== 'zero') return false;
+  const declaration = result.idleDeclaration;
+  if (!object(declaration)
+      || declaration.idle !== true
+      || declaration.activeExperiments !== 0
+      || declaration.independent !== true
+      || !iso(declaration.generatedAt)
+      || !object(declaration.evidence)
+      || !text(declaration.evidence.source)
+      || !Array.isArray(declaration.evidence.sourceRefs)
+      || declaration.evidence.sourceRefs.length === 0
+      || L7_IDLE_METRIC_FIELDS.some((field) => declaration[field] !== null)) return false;
+  const canonical = result.outcome;
+  return object(canonical)
+    && canonical.independent === false
+    && canonical.numerator === null
+    && canonical.denominator === null
+    && Array.isArray(canonical.missingFields)
+    && canonical.missingFields.includes('numerator')
+    && canonical.missingFields.includes('denominator');
+}
+
 function finiteNumber(...values) {
   return values.find((value) => typeof value === 'number' && Number.isFinite(value)) ?? null;
 }
@@ -698,6 +736,11 @@ export function recordLoopEvidence({
   const outcomeMeasured = (outcome.status === 'observed' || outcome.status === 'zero')
     && outcome.independent
     && outcome.missingFields.length === 0;
+  const operationalState = isValidatedL7IdleResult(loopId, result) ? 'idle' : null;
+  const operationallyHealthy = Boolean(result?.ok ?? (quality === 'observed'))
+    && evidenceComplete
+    && policyCompliant
+    && (outcomeMeasured || operationalState === 'idle');
   const lifecycleEvents = buildCandidateLifecycleEvents({
     policy,
     decision: decided,
@@ -723,6 +766,8 @@ export function recordLoopEvidence({
     recordedAt: now.toISOString(),
     quality,
     ok: Boolean(result?.ok ?? (quality === 'observed')) && evidenceComplete && policyCompliant && outcomeMeasured,
+    operationallyHealthy,
+    ...(operationalState ? { operationalState } : {}),
     evidenceComplete,
     policyCompliant,
     lifecycleCompliant,
@@ -780,6 +825,9 @@ export function recordLoopEvidence({
     recordedAt: now.toISOString(),
     evidenceComplete,
     policyCompliant,
+    healthOk: health.ok,
+    operationallyHealthy: health.operationallyHealthy,
+    ...(operationalState ? { operationalState } : {}),
     quality,
     decision: health.decision,
     actionClass,
@@ -841,7 +889,7 @@ export async function main({ argv = process.argv.slice(2), logger = console } = 
   logger.log(JSON.stringify(result.summary, null, 2));
   if (!result.summary.evidenceComplete
       || !result.summary.policyCompliant
-      || (loopIssue && !result.health.ok)) process.exitCode = 2;
+      || (loopIssue && !result.health.operationallyHealthy)) process.exitCode = 2;
   return { ...result, issueResolution };
 }
 

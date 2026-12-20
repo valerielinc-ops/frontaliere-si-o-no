@@ -145,7 +145,7 @@ describe('crawler recovery run population', () => {
     expect(crawlerArgs).not.toContain('main');
     // Senza filtro per branch la finestra non serve.
     expect(crawlerArgs).not.toContain('--created');
-    expect(crawlerArgs).toContain('databaseId,conclusion,status,createdAt,headBranch');
+    expect(crawlerArgs).toContain('databaseId,conclusion,status,createdAt,headBranch,headSha');
 
     const ordinaryArgs = buildRunListArgs('tests', { nowMs: Date.UTC(2030, 3, 11, 12) });
     expect(ordinaryArgs).toContain('-b');

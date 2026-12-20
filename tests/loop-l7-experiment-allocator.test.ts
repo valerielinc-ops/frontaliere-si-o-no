@@ -621,6 +621,11 @@ describe('L7 Experiment Allocator', () => {
       expect(result.allocationPlan).toMatchObject({ persistent: false, boundedCanary: { enabled: false } });
       expect(result.observation.numerator).toBeNull();
       expect(result.verdict.candidates.length).toBe(registry().candidates.length);
+      const resultArtifact = JSON.parse(fs.readFileSync(path.join(files.reportDir, 'l7-result.json'), 'utf8'));
+      expect(resultArtifact).toMatchObject({ operationalState: 'idle', ok: true, quality: 'zero' });
+      expect(resultArtifact.idleDeclaration).toMatchObject({ idle: true, activeExperiments: 0, independent: true });
+      expect(resultArtifact.outcome).toMatchObject({ independent: false, numerator: null, denominator: null });
+      expect(resultArtifact.outcome.status).not.toBe('zero');
     });
 
     it('accepts the idle export exactly as the exporter builds it', () => {

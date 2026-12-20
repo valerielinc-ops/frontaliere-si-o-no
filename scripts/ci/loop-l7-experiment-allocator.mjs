@@ -763,10 +763,19 @@ function writeActions(reportDir, verdict, now, loopRegistry, loopPolicy) {
 function writeResult(reportDir, { verdict, issued, actionsWritten, outcome }) {
   if (!reportDir) return null;
   const file = path.join(path.resolve(reportDir), 'l7-result.json');
+  const operationalState = verdict.ok
+    && verdict.quality === 'zero'
+    && verdict.snapshot?.outcomes?.idle === true
+    ? 'idle'
+    : null;
   fs.writeFileSync(file, `${JSON.stringify({
     loopId: LOOP_ID,
     ok: verdict.ok,
     quality: verdict.quality,
+    ...(operationalState ? {
+      operationalState,
+      idleDeclaration: verdict.snapshot.outcomes,
+    } : {}),
     issueCount: verdict.issues.length,
     warningCount: verdict.warnings.length,
     candidateCount: verdict.candidates.length,

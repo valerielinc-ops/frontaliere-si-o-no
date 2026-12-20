@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error — the recorder is a dependency-free ESM CI script.
 import { recordLoopEvidence } from '../scripts/ci/record-loop-fleet-evidence.mjs';
 // @ts-expect-error — the shared loop contract is a dependency-free ESM module.
-import { actionAutonomy, actionClassForPolicy, buildLifecycleEvent, buildOutcome, validateActionClassAgainstPolicy, validateHistoricalLifecycleEvent, validateHistoricalOutcomeAgainstPolicy, validateLifecycleEvent, validateLoopRegistry, validateOutcomeAgainstPolicy } from '../scripts/lib/loop-fleet-contract.mjs';
+import { actionAutonomy, actionClassForPolicy, buildDecision, buildLifecycleEvent, buildObservation, buildOutcome, validateActionClassAgainstPolicy, validateHistoricalLifecycleEvent, validateHistoricalOutcomeAgainstPolicy, validateLifecycleEvent, validateLoopRegistry, validateOutcomeAgainstPolicy } from '../scripts/lib/loop-fleet-contract.mjs';
 
 const registry = JSON.parse(fs.readFileSync(path.resolve('data/loop-fleet/loop-registry.json'), 'utf8'));
 const L2_ORACLE_MIGRATION_AT = new Date('2026-09-24T20:22:12.000Z');
@@ -80,6 +80,92 @@ function writeIndependentL1Outcome(dir: string) {
     quality: 'observed',
     issueCount: 0,
     warningCount: 0,
+  });
+}
+
+function writeL7IdleEvidence(dir: string) {
+  const policy = registry.loops.find((loop: any) => loop.loopId === 'L7');
+  const sourceSnapshot = {
+    source: 'experimental-candidates',
+    path: 'data/experimental-candidates.json',
+  };
+  const observationWindow = { start: NOW.toISOString(), end: NOW.toISOString(), timezone: 'UTC' };
+  const cohort = 'declared-no-active-experiment';
+  const observation = buildObservation({
+    loopId: 'L7',
+    goal: policy.goal,
+    owner: policy.owner,
+    oracle: policy.oracle,
+    hypothesis: 'No active experiment means no allocation or outcome measurement is due.',
+    sourceSnapshot,
+    observationWindow,
+    cohort,
+    numerator: null,
+    denominator: null,
+    primaryMetric: policy.primaryMetric,
+    guardrails: policy.guardrails,
+    minimumSample: policy.minimumSample,
+    actionClass: 'observe',
+    quality: 'zero',
+    recordedAt: NOW.toISOString(),
+  });
+  const decision = buildDecision({
+    loopId: 'L7',
+    goal: policy.goal,
+    owner: policy.owner,
+    oracle: policy.oracle,
+    sourceSnapshot,
+    observationWindow,
+    cohort,
+    decision: 'observing',
+    reason: 'No experiment is registered as active.',
+    actionClass: 'observe',
+    rollbackPlan: 'No allocation was made; no rollback is required.',
+    startedAt: NOW.toISOString(),
+    expiresAt: new Date(NOW.getTime() + 24 * 3_600_000).toISOString(),
+    decidedAt: NOW.toISOString(),
+  });
+  writeJson(dir, 'l7-observation.json', observation);
+  writeJson(dir, 'l7-decision.json', decision);
+  writeJson(dir, 'l7-result.json', {
+    loopId: 'L7',
+    ok: true,
+    quality: 'zero',
+    operationalState: 'idle',
+    idleDeclaration: {
+      idle: true,
+      activeExperiments: 0,
+      independent: true,
+      generatedAt: NOW.toISOString(),
+      evidence: {
+        source: 'data/experiments/active-experiments.json declares an empty experiments array',
+        sourceRefs: ['experiment-assignment-exposure-outcome'],
+      },
+      eligibleCohort: null,
+      assignments: null,
+      exposures: null,
+      primaryOutcomes: null,
+      guardrailBreaches: null,
+      persistentAssignments: null,
+      contaminatedAssignments: null,
+      durationDays: null,
+    },
+    issueCount: 0,
+    warningCount: 0,
+    outcome: buildOutcome({
+      outcomeId: policy.outcome.outcomeId,
+      status: 'partial',
+      independent: false,
+      sourceRefs: policy.outcome.sourceRefs,
+      primaryMetric: policy.primaryMetric,
+      numerator: null,
+      denominator: null,
+      requiredFieldsPresent: ['generatedAt'],
+      missingFields: ['numerator', 'denominator'],
+      reason: 'Idle declaration is not an outcome measurement.',
+      observedAt: NOW.toISOString(),
+      recordedAt: NOW.toISOString(),
+    }),
   });
 }
 
@@ -591,6 +677,28 @@ describe('record-loop-fleet-evidence', () => {
       missingFields: ['generatedAt', 'numerator', 'denominator'],
     });
     expect(result.health.ok).toBe(false);
+  });
+
+  it('records a validated L7 idle run as operationally healthy without measuring 0/0 or advancing health', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loop-fleet-evidence-l7-idle-'));
+    writeL7IdleEvidence(dir);
+
+    const result = recordLoopEvidence({ loopId: 'L7', reportDir: dir, now: NOW });
+
+    expect(result.health).toMatchObject({
+      ok: false,
+      operationallyHealthy: true,
+      operationalState: 'idle',
+      outcome: { status: 'partial', independent: false, numerator: null, denominator: null },
+    });
+    expect(result.summary).toMatchObject({
+      healthOk: false,
+      operationallyHealthy: true,
+      operationalState: 'idle',
+      outcome: { status: 'partial', independent: false, numerator: null, denominator: null },
+    });
+    expect(result.summary.outcome.missingFields).toContain('numerator');
+    expect(result.summary.outcome.missingFields).toContain('denominator');
   });
 
   it('rejects mismatched source references instead of replacing them with registry metadata', () => {
