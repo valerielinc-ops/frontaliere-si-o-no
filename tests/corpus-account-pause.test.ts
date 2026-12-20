@@ -30,13 +30,14 @@ type Workflow = {
 
 type WorkflowContract = {
   file: string;
-  corpus: { job: string; names: string[]; unguarded?: string[] };
+  corpus: { job: string; names: string[]; explicitFalseNames?: string[]; unguarded?: string[] };
   site?: Array<{ job: string; names: string[] }>;
 };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SWITCH = join(ROOT, 'scripts/ci/lib/corpus-account-pause.mjs');
 const PAUSE_GUARD = "steps.corpus_pause.outputs.paused != 'true'";
+const EXPLICIT_PAUSE_AND = /steps\.corpus_pause\.outcome\s*==\s*'success'\s*&&\s*steps\.corpus_pause\.outputs\.paused\s*==\s*'false'/u;
 
 function readWorkflow(relativePath: string): { source: string; document: Workflow } {
   const source = readFileSync(join(ROOT, relativePath), 'utf8');
@@ -84,7 +85,9 @@ function stripOuterParentheses(value: string): string {
 function normalizeIfWhenPauseIsFalse(value: unknown): string {
   let expression = String(value ?? 'success()').trim();
   expression = expression
+    .replace(/steps\.corpus_pause\.outcome\s*==\s*'success'/gu, 'true')
     .replace(/steps\.corpus_pause\.outputs\.paused\s*!=\s*'true'/gu, 'true')
+    .replace(/steps\.corpus_pause\.outputs\.paused\s*==\s*'false'/gu, 'true')
     .replace(/steps\.corpus_pause\.outputs\.paused\s*==\s*'true'/gu, 'false')
     .replace(/\(\s*true\s*\)/gu, 'true')
     .replace(/\s*&&\s*true\b/gu, '')
@@ -133,7 +136,8 @@ const workflowContracts: WorkflowContract[] = [
     file: '.github/workflows/issue-decompose.yml',
     corpus: {
       job: 'decompose',
-      names: [
+      names: [],
+      explicitFalseNames: [
         'Snapshot corpus for child routing (zero-Claude)',
         'Check decompose child routing (zero-Claude)',
       ],
@@ -148,7 +152,8 @@ const workflowContracts: WorkflowContract[] = [
     file: '.github/workflows/license-audit.yml',
     corpus: {
       job: 'audit',
-      names: ['Sync audited blog covers into the corpus publisher'],
+      names: [],
+      explicitFalseNames: ['Sync audited blog covers into the corpus publisher'],
     },
     site: [{ job: 'audit', names: ['Run read-only licence audit', 'Keep the read-only report as the final report'] }],
   },
@@ -156,14 +161,13 @@ const workflowContracts: WorkflowContract[] = [
     file: '.github/workflows/loop-l0-data-truth.yml',
     corpus: {
       job: 'audit',
-      names: [
+      names: [],
+      explicitFalseNames: [
         'Prepare Firebase credentials for stale-manifest recovery',
         'Request bounded publisher recovery for stale manifest',
-        'Audit corpus manifest',
-        'Record canonical L0 evidence',
       ],
     },
-    site: [],
+    site: [{ job: 'audit', names: ['Audit corpus manifest', 'Record canonical L0 evidence'] }],
   },
   {
     file: '.github/workflows/needs-human-sweep.yml',
@@ -187,8 +191,8 @@ const workflowContracts: WorkflowContract[] = [
     corpus: {
       job: 'followup',
       names: [
-        'Gate sul conio — corpus (zero-agent)',
       ],
+      explicitFalseNames: ['Gate sul conio — corpus (zero-agent)'],
       unguarded: [
         'Prepare Firebase credentials for follow-up routing',
         'Load cross-repo follow-up credentials',
@@ -228,7 +232,7 @@ const workflowContracts: WorkflowContract[] = [
   },
   {
     file: '.github/workflows/secret-scanning-sweep.yml',
-    corpus: { job: 'sweep', names: ['Sweep corpus owner repositories'] },
+    corpus: { job: 'sweep', names: [], explicitFalseNames: ['Sweep corpus owner repositories'] },
     site: [{ job: 'sweep', names: ['Sweep valerielinc-ops repositories'] }],
   },
   {
@@ -404,6 +408,12 @@ describe('corpus account pause switch', () => {
       expect(findStep(contract.file, contract.corpus.job, name).if, `${contract.file} / ${name}`)
         .toContain(PAUSE_GUARD);
     }
+    for (const name of contract.corpus.explicitFalseNames ?? []) {
+      const condition = String(findStep(contract.file, contract.corpus.job, name).if ?? '');
+      expect(condition, `${contract.file} / ${name}`).toMatch(EXPLICIT_PAUSE_AND);
+      expect(condition, `${contract.file} / ${name}`).not.toMatch(/\|\|/u);
+      expect(condition, `${contract.file} / ${name}`).not.toContain(PAUSE_GUARD);
+    }
     for (const name of contract.corpus.unguarded ?? []) {
       expect(String(findStep(contract.file, contract.corpus.job, name).if ?? ''), `${contract.file} / ${name}`)
         .not.toContain(PAUSE_GUARD);
@@ -413,6 +423,22 @@ describe('corpus account pause switch', () => {
         expect(String(findStep(contract.file, group.job, name).if ?? ''), `${contract.file} / ${name}`)
           .not.toContain(PAUSE_GUARD);
       }
+    }
+  });
+
+  it('L0 pause check fails closed when the helper errors or returns an invalid state', () => {
+    const file = '.github/workflows/loop-l0-data-truth.yml';
+    const pauseCheck = findStep(file, 'audit', 'Check corpus account pause');
+    expect(pauseCheck.if).toBe('always()');
+    expect(pauseCheck.run).toContain("echo 'paused=true' >> \"$GITHUB_OUTPUT\"");
+    expect(findStep(file, 'audit', 'Audit corpus manifest').if).toBe('always()');
+    expect(findStep(file, 'audit', 'Record canonical L0 evidence').if).toBe('always()');
+
+    for (const name of workflowContracts.find((contract) => contract.file === file)?.corpus.explicitFalseNames ?? []) {
+      const condition = String(findStep(file, 'audit', name).if ?? '');
+      expect(condition, name).toMatch(EXPLICIT_PAUSE_AND);
+      expect(condition, name).not.toMatch(/\|\|/u);
+      expect(condition, name).not.toContain(PAUSE_GUARD);
     }
   });
 

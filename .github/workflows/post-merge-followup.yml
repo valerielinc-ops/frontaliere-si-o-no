@@ -597,7 +597,7 @@ jobs:
       # sito. Il gate deve quindi leggere/scrivere le issue su Nanako ma commentare la
       # PR sorgente qui: `GATE_PR_REPO` separa i due repository nel gate.
       - name: Gate sul conio — corpus (zero-agent)
-        if: always() && steps.corpus_pause.outputs.paused != 'true'
+        if: always() && steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ env.CORPUS_GITHUB_PAT }}

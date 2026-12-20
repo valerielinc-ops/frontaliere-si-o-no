@@ -2375,8 +2375,11 @@ export function crawlerSiteEvidenceTarget(issue, workflowsDir = WORKFLOWS_DIR) {
 
 /** Istante dell'ultimo guasto noto: apertura o ultima ricorrenza 🔁. */
 export function lastFailureAtMs(issue, comments) {
+  // `null` means the recurrence thread could not be read. Falling back to the
+  // issue creation time would let old site evidence predate an unreadable 🔁.
+  if (!Array.isArray(comments)) return Number.NaN;
   let at = Date.parse(issue?.createdAt ?? '');
-  for (const c of Array.isArray(comments) ? comments : []) {
+  for (const c of comments) {
     if (typeof c?.body === 'string' && c.body.includes('🔁')) {
       const t = Date.parse(c.createdAt ?? c.created_at ?? '');
       if (Number.isFinite(t) && (!Number.isFinite(at) || t > at)) at = t;
