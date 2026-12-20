@@ -1239,6 +1239,7 @@ describe('pharmacy enrichment', () => {
     'Farmacia Alfa & C. Centro',
     'Farmacia Beta S.A.S. Centro',
     'Farmacia Gamma S.a.s. della HSA Farma',
+    'Farmacia İX S.a.s. della HSA Farma',
     'Farmacia Delta S.a.s. della HSA Farma S.r.l. Centro',
   ])('preserves non-terminal company-form near-match %s', (name) => {
     expect(pharmacyNameForSeo(name)).toBe(name);
