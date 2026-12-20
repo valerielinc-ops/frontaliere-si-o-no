@@ -148,7 +148,7 @@ const PORTAL_STOP_LABELS: Record<string, string> = {
   whatsapp: 'candidatura solo via WhatsApp: con un link PastaHR (https) «Riprova l’invio automatico» la chiude mandando il link al candidato per email, altrimenti «Affida al candidato»',
 };
 
-const POSTAL_SENSITIVE_DOCUMENT_RE = /\b(?:salute|gesundheit\w*|sante|health|casellario|strafregister\w*|casier|criminal|buona condotta|leumund\w*|bonne vie|good conduct|stato civile|zivilstand\w*|etat civil|civil status|marital status)\b/;
+const POSTAL_SENSITIVE_DOCUMENT_RE = /\b(?:salute|gesundheit\w*|sante|health|casellario|strafregister\w*|casier|criminal|buona condotta|leumund\w*|bonne vie|good conduct|stato civile|zivilstand\w*|etat civil|civil status|marital status|medic\w*|arzt\w*|aerzt\w*)\b/;
 
 const EMPTY_POSTAL_SUBMISSION: PostalSubmissionView = {
   enabled: false, recipient: '', address: '', deadline: '', envelopeMarking: '', instructions: '', officialFormUrl: '',
@@ -310,15 +310,16 @@ export default function AssistedApplicationAutomationPanel({
     setRequestedDocumentsDirty(true);
     setPostalSubmissionDirty(true);
     setRequestedDocuments(documents);
-    setPostalSubmission({
+    setPostalSubmission((current) => ({
       enabled: true,
       recipient: proposal.recipient,
       address: proposal.address,
       deadline: proposal.deadline,
       envelopeMarking: proposal.envelopeMarking,
       instructions: proposal.instructions || 'Consegna la candidatura in busta chiusa. Deve arrivare entro la scadenza. Non inserire nella busta le pagine di servizio del dossier, come le istruzioni e l’indice.',
-      officialFormUrl: '',
-    });
+      // A link the owner already set to the official form stays.
+      officialFormUrl: current.officialFormUrl || '',
+    }));
   };
 
   const [notSentConfirmed, setNotSentConfirmed] = useState(false);

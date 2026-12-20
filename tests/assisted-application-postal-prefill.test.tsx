@@ -31,6 +31,7 @@ describe('postal package prefill', () => {
           requiredDocuments: [
             { id: 'record', label: 'Casier judiciaire' },
             { id: 'health', label: 'Certificat de santé' },
+            { id: 'doctor', label: 'Certificato medico' },
           ],
         },
       },
@@ -50,6 +51,7 @@ describe('postal package prefill', () => {
           expect.objectContaining({ id: 'curriculum_vitae', delivery: 'service' }),
           expect.objectContaining({ id: 'record', delivery: 'upload', localOnly: false }),
           expect.objectContaining({ id: 'health', delivery: 'offline', localOnly: true }),
+          expect.objectContaining({ id: 'doctor', delivery: 'offline', localOnly: true }),
           expect.objectContaining({ id: 'passport_photo', delivery: 'offline', localOnly: true }),
         ],
       },

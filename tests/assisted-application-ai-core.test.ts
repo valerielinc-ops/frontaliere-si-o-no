@@ -1328,7 +1328,20 @@ describe('verified submission methods', () => {
     ['in_person', 'Bitte persönlich abgeben.'],
     ['in_person', 'Consegna la candidatura di persona.'],
     ['in_person', 'Déposez votre candidature en personne.'],
+    ['in_person', 'La candidatura va consegnata presso la cancelleria comunale.'],
+    ['in_person', 'Consegnare il dossier completo all’ufficio tecnico comunale entro venerdì.'],
+    ['in_person', 'Le dossier est à déposer au secrétariat communal.'],
+    ['in_person', 'Die Bewerbung ist bei der Gemeindekanzlei abzugeben.'],
+    ['in_person', 'Applications must be delivered to the municipal office.'],
   ])('accepts verified %s instructions in %s', (method, quote) => {
     expect(verifyQuotes(sanitizeRequirements({ submissionMethod: { method, quote } }), quote).submissionMethod.method).toBe(method);
+  });
+
+  it.each([
+    'La candidatura va consegnata presso la cancelleria comunale oppure inviata per e-mail.',
+    'Il bando è consultabile presso la cancelleria comunale.',
+    'Le dossier peut être déposé en ligne.',
+  ])('does not take an office mention for a paper-only channel: %s', (quote) => {
+    expect(verifyQuotes(sanitizeRequirements({ submissionMethod: { method: 'in_person', quote } }), quote).submissionMethod.method).toBe('unknown');
   });
 });

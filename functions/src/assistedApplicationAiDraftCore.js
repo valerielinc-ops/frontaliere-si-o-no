@@ -424,8 +424,9 @@ export function hasUnverifiedCurrentStudentEligibility(postingText, profile = {}
   });
 }
 
-// A paper-only claim needs a paper cue, no rejection of it and no electronic channel offered next to it (verifyQuotes).
-const PAPER_SUBMISSION_RE = /\b(?:bust[ae]|plic[oh][i]?|per posta|posta raccomandata|a mano|di persona|consegn\w* personalmente|umschlag|per post|postalisch|briefpost|sous pli|par courrier|par la poste|voie postale|en mains propres|en personne|personlich (?:abgeben|einreichen)|by (?:registered )?(?:post|mail)|sealed envelope|in person|hand.deliver)\b/;
+// A paper-only claim needs a paper cue (an envelope, the post, or delivery to a named office), no rejection of it
+// and no electronic channel offered next to it (verifyQuotes).
+const PAPER_SUBMISSION_RE = /\b(?:bust[ae]|plic[oh][i]?|per posta|posta raccomandata|a mano|di persona|consegn\w* personalmente|umschlag|per post|postalisch|briefpost|sous pli|par courrier|par la poste|voie postale|en mains propres|en personne|personlich (?:abgeben|einreichen)|by (?:registered )?(?:post|mail)|sealed envelope|in person|hand.deliver|consegn\w*\s+(?:[\w']+,?\s+){0,4}?(?:presso|alla|allo|all'|al)\s*(?:(?:la|il|lo|l')\s*)?(?:cancelleria|segreteria|municipio|ufficio|sportello|amministrazione|casa comunale|ricezione)|(?:depos|remettre|remis)\w*\s+(?:[\w']+\s+){0,3}?(?:au|aux|a la|a l'|aupres d[eu] (?:la |l')?)\s*(?:chancellerie|secretariat|administration|guichet|bureau|greffe|reception)|(?:gemeindekanzlei|kanzlei|gemeindeverwaltung|schalter|empfang|sekretariat)\w*\s+(?:[\w']+\s+){0,4}?abzugeben|(?:deliver\w*|hand(?:ed)? in)\s+(?:[\w']+\s+){0,3}?(?:to|at) the\s+(?:[\w']+\s+)?(?:office|chancellery|reception|front desk|town hall|city hall))\b/;
 const SUBMISSION_REJECTION_RE = /\b(?:non\b[^.!?]*\b(?:considerat|accettat|ritenut|ammess)\w*|entsorgt|nicht (?:berucksichtigt|angenommen|akzeptiert)|ne\b[^.!?]*\bpas\b|(?:not|never)\s+(?:be\s+)?(?:accepted|considered)|(?:will|are)\s+not\s+(?:be\s+)?(?:accepted|considered)|refus\w*|rejected)\b/;
 const ELECTRONIC_SUBMISSION_RE = /\b(?:e[ -]?mail|online|(?:modulo|formulaire|formular)\s+(?:web|en ligne|online)|portale|portail|bewerbungsportal)\b/;
 
