@@ -173,6 +173,50 @@ export function jobDetailPathsFor(locale, slug, job = null) {
   return [...new Set(paths)];
 }
 
+/**
+ * Route paths whose canton ownership is supported by the record itself.
+ * Unknown or invalid explicit canton values stay unresolved instead of being
+ * replaced by the active renderer's TI/location fallback. Expired aliases may
+ * carry a historical canton per locale and slug; an invalid mapped value is
+ * unresolved and does not fall through to the row's current canton.
+ *
+ * Active rows model the paths emitted by the active-job renderer, including
+ * only its Italian legacy-TI master-slug mirror. Expired rows model the exact
+ * canton-qualified paths emitted by the expired-job renderer and never add an
+ * active compatibility mirror.
+ *
+ * @param {string} locale
+ * @param {string} slug
+ * @param {object | null} job
+ * @param {{ expired?: boolean }} [options]
+ * @returns {{ canton: string, paths: string[] } | null}
+ */
+export function jobDetailOwnershipPathsFor(locale, slug, job = null, { expired = false } = {}) {
+  if (!job || typeof job !== 'object' || !['it', 'en', 'de', 'fr'].includes(locale)) return null;
+
+  const resolvers = cantonResolvers();
+  let canton;
+  if (expired) {
+    const mappedCantons = job.previousSlugCantonByLocale?.[locale];
+    if (mappedCantons && typeof mappedCantons === 'object' && !Array.isArray(mappedCantons)
+      && Object.hasOwn(mappedCantons, slug)) {
+      const mapped = mappedCantons[slug];
+      if (typeof mapped !== 'string' || !mapped.trim()) return null;
+      // A mapped alias canton is explicit route ownership: validate it alone.
+      canton = resolvers.resolveKnownJobCanton({ canton: mapped });
+    } else {
+      canton = resolvers.resolveKnownJobCanton(job);
+    }
+  } else {
+    canton = resolvers.resolveKnownJobCanton(job);
+  }
+  if (!canton) return null;
+
+  const routeOwner = expired ? { ...job, canton, slug: undefined } : { ...job, canton };
+  const paths = jobDetailPathsFor(locale, slug, routeOwner);
+  return paths.length > 0 ? { canton, paths } : null;
+}
+
 let ledgerCache = { path: null, index: undefined };
 
 /**

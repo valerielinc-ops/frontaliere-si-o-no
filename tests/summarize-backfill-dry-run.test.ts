@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { parseRouteEvidenceJsonl, summarizeBackfillDryRun } from '../scripts/ci/summarize-backfill-dry-run.mjs';
 
 const routes = (owner = 'id:coop-1', canton = 'TI') => [{
-  routeKey: 'it:contabile-lugano',
+  routeKey: '/cerca-lavoro-ticino/contabile-lugano',
   locale: 'it',
   slug: 'contabile-lugano',
+  resolved: true,
   owners: [owner],
   ownerGroups: [{
     identities: owner === 'unknown' ? [] : [owner],
@@ -24,7 +25,7 @@ function report(overrides: Record<string, unknown> = {}) {
     missing: [],
     complete: true,
     elapsedSeconds: 4_800,
-    totals: { lost: 0, ownerChanged: 0, historyCommits: 672, scannedCommits: 672 },
+    totals: { lost: 0, ownerChanged: 0, unresolvedRoutes: 0, historyCommits: 672, scannedCommits: 672 },
     reports: [{
       crawlerKey: 'coop-ticino',
       historyComplete: true,
@@ -35,6 +36,7 @@ function report(overrides: Record<string, unknown> = {}) {
       lost: 0,
       ownerChanged: 0,
       cantonLost: 0,
+      unresolvedRoutes: 0,
       ambiguousRoutes: 0,
       refusedRoutes: 0,
       ownershipConflicts: [],
@@ -128,9 +130,10 @@ describe('backfill dry-run summary gate', () => {
       reports: [{
         ...report().reports[0],
         routesBefore: [...before, {
-          routeKey: 'de:buchhalter-lugano',
+          routeKey: '/de/jobs-im-tessin/buchhalter-lugano',
           locale: 'de',
           slug: 'buchhalter-lugano',
+          resolved: true,
           owners: ['id:coop-1'],
           ownerGroups: [{ identities: ['id:coop-1'], proven: ['id:coop-1'], declared: [] }],
           cantons: ['TI'],
@@ -145,6 +148,45 @@ describe('backfill dry-run summary gate', () => {
     expect(summary.lost).toBe(1);
     expect(summary.ownerChanged).toBe(1);
     expect(summary.cantonLost).toBe(2);
+  });
+
+  it('keeps the same locale and slug distinct when their emitted canton paths differ', async () => {
+    const routesForTwoCantons = [
+      { ...routes('id:posting-ti', 'TI')[0] },
+      {
+        ...routes('id:posting-zh', 'ZH')[0],
+        routeKey: '/cerca-lavoro-zurigo/contabile-lugano',
+      },
+    ];
+    const summary = await summarizeBackfillDryRun(report({
+      reports: [{
+        ...report().reports[0],
+        routesBefore: routesForTwoCantons,
+        routesAfter: routesForTwoCantons,
+      }],
+    }));
+    expect(summary.complete).toBe(true);
+    expect(summary.lost).toBe(0);
+    expect(summary.ownerChanged).toBe(0);
+  });
+
+  it('rejects unresolved explicit or alias canton ownership', async () => {
+    const unresolved = {
+      ...routes()[0],
+      routeKey: 'unresolved:["it","contabile-lugano"]',
+      resolved: false,
+      cantons: [],
+    };
+    const summary = await summarizeBackfillDryRun(report({
+      reports: [{
+        ...report().reports[0],
+        routesAfter: [unresolved],
+        unresolvedRoutes: 1,
+        refusedRoutes: 1,
+      }],
+    }));
+    expect(summary.complete).toBe(false);
+    expect(summary.errors.join('\n')).toMatch(/route ownership is unresolved/);
   });
 
   it('rejects known-to-unknown ownership and ambiguous shared URL overlap', async () => {

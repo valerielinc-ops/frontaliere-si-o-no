@@ -66,6 +66,7 @@ import {
 } from './lib/job-identity.mjs';
 import { ambiguousJobIdentities, createFirstSeenMetadataIndex } from './lib/first-seen-history.mjs';
 import { isHeldFromPublication } from './lib/translation-publication-hold.mjs';
+import { jobDetailOwnershipPathsFor } from './lib/published-slug-stability.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -417,17 +418,63 @@ function createListingIdentityCollector() {
   };
 }
 
-function routeCanton(record, locale, slug) {
-  const historical = record?.previousSlugCantonByLocale?.[locale];
-  if (historical && Object.hasOwn(historical, slug) && typeof historical[slug] === 'string') {
-    return historical[slug];
-  }
-  const current = record?.slugByLocale?.[locale] || (locale === 'it' ? record?.slug : '');
-  return current === slug && typeof record?.canton === 'string' ? record.canton : null;
-}
-
 function routeOwnerIdentities(record) {
   return stablePostingIdentities(record);
+}
+
+function archiveSlotKey(record) {
+  const slug = String(record?.slug || '').trim();
+  const ownership = slug
+    ? jobDetailOwnershipPathsFor('it', slug, record, { expired: true })
+    : null;
+  if (ownership) return ownership.paths[0];
+  return `unresolved:${JSON.stringify([
+    slug,
+    String(record?.canton || ''),
+    String(record?.sourceIdentity || record?.id || ''),
+  ])}`;
+}
+
+function hasSamePostingAcrossDistinctPaths(entry, records, isAmbiguousIdentity) {
+  const entryIdentities = routeOwnerIdentities(entry);
+  if (entryIdentities.size === 0) return false;
+  const entryRoutes = new Map();
+  for (const localeSlugKey of localeRouteKeys(entry)) {
+    const separator = localeSlugKey.indexOf(':');
+    const locale = localeSlugKey.slice(0, separator);
+    const slug = localeSlugKey.slice(separator + 1);
+    const ownership = jobDetailOwnershipPathsFor(locale, slug, entry, { expired: true });
+    entryRoutes.set(localeSlugKey, ownership ? JSON.stringify(ownership.paths) : null);
+  }
+  for (const record of records) {
+    if (!sameProvenRouteOwner(entry, record, isAmbiguousIdentity)) continue;
+    for (const localeSlugKey of localeRouteKeys(record)) {
+      if (!entryRoutes.has(localeSlugKey)) continue;
+      const separator = localeSlugKey.indexOf(':');
+      const locale = localeSlugKey.slice(0, separator);
+      const slug = localeSlugKey.slice(separator + 1);
+      const ownership = jobDetailOwnershipPathsFor(locale, slug, record, { expired: true });
+      if (!ownership || entryRoutes.get(localeSlugKey) !== JSON.stringify(ownership.paths)) return true;
+    }
+  }
+  return false;
+}
+
+function hasDistinctPathsForSharedLocaleSlug(records) {
+  const ownershipByLocaleSlug = new Map();
+  for (const record of records) {
+    for (const localeSlugKey of localeRouteKeys(record)) {
+      const separator = localeSlugKey.indexOf(':');
+      const locale = localeSlugKey.slice(0, separator);
+      const slug = localeSlugKey.slice(separator + 1);
+      const ownership = jobDetailOwnershipPathsFor(locale, slug, record, { expired: true });
+      const paths = ownership ? JSON.stringify(ownership.paths) : null;
+      const previous = ownershipByLocaleSlug.get(localeSlugKey);
+      if (previous !== undefined && (previous === null || paths === null || previous !== paths)) return true;
+      ownershipByLocaleSlug.set(localeSlugKey, paths);
+    }
+  }
+  return false;
 }
 
 function sameProvenRouteOwner(left, right, isAmbiguousIdentity) {
@@ -448,18 +495,25 @@ function routeOwnersByKey(records) {
       identities = routeOwnerIdentities(record);
       identitiesByRecord.set(record, identities);
     }
-    for (const routeKey of localeRouteKeys(record)) {
-      const separator = routeKey.indexOf(':');
-      const locale = routeKey.slice(0, separator);
-      const slug = routeKey.slice(separator + 1);
-      const routeOwners = owners.get(routeKey) || [];
-      routeOwners.push({
-        record,
-        source,
-        identities,
-        canton: routeCanton(record, locale, slug),
-      });
-      owners.set(routeKey, routeOwners);
+    for (const localeSlugKey of localeRouteKeys(record || {})) {
+      const separator = localeSlugKey.indexOf(':');
+      const locale = localeSlugKey.slice(0, separator);
+      const slug = localeSlugKey.slice(separator + 1);
+      const ownership = jobDetailOwnershipPathsFor(locale, slug, record, { expired: source === 'expired' });
+      const routeKeys = ownership?.paths ?? [`unresolved:${JSON.stringify([locale, slug])}`];
+      for (const routeKey of routeKeys) {
+        const routeOwners = owners.get(routeKey) || [];
+        routeOwners.push({
+          record,
+          source,
+          identities,
+          locale,
+          slug,
+          canton: ownership?.canton ?? null,
+          routeResolved: Boolean(ownership),
+        });
+        owners.set(routeKey, routeOwners);
+      }
     }
   }
   return owners;
@@ -469,7 +523,6 @@ function routeSnapshot(ownersByKey, isAmbiguousIdentity) {
   return [...ownersByKey.entries()]
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([routeKey, holders]) => {
-      const separator = routeKey.indexOf(':');
       const owners = new Set();
       const cantons = new Set();
       const ownerGroups = [];
@@ -488,11 +541,12 @@ function routeSnapshot(ownersByKey, isAmbiguousIdentity) {
       ownerGroups.sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
       return {
         routeKey,
-        locale: routeKey.slice(0, separator),
-        slug: routeKey.slice(separator + 1),
+        locale: holders[0]?.locale,
+        slug: holders[0]?.slug,
         owners: [...owners].sort(),
         ownerGroups,
         cantons: [...cantons].sort(),
+        resolved: holders.every((holder) => holder.routeResolved),
       };
     });
 }
@@ -526,7 +580,23 @@ function routeOwnerChanges(beforeByKey, afterByKey, isAmbiguousIdentity) {
   const added = [...afterByKey.keys()].filter((routeKey) => !beforeByKey.has(routeKey)).sort();
   const ownerChanged = [];
   const cantonLost = [];
+  const unresolved = [];
   const cantonsOf = (holders) => new Set(holders.map((holder) => holder.canton).filter(Boolean));
+  const sameUnresolvedOwner = (left, right) => {
+    if (left.identities.size > 0 && right.identities.size > 0) {
+      return sameProvenRouteOwner(left.record, right.record, isAmbiguousIdentity);
+    }
+    return isDeepStrictEqual(left.record, right.record);
+  };
+  for (const [routeKey, currentHolders] of afterByKey) {
+    for (const current of currentHolders) {
+      if (current.routeResolved) continue;
+      const priorHolders = beforeByKey.get(routeKey) || [];
+      if (!priorHolders.some((prior) => !prior.routeResolved && sameUnresolvedOwner(prior, current))) {
+        unresolved.push(routeKey);
+      }
+    }
+  }
   for (const [routeKey, priorHolders] of beforeByKey) {
     const currentHolders = afterByKey.get(routeKey);
     if (!currentHolders) {
@@ -559,7 +629,7 @@ function routeOwnerChanges(beforeByKey, afterByKey, isAmbiguousIdentity) {
     const currentCantons = cantonsOf(currentHolders);
     if ([...cantonsOf(priorHolders)].some((canton) => !currentCantons.has(canton))) cantonLost.push(routeKey);
   }
-  return { lost, added, ownerChanged, cantonLost };
+  return { lost, added, ownerChanged, cantonLost, unresolved };
 }
 
 /**
@@ -734,7 +804,7 @@ export function processSlice(sliceFile, {
 
   const bySlug = new Map();
   for (const ej of existing) {
-    if (ej?.slug) bySlug.set(ej.slug, ej);
+    if (ej?.slug) bySlug.set(archiveSlotKey(ej), ej);
   }
 
   // Every sighting is in before the first identity lookup. Archive rows count
@@ -748,7 +818,9 @@ export function processSlice(sliceFile, {
     : null;
 
   // What the archive serves before this run: none of it may disappear below.
-  const routesServedBefore = new Set(existing.flatMap((entry) => [...localeRouteKeys(entry || {})]));
+  const routesServedBefore = new Set(routeOwnersByKey(
+    existing.map((record) => ({ record, source: 'expired' })),
+  ).keys());
   // History keeps the rows an earlier run merged away. One that names no source
   // posting and holds only routes the archive already serves adds no URL, and
   // the route collapse never merges it into a record that does name one: adding
@@ -757,7 +829,8 @@ export function processSlice(sliceFile, {
   // every duplicate route the checkpoints added to soh-solothurner-spitaeler,
   // tschuggen and buergenstock-hotels came from such a row).
   const addsOnlyServedRoutes = (entry) => archiveRecordSourceIdentities(entry).size === 0
-    && [...localeRouteKeys(entry)].every((route) => routesServedBefore.has(route));
+    && [...routeOwnersByKey([{ record: entry, source: 'expired' }]).keys()]
+      .every((route) => routesServedBefore.has(route));
   const indexArchive = () => createSameIdentityArchiveIndex([...bySlug.values()], {
     activeJobs: currentJobs,
     isAmbiguousIdentity: listingIdentities.isAmbiguous,
@@ -772,10 +845,17 @@ export function processSlice(sliceFile, {
    * @returns {boolean} whether `entry` became a new record
    */
   const recover = (entry, identityIndex) => {
-    const previous = bySlug.get(entry.slug);
+    const slotKey = archiveSlotKey(entry);
+    const previous = bySlug.get(slotKey);
     // The slug alone is not the posting. Unless its holder declares this source
     // posting, look for the record that does (a rename or a collision alias).
-    if (!previous || !archiveRecordSourceIdentities(previous).has(entry.sourceIdentity)) {
+    const sameIdentityAtDifferentPath = hasSamePostingAcrossDistinctPaths(
+      entry,
+      [...bySlug.values()],
+      listingIdentities.isAmbiguous,
+    );
+    if ((!previous || !archiveRecordSourceIdentities(previous).has(entry.sourceIdentity))
+      && !sameIdentityAtDifferentPath) {
       const absorbed = identityIndex.absorb(entry);
       if (absorbed) {
         if (absorbed.changed) recoveredFromHistory++;
@@ -784,7 +864,7 @@ export function processSlice(sliceFile, {
     }
     if (!previous) {
       if (addsOnlyServedRoutes(entry)) return false;
-      bySlug.set(entry.slug, entry);
+      bySlug.set(slotKey, entry);
       identityIndex.add(entry);
       return true;
     }
@@ -802,7 +882,7 @@ export function processSlice(sliceFile, {
       if (routeCapRefused) return false;
       identityIndex.remove(previous);
       mergeSourceIdentityHistory(entry, previous);
-      bySlug.set(entry.slug, entry);
+      bySlug.set(slotKey, entry);
       identityIndex.add(entry);
       recoveredFromHistory++;
       return false;
@@ -826,8 +906,8 @@ export function processSlice(sliceFile, {
     .map(([slug, payload]) => ({ slug, ...payload }))
     .sort(newestFirst);
   for (const candidate of [
-    ...historicalEntries.filter((entry) => bySlug.has(entry.slug)),
-    ...historicalEntries.filter((entry) => !bySlug.has(entry.slug)),
+    ...historicalEntries.filter((entry) => bySlug.has(archiveSlotKey(entry))),
+    ...historicalEntries.filter((entry) => !bySlug.has(archiveSlotKey(entry))),
   ]) {
     const entry = JSON.parse(candidate.json);
     if (recover(entry, historicalIdentityIndex)) recoveredFromHistory++;
@@ -863,16 +943,20 @@ export function processSlice(sliceFile, {
   // Same slug-keyed dedup as the pipeline writers: `bySlug` keeps the CURRENT
   // slug, so two entries whose histories overlap on a locale route both
   // survive it. Collapse by route before writing.
-  const archived = collapseDuplicateRouteEntries(
-    [...bySlug.values()].sort((a, b) => compareExpiredAt(b.expiredAt, a.expiredAt)),
-    { source: 'backfill-expired-from-history' },
-  ).entries;
+  const archiveCandidates = [...bySlug.values()]
+    .sort((a, b) => compareExpiredAt(b.expiredAt, a.expiredAt));
+  const archived = hasDistinctPathsForSharedLocaleSlug(archiveCandidates)
+    ? archiveCandidates
+    : collapseDuplicateRouteEntries(
+      archiveCandidates,
+      { source: 'backfill-expired-from-history' },
+    ).entries;
   // Last boundary before the write: whatever step caused it, a route the
   // archive served on entry and nobody serves now would become a 404. Keep the
   // archive on disk untouched and say which routes were at stake.
   const routeOwnersAfter = routeOwnersByKey([
     ...currentJobs.map((record) => ({ record, source: 'active' })),
-    ...archived.map((record) => ({ record, source: 'expired' })),
+    ...archiveCandidates.map((record) => ({ record, source: 'expired' })),
   ]);
   const routesAfter = includeRouteSnapshots
     ? routeSnapshot(routeOwnersAfter, listingIdentities.isAmbiguous)
@@ -886,6 +970,7 @@ export function processSlice(sliceFile, {
     ...routeChanges.lost,
     ...routeChanges.ownerChanged,
     ...routeChanges.cantonLost,
+    ...routeChanges.unresolved,
     ...ownershipConflicts.map((conflict) => conflict.routeKey),
   ]);
   const historyComplete = MAX_COMMITS <= 0 || discoveredCommits.length <= sliceCommits.length;
@@ -894,6 +979,7 @@ export function processSlice(sliceFile, {
       `::error::backfill-expired-from-history/${sliceFile}: refusing to write the archive, `
       + `lost=${routeChanges.lost.length} ownerChanged=${routeChanges.ownerChanged.length} `
       + `cantonLost=${routeChanges.cantonLost.length} `
+      + `unresolved=${routeChanges.unresolved.length} `
       + `ambiguous=${ownershipConflicts.length} historyComplete=${historyComplete} `
       + `routes=${[...refusedRouteKeys].slice(0, 10).join(', ')}`,
     );
@@ -914,6 +1000,7 @@ export function processSlice(sliceFile, {
       routesAdded: routeChanges.added.length,
       ownerChanged: routeChanges.ownerChanged.length,
       cantonLost: routeChanges.cantonLost.length,
+      unresolvedRoutes: routeChanges.unresolved.length,
       ambiguousRoutes: ownershipConflicts.length,
       refusedRoutes: refusedRouteKeys.size,
       ownershipConflicts,
@@ -945,6 +1032,7 @@ export function processSlice(sliceFile, {
       routesAdded: routeChanges.added.length,
       ownerChanged: routeChanges.ownerChanged.length,
       cantonLost: routeChanges.cantonLost.length,
+      unresolvedRoutes: routeChanges.unresolved.length,
       ambiguousRoutes: ownershipConflicts.length,
       refusedRoutes: 0,
       ...(includeRouteSnapshots ? { routesBefore, routesAfter } : {}),
@@ -978,6 +1066,7 @@ export function processSlice(sliceFile, {
     routesAdded: routeChanges.added.length,
     ownerChanged: routeChanges.ownerChanged.length,
     cantonLost: routeChanges.cantonLost.length,
+    unresolvedRoutes: routeChanges.unresolved.length,
     ambiguousRoutes: ownershipConflicts.length,
     refusedRoutes: 0,
     ...(includeRouteSnapshots ? { routesBefore, routesAfter } : {}),
@@ -1035,6 +1124,7 @@ function main() {
     routeLostTotal: 0,
     ownerChangedTotal: 0,
     cantonLostTotal: 0,
+    unresolvedRoutesTotal: 0,
     scannedTotal: 0,
     refusedArchives: 0,
   };
@@ -1079,6 +1169,7 @@ function main() {
     summary.routeLostTotal += result.lost || 0;
     summary.ownerChangedTotal += result.ownerChanged || 0;
     summary.cantonLostTotal += result.cantonLost || 0;
+    summary.unresolvedRoutesTotal += result.unresolvedRoutes || 0;
     if (result.refusedRoutes > 0) summary.refusedArchives++;
     summary.addedTotal += result.added;
     summary.recoveredTotal += result.recovered;
@@ -1113,6 +1204,7 @@ function main() {
       lost: summary.routeLostTotal,
       ownerChanged: summary.ownerChangedTotal,
       cantonLost: summary.cantonLostTotal,
+      unresolvedRoutes: summary.unresolvedRoutesTotal,
       historyCommits: reports.reduce((total, result) => total + result.historyCommitCount, 0),
       scannedCommits: summary.scannedTotal,
       historyBlobCount: reports.reduce((total, result) => total + result.historyBlobCount, 0),

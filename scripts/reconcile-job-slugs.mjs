@@ -48,6 +48,7 @@ import { readOrphanEnriched } from './lib/orphan-enriched-store.mjs';
 import { localeMapKey } from './lib/locale-map-diff.mjs';
 import { listSliceFileNames } from './lib/crawler-slice-files.mjs';
 import { localeRouteKeys } from './lib/expired-jobs-archive.mjs';
+import { jobDetailOwnershipPathsFor } from './lib/published-slug-stability.mjs';
 import { addGhostSlugWithoutEviction, createPostingProof } from './lib/ghost-route-transfer.mjs';
 import {
   buildGhostExpiredProofIndex,
@@ -1365,6 +1366,23 @@ export function updateCrawlerSlices(updatedJobs, { slicesDir = DATA_SLICES_DIR }
  * reach a slice (per-locale cap, no slice record to copy them to).
  * Candidates do not vouch for each other. An unreadable file serves nothing.
  */
+function retainedRouteKeys(entry, { expired = false, candidate = false } = {}) {
+  const routes = new Set();
+  for (const localeSlugKey of localeRouteKeys(entry)) {
+    const separator = localeSlugKey.indexOf(':');
+    if (separator <= 0) continue;
+    const locale = localeSlugKey.slice(0, separator);
+    const slug = localeSlugKey.slice(separator + 1);
+    const ownership = jobDetailOwnershipPathsFor(locale, slug, entry, { expired });
+    if (!ownership) {
+      if (candidate) routes.add(`unresolved:${JSON.stringify([locale, slug])}`);
+      continue;
+    }
+    for (const route of ownership.paths) routes.add(route);
+  }
+  return routes;
+}
+
 function findUnservedRoutes(activeDir, expiredDir, isCandidate) {
   const unserved = new Set();
   const expiredFiles = listSliceFileNames(expiredDir);
@@ -1376,20 +1394,20 @@ function findUnservedRoutes(activeDir, expiredDir, isCandidate) {
   for (const file of expiredFiles) {
     for (const entry of rowsOf(expiredDir, file)) {
       if (!isCandidate(entry)) continue;
-      for (const route of localeRouteKeys(entry)) unserved.add(route);
+      for (const route of retainedRouteKeys(entry, { expired: true, candidate: true })) unserved.add(route);
     }
   }
-  const markServed = (dir, files, serves) => {
+  const markServed = (dir, files, serves, expired = false) => {
     for (const file of files) {
       if (unserved.size === 0) return;
       for (const row of rowsOf(dir, file)) {
         if (!serves(row)) continue;
-        for (const route of localeRouteKeys(row)) unserved.delete(route);
+        for (const route of retainedRouteKeys(row, { expired })) unserved.delete(route);
       }
     }
   };
   markServed(activeDir, listSliceFileNames(activeDir), Boolean);
-  markServed(expiredDir, expiredFiles, (entry) => entry && !isCandidate(entry));
+  markServed(expiredDir, expiredFiles, (entry) => entry && !isCandidate(entry), true);
   return unserved;
 }
 
@@ -1427,7 +1445,8 @@ export function updateExpiredCrawlerSlices(reconciledIds, activeJobs, {
     const filtered = entries.filter((ej) => {
       const proof = proofOf(ej);
       if (!proof) return true;
-      if ([...localeRouteKeys(ej)].some((route) => unserved.has(route))) {
+      if ([...retainedRouteKeys(ej, { expired: true, candidate: true })]
+        .some((route) => unserved.has(route))) {
         totalKept++;
         return true;
       }

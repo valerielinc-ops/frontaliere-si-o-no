@@ -8,12 +8,15 @@ import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 
 export function routeSnapshotDelta(before, after) {
   if (!Array.isArray(before) || !Array.isArray(after)) {
-    return { lost: null, ownerChanged: null, cantonLost: null, errors: ['route snapshots are missing'] };
+    return { lost: null, ownerChanged: null, cantonLost: null, unresolved: null, errors: ['route snapshots are missing'] };
   }
   const errors = [];
   const valid = (route) => route && typeof route.routeKey === 'string'
     && typeof route.locale === 'string' && typeof route.slug === 'string'
-    && route.routeKey === `${route.locale}:${route.slug}`
+    && typeof route.resolved === 'boolean'
+    && (route.resolved
+      ? route.routeKey.startsWith('/') && !route.routeKey.endsWith('/')
+      : route.routeKey === `unresolved:${JSON.stringify([route.locale, route.slug])}`)
     && Array.isArray(route.owners) && route.owners.every((owner) => typeof owner === 'string')
     && Array.isArray(route.ownerGroups) && route.ownerGroups.length > 0
     && Array.isArray(route.cantons) && route.cantons.every((canton) => typeof canton === 'string')
@@ -33,6 +36,7 @@ export function routeSnapshotDelta(before, after) {
   const lostRoutes = [...beforeByKey.keys()].filter((key) => !afterByKey.has(key));
   const ownerChangedRoutes = [];
   const cantonLostRoutes = [];
+  const unresolvedRoutes = [];
   const sameOwner = (prior, current) => {
     if (prior.proven.length === 0 || current.proven.length === 0) return false;
     if (prior.declared.length > 0 && current.declared.length > 0
@@ -51,13 +55,20 @@ export function routeSnapshotDelta(before, after) {
     }
     if (prior.cantons.some((canton) => !current.cantons.includes(canton))) cantonLostRoutes.push(key);
   }
+  for (const route of after) {
+    if (valid(route) && !route.resolved && !beforeByKey.has(route.routeKey)) {
+      unresolvedRoutes.push(route.routeKey);
+    }
+  }
   return {
     lost: lostRoutes.length,
     ownerChanged: ownerChangedRoutes.length,
     cantonLost: cantonLostRoutes.length,
+    unresolved: unresolvedRoutes.length,
     lostRoutes: lostRoutes.sort(),
     ownerChangedRoutes: ownerChangedRoutes.sort(),
     cantonLostRoutes: cantonLostRoutes.sort(),
+    unresolvedRoutes: unresolvedRoutes.sort(),
     errors,
   };
 }
@@ -153,6 +164,7 @@ export async function summarizeBackfillDryRun(report, {
   let lost = 0;
   let ownerChanged = 0;
   let cantonLost = 0;
+  let unresolvedRoutes = 0;
   let historyCommits = 0;
   let scannedCommits = 0;
   let historyBlobCount = 0;
@@ -184,9 +196,16 @@ export async function summarizeBackfillDryRun(report, {
     if (delta.cantonLost !== null && delta.cantonLost !== item.cantonLost) {
       errors.push(`${key}: reported cantonLost count does not match route snapshots`);
     }
+    if (Number.isSafeInteger(item.unresolvedRoutes)
+      && delta.unresolved !== null && delta.unresolved !== item.unresolvedRoutes) {
+      errors.push(`${key}: reported unresolved route count does not match route snapshots`);
+    }
     if (delta.lost > 0) errors.push(`${key}: ${delta.lost} previously served route(s) are missing`);
     if (delta.ownerChanged > 0) errors.push(`${key}: ${delta.ownerChanged} route owner(s) changed`);
     if (delta.cantonLost > 0) errors.push(`${key}: ${delta.cantonLost} route canton evidence item(s) disappeared`);
+    if (delta.unresolved > 0 || (Number(item.unresolvedRoutes) || 0) > 0) {
+      errors.push(`${key}: route ownership is unresolved`);
+    }
     if (item.ambiguousRoutes !== 0 || (Array.isArray(item.ownershipConflicts) && item.ownershipConflicts.length > 0)) {
       errors.push(`${key}: route ownership is ambiguous`);
     }
@@ -200,6 +219,7 @@ export async function summarizeBackfillDryRun(report, {
     lost += delta.lost || 0;
     ownerChanged += delta.ownerChanged || 0;
     cantonLost += delta.cantonLost || 0;
+    unresolvedRoutes += Number(item.unresolvedRoutes) || 0;
     historyCommits += Number(item.historyCommitCount) || 0;
     scannedCommits += Number(item.scannedCommits) || 0;
     historyBlobCount += Number(item.historyBlobCount) || 0;
@@ -207,6 +227,7 @@ export async function summarizeBackfillDryRun(report, {
     perCrawler.push({
       crawlerKey: key,
       ...delta,
+      unresolvedRoutes: Number(item.unresolvedRoutes) || 0,
       historyCommitCount: item.historyCommitCount,
       scannedCommits: item.scannedCommits,
       historyBlobCount: item.historyBlobCount,
@@ -233,6 +254,7 @@ export async function summarizeBackfillDryRun(report, {
     lost,
     ownerChanged,
     cantonLost,
+    unresolvedRoutes,
     historyCommits,
     scannedCommits,
     historyBlobCount,

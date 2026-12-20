@@ -543,6 +543,58 @@ describe('history backfill complete ownership and evidence gates', () => {
     expect(readFileSync(expiredPath())).toEqual(expiredBytes);
   });
 
+  it('keeps equal locale slugs when their emitted canton paths differ', () => {
+    const current = activeJob('acme-active', 'shared-route', 31, { canton: 'TI' });
+    const expiredOtherCanton = record('shared-route', 32, { canton: 'ZH' });
+    commit({ active: [current], expired: [expiredOtherCanton] });
+
+    const result = run();
+
+    expect(result?.refusedRoutes).toBe(0);
+    expect(result?.ambiguousRoutes).toBe(0);
+    const routeOwners = (result?.routesAfter || []).filter(
+      (route) => route.locale === 'it' && route.slug === 'shared-route',
+    );
+    expect(routeOwners.map((route) => route.cantons).flat().sort()).toEqual(['TI', 'ZH']);
+    expect(new Set(routeOwners.map((route) => route.routeKey)).size).toBe(2);
+    expect(readArchive()).toHaveLength(1);
+    expect(readArchive()[0].canton).toBe('ZH');
+  });
+
+  it('refuses a newly recovered route with an invalid explicit canton before writing', () => {
+    const lost = activeJob('acme-invalid-canton', 'invalid-route', 33, {
+      firstSeenAt: daysAgo(70),
+      canton: 'ZZ',
+      location: 'Lugano',
+    });
+    commit({ active: [lost], expired: [] });
+    commit({ active: [], expired: [] });
+    const expiredBytes = readFileSync(expiredPath());
+
+    const result = run();
+
+    expect(result?.unresolvedRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
+  });
+
+  it('refuses an expired alias with an invalid mapped canton instead of using its row canton', () => {
+    const invalidAlias = record('current-route', 34, {
+      canton: 'TI',
+      previousSlugsByLocale: { it: ['invalid-alias'] },
+      previousSlugCantonByLocale: { it: { 'invalid-alias': 'ZZ' } },
+    });
+    commit({ active: [], expired: [invalidAlias] });
+    commit({ active: [], expired: [] });
+    const expiredBytes = readFileSync(expiredPath());
+
+    const result = run();
+
+    expect(result?.unresolvedRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
+  });
+
   it('refuses to discard an identity-less archive route holder when a known duplicate wins', () => {
     const unknownExpired = record('shared-route', 71);
     delete unknownExpired.sourceIdentity;
@@ -607,11 +659,16 @@ describe('history backfill complete ownership and evidence gates', () => {
       it: { 'capo-lugano': 'TI' },
       de: { 'leiter-lugano': 'TI' },
     });
-    expect(optimized?.routesAfter.map((route) => route.routeKey)).toEqual(expect.arrayContaining([
-      'it:caporeparto-lugano', 'de:teamleiter-lugano', 'en:team-lead-lugano',
-      'fr:chef-equipe-lugano', 'it:capo-lugano', 'de:leiter-lugano',
-    ]));
-    expect(optimized?.routesAfter.find((route) => route.routeKey === 'it:capo-lugano')?.cantons).toContain('TI');
+    for (const [locale, slug] of [
+      ['it', 'caporeparto-lugano'], ['de', 'teamleiter-lugano'], ['en', 'team-lead-lugano'],
+      ['fr', 'chef-equipe-lugano'], ['it', 'capo-lugano'], ['de', 'leiter-lugano'],
+    ]) {
+      expect(optimized?.routesAfter).toEqual(expect.arrayContaining([
+        expect.objectContaining({ locale, slug, resolved: true }),
+      ]));
+    }
+    expect(optimized?.routesAfter.find((route) => route.locale === 'it' && route.slug === 'capo-lugano')?.cantons)
+      .toContain('TI');
     rmSync(controlRoot, { recursive: true, force: true });
   });
 
