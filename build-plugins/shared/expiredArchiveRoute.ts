@@ -37,7 +37,7 @@ export interface ExpiredArchiveRouteSource {
  * renderer work item keyed to each exact canonical path. */
 export function expiredArchiveRouteSweepTasks<T>(
   slug: string,
-  routes: readonly Array<{ locale: string; path: string; job: T }>,
+  routes: ReadonlyArray<{ locale: string; path: string; job: T }>,
 ): Array<{
   slug: string;
   owner: T;
