@@ -5,7 +5,9 @@ import {
   fetchWorkdayJsonWithRetry,
   firstLocationSegment,
   WorkdayRateLimitError,
+  workdayPageEnd,
 } from './ats-clients/workday-client.mjs';
+import { requireJsonListShape } from './assert-json-list-shape.mjs';
 /**
  * Otis SA — Workday API job parser
  *
@@ -294,9 +296,10 @@ export async function fetchOtisJobUrls(timeoutMs = 15000, requestContext) {
     const allJobs = [];
     let offset = 0;
     const limit = 20;
-    let hasMore = true;
+    let total = 0;
+    const MAX_RAW_POSTINGS = 1000;
 
-    while (hasMore) {
+    while (true) {
       const data = await fetchWorkdayJsonWithRetry(WORKDAY_API_BASE, `${WORKDAY_API_BASE}/jobs`, {
         method: 'POST',
         timeoutMs,
@@ -309,19 +312,18 @@ export async function fetchOtisJobUrls(timeoutMs = 15000, requestContext) {
           searchText: 'Switzerland',
         }),
       });
-      const listings = parseOtisWorkdayListings(data);
-      allJobs.push(...listings);
+      const postings = requireJsonListShape(data, { key: 'jobPostings', source: `Otis offset ${offset}` });
+      if (!(total > 0)) total = Number(data.total);
+      allJobs.push(...parseOtisWorkdayListings(data));
 
-      const rawCount = Array.isArray(data.jobPostings) ? data.jobPostings.length : 0;
-      const total = data.total || 0;
+      // Count raw rows because the parser filters out non-Swiss jobs.
+      if (workdayPageEnd({
+        source: 'Otis', count: postings.length, pageSize: limit, fetched: offset + postings.length, total,
+      })) break;
       offset += limit;
-      // Real terminator: a RAW page shorter than the limit (genuine end of
-      // results). Use the raw page length, NOT the Swiss-filtered `listings`,
-      // or a full raw page with 0 Swiss-after-filter would stop pagination and
-      // drop Swiss postings on later pages. Trust `total` as a positive upper
-      // bound ONLY: a Workday query can echo total:0 on a full page. A page cap
-      // bounds the loop if a tenant never shortens.
-      hasMore = rawCount >= limit && (total <= 0 || offset < total) && offset < 1000;
+      if (offset >= MAX_RAW_POSTINGS) {
+        throw new Error(`Otis Workday pagination safety cap reached after ${MAX_RAW_POSTINGS} postings without a verified end.`);
+      }
     }
 
     return allJobs;

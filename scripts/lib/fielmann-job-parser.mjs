@@ -11,7 +11,8 @@
  *
  * Source: https://jobs.fielmann.com/
  */
-import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError, workdayPostingDateFields } from './ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError, workdayPostingDateFields, workdayPageEnd } from './ats-clients/workday-client.mjs';
+import { requireJsonListShape } from './assert-json-list-shape.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
@@ -152,6 +153,7 @@ async function fetchSwissJobListings(requestContext) {
   const allPostings = [];
   let offset = 0;
   let pages = 0;
+  let total = 0;
   const MAX_PAGES = 100;
 
   while (true) {
@@ -167,21 +169,15 @@ async function fetchSwissJobListings(requestContext) {
       throwOnError: true,
     });
 
-    if (!data || !Array.isArray(data.jobPostings)) {
-      if (offset === 0) console.warn('⚠️ Failed to fetch Workday listings.');
-      break;
-    }
-
-    allPostings.push(...data.jobPostings);
+    const postings = requireJsonListShape(data, { key: 'jobPostings', source: `Fielmann offset ${offset}` });
+    if (!(total > 0)) total = Number(data.total);
+    allPostings.push(...postings);
     pages += 1;
-    console.log(`  📋 Fetched ${data.jobPostings.length} jobs (total so far: ${allPostings.length} / ${data.total})`);
+    console.log(`  📋 Fetched ${postings.length} jobs (total so far: ${allPostings.length} / ${data.total})`);
 
-    // Stop on a short/empty page (genuine end of results). Trust `total` as a
-    // positive upper bound ONLY: a degenerate Workday response can echo total:0
-    // alongside a full page, so `length >= 0` must not break here or every
-    // posting on pages 2+ is silently dropped.
-    if (data.jobPostings.length < PAGE_SIZE) break;
-    if ((data.total || 0) > 0 && allPostings.length >= data.total) break;
+    if (workdayPageEnd({
+      source: 'Fielmann', count: postings.length, pageSize: PAGE_SIZE, fetched: allPostings.length, total,
+    })) break;
     if (pages >= MAX_PAGES) {
       throw new Error(`Fielmann Workday pagination safety cap reached after ${MAX_PAGES} pages without a verified end.`);
     }

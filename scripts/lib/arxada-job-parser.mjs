@@ -15,7 +15,8 @@
  *   - isTrustedDomain()     — Validate URLs belong to this company
  *   - slugify() / stripHtml() — Re-exported from crawler-template.mjs
  */
-import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, firstLocationSegment, shouldPropagateWorkdayFetchError, workdayPostingDateFields } from './ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, firstLocationSegment, shouldPropagateWorkdayFetchError, workdayPostingDateFields, workdayPageEnd } from './ats-clients/workday-client.mjs';
+import { requireJsonListShape } from './assert-json-list-shape.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
@@ -183,6 +184,7 @@ async function listSwissJobs(requestContext) {
   const allPostings = [];
   let offset = 0;
   let pages = 0;
+  let total = 0;
   const MAX_PAGES = 100;
 
   while (true) {
@@ -198,23 +200,16 @@ async function listSwissJobs(requestContext) {
       throwOnError: true,
     });
 
-    if (!data || !Array.isArray(data.jobPostings)) {
-      if (offset === 0) console.warn('\u26a0\ufe0f Failed to fetch Workday listings.');
-      break;
-    }
-
-    allPostings.push(...data.jobPostings);
+    const postings = requireJsonListShape(data, { key: 'jobPostings', source: `Arxada offset ${offset}` });
+    if (!(total > 0)) total = Number(data.total);
+    allPostings.push(...postings);
     pages += 1;
 
-    // Stop on a short/empty page (genuine end of results). Trust `total` as a
-    // positive upper bound ONLY: this unfiltered Workday query can echo total:0
-    // with a full page, so `length >= 0` must not break here or every posting
-    // on pages 2+ is silently dropped.
-    if (data.jobPostings.length < PAGE_SIZE) break;
-    if ((data.total || 0) > 0 && allPostings.length >= data.total) break;
+    if (workdayPageEnd({
+      source: 'Arxada', count: postings.length, pageSize: PAGE_SIZE, fetched: allPostings.length, total,
+    })) break;
     if (pages >= MAX_PAGES) {
-      console.warn(`⚠️ Reached pagination safety cap (${MAX_PAGES} pages); stopping.`);
-      break;
+      throw new Error(`Arxada Workday pagination safety cap reached after ${MAX_PAGES} pages without a verified end.`);
     }
     offset += PAGE_SIZE;
 

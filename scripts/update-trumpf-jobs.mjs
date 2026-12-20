@@ -45,12 +45,12 @@ import {
 import { isTargetSwissLocation, inferAnyCanton } from './lib/target-swiss-locations.mjs';
 import { getCantonDisplayName } from './lib/crawler-location-config.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
-import { assertJsonListShape } from './lib/assert-json-list-shape.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
-import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, WorkdayRateLimitError } from './lib/ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, WorkdayRateLimitError, workdayPageEnd } from './lib/ats-clients/workday-client.mjs';
+import { requireJsonListShape } from './lib/assert-json-list-shape.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -176,6 +176,7 @@ async function fetchPortalJobs(portal, requestContext) {
   const allJobs = [];
   let offset = 0;
   let pages = 0;
+  let total = 0;
   const MAX_PAGES = 100;
 
   while (true) {
@@ -194,20 +195,16 @@ async function fetchPortalJobs(portal, requestContext) {
       userAgent: UA,
     });
 
-    const total = data.total || 0;
-    const postings = assertJsonListShape(data, { key: 'jobPostings', source: `trumpf:${portal}` });
+    const postings = requireJsonListShape(data, { key: 'jobPostings', source: `TRUMPF portal ${portal} offset ${offset}` });
+    if (!(total > 0)) total = Number(data.total);
     allJobs.push(...postings.map((p) => ({ ...p, portal })));
     pages += 1;
 
-    // Stop on a short/empty page (genuine end of results). Trust `total` as a
-    // positive upper bound ONLY: a Workday query can echo total:0 on a full
-    // page, and the old `while (offset < total)` then stopped after page 1,
-    // silently dropping every posting on pages 2+. A page cap bounds the loop.
-    if (postings.length < PAGE_SIZE) break;
-    if (total > 0 && offset + postings.length >= total) break;
+    if (workdayPageEnd({
+      source: `TRUMPF portal ${portal}`, count: postings.length, pageSize: PAGE_SIZE, fetched: allJobs.length, total,
+    })) break;
     if (pages >= MAX_PAGES) {
-      console.warn(`⚠️ Reached pagination safety cap (${MAX_PAGES} pages); stopping.`);
-      break;
+      throw new Error(`Trumpf pagination exceeded safety cap (${MAX_PAGES} pages) before completion`);
     }
     offset += postings.length;
   }

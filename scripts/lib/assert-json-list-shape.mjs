@@ -66,6 +66,15 @@ export function describeJsonShape(value) {
   return `object (envelope keys: ${keys.join(', ') || 'none'})`;
 }
 
+/** Read a list whose caller must distinguish malformed data from a valid empty page. */
+export function requireJsonListShape(data, { key, source }) {
+  const list = data?.[key];
+  if (!Array.isArray(list)) {
+    throw new Error(`JSON list shape mismatch for ${source}: expected an array at data.${key}, got ${describeJsonShape(data)}`);
+  }
+  return list;
+}
+
 /**
  * Emit the loud (non-throwing) "JSON list shape mismatch" warn shared by the
  * single-key {@link assertJsonListShape} and the multi-key

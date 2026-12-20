@@ -38,7 +38,7 @@ import { getFirestoreDb } from './firestore-admin.mjs';
 import { validateJobUrls } from './validate-job-url.mjs';
 import { stripScriptsAndStyles } from './crawler-template.mjs';
 import { hasAnyJobSignal } from './job-like.mjs';
-import { assertJsonListShape, assertJsonListShapeMultiKey } from './assert-json-list-shape.mjs';
+import { assertJsonListShape, assertJsonListShapeMultiKey, requireJsonListShape } from './assert-json-list-shape.mjs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { writeJobsSummary, snapshotJobSlugs, computeCrawlDiff, printCrawlChangeSummary, writeCrawlChangeSummaryToGH } from '../jobs-url-helper.mjs';
@@ -4081,7 +4081,7 @@ async function crawlWorkdayJobs(
       failure.workdayFeedUnavailable = true;
       throw failure;
     }
-    const postings = assertJsonListShape(payload, { key: 'jobPostings', source: `workday:${company?.name || source?.endpoint || ''}` });
+    const postings = requireJsonListShape(payload, { key: 'jobPostings', source: `workday:${company?.name || source?.endpoint || ''} offset ${offset}` });
     pageCount += 1;
     // Trust the API `total` only as a positive upper bound. An unfiltered Workday
     // query (appliedFacets:{}) can echo total:0 with a full page; the old

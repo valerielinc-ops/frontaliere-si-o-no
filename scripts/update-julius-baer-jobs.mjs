@@ -28,7 +28,8 @@ import { exitCrawlerOnError } from './lib/crawler-template.mjs';
 import { sourceLocaleDescription } from './lib/source-locale-description.mjs';
 import { sourceSlotTitleAndSlug, dropStaleLocaleDescriptions } from './lib/source-locale-slots.mjs';
 import { slugify, normalizeSpace, stripHtml, WORKDAY_API_BASE, WORKDAY_PUBLIC_BASE, COMPANY_HOST, isJuliusBaerSwissListing, resolveJuliusBaerPlace, detectCategory, detectExperienceLevel, detectEmploymentType, buildPublicUrl, dropJuliusBaerFabricatedText } from './lib/julius-baer-job-parser.mjs';
-import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError } from './lib/ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError, workdayPageEnd } from './lib/ats-clients/workday-client.mjs';
+import { requireJsonListShape } from './lib/assert-json-list-shape.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { inferAnyCanton } from './lib/target-swiss-locations.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
@@ -113,7 +114,7 @@ async function listAllJobs(requestContext) {
   // subsequent pages report total=0 even when they have rows. So we capture
   // the total once and only stop when (a) we've reached it, or (b) a page
   // comes back shorter than the page size (last page).
-  let knownTotal = Infinity;
+  let knownTotal = 0;
   while (true) {
     const body = JSON.stringify({ appliedFacets: { Location_Country: [SWISS_COUNTRY_FACET_ID] }, limit, offset, searchText: '' });
     const data = await fetchJson(`${WORKDAY_API_BASE}/jobs`, requestContext, {
@@ -121,13 +122,14 @@ async function listAllJobs(requestContext) {
       body,
       throwOnError: true,
     });
-    if (!data || !Array.isArray(data.jobPostings)) break;
+    const postings = requireJsonListShape(data, { key: 'jobPostings', source: `Julius Baer offset ${offset}` });
     if (offset === 0 && Number.isFinite(data.total) && data.total > 0) knownTotal = data.total;
-    for (const p of data.jobPostings) {
+    for (const p of postings) {
       if (!seenPaths.has(p.externalPath)) { seenPaths.add(p.externalPath); allPostings.push(p); }
     }
-    if (data.jobPostings.length < limit) break;
-    if (allPostings.length >= knownTotal) break;
+    if (workdayPageEnd({
+      source: 'Julius Baer', count: postings.length, pageSize: limit, fetched: allPostings.length, total: knownTotal,
+    })) break;
     offset += limit;
   }
   console.log(`     Found: ${allPostings.length} via facet`);
