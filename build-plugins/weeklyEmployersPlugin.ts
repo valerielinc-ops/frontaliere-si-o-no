@@ -280,7 +280,7 @@ export interface WeeklyCountableJob {
   url?: string;
 }
 
-type ActiveWeeklyCountableJob = WeeklyCountableJob & { id: string; slug: string };
+export type ActiveWeeklyCountableJob = WeeklyCountableJob & { id: string; slug: string };
 
 function hasActiveWeeklyIdentity(job: WeeklyCountableJob): job is ActiveWeeklyCountableJob {
   return typeof job.id === 'string' && typeof job.slug === 'string';
@@ -4805,7 +4805,7 @@ ${urlEntries}
         const r = await emitChCantonEmployersPages({
           rootDir,
           distDir,
-          jobs,
+          jobs: allJobs,
         });
         const localesCount = WEEKLY_EMPLOYERS_LOCALES.length;
         console.log(

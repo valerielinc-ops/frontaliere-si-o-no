@@ -268,6 +268,12 @@ interface SectorJourneySalaryJob extends SectorCountableJob {
   currency?: string;
 }
 
+type ActiveSectorCountableJob = SectorCountableJob & { id: string; slug: string };
+
+function hasActiveSectorIdentity(job: SectorCountableJob): job is ActiveSectorCountableJob {
+  return typeof job.id === 'string' && typeof job.slug === 'string';
+}
+
 function matchesJourneyRole(job: SectorCountableJob, roleTitle: RegExp): boolean {
   const titles = [job.title, ...Object.values(job.titleByLocale ?? {})]
     .map((title) => String(title || '').trim())
@@ -1053,7 +1059,7 @@ export function jobSectorPagesPlugin(rootDir: string): Plugin {
       );
       jobs = inventory.jobs.filter((job) => resolveInventoryCanton(job) === 'TI');
       const isOwnedRoute = (job: SectorCountableJob, locale: JobBoardLocale): boolean => {
-        if (typeof job.id !== 'string' || typeof job.slug !== 'string') return false;
+        if (!hasActiveSectorIdentity(job)) return false;
         return isActiveJobDetailLocaleRouteOwner(
           job,
           locale,

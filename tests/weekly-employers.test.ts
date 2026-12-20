@@ -12,8 +12,9 @@
  *   - Translation chunks: all 4 locales have the same keys (locale completeness).
  */
 
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -44,9 +45,14 @@ import {
   renderTopHubPage,
   jobMatchesCity,
   renderWeeklyEmployersPage,
+  weeklyEmployersPlugin,
   type JobsSnapshot,
   type WeeklyCountableJob,
 } from '../build-plugins/weeklyEmployersPlugin';
+import {
+  buildCantonEmployersPath,
+  clearChCantonPagesCache,
+} from '../build-plugins/weeklyEmployersChCantonPages';
 import { htmlAttr, htmlTagWithAttrs } from './utils/htmlAttr';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -877,5 +883,47 @@ describe('URL structure matches spec', () => {
     expect(buildArchiveWeekPath('fr', 'lugano', 16, 2026)).toBe(
       '/fr/entreprises-recrutent/lugano/semaine-16-2026/',
     );
+  });
+});
+
+describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
+  it('passes the full active corpus to the per-canton emitter instead of swallowing a ReferenceError', async () => {
+    const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'weekly-employers-close-bundle-'));
+    const dataDir = path.join(rootDir, 'data');
+    fs.mkdirSync(dataDir, { recursive: true });
+    fs.copyFileSync(path.join(ROOT, 'data/canton-url-slugs.json'), path.join(dataDir, 'canton-url-slugs.json'));
+    fs.copyFileSync(path.join(ROOT, 'data/canton-municipalities.json'), path.join(dataDir, 'canton-municipalities.json'));
+    const description = Array.from({ length: 60 }, () => 'Esperienza professionale documentata').join(' ');
+    fs.writeFileSync(path.join(dataDir, 'jobs.json'), JSON.stringify([{
+      id: 'weekly-zh-active-1',
+      slug: 'weekly-zh-active-1',
+      title: 'Impiegato amministrativo',
+      company: 'Datore di lavoro Zurigo',
+      companyKey: 'datore-lavoro-zurigo',
+      canton: 'ZH',
+      location: 'Zürich',
+      addressLocality: 'Zürich',
+      description,
+      descriptionByLocale: { it: description, en: description, de: description, fr: description },
+    }]), 'utf-8');
+
+    clearChCantonPagesCache();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    try {
+      const closeBundle = weeklyEmployersPlugin(rootDir).closeBundle;
+      if (typeof closeBundle !== 'function') throw new Error('weekly-employers closeBundle hook is missing');
+      await closeBundle();
+
+      const cantonPath = buildCantonEmployersPath('de', 'zurich');
+      const emittedBridge = path.join(rootDir, 'dist', cantonPath.replace(/^\/+/, ''), 'index.html');
+      expect(fs.existsSync(emittedBridge)).toBe(true);
+      expect(warn.mock.calls.some(([message]) => String(message).includes('P2.S1 per-canton emit failed'))).toBe(false);
+    } finally {
+      warn.mockRestore();
+      log.mockRestore();
+      clearChCantonPagesCache();
+      fs.rmSync(rootDir, { recursive: true, force: true });
+    }
   });
 });
