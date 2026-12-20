@@ -137,6 +137,10 @@ const SCENARIOS: Record<string, { soloVerdict: Scenario; failures: Array<[string
   [L0]: {
     soloVerdict: { fail: ['Audit corpus manifest'], outputs: { corpus_pause: { paused: 'false' } } },
     failures: [
+      ['il controllo pausa fallisce davvero', {
+        fail: ['Check corpus account pause'],
+        outputs: { corpus_pause: { paused: 'true' } },
+      }],
       ['la registrazione dell’evidenza L0 fallisce', {
         fail: ['Record canonical L0 evidence'],
         outputs: { corpus_pause: { paused: 'false' } },
@@ -202,6 +206,38 @@ describe('registro degli step-verdetto: ogni voce ha uno scenario e un id', () =
   it.each(ENTRIES)('%s: lo step-verdetto ha un `id`', (rel, entry) => {
     const verdict = verdictJob(rel, entry).find((s) => s.name === entry.verdict);
     expect(verdict?.id, `${rel}: «${entry.verdict}» senza id`).toMatch(/^[A-Za-z_][\w-]*$/);
+  });
+});
+
+describe('L0: la pausa normale è osservazione, un errore reale resta segnalabile', () => {
+  const steps = verdictJob(L0, VERDICT_STEPS[L0] as Entry);
+  const auditStep = 'Audit corpus manifest';
+  const canonicalEvidenceStep = 'Record canonical L0 evidence';
+  const pausedObservationStep = 'Record paused L0 observation';
+
+  it('pausa normale: salta audit e mutazioni canoniche, registra solo l’osservazione paused', () => {
+    const sim = simulate(steps, { outputs: { corpus_pause: { paused: 'true' } } });
+    expect(sim.ran).not.toContain(auditStep);
+    expect(sim.ran).not.toContain(canonicalEvidenceStep);
+    expect(sim.ran).toContain(pausedObservationStep);
+    expect(sim.failedSteps).toEqual([]);
+    expect(isVerdictOnlyFailure(L0, sim.jobs)).toBe(false);
+  });
+
+  it('errore reale del controllo pausa: non avvia corpus work e resta al reporter centrale', () => {
+    const sim = simulate(steps, {
+      fail: ['Check corpus account pause'],
+      outputs: { corpus_pause: { paused: 'true' } },
+    });
+    expect(sim.ran).not.toContain(auditStep);
+    expect(sim.ran).not.toContain(canonicalEvidenceStep);
+    expect(sim.ran).toContain(pausedObservationStep);
+    expect(sim.failedSteps).toEqual(['Check corpus account pause']);
+    expect(isVerdictOnlyFailure(L0, sim.jobs)).toBe(false);
+
+    const observation = steps.find((step) => step.name === pausedObservationStep);
+    expect(observation?.env?.PAUSE_CHECK_OUTCOME).toBe('${{ steps.corpus_pause.outcome }}');
+    expect(observation?.run).toContain('paused=null');
   });
 });
 

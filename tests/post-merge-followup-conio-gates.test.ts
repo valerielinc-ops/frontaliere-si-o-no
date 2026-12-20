@@ -26,6 +26,9 @@ describe('post-merge follow-up mint gates', () => {
       'always()',
       "always() && steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false'",
     ]);
+    const corpusGate = String(mintGates[1].if);
+    expect(corpusGate).not.toContain("steps.corpus_pause.outputs.paused != 'true'");
+    expect(corpusGate).not.toContain('||');
     expect(mintGates.every((step) => !String(step.if).includes('quota_blocked'))).toBe(true);
 
     const quotaTelemetry = steps.find((step) => step.id === 'quota');

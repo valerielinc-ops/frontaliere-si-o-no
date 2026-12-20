@@ -136,10 +136,11 @@ const workflowContracts: WorkflowContract[] = [
     file: '.github/workflows/issue-decompose.yml',
     corpus: {
       job: 'decompose',
-      names: [
+      names: [],
+      explicitFalseNames: [
         'Snapshot corpus for child routing (zero-Claude)',
+        'Check decompose child routing (zero-Claude)',
       ],
-      explicitFalseNames: ['Check decompose child routing (zero-Claude)'],
       unguarded: [
         'Prepare Firebase credentials for corpus routing',
         'Load corpus routing credentials from Remote Config',
