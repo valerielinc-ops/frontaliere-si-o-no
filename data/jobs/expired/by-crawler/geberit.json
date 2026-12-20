@@ -281,8 +281,6 @@
     },
     "slugByLocale": {
       "de": "service-controller-a-80-100-geberit-ch",
-      "it": "regolatore-di-servizio-a-80-100-geberit-rapperswil-jona",
-      "en": "regolatore-di-servizio-a-80-100-geberit-rapperswil-jona",
       "fr": "service-controller-a-80-100-geberit-rapperswil-jona"
     },
     "sector": "Industrial / Sanitary technology (manufacturing)",
@@ -593,9 +591,7 @@
     },
     "slugByLocale": {
       "de": "senior-it-system-engineer-platform-services-a-80-100-geberit-ch",
-      "fr": "senior-it-system-ingenieur-platform-services-a-80-100-geberit-rapperswil-jona",
-      "it": "senior-it-system-ingegnere-platform-services-a-80-100-geberit-rapperswil-jona",
-      "en": "senior-it-system-ingegnere-platform-services-a-80-100-geberit-rapperswil-jona"
+      "fr": "senior-it-system-ingenieur-platform-services-a-80-100-geberit-rapperswil-jona"
     },
     "sector": "Industrial / Sanitary technology (manufacturing)",
     "expiredAt": "2026-12-17T22:44:37.902Z",
@@ -4951,7 +4947,12 @@
     "expiredAt": "2026-10-20T21:42:05.487Z",
     "previousSlugs": [
       "teamleiter-kunden-innendienst-a-100-geberit-rapperswil-jona",
-      "teamleiter-kunden-innendienst-a-100-geberit-ch"
+      "teamleiter-kunden-innendienst-a-100-geberit-ch",
+      "responsabile-del-team-del-servizio-clienti-interno-a-100-geberit-rapperswil-jona",
+      "responsabile-del-team-servizio-clienti-interno-a-100-geberit-rapperswil-jona",
+      "teamleiter-kunden-servizio-interno-a-100-geberit-rapperswil-jona",
+      "team-leader-customer-internal-service-a-100-geberit-rapperswil-jona",
+      "chef-d-equipe-service-client-interne-a-100-geberit-rapperswil-jona"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -6019,7 +6020,10 @@
       "de": {
         "facharbeiter-produktion-flowfit-a-100-geberit-ch-9df14277": "SG"
       }
-    }
+    },
+    "previousSlugs": [
+      "facharbeiter-produktion-flowfit-a-100-geberit-ch"
+    ]
   },
   {
     "slug": "apprendista-kv-a-lehrbeginn-2027-geberit-rapperswil-jona",
