@@ -74,6 +74,7 @@ jobs:
             scripts/lib/html-attr.mjs
             scripts/lib/is-invoked-directly.mjs
             scripts/lib/mid-plugins-flag.mjs
+            scripts/lib/offensive-term-guard.mjs
             scripts/lib/sitemap-family-coverage.mjs
             scripts/lib/sitemap-snapshot.mjs
             scripts/lib/section-shard-slugs.json

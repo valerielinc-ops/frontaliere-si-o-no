@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
   runSpecInProduction: vi.fn(),
   readExistingCrawlerJobs: vi.fn(),
   writeJobsCrawlerSliceVerified: vi.fn(),
+  writeSummaryCrawlerSlice: vi.fn(),
 }));
 
 vi.mock('../scripts/lib/prospector/polite-fetch.mjs', async (importOriginal) => {
@@ -23,6 +24,7 @@ vi.mock('../scripts/assemble-jobs-dataset.mjs', async (importOriginal) => {
     ...actual,
     readExistingCrawlerJobs: mocks.readExistingCrawlerJobs,
     writeJobsCrawlerSliceVerified: mocks.writeJobsCrawlerSliceVerified,
+    writeSummaryCrawlerSlice: mocks.writeSummaryCrawlerSlice,
   };
 });
 
