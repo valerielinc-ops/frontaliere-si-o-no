@@ -2,12 +2,8 @@
 /**
  * Privatklinik Obach (Solothurn, SO) — SMN clinic PKO.
  *
- * Acute private hospital of Swiss Medical Network in Solothurn.
- * Listing endpoint:
- *
- *   https://www.swissmedical.net/de/karriere/stellenangebote?clinic=PKO
- *
- * Jobs route through SmartRecruiters (SwissMedicalNetwork1 tenant).
+ * Acute private hospital of Swiss Medical Network in Solothurn. The shared
+ * parser uses the unfiltered public board and linked JobPosting details.
  * Address verified against the public clinic page
  * https://www.swissmedical.net/de/spitaeler/obach
  * (Leopoldstrasse 5, 4500 Solothurn).
@@ -25,9 +21,6 @@ const parser = createSmnClinicParser({
   companyDomain: PRIVATKLINIK_OBACH_COMPANY_DOMAIN,
   defaultCanton: 'SO',
   defaultCity: 'Solothurn',
-  defaultPostalCode: '4500',
-  streetAddress: 'Leopoldstrasse 5, 4500 Solothurn',
-  publicCareerUrl: 'https://www.swissmedical.net/de/karriere/stellenangebote?clinic=PKO',
   defaultSourceLang: 'de',
 });
 
