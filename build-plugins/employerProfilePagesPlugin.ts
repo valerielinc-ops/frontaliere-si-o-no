@@ -1034,7 +1034,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
       const emittedProfiles: EmittedEmployerProfile[] = [];
       const canonicalOverrides = loadActiveJobCanonicalOverrides(rootDir);
       const selectProfileLocaleInventory = (
-        jobsForEmployer: readonly CorpusJob[],
+        jobsForEmployer: readonly (CorpusJob & { id: string; slug: string })[],
         locale: Locale,
       ): CorpusJob[] => jobsForEmployer.filter((job) => {
         if (!isEmployerProfileLocaleRouteOwner(job, locale, resolveJobCanton, routeOwners)) return false;
