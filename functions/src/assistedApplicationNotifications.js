@@ -20,6 +20,7 @@ import { hasUnpaidSubmissionDecline } from './assistedApplicationConstants.js';
  */
 
 import { FieldValue } from 'firebase-admin/firestore';
+import { getAuth } from 'firebase-admin/auth';
 import { createHash } from 'node:crypto';
 import {
   bridgeEmailCascadeCredentialsToEnv,
@@ -329,6 +330,16 @@ export function customerEmailFor(order) {
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && value.length <= 320) return value;
   }
   return '';
+}
+
+async function orderAccountEmail(order) {
+  if (!order.userId) return '';
+  try {
+    const account = await getAuth().getUser(order.userId);
+    return account.disabled ? '' : customerEmailFor({ customerEmail: account.email });
+  } catch {
+    return '';
+  }
 }
 
 /** The price is in EUR: format it the euro-area way ("2,99 €"), not the Swiss one. */
@@ -1485,9 +1496,14 @@ export async function sendOrderNotification({ db, orderId, key, build, recipient
     ({ order, misdelivered } = claim);
   }
 
+  const isCustomer = isCustomerAudience(key, audience);
+  const payLaterCustomer = isCustomer && !testMode && !recordRef && isPayLater(order);
+  // D3: send the payment link to the account whose UID owns the order.
+  const accountEmail = payLaterCustomer ? await orderAccountEmail(order) : '';
+  const customerEmail = customerEmailFor(order);
   const to = testMode
     ? recipientOverride
-    : (isCustomerAudience(key, audience) ? customerEmailFor(order) : ASSISTED_APPLICATION_OWNER_EMAIL);
+    : (isCustomer ? accountEmail || customerEmail : ASSISTED_APPLICATION_OWNER_EMAIL);
   if (!to) {
     if (!testMode) {
       await markNotification(db, orderRef, key, {
@@ -1508,9 +1524,11 @@ export async function sendOrderNotification({ db, orderId, key, build, recipient
     return { ok: false, key, reason: 'no_email_provider_configured' };
   }
 
-  const isCustomer = isCustomerAudience(key, audience);
-  const customerEmail = customerEmailFor(order);
-  const autologin = isCustomer && !testMode ? await resolveCustomerAutologin(to) : null;
+  const autologin = isCustomer && !testMode && (!payLaterCustomer || accountEmail)
+    ? await resolveCustomerAutologin(to) : null;
+  const autologinAudit = payLaterCustomer
+    ? { autologinEvent: autologin ? null : 'autologin_unavailable' }
+    : {};
   const message = await build(order, { autologin });
   const payload = {
     from: isCustomer ? ASSISTED_APPLICATION_SENDER : INTERNAL_SENDER,
@@ -1550,6 +1568,7 @@ export async function sendOrderNotification({ db, orderId, key, build, recipient
       deliveryStatus: 'unknown',
       lastError: String(failed[0].error || 'unknown').slice(0, 300),
       failedAt: new Date(nowMs),
+      ...autologinAudit,
     });
     return { ok: false, key, reason: `send_${status}:${failed[0].error || 'unknown'}` };
   }
@@ -1566,6 +1585,7 @@ export async function sendOrderNotification({ db, orderId, key, build, recipient
     provider: outcome.provider || null,
     messageId: outcome.messageId || null,
     to,
+    ...autologinAudit,
     ...(misdelivered && ambiguous.length === 0 ? { misdelivered: { ...misdelivered, resentAt: new Date(nowMs) } } : {}),
     ...(typeof meta === 'function' ? meta(order, message) : meta),
   });

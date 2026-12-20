@@ -3,6 +3,19 @@
 // money that was never taken; the amount is the one the candidate accepted, never a fixed figure; the refused-charge
 // e-mail goes out once. Every order, name and posting here is invented.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { getAutologinPolicyConfig, getNewsletterSecrets } from '../functions/src/remoteConfigSecrets.js';
+import { handleSubscriptionManagement } from '../functions/src/newsletterSubscriptionManagement.js';
+import { resolveAutologinPolicy } from '../functions/src/lib/autologinCode.js';
+import { handleResumeAssistedApplicationPayment } from '../functions/src/assistedApplicationPaymentRecovery.js';
+
+const auth = vi.hoisted(() => ({
+  getUser: vi.fn(async (uid: string) => ({ uid, email: 'candidata@example.com' })),
+  getUserByEmail: vi.fn(async (email: string) => ({ uid: email === 'account@example.test' ? 'user-1' : 'other-user' })),
+  createCustomToken: vi.fn(async (uid: string) => `session-${uid}`),
+  verifyIdToken: vi.fn(async (token: string) => ({ uid: token === 'session-user-1' ? 'user-1' : 'other-user' })),
+}));
+vi.mock('firebase-admin/auth', () => ({ getAuth: () => auth }));
+vi.mock('../functions/src/newsletterResendWebhookCore.js', () => ({ ensureAdminApp: vi.fn(), getAdminDb: vi.fn() }));
 
 type Doc = Record<string, any>;
 let store: Record<string, Doc> = {};
@@ -36,7 +49,7 @@ function docRef(id: string) {
 
 const db = {
   collection: (name: string) => {
-    expect(['assisted_applications', 'application_concierge_services']).toContain(name);
+    expect(['assisted_applications', 'application_concierge_services', 'newsletter_subscribers']).toContain(name);
     return {
       doc: (id: string) => docRef(id),
       where: (field: string, op: string, value: unknown) => ({
@@ -99,6 +112,8 @@ const {
   sendOrderNotification,
 } = await import('../functions/src/assistedApplicationNotifications.js');
 const { buildCandidateAutomationEmail } = await import('../functions/src/assistedApplicationAutomationEmails.js');
+
+const loginSecret = 'test-order-login-secret';
 
 const NOW = Date.parse('2026-12-17T10:00:00Z');
 const HOUR = 60 * 60 * 1000;
@@ -177,6 +192,71 @@ beforeEach(() => {
   store = {};
   sendEmailCascade.mockReset();
   acceptAll();
+});
+
+it.each([
+  ['intro', NOTIFICATION_KEYS.customerIntro, payLaterOrder],
+  ['recovery', NOTIFICATION_KEYS.customerIntro, payLaterOrder],
+  ['reminder', NOTIFICATION_KEYS.customerReminder, payLaterOrder],
+  ['received', NOTIFICATION_KEYS.customerMaterialsReceived, payLaterOrder],
+  ['submitted', NOTIFICATION_KEYS.customerSubmitted, charged],
+  ['withdrawn', NOTIFICATION_KEYS.customerWithdrawn, payLaterOrder],
+  ['charged', NOTIFICATION_KEYS.customerCharged, charged],
+  ['charge_declined_1', NOTIFICATION_KEYS.customerChargeDeclined1, refused],
+  ['charge_declined_2', NOTIFICATION_KEYS.customerChargeDeclined2, refused],
+  ['charge_final_notice', NOTIFICATION_KEYS.customerChargeFinalNotice, refused],
+  ['charge_failed', NOTIFICATION_KEYS.customerChargeFailed, refused],
+  ['not_charged', NOTIFICATION_KEYS.customerNotCharged, closedUnsent],
+] as const)('sends an order login for the owning account in %s', async (kind, key, fixture) => {
+  const ownerEmail = 'account@example.test';
+  const order = { ...fixture(), applicantEmail: 'candidate@example.test', customerEmail: 'billing@example.test' };
+  store['order-1'] = order;
+  auth.getUser.mockResolvedValueOnce({ uid: 'user-1', email: ownerEmail });
+  vi.mocked(getNewsletterSecrets).mockResolvedValueOnce({ newsletterSecret: loginSecret } as any);
+  await sendOrderNotification({
+    db, orderId: 'order-1', key,
+    build: (current, { autologin } = {}) => buildCustomerEmail(kind, current, 'order-1', { nowMs: NOW, autologin }),
+  });
+  const { to, html, text } = sendEmailCascade.mock.calls[0][0][0].payload;
+  expect(to).toEqual([ownerEmail]);
+  const link = text.match(/https:\/\/\S*assisted_application_order_id=\S+/)?.[0];
+  const url = new URL(link!);
+  expect(html).toContain(`href="${link!.replaceAll('&', '&amp;')}" target="_blank"`);
+  expect(url.searchParams.get('assisted_application_order_id')).toBe('order-1');
+  expect(url.searchParams.get('ne')).toBe(ownerEmail);
+  const token = url.searchParams.get('ac');
+  expect(token).toBeTruthy();
+  const session = await handleSubscriptionManagement({
+    action: 'exchange_auth_code', email: ownerEmail, token, secret: loginSecret, locale: 'it',
+    autologinPolicy: resolveAutologinPolicy(), db,
+  });
+  expect(session.status).toBe(200);
+  expect(auth.getUserByEmail).toHaveBeenLastCalledWith(ownerEmail);
+  expect(session.json.authToken).toBe('session-user-1');
+  if (kind === 'charged') {
+    const response = await handleResumeAssistedApplicationPayment({
+      method: 'POST', body: { orderId: url.searchParams.get('assisted_application_order_id') },
+      get: () => `Bearer ${session.json.authToken}`,
+    }, { db, postingClosed: async () => false });
+    expect(response).toMatchObject({ status: 200, body: { orderId: 'order-1', status: 'paid' } });
+  }
+});
+
+it('delivers an unsigned order link and records an unavailable autologin policy', async () => {
+  const key = NOTIFICATION_KEYS.customerChargeFailed;
+  store['order-1'] = refused();
+  vi.mocked(getNewsletterSecrets).mockResolvedValueOnce({ newsletterSecret: loginSecret } as any);
+  vi.mocked(getAutologinPolicyConfig).mockRejectedValueOnce(new Error('policy_unavailable'));
+  await sendOrderNotification({
+    db, orderId: 'order-1', key,
+    build: (order, { autologin } = {}) => buildCustomerEmail('charge_failed', order, 'order-1', { nowMs: NOW, autologin }),
+  });
+  const { html, text } = sendEmailCascade.mock.calls[0][0][0].payload;
+  for (const part of [html, text]) {
+    expect(part).toContain('assisted_application_order_id=order-1');
+    expect(part).not.toContain('ac=');
+  }
+  expect(store['order-1'].notifications[key]).toMatchObject({ status: 'sent', autologinEvent: 'autologin_unavailable' });
 });
 
 describe('the confirmation of an order whose card is registered', () => {
