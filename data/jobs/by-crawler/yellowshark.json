@@ -584,7 +584,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.454Z",
-      "needsRetranslation": true,
       "salaryMin": 99500,
       "salaryMax": 151000,
       "salarySource": "estimated",
@@ -939,7 +938,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T03:43:57.812Z",
-      "needsRetranslation": true,
       "salaryMin": 105500,
       "salaryMax": 160000,
       "salarySource": "estimated",
@@ -1278,7 +1276,6 @@
         ]
       },
       "firstSeenAt": "2026-10-01T21:58:57.774Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -2534,7 +2531,6 @@
         ]
       },
       "firstSeenAt": "2026-10-25T22:09:24.207Z",
-      "needsRetranslation": true,
       "salaryMin": 92000,
       "salaryMax": 140000,
       "salarySource": "estimated",
@@ -2618,7 +2614,6 @@
         ]
       },
       "firstSeenAt": "2026-10-21T10:11:34.313Z",
-      "needsRetranslation": true,
       "salaryMin": 74500,
       "salaryMax": 127000,
       "salarySource": "estimated",
@@ -3271,7 +3266,6 @@
         ]
       },
       "firstSeenAt": "2026-10-22T10:04:54.913Z",
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -3355,7 +3349,6 @@
         ]
       },
       "firstSeenAt": "2026-10-22T10:04:54.913Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -3607,7 +3600,6 @@
         ]
       },
       "firstSeenAt": "2026-10-22T10:04:54.912Z",
-      "needsRetranslation": true,
       "salaryMin": 99500,
       "salaryMax": 169500,
       "salarySource": "estimated",
@@ -3789,7 +3781,6 @@
         ]
       },
       "firstSeenAt": "2026-10-22T22:08:53.523Z",
-      "needsRetranslation": true,
       "salaryMin": 60000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -3953,7 +3944,6 @@
         ]
       },
       "firstSeenAt": "2026-10-22T10:04:54.909Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 118500,
       "salarySource": "estimated",
@@ -4448,7 +4438,6 @@
         ]
       },
       "firstSeenAt": "2026-10-23T10:21:28.942Z",
-      "needsRetranslation": true,
       "salaryMin": 99500,
       "salaryMax": 169500,
       "salarySource": "estimated",
@@ -4785,7 +4774,6 @@
         ]
       },
       "firstSeenAt": "2026-10-23T10:21:28.938Z",
-      "needsRetranslation": true,
       "salaryMin": 54000,
       "salaryMax": 82000,
       "salarySource": "estimated",
@@ -4879,8 +4867,7 @@
       "streetAddress": "Affoltern am Albis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T22:40:39.703Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "yellowshark-0b8035380b62",
@@ -5045,8 +5032,7 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T22:40:39.700Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "yellowshark-93c1da75c6f6",
@@ -5110,7 +5096,6 @@
         ]
       },
       "firstSeenAt": "2026-10-23T10:21:28.936Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -5194,7 +5179,6 @@
         ]
       },
       "firstSeenAt": "2026-10-23T22:00:05.075Z",
-      "needsRetranslation": true,
       "salaryMin": 77000,
       "salaryMax": 116500,
       "salarySource": "estimated",
@@ -5965,8 +5949,7 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T22:40:39.684Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "yellowshark-e6f76ba7ccec",
@@ -6439,7 +6422,6 @@
         ]
       },
       "firstSeenAt": "2026-10-24T10:14:50.741Z",
-      "needsRetranslation": true,
       "salaryMin": 113500,
       "salaryMax": 172000,
       "salarySource": "estimated",
@@ -6603,7 +6585,6 @@
         ]
       },
       "firstSeenAt": "2026-10-25T10:21:45.011Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 127500,
       "salarySource": "estimated",
@@ -6712,8 +6693,7 @@
       "streetAddress": "Arbon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T22:40:39.670Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "yellowshark-00bc408792a0",
@@ -7367,7 +7347,6 @@
         ]
       },
       "firstSeenAt": "2026-10-25T10:21:45.000Z",
-      "needsRetranslation": true,
       "salaryMin": 71000,
       "salaryMax": 120500,
       "salarySource": "estimated",
@@ -10263,7 +10242,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-10-30T10:04:41.281Z",
-      "needsRetranslation": true,
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -10865,7 +10843,6 @@
         ]
       },
       "firstSeenAt": "2026-10-31T09:57:38.421Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -10935,7 +10912,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-10-31T09:57:38.420Z",
-      "needsRetranslation": true,
       "salaryMin": 121500,
       "salaryMax": 206500,
       "salarySource": "estimated",
@@ -11111,7 +11087,6 @@
         ]
       },
       "firstSeenAt": "2026-10-31T09:57:38.416Z",
-      "needsRetranslation": true,
       "salaryMin": 77000,
       "salaryMax": 116500,
       "salarySource": "estimated",
@@ -12114,7 +12089,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.488Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -12463,7 +12437,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.632Z",
-      "needsRetranslation": true,
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -12716,7 +12689,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.627Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -12804,7 +12776,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.624Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -13583,7 +13554,6 @@
         ]
       },
       "firstSeenAt": "2026-11-09T10:14:46.732Z",
-      "needsRetranslation": true,
       "salaryMin": 107000,
       "salaryMax": 162500,
       "salarySource": "estimated",
@@ -14455,7 +14425,6 @@
         ]
       },
       "firstSeenAt": "2026-11-09T10:14:46.726Z",
-      "needsRetranslation": true,
       "salaryMin": 107500,
       "salaryMax": 188500,
       "salarySource": "estimated",
@@ -15215,7 +15184,6 @@
         ]
       },
       "firstSeenAt": "2026-11-13T22:16:22.119Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -15299,7 +15267,6 @@
         ]
       },
       "firstSeenAt": "2026-11-09T10:14:46.718Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -16377,7 +16344,6 @@
         ]
       },
       "firstSeenAt": "2026-11-09T10:14:46.706Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -16629,7 +16595,6 @@
         ]
       },
       "firstSeenAt": "2026-11-09T10:14:46.703Z",
-      "needsRetranslation": true,
       "salaryMin": 99500,
       "salaryMax": 151000,
       "salarySource": "estimated",
@@ -17370,7 +17335,6 @@
         ]
       },
       "firstSeenAt": "2026-11-09T10:14:46.692Z",
-      "needsRetranslation": true,
       "salaryMin": 105500,
       "salaryMax": 185000,
       "salarySource": "estimated",
@@ -17440,7 +17404,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-11-09T10:14:46.691Z",
-      "needsRetranslation": true,
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -17777,7 +17740,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.691Z",
-      "needsRetranslation": true,
       "salaryMin": 99500,
       "salaryMax": 151000,
       "salarySource": "estimated",
@@ -17946,7 +17908,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.639Z",
-      "needsRetranslation": true,
       "salaryMin": 92000,
       "salaryMax": 140000,
       "salarySource": "estimated",
@@ -18444,7 +18405,6 @@
         ]
       },
       "firstSeenAt": "2026-11-09T10:14:46.675Z",
-      "needsRetranslation": true,
       "salaryMin": 77000,
       "salaryMax": 116500,
       "salarySource": "estimated",
@@ -18528,7 +18488,6 @@
         ]
       },
       "firstSeenAt": "2026-11-09T10:14:46.672Z",
-      "needsRetranslation": true,
       "salaryMin": 78500,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -19258,7 +19217,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.658Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -19877,7 +19835,6 @@
         ]
       },
       "firstSeenAt": "2026-11-10T10:07:26.898Z",
-      "needsRetranslation": true,
       "salaryMin": 99500,
       "salaryMax": 169500,
       "salarySource": "estimated",
@@ -20044,7 +20001,6 @@
         ]
       },
       "firstSeenAt": "2026-11-10T10:07:26.896Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -20527,7 +20483,6 @@
         ]
       },
       "firstSeenAt": "2026-11-15T22:12:26.273Z",
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -20939,7 +20894,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.704Z",
-      "needsRetranslation": true,
       "salaryMin": 113500,
       "salaryMax": 172000,
       "salarySource": "estimated",
@@ -21023,7 +20977,6 @@
         ]
       },
       "firstSeenAt": "2026-11-11T21:55:53.904Z",
-      "needsRetranslation": true,
       "salaryMin": 78500,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -21929,7 +21882,6 @@
         ]
       },
       "firstSeenAt": "2026-11-12T22:04:32.724Z",
-      "needsRetranslation": true,
       "salaryMin": 105500,
       "salaryMax": 160000,
       "salarySource": "estimated",
@@ -22705,7 +22657,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.662Z",
-      "needsRetranslation": true,
       "salaryMin": 92000,
       "salaryMax": 140000,
       "salarySource": "estimated",
@@ -22954,7 +22905,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.758Z",
-      "needsRetranslation": true,
       "salaryMin": 107000,
       "salaryMax": 162500,
       "salarySource": "estimated",
@@ -23541,7 +23491,6 @@
         ]
       },
       "firstSeenAt": "2026-11-14T10:02:09.110Z",
-      "needsRetranslation": true,
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -23794,7 +23743,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.580Z",
-      "needsRetranslation": true,
       "salaryMin": 107000,
       "salaryMax": 162500,
       "salarySource": "estimated",
@@ -24393,7 +24341,6 @@
         ]
       },
       "firstSeenAt": "2026-11-15T10:10:34.803Z",
-      "needsRetranslation": true,
       "salaryMin": 107000,
       "salaryMax": 162500,
       "salarySource": "estimated",
@@ -24463,7 +24410,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-11-15T22:12:26.209Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -25483,7 +25429,6 @@
         ]
       },
       "firstSeenAt": "2026-11-17T09:53:35.280Z",
-      "needsRetranslation": true,
       "salaryMin": 50000,
       "salaryMax": 76000,
       "salarySource": "estimated",
@@ -26226,7 +26171,6 @@
         ]
       },
       "firstSeenAt": "2026-11-17T09:53:35.268Z",
-      "needsRetranslation": true,
       "salaryMin": 46500,
       "salaryMax": 70500,
       "salarySource": "estimated",
@@ -26384,7 +26328,6 @@
         ]
       },
       "firstSeenAt": "2026-11-18T10:13:30.635Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -27620,7 +27563,6 @@
         ]
       },
       "firstSeenAt": "2026-11-18T10:13:30.620Z",
-      "needsRetranslation": true,
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -27955,7 +27897,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.651Z",
-      "needsRetranslation": true,
       "salaryMin": 113500,
       "salaryMax": 172000,
       "salarySource": "estimated",
@@ -28444,7 +28385,6 @@
         ]
       },
       "firstSeenAt": "2026-11-21T22:04:01.007Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -28733,7 +28673,7 @@
       "slug": "falegname-m-f-yellowshark-ag-bern",
       "slugByLocale": {
         "it": "falegname-m-f-yellowshark-ag-bern",
-        "en": "carpenter-m-f-yellowshark-ag-bern",
+        "en": "carpenter-m-f-yellowshark-ag-bern-bfne3r",
         "de": "schreiner-m-w-bern-be-yellowshark-ch",
         "fr": "menuisier-h-f-yellowshark-ag-bern"
       },
@@ -28786,7 +28726,7 @@
         "charpentier-m-w-d-yellowshark-ag-bern",
         "charpentier-h-f-yellowshark-ag-bern-be",
         "menuisier-h-f-yellowshark-ag-bern-be",
-        "carpenter-m-f-yellowshark-ag-bern-bfne3r"
+        "carpenter-m-f-yellowshark-ag-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -28798,7 +28738,7 @@
           "schreiner-m-w-bern-be-yellowshark-ch",
           "carpenter-m-f-yellowshark-ag-bern-be",
           "schreiner-m-w-d-yellowshark-ag-bern",
-          "carpenter-m-f-yellowshark-ag-bern-bfne3r"
+          "carpenter-m-f-yellowshark-ag-bern"
         ],
         "fr": [
           "schreiner-m-w-bern-be-yellowshark-ch",
@@ -29444,7 +29384,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.625Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -29848,7 +29787,6 @@
         ]
       },
       "firstSeenAt": "2026-11-21T22:04:01.000Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -30212,8 +30150,7 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T22:40:39.178Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "yellowshark-4e03399ab45a",
@@ -30282,7 +30219,6 @@
         ]
       },
       "firstSeenAt": "2026-11-21T22:04:00.996Z",
-      "needsRetranslation": true,
       "salaryMin": 105500,
       "salaryMax": 160000,
       "salarySource": "estimated",
@@ -30841,7 +30777,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.584Z",
-      "needsRetranslation": true,
       "salaryMin": 78500,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -30947,7 +30882,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.613Z",
-      "needsRetranslation": true,
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -31031,7 +30965,6 @@
         ]
       },
       "firstSeenAt": "2026-11-21T22:04:00.991Z",
-      "needsRetranslation": true,
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -31563,7 +31496,6 @@
         ]
       },
       "firstSeenAt": "2026-09-26T14:28:34.127Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -31896,7 +31828,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.529Z",
-      "needsRetranslation": true,
       "salaryMin": 78500,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -32016,8 +31947,7 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T22:40:39.143Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "yellowshark-ef20e2cbdba2",
@@ -32865,7 +32795,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.689Z",
-      "needsRetranslation": true,
       "salaryMin": 113500,
       "salaryMax": 172000,
       "salarySource": "estimated",
@@ -32953,7 +32882,6 @@
         ]
       },
       "firstSeenAt": "2026-11-22T10:00:41.926Z",
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -33034,7 +32962,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.578Z",
-      "needsRetranslation": true,
       "salaryMin": 52000,
       "salaryMax": 78500,
       "salarySource": "estimated",
@@ -33206,7 +33133,6 @@
         ]
       },
       "firstSeenAt": "2026-11-22T10:00:41.922Z",
-      "needsRetranslation": true,
       "salaryMin": 78500,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -33373,7 +33299,6 @@
         ]
       },
       "firstSeenAt": "2026-11-23T10:15:21.494Z",
-      "needsRetranslation": true,
       "salaryMin": 77000,
       "salaryMax": 116500,
       "salarySource": "estimated",
@@ -33457,7 +33382,6 @@
         ]
       },
       "firstSeenAt": "2026-11-23T10:15:21.493Z",
-      "needsRetranslation": true,
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -34030,7 +33954,6 @@
         ]
       },
       "firstSeenAt": "2026-11-23T22:08:04.625Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -34274,7 +34197,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.577Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -34442,7 +34364,6 @@
         ]
       },
       "firstSeenAt": "2026-11-23T10:15:21.488Z",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -34542,7 +34463,6 @@
         ]
       },
       "firstSeenAt": "2026-10-10T10:05:40.275Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -35120,7 +35040,6 @@
         ]
       },
       "firstSeenAt": "2026-11-24T22:14:00.693Z",
-      "needsRetranslation": true,
       "salaryMin": 121500,
       "salaryMax": 206500,
       "salarySource": "estimated",
@@ -35370,7 +35289,6 @@
         ]
       },
       "firstSeenAt": "2026-11-24T22:14:00.691Z",
-      "needsRetranslation": true,
       "salaryMin": 96000,
       "salaryMax": 146000,
       "salarySource": "estimated",
@@ -35697,7 +35615,6 @@
         ]
       },
       "firstSeenAt": "2026-11-24T10:02:13.604Z",
-      "needsRetranslation": true,
       "salaryMin": 58000,
       "salaryMax": 99000,
       "salarySource": "estimated",
@@ -36530,7 +36447,6 @@
         ]
       },
       "firstSeenAt": "2026-11-25T09:57:31.329Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -36614,7 +36530,6 @@
         ]
       },
       "firstSeenAt": "2026-11-25T22:18:29.531Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -36698,7 +36613,6 @@
         ]
       },
       "firstSeenAt": "2026-11-25T22:18:29.530Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -37128,7 +37042,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.551Z",
-      "needsRetranslation": true,
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -37214,7 +37127,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.500Z",
-      "needsRetranslation": true,
       "salaryMin": 94500,
       "salaryMax": 143000,
       "salarySource": "estimated",
@@ -37541,7 +37453,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.592Z",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -37694,7 +37605,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-11-25T09:57:31.326Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -38181,7 +38091,6 @@
         ]
       },
       "firstSeenAt": "2026-09-27T15:21:10.715Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -38429,7 +38338,6 @@
         ]
       },
       "firstSeenAt": "2026-11-26T10:01:23.370Z",
-      "needsRetranslation": true,
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -38673,7 +38581,6 @@
         ]
       },
       "firstSeenAt": "2026-11-26T22:16:12.829Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -38757,7 +38664,6 @@
         ]
       },
       "firstSeenAt": "2026-11-26T10:01:23.369Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 105000,
       "salarySource": "estimated",
@@ -39170,7 +39076,6 @@
         ]
       },
       "firstSeenAt": "2026-11-09T10:14:46.696Z",
-      "needsRetranslation": true,
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -39748,7 +39653,6 @@
         ]
       },
       "firstSeenAt": "2026-10-14T10:08:31.235Z",
-      "needsRetranslation": true,
       "salaryMin": 178000,
       "salaryMax": 313000,
       "salarySource": "estimated",
@@ -39832,7 +39736,6 @@
         ]
       },
       "firstSeenAt": "2026-11-27T10:14:26.515Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -41227,7 +41130,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.583Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -41394,7 +41296,6 @@
         ]
       },
       "firstSeenAt": "2026-11-28T01:54:13.480Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -41641,7 +41542,6 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:55:23.022Z",
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 120000,
       "salarySource": "estimated",
@@ -41725,7 +41625,6 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:55:23.020Z",
-      "needsRetranslation": true,
       "salaryMin": 85500,
       "salaryMax": 129500,
       "salarySource": "estimated",
@@ -41892,7 +41791,6 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:55:23.019Z",
-      "needsRetranslation": true,
       "salaryMin": 66000,
       "salaryMax": 112000,
       "salarySource": "estimated",
@@ -42065,7 +41963,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.455Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -42392,7 +42289,6 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:55:23.015Z",
-      "needsRetranslation": true,
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -42568,7 +42464,6 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:55:23.013Z",
-      "needsRetranslation": true,
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -43193,7 +43088,6 @@
         ]
       },
       "firstSeenAt": "2026-12-04T22:11:03.355Z",
-      "needsRetranslation": true,
       "salaryMin": 74500,
       "salaryMax": 127000,
       "salarySource": "estimated",
@@ -43868,7 +43762,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.555Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -44314,7 +44207,6 @@
         ]
       },
       "firstSeenAt": "2026-12-07T22:01:14.820Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -44475,7 +44367,6 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:55:23.006Z",
-      "needsRetranslation": true,
       "salaryMin": 96000,
       "salaryMax": 146000,
       "salarySource": "estimated",
@@ -45286,7 +45177,6 @@
         ]
       },
       "firstSeenAt": "2026-12-04T22:11:03.341Z",
-      "needsRetranslation": true,
       "salaryMin": 74500,
       "salaryMax": 127000,
       "salarySource": "estimated",
@@ -46496,7 +46386,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.549Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -46758,7 +46647,6 @@
         ]
       },
       "firstSeenAt": "2026-12-04T22:11:03.332Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -47101,7 +46989,6 @@
         ]
       },
       "firstSeenAt": "2026-12-07T22:01:14.810Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -47579,7 +47466,6 @@
         ]
       },
       "firstSeenAt": "2026-10-24T10:14:50.755Z",
-      "needsRetranslation": true,
       "salaryMin": 107000,
       "salaryMax": 162500,
       "salarySource": "estimated",
@@ -47669,7 +47555,6 @@
         ]
       },
       "firstSeenAt": "2026-10-17T09:58:46.769Z",
-      "needsRetranslation": true,
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -47753,7 +47638,6 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:53:54.073Z",
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -48262,7 +48146,6 @@
         ]
       },
       "firstSeenAt": "2026-12-07T22:01:14.805Z",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -48597,7 +48480,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.604Z",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -48850,7 +48732,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.555Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -49165,7 +49046,6 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:53:54.069Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -50097,7 +49977,6 @@
         ]
       },
       "firstSeenAt": "2026-12-04T22:11:03.308Z",
-      "needsRetranslation": true,
       "salaryMin": 107000,
       "salaryMax": 187500,
       "salarySource": "estimated",
@@ -50886,8 +50765,7 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:40:38.753Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "yellowshark-b302b55b7122",
@@ -51129,7 +51007,6 @@
         ]
       },
       "firstSeenAt": "2026-12-07T22:01:14.793Z",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -51943,7 +51820,6 @@
         ]
       },
       "firstSeenAt": "2026-12-07T22:01:14.790Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -52382,7 +52258,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.604Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -53235,7 +53110,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.413Z",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -53351,8 +53225,7 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T22:40:38.705Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "yellowshark-65ba89266b87",
@@ -53747,7 +53620,6 @@
         ]
       },
       "firstSeenAt": "2026-12-06T21:54:45.092Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -54258,7 +54130,7 @@
       "slugByLocale": {
         "de": "zimmermann-m-w-bern-be-yellowshark-ch",
         "it": "zimmermann-m-w-yellowshark-ag-bern",
-        "en": "zimmermann-m-f-yellowshark-ag-bern",
+        "en": "zimmermann-m-f-yellowshark-ag-bern-bgtlgr",
         "fr": "zimmermann-h-f-yellowshark-ag-bern"
       },
       "company": "yellowshark AG",
@@ -54305,12 +54177,15 @@
       "previousSlugsByLocale": {
         "it": [
           "zimmermann-m-w-bern-be-yellowshark-ch"
+        ],
+        "en": [
+          "zimmermann-m-f-yellowshark-ag-bern"
         ]
       },
       "previousSlugs": [
-        "zimmermann-m-w-bern-be-yellowshark-ch"
+        "zimmermann-m-w-bern-be-yellowshark-ch",
+        "zimmermann-m-f-yellowshark-ag-bern"
       ],
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -54484,7 +54359,6 @@
         ]
       },
       "firstSeenAt": "2026-12-07T22:01:14.779Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -54805,7 +54679,6 @@
         ]
       },
       "firstSeenAt": "2026-12-07T22:01:14.777Z",
-      "needsRetranslation": true,
       "salaryMin": 96000,
       "salaryMax": 147500,
       "salarySource": "estimated",
@@ -55389,7 +55262,6 @@
         ]
       },
       "firstSeenAt": "2026-12-07T22:01:14.773Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -56205,7 +56077,6 @@
         ]
       },
       "firstSeenAt": "2026-12-08T22:22:57.955Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -56543,7 +56414,6 @@
         ]
       },
       "firstSeenAt": "2026-12-08T22:22:57.952Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -56947,7 +56817,6 @@
         ]
       },
       "firstSeenAt": "2026-12-08T22:22:57.950Z",
-      "needsRetranslation": true,
       "salaryMin": 105500,
       "salaryMax": 185000,
       "salarySource": "estimated",
@@ -57276,7 +57145,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:42:00.213Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -57811,7 +57679,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.584Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -57889,7 +57756,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:42:00.206Z",
-      "needsRetranslation": true,
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -58288,7 +58154,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:42:00.201Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -59026,7 +58891,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:42:00.191Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -59690,7 +59554,6 @@
       "previousSlugs": [
         "dachdecker-flach-steildach-m-w-aarau-ag-yellowshark-ch"
       ],
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -59860,7 +59723,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:42:00.180Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -59954,7 +59816,6 @@
         ]
       },
       "firstSeenAt": "2026-10-24T10:14:50.737Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -60465,7 +60326,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:42:00.170Z",
-      "needsRetranslation": true,
       "salaryMin": 85500,
       "salaryMax": 129500,
       "salarySource": "estimated",
@@ -60629,7 +60489,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:42:00.167Z",
-      "needsRetranslation": true,
       "salaryMin": 94500,
       "salaryMax": 143000,
       "salarySource": "estimated",
@@ -60873,7 +60732,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.376Z",
-      "needsRetranslation": true,
       "salaryMin": 107000,
       "salaryMax": 162500,
       "salarySource": "estimated",
@@ -60969,7 +60827,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.474Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -61039,7 +60896,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-16T22:42:00.160Z",
-      "needsRetranslation": true,
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -61530,7 +61386,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:42:00.155Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -61777,7 +61632,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.488Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -61944,7 +61798,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:42:00.148Z",
-      "needsRetranslation": true,
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -62192,7 +62045,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:42:00.145Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -63646,7 +63498,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:42:00.119Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -63736,7 +63587,6 @@
         ]
       },
       "firstSeenAt": "2026-11-13T22:16:22.020Z",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -64080,7 +63930,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:42:00.114Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -65390,7 +65239,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-16T22:42:00.088Z",
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -65541,7 +65389,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-16T22:42:00.087Z",
-      "needsRetranslation": true,
       "salaryMin": 109000,
       "salaryMax": 167000,
       "salarySource": "estimated",
@@ -65691,7 +65538,6 @@
       "applyUrl": "https://jobs.yellowshark.com/job/sa036589/",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gipser-m-w-sarnen-ow-yellowshark-ch",
@@ -65783,7 +65629,6 @@
         "finanzbuchhalter-m-w-d-80-100-lyss-be-yellowshark-ch"
       ],
       "firstSeenAt": "2026-09-30T21:57:40.136Z",
-      "needsRetranslation": true,
       "salaryMin": 105500,
       "salaryMax": 185000,
       "salarySource": "estimated",
@@ -66206,7 +66051,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:42:00.077Z",
-      "needsRetranslation": true,
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -67096,7 +66940,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:42:00.055Z",
-      "needsRetranslation": true,
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -67828,7 +67671,6 @@
       "previousSlugs": [
         "maschinist-schreitbagger-m-w-sarnen-ow-yellowshark-ch"
       ],
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -69330,7 +69172,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "technischer-kundenberater-mit-franzosischkenntnissen-zurich-zh-yellowshark-ch"
@@ -71718,7 +71559,7 @@
       "slugByLocale": {
         "it": "shell-m-f-yellowshark-ag-zurich-f91153ae11",
         "en": "shell-m-f-yellowshark-ag-zurich",
-        "de": "schaler-m-w-zurich-zh-yellowshark-ch",
+        "de": "schaler-m-w-zurich-zh-yellowshark-ch-bgu8cn",
         "fr": "shell-h-f-yellowshark-ag-zurich"
       },
       "company": "yellowshark AG",
@@ -71780,7 +71621,8 @@
           "schaler-m-w-zurich-zh-yellowshark-ch"
         ],
         "de": [
-          "schaler-m-w-yellowshark-ag-zurich"
+          "schaler-m-w-yellowshark-ag-zurich",
+          "schaler-m-w-zurich-zh-yellowshark-ch"
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.574Z",
@@ -72725,7 +72567,7 @@
       "slugByLocale": {
         "it": "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-schwyz-sz",
         "en": "roofing-and-construction-equipment-m-f-yellowshark-ag-schwyz-sz",
-        "de": "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch",
+        "de": "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch-bgtp1s",
         "fr": "materiel-de-toiture-et-de-construction-h-f-yellowshark-ag-schwyz-sz"
       },
       "company": "yellowshark AG",
@@ -72795,7 +72637,8 @@
           "roofing-and-construction-equipment-m-f-yellowshark-ag-schwyz"
         ],
         "de": [
-          "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch-bgtm4u"
+          "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch-bgtm4u",
+          "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch"
         ],
         "fr": [
           "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch",
