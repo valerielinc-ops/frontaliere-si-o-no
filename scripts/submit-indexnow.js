@@ -33,6 +33,9 @@ import {
   verifyIndexNowKey,
 } from './lib/indexnow-submit.mjs';
 
+import { NEW_JOBS_SITEMAP_FILE } from './lib/new-jobs-sitemap.mjs';
+import { logNewJobsIndexNowResults } from './lib/new-jobs-search-notify.mjs';
+
 // Kept as a compatibility export for the fast-publish and SEO coverage tests.
 // Runtime discovery is recursive and is not limited to this list.
 // The legacy registry still covers sitemap-pages.xml and the other core files;
@@ -249,7 +252,7 @@ export async function submitToIndexNow(overrides = {}) {
     includeRemoved: true,
     includeRemovedFromMissingSitemaps: false,
     digestIgnoredSitemap: isExpiredJobSitemapKey,
-    digestSuppressedSitemap: isActiveJobListSitemapKey,
+    digestSuppressedSitemap: (key) => key === NEW_JOBS_SITEMAP_FILE || isActiveJobListSitemapKey(key),
   });
   const graph = snapshotUrls(current).size;
   const digestUrls = digestUrlsByPriority(tiers.digestBySitemap);
@@ -267,8 +270,11 @@ export async function submitToIndexNow(overrides = {}) {
   const alternateUrls = [...urls].filter((url) => !classifiedUrls.has(url)).sort();
   if (alternateCount > 0) console.log(`🌍 ${alternateCount} hreflang alternate aggiunti dal registry public/`);
 
+  // Reuse the pre-deploy graph delta and the same submission queue.
+  const newSitemapUrls = new Set(previous ? current?.perSitemap?.[NEW_JOBS_SITEMAP_FILE] : []);
   const sendTiers = [
-    ['added', tiers.added],
+    ['new jobs', tiers.added.filter((url) => newSitemapUrls.has(url))],
+    ['added', tiers.added.filter((url) => !newSitemapUrls.has(url))],
     ['removed', tiers.removed],
     ['moved into archive', tiers.movedIntoArchive],
     ['moved out of archive', tiers.movedOutOfArchive],
@@ -341,6 +347,7 @@ export async function submitToIndexNow(overrides = {}) {
             }
           },
         });
+        if (level === 'new jobs') logNewJobsIndexNowResults(result);
         const elapsedSeconds = ((Date.now() - startedAt) / 1_000).toFixed(1);
         console.log(`⏳ IndexNow ${level}: ${levelAccepted}/${levelUrls.length} URL, ${elapsedSeconds}s (fine livello)`);
         attempted += result.attempted;
