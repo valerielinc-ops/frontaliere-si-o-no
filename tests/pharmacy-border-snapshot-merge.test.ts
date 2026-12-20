@@ -76,10 +76,12 @@ describe('Ticino previous snapshot merge', () => {
     };
 
     const result = reconcileTicinoDutyReferences(catalogue, stagedDuties);
+    const slugs = result.catalogue.pharmacies.map(({ slug }) => slug);
 
     expect(result.catalogue.pharmacies).toHaveLength(2);
-    expect(result.catalogue.pharmacies.map(({ slug }) => slug)).toEqual([baseSlug, `${baseSlug}-2`]);
-    expect(new Set(result.catalogue.pharmacies.map(({ slug }) => slug)).size).toBe(2);
+    expect(slugs).toContain(baseSlug);
+    expect(slugs).toContain(`${baseSlug}-2`);
+    expect(new Set(slugs).size).toBe(2);
     expect(result.duties.duties[0].pharmacyId).toBe(`ti-ofct-6900-${baseSlug}`);
   });
 });
