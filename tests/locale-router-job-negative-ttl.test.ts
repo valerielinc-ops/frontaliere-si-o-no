@@ -4,12 +4,12 @@
  * On 2026-12-19 seven Ticino ads were requested between 14:14Z and 14:24Z, before
  * GitHub Pages served them (14:26Z). With `cacheEverything` the Worker kept the
  * origin 404 for 7200 s in the colo (ATL, where Googlebot always lands), and the
- * 301 to the hub that recoverExpiredJobToCantonRoot derives from a "known slug +
+ * 301 to the hub that recoverMissingJobToCantonRoot derives from a "known slug +
  * origin 404" lived as long: Googlebot saw 404/301 until 16:12Z while other
  * colos served 200 from 14:30Z.
  *
  * Contract pinned here: no layer the Worker controls holds an origin 404 of a
- * job URL, or the 301 derived from it, longer than JOB_SHARD_NEGATIVE_TTL
+ * job URL, or the redirect derived from it, longer than JOB_SHARD_NEGATIVE_TTL
  * (<= 300 s); 2xx/3xx keep the 2 h origin TTL and 5xx are never stored.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -58,7 +58,7 @@ function sMaxAge(cacheControl: string | null): number {
  * Pages answers 404 for the job page (not published yet); the section root is
  * live; the job-canon map already knows the slug (the CDN push runs first).
  */
-function mockNetwork(opts: { jobStatus?: number; known?: boolean } = {}) {
+function mockNetwork(opts: { jobStatus?: number; known?: boolean; active?: boolean } = {}) {
   const seen: Seen[] = [];
   const jobStatus = opts.jobStatus ?? 404;
   const known = opts.known ?? true;
@@ -67,7 +67,10 @@ function mockNetwork(opts: { jobStatus?: number; known?: boolean } = {}) {
     seen.push({ url, cf: (init as CfInit | undefined)?.cf });
     if (url.pathname === '/cdn-build-id.txt') return new Response('1001');
     if (url.pathname.includes('/job-canon/')) {
-      return Response.json(known ? { [SLUG]: { it: '/cerca-lavoro-ticino' } } : {});
+      const entry = opts.active === false
+        ? { it: '/cerca-lavoro-ticino' }
+        : { activeCantonRoots: { it: SECTION_ROOT } };
+      return Response.json(known ? { [SLUG]: entry } : {});
     }
     if (url.hostname.startsWith('origin-')) {
       if (url.pathname === SECTION_ROOT) return new Response('<html>root</html>', { status: 200 });
@@ -128,7 +131,7 @@ describe('job shard negative TTL', () => {
   it('holds no origin fetch of the job chain (page, hub probe) with a longer 404 TTL', async () => {
     const seen = mockNetwork();
     const res = await worker.fetch(new Request(`${APEX}${JOB_PATH}`), {}, ctx);
-    expect(res.status).toBe(301); // known slug, page not online yet: hub soft landing
+    expect(res.status).toBe(302);
 
     const cached = seen.filter(({ url, cf }) => url.hostname.startsWith('origin-') && cf?.cacheEverything);
     // The page itself and the probe of the hub root share the origin URL cache
@@ -151,10 +154,13 @@ describe('job shard negative TTL', () => {
     expect(sMaxAge(head.headers.get('Cache-Control'))).toBeLessThanOrEqual(MAX_NEGATIVE_TTL_SECONDS);
   });
 
-  it('the 301 to the hub for a known slug without a page carries a Cache-Control of at most 300 s', async () => {
-    mockNetwork();
+  it.each([
+    { active: true, status: 302 },
+    { active: false, status: 301 },
+  ])('returns $status for a missing page when active=$active', async ({ active, status }) => {
+    mockNetwork({ active });
     const res = await worker.fetch(new Request(`${APEX}${JOB_PATH}`), {}, ctx);
-    expect(res.status).toBe(301);
+    expect(res.status).toBe(status);
     expect(res.headers.get('Location')).toBe(SECTION_ROOT);
     expect(sMaxAge(res.headers.get('Cache-Control'))).toBeLessThanOrEqual(MAX_NEGATIVE_TTL_SECONDS);
   });
@@ -172,10 +178,10 @@ describe('job shard negative TTL', () => {
     }
   });
 
-  it('serves 200 as soon as the origin does: no layer replays the earlier 404 or the hub 301', async () => {
+  it('serves 200 as soon as the origin does: no layer replays the earlier 404 or the hub redirect', async () => {
     mockNetwork();
     const before = await worker.fetch(new Request(`${APEX}${JOB_PATH}`), {}, ctx);
-    expect(before.status).toBe(301);
+    expect(before.status).toBe(302);
     await Promise.all(pending.splice(0));
 
     vi.restoreAllMocks();
