@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ukbb",
-  "assembledAt": "2026-12-19T21:53:12.916Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T21:51:25.329Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "ukbb-1f452ed1df2c",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "stagista-hr-100-a-tempo-determinato-per-1-anno-universitats-kinderspital-beider-basel-basel",
         "en": "hr-intern-100-fixed-term-for-1-year-universitats-kinderspital-beider-basel-basel",
-        "de": "hr-praktikant-in-100-befristet-fur-1-jahr-universitats-kinderspital-beider-basel-basel",
+        "de": "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel",
         "fr": "stagiaire-rh-100-pour-une-duree-determinee-d-un-an-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -35,7 +35,7 @@
       "url": "https://jobs.ukbb.ch/jobs/hr-praktikant-in-100-befristet-fuer-1-jahr/e499e9a3-6adc-4051-914c-b4677f7c9c50",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:42.046Z",
+      "crawledAt": "2026-12-20T21:51:17.246Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -55,11 +55,10 @@
       "applyUrl": "https://jobs.ukbb.ch/jobs/hr-praktikant-in-100-befristet-fuer-1-jahr/e499e9a3-6adc-4051-914c-b4677f7c9c50",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel",
-        "risorse-umane-praktikant-in-100-befristet-per-1-jahr-universitats-kinderspital-beider-basel"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "hr-praktikant-in-100-befristet-fur-1-jahr-universitats-kinderspital-beider-basel-basel"
+        ],
         "it": [
           "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel",
           "risorse-umane-praktikant-in-100-befristet-per-1-jahr-universitats-kinderspital-beider-basel"
@@ -67,13 +66,15 @@
         "en": [
           "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel"
         ],
-        "de": [
-          "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel"
-        ],
         "fr": [
           "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel"
         ]
       },
+      "previousSlugs": [
+        "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel",
+        "risorse-umane-praktikant-in-100-befristet-per-1-jahr-universitats-kinderspital-beider-basel",
+        "hr-praktikant-in-100-befristet-fur-1-jahr-universitats-kinderspital-beider-basel-basel"
+      ],
       "firstSeenAt": "2026-12-04T21:16:39.133Z",
       "salaryMin": 79000,
       "salaryMax": 110500,
@@ -89,7 +90,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:51:42.046Z",
+      "validThrough": "2027-03-04T21:51:17.246Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +125,7 @@
       "url": "https://jobs.ukbb.ch/jobs/pflegeexpert-in-bscn-oder-mscn-80-90-neonatologie/df6d0d9e-3878-4204-8512-528c180fd64b",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:41.618Z",
+      "crawledAt": "2026-12-20T21:51:16.857Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -198,7 +199,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:51:41.618Z",
+      "validThrough": "2027-01-19T21:51:16.857Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -232,7 +233,7 @@
       "url": "https://jobs.ukbb.ch/jobs/zivildienst-in-der-pflege/dd8e0921-3080-4959-bb5d-0b27319318dc",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:41.246Z",
+      "crawledAt": "2026-12-20T21:51:16.448Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -284,7 +285,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:51:41.246Z",
+      "validThrough": "2027-01-19T21:51:16.448Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -319,7 +320,7 @@
       "url": "https://jobs.ukbb.ch/jobs/dipl-pflegefachperson-hf-oder-uewp-neonatologie-80-100/cf339dbd-db33-4f55-8ad0-135eee70b132",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:40.112Z",
+      "crawledAt": "2026-12-20T21:51:15.283Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -390,7 +391,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:51:40.112Z",
+      "validThrough": "2027-01-19T21:51:15.283Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -425,7 +426,7 @@
       "url": "https://jobs.ukbb.ch/jobs/bachelor-of-science-in-der-pflege-zusatzmodul-b-in-der-paediatrie/ce261eef-f32c-49c5-8688-17633be08e0d",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:39.743Z",
+      "crawledAt": "2026-12-20T21:51:14.910Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -468,7 +469,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T21:51:39.743Z",
+      "validThrough": "2027-03-07T21:51:14.910Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -477,7 +478,7 @@
       "slugByLocale": {
         "it": "medico-a-capoclinica-di-cardiologia-pediatrica-70-universitats-kinderspital-beider-basel-basel",
         "en": "senior-physician-in-pediatric-cardiology-70-universitats-kinderspital-beider-basel-basel",
-        "de": "oberarzt-in-kinderkardiologie-70-universitats-kinderspital-beider-basel-basel",
+        "de": "oberarzt-in-kinderkardiologie-70-ukbb-basel",
         "fr": "medecin-adjoint-e-en-cardiologie-pediatrique-70-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -503,7 +504,7 @@
       "url": "https://jobs.ukbb.ch/jobs/oberaerzt-in-kinderkardiologie-70/bbed3a7f-cfbd-4d19-a3f4-37355d664cac",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:39.386Z",
+      "crawledAt": "2026-12-20T21:51:14.551Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -523,11 +524,10 @@
       "applyUrl": "https://jobs.ukbb.ch/jobs/oberaerzt-in-kinderkardiologie-70/bbed3a7f-cfbd-4d19-a3f4-37355d664cac",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "oberarzt-in-kinderkardiologie-70-ukbb-basel",
-        "oberarzt-in-kinderkardiologie-70-universitats-kinderspital-beider-basel-basel"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "oberarzt-in-kinderkardiologie-70-universitats-kinderspital-beider-basel-basel"
+        ],
         "it": [
           "oberarzt-in-kinderkardiologie-70-ukbb-basel",
           "oberarzt-in-kinderkardiologie-70-universitats-kinderspital-beider-basel-basel"
@@ -535,13 +535,14 @@
         "en": [
           "oberarzt-in-kinderkardiologie-70-universitats-kinderspital-beider-basel-basel"
         ],
-        "de": [
-          "oberarzt-in-kinderkardiologie-70-ukbb-basel"
-        ],
         "fr": [
           "oberarzt-in-kinderkardiologie-70-universitats-kinderspital-beider-basel-basel"
         ]
       },
+      "previousSlugs": [
+        "oberarzt-in-kinderkardiologie-70-ukbb-basel",
+        "oberarzt-in-kinderkardiologie-70-universitats-kinderspital-beider-basel-basel"
+      ],
       "firstSeenAt": "2026-11-05T09:20:05.081Z",
       "salaryMin": 83300,
       "salaryMax": 116200,
@@ -557,7 +558,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T21:51:39.386Z",
+      "validThrough": "2027-02-02T21:51:14.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -566,7 +567,7 @@
       "slugByLocale": {
         "it": "responsabile-di-clinica-40-universitats-kinderspital-beider-basel-basel",
         "en": "clinic-manager-40-universitats-kinderspital-beider-basel-basel",
-        "de": "klinikmanager-in-40-universitats-kinderspital-beider-basel-basel",
+        "de": "klinikmanager-in-40-ukbb-basel",
         "fr": "responsable-de-clinique-40-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -586,12 +587,13 @@
         "de": "Das Universitäts-Kinderspital beider Basel (UKBB) ist ein eigenständiges, universitäres Kompetenzzentrum für Kinder- und Jugendmedizin sowie für Lehre und Forschung. Für unsere Orthopädie suchen wir eine engagierte, organisationsstarke Persönlichkeit mit Eigeninitiative und Freude an der Optimierung von Abläufen. In dieser zentralen Schnittstellenfunktion tragen Sie zur Entlastung unserer Ärzteschaft und zu einem effizienten Klinikalltag bei.\n\nEintrittsdatum: per 01.04.2027\n\n## Ihre Aufgaben\n• Selbstständige Monats- und Jahresplanung der ärztlichen Dienste sowie der An- und Abwesenheiten\n\n• Überwachung und Auswertung der Arbeitszeiten und Überstunden der Ärzteschaft, des Teams Spinal Cord Monitoring sowie ausgewählter wissenschaftlicher Mitarbeitender\n\n• Analyse und Optimierung administrativer Prozesse zur gezielten Entlastung der Assistenz- und Oberärzt/-innen\n\n• Überwachung und bedarfsgerechte Optimierung der Sprechstundenkapazitäten\n\n• Enge Zusammenarbeit und Koordination mit dem ärztlichen Kader der Orthopädie\n\n## Ihr Profil\n• Kaufmännische oder administrative Grundbildung mit relevanter Weiterbildung, beispielsweise im Spitalmanagement, Gesundheitswesen oder Personalwesen\n\n• Alternativ Bachelorabschluss im Bereich Healthcare- oder Spitalmanagement\n\n• Erfahrung in der Personal- und Dienstplanung, idealerweise im Schweizer Gesundheitswesen\n\n• Ausgeprägtes analytisches und vernetztes Denkvermögen\n\n• Rasche Auffassungsgabe und Freude an der Optimierung bestehender Prozesse\n\n• Hohe Eigeninitiative, Selbstständigkeit und Organisationsgeschick\n\n• Strukturierte, vorausschauende und lösungsorientierte Arbeitsweise\n\n• Ausgeprägte Kommunikationsfähigkeit und Dienstleistungsorientierung\n\n• Stilsichere Deutschkenntnisse in Wort und Schrift\n\n• Offenheit für Fachpersonen aus dem Gesundheitswesen mit entsprechender Erfahrung\n\n## Unser Angebot\n• Attraktives 40%-Pensum ohne Nacht- und Wochenendarbeit; Verteilung des Arbeitspensums auf mindestens drei Wochentage, vorzugsweise nicht an aufeinanderfolgenden Tagen; eine Aufteilung auf vier Halbtage wäre ideal\n\n• Vielseitige und verantwortungsvolle Tätigkeit mit Gestaltungsspielraum\n\n• Hohe Selbstständigkeit und Möglichkeit zur aktiven Mitgestaltung\n\n• Enge Zusammenarbeit mit dem ärztlichen Kader der Orthopädie\n\n• Direkter Beitrag zur Entlastung der Ärzteschaft und Optimierung des Klinikalltags\n\n• Dynamisches, interprofessionelles und sinnstiftendes Arbeitsumfeld\n\n• Tätigkeit in einem universitären Kinderspital",
         "fr": "L'Hôpital Universitaire pour Enfants de Bâle (UKBB) est un centre universitaire indépendant d'excellence en médecine pédiatrique et adolescente ainsi qu'en enseignement et en recherche. Pour nos orthopédies, nous recherchons une personnalité organisationnelle engagée avec initiative et plaisir dans l'optimisation des processus. Dans cette fonction d'interface centrale, vous contribuez à soulager notre profession médicale et à une vie quotidienne efficace à l'hôpital.\n\nDate d'entrée: au 01.04.2027\n\n## Leurs tâches\n• Planification mensuelle et annuelle indépendante des services médicaux, de la présence et des absences\n\n• Surveillance et évaluation des heures de travail et des heures supplémentaires de la profession médicale, de l'équipe de surveillance de la moelle épinière et du personnel scientifique sélectionné\n\n• Analyse et optimisation des processus administratifs pour le soulagement ciblé des médecins adjoints et supérieurs\n\n• Suivi et optimisation des capacités des heures de bureau en fonction des besoins\n\n• Coopération et coordination étroites avec le personnel médical de l'orthopédie\n\n## Votre profil\n• Éducation de base commerciale ou administrative avec formation complémentaire pertinente, par exemple en gestion hospitalière, en soins de santé ou en ressources humaines\n\n• Autre diplôme de baccalauréat en soins de santé ou en gestion hospitalière\n\n• Expérience dans la planification du personnel et des services, idéalement dans le système de santé suisse\n\n• Fortes capacités d'analyse et de réflexion en réseau\n\n• Compréhension rapide et plaisir à optimiser les processus existants\n\n• Niveau élevé d'initiative, d'indépendance et de compétences organisationnelles\n\n• Méthode de travail structurée, tournée vers l'avenir et orientée vers la solution\n\n• Fortes compétences en communication et orientation vers les services\n\n• Style-confident connaissance de l'allemand dans les mots et l'écriture\n\n• Ouverture pour les professionnels de la santé ayant une expérience pertinente\n\n## Notre offre\n• 40 % de travail attrayant sans travail de nuit et de fin de semaine; répartition de la charge de travail sur au moins trois jours par semaine, de préférence pas les jours consécutifs; Une division de quatre demi-journées serait idéale\n\n• Travail polyvalent et responsable avec possibilité de conception\n\n• Haute indépendance et possibilité de participation active\n\n• Coopération étroite avec le personnel médical de l'orthopédie\n\n• Contribution directe à alléger le fardeau de la profession médicale et à optimiser la vie quotidienne des hôpitaux\n\n• Environnement de travail dynamique, interprofessionnel et significatif\n\n• Travail dans un hôpital universitaire"
       },
+      "needsRetranslation": false,
       "location": "Basel",
       "canton": "BS",
       "url": "https://jobs.ukbb.ch/jobs/klinikmanager-in-40/b117cda1-ce3f-4d98-abd7-85f5f0158dd3",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:38.998Z",
+      "crawledAt": "2026-12-20T21:51:14.103Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -612,6 +614,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "de": [
+          "klinikmanager-in-40-universitats-kinderspital-beider-basel-basel"
+        ],
         "it": [
           "klinikmanager-in-40-ukbb-basel"
         ],
@@ -620,13 +625,11 @@
         ],
         "fr": [
           "klinikmanager-in-40-ukbb-basel"
-        ],
-        "de": [
-          "klinikmanager-in-40-ukbb-basel"
         ]
       },
       "previousSlugs": [
-        "klinikmanager-in-40-ukbb-basel"
+        "klinikmanager-in-40-ukbb-basel",
+        "klinikmanager-in-40-universitats-kinderspital-beider-basel-basel"
       ],
       "firstSeenAt": "2026-12-19T01:02:28.831Z",
       "salaryMin": 47600,
@@ -643,7 +646,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:51:38.998Z",
+      "validThrough": "2027-03-18T21:51:14.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -678,7 +681,7 @@
       "url": "https://jobs.ukbb.ch/jobs/dipl-expert-in-anaesthesiepflege-nds-hf-80-100/a1852e47-d823-4635-b8d3-40883ab9b018",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:38.635Z",
+      "crawledAt": "2026-12-20T21:51:13.726Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -738,7 +741,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:51:38.635Z",
+      "validThrough": "2027-01-19T21:51:13.726Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -747,7 +750,7 @@
       "slugByLocale": {
         "it": "gestione-del-reparto-di-chirurgia-pediatrica-50-universitats-kinderspital-beider-basel-basel",
         "en": "ward-management-pediatric-surgery-50-universitats-kinderspital-beider-basel-basel",
-        "de": "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel",
+        "de": "stationsmanagement-kinderchirurgie-50-ukbb-basel",
         "fr": "gestion-de-l-unite-de-chirurgie-pediatrique-50-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -767,12 +770,13 @@
         "de": "Für den Aufbau des Stationsmanagements am UKBB suchen wir per 1. Januar 2027 eine engagierte und organisationsstarke Persönlichkeit. Sie übernehmen eine zentrale Koordinationsfunktion und unterstützen die ärztliche Stationsleitung der Kinderchirurgie bei der Organisation und Weiterentwicklung effizienter stationärer Patientenprozesse.\n\nEintrittsdatum: per 1. Januar 2027\n\n## Ihre Aufgaben\n• Koordination der organisatorischen Abläufe entlang des stationären und ambulanten Patientenpfads auf der zugeteilten Station\n\n• Unterstützung einer frühzeitigen und strukturierten Ein-, Aufenthalts- und Austrittsplanung sowie Organisation der nachstationären Versorgung (z. B. Spitex)\n\n• Planung und Koordination von Untersuchungen, Konsilien sowie diagnostischen und therapeutischen Terminen unter Sicherstellung der rechtzeitigen Verfügbarkeit relevanter Befunde, Berichte und Dokumente\n\n• Gewährleistung eines reibungslosen und transparenten Informationsflusses zwischen Ärzteschaft, Pflege, Patientenmanagement, Sozialdienst, Therapien und weiteren beteiligten Fachbereichen\n\n• Früherkennung organisatorischer Engpässe, Verzögerungen und Schnittstellenherausforderungen sowie Koordination der erforderlichen Abstimmungen und Eskalation offener Fragestellungen\n\n• Administrative und organisatorische Unterstützung der ärztlichen Stationsleitung\n\n• Organisation und Koordination interdisziplinärer Besprechungen, einschliesslich der Tumorboards im Bereich Hämatologie/Onkologie\n\n• Dokumentation relevanter Koordinationsprozesse im Klinikinformationssystem KISIM sowie Sicherstellung der Einhaltung definierter Abläufe und Standards\n\n• Aktive Mitwirkung bei der Weiterentwicklung, Standardisierung und Optimierung von Prozessen und Arbeitsabläufen auf der Station\n\n## Ihr Profil\n• Abgeschlossene Ausbildung als Medizinische*r Praxisassistent*in EFZ, Pflegefachperson oder eine vergleichbare Ausbildung im Gesundheitswesen\n\n• Mindestens 1 bis 2 Jahre Berufserfahrung im stationären Spitalbetrieb oder in einer vergleichbaren koordinativen Funktion\n\n• Sehr gute Deutschkenntnisse sowie gute Englischkenntnisse, Französischkenntnisse von Vorteil\n\n• Gute Kenntnisse der Microsoft-Office-Anwendungen sowie idealerweise Erfahrung mit KISIM\n\n• Gutes Verständnis klinischer Abläufe und der medizinischen Fachsprache\n\n• Kenntnisse des Schweizer Gesundheitswesens und der Versorgungsstrukturen von Vorteil\n\n• Organisationsstärke, vernetztes Denken sowie die Fähigkeit, auch in einem dynamischen Umfeld Prioritäten zu setzen und den Überblick zu behalten\n\n• Strukturierte, selbstständige und lösungsorientierte Arbeitsweise\n\n• Sicheres und verbindliches Auftreten sowie Freude an der interprofessionellen Zusammenarbeit und der Koordination komplexer Abläufe mit unterschiedlichen Berufsgruppen\n\n• Bereitschaft für eine regelmässige Präsenz an fünf Halbtagen pro Woche\n\n• Interesse und Motivation, eine neu geschaffene Funktion aktiv mitzugestalten und organisatorische Prozesse weiterzuentwickeln\n\n## Unser Angebot\nWir bieten Ihnen eine vielseitige und verantwortungsvolle Koordinationsfunktion an einer zentralen Schnittstelle des stationären Behandlungsprozesses. Sie arbeiten eng mit der Ärzteschaft, Pflege und weiteren Fachbereichen zusammen und leisten einen wichtigen Beitrag zu effizienten, gut abgestimmten und patientenorientierten Stationsabläufen. Als Teil des neu etablierten Stationsmanagements am UKBB haben Sie die Möglichkeit, Ihre Erfahrungen und Ideen aktiv einzubringen und die Weiterentwicklung dieser Funktion mitzugestalten. Organisatorische Eingliederung und Arbeitszeiten:\n\n• Die Funktion ist direkt der ärztlichen Leitung der jeweiligen Station unterstellt\n\n• Das Pensum beträgt 50%, wird auf fünf halbe Arbeitstage pro Woche verteilt und werden in Absprache mit der ärztlichen Stationsleitung festgelegt, vorzugsweise am Vormittag\n\n• Die Funktion beinhaltet keine medizinische Entscheidungsbefugnis und keine personelle Führungsverantwortung",
         "fr": "Pour l'établissement de la gestion de station à UKBB nous recherchons 1. Janvier 2027 une personnalité engagée et organisationnelle. Vous assumez une fonction de coordination centrale et soutenez la gestion du département médical de la chirurgie pédiatrique dans l'organisation et le développement ultérieur de processus hospitaliers efficaces.\n\nDate d'entrée: 1er janvier 2027\n\n## Leurs tâches\n• Coordination des processus organisationnels le long du parcours hospitalier et ambulatoire du poste assigné\n\n• Soutien à l'entrée rapide et structurée, à la planification du séjour et de la sortie ainsi qu'à l'organisation des soins post-stationnaires (p. ex. Spitex)\n\n• Planification et coordination des enquêtes, des consultations et des rendez-vous diagnostiques et thérapeutiques, en veillant à ce que les conclusions, rapports et documents pertinents soient disponibles en temps voulu\n\n• Assurer un flux d'informations fluide et transparent entre la profession médicale, les soins infirmiers, la gestion des patients, les services sociaux, les thérapies et les autres domaines spécialisés concernés\n\n• Détection précoce des goulets d ' étranglement, des retards et des problèmes d ' interface ainsi que coordination de la nécessaire coordination et escalade des questions ouvertes\n\n• Appui administratif et organisationnel à la gestion des postes médicaux\n\n• Organisation et coordination de réunions interdisciplinaires, y compris de conseils tumoraux dans le domaine de l'hématologie/oncologie\n\n• Documentation des processus de coordination pertinents dans le système d'information des cliniques KISIM et garantie du respect des processus et normes définis\n\n• Participation active au développement, à la normalisation et à l'optimisation des processus et des flux de travail de la station\n\n## Votre profil\n• Formation complète en tant qu'assistante médicale EFZ, infirmière ou formation comparable dans le secteur des soins de santé\n\n• Au moins 1 à 2 ans d'expérience professionnelle dans les opérations hospitalières ou dans une fonction coordinative comparable\n\n• Très bonne connaissance de l'allemand ainsi que bonne connaissance de l'anglais, connaissance du français est avantageux\n\n• Bonne connaissance des applications Microsoft Office et expérience idéale avec KISIM\n\n• Bonne compréhension des processus cliniques et du langage médical\n\n• La connaissance du système de santé et des structures de soins suisses est bénéfique\n\n• La force organisationnelle, la pensée en réseau et la capacité de fixer des priorités et de maintenir un aperçu même dans un environnement dynamique\n\n• Méthode de travail structurée, indépendante et axée sur la solution\n\n• Aspect sûr et contraignant ainsi que la jouissance de la coopération interprofessionnelle et la coordination de processus complexes avec différents groupes professionnels\n\n• Préparation à une présence régulière sur cinq demi-journées par semaine\n\n• Intérêt et motivation à façonner activement une fonction nouvellement créée et à développer davantage les processus organisationnels\n\n## Notre offre\nNous vous offrons une fonction de coordination polyvalente et responsable dans une interface centrale du processus de traitement en établissement. Ils travaillent en étroite collaboration avec la profession médicale, les soins infirmiers et d'autres secteurs spécialisés et apportent une contribution importante à des processus de poste efficaces, bien coordonnés et axés sur le patient. Dans le cadre de la nouvelle gestion de station à UKBB, vous avez l'occasion de contribuer activement à votre expérience et vos idées et de contribuer au développement de cette fonction. Intégration organisationnelle et horaires de travail:\n\n• La fonction est directement subordonnée à la gestion médicale de la station concernée.\n\n• La charge de travail est de 50%, est répartie sur cinq demi-jours ouvrables par semaine et est déterminée en consultation avec la direction du poste médical, de préférence le matin\n\n• La fonction ne comprend pas le pouvoir de décision médicale et la responsabilité de la direction du personnel"
       },
+      "needsRetranslation": false,
       "location": "Basel",
       "canton": "BS",
       "url": "https://jobs.ukbb.ch/jobs/stationsmanagement-kinderchirurgie-50/9f83ee34-2374-49cd-8ef6-305d0d666bf1",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:38.262Z",
+      "crawledAt": "2026-12-20T21:51:13.339Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -792,11 +796,10 @@
       "applyUrl": "https://jobs.ukbb.ch/jobs/stationsmanagement-kinderchirurgie-50/9f83ee34-2374-49cd-8ef6-305d0d666bf1",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "stationsmanagement-kinderchirurgie-50-ukbb-basel",
-        "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel"
+        ],
         "it": [
           "stationsmanagement-kinderchirurgie-50-ukbb-basel",
           "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel"
@@ -806,11 +809,12 @@
         ],
         "fr": [
           "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel"
-        ],
-        "de": [
-          "stationsmanagement-kinderchirurgie-50-ukbb-basel"
         ]
       },
+      "previousSlugs": [
+        "stationsmanagement-kinderchirurgie-50-ukbb-basel",
+        "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel"
+      ],
       "firstSeenAt": "2026-12-18T01:48:03.875Z",
       "salaryMin": 44000,
       "salaryMax": 61500,
@@ -826,7 +830,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:51:38.262Z",
+      "validThrough": "2027-03-15T21:51:13.339Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -861,7 +865,7 @@
       "url": "https://jobs.ukbb.ch/jobs/dipl-fachperson-op-technik-hf-topa/9d53a3c1-93b5-4830-b9cd-a68109b1e097",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:37.899Z",
+      "crawledAt": "2026-12-20T21:51:12.972Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -914,7 +918,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:51:37.899Z",
+      "validThrough": "2027-01-19T21:51:12.972Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -949,7 +953,7 @@
       "url": "https://jobs.ukbb.ch/jobs/fms-praktikant-in-100/81a0ef6f-8ff0-41de-89a5-2b32481afd77",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:37.479Z",
+      "crawledAt": "2026-12-20T21:51:12.607Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -998,7 +1002,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:51:37.479Z",
+      "validThrough": "2027-01-19T21:51:12.607Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1032,7 +1036,7 @@
       "url": "https://jobs.ukbb.ch/jobs/arztsekretaer-in-orthopaedie-50-100/6e8cc8b2-3193-4acc-8c63-7c6bedc9ff45",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:37.103Z",
+      "crawledAt": "2026-12-20T21:51:12.237Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1080,7 +1084,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:51:37.103Z",
+      "validThrough": "2027-01-19T21:51:12.237Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1115,7 +1119,7 @@
       "url": "https://jobs.ukbb.ch/jobs/sozialpaedagog-in-50-mutterschaftsvertretung/6d5592ca-e3e9-43ce-b364-e79d37a273c3",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:36.688Z",
+      "crawledAt": "2026-12-20T21:51:11.841Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1157,7 +1161,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T21:51:36.688Z",
+      "validThrough": "2027-02-28T21:51:11.841Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1191,7 +1195,7 @@
       "url": "https://jobs.ukbb.ch/jobs/post-doc-in-clinical-research-100-possible-date-of-entry-jan-jun-2027/6683f769-5bbd-43eb-8037-ebe776493690",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:51:36.308Z",
+      "crawledAt": "2026-12-20T21:51:11.456Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1240,7 +1244,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T21:51:36.308Z",
+      "validThrough": "2027-03-01T21:51:11.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1249,7 +1253,7 @@
       "slugByLocale": {
         "it": "assistente-di-ambulatorio-medico-in-mpa-o-operatore-sanitario-fage-afc-60-80-universitats-kinderspital-beider-basel",
         "en": "medical-practice-assistant-mpa-or-health-assistant-fage-efz-60-80-universitats-kinderspital-beider-basel-basel",
-        "de": "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-universitats-kinderspital-beider",
+        "de": "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-ukbb",
         "fr": "assistant-e-medical-e-mpa-ou-assistant-e-specialise-e-en-sante-assc-cfc-60-80-universitats-kinderspital-beider-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -1274,7 +1278,7 @@
       "url": "https://jobs.ukbb.ch/jobs/medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80/582c50b4-9730-4d1a-9813-783b384e44b3",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:35.948Z",
+      "crawledAt": "2026-12-20T21:51:11.092Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1294,12 +1298,10 @@
       "applyUrl": "https://jobs.ukbb.ch/jobs/medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80/582c50b4-9730-4d1a-9813-783b384e44b3",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-ukbb",
-        "medizinische-r-praxisassistent-in-mpa-o-fachangestellte-gesundheit-fage-cfc-60-80-universitats-kinderspital-beider-basel",
-        "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-universitats-kinderspital-beider"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-universitats-kinderspital-beider"
+        ],
         "it": [
           "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-ukbb",
           "medizinische-r-praxisassistent-in-mpa-o-fachangestellte-gesundheit-fage-cfc-60-80-universitats-kinderspital-beider-basel"
@@ -1307,13 +1309,15 @@
         "en": [
           "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-universitats-kinderspital-beider"
         ],
-        "de": [
-          "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-ukbb"
-        ],
         "fr": [
           "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-universitats-kinderspital-beider"
         ]
       },
+      "previousSlugs": [
+        "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-ukbb",
+        "medizinische-r-praxisassistent-in-mpa-o-fachangestellte-gesundheit-fage-cfc-60-80-universitats-kinderspital-beider-basel",
+        "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-universitats-kinderspital-beider"
+      ],
       "firstSeenAt": "2026-11-10T09:13:30.896Z",
       "salaryMin": 70400,
       "salaryMax": 98400,
@@ -1329,7 +1333,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T21:51:35.948Z",
+      "validThrough": "2027-02-08T21:51:11.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1338,7 +1342,7 @@
       "slugByLocale": {
         "it": "coordinatore-trice-degli-appuntamenti-dei-policlinici-80-100-a-tempo-determinato-universitats-kinderspital-beider-basel",
         "en": "terminkoordinator-in-polikliniken-80-100-befristet-universitats-kinderspital-beider-basel-basel",
-        "de": "terminkoordinator-in-polikliniken-80-100-befristet-universitats-kinderspital-beider-basel-basel",
+        "de": "terminkoordinator-in-polikliniken-80-100-befristet-ukbb-basel",
         "fr": "terminkoordinator-in-polikliniken-80-100-befristet-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -1364,7 +1368,7 @@
       "url": "https://jobs.ukbb.ch/jobs/terminkoordinator-in-polikliniken-80-100-befristet/51d896dc-e827-4285-b9ac-bf1cd8fc4dd6",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:35.568Z",
+      "crawledAt": "2026-12-20T21:51:10.695Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1384,19 +1388,20 @@
       "applyUrl": "https://jobs.ukbb.ch/jobs/terminkoordinator-in-polikliniken-80-100-befristet/51d896dc-e827-4285-b9ac-bf1cd8fc4dd6",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "terminkoordinator-in-polikliniken-80-100-befristet-ukbb-basel",
-        "terminkoordinator-in-polikliniken-80-100-befristet-universitats-kinderspital-beider-basel"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "terminkoordinator-in-polikliniken-80-100-befristet-universitats-kinderspital-beider-basel-basel"
+        ],
         "it": [
           "terminkoordinator-in-polikliniken-80-100-befristet-ukbb-basel",
           "terminkoordinator-in-polikliniken-80-100-befristet-universitats-kinderspital-beider-basel"
-        ],
-        "de": [
-          "terminkoordinator-in-polikliniken-80-100-befristet-ukbb-basel"
         ]
       },
+      "previousSlugs": [
+        "terminkoordinator-in-polikliniken-80-100-befristet-ukbb-basel",
+        "terminkoordinator-in-polikliniken-80-100-befristet-universitats-kinderspital-beider-basel",
+        "terminkoordinator-in-polikliniken-80-100-befristet-universitats-kinderspital-beider-basel-basel"
+      ],
       "firstSeenAt": "2026-09-25T14:39:52.437Z",
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -1412,7 +1417,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T21:51:35.568Z",
+      "validThrough": "2027-02-15T21:51:10.695Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1446,7 +1451,7 @@
       "url": "https://jobs.ukbb.ch/jobs/oberarzt-in-neuropaediatrie-100/503c8e59-624f-42f2-9c06-4f7735d0ebe9",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:35.196Z",
+      "crawledAt": "2026-12-20T21:51:10.323Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1499,7 +1504,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:51:35.196Z",
+      "validThrough": "2027-01-19T21:51:10.323Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1534,7 +1539,7 @@
       "url": "https://jobs.ukbb.ch/jobs/expert-innen-intensivpflege-nds-oder-dipl-pflegefachperson-hf-100/4a0d26ea-c54c-4093-a107-521d48e3413e",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:34.793Z",
+      "crawledAt": "2026-12-20T21:51:09.933Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1577,7 +1582,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:51:34.793Z",
+      "validThrough": "2027-01-19T21:51:09.933Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1586,7 +1591,7 @@
       "slugByLocale": {
         "it": "tirocinante-in-terapie-al-100-universitats-kinderspital-beider-basel-basel",
         "en": "intern-in-therapies-100-universitats-kinderspital-beider-basel-basel",
-        "de": "praktikant-in-therapien-100-universitats-kinderspital-beider-basel-basel",
+        "de": "praktikant-in-therapien-100-ukbb-basel",
         "fr": "stagiaire-en-therapie-a-100-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -1612,7 +1617,7 @@
       "url": "https://jobs.ukbb.ch/jobs/praktikant-in-therapien-100/486570ed-79bf-4b81-a751-c8e63fc9650e",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:34.426Z",
+      "crawledAt": "2026-12-20T21:51:09.514Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1632,23 +1637,24 @@
       "applyUrl": "https://jobs.ukbb.ch/jobs/praktikant-in-therapien-100/486570ed-79bf-4b81-a751-c8e63fc9650e",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "praktikant-in-therapien-100-ukbb-basel"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "praktikant-in-therapien-100-universitats-kinderspital-beider-basel-basel"
+        ],
         "it": [
           "praktikant-in-therapien-100-ukbb-basel"
         ],
         "en": [
           "praktikant-in-therapien-100-ukbb-basel"
         ],
-        "de": [
-          "praktikant-in-therapien-100-ukbb-basel"
-        ],
         "fr": [
           "praktikant-in-therapien-100-ukbb-basel"
         ]
       },
+      "previousSlugs": [
+        "praktikant-in-therapien-100-ukbb-basel",
+        "praktikant-in-therapien-100-universitats-kinderspital-beider-basel-basel"
+      ],
       "firstSeenAt": "2026-11-21T21:19:11.892Z",
       "salaryMin": 79000,
       "salaryMax": 110500,
@@ -1664,7 +1670,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T21:51:34.426Z",
+      "validThrough": "2027-02-18T21:51:09.514Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1699,7 +1705,7 @@
       "url": "https://jobs.ukbb.ch/jobs/dipl-pflegefachperson-hf-oder-expert-in-notfallpflege-nds-hf-80-100/3f40a320-1e74-46d2-8bce-3c773f7e5011",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:34.037Z",
+      "crawledAt": "2026-12-20T21:51:09.143Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1757,7 +1763,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:51:34.037Z",
+      "validThrough": "2027-01-19T21:51:09.143Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1792,7 +1798,7 @@
       "url": "https://jobs.ukbb.ch/jobs/oberarzt-in-fuer-die-paediatrische-nephrologie-50-80/32cb67ef-2767-46fe-9291-c3e157a0c537",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:33.639Z",
+      "crawledAt": "2026-12-20T21:51:08.768Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1841,7 +1847,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:51:33.639Z",
+      "validThrough": "2027-01-19T21:51:08.768Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1876,7 +1882,7 @@
       "url": "https://jobs.ukbb.ch/jobs/oberarzt-in-radiologie-80-100/1cb676e3-f106-43fa-b498-924913fd0aa5",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:33.234Z",
+      "crawledAt": "2026-12-20T21:51:08.407Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1925,7 +1931,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:51:33.234Z",
+      "validThrough": "2027-01-19T21:51:08.407Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1960,7 +1966,7 @@
       "url": "https://jobs.ukbb.ch/jobs/ausbildung-dipl-fachperson-operationstechnik-hf-schwerpunkt-paediatrie/0fe24a9a-c685-47e4-8e93-962b860e240e",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:32.831Z",
+      "crawledAt": "2026-12-20T21:51:08.018Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -2021,7 +2027,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:51:32.831Z",
+      "validThrough": "2027-01-19T21:51:08.018Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2030,7 +2036,7 @@
       "slugByLocale": {
         "it": "segretario-medico-a-in-pediatria-ambulatoriale-80-sostituto-maternita-universitats-kinderspital-beider-basel-basel",
         "en": "physiciansecretary-outpatient-pediatrics-80-maternity-substitute-universitats-kinderspital-beider-basel-basel",
-        "de": "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-universitats-kinderspital-beider-basel-basel",
+        "de": "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-ukbb-basel",
         "fr": "secretaire-medical-en-pediatrie-ambulatoire-80-remplacement-de-la-maternite-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -2056,7 +2062,7 @@
       "url": "https://jobs.ukbb.ch/jobs/arztsekretaer-in-ambulante-paediatrie-80-mutterschaftsvertretung/0fabbc2a-11bf-44f0-b792-7e9adf6a3b60",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:32.452Z",
+      "crawledAt": "2026-12-20T21:51:07.623Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -2076,11 +2082,10 @@
       "applyUrl": "https://jobs.ukbb.ch/jobs/arztsekretaer-in-ambulante-paediatrie-80-mutterschaftsvertretung/0fabbc2a-11bf-44f0-b792-7e9adf6a3b60",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-ukbb-basel",
-        "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-universitats-kinderspital-beider-basel-basel"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-universitats-kinderspital-beider-basel-basel"
+        ],
         "it": [
           "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-ukbb-basel",
           "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-universitats-kinderspital-beider-basel-basel"
@@ -2088,13 +2093,14 @@
         "en": [
           "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-universitats-kinderspital-beider-basel-basel"
         ],
-        "de": [
-          "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-ukbb-basel"
-        ],
         "fr": [
           "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-universitats-kinderspital-beider-basel-basel"
         ]
       },
+      "previousSlugs": [
+        "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-ukbb-basel",
+        "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-universitats-kinderspital-beider-basel-basel"
+      ],
       "firstSeenAt": "2026-11-10T22:20:13.091Z",
       "salaryMin": 70400,
       "salaryMax": 98400,
@@ -2110,7 +2116,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T21:51:32.452Z",
+      "validThrough": "2027-02-08T21:51:07.623Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2119,7 +2125,7 @@
       "slugByLocale": {
         "it": "tecnica-tecnico-di-radiologia-diplomata-o-sss-60-80-universitats-kinderspital-beider-basel-basel",
         "en": "dipl-radiology-specialist-hf-60-80-universitats-kinderspital-beider-basel-basel",
-        "de": "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel-basel",
+        "de": "dipl-radiologiefachfrau-mann-hf-60-80-ukbb-basel",
         "fr": "technicienne-technicien-en-radiologie-medicale-diplomee-diplome-es-60-80-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -2145,7 +2151,7 @@
       "url": "https://jobs.ukbb.ch/jobs/dipl-radiologiefachfrau-mann-hf-60-80/07e70caa-0bdf-4525-b8a4-249b35ee04aa",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:32.030Z",
+      "crawledAt": "2026-12-20T21:51:07.263Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -2165,12 +2171,10 @@
       "applyUrl": "https://jobs.ukbb.ch/jobs/dipl-radiologiefachfrau-mann-hf-60-80/07e70caa-0bdf-4525-b8a4-249b35ee04aa",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-radiologiefachfrau-mann-hf-60-80-ukbb-basel",
-        "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel",
-        "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel-basel"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel-basel"
+        ],
         "it": [
           "dipl-radiologiefachfrau-mann-hf-60-80-ukbb-basel",
           "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel"
@@ -2178,13 +2182,15 @@
         "en": [
           "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel-basel"
         ],
-        "de": [
-          "dipl-radiologiefachfrau-mann-hf-60-80-ukbb-basel"
-        ],
         "fr": [
           "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel-basel"
         ]
       },
+      "previousSlugs": [
+        "dipl-radiologiefachfrau-mann-hf-60-80-ukbb-basel",
+        "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel",
+        "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel-basel"
+      ],
       "firstSeenAt": "2026-12-02T14:57:13.185Z",
       "salaryMin": 70400,
       "salaryMax": 98400,
@@ -2200,7 +2206,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T21:51:32.030Z",
+      "validThrough": "2027-02-28T21:51:07.263Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2209,7 +2215,7 @@
       "slugByLocale": {
         "it": "gestione-del-reparto-di-ematologia-oncologia-50-universitats-kinderspital-beider-basel-basel",
         "en": "hematology-oncology-ward-management-50-universitats-kinderspital-beider-basel-basel",
-        "de": "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel",
+        "de": "stationsmanagement-hamatologie-onkologie-50-ukbb-basel",
         "fr": "gestion-de-l-unite-d-hematologie-oncologie-50-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -2229,12 +2235,13 @@
         "de": "Für den Aufbau des Stationsmanagements am UKBB suchen wir per 1. Januar 2027 eine engagierte und organisationsstarke Persönlichkeit. Sie übernehmen eine zentrale Koordinationsfunktion und unterstützen die ärztliche Stationsleitung der Station C Hämatologie und Onkologie bei der Organisation und Weiterentwicklung effizienter stationärer Patientenprozesse.\n\nEintrittsdatum: per 1. Januar 2027\n\n## Ihre Aufgaben\n• Koordination der organisatorischen Abläufe entlang des stationären und ambulanten Patientenpfads auf der zugeteilten Station\n\n• Unterstützung einer frühzeitigen und strukturierten Ein-, Aufenthalts- und Austrittsplanung sowie Organisation der nachstationären Versorgung (z. B. Spitex)\n\n• Planung und Koordination von Untersuchungen, Konsilien sowie diagnostischen und therapeutischen Terminen unter Sicherstellung der rechtzeitigen Verfügbarkeit relevanter Befunde, Berichte und Dokumente\n\n• Gewährleistung eines reibungslosen und transparenten Informationsflusses zwischen Ärzteschaft, Pflege, Patientenmanagement, Sozialdienst, Therapien und weiteren beteiligten Fachbereichen\n\n• Früherkennung organisatorischer Engpässe, Verzögerungen und Schnittstellenherausforderungen sowie Koordination der erforderlichen Abstimmungen und Eskalation offener Fragestellungen\n\n• Administrative und organisatorische Unterstützung der ärztlichen Stationsleitung\n\n• Organisation und Koordination interdisziplinärer Besprechungen, einschliesslich der Tumorboards im Bereich Hämatologie/Onkologie\n\n• Dokumentation relevanter Koordinationsprozesse im Klinikinformationssystem KISIM sowie Sicherstellung der Einhaltung definierter Abläufe und Standards\n\n• Aktive Mitwirkung bei der Weiterentwicklung, Standardisierung und Optimierung von Prozessen und Arbeitsabläufen auf der Station\n\n## Ihr Profil\n• Abgeschlossene Ausbildung als Medizinische Praxisassistentin/Medizinischer Praxisassistent EFZ, Pflegefachperson oder eine vergleichbare Ausbildung im Gesundheitswesen\n\n• Mindestens 1 bis 2 Jahre Berufserfahrung im stationären Spitalbetrieb oder in einer vergleichbaren koordinativen Funktion\n\n• Sehr gute Deutschkenntnisse sowie gute Englischkenntnisse, Französischkenntnisse von Vorteil\n\n• Gute Kenntnisse der Microsoft-Office-Anwendungen sowie idealerweise Erfahrung mit KISIM\n\n• Gutes Verständnis klinischer Abläufe und der medizinischen Fachsprache\n\n• Kenntnisse des Schweizer Gesundheitswesens und der Versorgungsstrukturen von Vorteil\n\n• Organisationsstärke, vernetztes Denken sowie die Fähigkeit, auch in einem dynamischen Umfeld Prioritäten zu setzen und den Überblick zu behalten\n\n• Strukturierte, selbstständige und lösungsorientierte Arbeitsweise\n\n• Sicheres und verbindliches Auftreten sowie Freude an der interprofessionellen Zusammenarbeit und der Koordination komplexer Abläufe mit unterschiedlichen Berufsgruppen\n\n• Bereitschaft für eine regelmässige Präsenz an fünf Halbtagen pro Woche\n\n• Interesse und Motivation, eine neu geschaffene Funktion aktiv mitzugestalten und organisatorische Prozesse weiterzuentwickeln\n\n## Unser Angebot\nWir bieten Ihnen eine vielseitige und verantwortungsvolle Koordinationsfunktion an einer zentralen Schnittstelle des stationären Behandlungsprozesses. Sie arbeiten eng mit der Ärzteschaft, Pflege und weiteren Fachbereichen zusammen und leisten einen wichtigen Beitrag zu effizienten, gut abgestimmten und patientenorientierten Stationsabläufen. Als Teil des neu etablierten Stationsmanagements am UKBB haben Sie die Möglichkeit, Ihre Erfahrungen und Ideen aktiv einzubringen und die Weiterentwicklung dieser Funktion mitzugestalten. Organisatorische Eingliederung und Arbeitszeiten:\n\n• Die Funktion ist direkt der ärztlichen Leitung der jeweiligen Station unterstellt\n\n• Das Pensum beträgt 50%, wird auf fünf halbe Arbeitstage pro Woche verteilt und werden in Absprache mit der ärztlichen Stationsleitung festgelegt, vorzugsweise am Vormittag\n\n• Die Funktion beinhaltet keine medizinische Entscheidungsbefugnis und keine personelle Führungsverantwortung",
         "fr": "Pour l'établissement de la gestion de station à UKBB nous recherchons 1. Janvier 2027 une personnalité engagée et organisationnelle. Ils assument une fonction centrale de coordination et soutiennent la gestion des postes médicaux de l'hématologie et de l'oncologie de la station C dans l'organisation et le développement de processus d'hospitalisation efficaces.\n\nDate d'entrée: 1er janvier 2027\n\n## Leurs tâches\n• Coordination des processus organisationnels le long du parcours hospitalier et ambulatoire du poste assigné\n\n• Soutien à l'entrée rapide et structurée, à la planification du séjour et de la sortie ainsi qu'à l'organisation des soins post-stationnaires (p. ex. Spitex)\n\n• Planification et coordination des enquêtes, des consultations et des rendez-vous diagnostiques et thérapeutiques, en veillant à ce que les conclusions, rapports et documents pertinents soient disponibles en temps voulu\n\n• Assurer un flux d'informations fluide et transparent entre la profession médicale, les soins infirmiers, la gestion des patients, les services sociaux, les thérapies et les autres domaines spécialisés concernés\n\n• Détection précoce des goulets d ' étranglement, des retards et des problèmes d ' interface ainsi que coordination de la nécessaire coordination et escalade des questions ouvertes\n\n• Appui administratif et organisationnel à la gestion des postes médicaux\n\n• Organisation et coordination de réunions interdisciplinaires, y compris de conseils tumoraux dans le domaine de l'hématologie/oncologie\n\n• Documentation des processus de coordination pertinents dans le système d'information des cliniques KISIM et garantie du respect des processus et normes définis\n\n• Participation active au développement, à la normalisation et à l'optimisation des processus et des flux de travail de la station\n\n## Votre profil\n• Formation terminée en tant qu'assistant de pratique médicale/assistant de pratique médicale EFZ, infirmière ou formation comparable dans le secteur de la santé\n\n• Au moins 1 à 2 ans d'expérience professionnelle dans les opérations hospitalières ou dans une fonction coordinative comparable\n\n• Très bonne connaissance de l'allemand ainsi que bonne connaissance de l'anglais, connaissance du français est avantageux\n\n• Bonne connaissance des applications Microsoft Office et expérience idéale avec KISIM\n\n• Bonne compréhension des processus cliniques et du langage médical\n\n• La connaissance du système de santé et des structures de soins suisses est bénéfique\n\n• La force organisationnelle, la pensée en réseau et la capacité de fixer des priorités et de maintenir un aperçu même dans un environnement dynamique\n\n• Méthode de travail structurée, indépendante et axée sur la solution\n\n• Aspect sûr et contraignant ainsi que la jouissance de la coopération interprofessionnelle et la coordination de processus complexes avec différents groupes professionnels\n\n• Préparation à une présence régulière sur cinq demi-journées par semaine\n\n• Intérêt et motivation à façonner activement une fonction nouvellement créée et à développer davantage les processus organisationnels\n\n## Notre offre\nNous vous offrons une fonction de coordination polyvalente et responsable dans une interface centrale du processus de traitement en établissement. Ils travaillent en étroite collaboration avec la profession médicale, les soins infirmiers et d'autres secteurs spécialisés et apportent une contribution importante à des processus de poste efficaces, bien coordonnés et axés sur le patient. Dans le cadre de la nouvelle gestion de station à UKBB, vous avez l'occasion de contribuer activement à votre expérience et vos idées et de contribuer au développement de cette fonction. Intégration organisationnelle et horaires de travail:\n\n• La fonction est directement subordonnée à la gestion médicale de la station concernée.\n\n• La charge de travail est de 50%, est répartie sur cinq demi-jours ouvrables par semaine et est déterminée en consultation avec la direction du poste médical, de préférence le matin\n\n• La fonction ne comprend pas le pouvoir de décision médicale et la responsabilité de la direction du personnel"
       },
+      "needsRetranslation": false,
       "location": "Basel",
       "canton": "BS",
       "url": "https://jobs.ukbb.ch/jobs/stationsmanagement-haematologie-onkologie-50/0111fa63-f8ab-4e05-bd40-ad97681dae3a",
       "source": "UKBB Dedicated Parser (sitemap + JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:51:31.610Z",
+      "crawledAt": "2026-12-20T21:51:06.872Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -2254,11 +2261,10 @@
       "applyUrl": "https://jobs.ukbb.ch/jobs/stationsmanagement-haematologie-onkologie-50/0111fa63-f8ab-4e05-bd40-ad97681dae3a",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "stationsmanagement-hamatologie-onkologie-50-ukbb-basel",
-        "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel"
+        ],
         "it": [
           "stationsmanagement-hamatologie-onkologie-50-ukbb-basel",
           "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel"
@@ -2268,11 +2274,12 @@
         ],
         "fr": [
           "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel"
-        ],
-        "de": [
-          "stationsmanagement-hamatologie-onkologie-50-ukbb-basel"
         ]
       },
+      "previousSlugs": [
+        "stationsmanagement-hamatologie-onkologie-50-ukbb-basel",
+        "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel"
+      ],
       "firstSeenAt": "2026-12-18T01:47:57.301Z",
       "salaryMin": 44000,
       "salaryMax": 61500,
@@ -2288,7 +2295,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:51:31.610Z",
+      "validThrough": "2027-03-15T21:51:06.872Z",
       "validThroughSource": "last-observed-window"
     }
   ]
