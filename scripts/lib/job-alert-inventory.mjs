@@ -47,6 +47,10 @@ export const INVENTORY_DROPPED_FIELDS = Object.freeze([
 
 const DROPPED = new Set(INVENTORY_DROPPED_FIELDS);
 
+function normalizeLocality(value) {
+  return String(value ?? '').trim().toLowerCase();
+}
+
 /**
  * La riga per il matching: una copia superficiale senza i campi scartati e con
  * `descriptionByLocale` in un Buffer fuori dall'heap, esposta da un getter.
@@ -80,7 +84,7 @@ export function projectJobForAlerts(job, { offHeapLocaleDescriptions = true } = 
  * @param {object} options
  * @param {number} options.nowMs
  * @param {number} options.windowMs finestra «recente» del solo log
- * @param {Record<string, string>} options.cityCantonFloor citta' -> cantone di partenza
+ * @param {Record<string, string>} options.cityCantonFloor authoritative static citta' -> cantone mappings
  * @param {(job: object) => boolean} [options.isFresh] per il conteggio dei nuovi (log)
  * @param {boolean} [options.lean] `false` tiene le righe com'erano (kill switch)
  */
@@ -93,11 +97,15 @@ export function buildAlertInventory(jobs, {
 } = {}) {
   const inventory = [];
   const locationIndex = new Map();
-  // City → canton index over the FULL dataset, so the graduated geo preference
-  // (#2993) can resolve a subscriber's preferred city (e.g. "bellinzona") to its
-  // canton ("ti") and treat every TI job as in-area — not just exact-city hits.
-  // Seeded with the static floor; dataset entries never override it.
-  const cityToCanton = new Map(Object.entries(cityCantonFloor));
+  // Static mappings are authoritative. Dynamic mappings are added only when
+  // the admitted live inventory makes a normalized locality unambiguous.
+  const cityToCanton = new Map();
+  for (const [city, canton] of Object.entries(cityCantonFloor)) {
+    const locality = normalizeLocality(city);
+    const cantonCode = String(canton ?? '').trim().toLowerCase();
+    if (locality && cantonCode) cityToCanton.set(locality, cantonCode);
+  }
+  const cityCantonClaims = new Map();
   const cutoff = nowMs - windowMs;
   let recentCount = 0;
   let freshCount = 0;
@@ -137,17 +145,28 @@ export function buildAlertInventory(jobs, {
     // quarantined from matching rather than widening the pool to all history.
     if (inventoryAt > 0 && inventoryAt <= nowMs) {
       inventory.push(lean ? projectJobForAlerts(j) : j);
-      const canton = String(j.canton || '').toLowerCase();
+      const canton = String(j.canton || '').trim().toLowerCase();
       if (canton) {
         for (const city of [j.location, j.addressLocality]) {
-          const c = String(city || '').toLowerCase().trim();
-          if (c && !cityToCanton.has(c)) cityToCanton.set(c, canton);
+          const locality = normalizeLocality(city);
+          if (!locality || cityToCanton.has(locality)) continue;
+          let claims = cityCantonClaims.get(locality);
+          if (!claims) {
+            claims = new Set();
+            cityCantonClaims.set(locality, claims);
+          }
+          claims.add(canton);
         }
       }
       if (inventoryAt >= cutoff) {
         recentCount += 1;
         if (isFresh(j)) freshCount += 1;
       }
+    }
+  }
+  for (const [locality, claims] of cityCantonClaims) {
+    if (claims.size === 1 && !cityToCanton.has(locality)) {
+      cityToCanton.set(locality, claims.values().next().value);
     }
   }
   return { inventory, recentCount, freshCount, locationIndex, cityToCanton };
