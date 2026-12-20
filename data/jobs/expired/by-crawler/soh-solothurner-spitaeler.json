@@ -100,7 +100,6 @@
       "consulente-senior-w-m-d-solothurner-spitaler-soh-solothurn-df4bc3",
       "medico-di-base-uomo-donna-solothurner-spitaler-soh-solothurn",
       "consulente-senior-w-m-d-solothurner-spitaler-soh-solothurn",
-      "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-ch",
       "hausarztin-hausarzt-w-m-d-soh-ch",
       "senior-controller-amministrazione-contabile-m-f-d-solothurner-spitaler-ag-soh-solothurn",
       "senior-controller-operating-accounting-f-m-d-solothurner-spitaler-ag-soh-solothurn",
@@ -112,21 +111,22 @@
       "senior-controller-betriebsbuchhaltung-w-m-d-solothurner-spitaler-soh-solothurn",
       "senior-controller-betriebsbuchhaltung-m-w-d-solothurner-spitaler-soh-solothurn",
       "senior-consultant-w-m-d-solothurner-spitaler-soh-solothurn",
-      "consultant-principal-m-j-solothurner-spitaler-soh-solothurn",
       "consultant-principal-m-j-solothurner-spitaler-soh-solothurn-1cedfd",
       "general-practitioner-male-female-solothurner-spitaler-soh-solothurn",
       "medecin-generaliste-homme-femme-solothurner-spitaler-soh-solothurn",
       "hausarztin-hausarzt-w-m-d-solothurner-spitaler-soh-solothurn",
       "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-ch-40baed5b",
-      "consultant-principal-m-j-solothurner-spitaler-soh-solothurn-916345e9"
+      "consultant-principal-m-j-solothurner-spitaler-soh-solothurn-916345e9",
+      "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-ch",
+      "consultant-principal-m-j-solothurner-spitaler-soh-solothurn"
     ],
     "previousSlugsByLocale": {
       "de": [
         "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-ch",
         "senior-controller-betriebsbuchhaltung-w-m-d-soh-ch",
         "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-ch-40baed5b",
-        "consultant-principal-m-j-solothurner-spitaler-soh-solothurn"
+        "consultant-principal-m-j-solothurner-spitaler-soh-solothurn",
+        "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-ch"
       ],
       "it": [
         "nachdiplomstudium-hf-intensivpflege-w-m-d-solothurner-spitaler-soh-solothurn",
@@ -137,7 +137,6 @@
         "consulente-senior-w-m-d-solothurner-spitaler-soh-solothurn-df4bc3",
         "medico-di-base-uomo-donna-solothurner-spitaler-soh-solothurn",
         "consulente-senior-w-m-d-solothurner-spitaler-soh-solothurn",
-        "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-ch",
         "hausarztin-hausarzt-w-m-d-soh-ch",
         "senior-controller-amministrazione-contabile-m-f-d-solothurner-spitaler-ag-soh-solothurn",
         "senior-controller-operating-accounting-f-m-d-solothurner-spitaler-ag-soh-solothurn",
@@ -149,7 +148,8 @@
         "senior-controller-betriebsbuchhaltung-w-m-d-solothurner-spitaler-soh-solothurn",
         "senior-controller-betriebsbuchhaltung-m-w-d-solothurner-spitaler-soh-solothurn",
         "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-ch-40baed5b",
-        "consultant-principal-m-j-solothurner-spitaler-soh-solothurn"
+        "consultant-principal-m-j-solothurner-spitaler-soh-solothurn",
+        "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-ch"
       ],
       "en": [
         "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-solothurner-spitaeler-solothurn",
@@ -162,10 +162,10 @@
       "fr": [
         "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-solothurner-spitaeler-solothurn",
         "nachdiplomstudium-hf-intensivpflege-w-m-d-solothurner-spitaler-soh-solothurn",
-        "consultant-principal-m-j-solothurner-spitaler-soh-solothurn",
         "comptabilite-des-controleurs-superieurs-f-m-d-solothurner-spitaler-soh-solothurn",
         "consultant-principal-m-j-solothurner-spitaler-soh-solothurn-916345e9",
-        "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-ch"
+        "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-ch",
+        "consultant-principal-m-j-solothurner-spitaler-soh-solothurn"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -346,6 +346,7 @@
         "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn"
       ],
       "de": [
+        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler-582d2d67",
         "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn"
       ]
     },
@@ -361,7 +362,8 @@
         "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn-e9d087d8": "SO"
       },
       "de": {
-        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler-582d2d67": "SO"
+        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler-582d2d67": "SO",
+        "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn-e9d087d8": "SO"
       }
     },
     "postalCode": "4500",
@@ -373,9 +375,9 @@
     "sourceIdentity": "url:https://jobs.so-h.ch/offene-stellen/applikationsverantwortliche-applikationsverantwortlicher-w-m-d/2551c8b2-7685-464f-b0a0-c18acdad073e",
     "firstSeenAt": "2026-11-03T21:34:31.352Z",
     "previousSlugs": [
+      "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn-e9d087d8",
       "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn",
-      "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler",
-      "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn-e9d087d8"
+      "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler"
     ]
   },
   {
@@ -2705,6 +2707,7 @@
       "de": [
         "dipl-pflegefachfrau-pflegefachmann-dialyse-w-m-d-soh-ch-c32cd9af",
         "dipl-infermiera-infermiera-dialisi-f-m-d-solothurner-spitaler-soh-olten-75a9468e",
+        "dipl-pflegefachfrau-pflegefachmann-dialyse-w-m-d-soh-solothurner-spitaeler-olten-9568897b",
         "dipl-pflegefachfrau-pflegefachmann-dialyse-w-m-d-soh-solothurner-spitaeler-olten",
         "dipl-pflegefachfrau-pflegefachmann-dialyse-w-m-d-soh-ch"
       ],
@@ -15691,6 +15694,7 @@
       ],
       "de": [
         "berufsbildnerin-berufsbildner-mpa-stoffwechselzentrum-w-m-d-soh-ch",
+        "berufsbildnerin-berufsbildner-mpa-stoffwechselzentrum-w-m-d-soh-solothurner-spitaeler-79346f31",
         "berufsbildnerin-berufsbildner-mpa-stoffwechselzentrum-w-m-d-solothurner-spitaler-ag-soh-olten"
       ],
       "fr": [
