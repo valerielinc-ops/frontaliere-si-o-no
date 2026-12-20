@@ -141,6 +141,7 @@ import { activeJobOrderTimestamp, compareActiveJobsByStableOrder } from './share
 import {
  archiveOwnedRoutePath,
  expiredArchiveRouteSweepTasks,
+  resolveExpiredCanonicalRouteClaim,
  resolveArchiveRouteCanton,
  expiredRouteLedgerKey,
  expiredRoutePrefix,
@@ -971,8 +972,15 @@ export function expiredOffensiveAliasTarget(
  if (typeof targetSlug !== 'string' || !targetSlug || targetSlug === oldSlug
   || isClaimedByActiveJob(targetSlug) || introducesOffensiveTerm(targetSlug, locale, sourceText)
   || !verifiedExpiredArchiveRoute(archive, targetSlug, locale, true)) return null;
+ const targetClaim = resolveExpiredCanonicalRouteClaim(archive, locale, targetSlug);
+ if (targetClaim.kind === 'unknown') return null;
+ if (targetClaim.kind === 'resolved') {
+  return targetClaim.path.endsWith('/') ? targetClaim.path : `${targetClaim.path}/`;
+ }
  const canton = resolveKnownJobCanton({ canton: resolveArchiveRouteCanton(archive, locale, targetSlug) });
- return canton && canton !== CANTON_AGGREGATE_KEY ? buildCanonicalJobDetailPath(locale, canton, targetSlug) : null;
+ if (!canton || canton === CANTON_AGGREGATE_KEY) return null;
+ const targetPath = buildCanonicalJobDetailPath(locale, canton, targetSlug);
+ return resolveArchiveRouteCanton(archive, locale, targetSlug, targetPath) === canton ? targetPath : null;
 }
 
 type ExpiredJobEdgeSectionSlugs = Readonly<Record<string, Partial<Record<JobSeoLocale, string>>>>;
@@ -17533,9 +17541,10 @@ ${staticAnalyticsHtml}
  for (const baseLocale of localeList) {
  const baseSlug = slugByLocale[baseLocale];
  if (!baseSlug) continue;
- const baseRouteCanton = resolveArchiveRouteCanton(ej, baseLocale, baseSlug);
- if (!baseRouteCanton) continue;
- const baseRoutePath = buildCanonicalJobDetailPath(baseLocale, baseRouteCanton, baseSlug);
+ const baseRouteClaim = resolveExpiredCanonicalRouteClaim(ej, baseLocale, baseSlug);
+ if (baseRouteClaim.kind !== 'resolved') continue;
+ const baseRouteCanton = baseRouteClaim.canton;
+ const baseRoutePath = withSlash(baseRouteClaim.path);
  if (expiredArchiveOwners.hasRouteClaim(baseRoutePath)
      ? !expiredArchiveOwners.matchesRoute(ej, baseRoutePath)
      : !expiredArchiveOwners.matches(ej, baseSlug)) continue;
@@ -17574,9 +17583,19 @@ ${staticAnalyticsHtml}
  // not let a job bridge occupy `/azienda-*` and produce a page without the
  // company-hub canonical contract (issue #2976).
  if (isCompanyHubNamespaceSlug(foreignSlug, baseLocale)) continue;
- const routeCanton = resolveArchiveRouteCanton(ej, baseLocale, foreignSlug);
- if (!routeCanton) continue;
- const trackedPath = buildCanonicalJobDetailPath(baseLocale, routeCanton, foreignSlug);
+ const foreignRouteClaim = resolveExpiredCanonicalRouteClaim(ej, baseLocale, foreignSlug);
+ if (foreignRouteClaim.kind === 'unknown') continue;
+ let routeCanton: string | undefined;
+ let trackedPath: string;
+ if (foreignRouteClaim.kind === 'resolved') {
+  routeCanton = foreignRouteClaim.canton;
+  trackedPath = withSlash(foreignRouteClaim.path);
+ } else {
+  routeCanton = resolveArchiveRouteCanton(ej, baseLocale, foreignSlug);
+  if (!routeCanton) continue;
+  trackedPath = buildCanonicalJobDetailPath(baseLocale, routeCanton, foreignSlug);
+  if (resolveArchiveRouteCanton(ej, baseLocale, foreignSlug, trackedPath) !== routeCanton) continue;
+ }
  if (expiredArchiveOwners.hasRouteClaim(trackedPath)
      ? !expiredArchiveOwners.matchesRoute(ej, trackedPath)
      : expiredArchiveOwners.hasClaim(foreignSlug) && !expiredArchiveOwners.matches(ej, foreignSlug)) continue;

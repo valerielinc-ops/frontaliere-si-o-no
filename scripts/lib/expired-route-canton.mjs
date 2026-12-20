@@ -42,6 +42,25 @@ export function resolveExpiredRouteCanton(entry, locale, slug, path = null) {
   return normalized || undefined;
 }
 
+/**
+ * Resolve the single canonical claim for an archived locale+slug pair.
+ * Explicit routeOwners may preserve additional emitted paths (for example an
+ * Italian legacy-TI mirror); they do not make the canonical path ambiguous.
+ * If the canonical claim is missing, unresolved, or duplicated, callers must
+ * keep the route unknown instead of choosing an explicit mirror by order.
+ */
+export function resolveExpiredCanonicalRouteClaim(entry, locale, slug) {
+  const claims = jobDetailOwnershipRouteClaimsFor(entry, { expired: true })
+    .filter((claim) => claim.locale === locale && claim.slug === slug);
+  if (claims.length === 0) return { kind: 'missing' };
+  if (claims.some((claim) => !claim.resolved)) return { kind: 'unknown' };
+  const canonicalClaims = claims.filter((claim) => claim.routeOwner !== true);
+  if (canonicalClaims.length !== 1) return { kind: 'unknown' };
+  const [claim] = canonicalClaims;
+  if (!claim.path || !claim.canton) return { kind: 'unknown' };
+  return { kind: 'resolved', locale, slug, path: claim.path, canton: claim.canton };
+}
+
 export function setExpiredRouteCanton(entry, locale, slug, canton) {
   if (!entry || typeof entry !== 'object' || !locale || !slug) return false;
   const normalized = String(canton || '').trim().toUpperCase();

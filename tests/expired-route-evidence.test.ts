@@ -9,7 +9,10 @@ import {
   transferSlugHistory,
 } from '../scripts/lib/expired-jobs-archive.mjs';
 import { LEGACY_PREV_SLUGS_CAP } from '../scripts/lib/dedicated-crawler-common.mjs';
-import { resolveExpiredRouteCanton } from '../scripts/lib/expired-route-canton.mjs';
+import {
+  resolveExpiredCanonicalRouteClaim,
+  resolveExpiredRouteCanton,
+} from '../scripts/lib/expired-route-canton.mjs';
 import {
   archiveOwnedRoutePath,
   resolveArchiveRouteCanton,
@@ -262,6 +265,46 @@ describe('expired route evidence', () => {
       .toBe(`${agPath}/`);
     expect(archiveOwnedRoutePath({ locale: 'it', slug, path: sgPath, archive, identityRecorded: true }))
       .toBe(`${sgPath}/`);
+  });
+
+  it('selects the verified canonical locale path beside an explicit legacy-TI mirror', () => {
+    const slug = 'role-example-zurich';
+    const archive = {
+      id: 'cross-locale-route-owner',
+      url: 'https://example.test/jobs/cross-locale-route-owner',
+      sourceIdentity: 'url:https://example.test/jobs/cross-locale-route-owner',
+      title: 'Role in Zurich',
+      location: 'Zürich',
+      slug,
+      slugByLocale: { it: slug, en: 'role-example-en-zurich' },
+      canton: 'ZH',
+      routeOwners: [{
+        locale: 'it', slug, path: emittedRoutePath('it', 'TI', slug), canton: 'TI',
+      }],
+    };
+    const canonicalPath = emittedRoutePath('it', 'ZH', slug);
+    const mirrorPath = emittedRoutePath('it', 'TI', slug);
+
+    expect(resolveExpiredCanonicalRouteClaim(archive, 'it', slug)).toEqual({
+      kind: 'resolved', locale: 'it', slug, path: canonicalPath, canton: 'ZH',
+    });
+    expect(resolveExpiredRouteCanton(archive, 'it', slug)).toBeUndefined();
+    expect(resolveExpiredRouteCanton(archive, 'it', slug, canonicalPath)).toBe('ZH');
+    expect(resolveExpiredRouteCanton(archive, 'it', slug, mirrorPath)).toBe('TI');
+  });
+
+  it('does not select a canonical locale path when its ownership claim is unresolved', () => {
+    const slug = 'role-example-zurich';
+    const archive = {
+      slug,
+      slugByLocale: { it: slug },
+      canton: 'ZH',
+      routeOwners: [{
+        locale: 'it', slug, path: emittedRoutePath('it', 'TI', slug), canton: 'ZZ',
+      }],
+    };
+
+    expect(resolveExpiredCanonicalRouteClaim(archive, 'it', slug)).toEqual({ kind: 'unknown' });
   });
 
   it('converts a complete legacy scalar owner to the canonical path-keyed list at archive normalization', () => {

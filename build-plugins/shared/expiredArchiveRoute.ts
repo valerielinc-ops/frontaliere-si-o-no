@@ -21,7 +21,10 @@
 //     be the slug itself. A localized registry path (another slug) stays an
 //     alias handled by the Worker.
 
-import { resolveExpiredRouteCanton } from '../../scripts/lib/expired-route-canton.mjs';
+import {
+  resolveExpiredCanonicalRouteClaim,
+  resolveExpiredRouteCanton,
+} from '../../scripts/lib/expired-route-canton.mjs';
 import { AGGREGATE_KEY, resolveKnownJobCanton } from './cantonSection';
 import { buildCanonicalJobDetailPath } from './jobDetailPath';
 
@@ -72,6 +75,8 @@ export function resolveArchiveRouteCanton(
   if (!recorded) return undefined;
   return resolveKnownJobCanton({ canton: recorded }) ?? undefined;
 }
+
+export { resolveExpiredCanonicalRouteClaim };
 
 /**
  * Section-aware path owned by an archive with a recorded identity and a known
