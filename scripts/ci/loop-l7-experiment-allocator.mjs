@@ -272,9 +272,14 @@ function validateIdleOutcomes(outcomes, { now, maxAgeHours, sourcePath, declared
     issues.push('outcomes.export must explicitly declare a read-only idle export with no mutations');
   }
   const idleMetricFields = [...OUTCOME_COUNT_FIELDS, 'durationDays'];
-  if (!object(outcomes.metrics)
-      || idleMetricFields.some((name) => outcomes[name] !== null || outcomes.metrics[name] !== null)) {
-    issues.push('idle outcomes must keep every participation metric null');
+  if (!object(outcomes.metrics)) {
+    issues.push('idle outcomes.metrics must be an object of null participation metrics');
+  } else {
+    for (const name of idleMetricFields) {
+      if (outcomes[name] !== null || outcomes.metrics[name] !== null) {
+        issues.push(`idle outcomes.${name} must be null in the declared idle state`);
+      }
+    }
   }
   const generatedAt = finiteDate(outcomes.generatedAt || outcomes._meta?.generatedAt);
   let ageHours = null;

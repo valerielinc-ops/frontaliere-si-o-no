@@ -718,9 +718,9 @@ describe('record-loop-fleet-evidence', () => {
     expect(result.health).toMatchObject({
       ok: false,
       operationallyHealthy: false,
-      operationalState: null,
       outcome: { status: 'partial', independent: false, numerator: null, denominator: null },
     });
+    expect(result.health).not.toHaveProperty('operationalState');
   });
 
   it('rejects mismatched source references instead of replacing them with registry metadata', () => {
