@@ -16,6 +16,7 @@ import { timestampMillis } from './applicationConciergeConstants.js';
 
 const MAX_ELIGIBILITY_CHECKS_PER_PASS = 12;
 export const CANDIDATE_PROPOSAL_WORKER_SECONDS = 540;
+export const CANDIDATE_PROPOSAL_REFRESH_DEFERRED_RETRY_MS = 10 * 60_000;
 const WORKER_LEASE_MS = CANDIDATE_PROPOSAL_WORKER_SECONDS * 1000 + 60_000;
 const MAX_REFRESH_ATTEMPTS = 3;
 const EMPLOYER_CAP_WINDOW_MS = 30 * 86_400_000;
@@ -246,8 +247,10 @@ export async function retireIneligibleCandidateProposalRefresh({
   return db.runTransaction(async tx => {
     const profile = (await tx.get(ref)).data();
     const refresh = profile?.proposalRefresh;
-    if (!sameProposalSchedule(refresh?.scheduledAt, scheduledAt) || !['pending', 'working'].includes(refresh.status)
-      || (refresh.status === 'working' && refresh.leaseUntil > now())) return false;
+    if (!sameProposalSchedule(refresh?.scheduledAt, scheduledAt)
+      || !['pending', 'working', 'deferred'].includes(refresh.status)
+      || (refresh.status === 'working' && refresh.leaseUntil > now())
+      || (refresh.status === 'deferred' && refresh.retryAfter > now())) return false;
     if (!force && canRefreshProfile(profile, userId)) return false;
     const proposalRefresh = {
       attempts: Number.isSafeInteger(refresh.attempts) ? refresh.attempts : 0,
@@ -302,6 +305,7 @@ export async function runCandidateApplicationProposal({
     const request = profile?.proposalRefresh;
     if (!canRefreshProfile(profile, userId) || request?.scheduledAt !== scheduledAt
       || request.status === 'done' || request.status === 'failed') return 'stale';
+    if (request.status === 'deferred' && request.retryAfter > now()) return 'deferred';
     if (request.status === 'working' && request.leaseUntil > now()) return 'busy';
     if (request.attempts >= MAX_REFRESH_ATTEMPTS) {
       tx.update(ref, { proposalRefresh: { scheduledAt, attempts: request.attempts, status: 'failed' } });
@@ -316,6 +320,7 @@ export async function runCandidateApplicationProposal({
   // Firestore can redeliver an event while the previous invocation is still
   // running. Retry until that invocation finishes or its lease expires.
   if (claim === 'busy') throw new Error('candidate_proposal_worker_busy');
+  if (claim === 'deferred') return { status: 'deferred', proposed: false, emailed: false };
   if (typeof claim !== 'number') return { status: claim, proposed: false, emailed: false };
   const attempt = claim;
 
@@ -362,11 +367,14 @@ export async function runCandidateApplicationProposal({
     const isAbortError = error === signal?.reason || error?.name === 'AbortError' || error?.name === 'TimeoutError';
     const budgetAborted = signal?.aborted === true && isAbortError;
     // A scheduler deadline is a deferral, not a failed profile attempt.
-    const status = budgetAborted || attempt < MAX_REFRESH_ATTEMPTS ? 'pending' : 'failed';
+    const status = budgetAborted ? 'deferred' : attempt < MAX_REFRESH_ATTEMPTS ? 'pending' : 'failed';
     const attempts = budgetAborted ? attempt - 1 : attempt;
     const released = await db.runTransaction(async tx => {
       if (!ownsLease((await tx.get(ref)).data())) return false;
-      tx.update(ref, { proposalRefresh: { scheduledAt, attempts, status } });
+      tx.update(ref, { proposalRefresh: {
+        scheduledAt, attempts, status,
+        ...(budgetAborted ? { retryAfter: now() + CANDIDATE_PROPOSAL_REFRESH_DEFERRED_RETRY_MS } : {}),
+      } });
       return true;
     });
     if (released && budgetAborted) return { status: 'deferred', proposed: false, emailed: false };

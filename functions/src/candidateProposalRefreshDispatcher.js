@@ -73,6 +73,16 @@ async function pendingProfiles(db, batchSize) {
     .get();
 }
 
+async function deferredProfiles(db, now, batchSize) {
+  return db.collection(PROFILE_COLLECTION)
+    .where('applicationImportAuthorization.version', '==', PROFILE_APPLICATION_IMPORT_VERSION)
+    .where('proposalRefresh.status', '==', 'deferred')
+    .where('proposalRefresh.retryAfter', '<=', readClock(now))
+    .orderBy('proposalRefresh.retryAfter', 'asc')
+    .limit(batchSize)
+    .get();
+}
+
 async function expiredWorkerProfiles(db, now, batchSize) {
   return db.collection(PROFILE_COLLECTION)
     .where('applicationImportAuthorization.version', '==', PROFILE_APPLICATION_IMPORT_VERSION)
@@ -83,14 +93,26 @@ async function expiredWorkerProfiles(db, now, batchSize) {
     .get();
 }
 
-function nextBatch(expired, pending, batchSize) {
+function nextBatch(expired, deferred, pending, batchSize) {
   const selected = [];
   const seen = new Set();
-  for (const snapshot of [...expired.docs, ...pending.docs]) {
-    if (seen.has(snapshot.id)) continue;
-    seen.add(snapshot.id);
-    selected.push(snapshot);
-    if (selected.length === batchSize) break;
+  const groups = [expired.docs, deferred.docs, pending.docs];
+  const offsets = groups.map(() => 0);
+  while (selected.length < batchSize) {
+    let advanced = false;
+    for (const [groupIndex, group] of groups.entries()) {
+      while (offsets[groupIndex] < group.length) {
+        const snapshot = group[offsets[groupIndex]];
+        offsets[groupIndex] += 1;
+        advanced = true;
+        if (seen.has(snapshot.id)) continue;
+        seen.add(snapshot.id);
+        selected.push(snapshot);
+        break;
+      }
+      if (selected.length === batchSize) break;
+    }
+    if (!advanced) break;
   }
   return selected;
 }
@@ -133,11 +155,12 @@ export async function dispatchCandidateProposalRefreshBatch({
   if (!lease) return { acquired: false, scanned: 0, processed: 0, failed: 0, stale: 0, deferred: 0 };
 
   try {
-    const [expired, pending] = await Promise.all([
+    const [expired, deferred, pending] = await Promise.all([
       expiredWorkerProfiles(db, clock, batchSize),
+      deferredProfiles(db, clock, batchSize),
       pendingProfiles(db, batchSize),
     ]);
-    const batch = nextBatch(expired, pending, batchSize);
+    const batch = nextBatch(expired, deferred, pending, batchSize);
     const stats = {
       acquired: true,
       scanned: batch.length,

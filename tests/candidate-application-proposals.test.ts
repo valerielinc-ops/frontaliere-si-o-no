@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { candidateApplicationFeedback, createCandidateProposalJobIndexSnapshot, declineCandidateApplicationProposal,
+import { CANDIDATE_PROPOSAL_REFRESH_DEFERRED_RETRY_MS, candidateApplicationFeedback,
+  createCandidateProposalJobIndexSnapshot, declineCandidateApplicationProposal,
   queueCandidateApplicationProposals, runCandidateApplicationProposal, selectCandidateApplicationProposal } from '../functions/src/candidateApplicationProposals.js';
 import { formatCandidateProposalReasons } from '../functions/src/candidateProposalReasons.js';
 import { PROFILE_APPLICATION_IMPORT_VERSION } from '../functions/src/candidateProfileApplicationImport.js';
@@ -312,11 +313,14 @@ it('defers a deadline abort without consuming the final profile attempt', async 
   await expect(runCandidateApplicationProposal({
     db, userId, scheduledAt: nowMs, select, fetchIndex: async () => [], signal: deadline.signal,
   })).resolves.toMatchObject({ status: 'deferred' });
-  expect(records.get(userId)).toMatchObject({ proposalRefresh: { attempts: 2, status: 'pending' } });
+  expect(records.get(userId)).toMatchObject({ proposalRefresh: {
+    attempts: 2, status: 'deferred', retryAfter: nowMs + CANDIDATE_PROPOSAL_REFRESH_DEFERRED_RETRY_MS,
+  } });
 
   await expect(runCandidateApplicationProposal({
     db, userId, scheduledAt: nowMs, select: async () => { throw new Error('provider_unavailable'); },
     fetchIndex: async () => [], signal: new AbortController().signal,
+    now: () => nowMs + CANDIDATE_PROPOSAL_REFRESH_DEFERRED_RETRY_MS,
   })).resolves.toMatchObject({ status: 'failed' });
   expect(records.get(userId)).toMatchObject({ proposalRefresh: { attempts: 3, status: 'failed' } });
 });

@@ -1,13 +1,16 @@
 import { expect, it, vi } from 'vitest';
 import { PROFILE_APPLICATION_IMPORT_VERSION } from '../functions/src/candidateProfileApplicationImport.js';
-import { queueCandidateApplicationProposals } from '../functions/src/candidateApplicationProposals.js';
+import {
+  CANDIDATE_PROPOSAL_REFRESH_DEFERRED_RETRY_MS,
+  queueCandidateApplicationProposals,
+  runCandidateApplicationProposal,
+} from '../functions/src/candidateApplicationProposals.js';
 import {
   CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE,
   CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK,
   CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY,
   dispatchCandidateProposalRefreshBatch,
 } from '../functions/src/candidateProposalRefreshDispatcher.js';
-import { runCandidateApplicationProposal } from '../functions/src/candidateApplicationProposals.js';
 
 const now = 1_800_000_000_000;
 
@@ -65,7 +68,7 @@ function cloneFirestoreValue(value: any): any {
   return value;
 }
 
-function proposalProfile(userId: string, status: 'pending' | 'working' | 'done' = 'pending', patch = {}) {
+function proposalProfile(userId: string, status: 'pending' | 'working' | 'deferred' | 'done' = 'pending', patch = {}) {
   return {
     userId,
     applicationImportAuthorization: { version: PROFILE_APPLICATION_IMPORT_VERSION, confirmedAt: now - 100 },
@@ -279,7 +282,7 @@ it('stops dequeuing after the shared batch deadline aborts and releases the glob
 });
 
 it('preserves completed first-wave profiles and gives only timed-out profiles a fresh scheduler window', async () => {
-  const userIds = ['owner-0', 'owner-1', 'owner-2', 'owner-3'];
+  const userIds = ['owner-0', 'owner-1', 'owner-2', 'owner-3', 'owner-4', 'owner-5'];
   const db = makeDb(Object.fromEntries(userIds.map(userId => [
     userId,
     proposalProfile(userId, 'pending', {
@@ -290,10 +293,12 @@ it('preserves completed first-wave profiles and gives only timed-out profiles a 
   ])));
   const firstDeadline = new AbortController();
   const nextDeadline = new AbortController();
+  const finalDeadline = new AbortController();
   let releaseSecondWave!: () => void;
   const secondWaveBlocked = new Promise<void>(resolve => { releaseSecondWave = resolve; });
   let secondWaveEntered = 0;
   let nextTick = false;
+  let clock = now;
   const observedSignals = new Map<string, AbortSignal[]>();
   const select = vi.fn(async ({ userId, signal }: { userId: string; signal: AbortSignal }) => {
     const signals = observedSignals.get(userId) || [];
@@ -309,7 +314,7 @@ it('preserves completed first-wave profiles and gives only timed-out profiles a 
   });
   const fetchIndex = vi.fn(async () => []);
   const dispatch = (signal: AbortSignal) => dispatchCandidateProposalRefreshBatch({
-    db, now, signal, select, fetchIndex, run: runCandidateApplicationProposal,
+    db, now: () => clock, signal, select, fetchIndex, run: runCandidateApplicationProposal,
   });
 
   const firstTick = dispatch(firstDeadline.signal);
@@ -326,20 +331,91 @@ it('preserves completed first-wave profiles and gives only timed-out profiles a 
   expect(db.read('user_cv_profiles', 'owner-0')?.proposalRefresh).toMatchObject({ status: 'done', attempts: 1 });
   expect(db.read('user_cv_profiles', 'owner-1')?.proposalRefresh).toMatchObject({ status: 'done', attempts: 1 });
   for (const userId of ['owner-2', 'owner-3']) {
-    expect(db.read('user_cv_profiles', userId)?.proposalRefresh).toMatchObject({ status: 'pending', attempts: 2 });
+    expect(db.read('user_cv_profiles', userId)?.proposalRefresh).toMatchObject({
+      status: 'deferred', attempts: 2, retryAfter: now + CANDIDATE_PROPOSAL_REFRESH_DEFERRED_RETRY_MS,
+    });
   }
+  expect(db.list('user_cv_profiles').filter(([, value]) => value.proposalRefresh.status === 'pending')).toHaveLength(2);
 
+  clock = now + 5 * 60_000;
   nextTick = true;
   await expect(dispatch(nextDeadline.signal)).resolves.toMatchObject({
     acquired: true, scanned: 2, processed: 2, deferred: 0, failed: 0,
     workersStarted: 2, peakWorkers: CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY,
   });
+  expect(db.read('user_cv_profiles', 'owner-4')?.proposalRefresh).toMatchObject({ status: 'done', attempts: 1 });
+  expect(db.read('user_cv_profiles', 'owner-5')?.proposalRefresh).toMatchObject({ status: 'done', attempts: 1 });
+
+  clock = now + CANDIDATE_PROPOSAL_REFRESH_DEFERRED_RETRY_MS;
+  await expect(dispatch(finalDeadline.signal)).resolves.toMatchObject({
+    acquired: true, scanned: 2, processed: 2, deferred: 0, failed: 0,
+    workersStarted: 2, peakWorkers: CANDIDATE_PROPOSAL_REFRESH_WORKER_CONCURRENCY,
+  });
   expect(select.mock.calls.map(([{ userId }]) => userId)).toEqual([
-    'owner-0', 'owner-1', 'owner-2', 'owner-3', 'owner-2', 'owner-3',
+    'owner-0', 'owner-1', 'owner-2', 'owner-3', 'owner-4', 'owner-5', 'owner-2', 'owner-3',
   ]);
   for (const userId of ['owner-2', 'owner-3']) {
-    expect(observedSignals.get(userId)).toEqual([firstDeadline.signal, nextDeadline.signal]);
+    expect(observedSignals.get(userId)).toEqual([firstDeadline.signal, finalDeadline.signal]);
     expect(db.read('user_cv_profiles', userId)?.proposalRefresh).toMatchObject({ status: 'done', attempts: 3 });
+  }
+});
+
+it('rotates pending peers ahead of repeatedly deferred profiles across scheduler ticks', async () => {
+  const userIds = ['heavy-a', 'heavy-b', 'peer-c', 'peer-d', 'peer-e', 'peer-f', 'peer-g', 'peer-h'];
+  const db = makeDb(Object.fromEntries(userIds.map(userId => [userId, proposalProfile(userId)])));
+  let clock = now;
+  let heavyEntered = 0;
+  let unblockHeavy!: () => void;
+  let heavyBlocked = new Promise<void>(resolve => { unblockHeavy = resolve; });
+  const select = vi.fn(async ({ userId, signal }: { userId: string; signal: AbortSignal }) => {
+    if (userId === 'heavy-a' || userId === 'heavy-b') {
+      heavyEntered += 1;
+      await heavyBlocked;
+      signal.throwIfAborted();
+    }
+    return { proposal: null, scan: null };
+  });
+  const fetchIndex = vi.fn(async () => []);
+  const dispatch = (signal: AbortSignal) => dispatchCandidateProposalRefreshBatch({
+    db, now: () => clock, signal, select, fetchIndex, run: runCandidateApplicationProposal,
+  });
+  const abortHeavyTick = async (signal: AbortController, expectedEntered: number) => {
+    const tick = dispatch(signal.signal);
+    try {
+      await vi.waitFor(() => expect(heavyEntered).toBe(expectedEntered), { timeout: 1_000 });
+      signal.abort();
+    } finally {
+      unblockHeavy();
+    }
+    await tick;
+  };
+
+  await abortHeavyTick(new AbortController(), 2);
+  for (const userId of ['heavy-a', 'heavy-b']) {
+    expect(db.read('user_cv_profiles', userId)?.proposalRefresh).toMatchObject({
+      status: 'deferred', attempts: 0, retryAfter: now + CANDIDATE_PROPOSAL_REFRESH_DEFERRED_RETRY_MS,
+    });
+  }
+
+  clock = now + 5 * 60_000;
+  await expect(dispatch(new AbortController().signal)).resolves.toMatchObject({ scanned: 4, processed: 4, deferred: 0 });
+  expect(select.mock.calls.slice(2).map(([{ userId }]) => userId)).toEqual(['peer-c', 'peer-d', 'peer-e', 'peer-f']);
+
+  clock = now + CANDIDATE_PROPOSAL_REFRESH_DEFERRED_RETRY_MS;
+  heavyBlocked = new Promise<void>(resolve => { unblockHeavy = resolve; });
+  await abortHeavyTick(new AbortController(), 4);
+  expect(select.mock.calls.slice(6).map(([{ userId }]) => userId)).toEqual(['heavy-a', 'peer-g', 'heavy-b']);
+  expect(db.read('user_cv_profiles', 'peer-g')?.proposalRefresh).toMatchObject({ status: 'done', attempts: 1 });
+  expect(db.read('user_cv_profiles', 'peer-h')?.proposalRefresh).toMatchObject({ status: 'pending', attempts: 0 });
+
+  clock = now + CANDIDATE_PROPOSAL_REFRESH_DEFERRED_RETRY_MS + 5 * 60_000;
+  await expect(dispatch(new AbortController().signal)).resolves.toMatchObject({ scanned: 1, processed: 1, deferred: 0 });
+  expect(select.mock.calls.slice(9).map(([{ userId }]) => userId)).toEqual(['peer-h']);
+  for (const userId of ['peer-c', 'peer-d', 'peer-e', 'peer-f', 'peer-g', 'peer-h']) {
+    expect(db.read('user_cv_profiles', userId)?.proposalRefresh).toMatchObject({ status: 'done', attempts: 1 });
+  }
+  for (const userId of ['heavy-a', 'heavy-b']) {
+    expect(db.read('user_cv_profiles', userId)?.proposalRefresh).toMatchObject({ status: 'deferred', attempts: 0 });
   }
 });
 
