@@ -3,7 +3,12 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { readPreviousTicinoSnapshots } from '../scripts/import-pharmacies-border.mjs';
+import {
+  readPreviousTicinoSnapshots,
+  reconcileTicinoDutyReferences,
+  TICINO_SECONDARY_SOURCE_URLS,
+} from '../scripts/import-pharmacies-border.mjs';
+import { slugifyPharmacy } from '../scripts/lib/pharmacy-border-parser.mjs';
 
 describe('Ticino previous snapshot merge', () => {
   it('keeps legacy identities while disambiguating a slug already owned by the complete snapshot', async () => {
@@ -36,5 +41,47 @@ describe('Ticino previous snapshot merge', () => {
     } finally {
       await rm(root, { recursive: true, force: true });
     }
+  });
+
+  it('allocates a supplemental collision slug before adding the new pharmacy record', () => {
+    const row = {
+      name: 'Farmacia Nuova',
+      city: 'Lugano',
+      postalCode: '6900',
+      address: 'Via Cantonale 10',
+      sourceUrl: TICINO_SECONDARY_SOURCE_URLS[0],
+    };
+    const baseSlug = slugifyPharmacy(`${row.name} ${row.city}`);
+    const catalogue = {
+      _sourceSecondary: [],
+      pharmacies: [{
+        id: 'existing-pharmacy-with-colliding-slug',
+        slug: baseSlug,
+        name: 'Farmacia Preesistente',
+        city: 'Lugano',
+        postalCode: '6901',
+        address: 'Via Diversa 1',
+      }],
+    };
+    const stagedDuties = {
+      duties: [{
+        id: 'duty-new-pharmacy',
+        pharmacyId: 'unresolved-duty-pharmacy',
+        sourceUrl: row.sourceUrl,
+        fetchedAt: '2026-12-01T00:00:00.000Z',
+        status: 'pending_review',
+        _sourceIdentity: { name: row.name, postalCode: row.postalCode, city: row.city },
+      }],
+      _regionalCatalogueRows: [row],
+    };
+
+    const result = reconcileTicinoDutyReferences(catalogue, stagedDuties);
+    const slugs = result.catalogue.pharmacies.map(({ slug }) => slug);
+
+    expect(result.catalogue.pharmacies).toHaveLength(2);
+    expect(slugs).toContain(baseSlug);
+    expect(slugs).toContain(`${baseSlug}-2`);
+    expect(new Set(slugs).size).toBe(2);
+    expect(result.duties.duties[0].pharmacyId).toBe(`ti-ofct-6900-${baseSlug}`);
   });
 });
