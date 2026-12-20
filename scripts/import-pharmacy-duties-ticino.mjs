@@ -10,6 +10,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { TICINO_DUTY_REGIONS } from './lib/pharmacy-duty-regions.mjs';
 import { buildLocarnesePharmacyDuties } from './lib/pharmacy-locarnese-parser.mjs';
+import { parsePharmacyListTable } from './lib/pharmacy-ticino-parser.mjs';
 import { buildPharmacyDuties } from './lib/pharmacy-ticino-duty-parser.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -168,6 +169,7 @@ async function main() {
   }
 
   const duties = [];
+  const regionalCatalogueRows = [];
   const errors = [];
   const warnings = [];
   const preservedRegions = [];
@@ -182,12 +184,16 @@ async function main() {
       if (html === null) html = await fetchHtml(region.url);
       const result = region.key === 'locarnese'
         ? buildLocarnesePharmacyDuties(html, region, attemptedAt, pharmacyData.pharmacies || [])
-        : buildPharmacyDuties(html, region, attemptedAt, pharmacyIds);
+        : buildPharmacyDuties(html, region, attemptedAt, pharmacyIds, { includeIdentity: true });
       assertCompleteDutyResult(result, region);
       if (result.unresolved?.length) {
         throw new Error(`${result.unresolved.length} Locarnese row(s) have no unique Ticino catalogue identity`);
       }
       if (result.duties.length === 0) throw new Error(result.warnings.join('; ') || 'zero duty intervals parsed');
+      if (region.key !== 'locarnese') {
+        const { rows } = parsePharmacyListTable(html);
+        regionalCatalogueRows.push(...rows.map((row) => ({ ...row, sourceUrl: region.url })));
+      }
       duties.push(...result.duties);
       successfulRegions.push(region.key);
       warnings.push(...result.warnings);
@@ -237,7 +243,7 @@ async function main() {
   });
   if (!dryRun) {
     await mkdir(dirname(OUTPUT_DATA_PATH), { recursive: true });
-    await writeFile(OUTPUT_DATA_PATH, `${JSON.stringify(dutyOutput, null, 2)}\n`, 'utf8');
+    await writeFile(OUTPUT_DATA_PATH, `${JSON.stringify({ ...dutyOutput, _regionalCatalogueRows: regionalCatalogueRows }, null, 2)}\n`, 'utf8');
     await writeFile(OUTPUT_STATUS_PATH, `${JSON.stringify(status, null, 2)}\n`, 'utf8');
   }
   console.log(`[import-pharmacy-duties-ticino] ${dryRun ? 'dry-run parsed' : 'staged'} ${duties.length} intervals from ${successfulRegions.length}/${TICINO_DUTY_REGIONS.length} regions`);

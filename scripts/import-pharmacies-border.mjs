@@ -57,6 +57,7 @@ import {
   normalizePharmacyRecordsForFallback,
   parseTicinoPdfText,
   rebuildUrlAliasesAfterSlugChange,
+  slugifyPharmacy,
   uniqueSlug,
 } from './lib/pharmacy-border-parser.mjs';
 import { OFCT_REGIONS, parsePharmacyListTable } from './lib/pharmacy-ticino-parser.mjs';
@@ -920,6 +921,73 @@ export function buildTicinoCatalogueSnapshot({
   };
 }
 
+function ofctIdentityKey({ name, postalCode, city }) {
+  const normalizedName = slugifyPharmacy(name);
+  const normalizedCity = slugifyPharmacy(city);
+  if (!normalizedName || !normalizedCity || !/^\d{4}$/.test(postalCode ?? '')) return null;
+  return [normalizedName, postalCode, normalizedCity].join('|');
+}
+
+function reconcileTicinoDutyReferences(catalogue, stagedDuties) {
+  const { _regionalCatalogueRows: regionalRows = [], ...snapshot } = stagedDuties;
+  const pharmacies = [...catalogue.pharmacies];
+  const usedSlugs = new Set(pharmacies.map(({ slug }) => slug));
+  const supplementalSources = new Set();
+  const duties = snapshot.duties.map(({ _sourceIdentity: identity, ...duty }) => {
+    const existing = pharmacies.find(({ id }) => id === duty.pharmacyId);
+    const key = identity ? ofctIdentityKey(identity) : null;
+    const matching = key ? pharmacies.filter((record) => ofctIdentityKey(record) === key) : [];
+    const conflictingId = existing && identity
+      && (existing.postalCode !== identity.postalCode || (matching.length === 1 && matching[0].id !== existing.id));
+    if (matching.length > 1 || conflictingId) {
+      throw new Error(`Ticino duty ${duty.id}: ambiguous catalogue identity`);
+    }
+
+    // Existing IDs also cover established aliases for renamed pharmacies.
+    let record = matching[0] || existing;
+    if (!record && key && TICINO_SECONDARY_SOURCE_URLS.includes(duty.sourceUrl)) {
+      const candidates = regionalRows.filter((row) => row.sourceUrl === duty.sourceUrl
+        && ofctIdentityKey(row) === key);
+      if (candidates.length === 1) {
+        const [row] = candidates;
+        const address = slugifyPharmacy(row.address);
+        const occupiedLocation = pharmacies.some((pharmacy) => pharmacy.postalCode === row.postalCode
+          && slugifyPharmacy(pharmacy.address) === address);
+        if (address && !occupiedLocation) {
+          [record] = buildTicinoCompleteRecords([row], { fetchedAt: duty.fetchedAt });
+          if (pharmacies.some(({ id }) => id === record.id)) {
+            throw new Error(`Ticino duty ${duty.id}: supplemental catalogue ID already belongs to another pharmacy`);
+          }
+          record.slug = uniqueSlug(record.slug, usedSlugs);
+          pharmacies.push(record);
+          supplementalSources.add(row.sourceUrl);
+        }
+      }
+    }
+    if (!record) {
+      throw new Error(`Ticino duty ${duty.id}: no unique catalogue identity for ${duty.pharmacyId}`);
+    }
+    return {
+      ...duty,
+      pharmacyId: record.id,
+      ...(identity && duty.status === 'pending_review' ? { status: 'verified', verifiedAt: duty.fetchedAt } : {}),
+    };
+  });
+
+  pharmacies.sort((a, b) => `${a.city} ${a.name}`.localeCompare(`${b.city} ${b.name}`, 'it'));
+  return {
+    catalogue: {
+      ...catalogue,
+      _pharmacyCount: pharmacies.length,
+      ...(supplementalSources.size ? {
+        _sourceSecondary: [...new Set([...(catalogue._sourceSecondary || []), ...supplementalSources])],
+      } : {}),
+      pharmacies,
+    },
+    duties: { ...snapshot, duties },
+  };
+}
+
 async function main() {
   const [italy, osm, ticinoInput, previous, previousAtomicCatalogue, previousItaly, stagedStatus, enrichmentSources, previousEnrichment, facebookDiscovery] = await Promise.all([
     readItalyInput(),
@@ -1011,6 +1079,7 @@ async function main() {
       secondarySourceUrls,
       secondaryWarnings,
     });
+    ({ catalogue: ticinoOutput, duties: dutiesSnapshot } = reconcileTicinoDutyReferences(ticinoOutput, dutiesSnapshot));
   }
   const ticinoPharmacies = ticinoOutput.pharmacies;
 
