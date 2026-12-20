@@ -27,6 +27,7 @@ import {
   NEW_JOBS_SITEMAP_PATH,
   mergeNewJobsSitemap,
 } from "./lib/new-jobs-sitemap.mjs";
+import { notifyFastNewJobs } from "./lib/new-jobs-search-notify.mjs";
 import { isAuthoritativeJobSitemapShardFilename } from "./lib/sitemap-shard.mjs";
 import {
   acquireShardWriterLeases,
@@ -1325,6 +1326,14 @@ export function newJobsSitemapBlocksForRun(receipt, liveIndexablePaths, baseUrl 
   return blocks;
 }
 
+/** URLs contributed by this batch, present after publish and absent before it. */
+export function newlyListedJobUrls(blocks, previousXml, liveLocs) {
+  const previousLocs = extractXmlLocs(previousXml);
+  return [...extractXmlLocs(blocks.join("\n"))].filter((url) =>
+    liveLocs.has(url) && !previousLocs.has(url),
+  );
+}
+
 /**
  * Second, independent publication of sitemap-new-jobs.xml. It runs AFTER the
  * detail pages, section shards and job sitemaps of the batch are verified live
@@ -1390,6 +1399,7 @@ async function publishNewJobsSitemap({
     console.log(
       `[jobs-fast] new-jobs sitemap published urls=${extractXmlLocs(merged).size} added=${blocks.length}`,
     );
+    await notifyFastNewJobs(newlyListedJobUrls(blocks, liveXml, liveLocs));
   } catch (error) {
     heartbeat.setChild(null);
     console.error(
