@@ -56,10 +56,15 @@ export function armWorkdayStepDispatchGuardInPage(button, {
   const labelsFor = control => {
     const labelledBy = String(control?.getAttribute?.('aria-labelledby') || '').split(/\s+/u)
       .filter(Boolean).map(id => document.getElementById(id)?.innerText || document.getElementById(id)?.textContent || '').filter(Boolean).join(' ');
+    const associatedLabels = control?.labels
+      ? [...control.labels].map(label => label?.innerText || label?.textContent || '').filter(Boolean).join(' ')
+      : '';
     return [...new Set([
       renderedText(control),
       control?.value,
       control?.getAttribute?.('aria-label'),
+      control?.getAttribute?.('alt'),
+      associatedLabels,
       control?.getAttribute?.('title'),
       labelledBy,
     ].map(compact).filter(Boolean))];
