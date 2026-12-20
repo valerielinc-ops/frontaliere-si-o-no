@@ -141,7 +141,7 @@ function isTargetRecord(row, target) {
  *
  * @returns {string[]} the added route keys
  */
-export function assertAdditiveRecovery(before, after, { allowed, heldKeys }) {
+export function assertAdditiveRecovery(before, after, { allowed, heldKeys, expired = null }) {
   if (before.length !== after.length) throw new Error(`record count changed: ${before.length} -> ${after.length}`);
   const added = [];
   const seen = new Set();
@@ -165,8 +165,9 @@ export function assertAdditiveRecovery(before, after, { allowed, heldKeys }) {
       const missing = slugs.find((slug) => !next.has(slug));
       if (missing !== undefined) throw new Error(`stored route removed on ${oldRow.slug}: ${locale}:${missing}`);
     }
-    const oldKeys = localeRouteKeys(oldRow);
-    const newKeys = localeRouteKeys(newRow);
+    const routeOptions = typeof expired === 'boolean' ? { expired } : {};
+    const oldKeys = localeRouteKeys(oldRow, routeOptions);
+    const newKeys = localeRouteKeys(newRow, routeOptions);
     for (const key of oldKeys) {
       if (!newKeys.has(key)) throw new Error(`route lost on ${oldRow.slug}: ${key}`);
     }
@@ -233,6 +234,9 @@ function addArchivedMasterRoute(record, routeKeys, cantons = {}) {
  * is not mutated; `heldKeys` (every route served today) is not mutated either.
  */
 export function recoverCrawlerRows(rows, targets, heldKeys) {
+  const routeStates = new Set(targets.map((target) => target.state === 'active' ? 'active' : 'expired'));
+  if (routeStates.size > 1) throw new Error('recovery targets mix active and expired route ownership');
+  const expired = routeStates.size === 0 ? null : routeStates.has('expired');
   const next = structuredClone(rows);
   const taken = new Set(heldKeys);
   const skipped = [];
@@ -259,7 +263,7 @@ export function recoverCrawlerRows(rows, targets, heldKeys) {
       addExpiredRoutes(record, wanted, { cantons: target.cantons, source: 'recover-backfill-lost-routes' });
       addArchivedMasterRoute(record, wanted, target.cantons);
     }
-    const served = localeRouteKeys(record);
+    const served = localeRouteKeys(record, { expired });
     for (const key of wanted) {
       if (served.has(key)) {
         allowed.add(key);
@@ -269,7 +273,7 @@ export function recoverCrawlerRows(rows, targets, heldKeys) {
       }
     }
   }
-  const added = assertAdditiveRecovery(rows, next, { allowed, heldKeys });
+  const added = assertAdditiveRecovery(rows, next, { allowed, heldKeys, expired });
   return { rows: next, added, skipped };
 }
 
@@ -384,7 +388,8 @@ export function collectHeldRoutes(rootDir, { manifest = { targets: [] } } = {}) 
     const disk = fs.existsSync(full) ? fs.readFileSync(full) : null;
     const clean = disk !== null && gitBlobId(disk) === oid;
     const rows = parseSliceRows(file, clean ? disk.toString('utf8') : git(['cat-file', 'blob', oid]));
-    for (const row of rows) for (const key of localeRouteKeys(row)) held.add(key);
+    const expired = file.startsWith('data/jobs/expired/by-crawler/');
+    for (const row of rows) for (const key of localeRouteKeys(row, { expired })) held.add(key);
     if (disk !== null && !clean) modified.set(file, { rows, disk: disk.toString('utf8') });
   }
   if (modified.size === 0) return held;

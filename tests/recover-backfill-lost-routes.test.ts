@@ -310,6 +310,7 @@ describe('committed ghost-to-active manifest', () => {
 
 describe('a target that only has an active record', () => {
   const live = (bucket: string[]) => record('cuoco-acme', OWNER, {
+    url: 'https://jobs.example.test/postings/1111',
     expiredAt: undefined,
     previousSlugsByLocale: { it: bucket },
     previousSlugCantonByLocale: undefined,
