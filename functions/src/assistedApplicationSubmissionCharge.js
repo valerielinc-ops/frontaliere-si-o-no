@@ -35,7 +35,7 @@ import { isUnconfirmedSubmission, submissionRefFor } from './assistedApplication
 import { sumUpChargeCheckoutReference } from './sumupCheckoutReference.js';
 import * as sumupCore from './sumupAssistedApplicationCore.js';
 
-import { expireUnpaidWithdrawalSend, markUnpaidWithdrawalDue, recordPaymentAfterUnpaidWithdrawal } from './assistedApplicationUnpaidWithdrawal.js';
+import { expireUnpaidWithdrawalSend, markUnpaidWithdrawalDue, coordinateUnpaidWithdrawalPayment } from './assistedApplicationUnpaidWithdrawal.js';
 
 export { PAY_LATER_DUNNING_DEADLINE_MS };
 
@@ -513,9 +513,7 @@ async function recordOutcome({ db, orderId, attempt, outcome, nowMs }) {
     const clearLease = { charge: { leaseUntil: 0 } };
 
     if (outcome.kind === 'succeeded') {
-      if (order.unpaidWithdrawal?.status === 'sent' && !order.unpaidWithdrawal.paymentAfterWithdrawalAt) {
-        recordPaymentAfterUnpaidWithdrawal(transaction, orderRef, nowMs);
-      }
+      coordinateUnpaidWithdrawalPayment(transaction, orderRef, order, nowMs);
       // The money moved. If the order is no longer `authorized` (the 2.99 € checkout was paid meanwhile) the
       // order is left as it is and the double payment is flagged for the owner instead.
       if (order.paymentStatus !== 'authorized') {
@@ -910,7 +908,7 @@ export async function runSubmissionChargeCycle({ db, sumup = defaultSumUpClient,
     while (page.length) {
       expired.push(...page.filter(doc => {
         const order = doc.data();
-        return order.unpaidWithdrawal?.status === 'sending' || (!order.unpaidWithdrawal && hasUnpaidSubmissionDecline(order));
+        return ['claimed', 'sending'].includes(order.unpaidWithdrawal?.status) || (!order.unpaidWithdrawal && hasUnpaidSubmissionDecline(order));
       }));
       if (page.length < CYCLE_READ_LIMIT || expired.length >= CYCLE_READ_LIMIT) break;
       page = await read(deadlines.startAfter(page.at(-1)));
@@ -933,7 +931,7 @@ export async function runSubmissionChargeCycle({ db, sumup = defaultSumUpClient,
     if (clock() - startedAt > budgetMs || summary.attempted >= maxCharges) break;
     try {
       const order = doc.data() || {};
-      if (order.unpaidWithdrawal?.status === 'sending') {
+      if (['claimed', 'sending'].includes(order.unpaidWithdrawal?.status)) {
         await expireUnpaidWithdrawalSend({ db, orderId: doc.id, nowMs });
         continue;
       }

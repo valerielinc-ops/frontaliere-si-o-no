@@ -40,6 +40,15 @@ function fixture({ messageId = originalId, email = true, deadlineAt = nowMs, pay
     : Promise.resolve() };
 }
 
+function payCheckout(db: ReturnType<typeof createMemoryFirestore>['db']) {
+  return handleAssistedApplicationWebhookEvent({
+    type: 'checkout.session.completed', data: { object: {
+      id: 'checkout-test', payment_status: 'paid', amount_total: 599, currency: 'eur',
+      metadata: { product: 'assisted_application', paymentProvider: 'sumup', orderId },
+    } },
+  }, { db: () => db, ts: nowMs });
+}
+
 describe('unpaid application withdrawal', () => {
   it.each(['it', 'de', 'fr', 'en'])('uses fixed employer copy in %s', language => {
     const text = employerWithdrawalText({ language, role: 'Commis de cuisine', sentDate: '15/12', name: 'Ada Example' });
@@ -105,28 +114,42 @@ describe('unpaid application withdrawal', () => {
     expect(sendCascade).toHaveBeenCalledTimes(paid ? 0 : 1);
   });
 
-  it.each([
-    { paymentStatus: 'paid' },
-    { paidAt: nowMs, checkoutSessionStatus: 'completed' },
-  ])('cancels a claimed withdrawal when payment is recorded before sending (%j)', async payment => {
+  it.each(['claimed', 'intent', 'final_read'])('coordinates payment at %s with the withdrawal', async phase => {
     const { db, ref, setup } = fixture();
     await setup();
     await markUnpaidWithdrawalDue({ db, orderId, nowMs });
     const runTransaction = db.runTransaction.bind(db);
+    let paid = false;
     db.runTransaction = async (callback: Parameters<typeof runTransaction>[0]) => {
       const result = await runTransaction(callback);
-      if (result?.status === 'sending') await ref.set(payment, { merge: true });
+      if (!paid && (phase === 'claimed' ? result?.status === 'claimed'
+        : phase === 'intent' ? Boolean(result?.sendIntentId) : result === null)) {
+        paid = true;
+        await payCheckout(db);
+      }
       return result;
     };
-    const sendCascade = vi.fn();
+    const sendCascade = vi.fn(async () => ({ sent: [{}], failed: [] }));
+    const sends = phase === 'final_read';
     expect(await actOnUnpaidWithdrawal({ db, orderId, actor, nowMs, sendCascade, action: 'email' }))
-      .toEqual({ status: 'paid_before_withdrawal' });
-    expect(sendCascade).not.toHaveBeenCalled();
-    expect((await ref.get()).data()).toMatchObject({
-      submissionStatus: 'submitted',
-      unpaidWithdrawal: { status: 'paid_before_withdrawal' },
-      submissionCharge: { dunning: { closedAt: nowMs, closeReason: 'payment_confirmed' } },
+      .toEqual({ status: sends ? 'sent' : 'paid_before_withdrawal' });
+    expect(paid).toBe(true);
+    expect(sendCascade).toHaveBeenCalledTimes(sends ? 1 : 0);
+    const order = (await ref.get()).data();
+    expect(order).toMatchObject({
+      paymentStatus: 'paid', submissionStatus: sends ? 'withdrawn' : 'submitted',
+      unpaidWithdrawal: { status: sends ? 'sent' : 'paid_before_withdrawal' },
     });
+    const event = (await ref.collection('events').doc('payment-after-withdrawal-intent').get()).data();
+    if (phase === 'claimed') {
+      expect(order.unpaidWithdrawal.sendIntentId).toBeUndefined();
+      expect(order.submissionCharge.dunning.closeReason).toBe('checkout_payment');
+      expect(event).toBeUndefined();
+    } else {
+      expect(order.unpaidWithdrawal.paidAfterIntentAt).toEqual(expect.any(Number));
+      expect(event?.eventType).toBe('payment_after_withdrawal_intent');
+    }
+    expect(order.refundStatus).toBeUndefined();
   });
 
   async function ambiguousWithdrawal() {
@@ -167,7 +190,7 @@ describe('unpaid application withdrawal', () => {
 
   it('records a verified send on a paid order for the owner without withdrawing it', async () => {
     const { ref, args, sendCascade } = await ambiguousWithdrawal();
-    await ref.set({ paymentStatus: 'paid' }, { merge: true });
+    await payCheckout(args.db);
     const verifiedAt = nowMs + 1;
     const action = { ...args, action: 'confirm_sent', nowMs: verifiedAt };
     await actOnUnpaidWithdrawal(action);
@@ -222,12 +245,8 @@ describe('unpaid application withdrawal', () => {
       expect(mail.text).toContain('Alpenblick Hotels');
       expect(mail.text).toContain('Commis de cuisine');
     }
-    const event = { type: 'checkout.session.completed', data: { object: {
-      id: 'checkout-test', payment_status: 'paid', amount_total: 599, currency: 'eur',
-      metadata: { product: 'assisted_application', paymentProvider: 'sumup', orderId },
-    } } };
-    await handleAssistedApplicationWebhookEvent(event, { db: () => db });
-    await handleAssistedApplicationWebhookEvent(event, { db: () => db });
+    await payCheckout(db);
+    await payCheckout(db);
     expect((await ref.get()).data()).toMatchObject({
       paymentStatus: 'paid', submissionStatus: 'withdrawn',
       unpaidWithdrawal: { status: 'sent', paymentAfterWithdrawalAt: expect.any(Number) },

@@ -1,4 +1,4 @@
-import { recordPaymentAfterUnpaidWithdrawal } from './assistedApplicationUnpaidWithdrawal.js';
+import { coordinateUnpaidWithdrawalPayment } from './assistedApplicationUnpaidWithdrawal.js';
 import { resolveCandidateProposalCheckout } from './candidateApplicationProposals.js';
 /**
  * One-off payment checkout for the assisted-application funnel (#6405).
@@ -1241,9 +1241,9 @@ export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, t
           ? { dunning: { closedAt: Date.now(), closeReason: 'checkout_payment' } } : {}),
       } } : {}),
     };
-    if (paymentStatus === 'paid' && currentOrder?.unpaidWithdrawal?.status === 'sent') {
-      delete update.submissionCharge;
-      recordPaymentAfterUnpaidWithdrawal(transaction, orderRef, Date.now());
+    if (!notPaid) {
+      if (currentOrder?.unpaidWithdrawal?.status === 'sent') delete update.submissionCharge;
+      coordinateUnpaidWithdrawalPayment(transaction, orderRef, currentOrder, Date.now());
     }
     transaction.set(orderRef, update, { merge: true });
   });
