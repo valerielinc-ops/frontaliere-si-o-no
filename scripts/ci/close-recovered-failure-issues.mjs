@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
+import { RECOVERED_WORKFLOW_FAILURE_ISSUE_TITLE_RE } from '../lib/github-actions-failure-title-contract.mjs';
 /**
  * close-recovered-failure-issues.mjs — zero-Claude reconciler.
  *
@@ -176,7 +177,7 @@ const DRY_RUN = process.argv.includes('--dry-run');
 // issues; new timeout reports resolve the name through the stable workflow id. For
 // `Crawler` prefixes (post-consolidation), group 2 is instead the literal `Run <slug>`
 // background-step identifier — see the module docstring above.
-export const TITLE_RE = /^(?:Workflow|Crawler|CI) Failure: (.+)$/;
+export const TITLE_RE = RECOVERED_WORKFLOW_FAILURE_ISSUE_TITLE_RE;
 export const CRAWLER_STEP_RE = /^Run (.+)$/;
 // Kept local because this reconciler is an identical corpus-loop twin with a
 // deliberately bounded import graph.
