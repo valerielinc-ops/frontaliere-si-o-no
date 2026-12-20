@@ -43,6 +43,11 @@ export const RELEASES: Release[] = [
     titleKey: 'whatsNew.v31030.title',
     items: [
       {
+        type: 'improvement',
+        titleKey: 'whatsNew.v31030.similarJobs.title',
+        descKey: 'whatsNew.v31030.similarJobs.desc',
+      },
+      {
         type: 'feature',
         titleKey: 'whatsNew.v31030.spontaneous.title',
         descKey: 'whatsNew.v31030.spontaneous.desc',
