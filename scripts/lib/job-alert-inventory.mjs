@@ -10,8 +10,10 @@
 // stato 5,7 GiB e ha richiesto `--max-old-space-size=8192`.
 //
 // COSA FA QUESTO MODULO.
-//  1. Costruisce `locationIndex` e `cityToCanton` mentre scorre le righe, tenendo
-//     di ognuna solo `{geo, company}`: le righe intere non servono a questo.
+//  1. Costruisce `locationIndex` storico mentre scorre le righe, tenendo di
+//     ognuna solo `{geo, company}`. `cityToCanton` usa invece solo offerte
+//     ammesse all'inventario corrente: una riga scaduta non deve instradare la
+//     preferenza geografica del subscriber.
 //  2. Tiene per il matching una proiezione delle sole righe con un timestamp
 //     d'inventario valido (le altre sono in quarantena, come prima), senza i campi
 //     che il percorso del sender non legge mai (vedi INVENTORY_DROPPED_FIELDS), e
@@ -118,13 +120,6 @@ export function buildAlertInventory(jobs, {
         if (key) locationIndex.set(String(key).toLowerCase(), meta);
       }
     }
-    const canton = String(j.canton || '').toLowerCase();
-    if (canton) {
-      for (const city of [j.location, j.addressLocality]) {
-        const c = String(city || '').toLowerCase().trim();
-        if (c && !cityToCanton.has(c)) cityToCanton.set(c, canton);
-      }
-    }
   }
 
   for (const j of liveOffers) {
@@ -142,6 +137,13 @@ export function buildAlertInventory(jobs, {
     // quarantined from matching rather than widening the pool to all history.
     if (inventoryAt > 0 && inventoryAt <= nowMs) {
       inventory.push(lean ? projectJobForAlerts(j) : j);
+      const canton = String(j.canton || '').toLowerCase();
+      if (canton) {
+        for (const city of [j.location, j.addressLocality]) {
+          const c = String(city || '').toLowerCase().trim();
+          if (c && !cityToCanton.has(c)) cityToCanton.set(c, canton);
+        }
+      }
       if (inventoryAt >= cutoff) {
         recentCount += 1;
         if (isFresh(j)) freshCount += 1;

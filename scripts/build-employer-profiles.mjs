@@ -127,6 +127,8 @@ function buildTrendMap(hist) {
 
 function build() {
   let rawJobs = loadJobs();
+  // This is the raw input-corpus size. Per-profile `activeJobs` counts are
+  // derived later from the live, stable-ID-deduplicated inventory.
   const sourceJobCount = rawJobs.length;
   const jobs = selectEmployerProfileInventory(rawJobs, resolveJobCanton);
   rawJobs = null;
@@ -194,7 +196,7 @@ function main() {
   if (argv.includes('--stats')) {
     console.log(
       `[employer-profiles] ${meta.aboveFloorCount} above-floor (>=${meta.floor}) profiles, ` +
-        `${meta.belowFloorCount} below-floor bridges, from ${meta.sourceJobs} active jobs.`,
+        `${meta.belowFloorCount} below-floor bridges, from ${meta.sourceJobs} source rows before live inventory filtering/deduplication.`,
     );
     return;
   }
@@ -222,7 +224,7 @@ function main() {
   console.log(
     `[employer-profiles] wrote ${path.relative(ROOT, OUT_PATH)} — ` +
       `${meta.aboveFloorCount} profiles + ${meta.belowFloorCount} bridges ` +
-      `(floor ${meta.floor}, ${meta.sourceJobs} active jobs).`,
+      `(floor ${meta.floor}, ${meta.sourceJobs} source rows before live inventory filtering/deduplication).`,
   );
 }
 

@@ -176,12 +176,50 @@ describe('inventario snello contro la vecchia loadJobs()', () => {
     expect(lean.freshCount).toBeGreaterThan(0);
   });
 
-  it('stesso indice geografico e stesso cityToCanton', () => {
+  it('mantiene l indice slug storico e risolve cityToCanton dagli annunci live', () => {
     expect([...lean.locationIndex.entries()]).toEqual([...legacy.locationIndex.entries()]);
-    expect([...lean.cityToCanton.entries()]).toEqual([...legacy.cityToCanton.entries()]);
     expect(lean.cityToCanton.get('lugano')).toBe('ti');
+    expect(lean.cityToCanton.get('zürich')).toBe('zh');
     // L'indice tiene {geo, company}, mai la riga intera.
     for (const meta of lean.locationIndex.values()) expect(Object.keys(meta).sort()).toEqual(['company', 'geo']);
+  });
+
+  it('does not let an expired-only city seed a canton ahead of live alert offers', () => {
+    const expiredCityRow = row(1003, {
+      id: 'expired-city-seed',
+      location: 'Shared City',
+      addressLocality: 'Shared City',
+      canton: 'ZH',
+      expired: true,
+    });
+    const expiredOnlyCityRow = row(1004, {
+      id: 'expired-only-city',
+      location: 'Historical City',
+      addressLocality: 'Historical City',
+      canton: 'FR',
+      expiredAt: iso(-DAY),
+    });
+    const liveCityRow = row(1005, {
+      id: 'live-city-offer',
+      location: 'Shared City',
+      addressLocality: 'Shared City',
+      canton: 'TI',
+    });
+
+    const loaded = buildAlertInventory([expiredCityRow, expiredOnlyCityRow, liveCityRow], {
+      nowMs: NOW,
+      windowMs: MATCH_WINDOW_MS,
+      cityCantonFloor: {},
+      lean: false,
+    });
+
+    expect(loaded.inventory).toEqual([
+      expect.objectContaining({ id: 'live-city-offer' }),
+    ]);
+    expect(loaded.cityToCanton.get('shared city')).toBe('ti');
+    expect(loaded.cityToCanton.has('historical city')).toBe(false);
+    // Historic slug lookups remain available to the liveness prefetcher.
+    expect(loaded.locationIndex.has(expiredCityRow.slug.toLowerCase())).toBe(true);
   });
 
   it('con lean=false restituisce le righe originali', () => {
