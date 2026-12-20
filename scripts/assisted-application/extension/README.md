@@ -52,10 +52,20 @@ ricaricare la pagina.
 Se l'annuncio apre il modulo in una nuova scheda (Coop: «Jetzt bewerben» porta
 a SAP SuccessFactors), l'estensione segue quella scheda e continua lì; ignora
 «Später bewerben», che salva l'annuncio e non avvia la candidatura. Sui portali
-con account (SuccessFactors) la password non la scrive l'estensione: se il
-robot ha già creato l'account sull'alias, in coda, sotto «Account sui
-portali», **Mostra password** te la dà; altrimenti registralo tu sull'alias
-dell'ordine, l'estensione compila gli altri campi. Sul modulo SuccessFactors apre i menu
+con account (SuccessFactors: Hirslanden, Coop) l'estensione gestisce anche la
+registrazione: sulla pagina «crea account» scrive l'email dell'alias e una
+password generata e conservata cifrata dalla coda (come per il robot: non la
+vedi e non serve), poi evidenzia il pulsante. **Il CAPTCHA e il clic su «Crea
+account» sono tuoi.** Subito dopo l'estensione aspetta la mail del portale
+sull'alias dell'ordine e, a seconda del portale, apre da sola il link di
+verifica in una nuova scheda oppure scrive il codice monouso e preme il
+pulsante di conferma; sulla pagina successiva l'account risulta verificato
+(sotto «Account sui portali» in coda). Serve la scheda admin della coda aperta
+(è lei che custodisce account e password). Se l'alias ha già un account sul
+portale con password sconosciuta, l'estensione lo dice: usa «Password
+dimenticata» sul portale. Se la mail non arriva entro 6 minuti lo segnala. Con
+un account già verificato fa un solo tentativo di accesso (mai ripetuto con una
+password sbagliata). Sul modulo SuccessFactors apre i menu
 «Bitte auswählen» e sceglie l'opzione quando è caricata, e scrive la data di
 nascita nel suo campo calendario; le sezioni chiuse («Alle Abschnitte
 einblenden») e il CV («Lebenslauf hochladen») restano a te.
