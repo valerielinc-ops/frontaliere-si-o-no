@@ -34,6 +34,7 @@ export function armWorkdayStepDispatchGuardInPage(button, {
   submitPattern = '',
   submitFlags = 'i',
   allowNonTargetChoiceClicks = false,
+  allowImplicitHandoff = false,
 } = {}) {
   const document = button?.ownerDocument;
   const view = document?.defaultView;
@@ -185,6 +186,8 @@ export function armWorkdayStepDispatchGuardInPage(button, {
     submitPrototype: null, originalSubmitDescriptor: null, guardedSubmit: null,
     bindingMatches: liveBindingMatches,
     clickBindingMatches: false,
+    implicitBindingMatches: false,
+    allowImplicitHandoff,
     submitBindingMatches: false,
   };
   const acknowledgeDispatch = view[acknowledgementBindingName];
@@ -235,6 +238,7 @@ export function armWorkdayStepDispatchGuardInPage(button, {
         acknowledgement.catch(() => {});
         state.status = 'dispatched';
         state.dispatchCount = 1;
+        state.implicitBindingMatches = allowImplicitHandoff === true;
       } else if (state.status !== 'dispatched' || state.dispatchCount !== 1) {
         block(event, 'dispatch_binding_changed');
         return;
@@ -624,7 +628,8 @@ export function armWorkdayWidgetDispatchGuardInPage(button, {
       const nextClick = candidate.status === 'dispatched' && candidate.dispatchCount === 1;
       // Implicit Enter can dispatch submit before the browser emits a button
       // click. The independently armed Next listener verifies this submitter.
-      const implicitNext = candidate.status === 'armed' && candidate.dispatchCount === 0;
+      const implicitNext = candidate.allowImplicitHandoff === true
+        && candidate.status === 'armed' && candidate.dispatchCount === 0;
       if (!nextClick && !implicitNext) continue;
       return { kind: 'next', token: handoffToken, state: candidate };
     }
@@ -682,7 +687,8 @@ export function armWorkdayWidgetDispatchGuardInPage(button, {
           step?.mode === 'step' && step.ownerForm === ownerForm
           && step.status === 'dispatched' && step.dispatchCount === 1
           && step.submitCount === 1 && step.rawSubmitCount === 0
-          && step.clickBindingMatches === true && step.submitBindingMatches === true
+          && (step.clickBindingMatches === true || step.implicitBindingMatches === true)
+          && step.submitBindingMatches === true
           && step.bindingMatches?.() === true && state.allowedHandoffSubmits.has(`next:${nextToken}`)
           && !consumedNextUnloads.has(nextToken));
         if (verifiedNext) {
@@ -1005,7 +1011,7 @@ export function armWorkdayImplicitSubmitBlockerInPage(form, {
  * @returns {{status: 'missing', completionSignal?: false} | {
  *   status: 'armed' | 'blocked' | 'dispatched', reason: string,
  *   dispatchCount: number, submitCount: number, rawSubmitCount: number,
- *   clickBindingMatches: boolean, submitBindingMatches: boolean,
+ *   clickBindingMatches: boolean, implicitBindingMatches: boolean, submitBindingMatches: boolean,
  *   buttonId: string, formId: string, formInstance: string, leaseActive: boolean,
  *   bindingMatches?: boolean, completionSignal?: boolean
  * }}
@@ -1019,6 +1025,7 @@ export function readWorkdayStepDispatchGuardInPage(token, targetWindow = globalT
     submitCount: Number(state.submitCount) || 0,
     rawSubmitCount: Number(state.rawSubmitCount) || 0,
     clickBindingMatches: state.clickBindingMatches === true,
+    implicitBindingMatches: state.implicitBindingMatches === true,
     submitBindingMatches: state.submitBindingMatches === true,
     buttonId: String(state.button?.getAttribute?.('data-aa-id') || ''),
     formId: String(state.ownerForm?.getAttribute?.('data-aa-id') || ''),

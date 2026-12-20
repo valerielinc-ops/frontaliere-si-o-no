@@ -4252,22 +4252,23 @@ async function awaitWorkdayStepDispatchAcknowledgement(promise, timeoutMs = 6_00
   }
 }
 
-function matchesVerifiedWorkdayStepSubmit(receipt, pending, buttonId) {
+function matchesVerifiedWorkdayStepSubmit(receipt, pending, buttonId, allowImplicitHandoff) {
   return receipt?.status === 'dispatched' && receipt?.bindingMatches === true
     && receipt?.dispatchCount === 1 && receipt?.submitCount === 1 && receipt?.rawSubmitCount === 0
-    && receipt?.clickBindingMatches === true && receipt?.submitBindingMatches === true
+    && (receipt?.clickBindingMatches === true
+      || allowImplicitHandoff && receipt?.implicitBindingMatches === true)
+    && receipt?.submitBindingMatches === true
     && receipt?.buttonId === buttonId && receipt?.formId === pending.formId
     && receipt?.formInstance === pending.formInstance;
 }
 
-async function awaitWorkdayStepSubmitReceipt(frame, token, widgetLease, matchesReceipt, timeoutMs = 6_000) {
+async function awaitWorkdayStepSubmitReceipt(frame, token, widgetLease, timeoutMs = 6_000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() <= deadline) {
     if (widgetLease?.navigationAuthorizationConsumed?.(token) === true) return true;
     const receipt = await frame.evaluate(readWorkdayStepDispatchGuardInPage, token)
       .catch(() => ({ status: 'missing' }));
     if (receipt?.status === 'blocked') return false;
-    if (matchesReceipt(receipt)) return true;
     await new Promise(resolve => setTimeout(resolve, 25));
   }
   return widgetLease?.navigationAuthorizationConsumed?.(token) === true;
@@ -4297,7 +4298,7 @@ async function awaitWorkdayFinalSubmitReceipt(frame, token, widgetLease, expecte
 }
 
 /** Dispatch a Workday Next only while the exact snapshot node still proves that intent. */
-async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, continuity } = {}, { dispatch = null, allowNoDispatch = false, widgetLease = null } = {}) {
+async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, continuity } = {}, { dispatch = null, allowNoDispatch = false, allowImplicitHandoff = false, widgetLease = null } = {}) {
   const frameNumber = button?.frame;
   const currentUrl = typeof page?.url === 'function' ? page.url() : '';
   const expectedUrl = String(button?.pageUrl || '');
@@ -4421,6 +4422,7 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
       submitPattern: SUBMIT_RE.source,
       submitFlags: SUBMIT_RE.flags,
       allowNonTargetChoiceClicks: allowNoDispatch,
+      allowImplicitHandoff,
     }).catch(() => null);
     if (!armedResult?.ok) throw unresolvedPreDispatchControlClick();
     try {
@@ -4447,7 +4449,7 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
               && pending.buttonId === id && pending.documentInstance === String(button.documentInstance)
               && pending.controlInstance === String(button.controlInstance)
               && pending.formId === String(button.formId) && pending.formInstance === String(button.formInstance)
-              && matchesVerifiedWorkdayStepSubmit(receipt, pending, id);
+              && matchesVerifiedWorkdayStepSubmit(receipt, pending, id, allowImplicitHandoff);
           },
         })) throw unresolvedPreDispatchControlClick();
     }
@@ -4470,12 +4472,7 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
       throw unresolvedPreDispatchControlClick();
     }
     if (widgetLease) {
-      const submitted = await awaitWorkdayStepSubmitReceipt(
-        frame,
-        token,
-        widgetLease,
-        receipt => matchesVerifiedWorkdayStepSubmit(receipt, pending, id),
-      );
+      const submitted = await awaitWorkdayStepSubmitReceipt(frame, token, widgetLease);
       if (!submitted) throw unresolvedPreDispatchControlClick();
     }
     // The old frame's guard disappears on a document replacement. In that
@@ -17251,6 +17248,7 @@ export async function submitViaPortal(ctx) {
               }, {
                 ...(action.action === 'press' ? { dispatch: () => locator?.press('Enter', { timeout: 6_000 }) } : {}),
                 widgetLease,
+                allowImplicitHandoff: action.action === 'press',
               });
               return { allow: true, handled: true, navigation: true };
             } catch {
@@ -17295,6 +17293,7 @@ export async function submitViaPortal(ctx) {
                 }, {
                   dispatch: () => locator.press('Enter', { timeout: 6_000 }),
                   allowNoDispatch: true,
+                  allowImplicitHandoff: true,
                   widgetLease: workdayWidgetLeases.get(targetPage) || null,
                 });
                 return { allow: true, handled: true };
