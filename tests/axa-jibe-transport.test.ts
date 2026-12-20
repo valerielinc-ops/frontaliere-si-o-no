@@ -8,9 +8,37 @@ const LISTINGS = {
   jobs: [{ data: { req_id: '123', title: 'Advisor', country_code: 'CH', city: 'BERN' } }],
 };
 
+function directResponse(data: unknown = LISTINGS, {
+  url = LISTING_URL,
+  status = 200,
+  contentType = 'application/json; charset=utf-8',
+} = {}) {
+  return {
+    data,
+    response: {
+      status,
+      url,
+      headers: { get: (name: string) => (name.toLowerCase() === 'content-type' ? contentType : null) },
+    },
+  };
+}
+
 describe('AXA Jibe listing JSON transport', () => {
+  it('rejects a relay call outside the exact Swiss listing URL contract', async () => {
+    const direct = vi.fn();
+    const relay = vi.fn();
+
+    await expect(fetchAxaJibeListingJson(
+      'https://careers.axa.com/api/jobs?country=Switzerland&page=21&limit=100',
+      { fetchJsonImpl: direct as any, relayImpl: relay as any },
+    )).rejects.toThrow('AXA Jibe relay accepts only the Swiss listing endpoint');
+
+    expect(direct).not.toHaveBeenCalled();
+    expect(relay).not.toHaveBeenCalled();
+  });
+
   it('uses the direct JSON transport when AXA answers normally', async () => {
-    const direct = vi.fn(async () => LISTINGS);
+    const direct = vi.fn(async () => directResponse());
     const relay = vi.fn();
 
     await expect(fetchAxaJibeListingJson(LISTING_URL, {
@@ -20,7 +48,9 @@ describe('AXA Jibe listing JSON transport', () => {
 
     expect(direct).toHaveBeenCalledWith(LISTING_URL, {
       timeoutMs: 20_000,
+      method: 'GET',
       headers: { Accept: 'application/json' },
+      returnResponse: true,
     });
     expect(relay).not.toHaveBeenCalled();
   });
@@ -78,6 +108,50 @@ describe('AXA Jibe listing JSON transport', () => {
     expect(noRelay).not.toHaveBeenCalled();
   });
 
+  it('relays an exact-endpoint HTTP 200 HTML WAF challenge and parses upstream JSON', async () => {
+    const challenge = Object.assign(new Error('Invalid JSON from AXA'), {
+      status: 200,
+      cause: new SyntaxError('Unexpected token'),
+      response: {
+        status: 200,
+        url: LISTING_URL,
+        headers: { get: () => 'text/html; charset=utf-8' },
+      },
+      responseBody: '<html><title>Just a moment...</title></html>',
+    });
+    const direct = vi.fn(async () => { throw challenge; });
+    const relay = vi.fn(async () => ({ status: 200, text: JSON.stringify(LISTINGS), upstream: true }));
+
+    await expect(fetchAxaJibeListingJson(LISTING_URL, {
+      fetchJsonImpl: direct as any,
+      relayImpl: relay as any,
+    })).resolves.toEqual(LISTINGS);
+
+    expect(relay).toHaveBeenCalledTimes(1);
+    expect(relay).toHaveBeenCalledWith(LISTING_URL, expect.objectContaining({ method: 'GET' }));
+  });
+
+  it('relays only a marker-confirmed challenge from the exact Swiss listing URL', async () => {
+    const challenge = Object.assign(new Error('Invalid JSON from AXA'), {
+      status: 200,
+      cause: new SyntaxError('Unexpected token'),
+      response: {
+        status: 200,
+        url: 'https://careers.axa.com/api/jobs?country=Switzerland&page=21&limit=100',
+        headers: { get: () => 'text/html' },
+      },
+      responseBody: '<html><title>Just a moment...</title></html>',
+    });
+    const direct = vi.fn(async () => { throw challenge; });
+    const relay = vi.fn();
+
+    await expect(fetchAxaJibeListingJson(LISTING_URL, {
+      fetchJsonImpl: direct as any,
+      relayImpl: relay as any,
+    })).rejects.toBe(challenge);
+    expect(relay).not.toHaveBeenCalled();
+  });
+
   it('preserves the direct error for relay infrastructure failures and surfaces marked source failures', async () => {
     const directError = new TypeError('fetch failed');
     const direct = vi.fn(async () => { throw directError; });
@@ -102,8 +176,15 @@ describe('AXA Jibe listing JSON transport', () => {
 
   it('fails closed on invalid JSON rather than retrying through another egress', async () => {
     const invalidJson = Object.assign(new Error('Invalid JSON from AXA'), {
+      status: 200,
       retryable: true,
       cause: new SyntaxError('Unexpected token'),
+      response: {
+        status: 200,
+        url: LISTING_URL,
+        headers: { get: () => 'application/json' },
+      },
+      responseBody: '{invalid json}',
     });
     const relay = vi.fn();
     await expect(fetchAxaJibeListingJson(LISTING_URL, {

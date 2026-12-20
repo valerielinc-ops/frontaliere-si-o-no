@@ -1,6 +1,53 @@
 import { fetchJson } from './crawler-template.mjs';
 import { fetchSourceViaRelay } from './source-relay-fetch.mjs';
 import { isConnectionLevelFetchError, WAF_IP_BLOCK_STATUS } from './transient-fetch.mjs';
+import { looksLikeAntiBotChallenge } from './jina-proxy.mjs';
+
+function isExactAxaJibeListingUrl(rawUrl) {
+  let target;
+  try {
+    target = new URL(rawUrl);
+  } catch {
+    return false;
+  }
+  if (
+    target.protocol !== 'https:'
+    || target.hostname.toLowerCase() !== 'careers.axa.com'
+    || target.username
+    || target.password
+    || target.port
+    || target.pathname !== '/api/jobs'
+    || target.hash
+  ) return false;
+
+  const params = [...target.searchParams.entries()];
+  const keys = new Set(params.map(([key]) => key));
+  const page = target.searchParams.get('page');
+  return params.length === 3
+    && keys.size === 3
+    && keys.has('country')
+    && keys.has('page')
+    && keys.has('limit')
+    && target.searchParams.get('country') === 'Switzerland'
+    && /^(?:[1-9]|1\d|20)$/u.test(page || '')
+    && target.searchParams.get('limit') === '100';
+}
+
+function isAxaJibeWafChallenge(url, error) {
+  if (
+    !isExactAxaJibeListingUrl(url)
+    || error?.status !== 200
+    || error?.cause?.name !== 'SyntaxError'
+  ) return false;
+
+  const response = error.response;
+  if (response?.status !== 200 || !isExactAxaJibeListingUrl(response.url)) return false;
+  const contentType = String(response.headers?.get?.('content-type') || '')
+    .split(';', 1)[0]
+    .trim()
+    .toLowerCase();
+  return contentType === 'text/html' && looksLikeAntiBotChallenge(error.responseBody);
+}
 
 /**
  * Fetch one AXA Jibe listing page as JSON. The public API is structured data,
@@ -19,16 +66,28 @@ export async function fetchAxaJibeListingJson(url, {
   relayImpl = fetchSourceViaRelay,
   env = process.env,
 } = {}) {
+  if (!isExactAxaJibeListingUrl(url)) {
+    throw new TypeError(`AXA Jibe relay accepts only the Swiss listing endpoint: ${url}`);
+  }
+
   try {
-    return await fetchJsonImpl(url, {
+    const direct = await fetchJsonImpl(url, {
       timeoutMs,
+      method: 'GET',
       headers: { Accept: 'application/json' },
+      returnResponse: true,
     });
+    if (!direct || typeof direct !== 'object' || !Object.hasOwn(direct, 'data') || !Object.hasOwn(direct, 'response')) {
+      throw new TypeError('AXA Jibe JSON transport did not return its response envelope');
+    }
+    return direct.data;
   } catch (directError) {
-    // fetchJson tags an invalid body as retryable, but it proves AXA answered;
-    // switching egress cannot repair a response/protocol defect.
-    if (directError?.cause instanceof SyntaxError) throw directError;
-    if (!isConnectionLevelFetchError(directError) && !WAF_IP_BLOCK_STATUS.has(directError?.status)) {
+    const isChallenge = isAxaJibeWafChallenge(url, directError);
+    if (
+      !isChallenge
+      && !isConnectionLevelFetchError(directError)
+      && !WAF_IP_BLOCK_STATUS.has(directError?.status)
+    ) {
       throw directError;
     }
 

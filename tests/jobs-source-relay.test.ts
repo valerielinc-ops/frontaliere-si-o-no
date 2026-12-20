@@ -173,6 +173,40 @@ describe('jobsSourceRelay', () => {
     expect(init.redirect).toBe('manual');
   });
 
+  it('revalidates an AXA listing redirect with the source contract', async () => {
+    const nextUrl = 'https://careers.axa.com/api/jobs?country=Switzerland&page=2&limit=100';
+    const payload = { totalCount: 1, jobs: [{ data: { req_id: '456' } }] };
+    const fetchImpl = vi.fn()
+      .mockResolvedValueOnce(new Response(null, { status: 302, headers: { location: nextUrl } }))
+      .mockResolvedValueOnce(new Response(JSON.stringify(payload), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      }));
+    const handler = authenticatedHandler(fetchImpl, { rateLimiter: { allow: () => true } });
+    const res = responseRecorder();
+
+    await handler(request(AXA_LISTING_URL), res);
+
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['x-relay-source']).toBe('upstream');
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    expect(String(fetchImpl.mock.calls[1][0])).toBe(nextUrl);
+  });
+
+  it('blocks an AXA listing redirect outside the exact query range', async () => {
+    const fetchImpl = vi.fn(async () => new Response(null, {
+      status: 302,
+      headers: { location: 'https://careers.axa.com/api/jobs?country=Switzerland&page=21&limit=100' },
+    }));
+    const handler = authenticatedHandler(fetchImpl, { rateLimiter: { allow: () => true } });
+    const res = responseRecorder();
+
+    await handler(request(AXA_LISTING_URL), res);
+
+    expect(res.statusCode).toBe(403);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
   it('blocks a redirect to an external host', async () => {
     const fetchImpl = vi.fn(async () => new Response(null, {
       status: 302,
