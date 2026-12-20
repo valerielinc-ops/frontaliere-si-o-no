@@ -95,6 +95,8 @@ const {
   runAssistedApplicationNotificationSweep,
   payLaterEmailTransitions,
   NOTIFICATION_KEYS,
+  ASSISTED_APPLICATION_OWNER_EMAIL,
+  sendOrderNotification,
 } = await import('../functions/src/assistedApplicationNotifications.js');
 const { buildCandidateAutomationEmail } = await import('../functions/src/assistedApplicationAutomationEmails.js');
 
@@ -468,4 +470,82 @@ describe('who gets which message, once', () => {
     expect(sentKeys().filter((key) => key === NOTIFICATION_KEYS.customerCharged)).toHaveLength(1);
     expect(store['order-2'].notifications.customer_charged).toBeUndefined();
   });
+});
+
+
+it.each(Object.values(NOTIFICATION_KEYS))('routes %s by its prefix without exceptions', async (key) => {
+  const order = payLaterOrder();
+  store['order-1'] = order;
+  expect(key).toMatch(/^(customer|owner)_/);
+  const to = key.startsWith('customer_') ? order.customerEmail : ASSISTED_APPLICATION_OWNER_EMAIL;
+  const result = await sendOrderNotification({
+    db, orderId: 'order-1', key, nowMs: NOW,
+    build: () => ({ subject: 'Test', html: '<p>Test</p>', text: 'Test' }),
+  });
+  expect(result).toMatchObject({ ok: true, to });
+  expect(sendEmailCascade.mock.calls[0][0][0].payload.to).toEqual([to]);
+});
+
+it.each(LOCALES)('renders all pay-later customer templates in %s', (locale) => {
+  const cases = [
+    ['intro', payLaterOrder()], ['recovery', payLaterOrder()], ['reminder', payLaterOrder()],
+    ['received', payLaterOrder()], ['submitted', charged()], ['withdrawn', payLaterOrder()],
+    ['charged', charged()], ['charge_declined_1', refused()], ['charge_declined_2', refused()],
+    ['charge_failed', refused()], ['charge_final_notice', refused()], ['not_charged', closedUnsent()],
+    ['not_charged', closedUnsent({ notChargedReason: 'posting_closed' })],
+    ['not_charged', closedUnsent({ notChargedReason: 'candidate_requirements_expired' })],
+  ] as const;
+  for (const [kind, order] of cases) {
+    const { subject, text, html } = buildCustomerEmail(kind, orderIn(locale, order), 'order-1', { nowMs: NOW, automation: true });
+    for (const part of [subject, text, html]) expect(part, kind).not.toMatch(/\{[A-Za-z]+\}/);
+    if (kind.startsWith('charge_')) expect(html.match(/font-size:24px;font-weight:800;[^"]*">(.*?)<\/div>/s)?.[1], kind).toMatch(/5[,.]99/);
+  }
+});
+
+it.each(LOCALES)('renders all automated candidate templates with pay later in %s', (locale) => {
+  for (const kind of [
+    'candidate_review', 'candidate_reminder', 'candidate_handoff', 'candidate_handoff_reminder',
+    'candidate_action_needed', 'candidate_questions_reminder', 'candidate_posting_closed',
+    'candidate_posting_withdrawn', 'candidate_requirements_expired',
+    'candidate_requirements_expired_refunded', 'candidate_followup_review',
+  ] as const) {
+    const { subject, text, html } = buildCandidateAutomationEmail(kind, {
+      locale, payLater: true, job: 'Receptionist', company: 'Hotel Esempio', orderId: 'order-1',
+      reviewUrl: 'https://example.com/review/', deadlineAt: NOW + DAY, held: true, price: '5,99 €',
+    });
+    for (const part of [subject, text, html]) expect(part, kind).not.toMatch(/\{[A-Za-z]+\}/);
+  }
+});
+
+it.each(['owner', 'customer', 'paid', 'withdrawn'] as const)('sweep corrects a due misdelivery once (%s)', async (scenario) => {
+  const key = NOTIFICATION_KEYS.customerChargeDeclined1;
+  const order = payLaterOrder({
+    paymentStatus: scenario === 'paid' ? 'paid' : 'authorized',
+    submissionStatus: scenario === 'withdrawn' ? 'withdrawn' : 'submitted',
+    submissionCharge: {
+      status: 'retry_wait', attempt: 1, nextAttempt: 2, dueAt: NOW + DAY,
+      dunning: { startedAt: NOW - HOUR, deadlineAt: NOW + 7 * DAY },
+    },
+  });
+  const entry = {
+    status: 'sent', deliveryStatus: 'delivered', sentAt: new Date(NOW - HOUR),
+    to: scenario === 'customer' ? order.customerEmail : ASSISTED_APPLICATION_OWNER_EMAIL,
+  };
+  store['order-1'] = {
+    ...order,
+    notifications: { [key]: entry, customer_intro: { status: 'sent' }, owner_new_order: { status: 'sent' } },
+  };
+  await runAssistedApplicationNotificationSweep({ db, nowMs: NOW });
+  await runAssistedApplicationNotificationSweep({ db, nowMs: NOW + HOUR });
+  if (scenario === 'owner') {
+    expect(sentKeys()).toEqual([key]);
+    expect(sendEmailCascade.mock.calls[0][0][0].payload.to).toEqual([order.customerEmail]);
+    expect(store['order-1'].notifications[key]).toMatchObject({
+      status: 'sent', to: order.customerEmail, deliveryStatus: 'unknown',
+      misdelivered: { to: 'owner', at: entry.sentAt, resentAt: new Date(NOW) },
+    });
+  } else {
+    expect(sentKeys()).toEqual([]);
+    expect(store['order-1'].notifications[key]).toEqual(entry);
+  }
 });
