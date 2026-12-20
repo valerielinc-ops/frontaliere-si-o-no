@@ -856,7 +856,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
         return;
       }
       const distDir = np.resolve(rootDir, 'dist');
-      if (!fs.existsSync(distDir)) {
+      if (options.metadataOnlySlugs === undefined && !fs.existsSync(distDir)) {
         resolveEmployerProfilesFlushed([]);
         return;
       }
@@ -1168,24 +1168,26 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           // while <h1> is phrase-first.
           const titleCandidates = employerTitleCandidates(locale, profile.name, hasReportedPay);
           const title = composePlaceTitle(titleCandidates, TITLE_MAX_CHARS, (s) => esc(s).length);
-          const html = buildSeoPageHtml({
-            locale,
-            title,
-            description: employerProfileMetaDescription(liveProfile, locale, hasReportedPay),
-            canonicalUrl,
-            robots: indexable ? 'index,follow' : 'noindex,follow',
-            ogType: 'website',
-            ogLocale: OG_LOCALE[locale],
-            hreflangHtml,
-            jsonLdScripts,
-            bodyHtml: bodyWithAd,
-            distDir,
-            skipMainWrap: true,
-          });
+          if (!metadataOnlySlugs) {
+            const html = buildSeoPageHtml({
+              locale,
+              title,
+              description: employerProfileMetaDescription(liveProfile, locale, hasReportedPay),
+              canonicalUrl,
+              robots: indexable ? 'index,follow' : 'noindex,follow',
+              ogType: 'website',
+              ogLocale: OG_LOCALE[locale],
+              hreflangHtml,
+              jsonLdScripts,
+              bodyHtml: bodyWithAd,
+              distDir,
+              skipMainWrap: true,
+            });
 
-          collector.add(np.join(distDir, urlPath, 'index.html'), html);
-          collector.add(np.join(distDir, urlPath.replace(/\/+$/, '') + '.html'), html);
-          profilePages++;
+            collector.add(np.join(distDir, urlPath, 'index.html'), html);
+            collector.add(np.join(distDir, urlPath.replace(/\/+$/, '') + '.html'), html);
+            profilePages++;
+          }
 
           // Publish identity for every rendered locale, not only indexable
           // ones. A locale shard may legitimately render a noindex profile;

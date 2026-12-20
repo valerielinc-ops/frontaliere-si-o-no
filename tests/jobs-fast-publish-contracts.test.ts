@@ -9,6 +9,7 @@ import {
   canonicalPathsForFastLaneJob,
   extractFirstPartyAssetUrls,
   hasGoogleAnalyticsRuntime,
+  normalizeJobHtmlForParity,
   prepareOffloadedPages,
   previousJobSitemapEntriesToRemove,
   selectBatch,
@@ -24,7 +25,42 @@ import {
 import { buildCanonicalJobDetailPath } from "../build-plugins/shared/jobDetailPath";
 import { buildActiveJobBridgePathPlan } from "../build-plugins/shared/jobCanonBridgePaths";
 
+// Reduced from run 50658782289. Keep the emitted tag shapes, trim the
+// job cards and Cloudflare script to the literals relevant to this check.
+const liveJobParityFixture = `<!doctype html>
+<html lang=it><head><script>window.__ARTICLES_API_BASE__=window.__ARTICLES_API_BASE__||"https://cdn.frontaliereticino.ch/edge/articles-api"</script><meta charset=utf-8></head><body>
+<p class=cbl><a href="/aziende/endress-hauser/">Endress+Hauser: offerte di lavoro &rarr;</a></p>
+<section class=related><h2>Annunci correlati</h2><ul class=rul><li class=rj><a href="/cerca-lavoro-basilea/esempio/" class=rja>Titolo precedente</a></li></ul></section>
+<script>(function(){void "window.__CF$cv$params={}; /cdn-cgi/challenge-platform/scripts/jsd/main.js";})();</script></body>
+</html>`;
+const renderedJobParityFixture = `<!doctype html>
+<html lang=it><head><meta charset=utf-8></head><body>
+<section class=related><h2>Annunci correlati</h2><ul class=rul><li class=rj><a href="/cerca-lavoro-basilea/esempio/" class=rja>Titolo aggiornato</a></li><li class=rj><a href="/cerca-lavoro-basilea/altra-offerta/" class=rja>Altra offerta</a></li></ul></section>
+</body>
+</html>`;
+const employerLink = '<p class=cbl><a href="/aziende/endress-hauser/">Endress+Hauser: offerte di lavoro &rarr;</a></p>';
+
 describe("jobs fast-publish parity diagnostics", () => {
+  it("compares the real page shape after the edge bootstrap and ignores only related jobs and the edge challenge", () => {
+    const fixedRender = renderedJobParityFixture.replace("<section", `${employerLink}\n<section`);
+    const match = normalizeJobHtmlForParity(liveJobParityFixture, fixedRender);
+    expect(match.live).toBe(match.rendered);
+    expect(match.rendered).toContain("window.__ARTICLES_API_BASE__");
+    expect(match.live).toContain(employerLink);
+    expect(match.live).not.toContain("class=rj");
+    expect(match.live).not.toContain("window.__CF$cv$params");
+
+    const missingEmployer = normalizeJobHtmlForParity(liveJobParityFixture, renderedJobParityFixture);
+    expect(missingEmployer.live).not.toBe(missingEmployer.rendered);
+
+    const unrelatedScript = liveJobParityFixture.replace(
+      "/cdn-cgi/challenge-platform/scripts/jsd/main.js",
+      "/assets/site-support.js",
+    );
+    const changed = normalizeJobHtmlForParity(unrelatedScript, fixedRender);
+    expect(changed.live).not.toBe(changed.rendered);
+  });
+
   it("reports the first UTF-8 byte, contextual snippets and changed blocks, and saves both versions", () => {
     const directory = mkdtempSync(join(tmpdir(), "jobs-fast-diff-"));
     const prefix = "à".repeat(450);

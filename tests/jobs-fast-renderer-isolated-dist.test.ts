@@ -146,13 +146,26 @@ describe('fast publisher isolated renderer dist', () => {
       });
     }
     const { root, distDir } = makeRoot(job);
+    if (!pendingGerman) {
+      const companyJobs = [job, ...[1, 2].map((n) => ({
+        ...job,
+        id: `${job.id}-peer-${n}`,
+        slug: `${job.slug}-peer-${n}`,
+        slugByLocale: {},
+        title: `Ruolo complementare ${n}`,
+        url: `https://example.test/careers/fast-publish-runtime-peer-${n}/`,
+      }))];
+      fs.writeFileSync(path.join(root, 'data', 'jobs.json'), JSON.stringify(companyJobs));
+      fs.rmSync(path.join(root, 'dist'), { recursive: true, force: true });
+    }
     const receiptFile = path.join(root, 'tmp', 'render-receipt.json');
     process.env.JOBS_FAST_DIST_DIR = distDir;
     process.env.JOBS_FAST_RESULT_FILE = receiptFile;
 
     const { jobRenderer, employerRenderer, signals, inventory, canton } = await loadBuildModules();
     const batchIds = [job.id];
-    const validJobs = [inventory.normalizeListingIdentity(job)];
+    const inputJobs = JSON.parse(fs.readFileSync(path.join(root, 'data', 'jobs.json'), 'utf8'));
+    const validJobs = inputJobs.map(inventory.normalizeListingIdentity);
     const helpers = {
       buildCanonicalJobDetailPath,
       resolveJobCanton: canton.resolveJobCanton,
@@ -211,6 +224,13 @@ describe('fast publisher isolated renderer dist', () => {
     expect(fullBuildSitemapLocs).not.toBeNull();
     const receipt = JSON.parse(fs.readFileSync(receiptFile, 'utf8'));
     await checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs);
+
+    if (!pendingGerman) {
+      const italianPage = receipt.pages.find((page: { locale: string }) => page.locale === 'it');
+      const html = fs.readFileSync(path.join(distDir, italianPage.path.slice(1), 'index.html'), 'utf8');
+      expect(html).toContain('href="/aziende/fast-publisher-runtime-example/"');
+      expect(fs.existsSync(path.join(root, 'dist'))).toBe(false);
+    }
 
     if (pendingGerman) {
       const indexRobotsMeta = /(<meta name=(?:"robots"|robots) content=")index\b/;

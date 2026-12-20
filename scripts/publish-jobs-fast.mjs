@@ -56,7 +56,11 @@ import { SPA_ENTRY_JS_FILENAME } from "../build-plugins/shared/spaEntryFilenames
 import { validateMandatoryJobPostingFields } from "./lib/jobposting-mandatory-fields.mjs";
 import { APEX_HOST } from "./lib/cf-worker-routes.mjs";
 import { MAX_TARGETED_FILES } from "./lib/cf-purge-limits.mjs";
-import { SECTION_ORIGIN } from "../infra/cloudflare-worker/locale-router.js";
+import {
+  articlesApiBaseScriptTag,
+  isArticlesApiBaseInjectionActive,
+  SECTION_ORIGIN,
+} from "../infra/cloudflare-worker/locale-router.js";
 import { readAttr, scanMarkupStartTags } from "./lib/html-attr.mjs";
 
 const BASE_URL = "https://frontaliereticino.ch";
@@ -801,6 +805,25 @@ export function writeDryRunParityDiff(live, rendered, directory) {
   };
 }
 
+export function normalizeJobHtmlForParity(live, rendered) {
+  // Retain every byte outside the renderer-owned list of related vacancies.
+  const related = /<section class=(?:"related"|related)><h2>[^<]*<\/h2><ul class=(?:"rul"|rul)>[\s\S]*?<\/ul><\/section>/u;
+  const liveWithoutChallenge = live.replace(/<script>([\s\S]*?)<\/script>/giu, (script, body, offset) => {
+    const rest = live.slice(offset + script.length);
+    return /^\s*<\/body>/iu.test(rest) &&
+      body.startsWith("(function(){") &&
+      body.includes("window.__CF$cv$params=") &&
+      body.includes("/cdn-cgi/challenge-platform/scripts/jsd/main.js")
+      ? ""
+      : script;
+  });
+  const head = scanMarkupStartTags(rendered, "head")[0];
+  const edgeRendered = head && isArticlesApiBaseInjectionActive()
+    ? rendered.slice(0, head.end) + articlesApiBaseScriptTag() + rendered.slice(head.end)
+    : rendered;
+  return { live: liveWithoutChallenge.replace(related, ""), rendered: edgeRendered.replace(related, "") };
+}
+
 async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offloadedDist, tempDir) {
   let compared = 0;
   for (const locale of LOCALES) {
@@ -813,11 +836,15 @@ async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offload
       );
     const live = await fetchLiveText(`${BASE_URL}${sample.path}`);
     const expected = fs.readFileSync(routeToDistFile(offloadedDist, sample.path), "utf8");
-    if (live !== expected) {
+    const comparison = normalizeJobHtmlForParity(live, expected);
+    if (comparison.live !== comparison.rendered) {
       const directory = process.env.JOBS_FAST_PARITY_ARTIFACT_DIR || path.join(tempDir, "parity-diff");
+      fs.mkdirSync(directory, { recursive: true });
+      fs.writeFileSync(path.join(directory, "live.html"), live);
+      fs.writeFileSync(path.join(directory, "rendered.html"), expected);
       const { byteOffset, liveBytes, renderedBytes, changedBlocks, liveContext, renderedContext } =
-        writeDryRunParityDiff(live, expected, directory);
-      console.error(`[jobs-fast] parity diff locale=${locale} path=${sample.path} first_byte_offset=${byteOffset} live_bytes=${liveBytes} rendered_bytes=${renderedBytes} changed_blocks=${changedBlocks}`);
+        writeDryRunParityDiff(comparison.live, comparison.rendered, path.join(directory, "comparison"));
+      console.error(`[jobs-fast] parity diff (normalized) locale=${locale} path=${sample.path} first_byte_offset=${byteOffset} live_bytes=${liveBytes} rendered_bytes=${renderedBytes} changed_blocks=${changedBlocks}`);
       console.error(`[jobs-fast] parity live context=${JSON.stringify(liveContext)}`);
       console.error(`[jobs-fast] parity rendered context=${JSON.stringify(renderedContext)}`);
       throw new Error(
@@ -827,7 +854,7 @@ async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offload
     compared += 1;
   }
   console.log(
-    `[jobs-fast] dry-run byte parity=identical sample_pages=${compared} offers=${batchIds.length}`,
+    `[jobs-fast] dry-run byte parity=identical normalized=true sample_pages=${compared} offers=${batchIds.length}`,
   );
 }
 
@@ -1896,7 +1923,7 @@ export async function runJobsFastPublish({
       candidates
         .filter(
           (candidate) =>
-            (discoveredPagePlan.pagesById.get(candidate.id) || []).length > 0,
+            (expectedPagePlan.pagesById.get(candidate.id) || []).length > 0,
         )
         .map(({ job }) =>
           companyProfile.canonicalCompanyProfileSlug(
