@@ -535,7 +535,7 @@ describe('fetchAllIntegraBiosciencesJobs — incomplete detail snapshot', () => 
   }, 20_000);
 });
 
-// The live layout (verified through the Jina proxy on 2026-10-01): the
+// The recorded live layout from 2026-10-01: the
 // open-positions page renders its table client-side from
 // `drupalSettings.jobsAllData`; the server table is empty and always followed
 // by the "no job offers available" panel, while 13 offers (8 in Switzerland)
@@ -639,6 +639,16 @@ describe('INTEGRA Biosciences — jobsAllData listing and Umantis detail pages',
     await expect(fetchAllIntegraBiosciencesJobs({
       fetchListing: async () => LISTING,
       fetchDetail: async (url: string) => (url.includes('/Vacancies/330/') ? elsewhere : detailFor(url)),
+    })).rejects.toMatchObject({ specDetailDrop: { candidates: 8, rejected: 1 } });
+  });
+
+  it('rejects the whole listing when a detail has no source-owned workplace', async () => {
+    process.env.JOBS_CRAWLER_DELAY_MS = '1';
+    const unknownLocation = DETAIL_DE.replace(/<h5>Standort<\/h5>\s*<h6>Zizers<\/h6>/, '');
+    expect(unknownLocation).not.toBe(DETAIL_DE);
+    await expect(fetchAllIntegraBiosciencesJobs({
+      fetchListing: async () => LISTING,
+      fetchDetail: async (url: string) => (url.includes('/Vacancies/330/') ? unknownLocation : detailFor(url)),
     })).rejects.toMatchObject({ specDetailDrop: { candidates: 8, rejected: 1 } });
   });
 

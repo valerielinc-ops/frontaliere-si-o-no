@@ -634,7 +634,7 @@ export async function fetchAllIntegraBiosciencesJobs({
     // INTEGRA HQ is in Zizers, GR — every Swiss ad states Zizers (verified
     // 2026-10-01). An ad naming another workplace must not be published with
     // the HQ address stamped on it.
-    if (detailLocation && normalize(detailLocation) !== 'zizers') {
+    if (!detailLocation || normalize(detailLocation) !== 'zizers') {
       console.warn(`  ⚠️ "${title}" is located in ${detailLocation}, not at the Zizers HQ — not published.`);
       throw detailSnapshotFailure(swissCards.length, 1);
     }
