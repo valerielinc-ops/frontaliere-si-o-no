@@ -199,6 +199,32 @@ describe('updateExpiredCrawlerSlices — a removal never drops a route from trac
     expect(readExpired('synthetic-fableworks.json')).toEqual([expired]);
   });
 
+  it('keeps an expired route with missing canton unresolved instead of matching a location fallback', () => {
+    const syntheticUrl = 'https://jobs.example.invalid/offer/route-retention-missing-canton';
+    const slug = 'synthetic-editor-fableworks-pseudoville';
+    const expired = posting({
+      sourceIdentity: `url:${syntheticUrl}`,
+      slug,
+      slugByLocale: { it: slug },
+      canton: undefined,
+      location: 'Lugano',
+    });
+    const current = posting({
+      id: 'synthetic-active-editor-002',
+      url: syntheticUrl,
+      slug,
+      slugByLocale: { it: slug },
+      canton: 'TI',
+      location: 'Lugano',
+    });
+    write(activeDir, 'synthetic-fableworks.json', { jobs: [current] });
+    write(expiredDir, 'synthetic-fableworks.json', [expired]);
+
+    run([current], new Set([slug]));
+
+    expect(readExpired('synthetic-fableworks.json')).toEqual([expired]);
+  });
+
   it('keeps an alias with an invalid mapped canton unresolved instead of using the row canton', () => {
     const syntheticUrl = 'https://jobs.example.invalid/offer/route-retention-invalid-alias';
     const currentSlug = 'synthetic-copywriter-fableworks-pseudoville';
@@ -247,6 +273,37 @@ describe('updateExpiredCrawlerSlices — a removal never drops a route from trac
     write(expiredDir, 'synthetic-fableworks.json', [expired]);
 
     run([current], new Set([slug]));
+
+    expect(readExpired('synthetic-fableworks.json')).toEqual([]);
+  });
+
+  it('recognizes both emitted paths for a localized non-TI Italian master slug', () => {
+    const syntheticUrl = 'https://jobs.example.invalid/offer/route-retention-localized-master';
+    const masterSlug = 'synthetic-master-planner-fableworks-pseudoville';
+    const localizedSlug = 'synthetic-localized-planner-fableworks-pseudoville';
+    const expiredTi = posting({
+      sourceIdentity: `url:${syntheticUrl}`,
+      slug: masterSlug,
+      slugByLocale: { it: masterSlug },
+      canton: 'TI',
+    });
+    const expiredZurich = posting({
+      sourceIdentity: `url:${syntheticUrl}`,
+      slug: masterSlug,
+      slugByLocale: { it: masterSlug },
+      canton: 'ZH',
+    });
+    const current = posting({
+      id: 'synthetic-active-localized-planner-001',
+      url: syntheticUrl,
+      slug: masterSlug,
+      slugByLocale: { it: localizedSlug },
+      canton: 'ZH',
+    });
+    write(activeDir, 'synthetic-fableworks.json', { jobs: [current] });
+    write(expiredDir, 'synthetic-fableworks.json', [expiredTi, expiredZurich]);
+
+    run([current], new Set([masterSlug]));
 
     expect(readExpired('synthetic-fableworks.json')).toEqual([]);
   });
