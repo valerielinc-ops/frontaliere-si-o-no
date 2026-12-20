@@ -121,7 +121,7 @@ describe('unpaid application withdrawal', () => {
     expect(sendCascade).toHaveBeenCalledTimes(paid ? 0 : 1);
   });
 
-  async function verifyPaymentRace(phase: 'claimed' | 'intent' | 'final_read') {
+  async function verifyPaymentRace(phase: 'claimed' | 'intent' | 'dispatch' | 'final_read') {
     const { db, ref, setup } = fixture(phase === 'final_read' ? { paymentStatus: 'authorized' } : {});
     const originalOrder = (await ref.get()).data();
     const chargeWithSavedCard = vi.fn();
@@ -141,7 +141,7 @@ describe('unpaid application withdrawal', () => {
       if (!paid && (phase === 'claimed' ? result?.status === 'claimed'
         : phase === 'intent' ? Boolean(result?.sendIntentId) : result === null)) {
         paid = true;
-        if (phase === 'intent') {
+        if (phase === 'intent' || phase === 'dispatch') {
           expect(await payCheckout(db, true)).toMatchObject({ handled: false, reason: 'withdrawal_in_progress' });
           expect((await ref.get()).data()?.paymentStatus).toBe('charge_failed');
         }
@@ -175,6 +175,7 @@ describe('unpaid application withdrawal', () => {
       paymentStatus: sends ? 'authorized' : 'paid', submissionStatus: sends ? 'withdrawn' : 'submitted',
       unpaidWithdrawal: { status: sends ? 'sent' : 'paid_before_withdrawal' },
     });
+    expect(order.unpaidWithdrawal.dispatchStartedAt).toBe(sends ? nowMs : undefined);
     const event = (await ref.collection('events').doc('payment-after-withdrawal-intent').get()).data();
     if (phase === 'final_read') {
       expect(retrieveSumUp).not.toHaveBeenCalled();
@@ -194,6 +195,7 @@ describe('unpaid application withdrawal', () => {
 
   it('closes a claimed withdrawal when payment is recorded before the intent', () => verifyPaymentRace('claimed'));
   it('if paymentStatus becomes paid after the intent transaction commits and before sendCascade, sendCascade is not called and withdrawal status becomes paid_before_withdrawal', () => verifyPaymentRace('intent'));
+  it('if payment arrives after the final cancellation read but before dispatch, sendCascade is not called and withdrawal status becomes paid_before_withdrawal', () => verifyPaymentRace('dispatch'));
   it('blocks checkout recovery and saved-card attempts after the final read', () => verifyPaymentRace('final_read'));
 
   it('holds a Stripe checkout confirmation in the shared payment transaction', async () => {

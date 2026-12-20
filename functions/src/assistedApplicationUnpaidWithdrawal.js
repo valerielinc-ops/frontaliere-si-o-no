@@ -137,6 +137,7 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
       transaction.set(ref, { unpaidWithdrawal: {
         status: 'due', unknownAt, verifiedNotSentAt: nowMs, verifiedNotSentBy: actor,
         sendingAt: FieldValue.delete(), sendIntentId: FieldValue.delete(), sendIntentAt: FieldValue.delete(),
+        dispatchStartedAt: FieldValue.delete(),
       } }, { merge: true });
       return { status: 'due' };
     }
@@ -187,6 +188,7 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
     }
     transaction.set(ref, { unpaidWithdrawal: {
       status: 'sending', sendingAt: nowMs, sendIntentAt: nowMs, sendIntentId: intentId,
+      dispatchStartedAt: FieldValue.delete(),
     } }, { merge: true });
     return { status: 'sending', sendIntentId: intentId, checkoutId: current.sumupCheckoutId || null,
       unsupportedCheckout: Boolean(current.stripeCheckoutSessionId || current.stripeSessionId) && current.paymentProvider !== 'sumup' };
@@ -239,6 +241,30 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
     return null;
   });
   if (cancelled) return cancelled;
+  // Linearize delivery against payment writes after checkout cancellation. A capture
+  // committed after the previous read is still held while status is `sending`; this
+  // transaction applies it and closes the withdrawal before the mail provider is called.
+  const dispatch = await db.runTransaction(async transaction => {
+    const current = (await transaction.get(ref)).data();
+    const active = current?.unpaidWithdrawal;
+    if (active?.status !== 'sending' || active.sendIntentId !== intentId) {
+      return { status: active?.status || 'not_due' };
+    }
+    if (applyHeldWithdrawalPayment(transaction, ref, active, nowMs, 'paid_before_withdrawal')
+      || withdrawalPaymentConfirmed(current)) return closeAsPaid(transaction);
+    if ((current.sumupCheckoutId || null) !== intent.checkoutId) {
+      transaction.set(ref, { unpaidWithdrawal: {
+        status: 'due', deactivationFailedAt: nowMs, sendIntentId: FieldValue.delete(),
+        sendIntentAt: FieldValue.delete(), dispatchStartedAt: FieldValue.delete(),
+      } }, { merge: true });
+      transaction.set(ref.collection('events').doc(`withdrawal-deactivation-failed-${intentId}`),
+        buildAssistedApplicationEvent('unpaid_withdrawal_deactivation_failed', { at: nowMs, by: actor }));
+      return { status: 'deactivation_failed' };
+    }
+    transaction.set(ref, { unpaidWithdrawal: { dispatchStartedAt: nowMs } }, { merge: true });
+    return { status: 'dispatch_started', sendIntentId: intentId };
+  });
+  if (dispatch.sendIntentId !== intentId) return dispatch;
   let status = 'unknown';
   let confirmedNotSent = false;
   try {
