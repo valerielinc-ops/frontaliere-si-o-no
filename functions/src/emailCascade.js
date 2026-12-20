@@ -970,6 +970,19 @@ function providerResponseError(provider, status, detail) {
   return error;
 }
 
+/**
+ * Classify an explicit provider rejection carried inside a successful HTTP
+ * envelope. The response body is provider-owned evidence that this message
+ * was rejected; failures without this recognized shape remain unclassified.
+ */
+function providerPayloadRejectionError(provider, status, detail) {
+  const providerId = String(provider).toLowerCase();
+  const error = new Error(`${provider} error: ${detail}`);
+  error.providerResponse = { provider: providerId, status, classification: 'payload-rejection' };
+  error.definiteProviderRejection = { outcome: 'definite-rejection', provider: providerId };
+  return error;
+}
+
 /** Extract a durable string identifier from the provider response shape. */
 function extractProviderMessageId(rawMessageId) {
   if (typeof rawMessageId === 'string') return rawMessageId.trim();
@@ -1052,7 +1065,7 @@ async function sendViaMailjet(email, _scheduledAt, signal) {
   const data = await res.json().catch(() => ({}));
   const msg = data?.Messages?.[0];
   if (msg?.Status === 'error') {
-    throw new Error(`Mailjet error: ${JSON.stringify(msg.Errors).slice(0, 200)}`);
+    throw providerPayloadRejectionError('Mailjet', res.status, JSON.stringify(msg.Errors).slice(0, 200));
   }
   // `MessageUUID`, never `MessageID`. The Send API v3.1 acknowledges each
   // recipient with both: `MessageID` is an integer around 1.15e18, past 2^53,
@@ -1268,7 +1281,7 @@ async function sendViaMaileroo(email, scheduledAt, signal, mailerooAliasApiKey) 
 
   const data = await res.json().catch(() => ({}));
   if (data?.success === false) {
-    throw new Error(`Maileroo error: ${String(data.message || 'unknown').slice(0, 200)}`);
+    throw providerPayloadRejectionError('Maileroo', res.status, String(data.message || 'unknown').slice(0, 200));
   }
   return providerAck('maileroo', data?.data?.reference_id);
 }
@@ -1405,7 +1418,7 @@ async function sendViaCloudflare(email, _scheduledAt, signal) {
 
   const data = await res.json().catch(() => ({}));
   if (data?.success === false) {
-    throw new Error(`Cloudflare error: ${JSON.stringify(data.errors || []).slice(0, 200)}`);
+    throw providerPayloadRejectionError('Cloudflare', res.status, JSON.stringify(data.errors || []).slice(0, 200));
   }
   // Standard client/v4 envelope; result groups recipients into
   // delivered / queued / permanent_bounces and carries a top-level message_id.
