@@ -15927,10 +15927,13 @@ export async function submitViaPortal(ctx) {
   const readPage = pageReader();
   const decisionDeps = {
     ...ctx.decisionDeps,
-    onShadowSinkResult: (saved, sinkId) => {
+    onShadowSinkResult: (saved, sinkId, duplicateOf) => {
       evidence.readinessTelemetry[saved ? 'shadowSinkSuccess' : 'shadowSinkFailure'] += 1;
-      evidence.readinessTelemetry.sinkResults.push({ sinkId, saved });
-      try { ctx.decisionDeps?.onShadowSinkResult?.(saved, sinkId); } catch { /* optional test observer */ }
+      evidence.readinessTelemetry.sinkResults.push({ sinkId, saved, ...(saved && duplicateOf ? { duplicateOf } : {}) });
+      try {
+        if (duplicateOf === undefined) ctx.decisionDeps?.onShadowSinkResult?.(saved, sinkId);
+        else ctx.decisionDeps?.onShadowSinkResult?.(saved, sinkId, duplicateOf);
+      } catch { /* optional test observer */ }
     },
   };
   const modelPageRoute = async () => {

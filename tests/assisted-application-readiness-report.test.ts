@@ -158,6 +158,52 @@ describe('application readiness', () => {
     expect(rc.publishTemplate).toHaveBeenCalledOnce();
   });
 
+  it('correlates duplicate retries to their persisted sink identity at the readiness threshold', async () => {
+    const pageIds = Array.from({ length: 20 }, (_, index) => `duplicate-retry-${index}`);
+    const records = pageIds.flatMap((id) => rows(id));
+    const attempts = pageIds.map((id) => ({ at, evidence: {
+      decisionSinkCorrelationVersion: 1,
+      readinessTelemetry: { version: 2, shadowSinkSuccess: 1, shadowSinkFailure: 0,
+        sinkResults: [{ sinkId: sinkIdFor(`${id}-retry`), saved: true, duplicateOf: sinkIdFor(id) }] },
+    } }));
+    const receipts = new Map(pageIds.map((id) => [id, [at + 1]]));
+    const report = analyze({
+      records, attempts, receipts, sourceStatus: healthySources,
+      uploadStats: { enumerated: 20, matching: 20, failed: 0 },
+    });
+    expect(report.portal).toMatchObject({ known: 20, agree: 20 });
+    expect(report.sources).toMatchObject({
+      portalTelemetryPayloads: 20, sinkSuccess: 20, sinkDuplicates: 20, sinkUnmatched: 0,
+    });
+    expect(render(report)).toContain('retry già persistiti 20');
+
+    const { config, rc } = fixture();
+    const reconciled = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(reconciled.states[portal]).toBe('on');
+    expect(rc.publishTemplate).toHaveBeenCalledOnce();
+  });
+
+  it('treats a malformed persisted retry identity as unobserved and blocks readiness', async () => {
+    const pageIds = Array.from({ length: 20 }, (_, index) => `malformed-retry-${index}`);
+    const records = pageIds.flatMap((id) => rows(id));
+    const attempts = pageIds.map((id) => ({ at, evidence: {
+      decisionSinkCorrelationVersion: 1,
+      readinessTelemetry: { version: 2, shadowSinkSuccess: 1, shadowSinkFailure: 0,
+        sinkResults: [{ sinkId: sinkIdFor(`${id}-retry`), saved: true, duplicateOf: 'not-a-sink-id' }] },
+    } }));
+    const receipts = new Map(pageIds.map((id) => [id, [at + 1]]));
+    const report = analyze({
+      records, attempts, receipts, sourceStatus: healthySources,
+      uploadStats: { enumerated: 20, matching: 20, failed: 0 },
+    });
+    expect(report.sources).toMatchObject({ portalTelemetryMalformedPayloads: 20, portalTelemetryUnobservedPayloads: 20, sinkSuccess: 0 });
+
+    const { config, rc } = fixture();
+    const reconciled = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(reconciled.states[portal]).toBe('shadow');
+    expect(rc.publishTemplate).not.toHaveBeenCalled();
+  });
+
   it('blocks readiness when an active upload has no sink telemetry', async () => {
     const pageIds = Array.from({ length: 20 }, (_, index) => `missing-telemetry-${index}`);
     const records = pageIds.flatMap((id) => rows(id));

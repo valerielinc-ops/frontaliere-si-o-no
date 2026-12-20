@@ -53,6 +53,8 @@ const REMOTE_CONFIG_TIMEOUT_MS = 5_000;
 const NAME_PATTERN = /^[A-Za-z][A-Za-z0-9_]{0,39}$/;
 const MAX_QUESTIONS = 8;
 const MAX_OPTIONS = 16;
+const isSinkId = (value) => typeof value === 'string'
+  && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 
 const SAME_THRESHOLD = Object.freeze({ default: 0.85, it: 0.85, en: 0.85, de: 0.85, fr: 0.85 });
 
@@ -340,9 +342,10 @@ export function firestoreShadowSink(db) {
     const collection = db.collection(DECISION_SHADOW_COLLECTION);
     if (records.every((record) => record.page_key && record.mode === 'shadow')) {
       let duplicates = 0;
-      const writes = await Promise.allSettled(records.map(async (record) => {
+      const documents = records.map((record) => collection.doc(`${record.page_key}-${record.question}`));
+      const writes = await Promise.allSettled(records.map(async (record, index) => {
         try {
-          await collection.doc(`${record.page_key}-${record.question}`).create(record);
+          await documents[index].create(record);
         } catch (error) {
           if (error?.code !== 6) throw error;
           duplicates++;
@@ -351,6 +354,21 @@ export function firestoreShadowSink(db) {
       if (duplicates) console.info(`decision_model: shadow_duplicates=${duplicates}`);
       const failure = writes.find((write) => write.status === 'rejected');
       if (failure) throw failure.reason;
+      if (duplicates) {
+        // Deterministic documents may already belong to a previous run. Read
+        // every row before reporting success so the caller can correlate the
+        // receipt to the identity that actually remains persisted.
+        const snapshots = await Promise.all(documents.map((document) => document.get()));
+        const persistedIds = snapshots.map((snapshot) => {
+          if (snapshot?.exists !== true || typeof snapshot.data !== 'function') return null;
+          const persisted = snapshot.data();
+          return persisted?.sink_correlation_version === DECISION_SINK_CORRELATION_VERSION
+            && isSinkId(persisted.sink_id) ? persisted.sink_id : null;
+        });
+        if (persistedIds.some((sinkId) => sinkId === null) || new Set(persistedIds).size !== 1) return false;
+        const [persistedSinkId] = persistedIds;
+        return { saved: true, duplicateOf: persistedSinkId };
+      }
     } else {
       await Promise.all(records.map((record) => collection.add(record)));
     }
@@ -488,16 +506,24 @@ async function decideChecked(input, deps) {
     const textHash = createHash('sha256').update(cleaned).digest('hex').slice(0, 24);
     const sinkId = randomUUID();
     let saved = false;
+    let duplicateOf;
     try {
       const result = await (deps.shadowSink || defaultShadowSink)(
         shadowRecords({ use, locale: normalizedLocale, questions: recorded, shadowQuestions, rules: shadowQuestions.size && input.observeRules ? await input.observeRules() : rules, outcome, textHash, ms, now, ref: input.ref, pageKey: input.pageKey, routeOutcome: input.routeOutcome, sinkId }),
       );
-      saved = result !== false;
+      if (result && typeof result === 'object') {
+        const hasDuplicateOf = Object.hasOwn(result, 'duplicateOf');
+        saved = result.saved === true && (!hasDuplicateOf || isSinkId(result.duplicateOf));
+        if (saved && hasDuplicateOf) duplicateOf = result.duplicateOf;
+      } else {
+        saved = result !== false;
+      }
     } catch {
       // The record is a measurement: losing one changes nothing for the caller.
     }
     try {
-      deps.onShadowSinkResult?.(saved, sinkId);
+      if (duplicateOf === undefined) deps.onShadowSinkResult?.(saved, sinkId);
+      else deps.onShadowSinkResult?.(saved, sinkId, duplicateOf);
     } catch {
       // Telemetry must never change the decision result.
     }

@@ -145,6 +145,21 @@ describe('the runner stops on a page it cannot name', () => {
     expect(observer).toHaveBeenCalledExactlyOnceWith(saved, sinkId);
   });
 
+  it('keeps the persisted identity for a successful duplicate retry in encrypted-run evidence', async () => {
+    const sinkId = '00000000-0000-4000-8000-000000000011';
+    const persistedSinkId = '00000000-0000-4000-8000-000000000010';
+    const decide = vi.fn(async (_input: any, deps: any) => {
+      deps.onShadowSinkResult(true, sinkId, persistedSinkId);
+      return answers('closed', false);
+    });
+    const observer = vi.fn();
+    const result = await fixture(decide, observer).run();
+    expect(result.evidence.readinessTelemetry.sinkResults).toEqual([
+      { sinkId, saved: true, duplicateOf: persistedSinkId },
+    ]);
+    expect(observer).toHaveBeenCalledExactlyOnceWith(true, sinkId, persistedSinkId);
+  });
+
   it('counts sink results from deferred shadow-page reads in encrypted-run evidence', async () => {
     let sinkCount = 0;
     const decide = vi.fn(async (_input: any, deps: any) => {

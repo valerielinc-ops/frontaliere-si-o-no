@@ -376,7 +376,7 @@ describe('decide: what leaves and what is logged', () => {
 });
 
 describe('Firestore shadow rows', () => {
-  it('preserves the first row and saves new questions during a retry', async () => {
+  it('fails closed when a retry mixes prior and new sink identities', async () => {
     const stored = new Map();
     const sink = firestoreShadowSink({
       collection: () => ({
@@ -385,17 +385,53 @@ describe('Firestore shadow rows', () => {
             if (stored.has(id)) throw Object.assign(new Error('duplicate'), { code: 6 });
             stored.set(id, record);
           },
+          get: async () => ({ exists: stored.has(id), data: () => stored.get(id) }),
         }),
       }),
     });
-    const state = { page_key: 'fixture-page', mode: 'shadow', question: 'state', model_outcome: 'form' };
-    const sent = { ...state, question: 'sent', model_outcome: 'false' };
+    const state = { page_key: 'fixture-page', mode: 'shadow', question: 'state', model_outcome: 'form', sink_correlation_version: 1, sink_id: '00000000-0000-4000-8000-000000000001' };
+    const sent = { ...state, question: 'sent', model_outcome: 'false', sink_id: '00000000-0000-4000-8000-000000000002' };
     const info = vi.spyOn(console, 'info').mockImplementation(() => {});
     try {
       await sink([state]);
-      await sink([{ ...state, model_outcome: 'error' }, sent]);
+      await expect(sink([{ ...state, model_outcome: 'error', sink_id: sent.sink_id }, sent])).resolves.toBe(false);
       expect([...stored.values()]).toEqual([state, sent]);
       expect(info).toHaveBeenCalledExactlyOnceWith('decision_model: shadow_duplicates=1');
+    } finally {
+      info.mockRestore();
+    }
+  });
+
+  it('reports the persisted identity for an all-duplicate retry', async () => {
+    const stored = new Map();
+    const sink = firestoreShadowSink({
+      collection: () => ({
+        doc: (id: string) => ({
+          create: async (record: object) => {
+            if (stored.has(id)) throw Object.assign(new Error('duplicate'), { code: 6 });
+            stored.set(id, record);
+          },
+          get: async () => ({ exists: stored.has(id), data: () => stored.get(id) }),
+        }),
+      }),
+    });
+    const net = network({ openai: () => reply(openAiOk()) });
+    const results: Array<{ saved: boolean; sinkId: string; duplicateOf?: string }> = [];
+    const config = { ...ON, DECISION_USE_PORTAL_PAGE: 'shadow' };
+    const deps = {
+      fetchImpl: net.fetchImpl,
+      shadowSink: sink,
+      onShadowSinkResult: (saved: boolean, sinkId: string, duplicateOf?: string) => results.push({ saved, sinkId, duplicateOf }),
+    };
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    try {
+      await run(config, deps, { pageKey: 'fixture-page' });
+      await run(config, deps, { pageKey: 'fixture-page' });
+      const [persisted] = [...stored.values()] as any[];
+      expect(results).toHaveLength(2);
+      expect(results[0]).toMatchObject({ saved: true, sinkId: persisted.sink_id });
+      expect(results[1]).toEqual({ saved: true, sinkId: expect.any(String), duplicateOf: persisted.sink_id });
+      expect(results[1].sinkId).not.toBe(results[1].duplicateOf);
     } finally {
       info.mockRestore();
     }

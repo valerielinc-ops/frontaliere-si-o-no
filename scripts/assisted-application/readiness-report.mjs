@@ -237,6 +237,7 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
   let portalTelemetryMalformedPayloads = 0;
   let portalTelemetryUnobservedPayloads = 0;
   let legacyPortalTelemetryPayloads = 0;
+  let sinkDuplicates = 0;
   const successSinkIds = new Set();
   const failureSinkIds = new Set();
   const seenPortalSinkIds = new Set();
@@ -258,7 +259,8 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     }
     const results = telemetry?.sinkResults;
     const validResults = Array.isArray(results) && results.every((result) => result && typeof result === 'object'
-      && !Array.isArray(result) && isSinkId(result.sinkId) && typeof result.saved === 'boolean');
+      && !Array.isArray(result) && isSinkId(result.sinkId) && typeof result.saved === 'boolean'
+      && (!Object.hasOwn(result, 'duplicateOf') || (result.saved && isSinkId(result.duplicateOf))));
     const successCount = validResults ? results.filter((result) => result.saved).length : -1;
     const failureCount = validResults ? results.length - successCount : -1;
     const resultIds = validResults ? results.map((result) => result.sinkId) : [];
@@ -282,11 +284,12 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
       portalTelemetryPayloads++;
       for (const result of results) {
         seenPortalSinkIds.add(result.sinkId);
-        if (result.saved) successSinkIds.add(result.sinkId);
+        if (result.saved) successSinkIds.add(result.duplicateOf ?? result.sinkId);
         else failureSinkIds.add(result.sinkId);
       }
       sinkSuccess += successCount;
       sinkFailure += failureCount;
+      sinkDuplicates += results.filter((result) => result.saved && Object.hasOwn(result, 'duplicateOf')).length;
     }
   }
   const matching = Number.isSafeInteger(uploadStats.matching) && uploadStats.matching >= 0 ? uploadStats.matching : attempts.length;
@@ -339,6 +342,7 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     pageSinkGroupsDuplicate,
     sinkSuccess,
     sinkFailure,
+    sinkDuplicates,
     sinkUnmatched,
   };
   return { portal, compare, memory, review, recent, sources: sourceCounts };
@@ -357,7 +361,7 @@ function switchRows({ portal: p, compare: c, memory: m, recent = {}, sources: s 
       ready: portalSourceReady && p.known >= 20 && !p.noQuote && !p.wrongSent && p.agree / p.known >= 0.9,
       sourceReady: portalSourceReady,
       violations: { noQuote: p.noQuote, wrongSent: p.wrongSent },
-      counts: `sorgenti Firestore ${s.firestore}, Storage ${s.uploads}, Remote Config ${s.remoteConfig}; records letti ${s.recordsRead ?? 0} (${s.portalRecordsRead ?? 0} portal), gruppi ${s.pageGroups ?? 0} (coorte attiva ${s.activePageGroups ?? 0}, legacy ${s.legacyPageGroups ?? 0}), incompleti ${s.incomplete ?? 0}, confidenza bassa ${s.lowConfidence ?? 0}, errori provider ${s.providerFailures ?? 0}; API abilitata ${s.decisionApiEnabled === true ? 'sì' : s.decisionApiEnabled === false ? 'no' : 'sconosciuto'}; sink ok ${s.sinkSuccess ?? 0}, falliti ${s.sinkFailure ?? 0}, disallineati ${s.sinkUnmatched ?? 0}, gruppi senza chiave ${s.pageSinkGroupsUnkeyed ?? 0}, gruppi con chiave duplicata ${s.pageSinkGroupsDuplicate ?? 0}, payload portal con telemetria ${s.portalTelemetryPayloads ?? 0}, senza telemetria attiva ${s.portalTelemetryUnobservedPayloads ?? 0}, legacy ${s.legacyPortalTelemetryPayloads ?? 0}, malformati ${s.portalTelemetryMalformedPayloads ?? 0}; esiti noti ${p.known}, accordi ${p.agree}, in attesa ${p.pending}, dubbi ${p.doubtful}, inviate senza citazione ${p.noQuote}, senza prova entro 72 ore ${p.wrongSent}`,
+      counts: `sorgenti Firestore ${s.firestore}, Storage ${s.uploads}, Remote Config ${s.remoteConfig}; records letti ${s.recordsRead ?? 0} (${s.portalRecordsRead ?? 0} portal), gruppi ${s.pageGroups ?? 0} (coorte attiva ${s.activePageGroups ?? 0}, legacy ${s.legacyPageGroups ?? 0}), incompleti ${s.incomplete ?? 0}, confidenza bassa ${s.lowConfidence ?? 0}, errori provider ${s.providerFailures ?? 0}; API abilitata ${s.decisionApiEnabled === true ? 'sì' : s.decisionApiEnabled === false ? 'no' : 'sconosciuto'}; sink ok ${s.sinkSuccess ?? 0}, falliti ${s.sinkFailure ?? 0}, retry già persistiti ${s.sinkDuplicates ?? 0}, disallineati ${s.sinkUnmatched ?? 0}, gruppi senza chiave ${s.pageSinkGroupsUnkeyed ?? 0}, gruppi con chiave duplicata ${s.pageSinkGroupsDuplicate ?? 0}, payload portal con telemetria ${s.portalTelemetryPayloads ?? 0}, senza telemetria attiva ${s.portalTelemetryUnobservedPayloads ?? 0}, legacy ${s.legacyPortalTelemetryPayloads ?? 0}, malformati ${s.portalTelemetryMalformedPayloads ?? 0}; esiti noti ${p.known}, accordi ${p.agree}, in attesa ${p.pending}, dubbi ${p.doubtful}, inviate senza citazione ${p.noQuote}, senza prova entro 72 ore ${p.wrongSent}`,
     },
     {
       recent: recent.compare || 0,
