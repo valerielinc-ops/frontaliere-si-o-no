@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ubp",
-  "assembledAt": "2026-12-19T22:54:55.642Z",
+  "assembledAt": "2026-12-20T11:23:46.764Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -83,7 +83,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:54:43.298Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-e60991c9c92c",
@@ -597,7 +598,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:54:40.855Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-092d65342d61",
@@ -831,7 +833,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:54:39.643Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-9a652946dc90",
@@ -1287,7 +1290,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:54:37.590Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-e6783bdbb8af",
@@ -1441,7 +1445,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:54:36.782Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-b3e458c3f352",
@@ -1690,7 +1695,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:54:35.564Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-c227971568cc",
@@ -1775,14 +1781,15 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:54:35.141Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-7ab1aa4c39e7",
       "slug": "outsourcing-terze-parti-risk-and-operational-resilience-manager-m-f-x-union-bancaire-privee-luxembourg",
       "slugByLocale": {
         "it": "outsourcing-terze-parti-risk-and-operational-resilience-manager-m-f-x-union-bancaire-privee-luxembourg",
-        "en": "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-ubp-ch",
+        "en": "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-union-bancaire-privee-luxembourg",
         "de": "outsourcing-risiko-und-operative-resilienz-manager-von-drittanbietern-m-w-x-union-bancaire-privee-luxembourg",
         "fr": "gestionnaire-de-la-resilience-operationnelle-du-risque-de-tiers-et-de-l-externalisation-h-f-x-union-bancaire-privee"
       },
@@ -1826,15 +1833,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-ubp-ch",
-        "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-union-bancaire-privee-luxembourg"
+        "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-ubp-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-ubp-ch"
         ],
         "en": [
-          "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-union-bancaire-privee-luxembourg"
+          "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-10-09T21:18:50.661Z",
@@ -1854,7 +1860,8 @@
       "streetAddress": "Luxembourg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:54:34.737Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-419be74d0580",
@@ -2127,14 +2134,15 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:54:33.474Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-2709beaa7238",
       "slug": "auditore-interno-m-f-x-union-bancaire-privee-luxembourg",
       "slugByLocale": {
         "it": "auditore-interno-m-f-x-union-bancaire-privee-luxembourg",
-        "en": "internal-auditor-m-f-x-ubp-ch",
+        "en": "internal-auditor-m-f-x-union-bancaire-privee-luxembourg",
         "de": "interner-auditor-m-w-x-union-bancaire-privee-luxembourg",
         "fr": "auditeur-interne-h-f-x-union-bancaire-privee-luxembourg"
       },
@@ -2189,7 +2197,7 @@
           "internal-auditor-m-w-d-union-bancaire-privee-luxembourg"
         ],
         "en": [
-          "internal-auditor-m-f-x-union-bancaire-privee-luxembourg"
+          "internal-auditor-m-f-x-ubp-ch"
         ],
         "de": [
           "internal-auditor-m-f-x-ubp-ch"
@@ -2307,7 +2315,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:54:32.635Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-1d4f559a4fcd",
@@ -2402,7 +2411,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:54:32.223Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-bfe5cc562848",
@@ -2576,7 +2586,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:54:31.405Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-65e31b70a837",
@@ -2660,7 +2671,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:54:30.994Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-ca3580bda537",
@@ -3011,7 +3023,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:54:29.261Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-8b08c6bda321",
@@ -3369,7 +3382,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:54:27.589Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-e05bc95841ad",
@@ -3536,7 +3550,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:54:26.751Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-02543241ca89",
@@ -3628,14 +3643,15 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:54:26.314Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-0e0cb8611d9e",
       "slug": "ufficiale-di-segnalazione-regolamentare-m-f-x-union-bancaire-privee-luxembourg",
       "slugByLocale": {
         "it": "ufficiale-di-segnalazione-regolamentare-m-f-x-union-bancaire-privee-luxembourg",
-        "en": "regulatory-reporting-officer-m-f-x-ubp-ch",
+        "en": "regulatory-reporting-officer-m-f-x-union-bancaire-privee-luxembourg",
         "de": "regulatory-reporting-officer-m-w-x-union-bancaire-privee-luxembourg",
         "fr": "agent-de-la-reglementation-h-f-x-union-bancaire-privee-luxembourg"
       },
@@ -3679,15 +3695,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "regulatory-reporting-officer-m-f-x-ubp-ch",
-        "regulatory-reporting-officer-m-f-x-union-bancaire-privee-luxembourg"
+        "regulatory-reporting-officer-m-f-x-ubp-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "regulatory-reporting-officer-m-f-x-ubp-ch"
         ],
         "en": [
-          "regulatory-reporting-officer-m-f-x-union-bancaire-privee-luxembourg"
+          "regulatory-reporting-officer-m-f-x-ubp-ch"
         ],
         "de": [
           "regulatory-reporting-officer-m-f-x-ubp-ch"
@@ -3721,7 +3736,7 @@
       "slug": "senior-bank-contabile-m-f-x-union-bancaire-privee-luxembourg",
       "slugByLocale": {
         "it": "senior-bank-contabile-m-f-x-union-bancaire-privee-luxembourg",
-        "en": "senior-bank-accountant-m-f-x-ubp-ch",
+        "en": "senior-bank-accountant-m-f-x-union-bancaire-privee-luxembourg",
         "de": "senior-bank-buchhalter-m-f-x-union-bancaire-privee-luxembourg",
         "fr": "senior-bank-comptable-m-f-x-union-bancaire-privee-luxembourg"
       },
@@ -3765,15 +3780,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "senior-bank-accountant-m-f-x-ubp-ch",
-        "senior-bank-accountant-m-f-x-union-bancaire-privee-luxembourg"
+        "senior-bank-accountant-m-f-x-ubp-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "senior-bank-accountant-m-f-x-ubp-ch"
         ],
         "en": [
-          "senior-bank-accountant-m-f-x-union-bancaire-privee-luxembourg"
+          "senior-bank-accountant-m-f-x-ubp-ch"
         ],
         "de": [
           "senior-bank-accountant-m-f-x-ubp-ch"
@@ -3890,7 +3904,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:54:24.927Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-64f1752240d8",
@@ -3980,7 +3995,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T22:54:24.503Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-0d463fad6f6b",

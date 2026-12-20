@@ -1,6 +1,6 @@
 {
   "crawlerKey": "lindenhofgruppe",
-  "assembledAt": "2026-12-18T23:01:51.042Z",
+  "assembledAt": "2026-12-20T11:04:31.778Z",
   "runId": "179763469029960578",
   "jobs": [
     {
@@ -967,7 +967,8 @@
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T23:00:28.978Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-b6f3dc76ff8e",
@@ -1634,11 +1635,13 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch",
+          "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital-c262d47c01",
           "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital"
         ]
       },
       "previousSlugs": [
         "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch",
+        "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital-c262d47c01",
         "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital"
       ],
       "salaryMin": 85000,
@@ -1909,7 +1912,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T23:00:28.905Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-22fcaca01b16",
@@ -1994,7 +1998,8 @@
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T23:00:28.899Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-0054633c9421",
@@ -2050,11 +2055,13 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch-2",
+          "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital-2d08a79020",
           "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital"
         ]
       },
       "previousSlugs": [
         "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch-2",
+        "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital-2d08a79020",
         "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital"
       ],
       "salaryMin": 85000,
@@ -2425,7 +2432,7 @@
       "slugByLocale": {
         "it": "codificatore-medico-lindenhofgruppe-muristalden",
         "en": "medizinische-r-codierer-in-lindenhofgruppe-muristalden",
-        "de": "medizinische-r-codierer-in-lindenhofgruppe-ch",
+        "de": "medizinische-r-codierer-in-lindenhofgruppe-muristalden",
         "fr": "medizinische-r-codierer-in-lindenhofgruppe-muristalden"
       },
       "company": "Lindenhofgruppe",
@@ -2484,7 +2491,7 @@
           "medical-coder-lindenhofgruppe-muristalden"
         ],
         "de": [
-          "medizinische-r-codierer-in-lindenhofgruppe-muristalden"
+          "medizinische-r-codierer-in-lindenhofgruppe-ch"
         ],
         "fr": [
           "codeur-medical-lindenhofgruppe-muristalden"
@@ -2676,7 +2683,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T23:00:28.843Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-a4aa6d37edea",

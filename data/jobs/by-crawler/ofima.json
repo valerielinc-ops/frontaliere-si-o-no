@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ofima",
-  "assembledAt": "2026-12-20T09:14:14.360Z",
+  "assembledAt": "2026-12-20T11:09:15.884Z",
   "runId": "179775762529962627",
   "jobs": [
     {
@@ -72,9 +72,9 @@
       "slug": "ingegnere-meccanico-ofima-locarno",
       "slugByLocale": {
         "it": "ingegnere-meccanico-ofima-locarno",
-        "en": "ingegnere-meccanico-ofima-locarno",
-        "de": "ingegnere-meccanico-ofima-locarno",
-        "fr": "ingegnere-meccanico-ofima-locarno"
+        "en": "engineer-meccanico-officine-idroelettriche-della-maggia-ofima-locarno",
+        "de": "ingenieur-meccanico-officine-idroelettriche-della-maggia-ofima-locarno",
+        "fr": "ingenieur-meccanico-officine-idroelettriche-della-maggia-ofima-locarno"
       },
       "company": "Officine idroelettriche della Maggia (Ofima)",
       "companyKey": "ofima",
@@ -129,16 +129,30 @@
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:13:59.506Z"
+      "firstSeenAt": "2026-12-20T09:13:59.506Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "ingegnere-meccanico-ofima-locarno"
+        ],
+        "de": [
+          "ingegnere-meccanico-ofima-locarno"
+        ],
+        "fr": [
+          "ingegnere-meccanico-ofima-locarno"
+        ]
+      },
+      "previousSlugs": [
+        "ingegnere-meccanico-ofima-locarno"
+      ]
     },
     {
       "id": "ofima-94a1df066c16583d",
       "slug": "ingegnere-elettrotecnico-ofima-locarno",
       "slugByLocale": {
         "it": "ingegnere-elettrotecnico-ofima-locarno",
-        "en": "ingegnere-elettrotecnico-ofima-locarno",
-        "de": "ingegnere-elettrotecnico-ofima-locarno",
-        "fr": "ingegnere-elettrotecnico-ofima-locarno"
+        "en": "engineer-elettrotecnico-officine-idroelettriche-della-maggia-ofima-locarno",
+        "de": "ingenieur-elettrotecnico-officine-idroelettriche-della-maggia-ofima-locarno",
+        "fr": "ingenieur-elettrotecnico-officine-idroelettriche-della-maggia-ofima-locarno"
       },
       "company": "Officine idroelettriche della Maggia (Ofima)",
       "companyKey": "ofima",
@@ -194,7 +208,21 @@
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:13:51.320Z"
+      "firstSeenAt": "2026-12-20T09:13:51.320Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "ingegnere-elettrotecnico-ofima-locarno"
+        ],
+        "de": [
+          "ingegnere-elettrotecnico-ofima-locarno"
+        ],
+        "fr": [
+          "ingegnere-elettrotecnico-ofima-locarno"
+        ]
+      },
+      "previousSlugs": [
+        "ingegnere-elettrotecnico-ofima-locarno"
+      ]
     }
   ]
 }

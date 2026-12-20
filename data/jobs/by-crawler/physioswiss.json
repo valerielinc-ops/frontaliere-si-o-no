@@ -1,6 +1,6 @@
 {
   "crawlerKey": "physioswiss",
-  "assembledAt": "2026-12-19T22:46:53.809Z",
+  "assembledAt": "2026-12-20T11:10:58.000Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -426,7 +426,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.532Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-7a0ae83fdf04",
@@ -599,7 +600,8 @@
       "streetAddress": "Vallese",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.529Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-0e5e3fcfde35",
@@ -858,7 +860,8 @@
       "streetAddress": "Affoltern am Albis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.524Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-4d6c362759b1",
@@ -943,7 +946,8 @@
       "streetAddress": "Wettingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.522Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-465dc09817b2",
@@ -1196,7 +1200,8 @@
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.517Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-5d729e465eb7",
@@ -1968,7 +1973,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:45:04.505Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-8cf92952a1a9",
@@ -2061,7 +2067,7 @@
       "slugByLocale": {
         "it": "fisioterapista-a-80-100-physio-swiss-st-gallen",
         "en": "physiotherapist-a-80-100-physio-swiss-st-gallen",
-        "de": "physiotherapeut-in-a-80-100-physio-swiss-st-gallen",
+        "de": "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch",
         "fr": "physiotherapeute-en-a-80-100-physio-swiss-st-gallen"
       },
       "company": "Physio swiss",
@@ -2107,14 +2113,15 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch"
+          "physiotherapeut-in-a-80-100-physio-swiss-st-gallen"
         ],
         "it": [
           "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch"
         ]
       },
       "previousSlugs": [
-        "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch"
+        "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch",
+        "physiotherapeut-in-a-80-100-physio-swiss-st-gallen"
       ],
       "firstSeenAt": "2026-10-29T14:41:46.657Z",
       "salaryMin": 81500,
@@ -2133,7 +2140,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.503Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-852a23889284",
@@ -2303,7 +2311,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T22:45:04.500Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-e65fdc64e189",
@@ -2647,7 +2656,7 @@
       "slugByLocale": {
         "it": "dipl-terapeuta-fisica-nel-40-100-a-bellach-so-physio-swiss-bellach-47fd5f4dc3",
         "en": "certified-physiotherapist-40-100-in-bellach-so-physio-swiss-bellach",
-        "de": "dipl-physiotherapeut-in-40-100-in-bellach-so-physio-swiss-bellach",
+        "de": "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-gurzelenstrasse-14a-4512",
         "fr": "dipl-physiotherapeute-dans-40-100-a-bellach-so-physio-swiss-bellach"
       },
       "company": "Physio swiss",
@@ -2693,7 +2702,7 @@
       "previousSlugsByLocale": {
         "de": [
           "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-physioswiss-ch",
-          "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-gurzelenstrasse-14a-4512"
+          "dipl-physiotherapeut-in-40-100-in-bellach-so-physio-swiss-bellach"
         ],
         "it": [
           "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-gurzelenstrasse-14a-4512",
@@ -2704,7 +2713,8 @@
       "previousSlugs": [
         "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-gurzelenstrasse-14a-4512",
         "dipl-terapeuta-fisica-nel-40-100-a-bellach-so-physio-swiss-bellach",
-        "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-physioswiss-ch"
+        "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-physioswiss-ch",
+        "dipl-physiotherapeut-in-40-100-in-bellach-so-physio-swiss-bellach"
       ],
       "firstSeenAt": "2026-10-29T14:41:46.654Z",
       "salaryMin": 85000,
@@ -2724,7 +2734,8 @@
       "streetAddress": "Bellach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.492Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-feacdb3eb623",
@@ -3572,7 +3583,8 @@
       "streetAddress": "Plaffeien",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.477Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-a1341fd5698e",
@@ -3649,7 +3661,8 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:45:04.476Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-ef26ff1368ff",
@@ -3803,7 +3816,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:45:04.473Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-52bbc6d03e54",
@@ -3975,7 +3989,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:45:04.471Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-ded4f0348704",
@@ -4052,7 +4067,8 @@
       "streetAddress": "Bassersdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:45:04.470Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-345947273280",
@@ -4129,7 +4145,8 @@
       "streetAddress": "Burgdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:45:04.469Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-00f2f6b049bb",
@@ -4212,7 +4229,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:45:04.468Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-4b5ed36da677",
@@ -4291,7 +4309,8 @@
       "streetAddress": "Tschugg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.466Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-4318a559ad2c",
@@ -4376,7 +4395,8 @@
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:45:04.463Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-918c6f5acc25",
@@ -4725,7 +4745,8 @@
       "streetAddress": "Aarberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:45:04.458Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-0d1ee1aa151c",
@@ -4910,7 +4931,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:45:04.455Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-5c9dc7892865",
@@ -5084,7 +5106,8 @@
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:45:04.452Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-26f942f5884d",
@@ -5736,7 +5759,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:45:04.440Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-c4270205a0d4",
@@ -6474,7 +6498,8 @@
       "streetAddress": "Schinznach-Bad",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:45:04.426Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-a6e2fc9c3411",
@@ -6639,7 +6664,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:45:04.422Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-1fd84de54433",
@@ -6886,7 +6912,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:45:04.419Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-275d3feb5612",
@@ -7054,7 +7081,8 @@
       "streetAddress": "Arbon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.415Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-0e810ec8414b",
@@ -7131,7 +7159,8 @@
       "streetAddress": "Vallese",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:45:04.415Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-0d9b5de0641f",
@@ -7208,7 +7237,8 @@
       "streetAddress": "Bad Zurzach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:45:04.414Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-62a49ee5701d",
@@ -7367,7 +7397,8 @@
       "streetAddress": "Gossau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:45:04.410Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-8c32e35ed2a0",
@@ -7444,7 +7475,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:45:04.408Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-ce23b2dc8c94",
@@ -7602,7 +7634,8 @@
       "streetAddress": "Zwingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T22:45:04.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-8a669a850434",
@@ -7679,7 +7712,8 @@
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T22:45:04.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-2cc9268e8c65",
@@ -7833,7 +7867,8 @@
       "streetAddress": "Lausen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T22:45:04.400Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-421944b51f19",
@@ -7910,7 +7945,8 @@
       "streetAddress": "Lyss",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T22:45:04.399Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-a9a740b48c75",
@@ -8146,7 +8182,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:45:04.393Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-d88b01e81a68",
@@ -8300,7 +8337,8 @@
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:45:04.390Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-ea898ffb3905",
@@ -8540,7 +8578,8 @@
       "streetAddress": "Root",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:45:04.386Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-4008e66e28de",
@@ -8947,7 +8986,8 @@
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:45:04.378Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-4c3504284db2",
@@ -9101,16 +9141,17 @@
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:45:04.375Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-c0063d7585cb",
       "slug": "physiotherapeutin-60-100-per-zentrum-in-aarau-gesucht-physio-swiss-aarau",
       "slugByLocale": {
         "it": "physiotherapeutin-60-100-per-zentrum-in-aarau-gesucht-physio-swiss-aarau",
-        "en": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau",
+        "en": "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau",
         "de": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-        "fr": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+        "fr": "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -9154,18 +9195,17 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-        "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau",
-        "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
+        "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss"
         ],
         "en": [
-          "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau"
+          "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
         ],
         "fr": [
-          "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
+          "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
         ]
       },
       "firstSeenAt": "2026-12-02T15:23:09.589Z",
@@ -9263,7 +9303,8 @@
       "streetAddress": "Hinterkappelen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.374Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-0a4ccd0fc1bb",
@@ -9583,7 +9624,8 @@
       "streetAddress": "Untervaz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.367Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-a9cd6ddf333f",
@@ -9660,7 +9702,8 @@
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:45:04.365Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-51932656d800",
@@ -9737,7 +9780,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:45:04.364Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-5a0ecc5ae8e5",
@@ -9899,7 +9943,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.361Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-1418bc109edd",
@@ -9976,7 +10021,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:45:04.360Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-05cd93d9d876",
@@ -10215,7 +10261,7 @@
       "slugByLocale": {
         "it": "fisioterapeuta-physio-swiss-hasliberg-hohfluh",
         "en": "physiotherapist-m-f-physio-swiss-hasliberg-hohfluh",
-        "de": "physiotherapeut-in-physio-swiss-hasliberg-hohfluh",
+        "de": "physiotherapeut-in-6083-hasliberg-hohfluh-physioswiss-ch",
         "fr": "physiotherapeute-physio-swiss-hasliberg-hohfluh"
       },
       "company": "Physio swiss",
@@ -10261,7 +10307,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-6083-hasliberg-hohfluh-physioswiss-ch"
+          "physiotherapeut-in-physio-swiss-hasliberg-hohfluh"
         ],
         "it": [
           "physiotherapeut-in-6083-hasliberg-hohfluh-physioswiss-ch",
@@ -10301,7 +10347,8 @@
       "streetAddress": "Hasliberg Hohfluh",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.355Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-580c4edb49f7",
@@ -10462,7 +10509,8 @@
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:45:04.352Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-38b874fcf91d",
@@ -10859,7 +10907,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:45:04.345Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-dee76d5a174f",
@@ -10942,7 +10991,8 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:45:04.343Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-9d21cb25bc69",
@@ -11333,7 +11383,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:45:04.335Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-47cd2102ab27",
@@ -11410,7 +11461,8 @@
       "streetAddress": "Bottighofen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:45:04.333Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-bc266db4745d",
@@ -11909,7 +11961,8 @@
       "streetAddress": "Dielsdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:45:04.322Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-90cd660f2b2f",
@@ -11989,7 +12042,8 @@
       "streetAddress": "Tramelan",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:45:04.321Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-429dd76cb820",
@@ -13168,7 +13222,8 @@
       "streetAddress": "Wattwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T22:45:04.298Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-94e46e100b09",
@@ -13571,7 +13626,8 @@
       "streetAddress": "Laufen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T22:45:04.288Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-58cc36a14eda",
@@ -13738,7 +13794,7 @@
       "slugByLocale": {
         "it": "physiotherapeut-in-physio-swiss-st-gallen",
         "en": "physiotherapeut-in-physio-swiss-st-gallen",
-        "de": "physiotherapeut-in-physio-swiss-st-gallen",
+        "de": "physiotherapeut-in-9007-st-gallen-physioswiss-ch",
         "fr": "physiotherapeut-in-physio-swiss-st-gallen"
       },
       "company": "Physio swiss",
@@ -13784,14 +13840,15 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-9007-st-gallen-physioswiss-ch"
+          "physiotherapeut-in-physio-swiss-st-gallen"
         ],
         "it": [
           "physiotherapeut-in-9007-st-gallen-physioswiss-ch"
         ]
       },
       "previousSlugs": [
-        "physiotherapeut-in-9007-st-gallen-physioswiss-ch"
+        "physiotherapeut-in-9007-st-gallen-physioswiss-ch",
+        "physiotherapeut-in-physio-swiss-st-gallen"
       ],
       "firstSeenAt": "2026-10-29T14:41:46.645Z",
       "salaryMin": 81500,
@@ -13810,7 +13867,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.285Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-a363d77a8f8b",
@@ -13890,7 +13948,8 @@
       "streetAddress": "Moudon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T22:45:04.283Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-acac36f97674",
@@ -13967,7 +14026,8 @@
       "streetAddress": "Allschwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:45:04.282Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-7bc06a75b86e",
@@ -14244,7 +14304,7 @@
         "it": "fisioterapia-per-80-tasso-di-attivita-per-discutere-physio-swiss-1926-fully",
         "en": "physiotherapy-for-80-activity-rate-to-discuss-physio-swiss-1926-fully",
         "de": "physiotherapie-fur-80-aktivitatsrate-zu-diskutieren-physio-swiss-1926-fully",
-        "fr": "physiotherapeute-pour-un-taux-d-activite-a-80-a-discuter-1926-fully-physioswiss-ch"
+        "fr": "physiotherapeute-pour-un-taux-d-activite-a-80-a-discuter-physio-swiss-fully"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -14300,6 +14360,9 @@
           "physiotherapeute-pour-un-taux-d-activite-a-80-a-discuter-physio-swiss-fully"
         ],
         "de": [
+          "physiotherapeute-pour-un-taux-d-activite-a-80-a-discuter-1926-fully-physioswiss-ch"
+        ],
+        "fr": [
           "physiotherapeute-pour-un-taux-d-activite-a-80-a-discuter-1926-fully-physioswiss-ch"
         ]
       },
@@ -14405,7 +14468,8 @@
       "streetAddress": "Arlesheim",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:45:04.274Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-0a3ac95c4f35",
@@ -14493,7 +14557,8 @@
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:45:04.273Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-c7e104da4a63",
@@ -14581,7 +14646,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:45:04.271Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-85090d231826",
@@ -14663,7 +14729,8 @@
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:45:04.270Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-28f59f3154f5",
@@ -14751,7 +14818,8 @@
       "streetAddress": "Aegerten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:45:04.268Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-ad18a5141574",
@@ -14927,7 +14995,8 @@
       "streetAddress": "Cossonay",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:45:04.266Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-b26891fd6566",
@@ -15015,7 +15084,8 @@
       "streetAddress": "Cossonay",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:45:04.264Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-1301f37025fe",
@@ -15103,7 +15173,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:45:04.262Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-08777812bf3b",
@@ -15362,7 +15433,8 @@
       "streetAddress": "Krattigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:45:04.257Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-df5534df4727",
@@ -15370,7 +15442,7 @@
       "slugByLocale": {
         "it": "fisioterapista-a-40-physio-swiss-9240-uzwil",
         "en": "physiotherapeut-in-a-40-physio-swiss-uzwil",
-        "de": "physiotherapeut-in-a-40-9240-uzwil-physioswiss-ch",
+        "de": "physiotherapeut-in-a-40-physio-swiss-uzwil",
         "fr": "physiotherapeut-in-a-40-physio-swiss-uzwil"
       },
       "company": "Physio swiss",
@@ -15422,6 +15494,9 @@
         "it": [
           "physiotherapeut-in-a-40-9240-uzwil-physioswiss-ch",
           "physiotherapeut-in-a-40-physio-swiss-uzwil"
+        ],
+        "de": [
+          "physiotherapeut-in-a-40-9240-uzwil-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-10-29T14:41:46.656Z",
@@ -15441,7 +15516,8 @@
       "streetAddress": "Uzwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.256Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-f960904d1a42",
@@ -15617,13 +15693,14 @@
       "streetAddress": "Schänis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:45:04.253Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-4bd41afcf13c",
-      "slug": "fisioterapista-domiciliare-lu-nw-ow-20-60-flessibile-negli-spostamenti-tempo-per-le-persone-physio-swiss-6373",
+      "slug": "fisioterapista-domiciliare-lu-nw-ow-20-60-flessibile-negli-spostamenti-tempo-per-le-persone-physio-swiss-ennetburgen",
       "slugByLocale": {
-        "it": "fisioterapista-domiciliare-lu-nw-ow-20-60-flessibile-negli-spostamenti-tempo-per-le-persone-physio-swiss-6373",
+        "it": "fisioterapista-domiciliare-lu-nw-ow-20-60-flessibile-negli-spostamenti-tempo-per-le-persone-physio-swiss-ennetburgen",
         "en": "physiotherapist-home-physiotherapy-lu-nw-ow-20-60-flexible-on-the-go-time-for-people-physio-swiss-6373-ennetburgen",
         "de": "physiotherapeut-in-domizilphysiotherapie-lu-nw-ow-20-60-flexibel-unterwegs-zeit-fur",
         "fr": "physiotherapeute-en-physiotherapie-domicile-lu-nw-ow-20-60-physio-swiss-6373-ennetburgen"
@@ -15671,12 +15748,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "physiotherapeut-in-domizilphysiotherapie-lu-nw-ow-20-60-flexibel-unterwegs-zeit-fur",
-        "physiotherapeut-in-domizilphysiotherapie-lu-nw-ow-20-60-flexibel-unterwegs-zeit-per-menschen-physio-swiss-ennetburgen"
+        "physiotherapeut-in-domizilphysiotherapie-lu-nw-ow-20-60-flexibel-unterwegs-zeit-per-menschen-physio-swiss-ennetburgen",
+        "fisioterapista-domiciliare-lu-nw-ow-20-60-flessibile-negli-spostamenti-tempo-per-le-persone-physio-swiss-6373"
       ],
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeut-in-domizilphysiotherapie-lu-nw-ow-20-60-flexibel-unterwegs-zeit-fur",
-          "physiotherapeut-in-domizilphysiotherapie-lu-nw-ow-20-60-flexibel-unterwegs-zeit-per-menschen-physio-swiss-ennetburgen"
+          "physiotherapeut-in-domizilphysiotherapie-lu-nw-ow-20-60-flexibel-unterwegs-zeit-per-menschen-physio-swiss-ennetburgen",
+          "fisioterapista-domiciliare-lu-nw-ow-20-60-flessibile-negli-spostamenti-tempo-per-le-persone-physio-swiss-6373"
         ],
         "en": [
           "physiotherapeut-in-domizilphysiotherapie-lu-nw-ow-20-60-flexibel-unterwegs-zeit-fur"
@@ -15702,7 +15781,8 @@
       "streetAddress": "Ennetbürgen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:45:04.252Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-e1712cf96db6",
@@ -15710,7 +15790,7 @@
       "slugByLocale": {
         "it": "fisioterapista-a-tann-zh-dal-marzo-2027-physio-swiss-8610-uster",
         "en": "physiotherapist-in-tann-zh-from-march-2027-physio-swiss-8610-uster",
-        "de": "physiotherapeut-in-in-tann-zh-ab-marz-2027-8610-uster-physioswiss-ch",
+        "de": "physiotherapeut-in-in-tann-zh-ab-marz-2027-physio-swiss-uster",
         "fr": "physiotherapeute-en-tann-zh-a-partir-de-mars-2027-physio-swiss-8610-uster"
       },
       "company": "Physio swiss",
@@ -15768,6 +15848,9 @@
         ],
         "fr": [
           "physiotherapeut-in-in-tann-zh-ab-marz-2027-physio-swiss-uster"
+        ],
+        "de": [
+          "physiotherapeut-in-in-tann-zh-ab-marz-2027-8610-uster-physioswiss-ch"
         ]
       },
       "needsRetranslation": true,
@@ -16053,7 +16136,8 @@
       "streetAddress": "Aarberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:45:04.247Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-479ba73457a4",
@@ -16141,15 +16225,16 @@
       "streetAddress": "Einsiedeln",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:45:04.246Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-f7762435801c",
       "slug": "annuncio-di-lavoro-per-fisioterapista-mobile-50-100-scegli-la-regione-desiderata-all-interno-di-ag-zh-zg-lu-orari-35290f",
       "slugByLocale": {
         "it": "annuncio-di-lavoro-per-fisioterapista-mobile-50-100-scegli-la-regione-desiderata-all-interno-di-ag-zh-zg-lu-orari-35290f",
-        "en": "job-posting-for-mobile-physiotherapist-50-100-choose-your-preferred-region-within-ag-zh-zg-lu-flexible-working-35290f",
-        "de": "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst-3u4drr",
+        "en": "job-posting-for-mobile-physiotherapist-50-100-choose-your-preferred-region-within-ag-zh-zg-lu-flexible-working-hours-top",
+        "de": "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst-wahlen-flexible-arbeitszeiten",
         "fr": "offre-d-emploi-physiotherapeute-mobile-50-100-choisissez-vous-meme-la-region-souhaitee-parmi-ag-zh-zg-lu-horaires-35290f"
       },
       "company": "Physio swiss",
@@ -16195,17 +16280,21 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst",
-        "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst-2"
+        "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst-2",
+        "job-posting-for-mobile-physiotherapist-50-100-choose-your-preferred-region-within-ag-zh-zg-lu-flexible-working-35290f",
+        "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst-3u4drr"
       ],
       "previousSlugsByLocale": {
         "it": [
           "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst-2"
         ],
         "en": [
-          "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst-2"
+          "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst-2",
+          "job-posting-for-mobile-physiotherapist-50-100-choose-your-preferred-region-within-ag-zh-zg-lu-flexible-working-35290f"
         ],
         "de": [
-          "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst"
+          "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst",
+          "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst-3u4drr"
         ],
         "fr": [
           "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst-2"
@@ -16237,7 +16326,7 @@
         "it": "fisioterapista-50-100-regione-di-losanna-physio-swiss-1020-renens",
         "en": "physiotherapeute-50-100-region-lausannoise-physio-swiss-renens",
         "de": "physiotherapie-50-100-region-lausanne-physio-swiss-1020-renens",
-        "fr": "physiotherapeute-50-100-region-lausannoise-1020-renens-physioswiss-ch"
+        "fr": "physiotherapeute-50-100-region-lausannoise-physio-swiss-renens"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -16290,6 +16379,9 @@
           "physiotherapeute-50-100-region-lausannoise-physio-swiss-renens"
         ],
         "de": [
+          "physiotherapeute-50-100-region-lausannoise-1020-renens-physioswiss-ch"
+        ],
+        "fr": [
           "physiotherapeute-50-100-region-lausannoise-1020-renens-physioswiss-ch"
         ]
       },
@@ -16492,7 +16584,7 @@
       "slugByLocale": {
         "it": "cercasi-fisioterapista-diplomato-a-10-100-physio-swiss-2540-grenchen",
         "en": "dipl-physiotherapeut-in-gesucht-10-100-physio-swiss-grenchen",
-        "de": "dipl-physiotherapeut-in-gesucht-10-100-2540-grenchen-physioswiss-ch",
+        "de": "dipl-physiotherapeut-in-gesucht-10-100-physio-swiss-grenchen",
         "fr": "dipl-physiotherapeut-in-gesucht-10-100-physio-swiss-grenchen"
       },
       "company": "Physio swiss",
@@ -16544,6 +16636,9 @@
         "it": [
           "dipl-physiotherapeut-in-gesucht-10-100-2540-grenchen-physioswiss-ch",
           "dipl-physiotherapeut-in-gesucht-10-100-physio-swiss-grenchen"
+        ],
+        "de": [
+          "dipl-physiotherapeut-in-gesucht-10-100-2540-grenchen-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-10-29T14:41:46.640Z",
@@ -16720,7 +16815,8 @@
       "streetAddress": "Emmenbrücke",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.235Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-c7f399b02741",
@@ -16728,7 +16824,7 @@
       "slugByLocale": {
         "it": "per-espandere-la-nostra-squadra-fisioterapista-30-100-physio-swiss-8450-andelfingen",
         "en": "to-expand-our-team-qualified-physiotherapist-30-100-physio-swiss-8450-andelfingen",
-        "de": "zur-erweiterung-unseres-team-dipl-physiotherapeut-in-30-100-8450-andelfingen-physioswiss",
+        "de": "zur-erweiterung-unseres-team-dipl-physiotherapeut-in-30-100-physio-swiss-andelfingen",
         "fr": "pour-elargir-notre-equipe-physiotherapeute-dans-30-a-100-physio-swiss-8450-andelfingen"
       },
       "company": "Physio swiss",
@@ -16786,6 +16882,9 @@
         ],
         "fr": [
           "zur-erweiterung-unseres-team-dipl-physiotherapeut-in-30-100-physio-swiss-andelfingen"
+        ],
+        "de": [
+          "zur-erweiterung-unseres-team-dipl-physiotherapeut-in-30-100-8450-andelfingen-physioswiss"
         ]
       },
       "firstSeenAt": "2026-11-06T09:50:39.141Z",
@@ -16813,7 +16912,7 @@
       "slugByLocale": {
         "it": "fornire-opportunita-di-sviluppo-physio-swiss-gams",
         "en": "provide-development-opportunity-physio-swiss-gams",
-        "de": "biete-entwicklungsmoglichkeit-9473-gams-physioswiss-ch",
+        "de": "biete-entwicklungsmoglichkeit-physio-swiss-gams",
         "fr": "offrir-des-possibilites-de-developpement-physio-swiss-gams"
       },
       "company": "Physio swiss",
@@ -16862,6 +16961,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "biete-entwicklungsmoglichkeit-9473-gams-physioswiss-ch"
+        ],
+        "de": [
           "biete-entwicklungsmoglichkeit-9473-gams-physioswiss-ch"
         ]
       },
@@ -17216,7 +17318,7 @@
       "slugByLocale": {
         "it": "physiotherapeut-in-per-team-rheinau-m-w-d-20-60-physio-swiss-neunkirch",
         "en": "physiotherapeut-in-fur-team-rheinau-m-w-20-60-physio-swiss-neunkirch",
-        "de": "physiotherapeut-in-fur-team-rheinau-m-w-20-60-8213-neunkirch-physioswiss-ch",
+        "de": "physiotherapeut-in-fur-team-rheinau-m-w-20-60-physio-swiss-neunkirch",
         "fr": "physiotherapeute-pour-l-equipe-rheinau-h-f-20-60-physio-swiss-8213-neunkirch"
       },
       "company": "Physio swiss",
@@ -17270,6 +17372,9 @@
         ],
         "fr": [
           "physiotherapeut-in-fur-team-rheinau-m-w-20-60-physio-swiss-neunkirch"
+        ],
+        "de": [
+          "physiotherapeut-in-fur-team-rheinau-m-w-20-60-8213-neunkirch-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T19:11:56.321Z",
@@ -17293,9 +17398,9 @@
     },
     {
       "id": "physioswiss-0c1818b61c33",
-      "slug": "fisioterapista-diplomato-a-a-tempo-parziale-o-a-tempo-pieno-eventualmente-con-ruolo-dirigenziale-physio-swiss-8302",
+      "slug": "fisioterapista-diplomato-a-a-tempo-parziale-o-a-tempo-pieno-eventualmente-con-ruolo-dirigenziale-physio-swiss-kloten",
       "slugByLocale": {
-        "it": "fisioterapista-diplomato-a-a-tempo-parziale-o-a-tempo-pieno-eventualmente-con-ruolo-dirigenziale-physio-swiss-8302",
+        "it": "fisioterapista-diplomato-a-a-tempo-parziale-o-a-tempo-pieno-eventualmente-con-ruolo-dirigenziale-physio-swiss-kloten",
         "en": "diploma-qualified-physiotherapist-part-time-or-full-time-optionally-with-a-leadership-role-physio-swiss-8302-kloten",
         "de": "dipl-physiotherapeut-in-teil-oder-vollzeit-optional-mit-leitender-funktion-8302-kloten",
         "fr": "physiotherapeute-diplome-e-a-temps-partiel-ou-a-plein-temps-fonction-de-responsable-en-option-physio-swiss-8302-kloten"
@@ -17343,12 +17448,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-physiotherapeut-in-teil-oder-vollzeit-optional-mit-leitender-funktion-8302-kloten",
-        "dipl-physiotherapeut-in-teil-o-vollzeit-optional-con-leitender-funktion-physio-swiss-kloten"
+        "dipl-physiotherapeut-in-teil-o-vollzeit-optional-con-leitender-funktion-physio-swiss-kloten",
+        "fisioterapista-diplomato-a-a-tempo-parziale-o-a-tempo-pieno-eventualmente-con-ruolo-dirigenziale-physio-swiss-8302"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-physiotherapeut-in-teil-oder-vollzeit-optional-mit-leitender-funktion-8302-kloten",
-          "dipl-physiotherapeut-in-teil-o-vollzeit-optional-con-leitender-funktion-physio-swiss-kloten"
+          "dipl-physiotherapeut-in-teil-o-vollzeit-optional-con-leitender-funktion-physio-swiss-kloten",
+          "fisioterapista-diplomato-a-a-tempo-parziale-o-a-tempo-pieno-eventualmente-con-ruolo-dirigenziale-physio-swiss-8302"
         ],
         "en": [
           "dipl-physiotherapeut-in-teil-oder-vollzeit-optional-mit-leitender-funktion-8302-kloten"
@@ -17550,7 +17657,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:45:04.221Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-a29551c5fb5f",
@@ -17638,7 +17746,8 @@
       "streetAddress": "Muri",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:45:04.218Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-e2086296198d",
@@ -17726,7 +17835,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:45:04.217Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-36a02205aae5",
@@ -17980,7 +18090,8 @@
       "streetAddress": "Unteriberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.212Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-236b4210ea3e",
@@ -17988,7 +18099,7 @@
       "slugByLocale": {
         "it": "fisioterapista-40-80-fisioterapia-mobile-nella-regione-di-zurigo-physio-swiss-8057-zurich",
         "en": "physiotherapeut-in-40-80-mobile-physiotherapie-im-raum-zurich-physio-swiss-zurich",
-        "de": "physiotherapeut-in-40-80-mobile-physiotherapie-im-raum-zurich-8057-zurich-physioswiss-ch",
+        "de": "physiotherapeut-in-40-80-mobile-physiotherapie-im-raum-zurich-physio-swiss-zurich",
         "fr": "physiotherapeut-in-40-80-mobile-physiotherapie-im-raum-zurich-physio-swiss-zurich"
       },
       "company": "Physio swiss",
@@ -18040,6 +18151,9 @@
         "it": [
           "physiotherapeut-in-40-80-mobile-physiotherapie-im-raum-zurich-8057-zurich-physioswiss-ch",
           "physiotherapeut-in-40-80-mobile-physiotherapie-im-raum-zurich-physio-swiss-zurich"
+        ],
+        "de": [
+          "physiotherapeut-in-40-80-mobile-physiotherapie-im-raum-zurich-8057-zurich-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-10-29T14:41:46.545Z",
@@ -18063,11 +18177,11 @@
     },
     {
       "id": "physioswiss-433f3798ecf3",
-      "slug": "fisioterapista-da-60-a-100-physio-swiss-trc-trainings-und-rehacenter-spiez",
+      "slug": "fisioterapista-da-60-a-100-physio-swiss-spiez",
       "slugByLocale": {
-        "it": "fisioterapista-da-60-a-100-physio-swiss-trc-trainings-und-rehacenter-spiez",
+        "it": "fisioterapista-da-60-a-100-physio-swiss-spiez",
         "en": "physiotherapeutin-60-bis-100-physio-swiss-spiez",
-        "de": "physiotherapeutin-60-bis-100-trc-trainings-und-rehacenter-spiez-physioswiss-ch",
+        "de": "physiotherapeutin-60-bis-100-physio-swiss-spiez",
         "fr": "physiotherapeutin-60-bis-100-physio-swiss-spiez"
       },
       "company": "Physio swiss",
@@ -18112,12 +18226,17 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "physiotherapeutin-60-bis-100-trc-trainings-und-rehacenter-spiez-physioswiss-ch",
-        "physiotherapeutin-60-bis-100-physio-swiss-spiez"
+        "physiotherapeutin-60-bis-100-physio-swiss-spiez",
+        "fisioterapista-da-60-a-100-physio-swiss-trc-trainings-und-rehacenter-spiez"
       ],
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeutin-60-bis-100-trc-trainings-und-rehacenter-spiez-physioswiss-ch",
-          "physiotherapeutin-60-bis-100-physio-swiss-spiez"
+          "physiotherapeutin-60-bis-100-physio-swiss-spiez",
+          "fisioterapista-da-60-a-100-physio-swiss-trc-trainings-und-rehacenter-spiez"
+        ],
+        "de": [
+          "physiotherapeutin-60-bis-100-trc-trainings-und-rehacenter-spiez-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-10-29T14:41:46.644Z",
@@ -18138,7 +18257,8 @@
       "streetAddress": "Spiez",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.209Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-bd17e90dd892",
@@ -18226,16 +18346,17 @@
       "streetAddress": "Bülach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:45:04.207Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-48b1bce631a7",
       "slug": "fisioterapista-diplomato-a-nel-team-di-medicina-interna-40-100-physio-swiss-vallese",
       "slugByLocale": {
         "it": "fisioterapista-diplomato-a-nel-team-di-medicina-interna-40-100-physio-swiss-vallese",
-        "en": "dipl-physiotherapeutin-en-team-innere-medizin-40-100-physio-swiss-biel",
-        "de": "dipl-physiotherapeutin-en-team-innere-medizin-40-100-2501-biel-physioswiss-ch",
-        "fr": "dipl-physiotherapeutin-en-team-innere-medizin-40-100-physio-swiss-biel"
+        "en": "qualified-physiotherapist-team-internal-medicine-40-100-physio-swiss-vallese",
+        "de": "dipl-physiotherapeutin-en-team-innere-medizin-40-100-physio-swiss-vallese",
+        "fr": "physiotherapeute-diplome-e-equipe-de-medecine-interne-40-100-physio-swiss-vallese"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -18288,6 +18409,15 @@
           "dipl-physiotherapeutin-en-team-innere-medizin-40-100-2501-biel-physioswiss-ch",
           "dipl-physiotherapeutin-en-team-innere-medizin-40-100-physio-swiss-biel",
           "fisioterapista-diplomato-a-nel-team-di-medicina-interna-40-100-physio-swiss-2501-biel"
+        ],
+        "en": [
+          "dipl-physiotherapeutin-en-team-innere-medizin-40-100-physio-swiss-biel"
+        ],
+        "de": [
+          "dipl-physiotherapeutin-en-team-innere-medizin-40-100-2501-biel-physioswiss-ch"
+        ],
+        "fr": [
+          "dipl-physiotherapeutin-en-team-innere-medizin-40-100-physio-swiss-biel"
         ]
       },
       "firstSeenAt": "2026-10-29T14:41:46.579Z",
@@ -18314,9 +18444,9 @@
       "slug": "fisioterapista-diplomato-a-team-medicina-interna-40-100-physio-swiss-vallese",
       "slugByLocale": {
         "it": "fisioterapista-diplomato-a-team-medicina-interna-40-100-physio-swiss-vallese",
-        "en": "physiotherapeute-diplome-e-equipe-medecine-interne-40-100-physio-swiss-biel",
+        "en": "qualified-physiotherapist-internal-medicine-team-40-100-physio-swiss-vallese",
         "de": "physiotherapeutdiploleme-e-interne-medizinische-ausrustung-40-100-physio-swiss-2501-biel",
-        "fr": "physiotherapeute-diplome-e-equipe-medecine-interne-40-100-2501-biel-physioswiss-ch"
+        "fr": "physiotherapeute-diplome-e-equipe-medecine-interne-40-100-physio-swiss-vallese"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -18371,6 +18501,12 @@
           "fisioterapista-diplomato-a-team-medicina-interna-40-100-physio-swiss-2501-biel"
         ],
         "de": [
+          "physiotherapeute-diplome-e-equipe-medecine-interne-40-100-2501-biel-physioswiss-ch"
+        ],
+        "en": [
+          "physiotherapeute-diplome-e-equipe-medecine-interne-40-100-physio-swiss-biel"
+        ],
+        "fr": [
           "physiotherapeute-diplome-e-equipe-medecine-interne-40-100-2501-biel-physioswiss-ch"
         ]
       },
@@ -18575,7 +18711,7 @@
       "slugByLocale": {
         "it": "fisioterapista-ricercato-physio-swiss-dottingen",
         "en": "physiotherapist-sought-physio-swiss-dottingen",
-        "de": "physiotherapeut-in-gesucht-5312-dottingen-physioswiss-ch",
+        "de": "physiotherapeut-in-gesucht-physio-swiss-dottingen",
         "fr": "physiotherapeute-recherche-physio-swiss-dottingen"
       },
       "company": "Physio swiss",
@@ -18624,6 +18760,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "physiotherapeut-in-gesucht-5312-dottingen-physioswiss-ch"
+        ],
+        "de": [
           "physiotherapeut-in-gesucht-5312-dottingen-physioswiss-ch"
         ]
       },
@@ -18732,7 +18871,8 @@
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:45:04.197Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-7be04baf179c",
@@ -18995,7 +19135,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:45:04.192Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-ab49cc011a64",
@@ -19166,7 +19307,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:45:04.188Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-c22b194b1b4f",
@@ -19246,14 +19388,15 @@
       "streetAddress": "Flums",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:45:04.187Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-a8051cacbdfa",
       "slug": "fisioterapista-diplomato-a-40-100-dipendente-o-libero-a-professionista-partecipazione-al-fatturato-physio-swiss",
       "slugByLocale": {
         "it": "fisioterapista-diplomato-a-40-100-dipendente-o-libero-a-professionista-partecipazione-al-fatturato-physio-swiss",
-        "en": "qualified-physiotherapist-40-100-employed-or-self-employed-revenue-sharing-physio-swiss-physiotherapie-buhl-gmbh",
+        "en": "qualified-physiotherapist-40-100-employed-or-self-employed-revenue-sharing-physio-swiss-sins",
         "de": "dipl-physiotherapeut-in-40-100-angestellt-oder-selbststandig-umsatzbeteiligung",
         "fr": "physiotherapeute-diplome-e-40-100-salarie-e-ou-independant-e-participation-au-chiffre-d-affaires-physio-swiss-sins"
       },
@@ -19300,7 +19443,8 @@
       "previousSlugs": [
         "dipl-physiotherapeut-in-40-100-angestellt-oder-selbststandig-umsatzbeteiligung",
         "dipl-physiotherapeut-in-40-100-angestellt-o-selbststandig-umsatzbeteiligung-physio-swiss-sins",
-        "physiotherapeute-diplome-e-40-100-salarie-e-ou-independant-e-participation-au-chiffre-d-affaires-physio-swiss"
+        "physiotherapeute-diplome-e-40-100-salarie-e-ou-independant-e-participation-au-chiffre-d-affaires-physio-swiss",
+        "qualified-physiotherapist-40-100-employed-or-self-employed-revenue-sharing-physio-swiss-physiotherapie-buhl-gmbh"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -19308,7 +19452,8 @@
           "dipl-physiotherapeut-in-40-100-angestellt-o-selbststandig-umsatzbeteiligung-physio-swiss-sins"
         ],
         "en": [
-          "dipl-physiotherapeut-in-40-100-angestellt-oder-selbststandig-umsatzbeteiligung"
+          "dipl-physiotherapeut-in-40-100-angestellt-oder-selbststandig-umsatzbeteiligung",
+          "qualified-physiotherapist-40-100-employed-or-self-employed-revenue-sharing-physio-swiss-physiotherapie-buhl-gmbh"
         ],
         "fr": [
           "dipl-physiotherapeut-in-40-100-angestellt-oder-selbststandig-umsatzbeteiligung",
@@ -19414,7 +19559,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:45:04.183Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-2623664f90dc",
@@ -19503,7 +19649,8 @@
       "streetAddress": "Rorschach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T22:45:04.181Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-6c1c931d6da4",
@@ -19681,7 +19828,8 @@
       "streetAddress": "Heerbrugg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T22:45:04.178Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-2c14960f4a23",
@@ -19769,7 +19917,8 @@
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T22:45:04.176Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-9c31a8bc9816",
@@ -19946,7 +20095,7 @@
       "slugByLocale": {
         "it": "fisioterapista-sportivo-a-50-100-a-hongg-physio-swiss-8049-zurich",
         "en": "sport-physiotherapeut-in-50-100-in-hongg-physio-swiss-zurich",
-        "de": "sport-physiotherapeut-in-40-100-in-hongg-8049-zurich-physioswiss-ch",
+        "de": "sport-physiotherapeut-in-40-100-in-hongg-physio-swiss-zurich",
         "fr": "sport-physiotherapeut-in-50-100-in-hongg-physio-swiss-zurich"
       },
       "company": "Physio swiss",
@@ -19993,7 +20142,8 @@
       "previousSlugsByLocale": {
         "de": [
           "sport-physiotherapeut-in-50-100-in-hongg-8049-zurich-physioswiss-ch",
-          "sport-physiotherapeut-in-50-100-in-hongg-physio-swiss-zurich"
+          "sport-physiotherapeut-in-50-100-in-hongg-physio-swiss-zurich",
+          "sport-physiotherapeut-in-40-100-in-hongg-8049-zurich-physioswiss-ch"
         ],
         "it": [
           "sport-physiotherapeut-in-50-100-in-hongg-8049-zurich-physioswiss-ch",

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "swiss-life",
-  "assembledAt": "2026-12-19T22:38:58.331Z",
+  "assembledAt": "2026-12-20T11:22:02.767Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -165,7 +165,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:31.114Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-1018a191bf7b",
@@ -249,7 +250,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:30.809Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-4696d9486ab1",
@@ -407,7 +409,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:29.868Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-2f29929f10fd",
@@ -486,7 +489,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:29.563Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-b8b314f81d56",
@@ -565,7 +569,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:29.258Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-61acad470883",
@@ -644,7 +649,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:28.954Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-bbbcf9d2f3fb",
@@ -723,7 +729,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:28.649Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-f915a4f7f6f6",
@@ -802,7 +809,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:28.345Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-64c2807fdcea",
@@ -881,7 +889,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:28.039Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-80c4b4869d8b",
@@ -1039,7 +1048,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:27.430Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-a4559353b2c9",
@@ -1141,11 +1151,12 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:27.124Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-84dd4281bdde",
-      "slug": "teamleiter-vendita-m-w-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn",
+      "slug": "responsabile-del-team-vendite-m-f-d-agenzia-generale-soletta-alta-argovia-swiss-life-solothurn-9500a6d4f6",
       "slugByLocale": {
         "it": "responsabile-del-team-vendite-m-f-d-agenzia-generale-soletta-alta-argovia-swiss-life-solothurn-9500a6d4f6",
         "en": "team-leader-sales-m-f-d-general-agency-solothurn-oberaargau-swiss-life-solothurn",
@@ -1203,7 +1214,9 @@
         "team-leader-vendite-m-f-d-agenzia-generale-soletta-oberaargau-swiss-life-solothurn-650fa76705",
         "teamleiter-vendita-w-m-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn-ee0051c04c",
         "chef-d-equipe-des-ventes-h-f-d-agence-generale-soleure-oberaargau-swiss-life-solothurn",
-        "responsabile-del-team-vendite-m-f-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn-136bc812e2"
+        "responsabile-del-team-vendite-m-f-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn-136bc812e2",
+        "responsabile-del-team-vendite-m-f-d-agenzia-generale-soletta-alta-argovia-swiss-life-solothurn-9500a6d4f6",
+        "teamleiter-vendita-m-w-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1212,7 +1225,9 @@
           "teamleiter-vendita-w-m-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn-ea570cca39",
           "team-leader-vendite-m-f-d-agenzia-generale-soletta-oberaargau-swiss-life-solothurn-650fa76705",
           "teamleiter-vendita-w-m-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn-ee0051c04c",
-          "responsabile-del-team-vendite-m-f-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn-136bc812e2"
+          "responsabile-del-team-vendite-m-f-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn-136bc812e2",
+          "responsabile-del-team-vendite-m-f-d-agenzia-generale-soletta-alta-argovia-swiss-life-solothurn-9500a6d4f6",
+          "teamleiter-vendita-m-w-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn"
         ],
         "fr": [
           "chef-d-equipe-des-ventes-h-f-d-agence-generale-soleure-oberaargau-swiss-life-solothurn"
@@ -1313,7 +1328,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:26.510Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-63e7653a3513",
@@ -1392,7 +1408,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:26.205Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-82a26860db74",
@@ -1471,7 +1488,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:25.898Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-c50bef18a097",
@@ -1708,7 +1726,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:24.673Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-429a29be9584",
@@ -1787,7 +1806,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:24.368Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-18679273ee70",
@@ -1945,7 +1965,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:23.757Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-1e1d2e0b2c19",
@@ -2035,9 +2056,9 @@
     },
     {
       "id": "swiss-life-02e90fa2e0f2",
-      "slug": "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale",
+      "slug": "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale-lausanne-f22439bb10",
       "slugByLocale": {
-        "it": "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale",
+        "it": "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale-lausanne-f22439bb10",
         "en": "conseiller-conseillere-en-prevoyance-et-en-finance-f-h-d-personnes-venant-d-un-autre",
         "de": "conseiller-conseillere-en-prevoyance-et-en-finanzen-f-h-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale",
         "fr": "conseiller-conseiller-en-e-et-en-finance-h-f-d-personnes-qui-d-un-organisme-professionnel-en-enece-agence-generale"
@@ -2089,13 +2110,15 @@
       "previousSlugs": [
         "conseiller-conseillere-en-prevoyance-et-en-finance-f-h-d-personnes-venant-d-un-autre",
         "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-bh9n5s",
-        "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale-lausanne-f22439bb10"
+        "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale-lausanne-f22439bb10",
+        "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale"
       ],
       "previousSlugsByLocale": {
         "it": [
           "conseiller-conseillere-en-prevoyance-et-en-finance-f-h-d-personnes-venant-d-un-autre",
           "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-bh9n5s",
-          "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale-lausanne-f22439bb10"
+          "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale-lausanne-f22439bb10",
+          "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale"
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:24.692Z",
@@ -2773,7 +2796,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:20.364Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-9ec8361cf3e2",
@@ -2852,7 +2876,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:20.057Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-0adbc4a2282c",
@@ -3010,7 +3035,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:18.485Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-e34dc09f0313",
@@ -3089,7 +3115,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:18.177Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-1bf18fd344a7",
@@ -3247,7 +3274,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:17.560Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-0127fae00e58",
@@ -3326,7 +3354,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:16.944Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-8879644d2439",
@@ -3484,7 +3513,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:16.330Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-011f1a8974f2",
@@ -4067,7 +4097,7 @@
     },
     {
       "id": "swiss-life-7145a0717956",
-      "slug": "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale",
+      "slug": "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale-morges-la-0332a2515e",
       "slugByLocale": {
         "it": "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale-morges-la-0332a2515e",
         "en": "conseiller-conseillere-en-prevoyance-et-en-finance-f-h-d-personnes-venant-d-un-autre",
@@ -4119,11 +4149,15 @@
       "jobReqId": "R09287",
       "hiringOrganization": "Swiss Life AG Morges-La Côte",
       "previousSlugs": [
-        "conseiller-conseillere-en-prevoyance-et-en-finance-f-h-d-personnes-venant-d-un-autre"
+        "conseiller-conseillere-en-prevoyance-et-en-finance-f-h-d-personnes-venant-d-un-autre",
+        "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale-morges-la-0332a2515e",
+        "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "conseiller-conseillere-en-prevoyance-et-en-finance-f-h-d-personnes-venant-d-un-autre"
+          "conseiller-conseillere-en-prevoyance-et-en-finance-f-h-d-personnes-venant-d-un-autre",
+          "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale-morges-la-0332a2515e",
+          "conseiller-conseillere-en-prevoyance-et-en-finanza-f-m-d-personnes-venant-d-un-autre-metier-bienvenues-agence-generale"
         ]
       },
       "localeMismatchSuppressed": true,
@@ -4961,7 +4995,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:10.427Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-989baa21e2a3",
@@ -5122,7 +5157,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:09.174Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-0f8667b891d3",
@@ -5438,7 +5474,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:07.633Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-4f11e2283828",
@@ -5517,7 +5554,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:07.324Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-27cf2da5d869",
@@ -5601,7 +5639,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:07.012Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-d58931049c1f",
@@ -5680,7 +5719,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:06.706Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-a48b882e7352",
@@ -5759,7 +5799,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:06.398Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-cd03b5e98ff9",
@@ -5838,7 +5879,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:06.090Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-099bcd7e12f4",
@@ -5917,7 +5959,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:05.782Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-a886a3d317b4",
@@ -6154,7 +6197,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:04.848Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-9892e7dc1484",
@@ -6630,7 +6674,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:02.999Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-78cbf83a135e",
@@ -6709,7 +6754,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:02.686Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-e558496b28eb",
@@ -6788,7 +6834,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:02.381Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-45194c6f32f7",
@@ -6867,7 +6914,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:37:02.070Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-97f85137b38a",
@@ -7262,7 +7310,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:00.535Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-c968f7017dcb",
@@ -7347,7 +7396,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:37:00.229Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-6480a18f7fe0",
@@ -7432,7 +7482,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:36:59.921Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-f9b1b75906e1",
@@ -7511,7 +7562,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:36:59.616Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-72ef68d42564",
@@ -7590,13 +7642,14 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:36:59.311Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-0516bede16b9",
-      "slug": "teamleiter-vendita-m-w-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn",
+      "slug": "responsabile-del-team-vendite-m-f-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn-136bc812e2",
       "slugByLocale": {
-        "it": "teamleiter-vendita-m-w-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn",
+        "it": "responsabile-del-team-vendite-m-f-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn-136bc812e2",
         "en": "team-leader-sales-m-f-d-general-agency-solothurn-oberaargau-swiss-life-solothurn",
         "de": "teamleiter-verkauf-w-m-d-generalagentur-solothurn-oberaargau-swiss-life-ch",
         "fr": "chef-d-equipe-des-ventes-h-f-d-agence-generale-soleure-oberaargau-swiss-life-solothurn"
@@ -7648,13 +7701,15 @@
       "previousSlugs": [
         "teamleiter-verkauf-w-m-d-generalagentur-solothurn-oberaargau-swiss-life-ch",
         "teamleiter-vendita-w-m-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn-ee0051c04c",
-        "responsabile-del-team-vendite-m-f-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn-136bc812e2"
+        "responsabile-del-team-vendite-m-f-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn-136bc812e2",
+        "teamleiter-vendita-m-w-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn"
       ],
       "previousSlugsByLocale": {
         "it": [
           "teamleiter-verkauf-w-m-d-generalagentur-solothurn-oberaargau-swiss-life-ch",
           "teamleiter-vendita-w-m-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn-ee0051c04c",
-          "responsabile-del-team-vendite-m-f-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn-136bc812e2"
+          "responsabile-del-team-vendite-m-f-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn-136bc812e2",
+          "teamleiter-vendita-m-w-d-agenzia-generale-solothurn-oberaargau-swiss-life-solothurn"
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:32.876Z",
@@ -7744,7 +7799,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:36:58.090Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-c23c3a075d2b",
@@ -7823,7 +7879,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:36:57.777Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-d68dbdfeb6f6",
@@ -7902,7 +7959,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:36:56.851Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-9a7ed10ce016",
@@ -8143,7 +8201,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-28T22:36:55.930Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T23:01:33.553Z"
+      "firstSeenAt": "2026-09-19T23:01:33.553Z",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-c3f1ba0765a3",
@@ -8652,7 +8711,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-23T22:36:54.094Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-bc081105ca59",
@@ -9240,7 +9300,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T22:36:51.945Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-49abf93a0ed4",
@@ -9407,7 +9468,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:36:51.330Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-0f88f3a1d3df",
@@ -9825,7 +9887,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:36:49.480Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-d19c34b9869e",
@@ -10127,16 +10190,17 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T22:36:48.237Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-life-90b2c0c9dfb9",
-      "slug": "sales-outbound-specialist-de-fr-w-m-d-50-100-swiss-life-ch",
+      "slug": "sales-outbound-specialista-de-fr-w-m-d-50-100-swiss-life-zurich",
       "slugByLocale": {
         "de": "sales-outbound-specialist-de-fr-w-m-d-50-100-swiss-life-ch",
-        "it": "sales-outbound-specialist-de-fr-w-m-d-50-100-swiss-life-ch",
+        "it": "sales-outbound-specialista-de-fr-w-m-d-50-100-swiss-life-zurich",
         "en": "sales-outbound-specialist-de-fr-w-m-d-50-100-swiss-life-ch",
-        "fr": "sales-outbound-specialist-de-fr-w-m-d-50-100-swiss-life-ch"
+        "fr": "sales-outbound-specialiste-de-fr-w-m-d-50-100-swiss-life-zurich"
       },
       "company": "Swiss Life",
       "companyKey": "swiss-life",
@@ -10200,7 +10264,19 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T22:36:50.098Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:36:50.098Z"
+      "firstSeenAt": "2026-12-19T22:36:50.098Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "sales-outbound-specialist-de-fr-w-m-d-50-100-swiss-life-ch"
+        ],
+        "fr": [
+          "sales-outbound-specialist-de-fr-w-m-d-50-100-swiss-life-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sales-outbound-specialist-de-fr-w-m-d-50-100-swiss-life-ch"
+      ]
     }
   ]
 }

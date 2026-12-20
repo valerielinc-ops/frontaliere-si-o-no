@@ -1,6 +1,6 @@
 {
   "crawlerKey": "grischapersonal",
-  "assembledAt": "2026-12-19T21:34:44.873Z",
+  "assembledAt": "2026-12-20T10:53:42.398Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -367,7 +367,7 @@
       "slugByLocale": {
         "it": "installateur-efz-m-f-d-grischa-personal-ag-graubunden",
         "en": "heating-installateur-efz-m-f-d-grischa-personal-ag-graubunden",
-        "de": "heizungsinstallateur-efz-m-w-d-grischa-personal-ag-graubunden",
+        "de": "heizungsinstallateur-efz-m-w-d-graubunden-grischapersonal-ch",
         "fr": "installateur-de-chauffage-efz-h-f-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
@@ -423,7 +423,7 @@
           "heizungsinstallateur-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "de": [
-          "heizungsinstallateur-efz-m-w-d-graubunden-grischapersonal-ch"
+          "heizungsinstallateur-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
           "heizungsinstallateur-efz-m-w-d-grischa-personal-ag-graubunden"
@@ -447,7 +447,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.639Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-431ea2f43260",
@@ -627,7 +628,7 @@
       "slugByLocale": {
         "it": "isoleur-m-w-d-grischa-personal-ag-graubunden",
         "en": "isoleur-m-w-d-grischa-personal-ag-graubunden",
-        "de": "isoleur-m-w-d-grischa-personal-ag-graubunden",
+        "de": "isoleur-m-w-d-graubunden-grischapersonal-ch",
         "fr": "isoleur-m-w-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
@@ -672,14 +673,15 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "isolant-h-f-d-grischa-personal-ag-graubunden",
-        "isoleur-m-w-d-graubunden-grischapersonal-ch"
+        "isoleur-m-w-d-graubunden-grischapersonal-ch",
+        "isoleur-m-w-d-grischa-personal-ag-graubunden"
       ],
       "previousSlugsByLocale": {
         "it": [
           "isoleur-m-w-d-graubunden-grischapersonal-ch"
         ],
         "de": [
-          "isoleur-m-w-d-graubunden-grischapersonal-ch"
+          "isoleur-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
           "isolant-h-f-d-grischa-personal-ag-graubunden"
@@ -703,7 +705,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.635Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-286206b304d5",
@@ -889,7 +892,7 @@
       "slugByLocale": {
         "it": "montatore-di-ponteggi-efz-m-f-d-grischa-personal-ag-zurich",
         "en": "scaffolder-scaffold-erector-efz-m-f-d-grischa-personal-ag-zurich",
-        "de": "gerustbauer-gerustmonteur-efz-m-w-d-grischa-personal-ag-zurich",
+        "de": "gerustbauer-gerustmonteur-efz-m-w-d-zurich-grischapersonal-ch",
         "fr": "monteur-d-echafaudages-efz-h-f-d-grischa-personal-ag-zurich"
       },
       "company": "Grischa Personal AG",
@@ -945,7 +948,7 @@
           "gerustbauer-gerustmonteur-efz-m-w-d-grischa-personal-ag-zurich"
         ],
         "de": [
-          "gerustbauer-gerustmonteur-efz-m-w-d-zurich-grischapersonal-ch"
+          "gerustbauer-gerustmonteur-efz-m-w-d-grischa-personal-ag-zurich"
         ],
         "fr": [
           "gerustbauer-gerustmonteur-efz-m-w-d-grischa-personal-ag-zurich"
@@ -969,7 +972,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.632Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-61c28869c7b1",
@@ -977,7 +981,7 @@
       "slugByLocale": {
         "it": "installatore-sanitario-efz-m-f-d-grischa-personal-ag-graubunden",
         "en": "sanitary-stallateur-efz-m-f-d-grischa-personal-ag-graubunden",
-        "de": "sanitarinstallateur-efz-m-w-d-grischa-personal-ag-graubunden",
+        "de": "sanitarinstallateur-efz-m-w-d-graubunden-grischapersonal-ch",
         "fr": "stallateur-sanitaire-efz-h-f-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
@@ -1035,7 +1039,7 @@
           "sanitarinstallateur-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "de": [
-          "sanitarinstallateur-efz-m-w-d-graubunden-grischapersonal-ch"
+          "sanitarinstallateur-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
           "sanitarinstallateur-efz-m-w-d-grischa-personal-ag-graubunden"
@@ -1059,7 +1063,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.631Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-39fb566c8ad2",
@@ -1149,7 +1154,8 @@
       "streetAddress": "Region Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.630Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-0199b0d6d538",
@@ -1157,7 +1163,7 @@
       "slugByLocale": {
         "it": "montatore-di-ponteggi-con-certificato-federale-di-competenza-efz-e-patente-di-guida-per-autocarri-m-f-d-grischa-personal",
         "en": "food-construction-efz-with-hgv-licence-m-f-d-grischa-personal-ag-zurich",
-        "de": "gerustbauer-efz-mit-lkw-fuhrerschein-m-w-d-grischa-personal-ag-zurich",
+        "de": "gerustbauer-efz-mit-lkw-fuhrerschein-m-w-d-zurich-grischapersonal-ch",
         "fr": "efz-de-construction-alimentaire-avec-licence-hgv-h-f-d-grischa-personal-ag-zurich"
       },
       "company": "Grischa Personal AG",
@@ -1210,7 +1216,7 @@
           "gerustbauer-efz-mit-lkw-fuhrerschein-m-w-d-zurich-grischapersonal-ch"
         ],
         "de": [
-          "gerustbauer-efz-mit-lkw-fuhrerschein-m-w-d-zurich-grischapersonal-ch"
+          "gerustbauer-efz-mit-lkw-fuhrerschein-m-w-d-grischa-personal-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.235Z",
@@ -1231,7 +1237,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.628Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-512bb94194f8",
@@ -1239,7 +1246,7 @@
       "slugByLocale": {
         "it": "polier-road-buffer-m-f-d-grischa-personal-ag-graubunden",
         "en": "polier-strassenbau-tiefbau-m-w-d-grischa-personal-ag-graubunden",
-        "de": "polier-strassenbau-tiefbau-m-w-d-grischa-personal-ag-graubunden",
+        "de": "polier-strassenbau-tiefbau-m-w-d-graubunden-grischapersonal-ch",
         "fr": "polier-buffer-routier-h-f-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
@@ -1293,7 +1300,7 @@
           "polier-strassenbau-tiefbau-m-w-d-graubunden-grischapersonal-ch"
         ],
         "de": [
-          "polier-strassenbau-tiefbau-m-w-d-graubunden-grischapersonal-ch"
+          "polier-strassenbau-tiefbau-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
           "polier-strassenbau-tiefbau-m-w-d-grischa-personal-ag-graubunden"
@@ -1317,7 +1324,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.627Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-219c2993f221",
@@ -1413,7 +1421,7 @@
       "slugByLocale": {
         "it": "strassenbauer-cfc-m-w-d-grischa-personal-ag-graubunden",
         "en": "road-building-efz-m-f-d-grischa-personal-ag-graubunden",
-        "de": "strassenbauer-efz-m-w-d-grischa-personal-ag-graubunden",
+        "de": "strassenbauer-efz-m-w-d-graubunden-grischapersonal-ch",
         "fr": "construction-routiere-efz-h-f-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
@@ -1469,7 +1477,7 @@
           "strassenbauer-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "de": [
-          "strassenbauer-efz-m-w-d-graubunden-grischapersonal-ch"
+          "strassenbauer-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
           "strassenbauer-efz-m-w-d-grischa-personal-ag-graubunden"
@@ -1493,7 +1501,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.625Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-fb990292da36",
@@ -1501,7 +1510,7 @@
       "slugByLocale": {
         "it": "caposquadra-carpentiere-efz-m-f-d-grischa-personal-ag-graubunden",
         "en": "processing-room-man-efz-m-f-d-grischa-personal-ag-graubunden",
-        "de": "vorarbeiter-zimmermann-efz-m-w-d-grischa-personal-ag-graubunden",
+        "de": "vorarbeiter-zimmermann-efz-m-w-d-graubunden-grischapersonal-ch",
         "fr": "chambre-de-traitement-man-efz-h-f-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
@@ -1554,7 +1563,7 @@
           "vorarbeiter-zimmermann-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "de": [
-          "vorarbeiter-zimmermann-efz-m-w-d-graubunden-grischapersonal-ch"
+          "vorarbeiter-zimmermann-efz-m-w-d-grischa-personal-ag-graubunden"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.232Z",
@@ -1575,7 +1584,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.624Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-748ac07fb8b8",
@@ -1583,7 +1593,7 @@
       "slugByLocale": {
         "it": "dachdecker-cfc-m-w-d-grischa-personal-ag-graubunden-thurgau-zurich",
         "en": "dachdecker-efz-m-w-d-grischa-personal-ag-graubunden-thurgau-zurich",
-        "de": "dachdecker-efz-m-w-d-grischa-personal-ag-graubunden",
+        "de": "dachdecker-efz-m-w-d-graubunden-thurgau-zurich-grischapersonal-ch",
         "fr": "dachdecker-efz-m-w-d-grischa-personal-ag-graubunden-thurgau-zurich"
       },
       "company": "Grischa Personal AG",
@@ -1628,7 +1638,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dachdecker-efz-m-w-d-grischa-personal-ag-graubunden-thurgau-zurich",
-        "dachdecker-efz-m-w-d-graubunden-thurgau-zurich-grischapersonal-ch"
+        "dachdecker-efz-m-w-d-graubunden-thurgau-zurich-grischapersonal-ch",
+        "dachdecker-efz-m-w-d-grischa-personal-ag-graubunden"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1637,7 +1648,7 @@
         ],
         "de": [
           "dachdecker-efz-m-w-d-grischa-personal-ag-graubunden-thurgau-zurich",
-          "dachdecker-efz-m-w-d-graubunden-thurgau-zurich-grischapersonal-ch"
+          "dachdecker-efz-m-w-d-grischa-personal-ag-graubunden"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.231Z",
@@ -1658,7 +1669,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.622Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-b83206a48133",
@@ -1666,7 +1678,7 @@
       "slugByLocale": {
         "it": "idraulico-edile-efz-m-f-d-grischa-personal-ag-graubunden",
         "en": "construction-plumber-efz-m-f-d-grischa-personal-ag-graubunden",
-        "de": "bauspengler-efz-m-w-d-grischa-personal-ag-graubunden",
+        "de": "bauspengler-efz-m-w-d-graubunden-grischapersonal-ch",
         "fr": "plombier-en-construction-efz-h-f-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
@@ -1727,7 +1739,7 @@
           "buspengler-efz-m-f-d-grischa-personal-ag-graubunden"
         ],
         "de": [
-          "bauspengler-efz-m-w-d-graubunden-grischapersonal-ch"
+          "bauspengler-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
           "bauspengler-efz-m-w-d-grischa-personal-ag-graubunden",
@@ -1752,7 +1764,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.620Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-c246f7511703",
@@ -1760,7 +1773,7 @@
       "slugByLocale": {
         "it": "maurer-cfc-m-w-d-grischa-personal-ag-graubunden",
         "en": "maurer-efz-m-w-d-grischa-personal-ag-graubunden",
-        "de": "maurer-efz-m-w-d-grischa-personal-ag-graubunden",
+        "de": "maurer-efz-m-w-d-graubunden-grischapersonal-ch",
         "fr": "maurer-efz-m-w-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
@@ -1813,7 +1826,7 @@
           "maurer-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "de": [
-          "maurer-efz-m-w-d-graubunden-grischapersonal-ch"
+          "maurer-efz-m-w-d-grischa-personal-ag-graubunden"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.230Z",
@@ -1834,7 +1847,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.619Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-8deb81bee0ae",
@@ -1842,7 +1856,7 @@
       "slugByLocale": {
         "it": "metallbauer-cfc-m-w-d-grischa-personal-ag-graubunden",
         "en": "metal-building-efz-m-f-d-grischa-personal-ag-graubunden",
-        "de": "metallbauer-efz-m-w-d-grischa-personal-ag-graubunden",
+        "de": "metallbauer-efz-m-w-d-graubunden-grischapersonal-ch",
         "fr": "etablissement-des-metaux-h-f-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
@@ -1898,7 +1912,7 @@
           "metallbauer-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "de": [
-          "metallbauer-efz-m-w-d-graubunden-grischapersonal-ch"
+          "metallbauer-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
           "metallbauer-efz-m-w-d-grischa-personal-ag-graubunden"
@@ -1922,7 +1936,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.617Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-47a5477bfd28",
@@ -2018,7 +2033,7 @@
       "slugByLocale": {
         "it": "zimmermann-cfc-m-w-d-grischa-personal-ag-graubunden",
         "en": "zimmermann-efz-m-w-d-grischa-personal-ag-graubunden",
-        "de": "zimmermann-efz-m-w-d-grischa-personal-ag-graubunden",
+        "de": "zimmermann-efz-m-w-d-graubunden-grischapersonal-ch",
         "fr": "zimmermann-efz-m-w-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
@@ -2071,7 +2086,7 @@
           "zimmermann-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "de": [
-          "zimmermann-efz-m-w-d-graubunden-grischapersonal-ch"
+          "zimmermann-efz-m-w-d-grischa-personal-ag-graubunden"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.228Z",
@@ -2092,7 +2107,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.615Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-3aa6526cb7a5",
@@ -2174,7 +2190,8 @@
       "streetAddress": "7000 Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.614Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-1fba78732cca",
@@ -2182,7 +2199,7 @@
       "slugByLocale": {
         "it": "maler-cfc-m-w-d-grischa-personal-ag-graubunden",
         "en": "painter-efz-m-f-d-grischa-personal-ag-graubunden",
-        "de": "maler-efz-m-w-d-grischa-personal-ag-graubunden",
+        "de": "maler-efz-m-w-d-graubunden-grischapersonal-ch",
         "fr": "peintre-efz-h-f-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
@@ -2238,7 +2255,7 @@
           "maler-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "de": [
-          "maler-efz-m-w-d-graubunden-grischapersonal-ch"
+          "maler-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
           "maler-efz-m-w-d-grischa-personal-ag-graubunden"
@@ -2262,7 +2279,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.611Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-29c8d9260041",
@@ -2343,7 +2361,8 @@
       "streetAddress": "Zürich oder Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.609Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-85c7dabf1ff0",
@@ -2351,7 +2370,7 @@
       "slugByLocale": {
         "it": "light-efz-m-f-d-grischa-personal-ag-graubunden",
         "en": "schreiner-efz-m-w-d-grischa-personal-ag-graubunden",
-        "de": "schreiner-efz-m-w-d-grischa-personal-ag-graubunden",
+        "de": "schreiner-efz-m-w-d-graubunden-grischapersonal-ch",
         "fr": "efz-lumiere-h-f-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
@@ -2404,7 +2423,7 @@
           "schreiner-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "de": [
-          "schreiner-efz-m-w-d-graubunden-grischapersonal-ch"
+          "schreiner-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
           "schreiner-efz-m-w-d-grischa-personal-ag-graubunden"
@@ -2428,7 +2447,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.605Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-d349f879ba08",
@@ -2436,7 +2456,7 @@
       "slugByLocale": {
         "it": "kranfuhrer-suva-kat-b-m-w-d-grischa-personal-ag-graubunden",
         "en": "kranfuhrer-suva-kat-b-m-w-d-grischa-personal-ag-graubunden",
-        "de": "kranfuhrer-suva-kat-b-m-w-d-grischa-personal-ag-graubunden",
+        "de": "kranfuhrer-suva-kat-b-m-w-d-graubunden-grischapersonal-ch",
         "fr": "kansfer-vusa-kat-b-h-f-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
@@ -2480,14 +2500,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "kranfuhrer-suva-kat-b-m-w-d-graubunden-grischapersonal-ch"
+        "kranfuhrer-suva-kat-b-m-w-d-graubunden-grischapersonal-ch",
+        "kranfuhrer-suva-kat-b-m-w-d-grischa-personal-ag-graubunden"
       ],
       "previousSlugsByLocale": {
         "it": [
           "kranfuhrer-suva-kat-b-m-w-d-graubunden-grischapersonal-ch"
         ],
         "de": [
-          "kranfuhrer-suva-kat-b-m-w-d-graubunden-grischapersonal-ch"
+          "kranfuhrer-suva-kat-b-m-w-d-grischa-personal-ag-graubunden"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.222Z",
@@ -2508,7 +2529,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.604Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-1e1ecc297473",
@@ -2589,7 +2611,8 @@
       "streetAddress": "7000 Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.602Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-a79edda28491",
@@ -2597,7 +2620,7 @@
       "slugByLocale": {
         "it": "zeichner-cfc-m-w-d-grischa-personal-ag-graubunden",
         "en": "signator-efz-m-f-d-grischa-personal-ag-graubunden",
-        "de": "zeichner-efz-m-w-d-grischa-personal-ag-graubunden",
+        "de": "zeichner-efz-m-w-d-graubunden-grischapersonal-ch",
         "fr": "signateur-efz-h-f-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
@@ -2652,7 +2675,7 @@
           "zeichner-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "de": [
-          "zeichner-efz-m-w-d-graubunden-grischapersonal-ch"
+          "zeichner-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
           "zeichner-efz-m-w-d-grischa-personal-ag-graubunden"
@@ -2676,7 +2699,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.598Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-c8aef441f59f",
@@ -2948,7 +2972,7 @@
       "slugByLocale": {
         "it": "elettricista-di-rete-efz-m-f-d-grischa-personal-ag-graubunden",
         "en": "network-electicle-m-f-d-grischa-personal-ag-graubunden",
-        "de": "netzelektiker-efz-m-w-d-grischa-personal-ag-graubunden",
+        "de": "netzelektiker-efz-m-w-d-graubunden-grischapersonal-ch",
         "fr": "electique-du-reseau-h-f-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
@@ -3006,7 +3030,7 @@
           "netzelektiker-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "de": [
-          "netzelektiker-efz-m-w-d-graubunden-grischapersonal-ch"
+          "netzelektiker-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
           "netzelektiker-efz-m-w-d-grischa-personal-ag-graubunden"
@@ -3030,7 +3054,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.591Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-9dabce355c6c",
@@ -3038,7 +3063,7 @@
       "slugByLocale": {
         "it": "stabilimento-e-apparateer-efz-m-f-d-grischa-personal-ag-graubunden",
         "en": "establishment-and-apparateer-efz-m-f-d-grischa-personal-ag-graubunden",
-        "de": "anlagen-und-apparatebauer-efz-m-w-d-grischa-personal-ag-graubunden",
+        "de": "anlagen-und-apparatebauer-efz-m-w-d-graubunden-grischapersonal-ch",
         "fr": "etablissement-et-appareillage-efz-h-f-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
@@ -3095,7 +3120,7 @@
           "anlagen-und-apparatebauer-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "de": [
-          "anlagen-und-apparatebauer-efz-m-w-d-graubunden-grischapersonal-ch"
+          "anlagen-und-apparatebauer-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
           "anlagen-und-apparatebauer-efz-m-w-d-grischa-personal-ag-graubunden"
@@ -3119,7 +3144,8 @@
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:35.589Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "grischapersonal-3a3b586f3c53",

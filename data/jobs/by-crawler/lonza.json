@@ -1,6 +1,6 @@
 {
   "crawlerKey": "lonza",
-  "assembledAt": "2026-12-19T21:12:27.210Z",
+  "assembledAt": "2026-12-20T11:04:43.918Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -201,7 +201,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:10:32.171Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-27da164dac6a",
@@ -296,7 +297,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:10:31.862Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-4731f10d0e1f",
@@ -671,7 +673,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:10:30.626Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-ed2175dc6a7a",
@@ -861,7 +864,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:10:30.004Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-92bcb1c69cd4",
@@ -1241,7 +1245,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:10:28.764Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-f73f5c987f3a",
@@ -1336,7 +1341,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:10:28.453Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-5dca3537f9fe",
@@ -1425,7 +1431,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:10:28.141Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-3151453947a1",
@@ -1614,7 +1621,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:10:27.526Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-bfb2da721844",
@@ -1937,7 +1945,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:10:26.601Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-933933b6c6ed",
@@ -2021,7 +2030,8 @@
       "streetAddress": "Stein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:10:26.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-da7e5e401c88",
@@ -2105,7 +2115,8 @@
       "streetAddress": "Stein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:10:25.975Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-2443d23d7aef",
@@ -2186,7 +2197,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:10:25.660Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-ae02585da9b5",
@@ -2270,7 +2282,8 @@
       "streetAddress": "Stein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:10:25.354Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-0df873bdbf56",
@@ -2354,7 +2367,8 @@
       "streetAddress": "Stein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:10:25.039Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-f30c5f60d62a",
@@ -3446,7 +3460,8 @@
       "streetAddress": "Stein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:10:21.313Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-8d2fd917febe",
@@ -3535,7 +3550,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:10:20.998Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-56da12fd3a62",
@@ -3788,7 +3804,8 @@
       "streetAddress": "Stein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:10:20.064Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-df64279f3d1a",
@@ -3883,7 +3900,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:10:19.748Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-25e66747ebe9",
@@ -4624,7 +4642,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:10:17.271Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-df0685975d05",
@@ -5170,7 +5189,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-01T21:10:15.407Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-1c1017ecf795",
@@ -5293,7 +5313,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-01T21:10:15.084Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-354b91e5320a",
@@ -5754,7 +5775,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:10:13.540Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-36448ea08ee7",
@@ -6223,7 +6245,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-03T21:10:11.953Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-6feda876a9f6",
@@ -6404,7 +6427,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-07T21:10:11.333Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-17828ba46e64",
@@ -6891,7 +6915,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-26T21:10:09.779Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-e86f5582a60d",
@@ -6988,7 +7013,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-26T21:10:09.474Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-f2a7a6a398da",
@@ -7187,7 +7213,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-08T21:10:08.847Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-f3fb48a56d02",
@@ -7282,7 +7309,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:10:08.539Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-5416ecdae563",
@@ -7550,7 +7578,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:10:07.611Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-2c754286d47d",
@@ -7648,7 +7677,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-09T21:10:07.307Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-bf9c5512e33d",
@@ -8405,7 +8435,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:10:04.803Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-5b58b1485efc",
@@ -8750,7 +8781,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-01T21:10:03.574Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-d3df6d32133d",
@@ -8940,7 +8972,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-15T21:10:02.954Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-e71a4fba2732",
@@ -9035,7 +9068,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-15T21:10:02.645Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-72109692af9d",
@@ -9130,7 +9164,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-15T21:10:02.337Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-77dcd4b2b646",
@@ -9415,7 +9450,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:10:01.393Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-9c2d6dea5250",
@@ -9499,7 +9535,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:10:01.082Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-06b44ab86998",
@@ -9686,7 +9723,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-08T21:10:00.463Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-a96a59ff05a6",
@@ -9934,7 +9972,8 @@
       "streetAddress": "Stein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T21:09:59.532Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-a42815e05935",
@@ -10124,7 +10163,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-18T21:09:58.901Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-b1634f6355cd",
@@ -10397,7 +10437,8 @@
       "streetAddress": "Stein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:09:57.954Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-362939645319",
@@ -10481,7 +10522,8 @@
       "streetAddress": "Stein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:09:57.635Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-eaa30229afbf",
@@ -10570,7 +10612,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-21T21:09:57.320Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-c56e3dc3263a",
@@ -10681,7 +10724,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:09:57.011Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-adffc1f12033",
@@ -10988,7 +11032,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-21T21:09:56.082Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-01d3d5f81acc",
@@ -11083,7 +11128,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-21T21:09:55.774Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-56beb935071b",
@@ -11178,7 +11224,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-23T21:09:55.460Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-2c5eff6c229f",
@@ -11359,7 +11406,8 @@
       "streetAddress": "Stein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:09:54.816Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-f0689faa7f38",
@@ -11789,7 +11837,8 @@
       "streetAddress": "Basel HR",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:09:53.211Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-b82af72a5f3e",
@@ -11978,7 +12027,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-24T21:09:52.594Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-85fe8c6d1441",
@@ -12062,7 +12112,8 @@
       "streetAddress": "Stein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:09:52.285Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-5739ae37bc12",
@@ -12241,7 +12292,8 @@
       "streetAddress": "Stein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:09:51.659Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-4e15a0fbfd02",
@@ -12701,7 +12753,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-25T21:09:50.101Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-f33701a78e13",
@@ -13589,7 +13642,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-01T21:09:46.908Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-61b9363fb27b",
@@ -13772,7 +13826,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T21:09:46.293Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-b85c76a49c5e",
@@ -13876,7 +13931,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-18T21:09:45.980Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-34ceb5e6ae36",
@@ -14238,7 +14294,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:09:44.748Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-9e2d7858e431",
@@ -15178,7 +15235,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-07T21:09:41.659Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-c998ca16671f",
@@ -15273,7 +15331,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-07T21:09:41.349Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-2d7f2a512b51",
@@ -15549,7 +15608,8 @@
       "streetAddress": "Stein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:09:40.415Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-cc130f92971b",
@@ -19350,7 +19410,8 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-17T21:09:27.304Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-1edc75739f9b",
@@ -19542,12 +19603,12 @@
     },
     {
       "id": "lonza-2522b251e1a8",
-      "slug": "intern-process-science-and-manufacturing-support-80-100-lonza-ch",
+      "slug": "tirocinante-process-science-and-manufacturing-support-80-100-lonza-visp",
       "slugByLocale": {
         "en": "intern-process-science-and-manufacturing-support-80-100-lonza-ch",
-        "it": "intern-process-science-and-manufacturing-support-80-100-lonza-ch",
-        "de": "intern-process-science-and-manufacturing-support-80-100-lonza-ch",
-        "fr": "intern-process-science-and-manufacturing-support-80-100-lonza-ch"
+        "it": "tirocinante-process-science-and-manufacturing-support-80-100-lonza-visp",
+        "de": "praktikant-process-science-and-manufacturing-support-80-100-lonza-visp",
+        "fr": "stagiaire-process-science-and-manufacturing-support-80-100-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -19621,16 +19682,31 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T21:09:26.363Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:09:26.363Z"
+      "firstSeenAt": "2026-12-19T21:09:26.363Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "intern-process-science-and-manufacturing-support-80-100-lonza-ch"
+        ],
+        "de": [
+          "intern-process-science-and-manufacturing-support-80-100-lonza-ch"
+        ],
+        "fr": [
+          "intern-process-science-and-manufacturing-support-80-100-lonza-ch"
+        ]
+      },
+      "previousSlugs": [
+        "intern-process-science-and-manufacturing-support-80-100-lonza-ch"
+      ]
     },
     {
       "id": "lonza-48b7e86d2a9c",
-      "slug": "intern-data-management-and-process-monitoring-80-100-lonza-ch",
+      "slug": "tirocinante-data-management-and-process-monitoring-80-100-lonza-visp",
       "slugByLocale": {
         "en": "intern-data-management-and-process-monitoring-80-100-lonza-ch",
-        "it": "intern-data-management-and-process-monitoring-80-100-lonza-ch",
-        "de": "intern-data-management-and-process-monitoring-80-100-lonza-ch",
-        "fr": "intern-data-management-and-process-monitoring-80-100-lonza-ch"
+        "it": "tirocinante-data-management-and-process-monitoring-80-100-lonza-visp",
+        "de": "praktikant-data-management-and-process-monitoring-80-100-lonza-visp",
+        "fr": "stagiaire-data-management-and-process-monitoring-80-100-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -19704,7 +19780,22 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T21:09:26.055Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:09:26.055Z"
+      "firstSeenAt": "2026-12-19T21:09:26.055Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "intern-data-management-and-process-monitoring-80-100-lonza-ch"
+        ],
+        "de": [
+          "intern-data-management-and-process-monitoring-80-100-lonza-ch"
+        ],
+        "fr": [
+          "intern-data-management-and-process-monitoring-80-100-lonza-ch"
+        ]
+      },
+      "previousSlugs": [
+        "intern-data-management-and-process-monitoring-80-100-lonza-ch"
+      ]
     },
     {
       "id": "lonza-56be2aacb6cd",
@@ -19952,10 +20043,10 @@
     },
     {
       "id": "lonza-50f32d6979a5",
-      "slug": "head-of-supply-chain-planning-m-f-d-lonza-ch",
+      "slug": "responsabile-supply-chain-planning-m-f-d-lonza-visp",
       "slugByLocale": {
         "en": "head-of-supply-chain-planning-m-f-d-lonza-ch",
-        "it": "head-of-supply-chain-planning-m-f-d-lonza-ch",
+        "it": "responsabile-supply-chain-planning-m-f-d-lonza-visp",
         "de": "leiter-lieferkette-planning-m-f-d-lonza-visp",
         "fr": "responsable-chaine-d-approvisionnement-planning-m-f-d-lonza-visp"
       },
@@ -20038,8 +20129,14 @@
         ],
         "fr": [
           "head-of-supply-chain-planning-m-f-d-lonza-ch"
+        ],
+        "it": [
+          "head-of-supply-chain-planning-m-f-d-lonza-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "head-of-supply-chain-planning-m-f-d-lonza-ch"
+      ]
     },
     {
       "id": "lonza-035f5dc4c23f",
@@ -20303,7 +20400,8 @@
       "validThrough": "2027-01-18T00:08:19.671Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:10:32.863Z"
+      "crawlerMissAt": "2026-12-19T21:10:32.863Z",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-b0153888aa4b",
@@ -20488,7 +20586,8 @@
         ]
       },
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:10:32.863Z"
+      "crawlerMissAt": "2026-12-19T21:10:32.863Z",
+      "needsRetranslation": true
     },
     {
       "id": "lonza-814b0bef2b78",
@@ -20586,7 +20685,8 @@
       },
       "previousSlugs": [
         "senior-qa-specialist-process-validation-80-100-f-m-d-lonza-ch"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "lonza-e65864363212",

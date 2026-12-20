@@ -1,6 +1,6 @@
 {
   "crawlerKey": "postfinance",
-  "assembledAt": "2026-12-19T22:35:43.138Z",
+  "assembledAt": "2026-12-20T11:12:13.664Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -475,7 +475,7 @@
       "slugByLocale": {
         "it": "proprietario-dell-architettura-m-f-d-postfinance-bern",
         "en": "architecture-owner-m-f-d-postfinance-bern",
-        "de": "architecture-owner-w-m-d-postfinance",
+        "de": "architecture-owner-w-m-d-postfinance-bern",
         "fr": "proprietaire-de-l-architecture-h-f-d-postfinance-bern"
       },
       "sourceLang": "de",
@@ -502,7 +502,7 @@
       "id": "postfinance-db3ae37bd0a1",
       "previousSlugsByLocale": {
         "de": [
-          "architecture-owner-w-m-d-postfinance-bern"
+          "architecture-owner-w-m-d-postfinance"
         ],
         "it": [
           "architecture-owner-w-m-d-postfinance"
@@ -515,8 +515,7 @@
         ]
       },
       "previousSlugs": [
-        "architecture-owner-w-m-d-postfinance",
-        "architecture-owner-w-m-d-postfinance-bern"
+        "architecture-owner-w-m-d-postfinance"
       ],
       "firstSeenAt": "2026-11-23T09:51:59.547Z",
       "salaryMin": 73000,
@@ -707,7 +706,8 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "url": "https://jobs.postfinance.ch/job/AI-Engineer-Chat-und-Voicebot/74762-de_DE",
@@ -1225,7 +1225,8 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich-Oerlikon",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "url": "https://jobs.postfinance.ch/job/Kundenbetreuerin-Customer-Center-Zofingen/72476-de_DE",

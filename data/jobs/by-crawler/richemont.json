@@ -1,6 +1,6 @@
 {
   "crawlerKey": "richemont",
-  "assembledAt": "2026-12-16T23:04:01.266Z",
+  "assembledAt": "2026-12-20T11:13:47.319Z",
   "runId": "179745482329957580",
   "jobs": [
     {
@@ -422,7 +422,8 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:50.214Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-1d7bddcd7d58",
@@ -586,7 +587,8 @@
       "streetAddress": "Villars Sur Glane",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:50.206Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-444a2d7e7065",
@@ -664,7 +666,8 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:50.202Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-12daec45e9f9",
@@ -754,7 +757,8 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:50.199Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-6b91ed660379",
@@ -832,7 +836,8 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:50.196Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-fdc582815b31",
@@ -911,7 +916,8 @@
       "streetAddress": "Glovelier",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:50.193Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-ec0150d0272a",
@@ -1490,7 +1496,8 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:50.156Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-583961b8a877",
@@ -1737,7 +1744,7 @@
         "it": "gestione-della-catena-di-fornitura-m-f-vacheron-constantin-le-brassus",
         "en": "supply-chain-manager-m-f-vacheron-constantin-le-brassus",
         "de": "responsable-lieferkette-f-h-vacheron-constantin-le-brassus",
-        "fr": "responsable-supply-chain-f-h-richemont-le-brassus"
+        "fr": "responsable-supply-chain-f-h-vacheron-constantin-le-brassus"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -1782,7 +1789,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "responsable-supply-chain-f-h-vacheron-constantin-le-brassus"
+          "responsable-supply-chain-f-h-richemont-le-brassus"
         ],
         "it": [
           "responsable-supply-chain-f-h-richemont-le-brassus"
@@ -1795,8 +1802,7 @@
         ]
       },
       "previousSlugs": [
-        "responsable-supply-chain-f-h-richemont-le-brassus",
-        "responsable-supply-chain-f-h-vacheron-constantin-le-brassus"
+        "responsable-supply-chain-f-h-richemont-le-brassus"
       ],
       "firstSeenAt": "2026-12-08T21:34:55.956Z",
       "salaryMin": 83500,
@@ -1815,7 +1821,8 @@
       "streetAddress": "Le Brassus",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:50.131Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-beb532d93689",
@@ -2315,7 +2322,8 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:50.082Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-39b950a43765",
@@ -3104,7 +3112,8 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:50.039Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-63d626fd017c",
@@ -3351,7 +3360,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:50.027Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-16T09:31:35.837Z"
+      "firstSeenAt": "2026-09-16T09:31:35.837Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-33a02b79f670",
@@ -3432,7 +3442,8 @@
       "streetAddress": "Plan-Les-Ouates",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:50.016Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-8f07320a89e8",
@@ -3785,7 +3796,8 @@
       "streetAddress": "Couvet",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:50.001Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-e7c8a165ceee",
@@ -3873,7 +3885,8 @@
       "streetAddress": "Villars Sur Glane",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.991Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-f2eed6985704",
@@ -4051,7 +4064,8 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.985Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-0d93fa4604fa",
@@ -4138,7 +4152,8 @@
       "streetAddress": "Le Sentier",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.982Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-7ae73387ab71",
@@ -4318,7 +4333,7 @@
         "it": "responsabile-della-qualita-operativa-valfleurier-buttes",
         "en": "operational-quality-officer-valfleurier-buttes",
         "de": "betriebsqualitatsbeauftragter-valfleurier-buttes",
-        "fr": "charge-de-qualite-operationnelle-valfleurier-buttes"
+        "fr": "charge-de-qualite-operationnelle-richemont-buttes"
       },
       "company": "ValFleurier",
       "companyKey": "richemont",
@@ -4363,7 +4378,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "charge-de-qualite-operationnelle-richemont-buttes"
+          "charge-de-qualite-operationnelle-valfleurier-buttes"
         ],
         "it": [
           "charge-de-qualite-operationnelle-richemont-buttes"
@@ -4376,7 +4391,8 @@
         ]
       },
       "previousSlugs": [
-        "charge-de-qualite-operationnelle-richemont-buttes"
+        "charge-de-qualite-operationnelle-richemont-buttes",
+        "charge-de-qualite-operationnelle-valfleurier-buttes"
       ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-30T21:23:38.444Z",
@@ -4716,7 +4732,8 @@
       "streetAddress": "Le Crêt-Du-Locle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.936Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-70b2ad2c4f20",
@@ -5416,7 +5433,8 @@
       "streetAddress": "Buttes",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.879Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-94c216994a2e",
@@ -5567,7 +5585,8 @@
       "streetAddress": "Bellevue",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.862Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-5a763c86ee80",
@@ -5735,7 +5754,8 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.845Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-898d044c48cc",
@@ -6081,7 +6101,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.815Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-ec4eeef5c37b",
@@ -6162,7 +6183,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.813Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-d5bc1707b708",
@@ -6245,7 +6267,8 @@
       "streetAddress": "Buttes",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.810Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-65bbe4908f32",
@@ -6332,7 +6355,8 @@
       "streetAddress": "Buttes",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.799Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-3c40bce03d73",
@@ -7241,7 +7265,8 @@
       "streetAddress": "La Chaux-De-Fonds",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T23:02:49.713Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-9b6fbdf5b513",
@@ -7472,7 +7497,8 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T23:02:49.695Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-b8d28245a415",
@@ -7622,7 +7648,8 @@
       "streetAddress": "Plan-Les-Ouates",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T23:02:49.680Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-a2bc506a8111",
@@ -7706,7 +7733,8 @@
       "streetAddress": "Bellevue",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.672Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-96c379555ac4",
@@ -7946,7 +7974,8 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.661Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-02aec2ce143b",
@@ -8032,7 +8061,8 @@
       "streetAddress": "Plan-Les-Ouates",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T23:02:49.659Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-d1294b697a6f",
@@ -8880,7 +8910,7 @@
       "slug": "product-marketing-tirocinante-vacheron-constantin-plan-les-ouates",
       "slugByLocale": {
         "it": "product-marketing-tirocinante-vacheron-constantin-plan-les-ouates",
-        "en": "product-marketing-intern-vacheron-constantin-plan-les-ouates",
+        "en": "product-marketing-intern-richemont-plan-les-ouates",
         "de": "product-marketing-praktikant-vacheron-constantin-plan-les-ouates",
         "fr": "product-marketing-stagiaire-vacheron-constantin-plan-les-ouates"
       },
@@ -8927,7 +8957,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "product-marketing-intern-richemont-plan-les-ouates"
+          "product-marketing-intern-vacheron-constantin-plan-les-ouates"
         ],
         "it": [
           "product-marketing-intern-richemont-plan-les-ouates"
@@ -8940,7 +8970,8 @@
         ]
       },
       "previousSlugs": [
-        "product-marketing-intern-richemont-plan-les-ouates"
+        "product-marketing-intern-richemont-plan-les-ouates",
+        "product-marketing-intern-vacheron-constantin-plan-les-ouates"
       ],
       "salaryMin": 51100,
       "salaryMax": 77500,
@@ -8959,7 +8990,8 @@
       "streetAddress": "Plan-Les-Ouates",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.615Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-d31d627a2a43",
@@ -9251,7 +9283,8 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T23:02:49.604Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-51cce6c83a30",
@@ -9591,7 +9624,7 @@
         "it": "partner-tecnologico-di-produzione-vacheron-constantin-le-brassus",
         "en": "manufacturing-technology-partner-richemont-le-brassus",
         "de": "partner-fur-fertigungstechnologie-vacheron-constantin-le-brassus",
-        "fr": "manufacturing-technology-partner-richemont-le-brassus"
+        "fr": "manufacturing-technology-partner-vacheron-constantin-le-brassus"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -9636,7 +9669,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "manufacturing-technology-partner-vacheron-constantin-le-brassus"
+          "manufacturing-technology-partner-richemont-le-brassus"
         ],
         "it": [
           "manufacturing-technology-partner-richemont-le-brassus"
@@ -9646,8 +9679,7 @@
         ]
       },
       "previousSlugs": [
-        "manufacturing-technology-partner-richemont-le-brassus",
-        "manufacturing-technology-partner-vacheron-constantin-le-brassus"
+        "manufacturing-technology-partner-richemont-le-brassus"
       ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-19T09:39:32.685Z",
@@ -9674,7 +9706,7 @@
       "slug": "mecanicien-regleur-electroerosion-m-f-vacheron-constantin-le-brassus",
       "slugByLocale": {
         "it": "mecanicien-regleur-electroerosion-m-f-vacheron-constantin-le-brassus",
-        "en": "mecanicien-regleur-electroerosion-f-h-richemont-le-brassus",
+        "en": "mecanicien-regleur-electroerosion-f-h-vacheron-constantin-le-brassus",
         "de": "mecanicien-regleur-electroerosion-m-w-vacheron-constantin-le-brassus",
         "fr": "mecanicien-regulateur-electrique-h-f-vacheron-constantin-le-brassus"
       },
@@ -9721,7 +9753,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "mecanicien-regleur-electroerosion-f-h-vacheron-constantin-le-brassus"
+          "mecanicien-regleur-electroerosion-f-h-richemont-le-brassus"
         ],
         "it": [
           "mecanicien-regleur-electroerosion-f-h-richemont-le-brassus"
@@ -9734,8 +9766,7 @@
         ]
       },
       "previousSlugs": [
-        "mecanicien-regleur-electroerosion-f-h-richemont-le-brassus",
-        "mecanicien-regleur-electroerosion-f-h-vacheron-constantin-le-brassus"
+        "mecanicien-regleur-electroerosion-f-h-richemont-le-brassus"
       ],
       "firstSeenAt": "2026-11-19T09:39:32.675Z",
       "salaryMin": 60500,
@@ -9763,7 +9794,7 @@
         "it": "regolatore-meccanico-m-f-vacheron-constantin-le-brassus",
         "en": "mechanic-adjuster-m-f-vacheron-constantin-le-brassus",
         "de": "mechanischer-versteller-m-w-vacheron-constantin-le-brassus",
-        "fr": "mecanicien-regleur-f-h-richemont-le-brassus"
+        "fr": "mecanicien-regleur-f-h-vacheron-constantin-le-brassus"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -9808,7 +9839,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "mecanicien-regleur-f-h-vacheron-constantin-le-brassus"
+          "mecanicien-regleur-f-h-richemont-le-brassus"
         ],
         "it": [
           "mecanicien-regleur-f-h-richemont-le-brassus"
@@ -9821,8 +9852,7 @@
         ]
       },
       "previousSlugs": [
-        "mecanicien-regleur-f-h-richemont-le-brassus",
-        "mecanicien-regleur-f-h-vacheron-constantin-le-brassus"
+        "mecanicien-regleur-f-h-richemont-le-brassus"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -9840,7 +9870,8 @@
       "streetAddress": "Le Brassus",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T23:02:49.547Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-945dc9eabc38",
@@ -9927,7 +9958,8 @@
       "streetAddress": "Plan-Les-Ouates",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T23:02:49.536Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-5ebd2adf08e5",
@@ -10008,7 +10040,8 @@
       "streetAddress": "Plan-Les-Ouates",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T23:02:49.532Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-3905ed9fd1b2",
@@ -10017,7 +10050,7 @@
         "it": "leader-del-progetto-miglioramento-continuo-m-f-vacheron-constantin-plan-les-ouates",
         "en": "project-leader-continuous-improvement-m-f-vacheron-constantin-plan-les-ouates",
         "de": "projektleiter-kontinuierliche-verbesserung-m-w-vacheron-constantin-plan-les-ouates",
-        "fr": "chef-de-projet-amelioration-continue-h-f-richemont-plan-les-ouates"
+        "fr": "chef-de-projet-amelioration-continue-h-f-vacheron-constantin-plan-les-ouates"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -10062,7 +10095,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "chef-de-projet-amelioration-continue-h-f-vacheron-constantin-plan-les-ouates"
+          "chef-de-projet-amelioration-continue-h-f-richemont-plan-les-ouates"
         ],
         "it": [
           "chef-de-projet-amelioration-continue-h-f-richemont-plan-les-ouates"
@@ -10075,8 +10108,7 @@
         ]
       },
       "previousSlugs": [
-        "chef-de-projet-amelioration-continue-h-f-richemont-plan-les-ouates",
-        "chef-de-projet-amelioration-continue-h-f-vacheron-constantin-plan-les-ouates"
+        "chef-de-projet-amelioration-continue-h-f-richemont-plan-les-ouates"
       ],
       "firstSeenAt": "2026-11-21T21:50:13.147Z",
       "salaryMin": 60500,
@@ -10345,7 +10377,8 @@
       "streetAddress": "Villars Sur Glane",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T23:02:49.516Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-fbb06803eb05",
@@ -10437,7 +10470,7 @@
       "slug": "responsabile-del-progetto-di-conformita-al-dettaglio-m-f-van-cleef-arpels-geneva",
       "slugByLocale": {
         "it": "responsabile-del-progetto-di-conformita-al-dettaglio-m-f-van-cleef-arpels-geneva",
-        "en": "retail-compliance-project-manager-f-m-richemont-geneva",
+        "en": "retail-compliance-project-manager-f-m-van-cleef-arpels-geneva",
         "de": "retail-compliance-projektmanager-m-w-van-cleef-arpels-geneva",
         "fr": "gestionnaire-de-projet-de-conformite-de-detail-h-f-van-cleef-arpels-geneva"
       },
@@ -10484,7 +10517,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "retail-compliance-project-manager-f-m-van-cleef-arpels-geneva"
+          "retail-compliance-project-manager-f-m-richemont-geneva"
         ],
         "it": [
           "retail-compliance-project-manager-f-m-richemont-geneva"
@@ -10497,8 +10530,7 @@
         ]
       },
       "previousSlugs": [
-        "retail-compliance-project-manager-f-m-richemont-geneva",
-        "retail-compliance-project-manager-f-m-van-cleef-arpels-geneva"
+        "retail-compliance-project-manager-f-m-richemont-geneva"
       ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-18T21:32:07.499Z",
@@ -10591,7 +10623,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T23:02:49.505Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:02:49.505Z"
+      "firstSeenAt": "2026-12-16T23:02:49.505Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-f2960de36239",
@@ -10760,7 +10793,8 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T23:02:49.493Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-04822425a915",
@@ -10769,7 +10803,7 @@
         "it": "sviluppatore-completo-stack-cartier-manufacture-le-cret-du-locle",
         "en": "full-stack-developer-cartier-manufacture-le-cret-du-locle",
         "de": "full-stack-entwickler-cartier-manufacture-le-cret-du-locle",
-        "fr": "developpeur-full-stack-richemont-le-cret-du-locle"
+        "fr": "developpeur-full-stack-cartier-manufacture-le-cret-du-locle"
       },
       "company": "Cartier Manufacture",
       "companyKey": "richemont",
@@ -10814,7 +10848,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "developpeur-full-stack-cartier-manufacture-le-cret-du-locle"
+          "developpeur-full-stack-richemont-le-cret-du-locle"
         ],
         "it": [
           "developpeur-full-stack-richemont-le-cret-du-locle"
@@ -10827,8 +10861,7 @@
         ]
       },
       "previousSlugs": [
-        "developpeur-full-stack-richemont-le-cret-du-locle",
-        "developpeur-full-stack-cartier-manufacture-le-cret-du-locle"
+        "developpeur-full-stack-richemont-le-cret-du-locle"
       ],
       "firstSeenAt": "2026-11-23T21:38:39.515Z",
       "salaryMin": 63000,
@@ -10847,7 +10880,8 @@
       "streetAddress": "Le Crêt-Du-Locle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T23:02:49.490Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-77ede74ef8cb",
@@ -10942,7 +10976,7 @@
         "it": "produttore-mestieri-di-art-m-f-van-cleef-arpels-meyrin",
         "en": "manufacturer-crafts-of-art-m-f-van-cleef-arpels-meyrin",
         "de": "kunsthandwerk-m-w-van-cleef-arpels-meyrin",
-        "fr": "constructeur-metiers-d-art-h-f-richemont-meyrin"
+        "fr": "constructeur-metiers-d-art-h-f-van-cleef-arpels-meyrin"
       },
       "company": "Van Cleef & Arpels",
       "companyKey": "richemont",
@@ -10987,7 +11021,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "constructeur-metiers-d-art-h-f-van-cleef-arpels-meyrin"
+          "constructeur-metiers-d-art-h-f-richemont-meyrin"
         ],
         "it": [
           "constructeur-metiers-d-art-h-f-richemont-meyrin"
@@ -11000,8 +11034,7 @@
         ]
       },
       "previousSlugs": [
-        "constructeur-metiers-d-art-h-f-richemont-meyrin",
-        "constructeur-metiers-d-art-h-f-van-cleef-arpels-meyrin"
+        "constructeur-metiers-d-art-h-f-richemont-meyrin"
       ],
       "firstSeenAt": "2026-11-26T21:32:55.670Z",
       "salaryMin": 60500,
@@ -11021,7 +11054,8 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T23:02:49.451Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-5b5114b8c9c1",
@@ -11295,7 +11329,8 @@
       "streetAddress": "Villars Sur Glane",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T23:02:49.441Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-130163d46897",
@@ -11629,7 +11664,8 @@
       "streetAddress": "Le Sentier",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T23:02:49.414Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-2f69d7691445",
@@ -11725,7 +11761,7 @@
         "it": "movimenti-di-sviluppo-del-leader-del-progetto-vacheron-constantin-le-brassus",
         "en": "project-leader-development-movements-vacheron-constantin-le-brassus",
         "de": "projektleiter-entwicklungsbewegungen-vacheron-constantin-le-brassus",
-        "fr": "chef-de-projet-developpement-mouvements-richemont-le-brassus"
+        "fr": "chef-de-projet-developpement-mouvements-vacheron-constantin-le-brassus"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -11770,7 +11806,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "chef-de-projet-developpement-mouvements-vacheron-constantin-le-brassus"
+          "chef-de-projet-developpement-mouvements-richemont-le-brassus"
         ],
         "it": [
           "chef-de-projet-developpement-mouvements-richemont-le-brassus"
@@ -11783,8 +11819,7 @@
         ]
       },
       "previousSlugs": [
-        "chef-de-projet-developpement-mouvements-richemont-le-brassus",
-        "chef-de-projet-developpement-mouvements-vacheron-constantin-le-brassus"
+        "chef-de-projet-developpement-mouvements-richemont-le-brassus"
       ],
       "firstSeenAt": "2026-12-03T09:33:12.189Z",
       "salaryMin": 60500,
@@ -12215,7 +12250,8 @@
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.365Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-326ac1407542",
@@ -12387,7 +12423,8 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T23:02:49.351Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-9c7474c82a74",
@@ -12561,7 +12598,7 @@
       "slug": "client-consulente-jaeger-lecoultre-zurich",
       "slugByLocale": {
         "it": "client-consulente-jaeger-lecoultre-zurich",
-        "en": "client-advisor-richemont-zurich",
+        "en": "client-advisor-jaeger-lecoultre-zurich",
         "de": "client-berater-jaeger-lecoultre-zurich",
         "fr": "client-conseiller-jaeger-lecoultre-zurich"
       },
@@ -12608,7 +12645,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "client-advisor-jaeger-lecoultre-zurich"
+          "client-advisor-richemont-zurich"
         ],
         "it": [
           "client-advisor-richemont-zurich"
@@ -12621,8 +12658,7 @@
         ]
       },
       "previousSlugs": [
-        "client-advisor-richemont-zurich",
-        "client-advisor-jaeger-lecoultre-zurich"
+        "client-advisor-richemont-zurich"
       ],
       "firstSeenAt": "2026-12-03T09:33:12.172Z",
       "salaryMin": 83000,
@@ -12729,14 +12765,15 @@
       "streetAddress": "Les Breuleux",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T23:02:49.338Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-39c62eede96d",
       "slug": "client-consulente-vacheron-constantin-zurich",
       "slugByLocale": {
         "it": "client-consulente-vacheron-constantin-zurich",
-        "en": "client-advisor-richemont-zurich",
+        "en": "client-advisor-vacheron-constantin-zurich",
         "de": "client-berater-vacheron-constantin-zurich",
         "fr": "client-conseiller-vacheron-constantin-zurich"
       },
@@ -12783,7 +12820,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "client-advisor-vacheron-constantin-zurich"
+          "client-advisor-richemont-zurich"
         ],
         "it": [
           "client-advisor-richemont-zurich-2"
@@ -12797,7 +12834,7 @@
       },
       "previousSlugs": [
         "client-advisor-richemont-zurich-2",
-        "client-advisor-vacheron-constantin-zurich"
+        "client-advisor-richemont-zurich"
       ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-03T09:33:12.172Z",
@@ -12902,7 +12939,8 @@
       "streetAddress": "Plan-Les-Ouates",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T23:02:49.331Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-91997de82589",
@@ -13076,7 +13114,8 @@
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T23:02:49.325Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-a1a03b96510c",
@@ -13163,7 +13202,8 @@
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T23:02:49.322Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-62f3b66980a8",
@@ -13172,7 +13212,7 @@
         "it": "supply-chain-planner-m-f-van-cleef-arpels-geneva",
         "en": "supply-chain-planner-m-f-van-cleef-arpels-geneva",
         "de": "lieferkette-planner-h-f-van-cleef-arpels-geneva",
-        "fr": "supply-chain-planner-h-f-richemont-geneva"
+        "fr": "supply-chain-planner-h-f-van-cleef-arpels-geneva"
       },
       "company": "Van Cleef & Arpels",
       "companyKey": "richemont",
@@ -13217,7 +13257,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "supply-chain-planner-h-f-van-cleef-arpels-geneva"
+          "supply-chain-planner-h-f-richemont-geneva"
         ],
         "it": [
           "supply-chain-planner-h-f-richemont-geneva"
@@ -13230,8 +13270,7 @@
         ]
       },
       "previousSlugs": [
-        "supply-chain-planner-h-f-richemont-geneva",
-        "supply-chain-planner-h-f-van-cleef-arpels-geneva"
+        "supply-chain-planner-h-f-richemont-geneva"
       ],
       "firstSeenAt": "2026-12-03T09:33:12.166Z",
       "salaryMin": 60500,
@@ -13251,7 +13290,8 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T23:02:49.319Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-86811112587b",
@@ -13341,7 +13381,8 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.317Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-651404920583",
@@ -13449,7 +13490,7 @@
         "it": "controllo-qualita-m-f-van-cleef-arpels-meyrin",
         "en": "quality-controller-m-f-van-cleef-arpels-meyrin",
         "de": "qualitatskontroller-m-w-van-cleef-arpels-meyrin",
-        "fr": "controleur-qualite-h-f-richemont-meyrin"
+        "fr": "controleur-qualite-h-f-van-cleef-arpels-meyrin"
       },
       "company": "Van Cleef & Arpels",
       "companyKey": "richemont",
@@ -13494,7 +13535,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "controleur-qualite-h-f-van-cleef-arpels-meyrin"
+          "controleur-qualite-h-f-richemont-meyrin"
         ],
         "it": [
           "controleur-qualite-h-f-richemont-meyrin"
@@ -13507,8 +13548,7 @@
         ]
       },
       "previousSlugs": [
-        "controleur-qualite-h-f-richemont-meyrin",
-        "controleur-qualite-h-f-van-cleef-arpels-meyrin"
+        "controleur-qualite-h-f-richemont-meyrin"
       ],
       "firstSeenAt": "2026-11-27T21:32:19.869Z",
       "salaryMin": 60500,
@@ -13865,7 +13905,8 @@
       "streetAddress": "Glovelier",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T23:02:49.298Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-42d6802ee8d9",
@@ -14042,7 +14083,7 @@
         "it": "movimenti-del-produttore-m-f-vacheron-constantin-plan-les-ouates",
         "en": "manufacturer-movements-m-f-vacheron-constantin-plan-les-ouates",
         "de": "hersteller-uhrwerke-m-w-vacheron-constantin-plan-les-ouates",
-        "fr": "constructeur-mouvements-f-h-richemont-plan-les-ouates"
+        "fr": "constructeur-mouvements-f-h-vacheron-constantin-plan-les-ouates"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -14087,7 +14128,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "constructeur-mouvements-f-h-vacheron-constantin-plan-les-ouates"
+          "constructeur-mouvements-f-h-richemont-plan-les-ouates"
         ],
         "it": [
           "constructeur-mouvements-f-h-richemont-plan-les-ouates"
@@ -14100,8 +14141,7 @@
         ]
       },
       "previousSlugs": [
-        "constructeur-mouvements-f-h-richemont-plan-les-ouates",
-        "constructeur-mouvements-f-h-vacheron-constantin-plan-les-ouates"
+        "constructeur-mouvements-f-h-richemont-plan-les-ouates"
       ],
       "firstSeenAt": "2026-12-05T09:47:22.736Z",
       "salaryMin": 60500,
@@ -14543,7 +14583,7 @@
       "id": "richemont-dc995fc45bf6",
       "slug": "artigianato-dell-arte-m-f-van-cleef-arpels-meyrin",
       "slugByLocale": {
-        "fr": "approvisionneur-metiers-d-art-h-f-richemont-meyrin",
+        "fr": "approvisionneur-metiers-d-art-h-f-van-cleef-arpels-meyrin",
         "it": "artigianato-dell-arte-m-f-van-cleef-arpels-meyrin",
         "en": "approver-crafts-of-art-m-f-van-cleef-arpels-meyrin",
         "de": "approver-kunsthandwerk-m-w-van-cleef-arpels-meyrin"
@@ -14601,6 +14641,9 @@
         ],
         "de": [
           "approvisionneur-metiers-d-art-h-f-richemont-meyrin"
+        ],
+        "fr": [
+          "approvisionneur-metiers-d-art-h-f-richemont-meyrin"
         ]
       },
       "previousSlugs": [
@@ -14629,11 +14672,11 @@
     },
     {
       "id": "richemont-69bf5bbfce90",
-      "slug": "solution-architect-supply-chain-h-f-richemont-geneva",
+      "slug": "solution-architetto-supply-chain-h-f-van-cleef-arpels-geneva",
       "slugByLocale": {
-        "fr": "solution-architect-supply-chain-h-f-richemont-geneva",
-        "it": "solution-architect-supply-chain-h-f-richemont-geneva",
-        "en": "solution-architect-supply-chain-h-f-richemont-geneva",
+        "fr": "solution-architect-supply-chain-h-f-van-cleef-arpels-geneva",
+        "it": "solution-architetto-supply-chain-h-f-van-cleef-arpels-geneva",
+        "en": "solution-architect-supply-chain-m-f-van-cleef-arpels-geneva",
         "de": "solution-architect-lieferkette-h-f-van-cleef-arpels-geneva"
       },
       "company": "Van Cleef & Arpels",
@@ -14702,8 +14745,20 @@
       "previousSlugsByLocale": {
         "de": [
           "solution-architect-supply-chain-h-f-richemont-geneva"
+        ],
+        "it": [
+          "solution-architect-supply-chain-h-f-richemont-geneva"
+        ],
+        "en": [
+          "solution-architect-supply-chain-h-f-richemont-geneva"
+        ],
+        "fr": [
+          "solution-architect-supply-chain-h-f-richemont-geneva"
         ]
-      }
+      },
+      "previousSlugs": [
+        "solution-architect-supply-chain-h-f-richemont-geneva"
+      ]
     },
     {
       "id": "richemont-da7076476f07",
@@ -15060,7 +15115,8 @@
       },
       "previousSlugs": [
         "regleur-cnc-richemont-les-breuleux"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "richemont-21fe87c05e2f",
@@ -15143,7 +15199,8 @@
         "en": [
           "planning-manager-customer-service-richemont-plan-les-ouates"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "richemont-0f23a918fcdf",
@@ -15311,7 +15368,8 @@
         "fr": [
           "senior-project-manager-europe-richemont-meyrin"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "richemont-b92efe9b5e8d",
@@ -15459,7 +15517,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T23:02:49.164Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:02:49.164Z"
+      "firstSeenAt": "2026-12-16T23:02:49.164Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-02f5829c2043",
@@ -15539,7 +15598,8 @@
         "fr": [
           "ics-leader-richemont-villars-sur-glane"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "richemont-3d81d545996e",
@@ -15621,7 +15681,8 @@
         "de": [
           "responsable-conciergerie-et-intendance-richemont-glovelier"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "richemont-9b0e6caefeb8",
@@ -15715,7 +15776,7 @@
       "id": "richemont-094023e73a31",
       "slug": "responsabile-pianificazione-amont-m-f-van-cleef-arpels-geneva",
       "slugByLocale": {
-        "fr": "responsable-planification-amont-h-f-richemont-geneva",
+        "fr": "responsable-planification-amont-h-f-van-cleef-arpels-geneva",
         "it": "responsabile-pianificazione-amont-m-f-van-cleef-arpels-geneva",
         "en": "head-of-planning-amont-m-f-van-cleef-arpels-geneva",
         "de": "leiter-planung-amont-m-w-van-cleef-arpels-geneva"
@@ -15791,17 +15852,23 @@
         ],
         "de": [
           "responsable-planification-amont-h-f-richemont-geneva"
+        ],
+        "fr": [
+          "responsable-planification-amont-h-f-richemont-geneva"
         ]
-      }
+      },
+      "previousSlugs": [
+        "responsable-planification-amont-h-f-richemont-geneva"
+      ]
     },
     {
       "id": "richemont-812f6d58d1fd",
-      "slug": "intern-sales-management-100-richemont-schaffhausen",
+      "slug": "tirocinante-sales-management-100-iwc-schaffhausen",
       "slugByLocale": {
         "en": "intern-sales-management-100-richemont-schaffhausen",
-        "it": "intern-sales-management-100-richemont-schaffhausen",
-        "de": "intern-sales-management-100-richemont-schaffhausen",
-        "fr": "intern-sales-management-100-richemont-schaffhausen"
+        "it": "tirocinante-sales-management-100-iwc-schaffhausen",
+        "de": "praktikant-sales-management-100-iwc-schaffhausen",
+        "fr": "stagiaire-sales-management-100-iwc-schaffhausen"
       },
       "company": "IWC",
       "companyKey": "richemont",
@@ -15864,13 +15931,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T23:02:49.110Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:02:49.110Z"
+      "firstSeenAt": "2026-12-16T23:02:49.110Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "intern-sales-management-100-richemont-schaffhausen"
+        ],
+        "de": [
+          "intern-sales-management-100-richemont-schaffhausen"
+        ],
+        "fr": [
+          "intern-sales-management-100-richemont-schaffhausen"
+        ]
+      },
+      "previousSlugs": [
+        "intern-sales-management-100-richemont-schaffhausen"
+      ]
     },
     {
       "id": "richemont-ae01182a8a69",
       "slug": "procurement-coordinatore-h-f-van-cleef-arpels-villars-sur-glane",
       "slugByLocale": {
-        "fr": "procurement-coordinator-h-f-richemont-villars-sur-glane",
+        "fr": "procurement-coordinator-h-f-van-cleef-arpels-villars-sur-glane",
         "it": "procurement-coordinatore-h-f-van-cleef-arpels-villars-sur-glane",
         "en": "procurement-coordinator-h-f-richemont-villars-sur-glane",
         "de": "procurement-koordinator-h-f-van-cleef-arpels-villars-sur-glane"
@@ -15943,14 +16025,20 @@
         ],
         "de": [
           "procurement-coordinator-h-f-richemont-villars-sur-glane"
+        ],
+        "fr": [
+          "procurement-coordinator-h-f-richemont-villars-sur-glane"
         ]
-      }
+      },
+      "previousSlugs": [
+        "procurement-coordinator-h-f-richemont-villars-sur-glane"
+      ]
     },
     {
       "id": "richemont-368fcb1a05e0",
       "slug": "responsabile-comunicazione-m-f-hom-cartier-manufacture-le-cret-du-locle",
       "slugByLocale": {
-        "fr": "charge-e-de-communication-h-f-cdm-richemont-le-cret-du-locle",
+        "fr": "charge-e-de-communication-h-f-cdm-cartier-manufacture-le-cret-du-locle",
         "it": "responsabile-comunicazione-m-f-hom-cartier-manufacture-le-cret-du-locle",
         "en": "communication-officer-m-f-hom-cartier-manufacture-le-cret-du-locle",
         "de": "kommunikationsbeauftragter-m-w-hom-cartier-manufacture-le-cret-du-locle"
@@ -16025,8 +16113,14 @@
         ],
         "de": [
           "charge-e-de-communication-h-f-cdm-richemont-le-cret-du-locle"
+        ],
+        "fr": [
+          "charge-e-de-communication-h-f-cdm-richemont-le-cret-du-locle"
         ]
-      }
+      },
+      "previousSlugs": [
+        "charge-e-de-communication-h-f-cdm-richemont-le-cret-du-locle"
+      ]
     },
     {
       "id": "richemont-c29bd876c467",
@@ -16114,7 +16208,8 @@
       "validThrough": "2027-01-07T21:34:55.987Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-9a189d9aeb2d",
@@ -16214,7 +16309,8 @@
       "validThrough": "2027-01-07T21:34:55.981Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-6184a1795c69",
@@ -16383,7 +16479,8 @@
       "validThrough": "2027-01-07T21:34:55.970Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-ff62dedd96d1",
@@ -16635,7 +16732,8 @@
       "validThrough": "2027-01-07T21:34:55.941Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-8fcc49ebe82a",
@@ -16811,7 +16909,8 @@
       "validThrough": "2027-01-07T21:34:55.910Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-c1486cdb332f",
@@ -16896,7 +16995,8 @@
       "validThrough": "2027-01-07T21:34:55.894Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-49dcf7fe8f90",
@@ -16982,7 +17082,8 @@
       "validThrough": "2027-01-07T21:34:55.882Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-ffad2f04e576",
@@ -17147,7 +17248,8 @@
       "validThrough": "2027-01-13T21:34:55.859Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-8f360336444a",
@@ -17314,7 +17416,8 @@
       "validThrough": "2027-01-17T21:34:55.850Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-2c03ec313211",
@@ -17480,7 +17583,8 @@
       "validThrough": "2027-01-07T21:34:55.842Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-b0b44b835747",
@@ -17648,7 +17752,8 @@
       "validThrough": "2027-01-24T21:34:55.837Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-3dcfcadf450d",
@@ -17737,7 +17842,8 @@
       "validThrough": "2027-01-07T21:34:55.821Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-248911b14bcf",
@@ -18355,7 +18461,8 @@
       "validThrough": "2027-01-07T21:34:55.784Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-a4707066149e",
@@ -18613,7 +18720,8 @@
       "validThrough": "2027-02-17T21:34:55.772Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-4c151d53829f",
@@ -18790,7 +18898,8 @@
         "watches-wonders-client-experience-project-manager-richemont-meyrin"
       ],
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-cf2c81878b53",
@@ -18968,7 +19077,8 @@
       "validThrough": "2027-03-03T21:34:55.722Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-3c716072e34f",
@@ -19057,7 +19167,8 @@
       "validThrough": "2027-03-02T21:34:55.722Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     },
     {
       "id": "richemont-9c453920b034",
@@ -19220,7 +19331,8 @@
         "coordinateur-logistique-richemont-le-locle"
       ],
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-16T23:02:50.301Z"
+      "crawlerMissAt": "2026-12-16T23:02:50.301Z",
+      "needsRetranslation": true
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "seiro",
-  "assembledAt": "2026-12-19T22:10:45.698Z",
+  "assembledAt": "2026-12-20T11:15:31.845Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -169,7 +169,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:09:44.762Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-20T21:57:40.740Z"
+      "firstSeenAt": "2026-11-20T21:57:40.740Z",
+      "needsRetranslation": true
     },
     {
       "id": "seiro-2de550bee839",
@@ -540,7 +541,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:09:44.758Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "seiro-252075c4d832",
@@ -704,7 +706,8 @@
         "it": [
           "facharztin-facharzt-psychiatrie-rorschach-seiro-rorschach-sankt-gallen-seiro-ch"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "seiro-979a7626d86d",
@@ -779,8 +782,15 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch"
+        ],
+        "de": [
+          "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-seiro-gmbh-muri"
         ]
-      }
+      },
+      "previousSlugs": [
+        "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch",
+        "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-seiro-gmbh-muri"
+      ]
     },
     {
       "id": "seiro-c027482453b5",
@@ -843,6 +853,9 @@
         ],
         "it": [
           "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-reichenburg-schwyz-seiro",
+          "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg"
+        ],
+        "de": [
           "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg"
         ]
       },
@@ -930,6 +943,9 @@
         ],
         "it": [
           "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-bubikon-zurich-seiro-ch",
+          "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon"
+        ],
+        "de": [
           "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon"
         ]
       },
@@ -1122,7 +1138,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:09:44.751Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "seiro-4633a43a5fef",
@@ -1130,7 +1147,7 @@
       "slugByLocale": {
         "it": "medico-senior-psichiatria-infantile-senior-winterthur-seiro-seiro-gmbh-winterthur-zurich",
         "en": "senior-physician-senior-physician-child-psychiatry-winterthur-seiro-seiro-gmbh-winterthur-zurich",
-        "de": "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-winterthur-zurich-seiro-ch",
+        "de": "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur",
         "fr": "medecin-superieur-medecin-superieur-pedopsychiatrie-winterthur-seiro-seiro-gmbh-winterthur-zurich"
       },
       "company": "SEIRO GmbH",
@@ -1187,7 +1204,7 @@
           "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
         ],
         "de": [
-          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
+          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-winterthur-zurich-seiro-ch"
         ],
         "fr": [
           "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
@@ -1364,7 +1381,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:09:44.748Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "seiro-e71b261ca281",
@@ -1610,10 +1628,14 @@
       "previousSlugsByLocale": {
         "it": [
           "facharztin-facharzt-psychiatrie-ambulatorium-uster-seiro-uster-zurich-seiro-ch"
+        ],
+        "de": [
+          "facharztin-facharzt-psychiatrie-ambulatorium-uster-seiro-seiro-gmbh-uster"
         ]
       },
       "previousSlugs": [
-        "facharztin-facharzt-psychiatrie-ambulatorium-uster-seiro-uster-zurich-seiro-ch"
+        "facharztin-facharzt-psychiatrie-ambulatorium-uster-seiro-uster-zurich-seiro-ch",
+        "facharztin-facharzt-psychiatrie-ambulatorium-uster-seiro-seiro-gmbh-uster"
       ],
       "firstSeenAt": "2026-10-23T09:46:36.117Z",
       "salaryMin": 91500,

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "migros-ticino",
-  "assembledAt": "2026-12-19T21:27:22.653Z",
+  "assembledAt": "2026-12-20T11:06:55.325Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -112,7 +112,8 @@
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T21:24:05.606Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "company-tpepso",
@@ -504,7 +505,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "salaryMin": 104500,
-      "salaryMax": 183500
+      "salaryMax": 183500,
+      "needsRetranslation": true
     },
     {
       "id": "company-irc9gc",
@@ -1572,7 +1574,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "salaryMin": 79000,
-      "salaryMax": 134500
+      "salaryMax": 134500,
+      "needsRetranslation": true
     },
     {
       "id": "company-1fdctq",
@@ -2177,7 +2180,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-v58cbn",
@@ -2433,7 +2437,8 @@
       "validThrough": "2027-03-18T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-coctp3",
@@ -2672,7 +2677,8 @@
       "validThrough": "2027-03-18T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-fnvxp",
@@ -3245,7 +3251,7 @@
     },
     {
       "id": "company-y69o5y",
-      "slug": "istruttore-di-fitness-m-f-d-activ-fitness-zurich",
+      "slug": "istruttore-di-fitness-m-f-d-activ-fitness-zurich-c7a3563672",
       "company": "ACTIV FITNESS",
       "title": "Fitness Instructor (w/m/d)",
       "location": "Zürich",
@@ -3303,7 +3309,7 @@
         "fr": "Êtes-vous sociable et souhaitez partager votre enthousiasme pour la santé et la condition physique? Vous aimez travailler en équipe et comprendre comment répondre aux besoins des clients et motiver les clients à atteindre leurs objectifs? Alors tu as raison avec nous !\n\n**Luogo di lavoro:** ACTIV FITNESS, Zurich Central, Weinbergstrasse 5, bei Central, 8001 Zurich\n\n## Informations importantes\nNous accueillons chaque demande, mais nous ne pouvons considérer que les demandes en ligne. Les demandes par la poste sont éliminées pour des raisons de protection des données et ne sont pas retournées.\n\n## Mansioni\n- Vous accompagnez et accompagnez nos clients tout au long du processus de formation\n- Vous créez des plans de formation et surveillez les formations et leurs réalisations\n- Assurer la propreté et l'hygiène dans le studio\n- Vous organisez des formations d'introduction et vendez des abonnements\n- Vous assumez diverses tâches administratives, créez des contrats et acquérez activement de futurs clients\n\n## Exigences\n- Désiré: Expérience comme instructeur de fitness\n- Achevé la formation de base ou de perfectionnement: Formation en tant qu'instructeur de fitness avec certificat BLS/AED valide\n- Vous avez un style de vente ainsi qu'un haut niveau de service et de conseil expertise\n- Vous êtes une personnalité motivée et responsable qui inspire nos clients\n- Vous êtes flexible et aimez travailler le soir ainsi que les week-ends et jours fériés\n- Vous aimez travailler en équipe\n- Vous avez un permis de travail valide\n- Allemand (bonne connaissance)\n\n## Cosa de friamo\n- Emplacement central: Nos studios sont situés dans un emplacement central bien développé\n- Abonnement mobile: Abonnement national à partir de CHF 10.– / mois (Swisscom /digitec connect)\n- Migros Bank : compte privé et d'investissement sans frais avec intérêts préférentiels\n- Offres des employés: Divers rabais dans le domaine des vacances et de l'assurance (Hertz jusqu'à 10%, Generali 25%, Axa assurance jusqu'à 15%, etc.)\n- Du-culture: Nous défendons une coexistence respectueuse au niveau des yeux\n\n## Contatto\n** Demande et contact * *\nBéatrice Hardegger-Zobrist\n\n** Processus de recrutement * *\n\n- Pré-sélection des demandes : Nous vérifions les demandes reçues de façon continue, créons une présélection et les publions au gestionnaire pour consultation. La décision d'avancer ou de se retirer du processus de recrutement sera communiquée par téléphone ou par courriel. Durée de la rétroaction : Jusqu'à trois semaines\n- Débat d'experts: Lors d'une discussion spécialisée, le gestionnaire et/ou un autre spécialiste et, si nécessaire, l'équipe demandent des connaissances spécifiques pour l'exécution du travail. Si possible, il est temps de mieux connaître le lieu de travail et l'équipe dans une conversation libre. Durée de la rétroaction : Jusqu'à trois semaines\n- Offer & Contract Exhibition: Après notre offre orale, les points de contrat les plus importants sont vérifiés à nouveau. Après accord, le contrat est commandé et envoyé par la poste. Durée de la rétroaction : Jusqu'à trois semaines\n\n**Grado di occupation:** 10-20 %"
       },
       "slugByLocale": {
-        "it": "istruttore-di-fitness-m-f-d-activ-fitness-zurich",
+        "it": "istruttore-di-fitness-m-f-d-activ-fitness-zurich-c7a3563672",
         "en": "fitness-instructor-m-w-d-activ-fitness-zurich-y69o5y",
         "de": "fitness-instructor-m-w-d-activ-fitness-zurich-y69o5y",
         "fr": "instructeur-de-fitness-h-f-d-activ-fitness-zurich-994d50"
@@ -3327,7 +3333,8 @@
       "previousSlugsByLocale": {
         "it": [
           "fitness-instructor-m-w-d-activ-fitness-zurich",
-          "fitness-instructor-m-w-d-activ-fitness-zurich-y69o5y"
+          "fitness-instructor-m-w-d-activ-fitness-zurich-y69o5y",
+          "istruttore-di-fitness-m-f-d-activ-fitness-zurich"
         ],
         "fr": [
           "fitness-instructor-m-w-d-activ-fitness-zurich-y69o5y"
@@ -3335,7 +3342,8 @@
       },
       "previousSlugs": [
         "fitness-instructor-m-w-d-activ-fitness-zurich",
-        "fitness-instructor-m-w-d-activ-fitness-zurich-y69o5y"
+        "fitness-instructor-m-w-d-activ-fitness-zurich-y69o5y",
+        "istruttore-di-fitness-m-f-d-activ-fitness-zurich"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -3849,7 +3857,7 @@
     },
     {
       "id": "company-xykcjl",
-      "slug": "fachleiter-in-food-non-food-migros-neuweiler-basel-genossenschaft-migros-basel-xykcjl",
+      "slug": "responsabile-di-reparto-food-non-food-migros-neuweiler-basel-genossenschaft-migros-basel-basel",
       "company": "Genossenschaft Migros Basel",
       "title": "Fachleiter*in Food / Non Food Migros Neuweiler Basel",
       "location": "Basel",
@@ -3909,7 +3917,7 @@
         "fr": "Connaissez-vous les secteurs du textile, des articles ménagers, du papier et de l'alimentation? Vous êtes un talent de vente, souhaitez conseiller nos clients sur les achats quotidiens et sont à la recherche d'un nouveau défi? Alors vous avez raison avec nous dans la succursale Neuweiler.\n\n**Luogo di lavoro:** Coopérative Migros Basel, Neuweiler, Neuweilerplatz 7, 4054 Bâle\n\n## Informations importantes\nDu lundi au samedi entre 06:00 et 19:15\nNous accueillons chaque demande, mais nous ne pouvons considérer que les demandes en ligne. Les demandes par la poste sont éliminées pour des raisons de protection des données et ne sont pas retournées.\n\n## Mansioni\n- Gestion et présentation optimales des biens\n- Responsable du budget et des coûts dans votre propre rayon\n- Assurer la circulation de l'information pour un bon fonctionnement\n- Gestion technique du personnel affecté\n- Cibler en accord avec le superviseur\n- Assistance au chargement et au déchargement des camions pendant la livraison des marchandises\n\n## Exigences\n- 3-4 ans d'expérience professionnelle dans le secteur du commerce de détail, de l'alimentation et des produits non alimentaires\n- Apprentissage professionnel achevé (EBA): dans le commerce de détail\n- Aspect convivial et orienté vers le client\n- Méthodes de travail indépendantes, de transmission et précises\n- Expérience de leadership\n- Allemand (très bonne connaissance)\n\n## Cosa de friamo\n- Points Cumulus: Points Cumulus supplémentaires pour les employés\n- Migros Bank: Conditions préférentielles pour les salariés\n- Offres des employés: Diverses offres, réductions et conditions préférentielles\n- Caisse de retraite professionnelle avec des performances supérieures à la moyenne AN part 8,5%, AG part 17%\n- Prestations sociales En cas de maladie, le salaire est de 100% pour deux ans, en cas d'accident nous sommes assurés VUSA\n- Jours fériés: 5-7 semaines jours fériés par an selon l'âge/âge de service\n- Loisirs et activités culturelles: diverses activités culturelles gratuites ou à prix réduit\n- Éducation et formation: Nous soutenons l'éducation et la formation professionnelles et fonctionnelles et couvrons jusqu'à 100% des coûts.\n\n## Contatto\n** Demande et contact * *\nMarie-Claire Schmidlin\nRecrutement subalterne\n\n**Note pour les fournisseurs de services au personnel* *\nPour cette position, nous ne considérons que les demandes directes.\n\n**Grado di occupationazione:** 100 %"
       },
       "slugByLocale": {
-        "it": "fachleiter-in-food-non-food-migros-neuweiler-basel-genossenschaft-migros-basel-xykcjl",
+        "it": "responsabile-di-reparto-food-non-food-migros-neuweiler-basel-genossenschaft-migros-basel-basel",
         "en": "food-non-food-department-manager-migros-neuweiler-basel-genossenschaft-migros-basel-xykcjl",
         "de": "fachleiter-in-food-non-food-migros-neuweiler-basel-genossenschaft-migros-basel-xykcjl",
         "fr": "chef-fe-de-secteur-alimentaire-non-alimentaire-migros-neuweiler-basel-genossenschaft-migros-basel-basel"
@@ -3930,7 +3938,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fachleiter-in-food-non-food-migros-neuweiler-basel-genossenschaft-migros-basel"
+          "fachleiter-in-food-non-food-migros-neuweiler-basel-genossenschaft-migros-basel",
+          "fachleiter-in-food-non-food-migros-neuweiler-basel-genossenschaft-migros-basel-xykcjl"
         ],
         "fr": [
           "fachleiter-in-food-non-food-migros-neuweiler-basel-genossenschaft-migros-basel-xykcjl"
@@ -4923,7 +4932,7 @@
     },
     {
       "id": "company-8jm3s",
-      "slug": "psicoterapeuta-wepractice-zug-3efa66",
+      "slug": "psicoterapeuta-wepractice-zug-45cb26940a",
       "company": "WePractice",
       "title": "Psychotherapeut:in",
       "location": "Zug",
@@ -4977,10 +4986,10 @@
         "fr": "Vous êtes aussi individuel que les gens que vous accompagnez. Voilà pourquoi nous créons un environnement au niveau des yeux qui vous offre la liberté thérapeutique et un modèle de travail flexible – afin que vous puissiez façonner votre vie professionnelle et privée selon vos besoins. WePractice est un groupe de pratique ambulatoire de premier plan avec plus de 140 psychothérapeutes dans 17 sites et une partie du Medbase Group.\n\nLuogo di lavoro: NousPratique, Industriestrasse 9, 6300 Zug\n\n## Informations importantes\nNous accueillons chaque demande, mais nous ne pouvons considérer que les demandes en ligne. Les demandes par la poste sont éliminées pour des raisons de protection des données et ne sont pas retournées.\n\n## Mansioni\n- Travailler dans une pratique sincère et bénéficier du soutien individuel d'une gestion de site expérimenté – des réunions de cas régulières et la supervision sont une question bien sûr.\n- Accompagnez votre patiente : les femmes en psychothérapie externe.\n- Déterminez avec qui vous travaillez. Nous vous aidons à bâtir une tribu patiente qui correspond à votre spécialisation.\n- Développer des plans de thérapie individuelle, recueillir des dossiers médicaux et faire des diagnostics – notre logiciel de pratique spécialement développé donne plus de temps pour l'essentiel.\n\n## Exigences\n- Première expérience professionnelle: en psychothérapie\n- Achevé l'enseignement de base ou l'enseignement complémentaire:\n- Vous répondez à toutes les exigences pour pouvoir facturer via l'assurance de base en Suisse\n- Joy de travail autodéterminé\n- Allemand (très bonne connaissance)\n\n## Cosa de friamo\n- Nos bureaux sont chauds et modernes – un endroit où vous et vos patients vous sentez à l'aise.\n- Heures de travail flexibles: Concevez vos heures de travail en fonction de votre vie quotidienne et trouvez votre propre rythme.\n- Emplacement de travail flexible / bureau à domicile: Faites des thérapies ou des administratifs de la maison et décidez par vous-même où vous êtes le plus productif.\n- Hiérarchies plates : Faites partie d'une communauté reconnaissante qui vous soutient et vit en coopération au niveau des yeux.\n- Conception et prise de décision : Choisissez votre patient librement et concevez l'approche thérapeutique afin qu'elle soit adaptée de façon pragmatique et significative aux soins.\n\n## Contatto\n Demande et contact * *\nSimone Enz\nGestionnaire des RH\n\n Processus de recrutement * *\n\n- Vidéo ou conversation téléphonique personnelle : Pour un grand nombre de candidats, nous effectuons en option une conversation téléphonique ou vidéo personnelle. Cela nous donne l'occasion d'apprendre à connaître plus de candidats en peu de temps afin d'inviter des personnes appropriées pour le prochain tour. Durée de la rétroaction: Jusqu'à une semaine\n- Débat d'experts: Lors d'une discussion spécialisée, le gestionnaire et/ou un autre spécialiste et, si nécessaire, l'équipe demandent des connaissances spécifiques pour l'exécution du travail. Si possible, il est temps de mieux connaître le lieu de travail et l'équipe dans une conversation libre. Durée de la rétroaction : Jusqu'à trois semaines\n- Apprendre à connaître l'équipe : La question de savoir si quelqu'un fait partie de l'équipe est un facteur important pour les employés et les employeurs lorsqu'ils décident d'obtenir ou de refuser un emploi. Dans un cadre occasionnel, nous donnons donc l'occasion à chacun de se connaître.\n- Offer & Contract Exhibition (Digital): Après notre offre d'emploi orale, les points de contrat les plus importants sont vérifiés à nouveau. Après accord, le contrat est commandé et envoyé à la signature numérique par courrier électronique. Durée de la rétroaction: Jusqu'à une semaine\n\nNote pour les fournisseurs de services au personnel* *\nPour cette position, nous ne considérons que les demandes directes.\n\nGrado di occupation: 40-100 %"
       },
       "slugByLocale": {
-        "it": "psicoterapeuta-wepractice-zug-3efa66",
-        "en": "psychotherapist-wepractice-zug-3efa66",
+        "it": "psicoterapeuta-wepractice-zug-45cb26940a",
+        "en": "psychotherapist-wepractice-zug",
         "de": "psychotherapeut-in-wepractice-zug",
-        "fr": "psychotherapeute-wepractice-zug-3efa66"
+        "fr": "psychotherapeute-wepractice-zug"
       },
       "requirementsByLocale": {
         "it": [],
@@ -4998,23 +5007,31 @@
       "previousSlugsByLocale": {
         "it": [
           "psychotherapeut-in-wepractice-zug-08jm3s",
-          "psychotherapeut-in-wepractice-zug"
+          "psychotherapeut-in-wepractice-zug",
+          "psicoterapeuta-wepractice-zug-3efa66",
+          "psicoterapeuta-wepractice-zug"
         ],
         "en": [
           "psychotherapeut-in-wepractice-zug-08jm3s",
-          "psychotherapeut-in-wepractice-zug"
+          "psychotherapeut-in-wepractice-zug",
+          "psychotherapist-wepractice-zug-3efa66"
         ],
         "de": [
           "psychotherapeut-in-wepractice-zug-08jm3s"
         ],
         "fr": [
           "psychotherapeut-in-wepractice-zug-08jm3s",
-          "psychotherapeut-in-wepractice-zug"
+          "psychotherapeut-in-wepractice-zug",
+          "psychotherapeute-wepractice-zug-3efa66"
         ]
       },
       "previousSlugs": [
         "psychotherapeut-in-wepractice-zug-08jm3s",
-        "psychotherapeut-in-wepractice-zug"
+        "psychotherapeut-in-wepractice-zug",
+        "psicoterapeuta-wepractice-zug-3efa66",
+        "psychotherapist-wepractice-zug-3efa66",
+        "psychotherapeute-wepractice-zug-3efa66",
+        "psicoterapeuta-wepractice-zug"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -5037,7 +5054,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-gc8w3b",
@@ -5415,7 +5433,8 @@
       "validThrough": "2027-03-17T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-83566c",
@@ -6643,7 +6662,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "salaryMin": 101500,
-      "salaryMax": 154000
+      "salaryMax": 154000,
+      "needsRetranslation": true
     },
     {
       "id": "company-allz0y",
@@ -7129,7 +7149,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "salaryMin": 79000,
-      "salaryMax": 134500
+      "salaryMax": 134500,
+      "needsRetranslation": true
     },
     {
       "id": "company-e17mr2",
@@ -8319,7 +8340,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-hdh5dv",
@@ -8438,7 +8460,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-pksz77",
@@ -9644,7 +9667,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-9j2svy",
@@ -10464,7 +10488,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "salaryMin": 165000,
-      "salaryMax": 290000
+      "salaryMax": 290000,
+      "needsRetranslation": true
     },
     {
       "id": "company-l7fmce",
@@ -10548,7 +10573,7 @@
       "slugByLocale": {
         "it": "prodotti-per-partner-commerciali-m-f-d-migros-industrie-ag-zurich",
         "en": "business-partner-products-m-w-d-migros-industrie-ag-zurich-l7fmce",
-        "de": "business-partner-products-m-w-d-migros-industrie-ag-zurich-l7fmce",
+        "de": "business-partner-products-elsa-group-w-m-d-migros-industrie-ag-zurich",
         "fr": "produits-des-partenaires-commerciaux-m-w-d-migros-industrie-ag-zurich-l7fmce"
       },
       "sourceLang": "de",
@@ -10559,6 +10584,9 @@
           "business-partner-products-elsa-group-m-w-d-migros-industrie-ag-zurich"
         ],
         "fr": [
+          "business-partner-products-m-w-d-migros-industrie-ag-zurich-l7fmce"
+        ],
+        "de": [
           "business-partner-products-m-w-d-migros-industrie-ag-zurich-l7fmce"
         ]
       },
@@ -10821,7 +10849,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-rx1eba",
@@ -11823,7 +11852,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-k6a5o7",
@@ -12387,7 +12417,8 @@
       "validThrough": "2027-03-14T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-vm38r6",
@@ -12514,7 +12545,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-blmq5r",
@@ -12632,7 +12664,8 @@
       "validThrough": "2027-03-14T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-m353lc",
@@ -12750,7 +12783,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-sjxol9",
@@ -14320,7 +14354,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-k3joo",
@@ -14520,15 +14555,19 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fitness-instructor-m-w-d-activ-fitness-schwyz"
+          "fitness-instructor-m-w-d-activ-fitness-schwyz",
+          "istruttore-di-fitness-m-f-d-activ-fitness-schwyz"
         ],
         "fr": [
-          "instructeur-de-fitness-m-w-d-activ-fitness-schwyz-t1qoyy"
+          "instructeur-de-fitness-m-w-d-activ-fitness-schwyz-t1qoyy",
+          "instructeur-de-fitness-h-f-d-activ-fitness-schwyz"
         ]
       },
       "previousSlugs": [
         "fitness-instructor-m-w-d-activ-fitness-schwyz",
-        "instructeur-de-fitness-m-w-d-activ-fitness-schwyz-t1qoyy"
+        "instructeur-de-fitness-m-w-d-activ-fitness-schwyz-t1qoyy",
+        "istruttore-di-fitness-m-f-d-activ-fitness-schwyz",
+        "instructeur-de-fitness-h-f-d-activ-fitness-schwyz"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -14911,7 +14950,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-cpsenz",
@@ -15533,7 +15573,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "salaryMin": 121500,
-      "salaryMax": 206500
+      "salaryMax": 206500,
+      "needsRetranslation": true
     },
     {
       "id": "company-uir230",
@@ -15653,7 +15694,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "salaryMin": 121500,
-      "salaryMax": 206500
+      "salaryMax": 206500,
+      "needsRetranslation": true
     },
     {
       "id": "company-7vit0x",
@@ -16266,7 +16308,7 @@
     },
     {
       "id": "company-fls9f",
-      "slug": "chef-de-partie-pizzaiolo-m-w-d-100-unbefristet-molino-thurm-bern-pizzeria-ristorante-molino-bern-0fls9f",
+      "slug": "chef-de-partie-pizzaiolo-m-f-d-100-perpetuo-molino-thurm-berna-pizzeria-ristorante-molino-bern",
       "company": "Pizzeria Ristorante Molino",
       "title": "Chef de Partie / Pizzaiolo (m/w/d) 100% unbefristet / Molino Thurm, Bern",
       "location": "Bern",
@@ -16344,7 +16386,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "chef-de-partie-pizzaiolo-m-w-d-100-unbefristet-molino-thurm-bern-pizzeria-ristorante-molino-bern-0fls9f",
+        "it": "chef-de-partie-pizzaiolo-m-f-d-100-perpetuo-molino-thurm-berna-pizzeria-ristorante-molino-bern",
         "en": "chef-de-partie-pizzaiolo-m-w-d-100-perpetual-molino-thurm-bern-pizzeria-ristorante-molino-bern-0fls9f",
         "de": "chef-de-partie-pizzaiolo-m-w-d-100-unbefristet-molino-thurm-bern-pizzeria-ristorante-molino-bern-0fls9f",
         "fr": "chef-de-partie-pizzaiolo-m-w-d-100-perpetuel-molino-thurm-berne-pizzeria-ristorante-molino-bern-0fls9f"
@@ -16352,7 +16394,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "chef-de-partie-pizzaiolo-m-w-d-100-unbefristet-molino-thurm-bern-pizzeria-ristorante-molino-bern"
+          "chef-de-partie-pizzaiolo-m-w-d-100-unbefristet-molino-thurm-bern-pizzeria-ristorante-molino-bern",
+          "chef-de-partie-pizzaiolo-m-w-d-100-unbefristet-molino-thurm-bern-pizzeria-ristorante-molino-bern-0fls9f"
         ],
         "en": [
           "chef-de-partie-pizzaiolo-m-w-d-100-unbefristet-molino-thurm-bern-pizzeria-ristorante-molino-bern-0fls9f"
@@ -16630,7 +16673,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "salaryMin": 101500,
-      "salaryMax": 154000
+      "salaryMax": 154000,
+      "needsRetranslation": true
     },
     {
       "id": "company-a1v8wd",
@@ -17199,7 +17243,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-gwgmrc",
@@ -17808,7 +17853,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-burase",
@@ -18166,7 +18212,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-mh090w",
@@ -18291,7 +18338,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "salaryMin": 101500,
-      "salaryMax": 154000
+      "salaryMax": 154000,
+      "needsRetranslation": true
     },
     {
       "id": "company-vqvusn",
@@ -18409,7 +18457,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-camw71",
@@ -18755,7 +18804,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-ol56u",
@@ -19596,7 +19646,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-2exby",
@@ -19954,7 +20005,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-x87cjl",
@@ -20460,7 +20512,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "salaryMin": 101500,
-      "salaryMax": 154000
+      "salaryMax": 154000,
+      "needsRetranslation": true
     },
     {
       "id": "company-r03ge",
@@ -20826,7 +20879,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-qdtv73",
@@ -22384,7 +22438,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-zdo0q2",
@@ -23063,7 +23118,8 @@
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-ttpdmn",
@@ -23977,7 +24033,8 @@
       "validThrough": "2027-03-07T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-h9692",
@@ -24211,7 +24268,8 @@
       "validThrough": "2027-03-07T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-m3xa0i",
@@ -25507,7 +25565,8 @@
       "validThrough": "2027-03-04T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-wjxqwc",
@@ -25617,7 +25676,7 @@
     },
     {
       "id": "company-xynol8",
-      "slug": "istruttore-di-fitness-m-f-d-activ-fitness-dubendorf",
+      "slug": "istruttore-di-fitness-m-f-d-activ-fitness-zurich-d81df9f902",
       "company": "ACTIV FITNESS",
       "title": "Fitness Instructor (w/m/d)",
       "location": "Dübendorf",
@@ -25675,7 +25734,7 @@
         "fr": "Êtes-vous sociable et souhaitez partager votre enthousiasme pour la santé et la condition physique? Vous aimez travailler en équipe et comprendre comment répondre aux besoins des clients et motiver les clients à atteindre leurs objectifs? Alors tu as raison avec nous !\n\nLuogo di lavoro: ACTIV FITNESS, Activ Fitness Altstetten, Holstrasse 600, 8048 Zurich\n\n## Informations importantes\nNous accueillons chaque demande, mais nous ne pouvons considérer que les demandes en ligne. Les demandes par la poste sont éliminées pour des raisons de protection des données et ne sont pas retournées.\n\n## Mansioni\n- Vous accompagnez et accompagnez nos clients tout au long du processus de formation\n- Vous créez des plans de formation et surveillez les formations et leurs réalisations\n- Assurer la propreté et l'hygiène dans le studio\n- Vous organisez des formations d'introduction et vendez des abonnements\n- Vous assumez diverses tâches administratives, créez des contrats et acquérez activement de futurs clients\n\n## Exigences\n- Désiré: Expérience comme instructeur de fitness\n- Achevé la formation de base ou de perfectionnement: Formation en tant qu'instructeur de fitness avec certificat BLS/AED valide\n- Vous avez un style de vente ainsi qu'un haut niveau de service et de conseil expertise\n- Vous êtes une personnalité motivée et responsable qui inspire nos clients\n- Vous êtes flexible et aimez travailler le soir ainsi que les week-ends et jours fériés\n- Vous aimez travailler en équipe\n- Vous avez un permis de travail valide\n- Allemand (bonne connaissance)\n\n## Cosa de friamo\n- Emplacement central: Nos studios sont situés dans un emplacement central bien développé\n- Abonnement mobile: Abonnement national à partir de CHF 10.– / mois (Swisscom /digitec connect)\n- Migros Bank : compte privé et d'investissement sans frais avec intérêts préférentiels\n- Offres des employés: Divers rabais dans le domaine des vacances et de l'assurance (Hertz jusqu'à 10%, Generali 25%, Axa assurance jusqu'à 15%, etc.)\n- Du-culture: Nous défendons une coexistence respectueuse au niveau des yeux\n\n## Contatto\n Demande et contact * *\nBéatrice Hardegger-Zobrist\n\nProcessus de recrutement * *\n\n- Pré-sélection des demandes : Nous vérifions les demandes reçues de façon continue, créons une présélection et les publions au gestionnaire pour consultation. La décision d'avancer ou de se retirer du processus de recrutement sera communiquée par téléphone ou par courriel. Durée de la rétroaction : Jusqu'à trois semaines\n- Débat d'experts: Lors d'une discussion spécialisée, le gestionnaire et/ou un autre spécialiste et, si nécessaire, l'équipe demandent des connaissances spécifiques pour l'exécution du travail. Si possible, il est temps de mieux connaître le lieu de travail et l'équipe dans une conversation libre. Durée de la rétroaction : Jusqu'à trois semaines\n- Travail d'essai : Une journée d'essai ou une demi-journée permet de mieux connaître l'environnement de travail futur et les membres de l'équipe. Et inversement, cela nous donne une chance d'évaluer comment quelqu'un s'intègre bien dans l'équipe. Durée de la rétroaction : Jusqu'à trois semaines\n- Offer & Contract Exhibition: Après notre offre orale, les points de contrat les plus importants sont vérifiés à nouveau. Après accord, le contrat est commandé et envoyé par la poste. Durée de la rétroaction : Jusqu'à trois semaines\n\nNote pour les fournisseurs de services au personnel* *\nPour cette position, nous ne considérons que les demandes directes.\n\nGrade di occupation: 40 %"
       },
       "slugByLocale": {
-        "it": "istruttore-di-fitness-m-f-d-activ-fitness-dubendorf",
+        "it": "istruttore-di-fitness-m-f-d-activ-fitness-zurich-d81df9f902",
         "en": "fitness-instructor-m-w-d-activ-fitness-zurich-xynol8",
         "de": "fitness-instructor-m-w-d-activ-fitness-zurich-xynol8",
         "fr": "instructeur-de-fitness-h-f-d-activ-fitness-zurich"
@@ -25698,7 +25757,6 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "ausbilder-der-3-klasse-m-w-d-activ-fitness-zurich",
           "fitness-instructor-w-activ-fitness-zurich",
           "instructeur-fitness-w-m-d-activ-fitness-zurich",
           "fitnesstrainer-m-w-d-activ-fitness-kloten-m06cvc",
@@ -25707,7 +25765,6 @@
           "fitness-instructor-m-w-d-activ-fitness-zurich",
           "fitness-instructor-m-w-d-activ-fitness-dubendorf",
           "fitness-instructor-m-w-d-activ-fitness-zurich-xynol8",
-          "istruttore-di-fitness-m-f-d-activ-fitness-zurich",
           "istruttore-di-fitness-m-f-d-activ-fitness-zurich-884ecb0f2a",
           "fitness-instructor-m-w-d-activ-fitness-zurich-ue23ou",
           "fitness-instructor-m-w-d-activ-fitness-zurich-6yyz7w",
@@ -25717,7 +25774,9 @@
           "istruttore-di-fitness-f-m-d-activ-fitness-zurich-0038b2",
           "fitness-instructor-m-w-d-activ-fitness-zurich-hm96zi",
           "fitness-instructor-w-m-d-activ-fitness-zurich-hm96zi",
-          "fitness-instructor-w-m-d-activ-fitness-zurich"
+          "fitness-instructor-w-m-d-activ-fitness-zurich",
+          "istruttore-di-fitness-m-f-d-activ-fitness-dubendorf",
+          "istruttore-di-fitness-m-f-d-activ-fitness-zurich"
         ],
         "en": [
           "fitness-instructor-m-w-d-activ-fitness-zurich-ue23ou",
@@ -25756,10 +25815,11 @@
         "fitness-instructor-m-w-d-activ-fitness-zurich-2",
         "instructeur-de-fitness-h-f-d-activ-fitness-zurich-ce10db",
         "fitness-instructor-m-w-d-activ-fitness-dubendorf",
-        "istruttore-di-fitness-m-f-d-activ-fitness-zurich",
         "istruttore-di-fitness-m-f-d-activ-fitness-zurich-884ecb0f2a",
         "fitness-instructor-m-w-d-activ-fitness-zurich-ue23ou",
-        "istruttore-di-fitness-m-f-d-activ-fitness-zurich-d81df9f902"
+        "istruttore-di-fitness-m-f-d-activ-fitness-zurich-d81df9f902",
+        "istruttore-di-fitness-m-f-d-activ-fitness-dubendorf",
+        "istruttore-di-fitness-m-f-d-activ-fitness-zurich"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -26521,7 +26581,8 @@
       "validThrough": "2027-03-04T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 79000,
-      "salaryMax": 120000
+      "salaryMax": 120000,
+      "needsRetranslation": true
     },
     {
       "id": "company-934qbf",
@@ -27832,7 +27893,8 @@
       "validThrough": "2027-03-03T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-ifkf7s",
@@ -29765,7 +29827,8 @@
       "validThrough": "2027-03-02T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94500,
-      "salaryMax": 143000
+      "salaryMax": 143000,
+      "needsRetranslation": true
     },
     {
       "id": "company-18ihzr",
@@ -30041,7 +30104,8 @@
         }
       },
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-9e0pj5",
@@ -30376,7 +30440,8 @@
       "validThrough": "2027-03-02T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-hlis8v",
@@ -30741,7 +30806,8 @@
         }
       },
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-ap1akv",
@@ -30996,7 +31062,8 @@
       "validThrough": "2027-03-01T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-l6cn9s",
@@ -31895,7 +31962,8 @@
       "validThrough": "2027-03-01T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-uxlr2j",
@@ -31995,7 +32063,8 @@
       "validThrough": "2027-03-01T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-wpo0ur",
@@ -32308,7 +32377,8 @@
       "validThrough": "2027-03-01T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-otyd3h",
@@ -32416,7 +32486,8 @@
       "validThrough": "2027-03-01T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 72000,
-      "salaryMax": 111000
+      "salaryMax": 111000,
+      "needsRetranslation": true
     },
     {
       "id": "company-mmzw80",
@@ -33080,7 +33151,8 @@
       "validThrough": "2027-02-28T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-1plsqr",
@@ -33212,7 +33284,8 @@
       "validThrough": "2027-02-28T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-wdnzhi",
@@ -33440,7 +33513,8 @@
       "validThrough": "2027-02-28T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-214u1r",
@@ -34464,7 +34538,8 @@
       "validThrough": "2027-02-28T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-a2tcix",
@@ -36033,7 +36108,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/galaxus/teamleader-software-engineering-last-mile-wmd/d2ece3f3-7db3-497c-829f-34a181a52411",
       "salaryMin": 79000,
-      "salaryMax": 134500
+      "salaryMax": 134500,
+      "needsRetranslation": true
     },
     {
       "id": "company-vywtsy",
@@ -36157,7 +36233,8 @@
       "validThrough": "2027-02-25T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-243yzq",
@@ -37237,7 +37314,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/en/our-companies/job/galaxus/it-first-level-support-logistic-fmd/5b703811-f12c-4b75-b9fe-06fabada8206",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-5tcuqs",
@@ -37736,7 +37814,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-restaurant/hilfskochhilfskochin/12be53a0-e04a-4796-8b34-a6f74faaed1c",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-lgnbwn",
@@ -38215,7 +38294,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-restaurant/hilfskochhilfskochin/ad6da43a-b8ee-4ef8-bd72-9c7decb6cad9",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-h2v43p",
@@ -41474,7 +41554,8 @@
         }
       },
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-gzycfn",
@@ -41594,7 +41675,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/elsa-group/leader-de-maintenance/094cef3a-2ab4-4a1e-92cd-5dbfdef2f524",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-5vcsoz",
@@ -42517,7 +42599,8 @@
       "validThrough": "2027-02-21T21:24:05.606Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-16np3i",
@@ -42628,7 +42711,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/galaxus/junior-project-manager-robotics-automation-wmd/e40df56a-6cac-45fd-a2ec-56f1e576a85b",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-twak90",
@@ -42853,7 +42937,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/activ-fitness/manager-fitness-club-fhd/a7d46ac4-62da-48e8-b1a0-3a876c6cb6df",
       "salaryMin": 83500,
-      "salaryMax": 126500
+      "salaryMax": 126500,
+      "needsRetranslation": true
     },
     {
       "id": "company-ub4n5j",
@@ -44504,7 +44589,8 @@
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-ostschweiz/mitarbeiterin-kasse/4f922ddb-f66a-4b1a-8e85-7ed0fee2188d",
       "firstSeenAt": "2026-11-21T21:40:09.867Z",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-rzsh8u",
@@ -44745,7 +44831,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-restaurant/mitarbeiterin-restaurant-im-stundenlohn/7d38ff1f-0cd3-4033-8712-5936941dc220",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-vuobiq",
@@ -45100,7 +45187,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/it/le-nostre-imprese/job/scuola-club-migros/insegnante-cucina-etnica-fmd-scuola-club-lugano/d1e09735-f424-45e8-a1df-ea0960961353",
       "salaryMin": 49500,
-      "salaryMax": 75000
+      "salaryMax": 75000,
+      "needsRetranslation": true
     },
     {
       "id": "company-jewvig",
@@ -45338,7 +45426,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/societe-cooperative-migros-vaud/responsable-de-rayon-pcp-hfd/c62b2b1a-8f65-4e2a-9ee3-30154cc82a89",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-a4a1gh",
@@ -45457,7 +45546,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-restaurant/kochkochin/af52bca6-71c7-4487-bb67-9c969df8d3b3",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-rpbu2a",
@@ -46531,7 +46621,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/klubschule-migros/lehrperson-erste-hilfe-fur-deinen-hund-wmd-klubschule-basel/f6554ec9-6e28-4122-9d28-3c67b7c2870c",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-u91et6",
@@ -47137,7 +47228,8 @@
         ]
       },
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-23wf97",
@@ -47729,7 +47821,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/klubschule-migros/lehrperson-pilates-reformer-wmd-klubschule-bern/3ea1f6ab-a3d2-46af-9713-58ee4c3dcd33",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-1rodjh",
@@ -48886,7 +48979,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/pizzeria-ristorante-molino/pizzaiolo-hfd-en-cdi-90-la-praille/64379efd-edad-42ea-8c86-f942644eb979",
       "salaryMin": 54500,
-      "salaryMax": 82400
+      "salaryMax": 82400,
+      "needsRetranslation": true
     },
     {
       "id": "company-6ze998",
@@ -49004,7 +49098,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/pizzeria-ristorante-molino/chef-de-service-hfd-en-cdi-90-la-praille/2fa0fa71-d379-4c48-bd2d-b508b07a33a7",
       "salaryMin": 54500,
-      "salaryMax": 82400
+      "salaryMax": 82400,
+      "needsRetranslation": true
     },
     {
       "id": "company-jqlxvb",
@@ -50554,7 +50649,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/la-federation-des-cooperatives-migros/chef-de-projet-senior-representation-du-maitre-douvrage-construction-et-infrastructures-fmd/72cd7778-2dd4-4714-8d74-f7311e6f2a14",
       "salaryMin": 113500,
-      "salaryMax": 172000
+      "salaryMax": 172000,
+      "needsRetranslation": true
     },
     {
       "id": "company-eah3x8",
@@ -50797,7 +50893,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/voi/stellvertreterin-geschaftsleitung/bf0be094-1ddb-4c07-87b7-2e0bc80a1493",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-q23ins",
@@ -51515,7 +51612,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/fresh-food-beverage-group/backer-konditor-hausbackerei-brugg/e83216d2-ebdb-4547-a799-4d77563fc5da",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-c6dr8i",
@@ -52951,7 +53049,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/fitnesspark/medizinischer-masseurin/4c204a75-0dc7-46b4-9eb9-3869ce2fb2d4",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-qrlg4o",
@@ -53298,7 +53397,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-basel/fachleiterin-food-non-food-migros-ziegelei-allschwil/0d150edd-2861-4f7d-a471-9ce9670fc6e1",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-1opga9",
@@ -53411,7 +53511,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-ostschweiz/verkauferin/32323e78-539d-4c33-b27a-3a005e4d74d6",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-5tn6z2",
@@ -54888,7 +54989,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/societe-cooperative-migros-vaud/gestionnaire-de-vente-fruits-legumes-food-hfd/ffaa7ccb-1e59-4cfe-ae8a-bec07fb7f5cf",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-vjgpwq",
@@ -55003,7 +55105,8 @@
         ]
       },
       "salaryMin": 79000,
-      "salaryMax": 134500
+      "salaryMax": 134500,
+      "needsRetranslation": true
     },
     {
       "id": "company-r4n749",
@@ -55602,7 +55705,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/activ-fitness/manager-fitness-club-mwd/0d25c5fc-827b-43e1-9ca3-7329ceb9458e",
       "salaryMin": 79000,
-      "salaryMax": 120000
+      "salaryMax": 120000,
+      "needsRetranslation": true
     },
     {
       "id": "company-g85i6l",
@@ -57535,7 +57639,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-take-away/mitarbeiterin-office/d3e1691f-c4e6-4ffe-86c8-7c57eefe4162",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-dlinlg",
@@ -57692,7 +57797,8 @@
         }
       },
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-v55qcm",
@@ -58402,7 +58508,8 @@
       },
       "firstSeenAt": "2026-11-21T21:40:09.867Z",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-tr9gyz",
@@ -59730,7 +59837,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-luzern/betriebselektrikerin/122b1361-5ac7-4b26-be1d-bd7828c350c4",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-ym3pty",
@@ -60202,7 +60310,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-basel/mitarbeiterin-gastrobarista-take-away-migros-bahnhof-sbb-basel/a443aee7-42dc-44c4-87da-094037edee5b",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-hs7and",
@@ -60663,7 +60772,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/galaxus/quality-analyst-wmd/259e0d84-f3f2-4425-a423-3fb729d3a85b",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-hm9qdl",
@@ -60777,7 +60887,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-basel/magazinerin-migros-drachen/63118025-f543-443c-8332-b95d8f45e87c",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-eeeklt",
@@ -61369,7 +61480,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/fresh-food-beverage-group/responsable-de-secteur-de-production-hfd/7dbee3a5-8b12-46f3-9f63-c021650cc2f5",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-22g2of",
@@ -63312,7 +63424,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/klubschule-migros/lehrperson-norwegisch-wmd-klubschule-bern/f0e87098-1a46-4665-9e47-ec73324f4ecc",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-iabm4y",
@@ -64620,7 +64733,8 @@
         }
       },
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-pzpczo",
@@ -64871,7 +64985,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/activ-fitness/mitarbeiterin-kinderparadies/7b7a9d43-79ea-4843-9eb4-ddece0ccb7eb",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-8kxgzb",
@@ -65589,7 +65704,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/catering-services-migros/kochkochin/782193f4-14ab-46ba-9d71-0273c83d2b24",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-n2pj27",
@@ -65952,7 +66068,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/fitnesspark/medizinischer-masseurin/06728cda-a629-4475-9253-5c8e83cad256",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-2vbl53",
@@ -66553,7 +66670,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/fresh-food-beverage-group/mitarbeiterin-hausbackerei/91421247-d1d3-4b94-8730-67ffa3039d50",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-gijq64",
@@ -66678,7 +66796,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/fresh-food-beverage-group/mitarbeiterin-hausbackerei/2f02edb7-fe08-481c-aa5e-8152496817ad",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-pyycs0",
@@ -66896,7 +67015,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/fresh-food-beverage-group/mitarbeiterin-hausbackerei/99ece4c7-01ac-4d6a-91a6-2de60c2e59fe",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-eq3vvi",
@@ -67021,7 +67141,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/fresh-food-beverage-group/mitarbeiterin-hausbackerei/d41a0bf1-90fb-4278-ab71-1cd34996f6e1",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-6xgy0h",
@@ -67146,7 +67267,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/fresh-food-beverage-group/mitarbeiterin-hausbackerei/e34e2656-5175-489a-9a34-a10ce5bbc904",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-ywrj4v",
@@ -67267,7 +67389,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/klubschule-migros/lehrperson-pilates-reformer-wmd-klubschule-olten/582327d2-9d96-475d-811d-1fcc53242cd5",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-i9pybf",
@@ -68557,7 +68680,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-zurich/verkauferin-offenverkauf-kase-fleisch-fisch/bcac8b58-20d1-4105-86c6-1e688ab1fd84",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-czp7k3",
@@ -69488,7 +69612,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-restaurant/mitarbeiterin-buffetkasse/c921bd75-75f8-4446-8b3a-2f308bbc0510",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-ace9cw",
@@ -70316,7 +70441,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/kaimug/mitarbeiterin-kuchenoffice/823341cc-1d33-45d9-a781-29dd1db05052",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-vcb94z",
@@ -72464,7 +72590,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/activ-fitness/group-fitness-instructor-wmd-diverse-stilrichtungen/a55a08f2-2f77-4e23-a921-6af0880bfdf9",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-3mm4tj",
@@ -73035,7 +73162,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/activ-fitness/fitness-instructor-aushilfe-wmd/b6f4081a-f216-4fa4-8da1-a21c622626db",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-miw0p7",
@@ -73672,7 +73800,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-ostschweiz/quereinstieg-abteilungsleiterin-fleischfisch/d3eb2b6f-a4b1-4f77-bb11-4d2789345331",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-5a2o5x",
@@ -75512,7 +75641,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/fresh-food-beverage-group/backer-konditor-hausbackerei-koniz-mwd/1f242fef-accf-4abb-bf8f-1c352ed4478e",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-idiszm",
@@ -75781,7 +75911,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/bernaqua/bademeisterin/644bf15d-c842-4cef-87cc-9f68435e39e6",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-t2r1n5",
@@ -76165,7 +76296,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-ostschweiz/lastwagenfuhrerin-kat-ce/38b38149-02e7-43b8-a848-12f21522a5fa",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-dlf4oh",
@@ -77171,7 +77303,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/fresh-food-beverage-group/projektleiterin-infrabau/2f0c3cb8-bdc3-49d6-aeb7-7ebef2cad593",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-aa4b5b",
@@ -77329,7 +77462,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/activ-fitness/group-fitness-instructor-bodypump-wmd/ea16ca11-b085-4253-807e-79007456883e",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-qjgkrm",
@@ -77783,7 +77917,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/activ-fitness/masseurin-physiotherapeutin-osteopathin/cfa3560b-5496-4c27-a752-7653a8532449",
       "salaryMin": 49500,
-      "salaryMax": 75000
+      "salaryMax": 75000,
+      "needsRetranslation": true
     },
     {
       "id": "company-p25jqw",
@@ -78032,7 +78167,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/activ-fitness/masseurin-physiotherapeutin-osteopathin/0db2b3bf-18c7-49d2-b25a-e2702fcc9002",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-knbfpq",
@@ -78957,7 +79093,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/fitnesspark/medizinischer-masseurin/76b8c623-84ae-4b70-bf83-b1797cdfecf0",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-ovjc5i",
@@ -79067,7 +79204,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-ostschweiz/lehrperson-tai-chi-chuan-im-stundenlohn/f0ab9cd4-d110-47ae-8c34-0bb5e008f59c",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-mxnr45",
@@ -79856,7 +79994,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-ostschweiz/lehrperson-tai-chi-chuan-im-stundenlohn/8cfc2f19-c876-41aa-8fb2-abcbfe8ef7ef",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-ed1i1b",
@@ -80457,7 +80596,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/activ-fitness/group-fitness-instructor-freestyle-lesmills-fhd/476312c2-976f-446d-a3b4-779b04b67d1d",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-4pcl96",
@@ -81197,7 +81337,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-aare/allrounderin-supermarkt/4e29d23a-8378-40e9-8887-a40f5d7dea51",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-hse4q9",
@@ -81805,7 +81946,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-ostschweiz/abteilungsleiterin-fleischfisch/d4dd11a4-60da-4cdf-bd86-142ca02d5dbf",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-y0rj6h",
@@ -85207,7 +85349,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-ostschweiz/mitarbeiterin-catering-service-servicekuchelogistik/18ea111e-d957-4680-a10a-74e4f7238ba6",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-66hgvv",
@@ -85916,7 +86059,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/activ-fitness/group-fitness-instructor-wmd-diverse-stilrichtungen/1f291747-07f8-4f94-8963-a7bae8a5e0c0",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-52zg9j",
@@ -86033,7 +86177,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/catering-services-migros/kochkochin-im-stundenlohn/debc9555-68ec-41df-b5b8-766fedfe1d77",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-dmnlg5",
@@ -87398,7 +87543,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-take-away/kuchenchefinteamleiterin-kuche-take-away/1577b855-d1e7-448e-930d-27e1463e541a",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-6jx1b5",
@@ -87747,7 +87893,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-take-away/teamleiterin-take-away/8f237f27-9f21-4a5e-800a-adf0b1096cec",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-8v1tp9",
@@ -87875,7 +88022,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/hitzberger/hitzberger-studentische-aushilfe-zurich-hb/23c6ea5e-afa6-4626-a0ae-e169def5c713",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-hssg2d",
@@ -88134,7 +88282,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/hitzberger/hitzberger-studentische-aushilfe-migros-city/25bcf5db-fe38-4fb2-a56b-06d6d2144b81",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-b7yqce",
@@ -88258,7 +88407,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-restaurant/kochkochin/4a7fa46d-604d-472a-91ab-eeb9c8d64058",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-ae4a43",
@@ -88382,7 +88532,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-restaurant/kochkochin/386bea61-4eb1-4fae-9705-c588dc2d7650",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-5y5beh",
@@ -90708,7 +90859,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/delica-ag/teamleiter-mechanik-instandhaltung-wmd-birsfelden/63952bbe-c03f-49c2-bec1-c7bd138e48a0",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-o9v9bg",
@@ -91206,7 +91358,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-ostschweiz/quereinstieg-abteilungsleiterin-fleischfisch/90336e8b-7910-4951-9207-65d502e5378c",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-7xij6y",
@@ -92074,7 +92227,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-zurich/leiterin-instandhaltung-betriebsmittel-und-infrastruktur/618c870f-f7df-4b5f-be8a-cb2b7353f882",
       "salaryMin": 101500,
-      "salaryMax": 154000
+      "salaryMax": 154000,
+      "needsRetranslation": true
     },
     {
       "id": "company-2lf1ie",
@@ -92311,7 +92465,8 @@
         ]
       },
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-attvmc",
@@ -92561,7 +92716,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-aare/nachwuchsprogramm-marktleiterin-supermarkt/b0723381-d509-4b73-a91c-80cbe6ded696",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-1cnlpc",
@@ -94641,7 +94797,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/kaimug/kaimug-glatt-wok-kochkochin/145dd8e8-c72e-4b74-a0a9-b14a8ec38555",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-331aug",
@@ -96797,7 +96954,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-aare/mitarbeitende-springerpool-supermarkt/ecc2876c-eda1-4aba-8d59-f48c40410477",
       "salaryMin": 49500,
-      "salaryMax": 75000
+      "salaryMax": 75000,
+      "needsRetranslation": true
     },
     {
       "id": "company-8jrw0b",
@@ -97050,7 +97208,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-luzern/verkauferin-blumen/03f533bd-c02a-49b0-924c-56c20423fd55",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-1gtr9b",
@@ -99658,7 +99817,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/hitzberger/hitzberger-studentische-aushilfe-glatt/281b04eb-4af2-426a-9ac3-fbc6fb0a75e4",
       "salaryMin": 29400,
-      "salaryMax": 44600
+      "salaryMax": 44600,
+      "needsRetranslation": true
     },
     {
       "id": "company-trg7op",
@@ -100017,7 +100177,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-restaurant/kochkochin/764d567a-2b1d-4e66-9bdc-5d7af0291c93",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-2f76y0",
@@ -100736,7 +100897,8 @@
       "validThrough": "2027-03-16T22:00:42.390Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-8fs6ci",
@@ -101322,7 +101484,8 @@
       "validThrough": "2027-03-02T22:00:42.390Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-f53hy",
@@ -102881,7 +103044,8 @@
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/wepractice/psychotherapeutin-fur-online-therapie/2a42fdfb-69ad-4d1c-a248-3c107240d70e",
       "salaryMin": 68500,
       "salaryMax": 104000,
-      "experienceLevel": "junior"
+      "experienceLevel": "junior",
+      "needsRetranslation": true
     },
     {
       "id": "company-82lh82",
@@ -103226,7 +103390,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/wepractice/psychotherapeutin-fur-online-therapie/abc56b8c-c273-4669-95fc-862785c9dca3",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-j8gplt",
@@ -103337,7 +103502,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/wepractice/psychotherapeutin-fur-online-therapie/5a7d58cc-3ddc-4efc-99a1-0f0c48c54117",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-qe6nfu",
@@ -103813,7 +103979,7 @@
     },
     {
       "id": "company-f8zfxg",
-      "slug": "psicoterapeuta-wepractice-zug",
+      "slug": "psicoterapeuta-wepractice-zug-ec3dd46b55",
       "company": "WePractice",
       "title": "Psychotherapeut:in",
       "location": "Zug",
@@ -103859,7 +104025,7 @@
         "de": "psychotherapeut-in-wepractice-zug",
         "en": "psychotherapist-wepractice-zug",
         "fr": "psychotherapeute-wepractice-zug",
-        "it": "psicoterapeuta-wepractice-zug"
+        "it": "psicoterapeuta-wepractice-zug-ec3dd46b55"
       },
       "titleByLocale": {
         "de": "Psychotherapeut:in",
@@ -103894,7 +104060,8 @@
           "leitende-r-psychotherapeut-in-wepractice-zug-0tt3if",
           "editeur-r-psychotherapie-in-wepractice-zug",
           "leitende-r-psychotherapeut-in-wepractice-zug",
-          "psychotherapeut-in-wepractice-zug"
+          "psychotherapeut-in-wepractice-zug",
+          "psicoterapeuta-wepractice-zug"
         ],
         "de": [
           "psychotherapeut-in-wepractice-zug-f8zfxg"
@@ -103907,7 +104074,8 @@
         "leitende-r-psychotherapeut-in-wepractice-zug-0tt3if",
         "editeur-r-psychotherapie-in-wepractice-zug",
         "leitende-r-psychotherapeut-in-wepractice-zug",
-        "psychotherapeut-in-wepractice-zug"
+        "psychotherapeut-in-wepractice-zug",
+        "psicoterapeuta-wepractice-zug"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -103930,7 +104098,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/wepractice/psychotherapeutin/aee3f2db-0698-4589-a48f-e3ca2ddcb07c",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-mthmyp",
@@ -106128,7 +106297,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/movemi-ag/senior-bauprojektleiterin-bei-movemi-ag/91e7b1e6-633f-4cf8-a393-8c4781f516b3",
       "salaryMin": 101500,
-      "salaryMax": 154000
+      "salaryMax": 154000,
+      "needsRetranslation": true
     },
     {
       "id": "company-td4pkg",
@@ -106757,7 +106927,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/activ-fitness/springerin-kinderparadies/dc8b6703-ee23-4a03-afcd-6fc96252943e",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-qj0vrj",
@@ -108651,7 +108822,8 @@
       "streetAddress": "Pully",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T22:06:17.333Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "company-vwmofc",
@@ -108770,7 +108942,8 @@
       "streetAddress": "Oerlikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:06:17.333Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "company-kafpln",
@@ -109108,7 +109281,8 @@
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/klubschule-migros/kundenberaterin-klubschule-oerlikon/42822590-a6f6-45c4-b04b-cfbd9a9ed6ae",
       "firstSeenAt": "2026-11-27T09:58:19.588Z",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-5br57j",
@@ -109352,7 +109526,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/ecole-club-migros/enseignant-de-sculpture-sur-bois-fhd-ecole-club-de-lausanne/2bff04cd-9844-409f-b8b0-5869afd85498",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-12crl3",
@@ -109591,7 +109766,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/pizzeria-ristorante-molino/chef-de-rang-hfd-en-cdi-60-80-molino-balexert/9b42e79a-8235-4754-bf7f-2a48b1cd07c4",
       "salaryMin": 48400,
-      "salaryMax": 73200
+      "salaryMax": 73200,
+      "needsRetranslation": true
     },
     {
       "id": "company-th1unx",
@@ -110093,7 +110269,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/ecole-club-migros/enseignant-dallemand-et-examinateur-telc-fhd-ecole-club-de-geneve/ed5ccc6d-4a10-4849-aa9e-9c60b6e3c86e",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-oyxdeo",
@@ -111725,7 +111902,8 @@
       "validThrough": "2027-03-04T21:37:26.622Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 83000,
-      "salaryMax": 127500
+      "salaryMax": 127500,
+      "needsRetranslation": true
     },
     {
       "id": "company-5xoar6",
@@ -113694,7 +113872,8 @@
       "validThrough": "2027-01-14T21:37:26.622Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 85500,
-      "salaryMax": 129500
+      "salaryMax": 129500,
+      "needsRetranslation": true
     },
     {
       "id": "company-b4sl4q",
@@ -114044,7 +114223,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/societe-cooperative-migros-geneve/remplisseuse-fhd/70675052-12d1-41bc-bc1f-4c6ad9e67692",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-vjek2r",
@@ -114646,7 +114826,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-wallis/magazinerin/b455890a-f886-46cc-8c8e-6ca42b27072a",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-2wst4q",
@@ -114902,7 +115083,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/societe-cooperative-migros-geneve/remplisseuse-fhd/6b0c61e4-5d79-4a43-a640-0bed7dc13b26",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-g0gjom",
@@ -115271,7 +115453,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-aare/magazinerin-mitarbeiterin-food/04efcb90-b7df-40f4-9c0d-7c12a4df9571",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-k8tuc7",
@@ -115845,7 +116028,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-basel/mitarbeiterin-kasse-migros-drachen/208db147-212f-4ee2-a63f-01c4f3bf8ff9",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-ejtvn7",
@@ -116815,7 +116999,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-industrie-ag/senior-manager-lebensmittelsicherheit-wmd/a899b9ec-9a36-41a5-b3ba-08258aa0a526",
       "salaryMin": 101500,
-      "salaryMax": 154000
+      "salaryMax": 154000,
+      "needsRetranslation": true
     },
     {
       "id": "company-mhps0c",
@@ -117308,7 +117493,8 @@
       "validThrough": "2027-02-14T21:37:26.622Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-86sofg",
@@ -118115,7 +118301,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/societe-cooperative-migros-geneve/2-vendeuses-restaurant-fhd/299f6343-d2cf-48bf-8648-21153b874b27",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-7u433r",
@@ -118954,7 +119141,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-luzern/mitarbeiterin-filiallogistik/41aff637-20db-445d-926b-4b9d4f28c860",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-8p8ky6",
@@ -120141,7 +120329,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-ostschweiz/verkauferin/764a3940-1287-4689-8e15-d303c7a01554",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-u3f98t",
@@ -120261,7 +120450,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-industrie-ag/sap-consultant-fi-wmd/872c8cc0-74cb-4679-a63a-484b99c8b8e3",
       "salaryMin": 113000,
-      "salaryMax": 198500
+      "salaryMax": 198500,
+      "needsRetranslation": true
     },
     {
       "id": "company-rly4ao",
@@ -120738,7 +120928,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-zurich/mitarbeiterin-kasse-samstagsaushilfe/6a7f00b9-276b-42f1-aabb-33917b7fcf69",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-l7jqe5",
@@ -120982,7 +121173,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-aare/mitarbeiterin-frische/ce1fcc6e-e06e-4b29-a38a-67b16694d691",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-z0eqdh",
@@ -121221,7 +121413,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/activ-fitness/mitarbeiterin-kinderparadies/943c95f2-5f44-439c-81af-82f6851d9e22",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-jzlbph",
@@ -121344,7 +121537,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/societe-cooperative-migros-vaud/gestionnaire-de-vente-ultra-frais-hfd/63beb627-4453-42b5-85b3-864dbd730369",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-md1217",
@@ -121592,7 +121786,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/societe-cooperative-migros-vaud/collaborateur-halte-jeux-hfd/236a17ee-0e41-4e34-9629-c96de133d4e0",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-s0oq8k",
@@ -122475,7 +122670,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-zurich/technischer-hauswartin/571cf439-bc92-4bff-bba7-9ff8a0d4fbcb",
       "salaryMin": 65000,
-      "salaryMax": 98500
+      "salaryMax": 98500,
+      "needsRetranslation": true
     },
     {
       "id": "company-vms0xy",
@@ -122588,7 +122784,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-basel/magazinerin-migros-sissach/71ca35ec-2915-4d3f-b2ae-c11439abe7fe",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-nx9m6s",
@@ -123076,7 +123273,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/galaxus/senior-accountant-mit-kenntnissen-data-science-wmd/a41f4ceb-0f68-4e0b-83f8-20d49ab3a647",
       "salaryMin": 189000,
-      "salaryMax": 331500
+      "salaryMax": 331500,
+      "needsRetranslation": true
     },
     {
       "id": "company-k2q605",
@@ -123336,7 +123534,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-aare/mitarbeiterin-backwaren-convenience/c0bac320-a61b-4d68-8f11-f9d58e25e81e",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-qpqtnd",
@@ -123567,7 +123766,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-luzern/verkauferin-foodfiliallogistik/85379dd8-ab3e-4822-87b9-35bf0c1c5792",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "needsRetranslation": true
     },
     {
       "id": "company-69r5tr",
@@ -126450,7 +126650,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-take-away/aushilfe-im-stundenlohn-take-away-migros-riehen/60c59250-4401-42d7-8841-b5286e40e973",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-mxneef",
@@ -126694,7 +126895,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-bank/marketing-automation-spezialist-alle/f5ab3335-8e48-4040-83e5-43f95aa68365",
       "salaryMin": 83000,
-      "salaryMax": 126000
+      "salaryMax": 126000,
+      "needsRetranslation": true
     },
     {
       "id": "company-5gcci1",
@@ -127959,7 +128161,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-wallis/verkauferin-kassiererin/0591f23e-dca9-4dfc-a656-a5c2b5da21ec",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-25vsdi",
@@ -129652,7 +129855,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-basel/mitarbeiterin-gastro-take-away-migros-paradies/9da91696-a9bf-4738-8423-4814a2f42f87",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-mtnmx3",
@@ -129769,7 +129973,8 @@
       "validThrough": "2027-03-04T21:37:07.124Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-kht56q",
@@ -130483,7 +130688,8 @@
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-aare/allrounderin-supermarkt/bef4b67f-5b40-4955-9aee-471fccda2cb4",
       "firstSeenAt": "2026-07-03T23:14:35.303Z",
       "salaryMin": 62000,
-      "salaryMax": 94000
+      "salaryMax": 94000,
+      "needsRetranslation": true
     },
     {
       "id": "company-8ic3ci",
@@ -130982,7 +131188,8 @@
       "validThrough": "2027-02-07T21:37:07.124Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-sqvq0e",
@@ -131217,7 +131424,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/genossenschaft-migros-aare/mitarbeiterin-food/574f2868-5c99-4698-b3bb-ca0be7648231",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-lr5kxb",
@@ -131458,7 +131666,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/societe-cooperative-migros-vaud/gerant-hfd/1e479c2f-bfdc-41df-9d99-8d2a16e8a674",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-2jh035",
@@ -133488,7 +133697,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/societe-cooperative-migros-valais/responsable-de-cuisine-fhd/e618e56d-052e-42a8-958e-345a33c3c96e",
       "salaryMin": 60500,
-      "salaryMax": 91500
+      "salaryMax": 91500,
+      "needsRetranslation": true
     },
     {
       "id": "company-x5p7ny",
@@ -133949,7 +134159,8 @@
       "validThroughSource": "build-clock-fallback",
       "salaryMin": 62000,
       "salaryMax": 94000,
-      "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-restaurant/kochkochin/6ccc8bb5-c186-4a58-8c08-cdd7cb604474"
+      "sourceIdentity": "url:https://jobs.migros.ch/de/unsere-unternehmen/job/migros-restaurant/kochkochin/6ccc8bb5-c186-4a58-8c08-cdd7cb604474",
+      "needsRetranslation": true
     }
   ]
 }

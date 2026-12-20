@@ -1,6 +1,6 @@
 {
   "crawlerKey": "mobiliar",
-  "assembledAt": "2026-12-19T22:03:04.973Z",
+  "assembledAt": "2026-12-20T11:07:32.167Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -1524,7 +1524,8 @@
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:00:53.075Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-912f42a32c6c",
@@ -1889,7 +1890,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:00:50.407Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-05bab69f69cd",
@@ -3051,7 +3053,8 @@
       "streetAddress": "XpertCenter AG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:00:41.171Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-42c5b5cbd9c5",
@@ -3751,9 +3754,9 @@
     },
     {
       "id": "mobiliar-cdb00c83477c",
-      "slug": "gestore-sinistri-tutti-i-rami-losanna-nord-vaudois-m-f-d-die-mobiliar-gestionnaire",
+      "slug": "gestore-sinistri-tutti-i-rami-losanna-nord-vaudois-m-w-d-die-mobiliar-gestionnaire",
       "slugByLocale": {
-        "it": "gestore-sinistri-tutti-i-rami-losanna-nord-vaudois-m-f-d-die-mobiliar-gestionnaire",
+        "it": "gestore-sinistri-tutti-i-rami-losanna-nord-vaudois-m-w-d-die-mobiliar-gestionnaire",
         "en": "all-lines-claims-handler-lausanne-nord-vaudois-m-f-d-die-mobiliar-gestionnaire",
         "de": "schadensachbearbeiter-in-fur-alle-sparten-lausanne-nord-vaudois-m-w-d-die-mobiliar-gestionnaire",
         "fr": "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-f-h-d-mobiliar-ch"
@@ -3801,12 +3804,14 @@
       "sfJobId": "1458473474",
       "previousSlugs": [
         "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-f-h-d-mobiliar-ch",
-        "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-m-w-d-die-mobiliar-gestionnaire"
+        "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-m-w-d-die-mobiliar-gestionnaire",
+        "gestore-sinistri-tutti-i-rami-losanna-nord-vaudois-m-f-d-die-mobiliar-gestionnaire"
       ],
       "previousSlugsByLocale": {
         "it": [
           "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-f-h-d-mobiliar-ch",
-          "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-m-w-d-die-mobiliar-gestionnaire"
+          "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-m-w-d-die-mobiliar-gestionnaire",
+          "gestore-sinistri-tutti-i-rami-losanna-nord-vaudois-m-f-d-die-mobiliar-gestionnaire"
         ],
         "en": [
           "gestionnaire-de-sinistres-toutes-branches-lausanne-nord-vaudois-f-h-d-mobiliar-ch"
@@ -4886,7 +4891,7 @@
       "slugByLocale": {
         "it": "specialista-di-danni-m-f-die-mobiliar-glattpark",
         "en": "schadenspezialist-w-m-die-mobiliar-glattpark",
-        "de": "schadenspezialist-w-m-mobiliar-ch",
+        "de": "schadenspezialist-w-m-die-mobiliar-glattpark",
         "fr": "schadenspezialist-w-m-die-mobiliar-glattpark"
       },
       "company": "die Mobiliar",
@@ -4954,7 +4959,7 @@
           "schadenspezialist-w-m-die-mobiliar-glattpark"
         ],
         "de": [
-          "schadenspezialist-w-m-die-mobiliar-glattpark"
+          "schadenspezialist-w-m-mobiliar-ch"
         ]
       },
       "firstSeenAt": "2026-12-04T09:16:41.869Z",
@@ -5368,7 +5373,8 @@
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:59:57.646Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-d15a3a6be92a",
@@ -5575,7 +5581,8 @@
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:59:56.444Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-f20912c48d44",
@@ -6312,7 +6319,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:59:51.491Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-8db4cb1d55b3",
@@ -6700,7 +6708,8 @@
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:59:48.931Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-5b2e0d0beb6f",
@@ -6980,7 +6989,8 @@
       "streetAddress": "Generalagentur Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:59:47.077Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-4f1dc0f1d604",
@@ -7075,7 +7085,8 @@
       "validThrough": "2027-01-21T01:10:33.942Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:01:03.211Z"
+      "crawlerMissAt": "2026-12-19T22:01:03.211Z",
+      "needsRetranslation": true
     }
   ]
 }

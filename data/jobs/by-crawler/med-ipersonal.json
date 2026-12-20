@@ -1,6 +1,6 @@
 {
   "crawlerKey": "med-ipersonal",
-  "assembledAt": "2026-12-19T22:27:58.064Z",
+  "assembledAt": "2026-12-20T11:04:42.819Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-region-beckenried-ipersonal-ag-beckenried-und-umgebung",
         "en": "electrical-installer-beckenried-region-ipersonal-ag-beckenried-und-umgebung",
-        "de": "elektroinstallateur-ipersonal-ag-beckenried",
+        "de": "elektroinstallateur-ipersonal-ag-beckenried-und-umgebung",
         "fr": "installation-electrique-region-beckenried-ipersonal-ag-beckenried-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -74,7 +74,7 @@
         ],
         "de": [
           "elektroinstallateur-region-beckenried-ipersonal-ag-beckenried-nidwalden",
-          "elektroinstallateur-ipersonal-ag-beckenried-und-umgebung"
+          "elektroinstallateur-ipersonal-ag-beckenried"
         ],
         "fr": [
           "elektroinstallateur-region-beckenried-ipersonal-ag-beckenried-nidwalden",
@@ -108,7 +108,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-region-dallenwil-ipersonal-ag-dallenwil-und-umgebung",
         "en": "electrical-installer-dallenwil-region-ipersonal-ag-dallenwil-und-umgebung",
-        "de": "elektroinstallateur-ipersonal-ag-dallenwil",
+        "de": "elektroinstallateur-ipersonal-ag-dallenwil-und-umgebung",
         "fr": "installation-electrique-region-de-dallenwil-ipersonal-ag-dallenwil-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -173,7 +173,7 @@
         ],
         "de": [
           "elektroinstallateur-region-dallenwil-ipersonal-ag-dallenwil-nidwalden",
-          "elektroinstallateur-ipersonal-ag-dallenwil-und-umgebung"
+          "elektroinstallateur-ipersonal-ag-dallenwil"
         ],
         "fr": [
           "elektroinstallateur-region-dallenwil-ipersonal-ag-dallenwil-nidwalden",
@@ -207,7 +207,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-region-oberdorf-ipersonal-ag-oberdorf-nidwalden",
         "en": "electrical-installer-oberdorf-region-ipersonal-ag-oberdorf-nidwalden",
-        "de": "elektroinstallateur-ipersonal-ag-oberdorf",
+        "de": "elektroinstallateur-ipersonal-ag-oberdorf-nidwalden",
         "fr": "installation-electrique-region-d-oberdorf-ipersonal-ag-oberdorf-nidwalden"
       },
       "company": "iPersonal AG",
@@ -252,7 +252,8 @@
       "previousSlugs": [
         "elektroinstallateur-region-oberdorf-ipersonal-ag-oberdorf-nidwalden",
         "installatore-trice-elettrico-a-region-oberdorf-ipersonal-ag-oberdorf",
-        "elektroinstallateur-ipersonal-ag-oberdorf-nidwalden"
+        "elektroinstallateur-ipersonal-ag-oberdorf-nidwalden",
+        "elektroinstallateur-ipersonal-ag-oberdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -265,7 +266,7 @@
         ],
         "de": [
           "elektroinstallateur-region-oberdorf-ipersonal-ag-oberdorf-nidwalden",
-          "elektroinstallateur-ipersonal-ag-oberdorf-nidwalden"
+          "elektroinstallateur-ipersonal-ag-oberdorf"
         ],
         "fr": [
           "elektroinstallateur-region-oberdorf-ipersonal-ag-oberdorf-nidwalden"
@@ -288,7 +289,8 @@
       "streetAddress": "Oberdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:27:13.847Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-afc598e6c858",
@@ -296,7 +298,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-region-emmetten-ipersonal-ag-emmetten-und-umgebung",
         "en": "electrical-installer-emmetten-region-ipersonal-ag-emmetten-und-umgebung",
-        "de": "elektroinstallateur-ipersonal-ag-emmetten",
+        "de": "elektroinstallateur-ipersonal-ag-emmetten-und-umgebung",
         "fr": "installation-electrique-region-d-emmetten-ipersonal-ag-emmetten-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -361,7 +363,7 @@
         ],
         "de": [
           "elektroinstallateur-region-emmetten-ipersonal-ag-emmetten-nidwalden",
-          "elektroinstallateur-ipersonal-ag-emmetten-und-umgebung"
+          "elektroinstallateur-ipersonal-ag-emmetten"
         ],
         "fr": [
           "elektroinstallateur-region-emmetten-ipersonal-ag-emmetten-nidwalden",
@@ -395,7 +397,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-region-engelberg-ipersonal-ag-engelberg-und-umgebung",
         "en": "electrical-installer-engelberg-region-ipersonal-ag-engelberg-und-umgebung",
-        "de": "elektroinstallateur-ipersonal-ag-engelberg",
+        "de": "elektroinstallateur-ipersonal-ag-engelberg-und-umgebung",
         "fr": "installation-electrique-region-d-engelberg-ipersonal-ag-engelberg-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -460,7 +462,7 @@
         ],
         "de": [
           "elektroinstallateur-region-engelberg-ipersonal-ag-engelberg-obwalden",
-          "elektroinstallateur-ipersonal-ag-engelberg-und-umgebung"
+          "elektroinstallateur-ipersonal-ag-engelberg"
         ],
         "fr": [
           "elektroinstallateur-region-engelberg-ipersonal-ag-engelberg-obwalden",
@@ -494,7 +496,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-region-giswil-ipersonal-ag-giswil-und-umgebung",
         "en": "electrical-installer-giswil-region-ipersonal-ag-giswil-und-umgebung",
-        "de": "elektroinstallateur-ipersonal-ag-giswil",
+        "de": "elektroinstallateur-ipersonal-ag-giswil-und-umgebung",
         "fr": "installation-electrique-region-de-giswil-ipersonal-ag-giswil-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -559,7 +561,7 @@
         ],
         "de": [
           "elektroinstallateur-region-giswil-ipersonal-ag-giswil-obwalden",
-          "elektroinstallateur-ipersonal-ag-giswil-und-umgebung"
+          "elektroinstallateur-ipersonal-ag-giswil"
         ],
         "fr": [
           "elektroinstallateur-region-giswil-ipersonal-ag-giswil-obwalden",
@@ -593,7 +595,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-region-lungern-ipersonal-ag-lungern-und-umgebung",
         "en": "electrical-installer-lungern-region-ipersonal-ag-lungern-und-umgebung",
-        "de": "elektroinstallateur-ipersonal-ag-lungern",
+        "de": "elektroinstallateur-ipersonal-ag-lungern-und-umgebung",
         "fr": "installation-electrique-region-lungern-ipersonal-ag-lungern-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -658,7 +660,7 @@
         ],
         "de": [
           "elektroinstallateur-region-lungern-ipersonal-ag-lungern-obwalden",
-          "elektroinstallateur-ipersonal-ag-lungern-und-umgebung"
+          "elektroinstallateur-ipersonal-ag-lungern"
         ],
         "fr": [
           "elektroinstallateur-region-lungern-ipersonal-ag-lungern-obwalden",
@@ -692,7 +694,7 @@
       "slugByLocale": {
         "it": "installatore-sanitario-regione-salgesch-ipersonal-ag-salgesch-und-umgebung",
         "en": "sanitary-installer-salgesch-region-ipersonal-ag-salgesch-und-umgebung",
-        "de": "sanitarinstallateur-ipersonal-ag-salgesch",
+        "de": "sanitarinstallateur-ipersonal-ag-salgesch-und-umgebung",
         "fr": "installateur-sanitaire-region-de-salgesch-ipersonal-ag-salgesch-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -739,7 +741,8 @@
         "sanitary-installer-salgesch-region-ipersonal-ag-salgesch-wallis",
         "installateur-sanitaire-region-de-salgesch-ipersonal-ag-salgesch-wallis",
         "installatore-sanitario-regione-salgesch-ipersonal-ag-salgesch-wallis",
-        "installatore-sanitario-regione-salgesch-ipersonal-ag-salgesch"
+        "installatore-sanitario-regione-salgesch-ipersonal-ag-salgesch",
+        "sanitarinstallateur-ipersonal-ag-salgesch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -754,7 +757,7 @@
         ],
         "de": [
           "sanitarinstallateur-region-salgesch-ipersonal-ag-salgesch-wallis",
-          "sanitarinstallateur-ipersonal-ag-salgesch-und-umgebung"
+          "sanitarinstallateur-ipersonal-ag-salgesch"
         ],
         "fr": [
           "sanitarinstallateur-region-salgesch-ipersonal-ag-salgesch-wallis",
@@ -779,7 +782,8 @@
       "streetAddress": "Salgesch",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:27:12.332Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-03bc9fb47bc9",
@@ -787,7 +791,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-region-st-gallen-ipersonal-ag-st-gallen-und-umgebung",
         "en": "electrical-installer-st-gallen-region-ipersonal-ag-st-gallen-und-umgebung",
-        "de": "elektroinstallateur-ipersonal-ag-st-gallen",
+        "de": "elektroinstallateur-ipersonal-ag-st-gallen-und-umgebung",
         "fr": "installation-electrique-region-de-st-gallen-ipersonal-ag-st-gallen-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -852,7 +856,7 @@
         ],
         "de": [
           "elektroinstallateur-region-st-gallen-ipersonal-ag-st-gallen-st-gallen",
-          "elektroinstallateur-ipersonal-ag-st-gallen-und-umgebung"
+          "elektroinstallateur-ipersonal-ag-st-gallen"
         ],
         "fr": [
           "elektroinstallateur-region-st-gallen-ipersonal-ag-st-gallen-st-gallen",
@@ -886,7 +890,7 @@
       "slugByLocale": {
         "it": "valore-aggiunto-regione-di-dietikon-ipersonal-ag-dietikon-und-umgebung",
         "en": "property-valuer-dietikon-region-ipersonal-ag-dietikon-und-umgebung",
-        "de": "immobilienbewerter-ipersonal-ag-dietikon",
+        "de": "immobilienbewerter-ipersonal-ag-dietikon-und-umgebung",
         "fr": "valeur-de-la-propriete-region-de-dietikon-ipersonal-ag-dietikon-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -951,7 +955,7 @@
         ],
         "de": [
           "immobilienbewerter-region-dietikon-ipersonal-ag-dietikon-zurich",
-          "immobilienbewerter-ipersonal-ag-dietikon-und-umgebung"
+          "immobilienbewerter-ipersonal-ag-dietikon"
         ],
         "fr": [
           "immobilienbewerter-region-dietikon-ipersonal-ag-dietikon-zurich",
@@ -1241,7 +1245,8 @@
       "streetAddress": "Gächlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:27:10.818Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-953dbed8638f",
@@ -1329,7 +1334,8 @@
       "streetAddress": "Buchberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:27:10.514Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-970a1bb37b8b",
@@ -1425,7 +1431,7 @@
       "slugByLocale": {
         "it": "falegname-regione-waldstatt-ipersonal-ag-waldstatt-und-umgebung",
         "en": "carpenter-waldstatt-region-ipersonal-ag-waldstatt-und-umgebung",
-        "de": "schreiner-ipersonal-ag-waldstatt",
+        "de": "schreiner-ipersonal-ag-waldstatt-und-umgebung",
         "fr": "menuisier-region-waldstatt-ipersonal-ag-waldstatt-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -1490,7 +1496,7 @@
         ],
         "de": [
           "schreiner-region-waldstatt-ipersonal-ag-waldstatt-appenzell-ausserrhoden",
-          "schreiner-ipersonal-ag-waldstatt-und-umgebung"
+          "schreiner-ipersonal-ag-waldstatt"
         ],
         "fr": [
           "schreiner-region-waldstatt-ipersonal-ag-waldstatt-appenzell-ausserrhoden",
@@ -1524,7 +1530,7 @@
       "slugByLocale": {
         "it": "falegname-regione-schonengrund-ipersonal-ag-schonengrund-und-umgebung",
         "en": "carpenter-schonengrund-region-ipersonal-ag-schonengrund-und-umgebung",
-        "de": "schreiner-ipersonal-ag-schonengrund",
+        "de": "schreiner-ipersonal-ag-schonengrund-und-umgebung",
         "fr": "menuisier-region-schonengrund-ipersonal-ag-schonengrund-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -1571,7 +1577,8 @@
         "carpenter-schonengrund-region-ipersonal-ag-schonengrund-appenzell-ausserrhoden",
         "menuisier-region-schonengrund-ipersonal-ag-schonengrund-appenzell-ausserrhoden",
         "falegname-regione-schonengrund-ipersonal-ag-schonengrund-appenzell-ausserrhoden",
-        "falegname-regione-schonengrund-ipersonal-ag-schonengrund"
+        "falegname-regione-schonengrund-ipersonal-ag-schonengrund",
+        "schreiner-ipersonal-ag-schonengrund"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1586,7 +1593,7 @@
         ],
         "de": [
           "schreiner-region-schonengrund-ipersonal-ag-schonengrund-appenzell-ausserrhoden",
-          "schreiner-ipersonal-ag-schonengrund-und-umgebung"
+          "schreiner-ipersonal-ag-schonengrund"
         ],
         "fr": [
           "schreiner-region-schonengrund-ipersonal-ag-schonengrund-appenzell-ausserrhoden",
@@ -1611,7 +1618,8 @@
       "streetAddress": "Schönengrund",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:27:09.604Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-88e928df3412",
@@ -1619,7 +1627,7 @@
       "slugByLocale": {
         "it": "falegname-regione-di-lutzenberg-ipersonal-ag-lutzenberg-und-umgebung",
         "en": "carpenter-lutzenberg-region-ipersonal-ag-lutzenberg-und-umgebung",
-        "de": "schreiner-ipersonal-ag-lutzenberg",
+        "de": "schreiner-ipersonal-ag-lutzenberg-und-umgebung",
         "fr": "menuisier-region-de-lutzenberg-ipersonal-ag-lutzenberg-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -1666,7 +1674,8 @@
         "carpenter-lutzenberg-region-ipersonal-ag-lutzenberg-appenzell-ausserrhoden",
         "menuisier-region-de-lutzenberg-ipersonal-ag-lutzenberg-appenzell-ausserrhoden",
         "falegname-regione-di-lutzenberg-ipersonal-ag-lutzenberg-appenzell-ausserrhoden",
-        "falegname-regione-di-lutzenberg-ipersonal-ag-lutzenberg"
+        "falegname-regione-di-lutzenberg-ipersonal-ag-lutzenberg",
+        "schreiner-ipersonal-ag-lutzenberg"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1681,7 +1690,7 @@
         ],
         "de": [
           "schreiner-region-lutzenberg-ipersonal-ag-lutzenberg-appenzell-ausserrhoden",
-          "schreiner-ipersonal-ag-lutzenberg-und-umgebung"
+          "schreiner-ipersonal-ag-lutzenberg"
         ],
         "fr": [
           "schreiner-region-lutzenberg-ipersonal-ag-lutzenberg-appenzell-ausserrhoden",
@@ -1706,7 +1715,8 @@
       "streetAddress": "Lutzenberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:27:09.300Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-7528e07fe410",
@@ -1714,7 +1724,7 @@
       "slugByLocale": {
         "it": "falegname-regione-reute-ar-ipersonal-ag-reute-ar-und-umgebung",
         "en": "carpenter-reute-ar-region-ipersonal-ag-reute-ar-und-umgebung",
-        "de": "schreiner-ipersonal-ag-reute-ar",
+        "de": "schreiner-ipersonal-ag-reute-ar-und-umgebung",
         "fr": "menuisier-region-reute-ar-ipersonal-ag-reute-ar-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -1779,7 +1789,7 @@
         ],
         "de": [
           "schreiner-region-reute-ar-ipersonal-ag-reute-ar-appenzell-ausserrhoden",
-          "schreiner-ipersonal-ag-reute-ar-und-umgebung"
+          "schreiner-ipersonal-ag-reute-ar"
         ],
         "fr": [
           "schreiner-region-reute-ar-ipersonal-ag-reute-ar-appenzell-ausserrhoden",
@@ -1813,7 +1823,7 @@
       "slugByLocale": {
         "it": "falegname-regione-buhler-ipersonal-ag-buhler-und-umgebung",
         "en": "carpenter-buhler-region-ipersonal-ag-buhler-und-umgebung",
-        "de": "schreiner-ipersonal-ag-buhler",
+        "de": "schreiner-ipersonal-ag-buhler-und-umgebung",
         "fr": "menuisier-region-buhler-ipersonal-ag-buhler-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -1878,7 +1888,7 @@
         ],
         "de": [
           "schreiner-region-buhler-ipersonal-ag-buhler-appenzell-ausserrhoden",
-          "schreiner-ipersonal-ag-buhler-und-umgebung"
+          "schreiner-ipersonal-ag-buhler"
         ],
         "fr": [
           "schreiner-region-buhler-ipersonal-ag-buhler-appenzell-ausserrhoden",
@@ -1912,7 +1922,7 @@
       "slugByLocale": {
         "it": "falegname-regione-di-appenzell-ipersonal-ag-appenzell-und-umgebung",
         "en": "carpenter-appenzell-region-ipersonal-ag-appenzell-und-umgebung",
-        "de": "schreiner-ipersonal-ag-appenzell",
+        "de": "schreiner-ipersonal-ag-appenzell-und-umgebung",
         "fr": "menuisier-region-d-appenzell-ipersonal-ag-appenzell-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -1977,7 +1987,7 @@
         ],
         "de": [
           "schreiner-region-appenzell-ipersonal-ag-appenzell-appenzell-innerrhoden",
-          "schreiner-ipersonal-ag-appenzell-und-umgebung"
+          "schreiner-ipersonal-ag-appenzell"
         ],
         "fr": [
           "schreiner-region-appenzell-ipersonal-ag-appenzell-appenzell-innerrhoden",
@@ -2011,7 +2021,7 @@
       "slugByLocale": {
         "it": "falegname-regione-gonten-ipersonal-ag-gonten-und-umgebung",
         "en": "carpenter-gonten-region-ipersonal-ag-gonten-und-umgebung",
-        "de": "schreiner-ipersonal-ag-gonten",
+        "de": "schreiner-ipersonal-ag-gonten-und-umgebung",
         "fr": "menuisier-region-de-gonten-ipersonal-ag-gonten-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -2076,7 +2086,7 @@
         ],
         "de": [
           "schreiner-region-gonten-ipersonal-ag-gonten-appenzell-innerrhoden",
-          "schreiner-ipersonal-ag-gonten-und-umgebung"
+          "schreiner-ipersonal-ag-gonten"
         ],
         "fr": [
           "schreiner-region-gonten-ipersonal-ag-gonten-appenzell-innerrhoden",
@@ -2196,7 +2206,8 @@
       "streetAddress": "Schwende-Rüte",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:27:07.790Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-1f9428673af7",
@@ -2204,7 +2215,7 @@
       "slugByLocale": {
         "it": "falegname-regione-oberegg-ipersonal-ag-oberegg-und-umgebung",
         "en": "carpenter-oberegg-region-ipersonal-ag-oberegg-und-umgebung",
-        "de": "schreiner-ipersonal-ag-oberegg",
+        "de": "schreiner-ipersonal-ag-oberegg-und-umgebung",
         "fr": "menuisier-region-d-oberegg-ipersonal-ag-oberegg-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -2251,7 +2262,8 @@
         "carpenter-oberegg-region-ipersonal-ag-oberegg-appenzell-innerrhoden",
         "menuisier-region-d-oberegg-ipersonal-ag-oberegg-appenzell-innerrhoden",
         "falegname-regione-oberegg-ipersonal-ag-oberegg-appenzell-innerrhoden",
-        "falegname-regione-oberegg-ipersonal-ag-oberegg"
+        "falegname-regione-oberegg-ipersonal-ag-oberegg",
+        "schreiner-ipersonal-ag-oberegg"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2266,7 +2278,7 @@
         ],
         "de": [
           "schreiner-region-oberegg-ipersonal-ag-oberegg-appenzell-innerrhoden",
-          "schreiner-ipersonal-ag-oberegg-und-umgebung"
+          "schreiner-ipersonal-ag-oberegg"
         ],
         "fr": [
           "schreiner-region-oberegg-ipersonal-ag-oberegg-appenzell-innerrhoden",
@@ -2291,7 +2303,8 @@
       "streetAddress": "Oberegg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:27:07.488Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-33ff23a6aa51",
@@ -2299,7 +2312,7 @@
       "slugByLocale": {
         "it": "falegname-regione-haslen-gl-ipersonal-ag-haslen-gl-glarus",
         "en": "carpenter-haslen-gl-region-ipersonal-ag-haslen-gl-glarus",
-        "de": "schreiner-ipersonal-ag-glarus",
+        "de": "schreiner-ipersonal-ag-haslen-gl-glarus",
         "fr": "menuisier-region-de-haslen-gl-ipersonal-ag-haslen-gl-glarus"
       },
       "company": "iPersonal AG",
@@ -2342,7 +2355,8 @@
       "applyUrl": "https://www.ipersonal.ch/jobs/schreiner-100-fuer-die-region-haslen-gl-temporaerbuero-ipersonal/",
       "previousSlugs": [
         "schreiner-region-haslen-gl-ipersonal-ag-haslen-gl-glarus",
-        "schreiner-ipersonal-ag-haslen-gl-glarus"
+        "schreiner-ipersonal-ag-haslen-gl-glarus",
+        "schreiner-ipersonal-ag-glarus"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2354,7 +2368,7 @@
         ],
         "de": [
           "schreiner-region-haslen-gl-ipersonal-ag-haslen-gl-glarus",
-          "schreiner-ipersonal-ag-haslen-gl-glarus"
+          "schreiner-ipersonal-ag-glarus"
         ],
         "fr": [
           "schreiner-region-haslen-gl-ipersonal-ag-haslen-gl-glarus"
@@ -2386,7 +2400,7 @@
       "slugByLocale": {
         "it": "falegname-regione-obstalden-ipersonal-ag-obstalden-glarus",
         "en": "carpenter-obstalden-region-ipersonal-ag-obstalden-glarus",
-        "de": "schreiner-ipersonal-ag-obstalden",
+        "de": "schreiner-ipersonal-ag-obstalden-glarus",
         "fr": "menuisier-region-d-obstalden-ipersonal-ag-obstalden-glarus"
       },
       "company": "iPersonal AG",
@@ -2430,7 +2444,8 @@
       "applyUrl": "https://www.ipersonal.ch/jobs/schreiner-100-fuer-die-region-obstalden-temporaerbuero-ipersonal/",
       "previousSlugs": [
         "schreiner-region-obstalden-ipersonal-ag-obstalden-glarus",
-        "schreiner-ipersonal-ag-obstalden-glarus"
+        "schreiner-ipersonal-ag-obstalden-glarus",
+        "schreiner-ipersonal-ag-obstalden"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2442,7 +2457,7 @@
         ],
         "de": [
           "schreiner-region-obstalden-ipersonal-ag-obstalden-glarus",
-          "schreiner-ipersonal-ag-obstalden-glarus"
+          "schreiner-ipersonal-ag-obstalden"
         ],
         "fr": [
           "schreiner-region-obstalden-ipersonal-ag-obstalden-glarus"
@@ -2473,7 +2488,7 @@
       "slugByLocale": {
         "it": "valutatore-immobiliare-regione-thalwil-ipersonal-ag-thalwil-und-umgebung",
         "en": "real-estate-valuer-thalwil-region-ipersonal-ag-thalwil-und-umgebung",
-        "de": "immobilienbewerter-ipersonal-ag-thalwil",
+        "de": "immobilienbewerter-ipersonal-ag-thalwil-und-umgebung",
         "fr": "appreciateur-immobilier-region-de-thalwil-ipersonal-ag-thalwil-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -2538,7 +2553,7 @@
         ],
         "de": [
           "immobilienbewerter-region-thalwil-ipersonal-ag-thalwil-zurich",
-          "immobilienbewerter-ipersonal-ag-thalwil-und-umgebung"
+          "immobilienbewerter-ipersonal-ag-thalwil"
         ],
         "fr": [
           "immobilienbewerter-region-thalwil-ipersonal-ag-thalwil-zurich",
@@ -2650,7 +2665,8 @@
       "streetAddress": "Näfels",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:27:06.277Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-3097a47151f2",
@@ -2658,7 +2674,7 @@
       "slugByLocale": {
         "it": "carrosserie-pittore-regione-glarus-ipersonal-ag-glarus-und-umgebung",
         "en": "carrosserie-painter-glarus-region-ipersonal-ag-glarus-und-umgebung",
-        "de": "carrosserielackierer-ipersonal-ag-glarus",
+        "de": "carrosserielackierer-ipersonal-ag-glarus-und-umgebung",
         "fr": "carrosserie-peintre-region-glarus-ipersonal-ag-glarus-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -2723,7 +2739,7 @@
         ],
         "de": [
           "carrosserielackierer-region-glarus-ipersonal-ag-glarus-glarus",
-          "carrosserielackierer-ipersonal-ag-glarus-und-umgebung"
+          "carrosserielackierer-ipersonal-ag-glarus"
         ],
         "fr": [
           "carrosserielackierer-region-glarus-ipersonal-ag-glarus-glarus",
@@ -2835,7 +2851,8 @@
       "streetAddress": "Hölstein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:27:05.673Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-02c78087ac94",
@@ -2843,7 +2860,7 @@
       "slugByLocale": {
         "it": "falegname-regione-sufers-ipersonal-ag-sufers-und-umgebung",
         "en": "carpenter-sufers-region-ipersonal-ag-sufers-und-umgebung",
-        "de": "schreiner-ipersonal-ag-sufers",
+        "de": "schreiner-ipersonal-ag-sufers-und-umgebung",
         "fr": "menuisier-region-de-sufers-ipersonal-ag-sufers-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -2908,7 +2925,7 @@
         ],
         "de": [
           "schreiner-region-sufers-ipersonal-ag-sufers-graubunden",
-          "schreiner-ipersonal-ag-sufers-und-umgebung"
+          "schreiner-ipersonal-ag-sufers"
         ],
         "fr": [
           "schreiner-region-sufers-ipersonal-ag-sufers-graubunden",
@@ -2942,7 +2959,7 @@
       "slugByLocale": {
         "it": "falegname-regione-brusio-ipersonal-ag-brusio-und-umgebung",
         "en": "carpenter-region-brusio-ipersonal-ag-brusio-und-umgebung",
-        "de": "schreiner-ipersonal-ag-brusio",
+        "de": "schreiner-ipersonal-ag-brusio-und-umgebung",
         "fr": "menuisier-region-de-brusio-ipersonal-ag-brusio-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -3007,7 +3024,7 @@
         ],
         "de": [
           "schreiner-region-brusio-ipersonal-ag-brusio-graubunden",
-          "schreiner-ipersonal-ag-brusio-und-umgebung"
+          "schreiner-ipersonal-ag-brusio"
         ],
         "fr": [
           "schreiner-region-brusio-ipersonal-ag-brusio-graubunden",
@@ -4637,7 +4654,8 @@
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:26:59.922Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-617c828566ba",
@@ -5295,7 +5313,7 @@
       "slugByLocale": {
         "it": "falegname-regione-bettingen-ipersonal-ag-bettingen-und-umgebung",
         "en": "carpenter-region-bettingen-ipersonal-ag-bettingen-und-umgebung",
-        "de": "schreiner-ipersonal-ag-bettingen",
+        "de": "schreiner-ipersonal-ag-bettingen-und-umgebung",
         "fr": "menuisier-region-de-bettingen-ipersonal-ag-bettingen-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -5360,7 +5378,7 @@
         ],
         "de": [
           "schreiner-region-bettingen-ipersonal-ag-bettingen-basel-stadt",
-          "schreiner-ipersonal-ag-bettingen-und-umgebung"
+          "schreiner-ipersonal-ag-bettingen"
         ],
         "fr": [
           "schreiner-region-bettingen-ipersonal-ag-bettingen-basel-stadt",
@@ -5566,7 +5584,8 @@
       "streetAddress": "Näfels",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:26:56.892Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-4e7301dc6485",
@@ -5840,7 +5859,8 @@
       "streetAddress": "Düdingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:26:55.986Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-c6dc4a5df5e5",
@@ -6310,7 +6330,8 @@
       "streetAddress": "Allschwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:26:54.473Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-37ecabc22c47",
@@ -7250,7 +7271,8 @@
       "streetAddress": "Altstätten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:26:51.445Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-f7132c00d759",
@@ -10199,7 +10221,8 @@
       "streetAddress": "Au SG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:26:41.011Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-0c78a2734714",
@@ -10282,7 +10305,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:26:40.709Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-4ac13da7e9ed",
@@ -10460,7 +10484,8 @@
       "streetAddress": "Meinisberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T22:26:40.101Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-cd8bd47dc605",
@@ -10739,7 +10764,8 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T22:26:39.195Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-f6790d2ac6ec",
@@ -10820,7 +10846,8 @@
       "streetAddress": "Allenwinden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T22:26:38.893Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-864c82fe6df2",
@@ -11424,7 +11451,8 @@
       "streetAddress": "Benken SG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:26:37.074Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-3276b3a57977",
@@ -11509,7 +11537,8 @@
       "streetAddress": "Grosshöchstetten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:26:36.772Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-cf2d83b93d4a",
@@ -11592,7 +11621,8 @@
       "streetAddress": "Lyss",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:26:36.470Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-cbdba212fdb0",
@@ -11848,7 +11878,8 @@
       "streetAddress": "Dulliken",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T22:26:35.560Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-bb3f90603912",
@@ -12103,7 +12134,8 @@
       "streetAddress": "Untersiggenthal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:26:34.650Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-10c0bed9f821",
@@ -12186,7 +12218,8 @@
       "streetAddress": "Naters",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:26:34.344Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-112cd32d841f",
@@ -12269,7 +12302,8 @@
       "streetAddress": "Dachsen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:26:34.042Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-fd7b9db90d64",
@@ -12352,7 +12386,8 @@
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:26:33.740Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-453c71e00696",
@@ -12435,7 +12470,8 @@
       "streetAddress": "Rümlang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:26:33.436Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-132a7c6f3e5c",
@@ -12518,7 +12554,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:26:33.134Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-002dc667c3ed",
@@ -12603,7 +12640,8 @@
       "streetAddress": "Kestenholz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:26:32.832Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-9d9463dd0757",
@@ -12688,7 +12726,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:26:32.527Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:26:32.527Z"
+      "firstSeenAt": "2026-12-19T22:26:32.527Z",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-dc0cf6157f6c",
@@ -12771,7 +12810,8 @@
       "streetAddress": "Moosseedorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:26:32.223Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-f75a46f934c0",
@@ -13016,7 +13056,8 @@
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:26:31.316Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-a7c33e8e4ff1",
@@ -13101,7 +13142,8 @@
       "streetAddress": "Erlen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:26:31.014Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-41f0ce384fd1",
@@ -13265,7 +13307,8 @@
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T22:26:30.408Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-d339976f93fe",
@@ -13348,7 +13391,8 @@
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T22:26:30.106Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-3657133144a7",
@@ -13429,7 +13473,8 @@
       "streetAddress": "Pfungen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:26:29.802Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-f2f71259535a",
@@ -13591,7 +13636,8 @@
       "streetAddress": "Region Bischofszell (TG)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:26:29.198Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-7ad8ce0950fd",
@@ -13755,7 +13801,8 @@
       "streetAddress": "Täsch",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:26:28.590Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-919b98619b03",
@@ -13919,7 +13966,8 @@
       "streetAddress": "Boswil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T22:26:27.986Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-324948bd46cb",
@@ -14087,7 +14135,8 @@
       "streetAddress": "Thayngen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:26:27.379Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-20dfda22ed83",
@@ -14170,7 +14219,8 @@
       "streetAddress": "Sempach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:26:27.076Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-1e460c1b0af0",
@@ -14253,7 +14303,8 @@
       "streetAddress": "Ottenbach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:26:26.774Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-4c92dd0540d3",
@@ -14583,7 +14634,8 @@
       "streetAddress": "Schüpfheim",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:26:25.563Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-e198b2f63863",
@@ -14668,7 +14720,8 @@
       "streetAddress": "Fislisbach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:26:25.259Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-be7077af35ed",
@@ -14834,7 +14887,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T22:26:24.651Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-e94197a6b4a9",
@@ -15001,7 +15055,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T22:26:24.043Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

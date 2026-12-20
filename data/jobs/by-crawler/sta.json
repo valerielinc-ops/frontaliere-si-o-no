@@ -1,6 +1,6 @@
 {
   "crawlerKey": "sta",
-  "assembledAt": "2026-12-19T21:40:14.146Z",
+  "assembledAt": "2026-12-20T11:19:22.038Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -3184,7 +3184,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:38:26.170Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-f4c9358afb7e",
@@ -4608,7 +4609,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:38:26.158Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T08:03:27.148Z"
+      "translationHoldReleasedAt": "2026-11-19T08:03:27.148Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-817f9c674d41",
@@ -4877,7 +4879,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:38:26.156Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-06815e4905c7",
@@ -17024,7 +17027,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:38:26.074Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-2fb6511f864f",
@@ -17740,7 +17744,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:38:26.069Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-11f55dcd3ca1",
@@ -17830,7 +17835,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:38:26.068Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-ffd36d31d463",
@@ -17920,7 +17926,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T21:38:26.068Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-03T03:39:03.312Z"
+      "translationHoldReleasedAt": "2026-11-03T03:39:03.312Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-7db3bb9805b5",
@@ -18099,7 +18106,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:38:26.067Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z"
+      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-2fbe11cb58a4",
@@ -18361,7 +18369,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:38:26.065Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-c8b476c7b2e1",
@@ -18540,7 +18549,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:38:26.064Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-32d799b88312",
@@ -19169,7 +19179,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:38:26.061Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-08T22:15:41.556Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-144367684e0b",
@@ -19342,7 +19353,8 @@
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:38:26.060Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-4f14097edd7d",
@@ -19423,7 +19435,8 @@
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:38:26.060Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a05a86bf2d2f",
@@ -19512,7 +19525,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:38:26.059Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-55b3f14722c9",
@@ -19595,7 +19609,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:38:26.059Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-415cb8a40998",
@@ -20296,7 +20311,8 @@
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:38:26.054Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-469957a7833f",
@@ -20811,7 +20827,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:38:26.051Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z"
+      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-698a7878d628",
@@ -20901,7 +20918,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:38:26.051Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-bb195ef7de66",
@@ -21169,7 +21187,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:38:26.050Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-28T10:01:46.317Z"
+      "translationHoldReleasedAt": "2026-11-28T10:01:46.317Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-40d99c59c13f",
@@ -21259,7 +21278,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:38:26.049Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-868313ebcfa6",
@@ -21879,7 +21899,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:38:26.045Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z"
+      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a147c927b254",
@@ -22151,7 +22172,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T21:38:26.044Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-512f1bdebe2d",
@@ -22331,7 +22353,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:38:26.043Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z"
+      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-aafb8a6ca111",
@@ -27946,7 +27969,7 @@
       "slugByLocale": {
         "it": "polimeccanico-a-per-meccanica-di-precisione-sta-personal-ag-willisau-luzern",
         "en": "polymechanic-for-precision-mechanics-sta-personal-ag-willisau-luzern",
-        "de": "polymechaniker-in-fur-prazisionsmechanik-sta-personal-ag-willisau",
+        "de": "polymechaniker-in-fur-prazisionsmechanik-willisau-luzern-sta-ch",
         "fr": "polymecanicien-polymecanicienne-en-mecanique-de-precision-sta-personal-ag-willisau-luzern"
       },
       "company": "STA Personal AG",
@@ -27991,7 +28014,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-fur-prazisionsmechanik-willisau-luzern-sta-ch"
+          "polymechaniker-in-fur-prazisionsmechanik-sta-personal-ag-willisau"
         ],
         "it": [
           "polymechaniker-in-fur-prazisionsmechanik-willisau-luzern-sta-ch",
@@ -31108,7 +31131,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:38:25.984Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-d8c8b67c23d0",
@@ -31194,7 +31218,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:38:25.983Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-da7d7d154181",
@@ -31284,7 +31309,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:38:25.983Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e3ece756026f",
@@ -31374,7 +31400,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:38:25.982Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-c5f6bdd9413c",
@@ -31554,7 +31581,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:38:25.981Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-0f8e2a76a34d",
@@ -31730,7 +31758,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:38:25.980Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-7afc2df2058f",
@@ -32683,7 +32712,7 @@
       "slugByLocale": {
         "it": "polimeccanico-a-tecnico-a-dell-assistenza-per-impianti-hvac-sta-personal-ag-sursee-luzern",
         "en": "polymechanic-service-technician-for-hvac-systems-sta-personal-ag-sursee-luzern",
-        "de": "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-sta-personal-ag-sursee",
+        "de": "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-sursee-luzern-sta-ch",
         "fr": "polymecanicien-polymecanicienne-technicien-technicienne-de-maintenance-pour-installations-cvc-sta-personal-ag-sursee"
       },
       "company": "STA Personal AG",
@@ -32728,7 +32757,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-sursee-luzern-sta-ch"
+          "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-sta-personal-ag-sursee"
         ],
         "it": [
           "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-sursee-luzern-sta-ch",
@@ -33868,7 +33897,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:38:25.967Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-9629b593adb3",
@@ -36085,7 +36115,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:38:25.953Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-ada41a600f1e",
@@ -36623,7 +36654,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:38:25.950Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-3be64ddf05d6",
@@ -55840,7 +55872,7 @@
       "slugByLocale": {
         "it": "elettricista-installatore-trice-per-nuove-costruzioni-e-ristrutturazioni-nella-regione-di-willisau-sta-personal-ag",
         "en": "installation-electrician-for-new-builds-and-renovations-in-the-willisau-region-sta-personal-ag-willisau-luzern",
-        "de": "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-sta-personal-ag-willisau",
+        "de": "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-sta-ch",
         "fr": "electricien-electricienne-d-installation-pour-les-constructions-neuves-et-les-transformations-dans-la-region-de-willisau"
       },
       "company": "STA Personal AG",
@@ -55885,7 +55917,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-sta-ch"
+          "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-sta-personal-ag-willisau"
         ],
         "it": [
           "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-sta-ch",
@@ -55900,7 +55932,8 @@
       },
       "previousSlugs": [
         "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-sta-ch",
-        "montage-elektriker-in-per-neu-e-umbau-in-region-willisau-sta-personal-ag-willisau"
+        "montage-elektriker-in-per-neu-e-umbau-in-region-willisau-sta-personal-ag-willisau",
+        "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-sta-personal-ag-willisau"
       ],
       "firstSeenAt": "2026-12-18T23:36:41.518Z",
       "salaryMin": 78500,
@@ -57428,7 +57461,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:38:25.806Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-27T16:35:00.328Z"
+      "translationHoldReleasedAt": "2026-10-27T16:35:00.328Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e49257edc2c1",
@@ -57518,7 +57552,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:38:25.806Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z"
+      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-34a6d471bae7",
@@ -57690,7 +57725,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:38:25.805Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e269539ba1bb",
@@ -57780,7 +57816,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:38:25.804Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-4043986dc8aa",
@@ -57964,7 +58001,7 @@
       "slugByLocale": {
         "it": "fabbro-a-assistenza-e-riparazione-sta-personal-ag-baden-aargau",
         "en": "metalworker-service-and-repair-sta-personal-ag-baden-aargau",
-        "de": "metallbauer-in-service-und-reparatur-sta-personal-ag-baden",
+        "de": "metallbauer-in-service-und-reparatur-baden-aargau-sta-ch",
         "fr": "constructeur-constructrice-metallique-service-et-reparation-sta-personal-ag-baden-aargau"
       },
       "company": "STA Personal AG",
@@ -58009,7 +58046,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "metallbauer-in-service-und-reparatur-baden-aargau-sta-ch"
+          "metallbauer-in-service-und-reparatur-sta-personal-ag-baden"
         ],
         "it": [
           "metallbauer-in-service-und-reparatur-baden-aargau-sta-ch",
@@ -58024,7 +58061,8 @@
       },
       "previousSlugs": [
         "metallbauer-in-service-und-reparatur-baden-aargau-sta-ch",
-        "metallbauer-in-service-e-reparatur-sta-personal-ag-baden"
+        "metallbauer-in-service-e-reparatur-sta-personal-ag-baden",
+        "metallbauer-in-service-und-reparatur-sta-personal-ag-baden"
       ],
       "firstSeenAt": "2026-12-18T23:36:41.498Z",
       "salaryMin": 62000,
@@ -59636,7 +59674,7 @@
       "slugByLocale": {
         "it": "operaio-a-specializzato-a-in-carpenteria-metallica-per-lavori-in-officina-con-responsabilita-autonoma-sta-personal-ag",
         "en": "metalworker-for-workshop-work-with-individual-responsibility-sta-personal-ag-uster-zurich",
-        "de": "metallbauer-in-fur-werkstattarbeiten-mit-eigenverantwortung-sta-personal-ag-uster",
+        "de": "metallbauer-in-fur-werkstattarbeiten-mit-eigenverantwortung-uster-zurich-sta-ch",
         "fr": "constructeur-constructrice-metallique-pour-travaux-en-atelier-avec-responsabilite-propre-sta-personal-ag-uster-zurich"
       },
       "company": "STA Personal AG",
@@ -59681,7 +59719,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "metallbauer-in-fur-werkstattarbeiten-mit-eigenverantwortung-uster-zurich-sta-ch"
+          "metallbauer-in-fur-werkstattarbeiten-mit-eigenverantwortung-sta-personal-ag-uster"
         ],
         "it": [
           "metallbauer-in-fur-werkstattarbeiten-mit-eigenverantwortung-uster-zurich-sta-ch",
@@ -59816,7 +59854,7 @@
       "slugByLocale": {
         "it": "costruttore-costruttrice-di-elementi-in-metallo-per-lavori-in-officina-sta-personal-ag-andelfingen-zurich",
         "en": "metalworker-for-workshop-work-sta-personal-ag-andelfingen-zurich",
-        "de": "metallbauer-in-fur-werkstattarbeiten-sta-personal-ag-andelfingen",
+        "de": "metallbauer-in-fur-werkstattarbeiten-andelfingen-zurich-sta-ch",
         "fr": "constructeur-constructrice-metallique-pour-travaux-d-atelier-sta-personal-ag-andelfingen-zurich"
       },
       "company": "STA Personal AG",
@@ -59861,7 +59899,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "metallbauer-in-fur-werkstattarbeiten-andelfingen-zurich-sta-ch"
+          "metallbauer-in-fur-werkstattarbeiten-sta-personal-ag-andelfingen"
         ],
         "it": [
           "metallbauer-in-fur-werkstattarbeiten-andelfingen-zurich-sta-ch",
@@ -61877,7 +61915,7 @@
       "slugByLocale": {
         "it": "fabbro-specializzato-in-sistemi-di-portoni-e-interventi-di-assistenza-sta-personal-ag-pfaffikon-zurich",
         "en": "metalworker-for-gate-systems-and-service-assignments-sta-personal-ag-pfaffikon-zurich",
-        "de": "metallbauer-in-fur-toranlagen-und-serviceeinsatze-sta-personal-ag-pfaffikon",
+        "de": "metallbauer-in-fur-toranlagen-und-serviceeinsatze-pfaffikon-zurich-sta-ch",
         "fr": "constructeur-constructrice-metallique-pour-systemes-de-portails-et-interventions-de-service-sta-personal-ag-pfaffikon"
       },
       "company": "STA Personal AG",
@@ -61922,7 +61960,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "metallbauer-in-fur-toranlagen-und-serviceeinsatze-pfaffikon-zurich-sta-ch"
+          "metallbauer-in-fur-toranlagen-und-serviceeinsatze-sta-personal-ag-pfaffikon"
         ],
         "it": [
           "metallbauer-in-fur-toranlagen-und-serviceeinsatze-pfaffikon-zurich-sta-ch",
@@ -62057,7 +62095,7 @@
       "slugByLocale": {
         "it": "fabbro-specializzato-in-sistemi-di-cancelli-come-tecnico-dell-assistenza-sta-personal-ag-uster-zurich",
         "en": "metalworker-for-gate-systems-as-a-service-technician-sta-personal-ag-uster-zurich",
-        "de": "metallbauer-in-fur-toranlagen-als-servictechniker-in-sta-personal-ag-uster",
+        "de": "metallbauer-in-fur-toranlagen-als-servictechniker-in-uster-zurich-sta-ch",
         "fr": "constructeur-constructrice-metallique-pour-systemes-de-portails-en-tant-que-technicien-technicienne-de-maintenance-sta"
       },
       "company": "STA Personal AG",
@@ -62102,7 +62140,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "metallbauer-in-fur-toranlagen-als-servictechniker-in-uster-zurich-sta-ch"
+          "metallbauer-in-fur-toranlagen-als-servictechniker-in-sta-personal-ag-uster"
         ],
         "it": [
           "metallbauer-in-fur-toranlagen-als-servictechniker-in-uster-zurich-sta-ch",
@@ -63321,7 +63359,7 @@
       "slugByLocale": {
         "it": "costruttore-costruttrice-di-elementi-in-metallo-per-lavori-di-saldatura-sta-personal-ag-wil-sg-st-gallen",
         "en": "metalworker-for-welding-work-sta-personal-ag-wil-sg-st-gallen",
-        "de": "metallbauer-in-fur-schweissarbeiten-sta-personal-ag-wil-sg",
+        "de": "metallbauer-in-fur-schweissarbeiten-wil-sg-st-gallen-sta-ch",
         "fr": "constructeur-constructrice-metallique-pour-travaux-de-soudure-sta-personal-ag-wil-sg-st-gallen"
       },
       "company": "STA Personal AG",
@@ -63366,7 +63404,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "metallbauer-in-fur-schweissarbeiten-wil-sg-st-gallen-sta-ch"
+          "metallbauer-in-fur-schweissarbeiten-sta-personal-ag-wil-sg"
         ],
         "it": [
           "metallbauer-in-fur-schweissarbeiten-wil-sg-st-gallen-sta-ch",
@@ -64381,7 +64419,7 @@
       "slugByLocale": {
         "it": "operaio-a-specializzato-a-in-costruzioni-metalliche-per-montaggio-e-assistenza-sta-personal-ag-uster-zurich",
         "en": "metalworker-for-assembly-and-service-sta-personal-ag-uster-zurich",
-        "de": "metallbauer-in-fur-montage-und-service-sta-personal-ag-uster",
+        "de": "metallbauer-in-fur-montage-und-service-uster-zurich-sta-ch",
         "fr": "constructeur-constructrice-metallique-pour-le-montage-et-le-service-apres-vente-sta-personal-ag-uster-zurich"
       },
       "company": "STA Personal AG",
@@ -64426,7 +64464,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "metallbauer-in-fur-montage-und-service-uster-zurich-sta-ch"
+          "metallbauer-in-fur-montage-und-service-sta-personal-ag-uster"
         ],
         "it": [
           "metallbauer-in-fur-montage-und-service-uster-zurich-sta-ch",
@@ -64441,7 +64479,8 @@
       },
       "previousSlugs": [
         "metallbauer-in-fur-montage-und-service-uster-zurich-sta-ch",
-        "metallbauer-in-per-montage-e-service-sta-personal-ag-uster"
+        "metallbauer-in-per-montage-e-service-sta-personal-ag-uster",
+        "metallbauer-in-fur-montage-und-service-sta-personal-ag-uster"
       ],
       "firstSeenAt": "2026-12-18T23:36:41.428Z",
       "salaryMin": 73500,
@@ -64827,7 +64866,7 @@
       "slugByLocale": {
         "it": "costruttore-costruttrice-di-elementi-metallici-per-lavori-di-montaggio-e-riparazione-sta-personal-ag-munchwilen-tg",
         "en": "metalworker-for-assembly-and-repair-work-sta-personal-ag-munchwilen-tg-thurgau",
-        "de": "metallbauer-in-fur-montage-und-reparaturarbeiten-sta-personal-ag-munchwilen-tg",
+        "de": "metallbauer-in-fur-montage-und-reparaturarbeiten-munchwilen-tg-thurgau-sta-ch",
         "fr": "constructeur-constructrice-metallique-pour-les-travaux-de-montage-et-de-reparation-sta-personal-ag-munchwilen-tg-thurgau"
       },
       "company": "STA Personal AG",
@@ -64872,7 +64911,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "metallbauer-in-fur-montage-und-reparaturarbeiten-munchwilen-tg-thurgau-sta-ch"
+          "metallbauer-in-fur-montage-und-reparaturarbeiten-sta-personal-ag-munchwilen-tg"
         ],
         "it": [
           "metallbauer-in-fur-montage-und-reparaturarbeiten-munchwilen-tg-thurgau-sta-ch",
@@ -65712,7 +65751,7 @@
       "slugByLocale": {
         "it": "fabbro-a-per-portoni-industriali-sta-personal-ag-pfaffikon-zurich",
         "en": "metalworker-for-industrial-doors-sta-personal-ag-pfaffikon-zurich",
-        "de": "metallbauer-in-fur-industrietore-sta-personal-ag-pfaffikon",
+        "de": "metallbauer-in-fur-industrietore-pfaffikon-zurich-sta-ch",
         "fr": "constructeur-constructrice-metallique-pour-portes-industrielles-sta-personal-ag-pfaffikon-zurich"
       },
       "company": "STA Personal AG",
@@ -65757,7 +65796,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "metallbauer-in-fur-industrietore-pfaffikon-zurich-sta-ch"
+          "metallbauer-in-fur-industrietore-sta-personal-ag-pfaffikon"
         ],
         "it": [
           "metallbauer-in-fur-industrietore-pfaffikon-zurich-sta-ch",
@@ -65772,7 +65811,8 @@
       },
       "previousSlugs": [
         "metallbauer-in-fur-industrietore-pfaffikon-zurich-sta-ch",
-        "metallbauer-in-per-industrietore-sta-personal-ag-pfaffikon"
+        "metallbauer-in-per-industrietore-sta-personal-ag-pfaffikon",
+        "metallbauer-in-fur-industrietore-sta-personal-ag-pfaffikon"
       ],
       "firstSeenAt": "2026-12-18T23:36:41.411Z",
       "salaryMin": 73500,
@@ -67407,7 +67447,7 @@
       "slugByLocale": {
         "it": "fabbro-a-specializzato-a-nella-lavorazione-della-lamiera-sta-personal-ag-uster-zurich",
         "en": "metalworker-for-sheet-metalwork-sta-personal-ag-uster-zurich",
-        "de": "metallbauer-in-fur-blechbearbeitung-sta-personal-ag-uster",
+        "de": "metallbauer-in-fur-blechbearbeitung-uster-zurich-sta-ch",
         "fr": "constructeur-constructrice-metallique-pour-le-travail-de-la-tole-sta-personal-ag-uster-zurich"
       },
       "company": "STA Personal AG",
@@ -67452,7 +67492,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "metallbauer-in-fur-blechbearbeitung-uster-zurich-sta-ch"
+          "metallbauer-in-fur-blechbearbeitung-sta-personal-ag-uster"
         ],
         "it": [
           "metallbauer-in-fur-blechbearbeitung-uster-zurich-sta-ch",
@@ -68119,7 +68159,7 @@
       "slugByLocale": {
         "it": "operaio-a-specializzato-a-in-costruzioni-metalliche-per-telai-in-alluminio-sta-personal-ag-winterthur-zurich",
         "en": "metalworker-for-aluminium-frames-sta-personal-ag-winterthur-zurich",
-        "de": "metallbauer-in-fur-aluminiumrahmen-sta-personal-ag-winterthur",
+        "de": "metallbauer-in-fur-aluminiumrahmen-winterthur-zurich-sta-ch",
         "fr": "constructeur-constructrice-metallique-pour-chassis-en-aluminium-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
@@ -68164,7 +68204,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "metallbauer-in-fur-aluminiumrahmen-winterthur-zurich-sta-ch"
+          "metallbauer-in-fur-aluminiumrahmen-sta-personal-ag-winterthur"
         ],
         "it": [
           "metallbauer-in-fur-aluminiumrahmen-winterthur-zurich-sta-ch",
@@ -68905,7 +68945,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:38:25.735Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z"
+      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-374b85b10dc9",
@@ -69803,7 +69844,7 @@
       "slugByLocale": {
         "it": "costruttore-costruttrice-metallico-a-responsabile-di-officina-con-ampio-margine-di-manovra-sta-personal-ag-uster-zurich",
         "en": "metalworker-workshop-manager-with-a-great-deal-of-creative-freedom-sta-personal-ag-uster-zurich",
-        "de": "metallbauer-in-werkstattleiter-in-mit-grossem-gestaltungsspielraum-sta-personal-ag-uster",
+        "de": "metallbauer-in-werkstattleiter-in-mit-grossem-gestaltungsspielraum-uster-zurich-sta-ch",
         "fr": "constructeur-constructrice-metallique-chef-cheffe-d-atelier-avec-une-grande-liberte-de-conception-sta-personal-ag-uster"
       },
       "company": "STA Personal AG",
@@ -69848,7 +69889,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "metallbauer-in-werkstattleiter-in-mit-grossem-gestaltungsspielraum-uster-zurich-sta-ch"
+          "metallbauer-in-werkstattleiter-in-mit-grossem-gestaltungsspielraum-sta-personal-ag-uster"
         ],
         "it": [
           "metallbauer-in-werkstattleiter-in-mit-grossem-gestaltungsspielraum-uster-zurich-sta-ch",
@@ -72519,7 +72560,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:38:25.713Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-27T16:35:00.328Z"
+      "translationHoldReleasedAt": "2026-10-27T16:35:00.328Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-cd69d3028116",
@@ -72705,7 +72747,8 @@
       "streetAddress": "Dielsdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T21:38:25.712Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a852a47745c3",
@@ -73067,7 +73110,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-logistica-con-mansioni-diversificate-sta-personal-ag-dietikon-zurich",
         "en": "logistics-specialist-with-a-wide-range-of-tasks-sta-personal-ag-dietikon-zurich",
-        "de": "logistiker-in-mit-vielseitigen-aufgaben-sta-personal-ag-dietikon",
+        "de": "logistiker-in-mit-vielseitigen-aufgaben-dietikon-zurich-sta-ch",
         "fr": "logisticien-logisticienne-avec-des-taches-variees-sta-personal-ag-dietikon-zurich"
       },
       "company": "STA Personal AG",
@@ -73112,7 +73155,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "logistiker-in-mit-vielseitigen-aufgaben-dietikon-zurich-sta-ch"
+          "logistiker-in-mit-vielseitigen-aufgaben-sta-personal-ag-dietikon"
         ],
         "it": [
           "logistiker-in-mit-vielseitigen-aufgaben-dietikon-zurich-sta-ch",
@@ -73239,7 +73282,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T21:38:25.709Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-d43117237ff8",
@@ -74487,7 +74531,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-logistica-per-la-gestione-del-magazzino-sta-personal-ag-wil-sg-st-gallen",
         "en": "logistics-specialist-for-warehouse-management-sta-personal-ag-wil-sg-st-gallen",
-        "de": "logistiker-in-fur-lagerbewirtschaftung-sta-personal-ag-wil-sg",
+        "de": "logistiker-in-fur-lagerbewirtschaftung-wil-sg-st-gallen-sta-ch",
         "fr": "logisticien-logisticienne-pour-la-gestion-d-entrepot-sta-personal-ag-wil-sg-st-gallen"
       },
       "company": "STA Personal AG",
@@ -74532,7 +74576,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "logistiker-in-fur-lagerbewirtschaftung-wil-sg-st-gallen-sta-ch"
+          "logistiker-in-fur-lagerbewirtschaftung-sta-personal-ag-wil-sg"
         ],
         "it": [
           "logistiker-in-fur-lagerbewirtschaftung-wil-sg-st-gallen-sta-ch",
@@ -79214,7 +79258,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:38:25.671Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e47a59b5c3d1",
@@ -79394,7 +79439,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:38:25.671Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-7a2ae23f95c3",
@@ -79573,7 +79619,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:38:25.670Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-9b2c8a5d35f2",
@@ -80198,7 +80245,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:38:25.664Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z"
+      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-68ba4919a238",
@@ -80284,7 +80332,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:38:25.664Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-9378c8dcff5b",
@@ -80374,7 +80423,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:38:25.663Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z"
+      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-63d9ad2152da",
@@ -81163,7 +81213,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:38:25.658Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z"
+      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-626a23d807c0",
@@ -81335,7 +81386,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:38:25.657Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-29T02:19:54.765Z"
+      "translationHoldReleasedAt": "2026-10-29T02:19:54.765Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-b1e588c801c1",
@@ -81423,7 +81475,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:38:25.657Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z"
+      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-92e038206c59",
@@ -81515,7 +81568,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:38:25.656Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z"
+      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-ee53512d309a",
@@ -81605,7 +81659,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T21:38:25.656Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-22c7dd5b1906",
@@ -81781,7 +81836,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:38:25.655Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z"
+      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a56b424872ff",
@@ -82585,7 +82641,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:38:25.650Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z"
+      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a64091bf7802",
@@ -82675,7 +82732,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:38:25.650Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z"
+      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-b785896b65bc",
@@ -82765,7 +82823,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:38:25.649Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-21T12:09:35.882Z"
+      "translationHoldReleasedAt": "2026-11-21T12:09:35.882Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-99c58d570627",
@@ -83034,7 +83093,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:38:25.648Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z"
+      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-6d6d00fac256",
@@ -84265,7 +84325,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-per-la-manutenzione-del-giardino-sta-personal-ag-egerkingen-solothurn",
         "en": "gardener-for-garden-maintenance-sta-personal-ag-egerkingen-solothurn",
-        "de": "gartner-in-fur-gartenunterhalt-sta-personal-ag-egerkingen",
+        "de": "gartner-in-fur-gartenunterhalt-egerkingen-solothurn-sta-ch",
         "fr": "jardinier-jardiniere-pour-l-entretien-des-jardins-sta-personal-ag-egerkingen-solothurn"
       },
       "company": "STA Personal AG",
@@ -84310,7 +84370,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-fur-gartenunterhalt-egerkingen-solothurn-sta-ch"
+          "gartner-in-fur-gartenunterhalt-sta-personal-ag-egerkingen"
         ],
         "it": [
           "gartner-in-fur-gartenunterhalt-egerkingen-solothurn-sta-ch",
@@ -85683,7 +85743,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:38:25.615Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-fcf16ea5745e",
@@ -85949,7 +86010,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:38:25.613Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z"
+      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e359c477f93f",
@@ -86756,7 +86818,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:38:25.609Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-1e07d433ea38",
@@ -102885,7 +102948,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettricista-per-la-costruzione-di-sistemi-di-controllo-sta-personal-ag-wil-sg-st-gallen",
         "en": "electrician-for-control-system-construction-sta-personal-ag-wil-sg-st-gallen",
-        "de": "elektroinstallateur-in-fur-steuerungsbau-sta-personal-ag-wil-sg",
+        "de": "elektroinstallateur-in-fur-steuerungsbau-wil-sg-st-gallen-sta-ch",
         "fr": "installateur-installatrice-electricien-electricienne-pour-la-construction-de-systemes-de-commande-sta-personal-ag-wil-sg"
       },
       "company": "STA Personal AG",
@@ -102930,7 +102993,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-fur-steuerungsbau-wil-sg-st-gallen-sta-ch"
+          "elektroinstallateur-in-fur-steuerungsbau-sta-personal-ag-wil-sg"
         ],
         "it": [
           "elektroinstallateur-in-fur-steuerungsbau-wil-sg-st-gallen-sta-ch",
@@ -103773,7 +103836,7 @@
       "slugByLocale": {
         "it": "installatore-installatrice-elettricista-per-macchine-speciali-e-sistemi-di-controllo-plc-sta-personal-ag-dietikon-zurich",
         "en": "electrical-installer-for-special-machines-and-plc-control-systems-sta-personal-ag-dietikon-zurich",
-        "de": "elektroinstallateur-in-fur-spezialmaschinen-und-sps-steuerungen-sta-personal-ag-dietikon",
+        "de": "elektroinstallateur-in-fur-spezialmaschinen-und-sps-steuerungen-dietikon-zurich-sta-ch",
         "fr": "installateur-installatrice-electricien-electricienne-pour-machines-speciales-et-commandes-par-api-sta-personal-ag"
       },
       "company": "STA Personal AG",
@@ -103818,7 +103881,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-fur-spezialmaschinen-und-sps-steuerungen-dietikon-zurich-sta-ch"
+          "elektroinstallateur-in-fur-spezialmaschinen-und-sps-steuerungen-sta-personal-ag-dietikon"
         ],
         "it": [
           "elektroinstallateur-in-fur-spezialmaschinen-und-sps-steuerungen-dietikon-zurich-sta-ch",
@@ -104196,7 +104259,8 @@
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:38:25.486Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-60a88cc550b4",
@@ -107406,7 +107470,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-per-service-e-montage-sta-personal-ag-dietikon",
         "en": "electrician-for-service-and-installation-sta-personal-ag-dietikon-zurich",
-        "de": "elektroinstallateur-in-fur-service-und-montage-sta-personal-ag-dietikon",
+        "de": "elektroinstallateur-in-fur-service-und-montage-dietikon-zurich-sta-ch",
         "fr": "installateur-installatrice-electricien-ne-pour-le-service-et-le-montage-sta-personal-ag-dietikon-zurich"
       },
       "company": "STA Personal AG",
@@ -107451,7 +107515,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-fur-service-und-montage-dietikon-zurich-sta-ch"
+          "elektroinstallateur-in-fur-service-und-montage-sta-personal-ag-dietikon"
         ],
         "it": [
           "elektroinstallateur-in-fur-service-und-montage-dietikon-zurich-sta-ch"
@@ -108189,7 +108253,7 @@
       "slugByLocale": {
         "it": "installatore-installatrice-elettricista-per-sistemi-di-chiusura-sta-personal-ag-dietikon-zurich",
         "en": "electrical-installer-for-locking-systems-sta-personal-ag-dietikon-zurich",
-        "de": "elektroinstallateur-in-fur-schliesssysteme-sta-personal-ag-dietikon",
+        "de": "elektroinstallateur-in-fur-schliesssysteme-dietikon-zurich-sta-ch",
         "fr": "installateur-installatrice-electricien-electricienne-pour-systemes-de-fermeture-sta-personal-ag-dietikon-zurich"
       },
       "company": "STA Personal AG",
@@ -108234,7 +108298,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-fur-schliesssysteme-dietikon-zurich-sta-ch"
+          "elektroinstallateur-in-fur-schliesssysteme-sta-personal-ag-dietikon"
         ],
         "it": [
           "elektroinstallateur-in-fur-schliesssysteme-dietikon-zurich-sta-ch",
@@ -111054,7 +111118,7 @@
       "slugByLocale": {
         "it": "elettricista-per-nuove-costruzioni-e-ristrutturazioni-nella-regione-di-willisau-sta-personal-ag-willisau-luzern",
         "en": "electrician-for-new-builds-and-renovations-in-the-willisau-area-sta-personal-ag-willisau-luzern",
-        "de": "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-sta-personal-ag-willisau",
+        "de": "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-willisau-luzern-sta-ch",
         "fr": "installateur-installatrice-electricien-electricienne-pour-les-nouvelles-constructions-et-les-transformations-dans-la"
       },
       "company": "STA Personal AG",
@@ -111099,7 +111163,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-willisau-luzern-sta-ch"
+          "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-sta-personal-ag-willisau"
         ],
         "it": [
           "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-willisau-luzern-sta-ch",
@@ -113280,7 +113344,7 @@
       "slugByLocale": {
         "it": "installatore-installatrice-elettricista-per-impianti-industriali-sta-personal-ag-willisau-luzern",
         "en": "electrical-installer-for-industrial-facilities-sta-personal-ag-willisau-luzern",
-        "de": "elektroinstallateur-in-fur-industrieanlagen-sta-personal-ag-willisau",
+        "de": "elektroinstallateur-in-fur-industrieanlagen-willisau-luzern-sta-ch",
         "fr": "installateur-installatrice-electricien-electricienne-pour-installations-industrielles-sta-personal-ag-willisau-luzern"
       },
       "company": "STA Personal AG",
@@ -113325,7 +113389,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-fur-industrieanlagen-willisau-luzern-sta-ch"
+          "elektroinstallateur-in-fur-industrieanlagen-sta-personal-ag-willisau"
         ],
         "it": [
           "elektroinstallateur-in-fur-industrieanlagen-willisau-luzern-sta-ch",
@@ -114175,7 +114239,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettricista-per-impianti-tecnici-di-edifici-e-risoluzione-dei-guasti-sta-personal-ag-willisau-luzern",
         "en": "electrical-installer-for-building-services-and-troubleshooting-sta-personal-ag-willisau-luzern",
-        "de": "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-sta-personal-ag-willisau",
+        "de": "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-willisau-luzern-sta-ch",
         "fr": "installateur-installatrice-electricien-electricienne-pour-la-technique-du-batiment-et-le-depannage-sta-personal-ag"
       },
       "company": "STA Personal AG",
@@ -114220,7 +114284,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-willisau-luzern-sta-ch"
+          "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-sta-personal-ag-willisau"
         ],
         "it": [
           "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-willisau-luzern-sta-ch",
@@ -116812,7 +116876,8 @@
       "streetAddress": "Dietikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:38:25.394Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-0982a7a7a807",
@@ -116990,7 +117055,8 @@
       "streetAddress": "Zurzach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:38:25.393Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-9a49aeb465a8",
@@ -117077,7 +117143,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:38:25.392Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-93d225a5928b",
@@ -118576,7 +118643,8 @@
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T21:38:25.379Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-9f51d428d4fb",
@@ -119707,7 +119775,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:38:25.372Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-35d73eebb60c",
@@ -120153,7 +120222,7 @@
       "slugByLocale": {
         "it": "montatore-montatrice-di-sistemi-automatici-per-macchine-speciali-e-prototipi-sta-personal-ag-dietikon-zurich",
         "en": "automation-fitter-for-special-machines-and-prototypes-sta-personal-ag-dietikon-zurich",
-        "de": "automatikmonteur-in-fur-spezialmaschinen-und-prototypen-sta-personal-ag-dietikon",
+        "de": "automatikmonteur-in-fur-spezialmaschinen-und-prototypen-dietikon-zurich-sta-ch",
         "fr": "monteur-monteuse-d-automatismes-pour-machines-speciales-et-prototypes-sta-personal-ag-dietikon-zurich"
       },
       "company": "STA Personal AG",
@@ -120198,7 +120267,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "automatikmonteur-in-fur-spezialmaschinen-und-prototypen-dietikon-zurich-sta-ch"
+          "automatikmonteur-in-fur-spezialmaschinen-und-prototypen-sta-personal-ag-dietikon"
         ],
         "it": [
           "automatikmonteur-in-fur-spezialmaschinen-und-prototypen-dietikon-zurich-sta-ch",
@@ -120329,7 +120398,7 @@
       "slugByLocale": {
         "it": "installatore-installatrice-di-impianti-automatici-per-quadri-elettrici-sta-personal-ag-sursee-luzern",
         "en": "automation-fitter-for-switchgear-assemblies-sta-personal-ag-sursee-luzern",
-        "de": "automatikmonteur-in-fur-schaltgeratekombinationen-sta-personal-ag-sursee",
+        "de": "automatikmonteur-in-fur-schaltgeratekombinationen-sursee-luzern-sta-ch",
         "fr": "monteur-monteuse-d-automatismes-pour-ensembles-d-appareillage-de-commutation-sta-personal-ag-sursee-luzern"
       },
       "company": "STA Personal AG",
@@ -120374,7 +120443,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "automatikmonteur-in-fur-schaltgeratekombinationen-sursee-luzern-sta-ch"
+          "automatikmonteur-in-fur-schaltgeratekombinationen-sta-personal-ag-sursee"
         ],
         "it": [
           "automatikmonteur-in-fur-schaltgeratekombinationen-sursee-luzern-sta-ch",
@@ -121210,7 +121279,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:38:25.363Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z"
+      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-6e389cd6bd31",
@@ -123159,7 +123229,7 @@
       "slugByLocale": {
         "it": "tecnico-a-automazioni-per-la-costruzione-di-sistemi-di-controllo-e-la-messa-in-servizio-sta-personal-ag-wil-sg-st-gallen",
         "en": "automation-engineer-for-control-system-construction-and-commissioning-sta-personal-ag-wil-sg-st-gallen",
-        "de": "automatiker-in-fur-steuerungsbau-und-inbetriebnahmen-sta-personal-ag-wil-sg",
+        "de": "automatiker-in-fur-steuerungsbau-und-inbetriebnahmen-wil-sg-st-gallen-sta-ch",
         "fr": "automaticien-ne-pour-la-construction-de-systemes-de-commande-et-les-mises-en-service-sta-personal-ag-wil-sg-st-gallen"
       },
       "company": "STA Personal AG",
@@ -123204,7 +123274,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "automatiker-in-fur-steuerungsbau-und-inbetriebnahmen-wil-sg-st-gallen-sta-ch"
+          "automatiker-in-fur-steuerungsbau-und-inbetriebnahmen-sta-personal-ag-wil-sg"
         ],
         "it": [
           "automatiker-in-fur-steuerungsbau-und-inbetriebnahmen-wil-sg-st-gallen-sta-ch",
@@ -125502,7 +125572,7 @@
       "slugByLocale": {
         "it": "tecnico-a-automazioni-per-la-costruzione-di-quadri-elettrici-e-sistemi-di-controllo-sta-personal-ag-sursee-luzern",
         "en": "automation-engineer-for-switchgear-and-control-system-construction-sta-personal-ag-sursee-luzern",
-        "de": "automatiker-in-fur-schalt-und-steuerungsbau-sta-personal-ag-sursee",
+        "de": "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-sta-ch",
         "fr": "automaticien-automaticienne-pour-la-construction-d-appareils-de-commutation-et-de-commande-sta-personal-ag-sursee-luzern"
       },
       "company": "STA Personal AG",
@@ -125547,7 +125617,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-sta-ch"
+          "automatiker-in-fur-schalt-und-steuerungsbau-sta-personal-ag-sursee"
         ],
         "it": [
           "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-sta-ch",
@@ -125562,7 +125632,8 @@
       },
       "previousSlugs": [
         "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-sta-ch",
-        "automatiker-in-per-schalt-e-steuerungsbau-sta-personal-ag-sursee"
+        "automatiker-in-per-schalt-e-steuerungsbau-sta-personal-ag-sursee",
+        "automatiker-in-fur-schalt-und-steuerungsbau-sta-personal-ag-sursee"
       ],
       "firstSeenAt": "2026-12-18T23:36:40.863Z",
       "salaryMin": 69500,
@@ -126581,7 +126652,7 @@
       "slugByLocale": {
         "it": "tecnico-a-automazionista-per-la-tecnologia-di-macchine-e-impianti-sta-personal-ag-willisau-luzern",
         "en": "automation-engineer-for-machinery-and-plant-engineering-sta-personal-ag-willisau-luzern",
-        "de": "automatiker-in-fur-maschinen-und-anlagentechnik-sta-personal-ag-willisau",
+        "de": "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-sta-ch",
         "fr": "automaticien-ne-en-genie-mecanique-et-industriel-sta-personal-ag-willisau-luzern"
       },
       "company": "STA Personal AG",
@@ -126626,7 +126697,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-sta-ch"
+          "automatiker-in-fur-maschinen-und-anlagentechnik-sta-personal-ag-willisau"
         ],
         "it": [
           "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-sta-ch",
@@ -126641,7 +126712,8 @@
       },
       "previousSlugs": [
         "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-sta-ch",
-        "automatiker-in-per-maschinen-e-anlagentechnik-sta-personal-ag-willisau"
+        "automatiker-in-per-maschinen-e-anlagentechnik-sta-personal-ag-willisau",
+        "automatiker-in-fur-maschinen-und-anlagentechnik-sta-personal-ag-willisau"
       ],
       "firstSeenAt": "2026-12-18T23:36:40.856Z",
       "salaryMin": 69500,
@@ -131418,7 +131490,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:38:25.283Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-d348a76ce431",
@@ -131508,7 +131581,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:38:25.282Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-b89c8e85ecf4",
@@ -131598,7 +131672,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:38:25.282Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-c8014f85cc1a",
@@ -132059,7 +132134,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:38:25.277Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z"
+      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-92618ba78b9c",
@@ -132149,7 +132225,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:38:25.277Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-83e458887a71",
@@ -132239,7 +132316,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:38:25.276Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-fece84576336",
@@ -132419,7 +132497,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:38:25.274Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-6a1f0b3834ae",
@@ -132861,7 +132940,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T21:38:25.270Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-24T07:40:02.668Z"
+      "translationHoldReleasedAt": "2026-10-24T07:40:02.668Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-b0cac414be13",
@@ -132951,7 +133031,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:38:25.269Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z"
+      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-81a88d49d937",
@@ -133041,7 +133122,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T21:38:25.268Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-c5b92fa454e4",
@@ -133221,7 +133303,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:38:25.265Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z"
+      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-926617cd939b",
@@ -133401,7 +133484,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:38:25.263Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z"
+      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-2f1606d6f45e",
@@ -134139,7 +134223,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T21:38:25.256Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-6f1f8d582daf",
@@ -134505,7 +134590,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:38:25.253Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-960a420a5b66",
@@ -134775,7 +134861,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:38:25.250Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z"
+      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-789bfbf97d7e",
@@ -134861,7 +134948,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:38:25.249Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-70e0784da0f8",
@@ -135041,7 +135129,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:38:25.247Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z"
+      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-2bcd90f4d71f",
@@ -135583,7 +135672,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:38:25.242Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z"
+      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-481d2d7e9569",
@@ -135670,7 +135760,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:38:25.241Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-28T10:01:46.317Z"
+      "translationHoldReleasedAt": "2026-11-28T10:01:46.317Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-48b4dcc07860",
@@ -136021,7 +136112,7 @@
       "slugByLocale": {
         "it": "costruttore-costruttrice-di-impianti-e-apparecchiature-per-sistemi-di-tubazioni-in-acciaio-inossidabile-sta-personal-ag",
         "en": "plant-and-equipment-engineer-for-stainless-steel-pipe-systems-sta-personal-ag-wil-sg-st-gallen",
-        "de": "anlagen-und-apparatebauer-in-fur-edelstahlrohrsysteme-sta-personal-ag-wil-sg",
+        "de": "anlagen-und-apparatebauer-in-fur-edelstahlrohrsysteme-wil-sg-st-gallen-sta-ch",
         "fr": "constructeur-constructrice-d-installations-et-d-appareils-pour-systemes-de-tuyauterie-en-acier-inoxydable-sta-personal"
       },
       "company": "STA Personal AG",
@@ -136066,7 +136157,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "anlagen-und-apparatebauer-in-fur-edelstahlrohrsysteme-wil-sg-st-gallen-sta-ch"
+          "anlagen-und-apparatebauer-in-fur-edelstahlrohrsysteme-sta-personal-ag-wil-sg"
         ],
         "it": [
           "anlagen-und-apparatebauer-in-fur-edelstahlrohrsysteme-wil-sg-st-gallen-sta-ch",
@@ -136293,7 +136384,7 @@
       "slugByLocale": {
         "it": "costruttore-trice-di-impianti-e-apparecchiature-per-macchine-piegatrici-cnc-sta-personal-ag-wil-sg",
         "en": "plant-and-apparatus-builder-for-cnc-bending-machines-sta-personal-ag-wil-sg",
-        "de": "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-sta-personal-ag-wil-sg",
+        "de": "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch",
         "fr": "constructeur-trice-d-appareils-industriels-pour-machines-de-pliage-cnc-sta-personal-ag-wil-sg"
       },
       "company": "STA Personal AG",
@@ -136338,14 +136429,15 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch"
+          "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-sta-personal-ag-wil-sg"
         ],
         "it": [
           "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch"
         ]
       },
       "previousSlugs": [
-        "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch"
+        "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch",
+        "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-sta-personal-ag-wil-sg"
       ],
       "firstSeenAt": "2026-10-10T10:02:03.720Z",
       "salaryMin": 57500,
@@ -136366,7 +136458,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:38:25.171Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z"
+      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-8fc45492d098",
@@ -136456,7 +136549,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:38:25.170Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-54fbc656cac7",
@@ -136546,7 +136640,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:38:25.170Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-d375cb54c581",
@@ -137887,7 +137982,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-13T21:38:25.162Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-0a73d01dbc1e",
@@ -137973,7 +138069,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:38:25.161Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T14:55:43.075Z"
+      "translationHoldReleasedAt": "2026-12-05T14:55:43.075Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-b8a4e2f9d17d",
@@ -138157,7 +138254,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:38:25.160Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-29T02:19:54.765Z"
+      "translationHoldReleasedAt": "2026-10-29T02:19:54.765Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-6f83d5031917",
@@ -138420,7 +138518,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:38:25.158Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z"
+      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-5a1a1f9a04fe",
@@ -139584,7 +139683,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:38:25.148Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z"
+      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-41dc321dfdb2",
@@ -140294,7 +140394,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:38:25.144Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-257de84a5ba3",
@@ -140380,7 +140481,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:38:25.144Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z"
+      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-ccf4cf3aa9c8",
@@ -140552,7 +140654,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:38:25.143Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-301daf8709a5",
@@ -140820,7 +140923,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:38:25.140Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-0f0ac2406565",
@@ -141181,7 +141285,7 @@
       "slugByLocale": {
         "it": "meccanico-a-di-produzione-produzione-cnc-per-torni-corti-sta-personal-ag-liestal-basel-landschaft",
         "en": "production-mechanic-cnc-production-for-short-lathes-sta-personal-ag-liestal-basel-landschaft",
-        "de": "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-sta-personal-ag-liestal",
+        "de": "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-liestal-basel-landschaft-sta",
         "fr": "mecanicien-mecanicienne-de-production-fabrication-cnc-pour-tours-courts-sta-personal-ag-liestal-basel-landschaft"
       },
       "company": "STA Personal AG",
@@ -141226,7 +141330,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-liestal-basel-landschaft-sta"
+          "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-sta-personal-ag-liestal"
         ],
         "it": [
           "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-liestal-basel-landschaft-sta",
@@ -141271,7 +141375,7 @@
       "slugByLocale": {
         "it": "polimeccanico-a-produzione-cnc-con-torni-corti-sta-personal-ag-liestal-basel-landschaft",
         "en": "polymechanic-cnc-production-with-short-bed-lathes-sta-personal-ag-liestal-basel-landschaft",
-        "de": "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-sta-personal-ag-liestal",
+        "de": "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-liestal-basel-landschaft-sta-ch",
         "fr": "polymecanicien-polymecanicienne-fabrication-cnc-avec-tours-courts-sta-personal-ag-liestal-basel-landschaft"
       },
       "company": "STA Personal AG",
@@ -141316,7 +141420,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-liestal-basel-landschaft-sta-ch"
+          "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-sta-personal-ag-liestal"
         ],
         "it": [
           "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-liestal-basel-landschaft-sta-ch",
@@ -141527,7 +141631,7 @@
       "slugByLocale": {
         "it": "fabbro-a-per-officina-e-costruzioni-in-acciaio-sta-personal-ag-zofingen-aargau",
         "en": "metalworker-for-workshop-and-steel-construction-sta-personal-ag-zofingen-aargau",
-        "de": "metallbauer-in-fur-werkstatt-und-stahlbau-sta-personal-ag-zofingen",
+        "de": "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-sta-ch",
         "fr": "constructeur-constructrice-metallique-pour-atelier-et-construction-metallique-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
@@ -141572,7 +141676,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-sta-ch"
+          "metallbauer-in-fur-werkstatt-und-stahlbau-sta-personal-ag-zofingen"
         ],
         "it": [
           "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-sta-ch",
@@ -141587,7 +141691,8 @@
       },
       "previousSlugs": [
         "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-sta-ch",
-        "metallbauer-in-per-werkstatt-e-stahlbau-sta-personal-ag-zofingen"
+        "metallbauer-in-per-werkstatt-e-stahlbau-sta-personal-ag-zofingen",
+        "metallbauer-in-fur-werkstatt-und-stahlbau-sta-personal-ag-zofingen"
       ],
       "firstSeenAt": "2026-12-18T23:36:40.664Z",
       "salaryMin": 62000,
@@ -143111,7 +143216,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:38:25.120Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z"
+      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-51dacc2761f6",
@@ -143459,7 +143565,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:38:25.116Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z"
+      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-f2d5eda10b3e",
@@ -144595,7 +144702,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:38:25.110Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-8d1e02187ec4",
@@ -145302,7 +145410,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:38:25.105Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z"
+      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-653cb3925f71",
@@ -145388,7 +145497,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:38:25.104Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
+      "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-96d05a1e9d77",
@@ -145650,7 +145760,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T21:38:25.103Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-072741c79775",
@@ -145658,7 +145769,7 @@
       "slugByLocale": {
         "it": "imbianchino-a-per-lavori-in-officina-sta-personal-ag-sursee-luzern",
         "en": "painter-for-workshop-work-sta-personal-ag-sursee-luzern",
-        "de": "maler-in-fur-werkstattarbeiten-sta-personal-ag-sursee",
+        "de": "maler-in-fur-werkstattarbeiten-sursee-luzern-sta-ch",
         "fr": "peintre-pour-travaux-d-atelier-sta-personal-ag-sursee-luzern"
       },
       "company": "STA Personal AG",
@@ -145703,7 +145814,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "maler-in-fur-werkstattarbeiten-sursee-luzern-sta-ch"
+          "maler-in-fur-werkstattarbeiten-sta-personal-ag-sursee"
         ],
         "it": [
           "maler-in-fur-werkstattarbeiten-sursee-luzern-sta-ch",
@@ -145826,7 +145937,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:38:25.102Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-572fee1dd365",
@@ -147381,7 +147493,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:38:25.091Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-751fa0264cb4",
@@ -147907,7 +148020,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:38:25.088Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-80edace0603b",
@@ -148886,7 +149000,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:38:25.082Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z"
+      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-6aa203153318",
@@ -149580,7 +149695,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:38:25.079Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-15T09:13:16.258Z"
+      "translationHoldReleasedAt": "2026-10-15T09:13:16.258Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-7999183a875a",
@@ -149666,7 +149782,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:38:25.078Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z"
+      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-b5fdee01e0d8",
@@ -150106,7 +150223,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:38:25.076Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-19be502885d9",
@@ -150196,7 +150314,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:38:25.075Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-1cc037e2e78a",
@@ -150464,7 +150583,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:38:25.073Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z"
+      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-f5988a2716df",
@@ -151961,7 +152081,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:38:25.061Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-5667984fef8b",
@@ -153033,7 +153154,8 @@
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:38:25.050Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-89d56fb1b94d",
@@ -153486,7 +153608,7 @@
       "slugByLocale": {
         "it": "installatore-trice-di-impianti-sanitari-per-nuove-costruzioni-e-ristrutturazioni-nella-regione-di-willisau-sta-personal",
         "en": "plumber-for-new-builds-and-renovations-in-the-willisau-area-sta-personal-ag-willisau-luzern",
-        "de": "sanitarinstallateur-in-fur-neu-und-umbauten-im-raum-willisau-sta-personal-ag-willisau",
+        "de": "sanitarinstallateur-in-fur-neu-und-umbauten-im-raum-willisau-willisau-luzern-sta-ch",
         "fr": "installateur-installatrice-sanitaire-pour-les-nouvelles-constructions-et-les-renovations-dans-la-region-de-willisau-sta"
       },
       "company": "STA Personal AG",
@@ -153531,7 +153653,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "sanitarinstallateur-in-fur-neu-und-umbauten-im-raum-willisau-willisau-luzern-sta-ch"
+          "sanitarinstallateur-in-fur-neu-und-umbauten-im-raum-willisau-sta-personal-ag-willisau"
         ],
         "it": [
           "sanitarinstallateur-in-fur-neu-und-umbauten-im-raum-willisau-willisau-luzern-sta-ch",
@@ -156934,7 +157056,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:38:26.290Z"
+      "crawlerMissAt": "2026-12-19T21:38:26.290Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-ffc4d4303209",
@@ -157032,7 +157155,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:38:26.290Z"
+      "crawlerMissAt": "2026-12-19T21:38:26.290Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-cb57f378a054",
@@ -157501,7 +157625,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-10-20T07:57:40.407Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:38:26.290Z"
+      "crawlerMissAt": "2026-12-19T21:38:26.290Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-2520711d0311",
@@ -157775,7 +157900,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-10-20T07:57:40.407Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:38:26.290Z"
+      "crawlerMissAt": "2026-12-19T21:38:26.290Z",
+      "needsRetranslation": true
     }
   ]
 }

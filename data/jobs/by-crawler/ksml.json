@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ksml",
-  "assembledAt": "2026-12-20T08:35:24.560Z",
+  "assembledAt": "2026-12-20T11:02:08.941Z",
   "runId": "50601262447",
   "jobs": [
     {
@@ -169,7 +169,8 @@
       },
       "previousSlugs": [
         "co-schulleiterinnen-co-schulleiter-60-100-schule-schliern-blindenmoos-52440"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "ksml-528e52cdb6f1",
@@ -1521,7 +1522,8 @@
       },
       "previousSlugs": [
         "lehrperson-primarstufe-im-schulhaus-thorigen-schule-bettenhausen-ochlenberg-thorigen-52407"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "ksml-6302dabbd5a5",
@@ -1605,7 +1607,8 @@
       },
       "previousSlugs": [
         "klassenassistenz-2l-1-5h-pro-woche-os-buchholz-thun-52405"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "ksml-2bb8777b0270",
@@ -3127,9 +3130,9 @@
     },
     {
       "id": "ksml-07a927704fc9",
-      "slug": "co-docente-di-classe-3-4-scuola-del-villaggio-eggiwil-4-nmg-2-matematica-2-musica-2-bg-kg-prim-und-realschule-52373",
+      "slug": "co-docente-di-classe-3-4-scuola-del-villaggio-eggiwil-4-nmg-2-matematica-2-musica-2-bg-kg-prim-und-realschule-eggiwil",
       "slugByLocale": {
-        "it": "co-docente-di-classe-3-4-scuola-del-villaggio-eggiwil-4-nmg-2-matematica-2-musica-2-bg-kg-prim-und-realschule-52373",
+        "it": "co-docente-di-classe-3-4-scuola-del-villaggio-eggiwil-4-nmg-2-matematica-2-musica-2-bg-kg-prim-und-realschule-eggiwil",
         "en": "co-class-teacher-for-3rd-4th-grade-dorf-school-building-eggiwil-4-nmg-2-math-2-music-2-visual-arts-kg-prim-und-52373",
         "de": "co-klassenlehrkraft-3-4-klasse-schulhaus-dorf-eggiwil-4-nmg-2-math-2-musik-2-bg-kg-prim-52373",
         "fr": "co-titulaire-de-classe-de-3e-4e-annee-ecole-du-village-eggiwil-4-sciences-de-la-nature-de-l-homme-et-de-la-societe-52373"
@@ -3196,7 +3199,8 @@
       "firstSeenAt": "2026-12-19T22:25:50.788Z",
       "previousSlugsByLocale": {
         "it": [
-          "co-klassenlehrkraft-3-4-klasse-schulhaus-dorf-eggiwil-4-nmg-2-math-2-musik-2-bg-kg-prim-52373"
+          "co-klassenlehrkraft-3-4-klasse-schulhaus-dorf-eggiwil-4-nmg-2-math-2-musik-2-bg-kg-prim-52373",
+          "co-docente-di-classe-3-4-scuola-del-villaggio-eggiwil-4-nmg-2-matematica-2-musica-2-bg-kg-prim-und-realschule-52373"
         ],
         "en": [
           "co-klassenlehrkraft-3-4-klasse-schulhaus-dorf-eggiwil-4-nmg-2-math-2-musik-2-bg-kg-prim-52373"
@@ -3206,7 +3210,8 @@
         ]
       },
       "previousSlugs": [
-        "co-klassenlehrkraft-3-4-klasse-schulhaus-dorf-eggiwil-4-nmg-2-math-2-musik-2-bg-kg-prim-52373"
+        "co-klassenlehrkraft-3-4-klasse-schulhaus-dorf-eggiwil-4-nmg-2-math-2-musik-2-bg-kg-prim-52373",
+        "co-docente-di-classe-3-4-scuola-del-villaggio-eggiwil-4-nmg-2-matematica-2-musica-2-bg-kg-prim-und-realschule-52373"
       ]
     },
     {
@@ -4215,7 +4220,8 @@
       },
       "previousSlugs": [
         "stellvertretung-zyklus-3-4-lektionen-deutsch-sek-08-02-bis-31-07-2027-oberstufe-52356"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "ksml-f2cfacd684d4",
@@ -4384,7 +4390,8 @@
       },
       "previousSlugs": [
         "stellvertretung-teilpensenlehrperson-basisstufe-11-lektionen-schule-meinisberg-meinisberg-52354"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "ksml-0fd6aefa154d",
@@ -5319,7 +5326,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-13T08:33:48.171Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:25:25.639Z"
+      "firstSeenAt": "2026-12-19T22:25:25.639Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-d828933bd9f9",
@@ -5403,7 +5411,8 @@
       },
       "previousSlugs": [
         "teilpensenlehrperson-4-klasse-7-11-lektionen-primarschule-thun-durrenast-thun-52330"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "ksml-96fd8cc848fb",
@@ -8276,7 +8285,8 @@
       },
       "previousSlugs": [
         "musik-lehrperson-5-6-kl-4l-primarschule-muhlefeld-biel-52263"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "ksml-d14f6413c67a",
@@ -8360,7 +8370,8 @@
       },
       "previousSlugs": [
         "fachlehrperson-4-6-klasse-22-lektionen-ab-16-marz-2027-ev-fruher-schule-schupfen-52258"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "ksml-181525e543fb",
@@ -8528,7 +8539,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T08:33:10.168Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:24:47.525Z"
+      "firstSeenAt": "2026-12-19T22:24:47.525Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-0af793a5b003",
@@ -8612,7 +8624,8 @@
       },
       "previousSlugs": [
         "22-27-lektionen-sprachen-zyklus-3-schule-kallnach-kallnach-52254"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "ksml-621870ac0466",
@@ -11580,9 +11593,9 @@
     },
     {
       "id": "ksml-31c019855d80",
-      "slug": "tirocinio-annuale-1-agosto-2027-31-luglio-2028-85-lun-ven-bvs-unteres-emmental-saz-burgdorf-burgdorf-oder-40913",
+      "slug": "tirocinio-annuale-1-agosto-2027-31-luglio-2028-85-lun-ven-bvs-unteres-emmental-saz-burgdorf-oder-uztenstorf",
       "slugByLocale": {
-        "it": "tirocinio-annuale-1-agosto-2027-31-luglio-2028-85-lun-ven-bvs-unteres-emmental-saz-burgdorf-burgdorf-oder-40913",
+        "it": "tirocinio-annuale-1-agosto-2027-31-luglio-2028-85-lun-ven-bvs-unteres-emmental-saz-burgdorf-oder-uztenstorf",
         "en": "year-long-internship-august-1-2027-july-31-2028-85-mon-fri-bvs-unteres-emmental-saz-burgdorf-burgdorf-oder-40913",
         "de": "jahrespraktikum-1-august-2027-31-juli-2028-85-mo-fr-bvs-unteres-emmental-saz-burgdorf-40913",
         "fr": "stage-annuel-du-1er-aout-2027-au-31-juillet-2028-85-lun-ven-bvs-unteres-emmental-saz-burgdorf-burgdorf-oder-40913"
@@ -11649,7 +11662,8 @@
       "firstSeenAt": "2026-12-19T22:24:10.473Z",
       "previousSlugsByLocale": {
         "it": [
-          "jahrespraktikum-1-august-2027-31-juli-2028-85-mo-fr-bvs-unteres-emmental-saz-burgdorf-40913"
+          "jahrespraktikum-1-august-2027-31-juli-2028-85-mo-fr-bvs-unteres-emmental-saz-burgdorf-40913",
+          "tirocinio-annuale-1-agosto-2027-31-luglio-2028-85-lun-ven-bvs-unteres-emmental-saz-burgdorf-burgdorf-oder-40913"
         ],
         "en": [
           "jahrespraktikum-1-august-2027-31-juli-2028-85-mo-fr-bvs-unteres-emmental-saz-burgdorf-40913"
@@ -11659,7 +11673,8 @@
         ]
       },
       "previousSlugs": [
-        "jahrespraktikum-1-august-2027-31-juli-2028-85-mo-fr-bvs-unteres-emmental-saz-burgdorf-40913"
+        "jahrespraktikum-1-august-2027-31-juli-2028-85-mo-fr-bvs-unteres-emmental-saz-burgdorf-40913",
+        "tirocinio-annuale-1-agosto-2027-31-luglio-2028-85-lun-ven-bvs-unteres-emmental-saz-burgdorf-burgdorf-oder-40913"
       ]
     },
     {
@@ -13603,7 +13618,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T08:32:10.173Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-7d9b447c49b8",
@@ -14118,7 +14134,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T08:32:03.020Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-835b771a40bd",
@@ -16500,7 +16517,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-03T08:31:35.443Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-0930ba7a2566",
@@ -16679,7 +16697,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T08:31:33.129Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-fcf72146ed23",
@@ -17031,7 +17050,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T08:31:28.819Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-c2ee5b63548e",
@@ -17212,7 +17232,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T08:31:26.814Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-fcd5819d0b78",
@@ -18547,7 +18568,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T08:31:09.826Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-9ef077cc22aa",
@@ -19296,7 +19318,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T08:31:00.688Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-d414dcb046ca",
@@ -19806,7 +19829,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T08:30:53.607Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-6ffcb0ce37a2",
@@ -19896,7 +19920,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T08:30:52.459Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-1e6d31518ff7",
@@ -20440,7 +20465,8 @@
       },
       "previousSlugs": [
         "4-lektionen-f-volksschule-ursenbach-ursenbach-39943"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "ksml-8d4ecd682cf6",
@@ -21196,7 +21222,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T08:30:37.461Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-810122af3bc9",
@@ -21745,7 +21772,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-31T08:30:31.632Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-ae9d77d798d5",
@@ -22985,7 +23013,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40832",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-752611b1e529",
@@ -23348,7 +23377,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40864",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-4d9636282c21",
@@ -24045,7 +24075,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40851",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-04be2c40e9ed",
@@ -24216,7 +24247,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40238",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-d34264cfff6a",
@@ -24384,7 +24416,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40573",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-7524c900f0db",
@@ -24645,7 +24678,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40861",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-7a9bd70a904c",
@@ -25086,7 +25120,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/39171",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-c200a9ae1323",
@@ -25869,7 +25904,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40526",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-c7a056ce0d37",
@@ -26037,7 +26073,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40843",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-334d6b6f3e70",
@@ -26124,7 +26161,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40818",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-2c20a6289010",
@@ -26211,7 +26249,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40849",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-aafa2e88d44b",
@@ -26404,7 +26443,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40556",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-5cdeb548b1d6",
@@ -26578,7 +26618,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40584",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-c2aeaa6a3603",
@@ -27364,7 +27405,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40654",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-143daaf9d78d",
@@ -30124,7 +30166,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40485",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-2b4a0ff50a73",
@@ -30468,7 +30511,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/38518",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-416116fca3cf",
@@ -30639,7 +30683,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40803",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-6abba6512584",
@@ -31277,7 +31322,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40682",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-96c14b4317fc",
@@ -31371,7 +31417,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40660",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-08ae2a3d8dcf",
@@ -32331,7 +32378,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40872",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-12fa55cfbe74",
@@ -32509,7 +32557,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40824",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-d39321e204fb",
@@ -33763,7 +33812,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40280",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-48eddb14e862",
@@ -35970,7 +36020,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40779",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-de17ab6a7b44",
@@ -36142,7 +36193,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40636",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-d3372ef5c337",
@@ -36574,7 +36626,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40749",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-c835846a8400",
@@ -36661,7 +36714,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40860",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-14caf05d5305",
@@ -37105,7 +37159,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40692",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-ac15d87377da",
@@ -37186,7 +37241,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/39999",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-567dade6e737",
@@ -37360,7 +37416,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40891",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-93026f458ece",
@@ -37447,7 +37504,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40850",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-b917fa290e64",
@@ -38228,7 +38286,8 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "sourceIdentity": "url:https://www.ksml.apps.be.ch/ksml?q=stellen/ad/40613",
-      "crawlerMissAt": "2026-12-19T22:26:27.824Z"
+      "crawlerMissAt": "2026-12-19T22:26:27.824Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-04cc48be4af8",

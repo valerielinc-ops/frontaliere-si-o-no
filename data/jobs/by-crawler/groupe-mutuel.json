@@ -1,6 +1,6 @@
 {
   "crawlerKey": "groupe-mutuel",
-  "assembledAt": "2026-12-19T21:08:26.275Z",
+  "assembledAt": "2026-12-20T10:55:13.473Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -522,7 +522,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:08:25.676Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "url": "https://groupemutuel.csod.com/ux/ats/careersite/4/home/requisition/4509?c=groupemutuel&lang=fr-FR",
@@ -870,9 +871,9 @@
         "de": "Hochschulrekrutierungspraktikum (m/w) – 6 Monate 100%",
         "fr": "Stage universitaire en recrutement (h/f) – 6 mois à 100%"
       },
-      "slug": "stage-di-reclutamento-universitario-m-f-6-mesi-100-groupe-mutuel-lausanne",
+      "slug": "stage-di-reclutamento-universitario-m-f-6-mesi-100-groupe-mutuel-martigny",
       "slugByLocale": {
-        "it": "stage-di-reclutamento-universitario-m-f-6-mesi-100-groupe-mutuel-lausanne",
+        "it": "stage-di-reclutamento-universitario-m-f-6-mesi-100-groupe-mutuel-martigny",
         "en": "university-recruitment-internship-m-f-6-months-100-groupe-mutuel-lausanne",
         "de": "hochschulrekrutierungspraktikum-m-w-6-monate-100-groupe-mutuel-lausanne",
         "fr": "stage-universitaire-en-recrutement-h-f-6-mois-a-100-groupe-mutuel"
@@ -894,11 +895,13 @@
       "jobReqId": "4501",
       "id": "groupe-mutuel-52a693e447cf",
       "previousSlugs": [
-        "stage-universitaire-en-recrutement-h-f-6-mois-a-100-groupe-mutuel"
+        "stage-universitaire-en-recrutement-h-f-6-mois-a-100-groupe-mutuel",
+        "stage-di-reclutamento-universitario-m-f-6-mesi-100-groupe-mutuel-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "stage-universitaire-en-recrutement-h-f-6-mois-a-100-groupe-mutuel"
+          "stage-universitaire-en-recrutement-h-f-6-mois-a-100-groupe-mutuel",
+          "stage-di-reclutamento-universitario-m-f-6-mesi-100-groupe-mutuel-lausanne"
         ],
         "en": [
           "stage-universitaire-en-recrutement-h-f-6-mois-a-100-groupe-mutuel"
@@ -996,7 +999,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:08:25.676Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "url": "https://groupemutuel.csod.com/ux/ats/careersite/4/home/requisition/4484?c=groupemutuel&lang=fr-FR",
@@ -1078,7 +1082,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:08:25.676Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "url": "https://groupemutuel.csod.com/ux/ats/careersite/4/home/requisition/4479?c=groupemutuel&lang=fr-FR",
@@ -1169,7 +1174,8 @@
       "streetAddress": "Martigny",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:08:25.676Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "url": "https://groupemutuel.csod.com/ux/ats/careersite/4/home/requisition/4474?c=groupemutuel&lang=fr-FR",
@@ -1752,7 +1758,8 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:08:25.676Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "url": "https://groupemutuel.csod.com/ux/ats/careersite/4/home/requisition/4382?c=groupemutuel&lang=fr-FR",
@@ -1914,7 +1921,8 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:08:25.676Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "url": "https://groupemutuel.csod.com/ux/ats/careersite/4/home/requisition/4389?c=groupemutuel&lang=fr-FR",

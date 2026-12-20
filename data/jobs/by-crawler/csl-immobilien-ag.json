@@ -1,13 +1,13 @@
 {
   "crawlerKey": "csl-immobilien-ag",
-  "assembledAt": "2026-12-19T21:57:32.866Z",
+  "assembledAt": "2026-12-20T10:48:04.620Z",
   "runId": "179771402329961900",
   "jobs": [
     {
       "id": "csl-immobilien-ag-321088b388a5",
-      "slug": "leiter-it-cdo-m-w-d-100-csl-immobilien-ag-zurich",
+      "slug": "responsabile-it-cdo-m-w-d-100-csl-immobilien-ag-zurich",
       "slugByLocale": {
-        "it": "leiter-it-cdo-m-w-d-100-csl-immobilien-ag-zurich",
+        "it": "responsabile-it-cdo-m-w-d-100-csl-immobilien-ag-zurich",
         "en": "leiter-it-cdo-m-w-d-100-zurich-zh-csl-immobilien-ag-ch",
         "de": "leiter-it-cdo-m-w-d-100-zurich-zh-csl-immobilien-ag-ch",
         "fr": "responsable-informatique-et-cdo-h-f-d-100-csl-immobilien-ag-zurich-zh"
@@ -55,11 +55,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "leiter-it-cdo-m-w-d-100-zurich-zh-csl-immobilien-ag-ch"
+        "leiter-it-cdo-m-w-d-100-zurich-zh-csl-immobilien-ag-ch",
+        "leiter-it-cdo-m-w-d-100-csl-immobilien-ag-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "leiter-it-cdo-m-w-d-100-zurich-zh-csl-immobilien-ag-ch"
+          "leiter-it-cdo-m-w-d-100-zurich-zh-csl-immobilien-ag-ch",
+          "leiter-it-cdo-m-w-d-100-csl-immobilien-ag-zurich"
         ],
         "fr": [
           "leiter-it-cdo-m-w-d-100-zurich-zh-csl-immobilien-ag-ch"

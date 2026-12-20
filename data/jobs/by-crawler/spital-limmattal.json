@@ -1,6 +1,6 @@
 {
   "crawlerKey": "spital-limmattal",
-  "assembledAt": "2026-12-19T22:21:53.298Z",
+  "assembledAt": "2026-12-20T11:15:38.001Z",
   "runId": "179771402329961900",
   "jobs": [
     {
@@ -174,7 +174,8 @@
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T22:21:33.489Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-limmattal-2107aad9f7fb",
@@ -708,7 +709,8 @@
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:21:30.436Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-limmattal-fe379152aa8c",
@@ -2479,7 +2481,8 @@
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:21:23.397Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-limmattal-1db8fd1566ca",
@@ -3184,7 +3187,8 @@
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:21:19.140Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-limmattal-f0b547bb6e64",
@@ -3663,7 +3667,8 @@
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:21:17.758Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-limmattal-8ef5818d464e",
@@ -3777,7 +3782,7 @@
       "slugByLocale": {
         "it": "medico-senior-ematologia-medico-senior-60-spital-limmattal-schlieren",
         "en": "senior-physician-senior-physician-hematology-60-spital-limmattal-schlieren",
-        "de": "oberarztin-oberarzt-hamatologie-60-spital-limmattal-schlieren",
+        "de": "oberarztin-oberarzt-hamatologie-60-spital-limmattal-ch",
         "fr": "medecin-superieur-hematologie-du-medecin-superieur-60-spital-limmattal-schlieren"
       },
       "company": "Spital Limmattal",
@@ -3825,7 +3830,8 @@
       "pensumMax": 60,
       "pensum": "60%",
       "previousSlugs": [
-        "oberarztin-oberarzt-hamatologie-60-spital-limmattal-ch"
+        "oberarztin-oberarzt-hamatologie-60-spital-limmattal-ch",
+        "oberarztin-oberarzt-hamatologie-60-spital-limmattal-schlieren"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3835,7 +3841,7 @@
           "oberarztin-oberarzt-hamatologie-60-spital-limmattal-ch"
         ],
         "de": [
-          "oberarztin-oberarzt-hamatologie-60-spital-limmattal-ch"
+          "oberarztin-oberarzt-hamatologie-60-spital-limmattal-schlieren"
         ],
         "fr": [
           "oberarztin-oberarzt-hamatologie-60-spital-limmattal-ch"
@@ -3858,7 +3864,8 @@
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:21:17.065Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-limmattal-315da7e54413",
@@ -4333,7 +4340,8 @@
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:21:15.289Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-limmattal-4790b81daa15",
@@ -4439,7 +4447,8 @@
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:21:14.937Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-limmattal-314319298817",
@@ -4815,7 +4824,8 @@
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:21:13.502Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-limmattal-e3f5ba9caf14",
