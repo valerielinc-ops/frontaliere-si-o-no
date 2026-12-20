@@ -42,6 +42,7 @@ import {
   GLOSSARIO_DEFINITIONS_MONITOR_CLOSE_TITLE_RE,
   HYDRATED_ARTICLE_PARITY_MONITOR_CLOSE_TITLE_RE,
   LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE,
+  LOOP_L4_ALERT_RETURN_MONITOR_CLOSE_TITLE_RE,
   MONITOR_OWNED_CLOSE_TITLE_RE,
   PORTAL_STOP_MONITOR_CLOSE_TITLE_RE,
   PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE,
@@ -55,6 +56,7 @@ import {
   closingRefFor,
 } from '../scripts/lib/pr-body-generator-contract.mjs';
 import { CAR_TRANSFER_GROWTH_CTR_ISSUE_IDENTITY } from '../scripts/lib/seo-ctr-page-acceptance-identity.mjs';
+import { LOOP_ISSUE_BINDINGS } from '../scripts/lib/loop-fleet-issue.mjs';
 import { CORPUS_RUNNER_LABEL } from '../scripts/lib/classify-issue.mjs';
 import { ISSUE_FAMILY_LABEL as REVENUE_SIGNAL_ISSUE_FAMILY_LABEL, ISSUE_TITLE as REVENUE_SIGNAL_ISSUE_TITLE } from '../scripts/lib/revenue-signals.mjs';
 import { ISSUE_FAMILY_LABEL as TRACKING_HEALTH_ISSUE_FAMILY_LABEL, ISSUE_TITLE as TRACKING_HEALTH_ISSUE_TITLE } from '../scripts/lib/tracking-health.mjs';
@@ -162,6 +164,22 @@ function closerTitleRegexSource(run: string): string | null {
 
 describe('closingRefFor sulle issue di un monitor', () => {
   const crawlerHealth = [{ name: 'crawler-health' }];
+
+  it('usa Addresses per L4 finché il loop non chiude dopo tre outcome schedule misurati', async () => {
+    const title = LOOP_ISSUE_BINDINGS.L4.loopTitles[0];
+    expect(LOOP_L4_ALERT_RETURN_MONITOR_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(closingRefFor({ number: 21001, title, body: '', labels: [] })).toMatchObject({
+      line: 'Addresses #21001',
+      keyword: 'Addresses',
+      aggregate: false,
+    });
+    expect(closingRefFor({ number: 21001, title: `${title} (duplicate)`, body: '', labels: [] })?.keyword).toBe('Closes');
+
+    const loopScript = await fs.readFile(path.join(REPO, 'scripts/ci/loop-l4-alert-return.mjs'), 'utf8');
+    expect(loopScript).toContain('const LOOP_ISSUE = LOOP_ISSUE_BINDINGS.L4;');
+    expect(loopScript).toContain('resolveIssueImpl({ loopId: LOOP_ID, loopTitles: [ISSUE_TITLE]');
+  });
 
   it('usa Addresses per le issue per-file del monitor live-data, solo sul titolo/path esatto', async () => {
     const file = 'tests/crawler-regression-quality-guards.test.ts';

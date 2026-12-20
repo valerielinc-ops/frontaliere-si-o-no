@@ -197,6 +197,92 @@ describe('email cascade provider ack contract', () => {
     expect(mailjetSends).toBe(0);
   });
 
+  it.each(['consent-denied', 'consent-unknown'])('records a definite provider rejection when the $0 fallback gate stops the cascade', async (stopReason) => {
+    Object.assign(process.env, {
+      MAILGUN_API_KEY: 'key',
+      MAILGUN_DOMAIN: 'example.com',
+      MAILJET_API_KEY: 'key',
+      MAILJET_SECRET_KEY: 'secret',
+    });
+    const providerRequests: string[] = [];
+    const preflightProviders: string[] = [];
+    globalThis.fetch = async (url, options) => {
+      const target = String(url);
+      if (options?.method === 'POST' && target.includes('mailgun.net')) {
+        providerRequests.push('mailgun');
+        return new Response('explicit provider rejection', { status: 400 });
+      }
+      if (options?.method === 'POST' && target.includes('api.mailjet.com')) {
+        providerRequests.push('mailjet');
+        return response({ Messages: [{ Status: 'success', To: [{ MessageUUID: 'unexpected-mailjet-ack' }] }] });
+      }
+      return response({ stats: [], Data: [] });
+    };
+
+    const result = await sendEmailCascade([{
+      payload,
+      recipient: { email: 'recipient@example.com' },
+      meta: {},
+    }], {
+      forceProvider: ['mailgun', 'mailjet'],
+      delayMs: 0,
+      quiet: true,
+      beforeProviderAttempt: async (_item, provider) => {
+        preflightProviders.push(provider);
+        return provider === 'mailgun' ? true : { allowed: false, reason: stopReason };
+      },
+    });
+
+    expect(preflightProviders).toEqual(['mailgun', 'mailjet']);
+    expect(providerRequests).toEqual(['mailgun']);
+    expect(result.skipped).toHaveLength(1);
+    expect(result.skipped[0]).toMatchObject({
+      skipReason: stopReason,
+      definiteProviderRejection: { outcome: 'definite-rejection', provider: 'mailgun' },
+    });
+    expect(result.sent).toEqual([]);
+    expect(result.failed).toEqual([]);
+  });
+
+  it('keeps a transport-ambiguous provider outcome out of the definite rejection proof', async () => {
+    Object.assign(process.env, {
+      MAILGUN_API_KEY: 'key',
+      MAILGUN_DOMAIN: 'example.com',
+      MAILJET_API_KEY: 'key',
+      MAILJET_SECRET_KEY: 'secret',
+    });
+    const providerRequests: string[] = [];
+    const preflightProviders: string[] = [];
+    globalThis.fetch = async (url, options) => {
+      const target = String(url);
+      if (options?.method === 'POST' && target.includes('mailgun.net')) {
+        providerRequests.push('mailgun');
+        throw new Error('socket closed before response');
+      }
+      if (options?.method === 'POST' && target.includes('api.mailjet.com')) providerRequests.push('mailjet');
+      return response({ stats: [], Data: [] });
+    };
+
+    const result = await sendEmailCascade([{
+      payload,
+      recipient: { email: 'recipient@example.com' },
+      meta: {},
+    }], {
+      forceProvider: ['mailgun', 'mailjet'],
+      delayMs: 0,
+      quiet: true,
+      beforeProviderAttempt: async (_item, provider) => {
+        preflightProviders.push(provider);
+        return true;
+      },
+    });
+
+    expect(preflightProviders).toEqual(['mailgun']);
+    expect(providerRequests).toEqual(['mailgun']);
+    expect(result.skipped).toBeUndefined();
+    expect(result.failed[0]).toMatchObject({ ambiguousDelivery: true, provider: 'mailgun' });
+  });
+
   it('E-NEG-13-2xx-without-id-not-accepted', async () => {
     Object.assign(process.env, {
       MAILGUN_API_KEY: 'key',
