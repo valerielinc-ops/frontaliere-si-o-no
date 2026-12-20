@@ -15,7 +15,7 @@ import { TITLE_MAX_CHARS } from '../build-plugins/shared/titleSuffix';
 import { releaseJobsJson } from '../build-plugins/shared/loadJobsJson';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import { setJobSitemapAllowlist } from '../build-plugins/shared/buildSignals';
-import { normalizeListingIdentity } from '../services/jobBoardInventory';
+import { isListingInventoryJob, normalizeListingIdentity } from '../services/jobBoardInventory';
 import { BASE_URL } from '../build-plugins/constants';
 import { countStaticAdSlots, countVisibleHtmlChars } from '../scripts/adsense-prereview-thresholds.mjs';
 import {
@@ -849,8 +849,8 @@ describe('employerProfilePagesPlugin', () => {
     expect(jobs.some((candidate) => candidate.id === 'acme-14')).toBe(true);
     const allowlist = new Set<string>();
     for (const rawJob of jobs) {
-      if (rawJob.id === 'acme-14') continue;
-      const normalized = normalizeListingIdentity(rawJob as any);
+      if (rawJob.id === 'acme-14' || !isListingInventoryJob(rawJob)) continue;
+      const normalized = normalizeListingIdentity(rawJob);
       for (const locale of ['it', 'en', 'de', 'fr'] as const) {
         allowlist.add(`${BASE_URL}${buildCanonicalJobDetailPath(locale, normalized, normalized.slug)}`);
       }
@@ -881,10 +881,12 @@ describe('employerProfilePagesPlugin', () => {
 
   it('keeps an English profile aligned when the active-detail allowlist has English routes only', async () => {
     const jobs = JSON.parse(fs.readFileSync(path.join(root, 'data', 'jobs.json'), 'utf-8')) as Array<Record<string, unknown>>;
-    const englishOnlyRows = jobs.filter((candidate) => String(candidate.id ?? '').startsWith('english-only-'));
+    const englishOnlyRows = jobs
+      .filter(isListingInventoryJob)
+      .filter((candidate) => String(candidate.id ?? '').startsWith('english-only-'));
     expect(englishOnlyRows).toHaveLength(3);
     const allowlist = new Set(englishOnlyRows.map((rawJob) => {
-      const normalized = normalizeListingIdentity(rawJob as any);
+      const normalized = normalizeListingIdentity(rawJob);
       return `${BASE_URL}${buildCanonicalJobDetailPath('en', normalized, normalized.slug)}`;
     }));
 

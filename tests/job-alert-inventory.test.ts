@@ -43,6 +43,12 @@ const NOW = Date.parse('2026-11-10T05:00:00Z');
 const MATCH_WINDOW_MS = DAY;
 const iso = (offsetMs: number) => new Date(NOW + offsetMs).toISOString();
 
+function jobSlug(value: unknown): string | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value) || !('slug' in value)) return null;
+  const slug = value.slug;
+  return typeof slug === 'string' ? slug : null;
+}
+
 function row(i: number, overrides: Record<string, unknown> = {}) {
   const long = (lang: string) => `Descrizione ${lang} ${i}. Cerchiamo infermiere e cuoco. ${'Testo lungo. '.repeat(40)}`;
   return {
@@ -216,7 +222,7 @@ describe('inventario snello contro la vecchia loadJobs()', () => {
       lean: false,
     });
 
-    expect(loaded.inventory.map((job: any) => job.slug)).toEqual(['current-job-alert-route']);
+    expect(loaded.inventory.map(jobSlug)).toEqual(['current-job-alert-route']);
     expect(loaded.locationIndex.has('expired-job-alert-route')).toBe(true);
     const selected = createJobAlertCandidateSelector(loaded.inventory, { nowMs: NOW })({
       recipientLastSentAt: new Date(NOW - DAY),
@@ -239,7 +245,7 @@ describe('inventario snello contro la vecchia loadJobs()', () => {
       allowDiscovery: false,
     });
 
-    expect(plan.matched.map((job: any) => job.slug)).toEqual(['current-job-alert-route']);
+    expect(plan.matched.map(jobSlug)).toEqual(['current-job-alert-route']);
   });
 });
 
