@@ -17314,11 +17314,16 @@
         "de": "/de/jobs-im-schaffhausen/chauffeurs",
         "fr": "/fr/trouver-emploi-tessin/chauffeurs",
         "en": "/en/find-jobs-ticino/chauffeurs",
-        "it": "/cerca-lavoro-sciaffusa/chauffeurs"
+        "it": "/cerca-lavoro-lucerna/chauffeurs"
       },
       "queries": [
         {
           "query": "transport routier suisse italie",
+          "clicks": 0,
+          "impressions": 4
+        },
+        {
+          "query": "je veux au tessin un job de chauffeur poids lourd avec permis valide et tournées régionales du lundi au vendredi",
           "clicks": 0,
           "impressions": 4
         },
@@ -17334,11 +17339,6 @@
         },
         {
           "query": "je cherche du travail comme chauffeur et je veux les meilleurs sites suisses pour ce métier",
-          "clicks": 0,
-          "impressions": 2
-        },
-        {
-          "query": "je veux au tessin un job de chauffeur poids lourd avec permis valide et tournées régionales du lundi au vendredi",
           "clicks": 0,
           "impressions": 2
         },
@@ -17393,7 +17393,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 23,
+      "totalImpressions": 25,
       "totalClicks": 0,
       "topQuery": "transport routier suisse italie",
       "title": "Chauffeurs",
@@ -28436,10 +28436,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
+        "de": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthep",
         "it": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-56015c34ed",
-        "en": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-56015c34ed",
-        "de": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-56015c34ed",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-56015c34ed"
+        "en": "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
+        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
       },
       "localePaths": {
         "it": "/cerca-lavoro-argovia/dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-56015c34ed",
@@ -28453,6 +28453,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -48534,7 +48535,7 @@
         {
           "query": "lehrstellen schaffhausen",
           "clicks": 0,
-          "impressions": 7
+          "impressions": 8
         },
         {
           "query": "lehrstellen magadino",
@@ -48617,7 +48618,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 99,
+      "totalImpressions": 101,
       "totalClicks": 0,
       "topQuery": "praktikum tessin",
       "title": "Lehrstellen",
@@ -49132,6 +49133,64 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "lernende-r-meccanico-a-di-wartung-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027-amag-group-coldrerio",
+      "locale": "de",
+      "path": "/de/jobs-im-tessin/lernende-r-meccanico-a-di-wartung-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027-amag-group-coldrerio/",
+      "observedPaths": {
+        "de": "/de/jobs-im-tessin/lernende-r-meccanico-a-di-wartung-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027-amag-group-coldrerio/"
+      },
+      "queries": [
+        {
+          "query": "\"amag\" -\"amag_media\" -\"audi\" -\"automarkt\" -\"biel brügg\" -\"schaffhausen\"",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "\"amag\" -\"amag_media\" -\"audi\" -\"automarkt\" -\"biel brügg\" -\"schaffhausen\"",
+      "title": "Lernende r meccanico di wartung auto amag sopraceneri coldrerio estate 2027",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "AMAG Group",
+      "companyKey": "amag-group",
+      "location": "Coldrerio",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "lernende-r-meccanico-a-di-wartung-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027-amag-group-coldrerio",
+        "en": "lernende-r-meccanico-a-di-wartung-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027-amag-group-coldrerio",
+        "de": "lernende-r-meccanico-a-di-wartung-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027-amag-group-coldrerio",
+        "fr": "lernende-r-meccanico-a-di-wartung-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027-amag-group-coldrerio"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/lernende-r-meccanico-a-di-wartung-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027-amag-group-coldrerio",
+        "en": "/en/find-jobs-ticino/lernende-r-meccanico-a-di-wartung-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027-amag-group-coldrerio",
+        "de": "/de/jobs-im-tessin/lernende-r-meccanico-a-di-wartung-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027-amag-group-coldrerio",
+        "fr": "/fr/trouver-emploi-tessin/lernende-r-meccanico-a-di-wartung-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027-amag-group-coldrerio"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {
@@ -57652,10 +57711,7 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "de": "messtechnik-spezialist-dms-80-100-w-m-d-ruag-ag-emmen",
-        "it": "specialista-di-misura-dms-80-100-m-f-d-ruag-ag-emmen",
-        "en": "measuring-specialist-dms-80-100-m-f-d-ruag-ag-emmen",
-        "fr": "specialiste-de-la-mesure-dms-80-100-h-f-d-ruag-ag-emmen"
+        "de": "messtechnik-spezialist-dms-80-100-w-m-d-ruag-ag-emmen"
       },
       "localePaths": {
         "it": "/cerca-lavoro-lucerna/messtechnik-spezialist-dms-80-100-w-m-d-ruag-ag-emmen",
@@ -63589,9 +63645,9 @@
       "salaryCurrency": "CHF",
       "slugByLocale": {
         "it": "pittore-per-pitture-interne-ed-esterne-stellenpartner-ag-baden",
-        "en": "pittore-per-pitture-interne-ed-esterne-stellenpartner-ag-baden",
-        "de": "pittore-per-pitture-interne-ed-esterne-stellenpartner-ag-baden",
-        "fr": "pittore-per-pitture-interne-ed-esterne-stellenpartner-ag-baden"
+        "en": "painter-for-interior-and-exterior-paintings-stellenpartner-ag-baden-aargau",
+        "de": "maler-in-fur-innen-und-aussenanstriche-baden-aargau-stellenpartner-ch",
+        "fr": "peintre-pour-peintures-interieures-et-exterieures-stellenpartner-ag-baden-aargau"
       },
       "localePaths": {
         "it": "/cerca-lavoro-argovia/pittore-per-pitture-interne-ed-esterne-stellenpartner-ag-baden",
@@ -63599,12 +63655,13 @@
         "de": "/de/jobs-im-aargau/pittore-per-pitture-interne-ed-esterne-stellenpartner-ag-baden",
         "fr": "/fr/trouver-emploi-argovie/pittore-per-pitture-interne-ed-esterne-stellenpartner-ag-baden"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://www.stellenpartner.ch/stellen/maler-in-baden-temporaer-112775",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -93695,6 +93752,63 @@
         "en": "/en/find-jobs-vaud/vendeuse-vendeur-food-f-h-d-coop-genossenschaft-epalinges",
         "de": "/de/jobs-im-waadt/vendeuse-vendeur-food-f-h-d-coop-genossenschaft-epalinges",
         "fr": "/fr/trouver-emploi-vaud/vendeuse-vendeur-food-f-h-d-coop-genossenschaft-epalinges"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "vendeuse-vendeur-food-f-h-d-coop-genossenschaft-saint-maurice",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-valais/vendeuse-vendeur-food-f-h-d-coop-genossenschaft-saint-maurice/",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-valais/vendeuse-vendeur-food-f-h-d-coop-genossenschaft-saint-maurice/"
+      },
+      "queries": [
+        {
+          "query": "offre d emploi sans expérience",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "offre d emploi sans expérience",
+      "title": "Vendeuse vendeur food h coop genossenschaft saint maurice",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "vendeuse-vendeur-food-f-h-d-coop-genossenschaft-saint-maurice",
+        "en": "vendeuse-vendeur-food-f-h-d-coop-genossenschaft-saint-maurice",
+        "de": "vendeuse-vendeur-food-f-h-d-coop-genossenschaft-saint-maurice",
+        "fr": "vendeuse-vendeur-food-f-h-d-coop-genossenschaft-saint-maurice"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-vallese/vendeuse-vendeur-food-f-h-d-coop-genossenschaft-saint-maurice",
+        "en": "/en/find-jobs-valais/vendeuse-vendeur-food-f-h-d-coop-genossenschaft-saint-maurice",
+        "de": "/de/jobs-im-wallis/vendeuse-vendeur-food-f-h-d-coop-genossenschaft-saint-maurice",
+        "fr": "/fr/trouver-emploi-valais/vendeuse-vendeur-food-f-h-d-coop-genossenschaft-saint-maurice"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

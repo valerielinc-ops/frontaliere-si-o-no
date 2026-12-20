@@ -30756,9 +30756,9 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "electricien-ne-de-montage-pour-interventions-de-service-stellenpartner-ag-dietikon",
-        "en": "electricien-ne-de-montage-pour-interventions-de-service-stellenpartner-ag-dietikon",
-        "de": "electricien-ne-de-montage-pour-interventions-de-service-stellenpartner-ag-dietikon",
+        "it": "elettricista-di-montaggio-per-interventi-di-assistenza-stellenpartner-ag-dietikon",
+        "en": "assembly-electrician-for-service-assignments-stellenpartner-ag-dietikon",
+        "de": "montage-elektriker-in-fur-serviceeinsatze-dietikon-zurich-stellenpartner-ch",
         "fr": "electricien-ne-de-montage-pour-interventions-de-service-stellenpartner-ag-dietikon"
       },
       "localePaths": {
@@ -30767,12 +30767,13 @@
         "de": "/de/jobs-im-zurich/electricien-ne-de-montage-pour-interventions-de-service-stellenpartner-ag-dietikon",
         "fr": "/fr/trouver-emploi-zurich/electricien-ne-de-montage-pour-interventions-de-service-stellenpartner-ag-dietikon"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://www.stellenpartner.ch/stellen/montage-elektriker-in-dietikon-temporaer-113715",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs"
       ]
     },
@@ -86037,7 +86038,7 @@
         {
           "query": "sviluppo software lugano",
           "clicks": 0,
-          "impressions": 47
+          "impressions": 51
         },
         {
           "query": "sviluppatore ugello",
@@ -86045,12 +86046,12 @@
           "impressions": 45
         },
         {
-          "query": "software house canton ticino",
+          "query": "sviluppo software ticino",
           "clicks": 0,
-          "impressions": 38
+          "impressions": 40
         },
         {
-          "query": "sviluppo software ticino",
+          "query": "software house canton ticino",
           "clicks": 0,
           "impressions": 38
         },
@@ -86067,12 +86068,17 @@
         {
           "query": "sviluppatore software",
           "clicks": 0,
-          "impressions": 13
+          "impressions": 14
         },
         {
           "query": "software developer ticino",
           "clicks": 1,
           "impressions": 10
+        },
+        {
+          "query": "sviluppatore di software",
+          "clicks": 0,
+          "impressions": 9
         },
         {
           "query": "trova un consulente software in ticino",
@@ -86086,11 +86092,6 @@
         },
         {
           "query": "\"das\" \"assicurazione\" -\"5g\" -\"d.a.s.p.o.\" -\"f1\" -\"accise\" -\"casinò\" -\"e-das\" -\"fibra ottica\" -\"für\" -\"idrotecnica\" -\"monitoraggio sismico\" -\"nas\" -site:reddit.com -site:twitter.com -site:x.com -site:wykop.pl -site:tripadvisor.com -site:youtube.com -site:yelp.com -site:booking.com -site:facebook.com -site:instagram.com -site:tiktok.com",
-          "clicks": 0,
-          "impressions": 8
-        },
-        {
-          "query": "sviluppatore di software",
           "clicks": 0,
           "impressions": 8
         },
@@ -86125,7 +86126,7 @@
           "impressions": 4
         }
       ],
-      "totalImpressions": 542,
+      "totalImpressions": 551,
       "totalClicks": 3,
       "topQuery": "software house ticino",
       "title": "Sviluppatori",
@@ -90970,9 +90971,9 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "un-e-assistant-e-social-e-en-100-cdd-evam-lausanne",
-        "en": "un-e-assistant-e-social-e-en-100-cdd-evam-lausanne",
-        "de": "un-e-assistant-e-social-e-en-100-cdd-evam-lausanne",
+        "it": "un-assistente-sociale-al-100-cdd-evam-lausanne",
+        "en": "a-social-assistant-in-100-cdd-evam-lausanne",
+        "de": "un-assistent-e-social-e-en-cdd-a-100-evam-lausanne",
         "fr": "un-e-assistant-e-social-e-en-100-cdd-evam-lausanne"
       },
       "localePaths": {
@@ -90987,6 +90988,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]

@@ -78170,10 +78170,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
+        "en": "senior-qa-specialist-process-validation-80-100-f-m-d-lonza-ch",
         "it": "senior-qa-specialista-process-validation-80-100-f-m-d-lonza-visp",
-        "en": "senior-qa-specialista-process-validation-80-100-f-m-d-lonza-visp",
-        "de": "senior-qa-specialista-process-validation-80-100-f-m-d-lonza-visp",
-        "fr": "senior-qa-specialista-process-validation-80-100-f-m-d-lonza-visp"
+        "de": "senior-qa-spezialist-process-validation-80-100-f-m-d-lonza-visp",
+        "fr": "senior-qa-specialiste-process-validation-80-100-f-m-d-lonza-visp"
       },
       "localePaths": {
         "it": "/cerca-lavoro-argovia/senior-qa-specialista-process-validation-80-100-f-m-d-lonza-visp",
@@ -78187,6 +78187,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -88492,9 +88493,9 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "teamleiter-it-produktionssysteme-80-100-m-w-d-yellowshark-ag-wetzikon-zh",
-        "en": "teamleiter-it-produktionssysteme-80-100-m-w-d-yellowshark-ag-wetzikon-zh",
-        "de": "teamleiter-it-produktionssysteme-80-100-m-w-d-yellowshark-ag-wetzikon-zh",
+        "it": "responsabile-del-team-it-dei-sistemi-di-produzione-80-100-m-f-yellowshark-ag-wetzikon-zh-zh",
+        "en": "team-leader-it-production-systems-80-100-m-f-yellowshark-ag-wetzikon-zh-zh",
+        "de": "teamleiter-it-produktionssysteme-80-100-m-w-wetzikon-zh-zh-yellowshark-ch",
         "fr": "teamleiter-it-produktionssysteme-80-100-m-w-d-yellowshark-ag-wetzikon-zh"
       },
       "localePaths": {
@@ -88503,12 +88504,13 @@
         "de": "/de/jobs-im-zurich/teamleiter-it-produktionssysteme-80-100-m-w-d-yellowshark-ag-wetzikon-zh",
         "fr": "/fr/trouver-emploi-zurich/teamleiter-it-produktionssysteme-80-100-m-w-d-yellowshark-ag-wetzikon-zh"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://jobs.yellowshark.com/job/sa069505",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
