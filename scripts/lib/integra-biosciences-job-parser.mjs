@@ -272,8 +272,13 @@ async function readSourceHtml(fetchPage, label) {
  * ```
  */
 export function parseListingTable(html = '') {
+  return parseListingTableSnapshot(html).jobs;
+}
+
+function parseListingTableSnapshot(html = '') {
   const jobs = [];
-  if (!html || html.length < 100) return jobs;
+  let unclassifiedRows = 0;
+  if (!html || html.length < 100) return { jobs, unclassifiedRows };
 
   // Match each table row in the tbody
   const rowRegex = /<tr>\s*([\s\S]*?)<\/tr>/g;
@@ -284,17 +289,24 @@ export function parseListingTable(html = '') {
 
     // Skip header rows (contain <th>)
     if (row.includes('<th')) continue;
+    if (!/<td\b/i.test(row)) continue;
 
     // Extract title and link from the title cell
     const titleCellMatch = row.match(
       /<td[^>]*views-field-title[^>]*>\s*<a\s+href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/
     );
-    if (!titleCellMatch) continue;
+    if (!titleCellMatch) {
+      unclassifiedRows += 1;
+      continue;
+    }
 
     let detailPath = titleCellMatch[1];
     const title = normalizeSpace(stripHtml(titleCellMatch[2]));
 
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) {
+      unclassifiedRows += 1;
+      continue;
+    }
 
     // Normalize the detail URL (remove Wayback Machine prefix if present)
     detailPath = detailPath.replace(/^\/web\/\d+\//, '');
@@ -322,7 +334,7 @@ export function parseListingTable(html = '') {
     });
   }
 
-  return jobs;
+  return { jobs, unclassifiedRows };
 }
 
 /**
@@ -376,10 +388,30 @@ export function parseJobsAllData(html = '') {
   return cards;
 }
 
-/** Country column values the crawler keeps (blank = not stated, kept). */
-function isSwissCountry(country = '') {
+/** Country values are source-owned fields; blank is unknown, not Swiss. */
+function classifyListingCountry(country = '') {
   const value = normalize(country);
-  return !value || value === 'switzerland' || value === 'ch';
+  if (!value) return 'unknown';
+  if (value === 'switzerland' || value === 'ch') return 'swiss';
+  // The current global board has source-verified US rows. Other nonempty
+  // strings are not enough to prove that a malformed country cell is foreign.
+  if (value === 'united states' || value === 'us') return 'foreign';
+  return 'unknown';
+}
+
+function listingSnapshotFailure(message, discoveredCount = 0, cause) {
+  const error = cause ? new Error(message, { cause }) : new Error(message);
+  error.specListingFailure = true;
+  if (Number.isInteger(discoveredCount)) error.specDiscoveredCount = discoveredCount;
+  return error;
+}
+
+function detailSnapshotFailure(candidates, rejected = 1, cause) {
+  const message = `INTEGRA detail snapshot incomplete: ${rejected} of ${candidates} Swiss listing(s) could not be fully read and parsed.`;
+  const error = cause ? new Error(message, { cause }) : new Error(message);
+  error.specDetailDrop = { candidates, gone: 0, rejected };
+  error.specDiscoveredCount = candidates;
+  return error;
 }
 
 /* ── HTML Parsing — Detail Page ───────────────────────────── */
@@ -533,11 +565,21 @@ export async function fetchAllIntegraBiosciencesJobs({
   const fetchDirect = createDirectHtmlFetcher();
   const readListing = fetchListing ?? (() => fetchDirect(CAREER_URL));
   const readDetail = fetchDetail ?? fetchDirect;
-  const listingHtml = await readSourceHtml(readListing, 'listing');
+  let listingHtml;
+  try {
+    listingHtml = await readSourceHtml(readListing, 'listing');
+  } catch (cause) {
+    throw listingSnapshotFailure('INTEGRA listing read incomplete; refusing snapshot publication', 0, cause);
+  }
   const settingsCards = parseJobsAllData(listingHtml);
-  const cards = settingsCards ?? parseListingTable(listingHtml);
+  const tableSnapshot = settingsCards ? null : parseListingTableSnapshot(listingHtml);
+  const cards = settingsCards ?? tableSnapshot.jobs;
 
-  if (settingsCards && !settingsCards.some((card) => isSwissCountry(card.country))) {
+  if (settingsCards?.some((card) => classifyListingCountry(card.country) === 'unknown')) {
+    throw listingSnapshotFailure('INTEGRA vacancy array contains an offer with no source-owned country value', settingsCards.length);
+  }
+
+  if (settingsCards && !settingsCards.some((card) => classifyListingCountry(card.country) === 'swiss')) {
     // The complete vacancy array was read and none of it is in Switzerland:
     // the source's own zero, not a fetch that came back empty.
     const evidence = `jobsAllData on ${CAREER_URL}: ${settingsCards.length} offer(s), none in Switzerland`;
@@ -545,29 +587,47 @@ export async function fetchAllIntegraBiosciencesJobs({
     return markAuthoritativeEmptySnapshot([], evidence);
   }
 
+  if (tableSnapshot?.unclassifiedRows > 0) {
+    throw listingSnapshotFailure(
+      `INTEGRA listing contains ${tableSnapshot.unclassifiedRows} unclassified vacancy row(s)`,
+      cards.length + tableSnapshot.unclassifiedRows,
+    );
+  }
+
   if (!cards || cards.length === 0) {
-    throw new Error('INTEGRA listing has neither a vacancy array nor recognized vacancy rows');
+    throw listingSnapshotFailure('INTEGRA listing has neither a vacancy array nor recognized vacancy rows');
+  }
+
+  if (!settingsCards && !cards.some((card) => classifyListingCountry(card.country) === 'swiss')) {
+    throw listingSnapshotFailure('INTEGRA legacy listing cannot prove an empty Swiss snapshot', cards.length);
+  }
+
+  if (cards.some((card) => classifyListingCountry(card.country) === 'unknown')) {
+    throw listingSnapshotFailure('INTEGRA listing row has no source-owned country value', cards.length);
+  }
+
+  const swissCards = cards.filter((card) => classifyListingCountry(card.country) === 'swiss');
+  for (const card of swissCards) {
+    let detailUrl;
+    try { detailUrl = new URL(card.detailUrl); } catch { detailUrl = null; }
+    if (!card.title || card.title.length < 3
+        || !detailUrl || detailUrl.protocol !== 'https:' || !isTrustedDomain(detailUrl.href)) {
+      throw listingSnapshotFailure('INTEGRA Swiss listing row has invalid title or official detail URL', cards.length);
+    }
   }
 
   console.log(`  📋 Job cards found: ${cards.length}${settingsCards ? ' (jobsAllData)' : ''}`);
 
   const jobs = [];
-  let withoutBody = 0;
 
-  for (const card of cards) {
+  for (const card of swissCards) {
     const title = card.title;
-    if (!title || title.length < 3) continue;
-
-    // Only process Swiss jobs
-    if (!isSwissCountry(card.country)) continue;
-    // The vacancy URL is the job identity; a Swiss offer without one cannot
-    // be published (falling back to the listing URL would merge every such
-    // offer into one id).
-    if (!card.detailUrl) {
-      throw new Error(`INTEGRA listing is missing an official detail URL for "${title}"`);
+    let detailHtml;
+    try {
+      detailHtml = await readSourceHtml(() => readDetail(card.detailUrl), `detail ${card.detailUrl}`);
+    } catch (cause) {
+      throw detailSnapshotFailure(swissCards.length, 1, cause);
     }
-
-    const detailHtml = await readSourceHtml(() => readDetail(card.detailUrl), `detail ${card.detailUrl}`);
     const detail = parseDetailPage(detailHtml);
     const detailLocation = parseDetailLocation(detailHtml);
 
@@ -576,7 +636,7 @@ export async function fetchAllIntegraBiosciencesJobs({
     // the HQ address stamped on it.
     if (detailLocation && normalize(detailLocation) !== 'zizers') {
       console.warn(`  ⚠️ "${title}" is located in ${detailLocation}, not at the Zizers HQ — not published.`);
-      continue;
+      throw detailSnapshotFailure(swissCards.length, 1);
     }
     const location = 'Zizers';
     const canton = 'GR';
@@ -591,9 +651,7 @@ export async function fetchAllIntegraBiosciencesJobs({
     // Business Area: … Location: …"); such a card is not published any more.
     const descriptionText = detail.description || '';
     if (!meetsSourceBodyFloor(descriptionText)) {
-      console.log(`  ⏭️ No vacancy text on the detail page, not published: ${title}`);
-      withoutBody += 1;
-      continue;
+      throw detailSnapshotFailure(swissCards.length, 1);
     }
 
     // Determine employment type from title
@@ -667,9 +725,6 @@ export async function fetchAllIntegraBiosciencesJobs({
     console.log(`  ✅ ${title.substring(0, 55)} — ${card.businessArea || 'N/A'} (${employmentType})`);
   }
 
-  if (withoutBody > 0) {
-    console.log(`  ⏭️ ${withoutBody} card(s) without vacancy text on the detail page — not published.`);
-  }
   console.log(`\n📋 Total INTEGRA Biosciences jobs discovered: ${jobs.length}`);
   return jobs;
 }
