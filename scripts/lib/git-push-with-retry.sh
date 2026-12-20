@@ -5,7 +5,7 @@
 # Usage:
 #   bash scripts/lib/git-push-with-retry.sh [--branch main] [--max-attempts 40] \
 #     [--regenerate-cmd "..."] [--regenerate-after-rebase] \
-#     [--in-place-resolver-cmd "..."] [--stash-dirty] \
+#     [--in-place-resolver-cmd "..."] [--stash-dirty] [--data-integrity-guard] \
 #     [--soft-fail-exhausted]
 #
 # Examples:
@@ -160,6 +160,7 @@ REGENERATE_CMD=""
 REGENERATE_AFTER_REBASE=""
 IN_PLACE_RESOLVER_CMD=""
 STASH_DIRTY=""
+DATA_INTEGRITY_GUARD=""
 SOFT_FAIL_EXHAUSTED=""
 STASHED_WIP_PATHS=()
 
@@ -171,6 +172,7 @@ while [ $# -gt 0 ]; do
     --regenerate-after-rebase) REGENERATE_AFTER_REBASE="1"; shift 1 ;;
     --in-place-resolver-cmd) IN_PLACE_RESOLVER_CMD="$2"; shift 2 ;;
     --stash-dirty) STASH_DIRTY="1"; shift 1 ;;
+    --data-integrity-guard) DATA_INTEGRITY_GUARD="1"; shift 1 ;;
     --soft-fail-exhausted) SOFT_FAIL_EXHAUSTED="1"; shift 1 ;;
     *) echo "::error::Unknown arg: $1"; exit 2 ;;
   esac
@@ -425,6 +427,36 @@ push_head() {
       PUSH_GUARD_FAILED=1
       cat -- "$PUSH_STDERR_FILE" >&2
       return 1
+    fi
+    if [ -n "$DATA_INTEGRITY_GUARD" ]; then
+      local ancestry_status=0
+      git merge-base --is-ancestor "$lease_base_sha" "$candidate_sha" || ancestry_status=$?
+      if [ "$ancestry_status" -eq 0 ]; then
+        local data_violations=""
+        if ! data_violations="$(node scripts/ci/guard-data-integrity.mjs --fail-closed "$lease_base_sha" "$candidate_sha")"; then
+          echo "❌ data integrity guard: could not inspect candidate ${candidate_sha} against ${lease_base_sha}" >"$PUSH_STDERR_FILE"
+          PUSH_GUARD_FAILED=1
+          cat -- "$PUSH_STDERR_FILE" >&2
+          return 1
+        fi
+        if [ "$data_violations" != "[]" ]; then
+          echo "❌ data integrity guard rejected candidate ${candidate_sha}: ${data_violations}" >"$PUSH_STDERR_FILE"
+          PUSH_GUARD_FAILED=1
+          cat -- "$PUSH_STDERR_FILE" >&2
+          return 1
+        fi
+        echo "✅ data integrity guard accepted final candidate ${candidate_sha} against ${lease_base_sha}"
+      elif [ "$ancestry_status" -eq 1 ]; then
+        # A concurrent main push can make the lease base newer than this
+        # candidate. Let the existing push guard classify it as a stale-base
+        # race; the integrity check runs after the helper rebases the candidate.
+        echo "⏳ data integrity guard waits for the stale candidate ${candidate_sha} to rebase onto ${lease_base_sha}"
+      else
+        echo "❌ data integrity guard: cannot prove candidate ancestry ${lease_base_sha} -> ${candidate_sha}" >"$PUSH_STDERR_FILE"
+        PUSH_GUARD_FAILED=1
+        cat -- "$PUSH_STDERR_FILE" >&2
+        return 1
+      fi
     fi
     run_bounded "$GIT_PUSH_WITH_RETRY_PUSH_TIMEOUT_SECONDS" \
       "guarded git push --no-thin origin <commit>:refs/heads/${BRANCH}" \

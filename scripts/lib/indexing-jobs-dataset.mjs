@@ -18,7 +18,7 @@
  *
  *   - `/data/jobs-it-index.json` (slim index: id, slug, canton, location and
  *     the posting-date fields the sitemap lastmod is computed from);
- *   - `/data/jobs-slug-map.json` (id → slug per locale + canton).
+ *   - `/data/jobs-slug-map.json` (id → slug per locale + canton + source language).
  *
  * They are fetched over HTTP (~6.5 MB + ~4 MB brotli) instead of checking out
  * the dataset: the assembled jobs file is not tracked (the assembler needs the
@@ -92,10 +92,11 @@ function isJobId(value) {
 
 export function datasetJobEntries(index, slugMap, { resolvers = loadCantonResolvers(), now = new Date() } = {}) {
   const slugsById = new Map();
+  const sourceLangById = new Map();
   for (const rec of Array.isArray(slugMap) ? slugMap : []) {
-    if (rec && typeof rec.id === 'string' && rec.slugByLocale && typeof rec.slugByLocale === 'object') {
-      slugsById.set(rec.id, rec.slugByLocale);
-    }
+    if (!rec || typeof rec.id !== 'string') continue;
+    if (rec.slugByLocale && typeof rec.slugByLocale === 'object') slugsById.set(rec.id, rec.slugByLocale);
+    if (DATASET_LOCALES.includes(rec.sourceLang)) sourceLangById.set(rec.id, rec.sourceLang);
   }
   const out = [];
   const seen = new Set();
@@ -118,10 +119,8 @@ export function datasetJobEntries(index, slugMap, { resolvers = loadCantonResolv
     // The locale URLs of one job share its Italian URL as identity — the
     // hreflang x-default the sitemaps carry — so both sources agree on the
     // grouping the planner uses to notify a job through a single URL.
-    // `sourceLang` is read when the published index carries it (it does not
-    // yet: the planner then falls back to the Italian URL).
     const group = urls.find((u) => !/^https:\/\/[^/]+\/(?:en|de|fr)\//.test(u)) || urls[0];
-    const sourceLang = DATASET_LOCALES.includes(job.sourceLang) ? job.sourceLang : null;
+    const sourceLang = sourceLangById.get(job.id) ?? (DATASET_LOCALES.includes(job.sourceLang) ? job.sourceLang : null);
     for (const loc of urls) out.push({ loc, lastmod, id: job.id, group, ...(sourceLang ? { sourceLang } : {}) });
   }
   return out;

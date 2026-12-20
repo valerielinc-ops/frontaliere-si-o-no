@@ -1,0 +1,27 @@
+{
+  "companyKey": "randstad-ch",
+  "companyName": "Randstad (Svizzera) SA",
+  "companyHost": "randstad.ch",
+  "verifiedEmployerDomain": "randstad.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.randstad.ch/jobs/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 48,
+  "sampleTitles": [
+    "try & hire jobs",
+    "industrie jobs",
+    "produktion jobs",
+    "HR jobs",
+    "gesundheitswesen jobs"
+  ],
+  "canton": "TI",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-20T13:16:56.033Z",
+  "candidateKey": "randstad@lugano"
+}

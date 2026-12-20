@@ -624,8 +624,7 @@
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:04:48.029Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "tschuggen-1f63b6f48e4a",
@@ -1146,8 +1145,7 @@
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:04:44.075Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "tschuggen-7997f01c9e9a",
@@ -1941,8 +1939,7 @@
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:04:38.450Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

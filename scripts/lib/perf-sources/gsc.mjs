@@ -64,6 +64,10 @@ async function gscQuery(token, body, fetchImpl = fetch) {
  * (default `/articoli-frontaliere/`, the original single-family use case),
  * last `windowDays`. Returns
  * { rows, perPath: Map<pathname, {clicks, impressions, ctr, position}> }.
+ * `pageUrlEquals` instead filters one exact page URI (including scheme/host)
+ * and rejects any response row whose full URI differs; page-specific monitors
+ * use this to avoid merging same-path rows from another host in a domain
+ * property.
  *
  * `pathContains` lets callers reuse this same GSC client for other template
  * families (e.g. `/guida-frontaliere/`, `/tasse-e-pensione/`) instead of
@@ -95,6 +99,7 @@ const MAX_PAGES = 10;
 export async function fetchGscByPage({
   windowDays = 30,
   pathContains = '/articoli-frontaliere/',
+  pageUrlEquals = null,
   fetchImpl = fetch,
   getTokenImpl = getServiceAccountToken,
 } = {}) {
@@ -103,7 +108,11 @@ export async function fetchGscByPage({
   const { start, end } = windowDates(windowDays);
   // One query per alias (see the OR-across-aliases note above) — `null`
   // means the unfiltered site-wide discovery query, a single "expression".
-  const expressions = pathContains === null ? [null] : Array.isArray(pathContains) ? pathContains : [pathContains];
+  // An exact URL filter is used by page-specific acceptance monitors. Keep it
+  // separate from the broad path-prefix queries used by family aggregation.
+  const expressions = pageUrlEquals
+    ? [pageUrlEquals]
+    : pathContains === null ? [null] : Array.isArray(pathContains) ? pathContains : [pathContains];
   const perPath = new Map();
   let totalRows = 0;
   for (const expression of expressions) {
@@ -126,7 +135,13 @@ export async function fetchGscByPage({
           endDate: end,
           dimensions: ['page'],
           ...(expression
-            ? { dimensionFilterGroups: [{ filters: [{ dimension: 'page', operator: 'contains', expression }] }] }
+            ? {
+              dimensionFilterGroups: [{ filters: [{
+                dimension: 'page',
+                operator: pageUrlEquals ? 'equals' : 'contains',
+                expression,
+              }] }],
+            }
             : {}),
           rowLimit: ROW_LIMIT,
           startRow,
@@ -137,6 +152,7 @@ export async function fetchGscByPage({
       totalRows += pageRows.length;
       for (const r of pageRows) {
         const page = r.keys?.[0] || '';
+        if (pageUrlEquals && page !== pageUrlEquals) continue;
         let pathname;
         try {
           pathname = new URL(page).pathname;
@@ -164,17 +180,28 @@ export async function fetchGscByPage({
 
 /**
  * Pagina le righe pagina×query di UN alias (`expression`, filtro `contains`
- * sulla pagina; null = tutto il sito) con l'eventuale `queryRegex` (RE2,
+ * sulla pagina, `equals` quando è presente `pageUrlEquals`; null = tutto il sito)
+ * con l'eventuale `queryRegex` (RE2,
  * `includingRegex`) nello stesso gruppo, quindi in AND. Chiama `onRows` per
  * ogni pagina di risposta. `exhausted` e' false quando il tetto
  * `maxPages × ROW_LIMIT` e' stato raggiunto senza una pagina corta, cioe'
  * quando la risposta potrebbe essere troncata.
  */
-async function paginatePageQueryRows({ token, start, end, expression, queryRegex, maxPages = MAX_PAGES, fetchImpl, onRows }) {
+async function paginatePageQueryRows({
+  token,
+  start,
+  end,
+  expression,
+  pageOperator = 'contains',
+  queryRegex,
+  maxPages = MAX_PAGES,
+  fetchImpl,
+  onRows,
+}) {
   let startRow = 0;
   for (let page = 0; page < maxPages; page++) {
     const filters = [];
-    if (expression) filters.push({ dimension: 'page', operator: 'contains', expression });
+    if (expression) filters.push({ dimension: 'page', operator: pageOperator, expression });
     if (queryRegex) filters.push({ dimension: 'query', operator: 'includingRegex', expression: queryRegex });
     const data = await gscQuery(
       token,
@@ -204,7 +231,8 @@ export const GSC_ROW_CAP = MAX_PAGES * ROW_LIMIT;
  * array, una richiesta per alias come in `fetchGscByPage`), limitate alle
  * query che soddisfano `queryRegex` (RE2, operatore `includingRegex` della
  * Search Console). I due filtri sono su dimensioni diverse e stanno nello
- * stesso gruppo, quindi in AND: e' proprio cio' che serve.
+ * stesso gruppo, quindi in AND. `pageUrlEquals` usa il filtro `page equals`
+ * sull'URL completo e scarta client-side eventuali righe con URI diversi.
  *
  * Usata dal monitor CTR per template per segmentare le query escluse dalla
  * metrica principale (scripts/lib/seo-ctr-query-segments.mjs): il prefiltro
@@ -213,11 +241,12 @@ export const GSC_ROW_CAP = MAX_PAGES * ROW_LIMIT;
  * `monitor-seo-ctr-by-template.mjs --measure-cardinality`.
  *
  * Le query anonimizzate non compaiono mai in queste righe. Returns
- * { rows: Array<{path, query, clicks, impressions, ctr, position}> }.
+ * { rows: Array<{path, url, query, clicks, impressions, ctr, position}> }.
  */
 export async function fetchGscPageQueryRows({
   windowDays = 14,
   pathContains,
+  pageUrlEquals = null,
   queryRegex,
   fetchImpl = fetch,
   getTokenImpl = getServiceAccountToken,
@@ -226,7 +255,9 @@ export async function fetchGscPageQueryRows({
   const token = await getTokenImpl({ fetchImpl });
   if (!token) throw new Error('no service-account token (set FIREBASE_SERVICE_ACCOUNT_JSON or GOOGLE_APPLICATION_CREDENTIALS)');
   const { start, end } = windowDates(windowDays);
-  const expressions = Array.isArray(pathContains) ? pathContains : [pathContains];
+  const expressions = pageUrlEquals
+    ? [pageUrlEquals]
+    : Array.isArray(pathContains) ? pathContains : [pathContains];
   const rows = [];
   for (const expression of expressions) {
     const { exhausted } = await paginatePageQueryRows({
@@ -234,18 +265,22 @@ export async function fetchGscPageQueryRows({
       start,
       end,
       expression,
+      pageOperator: pageUrlEquals ? 'equals' : 'contains',
       queryRegex,
       fetchImpl,
       onRows: (pageRows) => {
         for (const r of pageRows) {
+          const url = r.keys?.[0] || '';
+          if (pageUrlEquals && url !== pageUrlEquals) continue;
           let pathname;
           try {
-            pathname = new URL(r.keys?.[0] || '').pathname;
+            pathname = new URL(url).pathname;
           } catch {
             continue;
           }
           rows.push({
             path: pathname,
+            url,
             query: r.keys?.[1] || '',
             clicks: r.clicks || 0,
             impressions: r.impressions || 0,

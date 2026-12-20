@@ -57,6 +57,7 @@ import {
   ISSUE_TITLE as TRACKING_HEALTH_ISSUE_TITLE,
 } from './tracking-health.mjs';
 import { CORPUS_RUNNER_LABEL } from './classify-issue.mjs';
+import { CAR_TRANSFER_GROWTH_CTR_ISSUE_IDENTITY } from './seo-ctr-page-acceptance-identity.mjs';
 
 // ---------------------------------------------------------------------------
 // 1. Il vocabolario degli stati, dal lato di chi SCRIVE
@@ -117,7 +118,8 @@ function labelNames(labels) {
  * SEO CTR-by-template,
  * plate-auction, social-readiness e fuel-price; i relativi resolver usano
  * l'identità completa (le label instradano l'apertura ma non sono necessarie),
- * `[crawler-health] <slug>: …`,
+ * `[data-quality] housekeeping: record attivi non ricrawlati da 60 giorni`,
+ * chiusa dall'audit solo dopo una misura completa a zero, `[crawler-health] <slug>: …`,
  * risolta da `crawler-health-monitor.yml`; `Cloud Function error: <name>`,
  * risolta da `cloud-function-error-issue-sync.mjs` dopo una lettura completa e
  * pulita; `Crawler Failure: Run <slug>`, risolta dal reconciler dopo aver
@@ -158,12 +160,15 @@ export const PLATE_AUCTION_READINESS_MONITOR_CLOSE_TITLE_RE = exactIssueTitle('P
 export const SOCIAL_INSTAGRAM_SETUP_MONITOR_CLOSE_TITLE_RE = exactIssueTitle('instagram publishing setup requires owner action — Meta identity or credentials');
 export const SOCIAL_READINESS_CRASH_MONITOR_CLOSE_TITLE_RE = exactIssueTitle('Social readiness monitor crashed: social-publish-readiness-watch failing');
 export const UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE = exactIssueTitle('Dataset carburanti per cantone rifiutato (update-fuel-prices)');
+export const CRAWLER_DATA_QUALITY_STALE_ACTIVE_MONITOR_CLOSE_TITLE_RE = exactIssueTitle(
+  '[data-quality] housekeeping: record attivi non ricrawlati da 60 giorni',
+);
 export const CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE = /^Cloud Function error: /;
 export const CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE = /^Crawler Failure: Run [^\s]+$/;
 export const PORTAL_STOP_MONITOR_CLOSE_TITLE_RE = /^\[portal-stop\] \[recovery-key:[a-f0-9]{64}\] (?![\s\S]*\[recovery-key:)/iu;
 export const LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE = /^Live-data test rosso: tests\/(?!\.\.\/)(?![^\r\n]*\/\.\.\/)[^\r\n]+\.test\.(?:ts|tsx|js|jsx|mjs|cjs)$/;
 export const MONITOR_OWNED_CLOSE_TITLE_RE = new RegExp(
-  `^(?:${TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ADSENSE_HOURLY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ARTICLE_HUB_LANDING_WATCHDOG_CLOSE_TITLE_RE.source.slice(1)}|${BORDER_LIVE_DATA_WATCHDOG_CLOSE_TITLE_RE.source.slice(1)}|${BUILD_JOB_EMAIL_AFFINITY_CLOSE_TITLE_RE.source.slice(1)}|${DEPLOY_SKEW_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${GLOSSARIO_DEFINITIONS_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${HYDRATED_ARTICLE_PARITY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SEO_CTR_TEMPLATE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PLATE_AUCTION_READINESS_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SOCIAL_INSTAGRAM_SETUP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SOCIAL_READINESS_CRASH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
+  `^(?:${TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ADSENSE_HOURLY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ARTICLE_HUB_LANDING_WATCHDOG_CLOSE_TITLE_RE.source.slice(1)}|${BORDER_LIVE_DATA_WATCHDOG_CLOSE_TITLE_RE.source.slice(1)}|${BUILD_JOB_EMAIL_AFFINITY_CLOSE_TITLE_RE.source.slice(1)}|${DEPLOY_SKEW_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${GLOSSARIO_DEFINITIONS_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${HYDRATED_ARTICLE_PARITY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SEO_CTR_TEMPLATE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PLATE_AUCTION_READINESS_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SOCIAL_INSTAGRAM_SETUP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SOCIAL_READINESS_CRASH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_DATA_QUALITY_STALE_ACTIVE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
 );
 
 const PORTAL_STOP_LEGACY_MANUAL_TITLE_RE = /^\[portal-stop\] [^\s:]+: /u;
@@ -205,6 +210,10 @@ export function closingRefFor(issue) {
 
   const labels = labelNames(issue?.labels);
   const title = String(issue?.title ?? '');
+  const body = String(issue?.body ?? '');
+  const isCarTransferGrowthMonitorIssue = num === CAR_TRANSFER_GROWTH_CTR_ISSUE_IDENTITY.issueNumber
+    && title === CAR_TRANSFER_GROWTH_CTR_ISSUE_IDENTITY.issueTitle
+    && body.includes(`\`${CAR_TRANSFER_GROWTH_CTR_ISSUE_IDENTITY.path}\``);
   // The resolver steps query by exact title and do not require a label. Keep
   // the PR classifier aligned with that ownership key so a removed label
   // cannot make GitHub close a monitor-owned issue at merge.
@@ -229,7 +238,7 @@ export function closingRefFor(issue) {
     };
   }
 
-  if (isCorpusRunnerOwnedIssue || isTrackingHealthMonitorIssue || isRevenueSignalMonitorIssue
+  if (isCarTransferGrowthMonitorIssue || isCorpusRunnerOwnedIssue || isTrackingHealthMonitorIssue || isRevenueSignalMonitorIssue
     || LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE.test(title)
     || (!hasExactTrackingMonitorTitle && !hasExactRevenueMonitorTitle && MONITOR_OWNED_CLOSE_TITLE_RE.test(title))) {
     return {
@@ -237,7 +246,9 @@ export function closingRefFor(issue) {
       keyword: 'Addresses',
       number: num,
       aggregate: false,
-      reason: isCorpusRunnerOwnedIssue
+      reason: isCarTransferGrowthMonitorIssue
+        ? 'issue #21488: il monitor SEO CTR chiude solo dopo due misure post-merge, comparabili per URL, posizione e copertura query, sopra il target atteso fisso'
+        : isCorpusRunnerOwnedIssue
         ? `alert di runner Cloud Run esterno (label ${CORPUS_RUNNER_LABEL}): la PR non prova il recupero R2; il proprietario lo chiude dopo una run sana.`
         : 'issue di un monitor che la chiude da sé dopo una misura pulita '
           + '(tracking/revenue/AdSense/pharmacy, article-hub, deploy-skew, glossario, hydrated-article, plate-auction, social-readiness, fuel-price, job-email-affinity, border-live-data, crawler-health, Cloud Function Errors Monitor, crawler site-health/ledger reconciler, live-data test per-file oppure portal-stop recovery): '

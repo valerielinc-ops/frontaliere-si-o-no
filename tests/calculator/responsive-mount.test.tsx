@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { DEFAULT_INPUTS } from '@/constants';
 import CalcolatoreTabContent from '@/components/tabs/CalcolatoreTabContent';
+import CalculatorAboveFold from '@/components/tabs/CalculatorAboveFold';
 
 const viewport = vi.hoisted(() => ({ desktop: false, setInputs: vi.fn(), fetchRate: vi.fn(async () => 1.07123) }));
 vi.mock('@/services/exchangeRateService', () => ({ fetchExchangeRate: viewport.fetchRate }));
@@ -33,7 +34,12 @@ describe('calculator responsive mounting', () => {
 
  it('links the homepage to the dedicated calculator index', async () => {
   history.replaceState(null, '', '/');
-  const { container } = render(<CalcolatoreTabContent />);
+  const { container } = render(
+   <>
+    <CalculatorAboveFold />
+    <CalcolatoreTabContent />
+   </>,
+  );
   expect(container.querySelector('a[href="/calcola-stipendio/"]')).toHaveAccessibleName();
   await waitFor(() => expect(viewport.setInputs).toHaveBeenCalled());
  });

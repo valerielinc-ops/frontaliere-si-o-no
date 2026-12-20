@@ -294,6 +294,13 @@ export async function comparePlannedValues({ mode, epoch, url, memory, extract, 
     blocking: outcome.blocking.map((item) => publicFinding(item, values)),
     warnings: outcome.warnings.slice(0, 20).map((item) => publicFinding(item, values)),
   };
+  if (mode === 'shadow') {
+    const differences = {};
+    for (const { reason } of [...outcome.blocking, ...outcome.warnings]) {
+      if (reason) differences[reason] = (differences[reason] || 0) + 1;
+    }
+    (evidence.presubmitShadowObservations ??= []).push({ rows: outcome.checks.length, differences });
+  }
   Object.defineProperty(evidence, 'presubmitReviewValues', {
     configurable: true,
     value: outcome.checks.flatMap(({ entry, field, status }, index) => status === 'different' ? [{

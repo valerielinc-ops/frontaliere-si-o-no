@@ -242,7 +242,7 @@ export function contactRecord(person, { verifiedAt }) {
   const sourceUrl = usableSourceUrl(person?.sourceUrl);
   if (!name || !role || !sourceUrl) return null;
   const sourceTitle = oneLine(person?.sourceTitle, TITLE_MAX_CHARS) || new URL(sourceUrl).hostname;
-  return { name, role, sourceUrl, sourceTitle, verifiedAt: Number(verifiedAt) || 0, message: cleanMessage(person?.message) };
+  return { name, role, sourceUrl, sourceTitle, ...(['posting', 'official_page'].includes(person?.sourceType) ? { sourceType: person.sourceType } : {}), verifiedAt: Number(verifiedAt) || 0, message: cleanMessage(person?.message) };
 }
 
 /** What the page shows of a stored contact: the same fields, re-bounded and with the opposition list applied again. */

@@ -2693,7 +2693,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto costa sdoganare un'auto in Svizzera?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il costo dello sdoganamento comprende: dazio (CHF 12-15 per 100 kg di peso del veicolo), IVA svizzera (8,1% sul valore del veicolo incluso il dazio), e tassa per il modulo di sdoganamento (CHF 20). Per un'auto da 1.500 kg dal valore di CHF 20.000, il costo totale è di circa CHF 1.800-2.000."
+ "text": "Dal 1° gennaio 2024 il dazio doganale svizzero sulle auto è zero, indipendentemente dall'origine. Nell'importazione ordinaria si applicano l'imposta sugli autoveicoli del 4% sul valore e l'IVA all'importazione dell'8.1%, calcolata includendo imposte, tasse e spese fino alla destinazione svizzera. Il rilascio della prova d'imposizione (mod. 13.20A) costa CHF 20. Non esiste un totale unico: valore accertato e costi accessori variano. Se trasferisci il domicilio in Svizzera, un'auto usata personalmente per almeno sei mesi prima del trasloco e che continui a usare dopo l'importazione può beneficiare della franchigia per masserizie di trasloco. Un veicolo utilizzato da meno di sei mesi non ne ha diritto; verifica requisiti e documenti con l'UDSC."
  }
  },
  {

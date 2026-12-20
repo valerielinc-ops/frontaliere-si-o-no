@@ -83,8 +83,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:26:54.749Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-4f74c8067dc5",
@@ -567,8 +566,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:26:52.732Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-959146abc73a",
@@ -653,8 +651,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:26:52.309Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-1df5e95f3232",
@@ -822,8 +819,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:26:51.477Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-86dd599daf8a",
@@ -994,8 +990,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:26:50.637Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-2251c74ebe6c",
@@ -1175,7 +1170,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:26:49.832Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "previousSlugCantonByLocale": {
         "it": {
           "medico-assistente-hopital-fribourgeois-hfr-riaz": "FR",
@@ -1391,8 +1385,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:26:48.592Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-33d8351effa7",
@@ -1563,8 +1556,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:26:47.797Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-7d34f7158e89",
@@ -1983,8 +1975,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T21:26:45.748Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-e3926d8b37c7",
@@ -2071,8 +2062,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:26:45.333Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-b469153c9ca6",
@@ -2189,7 +2179,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:26:44.943Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "previousSlugCantonByLocale": {
         "it": {
           "ergoterapista-hopital-fribourgeois-hfr-riaz-31b63f50e9": "FR",
@@ -2308,8 +2297,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:26:43.678Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-381b39ca9b31",
@@ -2423,8 +2411,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:26:43.256Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-bffaf07084ab",
@@ -2538,8 +2525,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:26:42.841Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-7fa300ec2af9",
@@ -2660,7 +2646,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:26:42.425Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "previousSlugCantonByLocale": {
         "it": {
           "segretario-a-medico-a-hopital-fribourgeois-hfr-fribourg-switzerland": "FR",
@@ -2757,8 +2742,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:26:41.990Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-ad109f78ef91",
@@ -2840,8 +2824,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:26:41.553Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-b32f61711c7a",

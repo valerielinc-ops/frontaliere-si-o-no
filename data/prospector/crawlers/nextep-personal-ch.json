@@ -1,0 +1,27 @@
+{
+  "companyKey": "nextep-personal-ch",
+  "companyName": "Nextep GmbH",
+  "companyHost": "nextep-personal.ch",
+  "verifiedEmployerDomain": "nextep-personal.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://nextep-personal.ch/jobs/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 29,
+  "sampleTitles": [
+    "Senior Sachbearbeiter/in Treuhand (80-100%) in Zürich",
+    "Leiter/in Kunden- und Verkaufsinnendienst (100%) in Winterthur",
+    "Sachbearbeitung Finanz- und Rechnungswesen 100% (m/w/d)",
+    "Leitung Finanzen & HR (80-100%)",
+    "Export Specialist (w/m/d) 100% in Bubikon"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-20T13:14:25.653Z",
+  "candidateKey": "nextep@rapperswil-sg"
+}

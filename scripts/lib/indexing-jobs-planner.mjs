@@ -180,10 +180,9 @@ export function urlLocale(url) {
  * sitemap builder applies `isActiveJobLocaleSitemapEligible`
  * (build-plugins/shared/activeJobSitemapEligibility.ts): a page that is
  * noindex, not self-canonical, thin, or whose body still waits for its
- * translation is never listed. It is therefore the only eligibility oracle
- * this script can read (the published slim index carries neither `sourceLang`
- * nor `needsRetranslation`). Set only when the caller says which URLs came
- * from the dataset alone (`datasetOnly`); otherwise `listed` is absent.
+ * translation is never listed. The published source language is a preference
+ * among eligible pages. Set `listed` only when the caller says which URLs
+ * came from the dataset alone (`datasetOnly`).
  * @param {Array<{loc: string, group?: string|null, sourceLang?: string|null}>} entries
  * @param {{has(url: string): boolean}|null} [datasetOnly] URLs found only in the dataset
  */
@@ -352,17 +351,17 @@ export function observeSitemap(ledger, entries, today, { datasetOnly = null } = 
  *      PRIORITY_RESUBMIT_DAYS. PRIORITY_RESERVE_SHARE of the budget is
  *      guaranteed: new jobs fill the budget minus that share, then the
  *      priority URLs, then whatever new jobs are left;
- *   3. delete — dropped from the sitemaps after the ledger saw it there, never
+ *   3. updated — sitemap lastmod newer than the last notification;
+ *   4. backlog — never notified, newest lastmod first; the URLs that are not
+ *      the representative of their job (below) come after all the others;
+ *   5. delete — dropped from the sitemaps after the ledger saw it there, never
  *      URL_DELETED-notified (the caller still verifies 404/410/noindex: an
  *      expired job that is still served as 200 is never deleted). A
  *      dataset-only entry never notified is skipped: Google was never told
- *      about it, by a sitemap or by us;
- *   4. updated — sitemap lastmod newer than the last notification;
- *   5. backlog — never notified, newest lastmod first; the URLs that are not
- *      the representative of their job (below) come after all the others.
+ *      about it, by a sitemap or by us.
  * One URL per job: `groups` (buildJobGroups) says which locale URLs are the
  * same job. A job is notified through a single URL — the one in its source
- * language, else the Italian one, else the first locale that is still a
+ * language when listed in a sitemap, else the Italian one, else the first locale still a
  * candidate; Google finds the other locales through hreflang and the
  * sitemaps. Once any URL of the job was notified the job is covered: its
  * other locales leave the new tier and wait at the end of the backlog.
@@ -419,8 +418,10 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
   for (const job of jobs.values()) for (const u of job.urls) jobOfUrl.set(u, job);
   const representativeOf = (job) => {
     const candidates = job.urls.filter((u) => fresh(ledger.urls[u]) && isEligible(job, u));
-    for (const lang of [job.sourceLang, ...LOCALE_ORDER]) {
-      const hit = lang && candidates.find((u) => urlLocale(u) === lang);
+    const source = job.sourceLang && candidates.find((u) => isListed(u) && urlLocale(u) === job.sourceLang);
+    if (source) return source;
+    for (const lang of LOCALE_ORDER) {
+      const hit = candidates.find((u) => urlLocale(u) === lang);
       if (hit) return hit;
     }
     return candidates[0] || null;
@@ -460,11 +461,6 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
   newUrls.slice(newHead).forEach((url) => push(url, 'URL_UPDATED', 'new'));
   priorityUrls.slice(reserved).forEach((url) => push(url, 'URL_UPDATED', 'priority'));
 
-  entries
-    .filter(([, e]) => e.gone && !e.d && !(e.o && !e.s) && !(e.g && daysBetween(e.g, today) < GONE_RECHECK_DAYS))
-    .sort(([, a], [, b]) => String(b.gone).localeCompare(String(a.gone)))
-    .forEach(([url]) => push(url, 'URL_DELETED', 'delete'));
-
   for (const [url, e] of entries) {
     if (fresh(e) && e.s && e.m && e.m > e.s) push(url, 'URL_UPDATED', 'updated');
   }
@@ -473,6 +469,11 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
     .sort(([ua, a], [ub, b]) => Number(representatives.has(ub)) - Number(representatives.has(ua))
       || (b.m || '').localeCompare(a.m || '') || backlogRank(ua) - backlogRank(ub));
   for (const [url] of backlog) push(url, 'URL_UPDATED', 'backlog');
+
+  entries
+    .filter(([, e]) => e.gone && !e.d && !(e.o && !e.s) && !(e.g && daysBetween(e.g, today) < GONE_RECHECK_DAYS))
+    .sort(([, a], [, b]) => String(b.gone).localeCompare(String(a.gone)))
+    .forEach(([url]) => push(url, 'URL_DELETED', 'delete'));
 
   return out;
 }

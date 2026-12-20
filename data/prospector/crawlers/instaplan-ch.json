@@ -1,0 +1,27 @@
+{
+  "companyKey": "instaplan-ch",
+  "companyName": "Instaplan AG",
+  "companyHost": "instaplan.ch",
+  "verifiedEmployerDomain": "instaplan.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.instaplan.ch/jobs-lehrstellen"
+  ],
+  "detailTemplate": "/jobs-lehrstellen/stellen/createPDF/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 5,
+  "sampleTitles": [
+    "PDF ansehen",
+    "PDF ansehen",
+    "PDF ansehen",
+    "PDF ansehen",
+    "PDF ansehen"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-20T13:15:48.511Z",
+  "candidateKey": "instaplan@oberburen"
+}

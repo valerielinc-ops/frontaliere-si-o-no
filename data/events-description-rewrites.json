@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-20T13:30:38.957Z",
+  "generatedAt": "2026-12-20T16:24:49.127Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -27418,6 +27418,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-20T13:18:10.880Z"
     },
+    "ge-agenda:visite-commissaires-exposition::851394c0adde15d2ceed620a9a8a338c02e1661947eacd7615110f5088e648ff": {
+      "id": "ge-agenda:visite-commissaires-exposition",
+      "sourceDescriptionHash": "851394c0adde15d2ceed620a9a8a338c02e1661947eacd7615110f5088e648ff",
+      "description": "La visita commentata è dedicata a un’esposizione temporanea. I commissari dell’esposizione accompagnano il percorso.",
+      "descriptionByLocale": {
+        "it": "La visita commentata è dedicata a un’esposizione temporanea. I commissari dell’esposizione accompagnano il percorso.",
+        "en": "The guided visit focuses on a temporary exhibition. The exhibition’s curators take part in the visit.",
+        "de": "Die Führung gilt einer temporären Ausstellung. Die Kuratoren der Ausstellung begleiten den Rundgang.",
+        "fr": "La visite commentée porte sur une exposition temporaire. Les commissaires de l’exposition participent à la visite."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T16:18:13.485Z"
+    },
     "ge-agenda:visite-createurs-creatrices-exposition-1::3826ac91c779890d56fe322594a137c8253196249dcaf91cf846af894927d199": {
       "id": "ge-agenda:visite-createurs-creatrices-exposition-1",
       "sourceDescriptionHash": "3826ac91c779890d56fe322594a137c8253196249dcaf91cf846af894927d199",
@@ -49398,6 +49412,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T04:31:33.747Z"
     },
+    "guidle:AdvSaZN::b1194a5ebc1dc3ece682ad6fa066cb370ed6b217310ac1824da761314d0ba341": {
+      "id": "guidle:AdvSaZN",
+      "sourceDescriptionHash": "b1194a5ebc1dc3ece682ad6fa066cb370ed6b217310ac1824da761314d0ba341",
+      "description": "L’appuntamento offre uno sguardo sul lavoro della Camerata Bern. È un evento di musica da camera al PROGR – Zentrum für Kulturproduktion, a Berna.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento offre uno sguardo sul lavoro della Camerata Bern. È un evento di musica da camera al PROGR – Zentrum für Kulturproduktion, a Berna.",
+        "en": "The event offers an insight into the work of Camerata Bern. It is a chamber music event at PROGR – Zentrum für Kulturproduktion in Bern.",
+        "de": "Die Veranstaltung bietet einen Einblick in die Arbeit der Camerata Bern. Sie ist ein Kammermusikanlass im PROGR – Zentrum für Kulturproduktion in Bern.",
+        "fr": "Le rendez-vous propose un aperçu du travail de la Camerata Bern. Il s’agit d’un événement de musique de chambre au PROGR – Zentrum für Kulturproduktion, à Berne."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T14:26:11.331Z"
+    },
     "guidle:AdVV1si::24766cb39ee3c6c71013206e16c83808913b98bae5747708ca0fba2e9cdc4626": {
       "id": "guidle:AdVV1si",
       "sourceDescriptionHash": "24766cb39ee3c6c71013206e16c83808913b98bae5747708ca0fba2e9cdc4626",
@@ -51287,6 +51315,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-14T04:28:05.002Z"
+    },
+    "guidle:AemX9vn::a4a1483ca9f8b2251afd75819a84b72cacc8fc5bb050696b9a06219ea5819c15": {
+      "id": "guidle:AemX9vn",
+      "sourceDescriptionHash": "a4a1483ca9f8b2251afd75819a84b72cacc8fc5bb050696b9a06219ea5819c15",
+      "description": "L’evento pop con 55ASKY si svolge presso Case à Chocs, a Neuchâtel. La proposta musicale richiama hyperpop, digicore, rap, reggaeton e shatta.",
+      "descriptionByLocale": {
+        "it": "L’evento pop con 55ASKY si svolge presso Case à Chocs, a Neuchâtel. La proposta musicale richiama hyperpop, digicore, rap, reggaeton e shatta.",
+        "en": "The pop event with 55ASKY takes place at Case à Chocs in Neuchâtel. The music draws on hyperpop, digicore, rap, reggaeton and shatta.",
+        "de": "Die Popveranstaltung mit 55ASKY findet im Case à Chocs in Neuchâtel statt. Genannt werden Hyperpop, Digicore, Rap, Reggaeton und Shatta.",
+        "fr": "Le rendez-vous pop avec 55ASKY a lieu à Case à Chocs, à Neuchâtel. Les styles mentionnés sont l’hyperpop, le digicore, le rap, le reggaeton et le shatta."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T14:20:48.438Z"
     },
     "guidle:AEN1LX3::20c9ea6a234fe67ee31471e3e92c1f2e08347b0550ac7737aa48d6c64a4373d6": {
       "id": "guidle:AEN1LX3",
@@ -56510,6 +56552,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T15:22:05.771Z"
     },
+    "guidle:AGRQxk5::9eb5d155008f14a359564dfb4ab9498a5907d37fdfa3d522621ce2c3e32f2d7a": {
+      "id": "guidle:AGRQxk5",
+      "sourceDescriptionHash": "9eb5d155008f14a359564dfb4ab9498a5907d37fdfa3d522621ce2c3e32f2d7a",
+      "description": "L’evento, intitolato Signs Of The Swarm, rientra nell’ambito metal/hardcore. Si tiene allo Jugendkulturhaus Dynamo, nel Canton Zurigo.",
+      "descriptionByLocale": {
+        "it": "L’evento, intitolato Signs Of The Swarm, rientra nell’ambito metal/hardcore. Si tiene allo Jugendkulturhaus Dynamo, nel Canton Zurigo.",
+        "en": "The event titled Signs Of The Swarm is categorized as metal/hardcore. It takes place at Jugendkulturhaus Dynamo in the canton of Zurich.",
+        "de": "Die Veranstaltung Signs Of The Swarm ist dem Genre Metal/Hardcore zugeordnet. Sie findet im Jugendkulturhaus Dynamo im Kanton Zürich statt.",
+        "fr": "L’événement intitulé Signs Of The Swarm est classé dans le genre metal/hardcore. Il a lieu au Jugendkulturhaus Dynamo, dans le canton de Zurich."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T14:17:46.575Z"
+    },
     "guidle:AgrrRmL::3a7e6fb73959264d20dcd424ea77d528e5b6e0763fedddf24ed9c31f9bd56f5a": {
       "id": "guidle:AgrrRmL",
       "sourceDescriptionHash": "3a7e6fb73959264d20dcd424ea77d528e5b6e0763fedddf24ed9c31f9bd56f5a",
@@ -58091,6 +58147,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-12T07:38:06.923Z"
+    },
+    "guidle:AhErsZ4::bba5b747205e9f16079883ee830a9e5b2b3de2e072ddcb2be71ca9a733f0d4f2": {
+      "id": "guidle:AhErsZ4",
+      "sourceDescriptionHash": "bba5b747205e9f16079883ee830a9e5b2b3de2e072ddcb2be71ca9a733f0d4f2",
+      "description": "Il Jazz Chälli di Visp ospita un appuntamento con Last Exit e Burden City nell’ambito dell’alternative rock. Last Exit è una formazione del Vallese superiore che propone cover grunge.",
+      "descriptionByLocale": {
+        "it": "Il Jazz Chälli di Visp ospita un appuntamento con Last Exit e Burden City nell’ambito dell’alternative rock. Last Exit è una formazione del Vallese superiore che propone cover grunge.",
+        "en": "Last Exit and Burden City are listed for an alternative-rock event at Jazz Chälli in Visp. Last Exit is a group from Upper Valais that plays grunge covers.",
+        "de": "Im Jazz Chälli in Visp treten Last Exit und Burden City bei einem appuntamento di Alternative-Rock auf. Last Exit, im Oberwallis beheimatet, tritt als Grunge-Covergruppe auf.",
+        "fr": "Last Exit et Burden City figurent dans une soirée de rock alternatif au Jazz Chälli, à Visp. Last Exit est un groupe du Haut-Valais qui reprend des morceaux grunge."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T14:17:35.685Z"
     },
     "guidle:Ahf68aX::ff266011fe4940ba9dc90a80f640c7802ae9017a55a23c18017d197a1d7b8b95": {
       "id": "guidle:Ahf68aX",
@@ -66114,6 +66184,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T13:34:54.835Z"
     },
+    "guidle:AkXcdHd::7442e2550f5cbb17baa7f7b4e14e7262f5ee1bf5502ea124f9a011e9d9b7382e": {
+      "id": "guidle:AkXcdHd",
+      "sourceDescriptionHash": "7442e2550f5cbb17baa7f7b4e14e7262f5ee1bf5502ea124f9a011e9d9b7382e",
+      "description": "L’evento associato a Say Yes Dog è indicato alla Reitschule. È classificato come altro evento.",
+      "descriptionByLocale": {
+        "it": "L’evento associato a Say Yes Dog è indicato alla Reitschule. È classificato come altro evento.",
+        "en": "The event featuring Say Yes Dog is listed at Reitschule. It is categorized as an other event.",
+        "de": "Die Veranstaltung mit Say Yes Dog ist in der Reitschule angesetzt. Sie ist als sonstige Veranstaltung eingestuft.",
+        "fr": "L’événement associé à Say Yes Dog est indiqué à la Reitschule. Il est classé dans la catégorie des autres événements."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T15:16:46.249Z"
+    },
     "guidle:AKXd5dn::b1709c14c3db6dbd14d889818c1841e0f7a006ae202ec4781d3a6d1fbbd79176": {
       "id": "guidle:AKXd5dn",
       "sourceDescriptionHash": "b1709c14c3db6dbd14d889818c1841e0f7a006ae202ec4781d3a6d1fbbd79176",
@@ -66127,6 +66211,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-13T16:35:35.761Z"
+    },
+    "guidle:AkxDiDC::ca9970f023eb43bf8235ed12a964dee3140c29759187afb51334339fada239bf": {
+      "id": "guidle:AkxDiDC",
+      "sourceDescriptionHash": "ca9970f023eb43bf8235ed12a964dee3140c29759187afb51334339fada239bf",
+      "description": "Sortilège è associato all’heavy metal francese; Kristallkugel compare anch’esso nel programma. L’evento si svolge al Le Port Franc, a Sion.",
+      "descriptionByLocale": {
+        "it": "Sortilège è associato all’heavy metal francese; Kristallkugel compare anch’esso nel programma. L’evento si svolge al Le Port Franc, a Sion.",
+        "en": "Sortilège is associated with French heavy metal, while Kristallkugel is also part of the bill. The event takes place at Le Port Franc in Sion.",
+        "de": "Sortilège wird dem französischen Heavy Metal zugeordnet; Kristallkugel steht ebenfalls auf dem Programm. Veranstaltungsort ist Le Port Franc in Sion.",
+        "fr": "Sortilège est associé au heavy metal français, et Kristallkugel figure également à l’affiche. L’événement se déroule au Le Port Franc, à Sion."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T14:21:35.802Z"
     },
     "guidle:AKxf4CG::752d8fe1c9069bb709bf6fe2090d92a774bd36395cf501e2ecc909857ca742df": {
       "id": "guidle:AKxf4CG",
@@ -74121,6 +74219,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T16:24:06.290Z"
+    },
+    "guidle:ApN33fy::4825b679d31db8f8569c6ea33d20468d1a3a1430de69d7ba9852a71352fbc154": {
+      "id": "guidle:ApN33fy",
+      "sourceDescriptionHash": "4825b679d31db8f8569c6ea33d20468d1a3a1430de69d7ba9852a71352fbc154",
+      "description": "L’evento è dedicato al rap e si svolge presso Le Romandie. LUSHE è in programma insieme a un artista di supporto.",
+      "descriptionByLocale": {
+        "it": "L’evento è dedicato al rap e si svolge presso Le Romandie. LUSHE è in programma insieme a un artista di supporto.",
+        "en": "The event is a rap concert at Le Romandie. LUSHE is on the bill alongside a support act.",
+        "de": "Bei der Veranstaltung im Le Romandie steht Rap im Mittelpunkt. LUSHE ist zusammen mit einem Support-Act angekündigt.",
+        "fr": "Le Romandie accueille une soirée consacrée au rap. LUSHE figure au programme avec un artiste de soutien."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T14:20:48.425Z"
     },
     "guidle:ApNkViq::17a6ee58660c117b028234f225a328c7e6d5ea825b6ce015313793cde4711b9e": {
       "id": "guidle:ApNkViq",
@@ -84020,6 +84132,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T04:51:24.737Z"
     },
+    "guidle:ATpuS97::3e366a02ebb391ab42c87203eca3def8a25b5b1fb20ab285ddcfc2319827851a": {
+      "id": "guidle:ATpuS97",
+      "sourceDescriptionHash": "3e366a02ebb391ab42c87203eca3def8a25b5b1fb20ab285ddcfc2319827851a",
+      "description": "Al Neubad di Lucerna si tiene un quiz da pub dedicato alla sessualità, con le persone esperte di sessuologia Yael e Baluu. Il programma combina domande sul tema e contenuti di conoscenza sessuologica.",
+      "descriptionByLocale": {
+        "it": "Al Neubad di Lucerna si tiene un quiz da pub dedicato alla sessualità, con le persone esperte di sessuologia Yael e Baluu. Il programma combina domande sul tema e contenuti di conoscenza sessuologica.",
+        "en": "Neubad in Lucerne hosts a pub quiz about sexuality, presented by sexologists Yael and Baluu. The format pairs quiz questions with information related to sexology.",
+        "de": "Im Neubad in Luzern gestalten Yael und Baluu, Fachpersonen für Sexologie, ein Pubquiz rund um Sexualität. Das Format verbindet Wissensfragen mit Themen aus der Sexologie.",
+        "fr": "Au Neubad de Lucerne, Yael et Baluu, spécialistes en sexologie, animent un quiz de pub consacré à la sexualité. Le jeu associe des questions à des informations liées à la sexologie."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T14:19:15.871Z"
+    },
     "guidle:AtQMyh8::9d4d28d3d60de913959c605a2b0aed6b1fc4b915ea291f9d17a612ad98bc4afc": {
       "id": "guidle:AtQMyh8",
       "sourceDescriptionHash": "9d4d28d3d60de913959c605a2b0aed6b1fc4b915ea291f9d17a612ad98bc4afc",
@@ -90418,6 +90544,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-17T22:10:10.477Z"
     },
+    "guidle:AwbXBhH::94acb40f857f1b6e976edc99a9d2bf7c8e7f0fb73161711193cbcc2db373c3b0": {
+      "id": "guidle:AwbXBhH",
+      "sourceDescriptionHash": "94acb40f857f1b6e976edc99a9d2bf7c8e7f0fb73161711193cbcc2db373c3b0",
+      "description": "L’evento presenta un’esibizione dal vivo di RAMZEY all’EXIL. La sede si trova nel Canton Zurigo.",
+      "descriptionByLocale": {
+        "it": "L’evento presenta un’esibizione dal vivo di RAMZEY all’EXIL. La sede si trova nel Canton Zurigo.",
+        "en": "The event features a live performance by RAMZEY at EXIL. The venue is in the canton of Zurich.",
+        "de": "Im EXIL findet ein Live-Auftritt von RAMZEY statt. Der Veranstaltungsort liegt im Kanton Zürich.",
+        "fr": "RAMZEY se produit en direct à l’EXIL. La salle se trouve dans le canton de Zurich."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T14:24:18.964Z"
+    },
     "guidle:AWC2Aq9::2605c559acd142a83ec37ed4d3bf24d75d156c596dc379cfb5db2214647e095c": {
       "id": "guidle:AWC2Aq9",
       "sourceDescriptionHash": "2605c559acd142a83ec37ed4d3bf24d75d156c596dc379cfb5db2214647e095c",
@@ -90627,6 +90767,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-15T16:20:45.460Z"
+    },
+    "guidle:AwDX44r::1597efc52ed54bac24fd8b07f23fac3ebf04479478647f2a9a4c71a72992a634": {
+      "id": "guidle:AwDX44r",
+      "sourceDescriptionHash": "1597efc52ed54bac24fd8b07f23fac3ebf04479478647f2a9a4c71a72992a634",
+      "description": "La band belga René Binamé proviene dalla Vallonia ed è legata all’anarcho-punk e al free punk. Per l’appuntamento al Musikzentrum Sedel sono indicati anche chanson e folk.",
+      "descriptionByLocale": {
+        "it": "La band belga René Binamé proviene dalla Vallonia ed è legata all’anarcho-punk e al free punk. Per l’appuntamento al Musikzentrum Sedel sono indicati anche chanson e folk.",
+        "en": "René Binamé is a Belgian band from Wallonia, associated with anarcho-punk and free punk. The Musikzentrum Sedel event is also listed under chanson and folk.",
+        "de": "René Binamé stammt aus der belgischen Wallonie und wird dem Anarcho-Punk sowie dem Free-Punk zugerechnet. Für den Auftritt im Musikzentrum Sedel sind außerdem Chanson und Folk vermerkt.",
+        "fr": "Le groupe belge René Binamé est originaire de Wallonie et associé à l’anarcho-punk ainsi qu’au free-punk. L’événement au Musikzentrum Sedel mentionne aussi la chanson et le folk."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T16:18:52.049Z"
     },
     "guidle:AwdZNQi::1decc857478ad357b500d0950ba18d8eedca50f804084caa772dceaf4e9e47ac": {
       "id": "guidle:AwdZNQi",
@@ -197126,6 +197280,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T09:34:48.255Z"
     },
+    "myswitzerland:ce153f81f92f44b4b7c8a74e00969c6f::196d9ed3d36dd033b57f154e0c3bda6205295794831df28bf47f26669d6c4d96": {
+      "id": "myswitzerland:ce153f81f92f44b4b7c8a74e00969c6f",
+      "sourceDescriptionHash": "196d9ed3d36dd033b57f154e0c3bda6205295794831df28bf47f26669d6c4d96",
+      "description": "A Thun si tiene una visita tematica aperta al pubblico, dedicata ai luoghi d’interesse del parco Schadau. Il percorso mette in relazione il castello Schadau, il Thun-Panorama e la chiesa Scherzligen con la storia e la cultura locali.",
+      "descriptionByLocale": {
+        "it": "A Thun si tiene una visita tematica aperta al pubblico, dedicata ai luoghi d’interesse del parco Schadau. Il percorso mette in relazione il castello Schadau, il Thun-Panorama e la chiesa Scherzligen con la storia e la cultura locali.",
+        "en": "This public guided theme tour in Thun focuses on sites around Schadaupark. It connects Schloss Schadau, the Thun-Panorama and Kirche Scherzligen with local history and culture.",
+        "de": "In Thun findet eine öffentliche Themenführung zu den Sehenswürdigkeiten rund um den Schadaupark statt. Schloss Schadau, Thun-Panorama und Kirche Scherzligen werden dabei im historischen und kulturellen Zusammenhang betrachtet.",
+        "fr": "Cette visite guidée publique à Thun propose une approche thématique des lieux du secteur de Schadau. Le parcours relie Schloss Schadau, Thun-Panorama et Kirche Scherzligen à des repères historiques et culturels."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T14:19:58.419Z"
+    },
     "myswitzerland:ce2a41594a4a41ccaae01b014c8649b0::4bcbc772abd16707ad9ca22d083d1b2bad73aea49a3afd71379585575bf11183": {
       "id": "myswitzerland:ce2a41594a4a41ccaae01b014c8649b0",
       "sourceDescriptionHash": "4bcbc772abd16707ad9ca22d083d1b2bad73aea49a3afd71379585575bf11183",
@@ -239195,15 +239363,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:visite-commissaires-exposition::851394c0adde15d2ceed620a9a8a338c02e1661947eacd7615110f5088e648ff": {
-      "id": "ge-agenda:visite-commissaires-exposition",
-      "sourceDescriptionHash": "851394c0adde15d2ceed620a9a8a338c02e1661947eacd7615110f5088e648ff",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T13:24:10.546Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:visite-exposition-debat-mouvant-1::80a1e0817ae487c2320ddf35056132a83a9aee7469a58ababca6390e0dcbad84": {
       "id": "ge-agenda:visite-exposition-debat-mouvant-1",
       "sourceDescriptionHash": "80a1e0817ae487c2320ddf35056132a83a9aee7469a58ababca6390e0dcbad84",
@@ -239559,8 +239718,8 @@
       "id": "guidle:A6JnqR6",
       "sourceDescriptionHash": "fb2d690e81f61046e5678e37098af09e5f4c07bab2c6e08532df8a2f3182636c",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:34:24.762Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T14:27:43.613Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -239738,9 +239897,9 @@
     "guidle:A8uprF6::4e7abae57c7193ac0553e4907b9e805bb18d9354193503820fc1300db01cd032": {
       "id": "guidle:A8uprF6",
       "sourceDescriptionHash": "4e7abae57c7193ac0553e4907b9e805bb18d9354193503820fc1300db01cd032",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T13:23:54.533Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T16:18:34.663Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -239946,8 +240105,8 @@
       "id": "guidle:ABQK2sw",
       "sourceDescriptionHash": "a161a5ed69d64a4fe673d01871c84cb6ec809b55309bc80352cb6b9834e74243",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:27:20.851Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T14:18:55.802Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240063,8 +240222,8 @@
       "id": "guidle:AcN2Xg5",
       "sourceDescriptionHash": "a23ca9a69598b10becdfbfb2afb58f323c826b3d4858c03c84b6c0a390047e1d",
       "code": "markup",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:29:32.767Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T14:22:39.382Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240221,15 +240380,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AdvSaZN::b1194a5ebc1dc3ece682ad6fa066cb370ed6b217310ac1824da761314d0ba341": {
-      "id": "guidle:AdvSaZN",
-      "sourceDescriptionHash": "b1194a5ebc1dc3ece682ad6fa066cb370ed6b217310ac1824da761314d0ba341",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:28:14.824Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AdW3h6T::098e6a3a1cb57d5818eeb38ac99a9d833136b687ce81edc08ce34b4918132335": {
       "id": "guidle:AdW3h6T",
       "sourceDescriptionHash": "098e6a3a1cb57d5818eeb38ac99a9d833136b687ce81edc08ce34b4918132335",
@@ -240347,15 +240497,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AemX9vn::a4a1483ca9f8b2251afd75819a84b72cacc8fc5bb050696b9a06219ea5819c15": {
-      "id": "guidle:AemX9vn",
-      "sourceDescriptionHash": "a4a1483ca9f8b2251afd75819a84b72cacc8fc5bb050696b9a06219ea5819c15",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:30:12.208Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AeNa7pF::b800eb684e268968aae969f33788dda0a425c117a02a5eca9ac2e07f9d13754e": {
       "id": "guidle:AeNa7pF",
       "sourceDescriptionHash": "b800eb684e268968aae969f33788dda0a425c117a02a5eca9ac2e07f9d13754e",
@@ -240378,8 +240519,8 @@
       "id": "guidle:AeSYUgW",
       "sourceDescriptionHash": "a8d9ecaf6b2982a93276e7e50c05452013ff14358369394485f210a5c2bbd175",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:18:42.935Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T14:20:07.844Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240441,8 +240582,8 @@
       "id": "guidle:AFqJXvx",
       "sourceDescriptionHash": "647ad1ca5cc5af07052afc10c648319aace3bdcfe238140743a352cb71a9478b",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T13:20:24.211Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T16:18:27.846Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240554,15 +240695,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AGRQxk5::9eb5d155008f14a359564dfb4ab9498a5907d37fdfa3d522621ce2c3e32f2d7a": {
-      "id": "guidle:AGRQxk5",
-      "sourceDescriptionHash": "9eb5d155008f14a359564dfb4ab9498a5907d37fdfa3d522621ce2c3e32f2d7a",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:21:30.854Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AgU1FgD::aec86701ef7c3db962bd6e297684d9199be8b0115c9d49eb0b2b013f47d206d5": {
       "id": "guidle:AgU1FgD",
       "sourceDescriptionHash": "aec86701ef7c3db962bd6e297684d9199be8b0115c9d49eb0b2b013f47d206d5",
@@ -240630,8 +240762,8 @@
       "id": "guidle:AhaCVtu",
       "sourceDescriptionHash": "e1efbfd577917758ea32dbbaac16a4601527fe1610ff18a44e8d56a2eb536ee7",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:25:40.048Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T14:24:13.261Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240644,21 +240776,12 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AhErsZ4::bba5b747205e9f16079883ee830a9e5b2b3de2e072ddcb2be71ca9a733f0d4f2": {
-      "id": "guidle:AhErsZ4",
-      "sourceDescriptionHash": "bba5b747205e9f16079883ee830a9e5b2b3de2e072ddcb2be71ca9a733f0d4f2",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:16:45.629Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AhfjLPL::0f3ae6d867e4904c3ca5c56d1db9833eeb994014b1db07945fedf41d3a1b3e29": {
       "id": "guidle:AhfjLPL",
       "sourceDescriptionHash": "0f3ae6d867e4904c3ca5c56d1db9833eeb994014b1db07945fedf41d3a1b3e29",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:26:40.347Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T14:25:08.284Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240693,8 +240816,8 @@
       "id": "guidle:AhqYnXn",
       "sourceDescriptionHash": "3e366a02ebb391ab42c87203eca3def8a25b5b1fb20ab285ddcfc2319827851a",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:29:40.003Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T14:25:17.903Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240746,9 +240869,9 @@
     "guidle:AiabeZA::ae17ab9cef52834a02c679db08ffb5c61906a34f6faa444d7ae89c95adfe885f": {
       "id": "guidle:AiabeZA",
       "sourceDescriptionHash": "ae17ab9cef52834a02c679db08ffb5c61906a34f6faa444d7ae89c95adfe885f",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:19:21.939Z",
+      "code": "new-date-or-price",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T14:22:24.020Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240828,8 +240951,8 @@
       "id": "guidle:Aj7NpWQ",
       "sourceDescriptionHash": "04a9dba1140db6281d530b4433121d61e8acb697895e4e0c2267f008411ede7a",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:22:16.287Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T14:18:28.392Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240909,8 +241032,8 @@
       "id": "guidle:Ajtuj9Z",
       "sourceDescriptionHash": "c40ded41f46ff2c45c6c5289e32e8c7017e3c667d0be6c2e7512316c468643bf",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:16:45.222Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T14:19:08.347Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240999,8 +241122,8 @@
       "id": "guidle:AKMNiFT",
       "sourceDescriptionHash": "2be1c6915a11ad1a5b7210b19a7d0daea2ff325611a9b5fda874a15b025b25d8",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:29:27.335Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T14:21:42.315Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241073,24 +241196,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-12-15T16:49:09.038Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AkXcdHd::7442e2550f5cbb17baa7f7b4e14e7262f5ee1bf5502ea124f9a011e9d9b7382e": {
-      "id": "guidle:AkXcdHd",
-      "sourceDescriptionHash": "7442e2550f5cbb17baa7f7b4e14e7262f5ee1bf5502ea124f9a011e9d9b7382e",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T13:19:15.489Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AkxDiDC::ca9970f023eb43bf8235ed12a964dee3140c29759187afb51334339fada239bf": {
-      "id": "guidle:AkxDiDC",
-      "sourceDescriptionHash": "ca9970f023eb43bf8235ed12a964dee3140c29759187afb51334339fada239bf",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:24:04.557Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241332,8 +241437,8 @@
       "id": "guidle:AMrHSXc",
       "sourceDescriptionHash": "775251027ff35fae92a342c8060754666f54fa6f025e4946ac24f7d7078251cc",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:18:28.328Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T14:20:02.476Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241467,8 +241572,8 @@
       "id": "guidle:ANk4cmJ",
       "sourceDescriptionHash": "1cf4ee620408087afd0be29b980734e547d0f561583a6e2bd611885b574818c2",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:16:54.665Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T14:23:20.891Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241631,15 +241736,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T21:22:00.743Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:ApN33fy::4825b679d31db8f8569c6ea33d20468d1a3a1430de69d7ba9852a71352fbc154": {
-      "id": "guidle:ApN33fy",
-      "sourceDescriptionHash": "4825b679d31db8f8569c6ea33d20468d1a3a1430de69d7ba9852a71352fbc154",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:25:14.102Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241836,8 +241932,8 @@
       "id": "guidle:ArgBtGE",
       "sourceDescriptionHash": "7273f95f765f15d0e08cac8b87fdff286c78a777ab3ad55512c34a537765511c",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:35:49.165Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T14:26:43.624Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241853,9 +241949,9 @@
     "guidle:ArkXpcG::137b3d2b231d6bb11b40e8e1701b402729c1c5dc6439cd9dd6cd364ed9f0cf35": {
       "id": "guidle:ArkXpcG",
       "sourceDescriptionHash": "137b3d2b231d6bb11b40e8e1701b402729c1c5dc6439cd9dd6cd364ed9f0cf35",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T13:21:55.045Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T15:17:48.703Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -242165,15 +242261,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:ATpuS97::3e366a02ebb391ab42c87203eca3def8a25b5b1fb20ab285ddcfc2319827851a": {
-      "id": "guidle:ATpuS97",
-      "sourceDescriptionHash": "3e366a02ebb391ab42c87203eca3def8a25b5b1fb20ab285ddcfc2319827851a",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:21:49.297Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:ATsX6mY::2d43bc730fa96ceebfc42d139afb9dc05572c63ada37d8bc1dd7faa041b01328": {
       "id": "guidle:ATsX6mY",
       "sourceDescriptionHash": "2d43bc730fa96ceebfc42d139afb9dc05572c63ada37d8bc1dd7faa041b01328",
@@ -242430,8 +242517,8 @@
       "id": "guidle:AvndQUG",
       "sourceDescriptionHash": "75f64c67114527f03900127f1eec458f5a64d464e6c09c434db8dc09c41888c9",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T13:19:36.852Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T16:19:27.543Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -242525,30 +242612,12 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AwbXBhH::94acb40f857f1b6e976edc99a9d2bf7c8e7f0fb73161711193cbcc2db373c3b0": {
-      "id": "guidle:AwbXBhH",
-      "sourceDescriptionHash": "94acb40f857f1b6e976edc99a9d2bf7c8e7f0fb73161711193cbcc2db373c3b0",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:27:15.903Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AWCtNdj::1f683de76e9b0d7d39b7da09c5e5ccd6fb0bb7254849b5682de6a9f3131a2dce": {
       "id": "guidle:AWCtNdj",
       "sourceDescriptionHash": "1f683de76e9b0d7d39b7da09c5e5ccd6fb0bb7254849b5682de6a9f3131a2dce",
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-12-15T17:06:26.980Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AwDX44r::1597efc52ed54bac24fd8b07f23fac3ebf04479478647f2a9a4c71a72992a634": {
-      "id": "guidle:AwDX44r",
-      "sourceDescriptionHash": "1597efc52ed54bac24fd8b07f23fac3ebf04479478647f2a9a4c71a72992a634",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T13:19:10.531Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246395,21 +246464,12 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "myswitzerland:ce153f81f92f44b4b7c8a74e00969c6f::196d9ed3d36dd033b57f154e0c3bda6205295794831df28bf47f26669d6c4d96": {
-      "id": "myswitzerland:ce153f81f92f44b4b7c8a74e00969c6f",
-      "sourceDescriptionHash": "196d9ed3d36dd033b57f154e0c3bda6205295794831df28bf47f26669d6c4d96",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:21:51.931Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "myswitzerland:ce37d168aad54911b859d22eecbb5bac::58e704a184f9a8c6632f961369d73d6c0c1c194e5628d0875d5fc419c4a641f6": {
       "id": "myswitzerland:ce37d168aad54911b859d22eecbb5bac",
       "sourceDescriptionHash": "58e704a184f9a8c6632f961369d73d6c0c1c194e5628d0875d5fc419c4a641f6",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:31:14.149Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T14:23:25.683Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },

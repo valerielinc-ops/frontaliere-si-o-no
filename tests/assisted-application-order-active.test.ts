@@ -246,7 +246,7 @@ const PAID_COMPARISONS: Record<string, { count: number; why: string }> = {
   'functions/src/assistedApplicationAdminCore.js': { count: 2, why: 'rimborso del proprietario: si rimborsa solo ciò che è stato addebitato (payment_not_refundable)' },
   'functions/src/assistedApplicationCheckout.js': { count: 18, why: `${PAYMENT_ONLY} (creazione e ripresa del checkout, conferma dell’incasso dopo il ritiro)` },
   'functions/src/assistedApplicationConstants.js': { count: 1, why: 'il helper stesso' },
-  'functions/src/assistedApplicationNotifications.js': { count: 3, why: `${PAYMENT_ONLY} (e-mail «paga dopo»: la ricevuta parte solo se l'addebito è riuscito, mai per un ordine ancora autorizzato)` },
+  'functions/src/assistedApplicationNotifications.js': { count: 5, why: `${PAYMENT_ONLY} (e-mail «paga dopo»: la ricevuta parte solo se l'addebito è riuscito, mai per un ordine ancora autorizzato. Il recupero di un recapito errato esclude gli ordini già pagati)` },
   'functions/src/assistedApplicationPaymentRecovery.js': { count: 6, why: PAYMENT_ONLY },
   'functions/src/assistedApplicationSubmissionCharge.js': { count: 3, why: `${PAYMENT_ONLY} (addebito «paga dopo»: un ordine già saldato passa alla chiusura dell’addebito e allo spegnimento della carta anche se il ritiro è in coda)` },
   'functions/src/assistedApplicationUnpaidWithdrawal.js': { count: 1, why: `${PAYMENT_ONLY} (ritiro: un incasso confermato annulla il ritiro ancora dovuto o viene segnalato al proprietario quando il ritiro è registrato)` },

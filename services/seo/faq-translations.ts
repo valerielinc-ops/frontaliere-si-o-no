@@ -832,15 +832,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quanto costa sdoganare un'auto in Svizzera?": {
  en: {
  q: "How much does it cost to clear a car through Swiss customs?",
- a: "Customs clearance costs include: duty (CHF 12–15 per 100 kg of vehicle weight), Swiss VAT (8.1% on the vehicle value including duty), and the clearance form fee (CHF 20). For a 1,500 kg car worth CHF 20,000, the total cost is approximately CHF 1,800–2,000."
+ a: "Since 1 January 2024, Swiss customs duty on cars is zero regardless of origin. A standard import is still subject to the 4% motor vehicle tax on the vehicle value and 8.1% import VAT, calculated to include import taxes, fees and costs up to the Swiss destination. The form 13.20A assessment proof costs CHF 20. There is no single total because the assessed value and additional costs vary. If you move your domicile to Switzerland, a car you personally used for at least six months before the move and continue using after import may qualify for the household effects exemption. A vehicle used for less than six months does not qualify; confirm requirements and documents with FOCBS."
  },
  de: {
  q: "Wie viel kostet die Verzollung eines Autos in der Schweiz?",
- a: "Die Verzollungskosten umfassen: Zoll (CHF 12–15 pro 100 kg Fahrzeuggewicht), Schweizer Mehrwertsteuer (8,1 % auf den Fahrzeugwert inkl. Zoll) und die Verzollungsgebühr (CHF 20). Für ein 1.500 kg schweres Auto im Wert von CHF 20.000 betragen die Gesamtkosten ca. CHF 1.800–2.000."
+ a: "Seit dem 1. Januar 2024 beträgt der Schweizer Zoll auf Autos unabhängig vom Ursprung null. Bei einer regulären Einfuhr fallen weiterhin 4 % Automobilsteuer auf den Fahrzeugwert und 8,1 % Einfuhr-MwSt an; die Bemessungsgrundlage umfasst Einfuhrabgaben, Gebühren und Kosten bis zum Bestimmungsort in der Schweiz. Der Veranlagungsnachweis 13.20A kostet CHF 20. Einen einheitlichen Gesamtbetrag gibt es nicht, da festgesetzter Wert und Nebenkosten variieren. Bei einem Wohnsitzwechsel in die Schweiz kann ein Auto als Umzugsgut befreit werden, wenn Sie es vor dem Umzug mindestens sechs Monate persönlich genutzt haben und nach der Einfuhr weiter nutzen. Ein kürzer als sechs Monate genutztes Fahrzeug ist nicht befreit; Voraussetzungen und Unterlagen mit dem BAZG bestätigen."
  },
  fr: {
  q: "Combien coûte le dédouanement d'une voiture en Suisse ?",
- a: "Les coûts de dédouanement comprennent : les droits de douane (CHF 12 à 15 pour 100 kg de poids du véhicule), la TVA suisse (8,1 % sur la valeur du véhicule incluant les droits) et les frais du formulaire de dédouanement (CHF 20). Pour une voiture de 1 500 kg valant CHF 20 000, le coût total est d'environ CHF 1 800 à 2 000."
+ a: "Depuis le 1er janvier 2024, les droits de douane suisses sur les voitures sont nuls, quelle que soit leur origine. Une importation ordinaire reste soumise à l’impôt sur les véhicules de 4 % de la valeur et à la TVA à l’importation de 8,1 % ; la base comprend les prélèvements, frais et coûts jusqu’à la destination suisse. La preuve d’imposition 13.20A coûte CHF 20. Il n’existe pas de total unique, car la valeur établie et les frais accessoires varient. En cas de transfert de domicile en Suisse, une voiture utilisée personnellement pendant au moins six mois avant le déménagement et encore utilisée après l’importation peut bénéficier de l’exonération pour effets de déménagement. Un véhicule utilisé depuis moins de six mois n’y a pas droit ; confirmez les conditions et les documents auprès de l’OFDF."
  }
  },
 
