@@ -207,6 +207,15 @@ async function evaluateCarTransferGrowthIssue({ segmentation, state, nowIso }) {
   const page = segmentation.rows.find(
     (row) => row.path === CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.path,
   ) ?? null;
+  const rawPage = segmentation.pageRows.find(
+    (row) => row.path === CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.path,
+  ) ?? null;
+  // For this guide family the existing exclusion contract is operator-only.
+  // Derive the exclusion count from this page's raw and segmented totals;
+  // segmentation.segments.operator is family-wide and can include siblings.
+  const operatorExcludedImpressions = rawPage && page
+    ? Number(rawPage.impressions) - Number(page.impressions)
+    : null;
   const prior = state.carTransferGrowthAcceptance ?? null;
   let result;
 
@@ -215,7 +224,7 @@ async function evaluateCarTransferGrowthIssue({ segmentation, state, nowIso }) {
       page,
       visibleQueryRows: null,
       measureVersion: segmentation.measureVersion,
-      operatorExcludedImpressions: segmentation.segments.operator?.impressions,
+      operatorExcludedImpressions,
       prior,
       nowIso,
       isMainRun,
@@ -231,7 +240,7 @@ async function evaluateCarTransferGrowthIssue({ segmentation, state, nowIso }) {
         page,
         visibleQueryRows,
         measureVersion: segmentation.measureVersion,
-        operatorExcludedImpressions: segmentation.segments.operator?.impressions,
+        operatorExcludedImpressions,
         prior,
         nowIso,
         isMainRun,
