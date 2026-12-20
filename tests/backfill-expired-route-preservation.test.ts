@@ -115,7 +115,7 @@ afterEach(() => {
 });
 
 describe('history backfill: served expired routes', () => {
-  it('keeps every route when a newer lost job reuses the slug under another source identity', () => {
+  it('refuses to overwrite a different expired owner when a lost job reuses its emitted route', () => {
     const archived = record('magazziniere-chiasso', 1, {
       slugByLocale: { it: 'magazziniere-chiasso', de: 'lagerist-chiasso' },
       previousSlugsByLocale: { it: ['addetto-magazzino-chiasso'], fr: ['magasinier-chiasso'] },
@@ -129,31 +129,31 @@ describe('history backfill: served expired routes', () => {
     commit({ active: [lost, unrelatedDrop()], expired: [archived] });
     commit({ active: [] });
     const before = routesOf([archived]);
+    const expiredBytes = readFileSync(expiredPath());
 
-    run();
+    const result = run();
 
     const rows = readArchive();
     expect(missing(before, rows)).toEqual([]);
-    expect(routesOf(rows).has('de:logistiker-chiasso')).toBe(true);
-    expect(rows.map((row) => row.slug).sort()).toEqual(['custode-airolo', 'magazziniere-chiasso']);
-    expect(rows.find((row) => row.slug === 'magazziniere-chiasso')?.sourceIdentity)
-      .toBe(`url:${sourceUrl(2)}`);
+    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
   });
 
-  it('keeps the routes of an older lost job that it does not let replace the record', () => {
+  it('refuses an older lost job that collides with a different expired route owner', () => {
     const lost = activeJob('acme-2', 'autista-lugano', 2, {
       slugByLocale: { it: 'autista-lugano', en: 'driver-lugano' },
       crawledAt: daysAgo(60),
     });
     commit({ active: [lost] });
     commit({ active: [], expired: [record('autista-lugano', 1, { expiredAt: daysAgo(10) })] });
+    const expiredBytes = readFileSync(expiredPath());
 
-    run();
+    const result = run();
 
-    const rows = readArchive();
-    expect(routesOf(rows).has('en:driver-lugano')).toBe(true);
-    expect(rows).toHaveLength(1);
-    expect(rows[0].sourceIdentity).toBe(`url:${sourceUrl(1)}`);
+    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(readFileSync(expiredPath())).toEqual(expiredBytes);
   });
 
   it.each([
@@ -658,7 +658,7 @@ describe('history backfill complete ownership and evidence gates', () => {
     expect(readFileSync(expiredPath())).toEqual(expiredBytes);
   });
 
-  it('refuses to discard an identity-less archive route holder when a known duplicate wins', () => {
+  it('refuses same-route expired owners when one owner has no posting identity', () => {
     const unknownExpired = record('shared-route', 71);
     delete unknownExpired.sourceIdentity;
     const knownExpired = record('shared-route', 72);
@@ -667,7 +667,7 @@ describe('history backfill complete ownership and evidence gates', () => {
 
     const result = run();
 
-    expect(result?.ownerChanged).toBe(1);
+    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
     expect(result?.refusedRoutes).toBeGreaterThan(0);
     expect(readFileSync(expiredPath())).toEqual(expiredBytes);
   });
