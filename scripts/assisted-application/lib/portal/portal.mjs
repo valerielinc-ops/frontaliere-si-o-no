@@ -6871,7 +6871,17 @@ export function namesAnotherEmployer(formText, job = {}, {
   // The order's employer named whole: its name, its name without the short form in brackets, or that short form.
   for (const [lineIndex, textLine] of text.split(/\r?\n/).entries()) {
     const isBodyLine = lineIndex > 0;
-    for (const phrase of textLine.split(PHRASE_END_RE)) {
+    // Keep punctuation inside closed quotations from splitting employer evidence.
+    const quotedOrSeparator = new RegExp(String.raw`(«[^»]*»|‹[^›]*›|“[^”]*”|„[^“”]*[“”]|"[^"]*"|‘(?:[^’]|(?<=\p{L})’(?=\p{L}))*’|‚(?:[^‘’]|(?<=\p{L})[‘’](?=\p{L}))*[‘’])|${PHRASE_END_RE.source}`, 'gu');
+    const phrases = [];
+    let phraseStart = 0;
+    for (const match of textLine.matchAll(quotedOrSeparator)) {
+      if (match[1]) continue;
+      phrases.push(textLine.slice(phraseStart, match.index));
+      phraseStart = match.index + match[0].length;
+    }
+    phrases.push(textLine.slice(phraseStart));
+    for (const phrase of phrases) {
       if (isFormDateFieldLabel(phrase)) continue;
       // Employer-like names in the recruiting platform's attribution footer do
       // not identify the employer that owns the application form.
@@ -6905,6 +6915,25 @@ export function namesAnotherEmployer(formText, job = {}, {
         .trim()
         .split(' ')
         .filter(Boolean);
+      const phraseWithSeparators = phrase.normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/([a-z]{3,})(?=\d)/gi, '$1 ')
+        .replace(/(\d)(?=[a-z]{3,})/gi, '$1 ');
+      const wordSpans = [...phraseWithSeparators.matchAll(/[a-z0-9]+/gi)];
+      const quoteBetween = (from, to) => {
+        const step = Math.sign(to - from);
+        for (let current = from; current !== to; current += step) {
+          const left = Math.min(current, current + step);
+          const end = wordSpans[left].index + wordSpans[left][0].length;
+          const gap = phraseWithSeparators.slice(end, wordSpans[left + 1].index);
+          // A single apostrophe joining two word parts is part of the word.
+          if (/^[‘’]$/u.test(gap)) continue;
+          const quotes = [...gap.matchAll(/[«»‹›“”„"‘’‚]/gu)];
+          const quote = step === 1 ? quotes[0] : quotes.at(-1);
+          if (quote) return end + quote.index;
+        }
+        return -1;
+      };
       const rawWithDiacritics = String(phrase)
         .normalize('NFC')
         .replace(/(\p{Ll}{3,})(?=\d)/giu, '$1 ')
@@ -6993,7 +7022,6 @@ export function namesAnotherEmployer(formText, job = {}, {
               && !LEGAL_FORM_TOKENS.has(raw[at] || '')) separated = true;
             at += step;
           }
-          if (words[at] === undefined) continue;
           // Around the employer named whole, a sentence is not another name: an article or a preposition before
           // it («Rapporto di lavoro con l'ECAM», «oder die Bank Cler AG»: ECAM's form, CVRDEqJ3, 2026-11-11),
           // or a word in lower case next to it in a phrase in normal case («Die Bank Cler ist eine
@@ -7001,6 +7029,29 @@ export function namesAnotherEmployer(formText, job = {}, {
           // Partners», «Coop One»), and any word next to a part of the name («Other Hotel», «other hotel»),
           // still declare someone else.
           const whole = step === -1 ? wholeStarts.has(index) : wholeEnds.has(index);
+          const quote = whole ? quoteBetween(index, Math.max(0, Math.min(at, words.length - 1))) : -1;
+          if (quote !== -1) {
+            const side = step === 1 ? phraseWithSeparators.slice(quote + 1) : phraseWithSeparators.slice(0, quote);
+            // Single quotation marks inside a word are apostrophes.
+            const quoteBoundary = /[«»‹›“”„"‚]|(?<![\p{L}\p{N}])[‘’]|[‘’](?![\p{L}\p{N}])/gu;
+            const boundaries = [...side.matchAll(quoteBoundary)];
+            const boundary = step === 1 ? boundaries[0] : boundaries.at(-1);
+            const quoted = !boundary ? side : step === 1 ? side.slice(0, boundary.index) : side.slice(boundary.index + 1);
+            const quotedRaw = collapseDottedLegalForms(quoted).match(/[A-Za-z0-9]+/g) || [];
+            const quotedWords = quotedRaw.map((token) => token.toLowerCase());
+            const conflict = quotedWords.find((token, offset) =>
+              knownOtherWordSet.has(token)
+              || OTHER_EMPLOYER_MARKER_WORDS.has(token)
+              || EMPLOYER_KIND_WORDS.has(token)
+              || LEGAL_FORM_TOKENS.has(quotedRaw[offset])
+              || (CORPORATE_GROUP_WORDS.has(token)
+                && /^[A-Z]/.test(quotedRaw[offset + 1] || '')
+                && !filler(quotedWords[offset + 1])
+                && !NOT_A_NAME.has(quotedWords[offset + 1])));
+            if (conflict) return hit('name_next_to_ours', `${conflict} next to ${word}`, phrase);
+            continue;
+          }
+          if (words[at] === undefined) continue;
           const dotAdjacent = joinedByDomainDot(words[at], word);
           if (whole && ((step === -1 && separated) || (!dotAdjacent && proseWord(at)))) continue;
           // A lower-case word of a sentence in normal case next to the employer's name is prose, not a name

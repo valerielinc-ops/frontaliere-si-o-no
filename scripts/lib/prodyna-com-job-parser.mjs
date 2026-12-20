@@ -33,6 +33,26 @@ export const PRODYNA_COM_COMPANY_DOMAIN = 'prodyna.com';
 
 const CAREER_URL = 'https://www.prodyna.com/jobs/ai-engineer-athens';
 
+// Source-observed labels only. A foreign Division is an expected geography
+// filter only when the same detail page's exact Location label agrees with
+// this closed country map; unknown and future values remain incomplete.
+const PRODYNA_LOCATION_COUNTRY_CODES = Object.freeze({
+  'Basel': 'CH',
+  'Bern': 'CH',
+  'Zurich': 'CH',
+  'Vienna': 'AT',
+  'Frankfurt am Main': 'DE',
+  'Dusseldorf': 'DE',
+  'Stuttgart': 'DE',
+  'Munich': 'DE',
+  'Hamburg': 'DE',
+  'Berlin': 'DE',
+  'Athens': 'GR',
+  'Thessaloniki': 'GR',
+  'Belgrade': 'RS',
+  'London': 'GB',
+});
+
 /* ── Helpers ───────────────────────────────────────────────── */
 
 function normalize(value = '') {
@@ -116,9 +136,39 @@ function detectEmploymentType(text = '') {
  * Spec: data/prospector/crawlers/{key}.json — seed, modalita' di estrazione e
  * template degli URL di dettaglio, appresi dalla pagina reale.
  */
-async function fetchJobListings() {
+export function isProdynaExpectedDetailFilter({ spec, detail, decision, reason } = {}) {
+  if (spec?.companyKey !== PRODYNA_COM_KEY || reason !== 'geography'
+    || decision?.explicitlyForeign !== true) return false;
+  const evidence = detail?.sourceCountryEvidence;
+  if (evidence?.status !== 'resolved' || evidence.countryCode === 'CH') return false;
+  const location = normalizeSpace(detail?.location || '');
+  return PRODYNA_LOCATION_COUNTRY_CODES[location] === evidence.countryCode;
+}
+
+async function fetchJobListings(runtime = {}) {
   const spec = loadSpec(PRODYNA_COM_KEY);
-  return runSpecInProduction(spec);
+  const result = await runSpecInProduction(spec, {
+    ...runtime,
+    returnObservation: true,
+    isExpectedDetailFilter: isProdynaExpectedDetailFilter,
+  });
+  const listings = result?.vacancies;
+  const observation = result?.observation;
+  if (!Array.isArray(listings) || !observation
+    || !Number.isInteger(observation.sourceBackedLocationCount)
+    || !Number.isInteger(observation.sourceBackedLocationDenominator)
+    || observation.sourceBackedLocationCount !== observation.sourceBackedLocationDenominator) {
+    throw Object.assign(new Error(
+      'PRODYNA source geography population is incomplete; preserving the previous crawler slice',
+    ), {
+      specRuntimeObservation: observation || null,
+      specDetailDrop: observation?.detailDrop || null,
+      specDiscoveredCount: Number.isInteger(observation?.listingCount)
+        ? observation.listingCount
+        : null,
+    });
+  }
+  return listings;
 }
 
 /**
@@ -128,11 +178,11 @@ async function fetchJobListings() {
  * IMPORTANT: Only set source-locale fields. Other locales are filled
  * by the AI localization step and translate-pending pipeline.
  */
-export async function fetchAllProdynaComJobs() {
+export async function fetchAllProdynaComJobs(runtime = {}) {
   console.log(`🔍 Fetching PRODYNA (Schweiz) AG jobs`);
   console.log(`   Source: ${CAREER_URL}\n`);
 
-  const listings = await fetchJobListings();
+  const listings = await fetchJobListings(runtime);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
     return copySpecFetchMetadata([], listings || []);
