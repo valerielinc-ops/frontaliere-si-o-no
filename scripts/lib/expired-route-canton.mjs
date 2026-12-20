@@ -7,10 +7,21 @@
  * the backward-compatible fallback for rows written before that map existed.
  */
 export function resolveExpiredRouteCanton(entry, locale, slug) {
-  const mapped = entry?.previousSlugCantonByLocale?.[locale]?.[slug];
-  const value = typeof mapped === 'string' && mapped.trim()
-    ? mapped
-    : entry?.canton;
+  let value = entry?.canton;
+  if (entry && Object.hasOwn(entry, 'previousSlugCantonByLocale')
+    && entry.previousSlugCantonByLocale !== undefined) {
+    const byLocale = entry.previousSlugCantonByLocale;
+    if (!byLocale || typeof byLocale !== 'object' || Array.isArray(byLocale)) return undefined;
+    if (Object.hasOwn(byLocale, locale)) {
+      const bySlug = byLocale[locale];
+      if (!bySlug || typeof bySlug !== 'object' || Array.isArray(bySlug)) return undefined;
+      if (Object.hasOwn(bySlug, slug)) {
+        const mapped = bySlug[slug];
+        if (typeof mapped !== 'string' || !mapped.trim()) return undefined;
+        value = mapped;
+      }
+    }
+  }
   const normalized = String(value || '').trim().toUpperCase();
   return normalized || undefined;
 }

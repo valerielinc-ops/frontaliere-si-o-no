@@ -157,7 +157,6 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
         let ambiguous = false;
         if (prior?.rank === rank) {
           if (prior.ambiguous || !verified) continue;
-          if (prior.verified && prior.identity === identity) continue;
           const priorJob = this.primary.get(slug) ?? this.overflow.get(slug);
           if (priorJob && this.haveDistinctVerifiedRoutes(priorJob, job, slug)) {
             this.pathScopedSlugs.add(slug);
@@ -168,6 +167,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
             this.claims.set(slug, { rank, identity, ambiguous: true, verified: false });
             continue;
           }
+          if (prior.verified && prior.identity === identity) continue;
           ambiguous = prior.verified;
         }
         this.claims.set(slug, { rank, identity, ambiguous, verified: verified && !ambiguous });
@@ -276,7 +276,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   matchesRoute(job: T, path: string): boolean {
     const route = path.replace(/^\/+|\/+$/g, '');
     const claim = this.pathScopedOwners.get(route);
-    return Boolean(claim && !claim.ambiguous && claim.identity === this.identityOf(job));
+    return Boolean(claim && !claim.ambiguous && claim.job === job);
   }
 
   hasRouteClaim(path: string): boolean {

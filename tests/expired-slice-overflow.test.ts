@@ -175,6 +175,33 @@ describe('expired slice overflow', () => {
     } finally { overflow.close(); }
   });
 
+  it('keeps path owners distinct even when a repeated posting identity claims two cantons', () => {
+    const slug = 'role-example-buchs';
+    const common = {
+      id: 'repeated-posting-id',
+      url: 'https://example.test/jobs/repeated-posting',
+      slug,
+      slugByLocale: { it: slug },
+      title: 'Role in Buchs',
+      location: 'Buchs',
+    };
+    const ag = { ...common, canton: 'AG' };
+    const sg = { ...common, canton: 'SG' };
+    const primary = new Map<string, typeof ag>();
+    const overflow = new ExpiredSliceOverflow<typeof ag>();
+    const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (candidate) => candidate === slug);
+    try {
+      owners.add([ag, sg], 1, () => 1);
+      const routes = owners.pathScopedRoutes(slug);
+      expect(routes.map(({ path }) => path).sort()).toEqual([
+        'cerca-lavoro-argovia/role-example-buchs',
+        'cerca-lavoro-san-gallo/role-example-buchs',
+      ]);
+      expect(routes.every(({ job, path }) => owners.matchesRoute(job, path))).toBe(true);
+      expect(owners.matchesRoute(ag, 'cerca-lavoro-san-gallo/role-example-buchs')).toBe(false);
+    } finally { overflow.close(); }
+  });
+
   it('keeps the selected identity available after releasing fields used only by the expired renderer', () => {
     const job = { slug: 'care-lugano', title: 'Archived role', company: 'Original practice', location: 'Lugano', canton: 'TI' };
     const primary = new Map<string, typeof job>();

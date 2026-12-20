@@ -35,7 +35,7 @@ export interface ExpiredArchiveRouteSource {
 /**
  * Canton that names the section of an archived route. A recorded value that is
  * a known code, or a truncated canton name with one unique owner ("Walli"),
- * resolves to its canton; an unresolvable one is returned as recorded.
+ * resolves to its canton. Unknown or ambiguous values stay unresolved.
  */
 export function resolveArchiveRouteCanton(
   entry: ExpiredArchiveRouteSource | null | undefined,
@@ -44,7 +44,7 @@ export function resolveArchiveRouteCanton(
 ): string | undefined {
   const recorded = resolveExpiredRouteCanton(entry, locale, slug);
   if (!recorded) return undefined;
-  return resolveKnownJobCanton({ canton: recorded }) ?? recorded;
+  return resolveKnownJobCanton({ canton: recorded }) ?? undefined;
 }
 
 /**

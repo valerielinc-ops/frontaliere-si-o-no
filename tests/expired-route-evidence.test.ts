@@ -312,7 +312,10 @@ describe('archive-owned expired route', () => {
     expect(archiveOwnedRoutePath({ locale: 'fr', slug: 'x', archive: { canton: 'Wal' }, identityRecorded: true })).toBeNull();
     expect(archiveOwnedRoutePath({ locale: 'fr', slug: 'x', archive: { canton: 'Nowhere' }, identityRecorded: true })).toBeNull();
     expect(resolveArchiveRouteCanton({ canton: 'Walli' }, 'fr', 'x')).toBe('VS');
-    expect(resolveArchiveRouteCanton({ canton: 'Nowhere' }, 'fr', 'x')).toBe('NOWHERE');
+    expect(resolveArchiveRouteCanton({ canton: 'Nowhere' }, 'fr', 'x')).toBeUndefined();
+    expect(resolveArchiveRouteCanton({ canton: 'TI', previousSlugCantonByLocale: { fr: { x: 'ZZ' } } }, 'fr', 'x')).toBeUndefined();
+    expect(resolveArchiveRouteCanton({ canton: 'LU', previousSlugCantonByLocale: { fr: { x: '' } } }, 'fr', 'x')).toBeUndefined();
+    expect(resolveArchiveRouteCanton({ canton: 'LU', previousSlugCantonByLocale: { fr: [] } }, 'fr', 'x')).toBeUndefined();
     expect(resolveArchiveRouteCanton({}, 'fr', 'x')).toBeUndefined();
   });
 

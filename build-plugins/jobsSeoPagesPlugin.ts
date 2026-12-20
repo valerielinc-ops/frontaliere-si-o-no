@@ -16126,6 +16126,26 @@ ${staticAnalyticsHtml}
  // variants a job can be emitted under (its key and its registry slug).
  const demandRouteCandidates = new Set<string>();
  let demandRouteOwners = new Map<string, Set<string>>();
+ const expiredSweepRouteOwners = new Map<string, Set<object>>();
+ for (const task of expiredSweepTasks) {
+  if (!task.owner || !task.routePaths) continue;
+  for (const [routeLocale, routePath] of Object.entries(task.routePaths)) {
+   if (!routePath) continue;
+   const key = demandRouteKey(routeLocale, normalizeDemandRoutePath(routePath));
+   let owners = expiredSweepRouteOwners.get(key);
+   if (!owners) {
+    owners = new Set<object>();
+    expiredSweepRouteOwners.set(key, owners);
+   }
+   owners.add(task.owner);
+  }
+ }
+ const expiredRouteOwnedByAnotherArchive = (locale: string, routePath: string, owner: object | undefined): boolean => {
+  const candidates = expiredSweepRouteOwners.get(demandRouteKey(locale, normalizeDemandRoutePath(routePath)));
+  if (!candidates) return false;
+  for (const candidate of candidates) if (candidate !== owner) return true;
+  return false;
+ };
  if (gscDemand.active && gscDemand.impressedRoutePaths) {
   for (const task of expiredSweepTasks) {
    const candidateSlug = task.slug;
@@ -16297,6 +16317,7 @@ ${staticAnalyticsHtml}
     || activeJobDirs.has(localePathClaimKey(demandFull))
     || (demandSection !== null && emittedActiveJobPaths.has(activeJobPathOwnerKey(demandSection, demandLocale, demandSlug)))
     || [...(demandRouteOwners.get(demandRouteKey(demandLocale, demandPath)) ?? [])].some((ownerKey) => ownerKey !== slug)
+    || expiredRouteOwnedByAnotherArchive(demandLocale, demandPath, ejData)
     // Fail closed: a candidate the up-front scan did not look at cannot be proven free.
     || !demandRouteCandidates.has(demandRouteKey(demandLocale, demandPath));
   },
