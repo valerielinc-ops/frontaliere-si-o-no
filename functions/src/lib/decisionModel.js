@@ -345,8 +345,11 @@ export function firestoreShadowSink(db) {
         }
       }));
       if (duplicates) console.info(`decision_model: shadow_duplicates=${duplicates}`);
-      const failure = writes.find((write) => write.status === 'rejected');
-      if (failure) throw failure.reason;
+      const failures = writes.filter((write) => write.status === 'rejected');
+      if (failures.length) {
+        console.warn(`decision_model: shadow_create_failures=${failures.length}`);
+        throw new AggregateError(failures.map(({ reason }) => reason), 'Shadow row creation failed');
+      }
     } else {
       await Promise.all(records.map((record) => collection.add(record)));
     }

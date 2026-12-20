@@ -2239,9 +2239,41 @@ function nativeQuestionText(value, counter = null) {
     return foreign;
   })();
   const inApplicationScope = (item) => !item?.formId || !foreignFormIds.has(item.formId);
+  const transient = (node) => node.matches('[role="alert" i], [aria-live], progress, [role="progressbar" i]')
+    || [...node.attributes].some(({ name, value }) =>
+      /error|invalid|valid|progress|step-indicator/i.test(name)
+      || (/^(?:class|id|data-)/i.test(name) && /error|invalid|valid|progress|step-indicator/i.test(value)));
+  const stableText = (node) => {
+    if (node.nodeType === 3) return node.textContent;
+    if (node.nodeType !== 1 || transient(node) || node.matches('[hidden], [aria-hidden="true"], script, style, select, textarea')) return '';
+    return [...node.childNodes].map(stableText).join('');
+  };
+  const stableElement = (node) => {
+    for (let parent = node; parent; parent = parent.parentElement) {
+      if (transient(parent)) return false;
+    }
+    return visible(node);
+  };
+  const stableLabel = (node) => stableElement(node) ? stableText(node) : '';
+  const normalizeShadowText = (text) => clean(text
+    .replace(/\b(?:pagina|page|seite|step|passo|étape)\s*\d+\s*(?:di|of|von|sur|de|\/)\s*\d+\b/giu, '')
+    .replace(/(?<![\p{L}\p{N}])\d+(?![\p{L}\p{N}])/gu, ' '));
+  const shadowLabels = [
+    ...[...document.querySelectorAll('label')].map(stableLabel),
+    ...[...document.querySelectorAll('input, select, textarea, [role][aria-label], [role][aria-labelledby]')]
+      .filter(stableElement).flatMap((control) => [
+        control.getAttribute('aria-label'),
+        ...(control.getAttribute('aria-labelledby') || '').split(/\s+/)
+          .map((id) => document.getElementById(id)).filter(Boolean).map(stableLabel),
+      ]),
+  ].filter(Boolean).map(normalizeShadowText).filter(Boolean);
+  const shadowText = [...document.querySelectorAll('h1, h2, h3, legend')]
+    .map(stableLabel).map(normalizeShadowText).filter(Boolean).concat(shadowLabels).join(' ');
   return {
     url: location.href,
     pageMarker,
+    shadowText,
+    shadowLabels,
     workdayApplicationSurface,
     title: document.title,
     fields: foreignFormIds.size ? fields.filter(inApplicationScope) : fields,
@@ -2430,6 +2462,8 @@ export async function extractFields(page, { listboxOptions = true, channelType =
   const result = { url: page.url(), pageMarker: '', workdayApplicationSurface: false, fields: [], buttons: [], links: [], chromeControlLabels: [], dialogs: [], captcha: false, passwordVisible: false, errors: [], text: '', frames: [] };
   const context = typeof page.context === 'function' ? page.context() : null;
   const pageMarkers = [];
+  const shadowText = [];
+  const shadowLabels = [];
   const effectiveChannelType = String(channelType || portalChannelTypes.get(context) || '').trim();
   for (const [index, frame] of frames.entries()) {
     if (index > 0 && isTurnstileFrame(frame.url())) {
@@ -2463,6 +2497,8 @@ export async function extractFields(page, { listboxOptions = true, channelType =
     if (index === 0 || snapshot.fields.length > 0 || snapshot.buttons.length > 0) {
       // A portal can keep the application inside an iframe while the parent
       // URL and the iframe's control labels stay the same across wizard steps.
+      shadowText.push(snapshot.shadowText || '');
+      shadowLabels.push(...(snapshot.shadowLabels || []));
       pageMarkers.push({
         frame: index,
         url: snapshot.url || '',
@@ -2494,6 +2530,9 @@ export async function extractFields(page, { listboxOptions = true, channelType =
   // «Strasse» beside a «Hausnummer»: each field learns that the other exists (the planner sends the street name only).
   markStreetHouseNumberPairs(result.fields);
   result.pageMarker = JSON.stringify(pageMarkers);
+  result.shadowPageMarkers = pageMarkers;
+  result.shadowText = shadowText.filter(Boolean).join(' ');
+  result.shadowLabels = shadowLabels;
   result.chromeControlLabels = [...new Set(result.chromeControlLabels)];
   if (!result.chromeControlLabels.length) delete result.chromeControlLabels;
   return result;
