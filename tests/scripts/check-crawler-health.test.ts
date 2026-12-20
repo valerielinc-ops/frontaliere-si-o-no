@@ -85,7 +85,7 @@ interface Observation {
   freshnessSource: 'summary' | 'by-crawler' | 'mtime' | 'none';
   generatedAt: string | null;
   assembledAt: string | null;
-  abortKind?: 'no-jobs-parsed' | 'connection-level-fetch' | 'retryable-http-response' | 'crash' | null;
+  abortKind?: 'no-jobs-parsed' | 'connection-level-fetch' | 'retryable-http-response' | 'robots-disallowed' | 'crash' | null;
 }
 
 /** Convenience builder mirroring `inspectCrawler` output. */
@@ -1646,6 +1646,7 @@ describe('nextCrawlerState — self-reported fetch outcome (#7897)', () => {
   it.each([
     ['connection_error', /crawler egress\/transport/],
     ['exhausted_retry', /source response\/retry behavior/],
+    ['robots_disallowed', /robots policy/],
     ['feed_endpoint_unavailable', /vendor endpoint/],
   ])('flags %s immediately with layer-specific triage', (outcome, expectedReason) => {
     const { status, reason, state } = nextCrawlerState(
@@ -1660,11 +1661,37 @@ describe('nextCrawlerState — self-reported fetch outcome (#7897)', () => {
     expect(state._lastObservedFetchOutcome).toBe(outcome);
   });
 
+  it('keeps a robots-disallowed source broken even just after its last successful run', () => {
+    const recentSuccess = new Date(NOW_MS - DAY_MS).toISOString();
+    const { status, reason, state } = nextCrawlerState(
+      {
+        status: 'healthy',
+        lastSuccessfulRunAt: recentSuccess,
+        lastNonZeroJobs: 1,
+        consecutiveEmptyRuns: 0,
+        _lastObservedJobs: 1,
+        _lastObservedFreshnessAt: recentSuccess,
+      },
+      {
+        ...obsWithOutcome(0, 'robots_disallowed'),
+        earlyExit: true,
+        exitCode: 0,
+        abortKind: 'robots-disallowed',
+      },
+      NOW_ISO,
+      NOW_MS,
+    );
+    expect(status).toBe('broken');
+    expect(reason).toMatch(/no request was made/);
+    expect(state._lastObservedFetchOutcome).toBe('robots_disallowed');
+  });
+
   it.each([
     ['anti_bot_block', /source refused the fetch/],
     ['selector_miss', /parser matched nothing it used to match/],
     ['connection_error', /never observed the source/],
     ['exhausted_retry', /retryable HTTP responses/],
+    ['robots_disallowed', /robots policy/],
     ['feed_endpoint_unavailable', /vendor endpoint/],
   ])('prefers %s over a generic connection abort for immediate fetch failures', (outcome, expectedReason) => {
     const oldSuccess = new Date(NOW_MS - (TRANSPORT_ABORT_STALE_FLOOR_DAYS + 1) * DAY_MS).toISOString();
@@ -1698,6 +1725,7 @@ describe('nextCrawlerState — self-reported fetch outcome (#7897)', () => {
     ['selector_miss', /parser matched nothing it used to match/],
     ['connection_error', /never observed the source/],
     ['exhausted_retry', /retryable HTTP responses/],
+    ['robots_disallowed', /robots policy/],
     ['feed_endpoint_unavailable', /vendor endpoint/],
   ])('uses %s in the post-streak issue reason despite a generic connection abort', (outcome, expectedReason) => {
     const { status, reason, state } = nextCrawlerState(
