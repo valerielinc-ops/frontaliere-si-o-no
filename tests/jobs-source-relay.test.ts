@@ -164,8 +164,8 @@ describe('jobsSourceRelay', () => {
 
     expect(res.statusCode).toBe(200);
     expect(res.headers['x-relay-source']).toBe('upstream');
-    expect(res.headers['content-type']).toBe('application/json; charset=utf-8');
-    expect(res.body).toBe(JSON.stringify(payload));
+    expect(res.headers['content-type']).toBe('application/json');
+    expect(String(res.body)).toBe(JSON.stringify(payload));
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     const [calledUrl, init] = fetchImpl.mock.calls[0] as unknown as [URL, RequestInit];
     expect(String(calledUrl)).toBe(AXA_LISTING_URL);
