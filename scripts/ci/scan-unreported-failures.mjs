@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
+import { CI_FAILURE_ISSUE_LABEL } from '../lib/github-actions-failure-title-contract.mjs';
 /**
  * scan-unreported-failures.mjs — la rete di sicurezza GLOBALE sui workflow rossi.
  *
@@ -1895,7 +1896,7 @@ export async function scanFailures() {
       })
         + signatureLine(failureSignature(jobs)),
       priority: 2,
-      labels: ['automation', 'ci-failure'],
+      labels: ['automation', CI_FAILURE_ISSUE_LABEL],
       workflow: workflowName,
       occurredAt,
     });
@@ -2064,7 +2065,7 @@ async function scanDormant() {
       title,
       description,
       priority: 2,
-      labels: ['automation', 'ci-failure'],
+      labels: ['automation', CI_FAILURE_ISSUE_LABEL],
       workflow: wf.name,
     });
     if (!issue?.number || issue.persisted !== true) {

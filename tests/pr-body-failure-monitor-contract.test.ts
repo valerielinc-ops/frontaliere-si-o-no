@@ -6,7 +6,10 @@ import {
   MONITOR_OWNED_CLOSE_TITLE_RE,
   closingRefFor,
 } from '../scripts/lib/pr-body-generator-contract.mjs';
-import { RECOVERED_WORKFLOW_FAILURE_ISSUE_TITLE_RE } from '../scripts/lib/github-actions-failure-title-contract.mjs';
+import {
+  CI_FAILURE_ISSUE_LABEL,
+  RECOVERED_WORKFLOW_FAILURE_ISSUE_TITLE_RE,
+} from '../scripts/lib/github-actions-failure-title-contract.mjs';
 import { ASSISTED_APPLICATION_READINESS_ISSUE_TITLE_RE } from '../scripts/lib/assisted-application-readiness-title-contract.mjs';
 import {
   CRAWLER_STEP_RE,
@@ -25,12 +28,17 @@ const AUTO_RECOVERED_FAILURE_TITLES = [
 describe('PR closing references for auto-recovered workflow failure issues', () => {
   it.each(AUTO_RECOVERED_FAILURE_TITLES)('emette Addresses per il titolo monitor-owned %s', (title) => {
     expect(RECOVERED_WORKFLOW_FAILURE_ISSUE_TITLE_RE.test(title)).toBe(true);
-    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(true);
-    expect(closingRefFor({ number: 22452, title, body: '', labels: [] })).toMatchObject({
+    expect(closingRefFor({ number: 22452, title, body: '', labels: [{ name: CI_FAILURE_ISSUE_LABEL }] })).toMatchObject({
       line: 'Addresses #22452',
       keyword: 'Addresses',
       aggregate: false,
     });
+  });
+
+  it('non inferisce ownership dal prefisso generico senza la label del reporter CI', () => {
+    const title = 'CI Failure: Loop L4 alert to return';
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(false);
+    expect(closingRefFor({ number: 22452, title, body: '', labels: [] })?.keyword).toBe('Closes');
   });
 
   it('condivide il matcher esatto e lo collega al reconciler schedulato', () => {
@@ -39,6 +47,9 @@ describe('PR closing references for auto-recovered workflow failure issues', () 
     const steps = Object.values(workflow.jobs ?? {}).flatMap((job: any) => job.steps ?? []);
     expect(workflow.on.schedule).toBeTruthy();
     expect(steps.some((step: any) => String(step.run ?? '').includes('scripts/ci/close-recovered-failure-issues.mjs'))).toBe(true);
+
+    const scanner = fs.readFileSync(path.resolve('scripts/ci/scan-unreported-failures.mjs'), 'utf8');
+    expect(scanner).toContain("labels: ['automation', CI_FAILURE_ISSUE_LABEL]");
 
     const crawlerWorkflow = YAML.parse(fs.readFileSync(CRAWLER_WORKFLOW_PATH, 'utf8')) as any;
     const crawlerSteps = Object.values(crawlerWorkflow.jobs ?? {}).flatMap((job: any) => job.steps ?? []);
