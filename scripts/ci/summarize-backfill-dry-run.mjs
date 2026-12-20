@@ -78,7 +78,7 @@ export function parseRouteEvidenceJsonl(content) {
 export async function summarizeBackfillDryRun(report, {
   expectedKeys,
   maxElapsedSeconds = 4_800,
-  expectedCommitsByKey = {},
+  expectedCommitsByKey = new Map(),
   expectedHistorySince,
   routeEvidence = null,
   measuredElapsedSeconds,
@@ -135,7 +135,10 @@ export async function summarizeBackfillDryRun(report, {
   for (const key of routeEvidenceByKey.keys()) {
     if (!expected.includes(key)) errors.push(`unexpected route evidence: ${key}`);
   }
-  for (const [key, count] of Object.entries(expectedCommitsByKey)) {
+  const expectedCommitEntries = expectedCommitsByKey instanceof Map
+    ? [...expectedCommitsByKey.entries()]
+    : Object.entries(expectedCommitsByKey ?? {});
+  for (const [key, count] of expectedCommitEntries) {
     if (!expected.includes(key)) errors.push(`expected commit count names a crawler outside the workset: ${key}`);
     if (!Number.isSafeInteger(count) || count < 1) {
       errors.push(`${key}: expected history commit count must be a positive integer`);
@@ -158,7 +161,9 @@ export async function summarizeBackfillDryRun(report, {
   for (const key of expected) {
     const item = byKey.get(key);
     if (!item) continue;
-    const expectedCommitCount = expectedCommitsByKey[key];
+    const expectedCommitCount = expectedCommitsByKey instanceof Map
+      ? expectedCommitsByKey.get(key)
+      : Object.hasOwn(expectedCommitsByKey ?? {}, key) ? expectedCommitsByKey[key] : undefined;
     if (item.historyComplete !== true) errors.push(`${key}: history walk is incomplete`);
     if (!Number.isSafeInteger(item.historyCommitCount) || item.historyCommitCount < 1) {
       errors.push(`${key}: historyCommitCount is missing or invalid`);
@@ -238,7 +243,7 @@ export async function summarizeBackfillDryRun(report, {
 }
 
 function parseCli(argv) {
-  const options = { expectedKeys: null, maxElapsedSeconds: 4_800, expectedCommitsByKey: {} };
+  const options = { expectedKeys: null, maxElapsedSeconds: 4_800, expectedCommitsByKey: new Map() };
   for (let index = 0; index < argv.length; index += 1) {
     const key = argv[index];
     const value = argv[index + 1];
@@ -254,10 +259,17 @@ function parseCli(argv) {
     else if (key === '--measured-elapsed-seconds' && value) options.measuredElapsedSeconds = Number(value);
     else if (key === '--workflow-started-at' && value) options.workflowStartedAtEpochSeconds = Number(value);
     else if (key === '--expected-commits' && value) {
-      const [crawlerKey, countText] = String(value).split('=');
+      const specification = String(value);
+      const separator = specification.indexOf('=');
+      const crawlerKey = separator < 0 ? '' : specification.slice(0, separator);
+      const countText = separator < 0 ? '' : specification.slice(separator + 1);
       const count = Number(countText);
-      if (!crawlerKey || !Number.isSafeInteger(count) || count < 1) throw new Error(`Invalid --expected-commits value: ${value}`);
-      options.expectedCommitsByKey[crawlerKey] = count;
+      if (!crawlerKey || separator !== specification.lastIndexOf('=')
+        || !Number.isSafeInteger(count) || count < 1
+        || options.expectedCommitsByKey.has(crawlerKey)) {
+        throw new Error(`Invalid or duplicate --expected-commits value: ${value}`);
+      }
+      options.expectedCommitsByKey.set(crawlerKey, count);
     } else throw new Error(`Unknown or incomplete option: ${key}`);
     if (key !== '--expected-keys' || value) index += 1;
   }

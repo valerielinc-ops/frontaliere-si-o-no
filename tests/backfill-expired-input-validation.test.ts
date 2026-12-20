@@ -2,6 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import {
   cpSync,
+  existsSync,
   lstatSync,
   mkdirSync,
   mkdtempSync,
@@ -80,17 +81,22 @@ function invokeNode(scriptPath: string, args: string[], cwd: string, env: NodeJS
       env,
       maxBuffer: 16 * 1024 * 1024,
     });
-    return { status: 0, stdout };
+    return { status: 0, stdout, stderr: '' };
   } catch (error) {
-    const result = error as NodeJS.ErrnoException & { status?: number; stdout?: string | Buffer };
+    const result = error as NodeJS.ErrnoException & {
+      status?: number;
+      stdout?: string | Buffer;
+      stderr?: string | Buffer;
+    };
     return {
       status: result.status ?? 1,
       stdout: Buffer.isBuffer(result.stdout) ? result.stdout.toString('utf8') : String(result.stdout || ''),
+      stderr: Buffer.isBuffer(result.stderr) ? result.stderr.toString('utf8') : String(result.stderr || ''),
     };
   }
 }
 
-function runDryRun(root: string, expectedCommit?: string) {
+function runDryRun(root: string, expectedCommits: string | string[] = []) {
   const reportPath = path.join(root, 'dry-run.json');
   const routeEvidencePath = path.join(root, 'routes.jsonl');
   const summaryPath = path.join(root, 'summary.json');
@@ -112,14 +118,21 @@ function runDryRun(root: string, expectedCommit?: string) {
     '--expected-keys', 'acme',
     '--expected-history-since', 'all',
   ];
-  if (expectedCommit) summaryArgs.push('--expected-commits', expectedCommit);
+  for (const expectedCommit of Array.isArray(expectedCommits) ? expectedCommits : [expectedCommits]) {
+    summaryArgs.push('--expected-commits', expectedCommit);
+  }
   const summary = invokeNode(
     path.join(root, 'scripts/ci/summarize-backfill-dry-run.mjs'),
     summaryArgs,
     root,
     env,
   );
-  return { backfill, report, summary, summaryReport: JSON.parse(readFileSync(summaryPath, 'utf8')) };
+  return {
+    backfill,
+    report,
+    summary,
+    summaryReport: existsSync(summaryPath) ? JSON.parse(readFileSync(summaryPath, 'utf8')) : null,
+  };
 }
 
 const malformedCases = [
@@ -172,6 +185,43 @@ describe('backfill-expired slice input validation', () => {
       expect(result.summary.status).toBe(1);
       expect(result.summaryReport.complete).toBe(false);
       expect(result.summaryReport.errors.join('\n')).toContain('outside the workset: acme-typo');
+      expect(readFileSync(expiredPath)).toEqual(archiveBefore);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('fails closed on a prototype key in expected commit counts', () => {
+    const { root, expiredPath } = createWorkspace();
+    try {
+      const archiveBefore = readFileSync(expiredPath);
+
+      const result = runDryRun(root, '__proto__=672');
+
+      expect(result.backfill.status).toBe(0);
+      expect(result.summary.status).toBe(1);
+      expect(result.summaryReport?.complete).toBe(false);
+      expect(result.summaryReport?.errors.join('\n')).toContain('outside the workset: __proto__');
+      expect(readFileSync(expiredPath)).toEqual(archiveBefore);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it.each([
+    { values: ['acme=672=1'], description: 'an extra equals sign' },
+    { values: ['acme=672', 'acme=1'], description: 'a repeated crawler key' },
+  ])('rejects expected commit specifications with $description', ({ values }) => {
+    const { root, expiredPath } = createWorkspace();
+    try {
+      const archiveBefore = readFileSync(expiredPath);
+
+      const result = runDryRun(root, values);
+
+      expect(result.backfill.status).toBe(0);
+      expect(result.summary.status).toBe(1);
+      expect(result.summary.stderr).toContain('Invalid or duplicate --expected-commits value');
+      expect(result.summaryReport).toBeNull();
       expect(readFileSync(expiredPath)).toEqual(archiveBefore);
     } finally {
       rmSync(root, { recursive: true, force: true });
