@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-20T12:40:15.347Z",
+  "generatedAt": "2026-12-20T13:30:38.957Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -27404,6 +27404,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T18:15:26.550Z"
     },
+    "ge-agenda:visite-commissaires-exposition-1::d7e8ce76293d720f188e9a47c72149122c4acf2111d8f1cea752192eabf265ea": {
+      "id": "ge-agenda:visite-commissaires-exposition-1",
+      "sourceDescriptionHash": "d7e8ce76293d720f188e9a47c72149122c4acf2111d8f1cea752192eabf265ea",
+      "description": "La visita commentata permette di approfondire la mostra temporanea insieme ai suoi curatori. L’appuntamento si tiene a Ginevra.",
+      "descriptionByLocale": {
+        "it": "La visita commentata permette di approfondire la mostra temporanea insieme ai suoi curatori. L’appuntamento si tiene a Ginevra.",
+        "en": "The guided visit explores the temporary exhibition alongside its curators. The event takes place in Geneva.",
+        "de": "Die Führung widmet sich der temporären Ausstellung und findet gemeinsam mit deren Kuratoren statt. Die Veranstaltung findet in Genf statt.",
+        "fr": "Cette visite commentée permet de découvrir l’exposition temporaire en compagnie de ses commissaires. Elle est proposée à Genève."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T13:18:10.880Z"
+    },
     "ge-agenda:visite-createurs-creatrices-exposition-1::3826ac91c779890d56fe322594a137c8253196249dcaf91cf846af894927d199": {
       "id": "ge-agenda:visite-createurs-creatrices-exposition-1",
       "sourceDescriptionHash": "3826ac91c779890d56fe322594a137c8253196249dcaf91cf846af894927d199",
@@ -41768,6 +41782,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-09T21:17:28.603Z"
     },
+    "guidle:AAZ2Enc::164fd1cb7e55f55b99546b90eb405e941f8d21f2dc3701b5e2608446e42cc397": {
+      "id": "guidle:AAZ2Enc",
+      "sourceDescriptionHash": "164fd1cb7e55f55b99546b90eb405e941f8d21f2dc3701b5e2608446e42cc397",
+      "description": "Al Cafe Bar Mokka di Thun, The Tarantinos sono in programma per un concerto rockabilly. Il gruppo britannico propone un sound guidato dalle chitarre, con un immaginario che richiama Mexicali e il deserto.",
+      "descriptionByLocale": {
+        "it": "Al Cafe Bar Mokka di Thun, The Tarantinos sono in programma per un concerto rockabilly. Il gruppo britannico propone un sound guidato dalle chitarre, con un immaginario che richiama Mexicali e il deserto.",
+        "en": "The Tarantinos are listed for a rockabilly performance at Cafe Bar Mokka in Thun. The British group's guitar-led sound is associated with a Mexicali-like desert setting.",
+        "de": "Im Cafe Bar Mokka in Thun ist The Tarantinos mit einem Rockabilly-Auftritt angekündigt. Die britische Gruppe verbindet gitarrenbetonte Musik mit einer Mexicali- und Wüstenanmutung.",
+        "fr": "Au Cafe Bar Mokka, à Thun, The Tarantinos sont annoncés pour un concert rockabilly. Le groupe britannique met les guitares au premier plan dans un univers évoquant Mexicali et le désert."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T13:17:49.083Z"
+    },
     "guidle:AAZic7b::b491055b30fa36607c8e0ca52661a38881ea80a838b70dd1d8179e8a97e408fa": {
       "id": "guidle:AAZic7b",
       "sourceDescriptionHash": "b491055b30fa36607c8e0ca52661a38881ea80a838b70dd1d8179e8a97e408fa",
@@ -43139,6 +43167,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-13T16:34:09.084Z"
+    },
+    "guidle:ABmSyEe::7a1a30165638240dafc9776259fa369644d3b49e10d9486af92318ce20d44a51": {
+      "id": "guidle:ABmSyEe",
+      "sourceDescriptionHash": "7a1a30165638240dafc9776259fa369644d3b49e10d9486af92318ce20d44a51",
+      "description": "SNAYX è in programma per questo evento di musica pop. L’appuntamento si svolge allo Jugendkulturhaus Dynamo.",
+      "descriptionByLocale": {
+        "it": "SNAYX è in programma per questo evento di musica pop. L’appuntamento si svolge allo Jugendkulturhaus Dynamo.",
+        "en": "SNAYX is featured at this pop music event. The event takes place at Jugendkulturhaus Dynamo.",
+        "de": "SNAYX ist bei dieser Popveranstaltung zu hören. Die Veranstaltung findet im Jugendkulturhaus Dynamo statt.",
+        "fr": "SNAYX est au programme de cet événement de musique pop. Le rendez-vous a lieu au Jugendkulturhaus Dynamo."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T13:21:02.674Z"
     },
     "guidle:ABmv6pC::564be274cd51ea878e210cabc53894d5f0788749536109884373513725ab3948": {
       "id": "guidle:ABmv6pC",
@@ -54102,6 +54144,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T14:16:10.597Z"
     },
+    "guidle:AFPCsf3::ecca0c90dd169e5fc9ae67b458f72fb1299edd8f19c798b99aad873df4244526": {
+      "id": "guidle:AFPCsf3",
+      "sourceDescriptionHash": "ecca0c90dd169e5fc9ae67b458f72fb1299edd8f19c798b99aad873df4244526",
+      "description": "Al Le Rez-Usine è in programma un appuntamento rap con ZED (FR). Soldout Productions è indicato come performer dell’evento.",
+      "descriptionByLocale": {
+        "it": "Al Le Rez-Usine è in programma un appuntamento rap con ZED (FR). Soldout Productions è indicato come performer dell’evento.",
+        "en": "A rap event featuring ZED (FR) is listed at Le Rez-Usine. Soldout Productions is also identified as a performer.",
+        "de": "Im Le Rez-Usine ist ein Rap-Termin mit ZED (FR) angekündigt. Soldout Productions ist ebenfalls als auftretender Act aufgeführt.",
+        "fr": "Le Rez-Usine accueille un rendez-vous de rap avec ZED (FR). Soldout Productions y est également indiqué comme interprète."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T13:22:54.057Z"
+    },
     "guidle:AFPQiq2::e44948c2c665c7a6c134411352250c92f6696f89d37d7edf53fd2103091d2ff7": {
       "id": "guidle:AFPQiq2",
       "sourceDescriptionHash": "e44948c2c665c7a6c134411352250c92f6696f89d37d7edf53fd2103091d2ff7",
@@ -56621,6 +56677,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-29T14:20:37.507Z"
+    },
+    "guidle:AGShpB4::b0199564039e501228d6467519c05e8fff72a74c8925f9584dfc53ff7b9a7d1f": {
+      "id": "guidle:AGShpB4",
+      "sourceDescriptionHash": "b0199564039e501228d6467519c05e8fff72a74c8925f9584dfc53ff7b9a7d1f",
+      "description": "Al Helsinki Klub, Palinstar presenta un progetto di canzoni in divenire, alimentato dalla ricerca di melodie. Voce, chitarra e motivi verbali ricorrenti collocano il materiale tra heart-rock e indie.",
+      "descriptionByLocale": {
+        "it": "Al Helsinki Klub, Palinstar presenta un progetto di canzoni in divenire, alimentato dalla ricerca di melodie. Voce, chitarra e motivi verbali ricorrenti collocano il materiale tra heart-rock e indie.",
+        "en": "At Helsinki Klub, Palinstar presents a songwriting project built around gathering melodic ideas. Vocals, guitar and recurring verbal patterns place the material between work-in-progress songs, heart-rock and indie.",
+        "de": "Im Helsinki Klub stellt Palinstar ein Songprojekt vor, das aus gesammelten Melodieideen entsteht. Gesang, Gitarre und wiederkehrende Wortmotive prägen den Klang zwischen Songskizzen, Heart-Rock und Indie.",
+        "fr": "Au Helsinki Klub, Palinstar présente un projet d’écriture musicale nourri par la recherche de mélodies. La voix, la guitare et des motifs verbaux récurrents situent les morceaux entre chansons en cours, heart-rock et indie."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T13:17:49.071Z"
     },
     "guidle:AgSnu2Z::bec1ddbf5bcbd5745fbf51f6b4b26c5e09584b143bd665d94e0ab6f658381ba7": {
       "id": "guidle:AgSnu2Z",
@@ -68718,6 +68788,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T00:25:09.568Z"
     },
+    "guidle:AMKePcX::4118ec76a913058b187701d3a6aa9d307eb8d83337f1b09776e4d7ed4ec384ac": {
+      "id": "guidle:AMKePcX",
+      "sourceDescriptionHash": "4118ec76a913058b187701d3a6aa9d307eb8d83337f1b09776e4d7ed4ec384ac",
+      "description": "MAEL e JONAS sono annunciati insieme all’EXIL. La scheda colloca l’evento nella categoria generale del rock.",
+      "descriptionByLocale": {
+        "it": "MAEL e JONAS sono annunciati insieme all’EXIL. La scheda colloca l’evento nella categoria generale del rock.",
+        "en": "MAEL and JONAS are billed together at EXIL. The listing places the event in the general rock category.",
+        "de": "MAEL und JONAS stehen gemeinsam im Programm des EXIL. Die Veranstaltung ist der allgemeinen Rock-Kategorie zugeordnet.",
+        "fr": "MAEL et JONAS sont annoncés ensemble à EXIL. La fiche classe l’événement dans la catégorie générale du rock."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T13:20:44.668Z"
+    },
     "guidle:AMKEsj3::2cbeba4f9b65a3f2d43ae66effe5d229345174d9081bf68d7d2d6db5e2204f99": {
       "id": "guidle:AMKEsj3",
       "sourceDescriptionHash": "2cbeba4f9b65a3f2d43ae66effe5d229345174d9081bf68d7d2d6db5e2204f99",
@@ -72077,6 +72161,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-16T08:01:30.714Z"
+    },
+    "guidle:ANUJrrh::a0e4eb711d447d89f5cf0fc433f610f3437f90614baa58040742d6c2b8ef92af": {
+      "id": "guidle:ANUJrrh",
+      "sourceDescriptionHash": "a0e4eb711d447d89f5cf0fc433f610f3437f90614baa58040742d6c2b8ef92af",
+      "description": "L’ensemble contemporaneo dell’HEMU è al centro di questo appuntamento di musica contemporanea a Losanna. L’evento si svolge all’HEMU e al Conservatorio di Losanna.",
+      "descriptionByLocale": {
+        "it": "L’ensemble contemporaneo dell’HEMU è al centro di questo appuntamento di musica contemporanea a Losanna. L’evento si svolge all’HEMU e al Conservatorio di Losanna.",
+        "en": "Contemporary music is the focus of this event featuring HEMU’s contemporary ensemble in Lausanne. The event takes place at HEMU and the Conservatoire de Lausanne.",
+        "de": "Bei dieser Veranstaltung in Lausanne steht zeitgenössische Musik mit dem Ensemble der HEMU im Mittelpunkt. Sie findet an der HEMU und am Conservatoire de Lausanne statt.",
+        "fr": "L’Ensemble contemporain de l’HEMU est au centre de ce rendez-vous de musique contemporaine à Lausanne. L’événement se déroule à l’HEMU et au Conservatoire de Lausanne."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T13:23:28.324Z"
     },
     "guidle:AnunT3L::acbf030c220350a07c09f540158c2e6c46a8b8f5b5049ba5e1d4c7bf13844f62": {
       "id": "guidle:AnunT3L",
@@ -77552,6 +77650,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-20T12:22:31.384Z"
     },
+    "guidle:Arb9irP::c9e0c6ec312b6f3eeacc326d1acbb0802c67cc024f3a4976dd3968885f40d673": {
+      "id": "guidle:Arb9irP",
+      "sourceDescriptionHash": "c9e0c6ec312b6f3eeacc326d1acbb0802c67cc024f3a4976dd3968885f40d673",
+      "description": "Coroner è annunciato per un evento classificato metal/hardcore. Si svolge al KiFF - Kultur in der Futterfabrik, ad Aarau.",
+      "descriptionByLocale": {
+        "it": "Coroner è annunciato per un evento classificato metal/hardcore. Si svolge al KiFF - Kultur in der Futterfabrik, ad Aarau.",
+        "en": "Coroner is listed for an event in the metal/hardcore category. It takes place at KiFF - Kultur in der Futterfabrik in Aarau.",
+        "de": "Coroner ist für eine Veranstaltung aus dem Bereich Metal/Hardcore angekündigt. Sie findet im KiFF - Kultur in der Futterfabrik in Aarau statt.",
+        "fr": "Coroner est annoncé pour un événement classé dans le metal/hardcore. Il a lieu au KiFF - Kultur in der Futterfabrik, à Aarau."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T13:18:09.475Z"
+    },
     "guidle:ARBbSuc::a5fc01226c6d171d2c753edb229f7a70a5aa3d8a4ce0910637ade5d77e09a8ac": {
       "id": "guidle:ARBbSuc",
       "sourceDescriptionHash": "a5fc01226c6d171d2c753edb229f7a70a5aa3d8a4ce0910637ade5d77e09a8ac",
@@ -79623,6 +79735,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T02:15:00.646Z"
+    },
+    "guidle:AryvjQx::900b3bebefa3631d26fe6f258f8d996a2fe4c1bfe5b01fa1e8a190e1b1082502": {
+      "id": "guidle:AryvjQx",
+      "sourceDescriptionHash": "900b3bebefa3631d26fe6f258f8d996a2fe4c1bfe5b01fa1e8a190e1b1082502",
+      "description": "L’evento è stato annullato. La scheda indicava Victory e Herman Frank al Jugendkulturhaus Dynamo.",
+      "descriptionByLocale": {
+        "it": "L’evento è stato annullato. La scheda indicava Victory e Herman Frank al Jugendkulturhaus Dynamo.",
+        "en": "The event was cancelled. The listing named Victory and Herman Frank at Jugendkulturhaus Dynamo.",
+        "de": "Die Veranstaltung wurde abgesagt. In der Ankündigung waren Victory und Herman Frank im Jugendkulturhaus Dynamo aufgeführt.",
+        "fr": "L’événement a été annulé. L’annonce mentionnait Victory et Herman Frank au Jugendkulturhaus Dynamo."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T13:19:34.419Z"
     },
     "guidle:ARZamFK::dc47ece5e46ff2eccaa083597bd3505cc5454b0b3a459759249f2b55d1cc338b": {
       "id": "guidle:ARZamFK",
@@ -87996,6 +88122,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-16T08:02:42.678Z"
     },
+    "guidle:AVCy6ks::76b05c1afcf34e086a0cd7e944bdaf0e6699cebafe6567121ef6970e843c559a": {
+      "id": "guidle:AVCy6ks",
+      "sourceDescriptionHash": "76b05c1afcf34e086a0cd7e944bdaf0e6699cebafe6567121ef6970e843c559a",
+      "description": "Motorpsycho è annunciato per un concerto nella sala Le Port Franc, a Sion. L’evento è classificato nel genere rock indipendente/alternative.",
+      "descriptionByLocale": {
+        "it": "Motorpsycho è annunciato per un concerto nella sala Le Port Franc, a Sion. L’evento è classificato nel genere rock indipendente/alternative.",
+        "en": "Motorpsycho is listed for a concert at Le Port Franc in Sion. The event is categorized as independent/alternative rock.",
+        "de": "Motorpsycho ist für ein Konzert im Le Port Franc in Sion angekündigt. Die Veranstaltung ist dem Independent- und Alternative-Rock zugeordnet.",
+        "fr": "Motorpsycho est annoncé pour un concert dans la salle Le Port Franc, à Sion. L’événement est classé dans le rock indépendant/alternatif."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T13:18:09.463Z"
+    },
     "guidle:Avdam9U::f888c593ccdb0b75397d89882abe10ebbf505a551dd521d80906cca10efcb8b2": {
       "id": "guidle:Avdam9U",
       "sourceDescriptionHash": "f888c593ccdb0b75397d89882abe10ebbf505a551dd521d80906cca10efcb8b2",
@@ -92083,6 +92223,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-19T18:16:53.777Z"
+    },
+    "guidle:AwXUqdC::9996878a361db95f9fa071ff2698bd7d464bd44a15bf24a2b1bcb76e96f7a1e8": {
+      "id": "guidle:AwXUqdC",
+      "sourceDescriptionHash": "9996878a361db95f9fa071ff2698bd7d464bd44a15bf24a2b1bcb76e96f7a1e8",
+      "description": "La scheda colloca beslik all’EXIL nella categoria degli altri eventi. Live Nation è indicata come organizzatore.",
+      "descriptionByLocale": {
+        "it": "La scheda colloca beslik all’EXIL nella categoria degli altri eventi. Live Nation è indicata come organizzatore.",
+        "en": "The listing places beslik at EXIL in the other-events category. Live Nation is identified as the presenter.",
+        "de": "beslik ist im EXIL in der Kategorie „andere Veranstaltungen“ aufgeführt. Live Nation wird als Veranstalter genannt.",
+        "fr": "La fiche situe beslik à EXIL dans la catégorie des autres événements. Live Nation est mentionné comme présentateur."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T13:20:44.691Z"
     },
     "guidle:AWYVPBu::9f842ad37c103ab7c5d9628926eb49cb40f939742b94595010dc999cfd3bb5fe": {
       "id": "guidle:AWYVPBu",
@@ -97851,6 +98005,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-22T13:16:12.502Z"
+    },
+    "guidle:AZesZVr::2b07ab22f247780771202c85b57e733c1ff4ba60a8df90e80ead73df6f1dbbd4": {
+      "id": "guidle:AZesZVr",
+      "sourceDescriptionHash": "2b07ab22f247780771202c85b57e733c1ff4ba60a8df90e80ead73df6f1dbbd4",
+      "description": "La scheda presenta Jack Kays con la sua band al Plaza Klub. L’evento è classificato nel rock indipendente e alternativo.",
+      "descriptionByLocale": {
+        "it": "La scheda presenta Jack Kays con la sua band al Plaza Klub. L’evento è classificato nel rock indipendente e alternativo.",
+        "en": "The listing bills Jack Kays with his band at Plaza Klub. It categorizes the event as independent/alternative rock.",
+        "de": "Jack Kays ist im Plaza Klub zusammen mit seiner Band angekündigt. Die Veranstaltung ist der unabhängigen beziehungsweise alternativen Rockmusik zugeordnet.",
+        "fr": "Jack Kays est annoncé au Plaza Klub avec son groupe. L’événement est classé dans le rock indépendant et alternatif."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T13:20:44.680Z"
     },
     "guidle:AZEtrZJ::5194f7937f68ea948fbcb8e26e643891ae28ee9a83f8a85fd081394b36cfe97a": {
       "id": "guidle:AZEtrZJ",
@@ -195054,6 +195222,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T16:21:18.405Z"
     },
+    "myswitzerland:cae91fa6c1cd4f6dbedc9da384f27a2c::263a9a361803ea2aa6c4ab235030adec0a18e9a1f604daa5a0db78ba98081b8e": {
+      "id": "myswitzerland:cae91fa6c1cd4f6dbedc9da384f27a2c",
+      "sourceDescriptionHash": "263a9a361803ea2aa6c4ab235030adec0a18e9a1f604daa5a0db78ba98081b8e",
+      "description": "A Riehen, l’appuntamento propone un confronto su alcuni aspetti scelti dell’esposizione in corso. La discussione si svolge con il supporto del personale di mediazione artistica.",
+      "descriptionByLocale": {
+        "it": "A Riehen, l’appuntamento propone un confronto su alcuni aspetti scelti dell’esposizione in corso. La discussione si svolge con il supporto del personale di mediazione artistica.",
+        "en": "In Riehen, the event centers on a conversation about selected aspects of the current exhibition. Art educators take part in the discussion.",
+        "de": "In Riehen geht es bei der Veranstaltung um ausgewählte Aspekte der laufenden Ausstellung. Kunstvermittelnde begleiten den Austausch.",
+        "fr": "À Riehen, la rencontre porte sur certains thèmes choisis de l’exposition en cours. Une personne de l’équipe de médiation artistique accompagne cet échange."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T13:19:51.500Z"
+    },
     "myswitzerland:caed5ac73bd048d0bf232c63d62f42e8::f054cd1f02e99b10f782d83d8a5249192c0d996cf8c7cf4ca07385249ca57acd": {
       "id": "myswitzerland:caed5ac73bd048d0bf232c63d62f42e8",
       "sourceDescriptionHash": "f054cd1f02e99b10f782d83d8a5249192c0d996cf8c7cf4ca07385249ca57acd",
@@ -196341,6 +196523,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T15:30:04.827Z"
+    },
+    "myswitzerland:cd3dd8d5eea648c09eabf3b22d2b8b24::01e257960becb986c43c2063e976132413d48a094c366f5322fb6e2795181526": {
+      "id": "myswitzerland:cd3dd8d5eea648c09eabf3b22d2b8b24",
+      "sourceDescriptionHash": "01e257960becb986c43c2063e976132413d48a094c366f5322fb6e2795181526",
+      "description": "Il corso intergenerazionale è incentrato sulla forgiatura di una campanella da realizzare in proprio. L’attività artigianale si svolge insieme a un figlio, a un nipote o a un figlioccio, combinando il lavoro del metallo con fuoco e suono.",
+      "descriptionByLocale": {
+        "it": "Il corso intergenerazionale è incentrato sulla forgiatura di una campanella da realizzare in proprio. L’attività artigianale si svolge insieme a un figlio, a un nipote o a un figlioccio, combinando il lavoro del metallo con fuoco e suono.",
+        "en": "Participants can forge a bell of their own in this intergenerational course. The hands-on activity is designed to be shared with a child, grandchild or godchild, bringing together craftwork, fire and sound.",
+        "de": "Im generationsübergreifenden Kurs schmieden Teilnehmende eine eigene Schelle. Das handwerkliche Angebot lässt sich mit einem Kind, Enkel- oder Patenkind teilen und verbindet Feuer und Klang mit der Arbeit an der Schelle.",
+        "fr": "Ce cours intergénérationnel porte sur la fabrication d’une clochette à la forge. Le travail artisanal peut se partager avec un enfant, un petit-enfant ou un filleul, autour du feu et du son."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T13:21:11.610Z"
     },
     "myswitzerland:cd3ece477d1845dd8220a17f928477fd::cfd1e27142b592ad8c37f7534223a6bf5ec8af01a1ee89e5592598ddbdfe8052": {
       "id": "myswitzerland:cd3ece477d1845dd8220a17f928477fd",
@@ -220548,6 +220744,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-15T14:59:00.783Z"
     },
+    "tio-agenda:61020::d46151efee3b06856216386b6e3a6946fb8179350a417e20f7b6ce0bf937e002": {
+      "id": "tio-agenda:61020",
+      "sourceDescriptionHash": "d46151efee3b06856216386b6e3a6946fb8179350a417e20f7b6ce0bf937e002",
+      "description": "Drupi si esibisce in concerto al Palazzo dei Congressi di Lugano. Il programma mette al centro il suo repertorio e richiama la lunga attività musicale dell’artista.",
+      "descriptionByLocale": {
+        "it": "Drupi si esibisce in concerto al Palazzo dei Congressi di Lugano. Il programma mette al centro il suo repertorio e richiama la lunga attività musicale dell’artista.",
+        "en": "Drupi performs in concert at Palazzo dei Congressi in Lugano. The programme draws on his repertoire and reflects a musical career spanning many years.",
+        "de": "Drupi tritt mit einem Konzert im Palazzo dei Congressi in Lugano auf. Im Mittelpunkt stehen sein musikalisches Repertoire und Werke aus seiner langjährigen Laufbahn.",
+        "fr": "Drupi se produit en concert au Palazzo dei Congressi, à Lugano. Le programme s’appuie sur son répertoire et évoque un long parcours musical."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T13:26:14.312Z"
+    },
     "tio-agenda:61525::1b09f24432c455e3d4695aa4e748075a2f635e9e28b269fad751eae177ce3517": {
       "id": "tio-agenda:61525",
       "sourceDescriptionHash": "1b09f24432c455e3d4695aa4e748075a2f635e9e28b269fad751eae177ce3517",
@@ -223179,6 +223389,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-26T04:56:51.716Z"
+    },
+    "tio-agenda:63956::74aaab4c88e2b91e4b912d9aad2d3b2bdf481d46ec93372f1cc8b0f507a713e6": {
+      "id": "tio-agenda:63956",
+      "sourceDescriptionHash": "74aaab4c88e2b91e4b912d9aad2d3b2bdf481d46ec93372f1cc8b0f507a713e6",
+      "description": "La proposta musicale unisce sonorità elettroniche alternative e riferimenti alla scena underground ticinese. Alla consolle si susseguono DJ e producer della zona, tra ricerca sonora e ritmi sperimentali.",
+      "descriptionByLocale": {
+        "it": "La proposta musicale unisce sonorità elettroniche alternative e riferimenti alla scena underground ticinese. Alla consolle si susseguono DJ e producer della zona, tra ricerca sonora e ritmi sperimentali.",
+        "en": "The music event at Studio Foce in Lugano connects alternative electronic music with Ticino’s underground scene. DJs and producers from the area take turns at the decks, exploring varied sounds and experimental rhythms.",
+        "de": "Im Studio Foce in Lugano verbindet der Musikabend alternative elektronische Musik mit der Underground-Szene im Tessin. DJs und Musikschaffende aus der Region präsentieren an den Decks unterschiedliche Klangideen und experimentelle Rhythmen.",
+        "fr": "Au Studio Foce, à Lugano, la programmation associe musiques électroniques alternatives et références à la scène underground tessinoise. Des DJ et des créateurs musicaux de la région se relaient aux platines avec des propositions aux rythmes expérimentaux."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T13:25:14.225Z"
     },
     "tio-agenda:63957::073b17b3b3250b05f10ec84762ab6bec6f5f43b265f796b193dd42b8c577275a": {
       "id": "tio-agenda:63957",
@@ -238971,21 +239195,12 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:visite-commissaires-exposition-1::d7e8ce76293d720f188e9a47c72149122c4acf2111d8f1cea752192eabf265ea": {
-      "id": "ge-agenda:visite-commissaires-exposition-1",
-      "sourceDescriptionHash": "d7e8ce76293d720f188e9a47c72149122c4acf2111d8f1cea752192eabf265ea",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:10:18.009Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:visite-commissaires-exposition::851394c0adde15d2ceed620a9a8a338c02e1661947eacd7615110f5088e648ff": {
       "id": "ge-agenda:visite-commissaires-exposition",
       "sourceDescriptionHash": "851394c0adde15d2ceed620a9a8a338c02e1661947eacd7615110f5088e648ff",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-15T16:50:49.535Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T13:24:10.546Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -239524,8 +239739,8 @@
       "id": "guidle:A8uprF6",
       "sourceDescriptionHash": "4e7abae57c7193ac0553e4907b9e805bb18d9354193503820fc1300db01cd032",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:14:36.965Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T13:23:54.533Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -239670,15 +239885,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-12-15T16:43:01.037Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AAZ2Enc::164fd1cb7e55f55b99546b90eb405e941f8d21f2dc3701b5e2608446e42cc397": {
-      "id": "guidle:AAZ2Enc",
-      "sourceDescriptionHash": "164fd1cb7e55f55b99546b90eb405e941f8d21f2dc3701b5e2608446e42cc397",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:05:49.169Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240231,21 +240437,12 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AFPCsf3::ecca0c90dd169e5fc9ae67b458f72fb1299edd8f19c798b99aad873df4244526": {
-      "id": "guidle:AFPCsf3",
-      "sourceDescriptionHash": "ecca0c90dd169e5fc9ae67b458f72fb1299edd8f19c798b99aad873df4244526",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:13:41.431Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AFqJXvx::647ad1ca5cc5af07052afc10c648319aace3bdcfe238140743a352cb71a9478b": {
       "id": "guidle:AFqJXvx",
       "sourceDescriptionHash": "647ad1ca5cc5af07052afc10c648319aace3bdcfe238140743a352cb71a9478b",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:12:23.608Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T13:20:24.211Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240363,15 +240560,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-12-20T12:21:30.854Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AGShpB4::b0199564039e501228d6467519c05e8fff72a74c8925f9584dfc53ff7b9a7d1f": {
-      "id": "guidle:AGShpB4",
-      "sourceDescriptionHash": "b0199564039e501228d6467519c05e8fff72a74c8925f9584dfc53ff7b9a7d1f",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:07:43.464Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240888,6 +241076,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AkXcdHd::7442e2550f5cbb17baa7f7b4e14e7262f5ee1bf5502ea124f9a011e9d9b7382e": {
+      "id": "guidle:AkXcdHd",
+      "sourceDescriptionHash": "7442e2550f5cbb17baa7f7b4e14e7262f5ee1bf5502ea124f9a011e9d9b7382e",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-20T13:19:15.489Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AkxDiDC::ca9970f023eb43bf8235ed12a964dee3140c29759187afb51334339fada239bf": {
       "id": "guidle:AkxDiDC",
       "sourceDescriptionHash": "ca9970f023eb43bf8235ed12a964dee3140c29759187afb51334339fada239bf",
@@ -241338,15 +241535,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:ANUJrrh::a0e4eb711d447d89f5cf0fc433f610f3437f90614baa58040742d6c2b8ef92af": {
-      "id": "guidle:ANUJrrh",
-      "sourceDescriptionHash": "a0e4eb711d447d89f5cf0fc433f610f3437f90614baa58040742d6c2b8ef92af",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:14:26.272Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AnXtsFW::16cd78a2e7dcfd148dc07ad709aa06e65d13346ad356565498b96b408de3c202": {
       "id": "guidle:AnXtsFW",
       "sourceDescriptionHash": "16cd78a2e7dcfd148dc07ad709aa06e65d13346ad356565498b96b408de3c202",
@@ -241659,6 +241847,15 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T23:22:20.142Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:ArkXpcG::137b3d2b231d6bb11b40e8e1701b402729c1c5dc6439cd9dd6cd364ed9f0cf35": {
+      "id": "guidle:ArkXpcG",
+      "sourceDescriptionHash": "137b3d2b231d6bb11b40e8e1701b402729c1c5dc6439cd9dd6cd364ed9f0cf35",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-20T13:21:55.045Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -242233,8 +242430,8 @@
       "id": "guidle:AvndQUG",
       "sourceDescriptionHash": "75f64c67114527f03900127f1eec458f5a64d464e6c09c434db8dc09c41888c9",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:10:11.223Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T13:19:36.852Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -242350,8 +242547,8 @@
       "id": "guidle:AwDX44r",
       "sourceDescriptionHash": "1597efc52ed54bac24fd8b07f23fac3ebf04479478647f2a9a4c71a72992a634",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:06:36.463Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-20T13:19:10.531Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246135,15 +246332,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "myswitzerland:cae91fa6c1cd4f6dbedc9da384f27a2c::263a9a361803ea2aa6c4ab235030adec0a18e9a1f604daa5a0db78ba98081b8e": {
-      "id": "myswitzerland:cae91fa6c1cd4f6dbedc9da384f27a2c",
-      "sourceDescriptionHash": "263a9a361803ea2aa6c4ab235030adec0a18e9a1f604daa5a0db78ba98081b8e",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:06:17.386Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "myswitzerland:cb1ff360da024f91b6d3aa10680e414a::e21ae869198525fedd31e57e02d646aef4d7c63c000d72f01286123d56b16c20": {
       "id": "myswitzerland:cb1ff360da024f91b6d3aa10680e414a",
       "sourceDescriptionHash": "e21ae869198525fedd31e57e02d646aef4d7c63c000d72f01286123d56b16c20",
@@ -247224,15 +247412,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "tio-agenda:61020::d46151efee3b06856216386b6e3a6946fb8179350a417e20f7b6ce0bf937e002": {
-      "id": "tio-agenda:61020",
-      "sourceDescriptionHash": "d46151efee3b06856216386b6e3a6946fb8179350a417e20f7b6ce0bf937e002",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:05:43.610Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "tio-agenda:61740::cdaab0f3e7e23a8ffc5266ddbc926ade7b85f67d040c746ed26654d41e78a4e3": {
       "id": "tio-agenda:61740",
       "sourceDescriptionHash": "cdaab0f3e7e23a8ffc5266ddbc926ade7b85f67d040c746ed26654d41e78a4e3",
@@ -247626,15 +247805,6 @@
       "code": "new-number",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-12T23:24:56.335Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:63956::74aaab4c88e2b91e4b912d9aad2d3b2bdf481d46ec93372f1cc8b0f507a713e6": {
-      "id": "tio-agenda:63956",
-      "sourceDescriptionHash": "74aaab4c88e2b91e4b912d9aad2d3b2bdf481d46ec93372f1cc8b0f507a713e6",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-20T12:11:16.519Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
