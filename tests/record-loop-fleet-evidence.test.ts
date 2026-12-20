@@ -4,6 +4,8 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error — the recorder is a dependency-free ESM CI script.
 import { recordLoopEvidence } from '../scripts/ci/record-loop-fleet-evidence.mjs';
+// @ts-expect-error — the exporter is a dependency-free ESM CI script.
+import { buildIdleL7ExperimentOutcome } from '../scripts/ci/export-l7-experiment-outcomes.mjs';
 // @ts-expect-error — the shared loop contract is a dependency-free ESM module.
 import { actionAutonomy, actionClassForPolicy, buildDecision, buildLifecycleEvent, buildObservation, buildOutcome, validateActionClassAgainstPolicy, validateHistoricalLifecycleEvent, validateHistoricalOutcomeAgainstPolicy, validateLifecycleEvent, validateLoopRegistry, validateOutcomeAgainstPolicy } from '../scripts/lib/loop-fleet-contract.mjs';
 
@@ -84,6 +86,7 @@ function writeIndependentL1Outcome(dir: string) {
 }
 
 function writeL7IdleEvidence(dir: string) {
+  const exportedIdle = buildIdleL7ExperimentOutcome({ now: NOW });
   const policy = registry.loops.find((loop: any) => loop.loopId === 'L7');
   const sourceSnapshot = {
     source: 'experimental-candidates',
@@ -134,21 +137,18 @@ function writeL7IdleEvidence(dir: string) {
     operationalState: 'idle',
     idleDeclaration: {
       idle: true,
-      activeExperiments: 0,
-      independent: true,
-      generatedAt: NOW.toISOString(),
-      evidence: {
-        source: 'data/experiments/active-experiments.json declares an empty experiments array',
-        sourceRefs: ['experiment-assignment-exposure-outcome'],
-      },
-      eligibleCohort: null,
-      assignments: null,
-      exposures: null,
-      primaryOutcomes: null,
-      guardrailBreaches: null,
-      persistentAssignments: null,
-      contaminatedAssignments: null,
-      durationDays: null,
+      activeExperiments: exportedIdle.activeExperiments,
+      independent: exportedIdle.independent,
+      generatedAt: exportedIdle.generatedAt,
+      evidence: exportedIdle.evidence,
+      eligibleCohort: exportedIdle.eligibleCohort,
+      assignments: exportedIdle.assignments,
+      exposures: exportedIdle.exposures,
+      primaryOutcomes: exportedIdle.primaryOutcomes,
+      guardrailBreaches: exportedIdle.guardrailBreaches,
+      persistentAssignments: exportedIdle.persistentAssignments,
+      contaminatedAssignments: exportedIdle.contaminatedAssignments,
+      durationDays: exportedIdle.durationDays,
     },
     issueCount: 0,
     warningCount: 0,
@@ -699,6 +699,28 @@ describe('record-loop-fleet-evidence', () => {
     });
     expect(result.summary.outcome.missingFields).toContain('numerator');
     expect(result.summary.outcome.missingFields).toContain('denominator');
+  });
+
+  it.each([
+    ['source references', (declaration: any) => { declaration.evidence.sourceRefs = ['telemetry']; }],
+    ['evidence status', (declaration: any) => { declaration.evidence.status = 'verified'; }],
+    ['numeric metric', (declaration: any) => { declaration.assignments = 0; }],
+    ['malformed metric', (declaration: any) => { declaration.durationDays = '0'; }],
+  ])('keeps a malformed idle %s unmeasured and operationally unhealthy', (_description, mutate) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loop-fleet-evidence-l7-idle-invalid-'));
+    writeL7IdleEvidence(dir);
+    const resultArtifact = JSON.parse(fs.readFileSync(path.join(dir, 'l7-result.json'), 'utf8'));
+    mutate(resultArtifact.idleDeclaration);
+    writeJson(dir, 'l7-result.json', resultArtifact);
+
+    const result = recordLoopEvidence({ loopId: 'L7', reportDir: dir, now: NOW });
+
+    expect(result.health).toMatchObject({
+      ok: false,
+      operationallyHealthy: false,
+      operationalState: null,
+      outcome: { status: 'partial', independent: false, numerator: null, denominator: null },
+    });
   });
 
   it('rejects mismatched source references instead of replacing them with registry metadata', () => {

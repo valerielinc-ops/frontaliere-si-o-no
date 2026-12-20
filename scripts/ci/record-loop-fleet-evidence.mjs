@@ -344,7 +344,8 @@ function isValidatedL7IdleResult(loopId, result) {
       || !object(declaration.evidence)
       || !text(declaration.evidence.source)
       || !Array.isArray(declaration.evidence.sourceRefs)
-      || declaration.evidence.sourceRefs.length === 0
+      || declaration.evidence.sourceRefs.length !== 0
+      || declaration.evidence.status !== 'idle'
       || L7_IDLE_METRIC_FIELDS.some((field) => declaration[field] !== null)) return false;
   const canonical = result.outcome;
   return object(canonical)

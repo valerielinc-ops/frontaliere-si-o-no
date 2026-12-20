@@ -238,6 +238,12 @@ const OUTCOME_COUNT_FIELDS = Object.freeze([
  */
 function validateIdleOutcomes(outcomes, { now, maxAgeHours, sourcePath, declaredActiveExperiments }) {
   const issues = [];
+  if (outcomes.status !== 'idle') {
+    issues.push('outcomes.status must be idle for a declared idle state');
+  }
+  if (outcomes.quality !== 'zero') {
+    issues.push('outcomes.quality must be zero for a declared idle state');
+  }
   // Defense in depth: the export's own idle claim must agree with the
   // declaration it was derived from, or a blind ledger would read as idle.
   if (integer(declaredActiveExperiments) && declaredActiveExperiments > 0) {
@@ -249,12 +255,26 @@ function validateIdleOutcomes(outcomes, { now, maxAgeHours, sourcePath, declared
   }
   if (!object(evidence) || !text(evidence.source)) {
     issues.push('outcomes.evidence.source is missing for a declared idle state');
-  }
-  for (const name of OUTCOME_COUNT_FIELDS) {
-    const value = outcomes[name] ?? outcomes.metrics?.[name];
-    if (integer(value) && value > 0) {
-      issues.push(`outcomes.activeExperiments is 0 but outcomes.${name} reports ${value}`);
+  } else {
+    if (evidence.status !== 'idle') {
+      issues.push('outcomes.evidence.status must be idle for a declared idle state');
     }
+    if (!Array.isArray(evidence.sourceRefs) || evidence.sourceRefs.length !== 0) {
+      issues.push('outcomes.evidence.sourceRefs must be an empty array when no telemetry source was queried');
+    }
+  }
+  if (!object(outcomes.export)
+      || outcomes.export.readOnly !== true
+      || outcomes.export.idle !== true
+      || outcomes.export.mutationsPerformed !== false
+      || outcomes.export.trafficMutationAllowed !== false
+      || outcomes.export.priceMutationAllowed !== false) {
+    issues.push('outcomes.export must explicitly declare a read-only idle export with no mutations');
+  }
+  const idleMetricFields = [...OUTCOME_COUNT_FIELDS, 'durationDays'];
+  if (!object(outcomes.metrics)
+      || idleMetricFields.some((name) => outcomes[name] !== null || outcomes.metrics[name] !== null)) {
+    issues.push('idle outcomes must keep every participation metric null');
   }
   const generatedAt = finiteDate(outcomes.generatedAt || outcomes._meta?.generatedAt);
   let ageHours = null;
@@ -283,6 +303,7 @@ function validateIdleOutcomes(outcomes, { now, maxAgeHours, sourcePath, declared
         ? {
           source: text(evidence.source) ? evidence.source.trim() : null,
           sourceRefs: Array.isArray(evidence.sourceRefs) ? evidence.sourceRefs.filter(text).map((sourceRef) => sourceRef.trim()) : [],
+          status: evidence.status === 'idle' ? 'idle' : null,
         }
         : null,
       preRegistration: null,
