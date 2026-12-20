@@ -121,10 +121,9 @@ export function buildExpiredEntry(job) {
       Object.keys(job.previousSlugCantonByLocale).length > 0
         ? JSON.parse(JSON.stringify(job.previousSlugCantonByLocale))
         : undefined,
-    routeOwnerLocale: job.routeOwnerLocale || undefined,
-    routeOwnerSlug: job.routeOwnerSlug || undefined,
-    routeOwnerPath: job.routeOwnerPath || undefined,
-    routeOwnerCanton: job.routeOwnerCanton || undefined,
+    routeOwners: Array.isArray(job.routeOwners) && job.routeOwners.length > 0
+      ? JSON.parse(JSON.stringify(job.routeOwners))
+      : undefined,
     postalCode: job.postalCode || '',
     streetAddress: job.streetAddress || '',
     salaryMin: job.salaryMin || null,
@@ -150,10 +149,7 @@ export function buildExpiredEntry(job) {
   if (!entry.sourceIdentity) delete entry.sourceIdentity;
   if (!entry.firstSeenAt) delete entry.firstSeenAt;
   if (!entry.sourceIdentityHistory) delete entry.sourceIdentityHistory;
-  if (!entry.routeOwnerLocale) delete entry.routeOwnerLocale;
-  if (!entry.routeOwnerSlug) delete entry.routeOwnerSlug;
-  if (!entry.routeOwnerPath) delete entry.routeOwnerPath;
-  if (!entry.routeOwnerCanton) delete entry.routeOwnerCanton;
+  if (!entry.routeOwners) delete entry.routeOwners;
   return entry;
 }
 
@@ -803,6 +799,7 @@ export function mergeExpiredRouteEvidence(
     previousSlugs: candidate.previousSlugs,
     previousSlugsByLocale: candidate.previousSlugsByLocale,
     previousSlugCantonByLocale: candidate.previousSlugCantonByLocale,
+    routeOwners: candidate.routeOwners,
   });
   if (!candidate.canton && historical.canton) candidate.canton = historical.canton;
   if (!candidate.location && historical.location) candidate.location = historical.location;
@@ -816,6 +813,7 @@ export function mergeExpiredRouteEvidence(
       skipSelfCanonical: true,
       preserveAllExpiredRoutes: true,
     });
+    mergeRouteOwnerEvidence(candidate, historical);
   } catch (error) {
     if (isLegacyRouteCapRefusal(error)) {
       onLegacyRouteCapRefusal?.(error);
@@ -834,6 +832,7 @@ export function mergeExpiredRouteEvidence(
     previousSlugs: candidate.previousSlugs,
     previousSlugsByLocale: candidate.previousSlugsByLocale,
     previousSlugCantonByLocale: candidate.previousSlugCantonByLocale,
+    routeOwners: candidate.routeOwners,
   });
   // Cleanup, history recovery and route collapse can prefer a newer copy
   // written before this source's employer was checked. The proof stays with
@@ -857,6 +856,32 @@ export function mergeExpiredRouteEvidence(
     Object.assign(survivor, candidate);
   }
   return before !== after || Boolean(inheritEmployerEvidence);
+}
+
+function mergeRouteOwnerEvidence(target, source) {
+  const targetIdentities = archiveRecordSourceIdentities(target);
+  const sourceIdentities = archiveRecordSourceIdentities(source);
+  if (targetIdentities.size === 0 || sourceIdentities.size === 0
+    || ![...targetIdentities].some((identity) => sourceIdentities.has(identity))) return false;
+  const incoming = Array.isArray(source.routeOwners) ? source.routeOwners : [];
+  if (incoming.length === 0) return false;
+  if (!Array.isArray(target.routeOwners)) target.routeOwners = [];
+  let changed = false;
+  for (const owner of incoming) {
+    const samePath = target.routeOwners.find((existing) => existing.path === owner.path);
+    if (samePath) {
+      if (samePath.locale !== owner.locale || samePath.slug !== owner.slug || samePath.canton !== owner.canton) {
+        const error = new Error(`expired-route-evidence: exact route ${owner.path} has conflicting route-owner evidence`);
+        error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+        throw error;
+      }
+      continue;
+    }
+    target.routeOwners.push(structuredClone(owner));
+    changed = true;
+  }
+  if (target.routeOwners.length === 0) delete target.routeOwners;
+  return changed;
 }
 
 /**
@@ -962,39 +987,9 @@ export function createSameIdentityArchiveIndex(records, { activeJobs, isAmbiguou
     const owners = [...(recordsBySourceIdentity.get(identity) || [])];
     const routeClaims = (candidate) => jobDetailOwnershipRouteClaimsFor(candidate, { expired: true });
     const incomingClaims = routeClaims(entry);
-    const hasDistinctSameSlugPath = (owner) => {
-      const ownerPathsByLocaleSlug = new Map();
-      for (const claim of routeClaims(owner)) {
-        const key = `${claim.locale}\u0000${claim.slug}`;
-        const paths = ownerPathsByLocaleSlug.get(key) || new Set();
-        paths.add(claim.resolved ? claim.path : null);
-        ownerPathsByLocaleSlug.set(key, paths);
-      }
-      const incomingPathsByLocaleSlug = new Map();
-      for (const claim of incomingClaims) {
-        const key = `${claim.locale}\u0000${claim.slug}`;
-        const paths = incomingPathsByLocaleSlug.get(key) || new Set();
-        paths.add(claim.resolved ? claim.path : null);
-        incomingPathsByLocaleSlug.set(key, paths);
-      }
-      for (const [key, incomingPaths] of incomingPathsByLocaleSlug) {
-        const ownerPaths = ownerPathsByLocaleSlug.get(key);
-        if (!ownerPaths || (ownerPaths.size === incomingPaths.size
-          && [...incomingPaths].every((routePath) => ownerPaths.has(routePath)))) continue;
-        return true;
-      }
-      return false;
-    };
-    // One posting can legitimately own multiple exact paths for one locale/slug
-    // (for example an active non-TI master plus its legacy TI mirror). Keep those
-    // route-specific archive rows separate: the archive canton map can name only
-    // one owner for a locale/slug, so folding the mirror into the canton route
-    // would erase one of the emitted URLs.
-    const routeCompatibleOwners = owners.filter((owner) => !hasDistinctSameSlugPath(owner));
     const record = isAmbiguousIdentity?.(identity)
-      ? routeCompatibleOwners.find((owner) => entry.id && owner.id === entry.id)
-      : routeCompatibleOwners.find((owner) => jobDetailRouteClaimsOverlap(routeClaims(owner), incomingClaims))
-        || routeCompatibleOwners[0];
+      ? owners.find((owner) => entry.id && owner.id === entry.id)
+      : owners.find((owner) => jobDetailRouteClaimsOverlap(routeClaims(owner), incomingClaims)) || owners[0];
     if (!record) return null;
     const held = localeRouteKeys(record, { expired: true });
     const incoming = localeRouteKeys(entry, { expired: true });
@@ -1007,18 +1002,52 @@ export function createSameIdentityArchiveIndex(records, { activeJobs, isAmbiguou
     // dropped with the payload, so the caller keeps `entry` instead. Only the
     // two fields the merge writes are copied and adopted: every other field
     // (descriptions included) is never cloned or reassigned here.
-    const routeFields = ['previousSlugsByLocale', 'previousSlugCantonByLocale'];
+    const routeFields = ['previousSlugsByLocale', 'previousSlugCantonByLocale', 'routeOwners'];
     const candidate = { ...record };
     for (const field of routeFields) {
       if (record[field]) candidate[field] = structuredClone(record[field]);
     }
-    mergeUnservedRoutesIntoRecord(candidate, unserved, entry);
+    const priorClaims = routeClaims(record);
+    const priorPathsByLocaleSlug = new Map();
+    for (const claim of priorClaims) {
+      if (!claim.resolved) continue;
+      const key = `${claim.locale}\u0000${claim.slug}`;
+      const paths = priorPathsByLocaleSlug.get(key) || new Set();
+      paths.add(claim.path);
+      priorPathsByLocaleSlug.set(key, paths);
+    }
+    if (!Array.isArray(candidate.routeOwners)) candidate.routeOwners = [];
+    const routeOwnerPathsAdded = new Set();
+    const historyRoutes = [];
+    for (const routeKey of unserved) {
+      const claim = incomingClaims.find((row) => row.routeKey === routeKey);
+      if (!claim?.resolved || !claim.path || !claim.canton) continue;
+      const stem = `${claim.locale}\u0000${claim.slug}`;
+      const priorPaths = priorPathsByLocaleSlug.get(stem);
+      const isPathDistinctSameSlug = priorPaths && !priorPaths.has(claim.path);
+      if (claim.routeOwner === true || isPathDistinctSameSlug) {
+        const samePath = candidate.routeOwners.find((owner) => owner.path === claim.path);
+        if (samePath && (samePath.locale !== claim.locale || samePath.slug !== claim.slug
+          || samePath.canton !== claim.canton)) return null;
+        if (!samePath && !routeOwnerPathsAdded.has(claim.path)) {
+          candidate.routeOwners.push({
+            locale: claim.locale, slug: claim.slug, path: claim.path, canton: claim.canton,
+          });
+          routeOwnerPathsAdded.add(claim.path);
+        }
+      } else {
+        historyRoutes.push(routeKey);
+      }
+    }
+    if (candidate.routeOwners.length === 0) delete candidate.routeOwners;
+    if (historyRoutes.length > 0) mergeUnservedRoutesIntoRecord(candidate, historyRoutes, entry);
     const merged = localeRouteKeys(candidate, { expired: true });
     if (!unserved.every((routeKey) => merged.has(routeKey))) return null;
     // Adopt the checked copy: merging twice would journal twice.
     update(record, () => {
       for (const field of routeFields) {
         if (candidate[field]) record[field] = candidate[field];
+        else delete record[field];
       }
     });
     return { record, changed: true };
@@ -1589,11 +1618,10 @@ export function archiveFilteredJobsToSlices(droppedRows, opts = {}) {
 }
 
 /**
- * Build one expired row for the record's own route and route-only rows for
- * active renderer mirrors that an expired row cannot emit under the source
- * canton. At present the renderer's only such mirror is the Italian legacy-TI
- * path for a non-TI master slug; it is represented as an explicit TI-owned
- * archive row so the path survives without assigning two cantons to one slug.
+ * Preserve active renderer paths that are not implicit expired routes as
+ * explicit path-keyed owners inside the same archive record. This covers the
+ * Italian legacy-TI mirror without duplicating the posting row or overwriting
+ * its factual canton/location.
  */
 function expiredEntriesForRemovedJob(job) {
   const entry = buildExpiredEntry(job);
@@ -1602,7 +1630,6 @@ function expiredEntriesForRemovedJob(job) {
     .map((claim) => claim.path));
   const emitted = jobDetailOwnershipRouteClaimsFor(job, { expired: false })
     .filter((claim) => claim.resolved && !expiredPaths.has(claim.path));
-  const entries = [entry];
   const addedPaths = new Set();
   for (const claim of emitted) {
     if (addedPaths.has(claim.path)) continue;
@@ -1616,6 +1643,12 @@ function expiredEntriesForRemovedJob(job) {
     if (isLegacyTiMirror) candidates.push('TI');
     const routeEntry = candidates.map((routeCanton) => {
       if (typeof routeCanton !== 'string' || !routeCanton.trim()) return null;
+      const routeOwner = {
+        locale: claim.locale,
+        slug: claim.slug,
+        path: claim.path,
+        canton: routeCanton,
+      };
       return buildExpiredEntry({
         ...job,
         slug: claim.slug,
@@ -1623,21 +1656,23 @@ function expiredEntriesForRemovedJob(job) {
         previousSlugs: undefined,
         previousSlugsByLocale: undefined,
         previousSlugCantonByLocale: undefined,
-        routeOwnerLocale: claim.locale,
-        routeOwnerSlug: claim.slug,
-        routeOwnerPath: claim.path,
-        routeOwnerCanton: routeCanton,
+        routeOwners: [...(job.routeOwners || []), routeOwner],
       });
     }).filter(Boolean);
-    const mirror = routeEntry.find((candidate) => jobDetailOwnershipRouteClaimsFor(candidate, { expired: true })
-      .some((mirrorClaim) => mirrorClaim.resolved && mirrorClaim.path === claim.path));
-    if (!mirror || claim.locale !== 'it') {
+    const routeProof = routeEntry.find((candidate) => jobDetailOwnershipRouteClaimsFor(candidate, { expired: true })
+      .some((mirrorClaim) => mirrorClaim.resolved && mirrorClaim.routeOwner === true && mirrorClaim.path === claim.path));
+    if (!routeProof) {
       throw new Error(`archive-removed-jobs-to-slice: emitted route ${claim.path} has no exact expired owner`);
     }
     addedPaths.add(claim.path);
-    entries.push(mirror);
+    if (!Array.isArray(entry.routeOwners)) entry.routeOwners = [];
+    if (!entry.routeOwners.some((owner) => owner.locale === claim.locale
+      && owner.slug === claim.slug && owner.path === claim.path)) {
+      entry.routeOwners.push(routeProof.routeOwners.find((owner) => owner.locale === claim.locale
+        && owner.slug === claim.slug && owner.path === claim.path));
+    }
   }
-  return entries;
+  return [entry];
 }
 
 function archiveRouteOwnerKey(entry) {
@@ -1690,6 +1725,10 @@ export function transferSlugHistory(
   const claimsByLocaleSlug = (record) => {
     const claims = new Map();
     for (const claim of jobDetailOwnershipRouteClaimsFor(record, { expired: true })) {
+      // Exact archive routeOwners are additional path identities for the same
+      // posting. Their proof is merged below; they do not make the underlying
+      // slug-history payloads distinct records by themselves.
+      if (claim.routeOwner === true) continue;
       const key = `${claim.locale}\u0000${claim.slug}`;
       const paths = claims.get(key) || new Set();
       paths.add(claim.path);

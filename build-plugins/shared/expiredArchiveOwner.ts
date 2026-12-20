@@ -17,6 +17,7 @@ export type ExpiredArchiveRecord = ExpiredJobSlugs & {
   routeOwnerSlug?: string;
   routeOwnerPath?: string;
   routeOwnerCanton?: string;
+  routeOwners?: Array<{ locale: string; slug: string; path: string; canton: string }>;
 };
 
 export function expiredSlugRank(job: ExpiredJobSlugs, slug: string, locale?: string): number {
@@ -52,10 +53,12 @@ export function archiveLocationMatchesSlug(job: ExpiredArchiveRecord, slug: stri
 export function hasExplicitExpiredRouteOwner(
   job: ExpiredArchiveRecord | undefined, slug: string, locale: string,
 ): boolean {
-  if (!job || job.routeOwnerLocale !== locale || job.routeOwnerSlug !== slug
-    || typeof job.routeOwnerPath !== 'string' || !job.routeOwnerPath.trim()) return false;
+  if (!job || !Array.isArray(job.routeOwners)) return false;
   return jobDetailOwnershipRouteClaimsFor(job, { expired: true }).some((claim) => (
-    claim.resolved && claim.locale === locale && claim.slug === slug && claim.path === job.routeOwnerPath
+    claim.resolved && claim.routeOwner === true
+    && claim.locale === locale && claim.slug === slug
+    && job.routeOwners?.some((owner) => owner.locale === locale
+      && owner.slug === slug && owner.path === claim.path)
   ));
 }
 

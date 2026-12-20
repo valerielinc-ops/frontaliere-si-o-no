@@ -153,6 +153,21 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
         identity ??= this.identityOf(job);
         const verified = hasRecordedJobIdentity(job) && this.locationVerified(job, slug);
 
+        const ownVerifiedPaths = new Set(this.verifiedRouteClaims(job, slug)
+          .filter((claim) => claim.resolved && claim.path)
+          .map((claim) => claim.path));
+        if (!this.pathScopedSlugs.has(slug) && ownVerifiedPaths.size > 1) {
+          // A single archive record can explicitly preserve multiple emitted
+          // canton routes for one locale/slug. Give every exact path its own
+          // owner entry before rank-based slug selection can collapse them.
+          this.pathScopedSlugs.add(slug);
+          this.addPathScopedRecord(job, slug, identity, rank);
+          this.primary.delete(slug);
+          this.overflow.delete(slug);
+          this.claims.set(slug, { rank, identity, ambiguous: true, verified: false });
+          continue;
+        }
+
         if (this.pathScopedSlugs.has(slug)) {
           this.addPathScopedOwner(job, slug, identity, rank, verified);
           this.claims.set(slug, { rank, identity, ambiguous: true, verified: false });
@@ -224,8 +239,8 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
 
   private locationVerified(job: T, slug: string): boolean {
     return archiveLocationMatchesSlug(job, slug)
-      || (typeof job.routeOwnerLocale === 'string'
-        && hasExplicitExpiredRouteOwner(job, slug, job.routeOwnerLocale));
+      || (Array.isArray(job.routeOwners)
+        && job.routeOwners.some((owner) => hasExplicitExpiredRouteOwner(job, slug, owner.locale)));
   }
 
   private haveDistinctVerifiedRoutes(left: T, right: T, slug: string): boolean {
