@@ -378,13 +378,54 @@ describe('L4: perimetro del workflow', () => {
     expect(upload?.if).toContain("steps.l4-scope.outputs.run_audit == 'true'");
   });
 
-  it('passa il token GitHub al recorder canonico solo nello step necessario', () => {
-    const { workflow, audit, evidence } = workflowSteps();
-    expect(workflow.permissions).toEqual({ contents: 'read', issues: 'write' });
-    expect(audit?.env?.GH_TOKEN).toBe('${{ secrets.GITHUB_TOKEN }}');
-    expect(evidence?.env?.GH_TOKEN).toBe('${{ secrets.GITHUB_TOKEN }}');
-    expect(workflow.env?.GH_TOKEN).toBeUndefined();
-    expect(workflow.jobs.audit.env?.GH_TOKEN).toBeUndefined();
+  it('passes the scoped GitHub token to each canonical recorder with issue bindings', () => {
+    const l4 = workflowSteps();
+    const recorderWorkflows = [
+      {
+        path: '.github/workflows/loop-l0-data-truth.yml',
+        stepName: 'Record canonical L0 evidence',
+      },
+      {
+        path: '.github/workflows/loop-l1-reliability.yml',
+        stepName: 'Record canonical L1 evidence',
+      },
+      {
+        path: '.github/workflows/loop-l4-alert-return.yml',
+        workflow: l4.workflow,
+        step: l4.evidence,
+        stepName: 'Record canonical L4 evidence',
+      },
+      {
+        path: '.github/workflows/loop-l5-decision-moments.yml',
+        stepName: 'Record canonical L5 evidence',
+      },
+      {
+        path: '.github/workflows/loop-l6-content-factuality.yml',
+        stepName: 'Record canonical L6 evidence',
+      },
+      {
+        path: '.github/workflows/loop-l7-experiment-allocator.yml',
+        stepName: 'Record canonical L7 evidence',
+      },
+    ].map((entry) => {
+      const workflow = entry.workflow ?? YAML.parse(fs.readFileSync(path.resolve(entry.path), 'utf8')) as any;
+      const steps = Object.values(workflow.jobs ?? {}).flatMap((job: any) => job.steps ?? []) as Array<Record<string, any>>;
+      return {
+        ...entry,
+        workflow,
+        step: entry.step ?? steps.find((step) => step.name === entry.stepName),
+      };
+    });
+
+    for (const { path: workflowPath, workflow, step } of recorderWorkflows) {
+      expect(step, workflowPath).toBeTruthy();
+      expect(step?.env?.GH_TOKEN, workflowPath).toBe('${{ secrets.GITHUB_TOKEN }}');
+      expect(workflow.permissions, workflowPath).toEqual({ contents: 'read', issues: 'write' });
+      expect(workflow.env?.GH_TOKEN, workflowPath).toBeUndefined();
+      for (const [jobName, job] of Object.entries(workflow.jobs ?? {})) {
+        expect((job as any).env?.GH_TOKEN, `${workflowPath} job ${jobName}`).toBeUndefined();
+      }
+    }
   });
 
   it('mantiene schedule e dispatch sul percorso live', () => {

@@ -49,6 +49,8 @@ import { realpathSync } from 'node:fs';
  */
 
 import { isAggregate } from '../ci/check-issue-already-resolved.mjs';
+import { RECOVERED_WORKFLOW_FAILURE_ISSUE_TITLE_RE } from './github-actions-failure-title-contract.mjs';
+import { ASSISTED_APPLICATION_READINESS_ISSUE_TITLE_RE } from './assisted-application-readiness-title-contract.mjs';
 import { ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE } from './orchestrator-heartbeat-issue-contract.mjs';
 import {
   ISSUE_TITLE as REVENUE_SIGNAL_ISSUE_TITLE,
@@ -171,7 +173,7 @@ export const CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE = /^Crawler Failure: Run [^\
 export const PORTAL_STOP_MONITOR_CLOSE_TITLE_RE = /^\[portal-stop\] \[recovery-key:[a-f0-9]{64}\] (?![\s\S]*\[recovery-key:)/iu;
 export const LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE = /^Live-data test rosso: tests\/(?!\.\.\/)(?![^\r\n]*\/\.\.\/)[^\r\n]+\.test\.(?:ts|tsx|js|jsx|mjs|cjs)$/;
 export const MONITOR_OWNED_CLOSE_TITLE_RE = new RegExp(
-  `^(?:${TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ADSENSE_HOURLY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ARTICLE_HUB_LANDING_WATCHDOG_CLOSE_TITLE_RE.source.slice(1)}|${BORDER_LIVE_DATA_WATCHDOG_CLOSE_TITLE_RE.source.slice(1)}|${BUILD_JOB_EMAIL_AFFINITY_CLOSE_TITLE_RE.source.slice(1)}|${DEPLOY_SKEW_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${GLOSSARIO_DEFINITIONS_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${HYDRATED_ARTICLE_PARITY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SEO_CTR_TEMPLATE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PLATE_AUCTION_READINESS_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SOCIAL_INSTAGRAM_SETUP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SOCIAL_READINESS_CRASH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_DATA_QUALITY_STALE_ACTIVE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${LOOP_L4_ALERT_RETURN_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
+  `^(?:${TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ADSENSE_HOURLY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ARTICLE_HUB_LANDING_WATCHDOG_CLOSE_TITLE_RE.source.slice(1)}|${BORDER_LIVE_DATA_WATCHDOG_CLOSE_TITLE_RE.source.slice(1)}|${BUILD_JOB_EMAIL_AFFINITY_CLOSE_TITLE_RE.source.slice(1)}|${DEPLOY_SKEW_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${GLOSSARIO_DEFINITIONS_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${HYDRATED_ARTICLE_PARITY_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SEO_CTR_TEMPLATE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PLATE_AUCTION_READINESS_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SOCIAL_INSTAGRAM_SETUP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${SOCIAL_READINESS_CRASH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_DATA_QUALITY_STALE_ACTIVE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${LOOP_L4_ALERT_RETURN_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${RECOVERED_WORKFLOW_FAILURE_ISSUE_TITLE_RE.source.slice(1)}|${ASSISTED_APPLICATION_READINESS_ISSUE_TITLE_RE.source.slice(1)}|${PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${LIVE_DATA_TEST_FILE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
 );
 
 const PORTAL_STOP_LEGACY_MANUAL_TITLE_RE = /^\[portal-stop\] [^\s:]+: /u;
@@ -254,7 +256,7 @@ export function closingRefFor(issue) {
         : isCorpusRunnerOwnedIssue
         ? `alert di runner Cloud Run esterno (label ${CORPUS_RUNNER_LABEL}): la PR non prova il recupero R2; il proprietario lo chiude dopo una run sana.`
         : 'issue di un monitor che la chiude da sé dopo una misura pulita '
-          + '(tracking/revenue/AdSense/pharmacy, article-hub, deploy-skew, glossario, hydrated-article, plate-auction, social-readiness, fuel-price, job-email-affinity, border-live-data, L4 Alert to Return, crawler-health, Cloud Function Errors Monitor, crawler site-health/ledger reconciler, live-data test per-file oppure portal-stop recovery): '
+          + '(tracking/revenue/AdSense/pharmacy, article-hub, deploy-skew, glossario, hydrated-article, plate-auction, social-readiness, fuel-price, job-email-affinity, border-live-data, L4 Alert to Return, crawler-health, Cloud Function Errors Monitor, Crawler Failure, Workflow/Crawler/CI Failure recovery reconciler, assisted-application readiness monitor, crawler site-health/ledger reconciler, live-data test per-file oppure portal-stop recovery): '
           + '`Closes` la chiuderebbe al merge, prima che il monitor abbia misurato il codice corretto.',
     };
   }
