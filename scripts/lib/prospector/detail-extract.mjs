@@ -555,8 +555,17 @@ export function extractRuntimeDetailFields(spec, html, url, opts = {}) {
       detail.authoritativeLocationConflict = true;
       return detail;
     }
+    const labelledCountry = String(evidence.addressCountry || evidence.country || '').trim();
+    if (sourceCountryConfigured && sourceCountryCode && labelledCountry
+      && (!/^[A-Z]{2}$/.test(labelledCountry) || labelledCountry !== sourceCountryCode)) {
+      detail.authoritativeLocationConflict = true;
+      detail.sourceCountryEvidence = { status: 'conflict' };
+      return detail;
+    }
     detail.location = evidence.location;
-    detail.locationCandidates = [evidence];
+    detail.locationCandidates = [sourceCountryConfigured && sourceCountryCode
+      ? { ...evidence, addressCountry: sourceCountryCode, country: sourceCountryCode }
+      : evidence];
     detail.addressLocality = evidence.addressLocality || '';
     detail.addressRegion = evidence.addressRegion || '';
     detail.addressCountry = evidence.addressCountry || '';

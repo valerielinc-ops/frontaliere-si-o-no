@@ -165,6 +165,9 @@ const invalidSourceCandidates: Array<[string, TestCandidate]> = [
   ['Division and Location conflict', {
     title: 'Unclassified source candidate', division: 'PRODYNA - Austria', location: 'Basel', schemaCountryCode: 'AT',
   }],
+  ['Division and embedded Swiss canton conflict', {
+    title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: 'Berlin (BE)', schemaCountryCode: 'DE',
+  }],
   ['Swiss Division and foreign Location conflict', {
     title: 'Unclassified source candidate', division: 'PRODYNA - Switzerland', location: 'Berlin', schemaCountryCode: 'CH',
   }],
