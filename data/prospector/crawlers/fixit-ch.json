@@ -6,16 +6,15 @@
   "platform": "",
   "mode": "jsonld",
   "seedUrls": [
-    "https://www.fixit.ch/karriere/jobs/position/verkaufsberatung-im-aussendienst-mw"
+    "https://www.fixit.ch/sitemap.xml"
   ],
-  "detailTemplate": "/karriere/jobs/position/verkaufsberatung-im-aussendienst-mw",
+  "detailTemplate": [
+    "/karriere/jobs/position/*",
+    "/fr/carriere/postes-vacants/position/*"
+  ],
   "detailEnrichment": false,
   "employerSiteLocationFallback": true,
   "detailFetchWorkers": 4,
-  "sampleVacancyCount": 1,
-  "sampleTitles": [
-    "Verkaufsberatung im Aussendienst (m/w)"
-  ],
   "canton": "GR",
   "sourceLang": "de",
   "learnedAt": "2026-11-12T13:35:31.608Z",
