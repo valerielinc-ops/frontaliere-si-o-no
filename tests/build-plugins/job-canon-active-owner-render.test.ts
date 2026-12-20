@@ -103,3 +103,60 @@ it('writes the admitted exact bridge and the exact restored archive in the stock
     fs.rmSync(root, { recursive: true, force: true });
   }
 }, 300_000);
+
+it('emits an archived translation repair from a slice outside the bounded archive', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-offensive-render-'));
+  const data = path.join(root, 'data');
+  const dist = path.join(root, 'dist');
+  const slices = path.join(data, 'jobs', 'expired', 'by-crawler');
+  const old = 'pedophile-exemple-12345';
+  const clean = 'logopadin-exemple-bern-12345';
+  const from = buildCanonicalJobDetailPath('fr', 'VS', old);
+  const target = buildCanonicalJobDetailPath('fr', 'BE', clean);
+  try {
+    fs.mkdirSync(slices, { recursive: true });
+    fs.mkdirSync(dist);
+    fs.symlinkSync(path.resolve('scripts'), path.join(root, 'scripts'), 'dir');
+    fs.copyFileSync(path.resolve('data/canton-url-slugs.json'), path.join(data, 'canton-url-slugs.json'));
+    fs.writeFileSync(path.join(dist, 'index.html'),
+      '<!doctype html><html><head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body></html>');
+    const active = preparedJob('fixture-active', 'fixture-active-bern', 'https://example.invalid/jobs/33333', 'Büroleitung');
+    const archived = {
+      ...preparedJob('fixture-archive', clean, 'https://example.invalid/jobs/12345', 'Logopädin'),
+      id: undefined,
+      url: undefined,
+      sourceIdentity: 'url:https://example.invalid/jobs/12345',
+      sourceLang: 'de',
+      titleByLocale: { de: 'Logopädin', fr: 'Pédophile' },
+      slugByLocale: { de: clean, fr: old },
+      expiredAt: daysAgo(2),
+    };
+    fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify([active]));
+    fs.writeFileSync(path.join(data, 'expired-jobs.json'), '[]');
+    const slice = path.join(slices, 'example.json');
+    const { repairOffensiveJobsInPlace } = await import('../../scripts/lib/dedicated-crawler-common.mjs');
+    expect(repairOffensiveJobsInPlace([archived], { preferSourceSlug: true }).slugs).toBe(1);
+    fs.writeFileSync(slice, JSON.stringify([archived]));
+    writeAllKnownJobSlugs({ [old]: { fr: from } }, root);
+    vi.resetModules();
+    vi.stubEnv('BUILD_LOCALE', 'fr');
+    vi.stubEnv('EXPIRED_SLICE_AUGMENT_CAP', '0');
+    const { employerProfilePagesPlugin } = await import('../../build-plugins/employerProfilePagesPlugin');
+    const { localeJobsSplitPlugin } = await import('../../build-plugins/localeJobsSplitPlugin');
+    const { jobsSeoPagesPlugin } = await import('../../build-plugins/jobsSeoPagesPlugin');
+    const { getExpiredOffensiveAliases } = await import('../../build-plugins/shared/buildSignals');
+    const { expiredRouteLedgerKey } = await import('../../build-plugins/shared/expiredArchiveRoute');
+    await (employerProfilePagesPlugin(root).closeBundle as () => Promise<void>)();
+    (localeJobsSplitPlugin(root).closeBundle as () => void)();
+    await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
+    expect(getExpiredOffensiveAliases()?.get(expiredRouteLedgerKey('fr', old))).toBe(target);
+    expect(fs.existsSync(path.join(dist, from, 'index.html'))).toBe(false);
+    const html = fs.readFileSync(path.join(dist, target, 'index.html'), 'utf8');
+    expect(html.match(/<h1[^>]*>[^<]+/i)?.[0]).toContain('Logopädin');
+    expect(html.match(/<title>[^<]+/i)?.[0]).not.toMatch(/p[eé]dophil/i);
+    expect(html).not.toContain(old);
+  } finally {
+    vi.unstubAllEnvs();
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}, 300_000);

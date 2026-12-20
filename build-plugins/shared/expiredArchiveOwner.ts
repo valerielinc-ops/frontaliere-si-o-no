@@ -35,7 +35,7 @@ export function archiveLocationMatchesSlug(job: ExpiredArchiveRecord, slug: stri
     const split = splitJobLocation(job.addressLocality, location.canton);
     if (split.conflict || normalizeCitySlug(canonicalSwissCityName(split.city.replace(/^\d{4}\s+/, ''))) !== locality) return false;
   }
-  const leaf = slug.replace(/-(?:[0-9a-f]{6,12}|\d{1,4})$/i, '');
+  const leaf = slug.replace(/-(?:[0-9a-f]{6,12}|\d{1,5})$/i, '');
   const endsWith = (value: string, suffix: string): boolean => Boolean(suffix) && (value === suffix || value.endsWith(`-${suffix}`));
   const locations = new Set([locality, normalizeCitySlug(city), normalizeCitySlug(raw)]);
   const company = normalizeCitySlug(job.companyKey || job.company || '');

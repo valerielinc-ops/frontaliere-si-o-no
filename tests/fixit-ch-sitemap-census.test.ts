@@ -22,6 +22,8 @@ vi.mock('../scripts/assemble-jobs-dataset.mjs', async (importOriginal) => {
   return {
     ...actual,
     readExistingCrawlerJobs: mocks.readExistingCrawlerJobs,
+    registerCrawlerSummaryGuard: vi.fn(),
+    writeSummaryCrawlerSlice: vi.fn(),
     writeJobsCrawlerSliceVerified: mocks.writeJobsCrawlerSliceVerified,
   };
 });

@@ -59,7 +59,11 @@ describe('application transport contracts', () => {
     expect(replyThreadMessageId({ provider: 'maileroo', rfcMessageId: '<opaque@@example.com>' }, '<requested@example.com>')).toBeNull();
   });
 
-  it.each([false, true])('falls back only after a definite rejection (ambiguous=%s)', async ambiguous => {
+  it.each([
+    { label: 'definite HTTP 4xx rejection', status: 400, networkFailure: false, shouldFallback: true },
+    { label: 'HTTP 503 with unknown acceptance', status: 503, networkFailure: false, shouldFallback: false },
+    { label: 'transport failure with no response', status: null, networkFailure: true, shouldFallback: false },
+  ])('falls back only after a definite rejection: $label', async scenario => {
     for (const [key, value] of Object.entries({
       MAILEROO_API_KEY: 'test-key', MAILEROO_TRANSACTIONAL_API_KEY: '', MAILEROO_NEWSLETTER_API_KEY: '', MAILEROO_ACCOUNT_API_KEY: '',
       RESEND_API_KEY: 'test-resend-key', MAILGUN_API_KEY: 'test-mailgun-key', MAILGUN_DOMAIN: 'example.com',
@@ -69,8 +73,8 @@ describe('application transport contracts', () => {
       if (options?.method !== 'POST') return Response.json({ data: [], items: [] });
       posts.push({ url: String(url), body: JSON.parse(String(options.body)) });
       if (String(url).includes('smtp.maileroo.com')) {
-        if (ambiguous) throw new TypeError('fetch failed');
-        return new Response('Temporarily unavailable', { status: 503 });
+        if (scenario.networkFailure) throw new TypeError('fetch failed');
+        return new Response('Provider rejection', { status: scenario.status! });
       }
       if (String(url).includes('api.resend.com/emails')) return Response.json({ id: 'resend-accepted-id' });
       throw new Error('An adapter that does not preserve the dossier must not be used');
@@ -80,17 +84,17 @@ describe('application transport contracts', () => {
       payload: { from: 'sender@example.com', to: ['employer@example.com'], replyTo: 'candidate@example.com', subject: 'Application', html: '<p>Application</p>', attachments: [attachment], tags: [{ name: 'campaign_id', value: 'aa--order_test--followup_review_1' }] },
       recipient: { email: 'employer@example.com' }, meta: {},
     }], { delayMs: 0, forceProvider: ASSISTED_EMAIL_PROVIDERS });
-    if (ambiguous) {
-      expect(posts).toHaveLength(1);
-      expect(result.failed[0].ambiguousDelivery).toBe(true);
-      expect(result.accepted).toHaveLength(0);
-    } else {
+    if (scenario.shouldFallback) {
       expect(posts).toHaveLength(2);
       expect(result.failed).toEqual([]);
       expect(result.accepted[0].provider).toBe('resend');
       expect(posts[1].body.reply_to).toBe('candidate@example.com');
       expect(posts[1].body.attachments).toEqual([attachment]);
       expect(posts[1].body.tags).toEqual([{ name: 'campaign_id', value: 'aa--order_test--followup_review_1' }]);
+    } else {
+      expect(posts).toHaveLength(1);
+      expect(result.failed[0].ambiguousDelivery).toBe(true);
+      expect(result.accepted).toHaveLength(0);
     }
   });
 

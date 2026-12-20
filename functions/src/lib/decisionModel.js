@@ -335,9 +335,21 @@ export function firestoreShadowSink(db) {
   return async (records) => {
     const collection = db.collection(DECISION_SHADOW_COLLECTION);
     if (records.every((record) => record.page_key && record.mode === 'shadow')) {
-      const batch = db.batch();
-      for (const record of records) batch.create(collection.doc(`${record.page_key}-${record.question}`), record);
-      await batch.commit();
+      let duplicates = 0;
+      const writes = await Promise.allSettled(records.map(async (record) => {
+        try {
+          await collection.doc(`${record.page_key}-${record.question}`).create(record);
+        } catch (error) {
+          if (error?.code !== 6) throw error;
+          duplicates++;
+        }
+      }));
+      if (duplicates) console.info(`decision_model: shadow_duplicates=${duplicates}`);
+      const failures = writes.filter((write) => write.status === 'rejected');
+      if (failures.length) {
+        console.warn(`decision_model: shadow_create_failures=${failures.length}`);
+        throw new AggregateError(failures.map(({ reason }) => reason), 'Shadow row creation failed');
+      }
     } else {
       await Promise.all(records.map((record) => collection.add(record)));
     }

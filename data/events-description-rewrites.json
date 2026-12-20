@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-20T15:23:06.245Z",
+  "generatedAt": "2026-12-20T17:30:46.658Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -27418,6 +27418,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-20T13:18:10.880Z"
     },
+    "ge-agenda:visite-commissaires-exposition::851394c0adde15d2ceed620a9a8a338c02e1661947eacd7615110f5088e648ff": {
+      "id": "ge-agenda:visite-commissaires-exposition",
+      "sourceDescriptionHash": "851394c0adde15d2ceed620a9a8a338c02e1661947eacd7615110f5088e648ff",
+      "description": "La visita commentata è dedicata a un’esposizione temporanea. I commissari dell’esposizione accompagnano il percorso.",
+      "descriptionByLocale": {
+        "it": "La visita commentata è dedicata a un’esposizione temporanea. I commissari dell’esposizione accompagnano il percorso.",
+        "en": "The guided visit focuses on a temporary exhibition. The exhibition’s curators take part in the visit.",
+        "de": "Die Führung gilt einer temporären Ausstellung. Die Kuratoren der Ausstellung begleiten den Rundgang.",
+        "fr": "La visite commentée porte sur une exposition temporaire. Les commissaires de l’exposition participent à la visite."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T16:18:13.485Z"
+    },
     "ge-agenda:visite-createurs-creatrices-exposition-1::3826ac91c779890d56fe322594a137c8253196249dcaf91cf846af894927d199": {
       "id": "ge-agenda:visite-createurs-creatrices-exposition-1",
       "sourceDescriptionHash": "3826ac91c779890d56fe322594a137c8253196249dcaf91cf846af894927d199",
@@ -35062,6 +35076,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-20T16:16:39.988Z"
     },
+    "guidle:A6JnqR6::fb2d690e81f61046e5678e37098af09e5f4c07bab2c6e08532df8a2f3182636c": {
+      "id": "guidle:A6JnqR6",
+      "sourceDescriptionHash": "fb2d690e81f61046e5678e37098af09e5f4c07bab2c6e08532df8a2f3182636c",
+      "description": "THEODOR è indicato per un concerto pop al TapTab. L’appuntamento è presentato come parte di un tour.",
+      "descriptionByLocale": {
+        "it": "THEODOR è indicato per un concerto pop al TapTab. L’appuntamento è presentato come parte di un tour.",
+        "en": "THEODOR is listed for a pop concert at TapTab. The event is presented as part of a tour.",
+        "de": "THEODOR ist für einen Pop-Auftritt im TapTab angekündigt. Die Veranstaltung wird als Teil einer Tour bezeichnet.",
+        "fr": "THEODOR est annoncé pour un concert pop au TapTab. L’événement est présenté comme une étape de tournée."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T17:21:54.675Z"
+    },
     "guidle:A6jPuQ2::763fa5d69b46f741853ffa8f1c3c1b6e4150d4b5c500bfe799c62adff54c5ce3": {
       "id": "guidle:A6jPuQ2",
       "sourceDescriptionHash": "763fa5d69b46f741853ffa8f1c3c1b6e4150d4b5c500bfe799c62adff54c5ce3",
@@ -37959,6 +37987,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-29T13:27:09.529Z"
+    },
+    "guidle:A8uprF6::4e7abae57c7193ac0553e4907b9e805bb18d9354193503820fc1300db01cd032": {
+      "id": "guidle:A8uprF6",
+      "sourceDescriptionHash": "4e7abae57c7193ac0553e4907b9e805bb18d9354193503820fc1300db01cd032",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: PROGR - Zentrum für Kulturproduktion; cantone: BE; categoria: Altri eventi; partecipante: Debüt-EP; data: 2027-01-20; ora: 20:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: PROGR - Zentrum für Kulturproduktion; cantone: BE; categoria: Altri eventi; partecipante: Debüt-EP; data: 2027-01-20; ora: 20:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: PROGR - Zentrum für Kulturproduktion; canton: BE; category: Altri eventi; participant: Debüt-EP; date: 2027-01-20; time: 20:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: PROGR - Zentrum für Kulturproduktion; kanton: BE; kategorie: Altri eventi; mitwirkender: Debüt-EP; datum: 2027-01-20; uhrzeit: 20:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: PROGR - Zentrum für Kulturproduktion; canton: BE; catégorie: Altri eventi; participant: Debüt-EP; date: 2027-01-20; heure: 20:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T17:16:11.219Z"
     },
     "guidle:A8usawR::bf07ebb536f3d4e1581ed161b052a2a16b2ac92d5c84f2bbb2a37c42a015297d": {
       "id": "guidle:A8usawR",
@@ -57770,6 +57812,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-20T12:32:24.712Z"
     },
+    "guidle:AhaCVtu::e1efbfd577917758ea32dbbaac16a4601527fe1610ff18a44e8d56a2eb536ee7": {
+      "id": "guidle:AhaCVtu",
+      "sourceDescriptionHash": "e1efbfd577917758ea32dbbaac16a4601527fe1610ff18a44e8d56a2eb536ee7",
+      "description": "L’evento pop è indicato con il titolo Heather Nova (BMU) e ha sede al Bogen F. Tra gli interpreti sono elencati Sanftmut e Cello.",
+      "descriptionByLocale": {
+        "it": "L’evento pop è indicato con il titolo Heather Nova (BMU) e ha sede al Bogen F. Tra gli interpreti sono elencati Sanftmut e Cello.",
+        "en": "The pop event is listed as Heather Nova (BMU), with Bogen F named as the venue. Sanftmut and Cello appear in the performer information.",
+        "de": "Der Pop-Anlass ist mit Heather Nova (BMU) betitelt; als Veranstaltungsort ist Bogen F angegeben. In den Angaben zu den Auftretenden werden Sanftmut und Cello genannt.",
+        "fr": "L’événement pop est répertorié sous le titre Heather Nova (BMU), avec Bogen F comme lieu. Les informations sur les artistes mentionnent également Sanftmut et Cello."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T17:24:39.833Z"
+    },
     "guidle:AhadGnw::7e8be0961f552d5b113bb315aa9c8d3c01ad47bcf04e8c91b276c316996bf051": {
       "id": "guidle:AhadGnw",
       "sourceDescriptionHash": "7e8be0961f552d5b113bb315aa9c8d3c01ad47bcf04e8c91b276c316996bf051",
@@ -59337,6 +59393,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T14:15:00.142Z"
+    },
+    "guidle:AhqYnXn::3e366a02ebb391ab42c87203eca3def8a25b5b1fb20ab285ddcfc2319827851a": {
+      "id": "guidle:AhqYnXn",
+      "sourceDescriptionHash": "3e366a02ebb391ab42c87203eca3def8a25b5b1fb20ab285ddcfc2319827851a",
+      "description": "Al Neubad di Lucerna, un quiz da pub sulla sessualità vede la partecipazione dei sessuologi Yael e Baluu. Le domande fanno riferimento a conoscenze attuali nel campo della sessuologia.",
+      "descriptionByLocale": {
+        "it": "Al Neubad di Lucerna, un quiz da pub sulla sessualità vede la partecipazione dei sessuologi Yael e Baluu. Le domande fanno riferimento a conoscenze attuali nel campo della sessuologia.",
+        "en": "At Neubad in Lucerne, a pub quiz about sexuality features sexologists Yael and Baluu. The questions draw on current knowledge in sexology.",
+        "de": "Im Neubad in Luzern findet ein Pubquiz rund um Sexualität mit den Sexolog:innen Yael und Baluu statt. Die Fragen beziehen sich auf aktuelle Erkenntnisse aus der Sexologie.",
+        "fr": "Au Neubad, à Lucerne, un quiz de pub sur la sexualité réunit les sexologues Yael et Baluu. Les questions s’appuient sur des connaissances actuelles en sexologie."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T17:17:04.963Z"
     },
     "guidle:AHR9Wi1::146fac4903fc8e125c86137bfc2e896678ad5e25f7d8489842ab97753b02a4e4": {
       "id": "guidle:AHR9Wi1",
@@ -65147,6 +65217,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T13:24:26.745Z"
+    },
+    "guidle:AKMNiFT::2be1c6915a11ad1a5b7210b19a7d0daea2ff325611a9b5fda874a15b025b25d8": {
+      "id": "guidle:AKMNiFT",
+      "sourceDescriptionHash": "2be1c6915a11ad1a5b7210b19a7d0daea2ff325611a9b5fda874a15b025b25d8",
+      "description": "Blutengel è in programma alla Z7 Konzertfabrik Pratteln per un evento di new wave e dark wave. La produzione include danzatrici, uno spettacolo di fuoco, luci e videoarte.",
+      "descriptionByLocale": {
+        "it": "Blutengel è in programma alla Z7 Konzertfabrik Pratteln per un evento di new wave e dark wave. La produzione include danzatrici, uno spettacolo di fuoco, luci e videoarte.",
+        "en": "Blutengel is scheduled at Z7 Konzertfabrik Pratteln for a New Wave/dark wave event. The listed elements include dancers, a fire show, lighting and video art.",
+        "de": "Blutengel ist für eine New-Wave- und Dark-Wave-Veranstaltung in der Z7 Konzertfabrik Pratteln angekündigt. Zum Programm zählen Tänzerinnen, eine Feuershow, Licht und Videokunst.",
+        "fr": "Blutengel est annoncé à la Z7 Konzertfabrik Pratteln pour un événement de new wave et de dark wave. Les éléments mentionnés comprennent des danseuses, un spectacle de feu, des éclairages et de l’art vidéo."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T17:17:12.290Z"
     },
     "guidle:AkmRUYf::74fb9538bfa9557f8ce7e65197ac81f07cbe1c30e42f81524d9d4fe65f1fa36e": {
       "id": "guidle:AkmRUYf",
@@ -78294,6 +78378,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T16:22:00.685Z"
     },
+    "guidle:ArgBtGE::7273f95f765f15d0e08cac8b87fdff286c78a777ab3ad55512c34a537765511c": {
+      "id": "guidle:ArgBtGE",
+      "sourceDescriptionHash": "7273f95f765f15d0e08cac8b87fdff286c78a777ab3ad55512c34a537765511c",
+      "description": "Jazzy Bazz è un evento classificato nella categoria rap. Si svolge al Le Rez-Usine, nel cantone di Ginevra.",
+      "descriptionByLocale": {
+        "it": "Jazzy Bazz è un evento classificato nella categoria rap. Si svolge al Le Rez-Usine, nel cantone di Ginevra.",
+        "en": "Jazzy Bazz is classified as a rap event. It takes place at Le Rez-Usine in the canton of Geneva.",
+        "de": "Jazzy Bazz ist als Rap-Veranstaltung eingestuft. Sie findet im Le Rez-Usine im Kanton Genf statt.",
+        "fr": "Jazzy Bazz est un événement classé dans la catégorie rap. Il se tient au Rez-Usine, dans le canton de Genève."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T17:25:01.325Z"
+    },
     "guidle:ARGDhe1::5cc12569d853cb30f05da9c97c1d1e3c1dd482691f069429f91b9d839dc0c114": {
       "id": "guidle:ARGDhe1",
       "sourceDescriptionHash": "5cc12569d853cb30f05da9c97c1d1e3c1dd482691f069429f91b9d839dc0c114",
@@ -89116,6 +89214,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-28T16:16:24.147Z"
     },
+    "guidle:AvndQUG::75f64c67114527f03900127f1eec458f5a64d464e6c09c434db8dc09c41888c9": {
+      "id": "guidle:AvndQUG",
+      "sourceDescriptionHash": "75f64c67114527f03900127f1eec458f5a64d464e6c09c434db8dc09c41888c9",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Case à Chocs; comune: Neuchâtel; cantone: NE; categoria: Altri eventi; partecipante: Tigran Hamasyan; data: 2027-01-13; ora: 18:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Case à Chocs; comune: Neuchâtel; cantone: NE; categoria: Altri eventi; partecipante: Tigran Hamasyan; data: 2027-01-13; ora: 18:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Case à Chocs; municipality: Neuchâtel; canton: NE; category: Altri eventi; participant: Tigran Hamasyan; date: 2027-01-13; time: 18:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Case à Chocs; gemeinde: Neuchâtel; kanton: NE; kategorie: Altri eventi; mitwirkender: Tigran Hamasyan; datum: 2027-01-13; uhrzeit: 18:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Case à Chocs; commune: Neuchâtel; canton: NE; catégorie: Altri eventi; participant: Tigran Hamasyan; date: 2027-01-13; heure: 18:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T17:16:11.193Z"
+    },
     "guidle:AVnJFge::7640dab89024158c070f8fda6657f20f1eb322fbe6bca48b1cf1a77b42ad286b": {
       "id": "guidle:AVnJFge",
       "sourceDescriptionHash": "7640dab89024158c070f8fda6657f20f1eb322fbe6bca48b1cf1a77b42ad286b",
@@ -90753,6 +90865,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-15T16:20:45.460Z"
+    },
+    "guidle:AwDX44r::1597efc52ed54bac24fd8b07f23fac3ebf04479478647f2a9a4c71a72992a634": {
+      "id": "guidle:AwDX44r",
+      "sourceDescriptionHash": "1597efc52ed54bac24fd8b07f23fac3ebf04479478647f2a9a4c71a72992a634",
+      "description": "La band belga René Binamé proviene dalla Vallonia ed è legata all’anarcho-punk e al free punk. Per l’appuntamento al Musikzentrum Sedel sono indicati anche chanson e folk.",
+      "descriptionByLocale": {
+        "it": "La band belga René Binamé proviene dalla Vallonia ed è legata all’anarcho-punk e al free punk. Per l’appuntamento al Musikzentrum Sedel sono indicati anche chanson e folk.",
+        "en": "René Binamé is a Belgian band from Wallonia, associated with anarcho-punk and free punk. The Musikzentrum Sedel event is also listed under chanson and folk.",
+        "de": "René Binamé stammt aus der belgischen Wallonie und wird dem Anarcho-Punk sowie dem Free-Punk zugerechnet. Für den Auftritt im Musikzentrum Sedel sind außerdem Chanson und Folk vermerkt.",
+        "fr": "Le groupe belge René Binamé est originaire de Wallonie et associé à l’anarcho-punk ainsi qu’au free-punk. L’événement au Musikzentrum Sedel mentionne aussi la chanson et le folk."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-20T16:18:52.049Z"
     },
     "guidle:AwdZNQi::1decc857478ad357b500d0950ba18d8eedca50f804084caa772dceaf4e9e47ac": {
       "id": "guidle:AwdZNQi",
@@ -239335,15 +239461,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:visite-commissaires-exposition::851394c0adde15d2ceed620a9a8a338c02e1661947eacd7615110f5088e648ff": {
-      "id": "ge-agenda:visite-commissaires-exposition",
-      "sourceDescriptionHash": "851394c0adde15d2ceed620a9a8a338c02e1661947eacd7615110f5088e648ff",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T13:24:10.546Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:visite-exposition-debat-mouvant-1::80a1e0817ae487c2320ddf35056132a83a9aee7469a58ababca6390e0dcbad84": {
       "id": "ge-agenda:visite-exposition-debat-mouvant-1",
       "sourceDescriptionHash": "80a1e0817ae487c2320ddf35056132a83a9aee7469a58ababca6390e0dcbad84",
@@ -239695,15 +239812,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:A6JnqR6::fb2d690e81f61046e5678e37098af09e5f4c07bab2c6e08532df8a2f3182636c": {
-      "id": "guidle:A6JnqR6",
-      "sourceDescriptionHash": "fb2d690e81f61046e5678e37098af09e5f4c07bab2c6e08532df8a2f3182636c",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T14:27:43.613Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:A6M5xtM::1848ed6f5a7e2b3dc38b8b14bd7e457f107cb8a0c108b41ede95178f9abdfdb6": {
       "id": "guidle:A6M5xtM",
       "sourceDescriptionHash": "1848ed6f5a7e2b3dc38b8b14bd7e457f107cb8a0c108b41ede95178f9abdfdb6",
@@ -239872,15 +239980,6 @@
       "code": "new-date-or-price",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-29T21:26:19.932Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:A8uprF6::4e7abae57c7193ac0553e4907b9e805bb18d9354193503820fc1300db01cd032": {
-      "id": "guidle:A8uprF6",
-      "sourceDescriptionHash": "4e7abae57c7193ac0553e4907b9e805bb18d9354193503820fc1300db01cd032",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T13:23:54.533Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240086,8 +240185,8 @@
       "id": "guidle:ABQK2sw",
       "sourceDescriptionHash": "a161a5ed69d64a4fe673d01871c84cb6ec809b55309bc80352cb6b9834e74243",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T14:18:55.802Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T17:18:40.001Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240203,8 +240302,8 @@
       "id": "guidle:AcN2Xg5",
       "sourceDescriptionHash": "a23ca9a69598b10becdfbfb2afb58f323c826b3d4858c03c84b6c0a390047e1d",
       "code": "markup",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T14:22:39.382Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T17:23:01.276Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240500,8 +240599,8 @@
       "id": "guidle:AeSYUgW",
       "sourceDescriptionHash": "a8d9ecaf6b2982a93276e7e50c05452013ff14358369394485f210a5c2bbd175",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T14:20:07.844Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T17:20:40.062Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240563,8 +240662,8 @@
       "id": "guidle:AFqJXvx",
       "sourceDescriptionHash": "647ad1ca5cc5af07052afc10c648319aace3bdcfe238140743a352cb71a9478b",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T13:20:24.211Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T16:18:27.846Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240739,15 +240838,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AhaCVtu::e1efbfd577917758ea32dbbaac16a4601527fe1610ff18a44e8d56a2eb536ee7": {
-      "id": "guidle:AhaCVtu",
-      "sourceDescriptionHash": "e1efbfd577917758ea32dbbaac16a4601527fe1610ff18a44e8d56a2eb536ee7",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T14:24:13.261Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AHdUAaw::598050cb81a467d7a8bcef8c34a28a00dc6b31c3deb1ec97a06ea944d8a1c037": {
       "id": "guidle:AHdUAaw",
       "sourceDescriptionHash": "598050cb81a467d7a8bcef8c34a28a00dc6b31c3deb1ec97a06ea944d8a1c037",
@@ -240761,8 +240851,8 @@
       "id": "guidle:AhfjLPL",
       "sourceDescriptionHash": "0f3ae6d867e4904c3ca5c56d1db9833eeb994014b1db07945fedf41d3a1b3e29",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T14:25:08.284Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T17:18:26.746Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240790,15 +240880,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-17T18:41:48.945Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AhqYnXn::3e366a02ebb391ab42c87203eca3def8a25b5b1fb20ab285ddcfc2319827851a": {
-      "id": "guidle:AhqYnXn",
-      "sourceDescriptionHash": "3e366a02ebb391ab42c87203eca3def8a25b5b1fb20ab285ddcfc2319827851a",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T14:25:17.903Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240850,9 +240931,9 @@
     "guidle:AiabeZA::ae17ab9cef52834a02c679db08ffb5c61906a34f6faa444d7ae89c95adfe885f": {
       "id": "guidle:AiabeZA",
       "sourceDescriptionHash": "ae17ab9cef52834a02c679db08ffb5c61906a34f6faa444d7ae89c95adfe885f",
-      "code": "new-date-or-price",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T14:22:24.020Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T17:18:01.846Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240931,9 +241012,9 @@
     "guidle:Aj7NpWQ::04a9dba1140db6281d530b4433121d61e8acb697895e4e0c2267f008411ede7a": {
       "id": "guidle:Aj7NpWQ",
       "sourceDescriptionHash": "04a9dba1140db6281d530b4433121d61e8acb697895e4e0c2267f008411ede7a",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T14:18:28.392Z",
+      "code": "new-number",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T17:19:15.747Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241013,8 +241094,8 @@
       "id": "guidle:Ajtuj9Z",
       "sourceDescriptionHash": "c40ded41f46ff2c45c6c5289e32e8c7017e3c667d0be6c2e7512316c468643bf",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T14:19:08.347Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T17:20:00.920Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241096,15 +241177,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T12:55:34.540Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AKMNiFT::2be1c6915a11ad1a5b7210b19a7d0daea2ff325611a9b5fda874a15b025b25d8": {
-      "id": "guidle:AKMNiFT",
-      "sourceDescriptionHash": "2be1c6915a11ad1a5b7210b19a7d0daea2ff325611a9b5fda874a15b025b25d8",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T14:21:42.315Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241418,8 +241490,8 @@
       "id": "guidle:AMrHSXc",
       "sourceDescriptionHash": "775251027ff35fae92a342c8060754666f54fa6f025e4946ac24f7d7078251cc",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T14:20:02.476Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T17:19:29.354Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241553,8 +241625,8 @@
       "id": "guidle:ANk4cmJ",
       "sourceDescriptionHash": "1cf4ee620408087afd0be29b980734e547d0f561583a6e2bd611885b574818c2",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T14:23:20.891Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T17:18:48.400Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241906,15 +241978,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-10T13:45:46.930Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:ArgBtGE::7273f95f765f15d0e08cac8b87fdff286c78a777ab3ad55512c34a537765511c": {
-      "id": "guidle:ArgBtGE",
-      "sourceDescriptionHash": "7273f95f765f15d0e08cac8b87fdff286c78a777ab3ad55512c34a537765511c",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T14:26:43.624Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -242494,15 +242557,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AvndQUG::75f64c67114527f03900127f1eec458f5a64d464e6c09c434db8dc09c41888c9": {
-      "id": "guidle:AvndQUG",
-      "sourceDescriptionHash": "75f64c67114527f03900127f1eec458f5a64d464e6c09c434db8dc09c41888c9",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T13:19:36.852Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AvPS6TC::3d08ddf7043bc39059cfdc76460811ab24201171b63235194b6334619b0b941a": {
       "id": "guidle:AvPS6TC",
       "sourceDescriptionHash": "3d08ddf7043bc39059cfdc76460811ab24201171b63235194b6334619b0b941a",
@@ -242599,15 +242653,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-12-15T17:06:26.980Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AwDX44r::1597efc52ed54bac24fd8b07f23fac3ebf04479478647f2a9a4c71a72992a634": {
-      "id": "guidle:AwDX44r",
-      "sourceDescriptionHash": "1597efc52ed54bac24fd8b07f23fac3ebf04479478647f2a9a4c71a72992a634",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T13:19:10.531Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246458,8 +246503,8 @@
       "id": "myswitzerland:ce37d168aad54911b859d22eecbb5bac",
       "sourceDescriptionHash": "58e704a184f9a8c6632f961369d73d6c0c1c194e5628d0875d5fc419c4a641f6",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-20T14:23:25.683Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-20T17:23:50.372Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },

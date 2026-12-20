@@ -598,9 +598,9 @@
     },
     {
       "id": "stadler-rail-443d5c41d46e",
-      "slug": "ingegnere-per-i-test-di-sistema-stadler-rail-olten-36205d9117",
+      "slug": "system-test-ingegnere-stadler-rail-olten",
       "slugByLocale": {
-        "it": "ingegnere-per-i-test-di-sistema-stadler-rail-olten-36205d9117",
+        "it": "system-test-ingegnere-stadler-rail-olten",
         "en": "system-test-ingegnere-stadler-rail-olten",
         "de": "system-test-engineer-stadler-rail-ch",
         "fr": "system-test-ingenieur-stadler-rail-olten"
@@ -677,7 +677,6 @@
       "previousSlugs": [
         "system-test-engineer-stadler-rail-ch",
         "system-test-engineer-stadler-rail-ch-ganef6",
-        "system-test-ingegnere-stadler-rail-olten",
         "system-test-ingegnere-stadler-rail-olten-4ea7fb1eed",
         "system-test-engineer-stadler-rail-ch-2",
         "system-test-ingegnere-stadler-rail-olten-4c156d117e",
@@ -686,16 +685,17 @@
         "systems-test-engineer-stadler-rail-olten",
         "system-test-engineer-stadler-rail-olten",
         "system-test-ingenieur-stadler-rail-olten",
-        "system-test-engineer-stadler-rail-ch-re65kw"
+        "system-test-engineer-stadler-rail-ch-re65kw",
+        "ingegnere-per-i-test-di-sistema-stadler-rail-olten-36205d9117"
       ],
       "previousSlugsByLocale": {
         "it": [
           "system-test-engineer-stadler-rail-ch",
-          "system-test-ingegnere-stadler-rail-olten",
           "system-test-ingegnere-stadler-rail-olten-4ea7fb1eed",
           "system-test-engineer-stadler-rail-ch-2",
           "system-test-ingegnere-stadler-rail-olten-4c156d117e",
-          "system-test-ingegnere-stadler-rail-olten-26eec790fb"
+          "system-test-ingegnere-stadler-rail-olten-26eec790fb",
+          "ingegnere-per-i-test-di-sistema-stadler-rail-olten-36205d9117"
         ],
         "en": [
           "system-test-engineer-stadler-rail-ch-ganef6",
@@ -1002,8 +1002,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:51:22.133Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-f729ed3a8f66",
@@ -1603,8 +1602,7 @@
       "streetAddress": "Vufflens-la-Ville",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:50:21.401Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-bec09f5bef4f",
@@ -1847,8 +1845,7 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:49:49.755Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-0b4ee555e151",
@@ -2014,8 +2011,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:49:09.121Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-6cb70f672d71",
@@ -2921,8 +2917,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:47:09.282Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-ba510a64fcc5",
@@ -3479,8 +3474,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T21:45:57.001Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-023699cd6440",
@@ -3730,8 +3724,7 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:45:25.897Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-cd5321e95b46",
@@ -3895,8 +3888,7 @@
       "streetAddress": "St. Margrethen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:45:05.260Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-d2a4c4e2b034",
@@ -4152,8 +4144,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:44:33.061Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-674be6778582",
@@ -4236,8 +4227,7 @@
       "streetAddress": "St. Margrethen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:44:22.722Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-aa8cbd9c121d",
@@ -4418,8 +4408,7 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:44:01.603Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-8e877077d971",
@@ -4502,8 +4491,7 @@
       "streetAddress": "St. Margrethen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:43:51.332Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-b79a4b358648",
@@ -4657,8 +4645,7 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:43:19.480Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-151137c41422",
@@ -4917,8 +4904,7 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:42:48.179Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-54503841859c",
@@ -5001,8 +4987,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:42:37.964Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-b23a24c7075f",
@@ -5168,8 +5153,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:42:17.667Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-08c6c912614a",
@@ -5323,8 +5307,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:41:56.758Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-a3b73eed8fca",
@@ -5490,8 +5473,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:41:36.191Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-9e20b671ef4c",
@@ -5657,8 +5639,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:41:15.685Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-d8c44e4aefd7",
@@ -5814,8 +5795,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:40:43.642Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-87ed84d1c807",
@@ -5923,8 +5903,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:40:32.936Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-61d84f561ebf",
@@ -6045,8 +6024,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:40:21.981Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-f7a1491a0bba",
@@ -6125,8 +6103,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:40:11.114Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-86f8747c234f",
@@ -6209,8 +6186,7 @@
       "streetAddress": "St. Margrethen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:40:01.298Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-540fb14342b2",
@@ -6291,8 +6267,7 @@
       "streetAddress": "St. Margrethen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:39:50.386Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-218506254d81",
@@ -6899,8 +6874,7 @@
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:38:37.024Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-0e7732495f09",
@@ -7955,8 +7929,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:36:21.167Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-ada5df3c3c26",
@@ -8287,8 +8260,7 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:35:38.814Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-38dada227e6c",
@@ -8596,8 +8568,7 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:34:57.395Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-72d6bab15199",
@@ -8763,8 +8734,7 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:34:13.436Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-62e8a646394c",
@@ -8937,8 +8907,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:33:52.552Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-0228f0399c75",
@@ -9183,8 +9152,7 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:33:18.232Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-4f28e50b9f44",
@@ -9350,8 +9318,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:32:57.799Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-031619cb014d",
@@ -9434,8 +9401,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:32:47.600Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-52f8b6495d64",
@@ -9518,8 +9484,7 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:32:37.744Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-034c4a1aefc1",
@@ -10175,8 +10140,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:30:51.668Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-70d92a99d311",
@@ -11172,8 +11136,7 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:28:18.235Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-f19a5768d212",
@@ -11336,8 +11299,7 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:27:56.946Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-4949e74b1cd9",
@@ -11420,8 +11382,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:27:46.514Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-8aa4f06b29fb",
@@ -11594,8 +11555,7 @@
       "streetAddress": "Altenrhein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:27:25.224Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-6de49652998d",
@@ -11675,8 +11635,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:27:13.833Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-a572c9d90b59",
@@ -12186,7 +12145,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:26:02.394Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "previousSlugCantonByLocale": {
         "it": {
           "software-ingegnere-ato-automatic-train-operation-stadler-rail-wallisellen-50f6d30688": "ZH",
@@ -12787,8 +12745,7 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:24:37.561Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-8f2bb201abc1",
@@ -13303,8 +13260,7 @@
       "streetAddress": "Bussnang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:23:32.990Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadler-rail-fb2efad5f31a",
@@ -13557,8 +13513,7 @@
       "streetAddress": "Altenrhein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:23:01.601Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

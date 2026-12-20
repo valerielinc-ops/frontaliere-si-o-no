@@ -4074,8 +4074,11 @@ async function waitForStableQuestionSurface(page, snapshot, expectedUrl, { regis
 }
 
 /** The page's visible text, frames included (Greenhouse embeds its form). */
-async function pageText(page) {
-  const texts = await Promise.all(page.frames().slice(0, 5).map((frame) => frame.evaluate(() => document.body?.innerText || '').catch(() => '')));
+async function pageText(page, mainOnly = false) {
+  const texts = await Promise.all(page.frames().slice(0, 5).map((frame) => frame.evaluate((main) => {
+    const root = (main && document.querySelector('main, [role="main"]')) || document.body;
+    return root?.innerText || '';
+  }, mainOnly).catch(() => '')));
   return texts.join('\n').slice(0, 60_000);
 }
 
@@ -15700,6 +15703,36 @@ export async function readPortalQuestions(ctx) {
   return (await readPortalRequirements(ctx)).questions;
 }
 
+function shadowPageAddress(url) {
+  const query = new URLSearchParams(url.search);
+  for (const [name, value] of [...query]) {
+    if (/^_|^utm_|^(?:gclid|dclid|fbclid|msclkid)$|token|session|sid|auth|key|nonce|sig|ts|timestamp/i.test(name)
+      || /^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(value)
+      || (/^[a-z\d]{16,}$/i.test(value) && new Set(value).size >= 8)) {
+      // Remove only this value if a stable parameter occurs more than once.
+      query.delete(name, value);
+    }
+  }
+  query.sort();
+  return [url.origin, url.pathname, query.toString()];
+}
+
+export function portalShadowPageKey(ref, round, url, snapshot) {
+  const fingerprint = (value) => createHash('sha256').update(value).digest('hex');
+  let marker = snapshot.shadowPageMarkers ?? snapshot.pageMarker;
+  if (Array.isArray(marker)) {
+    marker = marker.map(({ frame, url: frameUrl, marker: frameMarker }) => {
+      const address = URL.parse(frameUrl);
+      return [frame, address ? shadowPageAddress(address) : '', frameMarker];
+    });
+  }
+  const text = (snapshot.shadowText ?? '').replace(/\s+/g, ' ').trim();
+  const shape = [shadowPageAddress(url), marker, snapshot.shadowLabels,
+    snapshot.fields?.map(({ kind, name, label }) => [kind, name, snapshot.shadowLabels === undefined ? label : undefined]),
+    text.length >= 4 ? fingerprint(text).slice(0, 24) : ''];
+  return fingerprint(JSON.stringify([ref, round, shape]));
+}
+
 /**
  * @param {object} ctx
  * @param {string} ctx.applyUrl
@@ -15915,13 +15948,11 @@ export async function submitViaPortal(ctx) {
     }, ctx.decisionDeps || {});
   };
   const shadowPages = new Map();
-  const observeShadowPage = (snapshot, stage) => {
+  const observeShadowPage = async (snapshot, stage) => {
     if (!ctx.decisionRef || !ctx.decisionRound || shadowPages.size >= PORTAL_PAGE_MAX_READS || !snapshot.text) return;
     const url = URL.parse(page.url());
     if (!url) return;
-    const shape = JSON.stringify([url.origin, url.pathname, snapshot.pageMarker,
-      snapshot.fields?.map(({ kind, name, label }) => [kind, name, label])]);
-    const pageKey = createHash('sha256').update(JSON.stringify([ctx.decisionRef, ctx.decisionRound, shape])).digest('hex');
+    const pageKey = portalShadowPageKey(ctx.decisionRef, ctx.decisionRound, url, snapshot);
     const state = REFUSED_RE.test(snapshot.text) ? 'error' : stage.kind === 'form' ? 'form' : 'unknown';
     const existing = shadowPages.get(pageKey);
     if (existing) {
@@ -15946,7 +15977,7 @@ export async function submitViaPortal(ctx) {
     shadowHandoff = reason;
     if (page && shadowPages.size < PORTAL_PAGE_MAX_READS && ctx.decisionRound) {
       const current = await extractFields(page, NAVIGATION).catch(() => null);
-      if (current) observeShadowPage({ ...current, text: await pageText(page).catch(() => '') }, { kind: 'unknown' });
+      if (current) await observeShadowPage({ ...current, text: await pageText(page).catch(() => '') }, { kind: 'unknown' });
     }
     await compareBeforeHandoff?.();
     // SuccessFactors, Stadt Zürich (run 42818412495): account created, then /portalcareer said «Diese Stelle
@@ -16590,7 +16621,7 @@ export async function submitViaPortal(ctx) {
       })) {
       return await handoff('application_region_unsupported');
     }
-    observeShadowPage({ ...snapshot, text: initialPageText }, { kind: 'unknown' });
+    await observeShadowPage({ ...snapshot, text: initialPageText }, { kind: 'unknown' });
     const opened = await openApplicationForm(context, page, snapshot, {
       applyUrl: ctx.applyUrl, postingUrl, sourceProtocol,
       selectedEntryUrl: entryUrl,
@@ -17792,7 +17823,7 @@ export async function submitViaPortal(ctx) {
           ...stageEntryProvenance(page.url()), job: ctx.job, url: page.url(),
         });
       }
-      observeShadowPage(stageSnapshot, currentStage);
+      await observeShadowPage(stageSnapshot, currentStage);
       const currentWorkdayContinuityFailure = workdayContinuityFailure(currentStage);
       if (currentWorkdayContinuityFailure) return await handoff(currentWorkdayContinuityFailure);
       evidence.steps.push({ step, url: page.url(), fields: snapshot.fields.length, errors: snapshot.errors || [] });
