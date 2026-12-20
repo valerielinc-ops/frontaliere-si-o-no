@@ -58,6 +58,14 @@ function jobsForCategory(
   }));
 }
 
+function daysAgo(days: number): string {
+  return new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value && typeof value === 'object' && !Array.isArray(value));
+}
+
 function discoveryReportForWeek(
   now: Date,
   jobCount = 8,
@@ -188,7 +196,7 @@ describe('automatic sector hub publication', () => {
       fs.writeFileSync(path.join(dataDir, 'jobs.json'), JSON.stringify([survivor, duplicate, expired, retired]));
 
       const inventory = readAutoSectorHubInventory(rootDir);
-      expect(inventory.jobsBySlug.get('tecnica')?.map((job) => job.id)).toEqual(['live-stable-id']);
+      expect(inventory.jobsBySlug.get('tecnica')?.get('it')?.map((job) => job.id)).toEqual(['live-stable-id']);
     } finally {
       fs.rmSync(rootDir, { recursive: true, force: true });
     }
@@ -233,9 +241,103 @@ describe('automatic sector hub publication', () => {
       fs.writeFileSync(path.join(dataDir, 'jobs.json'), JSON.stringify([olderTiJob, newerZhJob]));
 
       const inventory = readAutoSectorHubInventory(rootDir);
-      expect(inventory.jobsBySlug.get('tecnica')).toEqual([]);
-      expect(inventory.jobsBySlug.get('innovazione')).toEqual([]);
+      expect(inventory.jobsBySlug.get('tecnica')?.get('it')).toEqual([]);
+      expect(inventory.jobsBySlug.get('innovazione')?.get('it')).toEqual([]);
     } finally {
+      fs.rmSync(rootDir, { recursive: true, force: true });
+    }
+  });
+
+  it('derives locale sector pages, cards, ItemList and sitemap from detail-route owners', async () => {
+    const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'auto-sector-route-owner-'));
+    const distDir = path.join(rootDir, 'dist');
+    const dataDir = path.join(rootDir, 'data');
+    fs.mkdirSync(distDir, { recursive: true });
+    fs.mkdirSync(dataDir, { recursive: true });
+    const publication = {
+      slug: 'tecnica',
+      routeKind: 'dynamic' as const,
+      label: 'Tecnica',
+      labelByLocale: { it: 'Tecnica', en: 'Technical', de: 'Technik', fr: 'Technique' },
+      sourceFields: ['category' as const],
+      matchLabels: ['Tecnica'],
+      firstPublishedAt: daysAgo(20),
+      status: 'active' as const,
+    };
+    const sharedGermanSlug = 'route-owner-shared-de';
+    const generated = jobsForCategory('Tecnica', 'route-owner-sector', 5, 3, new Date());
+    const jobs = generated.map((candidate, index) => ({
+      ...candidate,
+      ...(index === 0 ? {
+        id: 'route-owner-older',
+        slug: 'route-owner-older',
+        slugByLocale: { it: 'route-owner-older-it', de: sharedGermanSlug },
+        datePosted: daysAgo(8),
+      } : {}),
+      ...(index === 1 ? {
+        id: 'route-owner-newer',
+        slug: 'route-owner-newer',
+        slugByLocale: { it: 'route-owner-newer-it', de: sharedGermanSlug },
+        datePosted: daysAgo(1),
+      } : {}),
+      ...(index > 1 ? { slugByLocale: { it: `route-owner-${index}-it`, de: `route-owner-${index}-de` } } : {}),
+    }));
+
+    fs.writeFileSync(path.join(dataDir, 'sector-hub-publications.json'), JSON.stringify({
+      schemaVersion: 1,
+      generatedAt: daysAgo(1),
+      sourceWeek: 'fixture',
+      hubs: [publication],
+    }));
+    fs.writeFileSync(path.join(dataDir, 'jobs.json'), JSON.stringify(jobs));
+
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      vi.stubEnv('BUILD_LOCALE', '');
+      vi.resetModules();
+      const { autoSectorHubPagesPlugin: makePlugin } = await import('../build-plugins/autoSectorHubPagesPlugin');
+      const plugin = makePlugin(rootDir);
+      if (typeof plugin.closeBundle !== 'function') throw new Error('Expected closeBundle handler.');
+      await plugin.closeBundle();
+
+      const inventory = readAutoSectorHubInventory(rootDir);
+      expect(inventory.jobsBySlug.get('tecnica')?.get('it')?.map((job) => job.id)).toHaveLength(5);
+      expect(inventory.jobsBySlug.get('tecnica')?.get('de')?.map((job) => job.id)).toEqual([
+        'route-owner-newer',
+        'route-owner-sector-2',
+        'route-owner-sector-3',
+        'route-owner-sector-4',
+      ]);
+
+      const itPath = buildAutoSectorHubPath('it', 'tecnica');
+      const dePath = buildAutoSectorHubPath('de', 'tecnica');
+      const itHtml = fs.readFileSync(path.join(distDir, itPath.slice(1), 'index.html'), 'utf-8');
+      const deHtml = fs.readFileSync(path.join(distDir, dePath.slice(1), 'index.html'), 'utf-8');
+      expect(itHtml).toContain('5 offerte attive');
+      expect(itHtml).toContain('/route-owner-older-it/');
+      expect(itHtml).toContain('/route-owner-newer-it/');
+      const structured = [...itHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match): unknown => JSON.parse(match[1]!));
+      const collection = structured.find((entry): entry is Record<string, unknown> => (
+        isRecord(entry) && entry['@type'] === 'CollectionPage'
+      ));
+      const itemList = collection?.mainEntity;
+      expect(isRecord(itemList) ? itemList.numberOfItems : undefined).toBe(5);
+      expect(isRecord(itemList) && Array.isArray(itemList.itemListElement)
+        ? itemList.itemListElement.length
+        : undefined).toBe(5);
+
+      expect(deHtml).toContain(AUTO_SECTOR_HUB_NOINDEX_TARGET_MARKER);
+      expect(deHtml).toContain('noindex,follow');
+      expect(deHtml).not.toContain('route-owner-older-de');
+      expect(deHtml).not.toContain('route-owner-newer-de');
+      const sitemap = fs.readFileSync(path.join(distDir, 'sitemap-auto-sector-hubs.xml'), 'utf-8');
+      expect(sitemap).toContain(`<loc>${BASE_URL}${itPath}</loc>`);
+      expect(sitemap).not.toContain(`<loc>${BASE_URL}${dePath}</loc>`);
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+      log.mockRestore();
       fs.rmSync(rootDir, { recursive: true, force: true });
     }
   });

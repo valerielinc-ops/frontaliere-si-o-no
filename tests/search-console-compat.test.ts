@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 
 import { resolveSearchConsoleCompatTarget } from '@/build-plugins/searchConsoleCompat';
 import { buildCantonEmployersPath } from '@/build-plugins/weeklyEmployersChCantonPathsData';
+import { buildCantonSnapshotPath } from '@/build-plugins/jobMarketSnapshotChCantonPathsData';
+import { buildAutoSectorHubPath } from '@/build-plugins/shared/autoSectorHubPaths';
 import {
   FRENCH_ABOVE_FLOOR,
   FRENCH_BELOW_FLOOR,
@@ -23,6 +25,18 @@ describe('Search Console 404 compatibility resolver', () => {
       kind: 'legacy',
       locale: 'de',
     });
+  });
+  it('self-maps below-floor snapshot and sector bridges at their emitted locale paths', () => {
+    for (const path of [
+      buildCantonSnapshotPath('de', 'zurich'),
+      buildAutoSectorHubPath('de', 'tecnica'),
+    ]) {
+      expect(resolveSearchConsoleCompatTarget(path)).toEqual({
+        canonicalPath: path,
+        kind: 'legacy',
+        locale: 'de',
+      });
+    }
   });
   it('maps malformed search URLs back to the localized job-board root', () => {
     expect(resolveSearchConsoleCompatTarget('/en/find-jobs-ticino/search-their')).toEqual({

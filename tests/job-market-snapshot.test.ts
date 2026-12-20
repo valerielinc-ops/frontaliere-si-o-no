@@ -13,6 +13,9 @@
  *   • No `dark:` color classes in the generated HTML
  */
 
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   JOB_MARKET_SNAPSHOT_LOCALES,
@@ -41,6 +44,11 @@ import {
   generateJobMarketSnapshotPages,
   generateSectorSnapshotPages,
 } from '../build-plugins/jobMarketSnapshotPlugin';
+import {
+  clearChCantonPagesCache,
+  emitChCantonSnapshotPages,
+} from '../build-plugins/jobMarketSnapshotChCantonPages';
+import { buildCantonSnapshotPath } from '../build-plugins/jobMarketSnapshotChCantonPathsData';
 import { JOB_MARKET_SNAPSHOT_NOINDEX_MARKER } from '../build-plugins/shared/jobMarketSnapshotNoindexMarker.mjs';
 import { htmlAttr, htmlTagWithAttrs, htmlTagWithClass } from './utils/htmlAttr';
 
@@ -206,6 +214,62 @@ describe('active job market snapshot inventory', () => {
     };
 
     expect(buildActiveJobsPool([older, newer])).toEqual([newer]);
+  });
+
+  it('derives each canton snapshot from its locale detail-route owners', async () => {
+    const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'job-market-canton-route-owner-'));
+    const dataDir = path.join(rootDir, 'data');
+    const distDir = path.join(rootDir, 'dist');
+    fs.mkdirSync(dataDir, { recursive: true });
+    fs.mkdirSync(distDir, { recursive: true });
+    fs.copyFileSync(new URL('../data/canton-url-slugs.json', import.meta.url), path.join(dataDir, 'canton-url-slugs.json'));
+    fs.copyFileSync(new URL('../data/canton-municipalities.json', import.meta.url), path.join(dataDir, 'canton-municipalities.json'));
+    const sharedGermanSlug = 'route-owner-shared-de';
+    const jobs = [
+      {
+        id: 'snapshot-route-older', slug: 'snapshot-route-older',
+        slugByLocale: { it: 'snapshot-old-it', en: 'snapshot-old-en', de: sharedGermanSlug, fr: 'snapshot-old-fr' },
+        title: 'Ruolo precedente', company: 'Datore precedente', canton: 'ZH', location: 'Zürich',
+        addressLocality: 'Zürich', category: 'Sanità', datePosted: daysAgo(8),
+      },
+      {
+        id: 'snapshot-route-newer', slug: 'snapshot-route-newer',
+        slugByLocale: { it: 'snapshot-new-it', en: 'snapshot-new-en', de: sharedGermanSlug, fr: 'snapshot-new-fr' },
+        title: 'Ruolo attuale', company: 'Datore attuale', canton: 'ZH', location: 'Zürich',
+        addressLocality: 'Zürich', category: 'Sanità', datePosted: daysAgo(1),
+      },
+      ...Array.from({ length: 3 }, (_, index) => ({
+        id: `snapshot-route-unique-${index}`,
+        slug: `snapshot-route-unique-${index}`,
+        title: `Ruolo unico ${index}`,
+        company: `Datore unico ${index}`,
+        ...(index === 0 ? {} : { canton: 'ZH' }),
+        location: 'Zürich',
+        addressLocality: 'Zürich',
+        ...(index === 0 ? { addressRegion: 'BE' } : {}),
+        category: 'Sanità',
+        datePosted: daysAgo(index + 2),
+      })),
+    ];
+
+    clearChCantonPagesCache();
+    try {
+      const result = await emitChCantonSnapshotPages({ rootDir, distDir, jobs });
+      expect(result.cantonsEmitted).toContainEqual({ code: 'ZH', locale: 'it', jobsCount: 5 });
+      expect(result.cantonsSkipped).toContainEqual({ code: 'ZH', locale: 'de', jobsCount: 4 });
+
+      const itPath = buildCantonSnapshotPath('it', 'zurigo');
+      const dePath = buildCantonSnapshotPath('de', 'zurich');
+      const itHtml = fs.readFileSync(path.join(distDir, itPath.slice(1), 'index.html'), 'utf-8');
+      const deHtml = fs.readFileSync(path.join(distDir, dePath.slice(1), 'index.html'), 'utf-8');
+      expect(itHtml).toContain('5 offerte attive');
+      expect(itHtml).toMatch(/<meta[^>]*name=robots[^>]*content=(?:"|')?index,\s*follow/i);
+      expect(deHtml).toContain('noindex,follow');
+      expect(result.bridgesWritten).toBeGreaterThan(0);
+    } finally {
+      clearChCantonPagesCache();
+      fs.rmSync(rootDir, { recursive: true, force: true });
+    }
   });
 });
 
