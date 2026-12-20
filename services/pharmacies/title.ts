@@ -32,21 +32,20 @@ export function pharmacyNameForSeo(name: string): string {
   if (terminalForm) {
     removedCompanySuffix = true;
     const ownerDelimiterPattern = /\s+della\s+/gi;
-    let ownerDelimiterMatch: RegExpExecArray | null = null;
+    let ownerCompanyForm: RegExpExecArray | null = null;
     let nextOwnerDelimiter = ownerDelimiterPattern.exec(shortened);
     while (nextOwnerDelimiter && nextOwnerDelimiter.index < terminalForm.index) {
-      ownerDelimiterMatch = nextOwnerDelimiter;
+      const beforeOwnerName = shortened.slice(0, nextOwnerDelimiter.index);
+      const ownerForm = TERMINAL_COMPANY_FORM_RE.exec(beforeOwnerName);
+      const ownerName = shortened.slice(nextOwnerDelimiter.index + nextOwnerDelimiter[0].length, terminalForm.index).trim();
+      if (ownerForm && ownerName) {
+        ownerCompanyForm = ownerForm;
+        break;
+      }
       nextOwnerDelimiter = ownerDelimiterPattern.exec(shortened);
     }
-    if (ownerDelimiterMatch) {
-      const beforeOwnerName = shortened.slice(0, ownerDelimiterMatch.index);
-      const ownerForm = TERMINAL_COMPANY_FORM_RE.exec(beforeOwnerName);
-      const ownerName = shortened.slice(ownerDelimiterMatch.index + ownerDelimiterMatch[0].length, terminalForm.index).trim();
-      if (ownerForm && ownerName) {
-        shortened = beforeOwnerName.slice(0, ownerForm.index).trimEnd();
-      } else {
-        shortened = shortened.slice(0, terminalForm.index).trimEnd();
-      }
+    if (ownerCompanyForm) {
+      shortened = shortened.slice(0, ownerCompanyForm.index).trimEnd();
     } else {
       shortened = shortened.slice(0, terminalForm.index).trimEnd();
     }

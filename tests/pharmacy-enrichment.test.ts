@@ -1231,6 +1231,7 @@ describe('pharmacy enrichment', () => {
     ['Farmacia Epsilon & C. S.a.s.', 'Farmacia Epsilon'],
     ['Farmacia Zeta S.a.s. della HSA Farma S.r.l.', 'Farmacia Zeta'],
     ['Farmacia Eta S.A.S. DELLA HSA FARMA S.R.L.', 'Farmacia Eta'],
+    ['Farmacia Theta S.a.s. della Cooperativa della Salute S.r.l.', 'Farmacia Theta'],
   ])('removes the terminal Italian company form from %s', (name, expected) => {
     expect(pharmacyNameForSeo(name)).toBe(expected);
   });
