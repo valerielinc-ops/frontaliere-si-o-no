@@ -1041,11 +1041,11 @@ describe('createWorkdaySwissParser — foreign-only Swiss board is a proven empt
     expect(() => verdict(jobs)).toThrow(/not a proven authoritative empty state/);
   });
 
-  it('refuses the proof when a later page fails and the board is partial', async () => {
+  it('rejects a partial board when a later page fails', async () => {
     const many = Array.from({ length: 20 }, (_, i) => ({
       site: `S${i}-BO`, req: `R-${100 + i}`, alpha2: 'GB', country: 'United Kingdom',
     }));
-    // Page 0 is full; page 1 fails, which `fetchWorkdayJobs` swallows.
+    // Page 0 is full; page 1 fails before the total is reached.
     let calls = 0;
     global.fetch = vi.fn(async (url: string, init: any = {}) => {
       const urlStr = String(url);
@@ -1057,18 +1057,13 @@ describe('createWorkdaySwissParser — foreign-only Swiss board is a proven empt
       const p = many.find((m) => urlStr.endsWith(posting(m).externalPath));
       return p ? new Response(JSON.stringify(detail(p)), { status: 200 }) : new Response('', { status: 404 });
     });
-    const jobs = await parser().fetchAllJobs();
-    expect(jobs).toHaveLength(0);
-    expect(isAuthoritativeEmptySnapshot(jobs)).toBe(false);
+    await expect(parser().fetchAllJobs()).rejects.toThrow(/HTTP 404/);
+    expect(calls).toBe(2);
   }, 30_000);
 
-  it('refuses the proof on a short page whose total announces more postings', async () => {
-    // Page 0 says 5 but ships 3 and is short, so pagination stops at 3.
+  it('rejects a short page whose total announces more postings', async () => {
     mockBoard(CROSS_POSTS.map(posting), allDetails(), { total: 5 });
-    const jobs = await parser().fetchAllJobs();
-    expect(jobs).toHaveLength(0);
-    expect(isAuthoritativeEmptySnapshot(jobs)).toBe(false);
-    expect(() => verdict(jobs)).toThrow(/not a proven authoritative empty state/);
+    await expect(parser().fetchAllJobs()).rejects.toThrow(/ended after 3 of 5 declared postings/);
   });
 
   it('refuses the proof when page 0 carries no usable total', async () => {
@@ -1166,7 +1161,7 @@ describe('fetchWorkdayJobs — optional stats report how pagination ended', () =
 
   const row = (i: number) => ({ title: `Role ${i}`, externalPath: `/job/Zug/Role_${i}`, locationsText: 'Zug' });
 
-  it('reports a swallowed later-page failure as page-error', async () => {
+  it('reports page-error and propagates a later-page failure', async () => {
     let call = 0;
     global.fetch = vi.fn(async () => {
       call += 1;
@@ -1175,8 +1170,11 @@ describe('fetchWorkdayJobs — optional stats report how pagination ended', () =
     });
     const stats: any = {};
     const seen = [];
-    for await (const p of fetchWorkdayJobs('https://t.wd3.myworkdayjobs.com/wday/cxs/t/S', { pageSize: 2, minDelayMs: 0, stats })) seen.push(p);
-    expect(seen).toHaveLength(2);
+    const consume = async () => {
+      for await (const p of fetchWorkdayJobs('https://t.wd3.myworkdayjobs.com/wday/cxs/t/S', { pageSize: 2, minDelayMs: 0, stats })) seen.push(p);
+    };
+    await expect(consume()).rejects.toThrow(/HTTP 404/);
+    expect(seen).toEqual([row(1), row(2)]);
     expect(stats).toEqual({ firstPageTotal: 3, yielded: 2, endReason: 'page-error' });
   });
 
@@ -1396,7 +1394,11 @@ describe('createWorkdaySwissParser — countryFacetParameter', () => {
       const filtered = Object.keys(body.appliedFacets).length > 0;
       return new Response(JSON.stringify(filtered
         ? { total: 0, jobPostings: [] }
-        : { total: 12, jobPostings: [], facets: [{ facetParameter: 'Country', values: [{ id: 'fr', descriptor: 'France', count: 12 }] }] }), { status: 200 });
+        : {
+            total: 1,
+            jobPostings: [{ title: 'Plant Manager', locationsText: 'Lyon, France' }],
+            facets: [{ facetParameter: 'Country', values: [{ id: 'fr', descriptor: 'France', count: 1 }] }],
+          }), { status: 200 });
     }) as any;
     const make = (proveSwissAbsentFromLiveBoard: boolean) => createWorkdaySwissParser({
       companyKey: 'testco',
@@ -1660,10 +1662,9 @@ describe('createWorkdaySwissParser — country facet discovery before filtering'
     const bodies = mockTenant({
       accepts: { Country: [], Location_Country: [] },
       board: [FOREIGN_POSTING],
-      boardTotal: 7,
       facets: [
-        { facetParameter: 'Country', values: [FR] },
-        { facetParameter: 'Location_Country', values: [FR] },
+        { facetParameter: 'Country', values: [{ ...FR, count: 1 }] },
+        { facetParameter: 'Location_Country', values: [{ ...FR, count: 1 }] },
       ],
     });
 
@@ -1679,10 +1680,9 @@ describe('createWorkdaySwissParser — country facet discovery before filtering'
     const bodies = mockTenant({
       accepts: {},
       board: [FOREIGN_POSTING],
-      boardTotal: 7,
       facets: [
-        { facetParameter: 'jobFamilyGroup', values: [{ id: 'eng', descriptor: 'Engineering', count: 7 }] },
-        { facetParameter: 'locationMainGroup', values: [{ facetParameter: 'locations', descriptor: 'Locations', values: [{ id: 'lyon', descriptor: 'Lyon', count: 7 }] }] },
+        { facetParameter: 'jobFamilyGroup', values: [{ id: 'eng', descriptor: 'Engineering', count: 1 }] },
+        { facetParameter: 'locationMainGroup', values: [{ facetParameter: 'locations', descriptor: 'Locations', values: [{ id: 'lyon', descriptor: 'Lyon', count: 1 }] }] },
       ],
     });
 
