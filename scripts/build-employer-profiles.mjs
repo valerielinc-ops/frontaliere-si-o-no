@@ -38,6 +38,7 @@ import { reportedSalarySummary } from '../build-plugins/shared/realSalaryMedian.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canonicalCompanyProfileSlug } from '../build-plugins/shared/companyProfileSlug.mjs';
+import { selectEmployerProfileInventory } from '../build-plugins/shared/activeJobDetailInventory.mjs';
 import { MIN_ACTIVE_JOBS, BRIDGE_FLOOR, MAX_PROFILES } from '../build-plugins/shared/employerProfileConfig.mjs';
 import {
   buildEmployerProfileRecord,
@@ -121,7 +122,10 @@ function buildTrendMap(hist) {
 }
 
 function build() {
-  const jobs = loadJobs();
+  let rawJobs = loadJobs();
+  const sourceJobCount = rawJobs.length;
+  const jobs = selectEmployerProfileInventory(rawJobs);
+  rawJobs = null;
   const trendMap = buildTrendMap(readJobsStatsHistory(ROOT));
   const groups = groupJobsByEmployerSlug(jobs);
 
@@ -158,7 +162,7 @@ function build() {
       floor: MIN_ACTIVE_JOBS,
       bridgeFloor: BRIDGE_FLOOR,
       trendWindowDays: TREND_WINDOW_DAYS,
-      sourceJobs: jobs.length,
+      sourceJobs: sourceJobCount,
       aboveFloorCount: capped.length,
       belowFloorCount: belowFloor.length,
     },

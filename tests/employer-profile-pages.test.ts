@@ -13,6 +13,10 @@ import { resolveSearchConsoleCompatTarget } from '../build-plugins/searchConsole
 import { canonicalCompanyProfileSlug } from '../build-plugins/shared/companyProfileSlug.mjs';
 import { TITLE_MAX_CHARS } from '../build-plugins/shared/titleSuffix';
 import { releaseJobsJson } from '../build-plugins/shared/loadJobsJson';
+import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
+import { setJobSitemapAllowlist } from '../build-plugins/shared/buildSignals';
+import { normalizeListingIdentity } from '../services/jobBoardInventory';
+import { BASE_URL } from '../build-plugins/constants';
 import { countStaticAdSlots, countVisibleHtmlChars } from '../scripts/adsense-prereview-thresholds.mjs';
 import {
   EMPLOYER_PROFILE_MID_AD_CONTROL_VARIANT,
@@ -39,12 +43,13 @@ let eocTreatmentHtml = '';
 
 function job(i: number) {
   return {
+    id: `acme-${i}`,
     slug: `sviluppatore-${i}-acme-corp-lugano`,
     company: 'Acme Corp',
     companyKey: 'acme',
     title: `Sviluppatore ${i}`,
     description:
-      'Cerchiamo uno sviluppatore software con esperienza in TypeScript e React per unirsi al team di Lugano e lavorare su prodotti digitali per clienti internazionali.',
+      'Cerchiamo uno sviluppatore software con esperienza in TypeScript e React per unirsi al team di Lugano e lavorare su prodotti digitali per clienti internazionali. La persona collaborerà con colleghi di diverse competenze, analizzerà esigenze concrete, contribuirà alla qualità delle soluzioni e seguirà le attività dalla pianificazione alla consegna. L’annuncio descrive responsabilità, requisiti, sede e condizioni utili a valutare la candidatura.',
     location: 'Lugano',
     canton: 'TI',
     datePosted: '2026-07-10',
@@ -61,6 +66,7 @@ function job(i: number) {
 function eocJob(i: number) {
   return {
     ...job(i),
+    id: `eoc-${i}`,
     slug: `infermiere-${i}-eoc-ente-ospedaliero-cantonale-lugano`,
     company: 'EOC – Ente Ospedaliero Cantonale',
     companyKey: 'eoc-ente-ospedaliero-cantonale',
@@ -71,6 +77,7 @@ function eocJob(i: number) {
 function smallCompanyJob(i: number) {
   return {
     ...job(i),
+    id: `small-${i}`,
     slug: `tecnico-${i}-small-co-lugano`,
     company: 'Small Co',
     companyKey: 'small-co',
@@ -81,6 +88,7 @@ function smallCompanyJob(i: number) {
 function minusioJob(i: number) {
   return {
     ...job(i),
+    id: `minusio-${i}`,
     slug: `concorso-pubblico-${i}-comune-di-minusio`,
     company: 'Comune di Minusio',
     companyKey: 'comune-di-minusio',
@@ -93,6 +101,7 @@ function minusioJob(i: number) {
 function risingCompanyJob(i: number) {
   return {
     ...job(i),
+    id: `rising-${i}`,
     slug: `analista-${i}-rising-co-bellinzona`,
     company: 'Rising Co',
     companyKey: 'rising-co',
@@ -105,6 +114,7 @@ function risingCompanyJob(i: number) {
 function freshBridgeJob(i: number) {
   return {
     ...job(i),
+    id: `fresh-bridge-${i}`,
     slug: `operatore-${i}-fresh-bridge-co-locarno`,
     company: 'Fresh Bridge Co',
     companyKey: 'fresh-bridge-co',
@@ -193,9 +203,48 @@ beforeAll(async () => {
       ...Array.from({ length: 3 }, (_, i) => minusioJob(i + 1)),
       ...Array.from({ length: 3 }, (_, i) => risingCompanyJob(i + 1)),
       ...Array.from({ length: 2 }, (_, i) => freshBridgeJob(i + 1)),
-      // Slugless job: must be skipped by BOTH the card renderer and the
-      // ItemList JSON-LD (no JobPosting pointing at the bare homepage).
+      // Duplicate stable identity must contribute once even when its stale
+      // route field is missing.
       { ...job(7), slug: '' },
+      {
+        ...job(99),
+        expiredAt: '2026-12-18T00:00:00.000Z',
+        location: 'Zürich',
+        salaryMin: 900000,
+        salaryMax: 990000,
+      },
+      {
+        ...job(100),
+        id: 'retired-acme-row',
+        sourceUrl: 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571',
+      },
+      { ...job(101), id: 'foreign-acme-row', location: 'London' },
+      { ...job(102), id: 'fixture-acme-row', companyKey: 'fixture-acme' },
+      ...[
+        { id: 'multi-ti', canton: 'TI', location: 'Lugano' },
+        { id: 'multi-zh', canton: 'ZH', location: 'Zürich' },
+        { id: 'multi-gr', canton: 'GR', location: 'Chur' },
+      ].map(({ id, canton, location }, index) => ({
+        ...job(110 + index),
+        id,
+        slug: `multi-${id}`,
+        company: 'Multi Canton Co',
+        companyKey: 'multi-canton-co',
+        canton,
+        location,
+        addressLocality: location,
+        title: `Multi Canton Role ${index + 1}`,
+      })),
+      {
+        ...job(110),
+        id: 'multi-ti',
+        slug: 'older-multi-ti-duplicate',
+        company: 'Multi Canton Co',
+        companyKey: 'multi-canton-co',
+        canton: 'TI',
+        location: 'Bellinzona',
+        addressLocality: 'Bellinzona',
+      },
     ]),
   );
 
@@ -247,8 +296,8 @@ describe('employerProfilePagesPlugin', () => {
     expect(html).toContain('name=robots content="index, follow');
     expect(html).toContain('max-image-preview:large');
     expect(html).toContain('Offerte di lavoro Acme Corp');
-    expect(html).toContain('15'); // live active jobs, including the slugless fixture
-    expect(html).toContain("CHF 107"); // median of the fifteen reported range midpoints
+    expect(html).toContain('14'); // unique active details, excluding the stale duplicate
+    expect(html).toContain("CHF 107"); // median of the fourteen unique reported ranges
   });
 
   it('indexes a complete profile with exactly three live offers', () => {
@@ -260,10 +309,10 @@ describe('employerProfilePagesPlugin', () => {
 
   it('front-loads live openings and locations in every localized SERP description', () => {
     for (const [rel, expected] of [
-      ['aziende/acme-corp/index.html', 'Acme Corp: 15 offerte di lavoro aperte. Sedi: Lugano.'],
-      ['en/aziende/acme-corp/index.html', 'Acme Corp: 15 open jobs. Locations: Lugano.'],
-      ['de/aziende/acme-corp/index.html', 'Acme Corp: 15 offene Stellen. Standorte: Lugano.'],
-      ['fr/aziende/acme-corp/index.html', 'Acme Corp : 15 offres d’emploi. Sites : Lugano.'],
+      ['aziende/acme-corp/index.html', 'Acme Corp: 14 offerte di lavoro aperte. Sedi: Lugano.'],
+      ['en/aziende/acme-corp/index.html', 'Acme Corp: 14 open jobs. Locations: Lugano.'],
+      ['de/aziende/acme-corp/index.html', 'Acme Corp: 14 offene Stellen. Standorte: Lugano.'],
+      ['fr/aziende/acme-corp/index.html', 'Acme Corp : 14 offres d’emploi. Sites : Lugano.'],
     ] as const) {
       // buildSeoPageHtml finishes with minifyHtml, which removes quotes from
       // HTML5-safe single-token attributes such as name=description. Keep the
@@ -328,6 +377,8 @@ describe('employerProfilePagesPlugin', () => {
     const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? '';
     expect(main).toMatch(/<img[^>]*alt=["']Logo Acme Corp["'][^>]*width=["']?80/);
     expect(main.match(/\bjc-logoimg\b/g) ?? []).toHaveLength(14);
+    expect(main).not.toContain('Sviluppatore 99');
+    expect(main).not.toContain('Zürich');
   });
 
   it('has a renderable logo source for every committed employer profile', () => {
@@ -504,6 +555,8 @@ describe('employerProfilePagesPlugin', () => {
       .map((m) => JSON.parse(m[1]));
     const itemList = scripts.find((s) => s['@type'] === 'ItemList');
     expect(itemList.itemListElement.length).toBeGreaterThan(0);
+    expect(itemList.numberOfItems).toBe(14);
+    expect(itemList.itemListElement).toHaveLength(14);
     const posting = itemList.itemListElement[0].item;
     expect(posting['@type']).toBe('WebPage');
     expect(posting.name).toBeTruthy();
@@ -515,6 +568,36 @@ describe('employerProfilePagesPlugin', () => {
     expect(urls).not.toContain('https://frontaliereticino.ch/');
     const positions = itemList.itemListElement.map((el: { position: number }) => el.position);
     expect(positions).toEqual(Array.from({ length: positions.length }, (_, i) => i + 1));
+  });
+
+  it('uses the all-canton union of unique postings for the profile and ItemList', () => {
+    const html = read('aziende/multi-canton-co/index.html');
+    expect(html).toContain('Offerte di lavoro Multi Canton Co');
+    expect(html).toContain('3 posizioni aperte');
+    expect(html).toContain('Lugano');
+    expect(html).toContain('Zürich');
+    expect(html).toContain('Chur');
+    expect(html).not.toContain('Bellinzona'); // duplicate stable id is counted once
+    const itemList = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((script) => script['@type'] === 'ItemList');
+    expect(itemList.numberOfItems).toBe(3);
+    expect(itemList.itemListElement).toHaveLength(3);
+  });
+
+  it('uses the all-canton union of unique postings for the profile and ItemList', () => {
+    const html = read('aziende/multi-canton-co/index.html');
+    expect(html).toContain('Offerte di lavoro Multi Canton Co');
+    expect(html).toContain('3 posizioni aperte');
+    expect(html).toContain('Lugano');
+    expect(html).toContain('Zürich');
+    expect(html).toContain('Chur');
+    expect(html).not.toContain('Bellinzona'); // duplicate stable ID is counted once
+    const itemList = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((script) => script['@type'] === 'ItemList');
+    expect(itemList.numberOfItems).toBe(3);
+    expect(itemList.itemListElement).toHaveLength(3);
   });
 
   // CompanyAlert (#5012 phase 2). The issue names this surface FIRST — "ogni
@@ -679,5 +762,40 @@ describe('employerProfilePagesPlugin', () => {
     // in a vitest worker is dominated by the test runner itself and would be a
     // flaky proxy for a property the cache can state exactly.
     expect(releaseJobsJson(root)).toBe(false);
+  });
+
+  it('applies a known active-detail allowlist before all profile aggregates', async () => {
+    const jobs = JSON.parse(fs.readFileSync(path.join(root, 'data', 'jobs.json'), 'utf-8')) as Array<Record<string, unknown>>;
+    expect(jobs.some((candidate) => candidate.id === 'acme-14')).toBe(true);
+    const allowlist = new Set<string>();
+    for (const rawJob of jobs) {
+      if (rawJob.id === 'acme-14') continue;
+      const normalized = normalizeListingIdentity(rawJob as any);
+      for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+        allowlist.add(`${BASE_URL}${buildCanonicalJobDetailPath(locale, normalized, normalized.slug)}`);
+      }
+    }
+
+    setJobSitemapAllowlist(allowlist);
+    try {
+      const plugin = employerProfilePagesPlugin(root) as unknown as { closeBundle: () => Promise<void> };
+      await plugin.closeBundle();
+      const html = read('aziende/acme-corp/index.html');
+      expect(html).toContain('13 offerte di lavoro aperte');
+      expect(html).not.toContain('Sviluppatore 14');
+      expect(html).not.toContain('Zürich');
+      expect(html).toContain('CHF 107');
+      const description = html.match(/<meta name=description content="([^"]*)">/)?.[1] ?? '';
+      expect(description).toContain('13 offerte di lavoro aperte');
+      const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? '';
+      expect(main).not.toContain('Sviluppatore 14');
+      const itemList = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]))
+        .find((script) => script['@type'] === 'ItemList');
+      expect(itemList.numberOfItems).toBe(13);
+      expect(itemList.itemListElement).toHaveLength(13);
+    } finally {
+      setJobSitemapAllowlist(null);
+    }
   });
 });

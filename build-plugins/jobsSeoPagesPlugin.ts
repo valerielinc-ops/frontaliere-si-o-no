@@ -104,7 +104,7 @@ import {
  sortCategoryListingJobs,
 } from './shared/categoryListingInventory';
 import { buildSlimSeed } from './shared/slimJobIndex';
-import { isListingInventoryJob, normalizeListingIdentity, selectJobBoardInventory } from '../services/jobBoardInventory';
+import { normalizeListingIdentity, selectJobBoardInventory } from '../services/jobBoardInventory';
 import { iterateCompatPaths } from '../scripts/lib/compat-paths-store.mjs';
 import { readAllKnownJobSlugs, writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
 import { getSafeDistPageTargets, isDistPathOverFilesystemLimits, isSafeDistPath } from './shared/distPathSafety';
@@ -164,6 +164,8 @@ import {
  isRetiredJobRoutePath,
  RETIRED_JOB_ROUTE_PATHS,
 } from '../scripts/lib/retired-job-postings.mjs';
+import { isFixtureSlug } from '../scripts/lib/fixture-data-filter.mjs';
+import { activeJobDetailInventoryExclusionReason } from './shared/activeJobDetailInventory.mjs';
 import { truncateCodeUnits } from './shared/safeTruncate';
 import { loadArticleLinkIndex } from './shared/publishedArticleLinkIndex';
 import { selectRelevantArticles, renderRelevantArticlesBlock } from './shared/relevantArticleLinks';
@@ -3331,35 +3333,15 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // before they enter the validJobs pipeline. Without this, a local jobs.json
  // fixture would persist its slug into all-known-job-slugs.json and feed the
  // expired-job soft-landing pipeline forever.
- // Mirrors scripts/lib/fixture-data-filter.mjs (kept inline so this build
- // plugin has no .mjs dependency at TypeScript compile time).
- const FIXTURE_SLUG_RE = /^fixture-|-fixture-corp-|-fixture-canonical-/i;
- const FIXTURE_ID_RE = /^fixture-/i;
- const FIXTURE_COMPANY_KEY_RE = /^fixture(?:-|$)/i;
- const FIXTURE_COMPANY_NAMES = new Set(['fixture corp sa', 'fixture corp']);
- const isFixtureJob = (j: any): boolean => {
- if (!j || typeof j !== 'object') return false;
- if (j.id && FIXTURE_ID_RE.test(String(j.id))) return true;
- if (j.companyKey && FIXTURE_COMPANY_KEY_RE.test(String(j.companyKey))) return true;
- if (j.company && FIXTURE_COMPANY_NAMES.has(String(j.company).trim().toLowerCase())) return true;
- if (j.slug && FIXTURE_SLUG_RE.test(String(j.slug))) return true;
- if (j.slugByLocale && typeof j.slugByLocale === 'object') {
- for (const v of Object.values(j.slugByLocale)) {
- if (v && FIXTURE_SLUG_RE.test(String(v))) return true;
- }
- }
- return false;
- };
- const isFixtureSlug = (s: string): boolean => !!s && FIXTURE_SLUG_RE.test(s);
  let fixtureCount = 0;
  let validJobs: any[] = [];
  for (const rawJob of iterateJsonArrayFile(jobsPath)) {
-  if (isRetiredJobPosting(rawJob)) continue;
-  if (isFixtureJob(rawJob)) {
+  const exclusionReason = activeJobDetailInventoryExclusionReason(rawJob);
+  if (exclusionReason === 'fixture') {
    fixtureCount++;
    continue;
   }
-  if (!isListingInventoryJob(rawJob)) continue;
+  if (exclusionReason !== null) continue;
   const normalized = normalizeListingIdentity(rawJob);
   if (normalized.slug) validJobs.push(normalized);
  }

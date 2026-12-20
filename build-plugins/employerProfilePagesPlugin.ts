@@ -63,6 +63,8 @@ import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { buildCurrentWeekPath } from './weeklyEmployersData';
 import { buildSectorHubPath, SECTOR_HUB_KEYS, type SectorHubKey } from './jobSectorLanding';
 import { buildEmployerProfilePath, canonicalCompanyProfileSlug } from './shared/companyProfileSlug.mjs';
+import { normalizeListingIdentity } from '../services/jobBoardInventory';
+import { selectEmployerProfileInventory } from './shared/activeJobDetailInventory.mjs';
 import { BRIDGE_FLOOR, MAX_PROFILES, MIN_ACTIVE_JOBS } from './shared/employerProfileConfig.mjs';
 import {
   buildEmployerProfileRecord,
@@ -873,13 +875,24 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
         console.log('\x1b[33m[employer-profile-pages]\x1b[0m no employer-profiles.json — deriving from live corpus.');
       }
 
-      // Group active jobs by the SAME canonical slug the dataset uses.
+      // Both profile counts and prose must start from one all-canton inventory:
+      // retired/expired/fixture/non-listing/thin detail records and duplicate
+      // stable IDs are removed before any aggregates are derived. The active
+      // detail producer runs later in the serialized build, so the post-pass
+      // allowlist can only further narrow this source set when it is available.
       // `jobs` is a `let` and dropped right after the grouping loop: `bySlug`
       // holds every job object we still need, so keeping a second reference to
       // the 12.6k-entry array alive for the rest of closeBundle only makes the
       // release below harder to reason about (see it for the memory story).
       let jobs: CorpusJob[] | null = loadJobsJson<CorpusJob>(rootDir);
-      const bySlug = groupJobsByEmployerSlug(jobs) as Map<string, CorpusJob[]>;
+      let profileInventory = selectEmployerProfileInventory(jobs)
+        .map((job) => normalizeListingIdentity(job) as CorpusJob);
+      const jobSitemapAllowlist = getJobSitemapAllowlist();
+      if (jobSitemapAllowlist !== null) {
+        profileInventory = filterJobsToActiveDetails(profileInventory, jobSitemapAllowlist);
+      }
+      const bySlug = groupJobsByEmployerSlug(profileInventory) as Map<string, CorpusJob[]>;
+      profileInventory = [];
       jobs = null;
 
       // Reconcile the committed snapshot with the live corpus.
@@ -1001,7 +1014,6 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
       // producer has run), unparseable, stale, truncated — and an empty set
       // makes the gate below identical to what it was before demand existed.
       const demandBackedSlugs = loadEmployerDemandSlugs(rootDir);
-      const jobSitemapAllowlist = getJobSitemapAllowlist();
       let heldByDemand = 0;
 
       const dateStamp = new Date().toISOString().slice(0, 10);

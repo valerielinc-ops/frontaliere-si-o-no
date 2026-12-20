@@ -1,9 +1,8 @@
 /** Identity and scope of the listing inventory, shared by SEO and the SPA. */
-import { sha256 } from '@noble/hashes/sha2.js';
-import { bytesToHex } from '@noble/hashes/utils.js';
 import { expandCantonGroup } from './cantonList';
 import { DEFAULT_CANTON_DISPLAY, slugifyJobPart } from './relatedSearchClusters';
 import { isForeignLocation, isListingInventoryRecord } from '../build-plugins/shared/listingInventoryRules.mjs';
+import { listingInventoryId } from '../scripts/lib/listing-inventory-identity.mjs';
 
 export interface ListingInventoryJob {
   id?: unknown;
@@ -25,15 +24,7 @@ export function isListingInventoryJob(value: unknown): value is ListingInventory
   return isListingInventoryRecord(value);
 }
 
-export function listingInventoryId(job: ListingInventoryJob): string {
-  const company = String(job.company || '').trim() || 'Azienda';
-  const title = String(job.title || '').trim();
-  if (job.id || job.slug) return String(job.id || job.slug);
-  // This ID also names a JSON asset: source text may contain slashes, query
-  // delimiters or exceed the filesystem's segment limit. Hash only the legacy
-  // fallback identity so explicit IDs/slugs and dedup equivalence are retained.
-  return `listing-${bytesToHex(sha256(new TextEncoder().encode(`${company}-${title}`)))}`;
-}
+export { listingInventoryId };
 
 /** Persist the same route fallback before locale flattening or SPA defaults. */
 export function normalizeListingIdentity<T extends ListingInventoryJob>(job: T): T & { id: string; slug: string } {
