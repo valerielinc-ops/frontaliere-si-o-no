@@ -2,7 +2,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { expiredJobSlugVariants } from './expiredSlugVariants';
-import { archiveLocationMatchesSlug, expiredSlugRank, type ExpiredArchiveRecord } from './expiredArchiveOwner';
+import {
+  archiveLocationMatchesSlug,
+  expiredSlugRank,
+  hasExplicitExpiredRouteOwner,
+  type ExpiredArchiveRecord,
+} from './expiredArchiveOwner';
 import { hasRecordedJobIdentity } from './jobArchiveEvidence';
 import { identityUrlKey } from '../../scripts/lib/job-url-key.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
@@ -146,7 +151,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
         const rank = expiredSlugRank(job, slug);
         const prior = this.claims.get(slug);
         identity ??= this.identityOf(job);
-        const verified = hasRecordedJobIdentity(job) && archiveLocationMatchesSlug(job, slug);
+        const verified = hasRecordedJobIdentity(job) && this.locationVerified(job, slug);
 
         if (this.pathScopedSlugs.has(slug)) {
           this.addPathScopedOwner(job, slug, identity, rank, verified);
@@ -217,9 +222,15 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
       .filter((claim) => claim.slug === slug);
   }
 
+  private locationVerified(job: T, slug: string): boolean {
+    return archiveLocationMatchesSlug(job, slug)
+      || (typeof job.routeOwnerLocale === 'string'
+        && hasExplicitExpiredRouteOwner(job, slug, job.routeOwnerLocale));
+  }
+
   private haveDistinctVerifiedRoutes(left: T, right: T, slug: string): boolean {
     if (!hasRecordedJobIdentity(left) || !hasRecordedJobIdentity(right)
-        || !archiveLocationMatchesSlug(left, slug) || !archiveLocationMatchesSlug(right, slug)) return false;
+        || !this.locationVerified(left, slug) || !this.locationVerified(right, slug)) return false;
     const routesFor = (job: T): Map<string, string> => {
       const claims = this.verifiedRouteClaims(job, slug);
       if (claims.length === 0 || claims.some((claim) => !claim.resolved || !claim.path)) return new Map();
@@ -234,7 +245,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
 
   private addPathScopedRecord(job: T, slug: string, identity: string, rank: number): void {
     for (const claim of this.verifiedRouteClaims(job, slug)) {
-      if (!claim.resolved || !claim.path || !archiveLocationMatchesSlug(job, slug)) continue;
+      if (!claim.resolved || !claim.path || !this.locationVerified(job, slug)) continue;
       const routePath = String(claim.path).replace(/^\/+|\/+$/g, '');
       const prior = this.pathScopedOwners.get(routePath);
       if (prior && prior.identity !== identity) {

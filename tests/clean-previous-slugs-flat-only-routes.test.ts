@@ -270,6 +270,7 @@ describe('flat-only previous slug that is one locale active slug', () => {
   const reviewInput = (flat: string): any => ({
     slug: 'master',
     slugByLocale: { it: 'it-new', en: 'old', de: 'de-new', fr: 'fr-new' },
+    canton: 'TI',
     previousSlugs: [flat],
     previousSlugsByLocale: { en: ['old'] },
   });

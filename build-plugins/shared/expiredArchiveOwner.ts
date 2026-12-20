@@ -2,6 +2,7 @@ import { isSlashSeparatedMultiLocation, splitJobLocation } from '../../scripts/l
 import { canonicalSwissCityName, swissMunicipalityCantons } from '../../scripts/lib/target-swiss-locations.mjs';
 import { normalizeCitySlug } from './cantonResolvers.mjs';
 import { hasRecordedJobIdentity } from './jobArchiveEvidence';
+import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 import type { ExpiredJobSlugs } from './expiredSlugVariants';
 
 export type ExpiredArchiveRecord = ExpiredJobSlugs & {
@@ -12,6 +13,10 @@ export type ExpiredArchiveRecord = ExpiredJobSlugs & {
   addressLocality?: string;
   location?: string;
   canton?: string;
+  routeOwnerLocale?: string;
+  routeOwnerSlug?: string;
+  routeOwnerPath?: string;
+  routeOwnerCanton?: string;
 };
 
 export function expiredSlugRank(job: ExpiredJobSlugs, slug: string, locale?: string): number {
@@ -43,11 +48,22 @@ export function archiveLocationMatchesSlug(job: ExpiredArchiveRecord, slug: stri
   return [...locations].some((candidate) => endsWith(leaf, candidate) || endsWith(beforeCompany, candidate));
 }
 
+/** Exact route-specific evidence for an emitted compatibility mirror. */
+export function hasExplicitExpiredRouteOwner(
+  job: ExpiredArchiveRecord | undefined, slug: string, locale: string,
+): boolean {
+  if (!job || job.routeOwnerLocale !== locale || job.routeOwnerSlug !== slug
+    || typeof job.routeOwnerPath !== 'string' || !job.routeOwnerPath.trim()) return false;
+  return jobDetailOwnershipRouteClaimsFor(job, { expired: true }).some((claim) => (
+    claim.resolved && claim.locale === locale && claim.slug === slug && claim.path === job.routeOwnerPath
+  ));
+}
+
 /** Check the actual locale path before either renderer can use the payload. */
 export function verifiedExpiredArchiveRoute(
   job: ExpiredArchiveRecord | undefined, slug: string, locale: string, exactOnly = false,
 ): boolean {
   return Boolean(job && hasRecordedJobIdentity(job)
     && expiredSlugRank(job, slug, locale) >= (exactOnly ? 2 : 1)
-    && archiveLocationMatchesSlug(job, slug));
+    && (archiveLocationMatchesSlug(job, slug) || hasExplicitExpiredRouteOwner(job, slug, locale)));
 }

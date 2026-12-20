@@ -53,6 +53,7 @@ import {
   setExpiredRouteCanton,
 } from './expired-route-canton.mjs';
 import {
+  jobDetailRouteClaimsOverlap,
   jobDetailOwnershipPathsFor,
   jobDetailOwnershipRouteClaimsFor,
 } from './published-slug-stability.mjs';
@@ -120,6 +121,10 @@ export function buildExpiredEntry(job) {
       Object.keys(job.previousSlugCantonByLocale).length > 0
         ? JSON.parse(JSON.stringify(job.previousSlugCantonByLocale))
         : undefined,
+    routeOwnerLocale: job.routeOwnerLocale || undefined,
+    routeOwnerSlug: job.routeOwnerSlug || undefined,
+    routeOwnerPath: job.routeOwnerPath || undefined,
+    routeOwnerCanton: job.routeOwnerCanton || undefined,
     postalCode: job.postalCode || '',
     streetAddress: job.streetAddress || '',
     salaryMin: job.salaryMin || null,
@@ -145,6 +150,10 @@ export function buildExpiredEntry(job) {
   if (!entry.sourceIdentity) delete entry.sourceIdentity;
   if (!entry.firstSeenAt) delete entry.firstSeenAt;
   if (!entry.sourceIdentityHistory) delete entry.sourceIdentityHistory;
+  if (!entry.routeOwnerLocale) delete entry.routeOwnerLocale;
+  if (!entry.routeOwnerSlug) delete entry.routeOwnerSlug;
+  if (!entry.routeOwnerPath) delete entry.routeOwnerPath;
+  if (!entry.routeOwnerCanton) delete entry.routeOwnerCanton;
   return entry;
 }
 
@@ -951,9 +960,41 @@ export function createSameIdentityArchiveIndex(records, { activeJobs, isAmbiguou
     const identity = entry?.sourceIdentity;
     if (!identity) return null;
     const owners = [...(recordsBySourceIdentity.get(identity) || [])];
+    const routeClaims = (candidate) => jobDetailOwnershipRouteClaimsFor(candidate, { expired: true });
+    const incomingClaims = routeClaims(entry);
+    const hasDistinctSameSlugPath = (owner) => {
+      const ownerPathsByLocaleSlug = new Map();
+      for (const claim of routeClaims(owner)) {
+        const key = `${claim.locale}\u0000${claim.slug}`;
+        const paths = ownerPathsByLocaleSlug.get(key) || new Set();
+        paths.add(claim.resolved ? claim.path : null);
+        ownerPathsByLocaleSlug.set(key, paths);
+      }
+      const incomingPathsByLocaleSlug = new Map();
+      for (const claim of incomingClaims) {
+        const key = `${claim.locale}\u0000${claim.slug}`;
+        const paths = incomingPathsByLocaleSlug.get(key) || new Set();
+        paths.add(claim.resolved ? claim.path : null);
+        incomingPathsByLocaleSlug.set(key, paths);
+      }
+      for (const [key, incomingPaths] of incomingPathsByLocaleSlug) {
+        const ownerPaths = ownerPathsByLocaleSlug.get(key);
+        if (!ownerPaths || (ownerPaths.size === incomingPaths.size
+          && [...incomingPaths].every((routePath) => ownerPaths.has(routePath)))) continue;
+        return true;
+      }
+      return false;
+    };
+    // One posting can legitimately own multiple exact paths for one locale/slug
+    // (for example an active non-TI master plus its legacy TI mirror). Keep those
+    // route-specific archive rows separate: the archive canton map can name only
+    // one owner for a locale/slug, so folding the mirror into the canton route
+    // would erase one of the emitted URLs.
+    const routeCompatibleOwners = owners.filter((owner) => !hasDistinctSameSlugPath(owner));
     const record = isAmbiguousIdentity?.(identity)
-      ? owners.find((owner) => entry.id && owner.id === entry.id)
-      : owners[0];
+      ? routeCompatibleOwners.find((owner) => entry.id && owner.id === entry.id)
+      : routeCompatibleOwners.find((owner) => jobDetailRouteClaimsOverlap(routeClaims(owner), incomingClaims))
+        || routeCompatibleOwners[0];
     if (!record) return null;
     const held = localeRouteKeys(record, { expired: true });
     const incoming = localeRouteKeys(entry, { expired: true });
@@ -1276,24 +1317,21 @@ export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
     source: `archive-removed-jobs-to-slice/${crawlerKey}`,
   });
 
-  const bySlug = new Map();
+  const byRouteOwner = new Map();
   for (const ej of existing) {
-    if (ej?.slug) bySlug.set(ej.slug, ej);
+    if (ej?.slug) appendArchiveOwner(byRouteOwner, ej);
   }
-  const sizeBefore = bySlug.size;
-  // The archive is keyed by slug, but a collision repair MOVES a record's slug to a
-  // deterministic alias. Re-archiving the same removed job then missed `bySlug`,
-  // minted a second record carrying the job's original (colliding) history, and the
-  // next repair coined fresh aliases for it: the loop behind the linear growth of
-  // the expired pages (#14030 added the alias repair, 20 Oct 2026). Index the
-  // archive by source identity too, so the same posting is recognised. This must NOT
-  // depend on `opts.activeJobs`: assemble-jobs-dataset.mjs (every assembly) and the
-  // ~25 update-*.mjs crawlers call this writer without it.
+  const sizeBefore = existing.length;
+  // Index the archive by exact emitted owner path, not slug. The active renderer
+  // can emit two distinct paths for one Italian master slug (its canton route
+  // and the legacy-TI mirror); a slug-only index silently replaced one owner
+  // before route reconciliation could preserve it. Source identity remains a
+  // secondary lookup for renamed postings, but only when the route claims can
+  // safely share one archive record.
   //
-  // The index lives for the whole call: every record that enters `bySlug` (new or
-  // replacing) is indexed as it enters and a replaced record is un-indexed, so two
-  // removed jobs of the SAME call with one source identity and different slugs also end
-  // up in one record (the second one's routes are merged into the first).
+  // The identity index lives for the whole call: each record is indexed as it
+  // enters, and replaced records are removed. Distinct exact paths for one
+  // locale/slug stay as separate records even when the source identity matches.
   const identityIndex = createSameIdentityArchiveIndex(existing, { activeJobs: opts.activeJobs });
 
   const liveTwins = Array.isArray(opts.retainedLive)
@@ -1324,72 +1362,92 @@ export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
       opts.retainedLive.push({ removed: job, active: liveTwin });
       continue;
     }
-    const entry = buildExpiredEntry(job);
-    const prev = bySlug.get(entry.slug);
-    if (!prev) {
-      // Same posting already archived under another slug (its slug was moved to an
-      // alias by the collision repair): see createSameIdentityArchiveIndex.
-      const absorbed = identityIndex.absorb(entry);
-      if (absorbed) {
-        metadataChanged = absorbed.changed || metadataChanged;
-        continue;
-      }
-      bySlug.set(entry.slug, entry);
-      identityIndex.add(entry);
-      added++;
-    } else if (opts.projectRow && entry.sourceIdentity && entry.sourceIdentity === prev.sourceIdentity) {
-      // Attribution repairs preserve the archive's original closure date and
-      // payload. The existing owner only needs any missing route evidence.
-      metadataChanged = identityIndex.update(prev, () => {
-        const routeChanged = mergeExpiredRouteEvidence(prev, entry, 'archive-removed-jobs-to-slice');
-        return mergeSourceIdentityHistory(prev, entry) || routeChanged;
-      }) || metadataChanged;
-    } else if (compareExpiredAt(entry.expiredAt, prev.expiredAt) >= 0) {
-      let routeCapRefused = false;
-      const routeEvidenceMerged = mergeExpiredRouteEvidence(
-        entry,
-        prev,
-        `archive-removed-jobs-to-slice/${crawlerKey}`,
-        { onLegacyRouteCapRefusal: () => { routeCapRefused = true; } },
-      );
-      if (routeCapRefused) {
-        // A refusal means the old record is still the only proven owner of
-        // its routes. Keep it indexed and do not replace it with the newer
-        // payload whose history could not carry those routes.
-        continue;
-      }
-      const previousMetadata = firstSeenMetadata(prev);
-      identityIndex.remove(prev); // the replaced record no longer owns its identities or routes
-      bySlug.set(entry.slug, entry);
-      const merged = mergeSourceIdentityHistory(entry, prev) || routeEvidenceMerged;
-      identityIndex.add(entry); // after the merge: it may now carry the old record's identity history
-      // A newer payload may replace a legacy entry that has no metadata. The
-      // merge itself is intentionally a no-op when there is only one source
-      // identity, so compare the selected payload before returning below.
-      metadataChanged = merged
-        || previousMetadata !== firstSeenMetadata(entry)
-        || metadataChanged;
-    } else {
-      metadataChanged = identityIndex.update(prev, () => {
+    for (const [routeEntryIndex, entry] of expiredEntriesForRemovedJob(job).entries()) {
+      const ownerKey = archiveRouteOwnerKey(entry);
+      const sameRouteRows = byRouteOwner.get(ownerKey) || [];
+      const prev = sameRouteRows.find((candidate) => archiveRecordNamesPosting(candidate, entry)
+        && archiveRecordNamesPosting(entry, candidate));
+      const update = (record, mutate) => {
+        const previousKey = archiveRouteOwnerKey(record);
+        const changed = identityIndex.update(record, mutate);
+        const nextKey = archiveRouteOwnerKey(record);
+        if (previousKey !== nextKey) {
+          removeArchiveOwner(byRouteOwner, record, previousKey);
+          appendArchiveOwner(byRouteOwner, record);
+        }
+        return changed;
+      };
+      if (!prev) {
+        // Same posting already archived under another slug (its slug was moved
+        // to a deterministic alias): see createSameIdentityArchiveIndex. That
+        // lookup refuses to absorb a path-distinct owner into a single row.
+        const absorbed = identityIndex.absorb(entry);
+        if (absorbed) {
+          metadataChanged = absorbed.changed || metadataChanged;
+          continue;
+        }
+        appendArchiveOwner(byRouteOwner, entry);
+        identityIndex.add(entry);
+        // Keep the public count at one per newly archived posting. A route-only
+        // mirror is an additional row for the same posting, not another job.
+        if (routeEntryIndex === 0) added++;
+      } else if (opts.projectRow && entry.sourceIdentity && entry.sourceIdentity === prev.sourceIdentity) {
+        // Attribution repairs preserve the archive's original closure date and
+        // payload. The existing route owner only needs missing route evidence.
+        metadataChanged = update(prev, () => {
+          const routeChanged = mergeExpiredRouteEvidence(prev, entry, 'archive-removed-jobs-to-slice');
+          return mergeSourceIdentityHistory(prev, entry) || routeChanged;
+        }) || metadataChanged;
+      } else if (compareExpiredAt(entry.expiredAt, prev.expiredAt) >= 0) {
+        let routeCapRefused = false;
         const routeEvidenceMerged = mergeExpiredRouteEvidence(
-          prev,
           entry,
+          prev,
           `archive-removed-jobs-to-slice/${crawlerKey}`,
+          { onLegacyRouteCapRefusal: () => { routeCapRefused = true; } },
         );
-        return mergeSourceIdentityHistory(prev, entry) || routeEvidenceMerged;
-      }) || metadataChanged;
+        if (routeCapRefused) {
+          // A refusal means the old record is still the only proven owner of
+          // its routes. Keep it indexed and do not replace it with the newer
+          // payload whose history could not carry those routes.
+          continue;
+        }
+        const previousMetadata = firstSeenMetadata(prev);
+        const previousKey = archiveRouteOwnerKey(prev);
+        identityIndex.remove(prev); // the replaced record no longer owns its identities or routes
+        removeArchiveOwner(byRouteOwner, prev, previousKey);
+        appendArchiveOwner(byRouteOwner, entry);
+        const merged = mergeSourceIdentityHistory(entry, prev) || routeEvidenceMerged;
+        identityIndex.add(entry); // after the merge: it may now carry the old record's identity history
+        // A newer payload may replace a legacy entry that has no metadata. The
+        // merge itself is intentionally a no-op when there is only one source
+        // identity, so compare the selected payload before returning below.
+        metadataChanged = merged
+          || previousMetadata !== firstSeenMetadata(entry)
+          || metadataChanged;
+      } else {
+        metadataChanged = update(prev, () => {
+          const routeEvidenceMerged = mergeExpiredRouteEvidence(
+            prev,
+            entry,
+            `archive-removed-jobs-to-slice/${crawlerKey}`,
+          );
+          return mergeSourceIdentityHistory(prev, entry) || routeEvidenceMerged;
+        }) || metadataChanged;
+      }
     }
   }
 
+  const rows = [...byRouteOwner.values()].flat();
   const needsArchiveWrite = added > 0
-    || bySlug.size !== sizeBefore
+    || rows.length !== sizeBefore
     || repaired > 0
     || metadataChanged;
   // Read and canonicalize even a clean archive: a previous writer may have
   // left two distinct source postings owning one historical route, and that
   // repair must not wait for an unrelated new removal.
   const collapsed = collapseDuplicateRouteEntries(
-    [...bySlug.values()].sort((a, b) => compareExpiredAt(b.expiredAt, a.expiredAt)),
+    rows.sort((a, b) => compareExpiredAt(b.expiredAt, a.expiredAt)),
     { source: 'archive-removed-jobs-to-slice' },
   );
   const archived = collapsed.entries;
@@ -1520,6 +1578,87 @@ export function archiveFilteredJobsToSlices(droppedRows, opts = {}) {
   }
 
   return { added, skipped, byCrawler };
+}
+
+/**
+ * Build one expired row for the record's own route and route-only rows for
+ * active renderer mirrors that an expired row cannot emit under the source
+ * canton. At present the renderer's only such mirror is the Italian legacy-TI
+ * path for a non-TI master slug; it is represented as an explicit TI-owned
+ * archive row so the path survives without assigning two cantons to one slug.
+ */
+function expiredEntriesForRemovedJob(job) {
+  const entry = buildExpiredEntry(job);
+  const expiredPaths = new Set(jobDetailOwnershipRouteClaimsFor(entry, { expired: true })
+    .filter((claim) => claim.resolved)
+    .map((claim) => claim.path));
+  const emitted = jobDetailOwnershipRouteClaimsFor(job, { expired: false })
+    .filter((claim) => claim.resolved && !expiredPaths.has(claim.path));
+  const entries = [entry];
+  const addedPaths = new Set();
+  for (const claim of emitted) {
+    if (addedPaths.has(claim.path)) continue;
+    // A non-TI active Italian master also has the compatibility URL under the
+    // legacy TI section. Prove that the exact URL is the TI route before
+    // materializing it; no location fallback or slug-only inference is used.
+    const isLegacyTiMirror = claim.locale === 'it'
+      && claim.slug === job.slug
+      && claim.canton !== 'TI';
+    const candidates = [claim.canton];
+    if (isLegacyTiMirror) candidates.push('TI');
+    const routeEntry = candidates.map((routeCanton) => {
+      if (typeof routeCanton !== 'string' || !routeCanton.trim()) return null;
+      return buildExpiredEntry({
+        ...job,
+        slug: claim.slug,
+        slugByLocale: {},
+        previousSlugs: undefined,
+        previousSlugsByLocale: undefined,
+        previousSlugCantonByLocale: undefined,
+        routeOwnerLocale: claim.locale,
+        routeOwnerSlug: claim.slug,
+        routeOwnerPath: claim.path,
+        routeOwnerCanton: routeCanton,
+      });
+    }).filter(Boolean);
+    const mirror = routeEntry.find((candidate) => jobDetailOwnershipRouteClaimsFor(candidate, { expired: true })
+      .some((mirrorClaim) => mirrorClaim.resolved && mirrorClaim.path === claim.path));
+    if (!mirror || claim.locale !== 'it') {
+      throw new Error(`archive-removed-jobs-to-slice: emitted route ${claim.path} has no exact expired owner`);
+    }
+    addedPaths.add(claim.path);
+    entries.push(mirror);
+  }
+  return entries;
+}
+
+function archiveRouteOwnerKey(entry) {
+  const ownership = jobDetailOwnershipPathsFor('it', entry?.slug, entry, { expired: true });
+  const paths = (ownership?.paths || []).slice().sort();
+  // Keep unresolved rows separate by their explicit raw ownership evidence.
+  // The final archive gate reports an unresolved collision without overwriting
+  // either payload while this index is being assembled.
+  const unresolvedEvidence = paths.length > 0 ? null : [
+    entry?.canton ?? null,
+    entry?.previousSlugCantonByLocale?.it?.[entry?.slug] ?? null,
+    [...archiveRecordSourceIdentities(entry)].sort(),
+  ];
+  return JSON.stringify([entry?.slug || '', paths, unresolvedEvidence]);
+}
+
+function appendArchiveOwner(index, entry) {
+  const key = archiveRouteOwnerKey(entry);
+  const rows = index.get(key) || [];
+  rows.push(entry);
+  index.set(key, rows);
+}
+
+function removeArchiveOwner(index, entry, key = archiveRouteOwnerKey(entry)) {
+  const rows = index.get(key);
+  if (!rows) return;
+  const indexOf = rows.indexOf(entry);
+  if (indexOf >= 0) rows.splice(indexOf, 1);
+  if (rows.length === 0) index.delete(key);
 }
 
 /**

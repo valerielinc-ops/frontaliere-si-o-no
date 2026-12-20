@@ -1234,7 +1234,7 @@ describe('issue #6759 reconciliation', () => {
     expect(result.routeOwnershipRefused).toBe(1);
     expect(result.capRefused).toBe(0);
     expect(result.jobs.map((entry) => entry.canton)).toEqual(['??', 'XX']);
-    expect(result.jobs.every((entry) => localeRouteKeys(entry).has('unresolved:["it","shared-route"]'))).toBe(true);
+    expect(result.jobs.every((entry) => [...localeRouteKeys(entry)].every((route) => route.startsWith('unresolved:')))).toBe(true);
   });
 
   it('keeps a retired archive component split when one locale slug has distinct canton paths', () => {

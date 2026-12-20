@@ -218,6 +218,55 @@ describe('expired slice overflow', () => {
     }
   });
 
+  it('keeps exact and previous-slug Buchs AG/TI route owners distinct in either order', () => {
+    const slug = 'role-example-buchs';
+    const tiPath = buildCanonicalJobDetailPath('it', 'TI', slug).replace(/^\/+|\/+$/g, '');
+    const identity = {
+      id: 'buchs-ag-ti-posting',
+      url: 'https://example.test/jobs/buchs-ag-ti',
+      sourceIdentity: 'url:https://example.test/jobs/buchs-ag-ti',
+      title: 'Role in Buchs',
+      location: 'Buchs',
+      canton: 'AG',
+    };
+    const agExact = { ...identity, slug, slugByLocale: { it: slug } };
+    const tiExact = {
+      ...identity,
+      slug,
+      slugByLocale: { it: slug },
+      routeOwnerLocale: 'it',
+      routeOwnerSlug: slug,
+      routeOwnerPath: `/${tiPath}`,
+      routeOwnerCanton: 'TI',
+    };
+    const tiPrevious = {
+      ...identity,
+      slug: 'other-current-role-buchs',
+      slugByLocale: { it: 'other-current-role-buchs' },
+      previousSlugsByLocale: { it: [slug] },
+      routeOwnerLocale: 'it',
+      routeOwnerSlug: slug,
+      routeOwnerPath: `/${tiPath}`,
+      routeOwnerCanton: 'TI',
+    };
+    const agPath = buildCanonicalJobDetailPath('it', 'AG', slug).replace(/^\/+|\/+$/g, '');
+
+    for (const jobs of [[agExact, tiExact], [tiExact, agExact], [agExact, tiPrevious], [tiPrevious, agExact]]) {
+      const primary = new Map<string, typeof agExact>();
+      const overflow = new ExpiredSliceOverflow<typeof agExact>();
+      const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (candidate) => candidate === slug);
+      try {
+        owners.add(jobs, 1, () => 1);
+        const routes = owners.pathScopedRoutes(slug);
+        expect(routes.map(({ path }) => path).sort()).toEqual([agPath, tiPath].sort());
+        expect(new Set(routes.map(({ path }) => path)).size).toBe(2);
+        expect(routes.map(({ job }) => job)).toHaveLength(2);
+        expect(routes.every(({ job, path }) => owners.matchesRoute(job, path))).toBe(true);
+        expect(owners.matches(agExact, slug)).toBe(false);
+      } finally { overflow.close(); }
+    }
+  });
+
   it('keeps path owners distinct even when a repeated posting identity claims two cantons', () => {
     const slug = 'role-example-buchs';
     const common = {
