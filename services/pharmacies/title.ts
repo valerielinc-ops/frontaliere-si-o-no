@@ -19,20 +19,27 @@ function trimDanglingTitleSeparator(value: string): string {
  */
 export function pharmacyNameForSeo(name: string): string {
   const clean = String(name || '').replace(/\s+/g, ' ').trim();
-  const shortened = clean
+  let shortened = clean
     .replace(/\s+DEL\s+DOTT\.?\s+.*$/i, '')
-    .replace(/\s+DOTT\.?\s+.*$/i, '')
+    .replace(/\s+DOTT\.?\s+.*$/i, '');
+
+  // Company suffixes are uncommon in this corpus. Gate the specific patterns
+  // on a recognized terminal legal form so ordinary names avoid extra scans.
+  if (TERMINAL_COMPANY_FORM_RE.test(shortened)) {
     // Some Italian records encode the operating company as
     // "S.a.s. della <company> S.r.l.". Remove the complete terminal legal
     // ownership clause so the company name is not mistaken for pharmacy copy
     // and clipped by the city-bearing title budget.
-    .replace(TERMINAL_COMPANY_OWNERSHIP_RE, '')
     // "& C.SAS" and "& C. S.A.S." are both terminal company forms. Keep the
     // ampersand rule anchored to a recognized legal suffix so an ordinary
     // "& C." in a pharmacy name is preserved.
-    .replace(TERMINAL_COMPANY_PARTNERSHIP_RE, '')
-    .replace(TERMINAL_COMPANY_FORM_RE, '')
-    .trim();
+    shortened = shortened
+      .replace(TERMINAL_COMPANY_OWNERSHIP_RE, '')
+      .replace(TERMINAL_COMPANY_PARTNERSHIP_RE, '')
+      .replace(TERMINAL_COMPANY_FORM_RE, '');
+  }
+
+  shortened = shortened.trim();
   return shortened || clean;
 }
 
