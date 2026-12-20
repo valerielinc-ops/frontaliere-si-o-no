@@ -210,7 +210,7 @@ describe('fast publisher isolated renderer dist', () => {
     const fullBuildSitemapLocs = signals.getJobSitemapAllowlist();
     expect(fullBuildSitemapLocs).not.toBeNull();
     const receipt = JSON.parse(fs.readFileSync(receiptFile, 'utf8'));
-    checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs);
+    await checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs);
 
     if (pendingGerman) {
       const indexRobotsMeta = /(<meta name=(?:"robots"|robots) content=")index\b/;
@@ -224,18 +224,18 @@ describe('fast publisher isolated renderer dist', () => {
       }]);
       expect(receipt.sitemapEntries[0]).not.toHaveProperty('loc');
 
-      expect(() => checkJobPageContracts(
+      await expect(checkJobPageContracts(
         { ...receipt, pages: structuredClone(receipt.pages), sitemapEntries: [] },
         expectedPagePlan,
         fullBuildSitemapLocs,
-      )).toThrow(`sitemap-eligible offer page is missing from the jobs sitemap receipt: ${germanPage.path}`);
+      )).rejects.toThrow(`sitemap-eligible offer page is missing from the jobs sitemap receipt: ${germanPage.path}`);
 
       const germanFile = path.join(distDir, germanPage.path.slice(1), 'index.html');
       const germanHtml = fs.readFileSync(germanFile, 'utf8');
       expect(germanHtml).toMatch(indexRobotsMeta);
       fs.writeFileSync(germanFile, germanHtml.replace(indexRobotsMeta, '$1noindex'));
-      expect(() => checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs))
-        .toThrow('noindex offer page is present in the jobs sitemap receipt');
+      await expect(checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs))
+        .rejects.toThrow('noindex offer page is present in the jobs sitemap receipt');
     }
     expect(receipt.schema).toBe('jobs-fast-render/v1');
     expect(receipt.requestedIds).toEqual(batchIds);

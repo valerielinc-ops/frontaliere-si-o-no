@@ -356,6 +356,11 @@ describe("jobs fast-publish HTML asset contract", () => {
       ),
     ).toBe(true);
     expect(
+      hasGoogleAnalyticsRuntime(
+        '<script type="module" src="https://cdn.frontaliereticino.ch/assets/index-entry.js"></script>',
+      ),
+    ).toBe(true);
+    expect(
       hasGoogleAnalyticsRuntime('<script src="/assets/unrelated.js"></script>'),
     ).toBe(false);
     expect(

@@ -283,12 +283,14 @@ export function parseMeasures(logText) {
 }
 
 /** Variabili che `crawler-entry.sh` si aspetta da Cloud Run, per il gruppo `group` dell'ondata. */
-export function taskEnv({ group, waveId, config, taskCount = GROUP_IDS.length }) {
+export function taskEnv({ group, waveId, config }) {
   const env = {
+    ...config.env,
     CLOUD_RUN_JOB: 'crawler-wave',
     CLOUD_RUN_EXECUTION: waveId,
-    CLOUD_RUN_TASK_INDEX: String(Number(group) - 1),
-    CLOUD_RUN_TASK_COUNT: String(taskCount),
+    CLOUD_RUN_TASK_INDEX: '0',
+    CLOUD_RUN_TASK_COUNT: '1',
+    GROUP_OVERRIDE: group,
     WAVE_MODE: config.mode,
     GOOGLE_CLOUD_PROJECT: config.project,
     CRAWLER_BUCKET: config.bucket,
@@ -296,7 +298,6 @@ export function taskEnv({ group, waveId, config, taskCount = GROUP_IDS.length })
     CRAWLER_WAVE_RUNTIME: 'vm',
     CRAWLER_VM_INSTANCE: 'crawler-vm',
     CRAWLER_VM_ZONE: 'europe-west6-a',
-    ...config.env,
   };
   if (config.siteCodeCommit) env.SITE_CODE_COMMIT = config.siteCodeCommit;
   return Object.entries(env).map(([key, value]) => `${key}=${value}`);

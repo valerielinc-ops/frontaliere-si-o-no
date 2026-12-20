@@ -13,6 +13,7 @@ import {
   materializeIssuePacket,
   OPEN_ISSUES_LIMIT,
   planIssueActions,
+  readSlices,
 } from '../scripts/ci/crawler-data-quality-candidates.mjs';
 
 function worstCaseReport() {
@@ -42,6 +43,26 @@ function worstCaseReport() {
     housekeeping: {
       emptyLocaleBuckets: [{ file: 'c.json', id: 'job-c', locale: 'fr' }],
       staleActive: [{ file: 'd.json', id: 'job-d', crawledAt: '2026-01-01T00:00:00.000Z' }],
+    },
+  });
+}
+
+function cleanReport() {
+  return buildCrawlerDataQualityReport({
+    generatedAt: '2026-12-20T12:00:00.000Z',
+    windowDays: 15,
+    runUrl: 'https://github.com/acme/site/actions/runs/12345',
+    sourceRef: 'refs/heads/main',
+    fileCount: 2,
+    jobCount: 3,
+    commitCount: 1,
+    contamination: { moved: 0, affected: [] },
+    duplicates: [],
+    translation: null,
+    housekeeping: {
+      emptyLocaleBuckets: [],
+      staleActive: [],
+      heartbeatlessActive: { total: 1, active: 1, heartbeatless: 0, byCrawler: [] },
     },
   });
 }
@@ -116,7 +137,7 @@ describe('bounded weekly crawler data-quality candidates (#6787)', () => {
   it('performs zero issue mutations and writes no body when there are no findings', () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'crawler-quality-empty-'));
     const outputPath = path.join(root, 'packet.json');
-    const report = { ...worstCaseReport(), findings: [] };
+    const report = cleanReport();
 
     const packet = materializeIssuePacket(report, [], { outputPath, bodyDir: root });
 
@@ -128,6 +149,147 @@ describe('bounded weekly crawler data-quality candidates (#6787)', () => {
       deferredFindings: 0,
     });
     expect(fs.readdirSync(root).sort()).toEqual(['packet.json']);
+  });
+
+  it('closes only the marked stale-active issue after a complete zero measurement', () => {
+    const report = cleanReport();
+    const staleMarker = '<!-- crawler-data-quality:active-records-stale-over-60-days -->';
+    const staleIssue = { number: 21738, title: 'different', body: staleMarker, comments: [] };
+    const unrelatedIssue = {
+      number: 21739,
+      title: '[data-quality] housekeeping: record attivi non ricrawlati da 60 giorni',
+      body: '<!-- crawler-data-quality:active-records-without-crawledAt -->',
+      comments: [],
+    };
+
+    expect(planIssueActions(report, [staleIssue, unrelatedIssue])).toEqual([{
+      index: 1,
+      key: 'active-records-stale-over-60-days',
+      kind: 'close',
+      issueNumber: 21738,
+      reason: 'completed',
+      comment: expect.stringContaining(report.runUrl),
+    }]);
+    expect(planIssueActions(report, [unrelatedIssue])).toEqual([]);
+    expect(planIssueActions(report, [staleIssue, { ...staleIssue, number: 21740 }])).toEqual([]);
+    expect(planIssueActions({ ...report, sourceRef: 'refs/heads/feature/audit-preview' }, [staleIssue])).toEqual([]);
+
+    const incomplete = {
+      ...report,
+      metrics: { ...report.metrics, staleActiveRecords: null },
+    };
+    expect(planIssueActions(incomplete, [staleIssue])).toEqual([]);
+
+    const staleAgain = {
+      ...report,
+      metrics: { ...report.metrics, staleActiveRecords: 1 },
+      findings: [{
+        key: 'active-records-stale-over-60-days',
+        title: '[data-quality] housekeeping: record attivi non ricrawlati da 60 giorni',
+      }],
+    };
+    expect(planIssueActions(staleAgain, [staleIssue]).map((action) => action.kind)).toEqual(['comment']);
+  });
+
+  it('accepts a valid empty slice and rejects malformed census shapes before measuring zero', () => {
+    const validRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'crawler-quality-valid-empty-'));
+    try {
+      fs.writeFileSync(path.join(validRoot, 'empty.json'), JSON.stringify({ jobs: [] }));
+      expect(readSlices(validRoot)).toMatchObject([{ file: 'empty.json', jobs: [] }]);
+    } finally {
+      fs.rmSync(validRoot, { recursive: true, force: true });
+    }
+
+    const malformedSlices = [
+      { file: 'missing-jobs.json', value: { records: [] } },
+      { file: 'non-array-jobs.json', value: { jobs: {} } },
+      { file: 'invalid-job-record.json', value: { jobs: [null] } },
+    ];
+    for (const { file, value } of malformedSlices) {
+      const root = fs.mkdtempSync(path.join(os.tmpdir(), 'crawler-quality-malformed-'));
+      try {
+        fs.writeFileSync(path.join(root, file), JSON.stringify(value));
+        expect(() => readSlices(root)).toThrow(`Invalid crawler slice ${file}`);
+      } finally {
+        fs.rmSync(root, { recursive: true, force: true });
+      }
+    }
+  });
+
+  it('materializes zero-measurement closure within the existing five-mutation cap', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'crawler-quality-resolve-cap-'));
+    const report = {
+      ...cleanReport(),
+      findings: Array.from({ length: 6 }, (_, index) => ({
+        key: `remaining-finding-${index + 1}`,
+        title: `[data-quality] test: remaining finding ${index + 1}`,
+        category: 'test',
+        summary: 'synthetic finding for cap coverage',
+        evidence: ['measured fixture'],
+        affectedFiles: [],
+        nextStep: 'Inspect the fixture',
+      })),
+    };
+    const staleIssue = {
+      number: 21738,
+      title: 'stale active record finding',
+      body: '<!-- crawler-data-quality:active-records-stale-over-60-days -->',
+    };
+
+    const packet = materializeIssuePacket(report, [staleIssue], {
+      outputPath: path.join(root, 'packet.json'),
+      bodyDir: root,
+    });
+
+    expect(packet.actions).toHaveLength(5);
+    expect(packet.actions[0]).toMatchObject({ kind: 'close', issueNumber: 21738 });
+    expect(packet.actions.filter((action) => action.kind === 'create')).toHaveLength(4);
+    expect(packet.scheduling).toMatchObject({ totalFindings: 6, deferredFindings: 2 });
+    expect(fs.readdirSync(root).filter((file) => file.endsWith('.md'))).toHaveLength(4);
+  });
+
+  it('re-checks the issue state before closing and records the measured evidence', () => {
+    const report = cleanReport();
+    const action = planIssueActions(report, [{
+      number: 21738,
+      title: 'stale active record finding',
+      body: '<!-- crawler-data-quality:active-records-stale-over-60-days -->',
+    }])[0];
+    const calls: string[][] = [];
+    const openRunner = (_command: string, args: string[]) => {
+      calls.push(args);
+      return args[0] === 'issue' && args[1] === 'view'
+        ? { status: 0, stdout: 'OPEN\n', stderr: '' }
+        : { status: 0, stdout: 'closed', stderr: '' };
+    };
+
+    expect(executeIssuePacket({ actions: [action] }, openRunner)).toEqual({
+      attempted: 1,
+      created: 0,
+      commented: 0,
+      closed: 1,
+      skipped: 0,
+    });
+    expect(calls).toEqual([
+      ['issue', 'view', '21738', '--json', 'state', '-q', '.state'],
+      [
+        'issue', 'close', '21738', '--reason', 'completed', '--comment', action.comment,
+      ],
+    ]);
+    expect(action.comment).toContain('0 record attivi oltre 60 giorni');
+    expect(action.comment).toContain('refs/heads/main');
+    expect(action.comment).toContain(report.runUrl);
+
+    const closedCalls: string[][] = [];
+    const closedRunner = (_command: string, args: string[]) => {
+      closedCalls.push(args);
+      return { status: 0, stdout: 'CLOSED\n', stderr: '' };
+    };
+    expect(executeIssuePacket({ actions: [action] }, closedRunner)).toMatchObject({
+      closed: 0,
+      skipped: 1,
+    });
+    expect(closedCalls).toHaveLength(1);
   });
 
   it('rotates more than five findings deterministically so none starves', () => {
@@ -369,7 +531,7 @@ describe('bounded weekly crawler data-quality candidates (#6787)', () => {
       return { status: 0, stderr: '', stdout: '' };
     });
 
-    expect(result).toEqual({ attempted: 0, created: 0, commented: 0, skipped: 0 });
+    expect(result).toEqual({ attempted: 0, created: 0, commented: 0, closed: 0, skipped: 0 });
     expect(calls).toBe(0);
   });
 
