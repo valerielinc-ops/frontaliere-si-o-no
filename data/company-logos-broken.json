@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-13T18:53:10.500Z",
+  "generatedAt": "2026-12-20T10:00:30.412Z",
   "source": {
     "path": "data/jobs.json",
-    "jobCount": 34182
+    "jobCount": 33898
   },
-  "checked": 697,
-  "ok": 697,
-  "qualityOk": 695,
+  "checked": 702,
+  "ok": 702,
+  "qualityOk": 699,
   "broken": 0,
   "brokenJobCount": 0,
   "pendingDeploy": 0,
   "pendingDeployJobCount": 0,
   "pendingDeployUrls": [],
-  "missing": 653,
-  "missingJobCount": 1235,
+  "missing": 729,
+  "missingJobCount": 1407,
   "partial": 0,
   "partialJobCount": 0,
   "unverified": 0,
   "unverifiedJobCount": 0,
-  "lowQuality": 2,
-  "lowQualityJobCount": 6,
+  "lowQuality": 3,
+  "lowQualityJobCount": 11,
   "qualityUnverified": 0,
   "qualityUnverifiedJobCount": 0,
   "urls": [],
@@ -49,6 +49,19 @@
       "qualityReason": "intrinsic-dimensions-too-small",
       "width": 32,
       "height": 32
+    },
+    {
+      "reference": "/images/brands/swenex-swiss-energy-exchange-ltd.ico",
+      "kind": "local",
+      "jobs": 5,
+      "companyKeys": [
+        "swenex-swiss-energy-exchange-ltd"
+      ],
+      "url": "https://cdn.frontaliereticino.ch/images/brands/swenex-swiss-energy-exchange-ltd.ico",
+      "qualityStatus": "low-quality",
+      "qualityReason": "intrinsic-dimensions-too-small",
+      "width": 16,
+      "height": 16
     }
   ]
 }
