@@ -105,6 +105,30 @@ describe('unpaid application withdrawal', () => {
     expect(sendCascade).toHaveBeenCalledTimes(paid ? 0 : 1);
   });
 
+  it('does not send when payment settles after the withdrawal claim', async () => {
+    const { db, ref, setup } = fixture();
+    await setup();
+    await markUnpaidWithdrawalDue({ db, orderId, nowMs });
+    const runTransaction = db.runTransaction.bind(db);
+    let claimFinished = false;
+    db.runTransaction = async callback => {
+      const result = await runTransaction(callback);
+      if (!claimFinished) {
+        claimFinished = true;
+        await ref.set({ paymentStatus: 'paid' }, { merge: true });
+      }
+      return result;
+    };
+    const sendCascade = vi.fn(async () => ({ sent: [{}], failed: [] }));
+
+    expect(await actOnUnpaidWithdrawal({ db, orderId, action: 'email', actor, sendCascade, nowMs }))
+      .toEqual({ status: 'paid_before_withdrawal' });
+    expect(sendCascade).not.toHaveBeenCalled();
+    expect((await ref.get()).data()?.unpaidWithdrawal).toMatchObject({
+      status: 'paid_before_withdrawal', closedAt: nowMs, by: actor,
+    });
+  });
+
   async function ambiguousWithdrawal() {
     const { db, ref, setup } = fixture();
     await setup();

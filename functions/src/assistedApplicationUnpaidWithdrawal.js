@@ -149,6 +149,21 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
   const ownMessageId = withdrawalMessageId(orderId, nowMs);
   const thread = withdrawalThread(withdrawal, ownMessageId);
   const text = withdrawal.preview;
+  const sendCheck = await db.runTransaction(async transaction => {
+    const current = (await transaction.get(ref)).data();
+    const currentWithdrawal = current?.unpaidWithdrawal;
+    if (currentWithdrawal?.status !== 'sending' || currentWithdrawal.sendingAt !== nowMs) {
+      return { status: currentWithdrawal?.status || 'not_due' };
+    }
+    if (current.paymentStatus === 'paid') {
+      transaction.set(ref, { unpaidWithdrawal: {
+        status: 'paid_before_withdrawal', closedAt: nowMs, by: actor, sendingAt: FieldValue.delete(),
+      } }, { merge: true });
+      return { status: 'paid_before_withdrawal' };
+    }
+    return { status: 'sending' };
+  });
+  if (sendCheck.status !== 'sending') return sendCheck;
   let status = 'unknown';
   try {
     const result = await sendCascade([{
