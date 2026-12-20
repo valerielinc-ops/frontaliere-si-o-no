@@ -3533,6 +3533,7 @@ describe('cross-repo crawler execution artifacts', () => {
     });
     const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'crawler-canonical-locks-'));
     const canonicalRepository = path.join(temp, 'canonical');
+    const siblingWorktree = path.join(temp, 'sibling');
     const gitEnv = { ...process.env, GIT_CONFIG_NOSYSTEM: '1' };
     const runPreparation = () => execFileSync(
       'bash',
@@ -3548,11 +3549,16 @@ describe('cross-repo crawler execution artifacts', () => {
       execFileSync('git', ['-C', canonicalRepository, 'config', 'user.email', 'fixer@example.invalid'], { env: gitEnv });
       execFileSync('git', ['-C', canonicalRepository, 'config', 'user.name', 'FU-005 test'], { env: gitEnv });
       execFileSync('git', ['-C', canonicalRepository, 'commit', '--quiet', '--allow-empty', '-m', 'fixture'], { env: gitEnv });
+      execFileSync('git', ['-C', canonicalRepository, 'worktree', 'add', '--detach', siblingWorktree, 'HEAD'], { env: gitEnv });
 
       const gitDir = path.join(canonicalRepository, '.git');
       const indexLock = path.join(gitDir, 'index.lock');
-      const siblingWorktreeLock = path.join(gitDir, 'worktrees', 'sibling', 'held.lock');
-      fs.mkdirSync(path.dirname(siblingWorktreeLock), { recursive: true });
+      const siblingGitDir = execFileSync(
+        'git',
+        ['-C', siblingWorktree, 'rev-parse', '--absolute-git-dir'],
+        { env: gitEnv, encoding: 'utf8' },
+      ).trim();
+      const siblingWorktreeLock = path.join(siblingGitDir, 'held.lock');
       fs.writeFileSync(indexLock, 'partial canonical metadata\n');
       fs.writeFileSync(siblingWorktreeLock, 'sibling worktree metadata\n');
 
