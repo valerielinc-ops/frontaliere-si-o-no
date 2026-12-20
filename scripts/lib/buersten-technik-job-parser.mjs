@@ -197,15 +197,21 @@ function reconcileListingDetails(listings) {
   const urls = new Set();
   const identities = new Set();
   for (const row of rows) {
-    const sourceUrl = canonicalBuerstenTechnikDetailUrl(row?.sourceUrl || '');
     const detailUrl = canonicalBuerstenTechnikDetailUrl(row?.url || '');
-    if (!sourceUrl || sourceUrl !== detailUrl || urls.has(sourceUrl)) {
+    // `url` is the primary identity emitted for explicit detail links. Prospector
+    // omits `sourceUrl` for those rows; accept that shape only after the exact
+    // Yousty vacancy route above proves company ownership. When sourceUrl is
+    // present it remains independent evidence and must agree with that identity.
+    const sourceUrl = row?.sourceUrl === undefined
+      ? detailUrl
+      : canonicalBuerstenTechnikDetailUrl(row.sourceUrl);
+    if (!detailUrl || sourceUrl !== detailUrl || urls.has(detailUrl)) {
       failIncompleteSnapshot('listing detail URL is missing, duplicated, or mismatched', discoveredCount);
     }
-    urls.add(sourceUrl);
+    urls.add(detailUrl);
 
-    const { detail, titleEvidence } = listingDetailsFor(listings, sourceUrl);
-    if (!detail || detail.status !== 200 || detail.url !== sourceUrl
+    const { detail, titleEvidence } = listingDetailsFor(listings, detailUrl);
+    if (!detail || detail.status !== 200 || detail.url !== detailUrl
       || !detail.detail?.youstyApprenticeshipId
       || identities.has(detail.detail.youstyApprenticeshipId)) {
       failIncompleteSnapshot('native Yousty detail identity is missing, duplicated, or mismatched', discoveredCount);
