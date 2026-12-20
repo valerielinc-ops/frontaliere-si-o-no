@@ -28,6 +28,7 @@ on:
       - 'build-plugins/shared/weeklyEmployersRoutes.mjs'
       - 'scripts/lib/expired-job-edge-dataset.mjs'
       - 'scripts/lib/new-jobs-sitemap.mjs'
+      - 'scripts/lib/offensive-term-guard.mjs'
       - 'scripts/cf-locale-failover-setup.mjs'
       - 'scripts/cf-worker-observability-settings.mjs'
       - 'scripts/cf-purge-worker-origin-cache.mjs'

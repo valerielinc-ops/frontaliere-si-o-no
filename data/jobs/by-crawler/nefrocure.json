@@ -8,9 +8,9 @@
       "slug": "medico-specializzato-in-nefrologia-con-numero-rcc-nefrocure-lugano",
       "slugByLocale": {
         "it": "medico-specializzato-in-nefrologia-con-numero-rcc-nefrocure-lugano",
-        "en": "medico-specializzato-in-nefrologia-con-numero-rcc-nefrocure-lugano",
-        "de": "medico-specializzato-in-nefrologia-con-numero-rcc-nefrocure-lugano",
-        "fr": "medico-specializzato-in-nefrologia-con-numero-rcc-nefrocure-lugano"
+        "en": "medical-specialist-in-nephrology-with-rcc-number-centro-dialisi-nefrocure-lugano",
+        "de": "medizinischer-spezialist-fur-nephrologie-mit-rcc-nummer-centro-dialisi-nefrocure-lugano",
+        "fr": "specialiste-medical-en-nephrologie-avec-numero-rcc-centro-dialisi-nefrocure-lugano"
       },
       "company": "Centro Dialisi Nefrocure",
       "companyKey": "nefrocure",
@@ -65,7 +65,18 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:31:25.389Z"
+      "firstSeenAt": "2026-12-20T09:31:25.389Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "medico-specializzato-in-nefrologia-con-numero-rcc-nefrocure-lugano"
+        ],
+        "de": [
+          "medico-specializzato-in-nefrologia-con-numero-rcc-nefrocure-lugano"
+        ],
+        "fr": [
+          "medico-specializzato-in-nefrologia-con-numero-rcc-nefrocure-lugano"
+        ]
+      }
     }
   ]
 }

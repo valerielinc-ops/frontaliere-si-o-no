@@ -706,8 +706,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "url": "https://jobs.postfinance.ch/job/AI-Engineer-Chat-und-Voicebot/74762-de_DE",
@@ -1225,8 +1224,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich-Oerlikon",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "url": "https://jobs.postfinance.ch/job/Kundenbetreuerin-Customer-Center-Zofingen/72476-de_DE",

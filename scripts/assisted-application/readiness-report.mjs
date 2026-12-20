@@ -55,7 +55,9 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     if (record.use !== 'portal_page' || !(at >= CUTOFF)) continue;
     const id = record.page_key || JSON.stringify([record.ref, at, record.text_hash, record.mode ?? 'shadow']);
     if (!pages.has(id)) pages.set(id, Object.create(null));
-    pages.get(id)[record.question] = record;
+    const page = pages.get(id);
+    if (record.page_key && Object.hasOwn(page, record.question)) continue;
+    page[record.question] = record;
   }
   const activePages = [];
   const incompletePageGroups = new Set();

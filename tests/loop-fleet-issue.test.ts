@@ -6,6 +6,7 @@ import {
   COHORT_UNREACHABLE_MARKER,
   FIXER_ROUTING_LABELS,
   KEEP_OPEN_LABEL,
+  LOOP_ISSUE_BINDINGS,
   LOOP_OK_STREAK,
   LOOP_STATE_AWAITING_SAMPLE,
   LOOP_STATE_CHANGE_MARKER,
@@ -360,6 +361,38 @@ describe('reportLoopIssue', () => {
 });
 
 describe('resolveLoopIssue', () => {
+  it('records an unmeasurable canonical outcome and resets its streak without throwing', async () => {
+    const github = fakeGithub();
+    const issue = github.add(LOOP_ISSUE_BINDINGS.L4.loopTitles[0], upsertLoopStateBlock('', {
+      loopId: 'L4',
+      ok: true,
+      okStreak: 2,
+      resolutionGateVersion: 1,
+    }));
+    github.deps.env = { GITHUB_RUN_ID: 'run-123', GITHUB_SHA: 'abc123' };
+
+    const outcome = await resolveLoopIssue({
+      loopId: 'L4',
+      loopTitles: LOOP_ISSUE_BINDINGS.L4.loopTitles,
+      eventName: 'schedule',
+      canonicalHealth: {
+        recordType: 'health',
+        loopId: 'L4',
+        ok: false,
+        execution: { runId: 'run-123', sha: 'abc123' },
+        outcome: { status: 'partial' },
+      },
+    }, github.deps);
+
+    expect(outcome).toMatchObject({
+      persisted: true,
+      reset: [issue.number],
+      skipped: 'canonical-measured-outcome-not-validated',
+    });
+    expect(parseLoopState(issue.body)).toMatchObject({ okStreak: 0, resolutionGateVersion: 1 });
+    expect(issue.state).toBe('OPEN');
+  });
+
   it('does not close below the streak and never comments', async () => {
     const github = fakeGithub();
     await report(github, 'invalid jobs 799');

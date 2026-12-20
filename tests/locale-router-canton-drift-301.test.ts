@@ -168,6 +168,44 @@ describe('locale-router canton-drift 301', () => {
     expect(canonRequests[0]).toContain(`/job-canon/releases/1001/v2/${jobCanonV2ShardKey(slug)}.json`);
   });
 
+  it.each([200, 301])('checks an origin %i on an unsafe leaf against the released map', async (originStatus) => {
+    const bad = 'pedophile-exemple-12345';
+    const target = '/fr/trouver-emploi-berne/logopadin-exemple-bern-12345/';
+    const stale = `/fr/trouver-emploi-valais/${bad}/`;
+    const fetcher = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+      const url = new URL(fetchUrl(input));
+      if (url.pathname === '/cdn-build-id.txt') return new Response('1001');
+      if (url.pathname.startsWith('/job-canon/')) {
+        return Response.json({ [bad]: { alias: { fr: target } } });
+      }
+      if (url.pathname.includes('logopadin-exemple-bern-12345')) {
+        return new Response('<html><title>Logopädin</title></html>', {
+          headers: { 'Content-Type': 'text/html' },
+        });
+      }
+      return originStatus === 301
+        ? new Response(null, { status: 301, headers: { Location: new URL(stale, url).href } })
+        : new Response('<html><title>Pédophile</title></html>', { headers: { 'Content-Type': 'text/html' } });
+    });
+    try {
+      const res = await worker.fetch(new Request(`${APEX}/fr/trouver-emploi-berne/${bad}/`), {}, ctx);
+      expect(res.status).toBe(301);
+      expect(res.headers.get('Location')).toBe(target);
+    } finally {
+      fetcher.mockRestore();
+    }
+  });
+
+  it('keeps a canonical 200 when job-canon publishes the employer’s own wording', async () => {
+    const slug = 'murder-investigator-example-zurich';
+    mockVersionedFetch({
+      originStatus: 200,
+      v2Map: { [slug]: { en: '/en/find-jobs-zurich' } },
+    });
+    const res = await worker.fetch(new Request(`${APEX}/en/find-jobs-zurich/${slug}/`), {}, ctx);
+    expect(res.status).toBe(200);
+  });
+
   it('does not fall back to v1 when a successful v2 shard lacks the slug', async () => {
     const slug = 'some-job-xyz';
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});

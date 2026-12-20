@@ -217,8 +217,7 @@
       "addressLocality": "Brione sopra Minusio / Magadino",
       "streetAddress": "Brione sopra Minusio / Magadino",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "grotto-ca-nostra-7c028891ff2b87be",
@@ -369,7 +368,6 @@
       "streetAddress": "Brione sopra Minusio / Magadino",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "previousSlugs": [
         "runner-servizio-piatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino"
       ]

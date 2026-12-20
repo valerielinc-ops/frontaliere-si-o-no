@@ -58,6 +58,7 @@
  */
 import { stat } from 'node:fs/promises';
 import { runAudits, filterAuditors, DEFAULT_DIST } from './lib/audit-runner.mjs';
+import { factory as jobOffensiveEmission } from './lib/audit-job-offensive-emission.mjs';
 
 // ─── Register migrated audits ────────────────────────────────────────────────
 // Each migration imports the audit's `factory()` and the runner instantiates
@@ -105,6 +106,7 @@ const REGISTRY = [
   { factory: duplicateStructuredData, name: 'duplicate-structured-data' },
   { factory: linkAnchorText, name: 'link-anchor-text' },
   { factory: duplicateMetaDescription, name: 'duplicate-meta-description' },
+  { factory: jobOffensiveEmission, name: 'job-offensive-emission' },
   { factory: informationGain, name: 'information-gain' },
 ];
 
@@ -149,7 +151,7 @@ async function main() {
   const auditors = REGISTRY.map((r) =>
     r.name === 'single-h1-per-page'
       ? r.factory({ sampleRate, historicalCorpus: reassembledCorpus })
-      : r.factory({ sampleRate }),
+      : r.factory({ sampleRate, distDir: distArg }),
   );
 
   // Optional filter

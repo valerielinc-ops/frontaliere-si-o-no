@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T15:35:04.897Z",
+  "generatedAt": "2026-12-20T16:40:22.979Z",
   "totalEvents": 21403,
   "events": [
     {
@@ -670716,7 +670716,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La band belga René Binamé proviene dalla Vallonia ed è legata all’anarcho-punk e al free punk. Per l’appuntamento al Musikzentrum Sedel sono indicati anche chanson e folk.",
+      "descriptionByLocale": {
+        "it": "La band belga René Binamé proviene dalla Vallonia ed è legata all’anarcho-punk e al free punk. Per l’appuntamento al Musikzentrum Sedel sono indicati anche chanson e folk.",
+        "en": "René Binamé is a Belgian band from Wallonia, associated with anarcho-punk and free punk. The Musikzentrum Sedel event is also listed under chanson and folk.",
+        "de": "René Binamé stammt aus der belgischen Wallonie und wird dem Anarcho-Punk sowie dem Free-Punk zugerechnet. Für den Auftritt im Musikzentrum Sedel sind außerdem Chanson und Folk vermerkt.",
+        "fr": "Le groupe belge René Binamé est originaire de Wallonie et associé à l’anarcho-punk ainsi qu’au free-punk. L’événement au Musikzentrum Sedel mentionne aussi la chanson et le folk."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:1da10e9e135f4a3eaf2b43457dd2445f",
@@ -694594,7 +694602,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La visita commentata è dedicata a un’esposizione temporanea. I commissari dell’esposizione accompagnano il percorso.",
+      "descriptionByLocale": {
+        "it": "La visita commentata è dedicata a un’esposizione temporanea. I commissari dell’esposizione accompagnano il percorso.",
+        "en": "The guided visit focuses on a temporary exhibition. The exhibition’s curators take part in the visit.",
+        "de": "Die Führung gilt einer temporären Ausstellung. Die Kuratoren der Ausstellung begleiten den Rundgang.",
+        "fr": "La visite commentée porte sur une exposition temporaire. Les commissaires de l’exposition participent à la visite."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:visite-commissaires-exposition-1",

@@ -13,7 +13,7 @@ vi.mock('../scripts/assisted-application/lib/portal/diagnostics.mjs', async impo
     beginAttempt: async () => {}, beforeClick: () => {}, afterClick: () => {}, beforeSubmit: async () => {},
     finalClick: () => {}, challengeAfterClick: () => false, afterSubmit: async () => {}, finish: async () => {} }),
 }));
-import { submitViaPortal } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { portalShadowPageKey, submitViaPortal } from '../scripts/assisted-application/lib/portal/portal.mjs';
 
 const title = 'Infrastructure Strategy Manager';
 const profileUrl = 'https://careers.example/Careers/ApplicationConfirmation?jobId=42';
@@ -157,5 +157,21 @@ describe('the runner stops on a page it cannot name', () => {
     expect(decide.mock.calls.length).toBeGreaterThan(1);
     expect(result.evidence.readinessTelemetry.shadowSinkSuccess).toBe(decide.mock.calls.length);
     expect(result.evidence.readinessTelemetry.sinkResults).toHaveLength(decide.mock.calls.length);
+  });
+});
+
+describe('portal shadow page keys', () => {
+  const key = (query: string, text = 'Answer the questions') =>
+    portalShadowPageKey('fixture-order', 'fixture-round', new URL(`https://wizard.example/apply/?${query}`), { text });
+
+  it('distinguishes wizard steps by query or by visible text', () => {
+    expect(key('step=1')).not.toBe(key('step=2'));
+    expect(key('step=1')).not.toBe(key('step=1', 'Confirm the answers'));
+  });
+
+  it('ignores tracking, session tokens and query ordering', () => {
+    const original = key('step=1&job=2&token=first&session_id=one&utm_source=mail');
+    expect(original).toMatch(/^[a-f0-9]{64}$/);
+    expect(key('job=2&step=1&token=second&SESSION_ID=two', 'Answer  the questions')).toBe(original);
   });
 });

@@ -217,6 +217,7 @@ export async function requestGcpMetadataIdToken({
   if (audience !== SOURCE_RELAY_GCP_AUDIENCE) throw new Error('gcp_metadata_audience_not_allowed');
   const endpoint = new URL('http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity');
   endpoint.searchParams.set('audience', audience);
+  endpoint.searchParams.set('format', 'full');
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const abortFromParent = () => controller.abort();
