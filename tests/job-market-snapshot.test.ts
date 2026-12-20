@@ -378,7 +378,7 @@ describe('active job market snapshot inventory', () => {
     try {
       const plugin = jobMarketSnapshotPlugin(rootDir);
       if (typeof plugin.closeBundle !== 'function') throw new Error('Expected closeBundle handler.');
-      await plugin.closeBundle.call(createNoopPluginContext());
+      await plugin.closeBundle.call(await createNoopPluginContext());
 
       const itPath = buildCantonSnapshotPath('it', 'zurigo');
       const itHtml = fs.readFileSync(path.join(distDir, itPath.slice(1), 'index.html'), 'utf-8');

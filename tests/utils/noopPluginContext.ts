@@ -1,4 +1,5 @@
 import type { PluginContext, RollupError } from 'rollup';
+import { BuildEnvironment, resolveConfig } from 'vite';
 
 const unusedOperation = async (): Promise<never> => {
   throw new Error('The test plugin hook must not access the Rollup context.');
@@ -9,7 +10,8 @@ const unusedSyncOperation = (): never => {
 };
 
 /** A type-checked Rollup context for closeBundle hooks that do not use `this`. */
-export function createNoopPluginContext(): PluginContext {
+export async function createNoopPluginContext(): Promise<PluginContext> {
+  const config = await resolveConfig({ configFile: false }, 'build');
   const context = {
     addWatchFile() {},
     cache: {
@@ -19,6 +21,7 @@ export function createNoopPluginContext(): PluginContext {
       set() {},
     },
     debug() {},
+    environment: new BuildEnvironment('test', config),
     emitFile: () => 'unused-test-file-reference',
     error(value: RollupError | string): never {
       throw new Error(typeof value === 'string' ? value : String(value.message ?? value));

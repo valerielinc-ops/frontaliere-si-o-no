@@ -299,7 +299,7 @@ describe('automatic sector hub publication', () => {
       const { autoSectorHubPagesPlugin: makePlugin } = await import('../build-plugins/autoSectorHubPagesPlugin');
       const plugin = makePlugin(rootDir);
       if (typeof plugin.closeBundle !== 'function') throw new Error('Expected closeBundle handler.');
-      await plugin.closeBundle.call(createNoopPluginContext());
+      await plugin.closeBundle.call(await createNoopPluginContext());
 
       const inventory = readAutoSectorHubInventory(rootDir);
       expect(inventory.jobsBySlug.get('tecnica')?.get('it')?.map((job) => job.id)).toHaveLength(5);
