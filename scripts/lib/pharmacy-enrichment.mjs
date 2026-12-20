@@ -459,15 +459,9 @@ function tablePhoneContactKind(link) {
   return rowHeaderKind && rowHeaderKind !== 'unknown' ? rowHeaderKind : columnHeaderKind;
 }
 
-function phoneContactKindForLink(link) {
-  const accessibleLabel = phoneContactKind(link.getAttribute('aria-label'));
-  if (accessibleLabel !== 'unknown') return accessibleLabel;
-
-  const tableKind = tablePhoneContactKind(link);
-  if (tableKind !== undefined && tableKind !== 'unknown') return tableKind;
-
+function localPhoneContactKind(link) {
   const container = link.closest('li,dd') || link.parentElement;
-  if (!container) return 'unknown';
+  if (!container) return undefined;
   const labelNodes = [...container.querySelectorAll('h1,h2,h3,h4,h5,h6,label,strong,span,dt,th')]
     .map((node) => ({ node, kind: phoneContactKind(node.textContent) }))
     .filter((entry) => entry.kind !== 'unknown');
@@ -483,6 +477,37 @@ function phoneContactKindForLink(link) {
     previous = previous.previousElementSibling;
   }
   return phoneContactKind(container.textContent);
+}
+
+function definitionListPhoneContactKind(link) {
+  const definition = link.closest('dd');
+  const list = definition?.parentElement;
+  if (!definition || list?.tagName.toLowerCase() !== 'dl') return undefined;
+
+  const children = [...list.children];
+  const definitionIndex = children.indexOf(definition);
+  if (definitionIndex < 0) return 'ambiguous';
+  const term = children.slice(0, definitionIndex)
+    .reverse()
+    .find((child) => child.tagName.toLowerCase() === 'dt');
+  return term ? phoneContactKind(term.textContent) : undefined;
+}
+
+function phoneContactKindForLink(link) {
+  const accessibleLabel = phoneContactKind(link.getAttribute('aria-label'));
+  if (accessibleLabel !== 'unknown') return accessibleLabel;
+
+  // A label inside the link's own item/cell is more specific than a table
+  // column heading such as "Telefono" and must own this particular number.
+  const localKind = localPhoneContactKind(link);
+  if (localKind && localKind !== 'unknown') return localKind;
+
+  const definitionKind = definitionListPhoneContactKind(link);
+  if (definitionKind && definitionKind !== 'unknown') return definitionKind;
+
+  const tableKind = tablePhoneContactKind(link);
+  if (tableKind !== undefined && tableKind !== 'unknown') return tableKind;
+  return localKind || 'unknown';
 }
 
 function selectPublicPhone(telLinks, currentPhone) {
