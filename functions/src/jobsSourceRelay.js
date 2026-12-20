@@ -18,7 +18,7 @@ export const RELAY_MAX_REQUESTS_PER_HOUR = 300;
 export const RELAY_MIN_INTERVAL_MS = 1_000;
 export const RELAY_MAX_UPSTREAM_PER_DAY = 400;
 // Workday tenants (#20279) have their own daily ledger so a burst of Workday
-// fallbacks can never starve the three original relay sources, and vice versa.
+// fallbacks can never starve the source-specific relay callers, and vice versa.
 // Calibration: ~39 tenants x (1-3 listing pages + <=40 details) bounded by the
 // client budgets (scripts/lib/ats-clients/workday-client.mjs), a few runs/day.
 export const RELAY_WORKDAY_MAX_UPSTREAM_PER_DAY = 3_000;
@@ -317,6 +317,24 @@ export function parseAllowedRelayTarget(rawUrl) {
       return { url: target, host, path: target.pathname, methods: ['GET'], upstream: 'workday' };
     }
     return null;
+  }
+
+  // AXA's public Jibe listing API (#22394) is JSON, unlike its HTML detail
+  // pages. Keep this relay path to the Swiss listing with the exact query
+  // contract the crawler builds (pages 1..20, 100 rows/page); never expose
+  // the host as a general proxy.
+  if (host === 'careers.axa.com' && target.pathname === '/api/jobs') {
+    const params = [...target.searchParams.entries()];
+    const page = target.searchParams.get('page');
+    const limit = target.searchParams.get('limit');
+    if (
+      target.hash
+      || params.length !== 3
+      || target.searchParams.get('country') !== 'Switzerland'
+      || !/^(?:[1-9]|1\d|20)$/u.test(page || '')
+      || limit !== '100'
+    ) return null;
+    return { url: target, host, path: target.pathname, methods: ['GET'], upstream: 'axa-jibe' };
   }
 
   const isChurJob = host === 'jobs.chur.ch' && /^\/[^/]+-de-j\d+\.html$/u.test(target.pathname);

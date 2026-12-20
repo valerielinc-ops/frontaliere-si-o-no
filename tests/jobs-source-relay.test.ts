@@ -14,6 +14,7 @@ const ALLOWED_REPOSITORY = 'valerielinc-ops/frontaliere-si-o-no';
 const CHUR_URL = 'https://jobs.chur.ch/Pflegefachfrau-de-j1719.html';
 const ALTEN_LISTING_URL = 'https://www.alten.ch/career/jobs/';
 const ALTEN_JOB_URL = 'https://www.alten.ch/jobs/903-pipe-project-manager-it/';
+const AXA_LISTING_URL = 'https://careers.axa.com/api/jobs?country=Switzerland&page=1&limit=100';
 const RELAY_ENV = {
   ACTIONS_ID_TOKEN_REQUEST_URL: 'https://token.actions.githubusercontent.com/request',
   ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'actions-request-token',
@@ -63,6 +64,34 @@ afterEach(() => {
 });
 
 describe('jobsSourceRelay', () => {
+  it('allows only the exact AXA Swiss Jibe listing JSON contract', () => {
+    expect(parseAllowedRelayTarget(AXA_LISTING_URL)).toMatchObject({
+      host: 'careers.axa.com',
+      path: '/api/jobs',
+      methods: ['GET'],
+      upstream: 'axa-jibe',
+    });
+
+    for (const url of [
+      'https://careers.axa.com/api/jobs',
+      'https://careers.axa.com/api/jobs?country=Germany&page=1&limit=100',
+      'https://careers.axa.com/api/jobs?country=Switzerland&page=0&limit=100',
+      'https://careers.axa.com/api/jobs?country=Switzerland&page=1e1&limit=100',
+      'https://careers.axa.com/api/jobs?country=Switzerland&page=21&limit=100',
+      'https://careers.axa.com/api/jobs?country=Switzerland&page=1&limit=50',
+      'https://careers.axa.com/api/jobs?country=Switzerland&page=1&limit=100&extra=1',
+      'https://careers.axa.com/api/jobs?country=Switzerland&page=1&limit=100#fragment',
+      'https://careers.axa.com/api/jobs?country=Switzerland&country=Germany&page=1&limit=100',
+      'https://careers.axa.com/careers-home/jobs/26952?lang=de-de',
+      'https://careers.axa.com.evil.example/api/jobs?country=Switzerland&page=1&limit=100',
+      'https://www.careers.axa.com/api/jobs?country=Switzerland&page=1&limit=100',
+      'https://careers.axa.com:8443/api/jobs?country=Switzerland&page=1&limit=100',
+      'http://careers.axa.com/api/jobs?country=Switzerland&page=1&limit=100',
+    ]) {
+      expect(parseAllowedRelayTarget(url), url).toBeNull();
+    }
+  });
+
   it('allows only the canonical ALTEN listing and job-detail paths', () => {
     expect(parseAllowedRelayTarget(ALTEN_LISTING_URL)).toMatchObject({
       host: 'www.alten.ch',
@@ -116,6 +145,32 @@ describe('jobsSourceRelay', () => {
 
     expect(res.statusCode).toBe(403);
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it('forwards AXA listing GET and preserves the upstream JSON response', async () => {
+    const payload = { totalCount: 1, jobs: [{ data: { req_id: '123' } }] };
+    const fetchImpl = vi.fn(async () => new Response(JSON.stringify(payload), {
+      status: 200,
+      headers: { 'content-type': 'application/json; charset=utf-8' },
+    }));
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const handler = authenticatedHandler(fetchImpl, { rateLimiter: { allow: () => true } });
+    const res = responseRecorder();
+    try {
+      await handler(request(AXA_LISTING_URL), res);
+    } finally {
+      logSpy.mockRestore();
+    }
+
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['x-relay-source']).toBe('upstream');
+    expect(res.headers['content-type']).toBe('application/json; charset=utf-8');
+    expect(res.body).toBe(JSON.stringify(payload));
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    const [calledUrl, init] = fetchImpl.mock.calls[0] as unknown as [URL, RequestInit];
+    expect(String(calledUrl)).toBe(AXA_LISTING_URL);
+    expect(init.method).toBe('GET');
+    expect(init.redirect).toBe('manual');
   });
 
   it('blocks a redirect to an external host', async () => {
@@ -740,7 +795,7 @@ describe('source relay crawler client', () => {
 });
 
 // #20279: the relay is also the different-egress path for the Workday CXS API
-// (POST listing, GET detail), kept as narrow as the three static sources.
+// (POST listing, GET detail), kept as narrow as the static-source contracts.
 describe('jobsSourceRelay: Workday CXS (#20279)', () => {
   const WD_LISTING = 'https://alcon.wd5.myworkdayjobs.com/wday/cxs/alcon/careers_alcon/jobs';
   const WD_DETAIL = 'https://alcon.wd5.myworkdayjobs.com/wday/cxs/alcon/careers_alcon/job/Zurich/Engineer_R-1';
@@ -831,6 +886,7 @@ describe('jobsSourceRelay: Workday CXS (#20279)', () => {
     try {
       for (const req of [
         request(WD_LISTING),
+        postRequest(AXA_LISTING_URL, LISTING_BODY),
         postRequest(WD_DETAIL, LISTING_BODY),
         postRequest(CHUR_URL, LISTING_BODY),
       ]) {
@@ -876,7 +932,7 @@ describe('jobsSourceRelay: Workday CXS (#20279)', () => {
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps the Workday daily ledger separate from the three static sources', async () => {
+  it('keeps the Workday daily ledger separate from the other source contracts', async () => {
     const fetchImpl = vi.fn(async (input: URL | string) => new Response(
       String(input).includes('myworkdayjobs') ? '{"ok":true}' : '<html></html>',
       {

@@ -312,7 +312,7 @@ const SITE_REPOSITORY = 'valerielinc-ops/frontaliere-si-o-no';
 const CROSS_REPO_BACKOFF_SECONDS = 30;
 const SHA1_COMMIT_RE = /^[a-f0-9]{40}$/u;
 
-// Private Firebase relay for the three sources that refuse CI egress (FU-015,
+// Private Firebase relay for sources that refuse or block CI egress (FU-015,
 // site 10831; function in functions/src/jobsSourceRelay.js, PR 10631). The
 // owner provisioned Workload Identity Federation on 2026-10-05: pool
 // `github-actions`, provider `github` (repository condition: the corpus and
@@ -323,7 +323,7 @@ const SHA1_COMMIT_RE = /^[a-f0-9]{40}$/u;
 // Google-generated `run.app` URL (configuring/custom-audiences). The
 // cloudfunctions.net alias is not documented as an audience, so the relay is
 // both called and targeted through its run.app URL.
-export const SOURCE_RELAY_CRAWLER_SLUGS = Object.freeze(['stadt-chur', 'has-healthcare', 'alten']);
+export const SOURCE_RELAY_CRAWLER_SLUGS = Object.freeze(['axa', 'stadt-chur', 'has-healthcare', 'alten']);
 export const SOURCE_RELAY_URL = 'https://jobssourcerelay-cekssc5eoa-oa.a.run.app';
 export const SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER =
   'projects/957502085858/locations/global/workloadIdentityPools/github-actions/providers/github';
@@ -338,7 +338,7 @@ export const SOURCE_RELAY_ADMISSION_STEP_ID = 'source_relay_admission';
 // Workday crawlers (#20279): Workday answers HTTP 429 to GitHub runner egress,
 // so these members may fall back to the same relay (a different egress, hence
 // compatible with the #19723 contract) once the direct tenant circuit opens
-// (scripts/lib/ats-clients/workday-client.mjs). Unlike the three sources above
+// (scripts/lib/ats-clients/workday-client.mjs). Unlike required-relay sources above
 // the relay is an optional rescue here, not the only path: no
 // JOBS_SOURCE_RELAY_REQUIRED, so a failed auth step leaves the direct crawl
 // untouched. The list is the set of roster crawlers whose update script reaches
