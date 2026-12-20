@@ -89,7 +89,7 @@ export function agreedPageState(answers) {
  * @param {object} [deps] `decide` and its overrides (tests)
  * @returns {Promise<{state: string, route: string, cause?: string, confidence: number, provider: string}|null>}
  */
-export async function readPortalPage({ text, locale = '', candidate = null, ref = '', observeRules }, deps = {}) {
+export async function readPortalPage({ text, locale = '', candidate = null, ref = '', observeRules, shadowOnly, activeOnly, pageKey, routeOutcome }, deps = {}) {
   try {
     const { decide = defaultDecide, ...decideDeps } = deps;
     const answers = await decide({
@@ -101,7 +101,7 @@ export async function readPortalPage({ text, locale = '', candidate = null, ref 
       locale,
       known: () => [knownValuesOf({}, candidate?.profile, { identity: candidate?.identity })],
       ref,
-      observeRules,
+      observeRules, shadowOnly, activeOnly, pageKey, routeOutcome,
       // What the rules said about this page: nothing they could name.
       rules: { state: 'unknown', sent: 'unknown' },
     }, decideDeps);
@@ -125,7 +125,7 @@ export function pageFingerprint(url, text) {
 export function pageReader(read = readPortalPage, { maxReads = PORTAL_PAGE_MAX_READS } = {}) {
   const seen = new Map();
   return async (url, args, deps) => {
-    const key = pageFingerprint(url, args?.text);
+    const key = args?.pageKey || pageFingerprint(url, args?.text);
     if (!seen.has(key)) {
       if (seen.size >= maxReads) return null;
       seen.set(key, read(args, deps));

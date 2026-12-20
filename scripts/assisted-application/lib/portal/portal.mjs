@@ -83,7 +83,7 @@ import { installPortalReplayFence } from './replay-fence.mjs';
 import { isBlankPageUrl } from './navigation-url.mjs';
 import { SUCCESS_FACTORS_HOST_RE, successFactorsApplicationRouteCandidate, successFactorsHasUnprovenVacancySelector, successFactorsModuleIdentity } from './ats-recognize.mjs';
 import { supportingDocumentRole } from './document-role.mjs';
-import { pageFingerprint, pageReader } from './page-decision.mjs';
+import { PORTAL_PAGE_MAX_READS, pageFingerprint, pageReader } from './page-decision.mjs';
 import { accountAfterRejectedPassword, reserveOrBusyHandoff } from './accountDeposit.mjs';
 import { scopeHistoryFindingToJob } from './accountHistoryScope.mjs';
 import { sanitizePortalStopDiagnostics } from './stop-report.mjs';
@@ -15649,7 +15649,7 @@ export async function submitViaPortal(ctx) {
     const url = page.url();
     const text = await pageText(page).catch(() => '');
     return readPage(url, {
-      text, locale: ctx.language, candidate: ctx.candidate, ref: ctx.decisionRef || '',
+      text, locale: ctx.language, candidate: ctx.candidate, ref: ctx.decisionRef || '', activeOnly: Boolean(ctx.decisionRound),
       observeRules: async () => {
         const snapshot = await extractFields(page, NAVIGATION).catch(() => null);
         const nextText = await pageText(page).catch(() => '');
@@ -15662,11 +15662,40 @@ export async function submitViaPortal(ctx) {
       },
     }, ctx.decisionDeps || {});
   };
+  const shadowPages = new Map();
+  const observeShadowPage = (snapshot, stage) => {
+    if (!ctx.decisionRef || !ctx.decisionRound || shadowPages.size >= PORTAL_PAGE_MAX_READS || !snapshot.text) return;
+    const url = URL.parse(page.url());
+    if (!url) return;
+    const shape = JSON.stringify([url.origin, url.pathname, snapshot.pageMarker,
+      snapshot.fields?.map(({ kind, name, label }) => [kind, name, label])]);
+    const pageKey = createHash('sha256').update(JSON.stringify([ctx.decisionRef, ctx.decisionRound, shape])).digest('hex');
+    const state = REFUSED_RE.test(snapshot.text) ? 'error' : stage.kind === 'form' ? 'form' : 'unknown';
+    const existing = shadowPages.get(pageKey);
+    if (existing) {
+      if (existing.rulesState === 'unknown' && state !== 'unknown') existing.rulesState = state;
+      return;
+    }
+    const previous = [...shadowPages.values()].at(-1);
+    if (previous && !previous.routeOutcome) previous.routeOutcome = 'advanced';
+    const observation = {
+      pageKey, url: url.href, text: snapshot.text, locale: ctx.language, candidate: ctx.candidate,
+      ref: ctx.decisionRef, shadowOnly: true, rulesState: state,
+      observeRules: () => ({ state: observation.rulesState, sent: observation.rulesState === 'unknown' ? 'unknown' : false }),
+    };
+    shadowPages.set(pageKey, observation);
+  };
+  let shadowHandoff = '';
   // Pages (address and content) the model read as a form or a review step: the run plans and fills each once instead of stopping.
   const modelFormPages = new Set();
   // Where the runner stopped, for whoever takes over (encrypted with the rest of the evidence).
   let compareBeforeHandoff;
   const handoff = async (reason, metadata = {}) => {
+    shadowHandoff = reason;
+    if (page && shadowPages.size < PORTAL_PAGE_MAX_READS && ctx.decisionRound) {
+      const current = await extractFields(page, NAVIGATION).catch(() => null);
+      if (current) observeShadowPage({ ...current, text: await pageText(page).catch(() => '') }, { kind: 'unknown' });
+    }
     await compareBeforeHandoff?.();
     // SuccessFactors, Stadt Zürich (run 42818412495): account created, then /portalcareer said «Diese Stelle
     // kann zurzeit nicht angezeigt werden … nicht länger darauf bewerben», and the run stopped as a mismatch.
@@ -16306,6 +16335,7 @@ export async function submitViaPortal(ctx) {
       })) {
       return await handoff('application_region_unsupported');
     }
+    observeShadowPage({ ...snapshot, text: initialPageText }, { kind: 'unknown' });
     const opened = await openApplicationForm(context, page, snapshot, {
       applyUrl: ctx.applyUrl, postingUrl, sourceProtocol,
       selectedEntryUrl: entryUrl,
@@ -16807,14 +16837,21 @@ export async function submitViaPortal(ctx) {
     // How each portal's controls take a value, and the last look before the final button: off unless their switches say so.
     const fieldMemory = createFieldMemory({ store: ctx.knowledge?.fieldMemory || null, memoryMode: fieldMemoryMode(), compareMode: presubmitCompareMode(), evidence, log });
     let lastFilledPage;
-    if (fieldMemory.compareMode === 'shadow') {
+    const verifyShadowMemory = async (snapshot, moved = false, before = snapshot) => {
+      if (fieldMemory.memoryMode === 'shadow') {
+        await fieldMemory.afterTransition({ snapshot, moved, before, verifiedTransition: false });
+      }
+    };
+    if (fieldMemory.compareMode === 'shadow' || fieldMemory.memoryMode === 'shadow') {
       compareBeforeHandoff = async () => {
         const current = fieldMemory.wantedFor(pageEpoch).length > 0;
-        if (!current && !lastFilledPage) return;
+        const snapshot = await extractFields(page).catch(() => null);
+        if (snapshot) await verifyShadowMemory(snapshot).catch(() => {});
+        if (fieldMemory.compareMode !== 'shadow' || (!current && !lastFilledPage)) return;
         await comparePlannedValues({
           mode: 'shadow', epoch: current ? pageEpoch : lastFilledPage.epoch,
           url: current ? page.url() : lastFilledPage.url, memory: fieldMemory, evidence, log,
-          extract: current ? () => extractFields(page) : async () => lastFilledPage.snapshot,
+          extract: async () => current ? snapshot : lastFilledPage.snapshot,
         }).catch(() => {});
       };
     }
@@ -17041,6 +17078,11 @@ export async function submitViaPortal(ctx) {
           navigationEnabled: autonomousNavigation,
           allowApplicationEntry: canOpenApplicationEntry,
           workdayActionGuard,
+          observeFill: fieldMemory.compareMode === 'shadow' ? (fill) => {
+            if (fill.page !== agentStartPage || fill.url !== agentStartUrl) return;
+            const matches = current.fields.filter((field) => field.id === fill.id);
+            if (matches.length === 1) fieldMemory.observeAgentFill({ ...fill, field: matches[0], epoch: pageEpoch });
+          } : null,
           posting: {
             title: String(ctx.job?.title || ''),
             company: String(ctx.job?.company || ctx.job?.organization || ''),
@@ -17460,6 +17502,7 @@ export async function submitViaPortal(ctx) {
           ...stageEntryProvenance(page.url()), job: ctx.job, url: page.url(),
         });
       }
+      observeShadowPage(stageSnapshot, currentStage);
       const currentWorkdayContinuityFailure = workdayContinuityFailure(currentStage);
       if (currentWorkdayContinuityFailure) return await handoff(currentWorkdayContinuityFailure);
       evidence.steps.push({ step, url: page.url(), fields: snapshot.fields.length, errors: snapshot.errors || [] });
@@ -18506,7 +18549,7 @@ export async function submitViaPortal(ctx) {
           }
         }
         const transitionSourceUrl = page.url();
-        if (compareBeforeHandoff && fieldMemory.wantedFor(pageEpoch).length) {
+        if (fieldMemory.compareMode === 'shadow' && fieldMemory.wantedFor(pageEpoch).length) {
           lastFilledPage = { epoch: pageEpoch, url: transitionSourceUrl, snapshot: after };
         }
         const before = pageSignature(page, after);
@@ -18541,7 +18584,7 @@ export async function submitViaPortal(ctx) {
           return pageSignature(page, current) === before || (sameMarker && sameLabels);
         });
         const movedToNextPage = pageSignature(page, snapshot) !== before;
-        await fieldMemory.afterTransition({ snapshot, moved: movedToNextPage });
+        await fieldMemory.afterTransition({ snapshot, moved: movedToNextPage, before: after });
         await refreshApplicationEntryAfterTransition(transitionSourceUrl, snapshot);
         const existingPostNextSwitch = await switchExistingOwnAccountToSignIn(snapshot);
         if (existingPostNextSwitch?.switched) {
@@ -18787,6 +18830,7 @@ export async function submitViaPortal(ctx) {
       }
       // The values this page was filled with against what it shows now (presubmit-compare.mjs): a required or sensitive
       // field that still differs after a correction stops the send, in dry runs too.
+      await verifyShadowMemory(after).catch(() => {});
       const compared = await comparePlannedValues({
         mode: fieldMemory.compareMode, epoch: pageEpoch, url: page.url(), memory: fieldMemory, evidence, log,
         extract: () => extractFields(page),
@@ -18988,6 +19032,10 @@ export async function submitViaPortal(ctx) {
     });
     await context?.close().catch(() => {});
     await browser?.close().catch(() => {});
+    for (const observation of shadowPages.values()) {
+      observation.routeOutcome ||= shadowHandoff ? 'handoff' : evidence.finalButton ? 'final_button' : 'stopped';
+      await readPage(observation.url, observation, ctx.decisionDeps || {}).catch(() => {});
+    }
   }
 }
 
