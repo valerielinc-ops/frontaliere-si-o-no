@@ -117,6 +117,28 @@ describe('locale slug route claims: a single holder per translated route', () =>
     expect(owners()[DE_ZH()]).toMatchObject({ owner: newest.id });
   });
 
+  it('keeps expired and retired route claimants from displacing a live owner', () => {
+    seedOwners();
+    const expired = Object.assign(job('co-expired1', { datePosted: daysAgo(0) }), {
+      expiredAt: daysAgo(1),
+    });
+    const retiredUrl = 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
+    const retired = Object.assign(job('co-retired1', { datePosted: daysAgo(0), url: retiredUrl }), {
+      sourceUrl: retiredUrl,
+    });
+    const survivor = job('co-live001', { datePosted: daysAgo(5) });
+    const liveLoser = job('co-live002', { datePosted: daysAgo(6) });
+    const canonicalSlug = survivor.slugByLocale.de;
+
+    run([expired, retired, liveLoser, survivor]);
+
+    expect(survivor.slugByLocale.de).toBe(canonicalSlug);
+    expect(liveLoser.slugByLocale.de).not.toBe(canonicalSlug);
+    expect(expired.slugByLocale.de).toBe(canonicalSlug);
+    expect(retired.slugByLocale.de).toBe(canonicalSlug);
+    expect(owners()[DE_ZH()]).toMatchObject({ owner: survivor.id });
+  });
+
   it('treats BL and BS as one section (Basel)', () => {
     seedOwners();
     const bl = job('co-bl0001', { canton: 'BL', location: 'Liestal', datePosted: daysAgo(2) });

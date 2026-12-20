@@ -126,8 +126,11 @@ export function buildHreflangEntries(paths: HreflangPaths): readonly HreflangEnt
  * Render an HTML `<link rel="alternate">` block for a page.
  *
  * Output format (one tag per line, 4-space indent so it nests cleanly inside
- * `<head>`). The x-default tag is always last. The block does NOT include a
- * leading or trailing newline — callers join as they wish.
+ * `<head>`). The x-default tag is last when emitted. The block does NOT
+ * include a leading or trailing newline — callers join as they wish. A caller
+ * with independently emitted locale pages can pass `eligibleLocales` to omit
+ * locale targets that are only noindex bridges; x-default is emitted only
+ * when the Italian target is eligible.
  *
  * @example
  *   renderHreflangTags({
@@ -140,9 +143,22 @@ export function buildHreflangEntries(paths: HreflangPaths): readonly HreflangEnt
  *   // ... (en, de, fr) ...
  *   // <link rel="alternate" hreflang="x-default" href="https://frontaliereticino.ch/comparatori/cambio-valuta/">
  */
-export function renderHreflangTags(paths: HreflangPaths, opts?: { readonly indent?: string }): string {
+export function renderHreflangTags(
+  paths: HreflangPaths,
+  opts?: {
+    readonly indent?: string;
+    readonly eligibleLocales?: readonly HreflangLocale[];
+  },
+): string {
   const indent = opts?.indent ?? '    ';
-  const entries = buildHreflangEntries(paths);
+  const eligibleLocales = opts?.eligibleLocales
+    ? new Set<HreflangLocale>(opts.eligibleLocales)
+    : null;
+  const entries = buildHreflangEntries(paths).filter((entry) => {
+    if (!eligibleLocales) return true;
+    if (entry.hreflang === 'x-default') return eligibleLocales.has('it');
+    return eligibleLocales.has(entry.hreflang);
+  });
   return entries
     .map((e) => `${indent}<link rel="alternate" hreflang="${e.hreflang}" href="${e.href}">`)
     .join('\n');

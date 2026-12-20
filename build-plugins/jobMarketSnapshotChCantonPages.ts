@@ -43,12 +43,17 @@ import {
   LINK_ACCENT_STYLE,
 } from './shared/seoContentTokens';
 import {
-  buildActiveJobsPool,
   buildCityToJobsIndex,
   loadChCities,
   slugifyMunicipality,
   type SnapshotCity,
 } from './jobMarketSnapshotPlugin';
+import {
+  isActiveJobDetailLocaleRouteOwner,
+  selectActiveJobDetailInventoryWithRouteOwners,
+} from './shared/activeJobDetailInventory.mjs';
+import { resolveJobCanton as resolveDetailJobCanton } from './shared/cantonSection';
+import type { ListingInventoryJob } from '../services/jobBoardInventory';
 import { MIN_JOBS_FOR_CANTON_PAGE } from './weeklyEmployersData';
 import { buildSnapshotProseBlock } from './shared/cantonSnapshotProse';
 import { inlineScriptJson } from './shared/inlineJsonScript';
@@ -57,15 +62,28 @@ import { renderSalaryStatsBridge } from './shared/salaryStatsBridge';
 import { buildCanonicalJobBoardHref } from './shared/cantonJobBoardPrefix';
 
 // ── Local types — kept loose; the TI-side JobRecord is already compatible. ──
-interface JobLike {
+interface JobLike extends ListingInventoryJob {
+  slugByLocale?: Partial<Record<Locale, string>>;
   title?: string;
+  titleByLocale?: Partial<Record<Locale, string>>;
   company?: string;
   location?: string;
   addressLocality?: string;
+  addressRegion?: string;
+  canton?: string | null;
   category?: string;
   sector?: string;
+  datePosted?: string;
+  firstSeenAt?: string;
   expired?: boolean;
   needsRetranslation?: boolean | Record<string, boolean>;
+}
+
+function resolveSnapshotJobCanton(job: JobLike): string {
+  return resolveDetailJobCanton({
+    canton: typeof job.canton === 'string' ? job.canton : undefined,
+    location: typeof job.location === 'string' ? job.location : undefined,
+  });
 }
 
 import {
@@ -371,8 +389,10 @@ interface RenderInputs {
   topCities: RankedCity[];
   topSectors: RankedSector[];
   hiringHubHref: string;
-  /** Absolute path per locale for the same canton (self-ref + 4 locales + x-default). */
+  /** Absolute path per locale; ineligible locales are omitted from rendered tags. */
   hreflangPaths: HreflangPaths;
+  /** Locales that emit an indexable full page, excluding noindex bridges. */
+  hreflangLocales: readonly Locale[];
   distDir?: string;
 }
 
@@ -505,7 +525,9 @@ function renderSnapshotPage(inp: RenderInputs): string {
     title,
     description,
     canonicalUrl: `${BASE_URL}${inp.canonicalPath}`,
-    hreflangHtml: renderHreflangTags(inp.hreflangPaths),
+    hreflangHtml: renderHreflangTags(inp.hreflangPaths, {
+      eligibleLocales: inp.hreflangLocales,
+    }),
     bodyHtml: main,
     jsonLdScripts: [breadcrumbLd],
     ogLocale: OG_LOCALE[inp.locale],
@@ -524,8 +546,8 @@ export interface ChCantonSnapshotEmitOptions {
 
 export interface ChCantonSnapshotEmitResult {
   pagesWritten: number;
-  cantonsEmitted: Array<{ code: string; jobsCount: number }>;
-  cantonsSkipped: Array<{ code: string; jobsCount: number }>;
+  cantonsEmitted: Array<{ code: string; locale: Locale; jobsCount: number }>;
+  cantonsSkipped: Array<{ code: string; locale: Locale; jobsCount: number }>;
   pagesSkippedForWordCount: number;
   /** Below-floor cantons bridged to the salary-stats hub instead of left to 404. */
   bridgesWritten: number;
@@ -619,66 +641,48 @@ export async function emitChCantonSnapshotPages(
   // Pre-bucket active jobs by composite (canton, citySlug). Reuses the same
   // path as the TI pipeline so jobs without an explicit canton fall into
   // the correct bucket.
-  const activePool = buildActiveJobsPool(opts.jobs as never);
-  const cityIndex = buildCityToJobsIndex(activePool as never) as ReadonlyMap<
-    string,
-    JobLike[]
-  >;
+  const activeInventory = selectActiveJobDetailInventoryWithRouteOwners(
+    opts.jobs,
+    resolveSnapshotJobCanton,
+  );
 
-  // For per-canton totals walk activePool once. resolveJobCanton-style logic
-  // is duplicated minimally — explicit job.canton, addressRegion fallback,
-  // city-slug fallback against the BFS map.
-  // jobsByCanton is keyed by URL group (post-resolveCantonGroup) so AI+AR
-  // and BL+BS jobs accumulate in the merged bucket directly.
-  const jobsByCanton = new Map<string, JobLike[]>();
-  for (const code of citiesByCanton.keys()) jobsByCanton.set(code, []);
-  // citiesByCanton is derived from the BFS municipalities dataset — if a
-  // canton group key is ever entirely absent there (stale/incomplete data),
-  // it would never enter jobsByCanton and vanish silently from both
-  // cantonsEmitted AND cantonsSkipped below, so it would get no bridge
-  // either. PROFESSION_CANTON_KEYS is the canonical universe of all 23
-  // non-TI canton group keys — seed any missing one with an empty bucket.
-  for (const code of PROFESSION_CANTON_KEYS) {
-    if (!jobsByCanton.has(code)) jobsByCanton.set(code, []);
-  }
-  for (const job of activePool as readonly JobLike[]) {
-    const directCanton = (job as { canton?: unknown }).canton;
-    if (typeof directCanton === 'string' && directCanton.length === 2) {
-      const upper = directCanton.toUpperCase();
-      if (upper === 'TI') continue;
-      const urlKey = resolveCantonGroup(upper);
-      const bucket = jobsByCanton.get(urlKey);
-      if (bucket) {
-        bucket.push(job);
-        continue;
-      }
+  // Detail-route winners are selected before locale and canton grouping. The
+  // canonical owner map prevents a losing localized slug from inflating the
+  // snapshot's count, city distribution, or sector distribution.
+  const cantonGroups = new Set(citiesByCanton.keys());
+  // The BFS map may omit a canonical group; it still needs a below-floor
+  // bridge. These keys are already route groups and pass through the same
+  // half-canton resolver used below.
+  for (const code of PROFESSION_CANTON_KEYS) cantonGroups.add(resolveCantonGroup(code));
+
+  const jobsByLocale = new Map<Locale, Map<string, JobLike[]>>();
+  const cityIndexByLocale = new Map<Locale, ReadonlyMap<string, JobLike[]>>();
+  for (const locale of LOCALES) {
+    const localeJobs = activeInventory.jobs.filter((job) => isActiveJobDetailLocaleRouteOwner(
+      job,
+      locale,
+      resolveSnapshotJobCanton,
+      activeInventory.routeOwners,
+    ));
+    const jobsByCanton = new Map<string, JobLike[]>(
+      [...cantonGroups].map((code) => [code, []]),
+    );
+    for (const job of localeJobs) {
+      const canton = resolveSnapshotJobCanton(job);
+      if (canton === 'TI') continue;
+      jobsByCanton.get(resolveCantonGroup(canton))?.push(job);
     }
-    const region = (job as { addressRegion?: unknown }).addressRegion;
-    if (typeof region === 'string') {
-      const m = /\b([A-Z]{2})\b/.exec(region.toUpperCase());
-      if (m && m[1] !== 'TI') {
-        const urlKey = resolveCantonGroup(m[1]);
-        const bucket = jobsByCanton.get(urlKey);
-        if (bucket) {
-          bucket.push(job);
-          continue;
-        }
-      }
-    }
-    // City-slug fallback
-    const loc = job.addressLocality ?? job.location ?? '';
-    if (!loc) continue;
-    const slug = slugifyMunicipality(loc);
-    if (!slug) continue;
-    for (const [code, list] of citiesByCanton.entries()) {
-      if (list.some((m) => m.key === slug)) {
-        const bucket = jobsByCanton.get(code);
-        if (bucket) {
-          bucket.push(job);
-        }
-        break;
-      }
-    }
+    const cityIndex = buildCityToJobsIndex(localeJobs, (job) => {
+      const location = job.addressLocality ?? job.location;
+      return {
+        canton: resolveCantonGroup(resolveSnapshotJobCanton(job)),
+        cityKey: typeof location === 'string' && location.length > 0
+          ? slugifyMunicipality(location)
+          : null,
+      };
+    });
+    jobsByLocale.set(locale, jobsByCanton);
+    cityIndexByLocale.set(locale, cityIndex);
   }
 
   const collector = new WriteCollector({
@@ -687,20 +691,11 @@ export async function emitChCantonSnapshotPages(
   });
 
   // Sorted iteration keeps log output stable build-to-build.
-  const sortedCantons = Array.from(jobsByCanton.keys()).sort();
+  const sortedCantons = Array.from(cantonGroups).sort();
   for (const cantonCode of sortedCantons) {
-    const cantonJobs = jobsByCanton.get(cantonCode) ?? [];
-    if (cantonJobs.length < minJobs) {
-      result.cantonsSkipped.push({ code: cantonCode, jobsCount: cantonJobs.length });
-      continue;
-    }
-    result.cantonsEmitted.push({ code: cantonCode, jobsCount: cantonJobs.length });
-
-    // Build the 4-locale path map ONCE per canton so every emitted locale
-    // page ships a complete, self-referential hreflang block (self-ref + 4
-    // locales + x-default via the shared renderHreflangTags helper). Each
-    // locale uses its own canton slug; fall back to the IT path for any
-    // locale whose slug is missing so HreflangPaths is always complete.
+    // Build the locale path map once per canton. Locale targets are limited
+    // below to pages that pass the same floor and content check; a noindex
+    // bridge must not enter an indexable page's hreflang cluster.
     const itSlug = getCantonUrlSlugLocal(slugFile, cantonCode, 'it');
     const hreflangPaths: HreflangPaths | null = itSlug
       ? (() => {
@@ -714,41 +709,74 @@ export async function emitChCantonSnapshotPages(
         })()
       : null;
 
+    const renderInputsByLocale = new Map<Locale, RenderInputs>();
+    const fullPageLocales: Locale[] = [];
+    if (hreflangPaths) {
+      for (const locale of LOCALES) {
+        const cantonSlug = getCantonUrlSlugLocal(slugFile, cantonCode, locale);
+        const cantonJobs = jobsByLocale.get(locale)?.get(cantonCode) ?? [];
+        if (!cantonSlug || cantonJobs.length < minJobs) continue;
+        const canonicalPath = buildCantonSnapshotPath(locale, cantonSlug);
+        const stats = aggregateCanton(
+          cantonJobs,
+          cantonCode,
+          citiesByCanton,
+          cityIndexByLocale.get(locale) ?? new Map<string, JobLike[]>(),
+          locale,
+        );
+        const renderInputs: RenderInputs = {
+          locale,
+          cantonCode,
+          cantonName: getCantonDisplayName(cantonCode, locale),
+          cantonSlug,
+          canonicalPath,
+          totalJobs: stats.totalJobs,
+          topCities: stats.topCities,
+          topSectors: stats.topSectors,
+          hiringHubHref: buildCanonicalJobBoardHref(locale, cantonCode),
+          hreflangPaths,
+          hreflangLocales: LOCALES,
+          distDir: opts.distDir,
+        };
+        renderInputsByLocale.set(locale, renderInputs);
+
+        // Hreflang membership follows the page's actual static-indexability
+        // contract: enough owner-filtered jobs and enough rendered body text.
+        if (cantonJobs.length >= MIN_JOBS_FOR_CANTON_PAGE
+          && countHtmlBodyWords(renderSnapshotPage(renderInputs)) >= MIN_INDEXABLE_WORDS) {
+          fullPageLocales.push(locale);
+        }
+      }
+    }
+
     for (const locale of LOCALES) {
       const cantonSlug = getCantonUrlSlugLocal(slugFile, cantonCode, locale);
       if (!cantonSlug || !hreflangPaths) continue;
       const cantonName = getCantonDisplayName(cantonCode, locale);
       const canonicalPath = buildCantonSnapshotPath(locale, cantonSlug);
-
-      const stats = aggregateCanton(
-        cantonJobs,
-        cantonCode,
-        citiesByCanton,
-        cityIndex,
-        locale,
-      );
+      const cantonJobs = jobsByLocale.get(locale)?.get(cantonCode) ?? [];
+      const outDir = np.join(opts.distDir, canonicalPath.replace(/^\/+/, ''));
+      if (cantonJobs.length < minJobs) {
+        result.cantonsSkipped.push({ code: cantonCode, locale, jobsCount: cantonJobs.length });
+        collector.add(np.join(outDir, 'index.html'), renderBelowFloorBridge(locale, cantonCode));
+        result.bridgesWritten++;
+        continue;
+      }
+      result.cantonsEmitted.push({ code: cantonCode, locale, jobsCount: cantonJobs.length });
+      const preparedInputs = renderInputsByLocale.get(locale);
+      if (!preparedInputs) {
+        throw new Error(`Missing render inputs for ${cantonCode}/${locale} snapshot page.`);
+      }
 
       // The static snapshot root intentionally keeps its published prefix
       // (DE `jobs-im-*`), but this outbound T5 CTA must use the canonical
       // route builder (`jobs-in-*`, per-canton `dePrefix`, and group mapping).
-      const hiringHubHref = buildCanonicalJobBoardHref(locale, cantonCode);
-
       const html = renderSnapshotPage({
-        locale,
-        cantonCode,
-        cantonName,
-        cantonSlug,
-        canonicalPath,
-        totalJobs: stats.totalJobs,
-        topCities: stats.topCities,
-        topSectors: stats.topSectors,
-        hiringHubHref,
-        hreflangPaths,
-        distDir: opts.distDir,
+        ...preparedInputs,
+        hreflangLocales: fullPageLocales,
       });
 
       const words = countHtmlBodyWords(html);
-      const outDir = np.join(opts.distDir, canonicalPath.replace(/^\/+/, ''));
       if (words < MIN_INDEXABLE_WORDS) {
         result.pagesSkippedForWordCount++;
         // Same below-floor-bridge treatment as the cantonsSkipped loop below —
@@ -761,20 +789,6 @@ export async function emitChCantonSnapshotPages(
       }
       collector.add(np.join(outDir, 'index.html'), html);
       result.pagesWritten++;
-    }
-  }
-
-  // Below-floor cantons (recorded above) still get a noindex bridge to their
-  // salary-stats hub — never a silent drop of a page a prior build may have
-  // emitted and Google indexed.
-  for (const skipped of result.cantonsSkipped) {
-    for (const locale of LOCALES) {
-      const cantonSlug = getCantonUrlSlugLocal(slugFile, skipped.code, locale);
-      if (!cantonSlug) continue;
-      const canonicalPath = buildCantonSnapshotPath(locale, cantonSlug);
-      const outDir = np.join(opts.distDir, canonicalPath.replace(/^\/+/, ''));
-      collector.add(np.join(outDir, 'index.html'), renderBelowFloorBridge(locale, skipped.code));
-      result.bridgesWritten++;
     }
   }
 

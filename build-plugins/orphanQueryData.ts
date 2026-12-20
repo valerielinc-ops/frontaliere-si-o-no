@@ -65,6 +65,7 @@ export interface OrphanQueryClustersFile {
 
 /** Shape of a job consumed by `filterMatchingJobs`. */
 export interface OrphanCountableJob {
+  id?: string;
   title?: string;
   titleByLocale?: Partial<Record<OrphanLandingLocale, string>>;
   slug?: string;
@@ -86,6 +87,8 @@ export interface OrphanCountableJob {
   postedDate?: string;
   datePosted?: string;
   url?: string;
+  sourceIdentity?: string;
+  expiredAt?: string;
 }
 
 /** Build the canonical URL path (always trailing slash) for a cluster. */

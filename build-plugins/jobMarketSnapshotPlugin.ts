@@ -40,6 +40,9 @@
 
 import type { Plugin } from 'vite';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
+import { activeJobLivenessExclusionReason } from '../scripts/lib/active-job-liveness.mjs';
+import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
+import { compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
 import fs from 'node:fs';
 import np from 'node:path';
 import { peelDanglingClauseTail } from './shared/clauseTail.mjs';
@@ -269,6 +272,8 @@ interface StatsHistoryDataset {
 }
 
 interface JobRecord {
+  id?: unknown;
+  slug?: unknown;
   title?: string;
   company?: string;
   location?: string;
@@ -284,6 +289,9 @@ interface JobRecord {
   postedDate?: string;
   needsRetranslation?: boolean | Partial<Record<JobMarketSnapshotLocale, boolean>>;
   expired?: boolean;
+  expiredAt?: string;
+  sourceUrl?: string;
+  sourceIdentity?: string;
   baseSalary?: {
     value?: {
       minValue?: number;
@@ -447,13 +455,13 @@ export function buildActiveJobsPool(
   // aggregates (hero stats, sector stats) shared across all 4 locale pages
   // by design, so gating on a per-locale translation flag here wrongly
   // deflated real, active job counts (#4715).
-  const out: JobRecord[] = [];
-  for (const job of jobs) {
-    if (!job || typeof job !== 'object') continue;
-    if (job.expired) continue;
-    out.push(job);
-  }
-  return out;
+  const eligible = jobs.filter((job) => (
+    !!job
+    && typeof job === 'object'
+    && !job.expired
+    && activeJobLivenessExclusionReason(job) === null
+  ));
+  return dedupeListingInventoryById(eligible.sort(compareActiveJobsByStableOrder));
 }
 
 /**
@@ -2194,7 +2202,8 @@ export function generateJobMarketSnapshotPages(opts: GeneratorInputs): Generator
     return bucketKey < currentMonthKey;
   });
 
-  const medianSalary = computeMedianSalaryFromJobs(opts.jobs);
+  const activeJobsPool = buildActiveJobsPool(opts.jobs);
+  const medianSalary = computeMedianSalaryFromJobs(activeJobsPool);
 
   const pages: Record<string, string> = {};
   const noindexPaths = new Set<string>();
@@ -2212,10 +2221,10 @@ export function generateJobMarketSnapshotPages(opts: GeneratorInputs): Generator
   } else if (allWeekBuckets.length > 0) {
     const latest = allWeekBuckets[allWeekBuckets.length - 1];
     heroStats = buildWeeklyAggregates(latest, trendSeries, medianSalary);
-  } else if (opts.jobs.length > 0) {
+  } else if (activeJobsPool.length > 0) {
     // No history — synthesise a very lightweight hero stat line from jobs.json.
     // Filter active jobs ONCE (was: 3 separate scans of opts.jobs below).
-    const activePool = buildActiveJobsPool(opts.jobs);
+    const activePool = activeJobsPool;
     const activeEmployers = new Set<string>();
     for (const job of activePool) {
       if (job.company) activeEmployers.add(job.company);
@@ -3294,8 +3303,11 @@ export function jobMarketSnapshotPlugin(rootDir: string): Plugin {
       // Switzerland, so scope it to canton Ticino here — same fix/primitive
       // as the TI sector-hub count bug in jobSectorPagesPlugin.ts (#4254,
       // reusing #3232's `resolveJobCanton`) — before any counting/aggregation
-      // below runs.
-      jobs = jobs.filter((job) => sharedResolveJobCanton(job) === 'TI');
+      // below runs. Keep the source corpus separately: the CH-wide canton
+      // snapshot emitter owns its own active-detail and locale route-owner
+      // inventory and must see every canton before the legacy TI filter.
+      const allCantonJobs = jobs;
+      jobs = allCantonJobs.filter((job) => sharedResolveJobCanton(job) === 'TI');
 
       const knownSlugs = loadKnownCompanySlugs(rootDir);
       const { pages, noindexPaths, degraded, pathAlternates } = generateJobMarketSnapshotPages({
@@ -3448,14 +3460,13 @@ ${sitemapEntries.join('\n')}
         const r = await emitChCantonSnapshotPages({
           rootDir,
           distDir,
-          jobs,
+          jobs: allCantonJobs,
         });
-        const localesCount = JOB_MARKET_SNAPSHOT_LOCALES.length;
         console.log(
-          `\x1b[36m[job-market-snapshot]\x1b[0m P2.S1 emitted ${r.cantonsEmitted.length} per-canton snapshot pages × ${localesCount} locales (+${r.bridgesWritten} below-floor bridges)`,
+          `\x1b[36m[job-market-snapshot]\x1b[0m P2.S1 emitted ${r.cantonsEmitted.length} per-canton locale snapshot pages (+${r.bridgesWritten} below-floor bridges)`,
         );
         if (r.cantonsSkipped.length > 0) {
-          const skipped = r.cantonsSkipped.map((s) => `${s.code}:${s.jobsCount}`).join(', ');
+          const skipped = r.cantonsSkipped.map((s) => `${s.code}/${s.locale}:${s.jobsCount}`).join(', ');
           console.log(`[job-market-snapshot] P2.S1 skipped (below 5 jobs, bridged): ${skipped}`);
         }
       } catch (err) {

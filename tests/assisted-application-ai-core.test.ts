@@ -15,7 +15,7 @@ import {
   textWidth,
   wrapText,
 } from '../functions/src/assistedApplicationAiDocuments.js';
-import { buildFormAnswers, checkDraftFacts, ensureRequiredQuestions, salutationQuestion, splitName } from '../functions/src/assistedApplicationAiDraftCore.js';
+import { buildFormAnswers, checkDraftFacts, ensureRequiredQuestions, salutationQuestion, sanitizeRequirements, splitName, verifyQuotes } from '../functions/src/assistedApplicationAiDraftCore.js';
 import { documentsSystemPrompt, documentsUserText, matchSystemPrompt, matchUserText } from '../functions/src/assistedApplicationAiPrompts.js';
 import { permitOptions } from '../functions/src/lib/permitStatus.js';
 import { buildFactIndex, checkGeneratedFacts } from '../functions/src/assistedApplicationAiFactCheck.js';
@@ -1292,5 +1292,70 @@ describe('SuccessFactors anchor resolver and runner module identity agree', () =
       applyUrl: accepted, postingUrl: posting,
       postingRouteProof: { via: 'successfactors', applyUrl: accepted, postingUrl: posting },
     })).toBe(true);
+  });
+});
+
+describe('verified submission methods', () => {
+  it('keeps literal paper instructions and clears a rejected email from the letterhead', () => {
+    const submissionMethod = {
+      method: 'postal',
+      quote: 'Le candidature devono pervenire in busta chiusa alla Cancelleria di Borgoluce.',
+      emailExcludedQuote: 'Non saranno ritenute valide le candidature trasmesse via e-mail.',
+      recipient: 'Cancelleria di Borgoluce',
+      address: 'Via delle Nuvole 7',
+      deadline: 'entro il 30 giugno',
+      envelopeMarking: 'Concorso bibliotecario',
+      photoQuote: 'Allegare una fotografia recente',
+    };
+    const applicationEmail = 'ufficio@borgoluce.example.test';
+    const posting = [applicationEmail, submissionMethod.quote, submissionMethod.emailExcludedQuote,
+      'Indirizzo: Via delle Nuvole 7, entro il 30 giugno. Dicitura: Concorso bibliotecario. Allegare una fotografia recente.'].join(' ');
+    const requirements = sanitizeRequirements({ applicationEmail, submissionMethod });
+    expect(verifyQuotes(requirements, posting)).toMatchObject({ applicationEmail: '', submissionMethod });
+    expect(verifyQuotes(sanitizeRequirements({ submissionMethod: { ...submissionMethod, address: 'Via inventata 5' } }), posting).submissionMethod.address).toBe('');
+  });
+
+  it('sanitizes unknown methods and caps quoted fields', () => {
+    const raw = { method: 'fax', quote: 'x'.repeat(401), deadline: '  entro domani  ' };
+    expect(sanitizeRequirements({ submissionMethod: raw }).submissionMethod).toMatchObject({
+      method: 'unknown', quote: 'x'.repeat(400), deadline: 'entro domani', photoQuote: '',
+    });
+  });
+
+  it.each([
+    ['Bewerbungen per Post werden direkt entsorgt.', 'Bewerbungen per Post'],
+    ['Candidati unicamente tramite modulo online, le candidature cartacee in busta chiusa non saranno considerate.', 'le candidature cartacee in busta chiusa'],
+    ['Candidati tramite il portale.', 'Inviare la candidatura in busta chiusa.'],
+    ['Inviare la candidatura per posta o via e-mail.', 'Inviare la candidatura per posta'],
+    ['Inviare la candidatura per posta. Le candidature via e-mail sono accettate.', 'Inviare la candidatura per posta.'],
+    ['Les candidatures sous pli fermé ne seront pas acceptées.', 'Les candidatures sous pli fermé'],
+    ['Applications by post will not be accepted.', 'Applications by post'],
+  ])('does not trust a postal classification for %s', (posting, quote) => {
+    const requirements = sanitizeRequirements({ submissionMethod: { method: 'postal', quote, recipient: 'Cancelleria' } });
+    expect(verifyQuotes(requirements, posting).submissionMethod).toMatchObject({ method: 'unknown', quote: '', recipient: '' });
+  });
+
+  it.each([
+    ['postal', 'Envoyez votre dossier sous pli fermé.'],
+    ['postal', 'Bewerbungen bitte per Post im verschlossenen Umschlag.'],
+    ['in_person', 'Please hand-deliver your application in person.'],
+    ['in_person', 'Bitte persönlich abgeben.'],
+    ['in_person', 'Consegna la candidatura di persona.'],
+    ['in_person', 'Déposez votre candidature en personne.'],
+    ['in_person', 'La candidatura va consegnata presso la cancelleria comunale.'],
+    ['in_person', 'Consegnare il dossier completo all’ufficio tecnico comunale entro venerdì.'],
+    ['in_person', 'Le dossier est à déposer au secrétariat communal.'],
+    ['in_person', 'Die Bewerbung ist bei der Gemeindekanzlei abzugeben.'],
+    ['in_person', 'Applications must be delivered to the municipal office.'],
+  ])('accepts verified %s instructions in %s', (method, quote) => {
+    expect(verifyQuotes(sanitizeRequirements({ submissionMethod: { method, quote } }), quote).submissionMethod.method).toBe(method);
+  });
+
+  it.each([
+    'La candidatura va consegnata presso la cancelleria comunale oppure inviata per e-mail.',
+    'Il bando è consultabile presso la cancelleria comunale.',
+    'Le dossier peut être déposé en ligne.',
+  ])('does not take an office mention for a paper-only channel: %s', (quote) => {
+    expect(verifyQuotes(sanitizeRequirements({ submissionMethod: { method: 'in_person', quote } }), quote).submissionMethod.method).toBe('unknown');
   });
 });

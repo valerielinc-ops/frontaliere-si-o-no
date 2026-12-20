@@ -87,7 +87,7 @@ export const AUTOMATION_ADMIN_ACTIONS = new Set([
   'automationAssignInbound',
 ]);
 
-const OWNER_FLAGS = new Set(['fact_check', 'no_posting', 'channel_unknown', 'legitimacy']);
+const OWNER_FLAGS = new Set(['fact_check', 'no_posting', 'channel_unknown', 'legitimacy', 'paper_only']);
 
 export class AutomationAdminError extends Error {
   constructor(code, status = 400, details = null) {
@@ -267,6 +267,9 @@ export async function loadAutomationForAdmin(db, orderId, { signUrl } = {}) {
       job: draft.job || null,
       liveness: draft.liveness || null,
       channel: draft.channel || null,
+      submissionMethod: draft.submissionMethod || null,
+      postalSubmissionProposal: draft.postalSubmissionProposal || null,
+      uploadedDocumentIds: Object.keys(flow?.documents || {}).filter((id) => documentFilesOf(flow, orderId, id).length > 0),
       portalContract: portalApplicationContractView(draft.portalContract, { includeEndpoints: true }),
       verdict: draft.verdict || null,
       summaryIt: draft.summaryIt || '',
@@ -399,7 +402,7 @@ function postalPackageTransitionPatch({ requestedDocuments, postalSubmission }) 
       const prior = previousById.get(id);
       retainedDocuments[index] = {
         ...next,
-        delivery: prior?.delivery === 'offline' ? 'offline' : prior?.delivery === 'service' ? 'service' : 'upload',
+        delivery: prior?.delivery ?? 'upload',
         ...(prior?.localOnly === true ? { localOnly: true } : { localOnly: false }),
       };
     }
@@ -458,16 +461,14 @@ async function saveCandidateRequests(db, orderId, raw, { nowMs }) {
   const requestedDocuments = normalizedRequestedDocuments(raw.documents);
   const previous = requiredDocumentsFor(draft, flow);
   const nextById = new Map(requestedDocuments.map((item) => [item.id, item]));
-  const removedKeys = previous
-    .filter((item) => !nextById.has(item.id)
-      || nextById.get(item.id)?.delivery !== item.delivery
-      || Boolean(nextById.get(item.id)?.localOnly) !== Boolean(item.localOnly))
-    .flatMap((item) => documentFilesOf(flow, orderId, item.id).map((file) => file.key));
   const removedIds = previous
-    .filter((item) => !nextById.has(item.id)
-      || nextById.get(item.id)?.delivery !== item.delivery
-      || Boolean(nextById.get(item.id)?.localOnly) !== Boolean(item.localOnly))
+    .filter((item) => {
+      const replacement = nextById.get(item.id);
+      return !replacement || (replacement.delivery ?? 'upload') !== (item.delivery ?? 'upload')
+        || Boolean(replacement.localOnly) !== Boolean(item.localOnly);
+    })
     .map((item) => item.id);
+  const removedKeys = removedIds.flatMap((id) => documentFilesOf(flow, orderId, id).map((file) => file.key));
   const removedDocumentState = Object.fromEntries(removedIds.map((id) => [id, null]));
   await flowRefFor(db, orderId).set({
     requestedDocumentsOverride: true,

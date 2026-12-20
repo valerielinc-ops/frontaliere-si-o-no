@@ -60,13 +60,23 @@ import { loadJobsJson, releaseJobsJson } from './shared/loadJobsJson';
 import { logBuildMem } from './shared/buildMemLog';
 import { resolveCantonSection, resolveJobCanton, legacyTiSectionRoot } from './shared/cantonSection';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
+import { localizedActiveJobSlug } from './shared/activeJobPageSelection';
 import { buildCurrentWeekPath } from './weeklyEmployersData';
 import { buildSectorHubPath, SECTOR_HUB_KEYS, type SectorHubKey } from './jobSectorLanding';
 import { buildEmployerProfilePath, canonicalCompanyProfileSlug } from './shared/companyProfileSlug.mjs';
+import {
+  isEmployerProfileLocaleRouteOwner,
+  selectEmployerProfileInventoryWithRouteOwners,
+} from './shared/activeJobDetailInventory.mjs';
+import {
+  isActiveJobLocaleAdmitted,
+  loadActiveJobCanonicalOverrides,
+} from './shared/activeJobLocaleIndexabilityEvidence';
 import { BRIDGE_FLOOR, MAX_PROFILES, MIN_ACTIVE_JOBS } from './shared/employerProfileConfig.mjs';
 import {
   buildEmployerProfileRecord,
   compareEmployerRecords,
+  deriveEmployerProfileFacts,
   groupJobsByEmployerSlug,
 } from './shared/employerProfileRecords.mjs';
 import { loadEmployerDemandSlugs } from './shared/employerDemandSignal.mjs';
@@ -416,9 +426,7 @@ export interface CorpusJob {
 }
 
 function localizedJobSlug(job: CorpusJob, locale: Locale): string {
-  const byLocale = job.slugByLocale?.[locale];
-  if (byLocale && typeof byLocale === 'string' && byLocale.length > 0) return byLocale;
-  return String(job.slug || '');
+  return localizedActiveJobSlug(job, locale);
 }
 
 /** On-site canonical job detail path (canton-aware section), locale-prefixed. */
@@ -428,26 +436,26 @@ function jobDetailPath(job: CorpusJob, locale: Locale): string {
   return buildCanonicalJobDetailPath(locale, job, slug);
 }
 
-/** The producer's all-locale allowlist is the source of truth for every
- * localized card. A null registry means the employer emitter is ahead of the
- * jobs producer in the closeBundle lifecycle; the post-emission consumer
- * applies the same predicate once the producer has published it. */
+/** The producer's localized allowlist is the source of truth for a profile
+ * locale. A null registry means the employer emitter is ahead of the jobs
+ * producer in the closeBundle lifecycle; the post-emission consumer applies
+ * the same exact-URL predicate once the producer has published it. */
 function isJobInActiveDetailRegistry(
   job: CorpusJob,
+  locale: Locale,
   allowlist: ReadonlySet<string> | null,
 ): boolean {
   if (allowlist === null) return true;
-  return LOCALES.every((locale) => {
-    const detail = jobDetailPath(job, locale);
-    return detail !== '' && isAllowlistedJobHref(`${BASE_URL}${detail}`, allowlist);
-  });
+  const detail = jobDetailPath(job, locale);
+  return detail !== '' && isAllowlistedJobHref(`${BASE_URL}${detail}`, allowlist);
 }
 
 function filterJobsToActiveDetails(
   jobs: readonly CorpusJob[],
+  locale: Locale,
   allowlist: ReadonlySet<string> | null,
 ): CorpusJob[] {
-  return jobs.filter((job) => isJobInActiveDetailRegistry(job, allowlist));
+  return jobs.filter((job) => isJobInActiveDetailRegistry(job, locale, allowlist));
 }
 
 /** Per-locale sentence builders for the intro prose — one map, shared assembly
@@ -873,13 +881,23 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
         console.log('\x1b[33m[employer-profile-pages]\x1b[0m no employer-profiles.json — deriving from live corpus.');
       }
 
-      // Group active jobs by the SAME canonical slug the dataset uses.
+      // Both profile counts and prose must start from one all-canton inventory:
+      // retired/expired/fixture/non-listing/thin detail records and duplicate
+      // stable IDs are removed before any aggregates are derived. The active
+      // detail producer runs later in the serialized build; its optional
+      // allowlist is applied only after locale-specific eligibility, never as
+      // a global pre-group filter that could make another locale disappear.
       // `jobs` is a `let` and dropped right after the grouping loop: `bySlug`
       // holds every job object we still need, so keeping a second reference to
       // the 12.6k-entry array alive for the rest of closeBundle only makes the
       // release below harder to reason about (see it for the memory story).
       let jobs: CorpusJob[] | null = loadJobsJson<CorpusJob>(rootDir);
-      const bySlug = groupJobsByEmployerSlug(jobs) as Map<string, CorpusJob[]>;
+      const profileSelection = selectEmployerProfileInventoryWithRouteOwners(jobs, resolveJobCanton);
+      let profileInventory = profileSelection.jobs;
+      const routeOwners = profileSelection.routeOwners;
+      const jobSitemapAllowlist = getJobSitemapAllowlist();
+      const bySlug = groupJobsByEmployerSlug(profileInventory);
+      profileInventory = [];
       jobs = null;
 
       // Reconcile the committed snapshot with the live corpus.
@@ -894,14 +912,13 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
       // postings, absent from the snapshot the build read).
       //
       // Rules:
-      //  1. Snapshot `profiles` keep their committed record (preserving the
-      //     28-day `trend` from hiring history, which only the generator reads).
+      //  1. Snapshot `profiles` keep their route and committed trend; all
+      //     current facts are re-derived from the filtered live group below.
       //  2. Snapshot `belowFloor` entries whose live count has crossed
       //     `MIN_ACTIVE_JOBS` are promoted to full `EmployerProfile` records
       //     via the shared `buildEmployerProfileRecord` aggregator; the rest
-      //     stay in `belowFloor` with their live count when still >= 1, or keep
-      //     their snapshot count so a previously-emitted bridge URL never
-      //     disappears into a 404 between snapshot refreshes.
+      //     stay in `belowFloor` with facts from the live group (including a
+      //     zero count when empty), keeping the route without stale claims.
       //  3. Live-corpus employers absent from both snapshot arrays are derived
       //     on the fly with the same shared aggregator: `>= MIN_ACTIVE_JOBS`
       //     enter `profiles` (bounded by `MAX_PROFILES`), `BRIDGE_FLOOR ..
@@ -934,14 +951,21 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             trend: null,
           });
           if (built && built.band === 'profile') {
-            liveCandidateProfiles.push(built.record as EmployerProfile);
+            liveCandidateProfiles.push(built.record);
             livePromotedFromBelowFloor++;
             continue;
           }
         }
-        belowFloor.push(
-          group.length > 0 ? { ...rec, activeJobs: group.length } : rec,
-        );
+        const facts = deriveEmployerProfileFacts(slug, group, {
+          salarySummary: reportedSalarySummary,
+        });
+        belowFloor.push({
+          slug,
+          name: facts.name,
+          activeJobs: facts.activeJobs,
+          sector: facts.sector,
+          canton: facts.cantons[0]?.name ?? null,
+        });
       }
 
       for (const [slug, group] of bySlug) {
@@ -953,10 +977,10 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
         if (!built) continue;
         seenSlugs.add(slug);
         if (built.band === 'profile') {
-          liveCandidateProfiles.push(built.record as EmployerProfile);
+          liveCandidateProfiles.push(built.record);
           liveDiscoveredProfiles++;
         } else {
-          belowFloor.push(built.record as BelowFloorRecord);
+          belowFloor.push(built.record);
           liveDiscoveredBridges++;
         }
       }
@@ -1001,7 +1025,6 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
       // producer has run), unparseable, stale, truncated — and an empty set
       // makes the gate below identical to what it was before demand existed.
       const demandBackedSlugs = loadEmployerDemandSlugs(rootDir);
-      const jobSitemapAllowlist = getJobSitemapAllowlist();
       let heldByDemand = 0;
 
       const dateStamp = new Date().toISOString().slice(0, 10);
@@ -1009,6 +1032,18 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
       const sitemapEntries: Array<{ canonical: string; alternates: string[] }> = [];
       const employerJobCounts = new Map<string, number>();
       const emittedProfiles: EmittedEmployerProfile[] = [];
+      const canonicalOverrides = loadActiveJobCanonicalOverrides(rootDir);
+      const selectProfileLocaleInventory = (
+        jobsForEmployer: readonly (CorpusJob & { id: string; slug: string })[],
+        locale: Locale,
+      ): CorpusJob[] => jobsForEmployer.filter((job) => {
+        if (!isEmployerProfileLocaleRouteOwner(job, locale, resolveJobCanton, routeOwners)) return false;
+        const detailPath = jobDetailPath(job, locale);
+        if (!detailPath) return false;
+        const canonicalUrl = `${BASE_URL}${detailPath}`;
+        const effectiveCanonicalUrl = canonicalOverrides[localizedJobSlug(job, locale)] || canonicalUrl;
+        return isActiveJobLocaleAdmitted(job, locale, canonicalUrl, effectiveCanonicalUrl);
+      });
       let profilePages = 0;
       let bridgePages = 0;
       let thinDowngraded = 0;
@@ -1030,24 +1065,6 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             firstDateMs(b.postedDate, b.datePosted, b.crawledAt, b.firstSeenAt) -
             firstDateMs(a.postedDate, a.datePosted, a.crawledAt, a.firstSeenAt),
           );
-        // Keep the repeated card + ItemList payload bounded. The live total
-        // remains explicit in the stat tile and jobs heading below, so this is
-        // a preview cap rather than a claim that the company has fewer roles.
-        // When the jobs producer has already published its registry (parallel
-        // closeBundle and direct tests), apply it before both renderers. In
-        // the production sequential profile the registry is published later;
-        // preserve the complete candidate group so the post-consumer can
-        // reconcile stale entries before applying the preview cap.
-        const listed = filterJobsToActiveDetails(group, jobSitemapAllowlist).slice(0, MAX_JOBS_LISTED);
-        // Display the LIVE active count (corpus at build time) rather than the
-        // committed snapshot, and gate indexability on it — so a dataset that
-        // has drifted below the floor since it was generated auto-downgrades to
-        // noindex instead of shipping a thin/empty indexable page.
-        const liveActive = group.length;
-        const liveProfile: EmployerProfile = { ...profile, activeJobs: liveActive };
-        const salary = reportedSalarySummary(group);
-        const hasReportedPay = salary.sampleCount > 0
-          && (salary.medianChf !== null || reportedSalaryRange(group) !== null);
 
         // ── The floor, in annunci AND in domanda ────────────────────────────
         //
@@ -1077,32 +1094,60 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
         // Direction is the whole safety argument: `A || B` is a superset of
         // `A`, so no page that is indexable today can become noindex because of
         // this, whatever the demand table says or fails to say.
-        const demandHold = liveActive >= BRIDGE_FLOOR && demandBackedSlugs.has(slug);
-
         // Pre-pass: render each locale's body once and decide indexability, so
         // the hreflang/alternate set lists ONLY indexable locales — an index
         // page never points an alternate at a noindex sibling (reviewer
         // adversarial check). Rendering is reused in the emit loop below.
         const rendered = LOCALES.map((locale) => {
+          const localeGroup = filterJobsToActiveDetails(
+            selectProfileLocaleInventory(group, locale),
+            locale,
+            jobSitemapAllowlist,
+          );
+          // Every current fact on a locale profile comes from the same active
+          // detail population as its cards and ItemList. Translation-pending
+          // rows that jobs SEO withholds in this locale cannot inflate its
+          // count, salary, location summary or generated prose.
+          const listed = localeGroup.slice(0, MAX_JOBS_LISTED);
+          const liveActive = localeGroup.length;
+          const liveProfile = deriveEmployerProfileFacts(slug, localeGroup, {
+            salarySummary: reportedSalarySummary,
+            trend: profile.trend ?? null,
+          });
+          const salary = reportedSalarySummary(localeGroup);
+          const hasReportedPay = salary.sampleCount > 0
+            && (salary.medianChf !== null || reportedSalaryRange(localeGroup) !== null);
+          const demandHold = liveActive >= BRIDGE_FLOOR && demandBackedSlugs.has(slug);
           // Probe without manual ad markup; noindex/thin pages must not carry
           // manual slots. Employer profiles keep the page-level multiplex as
           // their control unit; the opt-in EOC test is added only to the
           // indexable final render below.
-          const bodyHtml = renderProfileBody(liveProfile, listed, locale, group, {
+          const bodyHtml = renderProfileBody(liveProfile, listed, locale, localeGroup, {
             interleaveInfeedAds: false,
           });
           const meetsFloor = liveActive >= MIN_ACTIVE_JOBS || demandHold;
           const indexable = meetsFloor && countHtmlBodyWords(bodyHtml) >= MIN_INDEXABLE_WORDS;
           const renderedBodyHtml = indexable
-            ? renderProfileBody(liveProfile, listed, locale, group, {
+            ? renderProfileBody(liveProfile, listed, locale, localeGroup, {
                 interleaveInfeedAds: false,
                 includeEmployerProfileMidAd: true,
                 employerProfileMidAdVariant,
               })
             : bodyHtml;
-          return { locale, bodyHtml: renderedBodyHtml, indexable };
+          return {
+            locale,
+            bodyHtml: renderedBodyHtml,
+            indexable,
+            liveProfile,
+            listed,
+            liveActive,
+            hasReportedPay,
+            demandHold,
+          };
         });
-        if (demandHold && liveActive < MIN_ACTIVE_JOBS && rendered.some((r) => r.indexable)) heldByDemand++;
+        if (rendered.some((entry) => entry.demandHold
+          && entry.liveActive < MIN_ACTIVE_JOBS
+          && entry.indexable)) heldByDemand++;
         const indexableLocales = rendered.filter((r) => r.indexable).map((r) => r.locale);
         const hreflangHtml = hreflangFor(slug, indexableLocales);
         const alternates = [
@@ -1110,7 +1155,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           ...(indexableLocales.includes('it') ? [`x-default|${BASE_URL}${profilePath('it', slug)}`] : []),
         ];
 
-        for (const { locale, bodyHtml, indexable } of rendered) {
+        for (const { locale, bodyHtml, indexable, liveProfile, listed, liveActive, hasReportedPay } of rendered) {
           const urlPath = profilePath(locale, slug);
           const canonicalUrl = `${BASE_URL}${urlPath}`;
 
@@ -1131,8 +1176,8 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             .map((posting, idx) => ({ '@type': 'ListItem', position: idx + 1, item: posting }));
           const representativeJob = listed.find((job) => String(job.companyDomain || '').trim()) || listed[0];
           const organization = buildCompanyOrganization({
-            company: profile.name,
-            companyKey: profile.companyKey,
+            company: liveProfile.name,
+            companyKey: liveProfile.companyKey,
             companyDomain: representativeJob?.companyDomain,
           }, {
             locale,
@@ -1140,7 +1185,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             fallbackUrl: `${BASE_URL}${profilePath('it', slug)}`,
             knownSlugs: knownEmployerProfileSlugs,
           });
-          const jsonLdScripts = [breadcrumbLd(locale, slug, profile.name), inlineScriptJson({
+          const jsonLdScripts = [breadcrumbLd(locale, slug, liveProfile.name), inlineScriptJson({
             '@context': 'https://schema.org',
             ...organization,
           })];
@@ -1148,7 +1193,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             jsonLdScripts.push(inlineScriptJson({
               '@context': 'https://schema.org',
               '@type': 'ItemList',
-              name: employerHeadline(locale, profile.name),
+              name: employerHeadline(locale, liveProfile.name),
               numberOfItems: itemListElements.length,
               itemListElement: itemListElements,
             }));
@@ -1166,7 +1211,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           // search-intent block comment at the top of this file for the GSC
           // numbers behind the wording and for why <title> is brand-first
           // while <h1> is phrase-first.
-          const titleCandidates = employerTitleCandidates(locale, profile.name, hasReportedPay);
+          const titleCandidates = employerTitleCandidates(locale, liveProfile.name, hasReportedPay);
           const title = composePlaceTitle(titleCandidates, TITLE_MAX_CHARS, (s) => esc(s).length);
           if (!metadataOnlySlugs) {
             const html = buildSeoPageHtml({
@@ -1198,10 +1243,10 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           emittedProfiles.push({
             locale,
             path: urlPath,
-            label: profile.name,
+            label: liveProfile.name,
             title,
             indexable,
-            companyKey: profile.companyKey ?? null,
+            companyKey: liveProfile.companyKey ?? null,
           });
 
           if (locale === 'it' && indexable) {
@@ -1215,6 +1260,25 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
         releaseJobsJson(rootDir);
         resolveEmployerProfilesFlushed(emittedProfiles);
         return;
+      }
+
+      const belowFloorByLocale = new Map<string, Partial<Record<Locale, BelowFloorRecord>>>();
+      for (const rec of belowFloor) {
+        const group = bySlug.get(rec.slug) || [];
+        const localizedRecords: Partial<Record<Locale, BelowFloorRecord>> = {};
+        for (const locale of LOCALES) {
+          const facts = deriveEmployerProfileFacts(rec.slug, selectProfileLocaleInventory(group, locale), {
+            salarySummary: reportedSalarySummary,
+          });
+          localizedRecords[locale] = {
+            slug: rec.slug,
+            name: facts.name,
+            activeJobs: facts.activeJobs,
+            sector: facts.sector,
+            canton: facts.cantons[0]?.name ?? null,
+          };
+        }
+        belowFloorByLocale.set(rec.slug, localizedRecords);
       }
 
       // ── Release the jobs corpus: this loop was its last reader ─────────────
@@ -1270,12 +1334,13 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
       for (const rec of belowFloor) {
         const slug = rec.slug;
         if (!slug) continue;
-        employerJobCounts.set(slug, rec.activeJobs);
-        const hreflangHtml = hreflangFor(slug);
         for (const locale of LOCALES) {
+          const localeRecord = belowFloorByLocale.get(slug)?.[locale] ?? rec;
+          if (locale === 'it') employerJobCounts.set(slug, localeRecord.activeJobs);
+          const hreflangHtml = hreflangFor(slug);
           const urlPath = profilePath(locale, slug);
           const canonicalUrl = `${BASE_URL}${urlPath}`;
-          const bodyHtml = emitEmployerBelowFloorBridge(rec, locale);
+          const bodyHtml = emitEmployerBelowFloorBridge(localeRecord, locale);
           const html = buildSeoPageHtml({
             locale,
             // Same brand-first cascade as the full page. The bridge is
@@ -1286,17 +1351,17 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             // (emitEmployerBelowFloorBridge), so `{name}: {phrase}` can't
             // collide with it either.
             title: composePlaceTitle(
-              employerTitleCandidates(locale, rec.name),
+              employerTitleCandidates(locale, localeRecord.name),
               TITLE_MAX_CHARS,
               (s) => esc(s).length,
             ),
-            description: `${rec.name} — ${rec.activeJobs} ${OPEN_ROLES_LABEL[locale].toLowerCase()}.`,
+            description: `${localeRecord.name} — ${localeRecord.activeJobs} ${OPEN_ROLES_LABEL[locale].toLowerCase()}.`,
             canonicalUrl,
             robots: 'noindex,follow',
             ogType: 'website',
             ogLocale: OG_LOCALE[locale],
             hreflangHtml,
-            jsonLdScripts: [breadcrumbLd(locale, slug, rec.name)],
+            jsonLdScripts: [breadcrumbLd(locale, slug, localeRecord.name)],
             bodyHtml,
             distDir,
             skipMainWrap: true,

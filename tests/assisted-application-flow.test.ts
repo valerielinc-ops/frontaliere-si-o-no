@@ -32,6 +32,72 @@ const cleanDraft = {
   questions: [],
 };
 
+describe('paper-only applications and unread postings', () => {
+  const draft = { ...cleanDraft, round: 1, submissionMethod: { method: 'postal' } };
+  const flow = { state: 'candidate_review', round: 1, deadlineAt: T0 };
+  const postalSubmission = { enabled: true };
+
+  it.each(['postal', 'in_person'])('holds %s until acknowledged or a postal package is enabled', (method) => {
+    const posting = { ...draft, submissionMethod: { method } };
+    expect(evaluateRedFlags(posting).owner).toEqual(['postal_submission_missing']);
+    expect(evaluateRedFlags({ ...posting, acknowledgedFlags: { paper_only: T0 } }).owner).toEqual([]);
+    expect(evaluateRedFlags(posting, {}, {}, {}, { postalSubmission }).owner).toEqual([]);
+  });
+
+  it('holds an unread employer page once, unless acknowledged or postal', () => {
+    const unread = { ...cleanDraft, channel: { type: 'employer_site' }, portalPreRead: { readerError: 'download' } };
+    expect(evaluateRedFlags(unread).owner).toEqual(['channel_unknown']);
+    expect(evaluateRedFlags({ ...unread, acknowledgedFlags: { channel_unknown: T0 } }).owner).toEqual([]);
+    expect(evaluateRedFlags(unread, {}, {}, {}, { postalSubmission }).owner).toEqual([]);
+    expect(evaluateRedFlags({ ...unread, channel: { type: 'unknown' } }).owner).toEqual(['channel_unknown']);
+    expect(evaluateRedFlags({ ...unread, portalPreRead: { readerError: 'timeout' } }).owner).toEqual([]);
+  });
+
+  it('refuses owner approval, returns candidate approval and expiry to the owner, and hands active packages over', () => {
+    expect(transition({ ...flow, state: 'owner_review' }, { type: 'owner_approve' }, { draft, nowMs: T0 }))
+      .toMatchObject({ ignored: 'owner_flags_open', effects: [] });
+    for (const type of ['tick', 'candidate_approve']) {
+      const result = transition(flow, { type }, { draft, nowMs: T0 });
+      expect(result.flow).toMatchObject({ state: 'owner_review', heldBy: ['postal_submission_missing'] });
+      expect(result.effects.map((effect: any) => effect.type)).toEqual(['email']);
+      expect(transition({ ...flow, postalSubmission }, { type }, { draft, nowMs: T0 }).flow.state).toBe('candidate_handoff');
+    }
+    const acknowledged = { ...draft, acknowledgedFlags: { paper_only: T0 } };
+    expect(transition(flow, { type: 'candidate_approve' }, { draft: acknowledged, nowMs: T0 }).flow.state).toBe('submitting');
+  });
+
+  it.each(['owner_retry_submit', 'portal_auto_retry'])('refuses %s on a previously approved round', (type) => {
+    const stopped = { state: 'owner_takeover', round: 1, dispatch: { mode: 'submit', round: 1 }, heldBy: ['portal:portal_needs_candidate'], portalAutoRetryAt: T0 };
+    expect(transition(stopped, { type }, { draft, nowMs: T0 })).toMatchObject({ ignored: 'postal_submission_missing', effects: [] });
+    expect(transition({ ...stopped, postalSubmission }, { type }, { draft, nowMs: T0 }))
+      .toMatchObject({ ignored: 'postal_submission_requires_candidate', effects: [] });
+  });
+
+  it('blocks alias and transient redispatches and resumes requiring candidate answers', () => {
+    const dispatch = { mode: 'submit', round: 1, attempts: 1 };
+    const submitting = { state: 'submitting', round: 1, aliasReadyAt: T0, dispatch };
+    for (const event of [{ type: 'alias_ready' }, { type: 'submit_failed', error: 'ETIMEDOUT' }]) {
+      expect(transition(submitting, event, { draft, nowMs: T0 })).toMatchObject({ ignored: 'postal_submission_missing', effects: [] });
+    }
+    const question = { id: 'legacy_answer', source: 'portal', question: 'Which section?', required: true };
+    const waiting = { state: 'needs_candidate_action', round: 1, dispatch, heldBy: ['question:legacy_answer'] };
+    const context = { draft: { ...draft, questions: [question] }, answers: { legacy_answer: 'A' }, nowMs: T0 };
+    expect(transition(waiting, { type: 'candidate_answers' }, context).flow.state).toBe('owner_review');
+    expect(transition(waiting, { type: 'tick' }, context).effects).toEqual([]);
+  });
+
+  it.each([
+    { id: 'match_experience', source: 'match', question: 'Describe your experience.', type: 'text', required: true },
+    { id: 'portal_privacy_notice', source: 'portal', question: 'I have read and accept the Privacy Policy. *',
+      applicationQuestion: 'I have read and accept the Privacy Policy. *', type: 'checkbox', required: true },
+  ])('blocks an immediate portal replay for $id', (question) => {
+    const submitting = { state: 'submitting', round: 1, dispatch: { mode: 'submit', round: 1, attempts: 1 } };
+    expect(transition(submitting, { type: 'submit_needs_candidate', questions: [question] },
+      { draft: { ...draft, questions: [question] }, nowMs: T0 }))
+      .toMatchObject({ ignored: 'postal_submission_missing', effects: [] });
+  });
+});
+
 describe('draft failures', () => {
   // Trial run 2026-09-30: round 2 went to the owner on "codex auth broker rejected the request; codex timed out".
   const brokerError = 'codex auth broker rejected the request_ codex timed out after <number>ms';

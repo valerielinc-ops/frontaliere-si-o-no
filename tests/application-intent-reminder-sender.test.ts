@@ -43,6 +43,8 @@ import {
   __setLiveLinkCheckerForTest,
   __setJobsForTest,
   main,
+  jobPageUrl,
+  loadJobsById,
 } from '../scripts/send-application-intent-reminders.mjs';
 
 const DAY = 86400000;
@@ -216,6 +218,47 @@ describe('application-intent reminder sender — main()', () => {
     __setLiveLinkCheckerForTest(null);
     if (previousSecret === undefined) delete process.env.NEWSLETTER_SECRET;
     else process.env.NEWSLETTER_SECRET = previousSecret;
+  });
+
+  it('resolves a clicked stable ID to the newest open detail route before live-link planning', () => {
+    const now = Date.now();
+    const olderDuplicate = {
+      ...job(1),
+      slug: 'intent-older-route',
+      slugByLocale: { it: 'intent-older-route' },
+      firstSeenAt: new Date(now - 2 * DAY).toISOString(),
+    };
+    const newestDuplicate = {
+      ...job(1),
+      slug: 'intent-current-route',
+      slugByLocale: { it: 'intent-current-route' },
+      firstSeenAt: new Date(now - DAY).toISOString(),
+    };
+    const expiredDuplicate = {
+      ...job(1),
+      slug: 'intent-expired-route',
+      slugByLocale: { it: 'intent-expired-route' },
+      firstSeenAt: new Date(now).toISOString(),
+      expiredAt: new Date(now - DAY).toISOString(),
+    };
+    const expiredOnly = {
+      ...job(3),
+      slug: 'intent-expired-only-route',
+      expiredAt: new Date(now - DAY).toISOString(),
+    };
+    const retired = {
+      ...job(2),
+      sourceUrl: 'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571',
+      slug: 'intent-retired-route',
+    };
+    __setJobsForTest([olderDuplicate, expiredDuplicate, newestDuplicate, retired, expiredOnly]);
+
+    const jobs = loadJobsById(now);
+    const selected = jobs.get('job-1');
+    expect(selected?.slug).toBe('intent-current-route');
+    expect(jobPageUrl(selected, 'it')).toContain('/intent-current-route/');
+    expect(jobs.has('job-2')).toBe(false);
+    expect(jobs.has('job-3')).toBe(false);
   });
 
   it('reminds a producer-written click once, and only once, after 48 hours', async () => {

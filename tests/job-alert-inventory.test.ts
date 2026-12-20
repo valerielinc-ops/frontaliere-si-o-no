@@ -43,6 +43,12 @@ const NOW = Date.parse('2026-11-10T05:00:00Z');
 const MATCH_WINDOW_MS = DAY;
 const iso = (offsetMs: number) => new Date(NOW + offsetMs).toISOString();
 
+function jobSlug(value: unknown): string | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value) || !('slug' in value)) return null;
+  const slug = value.slug;
+  return typeof slug === 'string' ? slug : null;
+}
+
 function row(i: number, overrides: Record<string, unknown> = {}) {
   const long = (lang: string) => `Descrizione ${lang} ${i}. Cerchiamo infermiere e cuoco. ${'Testo lungo. '.repeat(40)}`;
   return {
@@ -185,6 +191,61 @@ describe('inventario snello contro la vecchia loadJobs()', () => {
 
   it('con un input che non e un array restituisce un inventario vuoto', () => {
     expect(buildAlertInventory(null as any, { nowMs: NOW, windowMs: MATCH_WINDOW_MS }).inventory).toEqual([]);
+  });
+
+  it('il sender email riceve una sola route live per ID stabile e mantiene i segnali geografici storici', () => {
+    const olderDuplicate = row(1001, {
+      id: 'job-alert-stable-duplicate',
+      slug: 'older-job-alert-route',
+      firstSeenAt: iso(-2 * DAY),
+    });
+    const expired = row(1002, {
+      id: 'job-alert-expired',
+      slug: 'expired-job-alert-route',
+      expiredAt: iso(-DAY),
+    });
+    const closedDuplicate = {
+      ...olderDuplicate,
+      slug: 'closed-job-alert-route',
+      status: 'closed',
+      firstSeenAt: iso(-0.5 * DAY),
+    };
+    const newestDuplicate = {
+      ...olderDuplicate,
+      slug: 'current-job-alert-route',
+      firstSeenAt: iso(-DAY),
+    };
+    const loaded = buildAlertInventory([olderDuplicate, expired, closedDuplicate, newestDuplicate], {
+      nowMs: NOW,
+      windowMs: MATCH_WINDOW_MS,
+      cityCantonFloor: STATIC_CITY_CANTON_FLOOR,
+      lean: false,
+    });
+
+    expect(loaded.inventory.map(jobSlug)).toEqual(['current-job-alert-route']);
+    expect(loaded.locationIndex.has('expired-job-alert-route')).toBe(true);
+    const selected = createJobAlertCandidateSelector(loaded.inventory, { nowMs: NOW })({
+      recipientLastSentAt: new Date(NOW - DAY),
+      alertCreatedAt: 0,
+      initialLookbackMs: DAY,
+    }).jobs;
+    const plan = planAlertMatch({
+      id: 'alert-job-inventory-test',
+      email: 'job-inventory@example.test',
+      locale: 'it',
+      keywords: ['infermiere'],
+    }, {
+      behaviorProfiles: new Map(),
+      lastClickedUrlByEmail: new Map(),
+      locationIndex: loaded.locationIndex,
+      cityToCanton: loaded.cityToCanton,
+      subscriberProfiles: new Map(),
+      recentJobs: selected,
+      now: NOW,
+      allowDiscovery: false,
+    });
+
+    expect(plan.matched.map(jobSlug)).toEqual(['current-job-alert-route']);
   });
 });
 

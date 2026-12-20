@@ -10,6 +10,7 @@ vi.mock('../functions/src/remoteConfigSecrets.js', () => ({
 const {
   RUN_WATCHDOG_MS,
   applyAutomationEvent,
+  claimWatchdogDispatch,
   computeDueAt,
   handleRunnerEvent,
   isAutomationEnabled,
@@ -1568,5 +1569,47 @@ describe('Cloudflare routing propagation', () => {
     expect(aliasPropagationWait({ candidateAlias: { active: true } }, {}, 'submit', { nowMs: T0 })).toBeNull();
     expect(aliasPropagationWait({ candidateAlias: { active: true, ruleCreatedAt: T0 } }, {}, 'submit',
       { nowMs: T0 + 1000, minutes: '5' })).toMatchObject({ readyAt: T0 + 5 * 60_000 });
+  });
+});
+
+describe('paper-only admin and recovery', () => {
+  it('keeps implicit upload delivery and its stored file when saving the owner checklist', async () => {
+    const { handleAutomationAdminAction, loadAutomationForAdmin } = await import('../functions/src/assistedApplicationAutomationAdmin.js');
+    const flowPath = `${ORDER_PATH}/automation/flow`;
+    const draftPath = `${ORDER_PATH}/ai_drafts/current`;
+    const requiredDocument = { id: 'reports', label: 'Certificati di studio', required: true };
+    const documents = { reports: { files: [{ key: `assisted-application-uploads/${ORDER}/doc-reports-0-abcd1234.pdf`, detectedType: 'pdf' }] } };
+    const submissionMethod = { method: 'postal', quote: 'La candidatura deve pervenire in busta chiusa.' };
+    const postalSubmissionProposal = { recipient: 'Ufficio di prova', address: 'Via immaginaria 4', deadline: 'Entro venerdì', envelopeMarking: 'Concorso', instructions: '', photoRequested: false };
+    store = createMemoryFirestore({
+      [ORDER_PATH]: paidOrder(),
+      [flowPath]: { state: 'owner_review', round: 1, documents },
+      [draftPath]: { ...readyDraft(), requiredDocuments: [requiredDocument], submissionMethod, postalSubmissionProposal },
+    });
+    const bucket = { file: vi.fn(() => ({ delete: vi.fn(async () => {}) })) };
+    const result = await handleAutomationAdminAction(store.db, {
+      action: 'automationSetRequiredDocuments', orderId: ORDER, documents: [{ ...requiredDocument, delivery: 'upload' }],
+    }, 'owner@example.test', { runEffect, bucket, nowMs: T0 });
+    expect(result).toMatchObject({ ok: true, count: 1 });
+    expect(bucket.file).not.toHaveBeenCalled();
+    expect(store.read(flowPath)?.documents).toEqual(documents);
+    expect((await loadAutomationForAdmin(store.db, ORDER))?.draft).toMatchObject({
+      submissionMethod, postalSubmissionProposal, uploadedDocumentIds: ['reports'],
+    });
+  });
+
+  it('does not claim a watchdog redispatch for a paper-only application', async () => {
+    const flowPath = `${ORDER_PATH}/automation/flow`;
+    const dispatch = { mode: 'submit', round: 1, requestedAt: T0, attempts: 1 };
+    store = createMemoryFirestore({
+      [ORDER_PATH]: paidOrder(),
+      [flowPath]: { state: 'submitting', round: 1, dispatch },
+      [`${ORDER_PATH}/ai_drafts/current`]: { ...readyDraft(), submissionMethod: { method: 'postal' } },
+    });
+    const args = { db: store.db, orderId: ORDER, nowMs: T0 + RUN_WATCHDOG_MS };
+    expect(await claimWatchdogDispatch(args)).toBeNull();
+    expect(store.read(flowPath)?.dispatch).toEqual(dispatch);
+    await store.db.collection('assisted_applications').doc(ORDER).collection('ai_drafts').doc('current').set({ acknowledgedFlags: { paper_only: T0 } }, { merge: true });
+    expect((await claimWatchdogDispatch(args))?.dispatch).toMatchObject({ attempts: 2 });
   });
 });
