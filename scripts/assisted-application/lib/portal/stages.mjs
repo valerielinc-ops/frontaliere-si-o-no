@@ -80,6 +80,16 @@ const GRAVITY_FORMS_RECEIPT_RE = new RegExp([
   String.raw`\babbiamo\s+ricevuto\s+la\s+tua\s+candidatura\b`,
 ].join('|'), 'iu');
 
+/** Stable Workday tenant and requisition identity shared across the posting and its application routes. */
+export function workdayRouteContinuityKey(value) {
+  const route = workdayJobRoute(value);
+  return route ? JSON.stringify([
+    route.origin,
+    route.site.map(segment => String(segment).toLowerCase()),
+    route.requisitionSlug,
+  ]) : '';
+}
+
 function gravityFormKey(value) {
   const match = /^(?:gform_(?:confirmation_message_|confirmation_wrapper_|wrapper_)?)(\d+)$/i.exec(String(value || '').trim());
   return match ? `gform_${match[1]}` : '';

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, isApplicationRegionUnsupported, isDesignatedGenericApplicationForm, isApplicationRouteBound, portalJobKey, workdayApplicationStepProof, workdayStepControlIntent } from '../scripts/assisted-application/lib/portal/stages.mjs';
+import { applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, isApplicationRegionUnsupported, isDesignatedGenericApplicationForm, isApplicationRouteBound, portalJobKey, workdayApplicationStepProof, workdayRouteContinuityKey, workdayStepControlIntent } from '../scripts/assisted-application/lib/portal/stages.mjs';
 import { applicationEntryControls, hasApplicationSurface, isVerifiedPostingEntry, openVerifiedPasswordResetNavigation, pageControls, urlConfirms, workdayRestoreNeedsManualNavigation } from '../scripts/assisted-application/lib/portal/portal.mjs';
 
 const origin = 'https://careers.example';
@@ -19,6 +19,17 @@ const receipt = { url: receiptUrl, fields: [], text: `Thank you for your applica
 const controls = (snapshot: any) => pageControls(snapshot.buttons, known, snapshot.url, { snapshot, applyUrl, job });
 
 describe('application stage ownership', () => {
+  it('keys Workday continuity by tenant and requisition, not the apply suffix', () => {
+    const postingUrl = 'https://rituals.wd3.myworkdayjobs.com/en-US/Rituals/job/Zurich/Store-Assistant_R-19033';
+    const applyUrl = `${postingUrl}/apply/applyManually`;
+    const otherJobUrl = 'https://rituals.wd3.myworkdayjobs.com/en-US/Rituals/job/Zurich/Other-Role_R-19034';
+
+    expect(workdayRouteContinuityKey(postingUrl)).toBeTruthy();
+    expect(workdayRouteContinuityKey(postingUrl)).toBe(workdayRouteContinuityKey(applyUrl));
+    expect(workdayRouteContinuityKey(postingUrl)).not.toBe(workdayRouteContinuityKey(otherJobUrl));
+    expect(workdayRouteContinuityKey('https://careers.example/apply/')).toBe('');
+  });
+
   it('recognizes the Italian SuccessFactors form with its sections collapsed', () => {
     const url = 'https://career2.successfactors.eu/portalcareer';
     const expand = { text: 'Esplodi tutte le sezioni' };
