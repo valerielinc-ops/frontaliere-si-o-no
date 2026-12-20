@@ -1,7 +1,7 @@
 {
   "key": "fondation-domus",
   "label": "Fondation Domus",
-  "generatedAt": "2026-12-19T22:56:05.676Z",
+  "generatedAt": "2026-12-20T21:43:41.955Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 9894,
-  "avgDurationMs": 9894,
+  "durationMs": 10745,
+  "avgDurationMs": 10745,
   "durationHistory": [
-    9894
+    10745
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://www.jobup.ch/en/jobs/detail/645092b5-0e68-4d3d-8612-27a652644a7e/?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
       "source": "Fondation Domus Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T22:55:56.354Z",
+      "crawledAt": "2026-12-20T21:43:31.712Z",
       "addressLocality": "Ardon",
       "postalCode": "1957",
       "addressCountry": "CH",
@@ -77,7 +77,7 @@
       },
       "streetAddress": "Route du Simplon 31",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T22:55:56.354Z",
+      "validThrough": "2027-03-15T21:43:31.712Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -88,5 +88,5 @@
       }
     }
   ],
-  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
+  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
 }

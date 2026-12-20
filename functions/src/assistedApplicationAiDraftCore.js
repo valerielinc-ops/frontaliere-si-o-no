@@ -102,7 +102,7 @@ const EXPERIENCE_KINDS = new Set(['job', 'apprenticeship', 'internship', 'trial_
 
 const SUBMISSION_METHODS = new Set(['online', 'email', 'postal', 'in_person', 'unknown']);
 const SUBMISSION_EVIDENCE_LIMITS = {
-  quote: 400, emailExcludedQuote: 300, recipient: 200, address: 400,
+  quote: 1200, emailExcludedQuote: 300, recipient: 200, address: 400,
   deadline: 160, envelopeMarking: 200, photoQuote: 200,
 };
 
@@ -433,7 +433,7 @@ const ELECTRONIC_SUBMISSION_RE = /\b(?:e[ -]?mail|online|(?:modulo|formulaire|fo
 /** A quote the posting does not contain verbatim is dropped, not trusted. */
 export function verifyQuotes(requirements, postingText) {
   const haystack = normalizedHaystack(postingText);
-  const holds = (quote) => !quote || haystack.includes(clean(quote, 400).toLowerCase());
+  const holds = (quote, limit = 400) => !quote || haystack.includes(clean(quote, limit).toLowerCase());
   const normalizedPosting = normalizeEligibilityEvidence(postingText);
   for (const item of requirements.requirements) {
     if (!holds(item.quote)) {
@@ -464,8 +464,8 @@ export function verifyQuotes(requirements, postingText) {
   }
   const submission = requirements.submissionMethod;
   if (submission) {
-    for (const field of Object.keys(SUBMISSION_EVIDENCE_LIMITS)) {
-      if (!holds(submission[field])) submission[field] = '';
+    for (const [field, limit] of Object.entries(SUBMISSION_EVIDENCE_LIMITS)) {
+      if (!holds(submission[field], limit)) submission[field] = '';
     }
     const withoutEmail = normalizeEligibilityEvidence(submission.emailExcludedQuote);
     const emailExcluded = /\be[ -]?mail\b/.test(withoutEmail) && SUBMISSION_REJECTION_RE.test(withoutEmail);
