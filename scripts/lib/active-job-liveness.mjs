@@ -1,6 +1,6 @@
 import { crawlerJobActivity } from './crawler-job-activity.mjs';
 import { isRetiredJobPosting } from './retired-job-postings.mjs';
-import { dedupeListingInventoryById } from './listing-inventory-identity.mjs';
+import { dedupeListingInventoryById, listingInventoryId } from './listing-inventory-identity.mjs';
 import { compareActiveJobsByStableOrder } from '../../build-plugins/shared/activeJobOrder.mjs';
 
 /**
@@ -21,4 +21,25 @@ export function selectLiveListingInventory(jobs) {
     .filter((job) => activeJobLivenessExclusionReason(job) === null)
     .sort(compareActiveJobsByStableOrder);
   return dedupeListingInventoryById(live);
+}
+
+/**
+ * Select the same live, stable-ID winners while retaining source order among
+ * distinct listings. Newsletter ranking uses source order to break ties after
+ * its own subscriber, popularity, and freshness scores.
+ */
+export function selectLiveListingInventoryInSourceOrder(jobs) {
+  const live = (Array.isArray(jobs) ? jobs : [])
+    .filter((job) => activeJobLivenessExclusionReason(job) === null);
+  const winnerById = new Map(
+    dedupeListingInventoryById([...live].sort(compareActiveJobsByStableOrder))
+      .map((job) => [listingInventoryId(job), job]),
+  );
+  const emittedIds = new Set();
+  return live.filter((job) => {
+    const id = listingInventoryId(job);
+    if (winnerById.get(id) !== job || emittedIds.has(id)) return false;
+    emittedIds.add(id);
+    return true;
+  });
 }

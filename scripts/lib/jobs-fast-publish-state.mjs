@@ -137,13 +137,13 @@ async function bootstrapCutoff(db, now, bootstrapDays, write) {
  * Compare current active jobs with a Firestore manifest and queue changed IDs.
  * Dry-run mode reads the same durable snapshot but makes no writes.
  *
- * @param {Array<Record<string, any>>} jobs
+ * @param {Array<Record<string, unknown>>} jobs
  * @param {{
  *   write?: boolean,
  *   bootstrapDays?: number,
  *   now?: number,
  *   db?: import('firebase-admin/firestore').Firestore,
- *   pathsForJob?: (job: Record<string, any>) => string[],
+ *   pathsForJob?: (job: Record<string, unknown>) => string[],
  * }} [options]
  */
 export async function discoverFastPublishJobs(

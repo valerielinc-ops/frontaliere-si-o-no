@@ -621,6 +621,7 @@ export const JOB_SEO_LOCALES = ACTIVE_JOB_PAGE_LOCALES;
 
 type JobSeoLocale = (typeof JOB_SEO_LOCALES)[number];
 type JobRouteTracking = Record<string, Partial<Record<JobSeoLocale, string>>>;
+type NormalizedListingRecord = ReturnType<typeof normalizeListingIdentity>;
 const CURRENT_JOB_SLUG = 1 << JOB_SEO_LOCALES.length;
 const localeOwnerBit = (locale: JobSeoLocale): number => 1 << JOB_SEO_LOCALES.indexOf(locale);
 const normalizedRoutePath = (value: string): string => {
@@ -3334,7 +3335,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // seeds, and records outside the visible listing inventory must not enter the
  // validJobs pipeline or leak routes into the active-detail ownership graph.
  let fixtureCount = 0;
- const activeCandidates: any[] = [];
+ const activeCandidates: NormalizedListingRecord[] = [];
  for (const rawJob of iterateJsonArrayFile(jobsPath)) {
   const exclusionReason = activeJobDetailInventoryExclusionReason(rawJob);
   if (exclusionReason === 'fixture') {
@@ -3345,7 +3346,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   const normalized = normalizeListingIdentity(rawJob);
   if (normalized.slug) activeCandidates.push(normalized);
  }
- let validJobs: any[] = dedupeListingInventoryById(
+ let validJobs: NormalizedListingRecord[] = dedupeListingInventoryById(
   activeCandidates.sort(compareActiveJobsByStableOrder),
  );
  if (fixtureCount > 0) {
