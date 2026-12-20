@@ -906,7 +906,7 @@ describe('employerProfilePagesPlugin', () => {
       // must retain the cards/ItemList whose locale is admitted even though
       // the other three locale routes are absent from this allowlist.
       const filtered = filterEmployerProfileJobLinks(english, allowlist);
-      expect((filtered.match(/class="jc-card"/g) ?? []).length).toBe(3);
+      expect((filtered.match(/<article\b[^>]*\bjc-card\b/g) ?? []).length).toBe(3);
       const filteredItemList = [...filtered.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
         .map((match) => JSON.parse(match[1]))
         .find((script) => script['@type'] === 'ItemList');
