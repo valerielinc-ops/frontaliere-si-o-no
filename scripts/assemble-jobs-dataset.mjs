@@ -925,10 +925,6 @@ const EXPIRED_JOBS_CAP = 5000;
  */
 const CACHE_ROOT = path.join(ROOT, '.cache', 'assemble-jobs');
 const DATA_STATS = path.join(ROOT, 'data', 'jobs-stats.json');
-// Runtime-served twin of DATA_STATS (gitignored). The SPA stats page fetches
-// `/data/jobs-stats.json`, which Vite copies from public/. generateJobBoardStats
-// writes both on a full build; the cache-HIT path must restore both too.
-const PUBLIC_STATS = path.join(ROOT, 'public', 'data', 'jobs-stats.json');
 export const ASSEMBLE_OUTPUT_CACHE_VERSION = '2026-11-13-translation-held-mode-in-manifest-v1';
 const ASSEMBLE_NODE_MAJOR = process.versions.node.split('.')[0];
 
@@ -5571,6 +5567,13 @@ async function persistQualityScoresToFirestore(summaries) {
   }
 }
 
+async function regenerateAssemblyStats({ cacheHit = false } = {}) {
+  const { generateJobBoardStats } = await import('./generate-job-board-stats.mjs');
+  const result = generateJobBoardStats();
+  const message = cacheHit ? 'jobs-stats regenerated on cache HIT' : 'Stats regenerated';
+  console.log(`📈 ${message}: ${result.summary.totals.activeJobs} active jobs`);
+}
+
 export async function assembleJobsDataset({ withStats = false, withSummaries = true, withExpired = true, projectionOnly = false } = {}) {
   const finishDatasetTiming = startPipelinePhase('jobs-dataset', 'dataset orchestration');
   resetOffensiveRepairStats();
@@ -5638,17 +5641,13 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
     if (withSummaries || (manifestValid && manifest.snapshotFiles.includes('jobs-crawler-summaries.json'))) {
       restorePairs.push([path.join(cacheDir, 'jobs-crawler-summaries.json'), DATA_SUMMARIES]);
     }
-    if (withStats) {
-      restorePairs.push([path.join(cacheDir, 'jobs-stats.json'), DATA_STATS]);
-      restorePairs.push([path.join(cacheDir, 'jobs-stats.json'), PUBLIC_STATS]);
-    }
     // Verify the exact manifest and every required file BEFORE writing
     // anything. A prefix restore, incompatible version or partial snapshot
     // must fall through to a full miss rather than half-restoring outputs.
-    const allPresent = restorePairs.every(([src]) => {
-      try { return fs.statSync(src).isFile(); } catch { return false; }
+    const allPresent = manifestValid && manifest.snapshotFiles.every((name) => {
+      try { return fs.statSync(path.join(cacheDir, name)).isFile(); } catch { return false; }
     });
-    if (manifestValid && allPresent) {
+    if (allPresent) {
       const finishRestoreTiming = startPipelinePhase('jobs-dataset', 'restore cached artifacts');
       for (const [src, dst] of restorePairs) {
         fs.mkdirSync(path.dirname(dst), { recursive: true });
@@ -5674,6 +5673,12 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
       }
       console.log(`  🛡️  ${formatOffensiveRepairLog({ records: manifest.offensiveRepair?.records ?? 0, slugs: manifest.offensiveRepair?.slugs ?? 0 })} (from the cache manifest)`);
       finishRestoreTiming();
+      // The cached jobs are reusable, but the history and its summary depend on today's run.
+      if (withStats) {
+        const finishStatsTiming = startPipelinePhase('jobs-dataset', 'optional job statistics');
+        await regenerateAssemblyStats({ cacheHit: true });
+        finishStatsTiming();
+      }
       finishDatasetTiming();
       return;
     }
@@ -6022,11 +6027,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
 
   // --- Stats (optional) ---
   const finishStatsTiming = startPipelinePhase('jobs-dataset', 'optional job statistics');
-  if (withStats) {
-    const { generateJobBoardStats } = await import('./generate-job-board-stats.mjs');
-    const result = generateJobBoardStats();
-    console.log(`📈 Stats regenerated: ${result.summary.totals.activeJobs} active jobs`);
-  }
+  if (withStats) await regenerateAssemblyStats();
   finishStatsTiming();
 
   // --- Snapshot to cache for next run ---
