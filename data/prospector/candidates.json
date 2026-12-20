@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-20T14:00:24.842Z",
+  "updatedAt": "2026-12-20T14:01:03.873Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -725775,12 +725775,12 @@
     },
     "h2r@neuchatel": {
       "key": "h2r@neuchatel",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:28:21.192Z",
-      "updatedAt": "2026-12-20T13:26:52.033Z",
+      "updatedAt": "2026-12-20T14:01:03.812Z",
       "name": "H2R SA",
       "city": "Neuchâtel",
       "zip": "2000",
@@ -726399,7 +726399,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "22501",
+      "promotionBranch": "prospector/promote-2026-12-20"
     },
     "h2r@neuenburg": {
       "key": "h2r@neuenburg",
@@ -1362242,13 +1362244,13 @@
     },
     "rero-ag.ch": {
       "key": "rero-ag.ch",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "web",
         "seco"
       ],
       "firstSeenAt": "2026-08-25T04:15:54.914Z",
-      "updatedAt": "2026-12-20T13:24:16.071Z",
+      "updatedAt": "2026-12-20T14:01:03.813Z",
       "name": "RERO AG",
       "domain": "rero-ag.ch",
       "careersUrl": "https://www.rero-ag.ch/karriere",
@@ -1362956,7 +1362958,9 @@
         "rero-ag.ch"
       ],
       "reason": null,
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "22501",
+      "promotionBranch": "prospector/promote-2026-12-20"
     },
     "rero-tex.ch": {
       "key": "rero-tex.ch",
@@ -2462669,12 +2462673,12 @@
     },
     "dekra-arbeit@munchenstein": {
       "key": "dekra-arbeit@munchenstein",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-01T21:22:21.848Z",
-      "updatedAt": "2026-12-20T13:24:39.276Z",
+      "updatedAt": "2026-12-20T14:01:03.812Z",
       "name": "DEKRA Arbeit Schweiz AG",
       "secoEmployerName": "DEKRA Arbeit Schweiz AG",
       "secoEmployerClassification": "direct",
@@ -2463114,7 +2463118,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "22501",
+      "promotionBranch": "prospector/promote-2026-12-20"
     },
     "jobs-und-lehrstellen-bei-der-senevita@reinach-bl": {
       "key": "jobs-und-lehrstellen-bei-der-senevita@reinach-bl",
@@ -2469187,12 +2469193,12 @@
     },
     "dekra-arbeit@holstein": {
       "key": "dekra-arbeit@holstein",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-03T02:32:41.981Z",
-      "updatedAt": "2026-12-20T13:24:59.961Z",
+      "updatedAt": "2026-12-20T14:01:03.812Z",
       "name": "DEKRA Arbeit Schweiz AG",
       "secoEmployerName": "DEKRA Arbeit Schweiz AG",
       "secoEmployerClassification": "direct",
@@ -2469632,7 +2469638,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "22501",
+      "promotionBranch": "prospector/promote-2026-12-20"
     },
     "laufen": {
       "key": "laufen",
@@ -2475094,12 +2475102,12 @@
     },
     "dekra-arbeit@reinach-bl": {
       "key": "dekra-arbeit@reinach-bl",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-04T04:28:54.487Z",
-      "updatedAt": "2026-12-20T13:25:20.655Z",
+      "updatedAt": "2026-12-20T14:01:03.812Z",
       "name": "DEKRA Arbeit Schweiz AG",
       "secoEmployerName": "DEKRA Arbeit Schweiz AG",
       "secoEmployerClassification": "direct",
@@ -2475535,7 +2475543,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "22501",
+      "promotionBranch": "prospector/promote-2026-12-20"
     },
     "kaltewerk@liestal": {
       "key": "kaltewerk@liestal",
@@ -2488056,12 +2488066,12 @@
     },
     "dekra-arbeit@oberwil-bl": {
       "key": "dekra-arbeit@oberwil-bl",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-07T13:45:18.609Z",
-      "updatedAt": "2026-12-20T13:25:41.244Z",
+      "updatedAt": "2026-12-20T14:01:03.812Z",
       "name": "DEKRA Arbeit Schweiz AG",
       "secoEmployerName": "DEKRA Arbeit Schweiz AG",
       "secoEmployerClassification": "direct",
@@ -2488500,7 +2488510,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "22501",
+      "promotionBranch": "prospector/promote-2026-12-20"
     },
     "salon-naef@basel": {
       "key": "salon-naef@basel",
