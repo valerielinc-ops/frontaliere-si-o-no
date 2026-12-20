@@ -17,6 +17,7 @@ import { realpathSync } from 'node:fs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { removePreviousSlugRoutes } from './slug-history-journal.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
 
 import {
   dropForeignOwnedVacancies,
@@ -44,32 +45,56 @@ function withJobs(payload, jobs) {
   return Array.isArray(payload) ? jobs : { ...payload, jobs };
 }
 
-function routeValues(job, { historicalOnly = false, activeOnly = false } = {}) {
-  let values;
-  if (historicalOnly) {
-    values = [
-      ...(Array.isArray(job?.previousSlugs) ? job.previousSlugs : []),
-      ...Object.values(job?.previousSlugsByLocale || {})
-        .flatMap((slugs) => Array.isArray(slugs) ? slugs : []),
-    ];
-  } else if (activeOnly) {
-    values = [job?.slug, ...Object.values(job?.slugByLocale || {})];
-  } else {
-    values = [
-      job?.slug,
-      ...Object.values(job?.slugByLocale || {}),
-      ...(Array.isArray(job?.previousSlugs) ? job.previousSlugs : []),
-      ...Object.values(job?.previousSlugsByLocale || {})
-        .flatMap((slugs) => Array.isArray(slugs) ? slugs : []),
-    ];
+const ROUTE_LOCALES = ['it', 'en', 'de', 'fr'];
+
+function historicalLocaleSlugPairs(job) {
+  const pairs = new Set();
+  const byLocale = job?.previousSlugsByLocale;
+  const attributed = new Set();
+  if (byLocale && typeof byLocale === 'object' && !Array.isArray(byLocale)) {
+    for (const locale of ROUTE_LOCALES) {
+      const slugs = byLocale[locale];
+      if (!Array.isArray(slugs)) continue;
+      for (const value of slugs) {
+        const slug = String(value ?? '').trim();
+        if (!slug) continue;
+        attributed.add(slug);
+        pairs.add(JSON.stringify([locale, slug]));
+      }
+    }
   }
-  return values.map((value) => String(value ?? '').trim()).filter(Boolean);
+  if (Array.isArray(job?.previousSlugs)) {
+    for (const value of job.previousSlugs) {
+      const slug = String(value ?? '').trim();
+      if (!slug || attributed.has(slug)) continue;
+      for (const locale of ROUTE_LOCALES) pairs.add(JSON.stringify([locale, slug]));
+    }
+  }
+  return pairs;
+}
+
+function routeClaims(job) {
+  return jobDetailOwnershipRouteClaimsFor(job, { expired: false });
+}
+
+function historicalRouteClaims(job) {
+  const historical = historicalLocaleSlugPairs(job);
+  return routeClaims(job).filter((claim) => historical.has(JSON.stringify([claim.locale, claim.slug])));
+}
+
+function activeRouteClaims(job) {
+  return routeClaims({
+    ...job,
+    previousSlugs: undefined,
+    previousSlugsByLocale: undefined,
+  });
 }
 
 function routesFromPayload(payload, { historicalOnly = false } = {}) {
   const routes = new Set();
   for (const job of jobsFromPayload(payload, 'slice')) {
-    for (const route of routeValues(job, { historicalOnly })) routes.add(route);
+    const claims = historicalOnly ? historicalRouteClaims(job) : routeClaims(job);
+    for (const claim of claims) routes.add(claim.routeKey);
   }
   return routes;
 }
@@ -78,7 +103,8 @@ function routesFromPayload(payload, { historicalOnly = false } = {}) {
  * A stale writer can carry a previous-slug route that the current remote slice
  * has deliberately removed during fleet decontamination. The append-only
  * merge must not put it back when the complete remote ownership view proves
- * that exactly one other crawler now serves that route.
+ * that exactly one other crawler now serves every emitted locale/canton path
+ * for that slug. A slug string by itself is not route identity.
  *
  * Ambiguous routes, routes absent from the ownership view, and routes still
  * present in this slice are left untouched. Unknown is not permission to drop
@@ -102,16 +128,42 @@ export function dropForeignOwnedHistoricalSlugs(crawlerKey, payload, remotePaylo
   const dropped = [];
   const filtered = jobs.map((job) => {
     if (!job || typeof job !== 'object') return job;
-    const activeRoutes = new Set(routeValues(job, { activeOnly: true }));
-    const historical = new Set(routeValues(job, { historicalOnly: true }));
+    const activeRoutes = new Set(activeRouteClaims(job).map((claim) => claim.routeKey));
+    const historicalBySlug = new Map();
+    for (const claim of historicalRouteClaims(job)) {
+      let claims = historicalBySlug.get(claim.slug);
+      if (!claims) historicalBySlug.set(claim.slug, (claims = []));
+      claims.push(claim);
+    }
     const foreign = new Map();
-    for (const route of historical) {
-      if (remoteRoutes.has(route)) continue;
-      const owners = routeOwners.get(route);
-      if (!(owners instanceof Set) || owners.size !== 1) continue;
-      const [owner] = owners;
-      if (!owner || owner === mine || activeRoutes.has(route)) continue;
-      foreign.set(route, owner);
+    for (const [slug, claims] of historicalBySlug) {
+      // removePreviousSlugRoutes removes a raw slug from every locale bucket
+      // and the flat compatibility list. Only do that when every emitted
+      // locale route is resolved, absent remotely, and owned by one same
+      // external crawler; a partial locale match cannot authorize a broad
+      // history deletion.
+      let provenOwner = null;
+      let removable = claims.length > 0;
+      for (const claim of claims) {
+        const unresolvedKey = `unresolved:${JSON.stringify([claim.locale, claim.slug])}`;
+        if (!claim.resolved || !claim.path || remoteRoutes.has(claim.routeKey)
+          || activeRoutes.has(claim.routeKey) || routeOwners.has(unresolvedKey)) {
+          removable = false;
+          break;
+        }
+        const owners = routeOwners.get(claim.routeKey);
+        if (!(owners instanceof Set) || owners.size !== 1) {
+          removable = false;
+          break;
+        }
+        const [owner] = owners;
+        if (!owner || owner === mine || (provenOwner && owner !== provenOwner)) {
+          removable = false;
+          break;
+        }
+        provenOwner = owner;
+      }
+      if (removable && provenOwner) foreign.set(slug, provenOwner);
     }
     if (foreign.size === 0) return job;
 
@@ -130,8 +182,8 @@ function historicalRoutesMissingFromRemote(payload, remotePayload) {
   const remoteRoutes = routesFromPayload(remotePayload);
   const candidates = new Set();
   for (const job of jobsFromPayload(payload, 'local slice')) {
-    for (const route of routeValues(job, { historicalOnly: true })) {
-      if (!remoteRoutes.has(route)) candidates.add(route);
+    for (const claim of historicalRouteClaims(job)) {
+      if (!remoteRoutes.has(claim.routeKey)) candidates.add(claim.routeKey);
     }
   }
   return [...candidates];
