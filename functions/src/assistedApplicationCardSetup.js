@@ -83,7 +83,7 @@ export async function payOnSubmissionStanding(firestore, userId, exceptOrderId) 
     if (doc.id === exceptOrderId) continue;
     const order = doc.data() || {};
     if (heldSlot(order)) open += 1;
-    if (hasUnpaidSubmissionDecline(order)) unpaidFailure = true;
+    if (hasUnpaidSubmissionDecline(order) || order.unpaidWithdrawal?.status === 'sent') unpaidFailure = true;
   }
   return { open, unpaidFailure };
 }

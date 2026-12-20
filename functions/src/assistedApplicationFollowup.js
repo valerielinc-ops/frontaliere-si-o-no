@@ -25,6 +25,7 @@ import { recordOutboundMail } from './assistedApplicationOutboundMail.js';
 export const DAY_MS = 24 * 60 * 60 * 1000;
 export const FOLLOWUP_DAYS = [7, 14];
 export const MAX_FOLLOWUPS = FOLLOWUP_DAYS.length;
+export const FOLLOWUP_SENDING_STALE_MS = 30 * 60 * 1000;
 export const FOLLOWUP_REVIEW_MS = 12 * 60 * 60 * 1000;
 /** Inbox categories that are not a person answering. */
 const NOT_A_REPLY = new Set(['auto_acknowledgement', 'verification']);
