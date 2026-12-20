@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "laderach-3a5c73cc79a2",
-      "slug": "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun",
+      "slug": "venditore-chocolaterie-thun-20-m-f-d-laderach-schweiz-ag-thun",
       "slugByLocale": {
         "de": "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun",
-        "it": "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun",
-        "en": "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun",
-        "fr": "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun"
+        "it": "venditore-chocolaterie-thun-20-m-f-d-laderach-schweiz-ag-thun",
+        "en": "seller-chocolaterie-thun-20-m-f-d-laderach-schweiz-ag-thun",
+        "fr": "vendeur-chocolaterie-thun-20-h-f-d-laderach-schweiz-ag-thun"
       },
       "company": "Läderach (Schweiz) AG",
       "companyKey": "laderach-schweiz-ag",
@@ -69,7 +69,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T22:49:28.946Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:49:28.946Z"
+      "firstSeenAt": "2026-12-19T22:49:28.946Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun"
+        ],
+        "en": [
+          "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun"
+        ],
+        "fr": [
+          "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun"
+        ]
+      }
     },
     {
       "id": "laderach-8984dc9259e4",

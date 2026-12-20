@@ -1173,7 +1173,7 @@
       "slugByLocale": {
         "it": "specialista-della-cura-afc-fage-90-100-ostschweizer-kinderspital-st-gallen",
         "en": "healthcare-specialist-efz-fage-90-100-ostschweizer-kinderspital-st-gallen",
-        "de": "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen",
+        "de": "fachperson-gesundheit-efz-fage-90-100-ostschweizer-kinderspital-st-gallen",
         "fr": "specialiste-en-sante-afc-fage-90-100-ostschweizer-kinderspital-st-gallen"
       },
       "company": "Ostschweizer Kinderspital",
@@ -1250,6 +1250,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen"
+        ],
+        "de": [
           "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen"
         ]
       },
@@ -1834,7 +1837,7 @@
       "slugByLocale": {
         "it": "infermiere-a-di-diploma-hf-fh-ostschweizer-kinderspital-st-gallen",
         "en": "registered-nurse-hf-fh-ostschweizer-kinderspital-st-gallen",
-        "de": "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen",
+        "de": "dipl-pflegefachperson-hf-fh-ostschweizer-kinderspital-st-gallen",
         "fr": "infirmier-ere-diplome-e-hf-fh-ostschweizer-kinderspital-st-gallen"
       },
       "company": "Ostschweizer Kinderspital",
@@ -1902,6 +1905,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen"
+        ],
+        "de": [
           "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen"
         ]
       },

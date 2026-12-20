@@ -259,9 +259,9 @@
       "id": "ksml-2e6f8a4718bd",
       "slug": "sostituzione-per-classe-1-2-scuola-sulgenbach-15-21-lezioni-co-insegnante-di-classe-sulgenbach-bern-52438",
       "slugByLocale": {
+        "de": "stellvertretung-1-2-kl-schule-sulgenbach-15-21-lektionen-co-klassenlehrperson-sulgenbach-52438",
         "it": "sostituzione-per-classe-1-2-scuola-sulgenbach-15-21-lezioni-co-insegnante-di-classe-sulgenbach-bern-52438",
         "en": "substitute-teacher-for-grades-1-2-sulgenbach-school-15-21-lessons-co-class-teacher-sulgenbach-bern-52438",
-        "de": "stellvertretung-1-2-kl-schule-sulgenbach-15-21-lektionen-co-klassenlehrperson-sulgenbach-52438",
         "fr": "chef-adjoint-de-l-ecole-sulgenbach-15-21-lecons-professeur-co-classe-sulgenbach-bern-52438"
       },
       "slugDisambiguator": "52438",
@@ -312,11 +312,11 @@
           "stellvertretung-1-2-kl-schule-sulgenbach-15-21-lektionen-co-klassenlehrperson-sulgenbach-40607",
           "stellvertretung-1-2-kl-schule-sulgenbach-15-21-lektionen-co-klassenlehrperson-sulgenbach-52438"
         ],
-        "en": [
-          "stellvertretung-1-2-kl-schule-sulgenbach-15-21-lektionen-co-klassenlehrperson-sulgenbach-52438"
-        ],
         "de": [
           "stellvertretung-1-2-kl-schule-sulgenbach-15-21-lektionen-co-klassenlehrperson-sulgenbach-40607"
+        ],
+        "en": [
+          "stellvertretung-1-2-kl-schule-sulgenbach-15-21-lektionen-co-klassenlehrperson-sulgenbach-52438"
         ],
         "fr": [
           "stellvertretung-1-2-kl-schule-sulgenbach-15-21-lektionen-co-klassenlehrperson-sulgenbach-52438"
@@ -4737,9 +4737,9 @@
       "id": "ksml-88c94afb2d60",
       "slug": "supplenza-2-semestre-5-9-lezioni-classi-3-6-15-studenti-primarschule-matzwil-matzwil-52344",
       "slugByLocale": {
+        "de": "stv-2-semester-5-9-lektionen-3-6-kl-15-sus-primarschule-matzwil-matzwil-52344",
         "it": "supplenza-2-semestre-5-9-lezioni-classi-3-6-15-studenti-primarschule-matzwil-matzwil-52344",
         "en": "substitute-2nd-semester-5-9-lessons-grades-3-6-15-students-primarschule-matzwil-matzwil-52344",
-        "de": "stv-2-semester-5-9-lektionen-3-6-kl-15-sus-primarschule-matzwil-matzwil-52344",
         "fr": "remplacement-2e-semestre-5-9-lecons-3e-6e-classe-15-eleves-primarschule-matzwil-matzwil-52344"
       },
       "slugDisambiguator": "52344",
@@ -7861,10 +7861,10 @@
       "id": "ksml-9d41756f86af",
       "slug": "schulleitung-saanen-43-o-rutti-43-kombinierte-schulleitung-saanen-e-rutti-ca-63-zusatzlich-tagesschulleitung-ca-20-gstaad-oder-saanen",
       "slugByLocale": {
-        "it": "schulleitung-saanen-43-o-rutti-43-kombinierte-schulleitung-saanen-e-rutti-ca-63-zusatzlich-tagesschulleitung-ca-20-gstaad-oder-saanen",
-        "en": "schulleitung-saanen-43-oder-rutti-43-kombinierte-schulleitung-saanen-und-rutti-ca-63-52270",
         "de": "schulleitung-saanen-43-oder-rutti-43-kombinierte-schulleitung-saanen-und-rutti-ca-63-52270",
-        "fr": "schulleitung-saanen-43-oder-rutti-43-kombinierte-schulleitung-saanen-und-rutti-ca-63-52270"
+        "it": "schulleitung-saanen-43-o-rutti-43-kombinierte-schulleitung-saanen-e-rutti-ca-63-zusatzlich-tagesschulleitung-ca-20-gstaad-oder-saanen",
+        "en": "school-management-saanen-43-or-rutti-43-combined-school-management-saanen-and-rutti-about-63-additional-day-school-52270",
+        "fr": "gestion-scolaire-saanen-43-ou-rutti-43-gestion-scolaire-combinee-saanen-et-rutti-environ-63-gestion-scolaire-52270"
       },
       "slugDisambiguator": "52270",
       "company": "Gstaad oder Saanen",
@@ -7912,6 +7912,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schulleitung-saanen-43-oder-rutti-43-kombinierte-schulleitung-saanen-und-rutti-ca-63-52270"
+        ],
+        "en": [
+          "schulleitung-saanen-43-oder-rutti-43-kombinierte-schulleitung-saanen-und-rutti-ca-63-52270"
+        ],
+        "fr": [
           "schulleitung-saanen-43-oder-rutti-43-kombinierte-schulleitung-saanen-und-rutti-ca-63-52270"
         ]
       },
@@ -12330,10 +12336,10 @@
       "id": "ksml-269b1f5f47ac",
       "slug": "bern-west-sucht-dich-lehrperson-per-la-basisstufe-12-14-lektionen-schulhaus-brunnen-schule-bethlehemacker-bern",
       "slugByLocale": {
-        "it": "bern-west-sucht-dich-lehrperson-per-la-basisstufe-12-14-lektionen-schulhaus-brunnen-schule-bethlehemacker-bern",
-        "en": "bern-west-sucht-dich-lehrperson-fur-die-basisstufe-12-14-lektionen-schulhaus-brunnen-40895",
         "de": "bern-west-sucht-dich-lehrperson-fur-die-basisstufe-12-14-lektionen-schulhaus-brunnen-40895",
-        "fr": "bern-west-sucht-dich-lehrperson-fur-die-basisstufe-12-14-lektionen-schulhaus-brunnen-40895"
+        "it": "bern-west-sucht-dich-lehrperson-per-la-basisstufe-12-14-lektionen-schulhaus-brunnen-schule-bethlehemacker-bern",
+        "en": "bern-west-is-looking-for-you-teacher-for-the-basic-level-12-14-lessons-schoolhouse-brno-schule-bethlehemacker-bern-40895",
+        "fr": "berne-west-te-cherche-enseignant-pour-le-niveau-de-base-12-14-lecons-schoolhouse-brno-schule-bethlehemacker-bern-40895"
       },
       "slugDisambiguator": "40895",
       "company": "Schule Bethlehemacker",
@@ -12381,6 +12387,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "bern-west-sucht-dich-lehrperson-fur-die-basisstufe-12-14-lektionen-schulhaus-brunnen-40895"
+        ],
+        "en": [
+          "bern-west-sucht-dich-lehrperson-fur-die-basisstufe-12-14-lektionen-schulhaus-brunnen-40895"
+        ],
+        "fr": [
           "bern-west-sucht-dich-lehrperson-fur-die-basisstufe-12-14-lektionen-schulhaus-brunnen-40895"
         ]
       },

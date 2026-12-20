@@ -762,7 +762,7 @@
       "slugByLocale": {
         "it": "operatore-operatrice-di-avvolgitrici-lindt-sprungli-kilchberg",
         "en": "winding-machine-operator-lindt-sprungli-kilchberg",
-        "de": "wickelmaschinenfuhrer-in-lindt-spruengli-kilchberg",
+        "de": "wickelmaschinenfuhrer-in-lindt-sprungli-kilchberg",
         "fr": "conducteur-conductrice-de-machines-a-bobiner-lindt-sprungli-kilchberg"
       },
       "company": "Lindt & Sprüngli",
@@ -822,6 +822,9 @@
         ],
         "fr": [
           "wickelmaschinenfuhrer-in-lindt-sprungli-kilchberg"
+        ],
+        "de": [
+          "wickelmaschinenfuhrer-in-lindt-spruengli-kilchberg"
         ]
       },
       "firstSeenAt": "2026-12-18T23:44:47.858Z",
@@ -1265,7 +1268,7 @@
       "slugByLocale": {
         "it": "responsabile-del-servizio-esterno-lindt-sprungli-kilchberg",
         "en": "head-of-field-sales-lindt-sprungli-kilchberg",
-        "de": "leiter-in-aussendienst-lindt-spruengli-kilchberg",
+        "de": "leiter-in-aussendienst-lindt-sprungli-kilchberg",
         "fr": "responsable-du-service-exterieur-lindt-sprungli-kilchberg"
       },
       "company": "Lindt & Sprüngli",
@@ -1324,6 +1327,9 @@
           "leiter-in-aussendienst-lindt-spruengli-kilchberg"
         ],
         "fr": [
+          "leiter-in-aussendienst-lindt-spruengli-kilchberg"
+        ],
+        "de": [
           "leiter-in-aussendienst-lindt-spruengli-kilchberg"
         ]
       },
@@ -1519,7 +1525,7 @@
       "slugByLocale": {
         "it": "lindt-chocolate-consulente-40-60-lindt-sprungli-olten",
         "en": "lindt-chocolate-advisor-40-60-lindt-spruengli-olten",
-        "de": "lindt-chocolate-advisor-40-60-lindt-spruengli-olten",
+        "de": "lindt-chocolate-advisor-40-60-lindt-sprungli-olten",
         "fr": "lindt-chocolate-conseiller-40-60-lindt-sprungli-olten"
       },
       "company": "Lindt & Sprüngli",
@@ -1571,6 +1577,9 @@
         ],
         "fr": [
           "lindt-chocolate-advisor-40-60-lindt-spruengli-olten"
+        ],
+        "de": [
+          "lindt-chocolate-advisor-40-60-lindt-spruengli-olten"
         ]
       },
       "previousSlugs": [
@@ -1601,7 +1610,7 @@
       "slugByLocale": {
         "de": "plant-operator-lindt-spruengli-altendorf",
         "it": "plant-operatore-lindt-sprungli-altendorf",
-        "en": "plant-operator-lindt-spruengli-altendorf",
+        "en": "operator-children-lindt-sprungli-altendorf",
         "fr": "plant-operateur-lindt-sprungli-altendorf"
       },
       "company": "Lindt & Sprüngli",
@@ -1672,17 +1681,20 @@
         ],
         "fr": [
           "plant-operator-lindt-spruengli-altendorf"
+        ],
+        "en": [
+          "plant-operator-lindt-spruengli-altendorf"
         ]
       }
     },
     {
       "id": "lindt-spruengli-13baa33c0f8d",
-      "slug": "senior-manager-nature-regenerative-agriculture-80-100-lindt-spruengli-kilchberg",
+      "slug": "senior-manager-natura-agricoltura-rigenerativa-80-100-lindt-sprungli-kilchberg",
       "slugByLocale": {
         "en": "senior-manager-nature-regenerative-agriculture-80-100-lindt-spruengli-kilchberg",
-        "it": "senior-manager-nature-regenerative-agriculture-80-100-lindt-spruengli-kilchberg",
-        "de": "senior-manager-nature-regenerative-agriculture-80-100-lindt-spruengli-kilchberg",
-        "fr": "senior-manager-nature-regenerative-agriculture-80-100-lindt-spruengli-kilchberg"
+        "it": "senior-manager-natura-agricoltura-rigenerativa-80-100-lindt-sprungli-kilchberg",
+        "de": "senior-manager-natur-regenerative-landwirtschaft-80-100-lindt-sprungli-kilchberg",
+        "fr": "gestionnaire-principal-nature-et-agriculture-regeneratrice-80-100-lindt-sprungli-kilchberg"
       },
       "company": "Lindt & Sprüngli",
       "companyKey": "lindt-spruengli",
@@ -1746,7 +1758,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T22:43:43.584Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:43:43.584Z"
+      "firstSeenAt": "2026-12-19T22:43:43.584Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-manager-nature-regenerative-agriculture-80-100-lindt-spruengli-kilchberg"
+        ],
+        "de": [
+          "senior-manager-nature-regenerative-agriculture-80-100-lindt-spruengli-kilchberg"
+        ],
+        "fr": [
+          "senior-manager-nature-regenerative-agriculture-80-100-lindt-spruengli-kilchberg"
+        ]
+      }
     },
     {
       "id": "lindt-spruengli-e9387003ccec",

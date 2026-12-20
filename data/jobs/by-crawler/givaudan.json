@@ -92,7 +92,7 @@
       "slugByLocale": {
         "it": "specialista-naturals-m-f-d-givaudan-dubendorf",
         "en": "naturals-specialist-m-f-d-givaudan-dubendorf",
-        "de": "fachkraft-naturals-m-w-d-givaudan-ch",
+        "de": "fachkraft-naturals-m-w-d-givaudan-dubendorf",
         "fr": "specialiste-naturals-h-f-d-givaudan-dubendorf"
       },
       "company": "Givaudan",
@@ -148,6 +148,9 @@
           "fachkraft-naturals-m-w-d-givaudan-ch"
         ],
         "fr": [
+          "fachkraft-naturals-m-w-d-givaudan-ch"
+        ],
+        "de": [
           "fachkraft-naturals-m-w-d-givaudan-ch"
         ]
       },
@@ -1238,7 +1241,7 @@
       "slug": "footprint-tirocinante-m-wd-givaudan-vernier",
       "slugByLocale": {
         "it": "footprint-tirocinante-m-wd-givaudan-vernier",
-        "en": "footprint-intern-m-wd-givaudan-ch",
+        "en": "footprint-intern-m-wd-givaudan-vernier",
         "de": "footprint-praktikant-m-wd-givaudan-vernier",
         "fr": "footprint-stagiaire-m-wd-givaudan-vernier"
       },
@@ -1295,6 +1298,9 @@
           "footprint-intern-m-wd-givaudan-ch"
         ],
         "fr": [
+          "footprint-intern-m-wd-givaudan-ch"
+        ],
+        "en": [
           "footprint-intern-m-wd-givaudan-ch"
         ]
       },

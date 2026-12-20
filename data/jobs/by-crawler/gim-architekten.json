@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "gim-architekten-20800afd8ef5",
-      "slug": "bau-projektleiter-in-80-100-gim-architekten-ag-bern",
+      "slug": "responsabile-di-cantiere-di-progetto-80-100-gim-architekten-ag-bern",
       "slugByLocale": {
         "de": "bau-projektleiter-in-80-100-gim-architekten-bern",
-        "it": "bau-projektleiter-in-80-100-gim-architekten-ag-bern",
-        "en": "bau-projektleiter-in-80-100-gim-architekten-bern",
-        "fr": "bau-projektleiter-in-80-100-gim-architekten-bern"
+        "it": "responsabile-di-cantiere-di-progetto-80-100-gim-architekten-ag-bern",
+        "en": "construction-project-manager-80-100-gim-architekten-ag-bern",
+        "fr": "gestionnaire-de-la-construction-projet-en-80-100-gim-architekten-ag-bern"
       },
       "company": "GIM Architekten AG",
       "companyKey": "gim-architekten",
@@ -58,11 +58,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "bau-projektleiter-in-80-100-gim-architekten-bern",
+          "bau-projektleiter-in-80-100-gim-architekten-ag-bern"
+        ],
+        "en": [
+          "bau-projektleiter-in-80-100-gim-architekten-bern"
+        ],
+        "fr": [
           "bau-projektleiter-in-80-100-gim-architekten-bern"
         ]
       },
       "previousSlugs": [
-        "bau-projektleiter-in-80-100-gim-architekten-bern"
+        "bau-projektleiter-in-80-100-gim-architekten-bern",
+        "bau-projektleiter-in-80-100-gim-architekten-ag-bern"
       ],
       "salaryMin": 77000,
       "salaryMax": 116500,
@@ -84,12 +92,12 @@
     },
     {
       "id": "gim-architekten-c3acd5ba3989",
-      "slug": "leitende-n-architekt-in-80-100-gim-architekten-bern",
+      "slug": "architetto-a-responsabile-80-100-gim-architekten-ag-bern",
       "slugByLocale": {
         "de": "leitende-n-architekt-in-80-100-gim-architekten-bern",
-        "it": "leitende-n-architekt-in-80-100-gim-architekten-bern",
-        "en": "leitende-n-architekt-in-80-100-gim-architekten-bern",
-        "fr": "leitende-n-architekt-in-80-100-gim-architekten-bern"
+        "it": "architetto-a-responsabile-80-100-gim-architekten-ag-bern",
+        "en": "lead-architect-80-100-gim-architekten-ag-bern",
+        "fr": "architecte-en-chef-80-100-gim-architekten-ag-bern"
       },
       "company": "GIM Architekten AG",
       "companyKey": "gim-architekten",
@@ -151,7 +159,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T22:57:12.456Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:57:12.456Z"
+      "firstSeenAt": "2026-12-19T22:57:12.456Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitende-n-architekt-in-80-100-gim-architekten-bern"
+        ],
+        "en": [
+          "leitende-n-architekt-in-80-100-gim-architekten-bern"
+        ],
+        "fr": [
+          "leitende-n-architekt-in-80-100-gim-architekten-bern"
+        ]
+      }
     }
   ]
 }
