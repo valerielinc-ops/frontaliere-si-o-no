@@ -497,7 +497,9 @@ function localPhoneContactKind(link) {
     ? precedingLabelNodes.filter(({ node }) => Boolean(previousTelLink.compareDocumentPosition(node) & 4))
     : precedingLabelNodes;
   if (ownedLabelNodes.length) return combinePhoneContactKinds(...ownedLabelNodes.map((entry) => entry.kind));
-  if (previousTelLink) return undefined;
+  // Do not let extractHtmlFacts' container-text fallback reuse a label that
+  // belonged to an earlier tel link in this same item.
+  if (previousTelLink) return 'ambiguous';
   if (labelNodes.length === 1) return labelNodes[0].kind;
   if (labelNodes.length > 1) return 'ambiguous';
 
