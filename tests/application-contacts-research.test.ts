@@ -354,7 +354,81 @@ describe('the search request and the coverage script', () => {
       readPage,
       search: async ({ company }: { company: string }) => (company === COMPANY ? [proposal('Marta Bellavista', 'Direttrice di produzione'), proposal('Giulia Montanari', 'Direttrice')] : [proposal('Giulia Montanari', 'Direttrice')]),
     });
-    expect(report).toEqual({ employers: 2, withContact: 1, withoutContact: 1, failed: 0, people: 1, rejected: { name_not_on_page: 1, company_not_on_page: 1 } });
+    expect(report).toEqual({ employers: 2, withContact: 1, withoutContact: 1, failed: 0, people: 1, peopleBySource: { posting: 0, other: 1 }, employersBySource: { posting: 0, other: 1 }, rejected: { name_not_on_page: 1, company_not_on_page: 1 } });
     expect(JSON.stringify(report)).not.toContain('Bellavista');
+  });
+});
+
+describe('contacts published in the original posting', () => {
+  const jobUrl = 'https://example.ch/vacancies/24';
+  const order = { jobUrl, jobId: '24', companyName: 'Alpenblick Hotels', jobTitle: 'Reception', location: 'Lugano' };
+  const nowMs = Date.UTC(2026, 11, 20);
+  const apply = '<a href="/vacancies/24/apply">Apply now</a>';
+  const page = (body: string) => `<main><h1>Reception</h1><p>Alpenblick Hotels, Lugano</p>${body}${apply}</main>`;
+  const run = async (html: string, finalUrl = jobUrl) => {
+    const db = memoryDb();
+    const search = vi.fn(async () => []);
+    const result = await researchContacts({
+      db, orderId: 'posting', order, nowMs, search,
+      readPage: async () => publicContactEvidence({ html, finalUrl }),
+    });
+    return { result, search, contacts: db.store.get('assisted_applications/posting/automation/contacts').contacts };
+  };
+
+  it.each(['Per informazioni', 'Persona di contatto', 'Ihre Ansprechperson', 'Kontakt', 'Fragen beantwortet Ihnen', 'Personne de contact', 'Contact person'])(
+    'reads multiple named contacts under %s', async (label) => {
+      const { contacts, search } = await run(page(`<h2>${label}</h2><p>Lina Neveluce, Hotel Manager</p>
+        <p>Elio Ventofinto — Front Office Manager</p><p>jobs@example.ch</p><p>+41 91 000 00 00</p>`));
+      expect(search).not.toHaveBeenCalled();
+      expect(contacts).toMatchObject([
+        { name: 'Lina Neveluce', role: 'Hotel Manager', sourceUrl: jobUrl, sourceType: 'posting', verifiedAt: nowMs },
+        { name: 'Elio Ventofinto', role: 'Front Office Manager', sourceUrl: jobUrl, sourceType: 'posting' },
+      ]);
+      expect(JSON.stringify(contacts)).not.toMatch(/jobs@|\+41/);
+    },
+  );
+
+  const posting = {
+    '@type': 'JobPosting', title: order.jobTitle, identifier: { value: order.jobId },
+    hiringOrganization: { name: order.companyName }, url: jobUrl, validThrough: '2027-01-15',
+    applicationContact: [
+      { '@type': 'ContactPoint', name: 'Lina Neveluce', jobTitle: 'Hotel Manager', email: 'jobs@example.ch' },
+      { '@type': 'ContactPoint', contactType: 'HR Team', email: 'jobs@example.ch' },
+      { '@type': 'Person', name: 'Max Mustermann', jobTitle: 'Hotel Manager' },
+      { '@type': 'Person', name: 'Elio Ventofinto', jobTitle: 'Recruiter', worksFor: { name: 'Clinica Lago Verde' } },
+    ],
+  };
+  const schema = (data: object) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+
+  it('keeps only the named employer contact from the matching JobPosting', async () => {
+    const other = { ...posting, url: 'https://example.ch/vacancies/25', identifier: { value: '25' },
+      applicationContact: { name: 'Elio Ventofinto', jobTitle: 'Front Office Manager' } };
+    const { contacts, result } = await run(schema({ '@graph': [other, posting] }) + page(''));
+    expect(result.posting).toBe(1);
+    expect(contacts).toEqual([expect.objectContaining({ name: 'Lina Neveluce' })]);
+    expect(JSON.stringify(contacts)).not.toContain('jobs@');
+  });
+
+  it.each([
+    schema({ ...posting, title: 'Nurse' }) + page(''),
+    schema({ ...posting, identifier: { value: '25' } }) + page(''),
+    schema({ ...posting, validThrough: '2026-12-19' }) + page(''),
+    page('<p>Contact person: Lina Neveluce, Hotel Manager</p><p>Please do not contact her.</p>'),
+    page('<article><h1>Nurse</h1><p>Contact person: Lina Neveluce, Hotel Manager</p></article>'),
+    page('<p>No recruiters</p>'),
+  ])('falls back without a verified contact (%#)', async (html) => {
+    const { contacts, search } = await run(html);
+    expect(contacts).toEqual([]);
+    expect(search).toHaveBeenCalledOnce();
+  });
+
+  it('distinguishes a recruiter restriction from an opposition to contact', async () => {
+    const { result } = await run(page('<p>No recruiters</p><p>Contact person: Lina Neveluce, Hotel Manager</p>'));
+    expect(result.posting).toBe(1);
+  });
+
+  it('rejects a redirect to another vacancy', async () => {
+    const { contacts } = await run(page('<p>Contact person: Lina Neveluce, Hotel Manager</p>'), 'https://example.ch/vacancies/25');
+    expect(contacts).toEqual([]);
   });
 });
