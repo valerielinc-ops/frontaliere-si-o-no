@@ -3,7 +3,7 @@ import { bytesToHex } from '@noble/hashes/utils.js';
 import { slugifyJobPart } from './job-slug.mjs';
 
 export const DEFAULT_LISTING_LOCATION = 'Ticino';
-const LISTING_IDENTITY_PROVEN = Symbol('listing-inventory-identity-proven');
+const listingIdentityProof = new WeakMap();
 
 function normalizedIdentityPart(value, lowerCase = false) {
   if (typeof value !== 'string') return '';
@@ -24,7 +24,7 @@ export function hasReliableListingIdentity(job) {
     ? /** @type {Record<string, unknown>} */ (job)
     : null;
   if (!record) return false;
-  const proof = Reflect.get(record, LISTING_IDENTITY_PROVEN);
+  const proof = listingIdentityProof.get(record);
   if (typeof proof === 'boolean') return proof;
 
   const explicitId = normalizedIdentityPart(record.id);
@@ -82,15 +82,16 @@ export function normalizeListingIdentityRecord(job, defaultLocation = DEFAULT_LI
   const company = String(record.company || '').trim();
   const location = String(record.location || record.addressLocality || '').trim() || defaultLocation;
   const identityProven = hasReliableListingIdentity(job);
-  return {
+  const normalized = {
     ...job,
-    [LISTING_IDENTITY_PROVEN]: identityProven,
     // Compute before adding a fallback slug so legacy identity remains stable.
     id: listingInventoryId(job),
     slug: String(record.slug || '').trim()
       || slugifyJobPart(`${title}-${company}-${location}`)
       || slugifyJobPart(title),
   };
+  listingIdentityProof.set(normalized, identityProven);
+  return normalized;
 }
 
 /**
