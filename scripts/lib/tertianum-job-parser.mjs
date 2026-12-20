@@ -158,6 +158,13 @@ if (bernPostalCodes) {
   bernPostalCodes.set('3000', new Set([...(bernPostalCodes.get('3000') || []), 'BE']));
 }
 
+// Swiss Post assigns 8053 to Zürich, but the locality registry omits this city-district postal code.
+// Keep the exact source route pair explicit rather than accepting a postal prefix or city fallback.
+const zurichPostalCodes = localityPostalsByKey.get(normalizeLocationKey('Zürich'));
+if (zurichPostalCodes) {
+  zurichPostalCodes.set('8053', new Set([...(zurichPostalCodes.get('8053') || []), 'ZH']));
+}
+
 function parseTertianumRoute(url = '') {
   try {
     const rawUrl = String(url || '');

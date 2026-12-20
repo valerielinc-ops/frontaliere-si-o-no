@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "laderach-3a5c73cc79a2",
-      "slug": "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun",
+      "slug": "venditore-chocolaterie-thun-20-m-f-d-laderach-schweiz-ag-thun",
       "slugByLocale": {
         "de": "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun",
-        "it": "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun",
-        "en": "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun",
-        "fr": "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun"
+        "it": "venditore-chocolaterie-thun-20-m-f-d-laderach-schweiz-ag-thun",
+        "en": "seller-chocolaterie-thun-20-m-f-d-laderach-schweiz-ag-thun",
+        "fr": "vendeur-chocolaterie-thun-20-h-f-d-laderach-schweiz-ag-thun"
       },
       "company": "Läderach (Schweiz) AG",
       "companyKey": "laderach-schweiz-ag",
@@ -69,7 +69,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T22:49:28.946Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:49:28.946Z"
+      "firstSeenAt": "2026-12-19T22:49:28.946Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun"
+        ],
+        "en": [
+          "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun"
+        ],
+        "fr": [
+          "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun"
+        ]
+      }
     },
     {
       "id": "laderach-8984dc9259e4",
@@ -1412,7 +1423,7 @@
       "id": "laderach-d638f6ff59b7",
       "slug": "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
       "slugByLocale": {
-        "it": "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
+        "it": "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b",
         "en": "apprenticeship-in-the-retail-trade-efz-2027-m-f-d-laderach-schweiz-ag-zurich",
         "de": "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
         "fr": "apprentissage-dans-le-commerce-de-detail-efz-2027-h-f-d-laderach-schweiz-ag-zurich"
@@ -1465,8 +1476,7 @@
         "apprenticeship-in-retail-efz-2027-m-f-d-laderach-schweiz-ag-zurich",
         "place-d-apprentissage-dans-le-commerce-de-detail-cfc-2027-h-f-d-laderach-schweiz-ag-zurich",
         "posto-di-apprendistato-nel-commercio-al-dettaglio-afc-2027-m-f-d-laderach-schweiz-ag-zurich-90a927428a",
-        "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00",
-        "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b"
+        "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1480,8 +1490,7 @@
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-df5b8569df",
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-9a9153f0f0",
           "posto-di-apprendistato-nel-commercio-al-dettaglio-afc-2027-m-f-d-laderach-schweiz-ag-zurich-90a927428a",
-          "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00",
-          "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b"
+          "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00"
         ],
         "en": [
           "lehrstelle-im-retail-efz-2027-w-m-d-laderach-schweiz-ag-zurich",

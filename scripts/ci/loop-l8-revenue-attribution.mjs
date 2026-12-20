@@ -15,8 +15,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { getAffiliateCommercialConfiguration } from '../../functions/src/lib/affiliatePartnersRegistry.js';
-import { reportLoopIssue, resolveLoopIssue } from '../lib/loop-fleet-issue.mjs';
-import { buildValidatedLoopOutcome } from '../lib/loop-fleet-outcome.mjs';
+import { LOOP_ISSUE_BINDINGS, reportLoopIssue, resolveLoopIssue } from '../lib/loop-fleet-issue.mjs';
+import { buildLoopOutcomeCandidate } from '../lib/loop-fleet-outcome.mjs';
+import { recordLoopEvidence } from './record-loop-fleet-evidence.mjs';
 import {
   actionClassForPolicy,
   buildDecision,
@@ -30,8 +31,9 @@ import {
 } from '../lib/affiliateRevenue.mjs';
 
 export const LOOP_ID = 'L8';
-const ISSUE_TITLE = 'L8 Revenue Attribution: approved money is not reconciled';
-const ISSUE_WORKFLOW = 'Loop L8 Revenue and Attribution Reconciliation';
+const LOOP_ISSUE = LOOP_ISSUE_BINDINGS.L8;
+const ISSUE_TITLE = LOOP_ISSUE.loopTitles[0];
+const ISSUE_WORKFLOW = LOOP_ISSUE.workflow;
 export const DEFAULT_HISTORY_PATH = path.join('data', 'revenue-monitor-history.jsonl');
 export const DEFAULT_AFFILIATE_EXPORT_PATH = path.join('data', 'revenue-authorized-export.json');
 export const DEFAULT_REGISTRY_PATH = path.join('data', 'loop-fleet', 'loop-registry.json');
@@ -550,7 +552,7 @@ function buildRevenueOutcome({ source, verdict, policy, registry, now }) {
   const status = measurable
     ? 'observed'
     : (outcomeQuality === 'stale' ? 'stale' : (outcomeQuality === 'unmeasurable' ? 'unmeasurable' : 'partial'));
-  const outcome = buildValidatedLoopOutcome({
+  const outcome = buildLoopOutcomeCandidate({
     registry,
     loopId: LOOP_ID,
     quality: status,
@@ -798,7 +800,7 @@ export async function runL8({
     sourceSnapshot: observation.sourceSnapshot,
     observationWindow: observation.observationWindow,
     cohort: observation.cohort,
-    decision: verdict.ok ? 'observing' : 'candidate',
+    decision: outcome.independent ? 'candidate' : (verdict.ok ? 'observing' : 'candidate'),
     reason: verdict.reason,
     actionClass: effectiveActionClass,
     rollbackPlan: 'delete only runner-local reconciliation artifacts; leave Auto Ads, partners, prices, published snapshots and commercial systems unchanged',
@@ -806,10 +808,13 @@ export async function runL8({
     expiresAt: new Date(now.getTime() + loopPolicy.lifecycle.candidateTtlHours * 3_600_000).toISOString(),
     decidedAt: now.toISOString(),
   });
-  const files = writeReports(reportDir, verdict, observation, decision);
+  const evidenceReportDir = reportDir || (issue && verdict.ok
+    ? fs.mkdtempSync(path.join(os.tmpdir(), 'loop-fleet-l8-'))
+    : null);
+  const files = writeReports(evidenceReportDir, verdict, observation, decision);
   let actionsWritten = false;
-  if (apply && reportDir) {
-    const actionFile = writeActions(reportDir, verdict, now, loopRegistry, loopPolicy);
+  if (apply && evidenceReportDir) {
+    const actionFile = writeActions(evidenceReportDir, verdict, now, loopRegistry, loopPolicy);
     actionsWritten = Boolean(actionFile);
     if (actionFile) files.push(actionFile);
   }
@@ -826,11 +831,25 @@ export async function runL8({
       loopTitles: [ISSUE_TITLE],
     });
     issued = true;
-  } else if (issue) {
-    await resolveIssueImpl({ loopId: LOOP_ID, loopTitles: [ISSUE_TITLE], workflow: ISSUE_WORKFLOW });
   }
-  const resultFile = writeResult(reportDir, { verdict, issued, actionsWritten, outcome });
+  const resultFile = writeResult(evidenceReportDir, { verdict, issued, actionsWritten, outcome });
   if (resultFile) files.push(resultFile);
+  if (issue && verdict.ok) {
+    const canonical = recordLoopEvidence({
+      loopId: LOOP_ID,
+      reportDir: evidenceReportDir,
+      registryPath,
+      now,
+    });
+    await resolveIssueImpl({
+      loopId: LOOP_ID,
+      loopTitles: [ISSUE_TITLE],
+      workflow: ISSUE_WORKFLOW,
+      canonicalHealth: canonical.health,
+      eventName: canonical.health.execution.event,
+    });
+    files.push(path.join(path.resolve(evidenceReportDir), 'loop-fleet-evidence.json'));
+  }
   logger.log(`[L8] ${verdict.ok ? 'OK' : 'ACTION REQUIRED'} — ${verdict.reason}`);
   return { verdict, observation, decision, outcome, files, issued, actionsWritten };
 }

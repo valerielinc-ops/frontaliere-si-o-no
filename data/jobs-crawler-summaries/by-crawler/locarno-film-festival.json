@@ -1,58 +1,43 @@
 {
   "key": "locarno-film-festival",
   "label": "Locarno Film Festival",
-  "generatedAt": "2026-12-19T22:52:07.230Z",
+  "generatedAt": "2026-12-20T09:37:29.171Z",
   "total": 0,
-  "discovered": 0,
+  "discovered": null,
   "parsed": 0,
-  "lastFetchOutcome": "ok",
+  "lastFetchOutcome": "selector_miss",
   "fetchReceipt": {
     "specKey": "locarno-film-festival",
     "seedUrls": [
       "https://www.locarnofestival.ch/it/about/organization/work-with-us.html"
     ],
     "phase": "listing",
-    "pages": 2,
+    "pages": 1,
     "httpStatuses": [
       {
         "status": 403,
         "url": "https://www.locarnofestival.ch/it/about/organization/work-with-us.html"
-      },
-      {
-        "status": 200,
-        "url": "https://www.locarnofestival.ch/it/about/organization/work-with-us.html",
-        "proxiedBy": "browser"
       }
     ],
-    "listingTerminalStatus": 200,
-    "listingCompletion": "complete",
-    "proxiedBy": [
-      "browser"
-    ],
-    "fetchOutcome": "ok",
-    "fetchDetail": null
+    "listingTerminalStatus": 403,
+    "listingCompletion": null,
+    "proxiedBy": [],
+    "fetchOutcome": null,
+    "fetchDetail": "Prospector fetch failed for https://www.locarnofestival.ch/it/about/organization/work-with-us.html: HTTP 403"
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
+  "abortKind": "source-extraction-failed",
   "written": 0,
-  "detailCandidates": 0,
-  "detailGone": 0,
-  "detailRejected": 0,
-  "resurrectedJobs": 0,
-  "resurrectedWindowDays": 7,
-  "authoritativeEmptySnapshot": true,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 6273,
-  "avgDurationMs": 6273,
-  "durationHistory": [
-    6273
-  ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
+  "earlyExit": true,
+  "exitCode": 0,
+  "codeCommit": "bf159daf8854309f7a5638b5f0710bdeed67af69"
 }

@@ -7647,7 +7647,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-gastronomie-60-universitatsspital-zurich-usz-zurich",
         "en": "associate-gastronomie-60-universitatsspital-zurich-usz-zurich",
-        "de": "mitarbeiter-in-gastronomie-60-usz-ch",
+        "de": "mitarbeiter-in-gastronomie-60-universitatsspital-zurich-usz-zurich",
         "fr": "collaborateur-trice-gastronomie-60-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -7703,7 +7703,7 @@
           "mitarbeiter-in-gastronomie-60-universitatsspital-zurich-usz-zurich"
         ],
         "de": [
-          "mitarbeiter-in-gastronomie-60-universitatsspital-zurich-usz-zurich"
+          "mitarbeiter-in-gastronomie-60-usz-ch"
         ],
         "fr": [
           "mitarbeiter-in-gastronomie-60-universitatsspital-zurich-usz-zurich"
@@ -12464,7 +12464,7 @@
       "slugByLocale": {
         "it": "ergoterapista-fh-chirurgia-60-80-universitatsspital-zurich-usz-zurich",
         "en": "occupational-therapist-fh-surgery-60-80-universitatsspital-zurich-usz-zurich",
-        "de": "ergotherapeut-in-fh-chirurgie-60-80-usz-ch",
+        "de": "ergotherapeut-in-fh-chirurgie-60-80-universitatsspital-zurich-usz-zurich",
         "fr": "ergotherapie-en-chirurgie-fh-60-80-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -12509,8 +12509,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "ergotherapeut-in-fh-chirurgie-60-80-usz-ch",
-        "ergotherapeut-in-fh-chirurgie-60-80-universitatsspital-zurich-usz-zurich"
+        "ergotherapeut-in-fh-chirurgie-60-80-usz-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -12520,7 +12519,7 @@
           "ergotherapeut-in-fh-chirurgie-60-80-usz-ch"
         ],
         "de": [
-          "ergotherapeut-in-fh-chirurgie-60-80-universitatsspital-zurich-usz-zurich"
+          "ergotherapeut-in-fh-chirurgie-60-80-usz-ch"
         ],
         "fr": [
           "ergotherapeut-in-fh-chirurgie-60-80-usz-ch"
@@ -18048,7 +18047,7 @@
       "slugByLocale": {
         "it": "tecnico-a-di-radiologia-presso-l-istituto-di-radiologia-diagnostica-e-interventistica-60-100-universitatsspital-zurich",
         "en": "radiology-specialist-institute-for-diagnostic-interventional-radiology-60-100-universitatsspital-zurich-usz-zurich",
-        "de": "radiologiefachperson-institut-fur-diagn-amp-interv-radiologie-60-100-usz-ch",
+        "de": "radiologiefachperson-institut-fur-diagn-interv-radiologie-60-100-universitatsspital-zurich-usz-zurich",
         "fr": "technicien-ne-en-radiologie-medicale-institut-de-radiologie-diagnostique-et-interventionnelle-60-100-universitatsspital"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -18107,6 +18106,9 @@
         ],
         "fr": [
           "radiologiefachperson-institut-fur-diagn-interv-radiologie-60-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "de": [
+          "radiologiefachperson-institut-fur-diagn-amp-interv-radiologie-60-100-usz-ch"
         ]
       },
       "salaryMin": 73500,

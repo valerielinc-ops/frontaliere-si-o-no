@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { reportLoopIssue, resolveLoopIssue } from '../lib/loop-fleet-issue.mjs';
+import { LOOP_ISSUE_BINDINGS, reportLoopIssue, resolveLoopIssue } from '../lib/loop-fleet-issue.mjs';
 import {
   actionClassForPolicy,
   buildDecision,
@@ -14,11 +14,12 @@ import {
   loadLoopPolicyForRun,
   validateActionClassAgainstPolicy,
 } from '../lib/loop-fleet-contract.mjs';
-import { buildValidatedLoopOutcome } from '../lib/loop-fleet-outcome.mjs';
+import { buildLoopOutcomeCandidate } from '../lib/loop-fleet-outcome.mjs';
 
 export const LOOP_ID = 'L6';
-const ISSUE_TITLE = 'L6 Content Factuality: independent source verdict is missing or invalid';
-const ISSUE_WORKFLOW = 'Loop L6 Content Learning and Factuality';
+const LOOP_ISSUE = LOOP_ISSUE_BINDINGS.L6;
+const ISSUE_TITLE = LOOP_ISSUE.loopTitles[0];
+const ISSUE_WORKFLOW = LOOP_ISSUE.workflow;
 export const DEFAULT_HISTORY_PATH = path.join('data', 'quality-alerts-history.jsonl');
 export const DEFAULT_OUTCOME_PATH = path.join('data', 'content-factuality-outcomes.json');
 export const DEFAULT_REGISTRY_PATH = path.join('data', 'loop-fleet', 'loop-registry.json');
@@ -391,7 +392,7 @@ function buildContentFactualityOutcome({ source, verdict, policy, registry, now 
   const status = measurable
     ? 'observed'
     : (outcomeQuality === 'stale' ? 'stale' : (outcomeQuality === 'unmeasurable' ? 'unmeasurable' : 'partial'));
-  const outcome = buildValidatedLoopOutcome({
+  const outcome = buildLoopOutcomeCandidate({
     registry,
     loopId: LOOP_ID,
     quality: status,
@@ -652,7 +653,7 @@ export async function runL6({
     sourceSnapshot: observation.sourceSnapshot,
     observationWindow: observation.observationWindow,
     cohort: observation.cohort,
-    decision: verdict.ok ? 'observing' : 'candidate',
+    decision: outcome.independent ? 'candidate' : (verdict.ok ? 'observing' : 'candidate'),
     reason: verdict.reason,
     actionClass,
     rollbackPlan: 'discard runner-local candidates and quarantine; leave published content and source history unchanged',

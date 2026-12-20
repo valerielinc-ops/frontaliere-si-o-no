@@ -13253,7 +13253,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-risorse-umane-services-die-schweizerische-post-bern",
         "en": "associate-hr-services-die-schweizerische-post-bern-olten",
-        "de": "mitarbeiter-in-hr-services-post",
+        "de": "mitarbeiter-in-hr-services-die-schweizerische-post-bern",
         "fr": "collaborateur-trice-ressources-humaines-services-die-schweizerische-post-bern-olten"
       },
       "sourceLang": "de",
@@ -13283,6 +13283,9 @@
         ],
         "fr": [
           "mitarbeiter-in-hr-services-die-schweizerische-post-bern"
+        ],
+        "de": [
+          "mitarbeiter-in-hr-services-post"
         ]
       },
       "previousSlugs": [
@@ -13873,7 +13876,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-risorse-umane-services-die-schweizerische-post-bellinzona",
         "en": "associate-hr-services-die-schweizerische-post-bellinzona",
-        "de": "mitarbeiter-in-hr-services-post",
+        "de": "mitarbeiter-in-hr-services-die-schweizerische-post-bellinzona",
         "fr": "collaborateur-trice-ressources-humaines-services-die-schweizerische-post-bellinzona"
       },
       "sourceLang": "de",
@@ -13904,6 +13907,9 @@
         ],
         "fr": [
           "mitarbeiter-in-hr-services-die-schweizerische-post-bellinzona"
+        ],
+        "de": [
+          "mitarbeiter-in-hr-services-post"
         ]
       },
       "previousSlugs": [
@@ -14476,12 +14482,12 @@
         "fr": "Collaboratrice spécialisée / Collaborateur spécialisé en ressources humaines",
         "it": "Collaboratore specializzato / Collaboratore di risorse umane"
       },
-      "slug": "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post",
+      "slug": "collaboratore-specializzato-collaboratore-di-risorse-umane-la-poste-suisse-delemont",
       "slugByLocale": {
-        "it": "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post",
+        "it": "collaboratore-specializzato-collaboratore-di-risorse-umane-la-poste-suisse-delemont",
         "en": "human-resources-specialist-human-resources-specialist-la-poste-suisse-delemont",
         "de": "fachspezialistin-fachspezialist-im-personalwesen-la-poste-suisse-delemont",
-        "fr": "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post"
+        "fr": "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-la-poste-suisse-delemont"
       },
       "sourceLang": "fr",
       "department": "",
@@ -14526,8 +14532,17 @@
         ],
         "de": [
           "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post"
+        ],
+        "it": [
+          "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post"
+        ],
+        "fr": [
+          "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post"
         ]
-      }
+      },
+      "previousSlugs": [
+        "collaboratrice-specialisee-collaborateur-specialise-en-ressources-humaines-post"
+      ]
     },
     {
       "url": "https://job.post.ch/default/job/%C3%89lectricienne-%C3%89lectricien-d'exploitation%2C-CDD-6-9-mois/75553-fr_FR",
@@ -14558,7 +14573,7 @@
         "it": "elettricista-di-esercizio-contratto-a-tempo-determinato-6-9-mesi-la-poste-suisse-geneve",
         "en": "operations-electrician-operations-electrician-fixed-term-contract-6-9-months-la-poste-suisse-geneve",
         "de": "betriebselektrikerin-betriebselektriker-befristet-fur-6-9-monate-la-poste-suisse-geneve",
-        "fr": "electricienne-electricien-d-exploitation-cdd-6-9-mois-post"
+        "fr": "electricienne-electricien-d-exploitation-cdd-6-9-mois-la-poste-suisse-geneve"
       },
       "sourceLang": "fr",
       "department": "",
@@ -14606,8 +14621,14 @@
         ],
         "de": [
           "electricienne-electricien-d-exploitation-cdd-6-9-mois-post"
+        ],
+        "fr": [
+          "electricienne-electricien-d-exploitation-cdd-6-9-mois-post"
         ]
-      }
+      },
+      "previousSlugs": [
+        "electricienne-electricien-d-exploitation-cdd-6-9-mois-post"
+      ]
     },
     {
       "url": "https://job.post.ch/default/job/Stv_-Teamleaderin-Briefe-und-Pakete/75482-de_DE",

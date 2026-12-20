@@ -46,12 +46,14 @@ import {
   PHARMACY_DATA_HEALTH_MONITOR_CLOSE_TITLE_RE,
   PLATE_AUCTION_READINESS_MONITOR_CLOSE_TITLE_RE,
   REVENUE_SIGNAL_MONITOR_CLOSE_TITLE_RE,
+  SEO_CTR_TEMPLATE_MONITOR_CLOSE_TITLE_RE,
   TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE,
   SOCIAL_INSTAGRAM_SETUP_MONITOR_CLOSE_TITLE_RE,
   SOCIAL_READINESS_CRASH_MONITOR_CLOSE_TITLE_RE,
   UPDATE_FUEL_PRICES_MONITOR_CLOSE_TITLE_RE,
   closingRefFor,
 } from '../scripts/lib/pr-body-generator-contract.mjs';
+import { CORPUS_RUNNER_LABEL } from '../scripts/lib/classify-issue.mjs';
 import { ISSUE_FAMILY_LABEL as REVENUE_SIGNAL_ISSUE_FAMILY_LABEL, ISSUE_TITLE as REVENUE_SIGNAL_ISSUE_TITLE } from '../scripts/lib/revenue-signals.mjs';
 import { ISSUE_FAMILY_LABEL as TRACKING_HEALTH_ISSUE_FAMILY_LABEL, ISSUE_TITLE as TRACKING_HEALTH_ISSUE_TITLE } from '../scripts/lib/tracking-health.mjs';
 import { ISSUE_TITLE_PREFIX as LIVE_DATA_TEST_ISSUE_TITLE_PREFIX, issueTitleFor as liveDataTestIssueTitleFor } from '../scripts/ci/report-live-data-test-files.mjs';
@@ -84,6 +86,7 @@ const REVENUE_SIGNAL_WORKFLOW = '.github/workflows/revenue-signal-monitor.yml';
 const TRACKING_HEALTH_WORKFLOW = '.github/workflows/tracking-health-monitor.yml';
 const ADSENSE_HOURLY_WORKFLOW = '.github/workflows/adsense-hourly-monitor.yml';
 const PHARMACY_DATA_HEALTH_WORKFLOW = '.github/workflows/pharmacy-data-health-monitor.yml';
+const SEO_CTR_MONITOR_SOURCE = 'scripts/monitor-seo-ctr-by-template.mjs';
 type LongTitleMonitorOwner = { issueNumber: number; title: string; matcher: RegExp; path: string; openTitle?: string };
 const LONG_TITLE_MONITOR_OWNERS: LongTitleMonitorOwner[] = [
   { issueNumber: 22401, title: TRACKING_HEALTH_ISSUE_TITLE, matcher: TRACKING_HEALTH_MONITOR_CLOSE_TITLE_RE, path: TRACKING_HEALTH_WORKFLOW },
@@ -301,6 +304,36 @@ describe('closingRefFor sulle issue di un monitor', () => {
     }
   });
 
+  it('usa Addresses per i titoli SEO CTR del monitor e conserva il closer sulla recovery misurata', async () => {
+    const title = 'SEO CTR sotto soglia: template Farmacie (directory)';
+    expect(SEO_CTR_TEMPLATE_MONITOR_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(closingRefFor({ number: 21249, title, body: '', labels: [] })).toMatchObject({
+      line: 'Addresses #21249',
+      keyword: 'Addresses',
+      aggregate: false,
+    });
+
+    for (const unrelatedTitle of [
+      'SEO CTR sotto soglia',
+      'SEO CTR sotto soglia: famiglia Farmacie (directory)',
+      'SEO CTR: famiglia ad alto volume non censita nel registro (farmacie)',
+      'SEO CTR sotto soglia: template ',
+      'SEO template Farmacie (directory)',
+    ]) {
+      expect(SEO_CTR_TEMPLATE_MONITOR_CLOSE_TITLE_RE.test(unrelatedTitle)).toBe(false);
+      expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(unrelatedTitle)).toBe(false);
+      expect(closingRefFor({ number: 21249, title: unrelatedTitle, body: '', labels: [] })?.keyword).toBe('Closes');
+    }
+
+    const source = await fs.readFile(path.join(REPO, SEO_CTR_MONITOR_SOURCE), 'utf8');
+    expect(source).toContain('return `SEO CTR sotto soglia: template ${family.label}`');
+    expect(source).toContain('title: ctrBelowTargetTitle(family),');
+    expect(source).toContain('await resolveGithubIssue(ctrBelowTargetTitle(family), { exactTitle: true, workflow: \'SEO CTR by template\' });');
+    expect(source).toContain('if (ctrFamilyRecovered({ counted, ctr, target }))');
+    expect(source).toContain('else await closeRecoveredFamilyIssue(family);');
+  });
+
   it.each(LONG_TITLE_MONITOR_OWNERS)('tratta solo il titolo monitor esatto come Addresses: $title', async (monitorOwner) => {
     const issueNumber = monitorOwner.issueNumber;
     expect(monitorOwner.matcher.test(monitorOwner.title)).toBe(true);
@@ -457,6 +490,32 @@ describe('closingRefFor sulle issue di un monitor', () => {
       health: { crawlers: { [target.key]: { lastSuccessfulRunAt: '2026-12-18T00:00:00.000Z', status: 'broken' } } },
       sinceMs,
     })).toMatchObject({ action: 'keep' });
+  });
+
+  it('emette Addresses per gli alert del corpus runner e lo lega al filtro del closer', async () => {
+    const title = 'Workflow Failure: Corpus backup (R2 offsite)';
+    const issue = {
+      number: 22403,
+      title,
+      body: '',
+      labels: [{ name: CORPUS_RUNNER_LABEL }],
+    };
+    expect(closingRefFor(issue)).toMatchObject({
+      line: 'Addresses #22403',
+      keyword: 'Addresses',
+      aggregate: false,
+      reason: expect.stringContaining('runner Cloud Run esterno'),
+    });
+    expect(crawlerFailureCloser.isGitHubActionsFailureIssue(issue)).toBe(false);
+    expect(closingRefFor({
+      ...issue,
+      labels: [{ name: 'Corpus-Runner' }],
+    })?.keyword).toBe('Addresses');
+    expect(closingRefFor({ ...issue, labels: [] })?.keyword).toBe('Closes');
+    expect(closingRefFor({
+      ...issue,
+      labels: [{ name: `${CORPUS_RUNNER_LABEL}-shadow` }],
+    })?.keyword).toBe('Closes');
   });
 
   it('emette Addresses per portal-stop e lega il closer alla recovery key esatta', async () => {

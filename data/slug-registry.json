@@ -15753,7 +15753,8 @@
     "slugByLocale": {
       "de": "qualitat-techniker-80-100-abb-svizzera-sede-ticino-quartino-ticino-6a4mil",
       "fr": "qualite-technicien-80-100-abb-svizzera-sede-ticino-quartino-ticino-6a4mil",
-      "en": "quality-technician-80-100-abb-svizzera-sede-ticino-quartino-ticino-6a4mil"
+      "en": "quality-technician-80-100-abb-svizzera-sede-ticino-quartino-ticino-6a4mil",
+      "it": "tecnico-del-controllo-qualita-80-100-abb-svizzera-sede-ticino-quartino-ticino"
     }
   },
   "id|careers.abb|r-d-certification-engineer": {
@@ -123312,8 +123313,8 @@
     "createdAt": "2026-05-21",
     "slugByLocale": {
       "de": "mitarbeiter-verkaufssupport-w-m-d-generalagentur-affoltern-am-albis-mobiliar-ch",
-      "en": "mitarbeiter-verkaufssupport-w-m-d-generalagentur-affoltern-am-albis-mobiliar-ch",
-      "fr": "mitarbeiter-verkaufssupport-w-m-d-generalagentur-affoltern-am-albis-mobiliar-ch",
+      "en": "employee-sales-support-m-f-d-general-agency-affoltern-am-albis-die-mobiliar-affoltern-am-albis",
+      "fr": "soutien-aux-ventes-des-employes-h-f-d-agence-generale-affoltern-am-albis-die-mobiliar-affoltern-am-albis",
       "it": "collaboratore-trice-verkaufssupport-m-w-d-agenzia-generale-affoltern-am-albis-die-mobiliar-affoltern-am-albis"
     }
   },
@@ -1118160,7 +1118161,9 @@
   "url|https://www.find-your-future.ch/it/arbeiten-mem-branche/branche-unternehmen/jobdetails/agie-charmilles-sa-hr-business-partner-dwm": {
     "canonicalSlug": "hr-business-partner-d-w-m-agie-charmilles-biel-bienne",
     "slugByLocale": {
-      "de": "hr-business-partner-d-w-m-agie-charmilles-biel-bienne"
+      "de": "hr-business-partner-d-w-m-agie-charmilles-biel-bienne",
+      "it": "risorse-umane-business-partner-d-w-m-agie-charmilles-sa-biel",
+      "fr": "ressources-humaines-business-partner-d-w-m-agie-charmilles-sa-biel"
     },
     "createdAt": "2026-11-26",
     "canton": "BE"
@@ -1234366,7 +1234369,9 @@
     "canonicalSlug": "kochin-koch-efz-tertianum-zurich",
     "slugByLocale": {
       "de": "kochin-koch-efz-tertianum-zurich",
-      "it": "cuoca-cuoco-afc-tertianum-zurich"
+      "it": "cuoca-cuoco-afc-tertianum-zurich",
+      "en": "chef-koch-efz-tertianum-zurich",
+      "fr": "chef-koch-efz-tertianum-zurich"
     },
     "createdAt": "2026-12-17",
     "canton": "ZH"
@@ -1254052,7 +1254057,9 @@
     "canonicalSlug": "zimmermann-zimmerin-per-vielseitige-holzbauarbeiten-fachkraft-ch-gmbh-luzern",
     "slugByLocale": {
       "de": "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-fachkraft-ch",
-      "it": "zimmermann-zimmerin-per-vielseitige-holzbauarbeiten-fachkraft-ch-gmbh-luzern"
+      "it": "zimmermann-zimmerin-per-vielseitige-holzbauarbeiten-fachkraft-ch-gmbh-luzern",
+      "en": "carpenter-for-varied-timber-construction-work-fachkraft-ch-gmbh-luzern-luzern",
+      "fr": "charpentier-charpentiere-pour-des-travaux-varies-de-construction-en-bois-fachkraft-ch-gmbh-luzern"
     },
     "createdAt": "2026-12-18",
     "canton": "LU"
@@ -1268367,7 +1268374,10 @@
   "id|endress.com|1465047733": {
     "canonicalSlug": "head-of-corporate-taxes-f-m-d-endress-hauser-reinach",
     "slugByLocale": {
-      "en": "head-of-corporate-taxes-f-m-d-endress-hauser-reinach"
+      "en": "head-of-corporate-taxes-f-m-d-endress-hauser-reinach",
+      "it": "responsabile-delle-imposte-societarie-f-m-d-endress-hauser-reinach",
+      "de": "leitung-unternehmenssteuern-m-w-d-endress-hauser-reinach",
+      "fr": "responsable-de-la-fiscalite-du-groupe-f-h-d-endress-hauser-reinach"
     },
     "createdAt": "2026-12-18",
     "canton": "BL"
@@ -1278987,7 +1278997,8 @@
     "slugByLocale": {
       "fr": "architecte-de-domaine-ict-architect-etat-de-fribourg-ch",
       "en": "domain-architect-ict-architect-etat-de-fribourg-givisiez",
-      "de": "domain-architekt-ict-architect-etat-de-fribourg-givisiez"
+      "de": "domain-architekt-ict-architect-etat-de-fribourg-givisiez",
+      "it": "architecte-de-domaine-ict-architetto-etat-de-fribourg-givisiez"
     },
     "createdAt": "2026-12-19",
     "canton": "FR"
@@ -1278996,7 +1279007,8 @@
     "canonicalSlug": "architecte-de-solution-ict-architect-etat-de-fribourg-ch",
     "slugByLocale": {
       "fr": "architecte-de-solution-ict-architect-etat-de-fribourg-ch",
-      "de": "losungsarchitekt-ict-architect-etat-de-fribourg-givisiez"
+      "de": "losungsarchitekt-ict-architect-etat-de-fribourg-givisiez",
+      "it": "architecte-de-solution-ict-architetto-etat-de-fribourg-givisiez"
     },
     "createdAt": "2026-12-19",
     "canton": "FR"
@@ -1283971,7 +1283983,10 @@
   "id|unispital-basel.ch|a0cdf8d1-7b48-40cd-a8cc-658d6ac919c0": {
     "canonicalSlug": "statistician-data-scientist-and-research-manager-unispital-basel-ch",
     "slugByLocale": {
-      "en": "statistician-data-scientist-and-research-manager-unispital-basel-ch"
+      "en": "statistician-data-scientist-and-research-manager-unispital-basel-ch",
+      "it": "statistician-data-scientist-and-ricerca-manager-universitatsspital-basel-basel",
+      "de": "statistician-data-scientist-and-forschung-manager-universitatsspital-basel-basel",
+      "fr": "statistician-data-scientist-and-recherche-manager-universitatsspital-basel-basel"
     },
     "createdAt": "2026-12-19",
     "canton": "BS"
@@ -1288380,7 +1288395,9 @@
     "canonicalSlug": "polymechaniker-in-tecnico-a-di-servizio-per-hlk-anlagen-fachkraft-ch-gmbh-sursee",
     "slugByLocale": {
       "de": "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-fachkraft-ch-gmbh-sursee",
-      "it": "polymechaniker-in-tecnico-a-di-servizio-per-hlk-anlagen-fachkraft-ch-gmbh-sursee"
+      "it": "polymechaniker-in-tecnico-a-di-servizio-per-hlk-anlagen-fachkraft-ch-gmbh-sursee",
+      "en": "polymechanic-service-technician-for-hink-systems-fachkraft-ch-gmbh-sursee-luzern",
+      "fr": "polymecanique-technicien-de-service-pour-systemes-hink-fachkraft-ch-gmbh-sursee-luzern"
     },
     "createdAt": "2026-12-20",
     "canton": "LU"
@@ -1288408,7 +1288425,9 @@
     "canonicalSlug": "installatore-trice-elettrico-a-in-per-sonnenschutzanlagen-fachkraft-ch-gmbh-zug",
     "slugByLocale": {
       "de": "elektroinstallateur-in-fur-sonnenschutzanlagen-zug-zug-fachkraft-ch",
-      "it": "installatore-trice-elettrico-a-in-per-sonnenschutzanlagen-fachkraft-ch-gmbh-zug"
+      "it": "installatore-trice-elettrico-a-in-per-sonnenschutzanlagen-fachkraft-ch-gmbh-zug",
+      "en": "electrical-installer-fur-sonnenschutzanlagen-fachkraft-ch-gmbh-zug-zug",
+      "fr": "installateur-trice-electricien-ne-fur-sonnenschutzanlagen-fachkraft-ch-gmbh-zug-zug"
     },
     "createdAt": "2026-12-20",
     "canton": "ZG"
@@ -1288417,7 +1288436,9 @@
     "canonicalSlug": "installatore-trice-elettrico-a-in-per-service-e-montage-fachkraft-ch-gmbh-dietikon",
     "slugByLocale": {
       "de": "elektroinstallateur-in-fur-service-und-montage-fachkraft-ch-gmbh-dietikon",
-      "it": "installatore-trice-elettrico-a-in-per-service-e-montage-fachkraft-ch-gmbh-dietikon"
+      "it": "installatore-trice-elettrico-a-in-per-service-e-montage-fachkraft-ch-gmbh-dietikon",
+      "en": "electrical-installer-fur-service-und-montage-fachkraft-ch-gmbh-dietikon-zurich",
+      "fr": "installateur-trice-electricien-ne-fur-service-und-montage-fachkraft-ch-gmbh-dietikon-zurich"
     },
     "createdAt": "2026-12-20",
     "canton": "ZH"
@@ -1288426,7 +1288447,9 @@
     "canonicalSlug": "installatore-trice-elettrico-a-in-per-schliesssysteme-fachkraft-ch-gmbh-dietikon",
     "slugByLocale": {
       "de": "elektroinstallateur-in-fur-schliesssysteme-fachkraft-ch-gmbh-dietikon",
-      "it": "installatore-trice-elettrico-a-in-per-schliesssysteme-fachkraft-ch-gmbh-dietikon"
+      "it": "installatore-trice-elettrico-a-in-per-schliesssysteme-fachkraft-ch-gmbh-dietikon",
+      "en": "electrical-installer-fur-schliesssysteme-fachkraft-ch-gmbh-dietikon-zurich",
+      "fr": "installateur-trice-electricien-ne-fur-schliesssysteme-fachkraft-ch-gmbh-dietikon-zurich"
     },
     "createdAt": "2026-12-20",
     "canton": "ZH"
@@ -1288435,7 +1288458,8 @@
     "canonicalSlug": "installatore-trice-elettrico-a-in-per-neu-e-umbau-im-raum-willisau-fachkraft-ch-gmbh-willisau",
     "slugByLocale": {
       "de": "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-fachkraft-ch-gmbh-willisau",
-      "it": "installatore-trice-elettrico-a-in-per-neu-e-umbau-im-raum-willisau-fachkraft-ch-gmbh-willisau"
+      "it": "installatore-trice-elettrico-a-in-per-neu-e-umbau-im-raum-willisau-fachkraft-ch-gmbh-willisau",
+      "fr": "installateur-trice-electricien-ne-fur-neu-und-umbau-im-raum-willisau-fachkraft-ch-gmbh-willisau-luzern"
     },
     "createdAt": "2026-12-20",
     "canton": "LU"
@@ -1288444,7 +1288468,9 @@
     "canonicalSlug": "installatore-trice-elettrico-a-in-per-industrieanlagen-fachkraft-ch-gmbh-willisau",
     "slugByLocale": {
       "de": "elektroinstallateur-in-fur-industrieanlagen-fachkraft-ch-gmbh-willisau",
-      "it": "installatore-trice-elettrico-a-in-per-industrieanlagen-fachkraft-ch-gmbh-willisau"
+      "it": "installatore-trice-elettrico-a-in-per-industrieanlagen-fachkraft-ch-gmbh-willisau",
+      "en": "electrical-installer-fur-industrieanlagen-fachkraft-ch-gmbh-willisau-luzern",
+      "fr": "installateur-trice-electricien-ne-fur-industrieanlagen-fachkraft-ch-gmbh-willisau-luzern"
     },
     "createdAt": "2026-12-20",
     "canton": "LU"
@@ -1288453,7 +1288479,9 @@
     "canonicalSlug": "installatore-trice-elettrico-a-in-per-gebaudetechnik-e-storungsbehebung-fachkraft-ch-gmbh-willisau",
     "slugByLocale": {
       "de": "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-fachkraft-ch-gmbh-willisau",
-      "it": "installatore-trice-elettrico-a-in-per-gebaudetechnik-e-storungsbehebung-fachkraft-ch-gmbh-willisau"
+      "it": "installatore-trice-elettrico-a-in-per-gebaudetechnik-e-storungsbehebung-fachkraft-ch-gmbh-willisau",
+      "en": "electrical-installer-fur-gebaudetechnik-und-storungsbehebung-fachkraft-ch-gmbh-willisau-luzern",
+      "fr": "installateur-trice-electricien-ne-fur-gebaudetechnik-und-storungsbehebung-fachkraft-ch-gmbh-willisau-luzern"
     },
     "createdAt": "2026-12-20",
     "canton": "LU"
@@ -1289199,7 +1289227,9 @@
   "id|lindtspruengli.wd103.myworkdayjobs.com|jr104773-1": {
     "canonicalSlug": "plant-operator-lindt-spruengli-altendorf",
     "slugByLocale": {
-      "de": "plant-operator-lindt-spruengli-altendorf"
+      "de": "plant-operator-lindt-spruengli-altendorf",
+      "it": "plant-operatore-lindt-sprungli-altendorf",
+      "fr": "plant-operateur-lindt-sprungli-altendorf"
     },
     "createdAt": "2026-12-20",
     "canton": "SZ"
@@ -1289258,7 +1289288,8 @@
   "url|https://www.find-your-future.ch/it/arbeiten-mem-branche/branche-unternehmen/jobdetails/agie-charmilles-sa-quality-project-engineer": {
     "canonicalSlug": "quality-project-engineer-agie-charmilles-biel",
     "slugByLocale": {
-      "de": "quality-project-engineer-agie-charmilles-biel"
+      "de": "quality-project-engineer-agie-charmilles-biel",
+      "fr": "qualite-project-ingenieur-agie-charmilles-sa-biel"
     },
     "createdAt": "2026-12-20",
     "canton": "BE"
@@ -1293784,7 +1293815,10 @@
   "url|https://careers.msccruises.com/gb/en/job/mctmcugb18266externalengb": {
     "canonicalSlug": "destination-experiences-product-development-manager-msc-geneva",
     "slugByLocale": {
-      "en": "destination-experiences-product-development-manager-msc-geneva"
+      "en": "destination-experiences-product-development-manager-msc-geneva",
+      "it": "responsabile-dello-sviluppo-dei-prodotti-per-le-esperienze-di-destinazione-msc-group-geneva",
+      "de": "manager-fur-die-produktentwicklung-von-destinationserlebnissen-msc-group-geneva",
+      "fr": "responsable-du-developpement-de-produits-d-experiences-de-destination-msc-group-geneva"
     },
     "createdAt": "2026-12-20",
     "canton": "GE"
@@ -1293792,7 +1293826,10 @@
   "url|https://careers.msccruises.com/gb/en/job/mctmcugb18219externalengb": {
     "canonicalSlug": "senior-project-manager-msc-geneva",
     "slugByLocale": {
-      "en": "senior-project-manager-msc-geneva"
+      "en": "senior-project-manager-msc-geneva",
+      "it": "responsabile-senior-di-progetto-msc-group-geneva",
+      "de": "senior-projektmanager-msc-group-geneva",
+      "fr": "chef-de-projet-senior-msc-group-geneva"
     },
     "createdAt": "2026-12-20",
     "canton": "GE"
@@ -1293823,7 +1293860,9 @@
     "canonicalSlug": "verkaufer-in-con-lagerverantwortung-a-40-60-in-der-filiale-seewen-jysk-schwyz-55h8rs",
     "slugByLocale": {
       "it": "verkaufer-in-con-lagerverantwortung-a-40-60-in-der-filiale-seewen-jysk-schwyz-55h8rs",
-      "de": "verkaufer-in-mit-lagerverantwortung-a-40-60-in-der-filiale-seewen-jysk-schwyz-55h8rs"
+      "de": "verkaufer-in-mit-lagerverantwortung-a-40-60-in-der-filiale-seewen-jysk-schwyz-55h8rs",
+      "en": "salesperson-with-responsibility-for-stock-a-40-60-at-the-seewen-branch-jysk-schwyz",
+      "fr": "vendeur-euse-avec-responsabilite-du-stock-a-40-60-dans-la-succursale-seewen-jysk-schwyz"
     },
     "createdAt": "2026-12-20",
     "canton": "SZ"
@@ -1295078,7 +1295117,9 @@
   "id|galderma.wd3.myworkdayjobs.com|jr021955": {
     "canonicalSlug": "account-manager-aesthetics-galderma-ch",
     "slugByLocale": {
-      "en": "account-manager-aesthetics-galderma-ch"
+      "en": "account-manager-aesthetics-galderma-ch",
+      "it": "responsabile-clienti-estetica-galderma-zug",
+      "fr": "responsable-de-comptes-esthetique-galderma-zug"
     },
     "createdAt": "2026-12-20",
     "canton": "ZG"
@@ -1296429,7 +1296470,10 @@
   "id|lonza.wd3.myworkdayjobs.com|r81682": {
     "canonicalSlug": "manufacturing-science-and-technology-expert-drug-product-ibex-m-f-d-lonza-ch",
     "slugByLocale": {
-      "en": "manufacturing-science-and-technology-expert-drug-product-ibex-m-f-d-lonza-ch"
+      "en": "manufacturing-science-and-technology-expert-drug-product-ibex-m-f-d-lonza-ch",
+      "it": "esperto-di-scienze-e-tecnologie-di-produzione-prodotto-farmaceutico-ibex-m-f-d-lonza-visp",
+      "de": "experte-fur-herstellungswissenschaft-und-technologie-arzneimittelprodukt-ibex-m-w-d-lonza-visp",
+      "fr": "expert-en-sciences-et-technologies-de-fabrication-produit-pharmaceutique-ibex-h-f-d-lonza-visp"
     },
     "createdAt": "2026-12-20",
     "canton": "VS"
@@ -1296437,7 +1296481,10 @@
   "id|lonza.wd3.myworkdayjobs.com|r81772": {
     "canonicalSlug": "process-analytical-technology-pat-internship-lonza-ch",
     "slugByLocale": {
-      "en": "process-analytical-technology-pat-internship-lonza-ch"
+      "en": "process-analytical-technology-pat-internship-lonza-ch",
+      "it": "tirocinio-in-tecnologia-analitica-di-processo-pat-lonza-visp",
+      "de": "praktikum-in-prozessanalysetechnologie-pat-lonza-visp",
+      "fr": "stage-en-technologie-analytique-des-procedes-pat-lonza-visp"
     },
     "createdAt": "2026-12-20",
     "canton": "VS"
@@ -1296461,7 +1296508,9 @@
   "id|lonza.wd3.myworkdayjobs.com|r81300-1": {
     "canonicalSlug": "head-of-supply-chain-planning-m-f-d-lonza-ch",
     "slugByLocale": {
-      "en": "head-of-supply-chain-planning-m-f-d-lonza-ch"
+      "en": "head-of-supply-chain-planning-m-f-d-lonza-ch",
+      "de": "leiter-lieferkette-planning-m-f-d-lonza-visp",
+      "fr": "responsable-chaine-d-approvisionnement-planning-m-f-d-lonza-visp"
     },
     "createdAt": "2026-12-20",
     "canton": "VS"
@@ -1296469,7 +1296518,10 @@
   "id|lonza.wd3.myworkdayjobs.com|r81749": {
     "canonicalSlug": "automation-lead-dps-growth-project-80-100-f-m-d-lonza-ch",
     "slugByLocale": {
-      "en": "automation-lead-dps-growth-project-80-100-f-m-d-lonza-ch"
+      "en": "automation-lead-dps-growth-project-80-100-f-m-d-lonza-ch",
+      "it": "responsabile-automazione-del-progetto-di-crescita-dps-80-100-m-f-d-lonza-stein",
+      "de": "leitung-automatisierung-dps-wachstumsprojekt-80-100-m-w-d-lonza-stein",
+      "fr": "responsable-de-l-automatisation-projet-de-croissance-dps-80-100-h-f-d-lonza-stein"
     },
     "createdAt": "2026-12-20",
     "canton": "AG"
@@ -1296477,7 +1296529,10 @@
   "id|lonza.wd3.myworkdayjobs.com|r80965-1": {
     "canonicalSlug": "team-team-central-hygiene-80-100-lonza-ch",
     "slugByLocale": {
-      "en": "team-team-central-hygiene-80-100-lonza-ch"
+      "en": "team-team-central-hygiene-80-100-lonza-ch",
+      "it": "team-team-igiene-centrale-80-100-lonza-visp",
+      "de": "teamteam-zentrale-hygiene-80-100-lonza-visp",
+      "fr": "equipe-equipe-hygiene-centrale-80-100-lonza-visp"
     },
     "createdAt": "2026-12-20",
     "canton": "VS"
@@ -1296809,5 +1296864,1843 @@
     },
     "createdAt": "2026-12-20",
     "canton": "BE"
+  },
+  "url|https://www.fachkraft.ch/stellen/storenmonteur-in-pfaeffikon-dauerstelle-326119": {
+    "canonicalSlug": "installatore-trice-di-sistemi-di-protezione-solare-montaggio-e-assistenza-fachkraft-ch-gmbh-pfaffikon-zurich",
+    "slugByLocale": {
+      "de": "storenmonteur-in-fur-montage-und-service-fachkraft-ch-gmbh-pfaffikon",
+      "it": "installatore-trice-di-sistemi-di-protezione-solare-montaggio-e-assistenza-fachkraft-ch-gmbh-pfaffikon-zurich",
+      "en": "sun-shading-systems-installer-and-service-technician-fachkraft-ch-gmbh-pfaffikon-zurich",
+      "fr": "monteur-euse-de-stores-montage-et-service-fachkraft-ch-gmbh-pfaffikon-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://www.fachkraft.ch/stellen/schreiner-in-luzern-dauerstelle-326328": {
+    "canonicalSlug": "falegname-con-coordinamento-di-un-team-di-assistenza-di-4-persone-fachkraft-ch-gmbh-luzern-luzern",
+    "slugByLocale": {
+      "de": "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-fachkraft-ch",
+      "it": "falegname-con-coordinamento-di-un-team-di-assistenza-di-4-persone-fachkraft-ch-gmbh-luzern-luzern",
+      "en": "cabinetmaker-coordinating-a-4-person-service-team-fachkraft-ch-gmbh-luzern-luzern",
+      "fr": "menuisier-ere-charge-e-de-coordonner-une-equipe-de-service-de-4-personnes-fachkraft-ch-gmbh-luzern-luzern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "url|https://www.fachkraft.ch/stellen/schreiner-in-appenzell-dauerstelle-326360": {
+    "canonicalSlug": "falegname-con-possibilita-di-accedere-a-un-ruolo-di-responsabilita-fachkraft-ch-gmbh-appenzell-appenzell-innerrhoden",
+    "slugByLocale": {
+      "de": "schreiner-in-mit-chance-auf-fuhrungsposition-fachkraft-ch-gmbh-appenzell",
+      "it": "falegname-con-possibilita-di-accedere-a-un-ruolo-di-responsabilita-fachkraft-ch-gmbh-appenzell-appenzell-innerrhoden",
+      "en": "joiner-with-the-opportunity-to-move-into-a-leadership-role-fachkraft-ch-gmbh-appenzell-appenzell-innerrhoden",
+      "fr": "menuisier-ere-avec-possibilite-d-acceder-a-un-poste-de-responsable-fachkraft-ch-gmbh-appenzell-appenzell-innerrhoden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "AI"
+  },
+  "url|https://www.fachkraft.ch/stellen/produktionsmechaniker-in-hochdorf-dauerstelle-326310": {
+    "canonicalSlug": "meccanico-a-di-produzione-per-macchine-transfer-fachkraft-ch-gmbh-hochdorf-luzern",
+    "slugByLocale": {
+      "de": "produktionsmechaniker-in-fur-rundtaktmaschinen-fachkraft-ch-gmbh-hochdorf",
+      "it": "meccanico-a-di-produzione-per-macchine-transfer-fachkraft-ch-gmbh-hochdorf-luzern",
+      "en": "production-mechanic-for-rotary-transfer-machines-fachkraft-ch-gmbh-hochdorf-luzern",
+      "fr": "mecanicien-ne-de-production-sur-machines-a-transfert-rotatif-fachkraft-ch-gmbh-hochdorf-luzern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "url|https://www.fachkraft.ch/stellen/produktionsmechaniker-in-muri-ag-dauerstelle-326308": {
+    "canonicalSlug": "meccanico-a-di-produzione-per-fresatrici-e-torni-cnc-fachkraft-ch-gmbh-muri-ag-aargau",
+    "slugByLocale": {
+      "de": "produktionsmechaniker-in-fur-cnc-fras-und-drehmaschinen-fachkraft-ch-gmbh-muri-ag",
+      "it": "meccanico-a-di-produzione-per-fresatrici-e-torni-cnc-fachkraft-ch-gmbh-muri-ag-aargau",
+      "en": "production-mechanic-for-cnc-milling-and-turning-machines-fachkraft-ch-gmbh-muri-ag-aargau",
+      "fr": "mecanicien-ne-de-production-sur-fraiseuses-et-tours-cnc-fachkraft-ch-gmbh-muri-ag-aargau"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "AG"
+  },
+  "url|https://www.fachkraft.ch/stellen/produktionsmechaniker-in-pfaeffikon-dauerstelle-326314": {
+    "canonicalSlug": "meccanico-a-di-produzione-per-la-lavorazione-della-lamiera-fachkraft-ch-gmbh-pfaffikon-zurich",
+    "slugByLocale": {
+      "de": "produktionsmechaniker-in-blechbearbeitung-fachkraft-ch-gmbh-pfaffikon",
+      "it": "meccanico-a-di-produzione-per-la-lavorazione-della-lamiera-fachkraft-ch-gmbh-pfaffikon-zurich",
+      "en": "production-mechanic-sheet-metal-processing-fachkraft-ch-gmbh-pfaffikon-zurich",
+      "fr": "mecanicien-ne-de-production-en-tolerie-fachkraft-ch-gmbh-pfaffikon-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://www.fachkraft.ch/stellen/polymechaniker-in-willisau-dauerstelle-326288": {
+    "canonicalSlug": "polimeccanico-per-meccanica-di-precisione-fachkraft-ch-gmbh-willisau-luzern",
+    "slugByLocale": {
+      "de": "polymechaniker-in-fur-prazisionsmechanik-fachkraft-ch-gmbh-willisau",
+      "it": "polimeccanico-per-meccanica-di-precisione-fachkraft-ch-gmbh-willisau-luzern",
+      "en": "polymechanic-for-precision-mechanics-fachkraft-ch-gmbh-willisau-luzern",
+      "fr": "polymecanique-pour-mecanique-de-precision-fachkraft-ch-gmbh-willisau-luzern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "url|https://www.fachkraft.ch/stellen/polymechaniker-in-muri-ag-dauerstelle-326306": {
+    "canonicalSlug": "polimeccanica-per-fresatura-e-torni-cnc-fachkraft-ch-gmbh-muri-ag-aargau",
+    "slugByLocale": {
+      "de": "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-fachkraft-ch-gmbh-muri-ag",
+      "it": "polimeccanica-per-fresatura-e-torni-cnc-fachkraft-ch-gmbh-muri-ag-aargau",
+      "en": "polymechanic-for-cnc-milling-and-lathes-fachkraft-ch-gmbh-muri-ag-aargau",
+      "fr": "polymecanique-pour-fraisage-et-tours-cnc-fachkraft-ch-gmbh-muri-ag-aargau"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "AG"
+  },
+  "url|https://www.fachkraft.ch/stellen/maler-in-willisau-temporaer-324148": {
+    "canonicalSlug": "imbianchino-a-per-facciate-e-ristrutturazioni-fachkraft-ch-gmbh-willisau-luzern",
+    "slugByLocale": {
+      "de": "maler-in-fur-fassaden-und-renovationen-willisau-luzern-fachkraft-ch",
+      "it": "imbianchino-a-per-facciate-e-ristrutturazioni-fachkraft-ch-gmbh-willisau-luzern",
+      "en": "painter-for-facades-and-renovations-fachkraft-ch-gmbh-willisau-luzern",
+      "fr": "peintre-pour-facades-et-renovations-fachkraft-ch-gmbh-willisau-luzern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "url|https://www.fachkraft.ch/stellen/zimmermann-zimmerin-zofingen-tryhire-326290": {
+    "canonicalSlug": "carpentiere-carpentiera-per-strutture-in-legno-e-coperture-fachkraft-ch-gmbh-zofingen-aargau",
+    "slugByLocale": {
+      "de": "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-fachkraft-ch",
+      "it": "carpentiere-carpentiera-per-strutture-in-legno-e-coperture-fachkraft-ch-gmbh-zofingen-aargau",
+      "en": "carpenter-for-timber-and-roof-structures-fachkraft-ch-gmbh-zofingen-aargau",
+      "fr": "charpentier-charpentiere-pour-les-constructions-en-bois-et-les-charpentes-de-toiture-fachkraft-ch-gmbh-zofingen-aargau"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "AG"
+  },
+  "url|https://www.fachkraft.ch/stellen/maler-in-luzern-temporaer-324290": {
+    "canonicalSlug": "imbianchino-a-per-progetti-di-ristrutturazione-e-nuove-costruzioni-fachkraft-ch-gmbh-luzern-luzern",
+    "slugByLocale": {
+      "de": "maler-in-fur-renovations-und-neubauprojekte-luzern-luzern-fachkraft-ch",
+      "it": "imbianchino-a-per-progetti-di-ristrutturazione-e-nuove-costruzioni-fachkraft-ch-gmbh-luzern-luzern",
+      "en": "painter-for-renovation-and-new-build-projects-fachkraft-ch-gmbh-luzern-luzern",
+      "fr": "peintre-pour-projets-de-renovation-et-de-construction-neuve-fachkraft-ch-gmbh-luzern-luzern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-in-treuhand-33": {
+    "canonicalSlug": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-st-gallen-8be2a12f1474",
+    "slugByLocale": {
+      "it": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-st-gallen-8be2a12f1474",
+      "en": "fiduciary-services-clerk-pantr-gmbh-st-gallen-8be2a12f1474",
+      "de": "sachbearbeiter-in-treuhand-pantr-gmbh-st-gallen-8be2a12f1474",
+      "fr": "collaborateur-trice-en-fiduciaire-pantr-gmbh-st-gallen-8be2a12f1474"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SG"
+  },
+  "url|https://pantr.ch/jobs/mandatsleiter-in-treuhand-55": {
+    "canonicalSlug": "responsabile-di-mandati-fiduciari-pantr-gmbh-horgen-3f33f51fbed2",
+    "slugByLocale": {
+      "it": "responsabile-di-mandati-fiduciari-pantr-gmbh-horgen-3f33f51fbed2",
+      "en": "fiduciary-services-mandate-manager-pantr-gmbh-horgen-3f33f51fbed2",
+      "de": "mandatsleiter-in-treuhand-pantr-gmbh-horgen-3f33f51fbed2",
+      "fr": "responsable-de-mandats-fiduciaires-pantr-gmbh-horgen-3f33f51fbed2"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-in-treuhand-59": {
+    "canonicalSlug": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-steinhausen-fe078173d863",
+    "slugByLocale": {
+      "it": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-steinhausen-fe078173d863",
+      "en": "fiduciary-services-clerk-pantr-gmbh-steinhausen-fe078173d863",
+      "de": "sachbearbeiter-in-treuhand-pantr-gmbh-steinhausen-zug-fe078173d863",
+      "fr": "collaborateur-trice-en-fiduciaire-pantr-gmbh-steinhausen-fe078173d863"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZG"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-treuhand-71": {
+    "canonicalSlug": "ufficiale-treuhand-pantr-gmbh-muri-a1bda33719de",
+    "slugByLocale": {
+      "it": "ufficiale-treuhand-pantr-gmbh-muri-a1bda33719de",
+      "en": "officer-treuhand-pantr-gmbh-muri-a1bda33719de",
+      "de": "sachbearbeiter-treuhand-pantr-gmbh-muri-a1bda33719de",
+      "fr": "officier-treuhand-pantr-gmbh-muri-a1bda33719de"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "AG"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-in-treuhand-73": {
+    "canonicalSlug": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-stansstad-6a1c5b127063",
+    "slugByLocale": {
+      "it": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-stansstad-6a1c5b127063",
+      "en": "fiduciary-services-clerk-pantr-gmbh-stansstad-6a1c5b127063",
+      "de": "sachbearbeiter-in-treuhand-pantr-gmbh-stansstad-6a1c5b127063",
+      "fr": "collaborateur-trice-en-fiduciaire-pantr-gmbh-stansstad-6a1c5b127063"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "NW"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-treuhand-69": {
+    "canonicalSlug": "ufficiale-treuhand-pantr-gmbh-zug-e7767b561aea",
+    "slugByLocale": {
+      "it": "ufficiale-treuhand-pantr-gmbh-zug-e7767b561aea",
+      "en": "officer-treuhand-pantr-gmbh-zug-e7767b561aea",
+      "de": "sachbearbeiter-treuhand-pantr-gmbh-zug-e7767b561aea",
+      "fr": "officier-treuhand-pantr-gmbh-zug-e7767b561aea"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZG"
+  },
+  "url|https://pantr.ch/jobs/leiter-in-controlling-63": {
+    "canonicalSlug": "responsabile-controlling-pantr-gmbh-olten",
+    "slugByLocale": {
+      "it": "responsabile-controlling-pantr-gmbh-olten",
+      "en": "head-of-controlling-pantr-gmbh-olten-6984df26d8f8",
+      "de": "leiter-in-controlling-pantr-gmbh-olten-6984df26d8f8",
+      "fr": "responsable-du-controle-de-gestion-pantr-gmbh-olten-6984df26d8f8"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SO"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-in-treuhand-57": {
+    "canonicalSlug": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-zug-cb7ed49a40ea",
+    "slugByLocale": {
+      "it": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-zug-cb7ed49a40ea",
+      "en": "fiduciary-services-clerk-pantr-gmbh-zug-cb7ed49a40ea",
+      "de": "sachbearbeiter-in-treuhand-pantr-gmbh-zug-cb7ed49a40ea",
+      "fr": "collaborateur-trice-en-fiduciaire-pantr-gmbh-zug-cb7ed49a40ea"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZG"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-in-rechnungswesen-treuhand-49": {
+    "canonicalSlug": "addetto-a-alla-contabilita-ai-servizi-fiduciari-pantr-gmbh-zug-cbd1dcfe4ea7",
+    "slugByLocale": {
+      "it": "addetto-a-alla-contabilita-ai-servizi-fiduciari-pantr-gmbh-zug-cbd1dcfe4ea7",
+      "en": "accounting-fiduciary-services-clerk-pantr-gmbh-zug-cbd1dcfe4ea7",
+      "de": "sachbearbeiter-in-rechnungswesen-treuhand-pantr-gmbh-zug-zug-cbd1dcfe4ea7",
+      "fr": "collaborateur-trice-en-comptabilite-fiduciaire-pantr-gmbh-zug-cbd1dcfe4ea7"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZG"
+  },
+  "url|https://pantr.ch/jobs/mandatsleiter-in-treuhand-47": {
+    "canonicalSlug": "responsabile-di-mandati-fiduciari-pantr-gmbh-zurich-0a2d75aec633",
+    "slugByLocale": {
+      "it": "responsabile-di-mandati-fiduciari-pantr-gmbh-zurich-0a2d75aec633",
+      "en": "fiduciary-services-mandate-manager-pantr-gmbh-zurich-0a2d75aec633",
+      "de": "mandatsleiter-in-treuhand-pantr-gmbh-zurich-0a2d75aec633",
+      "fr": "responsable-de-mandats-fiduciaires-pantr-gmbh-zurich-0a2d75aec633"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-in-treuhand-77": {
+    "canonicalSlug": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-kriens-334dea74b979",
+    "slugByLocale": {
+      "it": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-kriens-334dea74b979",
+      "en": "fiduciary-services-clerk-pantr-gmbh-kriens-334dea74b979",
+      "de": "sachbearbeiter-in-treuhand-pantr-gmbh-kriens-334dea74b979",
+      "fr": "collaborateur-trice-en-fiduciaire-pantr-gmbh-kriens-334dea74b979"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-treuhand-79": {
+    "canonicalSlug": "ufficiale-treuhand-pantr-gmbh-zurich-fcd1e38881ba",
+    "slugByLocale": {
+      "it": "ufficiale-treuhand-pantr-gmbh-zurich-fcd1e38881ba",
+      "en": "officer-treuhand-pantr-gmbh-zurich-fcd1e38881ba",
+      "de": "sachbearbeiter-treuhand-pantr-gmbh-zurich-fcd1e38881ba",
+      "fr": "officier-treuhand-pantr-gmbh-zurich-fcd1e38881ba"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/junior-sachbearbeiter-treuhand-81": {
+    "canonicalSlug": "junior-caso-ufficiale-treuhand-pantr-gmbh-zurich-04dda852724a",
+    "slugByLocale": {
+      "it": "junior-caso-ufficiale-treuhand-pantr-gmbh-zurich-04dda852724a",
+      "en": "junior-case-officer-treuhand-pantr-gmbh-zurich-04dda852724a",
+      "de": "junior-sachbearbeiter-treuhand-pantr-gmbh-zurich-04dda852724a",
+      "fr": "m-treuhand-officier-auxiliaire-pantr-gmbh-zurich-04dda852724a"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-in-treuhand-94": {
+    "canonicalSlug": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-dubendorf-81b0286cd36b",
+    "slugByLocale": {
+      "it": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-dubendorf-81b0286cd36b",
+      "en": "fiduciary-services-clerk-pantr-gmbh-dubendorf-81b0286cd36b",
+      "de": "sachbearbeiter-in-treuhand-pantr-gmbh-dubendorf-zurich-81b0286cd36b",
+      "fr": "collaborateur-trice-en-fiduciaire-pantr-gmbh-dubendorf-81b0286cd36b"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/senior-accountant-96": {
+    "canonicalSlug": "senior-contabile-pantr-gmbh-glattbrugg-54f24c531fb4",
+    "slugByLocale": {
+      "it": "senior-contabile-pantr-gmbh-glattbrugg-54f24c531fb4",
+      "en": "senior-accountants-pantr-gmbh-glattbrugg-54f24c531fb4",
+      "de": "senior-accountant-pantr-gmbh-glattbrugg-zurich-54f24c531fb4",
+      "fr": "comptables-principaux-pantr-gmbh-glattbrugg-zurich-54f24c531fb4"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/corporate-accountant-98": {
+    "canonicalSlug": "corporate-contabile-pantr-gmbh-zurich-6770169ea5a0",
+    "slugByLocale": {
+      "it": "corporate-contabile-pantr-gmbh-zurich-6770169ea5a0",
+      "en": "corporate-accountants-pantr-gmbh-zurich-6770169ea5a0",
+      "de": "corporate-accountant-pantr-gmbh-zurich-6770169ea5a0",
+      "fr": "comptables-des-entreprises-pantr-gmbh-zurich-6770169ea5a0"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/erfarhene-r-buchhalter-in-100": {
+    "canonicalSlug": "contabile-esperto-a-pantr-gmbh-oberwil-lieli-87ff266c0934",
+    "slugByLocale": {
+      "it": "contabile-esperto-a-pantr-gmbh-oberwil-lieli-87ff266c0934",
+      "en": "experienced-accountant-pantr-gmbh-oberwil-lieli-87ff266c0934",
+      "de": "erfarhene-r-buchhalter-in-pantr-gmbh-oberwil-lieli-aargau-87ff266c0934",
+      "fr": "comptable-experimente-e-pantr-gmbh-oberwil-lieli-87ff266c0934"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "AG"
+  },
+  "url|https://pantr.ch/jobs/assistent-wirtschaftspruefung-financial-services-88": {
+    "canonicalSlug": "servizi-finanziari-pantr-gmbh-zurich-97ea50b120cf",
+    "slugByLocale": {
+      "it": "servizi-finanziari-pantr-gmbh-zurich-97ea50b120cf",
+      "en": "assistant-auditor-financial-services-pantr-gmbh-zurich-97ea50b120cf",
+      "de": "assistent-wirtschaftsprufung-financial-services-pantr-gmbh-zurich-97ea50b120cf",
+      "fr": "auditeur-adjoint-services-financiers-pantr-gmbh-zurich-97ea50b120cf"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/junior-sachbearbeiter-in-treuhand-92": {
+    "canonicalSlug": "impiegato-a-junior-nel-settore-fiduciario-pantr-gmbh-zurich-e004788b2535",
+    "slugByLocale": {
+      "it": "impiegato-a-junior-nel-settore-fiduciario-pantr-gmbh-zurich-e004788b2535",
+      "en": "junior-fiduciary-administrative-specialist-pantr-gmbh-zurich-e004788b2535",
+      "de": "junior-sachbearbeiter-in-treuhand-pantr-gmbh-zurich-e004788b2535",
+      "fr": "collaborateur-trice-junior-en-fiduciaire-pantr-gmbh-zurich-e004788b2535"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-in-treuhand-51": {
+    "canonicalSlug": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-thal-f24c8f2e0275",
+    "slugByLocale": {
+      "it": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-thal-f24c8f2e0275",
+      "en": "fiduciary-services-clerk-pantr-gmbh-thal-f24c8f2e0275",
+      "de": "sachbearbeiter-in-treuhand-pantr-gmbh-thal-sankt-gallen-f24c8f2e0275",
+      "fr": "collaborateur-trice-en-fiduciaire-pantr-gmbh-thal-f24c8f2e0275"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SG"
+  },
+  "url|https://pantr.ch/jobs/treuhand-sachbearbeiter-in-101": {
+    "canonicalSlug": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-risch-rotkreuz-zug-d70800869781",
+    "slugByLocale": {
+      "it": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-risch-rotkreuz-zug-d70800869781",
+      "en": "fiduciary-services-clerk-pantr-gmbh-risch-rotkreuz-zug-d70800869781",
+      "de": "treuhand-sachbearbeiter-in-pantr-gmbh-risch-rotkreuz-zug-d70800869781",
+      "fr": "employe-e-fiduciaire-pantr-gmbh-risch-rotkreuz-zug-d70800869781"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZG"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-in-treuhand-103": {
+    "canonicalSlug": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-chur-af598df38b17",
+    "slugByLocale": {
+      "it": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-chur-af598df38b17",
+      "en": "fiduciary-services-clerk-pantr-gmbh-chur-af598df38b17",
+      "de": "sachbearbeiter-in-treuhand-pantr-gmbh-chur-graubunden-af598df38b17",
+      "fr": "collaborateur-trice-en-fiduciaire-pantr-gmbh-chur-af598df38b17"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-in-treuhand-finanzen-mit-it-affinitaet-104": {
+    "canonicalSlug": "impiegato-a-fiduciario-a-e-finanziario-a-con-affinita-per-l-informatica-pantr-gmbh-chur-67b18344cfb5",
+    "slugByLocale": {
+      "it": "impiegato-a-fiduciario-a-e-finanziario-a-con-affinita-per-l-informatica-pantr-gmbh-chur-67b18344cfb5",
+      "en": "fiduciary-finance-administrative-specialist-with-an-affinity-for-it-pantr-gmbh-chur-67b18344cfb5",
+      "de": "sachbearbeiter-in-treuhand-finanzen-mit-it-affinitat-pantr-gmbh-chur-graubunden-67b18344cfb5",
+      "fr": "collaborateur-trice-en-fiduciaire-et-finances-avec-affinite-pour-l-informatique-pantr-gmbh-chur-67b18344cfb5"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-in-treuhand-105": {
+    "canonicalSlug": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-koniz-4bf329c583ca",
+    "slugByLocale": {
+      "it": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-koniz-4bf329c583ca",
+      "en": "fiduciary-services-clerk-pantr-gmbh-koniz-4bf329c583ca",
+      "de": "sachbearbeiter-in-treuhand-pantr-gmbh-koniz-4bf329c583ca",
+      "fr": "collaborateur-trice-en-fiduciaire-pantr-gmbh-koniz-4bf329c583ca"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "url|https://pantr.ch/jobs/leiter-in-buchhaltung-108": {
+    "canonicalSlug": "responsabile-della-contabilita-pantr-gmbh-zurich-zurich-5529c326f7b2",
+    "slugByLocale": {
+      "it": "responsabile-della-contabilita-pantr-gmbh-zurich-zurich-5529c326f7b2",
+      "en": "head-of-accounting-pantr-gmbh-zurich-5529c326f7b2",
+      "de": "leiter-in-buchhaltung-pantr-gmbh-zurich-zurich-5529c326f7b2",
+      "fr": "responsable-de-la-comptabilite-pantr-gmbh-zurich-5529c326f7b2"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-in-treuhand-110": {
+    "canonicalSlug": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-zurich-40e36edea65c",
+    "slugByLocale": {
+      "it": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-zurich-40e36edea65c",
+      "en": "fiduciary-services-clerk-pantr-gmbh-zurich-40e36edea65c",
+      "de": "sachbearbeiter-in-treuhand-pantr-gmbh-zurich-zurich-40e36edea65c",
+      "fr": "collaborateur-trice-en-fiduciaire-pantr-gmbh-zurich-40e36edea65c"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-in-treuhand-114": {
+    "canonicalSlug": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-richterswil-58dad2a096d0",
+    "slugByLocale": {
+      "it": "impiegato-a-amministrativo-a-fiduciario-a-pantr-gmbh-richterswil-58dad2a096d0",
+      "en": "fiduciary-services-clerk-pantr-gmbh-richterswil-58dad2a096d0",
+      "de": "sachbearbeiter-in-treuhand-pantr-gmbh-richterswil-zurich-58dad2a096d0",
+      "fr": "collaborateur-trice-en-fiduciaire-pantr-gmbh-richterswil-58dad2a096d0"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/fachperson-finanz-und-rechnungswesen-118": {
+    "canonicalSlug": "specialista-in-finanza-e-contabilita-pantr-gmbh-bern-bern-f1a9d0e99683",
+    "slugByLocale": {
+      "it": "specialista-in-finanza-e-contabilita-pantr-gmbh-bern-bern-f1a9d0e99683",
+      "en": "financial-and-accounting-specialist-pantr-gmbh-bern-bern-f1a9d0e99683",
+      "de": "fachperson-finanz-und-rechnungswesen-pantr-gmbh-bern-bern-f1a9d0e99683",
+      "fr": "specialiste-des-finances-et-de-la-comptabilite-pantr-gmbh-bern-bern-f1a9d0e99683"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-treuhand-rechnungswesen-120": {
+    "canonicalSlug": "personale-treuhand-contabilita-pantr-gmbh-bern-947d84097c0e",
+    "slugByLocale": {
+      "it": "personale-treuhand-contabilita-pantr-gmbh-bern-947d84097c0e",
+      "en": "personnel-treuhand-accounting-pantr-gmbh-bern-947d84097c0e",
+      "de": "sachbearbeiter-treuhand-rechnungswesen-pantr-gmbh-bern-bern-947d84097c0e",
+      "fr": "personnel-treuhand-comptabilite-pantr-gmbh-bern-947d84097c0e"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "url|https://pantr.ch/jobs/leitung-finanzen-services-mitglied-der-gl-124": {
+    "canonicalSlug": "capo-delle-finanze-e-dei-servizi-membro-della-gl-pantr-gmbh-thalwil-e7c368b1eba8",
+    "slugByLocale": {
+      "it": "capo-delle-finanze-e-dei-servizi-membro-della-gl-pantr-gmbh-thalwil-e7c368b1eba8",
+      "en": "head-of-finance-services-member-of-gl-pantr-gmbh-thalwil-e7c368b1eba8",
+      "de": "leitung-finanzen-services-mitglied-der-gl-pantr-gmbh-thalwil-e7c368b1eba8",
+      "fr": "responsable-des-finances-et-des-services-membre-de-gl-pantr-gmbh-thalwil-e7c368b1eba8"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/senior-buchhalter-in-126": {
+    "canonicalSlug": "contabile-senior-pantr-gmbh-zurich-ef8c77b301de",
+    "slugByLocale": {
+      "it": "contabile-senior-pantr-gmbh-zurich-ef8c77b301de",
+      "en": "senior-accountant-pantr-gmbh-zurich-ef8c77b301de",
+      "de": "senior-buchhalter-in-pantr-gmbh-zurich-ef8c77b301de",
+      "fr": "comptable-senior-pantr-gmbh-zurich-ef8c77b301de"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/leiter-in-finanz-und-rechnungswesen-128": {
+    "canonicalSlug": "responsabile-delle-finanze-e-della-contabilita-pantr-gmbh-reiden-luzern-4220242f286b",
+    "slugByLocale": {
+      "it": "responsabile-delle-finanze-e-della-contabilita-pantr-gmbh-reiden-luzern-4220242f286b",
+      "en": "head-of-finance-and-accounting-pantr-gmbh-reiden-4220242f286b",
+      "de": "leiter-in-finanz-und-rechnungswesen-pantr-gmbh-reiden-luzern-4220242f286b",
+      "fr": "responsable-des-finances-et-de-la-comptabilite-pantr-gmbh-reiden-4220242f286b"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "url|https://pantr.ch/jobs/business-controller-132": {
+    "canonicalSlug": "controllore-di-affari-pantr-gmbh-munchenstein-9bb03bc2169d",
+    "slugByLocale": {
+      "it": "controllore-di-affari-pantr-gmbh-munchenstein-9bb03bc2169d",
+      "en": "business-controllers-pantr-gmbh-munchenstein-9bb03bc2169d",
+      "de": "business-controller-pantr-gmbh-munchenstein-basel-stadt-9bb03bc2169d",
+      "fr": "controleur-d-entreprise-pantr-gmbh-munchenstein-basel-stadt-9bb03bc2169d"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BL"
+  },
+  "url|https://pantr.ch/jobs/leiter-in-finanzen-controlling-134": {
+    "canonicalSlug": "responsabile-finanzen-controlling-pantr-gmbh-gumligen",
+    "slugByLocale": {
+      "it": "responsabile-finanzen-controlling-pantr-gmbh-gumligen",
+      "en": "head-of-finance-controlling-pantr-gmbh-gumligen-71516d1b8477",
+      "de": "leiter-in-finanzen-controlling-pantr-gmbh-gumligen-bern-71516d1b8477",
+      "fr": "responsable-finances-controlling-pantr-gmbh-gumligen-71516d1b8477"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "url|https://pantr.ch/jobs/finanzbuchhalter-in-136": {
+    "canonicalSlug": "contabile-finanziario-pantr-gmbh-zurich-cfd0a7b808cb",
+    "slugByLocale": {
+      "it": "contabile-finanziario-pantr-gmbh-zurich-cfd0a7b808cb",
+      "en": "financial-accountant-pantr-gmbh-zurich-cfd0a7b808cb",
+      "de": "finanzbuchhalter-in-pantr-gmbh-zurich-cfd0a7b808cb",
+      "fr": "comptable-financier-pantr-gmbh-zurich-cfd0a7b808cb"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/financial-accountant-138": {
+    "canonicalSlug": "financial-contabile-pantr-gmbh-zurich-fa865fd8b331",
+    "slugByLocale": {
+      "it": "financial-contabile-pantr-gmbh-zurich-fa865fd8b331",
+      "en": "financial-accountants-pantr-gmbh-zurich-fa865fd8b331",
+      "de": "financial-accountant-pantr-gmbh-zurich-fa865fd8b331",
+      "fr": "comptable-financier-pantr-gmbh-zurich-fa865fd8b331"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/generalist-in-finanzen-143": {
+    "canonicalSlug": "generalista-a-finanza-pantr-gmbh-ruti-zurich-8a66d4156bf6",
+    "slugByLocale": {
+      "it": "generalista-a-finanza-pantr-gmbh-ruti-zurich-8a66d4156bf6",
+      "en": "generalist-finance-pantr-gmbh-ruti-zurich-8a66d4156bf6",
+      "de": "generalist-in-finanzen-pantr-gmbh-ruti-zurich-8a66d4156bf6",
+      "fr": "generaliste-finances-pantr-gmbh-ruti-zurich-8a66d4156bf6"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/steuerberater-159": {
+    "canonicalSlug": "consulenti-fiscali-pantr-gmbh-zurich-ba1b6fb7d144",
+    "slugByLocale": {
+      "it": "consulenti-fiscali-pantr-gmbh-zurich-ba1b6fb7d144",
+      "en": "tax-consultants-pantr-gmbh-zurich-ba1b6fb7d144",
+      "de": "steuerberater-pantr-gmbh-zurich-ba1b6fb7d144",
+      "fr": "conseillers-fiscaux-pantr-gmbh-zurich-ba1b6fb7d144"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/dipl-wirtschaftspruefer-in-als-mandatsleiter-in-165": {
+    "canonicalSlug": "revisore-contabile-diplomato-a-in-qualita-di-responsabile-del-mandato-pantr-gmbh-bern-bern-a6cd462ca484",
+    "slugByLocale": {
+      "it": "revisore-contabile-diplomato-a-in-qualita-di-responsabile-del-mandato-pantr-gmbh-bern-bern-a6cd462ca484",
+      "en": "certified-public-accountant-as-head-of-mandate-pantr-gmbh-bern-bern-a6cd462ca484",
+      "de": "dipl-wirtschaftsprufer-in-als-mandatsleiter-in-pantr-gmbh-bern-bern-a6cd462ca484",
+      "fr": "expert-comptable-diplome-e-en-tant-que-responsable-de-mandat-pantr-gmbh-bern-bern-a6cd462ca484"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "url|https://pantr.ch/jobs/treuhaender-in-mit-eidg-fachausweis-oder-in-ausbildung-182": {
+    "canonicalSlug": "fiduciario-a-con-attestato-professionale-federale-o-in-formazione-pantr-gmbh-dudingen-bern-da4578af7f16",
+    "slugByLocale": {
+      "it": "fiduciario-a-con-attestato-professionale-federale-o-in-formazione-pantr-gmbh-dudingen-bern-da4578af7f16",
+      "en": "trustee-with-a-federal-diploma-of-higher-education-or-in-training-pantr-gmbh-dudingen-bern-da4578af7f16",
+      "de": "treuhander-in-mit-eidg-fachausweis-oder-in-ausbildung-pantr-gmbh-dudingen-bern-da4578af7f16",
+      "fr": "fiduciaire-avec-brevet-federal-ou-en-formation-pantr-gmbh-dudingen-bern-da4578af7f16"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "FR"
+  },
+  "url|https://pantr.ch/jobs/senior-business-controller-196": {
+    "canonicalSlug": "controller-aziendale-senior-pantr-gmbh-oberkirch-dbf01c94d0ef",
+    "slugByLocale": {
+      "it": "controller-aziendale-senior-pantr-gmbh-oberkirch-dbf01c94d0ef",
+      "de": "senior-business-controller-pantr-gmbh-oberkirch-luzern-dbf01c94d0ef",
+      "fr": "controleur-principal-des-entreprises-pantr-gmbh-oberkirch-luzern-dbf01c94d0ef"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "url|https://pantr.ch/jobs/leiter-in-steuerteam-212": {
+    "canonicalSlug": "responsabile-steuerteam-pantr-gmbh-basel",
+    "slugByLocale": {
+      "it": "responsabile-steuerteam-pantr-gmbh-basel",
+      "en": "head-of-tax-team-pantr-gmbh-basel-09f427342f61",
+      "de": "leiter-in-steuerteam-pantr-gmbh-basel-09f427342f61",
+      "fr": "responsable-de-l-equipe-de-pilotage-pantr-gmbh-basel-09f427342f61"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BS"
+  },
+  "url|https://pantr.ch/jobs/senior-assistant-wirtschaftspruefung-206": {
+    "canonicalSlug": "audit-aggiunto-senior-pantr-gmbh-st-gallen-7008056e5554",
+    "slugByLocale": {
+      "it": "audit-aggiunto-senior-pantr-gmbh-st-gallen-7008056e5554",
+      "de": "senior-assistant-wirtschaftsprufung-pantr-gmbh-st-gallen-7008056e5554",
+      "fr": "assistant-principal-pantr-gmbh-st-gallen-7008056e5554"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SG"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-in-finanzen-255": {
+    "canonicalSlug": "addetto-a-alle-finanze-pantr-gmbh-wallisellen-d2bdedff3e3c",
+    "slugByLocale": {
+      "it": "addetto-a-alle-finanze-pantr-gmbh-wallisellen-d2bdedff3e3c",
+      "en": "finance-clerk-pantr-gmbh-wallisellen-d2bdedff3e3c",
+      "de": "sachbearbeiter-in-finanzen-pantr-gmbh-wallisellen-d2bdedff3e3c",
+      "fr": "collaborateur-trice-administratif-ve-en-finances-pantr-gmbh-wallisellen-d2bdedff3e3c"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/fachmann-fachfrau-steuern-319": {
+    "canonicalSlug": "imposte-per-esperti-esperti-pantr-gmbh-biel-bern-3afd34c599f9",
+    "slugByLocale": {
+      "it": "imposte-per-esperti-esperti-pantr-gmbh-biel-bern-3afd34c599f9",
+      "en": "expert-expert-taxation-pantr-gmbh-biel-bern-3afd34c599f9",
+      "de": "fachmann-fachfrau-steuern-pantr-gmbh-biel-bern-3afd34c599f9",
+      "fr": "fiscalite-des-experts-pantr-gmbh-biel-bern-3afd34c599f9"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "url|https://pantr.ch/jobs/mandatsleiter-in-treuhand-343": {
+    "canonicalSlug": "responsabile-di-mandati-fiduciari-pantr-gmbh-stein-aargau-4c06733032fa",
+    "slugByLocale": {
+      "it": "responsabile-di-mandati-fiduciari-pantr-gmbh-stein-aargau-4c06733032fa",
+      "en": "fiduciary-mandate-manager-pantr-gmbh-stein-aargau-4c06733032fa",
+      "de": "mandatsleiter-in-treuhand-pantr-gmbh-stein-aargau-4c06733032fa",
+      "fr": "responsable-de-mandats-fiduciaires-pantr-gmbh-stein-aargau-4c06733032fa"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "AG"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-in-treuhand-378": {
+    "canonicalSlug": "referente-fiduciario-pantr-gmbh-riedholz-solothurn-b9ee48790605",
+    "slugByLocale": {
+      "it": "referente-fiduciario-pantr-gmbh-riedholz-solothurn-b9ee48790605",
+      "en": "clerk-trustee-pantr-gmbh-riedholz-solothurn-b9ee48790605",
+      "de": "sachbearbeiter-in-treuhand-pantr-gmbh-riedholz-solothurn-b9ee48790605",
+      "fr": "responsable-fiduciaire-pantr-gmbh-riedholz-solothurn-b9ee48790605"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SO"
+  },
+  "url|https://pantr.ch/jobs/treuhaender-in-mit-mandatsverantwortung-395": {
+    "canonicalSlug": "fiduciario-a-con-responsabilita-di-mandato-pantr-gmbh-cham-58b013234423",
+    "slugByLocale": {
+      "it": "fiduciario-a-con-responsabilita-di-mandato-pantr-gmbh-cham-58b013234423",
+      "en": "fiduciary-with-mandate-responsibility-pantr-gmbh-cham-58b013234423",
+      "de": "treuhander-in-mit-mandatsverantwortung-pantr-gmbh-cham-58b013234423",
+      "fr": "fiduciaire-avec-responsabilite-de-mandats-pantr-gmbh-cham-58b013234423"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZG"
+  },
+  "url|https://pantr.ch/jobs/treuhand-sachbearbeiter-in-finanzen-buchhaltung-417": {
+    "canonicalSlug": "addetto-a-fiduciario-a-finanze-contabilita-pantr-gmbh-basel-basel-stadt-d81958f1a07d",
+    "slugByLocale": {
+      "it": "addetto-a-fiduciario-a-finanze-contabilita-pantr-gmbh-basel-basel-stadt-d81958f1a07d",
+      "en": "trust-administrator-finance-accounting-pantr-gmbh-basel-basel-stadt-d81958f1a07d",
+      "de": "treuhand-sachbearbeiter-in-finanzen-buchhaltung-pantr-gmbh-basel-basel-stadt-d81958f1a07d",
+      "fr": "gestionnaire-fiduciaire-finances-comptabilite-pantr-gmbh-basel-basel-stadt-d81958f1a07d"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BS"
+  },
+  "url|https://pantr.ch/jobs/leiter-in-buchhaltung-459": {
+    "canonicalSlug": "responsabile-della-contabilita-pantr-gmbh-benken-sankt-gallen-32a534e0707f",
+    "slugByLocale": {
+      "it": "responsabile-della-contabilita-pantr-gmbh-benken-sankt-gallen-32a534e0707f",
+      "en": "head-of-accounting-pantr-gmbh-benken-sankt-gallen-32a534e0707f",
+      "de": "leiter-in-buchhaltung-pantr-gmbh-benken-sankt-gallen-32a534e0707f",
+      "fr": "responsable-de-la-comptabilite-pantr-gmbh-benken-sankt-gallen-32a534e0707f"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SG"
+  },
+  "url|https://pantr.ch/jobs/sachbearbeiter-in-treuhand-491": {
+    "canonicalSlug": "impiegato-a-fiduciario-a-pantr-gmbh-uster-zurich-fdbaea5d4d69",
+    "slugByLocale": {
+      "it": "impiegato-a-fiduciario-a-pantr-gmbh-uster-zurich-fdbaea5d4d69",
+      "en": "fiduciary-services-administrator-pantr-gmbh-uster-zurich-fdbaea5d4d69",
+      "de": "sachbearbeiter-in-treuhand-pantr-gmbh-uster-zurich-fdbaea5d4d69",
+      "fr": "gestionnaire-fiduciaire-pantr-gmbh-uster-zurich-fdbaea5d4d69"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://pantr.ch/jobs/verantwortliche-r-finanzen-personal-513": {
+    "canonicalSlug": "finanza-responsabile-personale-pantr-gmbh-birr-aargau-1d2e3c345e31",
+    "slugByLocale": {
+      "it": "finanza-responsabile-personale-pantr-gmbh-birr-aargau-1d2e3c345e31",
+      "en": "responsible-finance-personnel-pantr-gmbh-birr-aargau-1d2e3c345e31",
+      "de": "verantwortliche-r-finanzen-personal-pantr-gmbh-birr-aargau-1d2e3c345e31",
+      "fr": "finances-et-personnel-responsables-pantr-gmbh-birr-aargau-1d2e3c345e31"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "AG"
+  },
+  "url|https://pantr.ch/jobs/head-of-operational-controlling-531": {
+    "canonicalSlug": "responsabile-operational-controlling-pantr-gmbh-haag-906504049508",
+    "slugByLocale": {
+      "it": "responsabile-operational-controlling-pantr-gmbh-haag-906504049508",
+      "de": "head-of-operational-controlling-pantr-gmbh-haag-sankt-gallen-906504049508",
+      "fr": "responsable-operational-controlling-pantr-gmbh-haag-906504049508"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SG"
+  },
+  "id|tertianum.ch|1467801833": {
+    "canonicalSlug": "collaboratore-trice-hauswirtschaft-tertianum-schwerzenbach",
+    "slugByLocale": {
+      "it": "collaboratore-trice-hauswirtschaft-tertianum-schwerzenbach",
+      "en": "housekeeping-staff-member-tertianum-schwerzenbach",
+      "de": "mitarbeiter-in-hauswirtschaft-tertianum-schwerzenbach",
+      "fr": "employe-e-d-economie-domestique-tertianum-schwerzenbach"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|tertianum.ch|1467710633": {
+    "canonicalSlug": "infermiere-a-specializzato-a-tertianum-bern",
+    "slugByLocale": {
+      "it": "infermiere-a-specializzato-a-tertianum-bern",
+      "en": "nursing-assistant-tertianum-bern",
+      "de": "pflegefachfrau-mann-tertianum-bern",
+      "fr": "infirmier-infirmiere-tertianum-bern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|tertianum.ch|1467786233": {
+    "canonicalSlug": "operatore-operatrice-socio-sanitario-a-afc-con-funzione-aggiuntiva-di-formatore-formatrice-professionale-per-il-settore",
+    "slugByLocale": {
+      "it": "operatore-operatrice-socio-sanitario-a-afc-con-funzione-aggiuntiva-di-formatore-formatrice-professionale-per-il-settore",
+      "en": "healthcare-specialist-federal-vet-diploma-with-an-additional-role-as-a-vocational-trainer-for-sheltered-housing",
+      "de": "fachfrau-mann-gesundheit-efz-mit-zusatzfunktion-als-berufsbildner-in-fur-den-geschutzten",
+      "fr": "specialiste-de-la-sante-cfc-avec-fonction-supplementaire-de-formateur-formatrice-professionnel-professionnelle-pour-le"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "TG"
+  },
+  "id|tertianum.ch|1467695933": {
+    "canonicalSlug": "apprendistato-posto-di-apprendistato-per-assistente-di-cura-e-assistenza-sanitaria-tertianum-emmenbrucke",
+    "slugByLocale": {
+      "it": "apprendistato-posto-di-apprendistato-per-assistente-di-cura-e-assistenza-sanitaria-tertianum-emmenbrucke",
+      "en": "apprenticeship-as-a-healthcare-specialist-tertianum-emmenbrucke",
+      "de": "lehre-lehrstelle-fachfrau-fachmann-gesundheit-tertianum-emmenbrucke",
+      "fr": "apprentissage-place-d-apprentissage-d-assistant-e-en-soins-de-sante-communautaire-tertianum-emmenbrucke"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|tertianum.ch|1467167033": {
+    "canonicalSlug": "impiegata-impiegato-amministrazione-60-80-tertianum-dotzigen",
+    "slugByLocale": {
+      "it": "impiegata-impiegato-amministrazione-60-80-tertianum-dotzigen",
+      "en": "administrative-staff-member-60-80-tertianum-dotzigen",
+      "de": "mitarbeiterin-mitarbeiter-administration-60-80-tertianum-dotzigen",
+      "fr": "collaboratrice-collaborateur-administratif-60-80-tertianum-dotzigen"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|tertianum.ch|1467796433": {
+    "canonicalSlug": "responsabile-dell-amministrazione-del-personale-80-100-tertianum-dubendorf",
+    "slugByLocale": {
+      "it": "responsabile-dell-amministrazione-del-personale-80-100-tertianum-dubendorf",
+      "en": "hr-administration-specialist-80-100-tertianum-dubendorf",
+      "de": "fachverantwortliche-fachverantwortlicher-personaladministration-80-100-tertianum-dubendorf",
+      "fr": "responsable-de-l-administration-du-personnel-80-100-tertianum-dubendorf"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|tertianum.ch|1466617133": {
+    "canonicalSlug": "responsabile-del-team-e-specialista-rai-tertianum-bern",
+    "slugByLocale": {
+      "it": "responsabile-del-team-e-specialista-rai-tertianum-bern",
+      "en": "team-lead-and-rai-specialist-tertianum-bern",
+      "de": "teamleitung-und-fachspezialistin-fachspezialist-rai-tertianum-bern",
+      "fr": "responsable-d-equipe-et-specialiste-rai-tertianum-bern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|tertianum.ch|1153869501": {
+    "canonicalSlug": "infermiere-a-diplomato-a-all-80-tertianum-st",
+    "slugByLocale": {
+      "it": "infermiere-a-diplomato-a-all-80-tertianum-st",
+      "en": "registered-nurse-at-80-tertianum-st",
+      "de": "infirmier-ere-diplome-e-a-80-tertianum-st"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|tertianum.ch|1149207701": {
+    "canonicalSlug": "infermiere-a-diplomato-a-all-80-tertianum-st-a5a9b4",
+    "slugByLocale": {
+      "it": "infermiere-a-diplomato-a-all-80-tertianum-st-a5a9b4",
+      "en": "registered-nurse-at-80-tertianum-st-a5a9b4",
+      "de": "diplomierte-pflegefachkraft-80-tertianum-st",
+      "fr": "infirmier-ere-diplome-e-a-80-tertianum-st-06bkxl"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|mobiliar.ch|1458281974": {
+    "canonicalSlug": "personale-di-supporto-alle-vendite-m-f-d-agenzia-generale-dell-alto-vallese-die-mobiliar-brig",
+    "slugByLocale": {
+      "it": "personale-di-supporto-alle-vendite-m-f-d-agenzia-generale-dell-alto-vallese-die-mobiliar-brig",
+      "en": "employee-sales-support-m-f-d-general-agency-oberwallis-die-mobiliar-brig",
+      "de": "mitarbeiter-verkaufssupport-w-m-d-generalagentur-oberwallis-mobiliar-ch",
+      "fr": "soutien-aux-ventes-des-employes-h-f-d-agence-generale-oberwallis-die-mobiliar-brig"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "VS"
+  },
+  "id|mobiliar.ch|1165785355": {
+    "canonicalSlug": "addetto-a-al-servizio-clienti-m-f-d-die-mobiliar-basel",
+    "slugByLocale": {
+      "it": "addetto-a-al-servizio-clienti-m-f-d-die-mobiliar-basel",
+      "en": "customer-service-m-f-d-die-mobiliar-basel",
+      "de": "mitarbeiter-kundendienst-w-m-d-mobiliar-ch",
+      "fr": "service-client-h-f-d-die-mobiliar-basel"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BS"
+  },
+  "id|mobiliar.ch|1165782855": {
+    "canonicalSlug": "addetto-sinistri-m-f-d-agenzia-generale-di-balsthal-die-mobiliar-balsthal",
+    "slugByLocale": {
+      "it": "addetto-sinistri-m-f-d-agenzia-generale-di-balsthal-die-mobiliar-balsthal",
+      "en": "claims-employee-m-f-d-general-agency-balsthal-die-mobiliar-balsthal",
+      "de": "schadenmitarbeiter-w-m-d-generalagentur-balsthal-mobiliar-ch",
+      "fr": "employe-des-reclamations-h-f-d-agence-generale-balsthal-die-mobiliar-balsthal"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SO"
+  },
+  "id|mobiliar.ch|1165600255": {
+    "canonicalSlug": "it-architekt-finanzen-e-assetmanagement-m-w-d-die-mobiliar-bern",
+    "slugByLocale": {
+      "it": "it-architekt-finanzen-e-assetmanagement-m-w-d-die-mobiliar-bern",
+      "en": "it-architect-finance-and-asset-management-m-f-d-die-mobiliar-bern",
+      "de": "it-architekt-finanzen-und-assetmanagement-w-m-d-mobiliar-ch",
+      "fr": "architecte-informatique-finance-et-gestion-d-actifs-h-f-d-die-mobiliar-bern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|mobiliar.ch|1458444774": {
+    "canonicalSlug": "addetto-a-alle-richieste-di-indennita-per-pensioni-aziendali-bilingue-tedesco-francese-m-f-d-die-mobiliar-nyon",
+    "slugByLocale": {
+      "it": "addetto-a-alle-richieste-di-indennita-per-pensioni-aziendali-bilingue-tedesco-francese-m-f-d-die-mobiliar-nyon",
+      "en": "personnel-occupational-pension-services-bilingual-de-fr-m-f-d-die-mobiliar-nyon",
+      "de": "sachbearbeiter-leistungen-berufliche-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch",
+      "fr": "personnel-des-services-de-retraite-professionnelle-bilingue-de-fr-h-f-d-die-mobiliar-nyon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "VD"
+  },
+  "id|mobiliar.ch|1458463174": {
+    "canonicalSlug": "ispettore-sinistri-o-giurista-m-f-d-die-mobiliar-winterthur",
+    "slugByLocale": {
+      "it": "ispettore-sinistri-o-giurista-m-f-d-die-mobiliar-winterthur",
+      "en": "claims-inspector-or-lawyer-m-f-d-die-mobiliar-winterthur",
+      "de": "schadeninspektor-oder-jurist-w-m-d-mobiliar-ch",
+      "fr": "inspecteur-des-sinistres-ou-juriste-h-f-d-die-mobiliar-winterthur"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|mobiliar.ch|1458425674": {
+    "canonicalSlug": "specialista-in-pensioni-private-bilingue-tedesco-francese-m-f-d-die-mobiliar-nyon",
+    "slugByLocale": {
+      "it": "specialista-in-pensioni-private-bilingue-tedesco-francese-m-f-d-die-mobiliar-nyon",
+      "en": "specialist-private-provision-bilingual-de-fr-m-f-d-die-mobiliar-nyon",
+      "de": "fachspezialist-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch",
+      "fr": "specialiste-fourniture-privee-bilingue-de-fr-h-f-d-die-mobiliar-nyon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "VD"
+  },
+  "id|mobiliar.ch|1458286374": {
+    "canonicalSlug": "multinational-insurance-coordinatore-w-m-d-die-mobiliar-zurich",
+    "slugByLocale": {
+      "it": "multinational-insurance-coordinatore-w-m-d-die-mobiliar-zurich",
+      "de": "multinational-insurance-coordinator-w-m-d-mobiliar-ch",
+      "fr": "multinational-insurance-coordinateur-w-m-d-die-mobiliar-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|mobiliar.ch|1458276274": {
+    "canonicalSlug": "assistenza-professionale-professionale-per-la-cura-dei-bambini-die-mobiliar-bern",
+    "slugByLocale": {
+      "it": "assistenza-professionale-professionale-per-la-cura-dei-bambini-die-mobiliar-bern",
+      "en": "assisting-professional-professional-child-care-die-mobiliar-bern",
+      "de": "aushilfe-fachfrau-fachmann-betreuung-kind-mobiliar-ch",
+      "fr": "aide-aux-services-de-garde-d-enfants-professionnels-die-mobiliar-bern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|mobiliar.ch|1165802555": {
+    "canonicalSlug": "addetto-ai-sinistri-m-f-d-agenzia-generale-horgen-die-mobiliar-horgen",
+    "slugByLocale": {
+      "it": "addetto-ai-sinistri-m-f-d-agenzia-generale-horgen-die-mobiliar-horgen",
+      "en": "claims-employee-m-f-d-general-agency-horgen-die-mobiliar-horgen",
+      "de": "schadenmitarbeiter-w-m-d-generalagentur-horgen-mobiliar-ch",
+      "fr": "employe-des-reclamations-h-f-d-agence-generale-horgen-die-mobiliar-horgen"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|mobiliar.ch|1165807755": {
+    "canonicalSlug": "assistenza-assistenza-di-emergenza-m-f-d-die-mobiliar-bern",
+    "slugByLocale": {
+      "it": "assistenza-assistenza-di-emergenza-m-f-d-die-mobiliar-bern",
+      "en": "consultant-assistance-emergency-assistance-m-f-d-die-mobiliar-bern",
+      "de": "berater-assistance-soforthilfe-w-m-d-mobiliar-ch",
+      "fr": "assistance-conseil-aide-d-urgence-h-f-d-die-mobiliar-bern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|mobiliar.ch|1165734055": {
+    "canonicalSlug": "impiegato-a-amministrativo-a-per-i-pagamenti-e-gli-incassi-interni-esterni-m-f-d-die-mobiliar-bern",
+    "slugByLocale": {
+      "it": "impiegato-a-amministrativo-a-per-i-pagamenti-e-gli-incassi-interni-esterni-m-f-d-die-mobiliar-bern",
+      "en": "payment-transactions-clerk-incoming-outgoing-collections-m-f-d-die-mobiliar-bern",
+      "de": "sachbearbeiter-zahlungsverkehr-in-exkasso-w-m-d-mobiliar-ch",
+      "fr": "gestionnaire-des-operations-de-paiement-encaissements-decaissements-h-f-d-die-mobiliar-bern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|mobiliar.ch|1458353574": {
+    "canonicalSlug": "architetto-it-m-f-d-die-mobiliar-bern",
+    "slugByLocale": {
+      "it": "architetto-it-m-f-d-die-mobiliar-bern",
+      "en": "it-architect-m-f-d-die-mobiliar-bern",
+      "de": "it-architekt-w-m-d-mobiliar-ch",
+      "fr": "architecte-informatique-h-f-d-die-mobiliar-bern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|mobiliar.ch|1165730955": {
+    "canonicalSlug": "collaboratore-sinistri-alle-persone-m-f-d-agenzia-generale-basilea-die-mobiliar-basel",
+    "slugByLocale": {
+      "it": "collaboratore-sinistri-alle-persone-m-f-d-agenzia-generale-basilea-die-mobiliar-basel",
+      "en": "employees-personal-injury-m-f-d-general-agency-basel-die-mobiliar-basel",
+      "de": "mitarbeiter-personenschaden-w-m-d-generalagentur-basel-mobiliar-ch",
+      "fr": "employes-dommages-corporels-h-f-d-agence-generale-bale-die-mobiliar-basel"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BS"
+  },
+  "id|mobiliar.ch|1165732355": {
+    "canonicalSlug": "addetto-a-al-supporto-alle-vendite-m-f-d-agenzia-generale-balsthal-die-mobiliar-balsthal",
+    "slugByLocale": {
+      "it": "addetto-a-al-supporto-alle-vendite-m-f-d-agenzia-generale-balsthal-die-mobiliar-balsthal",
+      "en": "sales-support-employee-m-f-d-general-agency-balsthal-die-mobiliar-balsthal",
+      "de": "mitarbeiter-in-verkaufssupport-w-m-d-generalagentur-balsthal-mobiliar-ch",
+      "fr": "collaborateur-trice-au-support-des-ventes-h-f-d-agence-generale-de-balsthal-die-mobiliar-balsthal"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SO"
+  },
+  "id|mobiliar.ch|1165721955": {
+    "canonicalSlug": "collaboratore-trice-support-m-w-d-agenzia-generale-zug-die-mobiliar-zug",
+    "slugByLocale": {
+      "it": "collaboratore-trice-support-m-w-d-agenzia-generale-zug-die-mobiliar-zug",
+      "en": "staff-support-m-f-d-general-agency-zug-die-mobiliar-zug",
+      "de": "mitarbeiter-support-w-m-d-generalagentur-zug-mobiliar-ch",
+      "fr": "personnel-soutien-h-f-d-agence-generale-zug-die-mobiliar-zug"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZG"
+  },
+  "id|mobiliar.ch|1458330574": {
+    "canonicalSlug": "collaboratore-sinistri-esteri-f-m-d-mobiliar-ch",
+    "slugByLocale": {
+      "it": "collaboratore-sinistri-esteri-f-m-d-mobiliar-ch",
+      "en": "foreign-left-collaborator-m-f-d-die-mobiliar-xpertcenter-ag",
+      "de": "foreign-left-mitarbeiter-m-w-d-die-mobiliar-xpertcenter-ag",
+      "fr": "collaborateur-de-gauche-etranger-h-f-d-die-mobiliar-xpertcenter-ag"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "VD"
+  },
+  "id|mobiliar.ch|1165722455": {
+    "canonicalSlug": "danni-stranieri-del-personale-m-f-d-die-mobiliar-xpertcenter-ag",
+    "slugByLocale": {
+      "it": "danni-stranieri-del-personale-m-f-d-die-mobiliar-xpertcenter-ag",
+      "en": "personnel-foreign-damage-m-f-d-die-mobiliar-xpertcenter-ag",
+      "de": "sachbearbeiter-auslandschaden-w-m-d-mobiliar-ch",
+      "fr": "personnel-endommage-a-l-etranger-h-f-d-die-mobiliar-xpertcenter-ag"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|mobiliar.ch|1165678455": {
+    "canonicalSlug": "addetto-a-ai-sinistri-m-f-d-agenzia-generale-seetal-rontal-die-mobiliar-ebikon",
+    "slugByLocale": {
+      "it": "addetto-a-ai-sinistri-m-f-d-agenzia-generale-seetal-rontal-die-mobiliar-ebikon",
+      "en": "employee-damage-m-f-d-general-agency-seetal-rontal-die-mobiliar-ebikon",
+      "de": "mitarbeiter-schaden-w-m-d-generalagentur-seetal-rontal-mobiliar-ch",
+      "fr": "dommages-aux-employes-h-f-d-agence-generale-seetal-rontal-die-mobiliar-ebikon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|mobiliar.ch|1165663955": {
+    "canonicalSlug": "specialista-sinistri-m-f-d-agenzia-generale-baden-die-mobiliar-baden",
+    "slugByLocale": {
+      "it": "specialista-sinistri-m-f-d-agenzia-generale-baden-die-mobiliar-baden",
+      "en": "damage-specialist-m-f-d-general-agency-baden-die-mobiliar-baden",
+      "de": "schadenspezialist-w-m-d-generalagentur-baden-mobiliar-ch",
+      "fr": "specialiste-des-dommages-h-f-d-agence-generale-baden-die-mobiliar-baden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "AG"
+  },
+  "id|mobiliar.ch|1165678355": {
+    "canonicalSlug": "addetto-a-ai-sinistri-m-f-d-agenzia-generale-seetal-rontal-die-mobiliar-hochdorf",
+    "slugByLocale": {
+      "it": "addetto-a-ai-sinistri-m-f-d-agenzia-generale-seetal-rontal-die-mobiliar-hochdorf",
+      "en": "employee-damage-m-f-d-general-agency-seetal-rontal-die-mobiliar-hochdorf",
+      "de": "mitarbeiter-schaden-w-m-d-generalagentur-seetal-rontal-mobiliar-ch",
+      "fr": "dommages-aux-employes-h-f-d-agence-generale-seetal-rontal-die-mobiliar-hochdorf"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "id|mobiliar.ch|1458457574": {
+    "canonicalSlug": "specialista-in-ipoteche-e-previdenza-m-f-d-winterthur-die-mobiliar-winterthur",
+    "slugByLocale": {
+      "it": "specialista-in-ipoteche-e-previdenza-m-f-d-winterthur-die-mobiliar-winterthur",
+      "en": "mortgage-and-retirement-planning-specialist-m-f-d-winterthur-die-mobiliar-winterthur",
+      "de": "fachspezialist-hypotheken-und-vorsorge-w-m-d-winterthur-mobiliar-ch",
+      "fr": "specialiste-des-hypotheques-et-de-la-prevoyance-h-f-d-winterthur-die-mobiliar-winterthur"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|mobiliar.ch|1458444074": {
+    "canonicalSlug": "consulente-assicurativo-e-previdenziale-m-f-d-agenzia-generale-aarau-die-mobiliar-aarau",
+    "slugByLocale": {
+      "it": "consulente-assicurativo-e-previdenziale-m-f-d-agenzia-generale-aarau-die-mobiliar-aarau",
+      "en": "insurance-and-pension-advisor-m-f-d-general-agency-aarau-die-mobiliar-aarau",
+      "de": "versicherungs-und-vorsorgeberater-w-m-d-generalagentur-aarau-mobiliar-ch",
+      "fr": "conseiller-en-assurance-et-pension-h-f-d-agence-generale-aarau-die-mobiliar-aarau"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "AG"
+  },
+  "id|mobiliar.ch|1458458474": {
+    "canonicalSlug": "responsabile-sinistri-m-f-d-agenzia-generale-freiamt-die-mobiliar-wohlen",
+    "slugByLocale": {
+      "it": "responsabile-sinistri-m-f-d-agenzia-generale-freiamt-die-mobiliar-wohlen",
+      "en": "head-of-claims-m-f-d-general-agency-freiamt-die-mobiliar-wohlen",
+      "de": "leiter-schaden-w-m-d-generalagentur-freiamt-mobiliar-ch",
+      "fr": "responsable-sinistres-h-f-d-agence-generale-freiamt-die-mobiliar-wohlen"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "TI"
+  },
+  "id|mobiliar.ch|1458434274": {
+    "canonicalSlug": "team-leader-amministrazione-tecnica-pension-fund-mobiliar-m-f-d-die-mobiliar-bern",
+    "slugByLocale": {
+      "it": "team-leader-amministrazione-tecnica-pension-fund-mobiliar-m-f-d-die-mobiliar-bern",
+      "en": "team-leader-technical-administration-pension-fund-mobiliar-m-f-d-die-mobiliar-bern",
+      "de": "teamleiter-technische-verwaltung-pensionskasse-mobiliar-w-m-d-mobiliar-ch",
+      "fr": "chef-d-equipe-administration-technique-caisse-de-retraite-mobiliar-h-f-d-die-mobiliar-bern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|mobiliar.ch|1165693055": {
+    "canonicalSlug": "specialista-in-previdenza-e-ipoteche-m-f-d-agenzia-generale-di-bienne-die-mobiliar-biel",
+    "slugByLocale": {
+      "it": "specialista-in-previdenza-e-ipoteche-m-f-d-agenzia-generale-di-bienne-die-mobiliar-biel",
+      "en": "provident-and-mortgage-specialist-m-f-d-general-agency-of-bienne-die-mobiliar-biel",
+      "de": "provident-und-hypothek-spezialist-m-w-d-generalagentur-von-bienne-die-mobiliar-biel",
+      "fr": "specialiste-prevoyance-et-hypotheques-f-h-d-agence-generale-de-bienne-mobiliar-ch"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|mobiliar.ch|1165618555": {
+    "canonicalSlug": "hypothekar-e-vorsorgespezialist-m-w-d-agenzia-generale-biel-die-mobiliar-biel",
+    "slugByLocale": {
+      "it": "hypothekar-e-vorsorgespezialist-m-w-d-agenzia-generale-biel-die-mobiliar-biel",
+      "en": "mortgage-and-pension-specialist-m-f-d-general-agency-biel-die-mobiliar-biel",
+      "de": "hypothekar-und-vorsorgespezialist-w-m-d-generalagentur-biel-mobiliar-ch",
+      "fr": "specialiste-en-hypotheques-et-pensions-h-f-d-agence-generale-bienne-die-mobiliar-biel"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|mobiliar.ch|1458437574": {
+    "canonicalSlug": "specialista-in-gestione-contrattuale-per-la-previdenza-pensionistica-privata-bilingue-tedesco-francese-m-f-d-die",
+    "slugByLocale": {
+      "it": "specialista-in-gestione-contrattuale-per-la-previdenza-pensionistica-privata-bilingue-tedesco-francese-m-f-d-die",
+      "en": "specialist-contract-management-private-provision-bilingual-de-fr-m-f-d-die-mobiliar-nyon",
+      "de": "fachspezialist-vertragsmanagement-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch",
+      "fr": "specialiste-en-gestion-des-contrats-disposition-privee-bilingue-de-fr-h-f-d-die-mobiliar-nyon"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "VD"
+  },
+  "id|mobiliar.ch|1458404974": {
+    "canonicalSlug": "specialista-del-rapporto-m-f-d-die-mobiliar-xpertcenter-ag",
+    "slugByLocale": {
+      "it": "specialista-del-rapporto-m-f-d-die-mobiliar-xpertcenter-ag",
+      "en": "recourse-specialist-m-f-d-die-mobiliar-xpertcenter-ag",
+      "de": "regressspezialist-w-m-d-mobiliar-ch",
+      "fr": "specialiste-des-recours-h-f-d-die-mobiliar-xpertcenter-ag"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|mobiliar.ch|1458382974": {
+    "canonicalSlug": "addetto-a-al-supporto-vendite-m-f-d-agenzia-generale-meilen-die-mobiliar-meilen",
+    "slugByLocale": {
+      "it": "addetto-a-al-supporto-vendite-m-f-d-agenzia-generale-meilen-die-mobiliar-meilen",
+      "en": "employee-sales-support-m-f-d-general-agency-miles-die-mobiliar-meilen",
+      "de": "mitarbeiter-verkaufssupport-w-m-d-generalagentur-meilen-mobiliar-ch",
+      "fr": "soutien-aux-ventes-des-employes-h-f-d-agence-generale-miles-die-mobiliar-meilen"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|mobiliar.ch|1458355774": {
+    "canonicalSlug": "responsabile-vendite-m-f-d-agenzia-generale-alto-vallese-die-mobiliar-brig",
+    "slugByLocale": {
+      "it": "responsabile-vendite-m-f-d-agenzia-generale-alto-vallese-die-mobiliar-brig",
+      "en": "sales-manager-m-f-d-general-agency-upper-valais-die-mobiliar-brig",
+      "de": "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch",
+      "fr": "responsable-des-ventes-h-f-d-agence-generale-du-haut-valais-die-mobiliar-brig"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "VS"
+  },
+  "id|mobiliar.ch|1458353474": {
+    "canonicalSlug": "gestione-legale-dei-casi-m-f-d-die-mobiliar-bern",
+    "slugByLocale": {
+      "it": "gestione-legale-dei-casi-m-f-d-die-mobiliar-bern",
+      "de": "jurist-legal-case-management-w-m-d-mobiliar-ch",
+      "fr": "gestion-des-dossiers-juridiques-h-f-d-die-mobiliar-bern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|mobiliar.ch|1458355574": {
+    "canonicalSlug": "versicherungs-e-vorsorgeberater-m-w-d-agenzia-generale-glattal-zurich-nord-die-mobiliar-zurich",
+    "slugByLocale": {
+      "it": "versicherungs-e-vorsorgeberater-m-w-d-agenzia-generale-glattal-zurich-nord-die-mobiliar-zurich",
+      "en": "insurance-and-pension-advisor-m-f-d-general-agency-glattal-zurich-nord-die-mobiliar-zurich",
+      "de": "versicherungs-und-vorsorgeberater-w-m-d-generalagentur-glattal-zurich-nord-mobiliar-ch",
+      "fr": "conseiller-en-assurance-et-pension-h-f-d-agence-generale-glattal-zurich-nord-die-mobiliar-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|mobiliar.ch|1164035055": {
+    "canonicalSlug": "collaboratore-del-supporto-alle-vendite-con-cuore-m-f-die-mobiliar-weinfelden",
+    "slugByLocale": {
+      "it": "collaboratore-del-supporto-alle-vendite-con-cuore-m-f-die-mobiliar-weinfelden",
+      "en": "sales-support-staff-with-heart-m-f-die-mobiliar-weinfelden",
+      "de": "verkaufssupportmitarbeiter-mit-herz-w-m-mobiliar-ch",
+      "fr": "support-commercial-avec-coeur-h-f-die-mobiliar-weinfelden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "TG"
+  },
+  "id|mobiliar.ch|1458393974": {
+    "canonicalSlug": "specialista-centro-di-servizio-broker-m-f-d-die-mobiliar-zurich",
+    "slugByLocale": {
+      "it": "specialista-centro-di-servizio-broker-m-f-d-die-mobiliar-zurich",
+      "en": "specialist-broker-service-center-m-f-d-die-mobiliar-zurich",
+      "de": "fachspezialist-makler-service-center-w-m-d-mobiliar-ch",
+      "fr": "centre-de-services-de-courtiers-specialises-h-f-d-die-mobiliar-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|mobiliar.ch|1458320674": {
+    "canonicalSlug": "addetto-ai-sinistri-m-f-agenzia-generale-lachen-die-mobiliar-lachen",
+    "slugByLocale": {
+      "it": "addetto-ai-sinistri-m-f-agenzia-generale-lachen-die-mobiliar-lachen",
+      "en": "claims-employee-m-f-general-agency-laughter-die-mobiliar-lachen",
+      "de": "schadenmitarbeiter-w-m-generalagentur-lachen-mobiliar-ch",
+      "fr": "employe-des-reclamations-h-f-agence-generale-fille-die-mobiliar-lachen"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "SZ"
+  },
+  "id|mobiliar.ch|1458379974": {
+    "canonicalSlug": "referente-per-broker-m-f-d-agenzia-generale-di-basilea-die-mobiliar-basel",
+    "slugByLocale": {
+      "it": "referente-per-broker-m-f-d-agenzia-generale-di-basilea-die-mobiliar-basel",
+      "de": "maklerbetreuer-w-m-d-generalagentur-basel-mobiliar-ch"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BS"
+  },
+  "id|mobiliar.ch|1458328574": {
+    "canonicalSlug": "giurista-avvocato-specializzato-in-diritto-della-responsabilita-civile-e-delle-assicurazioni-m-f-d-die-mobiliar-bern",
+    "slugByLocale": {
+      "it": "giurista-avvocato-specializzato-in-diritto-della-responsabilita-civile-e-delle-assicurazioni-m-f-d-die-mobiliar-bern",
+      "en": "lawyer-lawyer-liability-and-insurance-law-m-f-d-die-mobiliar-bern",
+      "de": "jurist-rechtsanwalt-haftpflicht-und-versicherungsrecht-w-m-d-mobiliar-ch",
+      "fr": "avocat-droit-de-la-responsabilite-juridique-et-de-l-assurance-h-f-d-die-mobiliar-bern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|mobiliar.ch|1458345274": {
+    "canonicalSlug": "proprietario-epico-m-f-d-die-mobiliar-bern",
+    "slugByLocale": {
+      "it": "proprietario-epico-m-f-d-die-mobiliar-bern",
+      "en": "epic-owner-m-f-d-die-mobiliar-bern",
+      "de": "epic-owner-w-m-d-mobiliar-ch",
+      "fr": "proprietaire-epic-h-f-d-die-mobiliar-bern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BE"
+  },
+  "id|mobiliar.ch|1165581255": {
+    "canonicalSlug": "responsabile-finanziario-m-f-con-il-cuore-agenzia-generale-mittelthurgau-die-mobiliar-weinfelden",
+    "slugByLocale": {
+      "it": "responsabile-finanziario-m-f-con-il-cuore-agenzia-generale-mittelthurgau-die-mobiliar-weinfelden",
+      "en": "financially-responsible-m-f-with-heart-general-agency-mittelthurgau-die-mobiliar-weinfelden",
+      "de": "finanzverantwortlicher-m-w-mit-herz-generalagentur-mittelthurgau-mobiliar-ch",
+      "fr": "responsable-financier-h-f-avec-c-ur-agence-generale-mittelthurgau-die-mobiliar-weinfelden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "TG"
+  },
+  "url|https://www.sta.jobs/stellen/schreiner-in-sursee-temporaer-121096": {
+    "canonicalSlug": "falegname-per-montaggio-e-manutenzione-sta-personal-ag-sursee-luzern",
+    "slugByLocale": {
+      "de": "schreiner-in-fur-montage-und-instandhaltung-sta-personal-ag-sursee",
+      "it": "falegname-per-montaggio-e-manutenzione-sta-personal-ag-sursee-luzern",
+      "en": "carpenter-for-assembly-and-maintenance-sta-personal-ag-sursee-luzern",
+      "fr": "menuisier-ere-pour-montage-et-maintenance-sta-personal-ag-sursee-luzern"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "LU"
+  },
+  "url|https://www.sta.jobs/stellen/schreiner-in-hilfsarbeiter-in-zofingen-tryhire-119915": {
+    "canonicalSlug": "falegname-lavoratore-trice-ausiliario-a-per-lavori-di-officina-sta-personal-ag-zofingen-aargau",
+    "slugByLocale": {
+      "de": "schreiner-in-hilfsarbeiter-in-fur-werkstattarbeiten-sta-personal-ag-zofingen",
+      "it": "falegname-lavoratore-trice-ausiliario-a-per-lavori-di-officina-sta-personal-ag-zofingen-aargau",
+      "en": "carpenter-laborer-for-workshop-work-sta-personal-ag-zofingen-aargau",
+      "fr": "menuisier-ere-ouvrier-ere-auxiliaire-pour-travaux-d-atelier-sta-personal-ag-zofingen-aargau"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "AG"
+  },
+  "id|grischapersonal.ch|b3db3e633a3c": {
+    "canonicalSlug": "construzione-alimentari-con-operazione-m-f-grischa-personal-ag-zurich",
+    "slugByLocale": {
+      "it": "construzione-alimentari-con-operazione-m-f-grischa-personal-ag-zurich",
+      "en": "food-constructor-with-operation-m-f-grischa-personal-ag-zurich",
+      "de": "gerustbauhelfer-mit-berufserfahrung-m-w-zurich-grischapersonal-ch",
+      "fr": "constructeur-alimentaire-avec-operation-h-f-grischa-personal-ag-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|grischapersonal.ch|a49cb87c8254": {
+    "canonicalSlug": "settore-dell-involucro-edile-tetti-piani-tetti-a-falda-idraulici-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "settore-dell-involucro-edile-tetti-piani-tetti-a-falda-idraulici-grischa-personal-ag-graubunden",
+      "en": "building-envelope-trade-roofers-flat-roofs-pitched-roofs-plumbers-grischa-personal-ag-graubunden",
+      "de": "gebaudehullengewerbe-dachdecker-flachdach-steildach-spengler-grischa-personal-ag-graubunden",
+      "fr": "metiers-du-batiment-couvreurs-toits-plats-toits-en-pente-plombiers-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|dfeef8f594f1": {
+    "canonicalSlug": "processazione-dei-meatti-m-f-grischa-personal-ag-region-chur",
+    "slugByLocale": {
+      "it": "processazione-dei-meatti-m-f-grischa-personal-ag-region-chur",
+      "en": "operating-meat-processing-m-f-grischa-personal-ag-region-chur",
+      "de": "betriebsmitarbeiter-fleischverarbeitung-m-w-region-chur-grischapersonal-ch",
+      "fr": "traitement-de-la-viande-operationnelle-h-f-grischa-personal-ag-region-chur"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|2e2ef90e9506": {
+    "canonicalSlug": "sistemi-di-produzione-elettrica-m-f-d-grischa-personal-ag-basel",
+    "slugByLocale": {
+      "it": "sistemi-di-produzione-elettrica-m-f-d-grischa-personal-ag-basel",
+      "en": "operating-electrical-production-systems-m-f-d-grischa-personal-ag-basel",
+      "de": "betriebselektriker-produktionsanlagen-m-w-d-grischa-personal-ag-basel",
+      "fr": "systemes-de-production-electrique-de-fonctionnement-h-f-d-grischa-personal-ag-basel"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "BS"
+  },
+  "id|grischapersonal.ch|bcacbaccad00": {
+    "canonicalSlug": "installateur-efz-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "installateur-efz-m-f-d-grischa-personal-ag-graubunden",
+      "en": "heating-installateur-efz-m-f-d-grischa-personal-ag-graubunden",
+      "de": "heizungsinstallateur-efz-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "installateur-de-chauffage-efz-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|e1b24c878123": {
+    "canonicalSlug": "costruzione-di-costruzione-m-f-d-grischa-personal-ag-zurich",
+    "slugByLocale": {
+      "it": "costruzione-di-costruzione-m-f-d-grischa-personal-ag-zurich",
+      "en": "construction-building-m-f-d-grischa-personal-ag-zurich",
+      "de": "baufuhrer-gerustbau-m-w-d-grischa-personal-ag-zurich",
+      "fr": "construction-construction-h-f-d-grischa-personal-ag-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|grischapersonal.ch|0a1b3b10e76b": {
+    "canonicalSlug": "controllo-metale-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "controllo-metale-m-f-d-grischa-personal-ag-graubunden",
+      "en": "metal-control-m-f-d-grischa-personal-ag-graubunden",
+      "de": "metallbaumonteur-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "controle-metal-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|21d79ad5ccda": {
+    "canonicalSlug": "isoleur-m-w-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "isoleur-m-w-d-grischa-personal-ag-graubunden",
+      "en": "isoleur-m-w-d-grischa-personal-ag-graubunden",
+      "de": "isoleur-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "isoleur-m-w-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|c17af59addb5": {
+    "canonicalSlug": "caposquadra-tecnico-di-costruzioni-in-legno-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "caposquadra-tecnico-di-costruzioni-in-legno-m-f-d-grischa-personal-ag-graubunden",
+      "en": "timber-construction-foreman-technician-m-f-d-grischa-personal-ag-graubunden",
+      "de": "holzbau-polier-techniker-m-w-d-grischa-personal-ag-graubunden",
+      "fr": "contremaitre-technicien-en-construction-bois-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|bc5132ca89a7": {
+    "canonicalSlug": "lavoratori-di-construzione-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "lavoratori-di-construzione-m-f-d-grischa-personal-ag-graubunden",
+      "en": "construction-workers-m-f-d-grischa-personal-ag-graubunden",
+      "de": "bauarbeiter-lawinenverbauungen-m-w-d-grischa-personal-ag-graubunden",
+      "fr": "travailleurs-de-construction-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|97928a1b821f": {
+    "canonicalSlug": "montatore-di-ponteggi-efz-m-f-d-grischa-personal-ag-zurich",
+    "slugByLocale": {
+      "it": "montatore-di-ponteggi-efz-m-f-d-grischa-personal-ag-zurich",
+      "en": "scaffolder-scaffold-erector-efz-m-f-d-grischa-personal-ag-zurich",
+      "de": "gerustbauer-gerustmonteur-efz-m-w-d-zurich-grischapersonal-ch",
+      "fr": "monteur-d-echafaudages-efz-h-f-d-grischa-personal-ag-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|grischapersonal.ch|5cd9d69cb14a": {
+    "canonicalSlug": "installatore-sanitario-efz-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "installatore-sanitario-efz-m-f-d-grischa-personal-ag-graubunden",
+      "en": "sanitary-stallateur-efz-m-f-d-grischa-personal-ag-graubunden",
+      "de": "sanitarinstallateur-efz-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "stallateur-sanitaire-efz-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|34e311e0657c": {
+    "canonicalSlug": "macellaio-efz-m-f-d-grischa-personal-ag-region-chur",
+    "slugByLocale": {
+      "it": "macellaio-efz-m-f-d-grischa-personal-ag-region-chur",
+      "en": "butcher-efz-m-f-d-grischa-personal-ag-region-chur",
+      "de": "metzger-efz-m-w-d-region-chur-grischapersonal-ch",
+      "fr": "boucher-efz-h-f-d-grischa-personal-ag-region-chur"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|019125e7f174": {
+    "canonicalSlug": "montatore-di-ponteggi-con-certificato-federale-di-competenza-efz-e-patente-di-guida-per-autocarri-m-f-d-grischa-personal",
+    "slugByLocale": {
+      "it": "montatore-di-ponteggi-con-certificato-federale-di-competenza-efz-e-patente-di-guida-per-autocarri-m-f-d-grischa-personal",
+      "en": "food-construction-efz-with-hgv-licence-m-f-d-grischa-personal-ag-zurich",
+      "de": "gerustbauer-efz-mit-lkw-fuhrerschein-m-w-d-zurich-grischapersonal-ch",
+      "fr": "efz-de-construction-alimentaire-avec-licence-hgv-h-f-d-grischa-personal-ag-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|grischapersonal.ch|ee39a05cf019": {
+    "canonicalSlug": "polier-road-buffer-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "polier-road-buffer-m-f-d-grischa-personal-ag-graubunden",
+      "en": "polier-strassenbau-tiefbau-m-w-d-grischa-personal-ag-graubunden",
+      "de": "polier-strassenbau-tiefbau-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "polier-buffer-routier-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|1e7165c66c1a": {
+    "canonicalSlug": "guida-per-la-costruzione-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "guida-per-la-costruzione-m-f-d-grischa-personal-ag-graubunden",
+      "en": "construction-machine-guide-m-f-d-grischa-personal-ag-graubunden",
+      "de": "baumaschinenfuhrer-m-w-d-grischa-personal-ag-graubunden",
+      "fr": "guide-de-la-machine-de-construction-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|ba1896af07b7": {
+    "canonicalSlug": "strassenbauer-cfc-m-w-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "strassenbauer-cfc-m-w-d-grischa-personal-ag-graubunden",
+      "en": "road-building-efz-m-f-d-grischa-personal-ag-graubunden",
+      "de": "strassenbauer-efz-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "construction-routiere-efz-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|b54030455bbb": {
+    "canonicalSlug": "caposquadra-carpentiere-efz-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "caposquadra-carpentiere-efz-m-f-d-grischa-personal-ag-graubunden",
+      "en": "processing-room-man-efz-m-f-d-grischa-personal-ag-graubunden",
+      "de": "vorarbeiter-zimmermann-efz-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "chambre-de-traitement-man-efz-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|0ac7c2b89d28": {
+    "canonicalSlug": "dachdecker-cfc-m-w-d-grischa-personal-ag-graubunden-thurgau-zurich",
+    "slugByLocale": {
+      "it": "dachdecker-cfc-m-w-d-grischa-personal-ag-graubunden-thurgau-zurich",
+      "en": "dachdecker-efz-m-w-d-grischa-personal-ag-graubunden-thurgau-zurich",
+      "de": "dachdecker-efz-m-w-d-graubunden-thurgau-zurich-grischapersonal-ch",
+      "fr": "dachdecker-efz-m-w-d-grischa-personal-ag-graubunden-thurgau-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|9e7f96cbd38c": {
+    "canonicalSlug": "idraulico-edile-efz-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "idraulico-edile-efz-m-f-d-grischa-personal-ag-graubunden",
+      "en": "construction-plumber-efz-m-f-d-grischa-personal-ag-graubunden",
+      "de": "bauspengler-efz-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "plombier-en-construction-efz-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|0aee309cb88d": {
+    "canonicalSlug": "maurer-cfc-m-w-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "maurer-cfc-m-w-d-grischa-personal-ag-graubunden",
+      "en": "maurer-efz-m-w-d-grischa-personal-ag-graubunden",
+      "de": "maurer-efz-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "maurer-efz-m-w-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|42943d2bbf37": {
+    "canonicalSlug": "metallbauer-cfc-m-w-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "metallbauer-cfc-m-w-d-grischa-personal-ag-graubunden",
+      "en": "metal-building-efz-m-f-d-grischa-personal-ag-graubunden",
+      "de": "metallbauer-efz-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "etablissement-des-metaux-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|f17adb7c9740": {
+    "canonicalSlug": "sviluppo-del-gruppo-m-f-d-grischa-personal-ag-zurich",
+    "slugByLocale": {
+      "it": "sviluppo-del-gruppo-m-f-d-grischa-personal-ag-zurich",
+      "en": "group-development-m-f-d-grischa-personal-ag-zurich",
+      "de": "gruppenleiter-gerustbau-m-w-d-grischa-personal-ag-zurich",
+      "fr": "developpement-de-groupe-h-f-d-grischa-personal-ag-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|grischapersonal.ch|ce5a71eb054c": {
+    "canonicalSlug": "zimmermann-cfc-m-w-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "zimmermann-cfc-m-w-d-grischa-personal-ag-graubunden",
+      "en": "zimmermann-efz-m-w-d-grischa-personal-ag-graubunden",
+      "de": "zimmermann-efz-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "zimmermann-efz-m-w-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|6909d4c416b9": {
+    "canonicalSlug": "gipser-cfc-m-w-d-grischa-personal-ag-7000-chur",
+    "slugByLocale": {
+      "it": "gipser-cfc-m-w-d-grischa-personal-ag-7000-chur",
+      "en": "gipser-efz-m-w-d-grischa-personal-ag-7000-chur",
+      "de": "gipser-efz-m-w-d-7000-chur-grischapersonal-ch",
+      "fr": "gipser-efz-m-w-d-grischa-personal-ag-7000-chur"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|49229573c0b4": {
+    "canonicalSlug": "maler-cfc-m-w-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "maler-cfc-m-w-d-grischa-personal-ag-graubunden",
+      "en": "painter-efz-m-f-d-grischa-personal-ag-graubunden",
+      "de": "maler-efz-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "peintre-efz-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|2a6b2ad6fada": {
+    "canonicalSlug": "flachdachisoleur-cfc-m-w-d-grischa-personal-ag-zurich-oder-graubunden",
+    "slugByLocale": {
+      "it": "flachdachisoleur-cfc-m-w-d-grischa-personal-ag-zurich-oder-graubunden",
+      "en": "flachdachisoleur-efz-m-w-d-grischa-personal-ag-zurich-oder-graubunden",
+      "de": "flachdachisoleur-efz-m-w-d-zurich-oder-graubunden-grischapersonal-ch",
+      "fr": "flachdachisoleur-efz-m-w-d-grischa-personal-ag-zurich-oder-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|grischapersonal.ch|adf9c2d321a4": {
+    "canonicalSlug": "light-efz-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "light-efz-m-f-d-grischa-personal-ag-graubunden",
+      "en": "schreiner-efz-m-w-d-grischa-personal-ag-graubunden",
+      "de": "schreiner-efz-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "efz-lumiere-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|e3367af786da": {
+    "canonicalSlug": "kranfuhrer-suva-kat-b-m-w-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "kranfuhrer-suva-kat-b-m-w-d-grischa-personal-ag-graubunden",
+      "en": "kranfuhrer-suva-kat-b-m-w-d-grischa-personal-ag-graubunden",
+      "de": "kranfuhrer-suva-kat-b-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "kansfer-vusa-kat-b-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|3bc35678b9c3": {
+    "canonicalSlug": "installatore-trice-elettrico-a-cfc-montageelektriker-cfc-m-w-d-grischa-personal-ag-7000-chur",
+    "slugByLocale": {
+      "it": "installatore-trice-elettrico-a-cfc-montageelektriker-cfc-m-w-d-grischa-personal-ag-7000-chur",
+      "en": "elektroinstallateur-efz-montageelektriker-efz-m-w-d-grischa-personal-ag-7000-chur",
+      "de": "elektroinstallateur-efz-montageelektriker-efz-m-w-d-7000-chur-grischapersonal-ch",
+      "fr": "elektroinstallateur-efz-montageelektriker-efz-m-w-d-grischa-personal-ag-7000-chur"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|74e180f1a9c7": {
+    "canonicalSlug": "zeichner-cfc-m-w-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "zeichner-cfc-m-w-d-grischa-personal-ag-graubunden",
+      "en": "signator-efz-m-f-d-grischa-personal-ag-graubunden",
+      "de": "zeichner-efz-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "signateur-efz-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|5da83c901c61": {
+    "canonicalSlug": "meccanica-di-operazione-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "meccanica-di-operazione-m-f-d-grischa-personal-ag-graubunden",
+      "en": "operating-mechanics-m-f-d-grischa-personal-ag-graubunden",
+      "de": "betriebsmechaniker-m-w-d-grischa-personal-ag-graubunden",
+      "fr": "mecanique-de-fonctionnement-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|2e4d80201b5a": {
+    "canonicalSlug": "electro-sicurezza-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "electro-sicurezza-m-f-d-grischa-personal-ag-graubunden",
+      "en": "electro-safety-authorities-m-f-d-grischa-personal-ag-graubunden",
+      "de": "elektro-sicherheitsberater-m-w-d-grischa-personal-ag-graubunden",
+      "fr": "autorites-de-securite-electro-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|84cad7e37d95": {
+    "canonicalSlug": "operatore-macchina-cnc-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "operatore-macchina-cnc-m-f-d-grischa-personal-ag-graubunden",
+      "en": "m-f-d-cnc-machine-operator-grischa-personal-ag-graubunden",
+      "de": "cnc-maschinenbediener-m-w-d-grischa-personal-ag-graubunden",
+      "fr": "operateur-de-machine-cnc-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|a4ee54123d00": {
+    "canonicalSlug": "elettricista-di-rete-efz-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "elettricista-di-rete-efz-m-f-d-grischa-personal-ag-graubunden",
+      "en": "network-electicle-m-f-d-grischa-personal-ag-graubunden",
+      "de": "netzelektiker-efz-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "electique-du-reseau-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|00a110864d90": {
+    "canonicalSlug": "stabilimento-e-apparateer-efz-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "stabilimento-e-apparateer-efz-m-f-d-grischa-personal-ag-graubunden",
+      "en": "establishment-and-apparateer-efz-m-f-d-grischa-personal-ag-graubunden",
+      "de": "anlagen-und-apparatebauer-efz-m-w-d-graubunden-grischapersonal-ch",
+      "fr": "etablissement-et-appareillage-efz-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|a5041a2622ca": {
+    "canonicalSlug": "construzione-deep-road-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "construzione-deep-road-m-f-d-grischa-personal-ag-graubunden",
+      "en": "deep-road-construction-m-f-d-grischa-personal-ag-graubunden",
+      "de": "baufuhrer-tief-strassenbau-m-w-d-grischa-personal-ag-graubunden",
+      "fr": "construction-de-poisson-road-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|grischapersonal.ch|c51cc0441fec": {
+    "canonicalSlug": "cad-drector-m-f-d-grischa-personal-ag-graubunden",
+    "slugByLocale": {
+      "it": "cad-drector-m-f-d-grischa-personal-ag-graubunden",
+      "de": "cad-zeichner-m-w-d-grischa-personal-ag-graubunden",
+      "fr": "cao-drecteur-h-f-d-grischa-personal-ag-graubunden"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GR"
+  },
+  "id|microsoft.com|1970393557048767": {
+    "canonicalSlug": "ricercatore-ingegnere-senior-ia-per-la-modellazione-e-la-simulazione-biomolecolare-microsoft-zurich",
+    "slugByLocale": {
+      "it": "ricercatore-ingegnere-senior-ia-per-la-modellazione-e-la-simulazione-biomolecolare-microsoft-zurich",
+      "en": "senior-researcher-engineer-ai-for-biomolecular-modelling-and-simulation-microsoft-zurich",
+      "de": "senior-wissenschaftler-in-bzw-ingenieur-in-ki-fur-biomolekulare-modellierung-und-simulation-microsoft-zurich",
+      "fr": "chercheur-ingenieur-senior-ia-pour-la-modelisation-et-la-simulation-biomoleculaires-microsoft-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "id|microsoft.com|1970393557115405": {
+    "canonicalSlug": "formatore-tecnico-informatico-microsoft-zurich",
+    "slugByLocale": {
+      "it": "formatore-tecnico-informatico-microsoft-zurich",
+      "en": "it-technical-trainer-microsoft-zurich",
+      "de": "technischer-it-trainer-microsoft-zurich",
+      "fr": "formateur-technique-informatique-microsoft-zurich"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://www.pageexecutive.com/job-detail/directeurice-administratifve-financiere/ref/jn-072026-7062316": {
+    "canonicalSlug": "direttore-amministrativo-finanziario-michael-page-vaud-30ad1932",
+    "slugByLocale": {
+      "it": "direttore-amministrativo-finanziario-michael-page-vaud-30ad1932",
+      "en": "director-administrative-financial-michael-page-vaud-30ad1932",
+      "de": "direktor-verwaltung-finanz-michael-page-vaud-30ad1932",
+      "fr": "directeur-ice-administratif-ve-financier-e-michael-page-vaud-switzerland-30ad1932"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "VD"
+  },
+  "url|https://www.pageexecutive.com/job-detail/food-beverage-director-luxury-alpine-resort/ref/jn-052026-7015573": {
+    "canonicalSlug": "food-beverage-director-luxury-alpine-resort-michael-page-valais-switzerland-8cb76800",
+    "slugByLocale": {
+      "en": "food-beverage-director-luxury-alpine-resort-michael-page-valais-switzerland-8cb76800"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "VS"
+  },
+  "url|https://www.pageexecutive.com/job-detail/directeur-ou-directrice-des-soins/ref/jn-032026-6980934": {
+    "canonicalSlug": "direttore-di-care-michael-page-geneva-switzerland-efd613c2",
+    "slugByLocale": {
+      "it": "direttore-di-care-michael-page-geneva-switzerland-efd613c2",
+      "en": "director-of-care-michael-page-geneva-switzerland-efd613c2",
+      "de": "direktor-von-care-michael-page-geneva-switzerland-efd613c2",
+      "fr": "directeur-ou-directrice-des-soins-michael-page-geneva-switzerland-efd613c2"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GE"
+  },
+  "url|https://www.pageexecutive.com/job-detail/directeurice-comptabilit%c3%a9-reporting-consolidation/ref/jn-052026-7014706": {
+    "canonicalSlug": "direttore-ice-contabilita-reporting-consolidamento-michael-page-geneve-geneva",
+    "slugByLocale": {
+      "it": "direttore-ice-contabilita-reporting-consolidamento-michael-page-geneve-geneva",
+      "en": "director-ice-accounting-reporting-consolidation-michael-page-geneve-geneva",
+      "de": "direktor-in-buchhaltung-berichterstattung-konsolidierung-michael-page-geneve-geneva",
+      "fr": "directeur-ice-comptabilite-reporting-amp-consolidation-michael-page-geneve-geneva-2bd3f6d8"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GE"
+  },
+  "url|https://www.pageexecutive.com/job-detail/senior-private-bankers-swiss-private-bank/ref/jn-082026-7087025": {
+    "canonicalSlug": "senior-private-banker-s-banca-privata-svizzera-michael-page-zurich-zurich",
+    "slugByLocale": {
+      "it": "senior-private-banker-s-banca-privata-svizzera-michael-page-zurich-zurich",
+      "en": "senior-private-banker-s-swiss-private-bank-michael-page-zurich-zurich-7bdf12fb",
+      "de": "senior-private-banker-s-schweizer-privatbank-michael-page-zurich-zurich",
+      "fr": "senior-private-banker-s-banque-privee-suisse-michael-page-zurich-zurich-7bdf12fb"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://www.pageexecutive.com/job-detail/finance-director-finance-business-partner/ref/jn-112026-7146093": {
+    "canonicalSlug": "finanza-direttore-finanza-business-partner-michael-page-zurich-switzerland-7f5deb21",
+    "slugByLocale": {
+      "it": "finanza-direttore-finanza-business-partner-michael-page-zurich-switzerland-7f5deb21",
+      "en": "finance-director-finance-business-partner-michael-page-zurich-switzerland-7f5deb21",
+      "de": "finanzen-direktor-finanzen-business-partner-michael-page-zurich-switzerland-7f5deb21"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://www.pageexecutive.com/job-detail/compliance-director/ref/jn-082026-7087874": {
+    "canonicalSlug": "compliance-direttore-michael-page-zurich-f60dc7e3",
+    "slugByLocale": {
+      "it": "compliance-direttore-michael-page-zurich-f60dc7e3",
+      "en": "compliance-director-michael-page-zurich-switzerland-f60dc7e3"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://www.pageexecutive.com/job-detail/managing-director/ref/jn-112026-7144871": {
+    "canonicalSlug": "managing-direttore-michael-page-pfaffikon-727de1ff",
+    "slugByLocale": {
+      "it": "managing-direttore-michael-page-pfaffikon-727de1ff",
+      "en": "managing-director-michael-page-pfaffikon-zurich-727de1ff",
+      "de": "managing-direktor-michael-page-zurich-switzerland-727de1ff",
+      "fr": "managing-directeur-michael-page-zurich-switzerland-727de1ff"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://www.pageexecutive.com/job-detail/head-private-banking-zurich/ref/jn-102026-7126910": {
+    "canonicalSlug": "responsabile-private-banking-zurich-michael-page-zurich-a4c0a57b",
+    "slugByLocale": {
+      "it": "responsabile-private-banking-zurich-michael-page-zurich-a4c0a57b",
+      "en": "head-of-private-banking-zurich-michael-page-zurich-switzerland-a4c0a57b",
+      "de": "leiter-private-banking-zurich-michael-page-zurich-a4c0a57b",
+      "fr": "responsable-private-banking-zurich-michael-page-zurich-a4c0a57b"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://www.pageexecutive.com/job-detail/head-group-financial-planning-analysis/ref/jn-112026-7156237": {
+    "canonicalSlug": "head-of-group-financial-planning-analysis-michael-page-zurich-switzerland-f09ea684",
+    "slugByLocale": {
+      "en": "head-of-group-financial-planning-analysis-michael-page-zurich-switzerland-f09ea684"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://www.pageexecutive.com/job-detail/medical-director/ref/jn-122026-7159735": {
+    "canonicalSlug": "medical-direttore-michael-page-geneva-switzerland-af7dee8c",
+    "slugByLocale": {
+      "it": "medical-direttore-michael-page-geneva-switzerland-af7dee8c",
+      "en": "medical-director-michael-page-geneva-switzerland-af7dee8c",
+      "de": "medical-direktor-michael-page-geneva-switzerland-af7dee8c",
+      "fr": "medical-directeur-michael-page-geneva-switzerland-af7dee8c"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GE"
+  },
+  "url|https://www.pageexecutive.com/job-detail/vp-strategic-ventures-ai/ref/jn-102026-7136619": {
+    "canonicalSlug": "vp-avvisi-strategici-ai-michael-page-zurich-21e4c1ad",
+    "slugByLocale": {
+      "it": "vp-avvisi-strategici-ai-michael-page-zurich-21e4c1ad",
+      "en": "vp-strategic-ventures-ai-michael-page-zurich-switzerland-21e4c1ad",
+      "de": "vp-strategisches-unternehmen-ki-michael-page-lucerne-switzerland-21e4c1ad",
+      "fr": "vp-strategies-et-ai-michael-page-lucerne-switzerland-21e4c1ad"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "ZH"
+  },
+  "url|https://www.pageexecutive.com/job-detail/head-private-banking-switzerland-benelux-markets/ref/jn-102026-7132672": {
+    "canonicalSlug": "head-of-private-banking-switzerland-benelux-markets-michael-page-geneve-geneva-2ebb975c",
+    "slugByLocale": {
+      "en": "head-of-private-banking-switzerland-benelux-markets-michael-page-geneve-geneva-2ebb975c"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "GE"
+  },
+  "id|mobiliar.ch|1165664055": {
+    "canonicalSlug": "gestore-specializzato-del-supporto-alle-vendite-m-f-d-agenzia-generale-di-lausanne-nord-vaudois-die-mobiliar-lausanne",
+    "slugByLocale": {
+      "it": "gestore-specializzato-del-supporto-alle-vendite-m-f-d-agenzia-generale-di-lausanne-nord-vaudois-die-mobiliar-lausanne",
+      "en": "specialized-sales-support-manager-m-f-d-lausanne-nord-vaudois-general-agency-die-mobiliar-lausanne",
+      "de": "specialized-sales-support-manager-m-w-d-lausanne-nord-vaudois-general-agency-die-mobiliar-lausanne",
+      "fr": "gestionnaire-specialise-du-support-vente-f-h-d-agence-generale-de-lausanne-nord-vaudois"
+    },
+    "createdAt": "2026-12-20",
+    "canton": "VD"
   }
 }

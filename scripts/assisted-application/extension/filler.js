@@ -2204,10 +2204,100 @@
     return `${doc.defaultView.location.pathname}|${collect(doc, channelType).map((entry) => `${entry.kind}:${normalize(entry.label)}`).join('|')}`;
   }
 
+
+  // ---- Portal accounts (SuccessFactors and every ATS that asks for one) ------
+  // The CAPTCHA of a registration is Valerie's; the password and the e-mail
+  // that follows (link or one-time code) are not: the queue keeps the account
+  // on the order's alias and the extension types what it is given.
+  const CODE_LABEL_RE = /\b(code|codice|otp|pin|token)\b|bestätigungs|verifizierungs|verifica|vérification|einmal(?:passwort|kennwort|code)/i;
+  const NOT_CODE_RE = /postal|postleitzahl|\bplz\b|\bzip\b|\bcap\b|country|land|vorwahl|prefix|prefisso|promo|coupon|captcha|telefon|phone|cellulare|mobile/i;
+  const ACCOUNT_SUBMIT_RE = /(create|register|sign ?up|sign ?in|log ?in|konto|registr|anmeld|einloggen|accedi|crea|continu|weiter|avanti|submit|senden|absenden|inscri|connexion|se connecter|créer)/i;
+  const CODE_SUBMIT_RE = /(verif|confirm|bestätig|bestatig|conferma|activ|aktivier|attiva|submit|senden|absenden|weiter|continu|avanti|invia|valid|ok)/i;
+  const RESEND_RE = /(resend|erneut|nochmals|neu senden|re-?invia|invia di nuovo|renvoy|cancel|abbrech|annulla|back|zurück|indietro)/i;
+  const CAPTCHA_SELECTOR = 'iframe[src*="recaptcha"], iframe[src*="hcaptcha"], iframe[src*="turnstile"], .g-recaptcha, .h-captcha, [data-sitekey], img[src*="captcha" i], img[alt*="captcha" i], input[name*="captcha" i], input[id*="captcha" i]';
+
+  function enterableInputs(doc) {
+    return [...doc.querySelectorAll('input, textarea')].filter((element) => {
+      const type = (element.getAttribute('type') || 'text').toLowerCase();
+      return !['hidden', 'submit', 'button', 'image', 'reset', 'checkbox', 'radio', 'file'].includes(type)
+        && !element.disabled && !element.readOnly && isShown(element);
+    });
+  }
+
+  const hintOf = (element) => `${labelOf(element) || ''} ${element.getAttribute('name') || ''} ${element.id || ''} ${element.getAttribute('aria-label') || ''} ${element.getAttribute('placeholder') || ''} ${element.getAttribute('autocomplete') || ''}`;
+
+  /** A one-time code asked on its own page (no e-mail, no password to create). */
+  function codeInputOf(doc) {
+    const inputs = enterableInputs(doc);
+    if (!inputs.length || inputs.length > 2) return null;
+    if (inputs.some((element) => (element.getAttribute('type') || '').toLowerCase() === 'email' || /e-?mail/i.test(hintOf(element)))) return null;
+    const field = inputs.find((element) => {
+      const hint = hintOf(element);
+      return (CODE_LABEL_RE.test(hint) || /one-time-code/i.test(element.getAttribute('autocomplete') || '')) && !NOT_CODE_RE.test(hint);
+    });
+    return field || null;
+  }
+
+  /**
+   * The page asks for an account: a registration (two password fields), a
+   * sign-in (one), or the one-time code that follows. An application form
+   * with a password inside it (it also uploads a file) is no account page.
+   * @returns {null|{kind:'create'|'sign_in'|'code', email:Element|null, passwords:Element[], code:Element|null, submit:Element|null, captcha:boolean}}
+   */
+  function accountPage(doc) {
+    if ([...doc.querySelectorAll('input[type="file"]')].some(isShown)) return null;
+    const code = codeInputOf(doc);
+    const submitOf = (scope, re) => {
+      const inScope = buttons(scope === doc ? doc : scope).filter((button) => re.test(button.text) && !RESEND_RE.test(button.text)
+        && !SOCIAL_RE.test(button.text) && button.element.tagName !== 'A');
+      const typed = inScope.find((button) => (button.element.getAttribute('type') || '').toLowerCase() === 'submit');
+      return (typed || inScope[0])?.element || null;
+    };
+    if (code) {
+      const scope = code.closest('form') || doc;
+      return { kind: 'code', email: null, passwords: [], code, submit: submitOf(scope, CODE_SUBMIT_RE), captcha: false };
+    }
+    const passwords = enterableInputs(doc).filter((element) => (element.getAttribute('type') || '').toLowerCase() === 'password');
+    if (!passwords.length || passwords.length > 3) return null;
+    const scope = passwords[0].closest('form') || doc;
+    const email = enterableInputs(scope).find((element) => (element.getAttribute('type') || '').toLowerCase() === 'email')
+      || enterableInputs(scope).find((element) => (element.getAttribute('type') || 'text').toLowerCase() !== 'password'
+        && /e-?mail|user ?name|benutzer|login|utente|identifiant/i.test(hintOf(element))) || null;
+    if (!email) return null;
+    return {
+      kind: passwords.length >= 2 ? 'create' : 'sign_in',
+      email, passwords, code: null,
+      submit: submitOf(scope, ACCOUNT_SUBMIT_RE),
+      captcha: [...scope.querySelectorAll(CAPTCHA_SELECTOR)].some(isShown) || [...doc.querySelectorAll(CAPTCHA_SELECTOR)].some(isShown),
+    };
+  }
+
+  /**
+   * Types the account's e-mail and password (and the repeat of it) where they
+   * are empty; the code field when `code` is given. Never presses anything.
+   * @returns {boolean} whether every field now holds its value
+   */
+  function fillAccountPage(page, credentials = {}, code = '') {
+    let complete = true;
+    const put = (element, value) => {
+      if (!element || !value) { complete = false; return; }
+      if (element.value !== value) setValue(element, value);
+      if (element.value !== value) complete = false;
+    };
+    if (page.kind === 'code') {
+      put(page.code, code);
+      return complete;
+    }
+    put(page.email, credentials.email);
+    for (const field of page.passwords) put(field, credentials.password);
+    return complete;
+  }
+
   root.CompilaCandidatura = {
     BIRTH_FIELD_RE, DATE_OF_BIRTH_RE, BIRTH_LOCATION_RE, NEXT_RE, SUBMIT_RE, CONFIRM_RE, REFUSED_RE, APPLY_RE, APPLY_LATER_RE, NOT_ADVANCE_RE, COOKIE_REJECT_RE, COOKIE_CUSTOMIZE_RE, COOKIE_MANAGE_CONSENT_RE, VERIFY_RE,
     config, normalize, textOf, labelOf, questionOf, collect, isEmpty, answerFor, bestOption,
     parseDate, formatForInput, phoneFor, fillEntry, fillPage, pageState, cookieRefusal,
     pageSignature, nextButton, finalButton, press, setValue, sleep,
+    accountPage, fillAccountPage,
   };
 })(globalThis);

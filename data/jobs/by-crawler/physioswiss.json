@@ -14328,7 +14328,7 @@
       "slugByLocale": {
         "it": "fisioterapista-diplomato-a-srk-40-70-physio-swiss-4144-arlesheim",
         "en": "certified-physiotherapist-srk-40-70-physio-swiss-4144-arlesheim",
-        "de": "dipl-physiotherapeut-in-srk-40-70-4144-arlesheim-physioswiss-ch",
+        "de": "dipl-physiotherapeut-in-srk-40-70-physio-swiss-arlesheim",
         "fr": "dipl-physiotherapeut-in-srk-40-70-physio-swiss-arlesheim"
       },
       "company": "Physio swiss",
@@ -14383,6 +14383,9 @@
         ],
         "en": [
           "dipl-physiotherapeut-in-srk-40-70-physio-swiss-arlesheim"
+        ],
+        "de": [
+          "dipl-physiotherapeut-in-srk-40-70-4144-arlesheim-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T19:11:56.353Z",
@@ -14410,7 +14413,7 @@
       "slugByLocale": {
         "it": "fisioterapista-60-80-physio-swiss-8610-uster",
         "en": "physiotherapist-60-80-physio-swiss-8610-uster",
-        "de": "physiotherapeut-in-60-80-8610-uster-physioswiss-ch",
+        "de": "physiotherapeut-in-60-80-physio-swiss-uster",
         "fr": "physiotherapeute-60-80-physio-swiss-8610-uster"
       },
       "company": "Physio swiss",
@@ -14468,6 +14471,9 @@
         ],
         "fr": [
           "physiotherapeut-in-60-80-physio-swiss-uster"
+        ],
+        "de": [
+          "physiotherapeut-in-60-80-8610-uster-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T19:11:56.352Z",
@@ -14495,7 +14501,7 @@
       "slugByLocale": {
         "it": "fisioterapista-sportiva-nel-60-100-physio-swiss-6006-luzern",
         "en": "sports-physiotherapist-60-100-physio-swiss-6006-luzern",
-        "de": "sportphysiotherapeut-in-60-100-6006-luzern-physioswiss-ch",
+        "de": "sportphysiotherapeut-in-60-100-physio-swiss-luzern",
         "fr": "physiotherapeute-du-sport-en-60-100-physio-swiss-6006-luzern"
       },
       "company": "Physio swiss",
@@ -14553,6 +14559,9 @@
         ],
         "fr": [
           "sportphysiotherapeut-in-60-100-physio-swiss-luzern"
+        ],
+        "de": [
+          "sportphysiotherapeut-in-60-100-6006-luzern-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T19:11:56.348Z",
@@ -14662,7 +14671,7 @@
       "slugByLocale": {
         "it": "fisioterapista-diplomato-a-30-50-physio-swiss-2558-aegerten",
         "en": "qualified-physiotherapist-30-50-physio-swiss-2558-aegerten",
-        "de": "dipl-physiotherapeut-in-30-50-2558-aegerten-physioswiss-ch",
+        "de": "dipl-physiotherapeut-in-30-50-physio-swiss-aegerten",
         "fr": "physiotherapeute-diplome-e-30-50-physio-swiss-2558-aegerten"
       },
       "company": "Physio swiss",
@@ -14720,6 +14729,9 @@
         ],
         "fr": [
           "dipl-physiotherapeut-in-30-50-physio-swiss-aegerten"
+        ],
+        "de": [
+          "dipl-physiotherapeut-in-30-50-2558-aegerten-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T19:11:56.347Z",
@@ -14836,7 +14848,7 @@
         "it": "fisioterapia-a-casa-80-100-cdi-physio-swiss-1304-cossonay",
         "en": "physiotherapy-at-home-80-100-cdi-physio-swiss-1304-cossonay",
         "de": "physiotherapie-zu-hause-80-100-cdi-physio-swiss-1304-cossonay",
-        "fr": "physiotherapeute-a-domicile-80-100-cdi-1304-cossonay-physioswiss-ch"
+        "fr": "physiotherapeute-a-domicile-80-100-cdi-physio-swiss-cossonay"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -14893,6 +14905,9 @@
         ],
         "de": [
           "physiotherapeute-a-domicile-80-100-cdi-1304-cossonay-physioswiss-ch"
+        ],
+        "fr": [
+          "physiotherapeute-a-domicile-80-100-cdi-1304-cossonay-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T19:11:56.345Z",
@@ -14921,7 +14936,7 @@
         "it": "fisioterapista-70-80-cdi-physio-swiss-1304-cossonay",
         "en": "physiotherapist-70-80-cdi-physio-swiss-1304-cossonay",
         "de": "physiotherapeut-70-80-cdi-physio-swiss-1304-cossonay",
-        "fr": "physiotherapeute-70-80-cdi-1304-cossonay-physioswiss-ch"
+        "fr": "physiotherapeute-70-80-cdi-physio-swiss-cossonay"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -14978,6 +14993,9 @@
         ],
         "de": [
           "physiotherapeute-70-80-cdi-1304-cossonay-physioswiss-ch"
+        ],
+        "fr": [
+          "physiotherapeute-70-80-cdi-1304-cossonay-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T19:11:56.344Z",
@@ -15005,7 +15023,7 @@
       "slugByLocale": {
         "it": "terapeuta-fisica-60-100-physio-swiss-8500-frauenfeld",
         "en": "physical-therapist-60-100-physio-swiss-8500-frauenfeld",
-        "de": "physiotherapeutin-physiotherapeut-60-100-8500-frauenfeld-physioswiss-ch",
+        "de": "physiotherapeutin-physiotherapeut-60-100-physio-swiss-frauenfeld",
         "fr": "physiotherapeute-60-100-physio-swiss-8500-frauenfeld"
       },
       "company": "Physio swiss",
@@ -15063,6 +15081,9 @@
         ],
         "fr": [
           "physiotherapeutin-physiotherapeut-60-100-physio-swiss-frauenfeld"
+        ],
+        "de": [
+          "physiotherapeutin-physiotherapeut-60-100-8500-frauenfeld-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T19:11:56.344Z",
@@ -15261,7 +15282,7 @@
       "slugByLocale": {
         "it": "fisioterapista-m-f-d-20-40-physio-swiss-3704-krattigen",
         "en": "physiotherapist-m-f-d-20-40-physio-swiss-3704-krattigen",
-        "de": "physiotherapeut-in-m-w-d-20-40-3704-krattigen-physioswiss-ch",
+        "de": "physiotherapeut-in-m-w-d-20-40-physio-swiss-krattigen",
         "fr": "physiotherapeute-h-f-d-20-40-physio-swiss-3704-krattigen"
       },
       "company": "Physio swiss",
@@ -15319,6 +15340,9 @@
         ],
         "fr": [
           "physiotherapeut-in-m-w-d-20-40-physio-swiss-krattigen"
+        ],
+        "de": [
+          "physiotherapeut-in-m-w-d-20-40-3704-krattigen-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T19:11:56.341Z",
@@ -15513,7 +15537,7 @@
       "slugByLocale": {
         "it": "fisioterapista-nel-40-100-a-schanis-sg-physio-swiss-8718-schanis",
         "en": "physiotherapist-40-100-in-schanis-sg-physio-swiss-8718-schanis",
-        "de": "physiotherapeut-in-40-100-in-schanis-sg-8718-schanis-physioswiss-ch",
+        "de": "physiotherapeut-in-40-100-in-schanis-sg-physio-swiss-schanis",
         "fr": "physiotherapeute-en-40-100-a-schanis-sg-physio-swiss-8718-schanis"
       },
       "company": "Physio swiss",
@@ -15571,6 +15595,9 @@
         ],
         "fr": [
           "physiotherapeut-in-40-100-in-schanis-sg-physio-swiss-schanis"
+        ],
+        "de": [
+          "physiotherapeut-in-40-100-in-schanis-sg-8718-schanis-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T19:11:56.338Z",
@@ -15857,7 +15884,7 @@
       "slugByLocale": {
         "it": "deputato-a-altdorf-physio-swiss-6460-altdorf",
         "en": "deputy-in-altdorf-physio-swiss-6460-altdorf",
-        "de": "stellvertretung-in-altdorf-6460-altdorf-physioswiss-ch",
+        "de": "stellvertretung-in-altdorf-physio-swiss-altdorf",
         "fr": "depute-a-altdorf-physio-swiss-6460-altdorf"
       },
       "company": "Physio swiss",
@@ -15914,6 +15941,9 @@
         ],
         "fr": [
           "stellvertretung-in-altdorf-physio-swiss-altdorf"
+        ],
+        "de": [
+          "stellvertretung-in-altdorf-6460-altdorf-physioswiss-ch"
         ]
       },
       "needsRetranslation": true,
@@ -15943,7 +15973,7 @@
       "slugByLocale": {
         "it": "fisioterapista-m-f-d-80-100-physio-swiss-3270-aarberg",
         "en": "physiotherapist-m-f-d-80-100-physio-swiss-3270-aarberg",
-        "de": "physiotherapeut-m-w-d-80-100-3270-aarberg-physioswiss-ch",
+        "de": "physiotherapeut-m-w-d-80-100-physio-swiss-aarberg",
         "fr": "physiotherapeute-h-f-d-80-100-physio-swiss-3270-aarberg"
       },
       "company": "Physio swiss",
@@ -16001,6 +16031,9 @@
         ],
         "fr": [
           "physiotherapeut-m-w-d-80-100-physio-swiss-aarberg"
+        ],
+        "de": [
+          "physiotherapeut-m-w-d-80-100-3270-aarberg-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T19:11:56.335Z",
@@ -16028,7 +16061,7 @@
       "slugByLocale": {
         "it": "fisioterapista-diplomato-m-f-d-physio-swiss-8840-einsiedeln",
         "en": "qualified-physiotherapist-m-f-d-physio-swiss-8840-einsiedeln",
-        "de": "dipl-physiotherapeut-m-w-d-8840-einsiedeln-physioswiss-ch",
+        "de": "dipl-physiotherapeut-m-w-d-physio-swiss-einsiedeln",
         "fr": "physiotherapeute-diplome-h-f-d-physio-swiss-8840-einsiedeln"
       },
       "company": "Physio swiss",
@@ -16086,6 +16119,9 @@
         ],
         "fr": [
           "dipl-physiotherapeut-m-w-d-physio-swiss-einsiedeln"
+        ],
+        "de": [
+          "dipl-physiotherapeut-m-w-d-8840-einsiedeln-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T19:11:56.334Z",
@@ -16612,7 +16648,7 @@
       "slugByLocale": {
         "it": "siate-il-fortunato-room-lucerne-physio-swiss-emmenbrucke",
         "en": "be-the-lucky-one-room-lucerne-physio-swiss-emmenbrucke",
-        "de": "sei-du-der-gluckspilz-raum-luzern-6020-emmenbrucke-physioswiss-ch",
+        "de": "sei-du-der-gluckspilz-raum-luzern-physio-swiss-emmenbrucke",
         "fr": "soyez-le-chanceux-chambre-lucerne-physio-swiss-emmenbrucke"
       },
       "company": "Physio swiss",
@@ -16661,6 +16697,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "sei-du-der-gluckspilz-raum-luzern-6020-emmenbrucke-physioswiss-ch"
+        ],
+        "de": [
           "sei-du-der-gluckspilz-raum-luzern-6020-emmenbrucke-physioswiss-ch"
         ]
       },
@@ -17431,7 +17470,7 @@
       "slugByLocale": {
         "it": "fisioterapista-physio-swiss-8500-frauenfeld",
         "en": "physiotherapist-physio-swiss-8500-frauenfeld",
-        "de": "physiotherapeut-in-8500-frauenfeld-physioswiss-ch",
+        "de": "physiotherapeut-in-physio-swiss-frauenfeld",
         "fr": "physiotherapeute-physio-swiss-8500-frauenfeld"
       },
       "company": "Physio swiss",
@@ -17489,6 +17528,9 @@
         ],
         "fr": [
           "physiotherapeut-in-physio-swiss-frauenfeld"
+        ],
+        "de": [
+          "physiotherapeut-in-8500-frauenfeld-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T19:11:56.318Z",
@@ -17516,7 +17558,7 @@
       "slugByLocale": {
         "it": "fisioterapista-diplomato-a-50-100-physio-swiss-5630-muri",
         "en": "qualified-physiotherapist-50-100-physio-swiss-5630-muri",
-        "de": "dipl-physiotherapeut-in-50-100-5630-muri-physioswiss-ch",
+        "de": "dipl-physiotherapeut-in-50-100-physio-swiss-muri",
         "fr": "physiotherapeute-diplome-e-50-100-physio-swiss-5630-muri"
       },
       "company": "Physio swiss",
@@ -17574,6 +17616,9 @@
         ],
         "fr": [
           "dipl-physiotherapeut-in-50-100-physio-swiss-muri"
+        ],
+        "de": [
+          "dipl-physiotherapeut-in-50-100-5630-muri-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T19:11:56.316Z",
@@ -17601,7 +17646,7 @@
       "slugByLocale": {
         "it": "fisioterapista-diplomato-a-60-80-physio-swiss-6014-luzern",
         "en": "qualified-physiotherapist-60-80-physio-swiss-6014-luzern",
-        "de": "dipl-physiotherapeut-in-60-80-6014-luzern-physioswiss-ch",
+        "de": "dipl-physiotherapeut-in-60-80-physio-swiss-luzern",
         "fr": "physiotherapeute-diplome-e-60-80-physio-swiss-6014-luzern"
       },
       "company": "Physio swiss",
@@ -17659,6 +17704,9 @@
         ],
         "fr": [
           "dipl-physiotherapeut-in-60-80-physio-swiss-luzern"
+        ],
+        "de": [
+          "dipl-physiotherapeut-in-60-80-6014-luzern-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T19:11:56.315Z",
@@ -17860,7 +17908,7 @@
       "slugByLocale": {
         "it": "fisioterapista-diplomato-40-100-physio-swiss-unteriberg",
         "en": "certified-physiotherapist-40-100-physio-swiss-unteriberg",
-        "de": "dipl-physiotherapeut-in-40-100-8842-unteriberg-physioswiss-ch",
+        "de": "dipl-physiotherapeut-in-40-100-physio-swiss-unteriberg",
         "fr": "physiotherapeute-diplome-40-100-physio-swiss-unteriberg"
       },
       "company": "Physio swiss",
@@ -17909,6 +17957,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "dipl-physiotherapeut-in-40-100-8842-unteriberg-physioswiss-ch"
+        ],
+        "de": [
           "dipl-physiotherapeut-in-40-100-8842-unteriberg-physioswiss-ch"
         ]
       },
@@ -18095,7 +18146,7 @@
       "slugByLocale": {
         "it": "fisioterapista-physio-swiss-8180-bulach",
         "en": "physiotherapist-physio-swiss-8180-bulach",
-        "de": "physiotherapeut-in-8180-bulach-physioswiss-ch",
+        "de": "physiotherapeut-in-physio-swiss-bulach",
         "fr": "physiotherapeute-physio-swiss-8180-bulach"
       },
       "company": "Physio swiss",
@@ -18153,6 +18204,9 @@
         ],
         "fr": [
           "physiotherapeut-in-physio-swiss-bulach"
+        ],
+        "de": [
+          "physiotherapeut-in-8180-bulach-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T19:11:56.309Z",
@@ -18599,7 +18653,7 @@
         "it": "fisioterapista-a-50-100-a-monthey-physio-swiss-1870-monthey",
         "en": "physiotherapist-at-50-100-in-monthey-physio-swiss-1870-monthey",
         "de": "physiotherapeut-bei-50-100-in-monthey-physio-swiss-1870-monthey",
-        "fr": "physiotherapeute-a-50-100-a-monthey-1870-monthey-physioswiss-ch"
+        "fr": "physiotherapeute-a-50-100-a-monthey-physio-swiss-monthey"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -18656,6 +18710,9 @@
         ],
         "de": [
           "physiotherapeute-a-50-100-a-monthey-1870-monthey-physioswiss-ch"
+        ],
+        "fr": [
+          "physiotherapeute-a-50-100-a-monthey-1870-monthey-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-16T21:12:30.660Z",
@@ -18683,7 +18740,7 @@
       "slugByLocale": {
         "it": "fisioterapista-40-50-zumikon-zh-assunzione-fissa-o-retribuzione-oraria-physio-swiss-8126-zumikon",
         "en": "physiotherapist-40-50-zumikon-zh-permanent-position-or-hourly-wage-physio-swiss-8126-zumikon",
-        "de": "physiotherapeut-in-40-50-zumikon-zh-festanstellung-oder-stundenlohn-8126-zumikon",
+        "de": "physiotherapeut-in-40-50-zumikon-zh-festanstellung-oder-stundenlohn-physio-swiss-zumikon",
         "fr": "physiotherapeute-40-50-zumikon-zh-poste-fixe-ou-remuneration-horaire-physio-swiss-8126-zumikon"
       },
       "company": "Physio swiss",
@@ -18742,6 +18799,9 @@
         ],
         "fr": [
           "physiotherapeut-in-40-50-zumikon-zh-festanstellung-oder-stundenlohn-physio-swiss-zumikon"
+        ],
+        "de": [
+          "physiotherapeut-in-40-50-zumikon-zh-festanstellung-oder-stundenlohn-8126-zumikon"
         ]
       },
       "needsRetranslation": true,
@@ -18855,7 +18915,7 @@
       "slugByLocale": {
         "it": "fisioterapista-diplomato-a-sup-srk-40-100-studio-8048-zh-physio-swiss-8048-zurich",
         "en": "qualified-physiotherapist-fh-srk-40-100-practice-8048-zh-physio-swiss-8048-zurich",
-        "de": "dipl-physiotherapeutin-fh-srk-40-100-praxis-8048-zh-8048-zurich-physioswiss-ch",
+        "de": "dipl-physiotherapeutin-fh-srk-40-100-praxis-8048-zh-physio-swiss-zurich",
         "fr": "physiotherapeute-diplome-e-hes-crs-40-100-cabinet-8048-zh-physio-swiss-8048-zurich"
       },
       "company": "Physio swiss",
@@ -18913,6 +18973,9 @@
         ],
         "fr": [
           "dipl-physiotherapeutin-fh-srk-40-100-praxis-8048-zh-physio-swiss-zurich"
+        ],
+        "de": [
+          "dipl-physiotherapeutin-fh-srk-40-100-praxis-8048-zh-8048-zurich-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-17T21:14:37.052Z",
@@ -19023,7 +19086,7 @@
       "slugByLocale": {
         "it": "fisioterapista-80-100-physio-swiss-4058-basel",
         "en": "physiotherapist-80-100-physio-swiss-4058-basel",
-        "de": "physiotherapeut-in-80-100-4058-basel-physioswiss-ch",
+        "de": "physiotherapeut-in-80-100-physio-swiss-basel",
         "fr": "physiotherapeute-80-100-physio-swiss-4058-basel"
       },
       "company": "Physio swiss",
@@ -19081,6 +19144,9 @@
         ],
         "fr": [
           "physiotherapeut-in-80-100-physio-swiss-basel"
+        ],
+        "de": [
+          "physiotherapeut-in-80-100-4058-basel-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-17T21:14:37.042Z",
@@ -19108,7 +19174,7 @@
       "slugByLocale": {
         "it": "fisioterapista-b-sc-40-100-physio-swiss-flums",
         "en": "physiotherapist-b-sc-40-100-physio-swiss-flums",
-        "de": "physiotherapeut-in-b-sc-40-100-8890-flums-physioswiss-ch",
+        "de": "physiotherapeut-in-b-sc-40-100-physio-swiss-flums",
         "fr": "kinesitherapeute-b-sc-40-100-physio-swiss-flums"
       },
       "company": "Physio swiss",
@@ -19157,6 +19223,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "physiotherapeut-in-b-sc-40-100-8890-flums-physioswiss-ch"
+        ],
+        "de": [
           "physiotherapeut-in-b-sc-40-100-8890-flums-physioswiss-ch"
         ]
       },
@@ -19273,7 +19342,7 @@
       "slugByLocale": {
         "it": "dipl-fisioterapista-80-physio-swiss-bern",
         "en": "dipl-physiotherapist-80-physio-swiss-bern",
-        "de": "dipl-physiotherapeutin-40-80-3011-bern-physioswiss-ch",
+        "de": "dipl-physiotherapeutin-40-80-physio-swiss-bern",
         "fr": "dipl-physiotherapeute-80-physio-swiss-bern"
       },
       "company": "Physio swiss",
@@ -19323,6 +19392,9 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-physiotherapeutin-40-80-3011-bern-physioswiss-ch"
+        ],
+        "de": [
+          "dipl-physiotherapeutin-40-80-3011-bern-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-10-29T14:41:46.568Z",
@@ -19350,7 +19422,7 @@
       "slugByLocale": {
         "it": "fisioterapista-60-90-in-studio-integrato-ad-arbon-tg-e-rorschach-sg-physio-swiss-9400-rorschach",
         "en": "physiotherapist-60-90-in-an-integrative-practice-in-arbon-thurgau-and-rorschach-st-gallen-physio-swiss-9400-rorschach",
-        "de": "physiotherapeut-in-60-90-in-integrativer-praxis-in-arbon-tg-und-rorschach-sg-9400",
+        "de": "physiotherapeut-in-60-90-in-integrativer-praxis-in-arbon-tg-und-rorschach-sg-physio-swiss-rorschach",
         "fr": "physiotherapeute-60-90-dans-un-cabinet-integratif-a-arbon-tg-et-rorschach-sg-physio-swiss-9400-rorschach"
       },
       "company": "Physio swiss",
@@ -19409,6 +19481,9 @@
         ],
         "fr": [
           "physiotherapeut-in-60-90-in-integrativer-praxis-in-arbon-tg-und-rorschach-sg-physio-swiss-rorschach"
+        ],
+        "de": [
+          "physiotherapeut-in-60-90-in-integrativer-praxis-in-arbon-tg-und-rorschach-sg-9400"
         ]
       },
       "firstSeenAt": "2026-12-18T23:22:10.172Z",
@@ -19436,7 +19511,7 @@
       "slugByLocale": {
         "it": "fisioterapista-al-50-con-riconoscimento-crs-physio-swiss-4123-allschwil",
         "en": "physiotherapist-working-50-of-the-time-with-src-recognition-physio-swiss-4123-allschwil",
-        "de": "physiotherapeut-in-fur-50-mit-srk-anerkennung-4123-allschwil-physioswiss-ch",
+        "de": "physiotherapeut-in-fur-50-mit-srk-anerkennung-physio-swiss-allschwil",
         "fr": "physiotherapeute-a-50-avec-reconnaissance-crs-physio-swiss-4123-allschwil"
       },
       "company": "Physio swiss",
@@ -19495,6 +19570,9 @@
         ],
         "fr": [
           "physiotherapeut-in-fur-50-mit-srk-anerkennung-physio-swiss-allschwil"
+        ],
+        "de": [
+          "physiotherapeut-in-fur-50-mit-srk-anerkennung-4123-allschwil-physioswiss-ch"
         ]
       },
       "needsRetranslation": true,
@@ -19523,7 +19601,7 @@
       "slugByLocale": {
         "it": "fisioterapista-diplomato-a-60-100-physio-swiss-9435-heerbrugg",
         "en": "qualified-physiotherapist-60-100-physio-swiss-9435-heerbrugg",
-        "de": "dipl-physiotherapeut-in-60-100-9435-heerbrugg-physioswiss-ch",
+        "de": "dipl-physiotherapeut-in-60-100-physio-swiss-heerbrugg",
         "fr": "kinesitherapeute-diplome-e-60-100-physio-swiss-9435-heerbrugg"
       },
       "company": "Physio swiss",
@@ -19581,6 +19659,9 @@
         ],
         "fr": [
           "dipl-physiotherapeut-in-60-100-physio-swiss-heerbrugg"
+        ],
+        "de": [
+          "dipl-physiotherapeut-in-60-100-9435-heerbrugg-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-18T23:22:10.169Z",
@@ -19608,7 +19689,7 @@
       "slugByLocale": {
         "it": "fisioterapista-sportivo-a-physio-swiss-physiozh-dubendorf-sowie-direkt-vor-ort-bei-sportteams-z",
         "en": "sports-physiotherapist-physio-swiss-physiozh-dubendorf-sowie-direkt-vor-ort-bei-sportteams-z",
-        "de": "sports-physiotherapeut-in-physiozh-dubendorf-sowie-direkt-vor-ort-bei-sportteams-z-b",
+        "de": "sports-physiotherapeut-in-physio-swiss-dubendorf",
         "fr": "kinesitherapeute-du-sport-physio-swiss-physiozh-dubendorf-sowie-direkt-vor-ort-bei-sportteams-z"
       },
       "company": "Physio swiss",
@@ -19665,6 +19746,9 @@
         ],
         "fr": [
           "sports-physiotherapeut-in-physio-swiss-dubendorf"
+        ],
+        "de": [
+          "sports-physiotherapeut-in-physiozh-dubendorf-sowie-direkt-vor-ort-bei-sportteams-z-b"
         ]
       },
       "firstSeenAt": "2026-12-18T23:22:10.168Z",
@@ -19774,7 +19858,7 @@
       "slugByLocale": {
         "it": "fisioterapista-diplomato-a-riconosciuto-a-dalla-crs-physio-swiss-6430-schwyz",
         "en": "qualified-physiotherapist-recognised-by-the-swiss-red-cross-physio-swiss-6430-schwyz",
-        "de": "dipl-physiotherapeut-in-srk-anerkannt-6430-schwyz-physioswiss-ch",
+        "de": "dipl-physiotherapeut-in-srk-anerkannt-physio-swiss-schwyz",
         "fr": "physiotherapeute-diplome-e-reconnu-e-par-la-crs-physio-swiss-6430-schwyz"
       },
       "company": "Physio swiss",
@@ -19832,6 +19916,9 @@
         ],
         "fr": [
           "dipl-physiotherapeut-in-srk-anerkannt-physio-swiss-schwyz"
+        ],
+        "de": [
+          "dipl-physiotherapeut-in-srk-anerkannt-6430-schwyz-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-18T23:22:10.163Z",

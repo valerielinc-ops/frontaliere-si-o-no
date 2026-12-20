@@ -3259,6 +3259,9 @@ describe('production spec runtime', () => {
         source.includes('if (!descriptionText) continue;')
           || /if\s*\(\s*!descriptionText\s*\)\s*\{[^{}]*\bcontinue;\s*\}/.test(source)
           || source.includes('if (descriptionText.split(/\\s+/).filter(Boolean).length < MIN_DESCRIPTION_WORDS) continue;')
+          // This source uses the shared 80-character/12-word body floor and
+          // throws a typed snapshot failure, which is stricter than skipping.
+          || source.includes('if (!isSufficientVacancyDescription(descriptionText))')
           || source.includes('meetsSourceBodyFloor(descriptionText)'),
         `${name}: description guard`,
       ).toBe(true);

@@ -6,8 +6,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { reportLoopIssue, resolveLoopIssue } from '../lib/loop-fleet-issue.mjs';
-import { buildValidatedLoopOutcome } from '../lib/loop-fleet-outcome.mjs';
+import { LOOP_ISSUE_BINDINGS, reportLoopIssue, resolveLoopIssue } from '../lib/loop-fleet-issue.mjs';
+import { buildLoopOutcomeCandidate } from '../lib/loop-fleet-outcome.mjs';
 import {
   actionClassForPolicy,
   buildDecision,
@@ -17,8 +17,9 @@ import {
 } from '../lib/loop-fleet-contract.mjs';
 
 export const LOOP_ID = 'L1';
-const ISSUE_TITLE = 'L1 Reliability: telemetry cannot support a safe decision';
-const ISSUE_WORKFLOW = 'Loop L1 Reliability';
+const LOOP_ISSUE = LOOP_ISSUE_BINDINGS.L1;
+const ISSUE_TITLE = LOOP_ISSUE.loopTitles[0];
+const ISSUE_WORKFLOW = LOOP_ISSUE.workflow;
 export const DEFAULT_TELEMETRY_PATH = path.join('data', 'error-triage-baseline.json');
 export const DEFAULT_REGISTRY_PATH = path.join('data', 'loop-fleet', 'loop-registry.json');
 export const DEFAULT_MAX_AGE_HOURS = 72;
@@ -250,7 +251,7 @@ export async function runL1({
     quality: verdict.quality,
     recordedAt: now.toISOString(),
   });
-  observation.outcome = buildValidatedLoopOutcome({
+  observation.outcome = buildLoopOutcomeCandidate({
     registry: loopRegistry,
     loopId: LOOP_ID,
     quality: verdict.quality,
@@ -271,7 +272,7 @@ export async function runL1({
     sourceSnapshot: observation.sourceSnapshot,
     observationWindow: observation.observationWindow,
     cohort: observation.cohort,
-    decision: verdict.ok ? 'observing' : 'candidate',
+    decision: observation.outcome.independent ? 'candidate' : (verdict.ok ? 'observing' : 'candidate'),
     reason: verdict.reason,
     actionClass,
     rollbackPlan: 'remove the runner-local hold marker; leave the user path and Auto Ads unchanged',
