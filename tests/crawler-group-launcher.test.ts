@@ -111,7 +111,7 @@ describe('piano di gruppo derivato dal workflow generato', () => {
         expect(Object.keys(stripRelayEnv(member.launch.env ?? {})).filter((key) => key.startsWith('JOBS_SOURCE_RELAY'))).toEqual([]);
       }
     }
-    expect(relayMembers).toBe(42);
+    expect(relayMembers).toBe(43);
   });
 
   it('filtra l\'aggregazione sui membri dovuti e resta identica quando lo sono tutti', () => {
