@@ -35,6 +35,11 @@ const CLOUDFLARE_BROWSER_RENDERING_BACKENDS = Object.freeze([
 ]);
 const CLOUDFLARE_BROWSER_RENDERING_MAX_ATTEMPTS = CLOUDFLARE_BROWSER_RENDERING_BACKENDS.length;
 const CLOUDFLARE_BROWSER_RENDERING_RETRY_DELAY_MS = 1_000;
+// Cloudflare can reject the default Browser Rendering backend with 415 or
+// 422 even when the same request is valid on the configured alternate backend
+// (Gardenia runner issue #20950). Try the alternate once; keep other statuses
+// and resource-identity failures fail-closed.
+const CLOUDFLARE_BROWSER_RENDERING_BACKEND_RETRY_STATUSES = new Set([415, 422]);
 export const ALBERGO_GARDENIA_MAX_DEADLINE_OVERHANG_MS = Math.max(
   ...Object.values(ALBERGO_GARDENIA_FETCH_BUDGET).map(({ timeoutMs, retries, retryBaseMs }) =>
     timeoutMs * (retries + 1) + retryBaseMs * retries * (retries + 1) / 2),
@@ -496,9 +501,10 @@ export function createAlbergoGardeniaCleanEgressTransport({
           snapshot = await requestInventory(browserBackend);
         } catch (error) {
           const hasAnotherAttempt = attempt < CLOUDFLARE_BROWSER_RENDERING_MAX_ATTEMPTS;
-          if (!hasAnotherAttempt || Number(error?.status) !== 415) throw error;
+          const status = Number(error?.status);
+          if (!hasAnotherAttempt || !CLOUDFLARE_BROWSER_RENDERING_BACKEND_RETRY_STATUSES.has(status)) throw error;
           console.warn(
-            `  ⚠️ Cloudflare Gardenia browser API returned HTTP 415 on attempt ${attempt}`
+            `  ⚠️ Cloudflare Gardenia browser API returned HTTP ${status} on attempt ${attempt}`
             + '; switching to the alternate rendering backend.',
           );
           await sleepImpl(CLOUDFLARE_BROWSER_RENDERING_RETRY_DELAY_MS);

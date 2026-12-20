@@ -947,7 +947,7 @@ describe('Albergo Gardenia authoritative crawler', () => {
     expect(new URL(fetchImpl.mock.calls[1][0]).search).toBe('?browser=kitesurf');
   });
 
-  it('switches rendering backend when the Cloudflare browser API itself returns HTTP 415', async () => {
+  it.each([415, 422])('switches rendering backend when the Cloudflare browser API itself returns HTTP %i', async (status) => {
     const sourceUrl = 'https://www.albergo-gardenia.ch/story.php?mid=142&pid=11';
     const snapshot = {
       homepageUrl: ALBERGO_GARDENIA_HOME_URL,
@@ -968,7 +968,7 @@ describe('Albergo Gardenia authoritative crawler', () => {
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;');
     const fetchImpl = vi.fn()
-      .mockResolvedValueOnce(new Response('', { status: 415 }))
+      .mockResolvedValueOnce(new Response('', { status }))
       .mockResolvedValueOnce(new Response(JSON.stringify({
         success: true,
         result: `<pre id="gardenia-clean-egress-source">${escaped}</pre>`,
@@ -988,6 +988,95 @@ describe('Albergo Gardenia authoritative crawler', () => {
     });
     expect(fetchImpl).toHaveBeenCalledTimes(2);
     expect(new URL(fetchImpl.mock.calls[1][0]).search).toBe('?browser=kitesurf');
+  });
+
+  it('keeps the credential fallback on each backend and accepts the alternate backend after HTTP 422', async () => {
+    const sourceUrl = 'https://www.albergo-gardenia.ch/story.php?mid=142&pid=11';
+    const snapshot = {
+      homepageUrl: ALBERGO_GARDENIA_HOME_URL,
+      sitemap: {
+        status: 200,
+        url: ALBERGO_GARDENIA_SITEMAP_URL,
+        body: representativeSitemap(),
+      },
+      pages: [{
+        requestedUrl: sourceUrl,
+        status: 200,
+        url: sourceUrl,
+        body: gardeniaPage(),
+      }],
+    };
+    const escaped = JSON.stringify(snapshot)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    const healthyResponse = new Response(JSON.stringify({
+      success: true,
+      result: `<pre id="gardenia-clean-egress-source">${escaped}</pre>`,
+    }), { status: 200 });
+    const fetchImpl = vi.fn()
+      .mockResolvedValueOnce(new Response('', { status: 401 }))
+      .mockResolvedValueOnce(new Response('', { status: 422 }))
+      .mockResolvedValueOnce(new Response('', { status: 401 }))
+      .mockResolvedValueOnce(healthyResponse);
+    const sleepImpl = vi.fn(async () => {});
+    const transport = createAlbergoGardeniaCleanEgressTransport({
+      fetchImpl,
+      sleepImpl,
+      gardeniaCfAccount: 'account-123',
+      gardeniaCfToken: 'rejected-api-token',
+      gardeniaCfKey: 'global-key',
+      gardeniaCfEmail: 'owner@example.test',
+    });
+
+    await expect(transport.fetchPage(sourceUrl)).resolves.toMatchObject({
+      ok: true,
+      status: 200,
+      url: sourceUrl,
+      host: 'www.albergo-gardenia.ch',
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(4);
+    expect(fetchImpl.mock.calls.map(([url]) => new URL(url).search)).toEqual([
+      '', '', '?browser=kitesurf', '?browser=kitesurf',
+    ]);
+    expect(fetchImpl.mock.calls.map(([, options]) => options.headers)).toEqual([
+      expect.objectContaining({ Authorization: 'Bearer rejected-api-token' }),
+      expect.objectContaining({ 'X-Auth-Email': 'owner@example.test', 'X-Auth-Key': 'global-key' }),
+      expect.objectContaining({ Authorization: 'Bearer rejected-api-token' }),
+      expect.objectContaining({ 'X-Auth-Email': 'owner@example.test', 'X-Auth-Key': 'global-key' }),
+    ]);
+    expect(sleepImpl).toHaveBeenCalledOnce();
+  });
+
+  it('propagates a second HTTP 422 instead of certifying an incomplete Gardenia snapshot', async () => {
+    const fetchImpl = vi.fn()
+      .mockResolvedValueOnce(new Response('', { status: 422 }))
+      .mockResolvedValueOnce(new Response('', { status: 422 }));
+    const sleepImpl = vi.fn(async () => {});
+    const transport = createAlbergoGardeniaCleanEgressTransport({
+      fetchImpl,
+      sleepImpl,
+      gardeniaCfAccount: 'account-123',
+      gardeniaCfKey: 'global-key',
+      gardeniaCfEmail: 'owner@example.test',
+    });
+    const fetchPage = vi.fn(async (url: string) => ({
+      ok: false,
+      status: 0,
+      url,
+      body: '',
+      host: new URL(url).hostname,
+    }));
+
+    await expect(fetchAllAlbergoGardeniaJobs({
+      fetchPage,
+      cleanEgressFetchPage: transport.fetchPage,
+      totalBudgetMs: 30_000,
+    })).rejects.toMatchObject({ status: 422 });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    expect(new URL(fetchImpl.mock.calls[0][0]).search).toBe('');
+    expect(new URL(fetchImpl.mock.calls[1][0]).search).toBe('?browser=kitesurf');
+    expect(sleepImpl).toHaveBeenCalledOnce();
   });
 
   it('does not memoize a failed loadInventory() across fetchPage() calls', async () => {
