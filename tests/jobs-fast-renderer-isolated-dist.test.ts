@@ -296,7 +296,10 @@ describe('fast publisher isolated renderer dist', () => {
     process.env.JOBS_FAST_DIST_DIR = distDir;
     process.env.JOBS_FAST_RESULT_FILE = receiptFile;
 
-    const { jobRenderer, signals } = await loadBuildModules();
+    const { jobRenderer, employerRenderer, signals } = await loadBuildModules();
+    await employerRenderer.employerProfilePagesPlugin(root, {
+      metadataOnlySlugs: ['example-ag'],
+    }).closeBundle();
     const renderer = jobRenderer.jobsSeoPagesPlugin(root, {
       activeJobIds: [],
       fastLaneVisibleJobIdsByLocale: { it: [], en: [], de: [], fr: [] },
