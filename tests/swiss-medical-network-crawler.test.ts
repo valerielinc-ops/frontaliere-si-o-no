@@ -25,12 +25,14 @@ import {
 } from '@/scripts/update-swiss-medical-network-jobs.mjs';
 
 describe('Swiss Medical Network umbrella ownership', () => {
+  const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+
   const storedJob = (id: string, companyKey = 'swiss-medical-network') => ({
     company: 'Swiss Medical Network',
     companyKey,
     url: `https://jobs.smartrecruiters.com/SwissMedicalNetwork1/${id}-role`,
     title: `Stored posting ${id}`,
-    crawledAt: new Date().toISOString(),
+    crawledAt: daysAgo(1),
   });
 
   const obachPosting = {
