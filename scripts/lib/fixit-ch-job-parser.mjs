@@ -113,7 +113,8 @@ async function fetchXmlDocument(url, expectedRoot, fetchImpl, failureStage) {
     throw fixitListingFailure(`source inventory XML could not be parsed: ${url}`, failureStage, 'xml_parse_error');
   }
   const rootNames = Object.keys(document || {});
-  if (rootNames.length !== 1 || rootNames[0] !== expectedRoot || !document[expectedRoot]) {
+  if (rootNames.length !== 1 || rootNames[0] !== expectedRoot
+    || !Object.hasOwn(document, expectedRoot)) {
     throw fixitListingFailure(`source inventory has an unexpected XML root: ${url}`, failureStage, 'unexpected_xml_root');
   }
   return document[expectedRoot];

@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
   runSpecInProduction: vi.fn(),
   readExistingCrawlerJobs: vi.fn(),
   writeJobsCrawlerSliceVerified: vi.fn(),
+  registerCrawlerSummaryGuard: vi.fn(),
 }));
 
 vi.mock('../scripts/lib/prospector/polite-fetch.mjs', async (importOriginal) => {
@@ -22,7 +23,7 @@ vi.mock('../scripts/assemble-jobs-dataset.mjs', async (importOriginal) => {
   return {
     ...actual,
     readExistingCrawlerJobs: mocks.readExistingCrawlerJobs,
-    registerCrawlerSummaryGuard: vi.fn(),
+    registerCrawlerSummaryGuard: mocks.registerCrawlerSummaryGuard,
     writeSummaryCrawlerSlice: vi.fn(),
     writeJobsCrawlerSliceVerified: mocks.writeJobsCrawlerSliceVerified,
   };
@@ -249,7 +250,7 @@ describe('Fixit source-owned sitemap census', () => {
 
   it('reports page and job partition fetch failures separately from content checks', async () => {
     const pages = installCensus();
-    const pagesChild = ROOTS.de + '?sitemap=pages&cHash=' + '0'.repeat(32);
+    const pagesChild = ROOTS.de + '?sitemap=pages&cHash=' + '0'.repeat(31) + '1';
     pages.responses.set(pagesChild, { ok: false, status: 502, body: '' });
     await expectListingFailure(discoverFixitChSitemapSnapshot(), 'pages_partition_fetch', 'http_error', 502);
 
@@ -296,7 +297,7 @@ describe('Fixit source-owned sitemap census', () => {
     mocks.politeFetch.mockImplementation(async (url: string) => (
       truncated.responses.get(url) || { ok: false, status: 404, body: '' }
     ));
-    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'locale_index', 'truncated_response', 200);
+    await expectListingFailure(discoverFixitChSitemapSnapshot(), 'locale_index_fetch', 'truncated_response', 200);
   });
 
   it('rejects a sitemap URL outside the reviewed detail routes', async () => {
