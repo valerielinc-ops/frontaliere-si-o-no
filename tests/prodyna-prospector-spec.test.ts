@@ -155,6 +155,29 @@ it('reconciles a recognized structured country name with the Division ISO countr
   expect(jobs).toHaveLength(9);
 });
 
+it('accepts a lowercase assigned ISO-2 code for the same source country', async () => {
+  const candidates = completeSourcePopulation();
+  const greekCandidate = candidates.find((candidate) => candidate.division === 'PRODYNA - Greece');
+  if (!greekCandidate) throw new Error('expected a source-observed Greek candidate');
+  greekCandidate.schemaCountryCode = 'gr';
+
+  const jobs = await fetchAllProdynaComJobs(buildRuntime(candidates));
+
+  expect(jobs).toHaveLength(9);
+});
+
+it('normalizes Division case and whitespace without broadening its source label', async () => {
+  const candidates = completeSourcePopulation();
+  const greekCandidate = candidates.find((candidate) => candidate.division === 'PRODYNA - Greece');
+  if (!greekCandidate) throw new Error('expected a source-observed Greek candidate');
+  greekCandidate.division = 'Prodyna - Greece';
+  greekCandidate.schemaCountryCode = 'Greece';
+
+  const jobs = await fetchAllProdynaComJobs(buildRuntime(candidates));
+
+  expect(jobs).toHaveLength(9);
+});
+
 const invalidSourceCandidates: Array<[string, TestCandidate]> = [
   ['missing Division', {
     title: 'Unclassified source candidate', division: null, location: 'Vienna', schemaCountryCode: 'AT',
@@ -169,6 +192,9 @@ const invalidSourceCandidates: Array<[string, TestCandidate]> = [
   }],
   ['near-match Division', {
     title: 'Unclassified source candidate', division: 'PRODYNA - Germany Services', location: 'Berlin', schemaCountryCode: 'DE',
+  }],
+  ['near-match Division punctuation', {
+    title: 'Unclassified source candidate', division: 'PRODYNA—Greece', location: 'Athens', schemaCountryCode: 'GR',
   }],
   ['unknown Location', {
     title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: 'Berlin Region', schemaCountryCode: 'DE',
@@ -190,6 +216,9 @@ const invalidSourceCandidates: Array<[string, TestCandidate]> = [
   }],
   ['unrecognized structured country and Division conflict', {
     title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: 'Berlin', schemaCountryCode: 'Atlantis',
+  }],
+  ['unassigned two-letter structured country and Division conflict', {
+    title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: 'Berlin', schemaCountryCode: 'ZZ',
   }],
   ['missing Location', {
     title: 'Unclassified source candidate', division: 'PRODYNA - Germany', location: null, schemaCountryCode: 'DE',

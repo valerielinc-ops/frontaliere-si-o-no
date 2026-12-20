@@ -30,6 +30,7 @@ import {
 } from '../swiss-locality-directory.mjs';
 import { normalizeSwissCantonCode, swissMunicipalityCantons } from '../target-swiss-locations.mjs';
 import { attestYoustyApprenticeship, parseYoustyApprenticeshipHtml } from '../yousty-job-parser.mjs';
+import { ISO_ALPHA2_COUNTRY_CODES } from './country-inventory.mjs';
 
 const PHYSIOSWISS_ACCESSIBLE_TITLE_RX = /^Stellenanzeige\s+(.+?)\s+öffnen\.?$/iu;
 const EQE_COMPANY_KEY = 'eqe-ch';
@@ -111,15 +112,31 @@ function normalizedLabel(value) {
     .trim();
 }
 
+function normalizedSourceCountryLabel(value) {
+  return String(value || '').replace(/&nbsp;/giu, ' ').replace(/\s+/gu, ' ').trim().toLowerCase();
+}
+
 function configuredCountryCode(value, aliases) {
   const raw = String(value || '').replace(/\s+/g, ' ').trim();
-  if (/^[A-Za-z]{2}$/u.test(raw)) return raw.toUpperCase();
+  if (/^[A-Za-z]{2}$/u.test(raw)) {
+    const code = raw.toUpperCase();
+    return ISO_ALPHA2_COUNTRY_CODES.has(code) ? code : '';
+  }
   if (!raw || !aliases || typeof aliases !== 'object' || Array.isArray(aliases)) return '';
-  const wanted = normalizedLabel(raw);
+  const wanted = normalizedSourceCountryLabel(raw);
   const codes = [...new Set(Object.entries(aliases)
-    .filter(([alias]) => normalizedLabel(alias) === wanted)
-    .map(([, code]) => String(code || '').trim()))];
-  return codes.length === 1 && /^[A-Z]{2}$/u.test(codes[0]) ? codes[0] : '';
+    .filter(([alias]) => normalizedSourceCountryLabel(alias) === wanted)
+    .map(([, code]) => String(code || '').trim().toUpperCase()))];
+  return codes.length === 1 && ISO_ALPHA2_COUNTRY_CODES.has(codes[0]) ? codes[0] : '';
+}
+
+function configuredSourceCountryCode(value, countryMap) {
+  const wanted = normalizedSourceCountryLabel(value);
+  if (!wanted || !countryMap || typeof countryMap !== 'object' || Array.isArray(countryMap)) return '';
+  const codes = [...new Set(Object.entries(countryMap)
+    .filter(([label]) => normalizedSourceCountryLabel(label) === wanted)
+    .map(([, code]) => String(code || '').trim().toUpperCase()))];
+  return codes.length === 1 && ISO_ALPHA2_COUNTRY_CODES.has(codes[0]) ? codes[0] : '';
 }
 
 function normalizedEqeVacancyTitle(value = '') {
@@ -532,13 +549,11 @@ export function extractRuntimeDetailFields(spec, html, url, opts = {}) {
     const countryMap = spec.detailCountryMap;
     const mappedCountryCode = countryResult.status === 'resolved'
       && countryResult.matchCount === 1
-      && countryMap
-      && Object.prototype.hasOwnProperty.call(countryMap, countryLabel)
-      ? String(countryMap[countryLabel] || '').trim()
+      ? configuredSourceCountryCode(countryLabel, countryMap)
       : '';
     const exactLocation = labelledLocationResult.status === 'resolved'
       && labelledLocationResult.matchCount === 1;
-    if (!/^[A-Z]{2}$/.test(mappedCountryCode) || !exactLocation) {
+    if (!ISO_ALPHA2_COUNTRY_CODES.has(mappedCountryCode) || !exactLocation) {
       detail.authoritativeLocationConflict = true;
       detail.sourceCountryEvidence = { status: 'unknown' };
       return detail;
