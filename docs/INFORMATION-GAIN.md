@@ -512,6 +512,25 @@ che fa la stessa misura del gate ma sull'output del plugin, su tutti e quattro i
 locali, con soglia 5,5 % (il misurato meno un punto, e comunque sopra il floor
 5 % del gate).
 
+### Limite della coorte italiana per RAL (#21481, 2026-12-20)
+
+La coorte `it:/calcola-stipendio/stipendio-netto-~2dbb39` resta sotto
+il target informativo del 40%. Dopo #22407 il renderer confronta già le
+leve delle trattenute tra scenari. Una misura diagnostica sull'HTML fresco
+restituisce una mediana del 7,04%; il live scan canonico ha misurato 11,3%
+su 12 pagine, ma alcune erano servite dalla cache con la versione precedente.
+Le due misure non sono quindi direttamente confrontabili; prima di attribuire
+una variazione al renderer occorre verificare la versione servita.
+
+Per aggiungere un fatto indipendente dalla simulazione a ogni fascia RAL
+servirebbe una distribuzione empirica delle professioni e dei contratti in
+quella fascia, accompagnata da campione e periodo di riferimento. Le mediane
+per professione e cantone disponibili non descrivono tale distribuzione e non
+consentono di ricostruirla: attribuire professioni o contratti a una fascia
+senza quella fonte produrrebbe affermazioni non verificate. Il target del 40%
+resta da rimisurare quando sarà disponibile un payload per pagina fondato su
+questi dati; questa nota non dichiara il target raggiunto.
+
 ## Cosa è cambiato con #7594 — la prima famiglia a payload numerico
 
 `build-plugins/shared/peerCohortComparison.ts` dice dove la pagina sta nella
