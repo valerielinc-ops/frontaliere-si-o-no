@@ -79,6 +79,7 @@ const STAGE_OPERATIONS = [
   'active-alias',
   'active-prefix',
   'active-prefix-remove',
+  'active-canton-root',
   'active-job',
   'expired-route',
   'expired-offensive-alias',
@@ -98,6 +99,7 @@ type StageOperation = (typeof STAGE_OPERATIONS)[number];
 type LocaleEntry = Partial<Record<JobCanonLocale, string>> & {
   exactVacancyRedirects?: ReturnType<typeof canonicalJobCanonExactVacancyPaths>;
   alias?: Partial<Record<JobCanonLocale, string>>;
+  activeCantonRoots?: Partial<Record<JobCanonLocale, string>>;
   cantonRootRedirects?: Partial<Record<JobCanonLocale, string>>;
 };
 type StageBuffer = Record<StageOperation, Map<string, string[]>> & { rows: number };
@@ -211,6 +213,7 @@ function canonicalJobCanonEntry(entry: LocaleEntry): LocaleEntry {
   }
   if (entry.cantonRootRedirects) canonical.cantonRootRedirects = entry.cantonRootRedirects;
   if (entry.exactVacancyRedirects) canonical.exactVacancyRedirects = entry.exactVacancyRedirects;
+  if (entry.activeCantonRoots) canonical.activeCantonRoots = canonicalJobCanonCantonRoots(entry.activeCantonRoots);
   return canonical;
 }
 
@@ -1058,6 +1061,11 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
                 trackSlugBucket(currentSlug);
                 const prefix = sectionPrefix(currentPath);
                 if (prefix) {
+                  // Carry current inventory ownership even when this build has
+                  // no emitted page. Partial producers cannot attest to it.
+                  if (activeJobPageLookup !== null) {
+                    pushRecord(stageBuffer, 'active-canton-root', currentSlug, locale, prefix + '/');
+                  }
                   // A complete manifest may positively add or negatively
                   // remove a prefix. A registered fast-lane/sync producer has
                   // only a partial inventory: preserve the registry entry and
@@ -1612,6 +1620,19 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             }
             entry.exactVacancyRedirects = redirects;
           }
+          const activeRoots = new Map<string, Partial<Record<JobCanonLocale, string>>>();
+          forEachStagedLine(operationPath('active-canton-root'), (slug, locale, root) => {
+            const roots = activeRoots.get(slug) ?? {};
+            const prior = roots[locale];
+            roots[locale] = prior === undefined || prior === root ? root : '';
+            activeRoots.set(slug, roots);
+          });
+          for (const [slug, roots] of activeRoots) {
+            for (const locale of JOB_CANON_LOCALES) {
+              if (roots[locale] === '') delete roots[locale];
+            }
+            if (Object.keys(roots).length > 0) entryFor(bucket, slug).activeCantonRoots = roots;
+          }
           const slugs = Object.keys(bucket).sort();
           if (slugs.length === 0) {
             prefixOrderBySlugLocale.clear();
@@ -1624,9 +1645,9 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             const entry = canonicalJobCanonEntry(bucket[slug]);
             const roots = cantonRootRedirects.get(slug);
             if (roots) {
-              if (!Object.keys(entry).some((key) => key !== 'exactVacancyRedirects') || Object.keys(roots).some((key) => {
+              if (!Object.keys(entry).some((key) => key !== 'exactVacancyRedirects' && key !== 'activeCantonRoots') || Object.keys(roots).some((key) => {
                 const locale = key as JobCanonLocale;
-                return entry[locale] || entry.alias?.[locale]
+                return entry[locale] || entry.alias?.[locale] || entry.activeCantonRoots?.[locale]
                   || Object.keys(entry.exactVacancyRedirects ?? {}).some((source) => exactVacancyPath(source).locale === locale)
                   || currentPrefixes.get(slug)?.[locale] || unpublishedPrefixes.get(slug)?.has(locale);
               })) throw new Error(`Job-canon canton-root scope conflicts with route ownership for ${slug}`);

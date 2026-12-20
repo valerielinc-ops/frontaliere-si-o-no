@@ -205,8 +205,50 @@ function pageAttribution(html, finalUrl) {
       }
     }
   }
-  walk(parseHtml(html, { sourceCodeLocationInfo: true }));
-  return { title, siteNames, ownerFooters, sections, pageDomain: directEmployerDomain(finalUrl) };
+  const document = parseHtml(html, { sourceCodeLocationInfo: true });
+  walk(document);
+  const jobPostings = [];
+  const mains = [];
+  function visitJson(item) {
+    if (!item || typeof item !== 'object') return;
+    if ([item['@type']].flat().some((type) => ['JobPosting', 'https://schema.org/JobPosting'].includes(type))) {
+      jobPostings.push({ ...item, descriptionText: htmlToText(item.description) });
+    }
+    for (const child of Object.values(item)) visitJson(child);
+  }
+  function collect(node) {
+    if (node.tagName === 'main') mains.push(node);
+    if (node.tagName === 'script' && attrs(node, 'type').toLowerCase() === 'application/ld+json') {
+      try {
+        visitJson(JSON.parse(node.childNodes?.[0]?.value || ''));
+      } catch {
+        // An invalid structured-data block cannot attest a vacancy.
+      }
+    }
+    for (const child of node.childNodes || []) collect(child);
+  }
+  collect(document);
+  const headings = [];
+  let hasPostingApply = false;
+  function bodyText(node) {
+    if (['nav', 'aside', 'footer', 'header', 'script', 'style', 'template', 'noscript', 'article'].includes(node.tagName)
+      || node.attrs?.some(({ name, value }) => name === 'hidden' || (name === 'aria-hidden' && value === 'true'))) return '';
+    if (node.tagName === 'h1') headings.push(content(node));
+    if (['a', 'button'].includes(node.tagName)
+      && /^(?:jetzt bewerben|bewerben|postuler(?: maintenant)?|candidati(?: ora)?|apply(?: now)?)$/i.test(content(node))
+      && (node.tagName === 'a' ? attrs(node, 'href') && !/^(?:#|javascript:)/i.test(attrs(node, 'href')) : node.parentNode?.tagName === 'form')
+      && !node.attrs?.some(({ name }) => name === 'disabled')) hasPostingApply = true;
+    if (node.nodeName === '#text') return node.value.replace(/\s+/g, ' ');
+    const text = (node.childNodes || []).map(bodyText).join('');
+    return /^(?:br|p|div|li|section|h[1-6]|tr)$/.test(node.tagName || '') ? `\n${text}\n` : text;
+  }
+  const main = mains.length === 1 ? mains[0] : null;
+  const articles = main?.childNodes?.filter((node) => node.tagName === 'article') || [];
+  const scope = articles.length === 1 ? { childNodes: articles[0].childNodes } : main;
+  const postingText = scope ? bodyText(scope).slice(0, PAGE_MAX_CHARS) : '';
+  const postingBody = headings.length === 1 ? { heading: headings[0], text: postingText } : null;
+  return { title, siteNames, ownerFooters, sections, jobPostings, postingBody, hasPostingApply,
+    pageDomain: directEmployerDomain(finalUrl) };
 }
 
 export const readPublicPage = async (url) => publicContactEvidence(await fetchPublicPage(url));
