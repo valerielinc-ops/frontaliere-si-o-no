@@ -52,6 +52,8 @@ interface AssistedApplicationOrder {
   paymentStatus?: 'pending' | 'paid' | 'authorized' | 'charge_failed' | 'failed' | 'refunded' | string;
   paymentOption?: 'now' | 'on_submission' | string;
   /** «Paga dopo»: the card registration; `pending` until the server has seen SumUp confirm it. */
+  paymentAuthorization?: { amountCents?: number };
+  submissionCharge?: { fallbackCheckoutAt?: number; dunning?: { closedAt?: number } };
   cardSetup?: { status?: string } | null;
   submissionStatus?: string;
   automationState?: string;
@@ -196,11 +198,15 @@ export default function AssistedApplicationUpload({
   const [status, setStatus] = useState<PageStatus>('loading');
   const [order, setOrder] = useState<AssistedApplicationOrder | null>(null);
   // «Paga dopo»: the 5.99 € charge after sending was refused; the fee is paid here with a normal checkout.
-  const chargeFailed = order?.paymentOption === 'on_submission' && order.paymentStatus === 'charge_failed';
+  const chargeFailed = order?.paymentOption === 'on_submission' && !['withdrawn', 'refunded', 'closed'].includes(order.submissionStatus || '')
+    && !order.submissionCharge?.dunning?.closedAt
+    && (order.paymentStatus === 'charge_failed' || (order.paymentStatus === 'authorized'
+      && Boolean(order.submissionCharge?.fallbackCheckoutAt)));
+  const onSubmissionAmountCents = order?.paymentAuthorization?.amountCents || ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS;
   const onSubmissionPrice = new Intl.NumberFormat(({ it: 'it-IT', en: 'en-IE', de: 'de-DE', fr: 'fr-FR' } as Record<string, string>)[locale] || locale, {
     style: 'currency',
     currency: 'EUR',
-  }).format(ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS / 100);
+  }).format(onSubmissionAmountCents / 100);
   const [error, setError] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -1116,7 +1122,7 @@ export default function AssistedApplicationUpload({
         <SumUpPaymentWidget
           checkoutId={sumUpPayment.checkoutId}
           locale={locale}
-          amountCents={chargeFailed ? ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS : ASSISTED_APPLICATION_PRICE_EUR_CENTS}
+          amountCents={chargeFailed ? onSubmissionAmountCents : ASSISTED_APPLICATION_PRICE_EUR_CENTS}
           title={t('jobBoard.assisted.paymentTitle')}
           compact
           onResponse={handleSumUpResponse}

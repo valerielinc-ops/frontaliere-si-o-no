@@ -1233,8 +1233,12 @@ export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, t
         : paymentFailureReason ? { paymentFailureReason } : {}),
       // The 5.99 € checkout of a failed charge was paid: the charge story is over (an `authorized` order keeps
       // `chargePending` so the charge cycle closes it and switches the card off).
-      ...(!notPaid && openOnSubmission && currentOrder.paymentStatus === 'charge_failed'
-        ? { submissionCharge: { status: 'paid_after_failure', paidAfterFailureAt: Date.now() } } : {}),
+      ...(!notPaid && openOnSubmission ? { submissionCharge: {
+        ...(currentOrder.paymentStatus === 'charge_failed'
+          ? { status: 'paid_after_failure', paidAfterFailureAt: Date.now() } : {}),
+        ...(currentOrder.submissionCharge?.dunning
+          ? { dunning: { closedAt: Date.now(), closeReason: 'checkout_payment' } } : {}),
+      } } : {}),
     };
     transaction.set(orderRef, update, { merge: true });
   });

@@ -170,17 +170,6 @@ export async function applyAssistedApplicationSumUpCheckout(
     return { handled: false, reason: 'checkout_replacement_in_progress' };
   }
 
-  // The 2.99 € checkout of an order that was already charged 5.99 € on its card: a double payment, flagged.
-  if (order.paymentOption === 'on_submission' && order.submissionCharge?.status === 'succeeded'
-    && String(checkout.status || '').toUpperCase() === 'PAID') {
-    const transaction = latestSumUpTransaction(checkout);
-    await flagDuplicatePayment({
-      db: firestore, orderId, source: 'payment_after_charge', checkoutId,
-      transactionId: boundedString(transaction?.id || checkout.transaction_id, 200),
-      amountCents: amountInCents(checkout.amount),
-    });
-  }
-
   const event = paymentEventForCheckout(
     checkout,
     orderId,
@@ -189,6 +178,19 @@ export async function applyAssistedApplicationSumUpCheckout(
   );
   const result = await handleAssistedApplicationWebhookEvent(event, { db: dbFactory, ts });
   const paymentObject = event.data.object;
+  // Read the charge after applying the payment so either ordering of the two captures is detected.
+  if (order.paymentOption === 'on_submission' && paymentObject.payment_status === 'paid'
+    && paymentObject.amount_total === assistedApplicationExpectedAmountCents(order)
+    && paymentObject.currency === 'eur') {
+    const charge = (await orderRef.get()).data()?.submissionCharge;
+    const transaction = latestSumUpTransaction(checkout);
+    if (charge?.status === 'succeeded' && !charge.duplicate) await flagDuplicatePayment({
+      db: firestore, orderId, source: 'payment_after_charge', checkoutId,
+      transactionId: boundedString(transaction?.id || checkout.transaction_id, 200),
+      amountCents: amountInCents(checkout.amount),
+    });
+  }
+
   return {
     handled: result,
     target: 'assisted_application',

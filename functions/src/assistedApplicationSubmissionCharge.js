@@ -14,9 +14,8 @@
  *    after the durable marker `phase: 'putting'` was written, (c) under a lease taken in a transaction.
  *  - If the outcome of a PUT is not known (timeout, 5xx, a crash), no new attempt starts until the checkout
  *    shows PAID or FAILED. A PENDING that stays PENDING for a day is `held` for the owner: never retried blindly.
- *  - Three attempts in seven days (now, +2 days, +6 days), then `charge_failed` and a normal 5.99 € checkout
- *    payable from the order page. No debt collection, no further reminder (the one e-mail is another change:
- *    this module only writes the stable `charge_succeeded` / `charge_failed` events).
+ *  - Three attempts in seven days (now, +2 days, +6 days), then `charge_failed`. The first decline opens
+ *    a normal checkout and starts the fixed payment deadline used by the notification schedule.
  *
  * The card token, the SumUp customer id and the charge checkout ids live only in
  * `assisted_application_payment_secrets/{orderId}` (rules: `allow read, write: if false`) and in no log.
@@ -28,11 +27,15 @@ import {
   ASSISTED_APPLICATIONS_COLLECTION,
   ASSISTED_APPLICATION_PAYMENT_OPTIONS,
   ASSISTED_APPLICATION_PAYMENT_SECRETS_COLLECTION,
+  hasUnpaidSubmissionDecline,
+  PAY_LATER_DUNNING_DEADLINE_MS,
 } from './assistedApplicationConstants.js';
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
 import { isUnconfirmedSubmission, submissionRefFor } from './assistedApplicationSubmissionGuard.js';
 import { sumUpChargeCheckoutReference } from './sumupCheckoutReference.js';
 import * as sumupCore from './sumupAssistedApplicationCore.js';
+
+export { PAY_LATER_DUNNING_DEADLINE_MS };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** Attempt N starts at `firstAttemptAt + offset[N-1]`: now, +2 days, +6 days. */
@@ -540,7 +543,8 @@ async function recordOutcome({ db, orderId, attempt, outcome, nowMs }) {
         sumupChargeCheckoutId: outcome.checkoutId || null,
         chargePending: false,
         cardToDeactivate: true,
-        submissionCharge: { status: 'succeeded', attempt, chargedAt: nowMs, dueAt: null, nextAttempt: null, lastError: null },
+        submissionCharge: { status: 'succeeded', attempt, chargedAt: nowMs, dueAt: null, nextAttempt: null, lastError: null,
+          ...(charge.dunning ? { dunning: { closedAt: nowMs, closeReason: 'automatic_payment' } } : {}) },
         updatedAt: ts,
       }, { merge: true });
       transaction.set(secretsRef, { charge: { phase: 'done', leaseUntil: 0 } }, { merge: true });
@@ -566,14 +570,17 @@ async function recordOutcome({ db, orderId, attempt, outcome, nowMs }) {
     }
 
     if (outcome.kind === 'declined') {
+      const startedAt = charge.dunning?.startedAt || (attempt > 1 && Number(charge.firstAttemptAt)) || nowMs;
+      const dunning = charge.dunning || { startedAt, deadlineAt: startedAt + PAY_LATER_DUNNING_DEADLINE_MS };
       const firstAttemptAt = Number(charge.firstAttemptAt) || nowMs;
       const lastError = boundedCode(outcome.code);
       if (attempt >= CHARGE_MAX_ATTEMPTS) {
         // chargePending stays true until the 5.99 € checkout of the order page exists (ensureFallbackPaymentCheckout).
         transaction.set(orderRef, {
           paymentStatus: 'charge_failed',
+          chargePending: !charge.fallbackCheckoutAt,
           cardToDeactivate: true,
-          submissionCharge: { status: 'failed', attempt, lastError, dueAt: null, nextAttempt: null, failedAt: nowMs },
+          submissionCharge: { status: 'failed', dunning, attempt, lastError, dueAt: null, nextAttempt: null, failedAt: nowMs },
           updatedAt: ts,
         }, { merge: true });
         transaction.set(secretsRef, { charge: { phase: 'failed', ...clearLease.charge } }, { merge: true });
@@ -582,7 +589,7 @@ async function recordOutcome({ db, orderId, attempt, outcome, nowMs }) {
       }
       const dueAt = Math.max(nowMs, firstAttemptAt + CHARGE_ATTEMPT_OFFSETS_MS[attempt]);
       transaction.set(orderRef, {
-        submissionCharge: { status: 'retry_wait', attempt, nextAttempt: attempt + 1, dueAt, lastError, unknownSince: null },
+        submissionCharge: { status: 'retry_wait', dunning, attempt, nextAttempt: attempt + 1, dueAt, lastError, unknownSince: null },
         updatedAt: ts,
       }, { merge: true });
       transaction.set(secretsRef, { charge: { phase: 'failed', ...clearLease.charge } }, { merge: true });
@@ -762,15 +769,29 @@ async function resolveInFlight({ db, orderId, sumup, nowMs }) {
 // ---------------------------------------------------------------------------------------------------------
 
 /**
- * A `charge_failed` order exposes a normal 5.99 € checkout payable from the order page (the widget the 2.99 €
- * one uses). The reference is deterministic (`checkoutAttempt + 1`), so a crash between creating and publishing
+ * A declined charge exposes a normal checkout for the authorized amount, payable from the order page. The reference is deterministic (`checkoutAttempt + 1`), so a crash between creating and publishing
  * finds the same checkout again.
  */
-export async function ensureFallbackPaymentCheckout({ db, orderId, sumup = defaultSumUpClient }) {
+export async function ensureFallbackPaymentCheckout({ db, orderId, sumup = defaultSumUpClient, nowMs = Date.now() }) {
   const orderRef = orderRefFor(db, orderId);
   const snapshot = await orderRef.get();
   const order = snapshot.exists ? snapshot.data() || {} : null;
-  if (!order || order.paymentOption !== ON_SUBMISSION || order.paymentStatus !== 'charge_failed' || order.chargePending !== true) {
+  if (!hasUnpaidSubmissionDecline(order)) {
+    return { created: false, skipped: true };
+  }
+  if (!order.submissionCharge?.dunning) {
+    await db.runTransaction(async (transaction) => {
+      const current = (await transaction.get(orderRef)).data();
+      if (!hasUnpaidSubmissionDecline(current) || current.submissionCharge?.dunning) return;
+      const startedAt = Number(current.submissionCharge?.firstAttemptAt) || Number(current.submissionCharge?.failedAt) || nowMs;
+      transaction.set(orderRef, {
+        submissionCharge: { dunning: { startedAt, deadlineAt: startedAt + PAY_LATER_DUNNING_DEADLINE_MS,
+          ...(current.submissionCharge?.status === 'retry_wait' ? { legacyAttempt: current.submissionCharge.attempt } : {}),
+        } },
+      }, { merge: true });
+    });
+  }
+  if (order.submissionCharge?.fallbackCheckoutAt || order.chargePending !== true) {
     return { created: false, skipped: true };
   }
   const amountCents = authorizedAmountCents(order);
@@ -792,7 +813,7 @@ export async function ensureFallbackPaymentCheckout({ db, orderId, sumup = defau
   const published = await db.runTransaction(async (transaction) => {
     const current = await transaction.get(orderRef);
     const data = current.exists ? current.data() || {} : null;
-    if (!data || data.paymentStatus !== 'charge_failed' || data.chargePending !== true
+    if (!hasUnpaidSubmissionDecline(data) || data.chargePending !== true
       || (Number(data.checkoutAttempt) || 1) + 1 !== attempt) return false;
     transaction.set(orderRef, {
       paymentProvider: 'sumup',
@@ -801,8 +822,8 @@ export async function ensureFallbackPaymentCheckout({ db, orderId, sumup = defau
       checkoutSessionStatus: 'open',
       checkoutExpiresAt: null,
       expectedAmountCents: amountCents,
-      chargePending: false,
-      submissionCharge: { fallbackCheckoutAt: Date.now() },
+      chargePending: data.paymentStatus !== 'charge_failed',
+      submissionCharge: { fallbackCheckoutAt: nowMs },
       updatedAt: FieldValue.serverTimestamp(),
     }, { merge: true });
     return true;
@@ -849,7 +870,7 @@ async function chargeOne({ db, orderId, sumup, nowMs, summary }) {
 }
 
 async function followUp({ db, orderId, sumup, nowMs, summary }) {
-  const fallback = await ensureFallbackPaymentCheckout({ db, orderId, sumup });
+  const fallback = await ensureFallbackPaymentCheckout({ db, orderId, sumup, nowMs });
   if (fallback.created) summary.fallbackCheckouts += 1;
   const settled = await deactivateSavedCard({ db, orderId, sumup, nowMs });
   if (settled.done) summary.cardsOff += 1;
@@ -905,8 +926,13 @@ export async function runSubmissionChargeCycle({ db, sumup = defaultSumUpClient,
         if (inFlight && !leased) await resolveInFlight({ db, orderId: doc.id, sumup, nowMs });
         if (await closeUnsentCharge({ db, orderId: doc.id, reason: 'payment_settled_otherwise', nowMs, sumup })) summary.closed += 1;
       } else {
+        if (hasUnpaidSubmissionDecline(order)) {
+          await followUp({ db, orderId: doc.id, sumup, nowMs, summary });
+          // Give the order-write trigger a cycle to claim the first notice for a pre-existing decline.
+          if (order.submissionCharge?.status === 'retry_wait' && !order.submissionCharge.dunning) continue;
+        }
         const result = await chargeOne({ db, orderId: doc.id, sumup, nowMs, summary });
-        if (['succeeded', 'failed'].includes(result?.status)) await followUp({ db, orderId: doc.id, sumup, nowMs, summary });
+        if (['succeeded', 'failed', 'retry_wait'].includes(result?.status)) await followUp({ db, orderId: doc.id, sumup, nowMs, summary });
       }
     } catch (error) {
       summary.errors += 1;

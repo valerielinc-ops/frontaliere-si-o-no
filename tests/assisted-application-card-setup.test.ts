@@ -137,6 +137,11 @@ describe('createAssistedApplicationCardSetup', () => {
     expect(full.sumup.created).toHaveLength(0);
     const unpaid = setup(Object.fromEntries([authorizedOther('order-2', { paymentStatus: 'charge_failed' })]));
     expect((await unpaid.call()).body).toMatchObject({ ok: false, error: 'pay_on_submission_unavailable' });
+    const retrying = setup(Object.fromEntries([authorizedOther('order-2', { submissionStatus: 'submitted',
+      submissionCharge: { status: 'retry_wait', attempt: 1, nextAttempt: 2, lastError: 'provider_failed' },
+    })]));
+    expect((await retrying.call()).body).toMatchObject({ ok: false, error: 'pay_on_submission_unavailable' });
+    expect(retrying.sumup.created).toHaveLength(0);
     // An order that went out or was withdrawn frees its place.
     const freed = setup(Object.fromEntries([authorizedOther('order-2'), authorizedOther('order-3', { submissionStatus: 'withdrawn' })]));
     expect((await freed.call()).status).toBe(200);

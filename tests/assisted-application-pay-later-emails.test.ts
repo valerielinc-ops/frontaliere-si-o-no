@@ -151,7 +151,7 @@ const charged = (extra: Doc = {}) => payLaterOrder({
 const refused = () => payLaterOrder({
   paymentStatus: 'charge_failed',
   submissionStatus: 'submitted',
-  submissionCharge: { status: 'failed', attempt: 3, failedAt: NOW - HOUR, lastError: 'provider_failed' },
+  submissionCharge: { status: 'failed', attempt: 3, failedAt: NOW - HOUR, lastError: 'provider_failed', dunning: { startedAt: NOW - HOUR, deadlineAt: NOW + 7 * 24 * HOUR } },
 });
 
 const closedUnsent = (extra: Doc = {}) => payLaterOrder({
@@ -295,6 +295,20 @@ describe('the three messages about the charge', () => {
     expect(email.text).not.toMatch(/inadempien|(?<!ad)debito|legal|avvocat|penale|recupero|Inkasso|Mahnung|recouvrement|collection|overdue/i);
   });
 
+  it.each(LOCALES)('renders the four reminders with the order data in %s', (locale) => {
+    for (const kind of ['charge_declined_1', 'charge_declined_2', 'charge_failed', 'charge_final_notice'] as const) {
+      const order = orderIn(locale, { ...refused(), jobTitle: 'Receptionist', companyName: 'Alpenblick Hotels',
+        submissionCharge: { ...refused().submissionCharge, dueAt: NOW + 48 * HOUR },
+      });
+      const email = buildCustomerEmail(kind, order, 'order-1', { nowMs: NOW });
+      expect(email.text).toContain('Receptionist');
+      expect(email.text).toContain('Alpenblick Hotels');
+      expect(email.text).toMatch(/5[,.]99/);
+      expect(email.text).not.toMatch(/\{(?:job|company|price|nextDate|deadline)\}/);
+      expect(email.text).toContain(order.orderPageUrl);
+    }
+  });
+
   it.each(LOCALES)('the closure says nothing was charged, in %s', (locale) => {
     const email = buildCustomerEmail('not_charged', orderIn(locale, closedUnsent()), 'order-1', { nowMs: NOW });
     expect(email.text).not.toMatch(PAID_OR_REFUND[locale]);
@@ -355,12 +369,37 @@ describe('who gets which message, once', () => {
 
   it('finds the transition of each state, and none for an order paid at checkout', () => {
     expect(payLaterEmailTransitions(payLaterOrder(), charged())).toEqual(['charged']);
-    expect(payLaterEmailTransitions(payLaterOrder({ submissionStatus: 'submitted' }), refused())).toEqual(['charge_failed']);
+    expect(payLaterEmailTransitions(payLaterOrder({ submissionStatus: 'submitted' }), refused(), NOW)).toEqual(['charge_failed']);
     expect(payLaterEmailTransitions(payLaterOrder(), closedUnsent())).toEqual(['not_charged']);
     expect(payLaterEmailTransitions(payLaterOrder(), payLaterOrder({ cvStorageKey: 'x' }))).toEqual([]);
     expect(payLaterEmailTransitions({ paymentStatus: 'pending' }, { paymentStatus: 'paid', paymentOption: undefined })).toEqual([]);
     // Paid twice: the charge is not a «payment made» to announce.
     expect(payLaterEmailTransitions(payLaterOrder(), charged({ submissionCharge: { status: 'succeeded', duplicate: true } }))).toEqual([]);
+  });
+
+  it('selects each reminder only while unpaid, within its window and before its key is sent', () => {
+    const first = { ...refused(), paymentStatus: 'authorized', submissionCharge: {
+      ...refused().submissionCharge, status: 'retry_wait', attempt: 1, nextAttempt: 2, dueAt: NOW + HOUR,
+    } };
+    const second = { ...first, submissionCharge: { ...first.submissionCharge, attempt: 2, nextAttempt: 3 } };
+    const failed = refused();
+    const deadline = failed.submissionCharge.dunning.deadlineAt;
+    for (const [order, kind, time] of [
+      [first, 'charge_declined_1', NOW],
+      [second, 'charge_declined_2', NOW],
+      [failed, 'charge_failed', NOW],
+      [{ ...failed, notifications: { customer_charge_failed: { status: 'sent' } } }, 'charge_final_notice', deadline - 48 * HOUR],
+    ] as const) {
+      expect(payLaterEmailTransitions({}, order, time)).toEqual([kind]);
+      for (const patch of [{ paymentStatus: 'paid' }, { paymentStatus: 'refunded' }, { submissionStatus: 'withdrawn' }, { submissionStatus: 'closed' }]) {
+        expect(payLaterEmailTransitions({}, { ...order, ...patch }, time)).not.toContain(kind);
+      }
+      expect(payLaterEmailTransitions({}, { ...order, notifications: {
+        ...('notifications' in order ? order.notifications : {}), [`customer_${kind}`]: { status: 'sent' },
+      } }, time)).not.toContain(kind);
+    }
+    expect(payLaterEmailTransitions({}, failed, deadline - 48 * HOUR - 1)).not.toContain('charge_final_notice');
+    expect(payLaterEmailTransitions({}, failed, deadline)).toEqual([]);
   });
 
   it('sends the receipt once, however many times the order is written afterwards', async () => {

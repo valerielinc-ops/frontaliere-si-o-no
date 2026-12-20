@@ -16,6 +16,8 @@ import { createMemoryFirestore } from './helpers/memoryFirestore';
 import { canStartAssistedApplicationWork } from '../functions/src/assistedApplicationConstants.js';
 import {
   CHARGE_ATTEMPT_OFFSETS_MS,
+  ensureFallbackPaymentCheckout,
+  PAY_LATER_DUNNING_DEADLINE_MS,
   chargeReleasable,
   closeUnsentCharge,
   declineHeldCharge,
@@ -176,13 +178,19 @@ describe('«paga dopo»: the charge after the application was sent', () => {
   it('a declined card is retried now, +2 days and +6 days with a new reference each, then becomes charge_failed with a 5.99 € checkout', async () => {
     const { memory, db } = seed();
     const sumup = fakeSumUp('declined');
+    expect(await ensureFallbackPaymentCheckout({ db, orderId: 'order-1', sumup: sumup.client })).toMatchObject({ skipped: true });
+    expect(sumup.client.createPaymentCheckout).not.toHaveBeenCalled();
     await cycle(db, sumup.client);
-    expect(orderOf(memory).submissionCharge).toMatchObject({ status: 'retry_wait', attempt: 1, nextAttempt: 2 });
+    const dunning = orderOf(memory).submissionCharge.dunning;
+    expect(dunning.startedAt).toBeGreaterThan(0);
+    expect(dunning.deadlineAt - dunning.startedAt).toBe(PAY_LATER_DUNNING_DEADLINE_MS);
+    expect(orderOf(memory)).toMatchObject({ chargePending: true, sumupCheckoutId: 'fallback-order-1-2',
+      submissionCharge: { status: 'retry_wait', attempt: 1, nextAttempt: 2, dunning } });
     // Not due yet: nothing happens.
     await cycle(db, sumup.client, NOW + DAY);
     expect(sumup.calls.puts).toHaveLength(1);
     await cycle(db, sumup.client, NOW + CHARGE_ATTEMPT_OFFSETS_MS[1] + 1);
-    expect(orderOf(memory).submissionCharge).toMatchObject({ status: 'retry_wait', attempt: 2 });
+    expect(orderOf(memory).submissionCharge).toMatchObject({ status: 'retry_wait', attempt: 2, dunning });
     await cycle(db, sumup.client, NOW + CHARGE_ATTEMPT_OFFSETS_MS[2] + 1);
     expect(sumup.calls.created).toEqual(['order-1~charge~1', 'order-1~charge~2', 'order-1~charge~3']);
     expect(sumup.calls.puts).toHaveLength(3);
@@ -190,11 +198,51 @@ describe('«paga dopo»: the charge after the application was sent', () => {
       paymentStatus: 'charge_failed', paymentOption: 'on_submission', submissionStatus: 'submitted',
       sumupCheckoutId: 'fallback-order-1-2', expectedAmountCents: 599, chargePending: false,
     });
+    expect(orderOf(memory).submissionCharge.dunning).toEqual(dunning);
+    expect(sumup.client.createPaymentCheckout).toHaveBeenCalledTimes(1);
     expect(eventTypes(memory)).toEqual(expect.arrayContaining(['charge_attempt_failed', 'charge_failed']));
     expect(sumup.calls.deactivated).toEqual(['tok_test_1']);
     // Nothing more is ever charged.
     await cycle(db, sumup.client, NOW + 30 * DAY);
     expect(sumup.calls.puts).toHaveLength(3);
+  });
+
+  it('backfills a legacy decline without changing its next attempt, then closes dunning on payment', async () => {
+    const dueAt = NOW + 2 * DAY;
+    const { memory, db } = seed('order-1', authorizedOrder({ submissionCharge: {
+      status: 'retry_wait', attempt: 1, nextAttempt: 2, dueAt, firstAttemptAt: NOW, lastError: 'provider_failed',
+    } }));
+    const sumup = fakeSumUp('paid');
+    await cycle(db, sumup.client, NOW + DAY);
+    expect(orderOf(memory)).toMatchObject({ sumupCheckoutId: 'fallback-order-1-2', submissionCharge: {
+      dueAt, dunning: { startedAt: NOW, deadlineAt: NOW + 14 * DAY },
+    } });
+    expect(sumup.calls.puts).toHaveLength(0);
+    await cycle(db, sumup.client, dueAt);
+    expect(orderOf(memory)).toMatchObject({ paymentStatus: 'paid', submissionCharge: {
+      dunning: { closedAt: expect.any(Number), closeReason: 'automatic_payment' },
+    } });
+  });
+
+  it('flags the saved-card capture when the fallback checkout wins during a retry', async () => {
+    const { memory, db } = seed();
+    const sumup = fakeSumUp(['declined', 'paid']);
+    await cycle(db, sumup.client);
+    const charge = sumup.client.chargeWithSavedCard.getMockImplementation()!;
+    sumup.client.chargeWithSavedCard.mockImplementationOnce(async (args) => {
+      expect(orderOf(memory).sumupCheckoutId).toBe('fallback-order-1-2');
+      await db.collection('assisted_applications').doc('order-1').set({
+        paymentStatus: 'paid', sumupTransactionId: 'manual-payment',
+        submissionCharge: { dunning: { closedAt: NOW + 2 * DAY, closeReason: 'checkout_payment' } },
+      }, { merge: true });
+      return charge(args);
+    });
+    await cycle(db, sumup.client, NOW + 2 * DAY + 1);
+    expect(orderOf(memory)).toMatchObject({
+      paymentStatus: 'paid', sumupTransactionId: 'manual-payment',
+      duplicatePayment: { source: 'charge_after_payment', amountCents: 599 },
+    });
+    expect(eventTypes(memory).filter((type: string) => type === 'duplicate_payment_detected')).toHaveLength(1);
   });
 
   it('a request SumUp refuses (4xx) is held for the owner, not counted as a declined card', async () => {

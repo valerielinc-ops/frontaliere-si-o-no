@@ -245,6 +245,8 @@ function serializeOrder(doc, cvUrl) {
         lastError: boundedString(data.submissionCharge?.lastError, 80) || null,
         dueAt: Number(data.submissionCharge?.dueAt) || null,
         chargedAt: Number(data.submissionCharge?.chargedAt) || null,
+        deadlineAt: Number(data.submissionCharge?.dunning?.deadlineAt) || null,
+        dunningClosedAt: Number(data.submissionCharge?.dunning?.closedAt) || null,
       },
       // What the candidate accepted (the amount of the single charge) and what the owner may do about the charge.
       authorizedAmountCents: Number.isSafeInteger(data.paymentAuthorization?.amountCents) ? data.paymentAuthorization.amountCents : null,
