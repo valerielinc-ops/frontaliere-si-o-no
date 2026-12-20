@@ -22,6 +22,7 @@ import { pathToFileURL } from 'node:url';
 import { createdSinceFilter, newestFirst } from './lib/run-listing-window.mjs';
 import { canonicalJson as canonicalRecordContent } from '../lib/canonical-json-digest.mjs';
 import { listLoopFleetLedgerFiles } from '../lib/loop-fleet-ledger-files.mjs';
+import { text } from '../lib/loop-fleet-contract.mjs';
 import { hasL9PrivateEvidence, L9_PRIVATE_EVIDENCE } from '../lib/l9-artifact-privacy.mjs';
 
 export const SOURCE_LOOPS = Object.freeze([
@@ -43,10 +44,6 @@ const RUN_SHA_RE = /^[0-9a-f]{40}$/iu;
 function positiveInt(value, fallback) {
   const number = Number(value);
   return Number.isSafeInteger(number) && number > 0 ? number : fallback;
-}
-
-function text(value) {
-  return typeof value === 'string' && value.trim() ? value.trim() : null;
 }
 
 function parseJson(raw, fallback = null) {

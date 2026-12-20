@@ -34,7 +34,8 @@ vi.mock('@/hooks/seoHelpers', () => ({
 
 const mockParsePath = vi.fn();
 
-vi.mock('@/services/router', () => ({
+vi.mock('@/services/router', async (importOriginal) => ({
+  isLocaleRoot: (await importOriginal<typeof import('@/services/router')>()).isLocaleRoot,
   parsePath: (path: string) => mockParsePath(path),
   parseHashToPath: vi.fn(() => null),
   pushRoute: vi.fn(),
