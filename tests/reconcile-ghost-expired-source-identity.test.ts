@@ -46,6 +46,7 @@ function activeSibling() {
     title: 'Unterassistent/in Medizin (a)',
     company: 'Example Hospital',
     location: 'Liestal',
+    canton: 'TI',
     url: ACTIVE_URL,
     slug: 'medicina-subassista-a-example-hospital-liestal',
     slugByLocale: {
@@ -63,6 +64,7 @@ function archivedDuplicate(overrides = {}) {
     title: 'Unterassistent/in Medizin (a)',
     company: 'Example Hospital',
     location: 'Liestal',
+    canton: 'TI',
     slug: 'medicina-subassista-a-example-hospital-liestal-s9bict',
     slugByLocale: {
       // Generic locale slug both postings derive from the same title.

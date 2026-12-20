@@ -121,6 +121,7 @@ import { carryForwardFirstSeenAt } from './lib/first-seen-history.mjs';
 import { loadSourceHostOwnership, dropForeignOwnedVacancies } from './lib/crawler-source-hosts.mjs';
 import { compareExpiredAt } from './lib/compare-expired-at.mjs';
 import { createPostingProof, holdsEveryRoute, mergeGhostRoutes, postingMetadataKey } from './lib/ghost-route-transfer.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from './lib/published-slug-stability.mjs';
 import { detailDropSummaryFields } from './lib/crawler-detail-drop.mjs';
 import { stampCodeCommit } from './lib/checkout-code-commit.mjs';
 import { readJsonFile } from './lib/read-large-json.mjs';
@@ -5207,24 +5208,6 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
     return { cleanedExpired: expiredJobs || [], ghostCount: 0, mergedSlugs: 0, retainedGhostCount: 0 };
   }
 
-  const hasEqualNonEmptyLocaleSlug = (left, right) => {
-    const leftSlugs = left?.slugByLocale;
-    const rightSlugs = right?.slugByLocale;
-    if (
-      !leftSlugs
-      || typeof leftSlugs !== 'object'
-      || Array.isArray(leftSlugs)
-      || !rightSlugs
-      || typeof rightSlugs !== 'object'
-      || Array.isArray(rightSlugs)
-    ) return false;
-    return Object.entries(leftSlugs).some(([locale, value]) => {
-      if (typeof value !== 'string' || typeof rightSlugs[locale] !== 'string') return false;
-      const leftValue = value.trim();
-      const rightValue = rightSlugs[locale].trim();
-      return Boolean(leftValue && rightValue && leftValue === rightValue);
-    });
-  };
   const expiredGhostIdentity = (job) => {
     const url = String(job?.url ?? '').trim();
     if (url) return `url:${url}`;
@@ -5254,24 +5237,15 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
     activeByTCL.set(key, candidates);
   }
 
-  // Build an index of all active slugs (current + previous), retaining the
-  // full owner set. A transferred route can be stale or shared, so no first
-  // owner is sufficient evidence for deleting an archive record.
-  const activeSlugOwners = new Map();
-  const registerActiveSlug = (slug, job) => {
-    if (typeof slug !== 'string' || !slug.trim()) return;
-    const owners = activeSlugOwners.get(slug) || new Set();
-    owners.add(job);
-    activeSlugOwners.set(slug, owners);
-  };
+  // Index the canonical paths each active row can emit. Locale+slug alone is
+  // not route identity: a TI and ZH posting can share both while serving
+  // separate URLs. Keep unresolved ownership claims as blockers.
+  const activeRouteOwners = new Map();
   for (const j of activeJobs) {
-    registerActiveSlug(j.slug, j);
-    if (j.slugByLocale) Object.values(j.slugByLocale).forEach(s => registerActiveSlug(s, j));
-    if (j.previousSlugs) j.previousSlugs.forEach(s => registerActiveSlug(s, j));
-    if (j.previousSlugsByLocale && typeof j.previousSlugsByLocale === 'object') {
-      for (const arr of Object.values(j.previousSlugsByLocale)) {
-        if (Array.isArray(arr)) arr.forEach(s => registerActiveSlug(s, j));
-      }
+    for (const claim of jobDetailOwnershipRouteClaimsFor(j, { expired: false })) {
+      const owners = activeRouteOwners.get(claim.routeKey) || new Set();
+      owners.add(j);
+      activeRouteOwners.set(claim.routeKey, owners);
     }
   }
 
@@ -5281,14 +5255,6 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
   const postingProof = createPostingProof(activeJobs, expiredJobs);
 
   for (const ej of expiredJobs) {
-    const localeSlugs = ej.slugByLocale ? Object.values(ej.slugByLocale) : [];
-    // Prefer locale slugs when the archive has them: a top-level slug can be
-    // shared by distinct URLs, while a locale slug is the established route
-    // identity. Use the canonical top-level slug only for legacy entries that
-    // carry no usable locale slug map at all.
-    const expSlugs = localeSlugs.some((slug) => typeof slug === 'string' && slug.trim())
-      ? localeSlugs
-      : [ej.slug];
     const key = postingMetadataKey(ej);
     const candidates = activeByTCL.get(key) || [];
     if (candidates.length === 0) continue;
@@ -5310,40 +5276,23 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
       match = candidates[0];
     }
 
-    // Examine every matching route and every owner. A route held by another
-    // posting, or shared by multiple active postings, is contaminated/ambiguous
-    // evidence and must not authorize archive deletion or alias transfer.
+    // Examine every emitted archive path and every active owner. An unknown
+    // canton or alias owner blocks the slug key; a matching slug in a distinct
+    // canton remains a separate route with no overlap.
+    const expiredClaims = jobDetailOwnershipRouteClaimsFor(ej, { expired: true });
+    if (expiredClaims.length === 0 || expiredClaims.some((claim) => !claim.resolved || !claim.path)) continue;
+    if (expiredClaims.some((claim) => (
+      activeRouteOwners.has(`unresolved:${JSON.stringify([claim.locale, claim.slug])}`)
+    ))) continue;
     const routeOwners = [];
-    for (const slug of expSlugs) {
-      if (typeof slug !== 'string' || !slug.trim()) continue;
-      const owners = activeSlugOwners.get(slug);
+    for (const claim of expiredClaims) {
+      const owners = activeRouteOwners.get(claim.routeKey);
       if (!owners?.size) continue;
-      routeOwners.push({ slug, owners });
+      routeOwners.push({ routeKey: claim.routeKey, owners });
     }
     if (routeOwners.some(({ owners }) => owners.size !== 1 || !owners.has(match))) continue;
-    const overlapSlug = routeOwners[0]?.slug || null;
-    const overlapJob = overlapSlug ? match : null;
-    const hasSlugOverlap = Boolean(overlapSlug);
-
-    // Ghost: slug overlap + title match, or exact same IT slug
-    const expiredItSlug = String(ej.slugByLocale?.it ?? '').trim();
-    const matchItSlug = String(match?.slugByLocale?.it ?? '').trim();
-    const hasSameItSlug = Boolean(expiredItSlug && matchItSlug && expiredItSlug === matchItSlug);
-    // Legacy archives sometimes carry only de/fr/en locale maps. Without an
-    // Italian slug, require one equal non-empty locale value as the durable
-    // same-posting evidence; a shared locale key alone is not proof.
-    const hasMatchingLocaleSlug = hasEqualNonEmptyLocaleSlug(ej, match);
-    // An exact Italian slug is independent, decisive evidence. Do not let an
-    // unrelated non-Italian owner turn that valid proof into a rejection.
-    const proofOverlapSlug = hasSameItSlug ? null : overlapSlug;
-    const legacySamePosting = Boolean(
-      match
-      && !expiredItSlug
-      && !matchItSlug
-      && hasMatchingLocaleSlug
-      && !overlapSlug,
-    );
-    if (!match || (!hasSlugOverlap && !hasSameItSlug && !legacySamePosting)) continue;
+    const overlapRouteKey = routeOwners[0]?.routeKey || null;
+    if (!match || !overlapRouteKey) continue;
     // A ghost is the SAME posting under another slug. An archive record that
     // names its source posting (url, sourceIdentity, or the history a dedup
     // merge leaves) and does not name the matched job is a different posting
@@ -5363,8 +5312,8 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
     ghostIds.add(ghostId);
     ghostEvidenceById.set(ghostId, {
       match,
-      overlapSlug: proofOverlapSlug,
-      overlapJob: proofOverlapSlug ? overlapJob : null,
+      overlapRouteKey,
+      overlapJob: match,
     });
 
     // The match above may rest on merge history, a raw id or a URL key that
@@ -5393,7 +5342,11 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
   // every record sharing that identity.
   const retainedIds = new Set();
   let allActiveRoutes = null;
-  const activeRoutes = () => (allActiveRoutes ??= new Set(activeJobs.flatMap((job) => [...localeRouteKeys(job)])));
+  const activeRoutes = () => (allActiveRoutes ??= new Set(activeJobs.flatMap((job) => (
+    jobDetailOwnershipRouteClaimsFor(job, { expired: false })
+      .filter((claim) => claim.resolved && claim.path)
+      .map((claim) => claim.path)
+  ))));
   for (const ej of expiredJobs) {
     const id = expiredGhostIdentity(ej);
     if (!ghostIds.has(id)) continue;
@@ -5443,7 +5396,7 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
           return {
             expired: ej,
             match: evidence?.match,
-            overlapSlug: evidence?.overlapSlug || null,
+            overlapRouteKey: evidence?.overlapRouteKey || null,
             overlapJob: evidence?.overlapJob || null,
           };
         });

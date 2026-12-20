@@ -17,7 +17,10 @@ import {
   LEGACY_PREV_SLUGS_CAP,
 } from './dedicated-crawler-common.mjs';
 import { localeRouteKeys } from './expired-jobs-archive.mjs';
-import { jobDetailOwnershipPathsFor } from './published-slug-stability.mjs';
+import {
+  jobDetailOwnershipPathsFor,
+  jobDetailOwnershipRouteClaimsFor,
+} from './published-slug-stability.mjs';
 import {
   hasSinglePostingToken, ownPostingIdentities, postingIdentityRouteKey,
 } from './single-posting-identity.mjs';
@@ -150,12 +153,20 @@ function historyRoutes(ghost) {
 export function mergeGhostRoutes(match, ghost, { proven = false } = {}) {
   const added = new Set();
   transferUnattributedSlugs(match, ghost, added);
-  const heldRoutes = localeRouteKeys(match, { expired: false });
+  const heldRoutes = new Set(jobDetailOwnershipRouteClaimsFor(match, { expired: false })
+    .filter((claim) => claim.resolved && claim.path)
+    .map((claim) => claim.path));
   const routes = proven ? [...currentRoutes(ghost), ...historyRoutes(ghost)] : currentRoutes(ghost);
   for (const [locale, slug] of routes) {
     if (!slug) continue;
+    const archivedOwnership = jobDetailOwnershipPathsFor(locale, slug, ghost, { expired: true });
     const ownership = jobDetailOwnershipPathsFor(locale, slug, match, { expired: false });
-    if (!ownership || ownership.paths.some((route) => heldRoutes.has(route))) continue;
+    if (
+      !archivedOwnership
+      || !ownership
+      || archivedOwnership.paths.some((route) => !ownership.paths.includes(route))
+      || ownership.paths.some((route) => heldRoutes.has(route))
+    ) continue;
     if (addGhostSlugWithoutEviction(match, locale, slug)) {
       added.add(slug);
       for (const route of ownership.paths) heldRoutes.add(route);
@@ -171,8 +182,15 @@ export function mergeGhostRoutes(match, ghost, { proven = false } = {}) {
  */
 export function holdsEveryRoute(match, record, activeRoutes) {
   if (!match) return false;
-  const held = localeRouteKeys(match, { expired: false });
-  const missing = [...localeRouteKeys(record, { expired: true })].filter((route) => !held.has(route));
+  const recordClaims = jobDetailOwnershipRouteClaimsFor(record, { expired: true });
+  const matchClaims = jobDetailOwnershipRouteClaimsFor(match, { expired: false });
+  if (
+    recordClaims.length === 0
+    || recordClaims.some((claim) => !claim.resolved || !claim.path)
+    || matchClaims.some((claim) => !claim.resolved || !claim.path)
+  ) return false;
+  const held = new Set(matchClaims.map((claim) => claim.path));
+  const missing = recordClaims.map((claim) => claim.path).filter((route) => !held.has(route));
   if (missing.length === 0) return true;
   const everywhere = activeRoutes();
   return missing.every((route) => everywhere.has(route));

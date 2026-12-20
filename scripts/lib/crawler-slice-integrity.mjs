@@ -17,6 +17,7 @@ import {
   archiveRecordSourceIdentities,
   stablePostingIdentities,
 } from './job-identity.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
 
 const JOB_SLICE_PATH_RE = /(?:^|\/)data\/jobs\/(?:by-crawler|expired\/by-crawler)\/[^/]+\.json$/;
 const ACTIVE_JOB_SLICE_PATH_RE = /(?:^|\/)data\/jobs\/by-crawler\/[^/]+\.json$/;
@@ -456,13 +457,7 @@ function buildGhostActiveIndex(activeJobs) {
   if (!Array.isArray(activeJobs) || activeJobs.length === 0) return null;
   const activeByTCL = new Map();
   const activeByProofTCL = new Map();
-  const activeSlugOwners = new Map();
-  const registerActiveSlug = (slug, job) => {
-    if (typeof slug !== 'string' || !slug.trim()) return;
-    const owners = activeSlugOwners.get(slug) || new Set();
-    owners.add(job);
-    activeSlugOwners.set(slug, owners);
-  };
+  const activeRouteOwners = new Map();
   const addCandidate = (map, key, job) => {
     if (!key) return;
     const candidates = map.get(key) || [];
@@ -474,18 +469,13 @@ function buildGhostActiveIndex(activeJobs) {
     addCandidate(activeByTCL, key, job);
     const proofKey = titleCompanyLocationKey(job);
     addCandidate(activeByProofTCL, proofKey, job);
-    registerActiveSlug(job?.slug, job);
-    if (job?.slugByLocale && typeof job.slugByLocale === 'object') {
-      for (const slug of Object.values(job.slugByLocale)) registerActiveSlug(slug, job);
-    }
-    for (const slug of job?.previousSlugs || []) registerActiveSlug(slug, job);
-    if (job?.previousSlugsByLocale && typeof job.previousSlugsByLocale === 'object') {
-      for (const slugs of Object.values(job.previousSlugsByLocale)) {
-        if (Array.isArray(slugs)) for (const slug of slugs) registerActiveSlug(slug, job);
-      }
+    for (const claim of jobDetailOwnershipRouteClaimsFor(job, { expired: false })) {
+      const owners = activeRouteOwners.get(claim.routeKey) || new Set();
+      owners.add(job);
+      activeRouteOwners.set(claim.routeKey, owners);
     }
   }
-  return { activeByTCL, activeByProofTCL, activeSlugOwners };
+  return { activeByTCL, activeByProofTCL, activeRouteOwners };
 }
 
 /** Shared active-owner index for writers that emit expired-ghost proof. */
@@ -494,20 +484,16 @@ export function buildGhostExpiredProofIndex(activeJobs) {
 }
 
 function isGhostExpiredEntry(entry, activeIndex) {
-  const localeSlugs = entry?.slugByLocale && typeof entry.slugByLocale === 'object'
-    ? Object.values(entry.slugByLocale)
-    : [];
-  const expiredSlugs = localeSlugs.some((slug) => typeof slug === 'string' && slug.trim())
-    ? localeSlugs
-    : [entry?.slug];
   const key = `${(entry?.title || '').toLowerCase().trim()}||${(entry?.company || '').toLowerCase().trim()}||${(entry?.location || '').toLowerCase().trim()}`;
   const candidates = activeIndex.activeByTCL.get(key) || [];
   const match = selectGhostActiveMatch(entry, candidates);
   if (!match) return false;
-  const routeOwners = ghostRouteOwners(expiredSlugs, activeIndex, match);
-  if (!routeOwners) return false;
-  const sameItSlug = match && entry?.slugByLocale?.it === match?.slugByLocale?.it;
-  return Boolean(routeOwners.length > 0 || sameItSlug || hasEqualNonEmptyLocaleSlug(entry, match));
+  const routeOwners = ghostRouteOwners(
+    jobDetailOwnershipRouteClaimsFor(entry, { expired: true }),
+    activeIndex,
+    match,
+  );
+  return Boolean(routeOwners?.length);
 }
 
 function selectGhostActiveMatch(entry, candidates) {
@@ -519,14 +505,17 @@ function selectGhostActiveMatch(entry, candidates) {
   return stablePostingIdentities(candidates[0]).size === 0 ? candidates[0] : null;
 }
 
-/** null means a route is ambiguous or owned by a different active posting. */
-function ghostRouteOwners(slugs, activeIndex, match) {
+/** null means route ownership is unresolved or belongs to a different posting. */
+function ghostRouteOwners(claims, activeIndex, match) {
   const overlaps = [];
-  for (const slug of slugs) {
-    const owners = activeIndex.activeSlugOwners.get(slug);
+  for (const claim of claims) {
+    if (!claim.resolved || !claim.path) return null;
+    const unresolvedKey = `unresolved:${JSON.stringify([claim.locale, claim.slug])}`;
+    if (activeIndex.activeRouteOwners.has(unresolvedKey)) return null;
+    const owners = activeIndex.activeRouteOwners.get(claim.routeKey);
     if (!owners?.size) continue;
     if (owners.size !== 1 || !owners.has(match)) return null;
-    overlaps.push(slug);
+    overlaps.push(claim.routeKey);
   }
   return overlaps;
 }
@@ -1169,48 +1158,10 @@ function pathMatchesProofTarget(filePath, proofPath) {
   return Boolean(expected) && (actual === expected || actual.endsWith(`/${expected}`));
 }
 
-function activeGhostReachableSlugs(job) {
-  const values = [
-    job?.slug,
-    ...Object.values(job?.slugByLocale && typeof job.slugByLocale === 'object' ? job.slugByLocale : {}),
-    ...(Array.isArray(job?.previousSlugs) ? job.previousSlugs : []),
-    ...Object.values(
-      job?.previousSlugsByLocale && typeof job.previousSlugsByLocale === 'object'
-        ? job.previousSlugsByLocale
-        : {},
-    ).flatMap((slugs) => (Array.isArray(slugs) ? slugs : [])),
-  ];
-  return new Set(nonEmptyStrings(values));
-}
-
-function expiredGhostOverlapSlugs(job) {
-  const localeSlugs = job?.slugByLocale && typeof job.slugByLocale === 'object'
-    ? Object.values(job.slugByLocale)
-    : [];
-  return new Set(nonEmptyStrings(
-    localeSlugs.some((slug) => typeof slug === 'string' && slug.trim())
-      ? localeSlugs
-      : [job?.slug],
-  ));
-}
-
-function hasEqualNonEmptyLocaleSlug(left, right) {
-  const leftSlugs = left?.slugByLocale;
-  const rightSlugs = right?.slugByLocale;
-  if (
-    !leftSlugs
-    || typeof leftSlugs !== 'object'
-    || Array.isArray(leftSlugs)
-    || !rightSlugs
-    || typeof rightSlugs !== 'object'
-    || Array.isArray(rightSlugs)
-  ) return false;
-  return Object.entries(leftSlugs).some(([locale, value]) => {
-    if (typeof value !== 'string' || typeof rightSlugs[locale] !== 'string') return false;
-    const leftValue = value.trim();
-    const rightValue = rightSlugs[locale].trim();
-    return Boolean(leftValue && rightValue && leftValue === rightValue);
-  });
+function emittedGhostRouteKeys(job, { expired }) {
+  const claims = jobDetailOwnershipRouteClaimsFor(job, { expired });
+  if (claims.length === 0 || claims.some((claim) => !claim.resolved || !claim.path)) return null;
+  return new Set(claims.map((claim) => claim.routeKey));
 }
 
 /**
@@ -1224,21 +1175,13 @@ export function findGhostExpiredReconciliationMatch(entry, activeIndex) {
   const candidates = activeIndex.activeByProofTCL?.get(expiredKey) || [];
   const match = selectGhostActiveMatch(entry, candidates);
   if (!match) return null;
-  const overlaps = ghostRouteOwners(expiredGhostOverlapSlugs(entry), activeIndex, match);
-  if (!overlaps) return null;
-  if (overlaps.length > 0) {
-    return { match, overlapSlug: overlaps[0], overlapJob: match };
-  }
-  const expiredItSlug = String(entry?.slugByLocale?.it ?? '').trim();
-  const matchItSlug = String(match?.slugByLocale?.it ?? '').trim();
-  if (expiredItSlug || matchItSlug) {
-    return expiredItSlug && matchItSlug && expiredItSlug === matchItSlug
-      ? { match, overlapSlug: null, overlapJob: null }
-      : null;
-  }
-  return hasEqualNonEmptyLocaleSlug(entry, match)
-    ? { match, overlapSlug: null, overlapJob: null }
-    : null;
+  const overlaps = ghostRouteOwners(
+    jobDetailOwnershipRouteClaimsFor(entry, { expired: true }),
+    activeIndex,
+    match,
+  );
+  if (!overlaps || overlaps.length === 0) return null;
+  return { match, overlapRouteKey: overlaps[0], overlapJob: match };
 }
 
 function isValidGhostExpiredProofEntry(entry, removedJob) {
@@ -1252,27 +1195,19 @@ function isValidGhostExpiredProofEntry(entry, removedJob) {
   if (!expiredKey || expiredKey !== titleCompanyLocationKey(match)) return false;
   if (!archiveRecordNamesPosting(expired, match)) return false;
 
-  const overlapSlug = String(entry.overlapSlug ?? '').trim();
-  if (overlapSlug) {
-    return Boolean(
-      expiredGhostOverlapSlugs(expired).has(overlapSlug)
-      && entry.overlapJob
-      && typeof entry.overlapJob === 'object'
-      && titleCompanyLocationKey(entry.overlapJob) === expiredKey
-      && titleCompanyLocationKey(entry.overlapJob) === titleCompanyLocationKey(match)
-      && activeGhostReachableSlugs(entry.overlapJob).has(overlapSlug),
-    );
-  }
-
-  const expiredItSlug = String(expired?.slugByLocale?.it ?? '').trim();
-  const matchItSlug = String(match?.slugByLocale?.it ?? '').trim();
-  if (expiredItSlug || matchItSlug) {
-    return Boolean(expiredItSlug && matchItSlug && expiredItSlug === matchItSlug);
-  }
-  // The writer records the first active owner of every expired locale slug in
-  // overlapSlug/overlapJob. If no Italian slug is available, require an exact
-  // non-empty locale value rather than accepting a shared locale key alone.
-  return hasEqualNonEmptyLocaleSlug(expired, match);
+  const overlapRouteKey = String(entry.overlapRouteKey ?? '').trim();
+  const expiredRoutes = emittedGhostRouteKeys(expired, { expired: true });
+  const activeRoutes = emittedGhostRouteKeys(match, { expired: false });
+  return Boolean(
+    overlapRouteKey
+    && expiredRoutes?.has(overlapRouteKey)
+    && activeRoutes?.has(overlapRouteKey)
+    && entry.overlapJob
+    && typeof entry.overlapJob === 'object'
+    && titleCompanyLocationKey(entry.overlapJob) === expiredKey
+    && titleCompanyLocationKey(entry.overlapJob) === titleCompanyLocationKey(match)
+    && emittedGhostRouteKeys(entry.overlapJob, { expired: false })?.has(overlapRouteKey),
+  );
 }
 
 function expiredGhostProofMetadata(proof) {

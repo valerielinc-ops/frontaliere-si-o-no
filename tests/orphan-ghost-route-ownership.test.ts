@@ -17,6 +17,7 @@ import { reconcileGhostExpired } from '../scripts/assemble-jobs-dataset.mjs';
 import { reconcileExpiredSlugs, reconcileOrphanSlugs, updateCrawlerSlices } from '../scripts/reconcile-job-slugs.mjs';
 import { localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
 import { createPostingProof } from '../scripts/lib/ghost-route-transfer.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'orphan-ghost-routes-'));
 afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }));
@@ -34,11 +35,13 @@ type Job = Record<string, any>;
 
 const activeJob = (overrides: Job = {}): Job => ({
   ...META, companyKey: 'example-garden', id: 'example-garden-1', url: POSTING,
+  canton: 'TI',
   slug: LIVE, slugByLocale: { it: LIVE }, ...overrides,
 });
 
 const ghost = (overrides: Job = {}): Job => ({
   ...META, companyKey: 'example-garden',
+  canton: 'TI',
   slug: LIVE,
   slugByLocale: { it: LIVE, en: 'sibling-keeper-en-example-garden', de: 'sibling-keeper-de-example-garden' },
   previousSlugs: ['sibling-keeper-legacy-example-garden'],
@@ -136,6 +139,67 @@ describe('ghost pass — current and flat slugs need the posting each record dec
     expect(gained(active)).toEqual([]);
     expect(result.mergedSlugs).toBe(0);
     expect(result.cleanedExpired).toEqual([record]);
+  });
+
+  it('keeps the expired ZH URL when the active TI record has the same locale slug', () => {
+    const sharedSlug = 'greenhouse-keeper-example-garden-exampletown';
+    const active = activeJob({
+      slug: sharedSlug,
+      slugByLocale: { it: sharedSlug },
+      canton: 'TI',
+    });
+    const archived = ghost({
+      slug: sharedSlug,
+      slugByLocale: { it: sharedSlug },
+      canton: 'ZH',
+      expiredAt: new Date().toISOString(),
+    });
+
+    const activeRoute = jobDetailOwnershipRouteClaimsFor(active, { expired: false })
+      .find((claim) => claim.locale === 'it' && claim.slug === sharedSlug)?.path;
+    const archivedRoute = jobDetailOwnershipRouteClaimsFor(archived, { expired: true })
+      .find((claim) => claim.locale === 'it' && claim.slug === sharedSlug)?.path;
+    expect(activeRoute).toBeTruthy();
+    expect(archivedRoute).toBeTruthy();
+    expect(activeRoute).not.toBe(archivedRoute);
+
+    const result = reconcileGhostExpired([active], [archived], { sliceDir: tmp });
+
+    expect(result.ghostCount).toBe(0);
+    expect(result.cleanedExpired).toEqual([archived]);
+  });
+
+  it('does not transfer an archived alias mapped to ZH onto the active TI route', () => {
+    const activeSlug = 'current-greenhouse-keeper-example-garden-exampletown';
+    const archivedAlias = 'legacy-greenhouse-keeper-example-garden-exampletown';
+    const active = activeJob({
+      slug: activeSlug,
+      slugByLocale: { it: activeSlug },
+      canton: 'TI',
+    });
+    const archived = ghost({
+      slug: activeSlug,
+      slugByLocale: { it: activeSlug },
+      previousSlugs: [archivedAlias],
+      previousSlugsByLocale: { it: [archivedAlias] },
+      previousSlugCantonByLocale: { it: { [archivedAlias]: 'ZH' } },
+      canton: 'TI',
+      expiredAt: new Date().toISOString(),
+    });
+
+    const archivedAliasPath = jobDetailOwnershipRouteClaimsFor(archived, { expired: true })
+      .find((claim) => claim.slug === archivedAlias)?.path;
+    const activeAliasPath = jobDetailOwnershipRouteClaimsFor({ ...active, previousSlugsByLocale: { it: [archivedAlias] } }, { expired: false })
+      .find((claim) => claim.slug === archivedAlias)?.path;
+    expect(archivedAliasPath).toBeTruthy();
+    expect(activeAliasPath).toBeTruthy();
+    expect(archivedAliasPath).not.toBe(activeAliasPath);
+
+    const result = reconcileGhostExpired([active], [archived], { sliceDir: tmp });
+
+    expect(result.ghostCount).toBe(0);
+    expect(result.cleanedExpired).toEqual([archived]);
+    expect(active.previousSlugsByLocale?.it).not.toContain(archivedAlias);
   });
 
   it('assigns nothing when two titles declare the same URL', () => {
