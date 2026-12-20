@@ -46,6 +46,7 @@ import {
   jobMatchesCity,
   renderWeeklyEmployersPage,
   buildCantonJobsIndex,
+  listEligibleChCantons,
   resolveWeeklyJobCanton,
   weeklyEmployersPlugin,
   type JobsSnapshot,
@@ -54,6 +55,7 @@ import {
 import {
   buildCantonEmployersPath,
   clearChCantonPagesCache,
+  emitChCantonEmployersPages,
 } from '../build-plugins/weeklyEmployersChCantonPages';
 import { activeJobPathOwnerKey } from '../build-plugins/shared/activeJobPageSelection';
 import { selectActiveJobDetailInventoryWithRouteOwners } from '../build-plugins/shared/activeJobDetailInventory.mjs';
@@ -959,6 +961,47 @@ describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
     expect(zurichDe?.jobs.some((job) => job.id === deRouteOwner?.id)).toBe(true);
     expect(zurichDe?.jobs.some((job) => job.id === 'weekly-zh-shadow-route')).toBe(false);
     expect(zurichIt?.jobs.some((job) => job.id === 'weekly-zh-geography-route')).toBe(true);
+  });
+
+  it('keeps canonical half-canton groups in locale counts and page eligibility', async () => {
+    const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'weekly-employers-half-canton-'));
+    const dataDir = path.join(rootDir, 'data');
+    const distDir = path.join(rootDir, 'dist');
+    fs.mkdirSync(dataDir, { recursive: true });
+    fs.copyFileSync(path.join(ROOT, 'data/canton-url-slugs.json'), path.join(dataDir, 'canton-url-slugs.json'));
+    const description = Array.from({ length: 60 }, () => 'Esperienza professionale documentata').join(' ');
+    const cantons = ['AI', 'AI', 'AI', 'AR', 'AR', 'BL', 'BL', 'BL', 'BS', 'BS'] as const;
+    const jobs: WeeklyCountableJob[] = cantons.map((canton, index) => ({
+      id: `half-canton-${index}`,
+      slug: `half-canton-route-${index}`,
+      title: `Posizione ${index}`,
+      company: `Datore ${index}`,
+      companyKey: `datore-${index}`,
+      canton,
+      description,
+      descriptionByLocale: { it: description, en: description, de: description, fr: description },
+    }));
+    const inventory = selectActiveJobDetailInventoryWithRouteOwners(jobs, resolveWeeklyJobCanton);
+    const index = buildCantonJobsIndex(inventory.jobs, inventory.routeOwners);
+
+    expect(index.byLocale.get('it')?.get('APPENZELLO')?.activeJobsCount).toBe(5);
+    expect(index.byLocale.get('de')?.get('BASILEA')?.activeJobsCount).toBe(5);
+    expect(listEligibleChCantons(index, 'it')).toContain('APPENZELLO');
+    expect(listEligibleChCantons(index, 'de')).toContain('BASILEA');
+
+    try {
+      const result = await emitChCantonEmployersPages({ rootDir, distDir, jobs: inventory.jobs, routeOwners: inventory.routeOwners });
+      const itPath = buildCantonEmployersPath('it', 'appenzello');
+      const itPage = fs.readFileSync(path.join(distDir, itPath.replace(/^\/+/, ''), 'index.html'), 'utf-8');
+      const dePath = buildCantonEmployersPath('de', 'basel');
+      const dePage = fs.readFileSync(path.join(distDir, dePath.replace(/^\/+/, ''), 'index.html'), 'utf-8');
+      expect(result.cantonsEmitted).toContainEqual({ code: 'APPENZELLO', locale: 'it', jobsCount: 5, employersCount: 5 });
+      expect(result.cantonsEmitted).toContainEqual({ code: 'BASILEA', locale: 'de', jobsCount: 5, employersCount: 5 });
+      expect(itPage).toContain('<meta name=robots content="index, follow');
+      expect(dePage).toContain('<meta name=robots content="index, follow');
+    } finally {
+      fs.rmSync(rootDir, { recursive: true, force: true });
+    }
   });
 
   it('uses locale route ownership for canton counts, indexability, and bridges', async () => {

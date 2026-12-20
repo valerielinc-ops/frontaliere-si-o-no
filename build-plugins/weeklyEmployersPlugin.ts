@@ -127,6 +127,7 @@ import { buildTitleWithBrand } from './shared/titleSuffix';
 import { capSearchStatsLandingTitle } from './jobsSeoPagesPlugin';
 import { renderJobBoardCommuterContext } from './shared/jobBoardCommuterContext';
 import {
+  resolveCantonGroup as sharedResolveCantonGroup,
   resolveCantonSection as sharedResolveCantonSection,
   resolveJobCanton as sharedResolveJobCanton,
 } from './shared/cantonSection';
@@ -676,6 +677,11 @@ export function loadChCantonMunicipalities(
   return out;
 }
 
+/** Canonical groups owned by the detail route resolver, including half-cantons. */
+const CH_CANTON_ROUTE_KEYS: readonly string[] = Object.freeze(
+  [...new Set(SWISS_CANTON_CODES.map(sharedResolveCantonGroup))],
+);
+
 /** Empty fallback map — every canton present, every set empty. */
 const EMPTY_CANTON_MAP: ReadonlyMap<SwissCantonCode, ReadonlySet<string>> = (() => {
   const m = new Map<SwissCantonCode, ReadonlySet<string>>();
@@ -733,9 +739,9 @@ export function resolveJobCanton(
  * page emitter lands.
  */
 export interface ChCantonJobsBucket {
-  readonly canton: SwissCantonCode;
+  readonly canton: string;
   readonly activeJobsCount: number;
-  /** Active jobs in this canton (IT-locale gate, mirrors legacy). */
+  /** Jobs in this canonical canton route group for this locale. */
   readonly jobs: readonly WeeklyCountableJob[];
   /** employerKey → jobs[] for this canton. Only non-empty companies keyed. */
   readonly byEmployer: ReadonlyMap<string, readonly WeeklyCountableJob[]>;
@@ -749,7 +755,7 @@ export interface ChCantonJobsBucket {
 export interface ChCantonJobsIndex {
   readonly byLocale: ReadonlyMap<
     WeeklyEmployersLocale,
-    ReadonlyMap<SwissCantonCode, ChCantonJobsBucket>
+    ReadonlyMap<string, ChCantonJobsBucket>
   >;
 }
 
@@ -767,13 +773,13 @@ export function buildCantonJobsIndex(
   jobs: readonly WeeklyCountableJob[],
   routeOwners: ReadonlyMap<string, ActiveWeeklyCountableJob | null>,
 ): ChCantonJobsIndex {
-  const byLocale = new Map<WeeklyEmployersLocale, ReadonlyMap<SwissCantonCode, ChCantonJobsBucket>>();
+  const byLocale = new Map<WeeklyEmployersLocale, ReadonlyMap<string, ChCantonJobsBucket>>();
   for (const locale of WEEKLY_EMPLOYERS_LOCALES) {
-    const buckets = new Map<SwissCantonCode, { jobs: WeeklyCountableJob[]; byEmployer: Map<string, WeeklyCountableJob[]> }>();
-    for (const code of SWISS_CANTON_CODES) buckets.set(code, { jobs: [], byEmployer: new Map() });
+    const buckets = new Map<string, { jobs: WeeklyCountableJob[]; byEmployer: Map<string, WeeklyCountableJob[]> }>();
+    for (const code of CH_CANTON_ROUTE_KEYS) buckets.set(code, { jobs: [], byEmployer: new Map() });
     for (const job of uniqueActiveJobsForLocale(jobs, locale, routeOwners)) {
       const resolved = resolveWeeklyJobCanton(job);
-      const canton = SWISS_CANTON_CODES.find((code) => code === resolved);
+      const canton = CH_CANTON_ROUTE_KEYS.find((code) => code === resolved);
       if (!canton) continue;
       const bucket = buckets.get(canton);
       if (!bucket) continue;
@@ -786,7 +792,7 @@ export function buildCantonJobsIndex(
       if (list) list.push(job);
       else bucket.byEmployer.set(key, [job]);
     }
-    const out = new Map<SwissCantonCode, ChCantonJobsBucket>();
+    const out = new Map<string, ChCantonJobsBucket>();
     for (const [canton, bucket] of buckets.entries()) out.set(canton, { canton, activeJobsCount: bucket.jobs.length, jobs: bucket.jobs, byEmployer: bucket.byEmployer });
     byLocale.set(locale, out);
   }
@@ -806,11 +812,11 @@ export function buildCantonJobsIndex(
 export function listEligibleChCantons(
   index: ChCantonJobsIndex,
   locale: WeeklyEmployersLocale = 'it',
-): readonly SwissCantonCode[] {
-  const out: SwissCantonCode[] = [];
+): readonly string[] {
+  const out: string[] = [];
   const byCanton = index.byLocale.get(locale);
   if (!byCanton) return out;
-  for (const code of SWISS_CANTON_CODES) {
+  for (const code of CH_CANTON_ROUTE_KEYS) {
     if (code === 'TI') continue;
     const bucket = byCanton.get(code);
     if (!bucket) continue;
