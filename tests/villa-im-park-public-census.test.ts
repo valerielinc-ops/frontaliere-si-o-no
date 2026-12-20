@@ -31,6 +31,7 @@ import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty
 
 const BOARD_ORIGIN = 'https://www.swissmedical.net';
 const BOARD_PATH = '/de/karriere/stellenangebote';
+const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
 const boardPageUrl = (page: number) => page === 1
   ? `${BOARD_ORIGIN}${BOARD_PATH}`
   : `${BOARD_ORIGIN}${BOARD_PATH}/page${page}`;
@@ -126,7 +127,7 @@ const VILLA_DESCRIPTION = [
 function detailHtml({
   title = 'Dipl. Pflegefachperson',
   description = VILLA_DESCRIPTION,
-  datePosted = '2026-12-01',
+  datePosted = daysAgo(1),
   includeStreet = true,
 }: { title?: string; description?: string; datePosted?: string; includeStreet?: boolean } = {}) {
   return `<html><body><main itemscope itemtype="https://schema.org/JobPosting">
@@ -220,6 +221,16 @@ describe('Villa im Park official board census', () => {
     expect(() => validateRedirectUrl('https://api.smartrecruiters.com/v1/companies/SwissMedicalNetwork1/postings')).toThrow(/permitted page/);
   });
 
+  it.each([
+    ['exhausted repeated HTTP 429', Object.assign(new Error('HTTP 429 retry budget exhausted'), { retryable: true })],
+    ['fetch failure without an HTTP status', new TypeError('fetch failed')],
+  ])('does not accept a census on %s', async (_label, failure) => {
+    source.htmlFor = () => { throw failure; };
+
+    await expect(fetchCompleteSwissMedicalNetworkBoardCensus()).rejects.toThrow();
+    expect(source.calls.map(({ url }) => url)).toEqual([boardPageUrl(1)]);
+  });
+
   it('publishes an exact Villa card only from its complete linked public JobPosting detail', async () => {
     installCensuses(census([
       card({ id: '1001', hospital: 'Privatklinik Villa im Park', href: villaDetailUrl }),
@@ -239,6 +250,18 @@ describe('Villa im Park official board census', () => {
     });
     expect(source.calls.at(-1)?.url).toBe(villaDetailUrl);
     expect(source.calls.every(({ url }) => new URL(url).hostname !== 'api.smartrecruiters.com')).toBe(true);
+  });
+
+  it('normalizes embedded line breaks in official card and JobPosting titles before comparing them', async () => {
+    const lineBrokenTitle = 'Dipl. Pflegefachperson\n  80-100 %';
+    installCensuses(census([
+      card({ id: '1001', hospital: 'Privatklinik Villa im Park', title: lineBrokenTitle, href: villaDetailUrl }),
+    ]), undefined, new Map([[new URL(villaDetailUrl).pathname, detailHtml({ title: lineBrokenTitle })]]));
+
+    const jobs = await fetchAllVillaImParkJobs();
+
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0].title).toBe('Dipl. Pflegefachperson 80-100 %');
   });
 
   it('preserves failure when an exact clinic card links to malformed detail data', async () => {

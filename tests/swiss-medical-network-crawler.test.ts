@@ -93,7 +93,7 @@ describe('Swiss Medical Network umbrella ownership', () => {
     expect(isDedicatedClinicOwnedPosting(reseauPosting('Saint-Imier'))).toBe(false);
   });
 
-  it('clears the full company slice only after a complete global-zero census', () => {
+  it('keeps stored jobs on the first complete global-zero census under the existing miss grace', () => {
     const existing = [storedJob('744000100000001'), storedJob('744000100000002', 'privatklinik-obach')];
     const merged = mergeSwissMedicalNetworkCompanyJobs(existing, [], {
       total: 0,
@@ -101,7 +101,9 @@ describe('Swiss Medical Network umbrella ownership', () => {
       cards: [],
     });
 
-    expect(merged).toEqual([]);
+    expect(merged).toHaveLength(existing.length);
+    expect(merged.map(({ url }) => url)).toEqual(existing.map(({ url }) => url));
+    expect(merged.every((job) => job.crawlerMissStreak === 1)).toBe(true);
   });
 
   it('keeps prior jobs when a complete board has only another clinic’s postings', () => {

@@ -21,6 +21,16 @@ describe('runMayCountMisses', () => {
     expect(runMayCountMisses({ observedCount: -3 })).toBe(false);
   });
 
+  it('counts a complete source-proven zero under the existing miss grace', () => {
+    expect(runMayCountMisses({ observedCount: 0, sourceProvenEmptySnapshot: true })).toBe(true);
+    expect(runMayCountMisses({
+      observedCount: 0,
+      sourceProvenEmptySnapshot: true,
+      fetchOutcome: 'exhausted_retry',
+    })).toBe(false);
+    expect(runMayCountMisses({ observedCount: 1, sourceProvenEmptySnapshot: true })).toBe(true);
+  });
+
   it.each([...CRAWLER_FETCH_FAILURE_OUTCOMES])('never counts a run that reports %s', (fetchOutcome) => {
     expect(runMayCountMisses({ observedCount: 40, fetchOutcome })).toBe(false);
   });

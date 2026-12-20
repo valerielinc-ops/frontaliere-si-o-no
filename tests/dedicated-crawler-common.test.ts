@@ -1138,8 +1138,8 @@ describe('mergePreserveLocaleData grace-period retention (silent job loss guard)
   it('drops a job only after it has been missing for more consecutive successful crawls than the grace period allows', async () => {
     const { mergePreserveLocaleData } = await import('../scripts/lib/dedicated-crawler-common.mjs');
 
-    // A successful crawl that lists another job but not this one: the only
-    // thing that may charge a miss (an empty batch observes nothing).
+    // A successful crawl that lists another job but not this one is the
+    // ordinary non-empty path that may charge a miss.
     const otherJob = { url: 'https://example.com/job/other', title: 'Other Role' };
     let dataset = [
       { id: 'flaky-source', url: 'https://example.com/job/flaky-source', title: 'Flaky Source Role' },
@@ -1258,6 +1258,30 @@ describe('mergePreserveLocaleData grace-period retention (silent job loss guard)
       for (let run = 0; run < 5; run += 1) dataset = mergePreserveLocaleData(dataset, []);
       expect(dataset).toHaveLength(1);
       expect(dataset[0].crawlerMissStreak).toBe(CRAWLER_GRACE_PERIOD_MAX_MISSES);
+    });
+
+    it('uses the existing miss grace for an explicit source-proven empty census', async () => {
+      const { mergePreserveLocaleData } = await import('../scripts/lib/dedicated-crawler-common.mjs');
+      const t0 = Date.parse('2026-12-10T21:00:00Z');
+      const day = 24 * 3_600_000;
+      const existing = [stored()];
+
+      const firstZero = mergePreserveLocaleData(existing, [], {
+        sourceProvenEmptySnapshot: true,
+        nowMs: t0,
+      });
+      expect(firstZero).toHaveLength(1);
+      expect(firstZero[0]).toMatchObject({
+        id: 'stored-role',
+        crawlerMissStreak: CRAWLER_GRACE_PERIOD_MAX_MISSES,
+        crawlerMissAt: new Date(t0).toISOString(),
+      });
+
+      const nextZeroAfterGrace = mergePreserveLocaleData(firstZero, [], {
+        sourceProvenEmptySnapshot: true,
+        nowMs: t0 + day,
+      });
+      expect(nextZeroAfterGrace).toHaveLength(0);
     });
 
     it.each([

@@ -184,9 +184,9 @@ export function buildJobFromPublicDetail(detail) {
 /**
  * Merge only a two-pass verified public-board snapshot. A non-empty board may
  * contain only jobs owned by dedicated clinics, which proves nothing about
- * whether previously stored umbrella jobs have disappeared; only a complete
- * board census with total zero can retire the whole Swiss Medical Network
- * slice in one run.
+ * previously stored umbrella jobs. A complete global-zero board counts as
+ * one successful miss under the existing grace, so one zero cannot retire the
+ * slice immediately.
  */
 export function mergeSwissMedicalNetworkCompanyJobs(existingCompanyJobs, discoveredJobs, census) {
   const authoritativeGlobalZero = census?.total === 0
@@ -197,7 +197,7 @@ export function mergeSwissMedicalNetworkCompanyJobs(existingCompanyJobs, discove
   return mergePreserveLocaleData(
     existingCompanyJobs,
     discoveredJobs,
-    authoritativeGlobalZero ? { retainMissingJobs: false } : {},
+    authoritativeGlobalZero ? { sourceProvenEmptySnapshot: true } : {},
   );
 }
 
@@ -213,7 +213,6 @@ async function mergeJobs(discoveredJobs, census) {
   const discoveredKeys = new Set(discoveredJobs.map((j) => extractStableJobId(j?.url)).filter(Boolean));
   const added = [...discoveredKeys].filter((k) => !existingKeys.has(k)).length;
   const updated = [...discoveredKeys].filter((k) => existingKeys.has(k)).length;
-  const removed = [...existingKeys].filter((k) => !discoveredKeys.has(k)).length;
 
   // mergePreserveLocaleData matches on the stable trailing job id extracted
   // from the URL (falls back to the normalized full URL when no stable
@@ -226,6 +225,8 @@ async function mergeJobs(discoveredJobs, census) {
     companyKey: COMPANY_KEY,
     source: 'swiss-medical-public-board-crawler',
   }));
+  const mergedKeys = new Set(merged.map((job) => extractStableJobId(job?.url)).filter(Boolean));
+  const removed = [...existingKeys].filter((key) => !mergedKeys.has(key)).length;
   // Non-source slots the merge kept that are not in their own language go
   // back to the translation pipeline.
   for (const job of merged) dropStaleLocaleDescriptions(job);
