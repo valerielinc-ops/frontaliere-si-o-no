@@ -64,6 +64,7 @@ const CAUSES = Object.freeze({
   charge_unknown: ['Esito dell’addebito incerto', 'Controlla sul provider di pagamento se l’addebito è andato a buon fine prima di fare altro'],
   // Sends of unknown outcome: checked before anything is sent again.
   portal_ambiguous: ['Invio al portale con esito incerto', CHECK_RECEIVED],
+  portal_workday_final_submit_ambiguous: ['Invio finale su Workday con esito incerto', CHECK_RECEIVED],
   portal_antibot_ambiguous: ['Invio incerto: antibot del portale', CHECK_RECEIVED],
   email_ambiguous: ['E-mail con esito incerto', CHECK_RECEIVED],
   submission_receipt_invalid: ['Ricevuta d’invio non valida', CHECK_RECEIVED],
@@ -107,6 +108,7 @@ const CAUSES = Object.freeze({
   profile_section_row_incomplete: ['Riga del profilo sul portale incompleta', FIX_ROBOT],
   apply_url_is_document: ["L'indirizzo di candidatura è un documento (PDF), non un modulo: verificare nel bando come candidarsi", 'Apri il bando e segui le istruzioni per la candidatura'],
   portal_reader_failed: ['Lettura del portale non riuscita', FIX_ROBOT],
+  portal_workday_widget_unresolved: ['Campo di Workday non risolto prima di proseguire', FIX_ROBOT],
   upload_failed: ['Caricamento di un file sul portale non riuscito', FIX_ROBOT],
   cv_upload_failed: ['Caricamento del CV sul portale non riuscito', FIX_ROBOT],
   upload_not_confirmed: ['Caricamento non confermato dal portale', FIX_ROBOT],
