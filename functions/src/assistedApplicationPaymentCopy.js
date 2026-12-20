@@ -48,6 +48,12 @@ export const PAY_LATER_COPY = {
       codeLabel: 'Codice transazione',
       closing: 'Non ci sono altri addebiti per questa candidatura. Conserva questa e-mail come ricevuta.',
     },
+    applicationWithdrawnUnpaid: {
+      subject: 'Candidatura ritirata',
+      hero: 'Candidatura ritirata',
+      preheader: 'Candidatura ritirata',
+      lead: 'La tua candidatura per {job} presso {company} è stata ritirata il {date} perché la quota di {price} non è stata saldata entro il {deadline}. Per qualsiasi domanda rispondi a questa e-mail.',
+    },
     chargeDeclined1: {
       subject: "Candidatura inviata: non siamo riusciti ad addebitare {price}",
       hero: "Candidatura inviata: non siamo riusciti ad addebitare {price}",
@@ -148,6 +154,12 @@ export const PAY_LATER_COPY = {
       codeLabel: 'Transaction code',
       closing: 'There are no other charges for this application. Keep this email as your receipt.',
     },
+    applicationWithdrawnUnpaid: {
+      subject: 'Application withdrawn',
+      hero: 'Application withdrawn',
+      preheader: 'Application withdrawn',
+      lead: 'Your application for {job} at {company} was withdrawn on {date} because the {price} fee was not settled by {deadline}. If you have any questions, reply to this email.',
+    },
     chargeDeclined1: {
       subject: "Application sent: we couldn’t charge {price}",
       hero: "Application sent: we couldn’t charge {price}",
@@ -247,6 +259,12 @@ export const PAY_LATER_COPY = {
       codeLabel: 'Transaktionscode',
       closing: 'Für diese Bewerbung gibt es keine weiteren Belastungen. Bewahre diese E-Mail als Quittung auf.',
     },
+    applicationWithdrawnUnpaid: {
+      subject: 'Bewerbung zurückgezogen',
+      hero: 'Bewerbung zurückgezogen',
+      preheader: 'Bewerbung zurückgezogen',
+      lead: 'Deine Bewerbung als {job} bei {company} wurde am {date} zurückgezogen, weil die Gebühr von {price} bis zum {deadline} offen blieb. Bei Fragen antworte auf diese E-Mail.',
+    },
     chargeDeclined1: {
       subject: "Bewerbung versendet: Wir konnten {price} nicht belasten",
       hero: "Bewerbung versendet: Wir konnten {price} nicht belasten",
@@ -345,6 +363,12 @@ export const PAY_LATER_COPY = {
       dateLabel: 'Date du débit',
       codeLabel: 'Code de transaction',
       closing: 'Il n’y a pas d’autre débit pour cette candidature. Garde cet e-mail comme reçu.',
+    },
+    applicationWithdrawnUnpaid: {
+      subject: 'Candidature retirée',
+      hero: 'Candidature retirée',
+      preheader: 'Candidature retirée',
+      lead: 'Votre candidature au poste de {job} chez {company} a été retirée le {date}, car les frais de {price} n’ont pas été réglés avant le {deadline}. Pour toute question, répondez à cet e-mail.',
     },
     chargeDeclined1: {
       subject: "Candidature envoyée : nous n’avons pas pu débiter {price}",

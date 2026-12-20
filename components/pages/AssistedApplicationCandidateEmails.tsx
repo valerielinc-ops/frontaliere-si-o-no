@@ -28,6 +28,7 @@ const CANDIDATE_EMAIL_LABELS: Array<[RegExp, (match: RegExpMatchArray) => string
   [/^customer_charge_declined_2$/, () => 'Secondo addebito rifiutato'],
   [/^customer_charge_failed$/, () => 'Ultimo addebito automatico rifiutato'],
   [/^customer_charge_final_notice$/, () => 'Ultimo avviso di pagamento'],
+  [/^customer_application_withdrawn_unpaid$/, () => 'Candidatura ritirata per quota non pagata'],
   [/^customer_not_charged$/, () => 'Nessun addebito (ordine chiuso)'],
   [/^auto_candidate_review_r(\d+)(_held)?$/, (m) => `Revisione della bozza, round ${m[1]}${m[2] ? ' (con domande)' : ''}`],
   [/^auto_candidate_reminder_r(\d+)$/, (m) => `Promemoria revisione, round ${m[1]}`],

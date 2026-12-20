@@ -136,6 +136,12 @@ export const ASSISTED_APPLICATION_EVENT_TYPES = Object.freeze([
   'charge_held',
   'charge_not_due',
   'duplicate_payment_detected',
+  'unpaid_withdrawal_due',
+  'payment_after_unpaid_withdrawal',
+  'payment_after_withdrawal_intent',
+  'held_withdrawal_payment_applied',
+  'unpaid_withdrawal_deactivation_failed',
+  'payment_before_withdrawal_confirmed',
   // The owner's two decisions on a held charge and her refund of a double payment (the panel).
   'charge_released',
   'duplicate_payment_refunded',
@@ -207,6 +213,10 @@ export function hasNoRefundAfterStartConsent(order) {
 }
 
 export const PAY_LATER_DUNNING_DEADLINE_MS = 14 * 24 * 60 * 60 * 1000;
+
+export function unpaidWithdrawalBlocksPayment(order) {
+  return ['claimed', 'sending', 'sent', 'unknown'].includes(order?.unpaidWithdrawal?.status);
+}
 
 export function hasUnpaidSubmissionDecline(order) {
   if (order?.paymentOption !== 'on_submission'

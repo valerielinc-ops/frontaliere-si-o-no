@@ -274,6 +274,7 @@ export interface AssistedApplicationAdminOrder {
   copyVariant?: string;
   layoutVariant?: string;
   paymentStatus: string;
+  unpaidWithdrawal?: { status: string; channel: string; preview: string; paymentAfterWithdrawalAt: number | null; paidAfterIntentAt: number | null; paymentInVerification: boolean; paymentBeforeWithdrawalConfirmedAt: number | null } | null;
   /** `on_submission` = card registered, charged after the send; absent = paid at checkout. */
   paymentOption?: string | null;
   /** The charge of a send-then-pay order: `status` `held`, `unknown` and `failed` need the owner; `reason` says why it is held. */
@@ -615,6 +616,11 @@ export type AutomationAdminAction =
   | 'automationRevealAccount'
   | 'automationFillKit'
   | 'automationMarkClicked'
+  | 'automationSendUnpaidWithdrawal'
+  | 'automationConfirmUnpaidWithdrawalSent'
+  | 'automationConfirmUnpaidWithdrawalNotSent'
+  | 'automationMarkUnpaidWithdrawal'
+  | 'automationKeepUnpaidWithdrawal'
   | 'automationMarkSubmitted'
   | 'automationVerificationLink'
   | 'automationPortalAccount'
