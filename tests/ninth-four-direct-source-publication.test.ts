@@ -11,7 +11,6 @@ const future = new Date(Date.now() + 7 * 86400000).toISOString();
 const invalid = `${new Date().getUTCFullYear()}-02-30`;
 const sfsUrl = 'https://join.sfs.com/ch/en/vacancies/technical-engineer.jsp';
 const providers = [
-  { name: 'Riri', run: fetchAllRiriJobs, calls: 1, response: (_url: string, raw: string) => `<rss><channel><lastBuildDate>${past}</lastBuildDate><item><title>${title} (Mendrisio, TI, CH, 6850)</title><link>https://careers.oerlikon.com/job/Engineer/12345/</link><guid>12345</guid><description><![CDATA[${body}]]></description><pubDate>${raw}</pubDate></item></channel></rss>` },
   { name: 'Rolex', run: fetchAllRolexJobs, calls: 2, response: (url: string, raw: string) => url.includes('/Rolex/job/') ? `<meta itemprop="datePosted" content="${raw}"><meta itemprop="dateModified" content="${past}"><meta itemprop="addressCountry" content="CH"><meta itemprop="addressLocality" content="Genève"><div itemprop="description">${body}</div>` : `<table><tr class="data-row"><td><a class="jobTitle-link" href="/Rolex/job/Engineer/12345/">${title}</a></td></tr></table>` },
   { name: 'SFS', run: fetchAllSfsGroupJobs, calls: 2, response: (url: string, raw: string, other = false) => url === sfsUrl ? `<script type="application/ld+json">${JSON.stringify({ '@type': 'JobPosting', title, url: other ? sfsUrl + '-other' : sfsUrl, datePosted: raw, dateCreated: past })}</script><div class="organism-text"><div class="text">${body}</div></div>` : `<a class="molecule-responsive-datalist-entry values-are-copytext" href="/ch/en/vacancies/technical-engineer.jsp"><span class="column-value">${title}</span><span class="column-value">Heerbrugg, Schweiz</span><span class="column-value">SFS</span></a>` },
   { name: 'Sonova', run: fetchAllSonovaJobs, calls: 2, response: (url: string, raw: string) => url.includes('/job/') ? `<meta itemprop="datePosted" content="${raw}"><meta itemprop="dateModified" content="${past}"><span class="jobdescription">${body}</span>` : `<li data-url="/job/Engineer/12345/"><a class="jobTitle-link">${title}</a><div id="job-12345-location-value">Staefa, Switzerland</div></li>` },
@@ -33,6 +32,18 @@ for (const provider of providers) {
     });
   });
 }
+it('Riri does not claim source publication from an RSS fixture while the path is robots-disallowed', async () => {
+  const networkFetch = vi.fn(async () => new Response(
+    `<rss><channel><item><title>${title} (Mendrisio, TI, CH, 6850)</title></item></channel></rss>`,
+    { status: 200 },
+  ));
+  vi.stubGlobal('fetch', networkFetch);
+  await expect(fetchAllRiriJobs()).rejects.toMatchObject({
+    fetchOutcome: 'robots_disallowed',
+    specFetchReceipt: expect.objectContaining({ pages: 0, httpStatuses: [] }),
+  });
+  expect(networkFetch).not.toHaveBeenCalled();
+});
 it('SFS rejects same-title foreign URL publication', async () => {
   const provider = providers[2];
   vi.stubGlobal('fetch', vi.fn(async (url: unknown) => new Response(provider.response(String(url), past, true), { status: 200 })));
