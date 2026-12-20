@@ -1368,7 +1368,12 @@ export function updateCrawlerSlices(updatedJobs, { slicesDir = DATA_SLICES_DIR }
  */
 function retainedRouteKeys(entry, { expired = false, candidate = false } = {}) {
   const routes = new Set();
-  for (const localeSlugKey of localeRouteKeys(entry)) {
+  const localeSlugKeys = new Set(localeRouteKeys(entry));
+  if (!expired && entry?.slug && entry?.slugByLocale?.it && entry.slugByLocale.it !== entry.slug) {
+    // The active renderer emits this master slug only at the legacy-TI mirror.
+    localeSlugKeys.add(`it:${entry.slug}`);
+  }
+  for (const localeSlugKey of localeSlugKeys) {
     const separator = localeSlugKey.indexOf(':');
     if (separator <= 0) continue;
     const locale = localeSlugKey.slice(0, separator);

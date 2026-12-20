@@ -212,6 +212,19 @@ export function jobDetailOwnershipPathsFor(locale, slug, job = null, { expired =
   }
   if (!canton) return null;
 
+  const currentItalianSlug = job.slugByLocale?.it || job.slug;
+  const masterItalianMirror = !expired && locale === 'it'
+    && typeof job.slug === 'string' && job.slug === slug
+    && typeof currentItalianSlug === 'string' && currentItalianSlug !== job.slug;
+  if (masterItalianMirror) {
+    if (canton === 'TI') return { canton, paths: [] };
+    const { SECTION_LEGACY_TI } = resolvers;
+    return {
+      canton,
+      paths: [normalizeServedPath(`/${SECTION_LEGACY_TI.it}/${normalizeCanonicalSlug(slug)}/`)],
+    };
+  }
+
   const routeOwner = expired ? { ...job, canton, slug: undefined } : { ...job, canton };
   const paths = jobDetailPathsFor(locale, slug, routeOwner);
   return paths.length > 0 ? { canton, paths } : null;

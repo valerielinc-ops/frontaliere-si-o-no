@@ -249,4 +249,35 @@ describe('updateExpiredCrawlerSlices — a removal never drops a route from trac
 
     expect(readExpired('synthetic-fableworks.json')).toEqual([]);
   });
+
+  it('counts the master-slug legacy-TI mirror without inventing a current-canton master route', () => {
+    const syntheticUrl = 'https://jobs.example.invalid/offer/route-retention-localized-mirror';
+    const masterSlug = 'synthetic-master-planner-fableworks-pseudoville';
+    const currentItalianSlug = 'synthetic-localized-planner-fableworks-pseudoville';
+    const expiredTi = posting({
+      sourceIdentity: `url:${syntheticUrl}`,
+      slug: masterSlug,
+      slugByLocale: { it: masterSlug },
+      canton: 'TI',
+    });
+    const expiredZurich = posting({
+      sourceIdentity: `url:${syntheticUrl}`,
+      slug: masterSlug,
+      slugByLocale: { it: masterSlug },
+      canton: 'ZH',
+    });
+    const current = posting({
+      id: 'synthetic-active-localized-planner-001',
+      url: syntheticUrl,
+      slug: masterSlug,
+      slugByLocale: { it: currentItalianSlug },
+      canton: 'ZH',
+    });
+    write(activeDir, 'synthetic-fableworks.json', { jobs: [current] });
+    write(expiredDir, 'synthetic-fableworks.json', [expiredTi, expiredZurich]);
+
+    run([current], new Set([masterSlug]));
+
+    expect(readExpired('synthetic-fableworks.json')).toEqual([expiredZurich]);
+  });
 });

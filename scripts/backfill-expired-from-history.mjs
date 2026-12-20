@@ -495,7 +495,14 @@ function routeOwnersByKey(records) {
       identities = routeOwnerIdentities(record);
       identitiesByRecord.set(record, identities);
     }
-    for (const localeSlugKey of localeRouteKeys(record || {})) {
+    const localeSlugKeys = new Set(localeRouteKeys(record || {}));
+    if (source === 'active' && record?.slug && record?.slugByLocale?.it
+      && record.slugByLocale.it !== record.slug) {
+      // The active renderer emits the old master slug only as its Italian
+      // legacy-TI mirror after the localized Italian canonical changed.
+      localeSlugKeys.add(`it:${record.slug}`);
+    }
+    for (const localeSlugKey of localeSlugKeys) {
       const separator = localeSlugKey.indexOf(':');
       const locale = localeSlugKey.slice(0, separator);
       const slug = localeSlugKey.slice(separator + 1);

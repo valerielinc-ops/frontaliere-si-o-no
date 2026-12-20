@@ -18,6 +18,7 @@ import {
 import {
   jobSlugsUnpublished,
   jobDetailPathsFor,
+  jobDetailOwnershipPathsFor,
   mayReplacePublishedSlug,
   publishedSlugKeepsIdentity,
   slugWasServed,
@@ -223,6 +224,46 @@ describe('served-path ledger matching', () => {
     useLedger({ [legacyMirror]: servedDate(100) });
     expect(slugWasServed('it', slug, agJob)).toBe(true);
     expect(slugWasServed('de', slug, agJob)).toBe(false);
+  });
+
+  it('keeps invalid explicit canton ownership unresolved despite a known location', () => {
+    expect(jobDetailOwnershipPathsFor('it', PREFERRED_SLUG, {
+      ...tiJob,
+      canton: 'ZZ',
+      location: 'Lugano',
+    })).toBeNull();
+  });
+
+  it('uses the historical canton for an expired alias and emits no active mirror', () => {
+    const alias = 'synthetic-previous-role-zurich';
+    const expired = {
+      ...agJob,
+      canton: 'TI',
+      previousSlugsByLocale: { it: [alias] },
+      previousSlugCantonByLocale: { it: { [alias]: 'ZH' } },
+    };
+    const ownership = jobDetailOwnershipPathsFor('it', alias, expired, { expired: true });
+    expect(ownership?.canton).toBe('ZH');
+    expect(ownership?.paths).toEqual([
+      buildCanonicalJobDetailPath('it', 'ZH', alias).replace(/\/$/, ''),
+    ]);
+  });
+
+  it('models a localized job master slug only at the emitted legacy-TI mirror', () => {
+    const masterSlug = 'synthetic-master-role-employer-lugano';
+    const localized = {
+      ...agJob,
+      slug: masterSlug,
+      slugByLocale: { ...agJob.slugByLocale, it: PREFERRED_SLUG },
+    };
+    const ownership = jobDetailOwnershipPathsFor('it', masterSlug, localized);
+    expect(ownership?.paths).toEqual([
+      buildCanonicalJobDetailPath('it', 'TI', masterSlug).replace(/\/$/, ''),
+    ]);
+    expect(jobDetailOwnershipPathsFor('it', masterSlug, {
+      ...localized,
+      canton: 'TI',
+    })?.paths).toEqual([]);
   });
 
   it('keeps identical final slug text separate across locales', () => {
