@@ -100,11 +100,13 @@ describe('application readiness', () => {
     const records = [
       record('incomplete', 'state', 'form'),
       record('low-confidence', 'state', 'form', 0.4), record('low-confidence', 'sent', 'false', 0.99),
+      record('low-confidence', 'evidence', 'quote_0', 0.99),
       record('provider-failure', 'state', 'form', 0.99, 'network'), record('provider-failure', 'sent', 'false', 0.99, 'network'),
-      record('doubtful', 'state', 'unknown'), record('doubtful', 'sent', 'false'),
+      record('provider-failure', 'evidence', 'quote_0'),
+      record('doubtful', 'state', 'unknown'), record('doubtful', 'sent', 'false'), record('doubtful', 'evidence', 'quote_0'),
     ];
     const report = analyze({ records, attempts: [], receipts: new Map(), sourceStatus: healthySources });
-    expect(report.sources).toMatchObject({ portalRecordsRead: 7, pageGroups: 4, incomplete: 1, lowConfidence: 1, providerFailures: 1 });
+    expect(report.sources).toMatchObject({ portalRecordsRead: 10, pageGroups: 4, incomplete: 1, lowConfidence: 1, providerFailures: 1 });
     expect(report.portal.doubtful).toBe(1);
     expect(report.portal.known).toBe(0);
   });
