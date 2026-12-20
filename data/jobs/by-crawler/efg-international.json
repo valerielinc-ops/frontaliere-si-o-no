@@ -2768,7 +2768,7 @@
     },
     {
       "id": "efg-6571",
-      "slug": "corporate-tax-intern-finance-department-geneva-efg-geneve",
+      "slug": "corporate-tax-tirocinante-finanza-department-geneva-efg-international-ag-geneve",
       "company": "EFG International AG",
       "title": "Corporate Tax Intern – Finance Department (Geneva)",
       "location": "Geneve",
@@ -2820,9 +2820,9 @@
       },
       "crawledAt": "2026-12-19T21:53:50.472Z",
       "slugByLocale": {
-        "it": "corporate-tax-intern-finance-department-geneva-efg-geneve",
+        "it": "corporate-tax-tirocinante-finanza-department-geneva-efg-international-ag-geneve",
         "en": "corporate-tax-intern-finance-department-geneva-efg-geneve",
-        "de": "corporate-tax-intern-finance-department-geneva-efg-geneve",
+        "de": "corporate-tax-praktikant-finanzen-department-geneva-efg-international-ag-geneve",
         "fr": "corporate-tax-intern-finance-department-geneva-efg-geneve"
       },
       "addressLocality": "Geneve",
@@ -2848,7 +2848,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:53:50.472Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-05-10T21:30:00.911Z"
+      "firstSeenAt": "2026-05-10T21:30:00.911Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "corporate-tax-intern-finance-department-geneva-efg-geneve"
+        ],
+        "de": [
+          "corporate-tax-intern-finance-department-geneva-efg-geneve"
+        ]
+      }
     },
     {
       "id": "efg-6597",

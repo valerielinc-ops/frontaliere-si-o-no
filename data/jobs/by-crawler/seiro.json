@@ -165,10 +165,10 @@
     },
     {
       "id": "seiro-2de550bee839",
-      "slug": "oberarztin-oberarzt-allgemeine-innere-medizin-davos-seiro-davos-platz-graubunden-seiro-ch",
+      "slug": "medica-caposervizio-medico-caposervizio-di-medicina-interna-generale-davos-seiro-seiro-gmbh-davos-platz-graubunden",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-allgemeine-innere-medizin-davos-seiro-davos-platz-graubunden-seiro-ch",
-        "it": "oberarztin-oberarzt-allgemeine-innere-medizin-davos-seiro-davos-platz-graubunden-seiro-ch",
+        "it": "medica-caposervizio-medico-caposervizio-di-medicina-interna-generale-davos-seiro-seiro-gmbh-davos-platz-graubunden",
         "en": "oberarztin-oberarzt-allgemeine-innere-medizin-davos-seiro-davos-platz-graubunden-seiro-ch",
         "fr": "oberarztin-oberarzt-allgemeine-innere-medizin-davos-seiro-davos-platz-graubunden-seiro-ch"
       },
@@ -232,7 +232,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:09:44.761Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-24T21:28:21.175Z"
+      "firstSeenAt": "2026-11-24T21:28:21.175Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-allgemeine-innere-medizin-davos-seiro-davos-platz-graubunden-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-b9244b90579b",
@@ -691,10 +696,10 @@
     },
     {
       "id": "seiro-979a7626d86d",
-      "slug": "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch",
+      "slug": "medico-a-dirigente-in-psichiatria-studio-medico-associato-muri-seiro-seiro-gmbh-muri-aargau",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch",
-        "it": "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch",
+        "it": "medico-a-dirigente-in-psichiatria-studio-medico-associato-muri-seiro-seiro-gmbh-muri-aargau",
         "en": "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch",
         "fr": "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch"
       },
@@ -758,14 +763,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:09:44.755Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-22T21:24:10.484Z"
+      "firstSeenAt": "2026-10-22T21:24:10.484Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-c027482453b5",
-      "slug": "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg",
+      "slug": "medico-a-responsabile-di-medicina-di-famiglia-reichenburg-seiro-seiro-gmbh-reichenburg-schwyz",
       "slugByLocale": {
         "de": "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-reichenburg-schwyz-seiro",
-        "it": "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg",
+        "it": "medico-a-responsabile-di-medicina-di-famiglia-reichenburg-seiro-seiro-gmbh-reichenburg-schwyz",
         "en": "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-reichenburg-schwyz-seiro",
         "fr": "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-reichenburg-schwyz-seiro"
       },
@@ -820,7 +830,8 @@
           "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg"
         ],
         "it": [
-          "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-reichenburg-schwyz-seiro"
+          "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-reichenburg-schwyz-seiro",
+          "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg"
         ]
       },
       "previousSlugs": [
@@ -848,10 +859,10 @@
     },
     {
       "id": "seiro-e9011a18b899",
-      "slug": "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon",
+      "slug": "medico-a-specialista-in-medicina-di-famiglia-wolfhausen-zh-seiro-seiro-gmbh-bubikon-zurich",
       "slugByLocale": {
         "de": "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-bubikon-zurich-seiro-ch",
-        "it": "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon",
+        "it": "medico-a-specialista-in-medicina-di-famiglia-wolfhausen-zh-seiro-seiro-gmbh-bubikon-zurich",
         "en": "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-bubikon-zurich-seiro-ch",
         "fr": "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-bubikon-zurich-seiro-ch"
       },
@@ -906,7 +917,8 @@
           "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon"
         ],
         "it": [
-          "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-bubikon-zurich-seiro-ch"
+          "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-bubikon-zurich-seiro-ch",
+          "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon"
         ]
       },
       "previousSlugs": [

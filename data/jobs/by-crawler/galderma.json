@@ -101,12 +101,12 @@
     },
     {
       "id": "galderma-40cfa22651f9",
-      "slug": "account-manager-aesthetics-galderma-ch",
+      "slug": "responsabile-clienti-estetica-galderma-zug",
       "slugByLocale": {
         "en": "account-manager-aesthetics-galderma-ch",
-        "it": "account-manager-aesthetics-galderma-ch",
+        "it": "responsabile-clienti-estetica-galderma-zug",
         "de": "account-manager-aesthetics-galderma-ch",
-        "fr": "account-manager-aesthetics-galderma-ch"
+        "fr": "responsable-de-comptes-esthetique-galderma-zug"
       },
       "company": "Galderma",
       "companyKey": "galderma",
@@ -181,7 +181,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-28T21:17:22.143Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:17:22.143Z"
+      "firstSeenAt": "2026-12-19T21:17:22.143Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "account-manager-aesthetics-galderma-ch"
+        ],
+        "fr": [
+          "account-manager-aesthetics-galderma-ch"
+        ]
+      }
     },
     {
       "id": "galderma-58c28018924d",

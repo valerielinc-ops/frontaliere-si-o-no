@@ -8,9 +8,9 @@
       "slug": "specialista-in-trasformazione-digitale-filippini-partner-biasca",
       "slugByLocale": {
         "it": "specialista-in-trasformazione-digitale-filippini-partner-biasca",
-        "en": "specialista-in-trasformazione-digitale-filippini-partner-biasca",
-        "de": "specialista-in-trasformazione-digitale-filippini-partner-biasca",
-        "fr": "specialista-in-trasformazione-digitale-filippini-partner-biasca"
+        "en": "digital-transformation-specialist-filippini-partner-biasca",
+        "de": "spezialist-fur-digitale-transformation-filippini-partner-biasca",
+        "fr": "specialiste-de-la-transformation-numerique-filippini-partner-biasca"
       },
       "company": "Filippini & Partner",
       "companyKey": "filippini-partner",
@@ -65,15 +65,26 @@
       "streetAddress": "Biasca",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:34:28.046Z"
+      "firstSeenAt": "2026-12-19T21:34:28.046Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "specialista-in-trasformazione-digitale-filippini-partner-biasca"
+        ],
+        "de": [
+          "specialista-in-trasformazione-digitale-filippini-partner-biasca"
+        ],
+        "fr": [
+          "specialista-in-trasformazione-digitale-filippini-partner-biasca"
+        ]
+      }
     },
     {
       "id": "filippini-partner-10857a8d50d0a64d",
       "slug": "ingegnere-civile-filippini-partner-lugano",
       "slugByLocale": {
         "it": "ingegnere-civile-filippini-partner-lugano",
-        "en": "ingegnere-civile-filippini-partner-lugano",
-        "de": "ingegnere-civile-filippini-partner-lugano",
+        "en": "engineer-civile-filippini-partner-lugano",
+        "de": "ingenieur-civile-filippini-partner-lugano",
         "fr": "ingegnere-civile-filippini-partner-lugano"
       },
       "company": "Filippini & Partner",
@@ -130,7 +141,15 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:34:27.056Z"
+      "firstSeenAt": "2026-12-19T21:34:27.056Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "ingegnere-civile-filippini-partner-lugano"
+        ],
+        "de": [
+          "ingegnere-civile-filippini-partner-lugano"
+        ]
+      }
     }
   ]
 }

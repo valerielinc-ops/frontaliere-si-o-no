@@ -2353,12 +2353,12 @@
     },
     {
       "id": "holcim-a8cee554aa1d",
-      "slug": "international-mobility-manager-holcim-ch",
+      "slug": "responsabile-della-mobilita-internazionale-holcim-group-zug",
       "slugByLocale": {
         "en": "international-mobility-manager-holcim-ch",
-        "it": "international-mobility-manager-holcim-ch",
-        "de": "international-mobility-manager-holcim-ch",
-        "fr": "international-mobility-manager-holcim-ch"
+        "it": "responsabile-della-mobilita-internazionale-holcim-group-zug",
+        "de": "manager-fur-internationale-mobilitat-holcim-group-zug",
+        "fr": "responsable-de-la-mobilite-internationale-holcim-group-zug"
       },
       "company": "Holcim Group",
       "companyKey": "holcim",
@@ -2419,7 +2419,18 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T21:14:55.785Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "international-mobility-manager-holcim-ch"
+        ],
+        "de": [
+          "international-mobility-manager-holcim-ch"
+        ],
+        "fr": [
+          "international-mobility-manager-holcim-ch"
+        ]
+      }
     }
   ]
 }

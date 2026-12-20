@@ -1337,12 +1337,12 @@
     },
     {
       "id": "abbott-92596a3a9741",
-      "slug": "regional-sales-manager-cardiac-rhythm-management-region-zurich-ostschweiz-e-tessin-abbott-baar",
+      "slug": "responsabile-vendite-regionale-per-la-gestione-del-ritmo-cardiaco-regione-di-zurigo-svizzera-orientale-e-ticino-abbott",
       "slugByLocale": {
         "de": "regional-sales-manager-cardiac-rhythm-management-region-zurich-ostschweiz-und-tessin",
-        "it": "regional-sales-manager-cardiac-rhythm-management-region-zurich-ostschweiz-e-tessin-abbott-baar",
+        "it": "responsabile-vendite-regionale-per-la-gestione-del-ritmo-cardiaco-regione-di-zurigo-svizzera-orientale-e-ticino-abbott",
         "en": "regional-sales-manager-cardiac-rhythm-management-region-zurich-ostschweiz-und-tessin",
-        "fr": "regional-sales-manager-cardiac-rhythm-management-region-zurich-ostschweiz-und-tessin"
+        "fr": "responsable-regional-des-ventes-en-gestion-du-rythme-cardiaque-region-de-zurich-suisse-orientale-et-tessin-abbott-baar"
       },
       "company": "Abbott",
       "companyKey": "abbott",
@@ -1390,11 +1390,16 @@
       "jobReqId": "31169205",
       "previousSlugsByLocale": {
         "it": [
+          "regional-sales-manager-cardiac-rhythm-management-region-zurich-ostschweiz-und-tessin",
+          "regional-sales-manager-cardiac-rhythm-management-region-zurich-ostschweiz-e-tessin-abbott-baar"
+        ],
+        "fr": [
           "regional-sales-manager-cardiac-rhythm-management-region-zurich-ostschweiz-und-tessin"
         ]
       },
       "previousSlugs": [
-        "regional-sales-manager-cardiac-rhythm-management-region-zurich-ostschweiz-und-tessin"
+        "regional-sales-manager-cardiac-rhythm-management-region-zurich-ostschweiz-und-tessin",
+        "regional-sales-manager-cardiac-rhythm-management-region-zurich-ostschweiz-e-tessin-abbott-baar"
       ],
       "salaryMin": 110500,
       "salaryMax": 169500,

@@ -1603,12 +1603,12 @@
     },
     {
       "id": "lindt-spruengli-34198a5eb3bd",
-      "slug": "plant-operator-lindt-spruengli-altendorf",
+      "slug": "plant-operatore-lindt-sprungli-altendorf",
       "slugByLocale": {
         "de": "plant-operator-lindt-spruengli-altendorf",
-        "it": "plant-operator-lindt-spruengli-altendorf",
+        "it": "plant-operatore-lindt-sprungli-altendorf",
         "en": "plant-operator-lindt-spruengli-altendorf",
-        "fr": "plant-operator-lindt-spruengli-altendorf"
+        "fr": "plant-operateur-lindt-sprungli-altendorf"
       },
       "company": "Lindt & Sprüngli",
       "companyKey": "lindt-spruengli",
@@ -1672,7 +1672,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T22:43:43.963Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:43:43.963Z"
+      "firstSeenAt": "2026-12-19T22:43:43.963Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "plant-operator-lindt-spruengli-altendorf"
+        ],
+        "fr": [
+          "plant-operator-lindt-spruengli-altendorf"
+        ]
+      }
     },
     {
       "id": "lindt-spruengli-13baa33c0f8d",

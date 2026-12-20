@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "energy-vault-681962a21b6a9332",
-      "slug": "projektmanager-batteriespeichersysteme-energy-vault-switzerland-remote",
+      "slug": "project-manager-sistemi-di-accumulo-a-batteria-energy-vault-switzerland-remote",
       "slugByLocale": {
         "de": "projektmanager-batteriespeichersysteme-energy-vault-switzerland-remote",
-        "it": "projektmanager-batteriespeichersysteme-energy-vault-switzerland-remote",
-        "en": "projektmanager-batteriespeichersysteme-energy-vault-switzerland-remote",
-        "fr": "projektmanager-batteriespeichersysteme-energy-vault-switzerland-remote"
+        "it": "project-manager-sistemi-di-accumulo-a-batteria-energy-vault-switzerland-remote",
+        "en": "project-manager-battery-storage-systems-energy-vault-switzerland-remote",
+        "fr": "chef-cheffe-de-projet-en-systemes-de-stockage-par-batteries-energy-vault-switzerland-remote"
       },
       "company": "Energy Vault",
       "companyKey": "energy-vault",
@@ -65,7 +65,18 @@
       "streetAddress": "Switzerland (Remote)",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:03:22.658Z"
+      "firstSeenAt": "2026-12-19T22:03:22.658Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "projektmanager-batteriespeichersysteme-energy-vault-switzerland-remote"
+        ],
+        "en": [
+          "projektmanager-batteriespeichersysteme-energy-vault-switzerland-remote"
+        ],
+        "fr": [
+          "projektmanager-batteriespeichersysteme-energy-vault-switzerland-remote"
+        ]
+      }
     },
     {
       "id": "energy-vault-74c8bc093e0073eb",

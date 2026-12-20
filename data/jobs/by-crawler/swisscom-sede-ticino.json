@@ -1285,11 +1285,11 @@
         "de": "IKT-Unterstützung",
         "fr": "ICT Supporter"
       },
-      "slug": "ict-supporter-swisscom-biel-bienne-qb5su3",
+      "slug": "supporto-per-le-tic-swisscom-biel-bienne",
       "slugByLocale": {
-        "it": "ict-supporter-swisscom-biel-bienne-qb5su3",
-        "en": "ict-supporter-swisscom-biel-bienne-qb5su3",
-        "de": "ict-supporter-swisscom-biel-bienne-qb5su3",
+        "it": "supporto-per-le-tic-swisscom-biel-bienne",
+        "en": "ict-support-swisscom-biel-bienne",
+        "de": "ikt-unterstutzung-swisscom-biel-bienne",
         "fr": "ict-supporter-swisscom-biel-bienne-qb5su3"
       },
       "category": "tech",
@@ -1329,7 +1329,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T21:55:18.790Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:55:18.790Z"
+      "firstSeenAt": "2026-12-19T21:55:18.790Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-supporter-swisscom-biel-bienne-qb5su3"
+        ],
+        "en": [
+          "ict-supporter-swisscom-biel-bienne-qb5su3"
+        ],
+        "de": [
+          "ict-supporter-swisscom-biel-bienne-qb5su3"
+        ]
+      }
     },
     {
       "url": "https://swisscom.wd103.myworkdayjobs.com/it-IT/SwisscomExternalCareers/job/Geneva-Genve/ICT-Supporter_R-0006796",
@@ -1449,11 +1460,11 @@
         "de": "Detection Ingenieur",
         "fr": "Detection Ingénieur"
       },
-      "slug": "detection-engineer-swisscom-zurich-drws6v",
+      "slug": "ingegnere-del-rilevamento-swisscom-zurich",
       "slugByLocale": {
-        "it": "detection-engineer-swisscom-zurich-drws6v",
+        "it": "ingegnere-del-rilevamento-swisscom-zurich",
         "en": "detection-engineer-swisscom-zurich-drws6v",
-        "de": "detection-engineer-swisscom-zurich-drws6v",
+        "de": "detection-ingenieur-swisscom-zurich",
         "fr": "detection-engineer-swisscom-zurich-drws6v"
       },
       "category": "technology",
@@ -1493,7 +1504,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T21:55:18.255Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:55:18.255Z"
+      "firstSeenAt": "2026-12-19T21:55:18.255Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "detection-engineer-swisscom-zurich-drws6v"
+        ],
+        "de": [
+          "detection-engineer-swisscom-zurich-drws6v"
+        ]
+      }
     }
   ]
 }

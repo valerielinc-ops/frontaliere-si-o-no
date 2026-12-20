@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "msc-cargo-a11593539257",
-      "slug": "destination-experiences-product-development-manager-msc-geneva",
+      "slug": "responsabile-dello-sviluppo-dei-prodotti-per-le-esperienze-di-destinazione-msc-group-geneva",
       "slugByLocale": {
         "en": "destination-experiences-product-development-manager-msc-geneva",
-        "it": "destination-experiences-product-development-manager-msc-geneva",
-        "de": "destination-experiences-product-development-manager-msc-geneva",
-        "fr": "destination-experiences-product-development-manager-msc-geneva"
+        "it": "responsabile-dello-sviluppo-dei-prodotti-per-le-esperienze-di-destinazione-msc-group-geneva",
+        "de": "manager-fur-die-produktentwicklung-von-destinationserlebnissen-msc-group-geneva",
+        "fr": "responsable-du-developpement-de-produits-d-experiences-de-destination-msc-group-geneva"
       },
       "company": "MSC Group",
       "companyKey": "msc-cargo",
@@ -74,16 +74,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T22:21:59.614Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:21:59.614Z"
+      "firstSeenAt": "2026-12-19T22:21:59.614Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "destination-experiences-product-development-manager-msc-geneva"
+        ],
+        "de": [
+          "destination-experiences-product-development-manager-msc-geneva"
+        ],
+        "fr": [
+          "destination-experiences-product-development-manager-msc-geneva"
+        ]
+      }
     },
     {
       "id": "msc-cargo-028cc4103c6b",
-      "slug": "senior-project-manager-msc-geneva",
+      "slug": "responsabile-senior-di-progetto-msc-group-geneva",
       "slugByLocale": {
         "en": "senior-project-manager-msc-geneva",
-        "it": "senior-project-manager-msc-geneva",
-        "de": "senior-project-manager-msc-geneva",
-        "fr": "senior-project-manager-msc-geneva"
+        "it": "responsabile-senior-di-progetto-msc-group-geneva",
+        "de": "senior-projektmanager-msc-group-geneva",
+        "fr": "chef-de-projet-senior-msc-group-geneva"
       },
       "company": "MSC Group",
       "companyKey": "msc-cargo",
@@ -147,7 +158,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:21:58.835Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:21:58.835Z"
+      "firstSeenAt": "2026-12-19T22:21:58.835Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-project-manager-msc-geneva"
+        ],
+        "de": [
+          "senior-project-manager-msc-geneva"
+        ],
+        "fr": [
+          "senior-project-manager-msc-geneva"
+        ]
+      }
     },
     {
       "id": "msc-cargo-e6f750f19c83",

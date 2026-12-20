@@ -361,9 +361,9 @@
       "slug": "zimmermann-zimmerin-per-vielseitige-holzbauarbeiten-fachkraft-ch-gmbh-luzern",
       "slugByLocale": {
         "it": "zimmermann-zimmerin-per-vielseitige-holzbauarbeiten-fachkraft-ch-gmbh-luzern",
-        "en": "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-fachkraft-ch",
+        "en": "carpenter-for-varied-timber-construction-work-fachkraft-ch-gmbh-luzern-luzern",
         "de": "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-fachkraft-ch",
-        "fr": "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-fachkraft-ch"
+        "fr": "charpentier-charpentiere-pour-des-travaux-varies-de-construction-en-bois-fachkraft-ch-gmbh-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -422,7 +422,6 @@
         "charpentier-charpentiere-pour-des-travaux-de-charpente-en-bois-varies-fachkraft-ch-gmbh-luzern-luzern",
         "carpentiere-carpentiera-per-lavori-versatili-di-costruzione-in-legno-fachkraft-ch-gmbh-luzern-luzern",
         "carpenter-for-versatile-timber-construction-work-fachkraft-ch-gmbh-luzern",
-        "charpentier-charpentiere-pour-des-travaux-varies-de-construction-en-bois-fachkraft-ch-gmbh-luzern",
         "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-fachkraft-ch"
       ],
       "previousSlugsByLocale": {
@@ -438,7 +437,8 @@
           "carpenter-for-versatile-timber-construction-work-fachkraft-ch-gmbh-luzern-luzern",
           "carpenter-for-a-variety-of-timber-construction-work-fachkraft-ch-gmbh-luzern-luzern",
           "carpenter-for-a-wide-range-of-timber-construction-work-fachkraft-ch-gmbh-luzern-luzern",
-          "carpenter-for-versatile-timber-construction-work-fachkraft-ch-gmbh-luzern"
+          "carpenter-for-versatile-timber-construction-work-fachkraft-ch-gmbh-luzern",
+          "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-fachkraft-ch"
         ],
         "fr": [
           "charpentier-charpentiere-pour-des-travaux-varies-de-construction-en-bois-fachkraft-ch-gmbh-luzern-luzern",
@@ -446,7 +446,7 @@
           "charpentier-pour-des-travaux-polyvalents-de-construction-en-bois-fachkraft-ch-gmbh-luzern",
           "charpentier-ere-pour-travaux-varies-de-construction-en-bois-fachkraft-ch-gmbh-luzern-luzern",
           "charpentier-charpentiere-pour-des-travaux-de-charpente-en-bois-varies-fachkraft-ch-gmbh-luzern-luzern",
-          "charpentier-charpentiere-pour-des-travaux-varies-de-construction-en-bois-fachkraft-ch-gmbh-luzern"
+          "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-fachkraft-ch"
         ]
       },
       "firstSeenAt": "2026-11-04T22:40:31.314Z",
@@ -7667,12 +7667,12 @@
     },
     {
       "id": "fachkraft-9cc3c1c88130",
-      "slug": "storenmonteur-in-per-montage-e-service-fachkraft-ch-gmbh-pfaffikon",
+      "slug": "installatore-trice-di-sistemi-di-protezione-solare-montaggio-e-assistenza-fachkraft-ch-gmbh-pfaffikon-zurich",
       "slugByLocale": {
         "de": "storenmonteur-in-fur-montage-und-service-fachkraft-ch-gmbh-pfaffikon",
-        "it": "storenmonteur-in-per-montage-e-service-fachkraft-ch-gmbh-pfaffikon",
-        "en": "storenmonteur-in-fur-montage-und-service-pfaffikon-zurich-fachkraft-ch",
-        "fr": "storenmonteur-in-fur-montage-und-service-pfaffikon-zurich-fachkraft-ch"
+        "it": "installatore-trice-di-sistemi-di-protezione-solare-montaggio-e-assistenza-fachkraft-ch-gmbh-pfaffikon-zurich",
+        "en": "sun-shading-systems-installer-and-service-technician-fachkraft-ch-gmbh-pfaffikon-zurich",
+        "fr": "monteur-euse-de-stores-montage-et-service-fachkraft-ch-gmbh-pfaffikon-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -7719,14 +7719,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "storenmonteur-in-fur-montage-und-service-pfaffikon-zurich-fachkraft-ch"
+          "storenmonteur-in-fur-montage-und-service-pfaffikon-zurich-fachkraft-ch",
+          "storenmonteur-in-per-montage-e-service-fachkraft-ch-gmbh-pfaffikon"
         ],
         "de": [
+          "storenmonteur-in-fur-montage-und-service-pfaffikon-zurich-fachkraft-ch"
+        ],
+        "en": [
+          "storenmonteur-in-fur-montage-und-service-pfaffikon-zurich-fachkraft-ch"
+        ],
+        "fr": [
           "storenmonteur-in-fur-montage-und-service-pfaffikon-zurich-fachkraft-ch"
         ]
       },
       "previousSlugs": [
-        "storenmonteur-in-fur-montage-und-service-pfaffikon-zurich-fachkraft-ch"
+        "storenmonteur-in-fur-montage-und-service-pfaffikon-zurich-fachkraft-ch",
+        "storenmonteur-in-per-montage-e-service-fachkraft-ch-gmbh-pfaffikon"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -7747,8 +7755,8 @@
       "validThrough": "2027-03-16T23:29:27.373Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T23:29:27.373Z",
-      "translationHoldSince": "2026-12-19T23:31:22.389Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "fachkraft-239cc02af9dc",
@@ -11652,12 +11660,12 @@
     },
     {
       "id": "fachkraft-107b384686b7",
-      "slug": "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-fachkraft-ch",
+      "slug": "falegname-con-coordinamento-di-un-team-di-assistenza-di-4-persone-fachkraft-ch-gmbh-luzern-luzern",
       "slugByLocale": {
         "de": "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-fachkraft-ch",
-        "it": "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-fachkraft-ch",
-        "en": "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-fachkraft-ch",
-        "fr": "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-fachkraft-ch"
+        "it": "falegname-con-coordinamento-di-un-team-di-assistenza-di-4-persone-fachkraft-ch-gmbh-luzern-luzern",
+        "en": "cabinetmaker-coordinating-a-4-person-service-team-fachkraft-ch-gmbh-luzern-luzern",
+        "fr": "menuisier-ere-charge-e-de-coordonner-une-equipe-de-service-de-4-personnes-fachkraft-ch-gmbh-luzern-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -11732,8 +11740,19 @@
       "validThrough": "2027-03-17T23:29:27.358Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T23:29:27.358Z",
-      "translationHoldSince": "2026-12-19T23:31:22.389Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-fachkraft-ch"
+        ],
+        "en": [
+          "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-fachkraft-ch"
+        ],
+        "fr": [
+          "schreiner-in-mit-koordination-von-4-kopfigen-serviceteam-luzern-luzern-fachkraft-ch"
+        ]
+      }
     },
     {
       "id": "fachkraft-a558b87b9b45",
@@ -11832,12 +11851,12 @@
     },
     {
       "id": "fachkraft-4114f722f4e7",
-      "slug": "schreiner-in-mit-chance-auf-fuhrungsposition-fachkraft-ch-gmbh-appenzell",
+      "slug": "falegname-con-possibilita-di-accedere-a-un-ruolo-di-responsabilita-fachkraft-ch-gmbh-appenzell-appenzell-innerrhoden",
       "slugByLocale": {
         "de": "schreiner-in-mit-chance-auf-fuhrungsposition-fachkraft-ch-gmbh-appenzell",
-        "it": "schreiner-in-mit-chance-auf-fuhrungsposition-fachkraft-ch-gmbh-appenzell",
-        "en": "schreiner-in-mit-chance-auf-fuhrungsposition-fachkraft-ch-gmbh-appenzell",
-        "fr": "schreiner-in-mit-chance-auf-fuhrungsposition-fachkraft-ch-gmbh-appenzell"
+        "it": "falegname-con-possibilita-di-accedere-a-un-ruolo-di-responsabilita-fachkraft-ch-gmbh-appenzell-appenzell-innerrhoden",
+        "en": "joiner-with-the-opportunity-to-move-into-a-leadership-role-fachkraft-ch-gmbh-appenzell-appenzell-innerrhoden",
+        "fr": "menuisier-ere-avec-possibilite-d-acceder-a-un-poste-de-responsable-fachkraft-ch-gmbh-appenzell-appenzell-innerrhoden"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -11884,10 +11903,17 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "schreiner-in-mit-chance-auf-fuhrungsposition-appenzell-appenzell-innerrhoden-fachkraft-ch"
+          "schreiner-in-mit-chance-auf-fuhrungsposition-appenzell-appenzell-innerrhoden-fachkraft-ch",
+          "schreiner-in-mit-chance-auf-fuhrungsposition-fachkraft-ch-gmbh-appenzell"
         ],
         "de": [
           "schreiner-in-mit-chance-auf-fuhrungsposition-appenzell-appenzell-innerrhoden-fachkraft-ch"
+        ],
+        "en": [
+          "schreiner-in-mit-chance-auf-fuhrungsposition-fachkraft-ch-gmbh-appenzell"
+        ],
+        "fr": [
+          "schreiner-in-mit-chance-auf-fuhrungsposition-fachkraft-ch-gmbh-appenzell"
         ]
       },
       "previousSlugs": [
@@ -11912,8 +11938,8 @@
       "validThrough": "2027-03-17T23:29:27.357Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T23:29:27.357Z",
-      "translationHoldSince": "2026-12-19T23:31:22.389Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "fachkraft-583fab17db63",
@@ -43182,12 +43208,12 @@
     },
     {
       "id": "fachkraft-96f73ae550d3",
-      "slug": "produktionsmechaniker-in-per-rundtaktmaschinen-fachkraft-ch-gmbh-hochdorf",
+      "slug": "meccanico-a-di-produzione-per-macchine-transfer-fachkraft-ch-gmbh-hochdorf-luzern",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-fur-rundtaktmaschinen-fachkraft-ch-gmbh-hochdorf",
-        "it": "produktionsmechaniker-in-per-rundtaktmaschinen-fachkraft-ch-gmbh-hochdorf",
-        "en": "produktionsmechaniker-in-fur-rundtaktmaschinen-fachkraft-ch-gmbh-hochdorf",
-        "fr": "produktionsmechaniker-in-fur-rundtaktmaschinen-fachkraft-ch-gmbh-hochdorf"
+        "it": "meccanico-a-di-produzione-per-macchine-transfer-fachkraft-ch-gmbh-hochdorf-luzern",
+        "en": "production-mechanic-for-rotary-transfer-machines-fachkraft-ch-gmbh-hochdorf-luzern",
+        "fr": "mecanicien-ne-de-production-sur-machines-a-transfert-rotatif-fachkraft-ch-gmbh-hochdorf-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -43234,14 +43260,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "produktionsmechaniker-in-fur-rundtaktmaschinen-hochdorf-luzern-fachkraft-ch"
+          "produktionsmechaniker-in-fur-rundtaktmaschinen-hochdorf-luzern-fachkraft-ch",
+          "produktionsmechaniker-in-per-rundtaktmaschinen-fachkraft-ch-gmbh-hochdorf"
         ],
         "de": [
           "produktionsmechaniker-in-fur-rundtaktmaschinen-hochdorf-luzern-fachkraft-ch"
+        ],
+        "en": [
+          "produktionsmechaniker-in-fur-rundtaktmaschinen-fachkraft-ch-gmbh-hochdorf"
+        ],
+        "fr": [
+          "produktionsmechaniker-in-fur-rundtaktmaschinen-fachkraft-ch-gmbh-hochdorf"
         ]
       },
       "previousSlugs": [
-        "produktionsmechaniker-in-fur-rundtaktmaschinen-hochdorf-luzern-fachkraft-ch"
+        "produktionsmechaniker-in-fur-rundtaktmaschinen-hochdorf-luzern-fachkraft-ch",
+        "produktionsmechaniker-in-per-rundtaktmaschinen-fachkraft-ch-gmbh-hochdorf"
       ],
       "salaryMin": 78500,
       "salaryMax": 119000,
@@ -43262,8 +43296,8 @@
       "validThrough": "2027-03-17T23:29:27.221Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T23:29:27.221Z",
-      "translationHoldSince": "2026-12-19T23:31:22.389Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "fachkraft-2faa59e751a3",
@@ -44978,12 +45012,12 @@
     },
     {
       "id": "fachkraft-6e546d4e367d",
-      "slug": "produktionsmechaniker-in-per-cnc-fras-e-drehmaschinen-fachkraft-ch-gmbh-muri-ag",
+      "slug": "meccanico-a-di-produzione-per-fresatrici-e-torni-cnc-fachkraft-ch-gmbh-muri-ag-aargau",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-fur-cnc-fras-und-drehmaschinen-fachkraft-ch-gmbh-muri-ag",
-        "it": "produktionsmechaniker-in-per-cnc-fras-e-drehmaschinen-fachkraft-ch-gmbh-muri-ag",
-        "en": "produktionsmechaniker-in-fur-cnc-fras-und-drehmaschinen-fachkraft-ch-gmbh-muri-ag",
-        "fr": "produktionsmechaniker-in-fur-cnc-fras-und-drehmaschinen-fachkraft-ch-gmbh-muri-ag"
+        "it": "meccanico-a-di-produzione-per-fresatrici-e-torni-cnc-fachkraft-ch-gmbh-muri-ag-aargau",
+        "en": "production-mechanic-for-cnc-milling-and-turning-machines-fachkraft-ch-gmbh-muri-ag-aargau",
+        "fr": "mecanicien-ne-de-production-sur-fraiseuses-et-tours-cnc-fachkraft-ch-gmbh-muri-ag-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -45030,14 +45064,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "produktionsmechaniker-in-fur-cnc-fras-und-drehmaschinen-muri-ag-aargau-fachkraft-ch"
+          "produktionsmechaniker-in-fur-cnc-fras-und-drehmaschinen-muri-ag-aargau-fachkraft-ch",
+          "produktionsmechaniker-in-per-cnc-fras-e-drehmaschinen-fachkraft-ch-gmbh-muri-ag"
         ],
         "de": [
           "produktionsmechaniker-in-fur-cnc-fras-und-drehmaschinen-muri-ag-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "produktionsmechaniker-in-fur-cnc-fras-und-drehmaschinen-fachkraft-ch-gmbh-muri-ag"
+        ],
+        "fr": [
+          "produktionsmechaniker-in-fur-cnc-fras-und-drehmaschinen-fachkraft-ch-gmbh-muri-ag"
         ]
       },
       "previousSlugs": [
-        "produktionsmechaniker-in-fur-cnc-fras-und-drehmaschinen-muri-ag-aargau-fachkraft-ch"
+        "produktionsmechaniker-in-fur-cnc-fras-und-drehmaschinen-muri-ag-aargau-fachkraft-ch",
+        "produktionsmechaniker-in-per-cnc-fras-e-drehmaschinen-fachkraft-ch-gmbh-muri-ag"
       ],
       "salaryMin": 72500,
       "salaryMax": 110500,
@@ -45058,8 +45100,8 @@
       "validThrough": "2027-03-17T23:29:27.214Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T23:29:27.214Z",
-      "translationHoldSince": "2026-12-19T23:31:22.389Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "fachkraft-e8df70cca6aa",
@@ -46855,12 +46897,12 @@
     },
     {
       "id": "fachkraft-76e6e981d520",
-      "slug": "produktionsmechaniker-in-blechbearbeitung-fachkraft-ch-gmbh-pfaffikon",
+      "slug": "meccanico-a-di-produzione-per-la-lavorazione-della-lamiera-fachkraft-ch-gmbh-pfaffikon-zurich",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-blechbearbeitung-fachkraft-ch-gmbh-pfaffikon",
-        "it": "produktionsmechaniker-in-blechbearbeitung-fachkraft-ch-gmbh-pfaffikon",
-        "en": "produktionsmechaniker-in-blechbearbeitung-fachkraft-ch-gmbh-pfaffikon",
-        "fr": "produktionsmechaniker-in-blechbearbeitung-fachkraft-ch-gmbh-pfaffikon"
+        "it": "meccanico-a-di-produzione-per-la-lavorazione-della-lamiera-fachkraft-ch-gmbh-pfaffikon-zurich",
+        "en": "production-mechanic-sheet-metal-processing-fachkraft-ch-gmbh-pfaffikon-zurich",
+        "fr": "mecanicien-ne-de-production-en-tolerie-fachkraft-ch-gmbh-pfaffikon-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -46907,10 +46949,17 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "produktionsmechaniker-in-blechbearbeitung-pfaffikon-zurich-fachkraft-ch"
+          "produktionsmechaniker-in-blechbearbeitung-pfaffikon-zurich-fachkraft-ch",
+          "produktionsmechaniker-in-blechbearbeitung-fachkraft-ch-gmbh-pfaffikon"
         ],
         "de": [
           "produktionsmechaniker-in-blechbearbeitung-pfaffikon-zurich-fachkraft-ch"
+        ],
+        "en": [
+          "produktionsmechaniker-in-blechbearbeitung-fachkraft-ch-gmbh-pfaffikon"
+        ],
+        "fr": [
+          "produktionsmechaniker-in-blechbearbeitung-fachkraft-ch-gmbh-pfaffikon"
         ]
       },
       "previousSlugs": [
@@ -46935,8 +46984,8 @@
       "validThrough": "2027-03-17T23:29:27.206Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T23:29:27.206Z",
-      "translationHoldSince": "2026-12-19T23:31:22.389Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "fachkraft-b23b625fc324",
@@ -54590,12 +54639,12 @@
     },
     {
       "id": "fachkraft-f1c5dfa57d50",
-      "slug": "polymechaniker-in-per-prazisionsmechanik-fachkraft-ch-gmbh-willisau",
+      "slug": "polimeccanico-per-meccanica-di-precisione-fachkraft-ch-gmbh-willisau-luzern",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-prazisionsmechanik-fachkraft-ch-gmbh-willisau",
-        "it": "polymechaniker-in-per-prazisionsmechanik-fachkraft-ch-gmbh-willisau",
-        "en": "polymechaniker-in-fur-prazisionsmechanik-fachkraft-ch-gmbh-willisau",
-        "fr": "polymechaniker-in-fur-prazisionsmechanik-fachkraft-ch-gmbh-willisau"
+        "it": "polimeccanico-per-meccanica-di-precisione-fachkraft-ch-gmbh-willisau-luzern",
+        "en": "polymechanic-for-precision-mechanics-fachkraft-ch-gmbh-willisau-luzern",
+        "fr": "polymecanique-pour-mecanique-de-precision-fachkraft-ch-gmbh-willisau-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -54642,14 +54691,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-fur-prazisionsmechanik-willisau-luzern-fachkraft-ch"
+          "polymechaniker-in-fur-prazisionsmechanik-willisau-luzern-fachkraft-ch",
+          "polymechaniker-in-per-prazisionsmechanik-fachkraft-ch-gmbh-willisau"
         ],
         "de": [
           "polymechaniker-in-fur-prazisionsmechanik-willisau-luzern-fachkraft-ch"
+        ],
+        "en": [
+          "polymechaniker-in-fur-prazisionsmechanik-fachkraft-ch-gmbh-willisau"
+        ],
+        "fr": [
+          "polymechaniker-in-fur-prazisionsmechanik-fachkraft-ch-gmbh-willisau"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-prazisionsmechanik-willisau-luzern-fachkraft-ch"
+        "polymechaniker-in-fur-prazisionsmechanik-willisau-luzern-fachkraft-ch",
+        "polymechaniker-in-per-prazisionsmechanik-fachkraft-ch-gmbh-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -54670,8 +54727,8 @@
       "validThrough": "2027-03-17T23:29:27.169Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T23:29:27.169Z",
-      "translationHoldSince": "2026-12-19T23:31:22.389Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "fachkraft-c067141cfd51",
@@ -59906,12 +59963,12 @@
     },
     {
       "id": "fachkraft-9c664e52f881",
-      "slug": "polymechaniker-in-per-cnc-fras-e-drehmaschinen-fachkraft-ch-gmbh-muri-ag",
+      "slug": "polimeccanica-per-fresatura-e-torni-cnc-fachkraft-ch-gmbh-muri-ag-aargau",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-fachkraft-ch-gmbh-muri-ag",
-        "it": "polymechaniker-in-per-cnc-fras-e-drehmaschinen-fachkraft-ch-gmbh-muri-ag",
-        "en": "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-muri-ag-aargau-fachkraft-ch",
-        "fr": "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-muri-ag-aargau-fachkraft-ch"
+        "it": "polimeccanica-per-fresatura-e-torni-cnc-fachkraft-ch-gmbh-muri-ag-aargau",
+        "en": "polymechanic-for-cnc-milling-and-lathes-fachkraft-ch-gmbh-muri-ag-aargau",
+        "fr": "polymecanique-pour-fraisage-et-tours-cnc-fachkraft-ch-gmbh-muri-ag-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -59958,14 +60015,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-muri-ag-aargau-fachkraft-ch"
+          "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-muri-ag-aargau-fachkraft-ch",
+          "polymechaniker-in-per-cnc-fras-e-drehmaschinen-fachkraft-ch-gmbh-muri-ag"
         ],
         "de": [
+          "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-muri-ag-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-muri-ag-aargau-fachkraft-ch"
+        ],
+        "fr": [
           "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-muri-ag-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-muri-ag-aargau-fachkraft-ch"
+        "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-muri-ag-aargau-fachkraft-ch",
+        "polymechaniker-in-per-cnc-fras-e-drehmaschinen-fachkraft-ch-gmbh-muri-ag"
       ],
       "salaryMin": 72500,
       "salaryMax": 110500,
@@ -59986,8 +60051,8 @@
       "validThrough": "2027-03-17T23:29:27.142Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T23:29:27.142Z",
-      "translationHoldSince": "2026-12-19T23:31:22.389Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "fachkraft-814217a30b9b",
@@ -64248,8 +64313,8 @@
       "slugByLocale": {
         "de": "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-fachkraft-ch-gmbh-sursee",
         "it": "polymechaniker-in-tecnico-a-di-servizio-per-hlk-anlagen-fachkraft-ch-gmbh-sursee",
-        "en": "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-fachkraft-ch-gmbh-sursee",
-        "fr": "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-fachkraft-ch-gmbh-sursee"
+        "en": "polymechanic-service-technician-for-hink-systems-fachkraft-ch-gmbh-sursee-luzern",
+        "fr": "polymecanique-technicien-de-service-pour-systemes-hink-fachkraft-ch-gmbh-sursee-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -64300,6 +64365,12 @@
         ],
         "de": [
           "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-sursee-luzern-fachkraft-ch"
+        ],
+        "en": [
+          "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-fachkraft-ch-gmbh-sursee"
+        ],
+        "fr": [
+          "polymechaniker-in-servicetechniker-in-fur-hlk-anlagen-fachkraft-ch-gmbh-sursee"
         ]
       },
       "previousSlugs": [
@@ -142260,7 +142331,7 @@
       "slugByLocale": {
         "it": "installatore-trice-di-impianti-di-riscaldamento-con-direzione-di-progetto-fachkraft-ch-gmbh-sursee",
         "en": "heating-installer-with-project-management-fachkraft-ch-gmbh-sursee",
-        "de": "heizungsinstallateur-in-mit-projektleitung-sursee-luzern-fachkraft-ch",
+        "de": "heizungsinstallateur-in-mit-projektleitung-fachkraft-ch-gmbh-sursee",
         "fr": "installateur-trice-en-chauffage-avec-gestion-de-projet-fachkraft-ch-gmbh-sursee"
       },
       "company": "fachkraft.ch GmbH",
@@ -142325,7 +142396,7 @@
           "heating-installer-with-project-management-fachkraft-ch-gmbh-sursee-luzern"
         ],
         "de": [
-          "heizungsinstallateur-in-mit-projektleitung-fachkraft-ch-gmbh-sursee"
+          "heizungsinstallateur-in-mit-projektleitung-sursee-luzern-fachkraft-ch"
         ],
         "fr": [
           "heizungsinstallateur-in-mit-projektleitung-fachkraft-ch-gmbh-sursee",
@@ -178842,8 +178913,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-sonnenschutzanlagen-zug-zug-fachkraft-ch",
         "it": "installatore-trice-elettrico-a-in-per-sonnenschutzanlagen-fachkraft-ch-gmbh-zug",
-        "en": "elektroinstallateur-in-fur-sonnenschutzanlagen-zug-zug-fachkraft-ch",
-        "fr": "elektroinstallateur-in-fur-sonnenschutzanlagen-zug-zug-fachkraft-ch"
+        "en": "electrical-installer-fur-sonnenschutzanlagen-fachkraft-ch-gmbh-zug-zug",
+        "fr": "installateur-trice-electricien-ne-fur-sonnenschutzanlagen-fachkraft-ch-gmbh-zug-zug"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -178890,6 +178961,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-sonnenschutzanlagen-zug-zug-fachkraft-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-sonnenschutzanlagen-zug-zug-fachkraft-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-sonnenschutzanlagen-zug-zug-fachkraft-ch"
         ]
       },
@@ -183821,8 +183898,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-montage-fachkraft-ch-gmbh-dietikon",
         "it": "installatore-trice-elettrico-a-in-per-service-e-montage-fachkraft-ch-gmbh-dietikon",
-        "en": "elektroinstallateur-in-fur-service-und-montage-fachkraft-ch-gmbh-dietikon",
-        "fr": "elektroinstallateur-in-fur-service-und-montage-fachkraft-ch-gmbh-dietikon"
+        "en": "electrical-installer-fur-service-und-montage-fachkraft-ch-gmbh-dietikon-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-service-und-montage-fachkraft-ch-gmbh-dietikon-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -183873,6 +183950,12 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-service-und-montage-dietikon-zurich-fachkraft-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-service-und-montage-fachkraft-ch-gmbh-dietikon"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-service-und-montage-fachkraft-ch-gmbh-dietikon"
         ]
       },
       "previousSlugs": [
@@ -184689,8 +184772,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-schliesssysteme-fachkraft-ch-gmbh-dietikon",
         "it": "installatore-trice-elettrico-a-in-per-schliesssysteme-fachkraft-ch-gmbh-dietikon",
-        "en": "elektroinstallateur-in-fur-schliesssysteme-fachkraft-ch-gmbh-dietikon",
-        "fr": "elektroinstallateur-in-fur-schliesssysteme-fachkraft-ch-gmbh-dietikon"
+        "en": "electrical-installer-fur-schliesssysteme-fachkraft-ch-gmbh-dietikon-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-schliesssysteme-fachkraft-ch-gmbh-dietikon-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -184741,6 +184824,12 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-schliesssysteme-dietikon-zurich-fachkraft-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-schliesssysteme-fachkraft-ch-gmbh-dietikon"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-schliesssysteme-fachkraft-ch-gmbh-dietikon"
         ]
       },
       "previousSlugs": [
@@ -188989,7 +189078,7 @@
         "de": "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-fachkraft-ch-gmbh-willisau",
         "it": "installatore-trice-elettrico-a-in-per-neu-e-umbau-im-raum-willisau-fachkraft-ch-gmbh-willisau",
         "en": "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-fachkraft-ch-gmbh-willisau",
-        "fr": "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-fachkraft-ch-gmbh-willisau"
+        "fr": "installateur-trice-electricien-ne-fur-neu-und-umbau-im-raum-willisau-fachkraft-ch-gmbh-willisau-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -189040,6 +189129,9 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-willisau-luzern-fachkraft-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-neu-und-umbau-im-raum-willisau-fachkraft-ch-gmbh-willisau"
         ]
       },
       "previousSlugs": [
@@ -192419,8 +192511,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-industrieanlagen-fachkraft-ch-gmbh-willisau",
         "it": "installatore-trice-elettrico-a-in-per-industrieanlagen-fachkraft-ch-gmbh-willisau",
-        "en": "elektroinstallateur-in-fur-industrieanlagen-fachkraft-ch-gmbh-willisau",
-        "fr": "elektroinstallateur-in-fur-industrieanlagen-fachkraft-ch-gmbh-willisau"
+        "en": "electrical-installer-fur-industrieanlagen-fachkraft-ch-gmbh-willisau-luzern",
+        "fr": "installateur-trice-electricien-ne-fur-industrieanlagen-fachkraft-ch-gmbh-willisau-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -192471,6 +192563,12 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-industrieanlagen-willisau-luzern-fachkraft-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-industrieanlagen-fachkraft-ch-gmbh-willisau"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-industrieanlagen-fachkraft-ch-gmbh-willisau"
         ]
       },
       "previousSlugs": [
@@ -193790,8 +193888,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-fachkraft-ch-gmbh-willisau",
         "it": "installatore-trice-elettrico-a-in-per-gebaudetechnik-e-storungsbehebung-fachkraft-ch-gmbh-willisau",
-        "en": "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-fachkraft-ch-gmbh-willisau",
-        "fr": "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-fachkraft-ch-gmbh-willisau"
+        "en": "electrical-installer-fur-gebaudetechnik-und-storungsbehebung-fachkraft-ch-gmbh-willisau-luzern",
+        "fr": "installateur-trice-electricien-ne-fur-gebaudetechnik-und-storungsbehebung-fachkraft-ch-gmbh-willisau-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -193842,6 +193940,12 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-willisau-luzern-fachkraft"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-fachkraft-ch-gmbh-willisau"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-gebaudetechnik-und-storungsbehebung-fachkraft-ch-gmbh-willisau"
         ]
       },
       "previousSlugs": [
@@ -241718,12 +241822,12 @@
     },
     {
       "id": "fachkraft-8766f5e1c456",
-      "slug": "maler-in-per-fassaden-e-renovationen-fachkraft-ch-gmbh-willisau",
+      "slug": "imbianchino-a-per-facciate-e-ristrutturazioni-fachkraft-ch-gmbh-willisau-luzern",
       "slugByLocale": {
         "de": "maler-in-fur-fassaden-und-renovationen-willisau-luzern-fachkraft-ch",
-        "it": "maler-in-per-fassaden-e-renovationen-fachkraft-ch-gmbh-willisau",
-        "en": "maler-in-fur-fassaden-und-renovationen-willisau-luzern-fachkraft-ch",
-        "fr": "maler-in-fur-fassaden-und-renovationen-willisau-luzern-fachkraft-ch"
+        "it": "imbianchino-a-per-facciate-e-ristrutturazioni-fachkraft-ch-gmbh-willisau-luzern",
+        "en": "painter-for-facades-and-renovations-fachkraft-ch-gmbh-willisau-luzern",
+        "fr": "peintre-pour-facades-et-renovations-fachkraft-ch-gmbh-willisau-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -241772,12 +241876,20 @@
           "maler-in-fur-fassaden-und-renovationen-fachkraft-ch-gmbh-willisau"
         ],
         "it": [
+          "maler-in-fur-fassaden-und-renovationen-willisau-luzern-fachkraft-ch",
+          "maler-in-per-fassaden-e-renovationen-fachkraft-ch-gmbh-willisau"
+        ],
+        "en": [
+          "maler-in-fur-fassaden-und-renovationen-willisau-luzern-fachkraft-ch"
+        ],
+        "fr": [
           "maler-in-fur-fassaden-und-renovationen-willisau-luzern-fachkraft-ch"
         ]
       },
       "previousSlugs": [
         "maler-in-fur-fassaden-und-renovationen-fachkraft-ch-gmbh-willisau",
-        "maler-in-fur-fassaden-und-renovationen-willisau-luzern-fachkraft-ch"
+        "maler-in-fur-fassaden-und-renovationen-willisau-luzern-fachkraft-ch",
+        "maler-in-per-fassaden-e-renovationen-fachkraft-ch-gmbh-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -241798,7 +241910,7 @@
       "validThrough": "2027-03-18T23:29:26.299Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-29T22:24:17.661Z",
-      "translationHoldSince": "2026-12-19T23:31:22.389Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "fachkraft-77c39e84b093",
@@ -246462,12 +246574,12 @@
     },
     {
       "id": "fachkraft-74cbad504316",
-      "slug": "zimmermann-zimmerin-per-holz-e-dachkonstruktionen-fachkraft-ch-gmbh-zofingen",
+      "slug": "carpentiere-carpentiera-per-strutture-in-legno-e-coperture-fachkraft-ch-gmbh-zofingen-aargau",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-fachkraft-ch",
-        "it": "zimmermann-zimmerin-per-holz-e-dachkonstruktionen-fachkraft-ch-gmbh-zofingen",
-        "en": "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-fachkraft-ch",
-        "fr": "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-fachkraft-ch"
+        "it": "carpentiere-carpentiera-per-strutture-in-legno-e-coperture-fachkraft-ch-gmbh-zofingen-aargau",
+        "en": "carpenter-for-timber-and-roof-structures-fachkraft-ch-gmbh-zofingen-aargau",
+        "fr": "charpentier-charpentiere-pour-les-constructions-en-bois-et-les-charpentes-de-toiture-fachkraft-ch-gmbh-zofingen-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -246516,12 +246628,20 @@
           "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-fachkraft-ch-gmbh-zofingen"
         ],
         "it": [
+          "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-fachkraft-ch",
+          "zimmermann-zimmerin-per-holz-e-dachkonstruktionen-fachkraft-ch-gmbh-zofingen"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-fachkraft-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
         "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-fachkraft-ch-gmbh-zofingen",
-        "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-fachkraft-ch"
+        "zimmermann-zimmerin-fur-holz-und-dachkonstruktionen-zofingen-aargau-fachkraft-ch",
+        "zimmermann-zimmerin-per-holz-e-dachkonstruktionen-fachkraft-ch-gmbh-zofingen"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -246542,7 +246662,7 @@
       "validThrough": "2027-03-17T23:29:26.280Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-27T00:58:27.900Z",
-      "translationHoldSince": "2026-12-19T23:31:22.389Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "fachkraft-991409a1c83d",
@@ -272321,7 +272441,7 @@
       "slugByLocale": {
         "it": "falegname-pratico-a-per-il-montaggio-di-cucine-fachkraft-ch-gmbh-winterthur",
         "en": "carpentry-practitioner-for-kitchen-installation-fachkraft-ch-gmbh-winterthur",
-        "de": "schreinerpraktiker-in-fur-kuchenmontage-winterthur-zurich-fachkraft-ch",
+        "de": "schreinerpraktiker-in-fur-kuchenmontage-fachkraft-ch-gmbh-winterthur",
         "fr": "praticien-ne-en-menuiserie-pour-le-montage-de-cuisines-fachkraft-ch-gmbh-winterthur"
       },
       "company": "fachkraft.ch GmbH",
@@ -272368,7 +272488,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "schreinerpraktiker-in-fur-kuchenmontage-fachkraft-ch-gmbh-winterthur"
+          "schreinerpraktiker-in-fur-kuchenmontage-winterthur-zurich-fachkraft-ch"
         ],
         "it": [
           "schreinerpraktiker-in-fur-kuchenmontage-winterthur-zurich-fachkraft-ch",
@@ -276554,7 +276674,7 @@
       "slugByLocale": {
         "it": "falegname-pratico-a-per-il-montaggio-di-vetri-fachkraft-ch-gmbh-winterthur",
         "en": "carpentry-assistant-for-glass-installation-fachkraft-ch-gmbh-winterthur",
-        "de": "schreinerpraktiker-in-fur-glasmontage-winterthur-zurich-fachkraft-ch",
+        "de": "schreinerpraktiker-in-fur-glasmontage-fachkraft-ch-gmbh-winterthur",
         "fr": "praticien-ne-en-menuiserie-pour-montage-de-vitrages-fachkraft-ch-gmbh-winterthur"
       },
       "company": "fachkraft.ch GmbH",
@@ -276600,12 +276720,11 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "schreinerpraktiker-in-fur-glasmontage-winterthur-zurich-fachkraft-ch",
-        "schreinerpraktiker-in-fur-glasmontage-fachkraft-ch-gmbh-winterthur"
+        "schreinerpraktiker-in-fur-glasmontage-winterthur-zurich-fachkraft-ch"
       ],
       "previousSlugsByLocale": {
         "de": [
-          "schreinerpraktiker-in-fur-glasmontage-fachkraft-ch-gmbh-winterthur"
+          "schreinerpraktiker-in-fur-glasmontage-winterthur-zurich-fachkraft-ch"
         ],
         "it": [
           "schreinerpraktiker-in-fur-glasmontage-winterthur-zurich-fachkraft-ch"
@@ -289378,12 +289497,12 @@
     },
     {
       "id": "fachkraft-af465b4c7f3c",
-      "slug": "maler-in-per-renovations-e-neubauprojekte-fachkraft-ch-gmbh-luzern",
+      "slug": "imbianchino-a-per-progetti-di-ristrutturazione-e-nuove-costruzioni-fachkraft-ch-gmbh-luzern-luzern",
       "slugByLocale": {
         "de": "maler-in-fur-renovations-und-neubauprojekte-luzern-luzern-fachkraft-ch",
-        "it": "maler-in-per-renovations-e-neubauprojekte-fachkraft-ch-gmbh-luzern",
-        "en": "maler-in-fur-renovations-und-neubauprojekte-luzern-luzern-fachkraft-ch",
-        "fr": "maler-in-fur-renovations-und-neubauprojekte-luzern-luzern-fachkraft-ch"
+        "it": "imbianchino-a-per-progetti-di-ristrutturazione-e-nuove-costruzioni-fachkraft-ch-gmbh-luzern-luzern",
+        "en": "painter-for-renovation-and-new-build-projects-fachkraft-ch-gmbh-luzern-luzern",
+        "fr": "peintre-pour-projets-de-renovation-et-de-construction-neuve-fachkraft-ch-gmbh-luzern-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -289429,11 +289548,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-renovations-und-neubauprojekte-luzern-luzern-fachkraft-ch",
+          "maler-in-per-renovations-e-neubauprojekte-fachkraft-ch-gmbh-luzern"
+        ],
+        "en": [
+          "maler-in-fur-renovations-und-neubauprojekte-luzern-luzern-fachkraft-ch"
+        ],
+        "fr": [
           "maler-in-fur-renovations-und-neubauprojekte-luzern-luzern-fachkraft-ch"
         ]
       },
       "previousSlugs": [
-        "maler-in-fur-renovations-und-neubauprojekte-luzern-luzern-fachkraft-ch"
+        "maler-in-fur-renovations-und-neubauprojekte-luzern-luzern-fachkraft-ch",
+        "maler-in-per-renovations-e-neubauprojekte-fachkraft-ch-gmbh-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -289465,7 +289592,7 @@
       "validThrough": "2027-03-18T23:29:26.084Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-29T22:24:17.631Z",
-      "translationHoldSince": "2026-12-19T23:31:22.389Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "fachkraft-de2d54f235b0",

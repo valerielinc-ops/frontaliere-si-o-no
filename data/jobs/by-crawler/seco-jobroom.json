@@ -23891,7 +23891,7 @@
       "slugByLocale": {
         "it": "technicien-charpente-100-cdi-h-f-d-adecco-verbier-0c19c65a",
         "en": "technicien-charpente-100-cdi-h-f-d-adecco-verbier-0c19c65a",
-        "de": "holzbau-techniker-in-100-unbefristete-festanstellung-m-w-d-adecco-verbier-0c19c65a",
+        "de": "technicien-charpente-100-cdi-h-f-d-adecco-verbier-0c19c65a",
         "fr": "technicien-charpente-100-cdi-h-f-d-adecco-verbier-0c19c65a"
       },
       "slugDisambiguator": "0c19c65a",
@@ -23941,12 +23941,9 @@
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
       "previousSlugsByLocale": {
         "de": [
-          "technicien-charpente-100-cdi-h-f-d-adecco-verbier-0c19c65a"
+          "holzbau-techniker-in-100-unbefristete-festanstellung-m-w-d-adecco-verbier-0c19c65a"
         ]
       },
-      "previousSlugs": [
-        "technicien-charpente-100-cdi-h-f-d-adecco-verbier-0c19c65a"
-      ],
       "salaryMin": 71000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -23962,7 +23959,10 @@
       },
       "streetAddress": "Verbier",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "previousSlugs": [
+        "holzbau-techniker-in-100-unbefristete-festanstellung-m-w-d-adecco-verbier-0c19c65a"
+      ]
     },
     {
       "id": "seco-jobroom-0c4a479a-26ee-4a1e-adec-a85c05245407",
@@ -58023,7 +58023,7 @@
       "slugByLocale": {
         "it": "project-manager-plastics-applicazioni-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-448d336ae4",
         "en": "project-manager-plastics-applications-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-d2e3048d",
-        "de": "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-d2e3048d",
+        "de": "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "fr": "gestionnaire-de-projet-applications-en-plastique-h-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-d2e3048d"
       },
       "slugDisambiguator": "d2e3048d",
@@ -58073,7 +58073,7 @@
       "previousSlugsByLocale": {
         "de": [
           "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-3453f98a",
-          "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+          "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-d2e3048d"
         ],
         "it": [
           "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-d2e3048d",
@@ -58299,7 +58299,7 @@
       "slugByLocale": {
         "it": "consulente-assicurativo-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "en": "insurance-consultant-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-e0a2b292",
-        "de": "versicherungsberater-m-w-d-80-100-muntener-thomas-personal-und-e0a2b292",
+        "de": "versicherungsberater-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "fr": "consultant-en-assurance-h-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-e0a2b292"
       },
       "slugDisambiguator": "e0a2b292",
@@ -58348,7 +58348,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "versicherungsberater-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+          "versicherungsberater-m-w-d-80-100-muntener-thomas-personal-und-e0a2b292"
         ],
         "it": [
           "versicherungsberater-m-w-d-80-100-muntener-thomas-personal-und-e0a2b292",
@@ -60468,9 +60468,9 @@
     },
     {
       "id": "seco-jobroom-b356b2e2-e0ab-4f70-bde0-b62ea186f3ae",
-      "slug": "responsabile-di-progetto-riscaldamento-e-o-ventilazione-80a100-mw-excellent-personaldienstleistungen-ag-termine-4a55985e65",
+      "slug": "responsabile-di-progetto-heizung-e-o-la-ftung-80a100-mw-excellent-personaldienstleistungen-ag-termine",
       "slugByLocale": {
-        "it": "responsabile-di-progetto-riscaldamento-e-o-ventilazione-80a100-mw-excellent-personaldienstleistungen-ag-termine-4a55985e65",
+        "it": "responsabile-di-progetto-heizung-e-o-la-ftung-80a100-mw-excellent-personaldienstleistungen-ag-termine",
         "en": "project-manager-heating-and-or-ventilation-80-100-mw-excellent-personaldienstleistungen-ag-termine-b356b2e2",
         "de": "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-b356b2e2",
         "fr": "chef-fe-de-projet-en-chauffage-et-ou-ventilation-80a100-mw-excellent-personaldienstleistungen-ag-termine-b356b2e2"
@@ -60521,12 +60521,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-b356b2e2",
-        "responsabile-di-progetto-heizung-e-o-la-ftung-80a100-mw-excellent-personaldienstleistungen-ag-termine"
+        "responsabile-di-progetto-riscaldamento-e-o-ventilazione-80a100-mw-excellent-personaldienstleistungen-ag-termine-4a55985e65"
       ],
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-b356b2e2",
-          "responsabile-di-progetto-heizung-e-o-la-ftung-80a100-mw-excellent-personaldienstleistungen-ag-termine"
+          "responsabile-di-progetto-riscaldamento-e-o-ventilazione-80a100-mw-excellent-personaldienstleistungen-ag-termine-4a55985e65"
         ],
         "en": [
           "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-b356b2e2"
@@ -62316,7 +62316,7 @@
       "slugByLocale": {
         "it": "ingenieur-genie-civil-hes-epf-100-cdi-h-f-d-adecco-sierre-252f5dd4",
         "en": "ingenieur-genie-civil-hes-epf-100-cdi-h-f-d-adecco-sierre-252f5dd4",
-        "de": "bauingenieur-fh-eth-100-unbefristet-m-w-d-adecco-sierre-252f5dd4",
+        "de": "ingenieur-genie-civil-hes-epf-100-cdi-h-f-d-adecco-sierre-252f5dd4",
         "fr": "ingenieur-genie-civil-hes-epf-100-cdi-h-f-d-adecco-sierre-252f5dd4"
       },
       "slugDisambiguator": "252f5dd4",
@@ -62366,12 +62366,9 @@
       "firstSeenAt": "2026-12-06T21:35:46.922Z",
       "previousSlugsByLocale": {
         "de": [
-          "ingenieur-genie-civil-hes-epf-100-cdi-h-f-d-adecco-sierre-252f5dd4"
+          "bauingenieur-fh-eth-100-unbefristet-m-w-d-adecco-sierre-252f5dd4"
         ]
       },
-      "previousSlugs": [
-        "ingenieur-genie-civil-hes-epf-100-cdi-h-f-d-adecco-sierre-252f5dd4"
-      ],
       "salaryMin": 71000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -62388,7 +62385,10 @@
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-07T21:50:26.713Z"
+      "translationHoldReleasedAt": "2026-12-07T21:50:26.713Z",
+      "previousSlugs": [
+        "bauingenieur-fh-eth-100-unbefristet-m-w-d-adecco-sierre-252f5dd4"
+      ]
     },
     {
       "id": "seco-jobroom-2e880cd8-435b-4df9-8349-55d7f0a0fcbc",
@@ -65814,7 +65814,7 @@
       "slugByLocale": {
         "it": "dessinateur-genie-civil-80-100-cdi-h-f-d-adecco-sierre-990b649a",
         "en": "dessinateur-genie-civil-80-100-cdi-h-f-d-adecco-sierre-990b649a",
-        "de": "zeichner-in-tiefbau-80-100-unbefristet-m-w-d-adecco-sierre-990b649a",
+        "de": "dessinateur-genie-civil-80-100-cdi-h-f-d-adecco-sierre-990b649a",
         "fr": "dessinateur-genie-civil-80-100-cdi-h-f-d-adecco-sierre-990b649a"
       },
       "slugDisambiguator": "990b649a",
@@ -65864,12 +65864,9 @@
       "firstSeenAt": "2026-12-07T21:41:02.855Z",
       "previousSlugsByLocale": {
         "de": [
-          "dessinateur-genie-civil-80-100-cdi-h-f-d-adecco-sierre-990b649a"
+          "zeichner-in-tiefbau-80-100-unbefristet-m-w-d-adecco-sierre-990b649a"
         ]
       },
-      "previousSlugs": [
-        "dessinateur-genie-civil-80-100-cdi-h-f-d-adecco-sierre-990b649a"
-      ],
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -65886,7 +65883,10 @@
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-08T21:42:01.515Z"
+      "translationHoldReleasedAt": "2026-12-08T21:42:01.515Z",
+      "previousSlugs": [
+        "zeichner-in-tiefbau-80-100-unbefristet-m-w-d-adecco-sierre-990b649a"
+      ]
     },
     {
       "id": "seco-jobroom-9cccaaa9-b673-4306-97eb-d812120a30fc",
@@ -66982,7 +66982,7 @@
       "slugByLocale": {
         "it": "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125",
         "en": "employee-in-logistics-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125",
-        "de": "angestellter-in-logistik-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125",
+        "de": "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125",
         "fr": "employe-in-logistique-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125"
       },
       "slugDisambiguator": "bfbd4125",
@@ -67030,7 +67030,8 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125"
+        "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125",
+        "angestellter-in-logistik-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125"
       ],
       "previousSlugsByLocale": {
         "en": [
@@ -67040,7 +67041,7 @@
           "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125"
         ],
         "de": [
-          "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125"
+          "angestellter-in-logistik-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125"
         ]
       },
       "firstSeenAt": "2026-12-06T21:35:46.922Z",
@@ -77112,7 +77113,7 @@
       "slugByLocale": {
         "it": "equipier-e-de-chambre-h-f-le-crans-hotel-spa-crans-vs-6c56c05d",
         "en": "equipier-e-de-chambre-h-f-le-crans-hotel-spa-crans-vs-6c56c05d",
-        "de": "zimmerreinigungskraft-m-w-le-crans-hotel-spa-crans-vs-6c56c05d",
+        "de": "equipier-e-de-chambre-h-f-le-crans-hotel-spa-crans-vs-6c56c05d",
         "fr": "equipier-e-de-chambre-h-f-le-crans-hotel-spa-crans-vs-6c56c05d"
       },
       "slugDisambiguator": "6c56c05d",
@@ -77163,12 +77164,9 @@
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
       "previousSlugsByLocale": {
         "de": [
-          "equipier-e-de-chambre-h-f-le-crans-hotel-spa-crans-vs-6c56c05d"
+          "zimmerreinigungskraft-m-w-le-crans-hotel-spa-crans-vs-6c56c05d"
         ]
       },
-      "previousSlugs": [
-        "equipier-e-de-chambre-h-f-le-crans-hotel-spa-crans-vs-6c56c05d"
-      ],
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -77184,7 +77182,10 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-16T06:05:01.690Z"
+      "translationHoldReleasedAt": "2026-12-16T06:05:01.690Z",
+      "previousSlugs": [
+        "zimmerreinigungskraft-m-w-le-crans-hotel-spa-crans-vs-6c56c05d"
+      ]
     },
     {
       "id": "seco-jobroom-740cc026-9170-4958-8e1c-5c35ee8f6dc9",
@@ -98369,7 +98370,7 @@
       "slugByLocale": {
         "it": "calculateur-technicien-batiment-100-cdi-h-f-d-adecco-sierre-cc4d157a",
         "en": "calculator-technician-batiment-100-cdi-m-f-d-adecco-sierre-cc4d157a",
-        "de": "baukalkulator-bautechniker-100-unbefristet-m-w-d-adecco-sierre-cc4d157a",
+        "de": "calculateur-technicien-batiment-100-cdi-h-f-d-adecco-sierre-cc4d157a",
         "fr": "calculateur-technicien-batiment-100-cdi-h-f-d-adecco-sierre-cc4d157a"
       },
       "slugDisambiguator": "cc4d157a",
@@ -98419,12 +98420,9 @@
       "firstSeenAt": "2026-12-03T09:33:49.647Z",
       "previousSlugsByLocale": {
         "de": [
-          "calculateur-technicien-batiment-100-cdi-h-f-d-adecco-sierre-cc4d157a"
+          "baukalkulator-bautechniker-100-unbefristet-m-w-d-adecco-sierre-cc4d157a"
         ]
       },
-      "previousSlugs": [
-        "calculateur-technicien-batiment-100-cdi-h-f-d-adecco-sierre-cc4d157a"
-      ],
       "salaryMin": 71000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -98440,7 +98438,10 @@
       },
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "previousSlugs": [
+        "baukalkulator-bautechniker-100-unbefristet-m-w-d-adecco-sierre-cc4d157a"
+      ]
     },
     {
       "id": "seco-jobroom-d518541f-828d-4956-baa1-7f0f6b32d72d",
@@ -105446,7 +105447,7 @@
         "it": "monteur-de-plafonds-h-f-collardi-visp-570b6778",
         "en": "monteur-de-plafonds-h-f-collardi-visp-570b6778",
         "de": "monteur-de-plafonds-h-f-collardi-visp-570b6778",
-        "fr": "installateur-de-plafonds-h-f-collardi-visp-570b6778"
+        "fr": "monteur-de-plafonds-m-w-d-collardi-visp"
       },
       "slugDisambiguator": "570b6778",
       "company": "Collardi",
@@ -105496,7 +105497,7 @@
         "monteur-de-plafonds-h-f-collardi-visp-570b6778",
         "monteur-de-plafonds-h-f-collardi-visp-6daac4a2",
         "la-commission-a-decide-d-ouvrir-la-procedure-au-titre-de-l-article-93-paragraphe-2-du-traite-ce-h-f-collardi-6daac4a2",
-        "monteur-de-plafonds-m-w-d-collardi-visp"
+        "installateur-de-plafonds-h-f-collardi-visp-570b6778"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -105511,7 +105512,7 @@
         "fr": [
           "monteur-de-plafonds-h-f-collardi-visp-570b6778",
           "la-commission-a-decide-d-ouvrir-la-procedure-au-titre-de-l-article-93-paragraphe-2-du-traite-ce-h-f-collardi-6daac4a2",
-          "monteur-de-plafonds-m-w-d-collardi-visp"
+          "installateur-de-plafonds-h-f-collardi-visp-570b6778"
         ]
       },
       "firstSeenAt": "2026-11-28T22:03:02.089Z",
@@ -126522,7 +126523,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-100-coop-pronto-maienfeld",
         "en": "associate-sales-100-coop-pronto-maienfeld-26c72b9f",
-        "de": "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f",
+        "de": "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld",
         "fr": "collaborateur-trice-vente-100-coop-pronto-maienfeld-26c72b9f"
       },
       "slugDisambiguator": "26c72b9f",
@@ -126570,8 +126571,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f",
-        "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld"
+        "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -126581,7 +126581,7 @@
           "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
         ],
         "de": [
-          "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld"
+          "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
         ],
         "fr": [
           "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
@@ -145483,7 +145483,7 @@
       "slugByLocale": {
         "it": "technicien-en-ferblanterie-100-cdi-h-f-d-adecco-sierre-3c302d37",
         "en": "technics-and-production-100-cdi-m-f-d-adecco-sierre-3c302d37",
-        "de": "spenglertechniker-100-unbefristete-festanstellung-m-w-d-adecco-sierre-3c302d37",
+        "de": "technicien-en-ferblanterie-100-cdi-h-f-d-adecco-sierre-3c302d37",
         "fr": "technicien-en-ferblanterie-100-cdi-h-f-d-adecco-sierre-3c302d37"
       },
       "slugDisambiguator": "3c302d37",
@@ -145533,7 +145533,7 @@
       "previousSlugs": [
         "technicien-en-ferblanterie-100-cdi-h-f-d-adecco-sierre-ed5ffd31",
         "technics-and-production-100-cdi-m-f-d-adecco-sierre-ed5ffd31",
-        "technicien-en-ferblanterie-100-cdi-h-f-d-adecco-sierre-3c302d37"
+        "spenglertechniker-100-unbefristete-festanstellung-m-w-d-adecco-sierre-3c302d37"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -145544,7 +145544,7 @@
         ],
         "de": [
           "technicien-en-ferblanterie-100-cdi-h-f-d-adecco-sierre-ed5ffd31",
-          "technicien-en-ferblanterie-100-cdi-h-f-d-adecco-sierre-3c302d37"
+          "spenglertechniker-100-unbefristete-festanstellung-m-w-d-adecco-sierre-3c302d37"
         ],
         "fr": [
           "technicien-en-ferblanterie-100-cdi-h-f-d-adecco-sierre-ed5ffd31"
@@ -174735,7 +174735,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-chur-3f6883bc",
         "en": "room-service-employee-klinik-waldhaus-psychiatrische-dienste-graubunden-chur-3f6883bc",
-        "de": "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-3f6883bc",
+        "de": "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-chur",
         "fr": "employe-e-du-room-service-klinik-waldhaus-psychiatrische-dienste-graubunden-chur-3f6883bc"
       },
       "slugDisambiguator": "3f6883bc",
@@ -174786,7 +174786,7 @@
       "previousSlugsByLocale": {
         "de": [
           "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-66c899f4",
-          "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-chur"
+          "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-3f6883bc"
         ],
         "it": [
           "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-3f6883bc",
@@ -185830,7 +185830,7 @@
         "it": "istruttore-capo-culinario-u-c-cesar-ritz-colleges-ag-glis-b3c2efb6",
         "en": "culinary-chief-instructor-u-c-cesar-ritz-colleges-ag-glis-b3c2efb6",
         "de": "kulinarischer-cheflehrer-u-c-cesar-ritz-colleges-ag-glis-b3c2efb6",
-        "fr": "culinary-chef-instructor-u-c-cesar-ritz-colleges-ag-glis-b3c2efb6"
+        "fr": "culinary-chef-instructor-u-c-cesar-ritz-colleges-ag-glis"
       },
       "slugDisambiguator": "b3c2efb6",
       "company": "U.C. César Ritz Colleges AG",
@@ -185892,7 +185892,7 @@
           "culinary-chef-instructor-u-c-cesar-ritz-colleges-ag-glis"
         ],
         "fr": [
-          "culinary-chef-instructor-u-c-cesar-ritz-colleges-ag-glis"
+          "culinary-chef-instructor-u-c-cesar-ritz-colleges-ag-glis-b3c2efb6"
         ]
       },
       "firstSeenAt": "2026-10-31T22:00:02.073Z",
@@ -192556,12 +192556,12 @@
     },
     {
       "id": "seco-jobroom-0c7f7d26-9b9c-4795-ae50-045c52bb6627",
-      "slug": "chef-fe-d-atelier-charpente-h-f-d-rentree-2027-leteam-ressources-humaines-0c7f7d26",
+      "slug": "responsabile-di-laboratorio-di-carpenteria-m-f-d-inizio-2027-leteam-ressources-humaines-martigny-0c7f7d26",
       "slugByLocale": {
         "fr": "chef-fe-d-atelier-charpente-h-f-d-rentree-2027-leteam-ressources-humaines-0c7f7d26",
-        "it": "chef-fe-d-atelier-charpente-h-f-d-rentree-2027-leteam-ressources-humaines-0c7f7d26",
-        "en": "chef-fe-d-atelier-charpente-h-f-d-rentree-2027-leteam-ressources-humaines-0c7f7d26",
-        "de": "chef-fe-d-atelier-charpente-h-f-d-rentree-2027-leteam-ressources-humaines-0c7f7d26"
+        "it": "responsabile-di-laboratorio-di-carpenteria-m-f-d-inizio-2027-leteam-ressources-humaines-martigny-0c7f7d26",
+        "en": "timber-construction-workshop-manager-m-f-d-2027-start-leteam-ressources-humaines-martigny-0c7f7d26",
+        "de": "werkstattleiter-in-zimmerei-m-w-d-lehrbeginn-2027-leteam-ressources-humaines-martigny-0c7f7d26"
       },
       "slugDisambiguator": "0c7f7d26",
       "company": "leteam ressources humaines",
@@ -192627,13 +192627,24 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-d-atelier-charpente-h-f-d-rentree-2027-leteam-ressources-humaines-0c7f7d26"
+        ],
+        "en": [
+          "chef-fe-d-atelier-charpente-h-f-d-rentree-2027-leteam-ressources-humaines-0c7f7d26"
+        ],
+        "de": [
+          "chef-fe-d-atelier-charpente-h-f-d-rentree-2027-leteam-ressources-humaines-0c7f7d26"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-2629eed1-65cd-4a3f-862a-4f5f8847a201",
       "slug": "construction-manager-edilizia-costruzione-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
       "slugByLocale": {
-        "de": "bauleiter-hochbau-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-2629eed1",
+        "de": "bauleiter-hochbau-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "it": "construction-manager-edilizia-costruzione-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "en": "construction-manager-building-construction-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-2629eed1",
         "fr": "gestionnaire-de-construction-construction-de-batiments-h-f-d-80-100-muntener-thomas-personal-und-2629eed1"
@@ -192685,6 +192696,9 @@
       "previousSlugsByLocale": {
         "it": [
           "bauleiter-hochbau-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-2629eed1"
+        ],
+        "de": [
+          "bauleiter-hochbau-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-2629eed1"
         ]
       },
       "previousSlugs": [
@@ -192710,12 +192724,12 @@
     },
     {
       "id": "seco-jobroom-3378724e-3fdc-4e2c-8c47-cd8205859a3c",
-      "slug": "chef-cheffe-d-equipe-applicateur-de-resine-h-f-d-rentree-2027-leteam-ressources-3378724e",
+      "slug": "caposquadra-applicatore-di-resina-m-f-d-inizio-2027-leteam-ressources-humaines-martigny-3378724e",
       "slugByLocale": {
         "fr": "chef-cheffe-d-equipe-applicateur-de-resine-h-f-d-rentree-2027-leteam-ressources-3378724e",
-        "it": "chef-cheffe-d-equipe-applicateur-de-resine-h-f-d-rentree-2027-leteam-ressources-3378724e",
-        "en": "chef-cheffe-d-equipe-applicateur-de-resine-h-f-d-rentree-2027-leteam-ressources-3378724e",
-        "de": "chef-cheffe-d-equipe-applicateur-de-resine-h-f-d-rentree-2027-leteam-ressources-3378724e"
+        "it": "caposquadra-applicatore-di-resina-m-f-d-inizio-2027-leteam-ressources-humaines-martigny-3378724e",
+        "en": "team-leader-resin-applicator-m-f-d-2027-start-leteam-ressources-humaines-martigny-3378724e",
+        "de": "teamleiter-in-harzapplikateur-in-m-w-d-lehrbeginn-2027-leteam-ressources-humaines-martigny-3378724e"
       },
       "slugDisambiguator": "3378724e",
       "company": "leteam ressources humaines",
@@ -192781,16 +192795,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-cheffe-d-equipe-applicateur-de-resine-h-f-d-rentree-2027-leteam-ressources-3378724e"
+        ],
+        "en": [
+          "chef-cheffe-d-equipe-applicateur-de-resine-h-f-d-rentree-2027-leteam-ressources-3378724e"
+        ],
+        "de": [
+          "chef-cheffe-d-equipe-applicateur-de-resine-h-f-d-rentree-2027-leteam-ressources-3378724e"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-34b54e4f-6bfa-40b5-926b-2d19059938f4",
-      "slug": "schlosser-m-w-d-dekra-arbeit-schweiz-ag-cazis-34b54e4f",
+      "slug": "fabbro-m-f-d-dekra-arbeit-schweiz-ag-cazis-34b54e4f",
       "slugByLocale": {
         "de": "schlosser-m-w-d-dekra-arbeit-schweiz-ag-cazis-34b54e4f",
-        "it": "schlosser-m-w-d-dekra-arbeit-schweiz-ag-cazis-34b54e4f",
-        "en": "schlosser-m-w-d-dekra-arbeit-schweiz-ag-cazis-34b54e4f",
-        "fr": "schlosser-m-w-d-dekra-arbeit-schweiz-ag-cazis-34b54e4f"
+        "it": "fabbro-m-f-d-dekra-arbeit-schweiz-ag-cazis-34b54e4f",
+        "en": "locksmith-m-f-d-dekra-arbeit-schweiz-ag-cazis-34b54e4f",
+        "fr": "serrurier-h-f-d-dekra-arbeit-schweiz-ag-cazis-34b54e4f"
       },
       "slugDisambiguator": "34b54e4f",
       "company": "DEKRA Arbeit Schweiz AG",
@@ -192852,7 +192877,18 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-19T21:57:16.566Z"
+      "firstSeenAt": "2026-12-19T21:57:16.566Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schlosser-m-w-d-dekra-arbeit-schweiz-ag-cazis-34b54e4f"
+        ],
+        "en": [
+          "schlosser-m-w-d-dekra-arbeit-schweiz-ag-cazis-34b54e4f"
+        ],
+        "fr": [
+          "schlosser-m-w-d-dekra-arbeit-schweiz-ag-cazis-34b54e4f"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-4c5e27eb-5a16-4cf7-a88b-ed36ab5c37ad",
@@ -192860,8 +192896,8 @@
       "slugByLocale": {
         "fr": "menuisier-ere-d-atelier-h-f-d-rentree-2027-leteam-ressources-humaines-martigny-4c5e27eb",
         "it": "menuisier-ere-d-atelier-h-f-d-rentree-2027-leteam-ressources-humaines-martigny-4c5e27eb",
-        "en": "menuisier-ere-d-atelier-h-f-d-rentree-2027-leteam-ressources-humaines-martigny-4c5e27eb",
-        "de": "menuisier-ere-d-atelier-h-f-d-rentree-2027-leteam-ressources-humaines-martigny-4c5e27eb"
+        "en": "workshop-joiner-m-f-d-2027-start-leteam-ressources-humaines-martigny-4c5e27eb",
+        "de": "werkstatt-schreiner-in-m-w-d-lehrbeginn-2027-leteam-ressources-humaines-martigny-4c5e27eb"
       },
       "slugDisambiguator": "4c5e27eb",
       "company": "leteam ressources humaines",
@@ -192927,7 +192963,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "menuisier-ere-d-atelier-h-f-d-rentree-2027-leteam-ressources-humaines-martigny-4c5e27eb"
+        ],
+        "de": [
+          "menuisier-ere-d-atelier-h-f-d-rentree-2027-leteam-ressources-humaines-martigny-4c5e27eb"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-7756b533-051e-4423-9f26-d414b31f35bb",
@@ -192935,8 +192979,8 @@
       "slugByLocale": {
         "fr": "charpentier-ere-cfc-h-f-d-rentree-2027-leteam-ressources-humaines-martigny-7756b533",
         "it": "charpentier-ere-cfc-h-f-d-rentree-2027-leteam-ressources-humaines-martigny-7756b533",
-        "en": "charpentier-ere-cfc-h-f-d-rentree-2027-leteam-ressources-humaines-martigny-7756b533",
-        "de": "charpentier-ere-cfc-h-f-d-rentree-2027-leteam-ressources-humaines-martigny-7756b533"
+        "en": "carpenter-federal-vet-diploma-m-f-d-2027-start-leteam-ressources-humaines-martigny-7756b533",
+        "de": "zimmermann-zimmerin-efz-m-w-d-lehrbeginn-2027-leteam-ressources-humaines-martigny-7756b533"
       },
       "slugDisambiguator": "7756b533",
       "company": "leteam ressources humaines",
@@ -193002,7 +193046,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "charpentier-ere-cfc-h-f-d-rentree-2027-leteam-ressources-humaines-martigny-7756b533"
+        ],
+        "de": [
+          "charpentier-ere-cfc-h-f-d-rentree-2027-leteam-ressources-humaines-martigny-7756b533"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-7d8f7a6a-8a41-4d42-b6a0-9d1293a24c16",
@@ -193081,8 +193133,8 @@
       "slugByLocale": {
         "fr": "charpentier-ere-cfc-ou-equivalent-h-f-d-rentree-2027-leteam-ressources-humaines-89327080",
         "it": "charpentier-ere-cfc-ou-equivalent-h-f-d-rentree-2027-leteam-ressources-humaines-89327080",
-        "en": "charpentier-ere-cfc-ou-equivalent-h-f-d-rentree-2027-leteam-ressources-humaines-89327080",
-        "de": "charpentier-ere-cfc-ou-equivalent-h-f-d-rentree-2027-leteam-ressources-humaines-89327080"
+        "en": "carpenter-federal-vet-diploma-or-equivalent-m-f-d-2027-start-leteam-ressources-humaines-martigny-89327080",
+        "de": "zimmermann-zimmerin-efz-oder-gleichwertig-m-w-d-lehrbeginn-2027-leteam-ressources-humaines-martigny-89327080"
       },
       "slugDisambiguator": "89327080",
       "company": "leteam ressources humaines",
@@ -193148,7 +193200,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "charpentier-ere-cfc-ou-equivalent-h-f-d-rentree-2027-leteam-ressources-humaines-89327080"
+        ],
+        "de": [
+          "charpentier-ere-cfc-ou-equivalent-h-f-d-rentree-2027-leteam-ressources-humaines-89327080"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-8e6918e2-d25d-4634-9363-436d32003100",
@@ -193231,12 +193291,12 @@
     },
     {
       "id": "seco-jobroom-f8a38740-bedd-44a4-80a6-fa97f71d269b",
-      "slug": "leiter-finanzen-personal-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch",
+      "slug": "responsabile-finanze-e-risorse-umane-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch-f8a38740",
       "slugByLocale": {
         "de": "leiter-finanzen-personal-m-w-d-80-100-muntener-thomas-personal-und-f8a38740",
-        "it": "leiter-finanzen-personal-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch",
-        "en": "leiter-finanzen-personal-m-w-d-80-100-muntener-thomas-personal-und-f8a38740",
-        "fr": "leiter-finanzen-personal-m-w-d-80-100-muntener-thomas-personal-und-f8a38740"
+        "it": "responsabile-finanze-e-risorse-umane-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch-f8a38740",
+        "en": "head-of-finance-human-resources-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch-f8a38740",
+        "fr": "responsable-des-finances-et-du-personnel-h-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-f8a38740"
       },
       "slugDisambiguator": "f8a38740",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -193287,11 +193347,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "leiter-finanzen-personal-m-w-d-80-100-muntener-thomas-personal-und-f8a38740",
+          "leiter-finanzen-personal-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch"
+        ],
+        "en": [
+          "leiter-finanzen-personal-m-w-d-80-100-muntener-thomas-personal-und-f8a38740"
+        ],
+        "fr": [
           "leiter-finanzen-personal-m-w-d-80-100-muntener-thomas-personal-und-f8a38740"
         ]
       },
       "previousSlugs": [
-        "leiter-finanzen-personal-m-w-d-80-100-muntener-thomas-personal-und-f8a38740"
+        "leiter-finanzen-personal-m-w-d-80-100-muntener-thomas-personal-und-f8a38740",
+        "leiter-finanzen-personal-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch"
       ],
       "salaryMin": 165000,
       "salaryMax": 290000,
@@ -193310,16 +193378,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "seco-jobroom-26ed7cca-66d0-48a0-ba0a-982d7f504647",
-      "slug": "nestle-shop-verkaufsmitarbeiter-m-w-d-60-in-landquart-randstad-landquart-26ed7cca",
+      "slug": "addetto-alle-vendite-del-nestle-shop-m-f-d-al-60-a-landquart-randstad-landquart-26ed7cca",
       "slugByLocale": {
         "de": "nestle-shop-verkaufsmitarbeiter-m-w-d-60-in-landquart-randstad-landquart-26ed7cca",
-        "it": "nestle-shop-verkaufsmitarbeiter-m-w-d-60-in-landquart-randstad-landquart-26ed7cca",
-        "en": "nestle-shop-verkaufsmitarbeiter-m-w-d-60-in-landquart-randstad-landquart-26ed7cca",
-        "fr": "nestle-shop-verkaufsmitarbeiter-m-w-d-60-in-landquart-randstad-landquart-26ed7cca"
+        "it": "addetto-alle-vendite-del-nestle-shop-m-f-d-al-60-a-landquart-randstad-landquart-26ed7cca",
+        "en": "nestle-shop-sales-associate-m-f-d-60-in-landquart-randstad-landquart-26ed7cca",
+        "fr": "collaborateur-de-vente-du-nestle-shop-h-f-d-60-a-landquart-randstad-landquart-26ed7cca"
       },
       "slugDisambiguator": "26ed7cca",
       "company": "Randstad",
@@ -193385,15 +193453,26 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "nestle-shop-verkaufsmitarbeiter-m-w-d-60-in-landquart-randstad-landquart-26ed7cca"
+        ],
+        "en": [
+          "nestle-shop-verkaufsmitarbeiter-m-w-d-60-in-landquart-randstad-landquart-26ed7cca"
+        ],
+        "fr": [
+          "nestle-shop-verkaufsmitarbeiter-m-w-d-60-in-landquart-randstad-landquart-26ed7cca"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-4cdabe51-c833-47ad-b416-2ca33bc68127",
-      "slug": "chef-de-clinique-h-f-aux-permanences-medicales-de-monthey-et-vevey-a-80-100-4cdabe51",
+      "slug": "capoclinica-m-f-presso-gli-ambulatori-medici-di-monthey-e-vevey-all-80-100-hopital-riviera-chablais-monthey-4cdabe51",
       "slugByLocale": {
         "de": "chef-de-clinique-h-f-aux-permanences-medicales-de-monthey-et-vevey-a-80-100-4cdabe51",
-        "it": "chef-de-clinique-h-f-aux-permanences-medicales-de-monthey-et-vevey-a-80-100-4cdabe51",
-        "en": "chef-de-clinique-h-f-aux-permanences-medicales-de-monthey-et-vevey-a-80-100-4cdabe51",
+        "it": "capoclinica-m-f-presso-gli-ambulatori-medici-di-monthey-e-vevey-all-80-100-hopital-riviera-chablais-monthey-4cdabe51",
+        "en": "clinic-chief-m-f-at-the-medical-on-call-clinics-in-monthey-and-vevey-at-80-100-hopital-riviera-chablais-monthey-4cdabe51",
         "fr": "chef-de-clinique-h-f-aux-permanences-medicales-de-monthey-et-vevey-a-80-100-4cdabe51"
       },
       "slugDisambiguator": "4cdabe51",
@@ -193460,16 +193539,24 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-clinique-h-f-aux-permanences-medicales-de-monthey-et-vevey-a-80-100-4cdabe51"
+        ],
+        "en": [
+          "chef-de-clinique-h-f-aux-permanences-medicales-de-monthey-et-vevey-a-80-100-4cdabe51"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-594fdf7b-b04d-4aac-9360-85924bec16ad",
-      "slug": "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
+      "slug": "responsabile-dello-sviluppo-software-ingegneria-delle-soluzioni-aziendali-m-f-d-100-muntener-thomas-personal-594fdf7b",
       "slugByLocale": {
         "de": "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-594fdf7b",
-        "it": "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
-        "en": "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-594fdf7b",
-        "fr": "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-594fdf7b"
+        "it": "responsabile-dello-sviluppo-software-ingegneria-delle-soluzioni-aziendali-m-f-d-100-muntener-thomas-personal-594fdf7b",
+        "en": "head-of-software-development-business-solutions-engineering-m-f-d-100-muntener-thomas-personal-und-594fdf7b",
+        "fr": "responsable-du-developpement-logiciel-de-l-ingenierie-des-solutions-d-entreprise-h-f-d-100-muntener-thomas-594fdf7b"
       },
       "slugDisambiguator": "594fdf7b",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -193520,11 +193607,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-594fdf7b",
+          "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+        ],
+        "en": [
+          "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-594fdf7b"
+        ],
+        "fr": [
           "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-594fdf7b"
         ]
       },
       "previousSlugs": [
-        "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-594fdf7b"
+        "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-594fdf7b",
+        "leiter-softwareentwicklung-business-solutions-engineering-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
       ],
       "salaryMin": 92000,
       "salaryMax": 140000,
@@ -193543,16 +193638,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T01:10:54.238Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "seco-jobroom-625dc85e-05eb-497b-9183-5a4bc39c46f2",
-      "slug": "fage-80-100-temporar-in-chur-vokus-vokus-personal-ag-chur-625dc85e",
+      "slug": "operatore-sociosanitario-80-100-a-tempo-determinato-a-coira-vokus-vokus-personal-ag-chur-625dc85e",
       "slugByLocale": {
         "de": "fage-80-100-temporar-in-chur-vokus-vokus-personal-ag-chur-625dc85e",
-        "it": "fage-80-100-temporar-in-chur-vokus-vokus-personal-ag-chur-625dc85e",
-        "en": "fage-80-100-temporar-in-chur-vokus-vokus-personal-ag-chur-625dc85e",
-        "fr": "fage-80-100-temporar-in-chur-vokus-vokus-personal-ag-chur-625dc85e"
+        "it": "operatore-sociosanitario-80-100-a-tempo-determinato-a-coira-vokus-vokus-personal-ag-chur-625dc85e",
+        "en": "healthcare-assistant-80-100-temporary-in-chur-vokus-vokus-personal-ag-chur-625dc85e",
+        "fr": "assc-80-100-temporaire-a-coire-vokus-vokus-personal-ag-chur-625dc85e"
       },
       "slugDisambiguator": "625dc85e",
       "company": "Vokus Personal AG",
@@ -193618,16 +193713,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fage-80-100-temporar-in-chur-vokus-vokus-personal-ag-chur-625dc85e"
+        ],
+        "en": [
+          "fage-80-100-temporar-in-chur-vokus-vokus-personal-ag-chur-625dc85e"
+        ],
+        "fr": [
+          "fage-80-100-temporar-in-chur-vokus-vokus-personal-ag-chur-625dc85e"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-65ed4661-a40c-4fc1-9971-529e97dfbad1",
-      "slug": "fage-90-100-temporar-in-trun-vokus-vokus-personal-ag-trun-65ed4661",
+      "slug": "operatore-sociosanitario-90-100-a-tempo-determinato-a-trun-vokus-vokus-personal-ag-trun-65ed4661",
       "slugByLocale": {
         "de": "fage-90-100-temporar-in-trun-vokus-vokus-personal-ag-trun-65ed4661",
-        "it": "fage-90-100-temporar-in-trun-vokus-vokus-personal-ag-trun-65ed4661",
-        "en": "fage-90-100-temporar-in-trun-vokus-vokus-personal-ag-trun-65ed4661",
-        "fr": "fage-90-100-temporar-in-trun-vokus-vokus-personal-ag-trun-65ed4661"
+        "it": "operatore-sociosanitario-90-100-a-tempo-determinato-a-trun-vokus-vokus-personal-ag-trun-65ed4661",
+        "en": "healthcare-assistant-90-100-temporary-in-trun-vokus-vokus-personal-ag-trun-65ed4661",
+        "fr": "assc-90-100-temporaire-a-trun-vokus-vokus-personal-ag-trun-65ed4661"
       },
       "slugDisambiguator": "65ed4661",
       "company": "Vokus Personal AG",
@@ -193693,16 +193799,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fage-90-100-temporar-in-trun-vokus-vokus-personal-ag-trun-65ed4661"
+        ],
+        "en": [
+          "fage-90-100-temporar-in-trun-vokus-vokus-personal-ag-trun-65ed4661"
+        ],
+        "fr": [
+          "fage-90-100-temporar-in-trun-vokus-vokus-personal-ag-trun-65ed4661"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-9c6770ab-a03a-4857-99a8-e8ec1cf124d7",
-      "slug": "nachwuchsprogramm-filialleiter-in-supermarkt-region-oberwallis-genossenschaft-9c6770ab",
+      "slug": "programma-per-giovani-talenti-responsabile-di-filiale-di-supermercato-nella-regione-dell-alto-vallese-9c6770ab",
       "slugByLocale": {
         "de": "nachwuchsprogramm-filialleiter-in-supermarkt-region-oberwallis-genossenschaft-9c6770ab",
-        "it": "nachwuchsprogramm-filialleiter-in-supermarkt-region-oberwallis-genossenschaft-9c6770ab",
-        "en": "nachwuchsprogramm-filialleiter-in-supermarkt-region-oberwallis-genossenschaft-9c6770ab",
-        "fr": "nachwuchsprogramm-filialleiter-in-supermarkt-region-oberwallis-genossenschaft-9c6770ab"
+        "it": "programma-per-giovani-talenti-responsabile-di-filiale-di-supermercato-nella-regione-dell-alto-vallese-9c6770ab",
+        "en": "trainee-program-supermarket-store-manager-region-upper-valais-genossenschaft-migros-wallis-glis-9c6770ab",
+        "fr": "programme-de-releve-gerant-e-de-filiale-de-supermarche-region-du-haut-valais-genossenschaft-migros-wallis-glis-9c6770ab"
       },
       "slugDisambiguator": "9c6770ab",
       "company": "Genossenschaft Migros Wallis",
@@ -193768,16 +193885,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "nachwuchsprogramm-filialleiter-in-supermarkt-region-oberwallis-genossenschaft-9c6770ab"
+        ],
+        "en": [
+          "nachwuchsprogramm-filialleiter-in-supermarkt-region-oberwallis-genossenschaft-9c6770ab"
+        ],
+        "fr": [
+          "nachwuchsprogramm-filialleiter-in-supermarkt-region-oberwallis-genossenschaft-9c6770ab"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-a4c84b19-306c-4fa5-92a5-befd25f9b386",
-      "slug": "medizinische-r-praxisassistent-in-endokrinologie-80-100-kantonsspital-graubunden-a4c84b19",
+      "slug": "assistente-di-studio-medico-in-endocrinologia-80-100-kantonsspital-graubunden-chur-a4c84b19",
       "slugByLocale": {
         "de": "medizinische-r-praxisassistent-in-endokrinologie-80-100-kantonsspital-graubunden-a4c84b19",
-        "it": "medizinische-r-praxisassistent-in-endokrinologie-80-100-kantonsspital-graubunden-a4c84b19",
-        "en": "medizinische-r-praxisassistent-in-endokrinologie-80-100-kantonsspital-graubunden-a4c84b19",
-        "fr": "medizinische-r-praxisassistent-in-endokrinologie-80-100-kantonsspital-graubunden-a4c84b19"
+        "it": "assistente-di-studio-medico-in-endocrinologia-80-100-kantonsspital-graubunden-chur-a4c84b19",
+        "en": "medical-practice-assistant-in-endocrinology-80-100-kantonsspital-graubunden-chur-a4c84b19",
+        "fr": "assistant-e-medical-e-en-endocrinologie-80-100-kantonsspital-graubunden-chur-a4c84b19"
       },
       "slugDisambiguator": "a4c84b19",
       "company": "Kantonsspital Graubünden",
@@ -193843,16 +193971,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-r-praxisassistent-in-endokrinologie-80-100-kantonsspital-graubunden-a4c84b19"
+        ],
+        "en": [
+          "medizinische-r-praxisassistent-in-endokrinologie-80-100-kantonsspital-graubunden-a4c84b19"
+        ],
+        "fr": [
+          "medizinische-r-praxisassistent-in-endokrinologie-80-100-kantonsspital-graubunden-a4c84b19"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-de07a2d5-59ef-4ae4-ae1b-52b207e04d71",
-      "slug": "geschaftsleiter-in-ceo-100-muntener-thomas-personal-und-unternehmensberatung-ag-tamins",
+      "slug": "direttore-direttrice-generale-ceo-100-muntener-thomas-personal-und-unternehmensberatung-ag-tamins-de07a2d5",
       "slugByLocale": {
         "de": "geschaftsleiter-in-ceo-100-muntener-thomas-personal-und-unternehmensberatung-ag-de07a2d5",
-        "it": "geschaftsleiter-in-ceo-100-muntener-thomas-personal-und-unternehmensberatung-ag-tamins",
-        "en": "geschaftsleiter-in-ceo-100-muntener-thomas-personal-und-unternehmensberatung-ag-de07a2d5",
-        "fr": "geschaftsleiter-in-ceo-100-muntener-thomas-personal-und-unternehmensberatung-ag-de07a2d5"
+        "it": "direttore-direttrice-generale-ceo-100-muntener-thomas-personal-und-unternehmensberatung-ag-tamins-de07a2d5",
+        "en": "managing-director-ceo-100-muntener-thomas-personal-und-unternehmensberatung-ag-tamins-de07a2d5",
+        "fr": "directeur-rice-general-e-ceo-100-muntener-thomas-personal-und-unternehmensberatung-ag-tamins-de07a2d5"
       },
       "slugDisambiguator": "de07a2d5",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -193903,11 +194042,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "geschaftsleiter-in-ceo-100-muntener-thomas-personal-und-unternehmensberatung-ag-de07a2d5",
+          "geschaftsleiter-in-ceo-100-muntener-thomas-personal-und-unternehmensberatung-ag-tamins"
+        ],
+        "en": [
+          "geschaftsleiter-in-ceo-100-muntener-thomas-personal-und-unternehmensberatung-ag-de07a2d5"
+        ],
+        "fr": [
           "geschaftsleiter-in-ceo-100-muntener-thomas-personal-und-unternehmensberatung-ag-de07a2d5"
         ]
       },
       "previousSlugs": [
-        "geschaftsleiter-in-ceo-100-muntener-thomas-personal-und-unternehmensberatung-ag-de07a2d5"
+        "geschaftsleiter-in-ceo-100-muntener-thomas-personal-und-unternehmensberatung-ag-de07a2d5",
+        "geschaftsleiter-in-ceo-100-muntener-thomas-personal-und-unternehmensberatung-ag-tamins"
       ],
       "salaryMin": 79000,
       "salaryMax": 120000,
@@ -193926,7 +194073,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "seco-jobroom-1048fb88-c386-455e-8bac-181b28144707",
@@ -193934,8 +194081,8 @@
       "slugByLocale": {
         "fr": "dessinateur-en-batiment-fr-all-80-100-cdd-h-f-d-adecco-sion-1048fb88",
         "it": "dessinateur-en-batiment-fr-all-80-100-cdd-h-f-d-adecco-sion-1048fb88",
-        "en": "dessinateur-en-batiment-fr-all-80-100-cdd-h-f-d-adecco-sion-1048fb88",
-        "de": "dessinateur-en-batiment-fr-all-80-100-cdd-h-f-d-adecco-sion-1048fb88"
+        "en": "building-draftsperson-french-german-80-100-fixed-term-contract-m-f-d-adecco-sion-1048fb88",
+        "de": "bauzeichner-franzosisch-deutsch-80-100-befristet-m-w-d-adecco-sion-1048fb88"
       },
       "slugDisambiguator": "1048fb88",
       "company": "Adecco",
@@ -194001,16 +194148,24 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "dessinateur-en-batiment-fr-all-80-100-cdd-h-f-d-adecco-sion-1048fb88"
+        ],
+        "de": [
+          "dessinateur-en-batiment-fr-all-80-100-cdd-h-f-d-adecco-sion-1048fb88"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-1ee2d478-9cd5-47f3-b380-4761ce2cdaa1",
-      "slug": "infirmier-en-soins-a-domicile-sad-h-f-pool-de-remplacement-new-work-human-1ee2d478",
+      "slug": "infermiere-per-l-assistenza-domiciliare-sad-m-f-pool-sostituzioni-new-work-human-resources-sion-1ee2d478",
       "slugByLocale": {
         "fr": "infirmier-en-soins-a-domicile-sad-h-f-pool-de-remplacement-new-work-human-1ee2d478",
-        "it": "infirmier-en-soins-a-domicile-sad-h-f-pool-de-remplacement-new-work-human-1ee2d478",
-        "en": "infirmier-en-soins-a-domicile-sad-h-f-pool-de-remplacement-new-work-human-1ee2d478",
-        "de": "infirmier-en-soins-a-domicile-sad-h-f-pool-de-remplacement-new-work-human-1ee2d478"
+        "it": "infermiere-per-l-assistenza-domiciliare-sad-m-f-pool-sostituzioni-new-work-human-resources-sion-1ee2d478",
+        "en": "home-care-nurse-sad-m-f-relief-pool-new-work-human-resources-sion-1ee2d478",
+        "de": "pflegefachperson-in-der-hauslichen-pflege-sad-m-w-springerpool-new-work-human-resources-sion-1ee2d478"
       },
       "slugDisambiguator": "1ee2d478",
       "company": "New Work Human Resources",
@@ -194076,16 +194231,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-en-soins-a-domicile-sad-h-f-pool-de-remplacement-new-work-human-1ee2d478"
+        ],
+        "en": [
+          "infirmier-en-soins-a-domicile-sad-h-f-pool-de-remplacement-new-work-human-1ee2d478"
+        ],
+        "de": [
+          "infirmier-en-soins-a-domicile-sad-h-f-pool-de-remplacement-new-work-human-1ee2d478"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-1fa1d193-8157-4ade-9cbd-3953c8af3b45",
-      "slug": "sozialarbeiter-in-80-100-opferhilfe-beratung-amt-fur-soziales-graubunden-chur",
+      "slug": "assistente-sociale-80-100-consulenza-alle-vittime-amt-fur-soziales-graubunden-chur-1fa1d193",
       "slugByLocale": {
         "de": "sozialarbeiter-in-80-100-opferhilfe-beratung-amt-fur-soziales-graubunden-chur-1fa1d193",
-        "it": "sozialarbeiter-in-80-100-opferhilfe-beratung-amt-fur-soziales-graubunden-chur",
-        "en": "sozialarbeiter-in-80-100-opferhilfe-beratung-amt-fur-soziales-graubunden-chur-1fa1d193",
-        "fr": "sozialarbeiter-in-80-100-opferhilfe-beratung-amt-fur-soziales-graubunden-chur-1fa1d193"
+        "it": "assistente-sociale-80-100-consulenza-alle-vittime-amt-fur-soziales-graubunden-chur-1fa1d193",
+        "en": "social-worker-80-100-victim-support-counseling-amt-fur-soziales-graubunden-chur-1fa1d193",
+        "fr": "travailleur-euse-social-e-80-100-consultation-d-aide-aux-victimes-amt-fur-soziales-graubunden-chur-1fa1d193"
       },
       "slugDisambiguator": "1fa1d193",
       "company": "Amt für Soziales Graubünden",
@@ -194136,11 +194302,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sozialarbeiter-in-80-100-opferhilfe-beratung-amt-fur-soziales-graubunden-chur-1fa1d193",
+          "sozialarbeiter-in-80-100-opferhilfe-beratung-amt-fur-soziales-graubunden-chur"
+        ],
+        "en": [
+          "sozialarbeiter-in-80-100-opferhilfe-beratung-amt-fur-soziales-graubunden-chur-1fa1d193"
+        ],
+        "fr": [
           "sozialarbeiter-in-80-100-opferhilfe-beratung-amt-fur-soziales-graubunden-chur-1fa1d193"
         ]
       },
       "previousSlugs": [
-        "sozialarbeiter-in-80-100-opferhilfe-beratung-amt-fur-soziales-graubunden-chur-1fa1d193"
+        "sozialarbeiter-in-80-100-opferhilfe-beratung-amt-fur-soziales-graubunden-chur-1fa1d193",
+        "sozialarbeiter-in-80-100-opferhilfe-beratung-amt-fur-soziales-graubunden-chur"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -194159,14 +194333,14 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "seco-jobroom-21b560d0-c257-4368-83eb-51a63dcf839b",
-      "slug": "scientist-quality-control-stability-studies-80-100-m-f-d-lonza-group-visp-21b560d0",
+      "slug": "scienziato-per-il-controllo-qualita-studi-di-stabilita-80-100-m-f-d-lonza-group-visp-21b560d0",
       "slugByLocale": {
         "en": "scientist-quality-control-stability-studies-80-100-m-f-d-lonza-group-visp-21b560d0",
-        "it": "scientist-quality-control-stability-studies-80-100-m-f-d-lonza-group-visp-21b560d0",
+        "it": "scienziato-per-il-controllo-qualita-studi-di-stabilita-80-100-m-f-d-lonza-group-visp-21b560d0",
         "de": "scientist-quality-control-stability-studies-80-100-m-f-d-lonza-group-visp-21b560d0",
         "fr": "scientist-quality-control-stability-studies-80-100-m-f-d-lonza-group-visp-21b560d0"
       },
@@ -194234,7 +194408,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "scientist-quality-control-stability-studies-80-100-m-f-d-lonza-group-visp-21b560d0"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-4891542b-dfc1-4e6b-8cb3-1d312f556f4b",
@@ -194242,7 +194421,7 @@
       "slugByLocale": {
         "de": "technicien-de-maintenance-100-cdi-h-f-d-adecco-sion-4891542b",
         "it": "technicien-de-maintenance-100-cdi-h-f-d-adecco-sion-4891542b",
-        "en": "technicien-de-maintenance-100-cdi-h-f-d-adecco-sion-4891542b",
+        "en": "maintenance-technician-100-permanent-employment-contract-m-f-d-adecco-sion-4891542b",
         "fr": "technicien-de-maintenance-100-cdi-h-f-d-adecco-sion-4891542b"
       },
       "slugDisambiguator": "4891542b",
@@ -194309,7 +194488,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldSince": "2026-12-19T22:02:51.690Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "technicien-de-maintenance-100-cdi-h-f-d-adecco-sion-4891542b"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-63233d4c-03e5-4944-8e3f-d3f51967665d",
@@ -194398,16 +194582,16 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "seco-jobroom-6c7b7e64-0b44-40b8-87ee-11e47276b802",
-      "slug": "architekt-fh-eth-d-fr-80-100-befristete-anstellung-h-f-d-adecco-sion-6c7b7e64",
+      "slug": "architetto-a-fh-eth-d-fr-80-100-impiego-a-tempo-determinato-m-f-d-adecco-sion-6c7b7e64",
       "slugByLocale": {
         "de": "architekt-fh-eth-d-fr-80-100-befristete-anstellung-h-f-d-adecco-sion-6c7b7e64",
-        "it": "architekt-fh-eth-d-fr-80-100-befristete-anstellung-h-f-d-adecco-sion-6c7b7e64",
-        "en": "architekt-fh-eth-d-fr-80-100-befristete-anstellung-h-f-d-adecco-sion-6c7b7e64",
-        "fr": "architekt-fh-eth-d-fr-80-100-befristete-anstellung-h-f-d-adecco-sion-6c7b7e64"
+        "it": "architetto-a-fh-eth-d-fr-80-100-impiego-a-tempo-determinato-m-f-d-adecco-sion-6c7b7e64",
+        "en": "architect-fh-eth-german-french-80-100-fixed-term-employment-m-f-d-adecco-sion-6c7b7e64",
+        "fr": "architecte-fh-eth-allemand-francais-80-100-emploi-a-duree-determinee-h-f-d-adecco-sion-6c7b7e64"
       },
       "slugDisambiguator": "6c7b7e64",
       "company": "Adecco",
@@ -194473,16 +194657,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "architekt-fh-eth-d-fr-80-100-befristete-anstellung-h-f-d-adecco-sion-6c7b7e64"
+        ],
+        "en": [
+          "architekt-fh-eth-d-fr-80-100-befristete-anstellung-h-f-d-adecco-sion-6c7b7e64"
+        ],
+        "fr": [
+          "architekt-fh-eth-d-fr-80-100-befristete-anstellung-h-f-d-adecco-sion-6c7b7e64"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-6ca1a6cd-f08c-4f33-b145-a27edc0db9c5",
-      "slug": "product-manager-proteomics-multiomics-80-100-m-f-d-hamilton-bonaduz-6ca1a6cd",
+      "slug": "responsabile-di-prodotto-proteomica-multiomica-80-100-m-f-d-hamilton-bonaduz-6ca1a6cd",
       "slugByLocale": {
         "en": "product-manager-proteomics-multiomics-80-100-m-f-d-hamilton-bonaduz-6ca1a6cd",
-        "it": "product-manager-proteomics-multiomics-80-100-m-f-d-hamilton-bonaduz-6ca1a6cd",
-        "de": "product-manager-proteomics-multiomics-80-100-m-f-d-hamilton-bonaduz-6ca1a6cd",
-        "fr": "product-manager-proteomics-multiomics-80-100-m-f-d-hamilton-bonaduz-6ca1a6cd"
+        "it": "responsabile-di-prodotto-proteomica-multiomica-80-100-m-f-d-hamilton-bonaduz-6ca1a6cd",
+        "de": "produktmanager-fur-proteomik-multiomik-80-100-m-w-d-hamilton-bonaduz-6ca1a6cd",
+        "fr": "chef-de-produit-proteomique-et-multiomique-80-100-h-f-d-hamilton-bonaduz-6ca1a6cd"
       },
       "slugDisambiguator": "6ca1a6cd",
       "company": "Hamilton",
@@ -194562,7 +194757,18 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-manager-proteomics-multiomics-80-100-m-f-d-hamilton-bonaduz-6ca1a6cd"
+        ],
+        "de": [
+          "product-manager-proteomics-multiomics-80-100-m-f-d-hamilton-bonaduz-6ca1a6cd"
+        ],
+        "fr": [
+          "product-manager-proteomics-multiomics-80-100-m-f-d-hamilton-bonaduz-6ca1a6cd"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-75fa4f0e-aad0-4936-b2cc-33d84210a19c",
@@ -194570,8 +194776,8 @@
       "slugByLocale": {
         "fr": "architecte-hes-epf-fr-all-80-100-cdd-h-f-d-adecco-sion-75fa4f0e",
         "it": "architecte-hes-epf-fr-all-80-100-cdd-h-f-d-adecco-sion-75fa4f0e",
-        "en": "architecte-hes-epf-fr-all-80-100-cdd-h-f-d-adecco-sion-75fa4f0e",
-        "de": "architecte-hes-epf-fr-all-80-100-cdd-h-f-d-adecco-sion-75fa4f0e"
+        "en": "architect-hes-epf-french-german-80-100-fixed-term-contract-m-f-d-adecco-sion-75fa4f0e",
+        "de": "architekt-fh-eth-franzosisch-deutsch-80-100-befristet-m-w-d-adecco-sion-75fa4f0e"
       },
       "slugDisambiguator": "75fa4f0e",
       "company": "Adecco",
@@ -194637,16 +194843,24 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "architecte-hes-epf-fr-all-80-100-cdd-h-f-d-adecco-sion-75fa4f0e"
+        ],
+        "de": [
+          "architecte-hes-epf-fr-all-80-100-cdd-h-f-d-adecco-sion-75fa4f0e"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-7e3be070-7f14-4c5f-ac48-e39cff5fb6a9",
-      "slug": "assistant-rh-recrutement-h-f-new-work-human-resources-martigny-7e3be070",
+      "slug": "assistente-risorse-umane-e-reclutamento-m-f-new-work-human-resources-martigny-7e3be070",
       "slugByLocale": {
         "fr": "assistant-rh-recrutement-h-f-new-work-human-resources-martigny-7e3be070",
-        "it": "assistant-rh-recrutement-h-f-new-work-human-resources-martigny-7e3be070",
-        "en": "assistant-rh-recrutement-h-f-new-work-human-resources-martigny-7e3be070",
-        "de": "assistant-rh-recrutement-h-f-new-work-human-resources-martigny-7e3be070"
+        "it": "assistente-risorse-umane-e-reclutamento-m-f-new-work-human-resources-martigny-7e3be070",
+        "en": "hr-recruitment-assistant-m-f-new-work-human-resources-martigny-7e3be070",
+        "de": "assistent-rh-recrutement-h-f-new-work-human-resources-martigny-7e3be070"
       },
       "slugDisambiguator": "7e3be070",
       "company": "New Work Human Resources",
@@ -194712,16 +194926,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-rh-recrutement-h-f-new-work-human-resources-martigny-7e3be070"
+        ],
+        "en": [
+          "assistant-rh-recrutement-h-f-new-work-human-resources-martigny-7e3be070"
+        ],
+        "de": [
+          "assistant-rh-recrutement-h-f-new-work-human-resources-martigny-7e3be070"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-898ffc64-6f5c-4b7e-ba12-4a54bb8ebcf5",
-      "slug": "logistiker-con-holzausbildung-m-w-d-avoris-personal-ag-landquart",
+      "slug": "addetto-alla-logistica-con-formazione-nel-settore-del-legno-m-f-d-avoris-personal-ag-landquart-898ffc64",
       "slugByLocale": {
         "de": "logistiker-mit-holzausbildung-m-w-d-avoris-personal-ag-landquart-898ffc64",
-        "it": "logistiker-con-holzausbildung-m-w-d-avoris-personal-ag-landquart",
-        "en": "logistiker-mit-holzausbildung-m-w-d-avoris-personal-ag-landquart-898ffc64",
-        "fr": "logistiker-mit-holzausbildung-m-w-d-avoris-personal-ag-landquart-898ffc64"
+        "it": "addetto-alla-logistica-con-formazione-nel-settore-del-legno-m-f-d-avoris-personal-ag-landquart-898ffc64",
+        "en": "logistics-specialist-with-woodworking-training-m-f-d-avoris-personal-ag-landquart-898ffc64",
+        "fr": "logisticien-avec-formation-dans-le-domaine-du-bois-h-f-d-avoris-personal-ag-landquart-898ffc64"
       },
       "slugDisambiguator": "898ffc64",
       "company": "Avoris Personal AG",
@@ -194772,11 +194997,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "logistiker-mit-holzausbildung-m-w-d-avoris-personal-ag-landquart-898ffc64",
+          "logistiker-con-holzausbildung-m-w-d-avoris-personal-ag-landquart"
+        ],
+        "en": [
+          "logistiker-mit-holzausbildung-m-w-d-avoris-personal-ag-landquart-898ffc64"
+        ],
+        "fr": [
           "logistiker-mit-holzausbildung-m-w-d-avoris-personal-ag-landquart-898ffc64"
         ]
       },
       "previousSlugs": [
-        "logistiker-mit-holzausbildung-m-w-d-avoris-personal-ag-landquart-898ffc64"
+        "logistiker-mit-holzausbildung-m-w-d-avoris-personal-ag-landquart-898ffc64",
+        "logistiker-con-holzausbildung-m-w-d-avoris-personal-ag-landquart"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -194795,16 +195028,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "seco-jobroom-8bf31b0b-eea1-45d6-b2aa-82801ceb8c47",
-      "slug": "responsabile-di-progetto-heizung-e-o-luftung-80a100-mw-excellent-personaldienstleistungen-ag-termine-0df0d0b6a2",
+      "slug": "responsabile-di-progetto-riscaldamento-e-o-ventilazione-80a100-mw-excellent-personaldienstleistungen-ag-termine-8bf31b0b",
       "slugByLocale": {
         "de": "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-8bf31b0b",
-        "it": "responsabile-di-progetto-heizung-e-o-luftung-80a100-mw-excellent-personaldienstleistungen-ag-termine-0df0d0b6a2",
-        "en": "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-8bf31b0b",
-        "fr": "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-8bf31b0b"
+        "it": "responsabile-di-progetto-riscaldamento-e-o-ventilazione-80a100-mw-excellent-personaldienstleistungen-ag-termine-8bf31b0b",
+        "en": "project-manager-heating-and-or-ventilation-80a100-mw-excellent-personaldienstleistungen-ag-termine-8bf31b0b",
+        "fr": "responsable-de-projet-en-chauffage-et-ou-ventilation-80-100-mw-excellent-personaldienstleistungen-ag-termine-8bf31b0b"
       },
       "slugDisambiguator": "8bf31b0b",
       "company": "Excellent Personaldienstleistungen AG",
@@ -194856,12 +195089,20 @@
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-8bf31b0b",
-          "responsabile-di-progetto-heizung-e-o-la-ftung-80a100-mw-excellent-personaldienstleistungen-ag-termine"
+          "responsabile-di-progetto-heizung-e-o-la-ftung-80a100-mw-excellent-personaldienstleistungen-ag-termine",
+          "responsabile-di-progetto-heizung-e-o-luftung-80a100-mw-excellent-personaldienstleistungen-ag-termine-0df0d0b6a2"
+        ],
+        "en": [
+          "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-8bf31b0b"
+        ],
+        "fr": [
+          "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-8bf31b0b"
         ]
       },
       "previousSlugs": [
         "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-8bf31b0b",
-        "responsabile-di-progetto-heizung-e-o-la-ftung-80a100-mw-excellent-personaldienstleistungen-ag-termine"
+        "responsabile-di-progetto-heizung-e-o-la-ftung-80a100-mw-excellent-personaldienstleistungen-ag-termine",
+        "responsabile-di-progetto-heizung-e-o-luftung-80a100-mw-excellent-personaldienstleistungen-ag-termine-0df0d0b6a2"
       ],
       "salaryMin": 79500,
       "salaryMax": 120500,
@@ -194883,12 +195124,12 @@
     },
     {
       "id": "seco-jobroom-901f5449-fbd1-4e3d-9e57-66d3be09c606",
-      "slug": "service-e-montagemitarbeiter-fordertechnik-job4you-maienfeld",
+      "slug": "addetto-a-all-assistenza-e-al-montaggio-tecnologie-di-trasporto-job4you-maienfeld-901f5449",
       "slugByLocale": {
         "de": "service-und-montagemitarbeiter-fordertechnik-job4you-maienfeld-901f5449",
-        "it": "service-e-montagemitarbeiter-fordertechnik-job4you-maienfeld",
-        "en": "service-und-montagemitarbeiter-fordertechnik-job4you-maienfeld-901f5449",
-        "fr": "service-und-montagemitarbeiter-fordertechnik-job4you-maienfeld-901f5449"
+        "it": "addetto-a-all-assistenza-e-al-montaggio-tecnologie-di-trasporto-job4you-maienfeld-901f5449",
+        "en": "service-and-installation-technician-conveyor-technology-job4you-maienfeld-901f5449",
+        "fr": "collaborateur-trice-de-service-et-de-montage-technique-de-convoyage-job4you-maienfeld-901f5449"
       },
       "slugDisambiguator": "901f5449",
       "company": "Job4You",
@@ -194938,11 +195179,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "service-und-montagemitarbeiter-fordertechnik-job4you-maienfeld-901f5449",
+          "service-e-montagemitarbeiter-fordertechnik-job4you-maienfeld"
+        ],
+        "en": [
+          "service-und-montagemitarbeiter-fordertechnik-job4you-maienfeld-901f5449"
+        ],
+        "fr": [
           "service-und-montagemitarbeiter-fordertechnik-job4you-maienfeld-901f5449"
         ]
       },
       "previousSlugs": [
-        "service-und-montagemitarbeiter-fordertechnik-job4you-maienfeld-901f5449"
+        "service-und-montagemitarbeiter-fordertechnik-job4you-maienfeld-901f5449",
+        "service-e-montagemitarbeiter-fordertechnik-job4you-maienfeld"
       ],
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -194961,16 +195210,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-28T22:03:02.089Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     },
     {
       "id": "seco-jobroom-97914c4a-acbc-42fb-914c-c3a03d576638",
-      "slug": "installatore-impianti-sanitari-e-riscaldamento-adecco-le-chable-97914c4a",
+      "slug": "impianto-sanitario-e-di-riso-adecco-le-chable-97914c4a",
       "slugByLocale": {
         "de": "installatore-impianti-sanitari-e-riscaldamento-adecco-le-chable-97914c4a",
-        "it": "installatore-impianti-sanitari-e-riscaldamento-adecco-le-chable-97914c4a",
-        "en": "installatore-impianti-sanitari-e-riscaldamento-adecco-le-chable-97914c4a",
-        "fr": "installatore-impianti-sanitari-e-riscaldamento-adecco-le-chable-97914c4a"
+        "it": "impianto-sanitario-e-di-riso-adecco-le-chable-97914c4a",
+        "en": "plumbing-and-heating-systems-installer-adecco-le-chable-97914c4a",
+        "fr": "installateur-d-installations-sanitaires-et-de-chauffage-adecco-le-chable-97914c4a"
       },
       "slugDisambiguator": "97914c4a",
       "company": "Adecco",
@@ -195036,16 +195285,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "installatore-impianti-sanitari-e-riscaldamento-adecco-le-chable-97914c4a"
+        ],
+        "en": [
+          "installatore-impianti-sanitari-e-riscaldamento-adecco-le-chable-97914c4a"
+        ],
+        "fr": [
+          "installatore-impianti-sanitari-e-riscaldamento-adecco-le-chable-97914c4a"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-9e7dd903-1a8b-11f1-a711-1ec655a53b24",
-      "slug": "isolatore-m-f-bellini-visp-9e7dd903",
+      "slug": "isolatori-m-f-bellini-visp-9e7dd903",
       "slugByLocale": {
         "de": "isolatore-m-f-bellini-visp-9e7dd903",
-        "it": "isolatore-m-f-bellini-visp-9e7dd903",
-        "en": "isolatore-m-f-bellini-visp-9e7dd903",
-        "fr": "isolatore-m-f-bellini-visp-9e7dd903"
+        "it": "isolatori-m-f-bellini-visp-9e7dd903",
+        "en": "insulation-installer-m-f-bellini-visp-9e7dd903",
+        "fr": "isolateur-h-f-bellini-visp-9e7dd903"
       },
       "slugDisambiguator": "9e7dd903",
       "company": "Bellini",
@@ -195111,16 +195371,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "isolatore-m-f-bellini-visp-9e7dd903"
+        ],
+        "en": [
+          "isolatore-m-f-bellini-visp-9e7dd903"
+        ],
+        "fr": [
+          "isolatore-m-f-bellini-visp-9e7dd903"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-de1f9540-77d8-43b5-8eec-60dfae62421e",
-      "slug": "dachdecker-flach-steildach-m-w-yellowshark-chur-de1f9540",
+      "slug": "copritetto-per-tetti-piani-a-falde-m-f-yellowshark-chur-de1f9540",
       "slugByLocale": {
         "de": "dachdecker-flach-steildach-m-w-yellowshark-chur-de1f9540",
-        "it": "dachdecker-flach-steildach-m-w-yellowshark-chur-de1f9540",
-        "en": "dachdecker-flach-steildach-m-w-yellowshark-chur-de1f9540",
-        "fr": "dachdecker-flach-steildach-m-w-yellowshark-chur-de1f9540"
+        "it": "copritetto-per-tetti-piani-a-falde-m-f-yellowshark-chur-de1f9540",
+        "en": "roofer-flat-pitched-roofs-m-f-yellowshark-chur-de1f9540",
+        "fr": "couvreur-toitures-plates-en-pente-h-f-yellowshark-chur-de1f9540"
       },
       "slugDisambiguator": "de1f9540",
       "company": "Yellowshark",
@@ -195186,7 +195457,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dachdecker-flach-steildach-m-w-yellowshark-chur-de1f9540"
+        ],
+        "en": [
+          "dachdecker-flach-steildach-m-w-yellowshark-chur-de1f9540"
+        ],
+        "fr": [
+          "dachdecker-flach-steildach-m-w-yellowshark-chur-de1f9540"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-f35e7f8e-2daa-490d-b60f-02005abb0dce",
@@ -195194,7 +195476,7 @@
       "slugByLocale": {
         "de": "assistant-administratif-100-cdi-h-f-d-adecco-sion-f35e7f8e",
         "it": "assistant-administratif-100-cdi-h-f-d-adecco-sion-f35e7f8e",
-        "en": "assistant-administratif-100-cdi-h-f-d-adecco-sion-f35e7f8e",
+        "en": "administrative-assistant-100-permanent-employment-m-f-d-adecco-sion-f35e7f8e",
         "fr": "assistant-administratif-100-cdi-h-f-d-adecco-sion-f35e7f8e"
       },
       "slugDisambiguator": "f35e7f8e",
@@ -195261,16 +195543,21 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldSince": "2026-12-19T22:02:51.690Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "assistant-administratif-100-cdi-h-f-d-adecco-sion-f35e7f8e"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-f726616d-7e62-4322-b343-8e392ccfb75a",
-      "slug": "lagermitarbeiter-hochregallager-m-w-d-avoris-personal-ag-landquart-f726616d",
+      "slug": "magazziniere-in-magazzino-a-scaffalature-alte-m-f-d-avoris-personal-ag-landquart-f726616d",
       "slugByLocale": {
         "de": "lagermitarbeiter-hochregallager-m-w-d-avoris-personal-ag-landquart-f726616d",
-        "it": "lagermitarbeiter-hochregallager-m-w-d-avoris-personal-ag-landquart-f726616d",
-        "en": "lagermitarbeiter-hochregallager-m-w-d-avoris-personal-ag-landquart-f726616d",
-        "fr": "lagermitarbeiter-hochregallager-m-w-d-avoris-personal-ag-landquart-f726616d"
+        "it": "magazziniere-in-magazzino-a-scaffalature-alte-m-f-d-avoris-personal-ag-landquart-f726616d",
+        "en": "high-bay-warehouse-worker-m-f-d-avoris-personal-ag-landquart-f726616d",
+        "fr": "magasinier-en-entrepot-a-grande-hauteur-h-f-d-avoris-personal-ag-landquart-f726616d"
       },
       "slugDisambiguator": "f726616d",
       "company": "Avoris Personal AG",
@@ -195336,7 +195623,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lagermitarbeiter-hochregallager-m-w-d-avoris-personal-ag-landquart-f726616d"
+        ],
+        "en": [
+          "lagermitarbeiter-hochregallager-m-w-d-avoris-personal-ag-landquart-f726616d"
+        ],
+        "fr": [
+          "lagermitarbeiter-hochregallager-m-w-d-avoris-personal-ag-landquart-f726616d"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-074d2f67-e99a-4160-972b-687ded0f66f7",
@@ -195344,8 +195642,8 @@
       "slugByLocale": {
         "fr": "chef-de-projet-electricite-80-100-cdi-h-f-d-adecco-sion-074d2f67",
         "it": "chef-de-projet-electricite-80-100-cdi-h-f-d-adecco-sion-074d2f67",
-        "en": "chef-de-projet-electricite-80-100-cdi-h-f-d-adecco-sion-074d2f67",
-        "de": "chef-de-projet-electricite-80-100-cdi-h-f-d-adecco-sion-074d2f67"
+        "en": "electrical-project-manager-80-100-permanent-contract-m-f-d-adecco-sion-074d2f67",
+        "de": "projektleiter-elektrotechnik-80-100-unbefristet-m-w-d-adecco-sion-074d2f67"
       },
       "slugDisambiguator": "074d2f67",
       "company": "Adecco",
@@ -195411,16 +195709,24 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "chef-de-projet-electricite-80-100-cdi-h-f-d-adecco-sion-074d2f67"
+        ],
+        "de": [
+          "chef-de-projet-electricite-80-100-cdi-h-f-d-adecco-sion-074d2f67"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-0890f4e4-0506-4bc2-8de1-fe1ddef9772a",
-      "slug": "technicien-es-genie-civil-et-batiment-100-cdi-h-f-d-adecco-sion-0890f4e4",
+      "slug": "tecnico-sss-in-ingegneria-civile-ed-edilizia-100-a-tempo-indeterminato-m-f-d-adecco-sion-0890f4e4",
       "slugByLocale": {
         "de": "technicien-es-genie-civil-et-batiment-100-cdi-h-f-d-adecco-sion-0890f4e4",
-        "it": "technicien-es-genie-civil-et-batiment-100-cdi-h-f-d-adecco-sion-0890f4e4",
-        "en": "technicien-es-genie-civil-et-batiment-100-cdi-h-f-d-adecco-sion-0890f4e4",
-        "fr": "technicien-es-genie-civil-et-batiment-100-cdi-h-f-d-adecco-sion-0890f4e4"
+        "it": "tecnico-sss-in-ingegneria-civile-ed-edilizia-100-a-tempo-indeterminato-m-f-d-adecco-sion-0890f4e4",
+        "en": "technician-in-civil-engineering-and-building-construction-100-permanent-contract-m-f-d-adecco-sion-0890f4e4",
+        "fr": "technicien-es-en-genie-civil-et-construction-a-100-en-contrat-permanent-h-f-d-adecco-sion-0890f4e4"
       },
       "slugDisambiguator": "0890f4e4",
       "company": "Adecco",
@@ -195486,16 +195792,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-es-genie-civil-et-batiment-100-cdi-h-f-d-adecco-sion-0890f4e4"
+        ],
+        "en": [
+          "technicien-es-genie-civil-et-batiment-100-cdi-h-f-d-adecco-sion-0890f4e4"
+        ],
+        "fr": [
+          "technicien-es-genie-civil-et-batiment-100-cdi-h-f-d-adecco-sion-0890f4e4"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-0f4adbbf-de67-4c13-9523-0e475204ba35",
-      "slug": "automobil-mechatroniker-in-efz-m-w-d-adecco-landquart-0f4adbbf",
+      "slug": "meccatronico-a-automobilistico-a-efz-m-f-d-adecco-landquart-0f4adbbf",
       "slugByLocale": {
         "de": "automobil-mechatroniker-in-efz-m-w-d-adecco-landquart-0f4adbbf",
-        "it": "automobil-mechatroniker-in-efz-m-w-d-adecco-landquart-0f4adbbf",
-        "en": "automobil-mechatroniker-in-efz-m-w-d-adecco-landquart-0f4adbbf",
-        "fr": "automobil-mechatroniker-in-efz-m-w-d-adecco-landquart-0f4adbbf"
+        "it": "meccatronico-a-automobilistico-a-efz-m-f-d-adecco-landquart-0f4adbbf",
+        "en": "automotive-mechatronics-technician-efz-m-f-d-adecco-landquart-0f4adbbf",
+        "fr": "mecatronicien-ne-d-automobiles-cfc-h-f-d-adecco-landquart-0f4adbbf"
       },
       "slugDisambiguator": "0f4adbbf",
       "company": "Adecco",
@@ -195561,7 +195878,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automobil-mechatroniker-in-efz-m-w-d-adecco-landquart-0f4adbbf"
+        ],
+        "en": [
+          "automobil-mechatroniker-in-efz-m-w-d-adecco-landquart-0f4adbbf"
+        ],
+        "fr": [
+          "automobil-mechatroniker-in-efz-m-w-d-adecco-landquart-0f4adbbf"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-30008a57-4641-47d2-8e65-b0f32426c61b",
@@ -195569,8 +195897,8 @@
       "slugByLocale": {
         "fr": "mecanicien-60-100-cdi-h-f-d-adecco-martigny-30008a57",
         "it": "mecanicien-60-100-cdi-h-f-d-adecco-martigny-30008a57",
-        "en": "mecanicien-60-100-cdi-h-f-d-adecco-martigny-30008a57",
-        "de": "mecanicien-60-100-cdi-h-f-d-adecco-martigny-30008a57"
+        "en": "mechanic-60-100-permanent-contract-m-f-d-adecco-martigny-30008a57",
+        "de": "mechaniker-60-100-unbefristet-m-w-d-adecco-martigny-30008a57"
       },
       "slugDisambiguator": "30008a57",
       "company": "Adecco",
@@ -195636,16 +195964,24 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "mecanicien-60-100-cdi-h-f-d-adecco-martigny-30008a57"
+        ],
+        "de": [
+          "mecanicien-60-100-cdi-h-f-d-adecco-martigny-30008a57"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-3a1b2b58-d081-4f91-861c-f2bc5be128f8",
-      "slug": "chauffeur-allrounder-kat-c-e-m-w-d-adecco-grusch-3a1b2b58",
+      "slug": "autista-tuttofare-cat-c-e-m-f-d-adecco-grusch-3a1b2b58",
       "slugByLocale": {
         "de": "chauffeur-allrounder-kat-c-e-m-w-d-adecco-grusch-3a1b2b58",
-        "it": "chauffeur-allrounder-kat-c-e-m-w-d-adecco-grusch-3a1b2b58",
-        "en": "chauffeur-allrounder-kat-c-e-m-w-d-adecco-grusch-3a1b2b58",
-        "fr": "chauffeur-allrounder-kat-c-e-m-w-d-adecco-grusch-3a1b2b58"
+        "it": "autista-tuttofare-cat-c-e-m-f-d-adecco-grusch-3a1b2b58",
+        "en": "driver-all-rounder-cat-c-e-m-f-d-adecco-grusch-3a1b2b58",
+        "fr": "chauffeur-polyvalent-categorie-c-e-h-f-d-adecco-grusch-3a1b2b58"
       },
       "slugDisambiguator": "3a1b2b58",
       "company": "Adecco",
@@ -195711,7 +196047,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeur-allrounder-kat-c-e-m-w-d-adecco-grusch-3a1b2b58"
+        ],
+        "en": [
+          "chauffeur-allrounder-kat-c-e-m-w-d-adecco-grusch-3a1b2b58"
+        ],
+        "fr": [
+          "chauffeur-allrounder-kat-c-e-m-w-d-adecco-grusch-3a1b2b58"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-4ba97926-4f7e-4e31-887c-510809997bb7",
@@ -195719,8 +196066,8 @@
       "slugByLocale": {
         "de": "generaliste-rh-a-60-h-f-d-adecco-sion-4ba97926",
         "it": "generaliste-rh-a-60-h-f-d-adecco-sion-4ba97926",
-        "en": "generaliste-rh-a-60-h-f-d-adecco-sion-4ba97926",
-        "fr": "generaliste-rh-a-60-h-f-d-adecco-sion-4ba97926"
+        "en": "hr-generalist-at-60-m-f-d-adecco-sion-4ba97926",
+        "fr": "rh-general-a-60-h-f-d-adecco-sion-4ba97926"
       },
       "slugDisambiguator": "4ba97926",
       "company": "Adecco",
@@ -195786,7 +196133,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "generaliste-rh-a-60-h-f-d-adecco-sion-4ba97926"
+        ],
+        "fr": [
+          "generaliste-rh-a-60-h-f-d-adecco-sion-4ba97926"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-4ff9f8f8-1bd0-453b-8391-2d8066de5709",
@@ -195794,7 +196149,7 @@
       "slugByLocale": {
         "de": "comptable-fiduciaire-80-100-cdi-h-f-d-adecco-monthey-4ff9f8f8",
         "it": "comptable-fiduciaire-80-100-cdi-h-f-d-adecco-monthey-4ff9f8f8",
-        "en": "comptable-fiduciaire-80-100-cdi-h-f-d-adecco-monthey-4ff9f8f8",
+        "en": "fiduciary-accountant-80-100-permanent-contract-m-f-d-adecco-monthey-4ff9f8f8",
         "fr": "comptable-fiduciaire-80-100-cdi-h-f-d-adecco-monthey-4ff9f8f8"
       },
       "slugDisambiguator": "4ff9f8f8",
@@ -195860,16 +196215,21 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "comptable-fiduciaire-80-100-cdi-h-f-d-adecco-monthey-4ff9f8f8"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-5226f524-a694-4c3f-be21-1f02957d3a9d",
-      "slug": "koch-kochin-m-w-d-100-adecco-davos-platz-5226f524",
+      "slug": "cuoco-cuoca-m-f-d-100-adecco-davos-platz-5226f524",
       "slugByLocale": {
         "de": "koch-kochin-m-w-d-100-adecco-davos-platz-5226f524",
-        "it": "koch-kochin-m-w-d-100-adecco-davos-platz-5226f524",
-        "en": "koch-kochin-m-w-d-100-adecco-davos-platz-5226f524",
-        "fr": "koch-kochin-m-w-d-100-adecco-davos-platz-5226f524"
+        "it": "cuoco-cuoca-m-f-d-100-adecco-davos-platz-5226f524",
+        "en": "cook-m-f-d-100-adecco-davos-platz-5226f524",
+        "fr": "cuisinier-cuisiniere-h-f-d-100-adecco-davos-platz-5226f524"
       },
       "slugDisambiguator": "5226f524",
       "company": "Adecco",
@@ -195935,16 +196295,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-kochin-m-w-d-100-adecco-davos-platz-5226f524"
+        ],
+        "en": [
+          "koch-kochin-m-w-d-100-adecco-davos-platz-5226f524"
+        ],
+        "fr": [
+          "koch-kochin-m-w-d-100-adecco-davos-platz-5226f524"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-55325072-49ad-4bc4-b822-033c2c770f61",
-      "slug": "chauffeur-kat-d-d1-m-w-d-adecco-scuol-55325072",
+      "slug": "autista-cat-d-d1-m-f-d-adecco-scuol-55325072",
       "slugByLocale": {
         "de": "chauffeur-kat-d-d1-m-w-d-adecco-scuol-55325072",
-        "it": "chauffeur-kat-d-d1-m-w-d-adecco-scuol-55325072",
-        "en": "chauffeur-kat-d-d1-m-w-d-adecco-scuol-55325072",
-        "fr": "chauffeur-kat-d-d1-m-w-d-adecco-scuol-55325072"
+        "it": "autista-cat-d-d1-m-f-d-adecco-scuol-55325072",
+        "en": "driver-cat-d-d1-m-f-d-adecco-scuol-55325072",
+        "fr": "chauffeur-categorie-d-d1-h-f-d-adecco-scuol-55325072"
       },
       "slugDisambiguator": "55325072",
       "company": "Adecco",
@@ -196010,16 +196381,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeur-kat-d-d1-m-w-d-adecco-scuol-55325072"
+        ],
+        "en": [
+          "chauffeur-kat-d-d1-m-w-d-adecco-scuol-55325072"
+        ],
+        "fr": [
+          "chauffeur-kat-d-d1-m-w-d-adecco-scuol-55325072"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-55fbe463-e044-4701-b8f9-ebb1df9a9e40",
-      "slug": "automatiker-in-efz-adecco-landquart-55fbe463",
+      "slug": "tecnico-a-di-automazione-efz-adecco-landquart-55fbe463",
       "slugByLocale": {
         "de": "automatiker-in-efz-adecco-landquart-55fbe463",
-        "it": "automatiker-in-efz-adecco-landquart-55fbe463",
-        "en": "automatiker-in-efz-adecco-landquart-55fbe463",
-        "fr": "automatiker-in-efz-adecco-landquart-55fbe463"
+        "it": "tecnico-a-di-automazione-efz-adecco-landquart-55fbe463",
+        "en": "automation-technician-efz-adecco-landquart-55fbe463",
+        "fr": "automaticien-ne-cfc-adecco-landquart-55fbe463"
       },
       "slugDisambiguator": "55fbe463",
       "company": "Adecco",
@@ -196085,16 +196467,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automatiker-in-efz-adecco-landquart-55fbe463"
+        ],
+        "en": [
+          "automatiker-in-efz-adecco-landquart-55fbe463"
+        ],
+        "fr": [
+          "automatiker-in-efz-adecco-landquart-55fbe463"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-6994e396-884b-429e-b273-8e83780c2fc5",
-      "slug": "chauffeur-kat-c-e-auf-kranfahrzeug-m-w-d-adecco-malans-6994e396",
+      "slug": "autista-categoria-c-e-su-autocarro-con-gru-m-f-d-adecco-malans-6994e396",
       "slugByLocale": {
         "de": "chauffeur-kat-c-e-auf-kranfahrzeug-m-w-d-adecco-malans-6994e396",
-        "it": "chauffeur-kat-c-e-auf-kranfahrzeug-m-w-d-adecco-malans-6994e396",
-        "en": "chauffeur-kat-c-e-auf-kranfahrzeug-m-w-d-adecco-malans-6994e396",
-        "fr": "chauffeur-kat-c-e-auf-kranfahrzeug-m-w-d-adecco-malans-6994e396"
+        "it": "autista-categoria-c-e-su-autocarro-con-gru-m-f-d-adecco-malans-6994e396",
+        "en": "driver-cat-c-e-on-a-crane-vehicle-m-f-d-adecco-malans-6994e396",
+        "fr": "chauffeur-categorie-c-e-sur-vehicule-grue-h-f-d-adecco-malans-6994e396"
       },
       "slugDisambiguator": "6994e396",
       "company": "Adecco",
@@ -196160,16 +196553,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeur-kat-c-e-auf-kranfahrzeug-m-w-d-adecco-malans-6994e396"
+        ],
+        "en": [
+          "chauffeur-kat-c-e-auf-kranfahrzeug-m-w-d-adecco-malans-6994e396"
+        ],
+        "fr": [
+          "chauffeur-kat-c-e-auf-kranfahrzeug-m-w-d-adecco-malans-6994e396"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-8af4fba0-62ed-4fdb-99a2-a3d123ae5531",
-      "slug": "betriebsmechaniker-in-adecco-thusis-8af4fba0",
+      "slug": "meccanico-a-di-manutenzione-adecco-thusis-8af4fba0",
       "slugByLocale": {
         "de": "betriebsmechaniker-in-adecco-thusis-8af4fba0",
-        "it": "betriebsmechaniker-in-adecco-thusis-8af4fba0",
-        "en": "betriebsmechaniker-in-adecco-thusis-8af4fba0",
-        "fr": "betriebsmechaniker-in-adecco-thusis-8af4fba0"
+        "it": "meccanico-a-di-manutenzione-adecco-thusis-8af4fba0",
+        "en": "industrial-maintenance-mechanic-adecco-thusis-8af4fba0",
+        "fr": "mecanicien-ne-d-exploitation-adecco-thusis-8af4fba0"
       },
       "slugDisambiguator": "8af4fba0",
       "company": "Adecco",
@@ -196234,7 +196638,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebsmechaniker-in-adecco-thusis-8af4fba0"
+        ],
+        "en": [
+          "betriebsmechaniker-in-adecco-thusis-8af4fba0"
+        ],
+        "fr": [
+          "betriebsmechaniker-in-adecco-thusis-8af4fba0"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-971dfbcc-e90c-48d5-a5ae-16ca210c1bc7",
@@ -196242,8 +196657,8 @@
       "slugByLocale": {
         "de": "contremaitre-menuisier-100-cdi-h-f-d-adecco-sion-971dfbcc",
         "it": "contremaitre-menuisier-100-cdi-h-f-d-adecco-sion-971dfbcc",
-        "en": "contremaitre-menuisier-100-cdi-h-f-d-adecco-sion-971dfbcc",
-        "fr": "contremaitre-menuisier-100-cdi-h-f-d-adecco-sion-971dfbcc"
+        "en": "carpentry-foreperson-100-permanent-contract-m-f-d-adecco-sion-971dfbcc",
+        "fr": "100-bois-de-h-f-d-adecco-sion-971dfbcc"
       },
       "slugDisambiguator": "971dfbcc",
       "company": "Adecco",
@@ -196309,16 +196724,24 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "contremaitre-menuisier-100-cdi-h-f-d-adecco-sion-971dfbcc"
+        ],
+        "fr": [
+          "contremaitre-menuisier-100-cdi-h-f-d-adecco-sion-971dfbcc"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-01bda6c7-2162-4729-8af3-4d25a03b8bdc",
       "slug": "montatore-di-ponteggi-m-f-bellini-steg-01bda6c7",
       "slugByLocale": {
         "it": "montatore-di-ponteggi-m-f-bellini-steg-01bda6c7",
-        "en": "montatore-di-ponteggi-m-f-bellini-steg-01bda6c7",
-        "de": "montatore-di-ponteggi-m-f-bellini-steg-01bda6c7",
-        "fr": "montatore-di-ponteggi-m-f-bellini-steg-01bda6c7"
+        "en": "scaffolding-erector-m-f-bellini-steg-01bda6c7",
+        "de": "gerustbauer-m-w-bellini-steg-01bda6c7",
+        "fr": "monteur-d-echafaudages-h-f-bellini-steg-01bda6c7"
       },
       "slugDisambiguator": "01bda6c7",
       "company": "Bellini",
@@ -196384,7 +196807,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-19T21:57:16.566Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "montatore-di-ponteggi-m-f-bellini-steg-01bda6c7"
+        ],
+        "de": [
+          "montatore-di-ponteggi-m-f-bellini-steg-01bda6c7"
+        ],
+        "fr": [
+          "montatore-di-ponteggi-m-f-bellini-steg-01bda6c7"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-40ffe51d-6511-4989-847b-c626d2d350e6",
@@ -196549,7 +196983,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-19T22:02:51.690Z"
+      "translationHoldReleasedAt": "2026-12-20T03:43:22.015Z"
     }
   ]
 }

@@ -5,7 +5,7 @@
   "jobs": [
     {
       "id": "company-fbxtlt",
-      "slug": "aide-de-cuisine-migros-restaurant-marin-epagnier-fbxtlt",
+      "slug": "aiuto-cuoco-migros-restaurant-marin-epagnier",
       "company": "Migros Restaurant",
       "title": "Aide de cuisine",
       "location": "Marin-Epagnier",
@@ -57,9 +57,9 @@
       },
       "needsRetranslation": true,
       "slugByLocale": {
-        "it": "aide-de-cuisine-migros-restaurant-marin-epagnier-fbxtlt",
-        "en": "aide-de-cuisine-migros-restaurant-marin-epagnier-fbxtlt",
-        "de": "aide-de-cuisine-migros-restaurant-marin-epagnier-fbxtlt",
+        "it": "aiuto-cuoco-migros-restaurant-marin-epagnier",
+        "en": "kitchen-assistant-migros-restaurant-marin-epagnier",
+        "de": "kuchenhilfe-migros-restaurant-marin-epagnier",
         "fr": "aide-de-cuisine-migros-restaurant-marin-epagnier-fbxtlt"
       },
       "requirementsByLocale": {
@@ -80,7 +80,14 @@
       "experienceLevel": "mid",
       "previousSlugsByLocale": {
         "it": [
-          "aide-de-cuisine-migros-restaurant-marin-epagnier"
+          "aide-de-cuisine-migros-restaurant-marin-epagnier",
+          "aide-de-cuisine-migros-restaurant-marin-epagnier-fbxtlt"
+        ],
+        "en": [
+          "aide-de-cuisine-migros-restaurant-marin-epagnier-fbxtlt"
+        ],
+        "de": [
+          "aide-de-cuisine-migros-restaurant-marin-epagnier-fbxtlt"
         ]
       },
       "previousSlugs": [
@@ -110,7 +117,7 @@
     },
     {
       "id": "company-tpepso",
-      "slug": "collaboratore-trice-in-hotline-administration-betriebsmanagement-genossenschaft-migros-ostschweiz-gossau-tpepso",
+      "slug": "addetto-a-hotline-amministrazione-gestione-operativa-genossenschaft-migros-ostschweiz-gossau",
       "company": "Genossenschaft Migros Ostschweiz",
       "title": "Mitarbeiter*in Hotline/Administration Betriebsmanagement",
       "location": "Gossau",
@@ -167,10 +174,10 @@
       },
       "needsRetranslation": true,
       "slugByLocale": {
-        "it": "collaboratore-trice-in-hotline-administration-betriebsmanagement-genossenschaft-migros-ostschweiz-gossau-tpepso",
-        "en": "mitarbeiter-in-hotline-administration-betriebsmanagement-genossenschaft-migros-ostschweiz-gossau-tpepso",
+        "it": "addetto-a-hotline-amministrazione-gestione-operativa-genossenschaft-migros-ostschweiz-gossau",
+        "en": "hotline-administration-employee-operations-management-genossenschaft-migros-ostschweiz-gossau",
         "de": "mitarbeiter-in-hotline-administration-betriebsmanagement-genossenschaft-migros-ostschweiz-gossau-tpepso",
-        "fr": "mitarbeiter-in-hotline-administration-betriebsmanagement-genossenschaft-migros-ostschweiz-gossau-tpepso"
+        "fr": "employe-e-hotline-administration-gestion-des-operations-genossenschaft-migros-ostschweiz-gossau"
       },
       "requirementsByLocale": {
         "it": [],
@@ -187,11 +194,19 @@
       "experienceLevel": "mid",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-hotline-administration-betriebsmanagement-genossenschaft-migros-ostschweiz-gossau"
+          "mitarbeiter-in-hotline-administration-betriebsmanagement-genossenschaft-migros-ostschweiz-gossau",
+          "collaboratore-trice-in-hotline-administration-betriebsmanagement-genossenschaft-migros-ostschweiz-gossau-tpepso"
+        ],
+        "en": [
+          "mitarbeiter-in-hotline-administration-betriebsmanagement-genossenschaft-migros-ostschweiz-gossau-tpepso"
+        ],
+        "fr": [
+          "mitarbeiter-in-hotline-administration-betriebsmanagement-genossenschaft-migros-ostschweiz-gossau-tpepso"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-hotline-administration-betriebsmanagement-genossenschaft-migros-ostschweiz-gossau"
+        "mitarbeiter-in-hotline-administration-betriebsmanagement-genossenschaft-migros-ostschweiz-gossau",
+        "collaboratore-trice-in-hotline-administration-betriebsmanagement-genossenschaft-migros-ostschweiz-gossau-tpepso"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,

@@ -8,9 +8,9 @@
       "slug": "tecnico-di-servizio-lifetech-bioggio",
       "slugByLocale": {
         "it": "tecnico-di-servizio-lifetech-bioggio",
-        "en": "tecnico-di-servizio-lifetech-bioggio",
-        "de": "tecnico-di-servizio-lifetech-bioggio",
-        "fr": "tecnico-di-servizio-lifetech-bioggio"
+        "en": "technician-di-servizio-lifetech-bioggio",
+        "de": "techniker-di-servizio-lifetech-bioggio",
+        "fr": "technicien-di-servizio-lifetech-bioggio"
       },
       "company": "Lifetech",
       "companyKey": "lifetech",
@@ -66,16 +66,27 @@
       "streetAddress": "Bioggio",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:29:28.345Z"
+      "firstSeenAt": "2026-12-19T21:29:28.345Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "tecnico-di-servizio-lifetech-bioggio"
+        ],
+        "de": [
+          "tecnico-di-servizio-lifetech-bioggio"
+        ],
+        "fr": [
+          "tecnico-di-servizio-lifetech-bioggio"
+        ]
+      }
     },
     {
       "id": "lifetech-15c921d18c63227d",
       "slug": "disegnatore-metalcostruttore-lifetech-bioggio",
       "slugByLocale": {
         "it": "disegnatore-metalcostruttore-lifetech-bioggio",
-        "en": "disegnatore-metalcostruttore-lifetech-bioggio",
-        "de": "disegnatore-metalcostruttore-lifetech-bioggio",
-        "fr": "disegnatore-metalcostruttore-lifetech-bioggio"
+        "en": "metal-construction-designer-lifetech-bioggio",
+        "de": "metallbauzeichner-lifetech-bioggio",
+        "fr": "dessinateur-en-construction-metallique-lifetech-bioggio"
       },
       "company": "Lifetech",
       "companyKey": "lifetech",
@@ -131,16 +142,27 @@
       "streetAddress": "Bioggio",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:29:28.340Z"
+      "firstSeenAt": "2026-12-19T21:29:28.340Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "disegnatore-metalcostruttore-lifetech-bioggio"
+        ],
+        "de": [
+          "disegnatore-metalcostruttore-lifetech-bioggio"
+        ],
+        "fr": [
+          "disegnatore-metalcostruttore-lifetech-bioggio"
+        ]
+      }
     },
     {
       "id": "lifetech-17c6db0d2ee2987c",
       "slug": "posatore-metalcostruttore-lifetech-bioggio",
       "slugByLocale": {
         "it": "posatore-metalcostruttore-lifetech-bioggio",
-        "en": "posatore-metalcostruttore-lifetech-bioggio",
-        "de": "posatore-metalcostruttore-lifetech-bioggio",
-        "fr": "posatore-metalcostruttore-lifetech-bioggio"
+        "en": "metal-construction-installer-lifetech-bioggio",
+        "de": "metallbaumonteur-lifetech-bioggio",
+        "fr": "poseur-en-constructions-metalliques-lifetech-bioggio"
       },
       "company": "Lifetech",
       "companyKey": "lifetech",
@@ -196,7 +218,18 @@
       "streetAddress": "Bioggio",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:29:28.340Z"
+      "firstSeenAt": "2026-12-19T21:29:28.340Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "posatore-metalcostruttore-lifetech-bioggio"
+        ],
+        "de": [
+          "posatore-metalcostruttore-lifetech-bioggio"
+        ],
+        "fr": [
+          "posatore-metalcostruttore-lifetech-bioggio"
+        ]
+      }
     },
     {
       "id": "lifetech-a7eef3d202f1f1ff",

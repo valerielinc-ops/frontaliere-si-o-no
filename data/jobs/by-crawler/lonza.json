@@ -19419,12 +19419,12 @@
     },
     {
       "id": "lonza-1edc75739f9b",
-      "slug": "manufacturing-science-and-technology-expert-drug-product-ibex-m-f-d-lonza-ch",
+      "slug": "esperto-di-scienze-e-tecnologie-di-produzione-prodotto-farmaceutico-ibex-m-f-d-lonza-visp",
       "slugByLocale": {
         "en": "manufacturing-science-and-technology-expert-drug-product-ibex-m-f-d-lonza-ch",
-        "it": "manufacturing-science-and-technology-expert-drug-product-ibex-m-f-d-lonza-ch",
-        "de": "manufacturing-science-and-technology-expert-drug-product-ibex-m-f-d-lonza-ch",
-        "fr": "manufacturing-science-and-technology-expert-drug-product-ibex-m-f-d-lonza-ch"
+        "it": "esperto-di-scienze-e-tecnologie-di-produzione-prodotto-farmaceutico-ibex-m-f-d-lonza-visp",
+        "de": "experte-fur-herstellungswissenschaft-und-technologie-arzneimittelprodukt-ibex-m-w-d-lonza-visp",
+        "fr": "expert-en-sciences-et-technologies-de-fabrication-produit-pharmaceutique-ibex-h-f-d-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -19499,16 +19499,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T21:09:26.991Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:09:26.991Z"
+      "firstSeenAt": "2026-12-19T21:09:26.991Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manufacturing-science-and-technology-expert-drug-product-ibex-m-f-d-lonza-ch"
+        ],
+        "de": [
+          "manufacturing-science-and-technology-expert-drug-product-ibex-m-f-d-lonza-ch"
+        ],
+        "fr": [
+          "manufacturing-science-and-technology-expert-drug-product-ibex-m-f-d-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-c78a9a63f489",
-      "slug": "process-analytical-technology-pat-internship-lonza-ch",
+      "slug": "tirocinio-in-tecnologia-analitica-di-processo-pat-lonza-visp",
       "slugByLocale": {
         "en": "process-analytical-technology-pat-internship-lonza-ch",
-        "it": "process-analytical-technology-pat-internship-lonza-ch",
-        "de": "process-analytical-technology-pat-internship-lonza-ch",
-        "fr": "process-analytical-technology-pat-internship-lonza-ch"
+        "it": "tirocinio-in-tecnologia-analitica-di-processo-pat-lonza-visp",
+        "de": "praktikum-in-prozessanalysetechnologie-pat-lonza-visp",
+        "fr": "stage-en-technologie-analytique-des-procedes-pat-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -19583,7 +19594,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T21:09:26.674Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:09:26.674Z"
+      "firstSeenAt": "2026-12-19T21:09:26.674Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "process-analytical-technology-pat-internship-lonza-ch"
+        ],
+        "de": [
+          "process-analytical-technology-pat-internship-lonza-ch"
+        ],
+        "fr": [
+          "process-analytical-technology-pat-internship-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-2522b251e1a8",
@@ -20003,8 +20025,8 @@
       "slugByLocale": {
         "en": "head-of-supply-chain-planning-m-f-d-lonza-ch",
         "it": "head-of-supply-chain-planning-m-f-d-lonza-ch",
-        "de": "head-of-supply-chain-planning-m-f-d-lonza-ch",
-        "fr": "head-of-supply-chain-planning-m-f-d-lonza-ch"
+        "de": "leiter-lieferkette-planning-m-f-d-lonza-visp",
+        "fr": "responsable-chaine-d-approvisionnement-planning-m-f-d-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -20079,16 +20101,24 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T21:09:25.104Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:09:25.104Z"
+      "firstSeenAt": "2026-12-19T21:09:25.104Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "head-of-supply-chain-planning-m-f-d-lonza-ch"
+        ],
+        "fr": [
+          "head-of-supply-chain-planning-m-f-d-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-035f5dc4c23f",
-      "slug": "automation-lead-dps-growth-project-80-100-f-m-d-lonza-ch",
+      "slug": "responsabile-automazione-del-progetto-di-crescita-dps-80-100-m-f-d-lonza-stein",
       "slugByLocale": {
         "en": "automation-lead-dps-growth-project-80-100-f-m-d-lonza-ch",
-        "it": "automation-lead-dps-growth-project-80-100-f-m-d-lonza-ch",
-        "de": "automation-lead-dps-growth-project-80-100-f-m-d-lonza-ch",
-        "fr": "automation-lead-dps-growth-project-80-100-f-m-d-lonza-ch"
+        "it": "responsabile-automazione-del-progetto-di-crescita-dps-80-100-m-f-d-lonza-stein",
+        "de": "leitung-automatisierung-dps-wachstumsprojekt-80-100-m-w-d-lonza-stein",
+        "fr": "responsable-de-l-automatisation-projet-de-croissance-dps-80-100-h-f-d-lonza-stein"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -20152,16 +20182,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T21:09:24.793Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:09:24.793Z"
+      "firstSeenAt": "2026-12-19T21:09:24.793Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automation-lead-dps-growth-project-80-100-f-m-d-lonza-ch"
+        ],
+        "de": [
+          "automation-lead-dps-growth-project-80-100-f-m-d-lonza-ch"
+        ],
+        "fr": [
+          "automation-lead-dps-growth-project-80-100-f-m-d-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-625d580eb216",
-      "slug": "team-team-central-hygiene-80-100-lonza-ch",
+      "slug": "team-team-igiene-centrale-80-100-lonza-visp",
       "slugByLocale": {
         "en": "team-team-central-hygiene-80-100-lonza-ch",
-        "it": "team-team-central-hygiene-80-100-lonza-ch",
-        "de": "team-team-central-hygiene-80-100-lonza-ch",
-        "fr": "team-team-central-hygiene-80-100-lonza-ch"
+        "it": "team-team-igiene-centrale-80-100-lonza-visp",
+        "de": "teamteam-zentrale-hygiene-80-100-lonza-visp",
+        "fr": "equipe-equipe-hygiene-centrale-80-100-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -20236,7 +20277,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-19T21:09:24.397Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:09:24.397Z"
+      "firstSeenAt": "2026-12-19T21:09:24.397Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "team-team-central-hygiene-80-100-lonza-ch"
+        ],
+        "de": [
+          "team-team-central-hygiene-80-100-lonza-ch"
+        ],
+        "fr": [
+          "team-team-central-hygiene-80-100-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-ba8d9333e04c",

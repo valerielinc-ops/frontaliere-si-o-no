@@ -93,12 +93,12 @@
     },
     {
       "id": "gipo-0aec83e26d64",
-      "slug": "elektrotechniker-hf-automatiker-seedorf-gipo-ch-0aec83e2",
+      "slug": "tecnico-elettrotecnico-sss-tecnico-dell-automazione-gipo-gisler-power-ag-seedorf-0aec83e2",
       "slugByLocale": {
         "de": "elektrotechniker-hf-automatiker-seedorf-gipo-ch-0aec83e2",
-        "it": "elektrotechniker-hf-automatiker-seedorf-gipo-ch-0aec83e2",
-        "en": "elektrotechniker-hf-automatiker-seedorf-gipo-ch-0aec83e2",
-        "fr": "elektrotechniker-hf-automatiker-seedorf-gipo-ch-0aec83e2"
+        "it": "tecnico-elettrotecnico-sss-tecnico-dell-automazione-gipo-gisler-power-ag-seedorf-0aec83e2",
+        "en": "electrical-engineering-technician-hf-automation-technician-gipo-gisler-power-ag-seedorf-0aec83e2",
+        "fr": "technicien-en-electrotechnique-es-automaticien-gipo-gisler-power-ag-seedorf-0aec83e2"
       },
       "slugDisambiguator": "0aec83e2",
       "company": "GIPO GISLER POWER AG",
@@ -162,7 +162,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-19T21:20:28.173Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:20:28.173Z"
+      "firstSeenAt": "2026-12-19T21:20:28.173Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "elektrotechniker-hf-automatiker-seedorf-gipo-ch-0aec83e2"
+        ],
+        "en": [
+          "elektrotechniker-hf-automatiker-seedorf-gipo-ch-0aec83e2"
+        ],
+        "fr": [
+          "elektrotechniker-hf-automatiker-seedorf-gipo-ch-0aec83e2"
+        ]
+      }
     }
   ]
 }

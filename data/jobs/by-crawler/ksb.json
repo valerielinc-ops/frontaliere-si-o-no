@@ -4392,7 +4392,7 @@
       "slugByLocale": {
         "it": "segretario-medico-a-in-urologia-60-kantonsspital-baden-ksb-baden",
         "en": "physician-secretary-urology-60-kantonsspital-baden-ksb-baden",
-        "de": "arztsekretar-in-urologie-60-ksb-ch",
+        "de": "arztsekretar-in-urologie-60-kantonsspital-baden-ksb-baden",
         "fr": "secretaire-medical-en-urologie-60-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
@@ -4439,7 +4439,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "arztsekretar-in-urologie-60-kantonsspital-baden-ksb-baden"
+          "arztsekretar-in-urologie-60-ksb-ch"
         ],
         "it": [
           "arztsekretar-in-urologie-60-ksb-ch"
@@ -4452,8 +4452,7 @@
         ]
       },
       "previousSlugs": [
-        "arztsekretar-in-urologie-60-ksb-ch",
-        "arztsekretar-in-urologie-60-kantonsspital-baden-ksb-baden"
+        "arztsekretar-in-urologie-60-ksb-ch"
       ],
       "firstSeenAt": "2026-11-06T21:54:19.509Z",
       "salaryMin": 52800,
@@ -4892,7 +4891,7 @@
       "slugByLocale": {
         "it": "soccorritore-trice-in-formazione-kantonsspital-baden-ksb-baden",
         "en": "paramedic-in-training-kantonsspital-baden-ksb-baden",
-        "de": "rettungssanitater-in-i-a-ksb-ch",
+        "de": "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden",
         "fr": "ambulancier-ere-en-formation-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
@@ -4939,7 +4938,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden"
+          "rettungssanitater-in-i-a-ksb-ch"
         ],
         "it": [
           "rettungssanitater-in-i-a-ksb-ch",
@@ -7653,12 +7652,12 @@
     },
     {
       "id": "ksb-175bd8f5d9ae",
-      "slug": "oberarztin-arzt-neurologie-40-50-ksb-ch",
+      "slug": "medico-senior-in-neurologia-40-50-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "oberarztin-arzt-neurologie-40-50-ksb-ch",
-        "it": "oberarztin-arzt-neurologie-40-50-ksb-ch",
-        "en": "oberarztin-arzt-neurologie-40-50-ksb-ch",
-        "fr": "oberarztin-arzt-neurologie-40-50-ksb-ch"
+        "it": "medico-senior-in-neurologia-40-50-kantonsspital-baden-ksb-baden",
+        "en": "senior-physician-neurology-40-50-kantonsspital-baden-ksb-baden",
+        "fr": "medecin-adjoint-e-en-neurologie-40-50-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -7721,16 +7720,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T21:40:54.451Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:40:54.451Z"
+      "firstSeenAt": "2026-12-19T21:40:54.451Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-arzt-neurologie-40-50-ksb-ch"
+        ],
+        "en": [
+          "oberarztin-arzt-neurologie-40-50-ksb-ch"
+        ],
+        "fr": [
+          "oberarztin-arzt-neurologie-40-50-ksb-ch"
+        ]
+      }
     },
     {
       "id": "ksb-8875aa4886e7",
-      "slug": "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden",
+      "slug": "studente-lavoratore-trice-in-gestione-dipartimentale-20-60-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "werkstudent-in-departementsmanagement-20-60-ksb-ch",
-        "it": "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden",
-        "en": "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden",
-        "fr": "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden"
+        "it": "studente-lavoratore-trice-in-gestione-dipartimentale-20-60-kantonsspital-baden-ksb-baden",
+        "en": "working-student-department-management-20-60-kantonsspital-baden-ksb-baden",
+        "fr": "etudiant-e-salarie-e-en-gestion-de-departement-20-60-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -7778,11 +7788,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "werkstudent-in-departementsmanagement-20-60-ksb-ch"
+          "werkstudent-in-departementsmanagement-20-60-ksb-ch",
+          "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden"
+        ],
+        "en": [
+          "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden"
+        ],
+        "fr": [
+          "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden"
         ]
       },
       "previousSlugs": [
-        "werkstudent-in-departementsmanagement-20-60-ksb-ch"
+        "werkstudent-in-departementsmanagement-20-60-ksb-ch",
+        "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden"
       ],
       "salaryMin": 52800,
       "salaryMax": 73800,

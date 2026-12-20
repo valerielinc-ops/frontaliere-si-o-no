@@ -9,8 +9,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8928f724",
         "it": "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-f9342b59e5",
-        "en": "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8928f724",
-        "fr": "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8928f724"
+        "en": "electrical-installer-100-anker-swiss-ticino-ag-bern-8928f724",
+        "fr": "installateur-electrique-100-anker-swiss-ticino-ag-bern-8928f724"
       },
       "slugDisambiguator": "8928f724",
       "company": "Anker Swiss Ticino AG",
@@ -71,6 +71,12 @@
           "elektroinstallateur-100-anker-swiss-ticino-ag-bern-bc124d31",
           "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8efce68c",
           "elektroinstallateur-100-anker-swiss-ticino-ag-bern-b09eb685"
+        ],
+        "en": [
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8928f724"
+        ],
+        "fr": [
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8928f724"
         ]
       },
       "previousSlugs": [
@@ -7830,9 +7836,9 @@
     },
     {
       "id": "anker-swiss-9dd88a6fdf75",
-      "slug": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
+      "slug": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s",
       "slugByLocale": {
-        "it": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
+        "it": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s",
         "en": "electronics-assembler-installation-electrician-electrical-installer-100-anker-swiss-ticino-ag-s-9dd88a6f",
         "de": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
         "fr": "monteur-en-electronique-electricien-de-montage-installateur-electricien-100-anker-swiss-ticino-ag-s-9dd88a6f"
@@ -7882,7 +7888,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s"
+          "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
         ],
         "en": [
           "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
@@ -7892,8 +7898,7 @@
         ]
       },
       "previousSlugs": [
-        "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
-        "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s"
+        "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
       ],
       "firstSeenAt": "2026-12-03T09:32:09.163Z",
       "salaryMin": 67000,

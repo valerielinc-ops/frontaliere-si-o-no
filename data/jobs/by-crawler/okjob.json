@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "okjob-8adaafc79cff",
-      "slug": "feinwerkoptiker-in-cnc-mechaniker-in-produktion-optik-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8adaafc7",
+      "slug": "ottico-a-di-precisione-meccanico-a-cnc-produzione-ottica-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8adaafc7",
       "slugByLocale": {
         "de": "feinwerkoptiker-in-cnc-mechaniker-in-produktion-optik-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8adaafc7",
-        "it": "feinwerkoptiker-in-cnc-mechaniker-in-produktion-optik-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8adaafc7",
-        "en": "feinwerkoptiker-in-cnc-mechaniker-in-produktion-optik-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8adaafc7",
-        "fr": "feinwerkoptiker-in-cnc-mechaniker-in-produktion-optik-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8adaafc7"
+        "it": "ottico-a-di-precisione-meccanico-a-cnc-produzione-ottica-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8adaafc7",
+        "en": "precision-optician-cnc-mechanic-optics-production-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8adaafc7",
+        "fr": "opticien-ne-de-precision-mecanicien-ne-cnc-production-optique-100-h-f-d-ok-job-sa-succursale-di-mendrisio-4051-8adaafc7"
       },
       "slugDisambiguator": "8adaafc7",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -74,16 +74,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T21:25:27.863Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:25:27.863Z"
+      "firstSeenAt": "2026-12-19T21:25:27.863Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "feinwerkoptiker-in-cnc-mechaniker-in-produktion-optik-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8adaafc7"
+        ],
+        "en": [
+          "feinwerkoptiker-in-cnc-mechaniker-in-produktion-optik-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8adaafc7"
+        ],
+        "fr": [
+          "feinwerkoptiker-in-cnc-mechaniker-in-produktion-optik-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8adaafc7"
+        ]
+      }
     },
     {
       "id": "okjob-f9c16e84f98b",
-      "slug": "logistiker-in-ok-job-sa-succursale-di-mendrisio-soleure",
+      "slug": "logistico-a-ok-job-sa-succursale-di-mendrisio-4500-soleure-f9c16e84",
       "slugByLocale": {
         "de": "logistiker-in-ok-job-sa-succursale-di-mendrisio-4500-soleure-f9c16e84",
-        "it": "logistiker-in-ok-job-sa-succursale-di-mendrisio-soleure",
-        "en": "logistiker-in-ok-job-sa-succursale-di-mendrisio-4500-soleure-f9c16e84",
-        "fr": "logistiker-in-ok-job-sa-succursale-di-mendrisio-4500-soleure-f9c16e84"
+        "it": "logistico-a-ok-job-sa-succursale-di-mendrisio-4500-soleure-f9c16e84",
+        "en": "logistician-ok-job-sa-succursale-di-mendrisio-4500-soleure-f9c16e84",
+        "fr": "logisticien-ne-ok-job-sa-succursale-di-mendrisio-4500-soleure-f9c16e84"
       },
       "slugDisambiguator": "f9c16e84",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -132,11 +143,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "logistiker-in-ok-job-sa-succursale-di-mendrisio-4500-soleure-f9c16e84",
+          "logistiker-in-ok-job-sa-succursale-di-mendrisio-soleure"
+        ],
+        "en": [
+          "logistiker-in-ok-job-sa-succursale-di-mendrisio-4500-soleure-f9c16e84"
+        ],
+        "fr": [
           "logistiker-in-ok-job-sa-succursale-di-mendrisio-4500-soleure-f9c16e84"
         ]
       },
       "previousSlugs": [
-        "logistiker-in-ok-job-sa-succursale-di-mendrisio-4500-soleure-f9c16e84"
+        "logistiker-in-ok-job-sa-succursale-di-mendrisio-4500-soleure-f9c16e84",
+        "logistiker-in-ok-job-sa-succursale-di-mendrisio-soleure"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,

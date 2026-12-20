@@ -786,12 +786,12 @@
     },
     {
       "id": "huntsman-fbbd17419cbc",
-      "slug": "un-e-laborantin-e-huntsman-ch",
+      "slug": "un-una-tecnico-a-di-laboratorio-huntsman-corporation-monthey",
       "slugByLocale": {
         "fr": "un-e-laborantin-e-huntsman-ch",
-        "it": "un-e-laborantin-e-huntsman-ch",
-        "en": "un-e-laborantin-e-huntsman-ch",
-        "de": "un-e-laborantin-e-huntsman-ch"
+        "it": "un-una-tecnico-a-di-laboratorio-huntsman-corporation-monthey",
+        "en": "a-laboratory-technician-huntsman-corporation-monthey",
+        "de": "ein-e-laborant-in-huntsman-corporation-monthey"
       },
       "company": "Huntsman Corporation",
       "companyKey": "huntsman",
@@ -855,7 +855,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T22:21:34.153Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:21:34.153Z"
+      "firstSeenAt": "2026-12-19T22:21:34.153Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-e-laborantin-e-huntsman-ch"
+        ],
+        "en": [
+          "un-e-laborantin-e-huntsman-ch"
+        ],
+        "de": [
+          "un-e-laborantin-e-huntsman-ch"
+        ]
+      }
     }
   ]
 }

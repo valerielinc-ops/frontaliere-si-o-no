@@ -3257,12 +3257,12 @@
     },
     {
       "id": "lombard-odier-bf9da27e4bd2",
-      "slug": "product-owner-corporate-action-80-100-lombard-odier-ch",
+      "slug": "product-owner-operazioni-societarie-80-100-lombard-odier-geneva",
       "slugByLocale": {
         "en": "product-owner-corporate-action-80-100-lombard-odier-ch",
-        "it": "product-owner-corporate-action-80-100-lombard-odier-ch",
-        "de": "product-owner-corporate-action-80-100-lombard-odier-ch",
-        "fr": "product-owner-corporate-action-80-100-lombard-odier-ch"
+        "it": "product-owner-operazioni-societarie-80-100-lombard-odier-geneva",
+        "de": "product-owner-kapitalma-nahmen-80-100-lombard-odier-geneva",
+        "fr": "responsable-produit-operations-sur-titres-80-100-lombard-odier-geneva"
       },
       "company": "Lombard Odier",
       "companyKey": "lombard-odier",
@@ -3326,7 +3326,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:21:21.998Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:21:21.998Z"
+      "firstSeenAt": "2026-12-19T21:21:21.998Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-owner-corporate-action-80-100-lombard-odier-ch"
+        ],
+        "de": [
+          "product-owner-corporate-action-80-100-lombard-odier-ch"
+        ],
+        "fr": [
+          "product-owner-corporate-action-80-100-lombard-odier-ch"
+        ]
+      }
     },
     {
       "id": "lombard-odier-4b1821257640",
@@ -3334,7 +3345,7 @@
       "slugByLocale": {
         "en": "it-security-analyst-80-100-lombard-odier-ch",
         "it": "it-security-analyst-80-100-lombard-odier-ch",
-        "de": "it-security-analyst-80-100-lombard-odier-ch",
+        "de": "it-sicherheitsanalyst-80-100-lombard-odier-geneva",
         "fr": "it-security-analyst-80-100-lombard-odier-ch"
       },
       "company": "Lombard Odier",
@@ -3399,14 +3410,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:21:21.636Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:21:21.636Z"
+      "firstSeenAt": "2026-12-19T21:21:21.636Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "it-security-analyst-80-100-lombard-odier-ch"
+        ]
+      }
     },
     {
       "id": "lombard-odier-4966eb79e433",
-      "slug": "regulatory-reporting-specialist-80-100-lombard-odier-ch",
+      "slug": "regulatory-reporting-specialista-80-100-lombard-odier-geneva",
       "slugByLocale": {
         "en": "regulatory-reporting-specialist-80-100-lombard-odier-ch",
-        "it": "regulatory-reporting-specialist-80-100-lombard-odier-ch",
+        "it": "regulatory-reporting-specialista-80-100-lombard-odier-geneva",
         "de": "regulatory-reporting-specialist-80-100-lombard-odier-ch",
         "fr": "regulatory-reporting-specialist-80-100-lombard-odier-ch"
       },
@@ -3471,7 +3487,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:21:21.273Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-23T22:26:35.324Z"
+      "firstSeenAt": "2026-07-23T22:26:35.324Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "regulatory-reporting-specialist-80-100-lombard-odier-ch"
+        ]
+      }
     },
     {
       "id": "lombard-odier-0d7202619091",
@@ -3881,7 +3902,7 @@
       "slugByLocale": {
         "en": "emerging-markets-sovereign-credit-analyst-lombard-odier-ch",
         "it": "emerging-markets-sovereign-credit-analyst-lombard-odier-ch",
-        "de": "emerging-markets-sovereign-credit-analyst-lombard-odier-ch",
+        "de": "kreditanalyst-fur-staatsanleihen-in-schwellenlandern-lombard-odier-geneva",
         "fr": "emerging-markets-sovereign-credit-analyst-lombard-odier-ch"
       },
       "company": "Lombard Odier",
@@ -3946,15 +3967,20 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:21:19.064Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:21:19.064Z"
+      "firstSeenAt": "2026-12-19T21:21:19.064Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "emerging-markets-sovereign-credit-analyst-lombard-odier-ch"
+        ]
+      }
     },
     {
       "id": "lombard-odier-bf529d4f3fe6",
-      "slug": "apprenties-apprentis-cfc-profil-maturite-professionnelle-option-banque-lombard-odier-ch",
+      "slug": "apprendiste-apprendisti-afc-con-maturita-professionale-opzione-banca-lombard-odier-geneva",
       "slugByLocale": {
         "en": "apprenties-apprentis-cfc-profil-maturite-professionnelle-option-banque-lombard-odier-ch",
-        "it": "apprenties-apprentis-cfc-profil-maturite-professionnelle-option-banque-lombard-odier-ch",
-        "de": "apprenties-apprentis-cfc-profil-maturite-professionnelle-option-banque-lombard-odier-ch",
+        "it": "apprendiste-apprendisti-afc-con-maturita-professionale-opzione-banca-lombard-odier-geneva",
+        "de": "lernende-efz-mit-berufsmaturitatsprofil-fachrichtung-bank-lombard-odier-geneva",
         "fr": "apprenties-apprentis-cfc-profil-maturite-professionnelle-option-banque-lombard-odier-ch"
       },
       "company": "Lombard Odier",
@@ -4022,16 +4048,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:21:18.689Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:21:18.689Z"
+      "firstSeenAt": "2026-12-19T21:21:18.689Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenties-apprentis-cfc-profil-maturite-professionnelle-option-banque-lombard-odier-ch"
+        ],
+        "de": [
+          "apprenties-apprentis-cfc-profil-maturite-professionnelle-option-banque-lombard-odier-ch"
+        ]
+      }
     },
     {
       "id": "lombard-odier-343b6015c236",
-      "slug": "emerging-talents-bem-internship-lombard-odier-ch",
+      "slug": "talenti-emergenti-tirocinio-bem-lombard-odier-geneva",
       "slugByLocale": {
         "fr": "emerging-talents-bem-internship-lombard-odier-ch",
-        "it": "emerging-talents-bem-internship-lombard-odier-ch",
+        "it": "talenti-emergenti-tirocinio-bem-lombard-odier-geneva",
         "en": "emerging-talents-bem-internship-lombard-odier-ch",
-        "de": "emerging-talents-bem-internship-lombard-odier-ch"
+        "de": "nachwuchstalente-bem-praktikum-lombard-odier-geneva"
       },
       "company": "Lombard Odier",
       "companyKey": "lombard-odier",
@@ -4095,7 +4129,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:21:18.326Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:21:18.326Z"
+      "firstSeenAt": "2026-12-19T21:21:18.326Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "emerging-talents-bem-internship-lombard-odier-ch"
+        ],
+        "de": [
+          "emerging-talents-bem-internship-lombard-odier-ch"
+        ]
+      }
     },
     {
       "id": "lombard-odier-a32a890e3b00",
@@ -4245,11 +4287,11 @@
     },
     {
       "id": "lombard-odier-2c33360b961c",
-      "slug": "un-e-chef-fe-de-partie-lombard-odier-ch",
+      "slug": "un-a-chef-di-partita-lombard-odier-geneva",
       "slugByLocale": {
         "fr": "un-e-chef-fe-de-partie-lombard-odier-ch",
-        "it": "un-e-chef-fe-de-partie-lombard-odier-ch",
-        "en": "un-e-chef-fe-de-partie-lombard-odier-ch",
+        "it": "un-a-chef-di-partita-lombard-odier-geneva",
+        "en": "station-chef-lombard-odier-geneva",
         "de": "un-e-chef-fe-de-partie-lombard-odier-ch"
       },
       "company": "Lombard Odier",
@@ -4314,7 +4356,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:21:17.220Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:21:17.220Z"
+      "firstSeenAt": "2026-12-19T21:21:17.220Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-e-chef-fe-de-partie-lombard-odier-ch"
+        ],
+        "en": [
+          "un-e-chef-fe-de-partie-lombard-odier-ch"
+        ]
+      }
     },
     {
       "id": "lombard-odier-5aac7eb468b5",

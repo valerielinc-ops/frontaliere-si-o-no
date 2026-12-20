@@ -77,12 +77,12 @@
     },
     {
       "id": "nishcom-3827dca93d1b",
-      "slug": "leitung-e-commerce-marketing-dienstleistungen-langenthal-nishcom-ch",
+      "slug": "responsabile-e-commerce-marketing-e-servizi-nishcom-langenthal",
       "slugByLocale": {
         "de": "leitung-e-commerce-marketing-dienstleistungen-langenthal-nishcom-ch",
-        "it": "leitung-e-commerce-marketing-dienstleistungen-langenthal-nishcom-ch",
-        "en": "leitung-e-commerce-marketing-dienstleistungen-langenthal-nishcom-ch",
-        "fr": "leitung-e-commerce-marketing-dienstleistungen-langenthal-nishcom-ch"
+        "it": "responsabile-e-commerce-marketing-e-servizi-nishcom-langenthal",
+        "en": "head-of-e-commerce-marketing-services-nishcom-langenthal",
+        "fr": "responsable-e-commerce-marketing-services-nishcom-langenthal"
       },
       "company": "nishcom",
       "companyKey": "nishcom",
@@ -145,16 +145,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:03:06.975Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:03:06.975Z"
+      "firstSeenAt": "2026-12-19T22:03:06.975Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-e-commerce-marketing-dienstleistungen-langenthal-nishcom-ch"
+        ],
+        "en": [
+          "leitung-e-commerce-marketing-dienstleistungen-langenthal-nishcom-ch"
+        ],
+        "fr": [
+          "leitung-e-commerce-marketing-dienstleistungen-langenthal-nishcom-ch"
+        ]
+      }
     },
     {
       "id": "nishcom-358c836aed08",
-      "slug": "sachbearbeiter-in-kreditoren-debitorenbuchhaltung-50-100-langenthal-nishcom-ch",
+      "slug": "addetto-a-alla-contabilita-fornitori-clienti-50-100-nishcom-langenthal",
       "slugByLocale": {
         "de": "sachbearbeiter-in-kreditoren-debitorenbuchhaltung-50-100-langenthal-nishcom-ch",
-        "it": "sachbearbeiter-in-kreditoren-debitorenbuchhaltung-50-100-langenthal-nishcom-ch",
-        "en": "sachbearbeiter-in-kreditoren-debitorenbuchhaltung-50-100-langenthal-nishcom-ch",
-        "fr": "sachbearbeiter-in-kreditoren-debitorenbuchhaltung-50-100-langenthal-nishcom-ch"
+        "it": "addetto-a-alla-contabilita-fornitori-clienti-50-100-nishcom-langenthal",
+        "en": "accounts-payable-receivable-clerk-50-100-nishcom-langenthal",
+        "fr": "employe-e-administratif-ve-en-comptabilite-fournisseurs-clients-50-100-nishcom-langenthal"
       },
       "company": "nishcom",
       "companyKey": "nishcom",
@@ -217,7 +228,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T22:03:06.970Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:03:06.970Z"
+      "firstSeenAt": "2026-12-19T22:03:06.970Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-kreditoren-debitorenbuchhaltung-50-100-langenthal-nishcom-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-kreditoren-debitorenbuchhaltung-50-100-langenthal-nishcom-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-kreditoren-debitorenbuchhaltung-50-100-langenthal-nishcom-ch"
+        ]
+      }
     },
     {
       "id": "nishcom-b9c405374422",
@@ -225,8 +247,8 @@
       "slugByLocale": {
         "de": "logistiker-in-efz-eba-cargolager-100-langenthal-nishcom-ch",
         "it": "impiegata-impiegato-in-logistica-cfc-afp-cargolager-100-nishcom-langenthal",
-        "en": "logistiker-in-efz-eba-cargolager-100-langenthal-nishcom-ch",
-        "fr": "logistiker-in-efz-eba-cargolager-100-langenthal-nishcom-ch"
+        "en": "logistics-specialist-efz-eba-cargo-warehouse-100-nishcom-langenthal",
+        "fr": "logisticien-ne-cfc-afp-entrepot-de-fret-100-nishcom-langenthal"
       },
       "company": "nishcom",
       "companyKey": "nishcom",
@@ -275,6 +297,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "logistiker-in-efz-eba-cargolager-100-langenthal-nishcom-ch"
+        ],
+        "en": [
+          "logistiker-in-efz-eba-cargolager-100-langenthal-nishcom-ch"
+        ],
+        "fr": [
           "logistiker-in-efz-eba-cargolager-100-langenthal-nishcom-ch"
         ]
       },
