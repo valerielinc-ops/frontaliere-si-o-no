@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { fetchAllProdynaComJobs } from '../scripts/lib/prodyna-com-job-parser.mjs';
+import { extractRuntimeDetailFields } from '../scripts/lib/prospector/detail-extract.mjs';
 
 const origin = 'https://www.prodyna.com';
 const description = 'The engineer designs, builds, and supports reliable software for international customers. The role includes planning technical work, collaborating with product teams, documenting decisions, reviewing implementations, and improving operational processes. Applicants should bring practical experience, clear communication, and a strong interest in learning. The position offers a stable team, flexible working arrangements, professional development, and opportunities to contribute to projects used by customers across several industries.';
@@ -170,12 +171,35 @@ it('normalizes Division case and whitespace without broadening its source label'
   const candidates = completeSourcePopulation();
   const greekCandidate = candidates.find((candidate) => candidate.division === 'PRODYNA - Greece');
   if (!greekCandidate) throw new Error('expected a source-observed Greek candidate');
-  greekCandidate.division = 'Prodyna - Greece';
+  greekCandidate.division = '  pRoDyNa   -   gReEcE  ';
   greekCandidate.schemaCountryCode = 'Greece';
 
   const jobs = await fetchAllProdynaComJobs(buildRuntime(candidates));
 
   expect(jobs).toHaveLength(9);
+});
+
+it('keeps a normalized Division map collision unknown and fail-closed', () => {
+  const url = `${origin}/jobs/prodyna-map-collision`;
+  const candidate: TestCandidate = {
+    title: 'Senior Engineer Athens',
+    location: 'Athens',
+    division: 'PRODYNA - Greece',
+    schemaCountryCode: 'Greece',
+  };
+  const detail = extractRuntimeDetailFields({
+    companyKey: 'prodyna-com',
+    detailLocationLabel: 'Location',
+    detailLocationMetadataClass: 'meta-item',
+    detailCountryLabel: 'Division',
+    detailCountryMap: {
+      'PRODYNA - Greece': 'GR',
+      '  prodyna   -   greece  ': 'AT',
+    },
+  }, detailHtml({ url, ...candidate }), url);
+
+  expect(detail.authoritativeLocationConflict).toBe(true);
+  expect(detail.sourceCountryEvidence).toEqual({ status: 'unknown' });
 });
 
 const invalidSourceCandidates: Array<[string, TestCandidate]> = [
