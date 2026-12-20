@@ -50,7 +50,7 @@ function postingMatches(posting, order) {
     foldText(place?.address?.addressLocality || place?.address) === location));
 }
 
-export function contactsFromPosting(page, { order, requestedUrl, nowMs, isRecent }) {
+export function contactsFromPosting(page, { order, requestedUrl, nowMs, isRecent, observe = () => {} }) {
   const sourceUrl = usableSourceUrl(page?.finalUrl);
   if (!sourceUrl || !page?.text || CLOSED.test(page.text) || OPPOSITION.test(page.text)) return [];
   if (new URL(sourceUrl).origin !== new URL(requestedUrl).origin) return [];
@@ -83,10 +83,13 @@ export function contactsFromPosting(page, { order, requestedUrl, nowMs, isRecent
     const role = person.jobTitle || contact.contactType;
     return typeof role === 'string' ? [{ name: person.name, role }] : [];
   });
-  return [...structured, ...contactLines(description), ...contactLines(scoped ? visible.text : '')]
+  const candidates = [...structured, ...contactLines(description), ...contactLines(scoped ? visible.text : '')];
+  if (!candidates.length) observe(description || scoped ? 'no_names_in_candidate_block' : 'unknown');
+  const people = candidates
     .filter(({ name, role }) => typeof name === 'string' && NAME.test(name) && !PLACEHOLDER.test(foldText(name))
       && !carriesContactDetails(role) && !/[{}<>@]/.test(role)
       && (!INTERMEDIARY.test(role) || INTERMEDIARY.test(employer))
       && pageNamesPerson({ text: `${name}, ${role}`, name, role, company: order.companyName, scopedAttribution: true }).ok)
     .map(({ name, role }) => ({ name, role, sourceUrl, sourceTitle: order.jobTitle, sourceType: 'posting' }));
+  return people;
 }

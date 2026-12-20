@@ -9,7 +9,7 @@ import {
   loadContactsView,
 } from '../functions/src/applicationContactsStore.js';
 import { researchContacts, verifyProposals } from '../functions/src/applicationContactsResearch.js';
-import { findContactsAfterSend, messageWriter, parseProposals, publicContactEvidence, resolveEmployerDomain, searchPrompt, waitForSubmitted } from '../scripts/assisted-application/lib/contacts.mjs';
+import { requestCodexAgentJson, findContactsAfterSend, messageWriter, parseProposals, publicContactEvidence, resolveEmployerDomain, searchPeopleWithCodex, searchPrompt, waitForSubmitted } from '../scripts/assisted-application/lib/contacts.mjs';
 import { measureCoverage } from '../scripts/assisted-application/contacts-coverage.mjs';
 
 // Invented company and people only.
@@ -354,8 +354,11 @@ describe('the search request and the coverage script', () => {
       readPage,
       search: async ({ company }: { company: string }) => (company === COMPANY ? [proposal('Marta Bellavista', 'Direttrice di produzione'), proposal('Giulia Montanari', 'Direttrice')] : [proposal('Giulia Montanari', 'Direttrice')]),
     });
-    expect(report).toEqual({ employers: 2, withContact: 1, withoutContact: 1, failed: 0, people: 1, peopleBySource: { posting: 0, official_page: 0, other: 1 }, employersBySource: { posting: 0, official_page: 0, other: 1 }, rejected: { name_not_on_page: 1, company_not_on_page: 1 } });
-    expect(JSON.stringify(report)).not.toContain('Bellavista');
+    expect(report).toMatchObject({ employers: 2, withContact: 1, withoutContact: 1, failed: 0, people: 1, peopleBySource: { posting: 0, official_page: 0, broker: 1 }, employersBySource: { posting: 0, official_page: 0, broker: 1 }, rejected: { name_not_on_page: 1, company_not_on_page: 1 } });
+    expect(report.finalReasons).toEqual({ name_rejected: 1 });
+    expect(Object.keys(report.byEmployer)).toHaveLength(2);
+    for (const key of Object.keys(report.byEmployer)) expect(key).toMatch(/^[a-f0-9]{64}$/);
+    expect(JSON.stringify(report)).not.toMatch(/Bellavista|Montanari|Officine|Falegnameria|https:/);
   });
 });
 
@@ -432,5 +435,47 @@ describe('contacts published in the original posting', () => {
   it('rejects a redirect to another vacancy', async () => {
     const { contacts } = await run(page('<p>Contact person: Lina Neveluce, Hotel Manager</p>'), 'https://example.ch/vacancies/25');
     expect(contacts).toEqual([]);
+  });
+});
+
+describe('coverage outcomes', () => {
+  it('reconciles distinct employers across broker outcomes and retains proposal counts', async () => {
+    const companies = ['Found', 'Timeout', 'Missing', 'Technical', 'Empty', 'Unreadable', 'Rejected'];
+    const report = await measureCoverage([...companies, ' FOUND '].map((company) => ({ company })), {
+      readPage: async (url: string) => {
+        if (url.endsWith('/missing')) return null;
+        return { text: 'Tania Lunafinta, HR Manager at Found.', publishedOn: new Date().toISOString().slice(0, 10) };
+      },
+      search: async ({ company }: { company: string }) => {
+        if (company === 'Empty') return [];
+        if (company === 'Timeout') throw new Error('codex_agent_timeout');
+        if (company === 'Missing') return searchPeopleWithCodex({ request: (options) => requestCodexAgentJson({ ...options, socketPath: '' }) })({ company, jobTitle: '', location: '' });
+        if (company === 'Technical') throw new Error('private@example.test +41 79 123 45 67');
+        if (company === 'Unreadable') return [proposal('Tania Lunafinta', 'HR Manager', 'https://example.ch/missing')];
+        if (company === 'Rejected') return [proposal('Nina Nebbia', 'HR Manager'), proposal('Lina Neve', 'HR Manager')];
+        return [proposal('Tania Lunafinta', 'HR Manager')];
+      },
+    });
+    expect(report.employers).toBe(7);
+    expect(report.employersBySource).toEqual({ posting: 0, official_page: 0, broker: 1 });
+    expect(report.finalReasons).toEqual({
+      timeout: 1, broker_unavailable: 1, technical_error: 1,
+      no_source_proposed: 1, source_unreadable: 1, name_rejected: 1,
+    });
+    expect(report.withContact + Object.values(report.finalReasons).reduce((sum, n) => sum + n, 0)).toBe(report.employers);
+    expect(report.rejected).toEqual({ page_unreadable: 1, name_not_on_page: 2 });
+    expect(JSON.stringify(report)).not.toMatch(/Lunafinta|Nebbia|private@|123 45 67/);
+  });
+
+  it('does not read or write Firestore or compose a message during a dry run', async () => {
+    const collection = vi.fn();
+    const writeMessage = vi.fn();
+    const result = await researchContacts({
+      db: { collection }, order: ORDER, dryRun: true, readPage, writeMessage,
+      search: async () => [proposal('Marta Bellavista', 'Direttrice di produzione')],
+    });
+    expect(result).toMatchObject({ finalOutcome: { status: 'found', source: 'broker' } });
+    expect(collection).not.toHaveBeenCalled();
+    expect(writeMessage).not.toHaveBeenCalled();
   });
 });
