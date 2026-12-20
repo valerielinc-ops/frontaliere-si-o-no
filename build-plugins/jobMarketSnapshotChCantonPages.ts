@@ -389,8 +389,10 @@ interface RenderInputs {
   topCities: RankedCity[];
   topSectors: RankedSector[];
   hiringHubHref: string;
-  /** Absolute path per locale for the same canton (self-ref + 4 locales + x-default). */
+  /** Absolute path per locale; ineligible locales are omitted from rendered tags. */
   hreflangPaths: HreflangPaths;
+  /** Locales that emit an indexable full page, excluding noindex bridges. */
+  hreflangLocales: readonly Locale[];
   distDir?: string;
 }
 
@@ -523,7 +525,9 @@ function renderSnapshotPage(inp: RenderInputs): string {
     title,
     description,
     canonicalUrl: `${BASE_URL}${inp.canonicalPath}`,
-    hreflangHtml: renderHreflangTags(inp.hreflangPaths),
+    hreflangHtml: renderHreflangTags(inp.hreflangPaths, {
+      eligibleLocales: inp.hreflangLocales,
+    }),
     bodyHtml: main,
     jsonLdScripts: [breadcrumbLd],
     ogLocale: OG_LOCALE[inp.locale],
@@ -689,11 +693,9 @@ export async function emitChCantonSnapshotPages(
   // Sorted iteration keeps log output stable build-to-build.
   const sortedCantons = Array.from(cantonGroups).sort();
   for (const cantonCode of sortedCantons) {
-    // Build the 4-locale path map ONCE per canton so every emitted locale
-    // page ships a complete, self-referential hreflang block (self-ref + 4
-    // locales + x-default via the shared renderHreflangTags helper). Each
-    // locale uses its own canton slug; fall back to the IT path for any
-    // locale whose slug is missing so HreflangPaths is always complete.
+    // Build the locale path map once per canton. Locale targets are limited
+    // below to pages that pass the same floor and content check; a noindex
+    // bridge must not enter an indexable page's hreflang cluster.
     const itSlug = getCantonUrlSlugLocal(slugFile, cantonCode, 'it');
     const hreflangPaths: HreflangPaths | null = itSlug
       ? (() => {
@@ -706,6 +708,46 @@ export async function emitChCantonSnapshotPages(
           return paths;
         })()
       : null;
+
+    const renderInputsByLocale = new Map<Locale, RenderInputs>();
+    const fullPageLocales: Locale[] = [];
+    if (hreflangPaths) {
+      for (const locale of LOCALES) {
+        const cantonSlug = getCantonUrlSlugLocal(slugFile, cantonCode, locale);
+        const cantonJobs = jobsByLocale.get(locale)?.get(cantonCode) ?? [];
+        if (!cantonSlug || cantonJobs.length < minJobs) continue;
+        const canonicalPath = buildCantonSnapshotPath(locale, cantonSlug);
+        const stats = aggregateCanton(
+          cantonJobs,
+          cantonCode,
+          citiesByCanton,
+          cityIndexByLocale.get(locale) ?? new Map<string, JobLike[]>(),
+          locale,
+        );
+        const renderInputs: RenderInputs = {
+          locale,
+          cantonCode,
+          cantonName: getCantonDisplayName(cantonCode, locale),
+          cantonSlug,
+          canonicalPath,
+          totalJobs: stats.totalJobs,
+          topCities: stats.topCities,
+          topSectors: stats.topSectors,
+          hiringHubHref: buildCanonicalJobBoardHref(locale, cantonCode),
+          hreflangPaths,
+          hreflangLocales: LOCALES,
+          distDir: opts.distDir,
+        };
+        renderInputsByLocale.set(locale, renderInputs);
+
+        // Hreflang membership follows the page's actual static-indexability
+        // contract: enough owner-filtered jobs and enough rendered body text.
+        if (cantonJobs.length >= MIN_JOBS_FOR_CANTON_PAGE
+          && countHtmlBodyWords(renderSnapshotPage(renderInputs)) >= MIN_INDEXABLE_WORDS) {
+          fullPageLocales.push(locale);
+        }
+      }
+    }
 
     for (const locale of LOCALES) {
       const cantonSlug = getCantonUrlSlugLocal(slugFile, cantonCode, locale);
@@ -721,32 +763,17 @@ export async function emitChCantonSnapshotPages(
         continue;
       }
       result.cantonsEmitted.push({ code: cantonCode, locale, jobsCount: cantonJobs.length });
-
-      const stats = aggregateCanton(
-        cantonJobs,
-        cantonCode,
-        citiesByCanton,
-        cityIndexByLocale.get(locale) ?? new Map<string, JobLike[]>(),
-        locale,
-      );
+      const preparedInputs = renderInputsByLocale.get(locale);
+      if (!preparedInputs) {
+        throw new Error(`Missing render inputs for ${cantonCode}/${locale} snapshot page.`);
+      }
 
       // The static snapshot root intentionally keeps its published prefix
       // (DE `jobs-im-*`), but this outbound T5 CTA must use the canonical
       // route builder (`jobs-in-*`, per-canton `dePrefix`, and group mapping).
-      const hiringHubHref = buildCanonicalJobBoardHref(locale, cantonCode);
-
       const html = renderSnapshotPage({
-        locale,
-        cantonCode,
-        cantonName,
-        cantonSlug,
-        canonicalPath,
-        totalJobs: stats.totalJobs,
-        topCities: stats.topCities,
-        topSectors: stats.topSectors,
-        hiringHubHref,
-        hreflangPaths,
-        distDir: opts.distDir,
+        ...preparedInputs,
+        hreflangLocales: fullPageLocales,
       });
 
       const words = countHtmlBodyWords(html);

@@ -6,6 +6,11 @@ import {
   selectLiveListingInventoryInSourceOrder,
 } from '../scripts/lib/active-job-liveness.mjs';
 import { crawlerJobActivity } from '../scripts/lib/crawler-job-activity.mjs';
+import {
+  activeJobDetailInventoryExclusionReason,
+  selectActiveJobDetailInventoryWithRouteOwners,
+} from '../build-plugins/shared/activeJobDetailInventory.mjs';
+import { activeJobPathOwnerKey } from '../build-plugins/shared/activeJobPageSelection';
 
 const RETIRED_SOURCE_URL =
   'https://www.air-zermatt.ch/de/service/offene-stellen/rettungssanitaeterin-mit-anteil-flugbetrieb-100-571';
@@ -52,6 +57,36 @@ describe('shared active listing inventory', () => {
       activeSurvivor,
       otherLive,
     ])).toEqual([activeSurvivor, otherLive]);
+  });
+
+  it('excludes legacy boolean-expired rows before stable-ID and route ownership selection', () => {
+    const expiredNewer = {
+      id: 'legacy-expired-shared-id',
+      slug: 'legacy-expired-shared-route',
+      title: 'Expired listing',
+      company: 'Datore attivo',
+      canton: 'ZH',
+      datePosted: daysAgo(0),
+      expired: true,
+    };
+    const liveSurvivor = {
+      id: 'legacy-expired-shared-id',
+      slug: 'legacy-expired-shared-route',
+      title: 'Live listing',
+      company: 'Datore attivo',
+      canton: 'ZH',
+      datePosted: daysAgo(2),
+    };
+    const inventory = selectActiveJobDetailInventoryWithRouteOwners(
+      [expiredNewer, liveSurvivor],
+      () => 'ZH',
+    );
+
+    expect(activeJobDetailInventoryExclusionReason(expiredNewer)).toBe('expired');
+    expect(inventory.jobs.map((job) => job.title)).toEqual(['Live listing']);
+    expect(inventory.routeOwners.get(
+      activeJobPathOwnerKey('ZH', 'de', 'legacy-expired-shared-route'),
+    )?.title).toBe('Live listing');
   });
 
   it('retains identity-ambiguous records until a downstream route owner can resolve them', () => {

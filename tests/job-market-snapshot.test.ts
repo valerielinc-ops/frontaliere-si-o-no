@@ -51,6 +51,7 @@ import {
 } from '../build-plugins/jobMarketSnapshotChCantonPages';
 import { buildCantonSnapshotPath } from '../build-plugins/jobMarketSnapshotChCantonPathsData';
 import { JOB_MARKET_SNAPSHOT_NOINDEX_MARKER } from '../build-plugins/shared/jobMarketSnapshotNoindexMarker.mjs';
+import { createNoopPluginContext } from './utils/noopPluginContext';
 import { htmlAttr, htmlTagWithAttrs, htmlTagWithClass } from './utils/htmlAttr';
 
 function daysAgo(days: number): string {
@@ -226,6 +227,24 @@ describe('active job market snapshot inventory', () => {
     fs.copyFileSync(new URL('../data/canton-url-slugs.json', import.meta.url), path.join(dataDir, 'canton-url-slugs.json'));
     fs.copyFileSync(new URL('../data/canton-municipalities.json', import.meta.url), path.join(dataDir, 'canton-municipalities.json'));
     const sharedGermanSlug = 'route-owner-shared-de';
+    const routeOwnerSurvivor = {
+      id: 'snapshot-route-stable-survivor',
+      slug: 'snapshot-route-stable-survivor',
+      slugByLocale: {
+        it: 'snapshot-route-stable-it',
+        en: 'snapshot-route-stable-en',
+        de: 'snapshot-route-stable-de',
+        fr: 'snapshot-route-stable-fr',
+      },
+      title: 'Annuncio valido proprietario route',
+      company: 'Datore route',
+      canton: 'ZH',
+      location: 'Zürich',
+      addressLocality: 'Zürich',
+      addressRegion: 'BE',
+      category: 'Sanità',
+      datePosted: daysAgo(3),
+    };
     const jobs = [
       {
         id: 'snapshot-route-older', slug: 'snapshot-route-older',
@@ -239,19 +258,43 @@ describe('active job market snapshot inventory', () => {
         title: 'Ruolo attuale', company: 'Datore attuale', canton: 'ZH', location: 'Zürich',
         addressLocality: 'Zürich', category: 'Sanità', datePosted: daysAgo(1),
       },
-      ...Array.from({ length: 3 }, (_, index) => ({
+      routeOwnerSurvivor,
+      ...Array.from({ length: 2 }, (_, index) => ({
         id: `snapshot-route-unique-${index}`,
         slug: `snapshot-route-unique-${index}`,
         title: `Ruolo unico ${index}`,
         company: `Datore unico ${index}`,
-        ...(index === 0 ? {} : { canton: 'ZH' }),
+        canton: 'ZH',
         location: 'Zürich',
         addressLocality: 'Zürich',
-        ...(index === 0 ? { addressRegion: 'BE' } : {}),
         category: 'Sanità',
         datePosted: daysAgo(index + 2),
       })),
     ];
+    const expiredStableIdDuplicate = {
+      ...routeOwnerSurvivor,
+      title: 'Annuncio boolean expired che non deve vincere',
+      datePosted: daysAgo(0),
+      expired: true,
+    };
+    const expiredUniqueRoute = {
+      id: 'snapshot-boolean-expired-unique',
+      slug: 'snapshot-boolean-expired-unique',
+      slugByLocale: {
+        it: 'snapshot-expired-it',
+        en: 'snapshot-expired-en',
+        de: 'snapshot-expired-de',
+        fr: 'snapshot-expired-fr',
+      },
+      title: 'Annuncio boolean expired unico',
+      company: 'Datore expired',
+      canton: 'ZH',
+      location: 'Zürich',
+      addressLocality: 'Zürich',
+      category: 'Sanità',
+      datePosted: daysAgo(0),
+      expired: true,
+    };
     const halfCantonJobs = [
       ...(['AI', 'AI', 'AI', 'AR', 'AR'] as const).map((canton, index) => ({
         id: `snapshot-half-appenzello-${index}`,
@@ -275,7 +318,11 @@ describe('active job market snapshot inventory', () => {
 
     clearChCantonPagesCache();
     try {
-      const result = await emitChCantonSnapshotPages({ rootDir, distDir, jobs: [...jobs, ...halfCantonJobs] });
+      const result = await emitChCantonSnapshotPages({
+        rootDir,
+        distDir,
+        jobs: [...jobs, expiredStableIdDuplicate, expiredUniqueRoute, ...halfCantonJobs],
+      });
       expect(result.cantonsEmitted).toContainEqual({ code: 'ZH', locale: 'it', jobsCount: 5 });
       expect(result.cantonsSkipped).toContainEqual({ code: 'ZH', locale: 'de', jobsCount: 4 });
       expect(result.cantonsEmitted).toContainEqual({ code: 'APPENZELLO', locale: 'it', jobsCount: 5 });
@@ -290,6 +337,9 @@ describe('active job market snapshot inventory', () => {
       const appenzelloHtml = fs.readFileSync(path.join(distDir, appenzelloPath.slice(1), 'index.html'), 'utf-8');
       const basileaHtml = fs.readFileSync(path.join(distDir, basileaPath.slice(1), 'index.html'), 'utf-8');
       expect(itHtml).toContain('5 offerte attive');
+      expect(itHtml).toContain('Annuncio valido proprietario route');
+      expect(itHtml).not.toContain('Annuncio boolean expired che non deve vincere');
+      expect(itHtml).not.toContain('hreflang="de"');
       expect(itHtml).toMatch(/<meta[^>]*name=robots[^>]*content=(?:"|')?index,\s*follow/i);
       expect(deHtml).toContain('noindex,follow');
       expect(appenzelloHtml).toContain('5 offerte attive');
@@ -330,7 +380,7 @@ describe('active job market snapshot inventory', () => {
     try {
       const plugin = jobMarketSnapshotPlugin(rootDir);
       if (typeof plugin.closeBundle !== 'function') throw new Error('Expected closeBundle handler.');
-      await plugin.closeBundle();
+      await plugin.closeBundle.call(createNoopPluginContext());
 
       const itPath = buildCantonSnapshotPath('it', 'zurigo');
       const itHtml = fs.readFileSync(path.join(distDir, itPath.slice(1), 'index.html'), 'utf-8');

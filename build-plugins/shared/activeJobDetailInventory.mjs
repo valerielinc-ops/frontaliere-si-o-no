@@ -9,8 +9,9 @@ import { isListingInventoryRecord } from './listingInventoryRules.mjs';
 /**
  * Structural input gate shared with the active detail producer.
  *
- * The active corpus uses `expiredAt` as its lifecycle marker; crawler miss
- * grace remains in the active dataset until the assembler retires it. Explicit
+ * The active corpus uses `expiredAt` as its lifecycle marker and preserves
+ * the legacy boolean `expired` exclusion used by older snapshot producers;
+ * crawler miss grace remains active until the assembler retires it. Explicit
  * withdrawn sources, fixtures, and records outside the visible job-board
  * inventory cannot contribute to a published active detail or employer count.
  * @param {unknown} job
@@ -20,6 +21,7 @@ export function activeJobDetailInventoryExclusionReason(job) {
   if (!job || typeof job !== 'object' || Array.isArray(job)) return 'invalid';
   const livenessReason = activeJobLivenessExclusionReason(job);
   if (livenessReason !== null) return livenessReason;
+  if (job.expired === true) return 'expired';
   if (isFixtureJob(job)) return 'fixture';
   if (!isListingInventoryRecord(job)) return 'not-listing';
   return null;
