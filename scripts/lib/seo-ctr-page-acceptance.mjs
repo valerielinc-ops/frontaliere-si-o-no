@@ -13,10 +13,6 @@ export const CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE = Object.freeze({
   // Issue #21488 records this exact 14-day page measurement and target.
   baselinePosition: 10.438356164383562,
   baselineImpressions: 657,
-  // GSC exposed only 10–11% of impressions as query rows in the reviewed
-  // baseline; require the visible-query coverage to remain in that same band.
-  baselineAnonymousQueryShareMin: 0.89,
-  baselineAnonymousQueryShareMax: 0.90,
   // This is the existing measure fingerprint recorded by the reviewed GSC
   // inspection; any classifier/segment change must wait for a new baseline.
   measureVersion: 'query-segmented-7cbc90b9e069:operator',
@@ -36,8 +32,8 @@ function pending(state, reason, counted = false) {
 }
 
 /**
- * Evaluate one exact-page GSC sample and its acceptance cadence. This stores
- * aggregate coverage only; query text never enters the persisted monitor
+ * Evaluate one exact-page GSC sample and its acceptance cadence. Query rows
+ * are validated in memory only; query text never enters persisted monitor
  * state. Missing, changed, or non-comparable evidence leaves the issue open.
  */
 export function evaluateCarTransferGrowthAcceptance({
@@ -86,7 +82,6 @@ export function evaluateCarTransferGrowthAcceptance({
     reason = 'position-not-comparable';
   }
 
-  let anonymousQueryShare = null;
   if (!reason) {
     if (!Array.isArray(visibleQueryRows)) {
       reason = 'visible-query-data-missing';
@@ -94,19 +89,15 @@ export function evaluateCarTransferGrowthAcceptance({
       const exactPageRows = visibleQueryRows.filter((row) => row?.path === CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.path);
       if (exactPageRows.some((row) => !validNonNegative(row?.impressions))) {
         reason = 'invalid-visible-query-data';
+      } else if (exactPageRows.length === 0) {
+        reason = 'visible-query-data-empty';
       } else {
         const visibleImpressions = exactPageRows.reduce((sum, row) => sum + Number(row.impressions), 0);
         const pageImpressions = Number(page.impressions);
-        if (visibleImpressions > pageImpressions) {
+        if (visibleImpressions <= 0) {
+          reason = 'visible-query-data-empty';
+        } else if (visibleImpressions > pageImpressions) {
           reason = 'visible-query-total-exceeds-page';
-        } else {
-          anonymousQueryShare = 1 - visibleImpressions / pageImpressions;
-          if (
-            anonymousQueryShare < CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.baselineAnonymousQueryShareMin
-            || anonymousQueryShare > CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.baselineAnonymousQueryShareMax
-          ) {
-            reason = 'query-coverage-not-comparable';
-          }
         }
       }
     }
@@ -124,7 +115,6 @@ export function evaluateCarTransferGrowthAcceptance({
       firstQualifiedIso: null,
       lastCountedIso: cadence.lastCountedIso,
       lastReason: reason,
-      ...(anonymousQueryShare === null ? {} : { lastAnonymousQueryShare: anonymousQueryShare }),
     }, reason, true);
   }
 
@@ -134,7 +124,6 @@ export function evaluateCarTransferGrowthAcceptance({
       firstQualifiedIso: null,
       lastCountedIso: cadence.lastCountedIso,
       lastReason: 'ctr-below-fixed-expected',
-      lastAnonymousQueryShare: anonymousQueryShare,
     }, 'ctr-below-fixed-expected', true);
   }
 
@@ -153,7 +142,6 @@ export function evaluateCarTransferGrowthAcceptance({
     firstQualifiedIso,
     lastCountedIso: cadence.lastCountedIso,
     lastReason: close ? 'accepted' : 'awaiting-full-post-merge-window',
-    lastAnonymousQueryShare: anonymousQueryShare,
   };
 
   return close

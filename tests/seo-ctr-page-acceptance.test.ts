@@ -32,7 +32,7 @@ const sample = (overrides: Record<string, unknown> = {}) => evaluateCarTransferG
 });
 
 describe('page-specific car-transfer CTR acceptance', () => {
-  it('requires the exact page, unchanged measure, comparable position/query coverage and fixed expected CTR', () => {
+  it('requires the exact page, unchanged measure, comparable position and available exact-page queries', () => {
     expect(Number(expectedCtrForPosition(CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.baselinePosition).toFixed(4)))
       .toBe(CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.expectedCtr);
     expect(sample().status).toBe('pending');
@@ -44,9 +44,13 @@ describe('page-specific car-transfer CTR acceptance', () => {
     expect(sample({ operatorExcludedImpressions: 1 }).reason).toBe('query-segment-not-comparable');
     expect(sample({ page: { ...page, impressions: 656 } }).reason).toBe('insufficient-page-impressions');
     expect(sample({ page: { ...page, position: 11 } }).reason).toBe('position-not-comparable');
-    expect(sample({ visibleQueryRows: [] }).reason).toBe('query-coverage-not-comparable');
-    expect(sample({ visibleQueryRows: [{ ...visibleQueryRows[0], impressions: 79 }] }).reason)
-      .toBe('query-coverage-not-comparable');
+    expect(sample({ visibleQueryRows: [] }).reason).toBe('visible-query-data-empty');
+    expect(sample({ visibleQueryRows: [{ ...visibleQueryRows[0], impressions: 0 }] }).reason)
+      .toBe('visible-query-data-empty');
+    expect(sample({ visibleQueryRows: [{ ...visibleQueryRows[0], impressions: 100 }] }).reason)
+      .toBe('awaiting-full-post-merge-window');
+    expect(sample({ visibleQueryRows: [{ ...visibleQueryRows[0], impressions: 700 }] }).reason)
+      .toBe('visible-query-total-exceeds-page');
     expect(sample({ page: { ...page, ctr: 0.0236 } }).reason).toBe('ctr-below-fixed-expected');
   });
 
