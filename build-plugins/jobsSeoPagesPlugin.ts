@@ -225,6 +225,7 @@ import {
  activeJobSitemapAlternates,
  isNewJobLocaleSitemapEligible,
  pendingTranslationSourceLocale,
+ type PendingJobSitemapContentDiagnostic,
  NO_ITALIAN_JOB_SITEMAP_CHANGEFREQ,
 } from './shared/activeJobSitemapEligibility';
 import {
@@ -4436,6 +4437,16 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const jobSitemapLocOwner = new Map<string, unknown>();
  const pendingNewJobLocOwner = new Map<string, unknown>();
  const activeJobSitemapLocOwnerIds = new Map<string, string>();
+ const newPendingContentCounts = (): Record<PendingJobSitemapContentDiagnostic, number> => ({
+  titleWouldExclude: 0,
+  sourceDescription: 0,
+  otherDescription: 0,
+  shortDescription: 0,
+ });
+ const pendingContentDiagnostics = {
+  it: newPendingContentCounts(), en: newPendingContentCounts(),
+  de: newPendingContentCounts(), fr: newPendingContentCounts(),
+ };
  const claimedActiveJobPaths = new Set<string>();
  for (const job of validJobs) {
   const jobCanton = sharedResolveJobCanton(job as { canton?: string; location?: string });
@@ -4462,6 +4473,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
     canonicalUrl: localeUrl,
     effectiveCanonicalUrl: effectiveLocaleUrl,
     ...indexabilitySignals,
+    recordPendingContentDiagnostic(reason) {
+     const counts = pendingContentDiagnostics[locale];
+     counts[reason]++;
+    },
    })) continue;
    // The sitemap lists every locale (the IT build writes it for all four;
    // the EN/DE/FR pages live on their own locale shard). Internal links stay
@@ -12895,7 +12910,7 @@ ${staticAnalyticsHtml}
    newJobsCoverage.record({ listed: false, reason: 'thinDescription' });
   }
  }
- console.log(`[jobs-sitemap-pending] ${Object.entries(pendingCoverage).map(([key, count]) => `${key}=${count}`).join(' ')}`);
+ console.log(`[jobs-sitemap-pending] ${Object.entries(pendingCoverage).map(([key, count]) => `${key}=${count}`).join(' ')} contentByLocale=${JSON.stringify(pendingContentDiagnostics)}`);
  console.log(formatNewJobsCoverageLog(newJobsCoverage.summary(), NEW_JOBS_WINDOW_HOURS));
  const newJobsSitemapPath = np.join(distDir, NEW_JOBS_SITEMAP_FILE);
  if (newJobsSitemapXml) fs.writeFileSync(newJobsSitemapPath, newJobsSitemapXml, 'utf-8');
