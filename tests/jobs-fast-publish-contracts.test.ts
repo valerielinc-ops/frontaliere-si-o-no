@@ -11,6 +11,8 @@ import {
   selectBatch,
   validateFullBuildActiveJobAlternates,
 } from "../scripts/publish-jobs-fast.mjs";
+import { discoverFastPublishJobs } from "../scripts/lib/jobs-fast-publish-state.mjs";
+import { dedupeListingInventoryById } from "../scripts/lib/listing-inventory-identity.mjs";
 import { filterFastLaneHubInventory } from "../build-plugins/shared/fastLaneHubInventory";
 import {
   ACTIVE_JOB_PAGE_LOCALES,
@@ -21,6 +23,22 @@ import { buildCanonicalJobDetailPath } from "../build-plugins/shared/jobDetailPa
 import { buildActiveJobBridgePathPlan } from "../build-plugins/shared/jobCanonBridgePaths";
 
 describe("jobs fast-publish HTML asset contract", () => {
+  it("deduplicates an eligible repeated stable ID before the fast-publish state guard", async () => {
+    const rows = [
+      { id: "fast-duplicate", slug: "first-route", title: "Role", company: "Company" },
+      { id: "fast-duplicate", slug: "second-route", title: "Role", company: "Company" },
+    ];
+    const db = {
+      collection: () => ({
+        doc: () => ({ get: async () => ({ exists: false }) }),
+      }),
+    } as any;
+
+    await expect(discoverFastPublishJobs(rows, { db, now: Date.now() }))
+      .rejects.toThrow(/duplicate stable job ID in active corpus/);
+    expect(dedupeListingInventoryById(rows)).toEqual([rows[0]]);
+  });
+
   it("matches full-build canonical routes and emits no previous-slug or cross-locale bridges", () => {
     const jobs = [{
       id: "fast-parity-active",

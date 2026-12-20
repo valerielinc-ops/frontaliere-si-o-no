@@ -174,6 +174,7 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
  // the source array itself is never retained alongside this build state.
  const jobs: JobEntry[] = [];
  let dropped = 0;
+ const seenActiveJobIds = new Set<string>();
  for (const value of iterateJsonArrayFile(dataJobsPath)) {
    if (!value || typeof value !== 'object') {
      dropped += 1;
@@ -184,8 +185,14 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
      dropped += 1;
      continue;
    }
+   const normalized = normalizeListingIdentity(job);
+   if (!normalized.id || seenActiveJobIds.has(normalized.id)) {
+     dropped += 1;
+     continue;
+   }
+   seenActiveJobIds.add(normalized.id);
    applyATSFormSnapshot(job as Record<string, unknown>, atsFormSnapshots);
-   jobs.push(normalizeListingIdentity(job));
+   jobs.push(normalized);
  }
  // Keep only the stable sort fields job-canon needs; they stay out of the
  // public slug map and cross the staged-build process boundary in a private file.
@@ -196,7 +203,7 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
   fs.writeFileSync(orderingHandoffPath, serializeJobCanonOrderingFields(), 'utf-8');
  }
  if (dropped > 0) {
- console.log(`[locale-jobs-split] Filtered ${dropped} retired, expired, fixture or ineligible listing job(s) before locale split`);
+ console.log(`[locale-jobs-split] Filtered ${dropped} retired, expired, fixture, ineligible or duplicate listing job(s) before locale split`);
  }
 
  const dataDir = path.resolve(outDir, 'data');

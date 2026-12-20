@@ -59,9 +59,10 @@ describe('TI sector zero classification', () => {
   it('lets a stale expired listing suppress a zero-sector gap until the active inventory filter is applied', () => {
     const archivedSecurityJob = {
       id: 'security-archived',
-      title: 'Guardia di sicurezza',
-      description: 'Ricerca di una guardia di sicurezza per attività di sorveglianza e controllo. '.repeat(8),
+      title: 'Guardia giurata',
+      description: 'Ricerca di una guardia giurata per attività di sorveglianza e controllo. '.repeat(8),
       canton: 'TI',
+      sector: 'Sicurezza',
       expiredAt: 'archived',
     };
 

@@ -49,11 +49,19 @@ describe('published active job ID index', () => {
     process.env.BUILD_JOB_CANON_ORDERING_HANDOFF_PATH = handoffPath;
     (localeJobsSplitPlugin(root).closeBundle as () => void)();
     const index = JSON.parse(fs.readFileSync(path.join(root, 'dist/data/jobs-active-ids.json'), 'utf8'));
+    const italianIndex = JSON.parse(fs.readFileSync(path.join(root, 'dist/data/jobs-it-index.json'), 'utf8'));
+    const firstPage = JSON.parse(fs.readFileSync(path.join(root, 'dist/data/jobs-it-index-first.json'), 'utf8'));
+    const cantonManifest = JSON.parse(fs.readFileSync(path.join(root, 'dist/data/jobs-by-canton/manifest.json'), 'utf8'));
+    const ticinoShard = JSON.parse(fs.readFileSync(path.join(root, 'dist/data/jobs-by-canton/TI-it.json'), 'utf8'));
 
     expect(index.schemaVersion).toBe(1);
     expect(Number.isFinite(Date.parse(index.generatedAt))).toBe(true);
     expect(index.total).toBe(3);
     expect(index.ids).toEqual(['active-job-1', 'grace-job-1', 'slug-only-job']);
+    expect(italianIndex).toHaveLength(3);
+    expect(firstPage).toHaveLength(3);
+    expect(cantonManifest.total).toBe(3);
+    expect(ticinoShard.filter((job: { id: string }) => job.id === 'active-job-1')).toHaveLength(1);
     expect(new Set(index.ids).size).toBe(index.ids.length);
     expect(fs.existsSync(path.join(root, 'dist/data/job-detail/expired-job-1.json'))).toBe(false);
     expect(fs.existsSync(path.join(root, 'dist/data/job-detail/retired-job-1.json'))).toBe(false);

@@ -88,7 +88,9 @@ describe('OR-fill relevance floor — buildClusterContext derivation', () => {
     const liveOnly = buildClusterContext(makeCandidate('infermiere'), new TokenIndex(activeRows), activeRows);
 
     expect(staleIncluded?.matchingJobs).toHaveLength(3);
-    expect(liveOnly).toBeNull();
+    expect(liveOnly?.matchingJobs).toHaveLength(2);
+    expect(isClusterBelowFloor(staleIncluded!, undefined)).toBe(false);
+    expect(isClusterBelowFloor(liveOnly!, undefined)).toBe(true);
   });
 
   it('multi-content-token keyword suppresses off-topic single-token listings', () => {

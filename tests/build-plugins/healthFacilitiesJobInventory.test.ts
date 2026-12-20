@@ -92,7 +92,11 @@ describe('health-facility visible inventory', () => {
     };
     fs.writeFileSync(path.join(root, 'data', 'jobs.json'), JSON.stringify([
       { ...live, expiredAt: 'archived' },
-      { ...live, id: 'usz-retired', sourceUrl: 'https://www.air-zermatt.ch/en/service/vacancies/paramedic-with-some-airport-duty-100-571' },
+      {
+        ...live,
+        id: 'usz-retired',
+        sourceIdentity: 'url:https://www.air-zermatt.ch/en/service/vacancies/paramedic-with-some-airport-duty-100-571',
+      },
       live,
       { ...live, title: 'Duplicate live record' },
     ]));
