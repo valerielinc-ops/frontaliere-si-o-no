@@ -253,8 +253,7 @@
       "streetAddress": "Glattbrugg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:27:19.532Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "csl-behring-476cff5d77a4",
@@ -922,8 +921,7 @@
       "validThrough": "2027-01-17T23:05:02.665Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:27:20.823Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:27:20.823Z"
     },
     {
       "id": "csl-behring-b134fc8905b7",
@@ -1009,8 +1007,7 @@
       "validThrough": "2027-01-17T23:04:56.130Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:27:20.823Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:27:20.823Z"
     }
   ]
 }
