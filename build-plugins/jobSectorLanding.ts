@@ -22,7 +22,7 @@ import { clampSiteSuffix, formatSeoH1, formatSeoTitle } from './shared/seoConten
 import { firstParsableMs } from './shared/firstParsableDate';
 import { assertLocaleTablesComplete, findMissingLocaleTableEntries } from './shared/localeTableCompleteness';
 import { SECTION_LEGACY_TI } from './shared/cantonSection';
-import { ARCHITECT_TECH_QUALIFIER_SRC } from './shared/architectTechQualifier';
+import { ARCHITECT_TECH_QUALIFIER_RE, ARCHITECT_TECH_QUALIFIER_SRC } from './shared/architectTechQualifier';
 import {
   FRENCH_WAIT_STAFF,
   SERVICE_STAFF_TITLE,
@@ -360,7 +360,7 @@ const SEC_SEP = '[\\s\\-–—/_.]{1,3}';
 /**
  * Come `SEC_SEP`, ma NON attraversa il confine fra due campi.
  *
- * `jobMatchesSectorCanonical` concatena title + category + tags con `' \n '`
+ * `jobMatchesSectorCanonical` concatena title + tags con `' \n '`
  * — tre caratteri whitespace, che `SEC_SEP` matcha per intero. Dentro un
  * LOOKAROUND questo e' un difetto: il veto vede l'ultima parola del campo
  * precedente (o la prima del successivo) come se fosse attaccata al
@@ -415,7 +415,7 @@ const INTRA_FIELD_SEP = '(?:[^\\S\\n]|[-–—/_.]){1,3}';
  * (che matcha per intero il joiner ` \n ` di `jobMatchesSectorCanonical`) e il
  * veto su `INTRA_FIELD_SEP` (che il joiner non lo attraversa), un qualificatore
  * a fine campo e `Security Guard/Officer` nel campo dopo — `{title: 'Junior
- * IT', category: 'Security Officer'}` — matchavano il lessico cyber senza far
+ * IT', tags: ['Security Officer']}` — matchavano il lessico cyber senza far
  * scattare il veto fisico: ancora il doppio-landing di #7553. I due lati
  * coincidono su `INTRA_FIELD_SEP` LI', cioe' sulla forma `security
  * (guard|officer)` che il veto presidia; il positivo tiene un secondo ramo
@@ -495,12 +495,12 @@ export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
     // Due rami, non uno. Il primo e' intra-campo (`INTRA_FIELD_SEP`, la stessa
     // costante del veto di `sicurezza`): li' il veto scatta, quindi il positivo
     // deve fermarsi allo stesso confine, altrimenti `{title: 'Junior IT',
-    // category: 'Security Officer'}` scavalcherebbe il joiner ` \n ` di
+    // tags: ['Security Officer']}` scavalcherebbe il joiner ` \n ` di
     // `jobMatchesSectorCanonical` col positivo mentre il veto no — di nuovo
     // ENTRAMBE le landing (#7553).
     // Il secondo ramo riattraversa il campo (`SEC_SEP`), perche' togliere il
     // salto a TUTTO il cross-field cyber e' piu' largo della collisione da
-    // chiudere: `{title: 'IT', category: 'Security Manager'}` non e' un
+    // chiudere: `{title: 'IT', tags: ['Security Manager']}` non e' un
     // guardiano fisico (`sicurezza` vuole `guard|officer`), quindi senza questo
     // ramo cadrebbe su ZERO landing invece che su una. Il negative lookahead
     // esclude la SOLA forma che il veto di `sicurezza` presidia, cosi' il
@@ -537,7 +537,7 @@ export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
   // still catch the rest.
   industria: /\bindustri|\bproduzion|\bfertigung|\bmanufactur|\bproduction[ -](?:worker|operator)|\bproduktionsmitarbeiter|\boperai[oae]?[ -](?:di[ -])?(?:produzion|fabbrica|industri|metalmeccanic|montaggio|assemblaggio)|\bproduktion\b/i,
   orologeria: /\borolog|\buhren\b|\buhrmacher|\bwatchmak|\bhorloger|\bhorlogerie|\bwatch[ -]industry/i,
-  farmaceutica: /\bfarmaceutic|\bpharma\b|\bpharmaceutical|\bpharmazeutisch|\bpharmaceutique|\bbiotech|\bgmp\b|\bqualit[aà][ -]farmac/i,
+  farmaceutica: /\bfarmaceutic|\bpharma\b(?![\s-]*assist)|\bpharmaceutical|\bpharmazeutisch|\bpharmaceutique|\bbiotech|\bgmp\b|\bqualit[aà][ -]farmac/i,
   chimica: /\bchimic|\bchemie\b|\bchemical\b|\bchimie\b|\bchemiker|\bchemist\b|\blaborant|\bchemielaborant/i,
   food: /\bfood\b|\balimentar|\blebensmittel|\bagroaliment|\bagro[ -]food|\bproduzione[ -]alimentar|\bindustria[ -]alimentar/i,
   cuochi: CULINARY_ROLE_TITLE,
@@ -597,31 +597,12 @@ export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
   ),
   scuola: /\bscuola\b|\bscolastic|\binsegnant|\bdocente\b|\blehrer|\bteacher\b|\benseignant|\bma[iî]tre[ -]d|\bprofessore\b|\bschule\b|\bkindergarten\b|\bdoposcuola/i,
   designer: /\bdesigner\b|\bgrafico\b|\bgraphic[ -]design|\bgrafik|\bux[ -]|\bui[ -]design|\bgraphiste|\bweb[ -]design|\bproduct[ -]design|\bgestalter/i,
-  // `architect`/`Architekt`/`architetto` nominano anche il progettista di
-  // sistemi informatici: sul dataset riassemblato 136 dei 168 titoli catturati
-  // portano un qualificatore tecnico, e finivano tutti sulla landing
-  // dell'architetto edile (intento di ricerca sbagliato, e `SECTOR_HUB_KEYS`
-  // sceglie l'hub sullo stesso lessico). Il veto e' ADIACENTE, non sull'intera
-  // stringa: qui il pattern gira su title+category+tags concatenati, e un veto
-  // globale scarterebbe un architetto edile per la parola `test` in un tag.
-  // Il separatore e' `INTRA_FIELD_SEP`, cosi' `ICT-Architekt`, `IT/OT
-  // Architect` e `Software  Architect` col doppio spazio sono lo stesso caso,
-  // mentre il veto non puo' scavalcare il joiner ` \n ` fra due campi (con
-  // `SEC_SEP`, che matcha quei tre whitespace, `Architetto` + tag `test`
-  // usciva dal settore). Il `\w*` nel lookahead consuma la coda del
-  // sostantivo, perche' il
-  // gambo italiano `architet` da solo si ferma prima di `to software`. Il
-  // `\\w*` nel lookbehind copre le flessioni del qualificatore che il
-  // lessico condiviso enumera al singolare (`Networking`, `Integrationen`).
+  // The qualifier can be several words away from the role in the same title.
   architetti: new RegExp(
-    `(?<!${ARCHITECT_TECH_QUALIFIER_SRC}\\w*${INTRA_FIELD_SEP})`
-    + '\\b(?:architet|architect\\b|architekt|architecte\\b)'
-    + `(?!\\w*${INTRA_FIELD_SEP}${ARCHITECT_TECH_QUALIFIER_SRC})`
-    // The Italian civil-engineering drafter is the same building-design role
-    // already covered by the German `Bauzeichner` and French `Dessinateur en
-    // génie civil` aliases. Keep generic/electrical technical drafters out.
-    + '|\\bbauzeichner|\\bdisegnatore[ -]edil'
-    + '|\\bdisegnatore[ -]di[ -]ingegneria[ -]civile|\\bdessinateur',
+    `^(?![\\s\\S]*${ARCHITECT_TECH_QUALIFIER_SRC})[\\s\\S]*`
+    + '\\b(?:architett[oaie]\\b|architect(?:e|s)?\\b|architekt(?!ur)\\w*|bauzeichner\\w*'
+    + '|disegnatore[ -]edil\\w*|disegnatore[ -]di[ -]ingegneria[ -]civile'
+    + '|dessinateur\\w* en (?:architecture|g[ée]nie civil))',
     'i',
   ),
   agricoltura: /\bagricol|\blandwirt|\bagriculture\b|\bagriculteur|\bcontadin|\bgartenbau|\bgiardinier|\bgärtner|\bvivaist|\bviticol/i,
@@ -638,8 +619,7 @@ export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
   tecnici: /\btecnico\b|\btecnici\b|\btechniker\b|\btechnician\b|\btechnicien\b|\bservice[ -]technician|\bfachtechnik/i,
 };
 
-// Apply the additional occupation vocabulary to titles. Category and tags
-// still use the existing sector matchers.
+// Apply the additional occupation vocabulary to titles only.
 const SECTOR_TITLE_ADDITIONS: Partial<Record<SectorHubKey, RegExp>> = {
   'camerieri': SERVICE_STAFF_TITLE,
   'contabili': ACCOUNTING_TITLE_ADDITIONS,
@@ -683,7 +663,7 @@ export function isSectorHubJobActive(job: SectorCountableJob, locale: JobBoardLo
  * Sectors where the keyword can legitimately appear *only* in the body
  * description (e.g. named elderly-care residenze like "OSCAM", "RIS Lugano"
  * which are mentioned in prose but never in titles). All other sectors are
- * title/category/tags-only — descriptions are too noisy and produce false
+ * title/tags-only — descriptions are too noisy and produce false
  * positives (a hotel concierge desc mentioning "chauffeur service" used to
  * match `autisti`; a generic admin desc mentioning "Fahrer" once also did).
  */
@@ -789,8 +769,17 @@ const EMPLOYER_SECTOR_HUBS = new Map<string, SectorHubKey>([
  */
 const ENERGY_SECTOR_METADATA_RE = /^\s*(?:energia|energy|energie|énergie)\b/i;
 
+// Exact role or industry labels. Broad labels such as engineering, HR and
+// marketing also describe departments and recruiters in the source feeds.
+const CATEGORY_SECTOR_HUBS = new Map<string, SectorHubKey>([
+  ['educatori sociali', 'educatori'],
+  ['industria alimentare', 'food'],
+  ['media / giornalismo', 'media'],
+  ['autisti / chauffeur', 'autisti'],
+]);
+
 /**
- * Locale-independent sector signal: canonical title/category/tags, plus the
+ * Locale-independent sector signal: canonical title/tags, plus the
  * source-backed employer sector (+, for
  * description-scoped sectors, description/company/location/addressLocality).
  * Never touches titleByLocale/descriptionByLocale, so a hit here is true for
@@ -802,17 +791,17 @@ const ENERGY_SECTOR_METADATA_RE = /^\s*(?:energia|energy|energie|énergie)\b/i;
  */
 function jobMatchesSectorCanonical(job: SectorCountableJob, sector: SectorHubKey): boolean {
   const pattern = SECTOR_MATCHERS[sector];
-  // A category or tag can describe the whole establishment, including its service staff.
-  if (sector === 'cuochi') return pattern.test(job.title ?? '');
+  // A tag may describe the establishment or the tools used, rather than the role.
+  if (sector === 'cuochi' || sector === 'architetti') return pattern.test(job.title ?? '');
   const titleAddition = SECTOR_TITLE_ADDITIONS[sector];
   if (titleAddition?.test(job.title ?? '')) return true;
   const canonicalSignalParts: string[] = [];
   if (job.title) canonicalSignalParts.push(String(job.title));
-  if (job.category) canonicalSignalParts.push(String(job.category));
   if (job.tags) {
     canonicalSignalParts.push(Array.isArray(job.tags) ? job.tags.join(' ') : String(job.tags));
   }
   if (pattern.test(canonicalSignalParts.join(' \n '))) return true;
+  if (typeof job.category === 'string' && CATEGORY_SECTOR_HUBS.get(job.category.trim().toLowerCase()) === sector) return true;
 
   if (typeof job.sector === 'string') {
     if (EMPLOYER_SECTOR_HUBS.get(job.sector.trim().toLowerCase()) === sector) return true;
@@ -838,7 +827,8 @@ function jobMatchesSectorCanonical(job: SectorCountableJob, sector: SectorHubKey
 /**
  * True when a job's text metadata matches the sector keyword pattern.
  *
- * For every sector the title (+ titleByLocale) / category / tags are scanned.
+ * The job title is the primary signal. Exact category labels and tags
+ * supplement the title where the sector allows them.
  * Industry hubs also accept explicit `sector` metadata label. The body
  * description is scanned only for sectors flagged in `SECTOR_DESCRIPTION_SCOPE`
  * — those need named-entity matching.
@@ -869,8 +859,10 @@ function jobMatchesSectorLocaleSignal(
   sector: SectorHubKey,
   locale?: JobBoardLocale,
 ): boolean {
-  // As on the profession landing, a machine translation cannot establish the occupation.
+  // A translation cannot override a contradictory source title.
   if (sector === 'cuochi') return false;
+  if ((sector === 'architetti' || sector === 'farmaceutica')
+    && CONTRADICTING_SOURCE_TITLES[sector]?.test(job.title ?? '')) return false;
   const pattern = SECTOR_MATCHERS[sector];
   const titleAddition = SECTOR_TITLE_ADDITIONS[sector];
 
@@ -934,7 +926,8 @@ const STRONG_TRANSLATED_TITLES: Partial<Record<SectorHubKey, RegExp>> = {
 };
 
 const CONTRADICTING_SOURCE_TITLES: Partial<Record<SectorHubKey, RegExp>> = {
-  farmaceutica: /\b(?:pharmacie|apotheke|farmacia|pharmacy)\b/iu,
+  architetti: ARCHITECT_TECH_QUALIFIER_RE,
+  farmaceutica: /\b(?:pharmacie|apotheke|farmacia|pharmacy|pharma[\s-]*assistent\w*)\b/iu,
   idraulici: /\b(?:g[ée]nie civil|civil engineer|bauingenieur|ingegner\w* civile)\b/iu,
 };
 
@@ -954,7 +947,9 @@ export function jobMatchesSectorFallback(
       const title = job.titleByLocale?.[locale];
       if (!title) return false;
       const strong = STRONG_TRANSLATED_TITLES[sector];
-      return strong ? strong.test(title) : SECTOR_MATCHERS[sector].test(title) || !!SECTOR_TITLE_ADDITIONS[sector]?.test(title);
+      return strong
+        ? strong.test(title) && (sector !== 'architetti' || !ARCHITECT_TECH_QUALIFIER_RE.test(title))
+        : SECTOR_MATCHERS[sector].test(title) || !!SECTOR_TITLE_ADDITIONS[sector]?.test(title);
     });
   }
   const pattern = STRONG_DESCRIPTION_TERMS[sector];
