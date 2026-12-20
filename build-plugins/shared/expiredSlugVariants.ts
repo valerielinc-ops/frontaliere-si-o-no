@@ -19,6 +19,7 @@ export type ExpiredJobSlugs = {
   slugByLocale?: Record<string, unknown> | null;
   previousSlugs?: unknown[] | null;
   previousSlugsByLocale?: Record<string, unknown> | null;
+ routeOwners?: Array<{ locale?: string; slug?: unknown }> | null;
 };
 
 export function expiredJobSlugVariants(job: ExpiredJobSlugs): string[] {
@@ -42,6 +43,9 @@ export function expiredJobSlugVariants(job: ExpiredJobSlugs): string[] {
     for (const arr of Object.values(job.previousSlugsByLocale)) {
       if (Array.isArray(arr)) for (const s of arr) push(s);
     }
+  }
+  if (Array.isArray(job?.routeOwners)) {
+    for (const owner of job.routeOwners) push(owner?.slug);
   }
   return variants;
 }

@@ -5,6 +5,7 @@ import {
   buildExpiredEntry,
   localeRouteKeys,
   mergeExpiredRouteEvidence,
+  normalizeExpiredAtEntries,
   transferSlugHistory,
 } from '../scripts/lib/expired-jobs-archive.mjs';
 import { LEGACY_PREV_SLUGS_CAP } from '../scripts/lib/dedicated-crawler-common.mjs';
@@ -202,6 +203,62 @@ describe('expired route evidence', () => {
     expect(historicalRoutes.has(emittedRoutePath('it', 'ZH', 'canonical'))).toBe(true);
     expect(resolveExpiredRouteCanton(survivor, 'en', 'shared-flat-route')).toBe('BE');
     expect(resolveExpiredRouteCanton(historical, 'en', 'shared-flat-route')).toBe('ZH');
+  });
+
+  it('merges two proven canton paths for one posting into one idempotent routeOwners record', () => {
+    const slug = 'role-buchs-shared';
+    const identity = {
+      id: 'same-buchs-posting',
+      url: 'https://example.test/jobs/same-buchs-posting',
+      sourceIdentity: 'url:https://example.test/jobs/same-buchs-posting',
+      title: 'Role in Buchs',
+      location: 'Buchs',
+      slug,
+      slugByLocale: { it: slug },
+    };
+    const survivor: Record<string, any> = { ...identity, canton: 'AG' };
+    const historical: Record<string, any> = { ...identity, canton: 'SG' };
+    const agPath = emittedRoutePath('it', 'AG', slug);
+    const sgPath = emittedRoutePath('it', 'SG', slug);
+
+    expect(mergeExpiredRouteEvidence(survivor, historical)).toBe(true);
+    expect(survivor.canton).toBe('AG');
+    expect(survivor.routeOwners).toEqual([{ locale: 'it', slug, path: sgPath, canton: 'SG' }]);
+    expect(localeRouteKeys(survivor, { expired: true })).toEqual(new Set([agPath, sgPath]));
+    expect(resolveExpiredRouteCanton(survivor, 'it', slug)).toBeUndefined();
+    expect(resolveExpiredRouteCanton(survivor, 'it', slug, agPath)).toBe('AG');
+    expect(resolveExpiredRouteCanton(survivor, 'it', slug, sgPath)).toBe('SG');
+
+    const settled = JSON.stringify({
+      canton: survivor.canton,
+      routeOwners: survivor.routeOwners,
+      routes: [...localeRouteKeys(survivor, { expired: true })].sort(),
+    });
+    expect(mergeExpiredRouteEvidence(survivor, historical)).toBe(false);
+    expect(JSON.stringify({
+      canton: survivor.canton,
+      routeOwners: survivor.routeOwners,
+      routes: [...localeRouteKeys(survivor, { expired: true })].sort(),
+    })).toBe(settled);
+  });
+
+  it('converts a complete legacy scalar owner to the canonical path-keyed list at archive normalization', () => {
+    const legacy = {
+      slug: 'role-lugano',
+      canton: 'ZH',
+      location: 'Zürich',
+      expiredAt: '2026-11-01T00:00:00.000Z',
+      routeOwnerLocale: 'it',
+      routeOwnerSlug: 'role-lugano',
+      routeOwnerPath: '/cerca-lavoro-ticino/role-lugano',
+      routeOwnerCanton: 'TI',
+    };
+    expect(normalizeExpiredAtEntries([legacy])).toBe(1);
+    expect(legacy.routeOwners).toEqual([{
+      locale: 'it', slug: 'role-lugano', path: '/cerca-lavoro-ticino/role-lugano', canton: 'TI',
+    }]);
+    expect(legacy).not.toHaveProperty('routeOwnerPath');
+    expect(localeRouteKeys(legacy, { expired: true }).has('/cerca-lavoro-ticino/role-lugano')).toBe(true);
   });
 
   it('keeps an existing flat route under every locale when new history attributes it', () => {

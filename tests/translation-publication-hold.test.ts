@@ -298,11 +298,10 @@ describe('nessuna pagina scaduta, soft landing o alert per un job trattenuto', (
     const published = agencyJob(2);
     archiveRemovedJobsToSlice([held, published], 'sta', { dir });
     const archived = JSON.parse(fs.readFileSync(path.join(dir, 'sta.json'), 'utf8'));
-    expect(archived).toHaveLength(2);
-    expect(archived.filter((entry: Job) => entry.id === published.id)).toHaveLength(2);
-    expect(archived.some((entry: Job) => entry.routeOwnerPath
-      && entry.routeOwnerCanton === 'TI'
-      && entry.canton === published.canton)).toBe(true);
+    expect(archived).toHaveLength(1);
+    expect(archived.filter((entry: Job) => entry.id === published.id)).toHaveLength(1);
+    expect(archived[0]).not.toHaveProperty('routeOwners');
+    expect(archived[0].canton).toBe(published.canton);
     expect(archived.some((entry: Job) => entry.id === held.id)).toBe(false);
   });
 

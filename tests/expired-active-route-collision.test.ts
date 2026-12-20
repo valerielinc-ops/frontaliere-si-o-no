@@ -119,10 +119,10 @@ describe('repairExpiredRoutesAgainstActive', () => {
       previousSlugsByLocale: {},
       canton: 'ZH',
       location: 'Zürich',
-      routeOwnerLocale: 'it',
-      routeOwnerSlug: COLLIDING_ROUTE,
-      routeOwnerPath: '/cerca-lavoro-ticino/same-title-company-lugano',
-      routeOwnerCanton: 'TI',
+      routeOwners: [{
+        locale: 'it', slug: COLLIDING_ROUTE,
+        path: '/cerca-lavoro-ticino/same-title-company-lugano', canton: 'TI',
+      }],
     };
     const active = {
       id: 'active-ti-owner',
@@ -137,11 +137,15 @@ describe('repairExpiredRoutesAgainstActive', () => {
 
     expect(result.repairedRoutes).toBe(1);
     expect(mirror.canton).toBe('ZH');
-    expect(mirror.routeOwnerCanton).toBe('TI');
-    expect(mirror.routeOwnerSlug).toBe(mirror.slug);
-    expect(mirror.routeOwnerPath).toBe(`/cerca-lavoro-ticino/${mirror.slug}`);
+    expect(mirror.slug).toBe(COLLIDING_ROUTE);
+    expect(mirror.routeOwners).toEqual([{
+      locale: 'it', slug: expect.stringMatching(/^same-title-company-lugano-[0-9a-f]{8}$/),
+      path: expect.stringMatching(/^\/cerca-lavoro-ticino\/same-title-company-lugano-[0-9a-f]{8}$/),
+      canton: 'TI',
+    }]);
+    expect(localeRouteKeys(mirror, { expired: true }).has(routeFor('it', COLLIDING_ROUTE, 'ZH')!)).toBe(true);
     expect(localeRouteKeys(mirror, { expired: true }).has('/cerca-lavoro-ticino/same-title-company-lugano')).toBe(false);
-    expect(localeRouteKeys(mirror, { expired: true }).has(mirror.routeOwnerPath)).toBe(true);
+    expect(localeRouteKeys(mirror, { expired: true }).has(mirror.routeOwners[0].path)).toBe(true);
   });
 
   it('is deterministic and idempotent for the same source identity', () => {

@@ -21,6 +21,7 @@ import os from 'node:os';
 import {
   archiveRemovedJobsToSlice,
   buildExpiredEntry,
+  localeRouteKeys,
   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore — .mjs has no type declarations
 } from '../../scripts/lib/expired-jobs-archive.mjs';
@@ -83,18 +84,17 @@ describe('archiveRemovedJobsToSlice', () => {
     expect(added).toBe(1);
 
     const slice = readSlice(dir, 'upd') as Array<Record<string, unknown>>;
-    expect(slice).toHaveLength(2);
-    const primary = slice.find((entry) => !entry.routeOwnerPath)!;
-    const mirror = slice.find((entry) => entry.routeOwnerPath)!;
+    expect(slice).toHaveLength(1);
+    const [primary] = slice;
     expect(primary.slug).toBe(removedUpdJob.slug);
     expect(primary.slugByLocale).toEqual(removedUpdJob.slugByLocale);
     expect(primary.previousSlugs).toEqual(removedUpdJob.previousSlugs);
     expect(primary.previousSlugsByLocale).toEqual(removedUpdJob.previousSlugsByLocale);
     expect(typeof primary.expiredAt).toBe('string');
-    expect(mirror).toMatchObject({
-      canton: 'BE', routeOwnerLocale: 'it', routeOwnerSlug: removedUpdJob.slug,
-      routeOwnerCanton: 'TI',
-    });
+    const legacyTiMirror = `/cerca-lavoro-ticino/${removedUpdJob.slug}`;
+    expect(primary).toMatchObject({ canton: 'BE' });
+    expect(primary.routeOwners).toEqual([{ locale: 'it', slug: removedUpdJob.slug, path: legacyTiMirror, canton: 'TI' }]);
+    expect(localeRouteKeys(primary, { expired: true }).has(legacyTiMirror)).toBe(true);
   });
 
   it('merges with existing entries instead of overwriting', () => {
@@ -111,10 +111,10 @@ describe('archiveRemovedJobsToSlice', () => {
 
     archiveRemovedJobsToSlice([removedUpdJob], 'upd', { dir });
     const slice = readSlice(dir, 'upd') as Array<Record<string, unknown>>;
-    expect(slice).toHaveLength(3);
+    expect(slice).toHaveLength(2);
     const slugs = slice.map((e) => e.slug).sort();
     expect(slugs).toContain('old-removed-job');
-    expect(slugs.filter((slug) => slug === removedUpdJob.slug)).toHaveLength(2);
+    expect(slugs.filter((slug) => slug === removedUpdJob.slug)).toHaveLength(1);
   });
 
   it('keeps the most-recently-expired entry when a slug is re-archived', () => {

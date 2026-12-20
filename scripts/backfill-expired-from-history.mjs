@@ -66,6 +66,7 @@ import {
 import { ambiguousJobIdentities, createFirstSeenMetadataIndex } from './lib/first-seen-history.mjs';
 import { isHeldFromPublication } from './lib/translation-publication-hold.mjs';
 import {
+  explicitExpiredRouteOwnersFor,
   jobDetailOwnershipPathsFor,
   jobDetailOwnershipRouteClaimsFor,
 } from './lib/published-slug-stability.mjs';
@@ -125,6 +126,12 @@ function parseSlice(blob, context) {
 }
 
 function buildExpiredEntry(job) {
+  const routeOwnerEvidence = explicitExpiredRouteOwnersFor(job);
+  if (routeOwnerEvidence.invalid.length > 0) {
+    const error = new Error('backfill-expired-from-history: malformed route-owner evidence cannot be archived');
+    error.code = 'UNRESOLVED_ROUTE_OWNERSHIP';
+    throw error;
+  }
   const sourceIdentity = job?.sourceIdentity || (job?.url ? buildStableJobIdentity(job) : '');
   const entry = {
     id: job?.id || job?.externalId || job?.jobId || undefined,
@@ -156,6 +163,9 @@ function buildExpiredEntry(job) {
       Object.keys(job.previousSlugCantonByLocale).length > 0
         ? JSON.parse(JSON.stringify(job.previousSlugCantonByLocale))
         : undefined,
+    routeOwners: routeOwnerEvidence.owners.length > 0
+      ? JSON.parse(JSON.stringify(routeOwnerEvidence.owners))
+      : undefined,
     postalCode: job.postalCode || '',
     streetAddress: job.streetAddress || '',
     salaryMin: job.salaryMin || null,
@@ -177,6 +187,7 @@ function buildExpiredEntry(job) {
   if (sourceIdentity) entry.sourceIdentity = sourceIdentity;
   if (job.firstSeenAt) entry.firstSeenAt = job.firstSeenAt;
   if (!entry.sourceIdentityHistory) delete entry.sourceIdentityHistory;
+  if (!entry.routeOwners) delete entry.routeOwners;
   return entry;
 }
 

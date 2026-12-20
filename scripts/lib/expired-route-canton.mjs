@@ -1,3 +1,5 @@
+import { jobDetailOwnershipPathsFor, jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
+
 /**
  * Resolve the canton that owned one archived route.
  *
@@ -6,7 +8,21 @@
  * aliases carry an exact per-locale slug → canton map. The top-level value is
  * the backward-compatible fallback for rows written before that map existed.
  */
-export function resolveExpiredRouteCanton(entry, locale, slug) {
+export function resolveExpiredRouteCanton(entry, locale, slug, path = null) {
+  const normalizePath = (value) => String(value ?? '').trim().replace(/^\/+|\/+$/g, '');
+  const explicitClaims = jobDetailOwnershipRouteClaimsFor(entry, { expired: true })
+    .filter((claim) => claim.routeOwner === true && claim.locale === locale && claim.slug === slug);
+  if (explicitClaims.some((claim) => !claim.resolved || !claim.path || !claim.canton)) return undefined;
+  const matchingExplicit = path == null
+    ? []
+    : explicitClaims.filter((claim) => normalizePath(claim.path) === normalizePath(path));
+  if (matchingExplicit.length > 1) return undefined;
+  if (matchingExplicit.length === 1) return matchingExplicit[0].canton;
+  if (path == null && explicitClaims.length > 0) return undefined;
+  if (path != null) {
+    const standard = jobDetailOwnershipPathsFor(locale, slug, entry, { expired: true });
+    if (!standard?.paths.some((candidate) => normalizePath(candidate) === normalizePath(path))) return undefined;
+  }
   let value = entry?.canton;
   if (entry && Object.hasOwn(entry, 'previousSlugCantonByLocale')
     && entry.previousSlugCantonByLocale !== undefined) {
@@ -44,22 +60,20 @@ export function setExpiredRouteCanton(entry, locale, slug, canton) {
   return true;
 }
 
-export function moveExpiredRouteCanton(entry, locale, fromSlug, toSlug) {
+export function moveExpiredRouteCanton(entry, locale, fromSlug, toSlug, { path = null } = {}) {
   if (!entry || typeof entry !== 'object' || !locale || !fromSlug || !toSlug) return false;
-  // `replaceSlugRouteEverywhere` moves a route-specific archive owner in the
-  // same operation. Its canton belongs to that exact path proof and must not
-  // be copied from the record's factual top-level canton into alias history.
-  if (entry.routeOwnerLocale === locale && entry.routeOwnerSlug === toSlug
-    && typeof entry.routeOwnerCanton === 'string' && entry.routeOwnerCanton.trim()) {
-    const bySlug = entry.previousSlugCantonByLocale?.[locale];
-    if (bySlug && typeof bySlug === 'object' && Object.hasOwn(bySlug, fromSlug)) {
-      delete bySlug[fromSlug];
-      if (Object.keys(bySlug).length === 0) delete entry.previousSlugCantonByLocale[locale];
-      if (Object.keys(entry.previousSlugCantonByLocale).length === 0) delete entry.previousSlugCantonByLocale;
-    }
-    return true;
+  if (path != null) {
+    const renamedPath = `${String(path).slice(0, -String(fromSlug).length)}${toSlug}`;
+    const explicit = Array.isArray(entry.routeOwners)
+      ? entry.routeOwners.some((owner) => owner?.locale === locale
+        && owner?.slug === toSlug
+        && String(owner?.path ?? '').replace(/^\/+|\/+$/g, '')
+          === renamedPath.replace(/^\/+|\/+$/g, '')
+        && typeof owner?.canton === 'string' && owner.canton.trim())
+      : false;
+    if (explicit) return true;
   }
-  const canton = resolveExpiredRouteCanton(entry, locale, fromSlug);
+  const canton = resolveExpiredRouteCanton(entry, locale, fromSlug, path);
   const changed = setExpiredRouteCanton(entry, locale, toSlug, canton);
   const bySlug = entry.previousSlugCantonByLocale?.[locale];
   if (bySlug && typeof bySlug === 'object' && !Array.isArray(bySlug)

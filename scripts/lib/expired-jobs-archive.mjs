@@ -53,6 +53,8 @@ import {
   setExpiredRouteCanton,
 } from './expired-route-canton.mjs';
 import {
+  EXPIRED_ROUTE_OWNER_FIELDS,
+  explicitExpiredRouteOwnersFor,
   jobDetailRouteClaimsOverlap,
   jobDetailOwnershipPathsFor,
   jobDetailOwnershipRouteClaimsFor,
@@ -90,6 +92,12 @@ export function isUnresolvedRouteOwnershipRefusal(error) {
  * @returns {object} expired entry
  */
 export function buildExpiredEntry(job) {
+  const routeOwnerEvidence = explicitExpiredRouteOwnersFor(job);
+  if (routeOwnerEvidence.invalid.length > 0) {
+    const error = new Error('buildExpiredEntry: malformed route-owner evidence cannot be archived');
+    error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+    throw error;
+  }
   const sourceIdentity = job?.sourceIdentity || (job?.url ? buildStableJobIdentity(job) : '');
   const entry = {
     id: job?.id || job?.externalId || job?.jobId || undefined,
@@ -121,8 +129,8 @@ export function buildExpiredEntry(job) {
       Object.keys(job.previousSlugCantonByLocale).length > 0
         ? JSON.parse(JSON.stringify(job.previousSlugCantonByLocale))
         : undefined,
-    routeOwners: Array.isArray(job.routeOwners) && job.routeOwners.length > 0
-      ? JSON.parse(JSON.stringify(job.routeOwners))
+    routeOwners: routeOwnerEvidence.owners.length > 0
+      ? JSON.parse(JSON.stringify(routeOwnerEvidence.owners))
       : undefined,
     postalCode: job.postalCode || '',
     streetAddress: job.streetAddress || '',
@@ -254,7 +262,23 @@ export function normalizeExpiredAtEntries(entries, opts = {}) {
     if (!entry || typeof entry !== 'object') continue;
     const titlesChanged = normalizeExpiredEntryTitles(entry);
     if (titlesChanged) titleRepairs += 1;
-    let changed = titlesChanged;
+    const routeOwnerEvidence = explicitExpiredRouteOwnersFor(entry);
+    if (routeOwnerEvidence.invalid.length > 0) {
+      const error = new Error(`${source}: malformed route-owner evidence for ${entry.slug || '<unknown>'}`);
+      error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+      throw error;
+    }
+    const currentRouteOwners = JSON.stringify(entry.routeOwners || []);
+    const canonicalRouteOwners = JSON.stringify(routeOwnerEvidence.owners);
+    const legacyRouteOwnerFields = EXPIRED_ROUTE_OWNER_FIELDS.some((field) => Object.hasOwn(entry, field));
+    let routeOwnersChanged = false;
+    if (canonicalRouteOwners !== currentRouteOwners || legacyRouteOwnerFields) {
+      if (routeOwnerEvidence.owners.length > 0) entry.routeOwners = routeOwnerEvidence.owners;
+      else delete entry.routeOwners;
+      for (const field of EXPIRED_ROUTE_OWNER_FIELDS) delete entry[field];
+      routeOwnersChanged = true;
+    }
+    let changed = titlesChanged || routeOwnersChanged;
     if (!isParsableExpiredAt(entry.expiredAt)) {
       entry.expiredAt = explicitNow || deterministicExpiredAt(entry);
       stamped.add(entry.expiredAt);
@@ -318,10 +342,16 @@ function addRouteHolders(holders, keys) {
  *
  * @returns {{ replacement: string, key: string, reused: boolean }}
  */
-function chooseCollisionReplacement(entry, route, locale, routeHolders, ownKeys, activeRouteOwners = null) {
+function chooseCollisionReplacement(entry, route, locale, routePath, routeHolders, ownKeys, activeRouteOwners = null) {
+  const normalizedRoutePath = String(routePath ?? '').replace(/\/+$/g, '');
+  if (!normalizedRoutePath.startsWith('/') || !normalizedRoutePath.endsWith(`/${route}`)) {
+    const error = new Error(`expired route collision has no exact path proof for ${locale}:${route}`);
+    error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+    throw error;
+  }
   for (let attempt = 0; attempt < MAX_COLLISION_ATTEMPTS; attempt += 1) {
     const replacement = appendSlugDisambiguator(route, collisionRouteSuffix(entry, route, attempt));
-    const key = `${locale}:${replacement}`;
+    const key = `${normalizedRoutePath.slice(0, -route.length)}${replacement}`;
     const own = ownKeys.has(key);
     const activeHolders = activeRouteOwners?.get(key)?.length || 0;
     const expiredHolders = routeHolders.get(key) || 0;
@@ -438,19 +468,25 @@ export function repairExpiredRoutesAgainstActive(expiredJobs, activeJobs, {
 
       let progressed = false;
       for (const routeKey of conflictingRouteKeys) {
+        if (routeKey.startsWith('unresolved:')) {
+          const error = new Error(`expired route repair refused unresolved ownership ${routeKey}`);
+          error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+          throw error;
+        }
         const locale = localeFromRouteKey(routeKey);
         const route = rawRouteFromLocaleKey(routeKey);
         const { replacement } = chooseCollisionReplacement(
-          expiredJob, route, locale, routeHolders, ownKeys, routeOwners,
+          expiredJob, route, locale, routeKey, routeHolders, ownKeys, routeOwners,
         );
 
         if (!replaceSlugRouteEverywhere(expiredJob, route, replacement, {
           source: 'expired-jobs-archive.repairExpiredRoutesAgainstActive',
           reason: 'route collides with a distinct active posting',
           locale,
+          path: routeKey,
           cap: DEFAULT_PREV_SLUG_CAP,
         })) continue;
-        moveExpiredRouteCanton(expiredJob, locale, route, replacement);
+        moveExpiredRouteCanton(expiredJob, locale, route, replacement, { path: routeKey });
         progressed = true;
         changed += 1;
         repairedRoutes += 1;
@@ -657,10 +693,15 @@ function repairExpiredRoutesWithinArchiveObserved(
 
       let progressed = false;
       for (const routeKey of conflictingRouteKeys) {
+        if (routeKey.startsWith('unresolved:')) {
+          const error = new Error(`expired route repair refused unresolved ownership ${routeKey}`);
+          error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+          throw error;
+        }
         const locale = localeFromRouteKey(routeKey);
         const route = rawRouteFromLocaleKey(routeKey);
         const { replacement } = chooseCollisionReplacement(
-          entry, route, locale, routeHolders, ownKeys,
+          entry, route, locale, routeKey, routeHolders, ownKeys,
         );
 
         mutationAttempted = true;
@@ -673,9 +714,10 @@ function repairExpiredRoutesWithinArchiveObserved(
           source,
           reason: 'route collides with a distinct expired posting',
           locale,
+          path: routeKey,
           cap: DEFAULT_PREV_SLUG_CAP,
         })) continue;
-        moveExpiredRouteCanton(entry, locale, route, replacement);
+        moveExpiredRouteCanton(entry, locale, route, replacement, { path: routeKey });
 
         progressed = true;
         changed += 1;
@@ -813,7 +855,6 @@ export function mergeExpiredRouteEvidence(
       skipSelfCanonical: true,
       preserveAllExpiredRoutes: true,
     });
-    mergeRouteOwnerEvidence(candidate, historical);
   } catch (error) {
     if (isLegacyRouteCapRefusal(error)) {
       onLegacyRouteCapRefusal?.(error);
@@ -861,10 +902,14 @@ export function mergeExpiredRouteEvidence(
 function mergeRouteOwnerEvidence(target, source) {
   const targetIdentities = archiveRecordSourceIdentities(target);
   const sourceIdentities = archiveRecordSourceIdentities(source);
-  if (targetIdentities.size === 0 || sourceIdentities.size === 0
-    || ![...targetIdentities].some((identity) => sourceIdentities.has(identity))) return false;
   const incoming = Array.isArray(source.routeOwners) ? source.routeOwners : [];
   if (incoming.length === 0) return false;
+  if (targetIdentities.size === 0 || sourceIdentities.size === 0
+    || ![...targetIdentities].some((identity) => sourceIdentities.has(identity))) {
+    const error = new Error('expired-route-evidence: route-owner evidence has no shared posting identity');
+    error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+    throw error;
+  }
   if (!Array.isArray(target.routeOwners)) target.routeOwners = [];
   let changed = false;
   for (const owner of incoming) {
@@ -872,6 +917,17 @@ function mergeRouteOwnerEvidence(target, source) {
     if (samePath) {
       if (samePath.locale !== owner.locale || samePath.slug !== owner.slug || samePath.canton !== owner.canton) {
         const error = new Error(`expired-route-evidence: exact route ${owner.path} has conflicting route-owner evidence`);
+        error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+        throw error;
+      }
+      continue;
+    }
+    const standardClaim = jobDetailOwnershipRouteClaimsFor(target, { expired: true })
+      .find((claim) => !claim.routeOwner && claim.resolved && claim.path === owner.path);
+    if (standardClaim) {
+      if (standardClaim.locale !== owner.locale || standardClaim.slug !== owner.slug
+        || standardClaim.canton !== owner.canton) {
+        const error = new Error(`expired-route-evidence: exact route ${owner.path} has conflicting route ownership`);
         error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
         throw error;
       }
@@ -1180,7 +1236,7 @@ function mergeUnservedRoutesIntoRecord(record, routeKeys, sourceRecord) {
   return true;
 }
 
-const ROUTE_HISTORY_FIELDS = ['previousSlugs', 'previousSlugsByLocale', 'previousSlugCantonByLocale'];
+const ROUTE_HISTORY_FIELDS = ['previousSlugs', 'previousSlugsByLocale', 'previousSlugCantonByLocale', 'routeOwners'];
 
 function trimmedId(record) {
   return String(record?.id ?? record?.externalId ?? record?.jobId ?? '').trim();
@@ -1556,9 +1612,7 @@ function assertNoAmbiguousRouteOwnership(entries, source) {
   }
   for (const [key, group] of ownersByLocaleSlug) {
     if (group.unresolved.size === 0) continue;
-    if (group.unresolved.size > 1 || group.resolved.size > 0) {
-      throw new Error(`${source}: unresolved canton ownership collides at ${key}; archive left unchanged`);
-    }
+    throw new Error(`${source}: unresolved canton ownership at ${key}; archive left unchanged`);
   }
 }
 
@@ -1738,14 +1792,50 @@ export function transferSlugHistory(
   };
   const survivorClaims = claimsByLocaleSlug(survivor);
   const removedClaims = claimsByLocaleSlug(removed);
+  const routeOwnerCandidate = structuredClone(survivor);
+  mergeRouteOwnerEvidence(routeOwnerCandidate, removed);
+  const pathScopedLocaleSlugs = new Set();
+  for (const claim of jobDetailOwnershipRouteClaimsFor(removed, { expired: true })) {
+    if (claim.routeOwner === true && claim.resolved) {
+      pathScopedLocaleSlugs.add(`${claim.locale}\u0000${claim.slug}`);
+    }
+  }
+  const survivorIdentities = archiveRecordSourceIdentities(survivor);
+  const removedIdentities = archiveRecordSourceIdentities(removed);
+  const hasSharedPostingIdentity = [...survivorIdentities].some((identity) => removedIdentities.has(identity));
   for (const [key, survivorPaths] of survivorClaims) {
     const removedPaths = removedClaims.get(key);
     if (!removedPaths
       || (survivorPaths.size === removedPaths.size
         && [...survivorPaths].every((routePath) => removedPaths.has(routePath)))) continue;
-    const error = new Error(`${source}: ${key.replace('\u0000', ':')} has distinct emitted paths; archive records must remain separate`);
-    error.code = DISTINCT_ROUTE_OWNERSHIP_CODE;
-    throw error;
+    if (!hasSharedPostingIdentity) {
+      const error = new Error(`${source}: ${key.replace('\u0000', ':')} has distinct emitted paths without shared posting identity`);
+      error.code = DISTINCT_ROUTE_OWNERSHIP_CODE;
+      throw error;
+    }
+    pathScopedLocaleSlugs.add(key);
+    for (const claim of jobDetailOwnershipRouteClaimsFor(removed, { expired: true })) {
+      if (claim.routeOwner === true || !claim.resolved || !claim.path
+        || `${claim.locale}\u0000${claim.slug}` !== key || survivorPaths.has(claim.path)) continue;
+      if (!claim.canton) {
+        const error = new Error(`${source}: ${claim.locale}:${claim.slug} has no canton for exact route ${claim.path}`);
+        error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+        throw error;
+      }
+      const samePath = (routeOwnerCandidate.routeOwners || []).find((owner) => owner.path === claim.path);
+      if (samePath && (samePath.locale !== claim.locale || samePath.slug !== claim.slug
+        || samePath.canton !== claim.canton)) {
+        const error = new Error(`${source}: exact route ${claim.path} has conflicting route-owner evidence`);
+        error.code = UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+        throw error;
+      }
+      if (!samePath) {
+        if (!Array.isArray(routeOwnerCandidate.routeOwners)) routeOwnerCandidate.routeOwners = [];
+        routeOwnerCandidate.routeOwners.push({
+          locale: claim.locale, slug: claim.slug, path: claim.path, canton: claim.canton,
+        });
+      }
+    }
   }
   const storedCantonFor = (record, locale, slug) => {
     const mappings = record?.previousSlugCantonByLocale;
@@ -1768,7 +1858,7 @@ export function transferSlugHistory(
       ...getPreviousSlugsForLocale(removed, locale),
       ...(removed.slugByLocale?.[locale] ? [removed.slugByLocale[locale]] : []),
       ...(locale === 'it' && removed.slug ? [removed.slug] : []),
-    ]);
+    ].filter((slug) => !pathScopedLocaleSlugs.has(`${locale}\u0000${slug}`)));
     requiredRoutes.set(locale, required);
     const cantons = new Map();
     for (const slug of required) {
@@ -1778,6 +1868,7 @@ export function transferSlugHistory(
     requiredRouteCantons.set(locale, cantons);
   }
   const add = (locale, slug, routeCanton = routeCantonForTransfer(locale, slug)) => {
+    if (pathScopedLocaleSlugs.has(`${locale}\u0000${slug}`)) return;
     const activeSlug = skipSelfCanonical
       ? survivor.slugByLocale?.[locale]
         || (locale === 'it' ? survivor.slug : '')
@@ -1912,6 +2003,8 @@ export function transferSlugHistory(
       transferred += 1;
     }
   }
+  if (routeOwnerCandidate.routeOwners) survivor.routeOwners = routeOwnerCandidate.routeOwners;
+  else delete survivor.routeOwners;
   return transferred;
 }
 

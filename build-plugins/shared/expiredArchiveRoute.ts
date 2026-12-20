@@ -30,6 +30,31 @@ export type ExpiredArchiveRouteLocale = 'it' | 'en' | 'de' | 'fr';
 export interface ExpiredArchiveRouteSource {
   readonly canton?: unknown;
   readonly previousSlugCantonByLocale?: unknown;
+  readonly routeOwners?: unknown;
+}
+
+/** One owner row can prove several URLs for the same locale+slug. Keep the
+ * renderer work item keyed to each exact canonical path. */
+export function expiredArchiveRouteSweepTasks<T>(
+  slug: string,
+  routes: readonly Array<{ locale: string; path: string; job: T }>,
+): Array<{
+  slug: string;
+  owner: T;
+  routePaths: Partial<Record<ExpiredArchiveRouteLocale, string>>;
+  pathScoped: true;
+}> {
+  return routes.map(({ locale, path, job }) => {
+    if (!['it', 'en', 'de', 'fr'].includes(locale) || !path.trim()) {
+      throw new Error(`expiredArchiveRouteSweepTasks: invalid exact route ${locale}:${path}`);
+    }
+    return {
+      slug,
+      owner: job,
+      routePaths: { [locale]: `/${path.replace(/^\/+|\/+$/g, '')}` } as Partial<Record<ExpiredArchiveRouteLocale, string>>,
+      pathScoped: true as const,
+    };
+  });
 }
 
 /**
@@ -41,8 +66,9 @@ export function resolveArchiveRouteCanton(
   entry: ExpiredArchiveRouteSource | null | undefined,
   locale: ExpiredArchiveRouteLocale,
   slug: string,
+  path?: string,
 ): string | undefined {
-  const recorded = resolveExpiredRouteCanton(entry, locale, slug);
+  const recorded = resolveExpiredRouteCanton(entry, locale, slug, path);
   if (!recorded) return undefined;
   return resolveKnownJobCanton({ canton: recorded }) ?? undefined;
 }
@@ -54,13 +80,14 @@ export function resolveArchiveRouteCanton(
 export function archiveOwnedRoutePath(input: {
   readonly locale: ExpiredArchiveRouteLocale;
   readonly slug: string;
+  readonly path?: string;
   readonly archive?: ExpiredArchiveRouteSource | null;
   /** `hasRecordedJobIdentity(archive)` or the recorded identity of the orphan evidence. */
   readonly identityRecorded: boolean;
 }): string | null {
   const { locale, slug, archive, identityRecorded } = input;
   if (!identityRecorded || !archive || !slug) return null;
-  const routeCanton = resolveArchiveRouteCanton(archive, locale, slug);
+  const routeCanton = resolveArchiveRouteCanton(archive, locale, slug, input.path);
   if (!routeCanton) return null;
   // An unknown or conflicting canton is not evidence of a section.
   const known = resolveKnownJobCanton({ canton: routeCanton });

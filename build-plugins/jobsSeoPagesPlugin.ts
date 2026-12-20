@@ -140,6 +140,7 @@ import { createExpiredArchivePublicationEvidence } from './shared/expiredArchive
 import { activeJobOrderTimestamp, compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
 import {
  archiveOwnedRoutePath,
+ expiredArchiveRouteSweepTasks,
  resolveArchiveRouteCanton,
  expiredRouteLedgerKey,
  expiredRoutePrefix,
@@ -16017,20 +16018,11 @@ ${staticAnalyticsHtml}
    });
    continue;
   }
-  const pathsByOwner = new Map<any, Partial<Record<JobSeoLocale, string>>>();
-  for (const route of scopedRoutes) {
-   const ownerPaths = pathsByOwner.get(route.job) ?? {};
-   const locale = route.locale as JobSeoLocale;
-   const priorPath = ownerPaths[locale];
-   if (priorPath && priorPath.replace(/^\/+|\/+$/g, '') !== route.path) {
-    throw new Error(`An expired archive owner has two different routes for ${locale}/${slug}`);
-   }
-   ownerPaths[locale] = `/${route.path}`;
-   pathsByOwner.set(route.job, ownerPaths);
-  }
-  for (const [owner, routePaths] of pathsByOwner) {
-   expiredSweepTasks.push({ slug, owner, routePaths, pathScoped: true });
-  }
+  // One posting may own distinct canonical URLs with the same locale+slug
+  // (for example its canton route and the emitted legacy-TI mirror). Keep one
+  // exact route per sweep task so neither path is reconstructed from the
+  // record's single factual canton.
+  expiredSweepTasks.push(...expiredArchiveRouteSweepTasks(slug, scopedRoutes));
  }
 
  // Retain payloads only for verified registry routes that the expired pass
@@ -16047,7 +16039,7 @@ ${staticAnalyticsHtml}
   if (!job) return;
   const pendingPaths: string[] = [];
   for (const locale of selfHealLocales) {
-   const path = routePaths?.[locale] ?? tracking[slug]?.[locale];
+   const path = routePaths ? routePaths[locale] : tracking[slug]?.[locale];
    if (!path || isSelfHealTrackingPathClaimed(path) || !recordWasVerifiedForRoute(job, path, locale, slug, true)) continue;
    pendingPaths.push(localePathClaimKey(path));
   }
@@ -16191,7 +16183,9 @@ ${staticAnalyticsHtml}
    const candidateSlug = task.slug;
    if (!candidateSlug) continue;
    for (const candidateLocale of localeList) {
-    const candidatePath = task.routePaths?.[candidateLocale] ?? tracking[candidateSlug]?.[candidateLocale] ?? '';
+    const candidatePath = task.pathScoped
+     ? task.routePaths?.[candidateLocale] ?? ''
+     : tracking[candidateSlug]?.[candidateLocale] ?? '';
     if (task.routePaths?.[candidateLocale]) {
      demandRouteCandidates.add(demandRouteKey(candidateLocale, candidatePath));
     }
@@ -16227,13 +16221,15 @@ ${staticAnalyticsHtml}
  for (const locale of localeList) {
   const trackedPath = sweepTask.pathScoped ? routeAwarePaths[locale] : trackedPaths?.[locale];
   if (!expiredRouteOwner) continue;
+  if (sweepTask.pathScoped && !trackedPath) continue;
   if (trackedPath && !recordWasVerifiedForRoute(expiredRouteOwner, trackedPath, locale, slug)) {
    // Keep this locale for self-healing, which resolves the actual route.
    delete routeAwarePaths[locale];
    continue;
   }
+  if (sweepTask.pathScoped) continue;
   if (!trackedPath && !verifiedExpiredArchiveRoute(expiredRouteOwner, slug, locale)) continue;
-  const routeCanton = resolveArchiveRouteCanton(expiredRouteOwner, locale, slug);
+  const routeCanton = resolveArchiveRouteCanton(expiredRouteOwner, locale, slug, trackedPath);
   if (routeCanton && (!trackedPath || demandRouteSlug(trackedPath) === slug)) {
    routeAwarePaths[locale] = buildCanonicalJobDetailPath(locale, routeCanton, slug);
   }

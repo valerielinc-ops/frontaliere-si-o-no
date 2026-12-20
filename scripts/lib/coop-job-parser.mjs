@@ -583,9 +583,11 @@ function absorbRepublishedRoutes(keeper, removed) {
       .map(([locale, slugs]) => [locale, (Array.isArray(slugs) ? slugs : []).filter(foreign)])
       .filter(([, slugs]) => slugs.length > 0)),
     previousSlugCantonByLocale: removed?.previousSlugCantonByLocale,
+    routeOwners: removed?.routeOwners,
   };
   const hasRoutes = routes.slug || routes.previousSlugs.length > 0
-    || Object.keys(routes.slugByLocale).length > 0 || Object.keys(routes.previousSlugsByLocale).length > 0;
+    || Object.keys(routes.slugByLocale).length > 0 || Object.keys(routes.previousSlugsByLocale).length > 0
+    || (Array.isArray(routes.routeOwners) && routes.routeOwners.length > 0);
   if (!hasRoutes) return { transferred: 0, capRefusal: null };
 
   // A cap refusal is expected, but transferSlugHistory can reach it after
@@ -600,6 +602,7 @@ function absorbRepublishedRoutes(keeper, removed) {
     ...(keeper.previousSlugCantonByLocale && typeof keeper.previousSlugCantonByLocale === 'object'
       ? { previousSlugCantonByLocale: structuredClone(keeper.previousSlugCantonByLocale) }
       : {}),
+    ...(Array.isArray(keeper.routeOwners) ? { routeOwners: structuredClone(keeper.routeOwners) } : {}),
   };
   let transferred;
   try {
@@ -611,7 +614,7 @@ function absorbRepublishedRoutes(keeper, removed) {
     throw error;
   }
 
-  for (const field of ['previousSlugs', 'previousSlugsByLocale', 'previousSlugCantonByLocale']) {
+  for (const field of ['previousSlugs', 'previousSlugsByLocale', 'previousSlugCantonByLocale', 'routeOwners']) {
     if (Object.hasOwn(candidate, field)) keeper[field] = candidate[field];
     else delete keeper[field];
   }

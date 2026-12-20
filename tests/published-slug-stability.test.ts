@@ -239,6 +239,26 @@ describe('served-path ledger matching', () => {
     })).toBeNull();
   });
 
+  it('keeps an invalid exact route-owner canton unresolved despite a valid primary route', () => {
+    const slug = 'synthetic-route-owner-lugano';
+    const expired = {
+      ...syntheticJob(),
+      slug,
+      slugByLocale: { it: slug },
+      canton: 'ZH',
+      location: 'Zürich',
+      routeOwners: [{
+        locale: 'it', slug,
+        path: buildCanonicalJobDetailPath('it', 'TI', slug).replace(/\/+$/, ''),
+        canton: 'ZZ',
+      }],
+    };
+    const claims = jobDetailOwnershipRouteClaimsFor(expired, { expired: true });
+    expect(claims.some((claim) => claim.routeOwner === true
+      && claim.locale === 'it' && claim.slug === slug && !claim.resolved)).toBe(true);
+    expect(claims.some((claim) => claim.routeOwner === true && claim.path)).toBe(false);
+  });
+
   it('uses the historical canton for an expired alias and emits no active mirror', () => {
     const alias = 'synthetic-previous-role-zurich';
     const expired = {

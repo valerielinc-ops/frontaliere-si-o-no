@@ -242,10 +242,11 @@ describe('Talent.com employer reconciliation', () => {
     const migratedBytes = readFileSync(archiveFile, 'utf8');
     const rows = JSON.parse(migratedBytes);
     type ArchiveFixtureRow = typeof existing & {
-      routeOwnerLocale?: string; routeOwnerSlug?: string; routeOwnerPath?: string; routeOwnerCanton?: string;
+      routeOwners?: Array<{ locale: string; slug: string; path: string; canton: string }>;
     };
     const correctedRows = rows.filter((row: ArchiveFixtureRow) => row.id === foreign.id);
-    const corrected = correctedRows.find((row: ArchiveFixtureRow) => !row.routeOwnerPath && row.canton === foreign.canton);
+    expect(correctedRows).toHaveLength(1);
+    const corrected = correctedRows[0];
     expect(corrected).toMatchObject({
       id: existing.id, expiredAt: existing.expiredAt, sourceIdentity: existing.sourceIdentity,
       company: 'Adecco', companyKey: '', employerAttribution: 'verified',
@@ -260,11 +261,9 @@ describe('Talent.com employer reconciliation', () => {
     expect(legacyTiMirror).toBeTruthy();
     expect(correctedRows.filter((row: typeof existing) => localeRouteKeys(row, { expired: true }).has(legacyTiMirror!)))
       .toHaveLength(1);
-    const mirrorRow = correctedRows.find((row: ArchiveFixtureRow) => row.routeOwnerPath === legacyTiMirror);
-    expect(mirrorRow).toMatchObject({
+    expect(corrected).toMatchObject({
       canton: 'ZH', location: 'Zürich',
-      routeOwnerLocale: 'it', routeOwnerSlug: foreign.slug,
-      routeOwnerPath: legacyTiMirror, routeOwnerCanton: 'TI',
+      routeOwners: [{ locale: 'it', slug: foreign.slug, path: legacyTiMirror, canton: 'TI' }],
     });
     const overflow = new ExpiredSliceOverflow();
     try {
@@ -274,7 +273,7 @@ describe('Talent.com employer reconciliation', () => {
         'cerca-lavoro-ticino/archived-vacancy-zuerich-2',
         'cerca-lavoro-zurigo/archived-vacancy-zuerich-2',
       ]);
-      expect(owners.pathScopedRoutes(foreign.slug).map(({ job }) => job)).toHaveLength(2);
+      expect(new Set(owners.pathScopedRoutes(foreign.slug).map(({ job }) => job)).size).toBe(1);
     } finally { overflow.close(); }
     expect(rows.find((row: typeof existing) => row.id === unknown.id)).toMatchObject({
       company: '', companyKey: '', employerAttribution: 'unverified',

@@ -238,9 +238,11 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   }
 
   private locationVerified(job: T, slug: string): boolean {
+    if (this.verifiedRouteClaims(job, slug).some((claim) => !claim.resolved)) return false;
     return archiveLocationMatchesSlug(job, slug)
       || (Array.isArray(job.routeOwners)
-        && job.routeOwners.some((owner) => hasExplicitExpiredRouteOwner(job, slug, owner.locale)));
+        && job.routeOwners.some((owner) => Boolean(owner?.locale)
+          && hasExplicitExpiredRouteOwner(job, slug, owner.locale)));
   }
 
   private haveDistinctVerifiedRoutes(left: T, right: T, slug: string): boolean {

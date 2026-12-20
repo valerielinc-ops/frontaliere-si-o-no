@@ -214,13 +214,14 @@ export function removePreviousSlugRoutes(job, routes, {
  * @param {object} job
  * @param {string} fromRoute
  * @param {string} toRoute
- * @param {{source?: string, reason?: string, locale?: string, cap?: number}} [options]
+ * @param {{source?: string, reason?: string, locale?: string, path?: string, cap?: number}} [options]
  * @returns {number} number of route occurrences renamed
  */
 export function replaceSlugRouteEverywhere(job, fromRoute, toRoute, {
   source = 'replaceSlugRouteEverywhere',
   reason = 'route ownership moved to a distinct posting',
   locale: targetLocale = null,
+  path: targetPath = null,
   cap = DEFAULT_SLUG_ARRAY_CAP,
 } = {}) {
   if (!job || typeof job !== 'object') return 0;
@@ -231,18 +232,38 @@ export function replaceSlugRouteEverywhere(job, fromRoute, toRoute, {
   const scopedLocale = targetLocale == null ? null : String(targetLocale).trim();
   if (scopedLocale === '') return 0;
 
-  const hasRouteOwnerRoute = job.routeOwnerLocale === scopedLocale
-    || (scopedLocale == null && typeof job.routeOwnerLocale === 'string');
-  const ownsRouteOwnerRoute = hasRouteOwnerRoute && job.routeOwnerSlug === from;
-  if (ownsRouteOwnerRoute) {
+  const matchingRouteOwners = (Array.isArray(job.routeOwners) ? job.routeOwners : [])
+    .filter((owner) => owner?.locale === scopedLocale && owner?.slug === from);
+  const normalizePath = (value) => String(value ?? '').trim().replace(/^\/+|\/+$/g, '');
+  const matchingPathOwners = targetPath == null
+    ? []
+    : matchingRouteOwners.filter((owner) => normalizePath(owner.path) === normalizePath(targetPath));
+  if (matchingPathOwners.length > 1) {
+    const error = new Error(`replaceSlugRouteEverywhere: duplicate exact route-owner claims for ${targetPath}`);
+    error.code = 'UNRESOLVED_ROUTE_OWNERSHIP';
+    throw error;
+  }
+  if (matchingPathOwners.length === 1) {
+    const owner = matchingPathOwners[0];
     const expectedSuffix = `/${from}`;
-    if (typeof job.routeOwnerPath !== 'string' || !job.routeOwnerPath.endsWith(expectedSuffix)) {
-      const error = new Error(`replaceSlugRouteEverywhere: route-owner path does not end in ${from}`);
+    if (typeof owner.path !== 'string' || !owner.path.endsWith(expectedSuffix)
+      || typeof owner.canton !== 'string' || !owner.canton.trim()) {
+      const error = new Error(`replaceSlugRouteEverywhere: exact route-owner proof is malformed for ${targetPath}`);
       error.code = 'UNRESOLVED_ROUTE_OWNERSHIP';
       throw error;
     }
-    job.routeOwnerSlug = to;
-    job.routeOwnerPath = `${job.routeOwnerPath.slice(0, -from.length)}${to}`;
+    owner.slug = to;
+    owner.path = `${owner.path.slice(0, -from.length)}${to}`;
+    recordSlugMutation({
+      jobId: job.id || '<unkeyed>', locale: scopedLocale, slug: from,
+      action: 'drop', source, reason,
+    });
+    return 1;
+  }
+  if (targetPath == null && matchingRouteOwners.length > 0) {
+    const error = new Error(`replaceSlugRouteEverywhere: route-owner rewrite requires an exact path for ${scopedLocale}:${from}`);
+    error.code = 'UNRESOLVED_ROUTE_OWNERSHIP';
+    throw error;
   }
 
   let replaced = 0;
@@ -282,18 +303,6 @@ export function replaceSlugRouteEverywhere(job, fromRoute, toRoute, {
 
   if (scopedLocale == null || scopedLocale === 'it') {
     replace(job.slug, (value) => { job.slug = value; }, 'it');
-  }
-
-  if (ownsRouteOwnerRoute && job.routeOwnerLocale !== 'it') {
-    replaced += 1;
-    recordSlugMutation({
-      jobId: job.id || '<unkeyed>',
-      locale: job.routeOwnerLocale,
-      slug: from,
-      action: 'replace',
-      source,
-      reason,
-    });
   }
 
   if (job.slugByLocale && typeof job.slugByLocale === 'object' && !Array.isArray(job.slugByLocale)) {

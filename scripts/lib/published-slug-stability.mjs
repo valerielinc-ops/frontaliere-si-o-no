@@ -267,6 +267,64 @@ export function jobDetailOwnershipPathsFor(locale, slug, job = null, { expired =
   return paths.length > 0 ? { canton, paths } : null;
 }
 
+export const EXPIRED_ROUTE_OWNER_FIELDS = [
+  'routeOwnerLocale', 'routeOwnerSlug', 'routeOwnerPath', 'routeOwnerCanton',
+];
+
+/**
+ * Read the canonical path-keyed owner list and migrate the former scalar shape
+ * in memory. Writers persist only `routeOwners`; malformed legacy evidence is
+ * returned explicitly so callers cannot silently drop an archived route.
+ */
+export function explicitExpiredRouteOwnersFor(job) {
+  if (!job || typeof job !== 'object' || Array.isArray(job)) {
+    return { owners: [], invalid: [] };
+  }
+  const owners = [];
+  const invalid = [];
+  if (Object.hasOwn(job, 'routeOwners') && job.routeOwners !== undefined) {
+    if (Array.isArray(job.routeOwners)) owners.push(...job.routeOwners);
+    else invalid.push(job.routeOwners);
+  }
+  const hasLegacyRouteOwner = EXPIRED_ROUTE_OWNER_FIELDS.some((field) => Object.hasOwn(job, field));
+  if (hasLegacyRouteOwner) {
+    const legacy = {
+      locale: job.routeOwnerLocale,
+      slug: job.routeOwnerSlug,
+      path: job.routeOwnerPath,
+      canton: job.routeOwnerCanton,
+    };
+    if (EXPIRED_ROUTE_OWNER_FIELDS.every((field) => (
+      typeof job[field] === 'string' && job[field].trim()
+    ))) owners.push(legacy);
+    else invalid.push(legacy);
+  }
+
+  const uniqueOwners = [];
+  const byPath = new Map();
+  for (const owner of owners) {
+    if (!owner || typeof owner !== 'object' || Array.isArray(owner)
+      || !['it', 'en', 'de', 'fr'].includes(owner.locale)
+      || typeof owner.slug !== 'string' || !owner.slug.trim()
+      || typeof owner.canton !== 'string' || !owner.canton.trim()
+      || typeof owner.path !== 'string' || !owner.path.trim()) {
+      invalid.push(owner);
+      continue;
+    }
+    const normalized = { ...owner, path: normalizeServedPath(owner.path) };
+    const prior = byPath.get(normalized.path);
+    if (prior) {
+      if (prior.locale !== normalized.locale || prior.slug !== normalized.slug || prior.canton !== normalized.canton) {
+        invalid.push(normalized);
+      }
+      continue;
+    }
+    byPath.set(normalized.path, normalized);
+    uniqueOwners.push(normalized);
+  }
+  return { owners: uniqueOwners, invalid };
+}
+
 /**
  * The route claims emitted for a complete active or expired job record.
  * Unknown route ownership is represented explicitly so callers can refuse a
@@ -274,7 +332,7 @@ export function jobDetailOwnershipPathsFor(locale, slug, job = null, { expired =
  *
  * @param {object | null} job
  * @param {{ expired?: boolean | null }} [options]
- * @returns {Array<{locale: string, slug: string, routeKey: string, path: string | null, canton: string | null, resolved: boolean}>}
+ * @returns {Array<{locale: string, slug: string, routeKey: string, path: string | null, canton: string | null, resolved: boolean, routeOwner?: boolean}>}
  */
 export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } = {}) {
   if (!job || typeof job !== 'object' || Array.isArray(job)) return [];
@@ -345,20 +403,22 @@ export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } 
       }
     }
   }
-  if (isExpired === true && Object.hasOwn(job, 'routeOwners')) {
+  if (isExpired === true && (Object.hasOwn(job, 'routeOwners')
+    || EXPIRED_ROUTE_OWNER_FIELDS.some((field) => Object.hasOwn(job, field)))) {
     const resolvers = cantonResolvers();
-    const routeOwners = job.routeOwners;
-    if (!Array.isArray(routeOwners)) {
-      const locale = 'it';
-      const slug = String(job.slug || '').trim();
-      if (slug) {
-        const routeKey = `unresolved:${JSON.stringify([locale, slug])}`;
-        claims.set(`${locale}\u0000${slug}\u0000${routeKey}`, {
-          locale, slug, routeKey, path: null, canton: null, resolved: false, routeOwner: true,
-        });
-      }
-    } else {
-      for (const owner of routeOwners) {
+    const { owners: routeOwners, invalid } = explicitExpiredRouteOwnersFor(job);
+    const addUnresolvedRouteOwner = (owner) => {
+      const locale = ['it', 'en', 'de', 'fr'].includes(owner?.locale) ? owner.locale : 'it';
+      const slug = typeof owner?.slug === 'string' && owner.slug.trim()
+        ? owner.slug
+        : String(job.slug || '').trim() || '__unresolved-route-owner__';
+      const routeKey = `unresolved:${JSON.stringify([locale, slug])}`;
+      claims.set(`${locale}\u0000${slug}\u0000${routeKey}`, {
+        locale, slug, routeKey, path: null, canton: null, resolved: false, routeOwner: true,
+      });
+    };
+    for (const owner of invalid) addUnresolvedRouteOwner(owner);
+    for (const owner of routeOwners) {
         const locale = owner?.locale;
         const slug = owner?.slug;
         const routePath = owner?.path;
@@ -374,23 +434,14 @@ export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } 
           ? jobDetailPathsFor(locale, slug, { ...job, canton, slug: undefined })
           : [];
         if (!structurallyValid || !emittedPaths.includes(canonicalPath)) {
-          const unresolvedLocale = ['it', 'en', 'de', 'fr'].includes(locale) ? locale : 'it';
-          const unresolvedSlug = typeof slug === 'string' && slug.trim() ? slug : String(job.slug || '').trim();
-          if (!unresolvedSlug) continue;
-          const routeKey = `unresolved:${JSON.stringify([unresolvedLocale, unresolvedSlug])}`;
-          claims.set(`${unresolvedLocale}\u0000${unresolvedSlug}\u0000${routeKey}`, {
-            locale: unresolvedLocale,
-            slug: unresolvedSlug,
-            routeKey,
-            path: null,
-            canton: null,
-            resolved: false,
-            routeOwner: true,
-          });
+          addUnresolvedRouteOwner(owner);
           continue;
         }
         const key = `${locale}\u0000${slug}\u0000${canonicalPath}`;
-        if (!claims.has(key)) {
+        const prior = claims.get(key);
+        if (prior && prior.canton !== canton) {
+          addUnresolvedRouteOwner(owner);
+        } else if (!prior) {
           claims.set(key, {
             locale,
             slug,
@@ -401,7 +452,6 @@ export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } 
             routeOwner: true,
           });
         }
-      }
     }
   }
   return [...claims.values()];
