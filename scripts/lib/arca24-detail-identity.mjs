@@ -6,10 +6,10 @@ import { readAttr, scanMarkupStartTagGroups } from './html-attr.mjs';
  * The URL requested by a crawler is deliberately not used as evidence: a
  * listing URL only identifies what we asked for, not what the response contains.
  *
- * Arca24 currently publishes both `og:url` and a canonical link. Their slugs
- * may differ, so validate the full numeric-ID/title-slug value and compare
- * its numeric source ID while requiring every present attestation to agree
- * and point back to this tenant's detail endpoint.
+ * Arca24 publishes both `og:url` and a canonical link, but `og:url` may carry
+ * only the numeric ID while the canonical URL carries the numeric-ID/title
+ * slug. Require at least one slug-bearing attestation; allow a bare ID only
+ * when every present attestation agrees and points to this tenant's endpoint.
  */
 export function extractArca24DetailId(html = '', expectedHost = '') {
   const hostname = String(expectedHost || '').trim().toLowerCase();
@@ -50,6 +50,7 @@ export function extractArca24DetailId(html = '', expectedHost = '') {
   if (attestedUrls.length === 0) return '';
 
   const ids = [];
+  let hasSlugAttestation = false;
   for (const rawUrl of attestedUrls) {
     try {
       const decodedUrl = decodeHTML(String(rawUrl || '')).trim();
@@ -74,13 +75,14 @@ export function extractArca24DetailId(html = '', expectedHost = '') {
       if (!/\/job\/view-job\.php$/i.test(url.pathname)) return '';
       const sourceIds = url.searchParams.getAll('id');
       if (sourceIds.length !== 1) return '';
-      const match = sourceIds[0].match(/^(\d+)-([a-z0-9]+(?:-[a-z0-9]+)*)$/);
+      const match = sourceIds[0].match(/^(\d+)(?:-([a-z0-9]+(?:-[a-z0-9]+)*))?$/);
       if (!match) return '';
       ids.push(match[1]);
+      hasSlugAttestation ||= Boolean(match[2]);
     } catch {
       return '';
     }
   }
 
-  return ids.length > 0 && ids.every((id) => id === ids[0]) ? ids[0] : '';
+  return ids.length > 0 && hasSlugAttestation && ids.every((id) => id === ids[0]) ? ids[0] : '';
 }
