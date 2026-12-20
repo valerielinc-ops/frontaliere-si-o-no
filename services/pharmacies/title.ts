@@ -1,10 +1,8 @@
 import type { Pharmacy } from './types';
 
 const ITALIAN_COMPANY_FORM = String.raw`(?:S\.?\s*A\.?\s*S\.?|S\.?\s*R\.?\s*L\.?|S\.?\s*N\.?\s*C\.?)`;
-const TERMINAL_COMPANY_FORM_RE = new RegExp(String.raw`\s+${ITALIAN_COMPANY_FORM}\s*$`, 'i');
-const TERMINAL_COMPANY_PARTNERSHIP_RE = new RegExp(String.raw`\s+&\s*C\.?\s*${ITALIAN_COMPANY_FORM}\s*$`, 'i');
-const TERMINAL_COMPANY_OWNERSHIP_RE = new RegExp(
-  String.raw`\s+${ITALIAN_COMPANY_FORM}\s+della\s+.+\s+${ITALIAN_COMPANY_FORM}\s*$`,
+const TERMINAL_COMPANY_CLAUSE_RE = new RegExp(
+  String.raw`(?:\s+${ITALIAN_COMPANY_FORM}\s+della\s+.+\s+${ITALIAN_COMPANY_FORM}|\s+&\s*C\.?\s*${ITALIAN_COMPANY_FORM}|\s+${ITALIAN_COMPANY_FORM})\s*$`,
   'i',
 );
 
@@ -19,27 +17,14 @@ function trimDanglingTitleSeparator(value: string): string {
  */
 export function pharmacyNameForSeo(name: string): string {
   const clean = String(name || '').replace(/\s+/g, ' ').trim();
-  let shortened = clean
+  const shortened = clean
     .replace(/\s+DEL\s+DOTT\.?\s+.*$/i, '')
-    .replace(/\s+DOTT\.?\s+.*$/i, '');
-
-  // Company suffixes are uncommon in this corpus. Gate the specific patterns
-  // on a recognized terminal legal form so ordinary names avoid extra scans.
-  if (TERMINAL_COMPANY_FORM_RE.test(shortened)) {
-    // Some Italian records encode the operating company as
-    // "S.a.s. della <company> S.r.l.". Remove the complete terminal legal
-    // ownership clause so the company name is not mistaken for pharmacy copy
-    // and clipped by the city-bearing title budget.
-    // "& C.SAS" and "& C. S.A.S." are both terminal company forms. Keep the
-    // ampersand rule anchored to a recognized legal suffix so an ordinary
-    // "& C." in a pharmacy name is preserved.
-    shortened = shortened
-      .replace(TERMINAL_COMPANY_OWNERSHIP_RE, '')
-      .replace(TERMINAL_COMPANY_PARTNERSHIP_RE, '')
-      .replace(TERMINAL_COMPANY_FORM_RE, '');
-  }
-
-  shortened = shortened.trim();
+    .replace(/\s+DOTT\.?\s+.*$/i, '')
+    // Match only a terminal legal-company clause. This single anchored pass
+    // handles direct forms, "& C." forms, and the two-form ownership chain;
+    // ordinary near-matches stay intact without extra per-name scans.
+    .replace(TERMINAL_COMPANY_CLAUSE_RE, '')
+    .trim();
   return shortened || clean;
 }
 
