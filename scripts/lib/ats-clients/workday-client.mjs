@@ -1356,17 +1356,27 @@ export async function fetchWorkdayJsonWithRetry(apiBase, url, options = {}) {
  *   Why pagination stopped. Errors reject the iteration even after rows were yielded.
  */
 
-/** Read a declared total without coercion. Zero does not bound pagination. */
+/**
+ * Read a declared total without coercion. Zero does not bound pagination.
+ * @param {unknown} value
+ * @returns {number | null}
+ */
 export function normalizeWorkdayTotal(value) {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : null;
 }
 
-/** Determine whether the page proves the listing has ended. */
+/**
+ * Determine whether the page proves the listing has ended.
+ * @param {{ source: string, count: number, pageSize: number, fetched: number, total: unknown }} page
+ * @returns {'total-reached' | 'empty-page' | 'short-page' | null}
+ * @throws {Error} If a short page ends below the declared total.
+ */
 export function workdayPageEnd({ source, count, pageSize, fetched, total }) {
   const declaredTotal = normalizeWorkdayTotal(total);
-  if (declaredTotal > 0 && fetched >= declaredTotal) return 'total-reached';
+  const hasDeclaredTotal = declaredTotal !== null && declaredTotal > 0;
+  if (hasDeclaredTotal && fetched >= declaredTotal) return 'total-reached';
   if (count >= pageSize) return null;
-  if (declaredTotal > 0) {
+  if (hasDeclaredTotal) {
     throw new Error(`${source} Workday listing ended after ${fetched} of ${declaredTotal} declared postings.`);
   }
   return count === 0 ? 'empty-page' : 'short-page';

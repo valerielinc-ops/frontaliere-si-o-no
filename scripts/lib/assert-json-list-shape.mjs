@@ -66,9 +66,15 @@ export function describeJsonShape(value) {
   return `object (envelope keys: ${keys.join(', ') || 'none'})`;
 }
 
-/** Read a list whose caller must distinguish malformed data from a valid empty page. */
+/**
+ * Read a list whose caller must distinguish malformed data from a valid empty page.
+ * @param {unknown} data
+ * @param {{ key: string, source: string }} options
+ * @returns {unknown[]}
+ * @throws {Error} If the envelope does not contain the expected array.
+ */
 export function requireJsonListShape(data, { key, source }) {
-  const list = data?.[key];
+  const list = /** @type {Record<string, unknown> | null | undefined} */ (data)?.[key];
   if (!Array.isArray(list)) {
     throw new Error(`JSON list shape mismatch for ${source}: expected an array at data.${key}, got ${describeJsonShape(data)}`);
   }
