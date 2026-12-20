@@ -1192,11 +1192,12 @@ function snapshotLinkEntries(snapshot = '') {
 
 export async function runAction(page, action, files = {}, { reservedButtons = [], navigationEnabled = true, allowApplicationEntry = false, snapshot = '', posting = {}, context = null, workdayActionGuard = null } = {}) {
   try {
-    const guardWorkdayAction = async (actionInfo = {}) => {
+    const guardWorkdayAction = async (actionInfo = {}, actionLocator = null) => {
       if (typeof workdayActionGuard !== 'function') return { allow: true };
       return await Promise.resolve(workdayActionGuard(page, action, actionInfo, {
         snapshot,
         allowApplicationEntry,
+        locator: actionLocator,
       })).catch(() => ({ allow: false }));
     };
     if (action.action === 'goto') {
@@ -1208,13 +1209,20 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
         && isSelectedPostingReturnTarget(target.href, page.url(), posting);
       const matchingLinks = target ? snapshotLinkEntries(snapshot)
         .filter((entry) => safeAgentUrl(entry.href) === safeAgentUrl(target.href)) : [];
-      const matchingLinkRecords = await Promise.all(matchingLinks.map(async (entry) => ({
-        entry,
-        info: entry.ref && typeof page.locator === 'function'
-          ? await describe(page.locator(`aria-ref=${entry.ref}`)).catch(() => null)
-          : null,
-      })));
+      const matchingLinkRecords = await Promise.all(matchingLinks.map(async (entry) => {
+        if (!entry.ref || typeof page.locator !== 'function') return { entry, info: null };
+        const locator = page.locator(`aria-ref=${entry.ref}`);
+        const described = await describe(locator).catch(() => null);
+        if (!described) return { entry, info: null };
+        const handle = await locator.elementHandle().catch(() => null);
+        const frame = await handle?.ownerFrame().catch(() => null) || page.mainFrame();
+        return {
+          entry,
+          info: { ...described, frame: page.frames().indexOf(frame), pageUrl: page.url() },
+        };
+      }));
       const link = matchingLinkRecords[0]?.entry || null;
+      const linkInfo = matchingLinkRecords[0]?.info || {};
       const explicitSignInLabel = matchingLinkRecords.length > 0 && matchingLinkRecords.every(({ entry, info }) => (
         [entry.label, info?.name, info?.labelName, info?.title]
           .some((label) => isExplicitSignInNavigationLabel(label))
@@ -1270,16 +1278,14 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
         && !selectedVerifiedRouteAddress && !explicitSignInContinuation) {
         return { ok: false, error: 'public_alert_only' };
       }
-      const actionName = link?.label || '';
-      if (advanceName(actionName)) {
-        const guarded = await guardWorkdayAction({
-          name: actionName,
-          href: link?.href || visibleHref || target.href,
-          leaves: true,
-        });
-        if (guarded?.allow !== true) return { ok: false, error: 'workday_step_continuity_required' };
-        if (guarded.handled === true) return { ok: true, navigation: true };
-      }
+      const guarded = await guardWorkdayAction({
+        ...linkInfo,
+        name: link?.label || '',
+        href: link?.href || visibleHref || target.href,
+        leaves: true,
+      });
+      if (guarded?.allow !== true) return { ok: false, error: 'workday_step_continuity_required' };
+      if (guarded.handled === true) return { ok: true, navigation: true };
       await page.goto(visibleHref || target.href, { waitUntil: 'domcontentloaded', timeout: ACTION_TIMEOUT_MS * 10 });
       return {
         ok: true,
@@ -1302,7 +1308,7 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
     }
     const locator = page.locator(`aria-ref=${action.ref}`);
     let info = await describe(locator);
-    if (info.button || info.href) {
+    if (info.button || info.href || action.action === 'press' && action.value === 'Enter') {
       const handle = await locator.elementHandle().catch(() => null);
       const frame = await handle?.ownerFrame().catch(() => null) || page.mainFrame();
       info = { ...info, frame: page.frames().indexOf(frame), pageUrl: page.url() };
@@ -1354,17 +1360,23 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
     if (posting?.publicAlertOnly === true && !namedApplicationEntry) {
       if (!explicitSignInContinuation && !selectedRouteNavigation) return { ok: false, error: 'public_alert_only' };
     }
+    if (action.action === 'press' && action.value === 'Enter') {
+      const guarded = await guardWorkdayAction({ ...info, enterSubmitsForm }, locator);
+      if (guarded?.allow !== true) return { ok: false, error: 'workday_step_continuity_required' };
+      if (guarded.handled === true) {
+        return { ok: true, ...(guarded.navigation ? { navigation: true } : {}), clickedName: info.name, workdayGuarded: true };
+      }
+    }
     const refusalInfo = ownedNonJobSearchDestination ? { ...info, nonApplicationForm: true } : info;
     const refused = refusal(action, refusalInfo, { reservedButtons, navigationEnabled, allowApplicationEntry });
     if (refused) return { ok: false, error: refused };
     const workdaySensitiveAction = action.action === 'click'
-      && info.button && advanceName(info.name)
-      || action.action === 'press' && action.value === 'Enter' && info.button && advanceName(info.name);
+      && (info.button || info.leaves || advanceName(info.name) || allowApplicationEntry || info.submits);
     if (workdaySensitiveAction) {
-      const guarded = await guardWorkdayAction(info);
+      const guarded = await guardWorkdayAction({ ...info, enterSubmitsForm }, locator);
       if (guarded?.allow !== true) return { ok: false, error: 'workday_step_continuity_required' };
       if (guarded.handled === true) {
-        return { ok: true, navigation: true, clickedName: info.name, workdayGuarded: true };
+        return { ok: true, ...(guarded.navigation ? { navigation: true } : {}), clickedName: info.name, workdayGuarded: true };
       }
     }
     const value = String(action.value || '');
@@ -1776,6 +1788,15 @@ export async function completeWithAgent({
         return await finish({ status: 'ACCOUNT_STEP', reason: record.reason });
       }
       results.push({ ref: action.ref, action: action.action, question: action.question, ok: result.ok, ...(result.error ? { error: result.error } : {}) });
+      if (result.error === 'workday_step_continuity_required') {
+        record.status = 'PARKED';
+        record.reason = 'PARKED: workday_step_dispatch_unproven';
+        return await finish({
+          status: 'PARKED',
+          reason: record.reason,
+          handoffReason: 'application_stage_unknown',
+        });
+      }
       if (result.ok && action.question && action.source !== 'widget') answers.push({ question: action.question, answer: action.answer || action.value, source: action.source });
       const pageChanged = activePage !== pageBefore || activePage.url() !== urlBefore || result.navigation || Boolean(result.clickedHref);
       if (pageChanged) justNavigated = true;

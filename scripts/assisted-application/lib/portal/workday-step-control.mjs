@@ -18,6 +18,7 @@ export function armWorkdayStepDispatchGuardInPage(button, {
   nextFlags = 'i',
   submitPattern = '',
   submitFlags = 'i',
+  allowNonTargetChoiceClicks = false,
 } = {}) {
   const document = button?.ownerDocument;
   const view = document?.defaultView;
@@ -102,18 +103,65 @@ export function armWorkdayStepDispatchGuardInPage(button, {
   const registry = view.__frontaliereWorkdayStepDispatchGuards
     || (view.__frontaliereWorkdayStepDispatchGuards = Object.create(null));
   if (registry[token]) return fail('dispatch_token_in_use');
-  const state = { button, status: 'armed', reason: '', dispatchCount: 0, eventNames: [], listener: null };
+  const ownerForm = button.form || button.closest?.('form') || null;
+  const state = {
+    button, ownerForm, status: 'armed', reason: '', dispatchCount: 0, submitCount: 0,
+    rawSubmitCount: 0, eventNames: [], listener: null,
+    submitPrototype: null, originalSubmitDescriptor: null, guardedSubmit: null,
+  };
   const acknowledgeDispatch = view[acknowledgementBindingName];
   const block = (event, reason) => {
     state.status = 'blocked';
     state.reason = reason;
-    event.preventDefault();
-    event.stopPropagation();
-    event.stopImmediatePropagation();
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+    }
   };
   state.listener = event => {
     if (state.status === 'blocked') {
       block(event, state.reason || 'dispatch_already_blocked');
+      return;
+    }
+    if (!liveBindingMatches()) {
+      block(event, 'dispatch_binding_changed');
+      return;
+    }
+    if (event.type === 'submit') {
+      if (event.target !== ownerForm || event.submitter !== button || state.submitCount !== 0) {
+        block(event, 'dispatch_submitter_changed');
+        return;
+      }
+      if (state.status === 'armed' && state.dispatchCount === 0) {
+        let acknowledgement;
+        try {
+          acknowledgement = acknowledgeDispatch({
+            token,
+            secret: acknowledgementSecret,
+            buttonId: expectedButtonId,
+            documentInstance: expectedDocumentInstance,
+            controlInstance: expectedControlInstance,
+            formId: expectedFormId,
+            formInstance: expectedFormInstance,
+            dispatchCount: 1,
+          });
+        } catch {
+          block(event, 'dispatch_acknowledgement_failed');
+          return;
+        }
+        if (!acknowledgement || typeof acknowledgement.then !== 'function') {
+          block(event, 'dispatch_acknowledgement_failed');
+          return;
+        }
+        acknowledgement.catch(() => {});
+        state.status = 'dispatched';
+        state.dispatchCount = 1;
+      } else if (state.status !== 'dispatched' || state.dispatchCount !== 1) {
+        block(event, 'dispatch_binding_changed');
+        return;
+      }
+      state.submitCount = 1;
       return;
     }
     const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
@@ -121,11 +169,19 @@ export function armWorkdayStepDispatchGuardInPage(button, {
       || event.target === button
       || button.contains?.(event.target) === true;
     if (!eventBelongsToButton) {
+      const isChoiceClick = path.some(node => node?.nodeType === 1
+        && node.matches?.('[role="option"], [role="listbox"], [role="combobox"], [aria-autocomplete], [data-automation-id*="option" i]'));
+      const pathControl = path.find(node => node?.nodeType === 1
+        && node.matches?.('button, input[type="submit"], input[type="image"], input[type="button"], a[href], [role="button"], [role="link"]'));
+      const pathControlName = pathControl ? labelsFor(pathControl).join(' ') : '';
+      const pathControlMutates = Boolean(pathControl && (
+        (pathControl.tagName === 'INPUT' && ['submit', 'image'].includes(String(pathControl.type || '').toLowerCase()))
+        || (pathControl.tagName === 'BUTTON' && String(pathControl.getAttribute('type') || 'submit').toLowerCase() === 'submit')
+        || (pathControl.matches?.('a[href], [role="link"]') && Boolean(pathControl.getAttribute('href')))
+        || nextRe.test(pathControlName) || submitRe.test(pathControlName)
+      ));
+      if (allowNonTargetChoiceClicks && (event.type !== 'click' || isChoiceClick && !pathControlMutates)) return;
       block(event, 'dispatch_target_changed');
-      return;
-    }
-    if (!liveBindingMatches()) {
-      block(event, 'dispatch_binding_changed');
       return;
     }
     if (event.type === 'click') {
@@ -161,7 +217,7 @@ export function armWorkdayStepDispatchGuardInPage(button, {
     }
   };
   const installListeners = () => {
-    for (const eventName of ['pointerdown', 'mousedown', 'click']) {
+    for (const eventName of ['pointerdown', 'mousedown', 'click', 'submit']) {
       view.addEventListener(eventName, state.listener, true);
       state.eventNames.push(eventName);
     }
@@ -174,10 +230,177 @@ export function armWorkdayStepDispatchGuardInPage(button, {
     state.status = 'blocked';
     state.reason = 'dispatch_binding_changed';
     installListeners();
-    return fail('dispatch_binding_changed');
   }
-  installListeners();
+  if (!registry[token]) installListeners();
+  const submitPrototype = view.HTMLFormElement?.prototype;
+  const submitDescriptor = submitPrototype && Object.getOwnPropertyDescriptor(submitPrototype, 'submit');
+  if (submitPrototype && submitDescriptor?.writable === true && typeof submitDescriptor.value === 'function') {
+    state.submitPrototype = submitPrototype;
+    state.originalSubmitDescriptor = submitDescriptor;
+    state.guardedSubmit = function guardedWorkdayStepSubmit(...args) {
+      if (this !== ownerForm || state.status !== 'dispatched' || state.dispatchCount !== 1
+        || state.submitCount !== 0 || state.rawSubmitCount !== 0 || !liveBindingMatches()) {
+        block(null, 'dispatch_raw_submit_unproven');
+        return undefined;
+      }
+      state.rawSubmitCount = 1;
+      state.submitCount = 1;
+      return submitDescriptor.value.apply(this, args);
+    };
+    try {
+      Object.defineProperty(submitPrototype, 'submit', { ...submitDescriptor, value: state.guardedSubmit });
+    } catch {
+      clearWorkdayStepDispatchGuardInPage(token, view);
+      return fail('implicit_submit_guard_unavailable');
+    }
+  } else {
+    clearWorkdayStepDispatchGuardInPage(token, view);
+    return fail('implicit_submit_guard_unavailable');
+  }
+  if (state.status !== 'armed') return fail(state.reason || 'dispatch_binding_changed');
   return { ok: true, buttonId: expectedButtonId, formId: expectedFormId };
+}
+
+/** Allow listbox Enter handling but stop any implicit Workday form advance. */
+export function armWorkdayImplicitSubmitBlockerInPage(form, {
+  token = '',
+  expectedFormId = '',
+  expectedFormInstance = '',
+  expectedDocumentInstance = '',
+  expectedPageUrl = '',
+  expectedFrameUrl = '',
+  nextPattern = '',
+  nextFlags = 'i',
+  submitPattern = '',
+  submitFlags = 'i',
+} = {}) {
+  const document = form?.ownerDocument || globalThis.document;
+  const view = document?.defaultView;
+  const targetForm = expectedFormId ? form : null;
+  const fail = reason => ({ ok: false, reason });
+  if (!document || !view || typeof token !== 'string' || !token
+    || !expectedDocumentInstance || !expectedPageUrl || !expectedFrameUrl
+    || Boolean(targetForm) !== Boolean(expectedFormId && expectedFormInstance)) return fail('invalid_dispatch_binding');
+  try {
+    if (new URL(expectedPageUrl).origin !== new URL(expectedFrameUrl).origin) {
+      return fail('dispatch_binding_changed');
+    }
+  } catch {
+    return fail('invalid_dispatch_binding');
+  }
+  let nextRe;
+  let submitRe;
+  try {
+    nextRe = new RegExp(nextPattern, nextFlags);
+    submitRe = new RegExp(submitPattern, submitFlags);
+  } catch {
+    return fail('invalid_dispatch_patterns');
+  }
+  const identityState = view.__frontalierePortalControlIdentity;
+  const compact = value => String(value ?? '').normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/\s+/gu, ' ').trim();
+  const controlName = control => compact([
+    control?.getAttribute?.('aria-label'),
+    control?.innerText,
+    control?.value,
+    control?.textContent,
+    control?.getAttribute?.('title'),
+  ].filter(Boolean).join(' '));
+  const isSubmitControl = control => control?.tagName === 'BUTTON'
+      && String(control.getAttribute('type') || 'submit').toLowerCase() === 'submit'
+    || control?.tagName === 'INPUT' && ['submit', 'image'].includes(String(control.type || '').toLowerCase());
+  const bindingMatches = () => {
+    let currentPageUrl = '';
+    try {
+      currentPageUrl = String(view.top?.location?.href || '');
+    } catch {
+      return false;
+    }
+    return String(document.__frontalierePortalDocumentInstance || '') === expectedDocumentInstance
+      && currentPageUrl === expectedPageUrl
+      && String(view.location?.href || '') === expectedFrameUrl
+      && (!targetForm || (targetForm.isConnected && targetForm.ownerDocument === document
+        && String(targetForm.getAttribute('data-aa-id') || '') === expectedFormId
+        && String(identityState?.nodes?.get(targetForm) || '') === expectedFormInstance));
+  };
+  const registry = view.__frontaliereWorkdayStepDispatchGuards
+    || (view.__frontaliereWorkdayStepDispatchGuards = Object.create(null));
+  if (registry[token]) return fail('dispatch_token_in_use');
+  const state = {
+    form: targetForm,
+    status: 'armed',
+    reason: '',
+    dispatchCount: 0,
+    eventNames: [],
+    listener: null,
+    submitPrototype: null,
+    originalSubmitDescriptor: null,
+    guardedSubmit: null,
+  };
+  const block = (event, reason) => {
+    state.status = 'blocked';
+    state.reason = reason;
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+    }
+  };
+  state.listener = event => {
+    if (!bindingMatches()) {
+      block(event, 'dispatch_binding_changed');
+      return;
+    }
+    if (event.type === 'submit') {
+      block(event, 'implicit_form_submit');
+      return;
+    }
+    if (event.type !== 'click') return;
+    const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+    const control = path.find(node => node?.nodeType === 1
+      && node.matches?.('button, input[type="submit"], input[type="image"], input[type="button"], a[href], [role="button"], [role="link"]'))
+      || (event.target?.nodeType === 1 ? event.target.closest?.('button, input[type="submit"], input[type="image"], input[type="button"], a[href], [role="button"], [role="link"]') : null);
+    if (control) {
+      const name = controlName(control);
+      if (isSubmitControl(control) || control.matches?.('a[href], [role="link"]') && Boolean(control.getAttribute('href'))
+        || nextRe.test(name) || submitRe.test(name)) {
+        block(event, 'implicit_form_advance');
+        return;
+      }
+    }
+    const isChoiceClick = path.some(node => node?.nodeType === 1
+      && node.matches?.('[role="option"], [role="listbox"], [role="combobox"], [aria-autocomplete], [data-automation-id*="option" i]'));
+    if (isChoiceClick) return;
+    block(event, 'implicit_form_action');
+  };
+  if (!bindingMatches()) {
+    state.status = 'blocked';
+    state.reason = 'dispatch_binding_changed';
+  }
+  registry[token] = state;
+  for (const eventName of ['click', 'submit']) {
+    view.addEventListener(eventName, state.listener, true);
+    state.eventNames.push(eventName);
+  }
+  const prototype = view.HTMLFormElement?.prototype;
+  const submitDescriptor = prototype && Object.getOwnPropertyDescriptor(prototype, 'submit');
+  if (prototype && submitDescriptor?.writable === true && typeof submitDescriptor.value === 'function') {
+    state.submitPrototype = prototype;
+    state.originalSubmitDescriptor = submitDescriptor;
+    state.guardedSubmit = function guardedWorkdayFormSubmit(...args) {
+      block(null, 'implicit_form_submit');
+      return undefined;
+    };
+    try {
+      Object.defineProperty(prototype, 'submit', { ...submitDescriptor, value: state.guardedSubmit });
+    } catch {
+      clearWorkdayStepDispatchGuardInPage(token, view);
+      return fail('implicit_submit_guard_unavailable');
+    }
+  } else {
+    clearWorkdayStepDispatchGuardInPage(token, view);
+    return fail('implicit_submit_guard_unavailable');
+  }
+  return state.status === 'armed' ? { ok: true, ...(targetForm ? { formId: expectedFormId } : {}) } : fail(state.reason);
 }
 
 export function readWorkdayStepDispatchGuardInPage(token, targetWindow = globalThis.window) {
@@ -191,6 +414,9 @@ export function clearWorkdayStepDispatchGuardInPage(token, targetWindow = global
   const state = registry?.[token];
   if (!state) return false;
   for (const eventName of state.eventNames) view.removeEventListener(eventName, state.listener, true);
+  if (state.submitPrototype && state.originalSubmitDescriptor && state.submitPrototype.submit === state.guardedSubmit) {
+    Object.defineProperty(state.submitPrototype, 'submit', state.originalSubmitDescriptor);
+  }
   delete registry[token];
   return true;
 }

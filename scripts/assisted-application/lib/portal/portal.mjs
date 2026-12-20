@@ -76,7 +76,7 @@ export { hasNewValidationText } from './fill.mjs';
 import { detectLanguageWithConfidence } from '../../../lib/detect-language.mjs';
 import { classifyLiveness, isHardClosed } from '../liveness.mjs';
 import { armFinalFormClickGuardInPage, clearFinalFormGuardInPage, installFinalFormGuardCaptureInPage, readFinalFormGuardStatusInPage } from './form-contract.mjs';
-import { armWorkdayStepDispatchGuardInPage, clearWorkdayStepDispatchGuardInPage, readWorkdayStepDispatchGuardInPage } from './workday-step-control.mjs';
+import { armWorkdayImplicitSubmitBlockerInPage, armWorkdayStepDispatchGuardInPage, clearWorkdayStepDispatchGuardInPage, readWorkdayStepDispatchGuardInPage } from './workday-step-control.mjs';
 import { isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenantAccountRoute, isWorkdayTenantUrl, sameWorkdayJobRoute, workdayBareLocaleFallbackUrl, workdayJobRoute, workdayManualApplicationUrl } from './workday-route.mjs';
 import { POSTING_BINDING_STATUS, resolvePostingBinding } from './posting-binding.mjs';
 import { installPortalReplayFence } from './replay-fence.mjs';
@@ -4199,7 +4199,7 @@ async function awaitWorkdayStepDispatchAcknowledgement(promise, timeoutMs = 6_00
 }
 
 /** Dispatch a Workday Next only while the exact snapshot node still proves that intent. */
-async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, continuity } = {}) {
+async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, continuity } = {}, { dispatch = null, allowNoDispatch = false } = {}) {
   const frameNumber = button?.frame;
   const currentUrl = typeof page?.url === 'function' ? page.url() : '';
   const expectedUrl = String(button?.pageUrl || '');
@@ -4284,6 +4284,7 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
       nextFlags: NEXT_RE.flags,
       submitPattern: SUBMIT_RE.source,
       submitFlags: SUBMIT_RE.flags,
+      allowNonTargetChoiceClicks: allowNoDispatch,
     }).catch(() => null);
     if (!armedResult?.ok) throw unresolvedPreDispatchControlClick();
     try {
@@ -4293,10 +4294,18 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
     } catch {
       throw unresolvedPreDispatchControlClick();
     }
+    let dispatchError = null;
     try {
-      await locator.click({ timeout: 6_000 });
-    } catch { /* A capture-time acknowledgement decides whether dispatch occurred. */ }
+      if (typeof dispatch === 'function') await dispatch();
+      else await locator.click({ timeout: 6_000 });
+    } catch (error) {
+      dispatchError = error;
+    }
     const status = await frame.evaluate(readWorkdayStepDispatchGuardInPage, token).catch(() => ({ status: 'missing' }));
+    if (allowNoDispatch && status?.status === 'armed' && status?.dispatchCount === 0 && !pending.acknowledged) {
+      if (dispatchError) throw unresolvedPreDispatchControlClick();
+      return 'workday-no-submit';
+    }
     const acknowledged = pending.acknowledged || await awaitWorkdayStepDispatchAcknowledgement(acknowledgement);
     const liveDispatch = status?.status === 'dispatched' && status?.dispatchCount === 1;
     const documentNavigated = status?.status === 'missing';
@@ -4312,6 +4321,68 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
     binding.pending.delete(token);
     // A timed-out evaluate can have installed the listener without returning
     // its result, so always attempt token cleanup while the original frame lives.
+    await frame.evaluate(clearWorkdayStepDispatchGuardInPage, token).catch(() => false);
+  }
+}
+
+async function pressWorkdayEnterWithSubmitBlocker(page, actionInfo, locator) {
+  const frameNumber = actionInfo?.frame;
+  const expectedPageUrl = String(actionInfo?.pageUrl || '');
+  const expectedFrameUrl = String(actionInfo?.frameUrl || '');
+  const expectedDocumentInstance = String(actionInfo?.documentInstance || '');
+  const expectedFormId = String(actionInfo?.formId || '');
+  const expectedFormInstance = String(actionInfo?.formInstance || '');
+  if (!Number.isSafeInteger(frameNumber) || frameNumber < 0 || !expectedPageUrl || !expectedFrameUrl
+    || !expectedDocumentInstance || Boolean(expectedFormId) !== Boolean(expectedFormInstance)) {
+    throw unresolvedPreDispatchControlClick();
+  }
+  if (page.url() !== expectedPageUrl) throw unresolvedPreDispatchControlClick();
+  const frame = page.frames()?.[frameNumber];
+  if (!frame || typeof frame.locator !== 'function' || typeof frame.evaluate !== 'function') {
+    throw unresolvedPreDispatchControlClick();
+  }
+  try {
+    if (String(frame.url() || '') !== expectedFrameUrl
+      || new URL(expectedPageUrl).origin !== new URL(expectedFrameUrl).origin) {
+      throw unresolvedPreDispatchControlClick();
+    }
+  } catch {
+    throw unresolvedPreDispatchControlClick();
+  }
+  const validId = value => !value || /^[\w-]{1,80}$/u.test(value);
+  if (!validId(expectedFormId) || !expectedFormInstance && expectedFormId) throw unresolvedPreDispatchControlClick();
+  const ownerLocator = expectedFormId
+    ? frame.locator(`[data-aa-id="${expectedFormId}"]`)
+    : frame.locator('html');
+  if (await ownerLocator.count().catch(() => 0) !== 1) throw unresolvedPreDispatchControlClick();
+  const token = randomUUID();
+  try {
+    const armed = await ownerLocator.evaluate(armWorkdayImplicitSubmitBlockerInPage, {
+      token,
+      expectedFormId,
+      expectedFormInstance,
+      expectedDocumentInstance,
+      expectedPageUrl,
+      expectedFrameUrl,
+      nextPattern: NEXT_RE.source,
+      nextFlags: NEXT_RE.flags,
+      submitPattern: SUBMIT_RE.source,
+      submitFlags: SUBMIT_RE.flags,
+    }).catch(() => null);
+    if (!armed?.ok) throw unresolvedPreDispatchControlClick();
+    if (page.url() !== expectedPageUrl || String(frame.url() || '') !== expectedFrameUrl) {
+      throw unresolvedPreDispatchControlClick();
+    }
+    let dispatchError = null;
+    try {
+      await locator.press('Enter', { timeout: 6_000 });
+    } catch (error) {
+      dispatchError = error;
+    }
+    const status = await frame.evaluate(readWorkdayStepDispatchGuardInPage, token).catch(() => ({ status: 'missing' }));
+    if (status?.status !== 'armed' || dispatchError) throw unresolvedPreDispatchControlClick();
+    return 'workday-enter-non-mutating';
+  } finally {
     await frame.evaluate(clearWorkdayStepDispatchGuardInPage, token).catch(() => false);
   }
 }
@@ -15869,6 +15940,17 @@ export async function submitViaPortal(ctx) {
         maxRounds: COOKIE_AGENT_ROUNDS,
         navigationEnabled: false,
         reservedButtons: COOKIE_AGENT_RESERVED_BUTTONS,
+        workdayActionGuard: async (targetPage, action, actionInfo = {}, { locator = null } = {}) => {
+          if (!isWorkdayTenantUrl(ctx.applyUrl) || action.action !== 'press' || action.value !== 'Enter') {
+            return { allow: true };
+          }
+          try {
+            await pressWorkdayEnterWithSubmitBlocker(targetPage, actionInfo, locator);
+            return { allow: true, handled: true };
+          } catch {
+            return { allow: false };
+          }
+        },
         log,
       });
     } catch (error) {
@@ -16681,7 +16763,7 @@ export async function submitViaPortal(ctx) {
             && !targetStage.prefinal
             && (targetEntryBound || !['receipt', 'review_navigation', 'final_review', 'posting_mismatch'].includes(targetStage.kind));
         };
-        const workdayActionGuard = async (targetPage, action, actionInfo = {}, { allowApplicationEntry = false } = {}) => {
+        const workdayActionGuard = async (targetPage, action, actionInfo = {}, { locator = null } = {}) => {
           if (!isWorkdayTenantUrl(ctx.applyUrl)) return { allow: true };
           const targetUrl = targetPage.url();
           const currentSnapshot = await extractFields(targetPage, NAVIGATION).catch(() => null);
@@ -16706,11 +16788,9 @@ export async function submitViaPortal(ctx) {
               applyUrl: ctx.applyUrl,
               postingUrl,
             });
-            if (!workdayStepContinuity) return { allow: false };
-            stage = applicationStage(stageSnapshot, { ...stageOptions, workdayStepContinuity });
+            if (!workdayStepContinuity) stage = { kind: 'unknown_apply', workdayStepContinuityFailed: true };
+            else stage = applicationStage(stageSnapshot, { ...stageOptions, workdayStepContinuity });
           }
-          if (stage.kind === 'application_start' && allowApplicationEntry
-            && isWorkdayJobRouteBound(targetUrl, ctx.applyUrl)) return { allow: true };
           const matchesLiveControl = (expected) => Boolean(expected
             && actionInfo.id === expected.id
             && actionInfo.documentInstance === expected.documentInstance
@@ -16720,39 +16800,111 @@ export async function submitViaPortal(ctx) {
             && actionInfo.frame === expected.frame
             && actionInfo.frameUrl === expected.frameUrl
             && actionInfo.pageUrl === expected.pageUrl);
+          const matchesControlForm = (expected) => Boolean(expected && actionInfo.inForm === true
+            && actionInfo.documentInstance === expected.documentInstance
+            && actionInfo.formId === expected.formId
+            && actionInfo.formInstance === expected.formInstance
+            && actionInfo.frame === expected.frame
+            && actionInfo.frameUrl === expected.frameUrl
+            && actionInfo.pageUrl === expected.pageUrl);
+          const sameOriginActionFrame = () => {
+            if (actionInfo.pageUrl !== targetUrl) return false;
+            try {
+              return new URL(actionInfo.frameUrl).origin === new URL(targetUrl).origin;
+            } catch { return false; }
+          };
+          const matchesSameOriginStageControl = (expected) => matchesLiveControl(expected) && sameOriginActionFrame();
           const actionUrl = action.action === 'goto'
             ? String(action.value || '')
             : String(actionInfo.href || '');
-          if (stage.kind === 'review_navigation' && stage.destination
-            && ['click', 'goto'].includes(action.action)
-            && (action.action === 'goto' || matchesLiveControl(stage.control))) {
-            let sameDestination = false;
+          const actionName = String(actionInfo.name || actionInfo.label || '');
+          const sameDestination = (destination) => {
             try {
-              sameDestination = new URL(actionUrl, targetUrl).href === new URL(stage.destination, targetUrl).href;
-            } catch { /* Unparseable destinations are not runner-owned routes. */ }
-            if (!sameDestination) return { allow: false };
+              return new URL(actionUrl, targetUrl).href === new URL(destination, targetUrl).href;
+            } catch { return false; }
+          };
+          const exactReviewControlAction = ['click', 'press'].includes(action.action)
+            && (action.action !== 'press' || action.value === 'Enter')
+            && matchesSameOriginStageControl(stage.control);
+          if (stage.kind === 'review_navigation' && stage.destination
+            && ((action.action === 'goto' && sameDestination(stage.destination)) || exactReviewControlAction)) {
             try {
               await targetPage.goto(stage.destination, { waitUntil: 'domcontentloaded' });
+              return { allow: true, handled: true, navigation: true };
+            } catch {
+              return { allow: false };
+            }
+          }
+          if (stage.kind === 'review_navigation') return { allow: false };
+          if (stage.kind === 'application_start' && isWorkdayJobRouteBound(targetUrl, ctx.applyUrl)
+            && matchesSameOriginStageControl(stage.control)
+            && action.action === 'press' && action.value === 'Enter' && locator) {
+            try {
+              await locator.press('Enter', { timeout: 6_000 });
+              return { allow: true, handled: true, navigation: true };
+            } catch {
+              return { allow: false };
+            }
+          }
+          if (stage.kind === 'application_start' && isWorkdayJobRouteBound(targetUrl, ctx.applyUrl)
+            && matchesSameOriginStageControl(stage.control)) {
+            if (action.action === 'click') return { allow: true };
+            if (action.action === 'goto' && stage.control.href && sameDestination(stage.control.href)
+              && isWorkdayApplicationRouteBound(actionUrl, ctx.applyUrl)) {
+              try {
+                await targetPage.goto(stage.control.href, { waitUntil: 'domcontentloaded' });
+                return { allow: true, handled: true, navigation: true };
+              } catch {
+                return { allow: false };
+              }
+            }
+          }
+          if (stage.kind === 'form' && stage.workdayStepContinuation === true && workdayStepContinuity
+            && matchesLiveControl(stage.control)
+            && workdayStepControlIntent({ text: actionName }) === 'next') {
+            try {
+              await clickWorkdayStepNext(targetPage, stage.control, {
+                applyUrl: ctx.applyUrl,
+                postingUrl,
+                continuity: workdayStepContinuity,
+              }, action.action === 'press'
+                ? { dispatch: () => locator?.press('Enter', { timeout: 6_000 }) }
+                : {});
+              return { allow: true, handled: true, navigation: true };
+            } catch {
+              return { allow: false };
+            }
+          }
+          if (action.action === 'press' && action.value === 'Enter') {
+            if (stage.kind === 'form' && stage.workdayStepContinuation === true && workdayStepContinuity
+              && matchesControlForm(stage.control) && locator) {
+              try {
+                await clickWorkdayStepNext(targetPage, stage.control, {
+                  applyUrl: ctx.applyUrl,
+                  postingUrl,
+                  continuity: workdayStepContinuity,
+                }, {
+                  dispatch: () => locator.press('Enter', { timeout: 6_000 }),
+                  allowNoDispatch: true,
+                });
+                return { allow: true, handled: true };
+              } catch {
+                return { allow: false };
+              }
+            }
+            try {
+              await pressWorkdayEnterWithSubmitBlocker(targetPage, actionInfo, locator);
               return { allow: true, handled: true };
             } catch {
               return { allow: false };
             }
           }
-          if (stage.kind !== 'form' || stage.workdayStepContinuation !== true
-            || !workdayStepContinuity || action.action !== 'click' && action.action !== 'press'
-            || action.action === 'press' && action.value !== 'Enter'
-            || workdayStepControlIntent({ text: String(actionInfo.name || '') }) !== 'next'
-            || !matchesLiveControl(stage.control)) return { allow: false };
-          try {
-            await clickWorkdayStepNext(targetPage, stage.control, {
-              applyUrl: ctx.applyUrl,
-              postingUrl,
-              continuity: workdayStepContinuity,
-            });
-            return { allow: true, handled: true };
-          } catch {
-            return { allow: false };
+          if (['click', 'goto'].includes(action.action)) {
+            const advance = workdayStepControlIntent({ text: actionName }) === 'next';
+            if (sameOriginActionFrame() && !advance && isExplicitSignInNavigationLabel(actionName)
+              && isWorkdayTenantAccountRoute(actionUrl, ctx.applyUrl)) return { allow: true };
           }
+          return { allow: false };
         };
         agent = await completeWithAgent({
           page,
@@ -18121,6 +18273,7 @@ export async function submitViaPortal(ctx) {
         const agentUrl = page.url();
         const agent = await runAgent(after, agentHint);
         const liveAfterAgent = await extractFields(page, NAVIGATION).catch(() => after);
+        if (agent?.handoffReason === 'application_stage_unknown') return await handoff('application_stage_unknown');
         if (agent?.captcha || (agent?.status === 'PARKED' && isCaptchaQuestion(agent.reason)) || liveAfterAgent?.captcha) {
           return await handoff('captcha');
         }
