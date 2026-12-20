@@ -69,10 +69,21 @@ function withdrawalMessageId(orderId, sentAt) {
   return `<wd-${orderId.replace(/[^A-Za-z0-9_-]/g, '')}-${sentAt}@candidature.frontaliereticino.ch>`;
 }
 
+function withdrawalPaymentConfirmed(order) {
+  return order.paymentStatus === 'paid' || Boolean(order.paidAt && order.checkoutSessionStatus === 'completed');
+}
+
 export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCascade, nowMs }) {
   const ref = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
   const flowRef = ref.collection('automation').doc('flow');
   const draftRef = ref.collection('ai_drafts').doc('current');
+  function closeAsPaid(transaction, patch = {}) {
+    transaction.set(ref, {
+      unpaidWithdrawal: { ...patch, status: 'paid_before_withdrawal', closedAt: nowMs, by: actor },
+      submissionCharge: { dunning: { closedAt: nowMs, closeReason: 'payment_confirmed' } },
+    }, { merge: true });
+    return { status: 'paid_before_withdrawal' };
+  }
   async function finish(transaction, order, patch) {
     const slot = await readConciergeSlot(transaction, db, order);
     const release = !order.conciergeSlotReleasedAt && slot?.service && slot.proposal?.status === 'accepted'
@@ -80,7 +91,7 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
     if (release) releaseConciergeSlot(transaction, slot, {
       orderId, nowMs, declineReason: 'unpaid_fee', requestedBy: actor, requestPrefix: 'unpaid-withdrawal',
     });
-    if (order.paymentStatus === 'paid' && !order.unpaidWithdrawal.paymentAfterWithdrawalAt) {
+    if (withdrawalPaymentConfirmed(order) && !order.unpaidWithdrawal.paymentAfterWithdrawalAt) {
       recordPaymentAfterUnpaidWithdrawal(transaction, ref, nowMs);
     }
     transaction.set(ref, {
@@ -103,9 +114,17 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
     const unknownAt = withdrawal.unknownAt ?? withdrawal.sendingAt ?? nowMs;
     if (action === 'confirm_sent') {
       const sentMessageId = withdrawal.sendingAt == null ? null : withdrawalMessageId(orderId, withdrawal.sendingAt);
-      await finish(transaction, order, { channel: 'email', unknownAt, verifiedBy: actor, verifiedAt: nowMs,
-        ...(sentMessageId ? { sentMessageId } : {}) });
-      return { status: 'sent', outbound: {
+      const verified = { channel: 'email', unknownAt, verifiedBy: actor, verifiedAt: nowMs,
+        ...(sentMessageId ? { sentMessageId } : {}) };
+      const paid = withdrawalPaymentConfirmed(order);
+      if (paid) {
+        closeAsPaid(transaction, { ...verified, paymentBeforeWithdrawalConfirmedAt: nowMs });
+        transaction.set(ref.collection('events').doc('payment-before-withdrawal-confirmed'),
+          buildAssistedApplicationEvent('payment_before_withdrawal_confirmed', { at: nowMs, by: actor }));
+      } else {
+        await finish(transaction, order, verified);
+      }
+      return { status: paid ? 'paid_before_withdrawal' : 'sent', outbound: {
         messageIds: sentMessageId ? [sentMessageId] : [], to: withdrawal.to,
         subject: replySubject(withdrawal.subject), at: withdrawal.sendingAt ?? nowMs,
       } };
@@ -116,10 +135,7 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
       } }, { merge: true });
       return { status: 'due' };
     }
-    if (withdrawal.status === 'due' && order.paymentStatus === 'paid') {
-      transaction.set(ref, { unpaidWithdrawal: { status: 'paid_before_withdrawal', closedAt: nowMs, by: actor } }, { merge: true });
-      return { status: 'paid_before_withdrawal' };
-    }
+    if (withdrawal.status === 'due' && withdrawalPaymentConfirmed(order)) return closeAsPaid(transaction);
     if (action === 'keep') {
       transaction.set(ref, {
         unpaidWithdrawal: { status: 'kept', closedAt: nowMs, by: actor },
@@ -140,7 +156,7 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
   });
   if (claim.outbound) {
     await recordOutboundMail(db, orderId, claim.outbound);
-    return { status: 'sent' };
+    return { status: claim.status, verifiedSent: true };
   }
   if (!claim.order) return claim;
   const { order, withdrawal, draft, flow } = claim;
@@ -149,6 +165,14 @@ export async function actOnUnpaidWithdrawal({ db, orderId, action, actor, sendCa
   const ownMessageId = withdrawalMessageId(orderId, nowMs);
   const thread = withdrawalThread(withdrawal, ownMessageId);
   const text = withdrawal.preview;
+  const cancelled = await db.runTransaction(async transaction => {
+    const current = (await transaction.get(ref)).data();
+    if (current?.unpaidWithdrawal?.status !== 'sending' || current.unpaidWithdrawal.sendingAt !== nowMs) {
+      return { status: current?.unpaidWithdrawal?.status || 'not_due' };
+    }
+    return withdrawalPaymentConfirmed(current) ? closeAsPaid(transaction) : null;
+  });
+  if (cancelled) return cancelled;
   let status = 'unknown';
   try {
     const result = await sendCascade([{

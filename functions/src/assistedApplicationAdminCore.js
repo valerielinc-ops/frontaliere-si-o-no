@@ -234,6 +234,7 @@ function serializeOrder(doc, cvUrl) {
     unpaidWithdrawal: data.unpaidWithdrawal ? {
       status: data.unpaidWithdrawal.status,
       channel: data.unpaidWithdrawal.channel,
+      paymentBeforeWithdrawalConfirmedAt: data.unpaidWithdrawal.paymentBeforeWithdrawalConfirmedAt || null,
       paymentAfterWithdrawalAt: data.unpaidWithdrawal.paymentAfterWithdrawalAt || null,
       preview: data.unpaidWithdrawal.preview || '',
     } : null,

@@ -249,7 +249,7 @@ const PAID_COMPARISONS: Record<string, { count: number; why: string }> = {
   'functions/src/assistedApplicationNotifications.js': { count: 3, why: `${PAYMENT_ONLY} (e-mail «paga dopo»: la ricevuta parte solo se l'addebito è riuscito, mai per un ordine ancora autorizzato)` },
   'functions/src/assistedApplicationPaymentRecovery.js': { count: 6, why: PAYMENT_ONLY },
   'functions/src/assistedApplicationSubmissionCharge.js': { count: 3, why: `${PAYMENT_ONLY} (addebito «paga dopo»: un ordine già saldato passa alla chiusura dell’addebito e allo spegnimento della carta anche se il ritiro è in coda)` },
-  'functions/src/assistedApplicationUnpaidWithdrawal.js': { count: 2, why: `${PAYMENT_ONLY} (ritiro: un incasso confermato annulla il ritiro ancora dovuto o viene segnalato al proprietario quando il ritiro è registrato)` },
+  'functions/src/assistedApplicationUnpaidWithdrawal.js': { count: 1, why: `${PAYMENT_ONLY} (ritiro: un incasso confermato annulla il ritiro ancora dovuto o viene segnalato al proprietario quando il ritiro è registrato)` },
   'functions/src/assistedApplicationSumupWebhook.js': { count: 2, why: `${PAYMENT_ONLY} (webhook SumUp)` },
   'functions/src/metaConversionsApi.js': { count: 1, why: `${REVENUE} (conversione Meta del concierge)` },
   'functions/src/sumupPaymentTest.js': { count: 1, why: `${PAYMENT_ONLY} (prova pagamento SumUp)` },

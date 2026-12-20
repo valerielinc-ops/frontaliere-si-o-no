@@ -589,7 +589,7 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
   };
 
   const withdrawalQueue = orders.filter(({ unpaidWithdrawal: entry }) =>
-    entry && (['due', 'sending', 'unknown'].includes(entry.status) || entry.paymentAfterWithdrawalAt));
+    entry && (['due', 'sending', 'unknown'].includes(entry.status) || entry.paymentAfterWithdrawalAt || entry.paymentBeforeWithdrawalConfirmedAt));
   const actOnWithdrawal = async (orderId: string, action: 'automationSendUnpaidWithdrawal' | 'automationMarkUnpaidWithdrawal' | 'automationKeepUnpaidWithdrawal'
     | 'automationConfirmUnpaidWithdrawalSent' | 'automationConfirmUnpaidWithdrawalNotSent') => {
     if (!user || pendingAction) return;
@@ -598,7 +598,7 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
       const result = await runAutomationAdminAction(user, orderId, action);
       await loadOrders(true);
       if (result.status === 'paid_before_withdrawal') {
-        setMessage({ ok: true, text: 'Quota saldata. La candidatura resta inviata.' });
+        setMessage({ ok: true, text: result.verifiedSent ? 'Invio verificato su una candidatura pagata. Controlla il ritiro con il datore.' : 'Quota saldata. La candidatura resta inviata.' });
       } else if (['email_unavailable', 'order_purged', 'not_due'].includes(String(result.status))) {
         setMessage({ ok: false, text: 'L’azione non è più disponibile per questa candidatura.' });
       }
@@ -661,6 +661,7 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
               <article key={order.orderId} className="min-w-0 space-y-2 rounded-stripe border border-edge bg-surface p-3 text-sm">
                 <h4 className="break-words font-semibold text-heading">{order.companyName} · {order.jobTitle}</h4>
                 <p>Invio {order.submittedAt ? new Date(order.submittedAt).toLocaleDateString('it-IT') : '—'} · Scadenza {deadline ? new Date(deadline).toLocaleDateString('it-IT') : '—'} · Tentativi {order.submissionCharge?.attempt ?? 0}</p>
+                {entry.paymentBeforeWithdrawalConfirmedAt && <p role="status">Ritiro via e-mail confermato per una candidatura pagata. Controlla l’esito con il datore.</p>}
                 {entry.paymentAfterWithdrawalAt && <p role="status">Pagamento ricevuto dopo il ritiro.</p>}
                 {entry.status === 'sending' && <p role="status">Invio in corso.</p>}
                 {entry.status === 'unknown' && <p role="status">Controlla nella posta inviata o nel fornitore se il messaggio è partito, poi registra l’esito.</p>}

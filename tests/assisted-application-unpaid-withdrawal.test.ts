@@ -105,6 +105,30 @@ describe('unpaid application withdrawal', () => {
     expect(sendCascade).toHaveBeenCalledTimes(paid ? 0 : 1);
   });
 
+  it.each([
+    { paymentStatus: 'paid' },
+    { paidAt: nowMs, checkoutSessionStatus: 'completed' },
+  ])('cancels a claimed withdrawal when payment is recorded before sending (%j)', async payment => {
+    const { db, ref, setup } = fixture();
+    await setup();
+    await markUnpaidWithdrawalDue({ db, orderId, nowMs });
+    const runTransaction = db.runTransaction.bind(db);
+    db.runTransaction = async (callback: Parameters<typeof runTransaction>[0]) => {
+      const result = await runTransaction(callback);
+      if (result?.status === 'sending') await ref.set(payment, { merge: true });
+      return result;
+    };
+    const sendCascade = vi.fn();
+    expect(await actOnUnpaidWithdrawal({ db, orderId, actor, nowMs, sendCascade, action: 'email' }))
+      .toEqual({ status: 'paid_before_withdrawal' });
+    expect(sendCascade).not.toHaveBeenCalled();
+    expect((await ref.get()).data()).toMatchObject({
+      submissionStatus: 'submitted',
+      unpaidWithdrawal: { status: 'paid_before_withdrawal' },
+      submissionCharge: { dunning: { closedAt: nowMs, closeReason: 'payment_confirmed' } },
+    });
+  });
+
   async function ambiguousWithdrawal() {
     const { db, ref, setup } = fixture();
     await setup();
@@ -138,6 +162,26 @@ describe('unpaid application withdrawal', () => {
       expect(order.outboundMail).toHaveLength(1);
       expect(payLaterEmailTransitions({}, order, verifiedAt)).toEqual(['application_withdrawn_unpaid']);
     }
+    expect(sendCascade).toHaveBeenCalledTimes(1);
+  });
+
+  it('records a verified send on a paid order for the owner without withdrawing it', async () => {
+    const { ref, args, sendCascade } = await ambiguousWithdrawal();
+    await ref.set({ paymentStatus: 'paid' }, { merge: true });
+    const verifiedAt = nowMs + 1;
+    const action = { ...args, action: 'confirm_sent', nowMs: verifiedAt };
+    await actOnUnpaidWithdrawal(action);
+    await actOnUnpaidWithdrawal(action);
+    const order = (await ref.get()).data();
+    expect(order).toMatchObject({
+      submissionStatus: 'submitted',
+      unpaidWithdrawal: { status: 'paid_before_withdrawal', verifiedBy: actor, verifiedAt,
+        paymentBeforeWithdrawalConfirmedAt: verifiedAt },
+    });
+    expect(payLaterEmailTransitions({}, order, verifiedAt)).not.toContain('application_withdrawn_unpaid');
+    expect((await ref.collection('events').doc('payment-before-withdrawal-confirmed').get()).data()?.eventType)
+      .toBe('payment_before_withdrawal_confirmed');
+    expect(order.outboundMail).toHaveLength(1);
     expect(sendCascade).toHaveBeenCalledTimes(1);
   });
 
