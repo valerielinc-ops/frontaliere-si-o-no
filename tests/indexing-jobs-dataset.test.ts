@@ -203,7 +203,7 @@ describe('planner on mixed sources', () => {
     ]);
   });
 
-  it('class precedence is unchanged across sources: new, priority, delete, updated, backlog', () => {
+  it('across both sources: new, priority, updated and backlog precede delete', () => {
     const l = createLedger(created);
     const earlier = day(5);
     const sm0 = [
@@ -228,10 +228,10 @@ describe('planner on mixed sources', () => {
     expect(plan.map((p) => [p.tier, p.url])).toEqual([
       ['new', job('/cerca-lavoro-zurigo/dataset-new/')],
       ['priority', job('/cerca-lavoro-ticino/priority/')],
-      ['delete', job('/cerca-lavoro-ticino/will-expire/')],
       ['updated', job('/cerca-lavoro-ticino/updated/')],
       ['backlog', job('/cerca-lavoro-zurigo/dataset-backlog/')],
       ['backlog', job('/cerca-lavoro-ticino/backlog/')],
+      ['delete', job('/cerca-lavoro-ticino/will-expire/')],
     ]);
   });
 
