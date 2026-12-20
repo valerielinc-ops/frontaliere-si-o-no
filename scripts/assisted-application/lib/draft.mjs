@@ -751,6 +751,17 @@ export async function buildDraft(ctx) {
     languageRequirements: requirements.languageRequirements,
     workPermitQuote: requirements.workPermitQuote,
     applicationInstructions: requirements.applicationInstructions,
+    submissionMethod: requirements.submissionMethod || null,
+    ...(['postal', 'in_person'].includes(requirements.submissionMethod?.method) ? {
+      postalSubmissionProposal: {
+        recipient: requirements.submissionMethod.recipient,
+        address: requirements.submissionMethod.address,
+        deadline: requirements.submissionMethod.deadline,
+        envelopeMarking: requirements.submissionMethod.envelopeMarking,
+        instructions: requirements.applicationInstructions,
+        photoRequested: Boolean(requirements.submissionMethod.photoQuote),
+      },
+    } : {}),
     // School reports, test results… besides the CV and the letter: the candidate uploads them on the review page.
     requiredDocuments,
     contactPerson,

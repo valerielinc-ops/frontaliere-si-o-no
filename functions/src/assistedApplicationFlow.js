@@ -16,7 +16,7 @@
  *
  * Red flags stop the clocks, they never skip a step:
  *   - owner flags (invented facts in the texts, no posting text, unknown
- *     channel, a suspicious posting, or missing paper-mailing instructions)
+ *     channel, a suspicious posting, or a paper-only application without a postal package)
  *     hold `owner_review` until Valerie acts;
  *     a profile that is not a full match is no flag: the candidate is told
  *     (assistedApplicationFitNotice.js);
@@ -212,6 +212,12 @@ export function factCheckAcknowledged(draft, factCheck = draft?.factCheck) {
   return factCheckTokens(factCheck).every((token) => confirmed.has(token));
 }
 
+export function paperOnlyWithoutPostal(draft, flow) {
+  return ['postal', 'in_person'].includes(draft?.submissionMethod?.method)
+    && flow?.postalSubmission?.enabled !== true
+    && !draft?.acknowledgedFlags?.paper_only;
+}
+
 /**
  * @param {object} draft the AI draft (ai_drafts/current)
  * @param {Record<string,string>} answers candidate answers by question id
@@ -229,11 +235,16 @@ export function evaluateRedFlags(draft, answers = {}, documents = {}, questionAn
   // above the questions, which requirements the CV does not show
   // (assistedApplicationFitNotice.js).
   if (draft?.job?.source === 'none' && !acknowledged('no_posting')) owner.push('no_posting');
-  if ((!draft?.channel || draft.channel.type === 'unknown') && !acknowledged('channel_unknown')) owner.push('channel_unknown');
+  const unreadEmployerPosting = draft?.portalPreRead?.readerError === 'download'
+    && draft?.channel?.type === 'employer_site' && flow?.postalSubmission?.enabled !== true;
+  if ((!draft?.channel || draft.channel.type === 'unknown' || unreadEmployerPosting)
+    && !acknowledged('channel_unknown')) owner.push('channel_unknown');
   // career-ops Block G "Suspicious": the owner looks at the posting first.
   if (draft?.legitimacy?.tier === 'suspicious' && !acknowledged('legitimacy')) owner.push('legitimacy');
-  if (requiredDocumentsFor(draft, flow).some((document) => document.delivery === 'offline')
-    && flow?.postalSubmission?.enabled !== true) owner.push('postal_submission_missing');
+  if (paperOnlyWithoutPostal(draft, flow)
+    || (flow?.postalSubmission?.enabled !== true && requiredDocumentsFor(draft, flow).some((document) => document.delivery === 'offline'))) {
+    owner.push('postal_submission_missing');
+  }
   const candidateFlow = { ...(flow && typeof flow === 'object' ? flow : {}), answers, questionAnswers };
   const { profile, answers: candidateAnswers, platformFacts, candidateAnswerDefaultSuppressionIds,
     candidateAnswerSuppressedQuestionContracts } = candidateWithEdits({ order, draft, flow: candidateFlow });
@@ -1285,6 +1296,7 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
       // own draft, which the candidate approved.
       if (!['owner_takeover', 'candidate_handoff'].includes(state)) return ignore('not_retryable');
       if (isPostalSubmission(flow)) return ignore('postal_submission_requires_candidate');
+      if (paperOnlyWithoutPostal(draft, flow)) return ignore('postal_submission_missing');
       if (roundDraftMissing(current, draft)) return ignore('no_approved_draft');
       if (isCaptchaPortalHold(current)) return ignore('captcha_requires_owner');
       // The robot sends only what the candidate approved. A real order of 2026-10-07 was taken over while
@@ -1303,6 +1315,7 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
     case 'portal_auto_retry': {
       if (state !== 'owner_takeover') return ignore('not_taken_over');
       if (isPostalSubmission(flow)) return ignore('postal_submission_requires_candidate');
+      if (paperOnlyWithoutPostal(draft, flow)) return ignore('postal_submission_missing');
       if (!isAutoRetryablePortalHold(current)) return ignore('not_auto_retryable');
       const retryAt = portalRetryDueAt(current);
       if (!retryAt || retryAt > nowMs) return ignore('portal_retry_not_due');
@@ -1536,6 +1549,7 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
       break;
     case 'submit_needs_candidate': {
       if (state !== 'submitting') return ignore('not_submitting');
+      if (paperOnlyWithoutPostal(draft, flow)) return ignore('postal_submission_missing');
       // Portal adapters return question IDs as strings; submit.mjs returns
       // objects with an `id`. Normalize both shapes before persisting the hold.
       const rawQuestions = Array.isArray(event.questions) ? event.questions : [];
@@ -1723,5 +1737,8 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
     next.heldSince = null;
     next.heldNudges = 0;
   }
+  // Also cover redispatches that bypass enterSubmitting (alias and transient recovery).
+  if (effects.some((effect) => effect.type === 'dispatch' && effect.mode === 'submit')
+    && paperOnlyWithoutPostal(draft, flow)) return ignore('postal_submission_missing');
   return { flow: withHistory(next, event.type, nowMs), effects };
 }
