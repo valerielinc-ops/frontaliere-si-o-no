@@ -12,6 +12,11 @@ export function armWorkdayStepDispatchGuardInPage(button, {
   expectedControlInstance = '',
   expectedFormId = '',
   expectedFormInstance = '',
+  expectedFormAction = '',
+  expectedFormActionAttribute = null,
+  expectedHasSubmitterFormAction = false,
+  expectedSubmitterFormActionAttribute = null,
+  expectedSubmitterFormAction = '',
   expectedPageUrl = '',
   expectedFrameUrl = '',
   nextPattern = '',
@@ -27,11 +32,18 @@ export function armWorkdayStepDispatchGuardInPage(button, {
     || !expectedButtonId || !expectedDocumentInstance || !expectedControlInstance
     || !acknowledgementBindingName || !acknowledgementSecret
     || typeof view[acknowledgementBindingName] !== 'function'
-    || !expectedFormId || !expectedFormInstance || !expectedPageUrl || !expectedFrameUrl) return fail('invalid_dispatch_binding');
+    || !expectedFormId || !expectedFormInstance || !expectedFormAction || !expectedSubmitterFormAction
+    || !expectedPageUrl || !expectedFrameUrl
+    || typeof expectedHasSubmitterFormAction !== 'boolean'
+    || !(expectedFormActionAttribute === null || typeof expectedFormActionAttribute === 'string')
+    || !(expectedSubmitterFormActionAttribute === null || typeof expectedSubmitterFormActionAttribute === 'string')) return fail('invalid_dispatch_binding');
   try {
     // Cross-origin parent/frame ownership has no source-backed proof in this
     // flow. Reject it before installing a dispatch guard or allowing a click.
-    if (new URL(expectedPageUrl).origin !== new URL(expectedFrameUrl).origin) {
+    const pageOrigin = new URL(expectedPageUrl).origin;
+    if (pageOrigin !== new URL(expectedFrameUrl).origin
+      || new URL(expectedFormAction).origin !== pageOrigin
+      || new URL(expectedSubmitterFormAction).origin !== pageOrigin) {
       return fail('dispatch_binding_changed');
     }
   } catch {
@@ -99,10 +111,25 @@ export function armWorkdayStepDispatchGuardInPage(button, {
       || button.disabled === true || String(button.getAttribute('aria-disabled') || '').toLowerCase() === 'true'
       || button.hidden === true || String(button.getAttribute('aria-hidden') || '').toLowerCase() === 'true') return false;
     const owner = button.form || button.closest?.('form') || null;
+    const hasSubmitterFormAction = button.hasAttribute('formaction');
+    const submitterFormActionAttribute = hasSubmitterFormAction ? button.getAttribute('formaction') : null;
+    let submitterFormAction = '';
+    try {
+      submitterFormAction = hasSubmitterFormAction
+        ? new URL(submitterFormActionAttribute || '', document.baseURI).href
+        : String(owner?.action || '');
+    } catch {
+      return false;
+    }
     return Boolean(owner
       && String(owner.getAttribute('data-aa-id') || '') === expectedFormId
       && String(identityState?.nodes?.get(owner) || '') === expectedFormInstance
       && isUniqueIdOwner(expectedFormId, owner)
+      && String(owner.action || '') === expectedFormAction
+      && owner.getAttribute('action') === expectedFormActionAttribute
+      && hasSubmitterFormAction === expectedHasSubmitterFormAction
+      && submitterFormActionAttribute === expectedSubmitterFormActionAttribute
+      && submitterFormAction === expectedSubmitterFormAction
       && hasNextOnlyName(button));
   };
   const registry = view.__frontaliereWorkdayStepDispatchGuards

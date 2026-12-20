@@ -4207,8 +4207,17 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
   const routeKey = workdayRouteContinuityKey(currentUrl);
   const applyRouteKey = workdayRouteContinuityKey(applyUrl);
   const postingRouteKey = workdayRouteContinuityKey(postingUrl);
+  const formAction = String(button?.formAction || '');
+  const submitterFormAction = String(button?.submitterFormAction || '');
   if (!expectedUrl || currentUrl !== expectedUrl || !frameKey || !button?.id || !button?.documentInstance || !button?.controlInstance
     || !button?.formId || !button?.formInstance || workdayStepControlIntent(button) !== 'next'
+    || !formAction || !submitterFormAction
+    || !isWorkdayApplicationRouteBound(formAction, applyUrl)
+    || !isWorkdayApplicationRouteBound(submitterFormAction, applyUrl)
+    || typeof button.hasSubmitterFormAction !== 'boolean'
+    || !(button.formActionAttribute === null || typeof button.formActionAttribute === 'string')
+    || !(button.submitterFormActionAttribute === null || typeof button.submitterFormActionAttribute === 'string')
+    || button.hasSubmitterFormAction !== (button.submitterFormActionAttribute !== null)
     || !continuity || continuity.version !== 1 || continuity.formKey !== frameKey
     || !routeKey || routeKey !== continuity.routeKey || routeKey !== applyRouteKey
     || !postingRouteKey || postingRouteKey !== continuity.postingRouteKey
@@ -4278,6 +4287,11 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
       expectedControlInstance: pending.controlInstance,
       expectedFormId: pending.formId,
       expectedFormInstance: pending.formInstance,
+      expectedFormAction: formAction,
+      expectedFormActionAttribute: button.formActionAttribute,
+      expectedHasSubmitterFormAction: button.hasSubmitterFormAction,
+      expectedSubmitterFormActionAttribute: button.submitterFormActionAttribute,
+      expectedSubmitterFormAction: submitterFormAction,
       expectedPageUrl: pending.url,
       expectedFrameUrl,
       nextPattern: NEXT_RE.source,

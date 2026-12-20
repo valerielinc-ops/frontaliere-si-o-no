@@ -2046,8 +2046,26 @@ function nativeQuestionText(value, counter = null) {
       disabled: Boolean(element.disabled) || element.getAttribute('aria-disabled') === 'true'
         || element.classList.contains('ui-state-disabled'),
       href: element.tagName === 'A' && /^https?:/.test(element.href || '') ? element.href : '',
-      formId: element.form || element.closest('form') ? idFor(element.form || element.closest('form')) : '',
-      formInstance: element.form || element.closest('form') ? controlInstanceFor(element.form || element.closest('form')) : '',
+      ...(() => {
+        const ownerForm = element.form || element.closest('form') || null;
+        const hasSubmitterFormAction = element.hasAttribute('formaction');
+        const submitterFormActionAttribute = hasSubmitterFormAction ? element.getAttribute('formaction') : null;
+        const formAction = ownerForm ? String(ownerForm.action || '') : '';
+        const submitterFormAction = hasSubmitterFormAction
+          ? (typeof element.formAction === 'string'
+            ? String(element.formAction || new URL(submitterFormActionAttribute || '', document.baseURI).href)
+            : new URL(submitterFormActionAttribute || '', document.baseURI).href)
+          : formAction;
+        return {
+          formId: ownerForm ? idFor(ownerForm) : '',
+          formInstance: ownerForm ? controlInstanceFor(ownerForm) : '',
+          formAction,
+          formActionAttribute: ownerForm ? ownerForm.getAttribute('action') : null,
+          hasSubmitterFormAction,
+          submitterFormActionAttribute,
+          submitterFormAction,
+        };
+      })(),
       ...(isSiteChromeControl(element) || pinpointFormChrome(element) ? { chrome: true } : {}),
       ...(disclosureToggle(element) ? { popup: true } : {}),
       ...(openedMenuItem(element) ? { menuItem: true } : {}),
