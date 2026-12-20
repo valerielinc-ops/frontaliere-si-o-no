@@ -73,6 +73,7 @@ jobs:
             /scripts/lib/githubApiHeaders.mjs
             /scripts/lib/google-service-account-token.mjs
             /scripts/lib/is-invoked-directly.mjs
+            /scripts/lib/loop-fleet-contract.mjs
             /scripts/lib/loop-fleet-ledger-index.mjs
             /scripts/lib/remote-config-template-url.mjs
             /scripts/load-rc-env.mjs

@@ -28,6 +28,7 @@ import {
   buildObservation,
   findLoopPolicy,
   OUTCOME_STATES,
+  text,
   validateActionClassAgainstPolicy,
   validateDecisionLifecycle,
   validateOutcomeAgainstPolicy,
@@ -36,10 +37,6 @@ import {
 
 const DEFAULT_REGISTRY_PATH = path.join('data', 'loop-fleet', 'loop-registry.json');
 const LOOP_ID_PATTERN = /^L\d+$/u;
-
-function text(value) {
-  return typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
-}
 
 function integer(value) {
   return Number.isInteger(value) && value >= 0;

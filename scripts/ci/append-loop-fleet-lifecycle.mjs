@@ -18,6 +18,7 @@ import {
   validateHistoricalLifecycleEvent,
   validateLifecycleEvent,
   validateLoopRegistry,
+  text,
 } from '../lib/loop-fleet-contract.mjs';
 import {
   addLedgerRecordToIndex,
@@ -119,10 +120,6 @@ const PREDECESSOR_ORDER_ERRORS = Object.freeze({
   'rolled_back:rollback_requested': 'rolled_back occurs before rollback_requested',
 });
 const SHA_RE = /^[0-9a-f]{40}$/iu;
-
-function text(value) {
-  return typeof value === 'string' && value.trim() ? value.trim() : null;
-}
 
 function object(value) {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value));

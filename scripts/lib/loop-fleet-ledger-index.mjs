@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
 import { digestDocument } from './canonical-json-digest.mjs';
+import { text } from './loop-fleet-contract.mjs';
 
 /**
  * The durable branch is append-only but stores one bounded shard per run. The
@@ -24,10 +25,6 @@ const RECORD_TYPES = new Set(['observation', 'decision', 'health', 'lifecycle'])
 // for the tracked-path listing. Keep both bulk Git reads bounded, but above
 // the current ledger size, so growth still fails closed instead of truncating.
 const GIT_LEDGER_MAX_BUFFER = 64 * 1024 * 1024;
-
-function text(value) {
-  return typeof value === 'string' && value.trim() ? value.trim() : null;
-}
 
 function object(value) {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value));

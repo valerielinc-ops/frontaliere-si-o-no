@@ -14,14 +14,11 @@ import { realpathSync } from 'node:fs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { text } from '../lib/loop-fleet-contract.mjs';
 
 export const LOOP_ID = 'L8';
 export const DEFAULT_TIMEOUT_MS = 30_000;
 export const MAX_RESPONSE_BYTES = 10 * 1024 * 1024;
-
-function text(value) {
-  return typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
-}
 
 function object(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);

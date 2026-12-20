@@ -18,6 +18,7 @@ import { getAffiliateCommercialConfiguration } from '../../functions/src/lib/aff
 import { runHogQL } from '../lib/posthog-client.mjs';
 import { getServiceAccountAccessToken } from '../lib/google-service-account-token.mjs';
 import { GA4_READONLY_SCOPE, ga4DateRange, runGa4Report } from '../lib/ga4-service-account.mjs';
+import { text } from '../lib/loop-fleet-contract.mjs';
 
 export const LOOP_ID = 'L8';
 export const DEFAULT_DAYS = 8;
@@ -27,10 +28,6 @@ export const AFFILIATE_EVENTS = Object.freeze([
 ]);
 
 const DAY_MS = 86_400_000;
-
-function text(value) {
-  return typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
-}
 
 function object(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);

@@ -24,6 +24,7 @@ import {
   buildLifecycleEvent,
   validateHistoricalLifecycleEvent,
   validateLoopRegistry,
+  text,
 } from '../lib/loop-fleet-contract.mjs';
 import { listLoopFleetLedgerFiles } from '../lib/loop-fleet-ledger-files.mjs';
 
@@ -49,10 +50,6 @@ const POST_MERGE_WORKFLOWS = Object.freeze(new Set([
   'Loop fleet ledger audit',
 ]));
 const SHA_RE = /^[0-9a-f]{40}$/iu;
-
-function text(value) {
-  return typeof value === 'string' && value.trim() ? value.trim() : null;
-}
 
 function object(value) {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value));
