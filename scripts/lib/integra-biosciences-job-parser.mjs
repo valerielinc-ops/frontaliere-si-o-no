@@ -393,9 +393,9 @@ function classifyListingCountry(country = '') {
   const value = normalize(country);
   if (!value) return 'unknown';
   if (value === 'switzerland' || value === 'ch') return 'swiss';
-  // The current global board has source-verified US rows. Other nonempty
-  // strings are not enough to prove that a malformed country cell is foreign.
-  if (value === 'united states' || value === 'us') return 'foreign';
+  // Recorded source fixtures attest US and Canada rows. Other nonempty strings
+  // are not enough to prove that a malformed country cell is foreign.
+  if (value === 'united states' || value === 'canada') return 'foreign';
   return 'unknown';
 }
 

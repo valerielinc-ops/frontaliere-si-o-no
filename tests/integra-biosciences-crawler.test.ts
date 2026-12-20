@@ -724,6 +724,26 @@ describe('INTEGRA Biosciences — jobsAllData listing and Umantis detail pages',
     })).rejects.toMatchObject({ specListingFailure: true });
   });
 
+  it('filters a source-labeled Canada row while fully reading the Swiss row', async () => {
+    const row = (country: string, slug: string, title: string) => `<tr><td class="views-field-title"><a href="/global/en/careers/${slug}">${title}</a></td><td class="views-field-field-job-country">${country}</td></tr>`;
+    const listing = `<html><body><table><tbody>${row('Switzerland', 'swiss-engineer', 'Swiss Engineer')}${row('Canada', 'canadian-engineer', 'Canadian Engineer')}</tbody></table></body></html>`;
+    const fetchDetail = vi.fn(async () => DETAIL_EN);
+
+    const jobs = await fetchAllIntegraBiosciencesJobs({ fetchListing: async () => listing, fetchDetail });
+
+    expect(jobs.map((job) => job.title)).toEqual(['Swiss Engineer']);
+    expect(fetchDetail).toHaveBeenCalledTimes(1);
+    expect(fetchDetail).toHaveBeenCalledWith('https://www.integra-biosciences.com/global/en/careers/swiss-engineer');
+  });
+
+  it('keeps malformed country data incomplete rather than treating it as foreign', async () => {
+    const malformedCountry = LISTING.replace('"country":"Switzerland"', '"country":"??"');
+    await expect(fetchAllIntegraBiosciencesJobs({
+      fetchListing: async () => malformedCountry,
+      fetchDetail: async () => DETAIL_EN,
+    })).rejects.toMatchObject({ specListingFailure: true });
+  });
+
   it('asks the pipeline for a source-proven zero instead of an EMPTY_OK_CRAWLERS entry', () => {
     const runner = readFileSync(new URL('../scripts/update-integra-biosciences-jobs.mjs', import.meta.url), 'utf8');
     expect(runner).toContain('validateAuthoritativeSnapshot: authoritativeEmptySnapshotValidator(');
