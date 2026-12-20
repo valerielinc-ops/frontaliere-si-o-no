@@ -62,9 +62,11 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..', '..');
 const DEFAULT_EXPIRED_SLICES_DIR = path.join(ROOT, 'data', 'jobs', 'expired', 'by-crawler');
 const UNRESOLVED_ROUTE_OWNERSHIP_CODE = 'UNRESOLVED_ROUTE_OWNERSHIP';
+const DISTINCT_ROUTE_OWNERSHIP_CODE = 'DISTINCT_ROUTE_OWNERSHIP';
 
-function isUnresolvedRouteOwnershipRefusal(error) {
-  return error?.code === UNRESOLVED_ROUTE_OWNERSHIP_CODE;
+function isRouteOwnershipMergeRefusal(error) {
+  return error?.code === UNRESOLVED_ROUTE_OWNERSHIP_CODE
+    || error?.code === DISTINCT_ROUTE_OWNERSHIP_CODE;
 }
 
 /**
@@ -800,7 +802,7 @@ export function mergeExpiredRouteEvidence(
       onLegacyRouteCapRefusal?.(error);
       return false;
     }
-    if (isUnresolvedRouteOwnershipRefusal(error)) {
+    if (isRouteOwnershipMergeRefusal(error)) {
       onUnresolvedRouteOwnershipRefusal?.(error);
       return false;
     }
@@ -1533,6 +1535,27 @@ export function transferSlugHistory(
       throw error;
     }
   }
+  const claimsByLocaleSlug = (record) => {
+    const claims = new Map();
+    for (const claim of jobDetailOwnershipRouteClaimsFor(record, { expired: true })) {
+      const key = `${claim.locale}\u0000${claim.slug}`;
+      const paths = claims.get(key) || new Set();
+      paths.add(claim.path);
+      claims.set(key, paths);
+    }
+    return claims;
+  };
+  const survivorClaims = claimsByLocaleSlug(survivor);
+  const removedClaims = claimsByLocaleSlug(removed);
+  for (const [key, survivorPaths] of survivorClaims) {
+    const removedPaths = removedClaims.get(key);
+    if (!removedPaths
+      || (survivorPaths.size === removedPaths.size
+        && [...survivorPaths].every((routePath) => removedPaths.has(routePath)))) continue;
+    const error = new Error(`${source}: ${key.replace('\u0000', ':')} has distinct emitted paths; archive records must remain separate`);
+    error.code = DISTINCT_ROUTE_OWNERSHIP_CODE;
+    throw error;
+  }
   const storedCantonFor = (record, locale, slug) => {
     const mappings = record?.previousSlugCantonByLocale;
     const bySlug = mappings?.[locale];
@@ -1940,13 +1963,18 @@ function collapseDuplicateRouteEntriesOnce(entries, { source = 'expired-archive-
       // recognised by TYPE, not by its message: the wording is a log string
       // that no gate protects, so a reword would abort the whole archival step
       // and an unrelated defect that happened to match would be swallowed.
-      if (!isLegacyRouteCapRefusal(error)) throw error;
-      merged = false;
-      capRefused += 1;
-      capRefusedScopes.push({
-        entries: new Set(component),
-        routes: new Set(component.flatMap((member) => [...localeRouteKeys(member, { expired: true })])),
-      });
+      if (isRouteOwnershipMergeRefusal(error)) {
+        merged = false;
+      } else if (isLegacyRouteCapRefusal(error)) {
+        merged = false;
+        capRefused += 1;
+        capRefusedScopes.push({
+          entries: new Set(component),
+          routes: new Set(component.flatMap((member) => [...localeRouteKeys(member, { expired: true })])),
+        });
+      } else {
+        throw error;
+      }
     }
     if (merged) {
       const served = new Set(namespaced(survivor));

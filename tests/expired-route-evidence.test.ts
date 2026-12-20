@@ -18,6 +18,10 @@ import {
 } from '../build-plugins/shared/expiredArchiveRoute';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 
+const emittedRoutePath = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string) => (
+  buildCanonicalJobDetailPath(locale, canton, slug).replace(/\/+$/, '')
+);
+
 describe('expired route evidence', () => {
   it('persists canton in new archive records and carries old locale routes into history', () => {
     const archived = buildExpiredEntry({
@@ -165,7 +169,7 @@ describe('expired route evidence', () => {
     expect(resolveExpiredRouteCanton(survivor, 'en', 'historical-en-0')).toBe('BE');
   });
 
-  it('widens a flat route already attributed by the survivor without erasing its canton', () => {
+  it('keeps cross-canton owners separate when one locale and slug emit distinct paths', () => {
     const survivor: Record<string, any> = {
       slug: 'canonical',
       canton: 'TI',
@@ -180,27 +184,26 @@ describe('expired route evidence', () => {
       previousSlugs: ['shared-flat-route'],
       previousSlugsByLocale: {},
     };
-    const expectedRoutes = new Set([
-      ...localeRouteKeys(survivor),
-      ...localeRouteKeys(historical),
-    ]);
+    const survivorBefore = structuredClone(survivor);
+    const historicalBefore = structuredClone(historical);
+    const survivorRoutes = localeRouteKeys(survivor, { expired: true });
+    const historicalRoutes = localeRouteKeys(historical, { expired: true });
 
-    mergeExpiredRouteEvidence(survivor, historical);
-
-    const mergedRoutes = localeRouteKeys(survivor);
-    for (const locale of ['it', 'en', 'de', 'fr']) {
-      expect(mergedRoutes.has(`${locale}:shared-flat-route`)).toBe(true);
-    }
-    expect([...expectedRoutes].filter((route) => !mergedRoutes.has(route))).toEqual([]);
-    expect(survivor.previousSlugsByLocale.en).toContain('shared-flat-route');
-    expect(survivor.previousSlugs).toContain('shared-flat-route');
+    expect(mergeExpiredRouteEvidence(survivor, historical)).toBe(false);
+    expect(survivor).toEqual(survivorBefore);
+    expect(historical).toEqual(historicalBefore);
+    expect(survivorRoutes.has(emittedRoutePath('en', 'BE', 'shared-flat-route'))).toBe(true);
+    expect(historicalRoutes.has(emittedRoutePath('en', 'ZH', 'shared-flat-route'))).toBe(true);
+    expect(survivorRoutes.has(emittedRoutePath('it', 'TI', 'canonical'))).toBe(true);
+    expect(historicalRoutes.has(emittedRoutePath('it', 'ZH', 'canonical'))).toBe(true);
     expect(resolveExpiredRouteCanton(survivor, 'en', 'shared-flat-route')).toBe('BE');
-    expect(resolveExpiredRouteCanton(survivor, 'de', 'shared-flat-route')).toBe('ZH');
+    expect(resolveExpiredRouteCanton(historical, 'en', 'shared-flat-route')).toBe('ZH');
   });
 
   it('keeps an existing flat route under every locale when new history attributes it', () => {
     const survivor: Record<string, any> = {
       slug: 'canonical',
+      canton: 'ZH',
       slugByLocale: { it: 'canonical' },
       previousSlugs: ['shared-flat-route'],
       previousSlugsByLocale: {},
@@ -212,15 +215,15 @@ describe('expired route evidence', () => {
       previousSlugsByLocale: { en: ['shared-flat-route'] },
     };
     const expectedRoutes = new Set([
-      ...localeRouteKeys(survivor),
-      ...localeRouteKeys(historical),
+      ...localeRouteKeys(survivor, { expired: true }),
+      ...localeRouteKeys(historical, { expired: true }),
     ]);
 
     mergeExpiredRouteEvidence(survivor, historical);
 
-    const mergedRoutes = localeRouteKeys(survivor);
+    const mergedRoutes = localeRouteKeys(survivor, { expired: true });
     for (const locale of ['it', 'en', 'de', 'fr']) {
-      expect(mergedRoutes.has(`${locale}:shared-flat-route`)).toBe(true);
+      expect(mergedRoutes.has(emittedRoutePath(locale, 'ZH', 'shared-flat-route'))).toBe(true);
     }
     expect([...expectedRoutes].filter((route) => !mergedRoutes.has(route))).toEqual([]);
     expect(survivor.previousSlugs).toContain('shared-flat-route');
@@ -242,12 +245,14 @@ describe('expired route evidence', () => {
   it('preserves a full legacy route union without dropping the historical route', () => {
     const survivor: Record<string, any> = {
       slug: 'canonical',
+      canton: 'TI',
       location: 'Lugano',
       previousSlugs: Array.from({ length: LEGACY_PREV_SLUGS_CAP }, (_, index) => `legacy-${index}`),
       previousSlugsByLocale: {},
     };
     const historical: Record<string, any> = {
       slug: 'canonical',
+      canton: 'TI',
       previousSlugs: ['historical-only-route'],
     };
     expect(mergeExpiredRouteEvidence(survivor, historical)).toBe(true);
@@ -258,9 +263,10 @@ describe('expired route evidence', () => {
 
 describe('transferSlugHistory flat-only attribution', () => {
   it.each([false, true])('transfers a flat slug whose only bucket is unsupported (preserveAll=%s)', (preserveAllExpiredRoutes) => {
-    const survivor: Record<string, unknown> = { slug: 'ruolo-superstite' };
+    const survivor: Record<string, unknown> = { slug: 'ruolo-superstite', canton: 'TI' };
     transferSlugHistory(survivor, {
       slug: 'ruolo-rimosso',
+      canton: 'TI',
       previousSlugs: ['ruolo-storico'],
       previousSlugsByLocale: { es: ['ruolo-storico'] },
     }, 'unsupported-locale-test', { preserveAllExpiredRoutes });
