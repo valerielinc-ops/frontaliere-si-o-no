@@ -327,7 +327,6 @@ export interface SectorCountableJob {
   postingDateSource?: string;
   datePosted?: string;
   postedDate?: string;
-  slug?: string;
   slugByLocale?: Partial<Record<JobBoardLocale, string>>;
 }
 

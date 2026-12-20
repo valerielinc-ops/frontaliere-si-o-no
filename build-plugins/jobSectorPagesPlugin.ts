@@ -1052,13 +1052,15 @@ export function jobSectorPagesPlugin(rootDir: string): Plugin {
         resolveInventoryCanton,
       );
       jobs = inventory.jobs.filter((job) => resolveInventoryCanton(job) === 'TI');
-      const isOwnedRoute = (job: SectorCountableJob, locale: JobBoardLocale): boolean =>
-        isActiveJobDetailLocaleRouteOwner(
+      const isOwnedRoute = (job: SectorCountableJob, locale: JobBoardLocale): boolean => {
+        if (typeof job.id !== 'string' || typeof job.slug !== 'string') return false;
+        return isActiveJobDetailLocaleRouteOwner(
           job,
           locale,
           resolveInventoryCanton,
           inventory.routeOwners,
         );
+      };
 
       const counts = countSectorJobsByLocale(jobs, isOwnedRoute);
       const sectorProseData = loadSectorProseData(rootDir);

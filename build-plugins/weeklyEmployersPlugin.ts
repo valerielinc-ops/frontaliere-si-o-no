@@ -280,6 +280,12 @@ export interface WeeklyCountableJob {
   url?: string;
 }
 
+type ActiveWeeklyCountableJob = WeeklyCountableJob & { id: string; slug: string };
+
+function hasActiveWeeklyIdentity(job: WeeklyCountableJob): job is ActiveWeeklyCountableJob {
+  return typeof job.id === 'string' && typeof job.slug === 'string';
+}
+
 /** Minimal shape persisted to data/jobs-snapshots-history/{YYYY-WW}.json. */
 export interface JobsSnapshot {
   week: string; // "YYYY-WW"
@@ -357,16 +363,19 @@ function resolveWeeklyJobCanton(job: WeeklyCountableJob): string {
 function uniqueActiveJobsForLocale(
   jobs: readonly WeeklyCountableJob[],
   locale: WeeklyEmployersLocale,
-  routeOwners?: ReadonlyMap<string, WeeklyCountableJob | null>,
+  routeOwners?: ReadonlyMap<string, ActiveWeeklyCountableJob | null>,
 ): WeeklyCountableJob[] {
   const liveWinners = selectLiveListingInventory(jobs.filter((job) => !job.expired));
   return liveWinners.filter((job) => {
-    if (routeOwners && !isActiveJobDetailLocaleRouteOwner(
-      job,
-      locale,
-      resolveWeeklyJobCanton,
-      routeOwners,
-    )) return false;
+    if (routeOwners) {
+      if (!hasActiveWeeklyIdentity(job)) return false;
+      if (!isActiveJobDetailLocaleRouteOwner(
+        job,
+        locale,
+        resolveWeeklyJobCanton,
+        routeOwners,
+      )) return false;
+    }
     return jobIsActive(job, locale);
   });
 }
@@ -447,7 +456,7 @@ export interface WeeklyEmployersJobPartition {
     ReadonlyMap<string, readonly WeeklyCountableJob[]>
   >;
   /** Exact active-detail route owners used for locale-specific company cards. */
-  readonly routeOwners?: ReadonlyMap<string, WeeklyCountableJob | null>;
+  readonly routeOwners?: ReadonlyMap<string, ActiveWeeklyCountableJob | null>;
 }
 
 /**
@@ -457,7 +466,7 @@ export interface WeeklyEmployersJobPartition {
  */
 export function partitionWeeklyEmployerJobs(
   jobs: readonly WeeklyCountableJob[],
-  routeOwners?: ReadonlyMap<string, WeeklyCountableJob | null>,
+  routeOwners?: ReadonlyMap<string, ActiveWeeklyCountableJob | null>,
 ): WeeklyEmployersJobPartition {
   const byLocaleCity = new Map<
     WeeklyEmployersLocale,
@@ -1125,12 +1134,13 @@ export function buildCompanyCityStats(opts: {
         return jobKey === employerKey;
       });
   const matching = partition?.routeOwners
-    ? matchingCandidates.filter((job) => isActiveJobDetailLocaleRouteOwner(
-      job,
-      locale,
-      resolveWeeklyJobCanton,
-      partition.routeOwners,
-    ))
+    ? matchingCandidates.filter((job) => hasActiveWeeklyIdentity(job)
+      && isActiveJobDetailLocaleRouteOwner(
+        job,
+        locale,
+        resolveWeeklyJobCanton,
+        partition.routeOwners,
+      ))
     : matchingCandidates;
 
   if (!companyCityMeetsThreshold({ active: matching.length })) return null;
