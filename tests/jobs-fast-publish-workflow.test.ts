@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
+import { CDN_ASSET_ORIGIN } from "../build-plugins/shared/cdnAssetOffloadRx.mjs";
 
 const read = (file: string) => readFileSync(resolve(file), "utf8");
 const workflowText = read(".github/workflows/jobs-fast-publish.yml");
@@ -31,6 +32,20 @@ describe("active jobs fast-publish workflow", () => {
     const runner = read("scripts/publish-jobs-fast.mjs");
     expect(runner).toContain("const MAX_PAGES_PER_RUN = 200;");
     expect(runner).toContain('policy: "skip"');
+  });
+
+  it("renders dry-run and publish HTML with the deploy CDN and static build ID policy", () => {
+    const deployEnv = parse(read(".github/workflows/deploy.yml")).jobs["build-locale"].env;
+    const renderSteps = workflow.jobs.publish.steps.filter(
+      (step: { run?: string }) => step.run?.includes("tsx scripts/publish-jobs-fast.mjs"),
+    );
+    expect(renderSteps).toHaveLength(1);
+    expect(deployEnv.ASSET_CDN).toBe(CDN_ASSET_ORIGIN);
+    expect(deployEnv.STATIC_BUILD_ID_META).toBeTruthy();
+    expect(renderSteps[0].env).toMatchObject({
+      ASSET_CDN: deployEnv.ASSET_CDN,
+      STATIC_BUILD_ID_META: deployEnv.STATIC_BUILD_ID_META,
+    });
   });
 
   it("shares per-shard and sitemap writer leases with the full publisher", () => {
