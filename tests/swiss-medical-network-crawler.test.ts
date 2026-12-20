@@ -18,9 +18,21 @@ import {
   TICINO_CLINICS,
   CLINIC_ADDRESSES,
 } from '@/scripts/lib/swiss-medical-network-job-parser.mjs';
-import { buildJobFromPublicDetail, isDedicatedClinicOwnedPosting } from '@/scripts/update-swiss-medical-network-jobs.mjs';
+import {
+  buildJobFromPublicDetail,
+  isDedicatedClinicOwnedPosting,
+  mergeSwissMedicalNetworkCompanyJobs,
+} from '@/scripts/update-swiss-medical-network-jobs.mjs';
 
 describe('Swiss Medical Network umbrella ownership', () => {
+  const storedJob = (id: string, companyKey = 'swiss-medical-network') => ({
+    company: 'Swiss Medical Network',
+    companyKey,
+    url: `https://jobs.smartrecruiters.com/SwissMedicalNetwork1/${id}-role`,
+    title: `Stored posting ${id}`,
+    crawledAt: new Date().toISOString(),
+  });
+
   const obachPosting = {
     id: '744000146478439',
     location: 'Solothurn',
@@ -79,6 +91,35 @@ describe('Swiss Medical Network umbrella ownership', () => {
     expect(isDedicatedClinicOwnedPosting(reseauPosting('Saint-Imier'))).toBe(false);
   });
 
+  it('clears the full company slice only after a complete global-zero census', () => {
+    const existing = [storedJob('744000100000001'), storedJob('744000100000002', 'privatklinik-obach')];
+    const merged = mergeSwissMedicalNetworkCompanyJobs(existing, [], {
+      total: 0,
+      pageCount: 1,
+      cards: [],
+    });
+
+    expect(merged).toEqual([]);
+  });
+
+  it('keeps prior jobs when a complete board has only another clinic’s postings', () => {
+    const existing = [storedJob('744000100000001'), storedJob('744000100000002', 'privatklinik-obach')];
+    const otherClinicCard = {
+      id: '744000100000003',
+      hospital: 'Privatklinik Bethanien',
+      location: 'Zürich',
+    };
+    expect(isDedicatedClinicOwnedPosting(otherClinicCard)).toBe(true);
+
+    const merged = mergeSwissMedicalNetworkCompanyJobs(existing, [], {
+      total: 1,
+      pageCount: 1,
+      cards: [otherClinicCard],
+    });
+
+    expect(merged.map(({ url }) => url)).toEqual(existing.map(({ url }) => url));
+  });
+
   it('keeps the configured umbrella seed on the permitted unfiltered public board', () => {
     const adapter = JSON.parse(readFileSync(
       new URL('../data/jobs-crawler-adapters/adapters/swiss-medical-network.json', import.meta.url),
@@ -94,7 +135,7 @@ describe('Swiss Medical Network umbrella ownership', () => {
     const censusRead = main.indexOf('await fetchCompleteSwissMedicalNetworkBoardCensus()');
     const detailRead = main.indexOf('await fetchSwissMedicalNetworkPublicPostingDetail(card)');
     const adapterWrite = main.indexOf('updateAdapterConfig();');
-    const sliceWrite = main.indexOf('await mergeJobs(discoveredJobs);');
+    const sliceWrite = main.indexOf('await mergeJobs(discoveredJobs, census);');
     expect(censusRead).toBeGreaterThanOrEqual(0);
     expect(detailRead).toBeGreaterThan(censusRead);
     expect(adapterWrite).toBeGreaterThan(detailRead);

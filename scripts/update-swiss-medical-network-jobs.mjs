@@ -181,7 +181,27 @@ export function buildJobFromPublicDetail(detail) {
   };
 }
 
-async function mergeJobs(discoveredJobs) {
+/**
+ * Merge only a two-pass verified public-board snapshot. A non-empty board may
+ * contain only jobs owned by dedicated clinics, which proves nothing about
+ * whether previously stored umbrella jobs have disappeared; only a complete
+ * board census with total zero can retire the whole Swiss Medical Network
+ * slice in one run.
+ */
+export function mergeSwissMedicalNetworkCompanyJobs(existingCompanyJobs, discoveredJobs, census) {
+  const authoritativeGlobalZero = census?.total === 0
+    && census?.pageCount === 1
+    && Array.isArray(census?.cards)
+    && census.cards.length === 0
+    && discoveredJobs.length === 0;
+  return mergePreserveLocaleData(
+    existingCompanyJobs,
+    discoveredJobs,
+    authoritativeGlobalZero ? { retainMissingJobs: false } : {},
+  );
+}
+
+async function mergeJobs(discoveredJobs, census) {
   const existing = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS);
   const allJobs = Array.isArray(existing) ? [...existing] : [];
   const nonCompanyJobs = allJobs.filter((j) => !isSwissMedicalJob(j));
@@ -200,7 +220,7 @@ async function mergeJobs(discoveredJobs) {
   // token is found), so a SmartRecruiters title/slug rewrite no longer
   // orphans the job's previousSlugs/previousSlugsByLocale/firstSeenAt
   // history the way the previous exact-URL-keyed merge did (issue #3699).
-  const merged = mergePreserveLocaleData(existingCompanyJobs, discoveredJobs).map((job) => ({
+  const merged = mergeSwissMedicalNetworkCompanyJobs(existingCompanyJobs, discoveredJobs, census).map((job) => ({
     ...job,
     company: COMPANY_NAME,
     companyKey: COMPANY_KEY,
@@ -271,7 +291,7 @@ async function main() {
   }
 
   updateAdapterConfig();
-  await mergeJobs(discoveredJobs);
+  await mergeJobs(discoveredJobs, census);
   // The base crawler seeds the per-crawler slice from the fresh data/jobs.json
   // before localizing (see runDedicatedBaseCrawler), so the stale committed
   // slice no longer collapses the freshly-expanded crawl.
