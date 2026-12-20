@@ -7,10 +7,18 @@ import {
   isCrawlerGenerationRelayGrantValid,
   parseCrawlerGenerationRelayClaims,
 } from './crawlerGenerationRelayGrant.js';
+import {
+  SOURCE_RELAY_GCP_IDENTITY_EMAIL,
+  SOURCE_RELAY_URL,
+} from './sourceRelayConfig.js';
 
 export const GITHUB_OIDC_ISSUER = 'https://token.actions.githubusercontent.com';
 export const GITHUB_OIDC_AUDIENCE = 'frontaliere-jobs-source-relay';
 export const GITHUB_OIDC_JWKS_URL = `${GITHUB_OIDC_ISSUER}/.well-known/jwks`;
+const GOOGLE_OIDC_ISSUERS = new Set(['https://accounts.google.com', 'accounts.google.com']);
+export const GOOGLE_OIDC_JWKS_URL = 'https://www.googleapis.com/oauth2/v3/certs';
+export const GOOGLE_OIDC_AUDIENCE = SOURCE_RELAY_URL;
+export const GOOGLE_OIDC_SERVICE_ACCOUNT_EMAIL = SOURCE_RELAY_GCP_IDENTITY_EMAIL;
 export const MAX_RELAY_RESPONSE_BYTES = 2 * 1024 * 1024;
 export const MAX_RELAY_REDIRECTS = 3;
 export const RELAY_TIMEOUT_MS = 15_000;
@@ -40,6 +48,8 @@ const RELAY_USER_AGENT = 'FrontaliereJobsSourceRelay/1.0';
 
 let jwksCache = { expiresAt: 0, keys: new Map() };
 let jwksFetchPromise = null;
+let googleJwksCache = { expiresAt: 0, keys: new Map() };
+let googleJwksFetchPromise = null;
 
 function base64UrlDecode(value) {
   const normalized = String(value || '').replace(/-/g, '+').replace(/_/g, '/');
@@ -149,12 +159,13 @@ const AUTH_REJECTION_CODES = new Map([
   ['invalid_verifier_clock', 'bad_clock'],
   ['unknown_jwt_key', 'kid_unknown'],
   ['invalid_jwt_signature', 'bad_signature'],
+  ['invalid_google_service_account', 'bad_service_account'],
 ]);
 
 function classifyAuthRejection(error) {
   const message = String(error?.message || '');
   if (AUTH_REJECTION_CODES.has(message)) return AUTH_REJECTION_CODES.get(message);
-  if (message.startsWith('github_oidc_jwks_')) return 'jwks_fetch_failed';
+  if (message.startsWith('github_oidc_jwks_') || message.startsWith('google_oidc_jwks_')) return 'jwks_fetch_failed';
   if (error?.name === 'AbortError' || /fetch failed|abort|timeout|ENOTFOUND|ECONN|ETIMEDOUT/iu.test(message)) {
     return 'jwks_fetch_failed';
   }
@@ -220,6 +231,45 @@ async function fetchGithubJwks(fetchImpl, forceRefresh = false) {
   return jwksFetchPromise;
 }
 
+async function fetchGoogleJwks(fetchImpl, forceRefresh = false) {
+  const now = Date.now();
+  if (!forceRefresh && googleJwksCache.expiresAt > now && googleJwksCache.keys.size > 0) {
+    return googleJwksCache.keys;
+  }
+  if (googleJwksFetchPromise) return googleJwksFetchPromise;
+
+  googleJwksFetchPromise = (async () => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), JWKS_FETCH_TIMEOUT_MS);
+    try {
+      const response = await fetchImpl(GOOGLE_OIDC_JWKS_URL, {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        signal: controller.signal,
+      });
+      if (!response?.ok) throw new Error(`google_oidc_jwks_${response?.status || 'unavailable'}`);
+      const payload = await response.json();
+      const keys = new Map();
+      for (const jwk of Array.isArray(payload?.keys) ? payload.keys : []) {
+        if (!jwk || jwk.kty !== 'RSA' || typeof jwk.kid !== 'string' || !jwk.n || !jwk.e) continue;
+        try {
+          keys.set(jwk.kid, createPublicKey({ key: jwk, format: 'jwk' }));
+        } catch {
+          // Ignore malformed rotated keys; a valid key for this token may still exist.
+        }
+      }
+      if (keys.size === 0) throw new Error('google_oidc_jwks_empty');
+      googleJwksCache = { expiresAt: Date.now() + JWKS_CACHE_TTL_MS, keys };
+      return keys;
+    } finally {
+      clearTimeout(timer);
+      googleJwksFetchPromise = null;
+    }
+  })();
+
+  return googleJwksFetchPromise;
+}
+
 /**
  * Verify the GitHub Actions OIDC token used by the source relay.
  *
@@ -280,6 +330,62 @@ export async function verifyGithubOidcToken(token, { fetchImpl = globalThis.fetc
       ? claims.run_attempt
       : null,
   };
+}
+
+/** Verify the narrowly scoped identity token minted by the GCP crawler runner. */
+export async function verifyGoogleSourceRelayToken(token, { fetchImpl = globalThis.fetch, now = Date.now } = {}) {
+  const parts = String(token || '').split('.');
+  if (parts.length !== 3) throw new Error('invalid_jwt_shape');
+
+  const header = decodeJsonPart(parts[0], 'header');
+  const claims = decodeJsonPart(parts[1], 'payload');
+  if (header.alg !== 'RS256' || typeof header.kid !== 'string') throw new Error('invalid_jwt_header');
+
+  let keys = await fetchGoogleJwks(fetchImpl);
+  let publicKey = keys.get(header.kid);
+  if (!publicKey) {
+    keys = await fetchGoogleJwks(fetchImpl, true);
+    publicKey = keys.get(header.kid);
+  }
+  if (!publicKey) throw authError('unknown_jwt_key');
+
+  const valid = verifySignature(
+    'RSA-SHA256',
+    Buffer.from(`${parts[0]}.${parts[1]}`),
+    publicKey,
+    base64UrlDecode(parts[2]),
+  );
+  if (!valid) throw new Error('invalid_jwt_signature');
+
+  // Claims are used only after the signature verifies against Google's cached JWKS.
+  if (!GOOGLE_OIDC_ISSUERS.has(claims.iss)) throw authError('invalid_jwt_issuer');
+  if (
+    claims.aud !== GOOGLE_OIDC_AUDIENCE
+    && !(Array.isArray(claims.aud) && claims.aud.length === 1 && claims.aud[0] === GOOGLE_OIDC_AUDIENCE)
+  ) throw authError('invalid_jwt_audience');
+  const nowSeconds = Math.floor(Number(now()) / 1000);
+  if (!Number.isFinite(nowSeconds)) throw new Error('invalid_verifier_clock');
+  if (typeof claims.exp !== 'number' || claims.exp <= nowSeconds) throw authError('expired_jwt');
+  if (typeof claims.nbf === 'number' && claims.nbf > nowSeconds) throw authError('not_yet_valid_jwt');
+  if (claims.email_verified !== true || claims.email !== GOOGLE_OIDC_SERVICE_ACCOUNT_EMAIL) {
+    throw authError('invalid_google_service_account');
+  }
+
+  return {
+    authMethod: 'gcp',
+    serviceAccount: claims.email,
+  };
+}
+
+/** Select a verifier from the untrusted issuer only; each verifier checks the signed issuer and claims. */
+export async function verifySourceRelayToken(token, options = {}) {
+  const parts = String(token || '').split('.');
+  if (parts.length !== 3) throw new Error('invalid_jwt_shape');
+  const unverifiedClaims = decodeJsonPart(parts[1], 'payload');
+  if (GOOGLE_OIDC_ISSUERS.has(unverifiedClaims.iss)) {
+    return verifyGoogleSourceRelayToken(token, options);
+  }
+  return verifyGithubOidcToken(token, options);
 }
 
 /**
@@ -512,6 +618,7 @@ async function fetchAllowedTarget(initialTarget, {
   workdayDailyUpstreamCap,
   method = 'GET',
   body: requestBody,
+  allowedRedirectUpstream = null,
 }) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), RELAY_TIMEOUT_MS);
@@ -573,7 +680,7 @@ async function fetchAllowedTarget(initialTarget, {
       if (!location) return { kind: 'upstream_error', target };
       const redirectedUrl = new URL(location, target.url);
       const redirectedTarget = parseAllowedRelayTarget(redirectedUrl.toString());
-      if (!redirectedTarget) {
+      if (!redirectedTarget || (allowedRedirectUpstream && redirectedTarget.upstream !== allowedRedirectUpstream)) {
         return { kind: 'redirect_forbidden', target: { host: 'unknown', path: 'unknown' } };
       }
       target = redirectedTarget;
@@ -589,7 +696,7 @@ async function fetchAllowedTarget(initialTarget, {
 
 export function createJobsSourceRelayHandler({
   fetchImpl = globalThis.fetch,
-  verifyToken = (token) => verifyGithubOidcToken(token, { fetchImpl }),
+  verifyToken = (token) => verifySourceRelayToken(token, { fetchImpl }),
   getRunGrant = async () => { throw new Error('relay_grant_provider_unavailable'); },
   rateLimiter = createHostRateLimiter(),
   dailyUpstreamCap = createDailyUpstreamCap(),
@@ -611,7 +718,11 @@ export function createJobsSourceRelayHandler({
       if (!authorization) throw new Error('missing_authorization');
       if (!tokenMatch) throw new Error('missing_bearer_token');
       claims = await verifyToken(tokenMatch[1]);
-      if (!claims || !ALLOWED_REPOSITORIES.has(claims.repository)) throw new Error('invalid_repository');
+      if (claims?.authMethod === 'gcp') {
+        if (claims.serviceAccount !== GOOGLE_OIDC_SERVICE_ACCOUNT_EMAIL) throw new Error('invalid_google_service_account');
+      } else if (!claims || !ALLOWED_REPOSITORIES.has(claims.repository)) {
+        throw new Error('invalid_repository');
+      }
     } catch (error) {
       logAuthRejection({ req, error, authorization });
       logRelayRequest({ host: 'unknown', path: 'unknown', status: 401, caller: 'unauthenticated' });
@@ -671,6 +782,10 @@ export function createJobsSourceRelayHandler({
       logAuthRejection({ req, error: grantRejection, authorization });
     }
 
+    if (claims.authMethod === 'gcp' && admissionProbe) {
+      return sendJson(res, 403, 'forbidden');
+    }
+
     if (admissionProbe) {
       if (grantState === 'allowed') return sendBody(res, 200, JSON.stringify({ admitted: true }), 'application/json; charset=utf-8');
       if (grantState === 'pending') return sendBody(res, 202, JSON.stringify({ admitted: false }), 'application/json; charset=utf-8');
@@ -683,7 +798,7 @@ export function createJobsSourceRelayHandler({
     }
 
     const rawTarget = requestQueryValue(req, 'url');
-    const caller = claims.repository;
+    const caller = claims.authMethod === 'gcp' ? 'gcp-crawler-runner' : claims.repository;
     if (req.method !== 'GET' && req.method !== 'POST') {
       logRelayRequest({ host: 'unknown', path: 'unknown', status: 405, caller });
       return sendJson(res, 405, 'method_not_allowed');
@@ -692,6 +807,10 @@ export function createJobsSourceRelayHandler({
     const target = parseAllowedRelayTarget(rawTarget);
     if (!target) {
       logRelayRequest({ host: 'unknown', path: 'unknown', status: 403, caller });
+      return sendJson(res, 403, 'forbidden');
+    }
+    if (claims.authMethod === 'gcp' && target.upstream !== 'axa-jibe') {
+      logRelayRequest({ host: target.host, path: target.path, status: 403, caller });
       return sendJson(res, 403, 'forbidden');
     }
     const describedTarget = { host: target.host, path: target.path };
@@ -716,6 +835,7 @@ export function createJobsSourceRelayHandler({
       workdayDailyUpstreamCap,
       method: req.method,
       body: upstreamBody,
+      ...(claims.authMethod === 'gcp' ? { allowedRedirectUpstream: 'axa-jibe' } : {}),
     });
     if (result.kind === 'upstream_rate_limited') {
       logRelayRequest({ host: result.target.host, path: result.target.path, status: 429, caller });

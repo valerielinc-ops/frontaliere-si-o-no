@@ -78,6 +78,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { computeProfiledText } from './ci/apply-checkout-profiles.mjs';
+import { SOURCE_RELAY_URL } from '../functions/src/sourceRelayConfig.js';
 // Stessa ragione di `generate-crawler-companies.mjs`, e stesso chiamante:
 // `prospect-promote.mjs` invoca entrambi in una run non presidiata e committa
 // cio' che trovano sul disco. `data/crawler-group-assignments.json` e' la
@@ -324,7 +325,7 @@ const SHA1_COMMIT_RE = /^[a-f0-9]{40}$/u;
 // cloudfunctions.net alias is not documented as an audience, so the relay is
 // both called and targeted through its run.app URL.
 export const SOURCE_RELAY_CRAWLER_SLUGS = Object.freeze(['axa', 'stadt-chur', 'has-healthcare', 'alten']);
-export const SOURCE_RELAY_URL = 'https://jobssourcerelay-cekssc5eoa-oa.a.run.app';
+export { SOURCE_RELAY_URL };
 export const SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER =
   'projects/957502085858/locations/global/workloadIdentityPools/github-actions/providers/github';
 export const CORPUS_SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER =
