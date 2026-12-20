@@ -204,7 +204,7 @@ describe('Villa im Park official board census', () => {
       card({ id: '1001', hospital: 'Privatklinik Villa im Park', href: villaDetailUrl }),
     ]), undefined, new Map([[new URL(villaDetailUrl).pathname, detailHtml({ includeStreet: false })]]));
 
-    await expect(fetchAllVillaImParkJobs()).rejects.toThrow(/omits a required JobPosting field/);
+    await expect(fetchAllVillaImParkJobs()).rejects.toThrow(/omits required JobPosting field/);
     expect(source.calls).toHaveLength(3);
   });
 

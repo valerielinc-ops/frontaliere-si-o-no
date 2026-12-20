@@ -338,10 +338,10 @@ export class SwissMedicalNetworkPublicDetailError extends Error {
 
 export function normalizeSwissMedicalNetworkEmploymentType(value = '') {
   const text = normalizeIdentity(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  if (/part[\s-]?time|teilzeit|temps\s+partiel|tempo\s+parziale|a\s+tempo\s+parziale/.test(text)) {
+  if (/part[\s_-]?time|teilzeit|temps\s+partiel|tempo\s+parziale|a\s+tempo\s+parziale/.test(text)) {
     return 'PART_TIME';
   }
-  if (/full[\s-]?time|vollzeit|temps\s+plein|tempo\s+pieno|a\s+tempo\s+pieno/.test(text)) {
+  if (/full[\s_-]?time|vollzeit|temps\s+plein|tempo\s+pieno|a\s+tempo\s+pieno/.test(text)) {
     return 'FULL_TIME';
   }
   return '';
@@ -459,9 +459,20 @@ export function parseSwissMedicalNetworkPublicPostingDetail(html, card) {
   const streetAddress = addressValue('streetAddress');
   const addressCountry = addressValue('addressCountry');
 
-  if (!title || !datePosted || !employmentType || !hiringOrganizationName || !addressLocality
-      || !postalCode || !streetAddress) {
-    throw detailFailure('missing-required-field', `Public detail ${card.id} omits a required JobPosting field`);
+  const missingFields = [
+    ['title', title],
+    ['datePosted', datePosted],
+    ['employmentType', employmentType],
+    ['hiringOrganization.name', hiringOrganizationName],
+    ['addressLocality', addressLocality],
+    ['postalCode', postalCode],
+    ['streetAddress', streetAddress],
+  ].filter(([, value]) => !value).map(([field]) => field);
+  if (missingFields.length > 0) {
+    throw detailFailure(
+      'missing-required-field',
+      `Public detail ${card.id} omits required JobPosting field(s): ${missingFields.join(', ')}`,
+    );
   }
   if (!/^\d{4}$/.test(postalCode) || !streetAddress) {
     throw detailFailure('malformed-address', `Public detail ${card.id} has an incomplete PostalAddress`);

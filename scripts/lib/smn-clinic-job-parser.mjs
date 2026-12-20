@@ -318,7 +318,7 @@ export function createSmnClinicParser(config) {
       if (url.protocol !== 'https:' || url.port || url.username || url.password) return false;
       const host = url.hostname.toLowerCase();
       return host === corporateHost
-        || host === (corporateHost ? `www.${corporateHost}` : '')
+        || (corporateHost !== '' && host.endsWith(`.${corporateHost}`))
         || host === 'jobs.smartrecruiters.com';
     } catch {
       return false;
