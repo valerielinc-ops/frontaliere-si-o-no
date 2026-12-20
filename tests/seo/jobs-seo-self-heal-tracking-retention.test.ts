@@ -111,13 +111,14 @@ describe('self-heal tracking retention', () => {
   });
 
   it('prunes after expired-path readers and before the previous-slug phase', () => {
-    const lastExpiredPathRead = pluginSource.lastIndexOf('tracking[baseSlug]?.[baseLocale]');
+    const lastExpiredPathRead = pluginSource.lastIndexOf('const baseRelativePath = baseRoutePath;');
     const prune = pluginSource.indexOf('const selfHealTrackingRetention = pruneSelfHealTracking(');
     const previousSlugPhase = pluginSource.indexOf(
       '/* ── Retained full-content pages for previousSlugs',
     );
 
     expect(lastExpiredPathRead).toBeGreaterThan(-1);
+    expect(pluginSource).toContain('const baseRoutePath = buildCanonicalJobDetailPath(baseLocale, baseRouteCanton, baseSlug);');
     expect(prune).toBeGreaterThan(lastExpiredPathRead);
     expect(previousSlugPhase).toBeGreaterThan(prune);
     expect(pluginSource).toContain('const isSelfHealTrackingPathClaimed = (relativePath: string): boolean => pathWasClaimed(');
