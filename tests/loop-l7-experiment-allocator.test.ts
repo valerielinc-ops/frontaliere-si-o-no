@@ -618,6 +618,7 @@ describe('L7 Experiment Allocator', () => {
       ['status', { status: 'observed' }],
       ['quality', { quality: 'observed' }],
       ['export mutation', { export: { ...buildIdleL7ExperimentOutcome({ now: NOW }).export, mutationsPerformed: true } }],
+      ['price mutation allowance', { export: { ...buildIdleL7ExperimentOutcome({ now: NOW }).export, priceMutationAllowed: true } }],
       ['string metric', { assignments: '0' }],
       ['negative metric', { exposures: -1 }],
       ['fractional metric', { primaryOutcomes: 0.5 }],
@@ -629,6 +630,15 @@ describe('L7 Experiment Allocator', () => {
       }, { now: NOW, loopRegistry: FLEET_LOOP_REGISTRY, declaredActiveExperiments: 0 });
       expect(verdict.ok).toBe(false);
       expect(verdict.quality).toBe('partial');
+    });
+
+    it('requires the separately validated active-experiments declaration count before accepting idle', () => {
+      const verdict = validateExperimentAllocator({
+        registry: registry(),
+        outcomes: idleExport(),
+      }, { now: NOW, loopRegistry: FLEET_LOOP_REGISTRY });
+      expect(verdict.ok).toBe(false);
+      expect(verdict.issues.join(' ')).toContain('active-experiments declaration count is missing or invalid');
     });
 
     it('accepts the idle export exactly as the exporter builds it', () => {

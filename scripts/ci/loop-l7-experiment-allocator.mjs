@@ -246,7 +246,9 @@ function validateIdleOutcomes(outcomes, { now, maxAgeHours, sourcePath, declared
   }
   // Defense in depth: the export's own idle claim must agree with the
   // declaration it was derived from, or a blind ledger would read as idle.
-  if (integer(declaredActiveExperiments) && declaredActiveExperiments > 0) {
+  if (!integer(declaredActiveExperiments)) {
+    issues.push('the active-experiments declaration count is missing or invalid for an idle outcome');
+  } else if (declaredActiveExperiments > 0) {
     issues.push(`outcomes.activeExperiments is 0 but ${declaredActiveExperiments} experiment(s) are registered as active`);
   }
   const evidence = outcomes.evidence || outcomes.provenance;
@@ -268,7 +270,8 @@ function validateIdleOutcomes(outcomes, { now, maxAgeHours, sourcePath, declared
       || outcomes.export.idle !== true
       || outcomes.export.mutationsPerformed !== false
       || outcomes.export.trafficMutationAllowed !== false
-      || outcomes.export.priceMutationAllowed !== false) {
+      || outcomes.export.priceMutationAllowed !== false
+      || outcomes.export.noAutomaticPriceChange !== true) {
     issues.push('outcomes.export must explicitly declare a read-only idle export with no mutations');
   }
   const idleMetricFields = [...OUTCOME_COUNT_FIELDS, 'durationDays'];
