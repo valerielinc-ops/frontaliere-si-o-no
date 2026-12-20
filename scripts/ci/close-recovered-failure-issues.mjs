@@ -1149,7 +1149,7 @@ export function buildRunListArgs(workflowName, {
   }
   if (status && !includeCrawlerShadowBranches) args.push('--status', status);
   const jsonFields = includeCrawlerShadowBranches
-    ? 'databaseId,conclusion,status,createdAt,headBranch,headSha'
+    ? 'databaseId,conclusion,status,createdAt,headBranch'
     : 'databaseId,conclusion,status,createdAt,headBranch,headSha,event';
   args.push(
     '-L', String(RUN_HISTORY_LIMIT),
