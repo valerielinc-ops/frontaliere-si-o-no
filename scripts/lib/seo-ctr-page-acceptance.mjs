@@ -50,7 +50,11 @@ export function evaluateCarTransferGrowthAcceptance({
   if (!isMainRun) return pending(prior ?? null, 'not-main-monitor-run');
 
   let reason = null;
-  if (!page || page.path !== CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.path) {
+  if (
+    !page
+    || page.path !== CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.path
+    || page.url !== CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.url
+  ) {
     reason = 'exact-page-missing';
   } else if (
     !validNonNegative(page.impressions)
@@ -86,7 +90,10 @@ export function evaluateCarTransferGrowthAcceptance({
     if (!Array.isArray(visibleQueryRows)) {
       reason = 'visible-query-data-missing';
     } else {
-      const exactPageRows = visibleQueryRows.filter((row) => row?.path === CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.path);
+      const exactPageRows = visibleQueryRows.filter(
+        (row) => row?.path === CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.path
+          && row?.url === CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.url,
+      );
       if (exactPageRows.some((row) => !validNonNegative(row?.impressions))) {
         reason = 'invalid-visible-query-data';
       } else if (exactPageRows.length === 0) {

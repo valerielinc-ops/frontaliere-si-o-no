@@ -7,6 +7,7 @@ import {
 
 const page = {
   path: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.path,
+  url: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.url,
   clicks: 16,
   impressions: 657,
   ctr: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.expectedCtr,
@@ -15,6 +16,7 @@ const page = {
 
 const visibleQueryRows = [{
   path: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.path,
+  url: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.url,
   query: 'query-text-must-not-be-persisted',
   clicks: 0,
   impressions: 69,
@@ -40,11 +42,15 @@ describe('page-specific car-transfer CTR acceptance', () => {
     expect(CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.expectedCtr).toBe(0.0237);
 
     expect(sample({ page: { ...page, path: `${page.path}other/` } }).reason).toBe('exact-page-missing');
+    expect(sample({ page: { ...page, url: 'https://www.frontaliereticino.ch/guida-frontaliere/trasferire-auto-svizzera/' } }).reason)
+      .toBe('exact-page-missing');
     expect(sample({ measureVersion: 'changed-query-measure' }).reason).toBe('query-measure-version-changed');
     expect(sample({ operatorExcludedImpressions: 1 }).reason).toBe('query-segment-not-comparable');
     expect(sample({ page: { ...page, impressions: 656 } }).reason).toBe('insufficient-page-impressions');
     expect(sample({ page: { ...page, position: 11 } }).reason).toBe('position-not-comparable');
     expect(sample({ visibleQueryRows: [] }).reason).toBe('visible-query-data-empty');
+    expect(sample({ visibleQueryRows: [{ ...visibleQueryRows[0], url: 'https://www.frontaliereticino.ch/guida-frontaliere/trasferire-auto-svizzera/' }] }).reason)
+      .toBe('visible-query-data-empty');
     expect(sample({ visibleQueryRows: [{ ...visibleQueryRows[0], impressions: 0 }] }).reason)
       .toBe('visible-query-data-empty');
     expect(sample({ visibleQueryRows: [{ ...visibleQueryRows[0], impressions: 100 }] }).reason)

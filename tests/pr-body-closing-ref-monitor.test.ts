@@ -353,8 +353,10 @@ describe('closingRefFor sulle issue di un monitor', () => {
     expect(monitor).toContain('resolveGithubIssueByNumber(CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.issueNumber');
     expect(monitor).toContain("queryRegex: '.*'");
     expect(monitor).toContain("process.env.GITHUB_REF === 'refs/heads/main'");
-    expect(monitor).toContain('segmentation.pageRows.find(');
-    expect(monitor).toContain('Number(rawPage.impressions) - Number(page.impressions)');
+    expect(monitor).toContain('pageUrlEquals: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.url');
+    expect(monitor).toContain("{ segments: ['operator'], minImpressions: MIN_PAGE_IMPRESSIONS }");
+    expect(monitor).toContain('segmentFamilyRows(');
+    expect(monitor).toContain('await evaluateCarTransferGrowthIssue({ state, nowIso });');
     expect(monitor).not.toContain('segmentation.segments.operator?.impressions');
     expect(acceptance).toContain('CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.expectedCtr');
     expect(acceptance).toContain('minimumPostMergeWindowSpanDays');

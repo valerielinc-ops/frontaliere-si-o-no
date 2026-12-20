@@ -94,6 +94,7 @@ import { buildScheda } from './lib/monitor-scheda.mjs';
 import {
   CTR_MEASURE_VERSION,
   fetchSegmentedFamilyRows,
+  segmentFamilyRows,
   excludedSegmentsForState,
   renderExcludedSegmentsSection,
   describeMeasureChange,
@@ -202,53 +203,52 @@ async function closeRecoveredCarTransferGrowthIssue() {
   }
 }
 
-async function evaluateCarTransferGrowthIssue({ segmentation, state, nowIso }) {
+async function evaluateCarTransferGrowthIssue({ state, nowIso }) {
   const isMainRun = process.env.GITHUB_REF === 'refs/heads/main';
-  const page = segmentation.rows.find(
-    (row) => row.path === CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.path,
-  ) ?? null;
-  const rawPage = segmentation.pageRows.find(
-    (row) => row.path === CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.path,
-  ) ?? null;
-  // For this guide family the existing exclusion contract is operator-only.
-  // Derive the exclusion count from this page's raw and segmented totals;
-  // segmentation.segments.operator is family-wide and can include siblings.
-  const operatorExcludedImpressions = rawPage && page
-    ? Number(rawPage.impressions) - Number(page.impressions)
-    : null;
   const prior = state.carTransferGrowthAcceptance ?? null;
-  let result;
-
-  if (!isMainRun || !page) {
-    result = evaluateCarTransferGrowthAcceptance({
-      page,
+  if (!isMainRun) {
+    const result = evaluateCarTransferGrowthAcceptance({
+      page: null,
       visibleQueryRows: null,
-      measureVersion: segmentation.measureVersion,
-      operatorExcludedImpressions,
+      measureVersion: null,
+      operatorExcludedImpressions: null,
       prior,
       nowIso,
       isMainRun,
     });
-  } else {
-    try {
-      const { rows: visibleQueryRows } = await fetchGscPageQueryRows({
-        windowDays: WINDOW_DAYS,
-        pathContains: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.path,
-        queryRegex: '.*',
-      });
-      result = evaluateCarTransferGrowthAcceptance({
-        page,
-        visibleQueryRows,
-        measureVersion: segmentation.measureVersion,
-        operatorExcludedImpressions,
-        prior,
-        nowIso,
-        isMainRun,
-      });
-    } catch (error) {
-      console.warn(`   ⚠️ car-transfer CTR acceptance pending: visible query data unavailable (${error.message})`);
-      return;
-    }
+    console.log(`   CTR page-specific issue #${CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.issueNumber}: ${result.status} (${result.reason})`);
+    return;
+  }
+
+  let result;
+  try {
+    const { perPath } = await fetchGscByPage({
+      windowDays: WINDOW_DAYS,
+      pageUrlEquals: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.url,
+    });
+    const rawPage = perPath.get(CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.path);
+    const { rows: visibleQueryRows } = await fetchGscPageQueryRows({
+      windowDays: WINDOW_DAYS,
+      pageUrlEquals: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.url,
+      queryRegex: '.*',
+    });
+    const exactPageSegmentation = segmentFamilyRows(
+      rawPage ? [{ ...rawPage, path: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.path, url: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.url }] : [],
+      visibleQueryRows,
+      { segments: ['operator'], minImpressions: MIN_PAGE_IMPRESSIONS },
+    );
+    result = evaluateCarTransferGrowthAcceptance({
+      page: exactPageSegmentation.rows[0] ?? null,
+      visibleQueryRows,
+      measureVersion: exactPageSegmentation.measureVersion,
+      operatorExcludedImpressions: exactPageSegmentation.segments.operator.impressions,
+      prior,
+      nowIso,
+      isMainRun,
+    });
+  } catch (error) {
+    console.warn(`   ⚠️ car-transfer CTR acceptance pending: exact-page GSC data unavailable (${error.message})`);
+    return;
   }
 
   if (result.state && isMainRun) state.carTransferGrowthAcceptance = result.state;
@@ -555,10 +555,9 @@ async function main() {
       lastError: null,
     };
 
-    if (family.id === 'guida-frontaliere') {
-      await evaluateCarTransferGrowthIssue({ segmentation, state, nowIso });
-    }
   }
+
+  await evaluateCarTransferGrowthIssue({ state, nowIso });
 
   state.measureVersion = CTR_MEASURE_VERSION;
   if (!dryRun) {
