@@ -405,15 +405,37 @@ describe('the three messages about the charge', () => {
     }
   });
 
-  it.each(LOCALES)('renders daily3 notices in %s with the authorized amount, deadline and checkout', locale => {
+  it.each(LOCALES)('sends localized daily3 notices to the customer with autologin in %s', async locale => {
     const order = orderIn(locale, dailyOrder());
-    for (const [index, kind] of ['charge_declined_1', 'charge_declined_2', 'charge_final_notice'].entries()) {
-      const email = buildCustomerEmail(kind, order, 'order-1', { nowMs: NOW + index * DAY });
+    const accountEmail = 'account@example.test';
+    store['order-1'] = order;
+    const kinds = ['charge_declined_1', 'charge_declined_2', 'charge_final_notice'];
+    const keys = [
+      NOTIFICATION_KEYS.customerChargeDeclined1,
+      NOTIFICATION_KEYS.customerChargeDeclined2,
+      NOTIFICATION_KEYS.customerChargeFinalNotice,
+    ];
+    for (const [index, kind] of kinds.entries()) {
+      const key = keys[index];
+      const nowMs = NOW + index * DAY;
+      expect(key).toMatch(/^customer_/);
+      auth.getUser.mockResolvedValueOnce({ uid: 'user-1', email: accountEmail });
+      vi.mocked(getNewsletterSecrets).mockResolvedValueOnce({ newsletterSecret: loginSecret } as any);
+      expect(await sendOrderNotification({
+        db, orderId: 'order-1', key, nowMs,
+        build: (current, { autologin } = {}) => buildCustomerEmail(kind, current, 'order-1', { nowMs, autologin }),
+      })).toMatchObject({ ok: true });
+      const email = sendEmailCascade.mock.calls[index][0][0].payload;
+      expect(email.to).toEqual([accountEmail]);
       expect(email.text).toContain('Alpenblick Hotels');
       expect(email.text).toMatch(/5[,.]99/);
       expect(email.text).toContain(new Intl.DateTimeFormat(locale === 'en' ? 'en-IE' : locale, { dateStyle: 'long', timeZone: 'Europe/Zurich' }).format(NOW + 3 * DAY));
-      expect(email.text).toContain(order.orderPageUrl);
-      expect(email.text).not.toMatch(/\{(?:job|company|price|nextDate|deadline)\}/);
+      const url = new URL(email.text.match(/https:\/\/\S*assisted_application_order_id=\S+/)![0]);
+      expect(url.searchParams.get('assisted_application_order_id')).toBe('order-1');
+      expect(url.searchParams.get('ne')).toBe(accountEmail);
+      expect(url.searchParams.get('ac')).toBeTruthy();
+      expect(email.html).toContain(url.href.replaceAll('&', '&amp;'));
+      expect([email.subject, email.text, email.html].join(' ')).not.toMatch(/\{[a-zA-Z][a-zA-Z0-9_]*\}/);
       expect(email.text).not.toMatch(PAID_OR_REFUND[locale]);
     }
   });
@@ -534,6 +556,16 @@ describe('who gets which message, once', () => {
     expect(sentKeys()).toEqual([
       NOTIFICATION_KEYS.customerChargeDeclined1, NOTIFICATION_KEYS.customerChargeDeclined2, NOTIFICATION_KEYS.customerChargeFinalNotice,
     ]);
+  });
+
+  it('does not recover an expired first daily notice under its old key', async () => {
+    const { key, entry } = seedMisdelivery('owner');
+    store['order-1'] = dailyOrder({ attempt: 2, nextAttempt: 3 }, {
+      notifications: store['order-1'].notifications,
+    });
+    await runAssistedApplicationNotificationSweep({ db, nowMs: NOW + DAY });
+    expect(sentKeys()).toEqual([NOTIFICATION_KEYS.customerChargeDeclined2]);
+    expect(store['order-1'].notifications[key]).toEqual(entry);
   });
 
   it.each(['unknown', 'retry_wait'])('uses the hourly backstop while the attempt is %s', async status => {

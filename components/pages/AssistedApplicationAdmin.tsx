@@ -666,5 +666,218 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
             return (
               <article key={order.orderId} className="min-w-0 space-y-2 rounded-stripe border border-edge bg-surface p-3 text-sm">
                 <h4 className="break-words font-semibold text-heading">{order.companyName} · {order.jobTitle}</h4>
+                <p>Invio {order.submittedAt ? new Date(order.submittedAt).toLocaleDateString('it-IT') : '—'} · Scadenza {deadline ? dunningTime.format(deadline) : '—'} · Tentativi {order.submissionCharge?.attempt ?? 0}</p>
                 {entry.paymentBeforeWithdrawalConfirmedAt && <p role="status">Ritiro via e-mail confermato per una candidatura pagata. Controlla l’esito con il datore.</p>}
                 {entry.paidAfterIntentAt && !entry.paymentAfterWithdrawalAt && <p role="status">Pagamento ricevuto dopo la presa in carico dell’invio del ritiro.</p>}
+                {entry.paymentAfterWithdrawalAt && <p role="status">Pagamento ricevuto dopo il ritiro.</p>}
+                {['claimed', 'sending'].includes(entry.status) && <p role="status">Invio in corso.</p>}
+                {entry.status === 'unknown' && <p role="status">Controlla nella posta inviata o nel fornitore se il messaggio è partito, poi registra l’esito.</p>}
+                {['due', 'unknown'].includes(entry.status) && <>
+                  {entry.status === 'due' && <p className="whitespace-pre-wrap break-words">{entry.preview}</p>}
+                  <div className="flex flex-wrap gap-2">
+                    {actions.map(([action, label]) => (
+                      <button key={action} type="button" disabled={Boolean(pendingAction)}
+                        className="min-h-11 rounded-stripe border border-edge px-3 font-medium text-heading focus-visible:outline-accent"
+                        onClick={() => { void actOnWithdrawal(order.orderId, action); }}>{label}</button>
+                    ))}
+                  </div>
+                </>}
+              </article>
+            );
+          })}
+        </section>
+      )}
+
+      {!loading && (
+        <CauseQueue
+          orders={orders}
+          selected={causeFilter}
+          onSelect={(key) => { setCauseFilter(key); setStepFilter('all'); setFilter('all'); replaceAdminQuery({ azione: null, stato: null }); }}
+        />
+      )}
+      <SendStatsPanel user={user} />
+      <DecisionStatsPanel user={user} />
+
+      <label className="flex flex-wrap items-center gap-3 text-sm font-medium text-body">
+        Mostra candidature
+        <select
+          aria-label="Mostra candidature"
+          value={stepFilter !== 'all' ? `step:${stepFilter}` : filter !== 'all' ? `status:${filter}` : 'all'}
+          onChange={(event) => selectQueueFilter(event.target.value)}
+          className="min-h-11 max-w-full rounded-stripe border border-edge bg-surface px-3 py-2 text-sm text-strong"
+        >
+          <option value="all">Tutte ({orders.length})</option>
+          <optgroup label="Chi deve agire">
+            {NEXT_STEP_ORDER.map((group) => <option key={group} value={`step:${group}`}>{NEXT_STEP_GROUP_LABELS[group]} ({stepCounts[group]})</option>)}
+          </optgroup>
+          <optgroup label="Stato della candidatura">
+            {ASSISTED_APPLICATION_ADMIN_STATUSES.map((status) => <option key={status} value={`status:${status}`}>{STATUS_LABELS[status]} ({counts[status]})</option>)}
+          </optgroup>
+        </select>
+        <span className="text-xs text-subtle">{visibleOrders.length} {visibleOrders.length === 1 ? 'risultato' : 'risultati'} · prima le candidature che richiedono attenzione</span>
+      </label>
+
+      {loading ? (
+        <div className="flex items-center gap-2 rounded-stripe border border-edge bg-surface p-6 text-sm text-subtle" role="status">
+          <Loader2 size={16} className="animate-spin" aria-hidden="true" /> Caricamento coda candidature…
+        </div>
+      ) : visibleOrders.length === 0 ? (
+        <div className="rounded-stripe border border-edge bg-surface p-6 text-sm text-subtle">
+          Nessuna candidatura nello stato selezionato.
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {visibleOrders.map((order) => {
+            const options = NEXT_STATUS_OPTIONS[order.submissionStatus];
+            const step = steps.get(order.orderId) || nextStepFor(order);
+            return (
+              <article key={order.orderId} className="rounded-stripe border border-edge bg-surface p-4 shadow-stripe-sm sm:p-5">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="mt-1 text-base font-semibold text-strong">{order.jobTitle || order.jobId || 'Annuncio non indicato'}</h3>
+                    <p className="mt-1 text-sm text-subtle">{order.companyName || 'Azienda non indicata'}</p>
+                    <p className="mt-1 text-xs text-muted">Ordine {order.orderId} · creato {formatDate(order.createdAt)}</p>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-end gap-2">
+                    <NextStepBadge step={step} />
+                  </div>
+                </div>
+
+                <p className={`mt-3 rounded-stripe border px-3 py-2 text-sm ${NEXT_STEP_STYLES[step.group]}`}>
+                  <strong>{NEXT_STEP_GROUP_LABELS[step.group]}.</strong> <span className="text-body">{step.detail}</span>
+                </p>
+
+                <dl className="mt-4 grid gap-4 border-t border-edge pt-4 sm:grid-cols-2 lg:grid-cols-4">
+                  <DataRow label="Candidato">
+                    <span className="font-semibold text-strong">{order.applicantName || '—'}</span>
+                    {(order.applicantEmail || order.customerEmail) && <a className="mt-0.5 block text-link hover:underline" href={`mailto:${order.applicantEmail || order.customerEmail}`}>{order.applicantEmail || order.customerEmail}</a>}
+                    {order.applicantPhone && <span className="mt-0.5 block text-subtle">{order.applicantPhone}</span>}
+                  </DataRow>
+                  <DataRow label="Annuncio">
+                    <div className="flex flex-col items-start gap-1">
+                      {order.jobUrl ? <a className="inline-flex items-center gap-1 text-link hover:underline" href={normalizeExternalJobDetailUrl(order.jobUrl)} target="_blank" rel="noreferrer">Apri annuncio <ExternalLink size={12} aria-hidden="true" /></a> : order.jobId || '—'}
+                      <button
+                        type="button"
+                        onClick={() => { void toggleCandidatePreview(order); }}
+                        disabled={Boolean(pendingAction) || Boolean(candidatePreviewLoading)}
+                        aria-expanded={candidatePreview?.orderId === order.orderId}
+                        className="inline-flex items-center gap-1 text-left text-link hover:underline disabled:cursor-not-allowed disabled:opacity-60"
+                        data-testid={`assisted-application-candidate-preview-link-${order.orderId}`}
+                      >
+                        {candidatePreviewLoading === order.orderId && <Loader2 size={12} className="animate-spin" aria-hidden="true" />}
+                        {candidatePreview?.orderId === order.orderId ? 'Nascondi stato candidato' : 'Vedi stato candidato'}
+                      </button>
+                    </div>
+                  </DataRow>
+                  <DataRow label="Pagamento">
+                    <PaymentCell
+                      order={order}
+                      busy={pendingAction !== null}
+                      pendingAction={pendingAction}
+                      onDecide={(action) => { void decideOnPayment(order, action); }}
+                    />
+                  </DataRow>
+                  <DataRow label="Mandato e CV">
+                    <span className={order.consentVersion && order.consentedAt ? 'text-success' : 'text-danger'}>
+                      {order.consentVersion && order.consentedAt ? `Consenso ${formatDate(order.consentedAt)}` : 'Consenso non disponibile'}
+                    </span>
+                    <CvLink order={order} />
+                  </DataRow>
+                  <DataRow label="Email al candidato" className="sm:col-span-2 lg:col-span-4">
+                    {order.submissionCharge?.deadlineAt && (
+                      <p className="mb-3 text-sm text-body">
+                        Calendario {order.submissionCharge.dunningSchedule === 'daily3' ? 'daily3' : 'di 14 giorni'}
+                        {' · '}Avvisi inviati {order.submissionCharge.sentNotices ?? 0}
+                        {' · '}Scadenza {dunningTime.format(order.submissionCharge.deadlineAt)}
+                        {' · '}{order.submissionCharge.dunningClosedAt ? 'Sollecito chiuso'
+                          : order.submissionCharge.nextNoticeAt
+                            ? `Prossimo avviso previsto il ${dunningTime.format(order.submissionCharge.nextNoticeAt)}`
+                            : 'Nessun avviso in programma'}
+                      </p>
+                    )}
+                    <CandidateEmails emails={order.candidateEmails || []} />
+                  </DataRow>
+                </dl>
+
+                <ApplicationInbox automation={order.automation} orderId={order.orderId} user={user} onForwarded={() => loadOrders(true)} />
+
+                {candidatePreview?.orderId === order.orderId && <CandidateStatusPreview view={candidatePreview} />}
+
+                {order.submissionStatus !== 'refunded' && (
+                  <AssistedApplicationAutomationPanel
+                    order={order}
+                    user={user}
+                    onChanged={async (next) => {
+                      setMessage(next);
+                      await loadOrders(true);
+                      setMessage(next);
+                    }}
+                  />
+                )}
+
+                {order.submissionNotes && (
+                  <div className="mt-4 rounded-stripe border border-warning-border bg-warning-subtle/60 px-3 py-2 text-sm text-body">
+                    <strong>Nota operativa:</strong> {order.submissionNotes}
+                  </div>
+                )}
+
+                {options.length > 0 && (
+                  <details className="mt-4 border-t border-edge pt-4">
+                    <summary className="cursor-pointer text-sm font-semibold text-subtle">Gestione manuale e {order.paymentOption === 'on_submission' && order.paymentStatus === 'authorized' ? 'chiusura' : 'rimborso'}</summary>
+                    <div className="mt-3 space-y-3">
+                    <label className="block text-sm font-medium text-body">
+                      Nota audit (obbligatoria per bloccare)
+                      <textarea
+                        value={notesByOrder[order.orderId] || ''}
+                        onChange={(event) => setNotesByOrder((current) => ({ ...current, [order.orderId]: event.target.value }))}
+                        rows={2}
+                        maxLength={2000}
+                        className="mt-1 w-full rounded-stripe border border-edge bg-surface-alt px-3 py-2 text-sm text-strong"
+                        placeholder="Es. CAPTCHA obbligatorio, annuncio ritirato…"
+                      />
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                      {options.map((option) => {
+                        const actionKey = `${order.orderId}:${option.status}`;
+                        return (
+                          <button
+                            key={option.status}
+                            type="button"
+                            onClick={() => { void transition(order, option.status); }}
+                            disabled={pendingAction !== null}
+                            className={`inline-flex items-center gap-2 rounded-stripe px-3 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${option.status === 'blocked' ? 'border border-danger-border text-danger hover:bg-danger-subtle' : 'bg-accent text-on-accent hover:bg-accent-hover'}`}
+                          >
+                            {pendingAction === actionKey && <Loader2 size={14} className="animate-spin" aria-hidden="true" />}
+                            {option.status === 'submitted' ? <Send size={14} aria-hidden="true" /> : option.status === 'in_progress' ? <UserCheck size={14} aria-hidden="true" /> : <AlertTriangle size={14} aria-hidden="true" />}
+                            {option.label}
+                          </button>
+                        );
+                      })}
+                      {order.submissionStatus !== 'submitted' && order.submissionStatus !== 'refunded' && (
+                        <button
+                          type="button"
+                          onClick={() => { void refund(order); }}
+                          disabled={pendingAction !== null}
+                          className="inline-flex items-center gap-2 rounded-stripe border border-danger-border px-3 py-2 text-sm font-semibold text-danger transition-colors hover:bg-danger-subtle disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                          {pendingAction === `${order.orderId}:refund` ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <RotateCcw size={14} aria-hidden="true" />}
+                          {order.paymentOption === 'on_submission' && order.paymentStatus === 'authorized' ? 'Chiudi senza addebito' : 'Avvia rimborso'}
+                        </button>
+                      )}
+                    </div>
+                    </div>
+                  </details>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      <p className="flex items-start gap-2 text-xs leading-relaxed text-muted">
+        <Shield size={14} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+        Dati e CV sono visibili solo all’account owner verificato. Il link al CV è firmato dal server e non viene mai letto direttamente dal browser tramite Storage.
+      </p>
+    </section>
+  );
+}

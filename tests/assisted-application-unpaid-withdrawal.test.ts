@@ -3,6 +3,7 @@ import { createMemoryFirestore } from './helpers/memoryFirestore';
 import {
   actOnUnpaidWithdrawal as act, employerWithdrawalText, markUnpaidWithdrawalDue,
 } from '../functions/src/assistedApplicationUnpaidWithdrawal.js';
+import { DAILY_DUNNING_DAY_MS, startDailyDunning } from '../functions/src/assistedApplicationConstants.js';
 import { followupRefFor } from '../functions/src/assistedApplicationFollowup.js';
 
 import { handleAssistedApplicationWebhookEvent } from '../functions/src/assistedApplicationCheckout.js';
@@ -119,6 +120,29 @@ describe('unpaid application withdrawal', () => {
       expect(await actOnUnpaidWithdrawal(args)).toEqual({ status: paid ? 'paid_before_withdrawal' : 'unknown' });
     }
     expect(sendCascade).toHaveBeenCalledTimes(paid ? 0 : 1);
+  });
+
+  it('makes daily3 withdrawal due on day three and stops it on payment after the final notice', async () => {
+    const { db, ref, setup } = fixture();
+    await setup();
+    const dunning = startDailyDunning(nowMs - 3 * DAILY_DUNNING_DAY_MS);
+    await ref.set({
+      submissionCharge: { status: 'failed', attempt: 3, dunning },
+      notifications: {
+        customer_charge_final_notice: { status: 'sent', sentAt: nowMs - DAILY_DUNNING_DAY_MS },
+      },
+    }, { merge: true });
+    expect(await markUnpaidWithdrawalDue({ db, orderId, nowMs: nowMs - 1 })).toBe(false);
+    expect(await markUnpaidWithdrawalDue({ db, orderId, nowMs })).toBe(true);
+    await payCheckout(db);
+    const sendCascade = vi.fn();
+    expect(await actOnUnpaidWithdrawal({ db, orderId, action: 'email', actor, nowMs: nowMs + 1, sendCascade }))
+      .toEqual({ status: 'paid_before_withdrawal' });
+    expect(sendCascade).not.toHaveBeenCalled();
+    expect((await ref.get()).data()).toMatchObject({
+      paymentStatus: 'paid', submissionStatus: 'submitted',
+      unpaidWithdrawal: { status: 'paid_before_withdrawal' },
+    });
   });
 
   it.each(['claimed', 'intent', 'final_read'])('coordinates payment at %s with the withdrawal', async phase => {
