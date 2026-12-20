@@ -53,6 +53,17 @@ describe('softgarden application entry', () => {
     expect(applicationEntryControls(snapshot([link]), context)).toEqual([]);
   });
 
+  it.each([
+    ['Apply now', 'https://wa.me/41790000000'],
+    ['Bewerben', 'https://api.whatsapp.com/send?phone=41790000001'],
+    ['Apply now', 'https://whatsapp.com/send?phone=41790000002'],
+    ['Apply now', 'https://web.whatsapp.com/send?phone=41790000003'],
+  ])('rejects the neutral label %s for WhatsApp destination %s', (text, href) => {
+    const postingUrl = 'https://jobs.example/jobs/123';
+    const page = { url: postingUrl, buttons: [{ text, href }] };
+    expect(applicationEntryControls(page, { postingUrl, applyUrl: href })).toEqual([]);
+  });
+
   it('leaves a listing with multiple postings unresolved', () => {
     const another = { ...entry, id: 'another', href: `${applyEndpoint}?jp=12345679&ADP` };
     expect(applicationEntryControls(snapshot([entry, another], 'https://jobs.alpenblick-hotels.ch/jobs/'), context)).toEqual([]);

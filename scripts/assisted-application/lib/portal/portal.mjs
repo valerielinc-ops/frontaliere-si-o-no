@@ -3095,7 +3095,7 @@ function applicationEntryLabels(control) {
 
 function messagingApplicationEntry(control) {
   const href = comparablePortalRoute(control?.href);
-  return Boolean(href && /^https?:\/\/(?:[^./]+\.)*pitchyou\.de(?::\d+)?$/i.test(href.origin))
+  return Boolean(href && /^https?:\/\/(?:wa\.me|(?:[^./]+\.)*(?:pitchyou\.de|whatsapp\.com))\.?(?::\d+)?$/i.test(href.origin))
     || applicationEntryLabels(control).some((value) => WHATSAPP_APPLICATION_LABEL_RE.test(String(value || '')));
 }
 
