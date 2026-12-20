@@ -17,6 +17,7 @@ import { reconcileGhostExpired } from '../scripts/assemble-jobs-dataset.mjs';
 import { reconcileExpiredSlugs } from '../scripts/reconcile-job-slugs.mjs';
 import { localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
 import { hasSinglePostingToken } from '../scripts/lib/ghost-route-transfer.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 const sliceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ghost-keep-slices-'));
 afterAll(() => fs.rmSync(sliceDir, { recursive: true, force: true }));
@@ -68,7 +69,7 @@ function run(active: Job[], expired: Job[], dir = sliceDir) {
   return result;
 }
 
-const holds = (job: Job, slug: string) => [...localeRouteKeys(job)].some((route) => route.endsWith(`:${slug}`));
+const holds = (job: Job, slug: string) => [...localeRouteKeys(job)].some((route) => route.endsWith(`/${slug}`));
 
 describe('reconcileGhostExpired — routes survive the ghost gate', () => {
   it('moves each locale history to the same posting and then drops the record', () => {
@@ -81,7 +82,11 @@ describe('reconcileGhostExpired — routes survive the ghost gate', () => {
     expect(active.previousSlugsByLocale.it ?? []).not.toContain('alter-gaertner-example-garden');
     // A slug with unknown locale stays served under all four.
     for (const locale of ['it', 'en', 'de', 'fr']) {
-      expect(localeRouteKeys(active).has(`${locale}:legacy-only-example-garden`)).toBe(true);
+      expect(jobDetailOwnershipRouteClaimsFor(active, { expired: false }).some((claim) => (
+        claim.locale === locale
+        && claim.slug === 'legacy-only-example-garden'
+        && claim.resolved
+      ))).toBe(true);
     }
   });
 

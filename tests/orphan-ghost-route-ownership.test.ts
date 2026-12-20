@@ -125,7 +125,7 @@ describe('updateCrawlerSlices — writing the merge back evicts nothing', () => 
 
 describe('ghost pass — current and flat slugs need the posting each record declares itself', () => {
   const FOREIGN = ['sibling-keeper-en-example-garden', 'sibling-keeper-de-example-garden', 'sibling-keeper-legacy-example-garden'];
-  const gained = (job: Job) => FOREIGN.filter((slug) => [...localeRouteKeys(job)].some((route) => route.endsWith(`:${slug}`)));
+  const gained = (job: Job) => FOREIGN.filter((slug) => [...localeRouteKeys(job)].some((route) => route.endsWith(`/${slug}`)));
 
   it.each([
     ['merge history of the archive record', {}, { sourceIdentity: `url:${OTHER}`, sourceIdentityHistory: [{ sourceIdentity: `url:${POSTING}` }] }],

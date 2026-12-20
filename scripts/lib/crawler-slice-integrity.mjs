@@ -1299,8 +1299,6 @@ export function isProvenExpiredGhostPrune(filePath, previousRaw, nextRaw, proof)
   return isProvenGhostExpiredReconciliation(filePath, previousRaw, nextRaw, proof);
 }
 
-const EXPIRED_ROUTE_LOCALES = ['it', 'en', 'de', 'fr'];
-
 /**
  * Keep this byte-floor copy of the archive route contract independent from
  * `expired-jobs-archive.mjs`: that writer imports `atomic-write-json.mjs`,
@@ -1308,32 +1306,7 @@ const EXPIRED_ROUTE_LOCALES = ['it', 'en', 'de', 'fr'];
  * cycle in the write path itself.
  */
 function expiredLocaleRouteKeys(job = {}) {
-  const routes = new Set();
-  const previousByLocale = job?.previousSlugsByLocale && typeof job.previousSlugsByLocale === 'object'
-    ? job.previousSlugsByLocale
-    : {};
-  const localeAwareAll = new Set(
-    Object.values(previousByLocale).flatMap((slugs) => (Array.isArray(slugs) ? slugs : [])),
-  );
-  const legacy = Array.isArray(job?.previousSlugs)
-    ? job.previousSlugs.filter((slug) => !localeAwareAll.has(slug))
-    : [];
-
-  for (const locale of EXPIRED_ROUTE_LOCALES) {
-    const localeSlug = job?.slugByLocale?.[locale];
-    const current = localeSlug || (locale === 'it' ? job?.slug : '');
-    if (current) routes.add(`${locale}:${current}`);
-    if (locale === 'it' && job?.slug && (!localeSlug || localeSlug === job.slug)) {
-      routes.add(`it:${job.slug}`);
-    }
-    for (const slug of (Array.isArray(previousByLocale[locale]) ? previousByLocale[locale] : [])) {
-      if (slug) routes.add(`${locale}:${slug}`);
-    }
-    for (const slug of legacy) {
-      if (slug) routes.add(`${locale}:${slug}`);
-    }
-  }
-  return routes;
+  return new Set(jobDetailOwnershipRouteClaimsFor(job, { expired: true }).map((claim) => claim.routeKey));
 }
 
 function routeUnionDigest(entries) {
@@ -1439,7 +1412,10 @@ export function isProvenExpiredRouteCollapse(
     const identity = expiredArchiveIdentity(entry);
     return !nextIdentitySet.has(identity);
   });
-  if (removedEntries.some((entry) => expiredLocaleRouteKeys(entry).size === 0)) return false;
+  if (removedEntries.some((entry) => {
+    const claims = jobDetailOwnershipRouteClaimsFor(entry, { expired: true });
+    return claims.length === 0 || claims.some((claim) => !claim.resolved || !claim.path);
+  })) return false;
 
   // If assembly or a concurrent merge changed the candidate before the commit
   // helper canonicalized it, that intermediate transition must carry its own
