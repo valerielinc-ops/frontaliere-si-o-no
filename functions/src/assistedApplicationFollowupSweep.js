@@ -29,6 +29,7 @@ import {
   employerReplied,
   followupDueAt,
   followupRefFor,
+  FOLLOWUP_SENDING_STALE_MS,
   followupSystemPrompt,
   followupUserText,
   inboxUnclassified,
@@ -37,7 +38,6 @@ import {
 import { ASSISTED_APPLICATION_SENDER, buildReviewPageUrl, customerEmailFor, resolveOrderLocale } from './assistedApplicationNotifications.js';
 import { getReviewTokenSecret, mintReviewToken } from './assistedApplicationReviewToken.js';
 
-const SENDING_STALE_MS = 30 * 60 * 1000;
 // Next look at an order whose inbox holds a message still being classified.
 const UNCLASSIFIED_WAIT_MS = 30 * 60 * 1000;
 const MAX_SEND_ATTEMPTS = 2;
@@ -72,8 +72,12 @@ async function loadContext(db, orderId, sinceMs = 0) {
 
 async function update(db, orderId, followup, patch, event, nowMs, dueAt = null) {
   const history = [...(followup.history || []), { at: nowMs, ...event }].slice(-20);
-  await followupRefFor(db, orderId).set({ ...patch, history }, { merge: true });
-  await orderRefFor(db, orderId).set({ followupDueAt: dueAt }, { merge: true });
+  const orderRef = orderRefFor(db, orderId);
+  await db.runTransaction(async transaction => {
+    if ((await transaction.get(orderRef)).data()?.unpaidWithdrawal) return;
+    transaction.set(followupRefFor(db, orderId), { ...patch, history }, { merge: true });
+    transaction.set(orderRef, { followupDueAt: dueAt }, { merge: true });
+  });
 }
 
 async function stop(db, orderId, followup, reason, nowMs) {
@@ -198,6 +202,8 @@ export async function sendFollowup({ db, orderId, nowMs, sendCascade, by }) {
     // click and the sweep would both send it.
     claimed = null;
     const snapshot = await transaction.get(ref);
+    const order = (await transaction.get(orderRefFor(db, orderId))).data();
+    if (order?.unpaidWithdrawal) return;
     const current = snapshot.data();
     if (current?.state !== 'awaiting_candidate' || !current.pending) return;
     transaction.set(ref, { state: 'sending', sendingSince: nowMs }, { merge: true });
@@ -205,11 +211,12 @@ export async function sendFollowup({ db, orderId, nowMs, sendCascade, by }) {
   });
   if (!claimed) return { ok: false, error: 'not_pending' };
   const { order, draft, flow, inbox } = await loadContext(db, orderId);
+  if (order.unpaidWithdrawal) return stop(db, orderId, claimed, 'unpaid_withdrawal_due', nowMs);
   if (order.submissionStatus !== 'submitted') return stop(db, orderId, claimed, 'order_not_submitted', nowMs);
   if (employerReplied(inbox, claimed.submittedAt, nowMs)) return stop(db, orderId, claimed, 'employer_replied', nowMs);
   if (inboxUnclassified(inbox, claimed.submittedAt)) {
-    await ref.set({ state: 'awaiting_candidate', sendingSince: null }, { merge: true });
-    await orderRefFor(db, orderId).set({ followupDueAt: nowMs + UNCLASSIFIED_WAIT_MS }, { merge: true });
+    await update(db, orderId, claimed, { state: 'awaiting_candidate', sendingSince: null },
+      { event: 'inbox_unclassified' }, nowMs, nowMs + UNCLASSIFIED_WAIT_MS);
     return { ok: false, error: 'inbox_unclassified' };
   }
   const pending = claimed.pending;
@@ -220,6 +227,7 @@ export async function sendFollowup({ db, orderId, nowMs, sendCascade, by }) {
   const messageId = claimed.messageId;
   // Our own id (aa-… for the application): on the candidate's own address the reply is tied to this order by it.
   const ownMessageId = `<fu-${String(orderId).replace(/[^A-Za-z0-9_-]/g, '')}-${pending.n}-${nowMs}@candidature.frontaliereticino.ch>`;
+  if ((await orderRefFor(db, orderId).get()).data()?.unpaidWithdrawal) return { ok: false, error: 'withdrawal_due' };
   const { failed, sent } = await sendCascade([{
     payload: {
       from,
@@ -314,7 +322,7 @@ async function processFollowup({ db, orderId, nowMs, codex, sendCascade, getSecr
     return draftFollowup({ db, orderId, context, nowMs, codex, sendCascade, getSecret, timeLeft, styleMode });
   }
   if (followup.state === 'awaiting_candidate') return sendFollowup({ db, orderId, nowMs, sendCascade, by: 'deadline' });
-  if (followup.state === 'sending' && nowMs - Number(followup.sendingSince || 0) > SENDING_STALE_MS) {
+  if (followup.state === 'sending' && nowMs - Number(followup.sendingSince || 0) > FOLLOWUP_SENDING_STALE_MS) {
     // A send interrupted half-way has an unknown outcome: never sent twice.
     return stop(db, orderId, followup, 'send_ambiguous', nowMs);
   }

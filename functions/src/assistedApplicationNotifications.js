@@ -110,6 +110,7 @@ export const NOTIFICATION_KEYS = Object.freeze({
   customerChargeDeclined2: 'customer_charge_declined_2',
   customerChargeFinalNotice: 'customer_charge_final_notice',
   customerChargeFailed: 'customer_charge_failed',
+  customerApplicationWithdrawnUnpaid: 'customer_application_withdrawn_unpaid',
   customerNotCharged: 'customer_not_charged',
 });
 
@@ -122,6 +123,7 @@ const CUSTOMER_KEYS = new Set([
   NOTIFICATION_KEYS.customerWithdrawn,
   NOTIFICATION_KEYS.customerCharged,
   NOTIFICATION_KEYS.customerChargeFailed,
+  NOTIFICATION_KEYS.customerApplicationWithdrawnUnpaid,
   NOTIFICATION_KEYS.customerNotCharged,
 ]);
 
@@ -1068,6 +1070,11 @@ export function buildCustomerEmail(kind, order, orderId, {
     }
     htmlParts.push(paragraph(esc(copy.withdrawnNext)));
     textParts.push(copy.withdrawnNext);
+  } else if (kind === 'application_withdrawn_unpaid') {
+    section = pl.applicationWithdrawnUnpaid;
+    const withdrawalVars = { ...vars, date: formatDate(timestampMillis(order.unpaidWithdrawal?.sentAt) || nowMs, locale) };
+    htmlParts.push(paragraph(fillHtml(section.lead, withdrawalVars)));
+    textParts.push(fill(section.lead, withdrawalVars));
   } else if (kind === 'charged') {
     section = pl.charged;
     const rows = [[section.amountLabel, vars.price], [section.dateLabel, vars.chargedDate], ...(vars.code ? [[section.codeLabel, vars.code]] : [])];
@@ -1665,23 +1672,28 @@ function declinedEmail(attempt, key) {
 }
 
 const PAY_LATER_EMAILS = Object.freeze({
+  application_withdrawn_unpaid: {
+    key: NOTIFICATION_KEYS.customerApplicationWithdrawnUnpaid,
+    due: (order) => isPayLater(order) && order.unpaidWithdrawal?.status === 'sent',
+    at: (order) => timestampMillis(order.unpaidWithdrawal?.sentAt),
+  },
   charged: {
     key: NOTIFICATION_KEYS.customerCharged,
     due: (order) => isPayLater(order) && order.paymentStatus === 'paid'
-      && order.submissionCharge?.status === 'succeeded' && !order.submissionCharge?.duplicate,
+      && order.submissionCharge?.status === 'succeeded' && !order.submissionCharge?.duplicate && order.unpaidWithdrawal?.status !== 'sent',
     at: (order) => timestampMillis(order.submissionCharge?.chargedAt),
   },
   charge_declined_1: declinedEmail(1, NOTIFICATION_KEYS.customerChargeDeclined1),
   charge_declined_2: declinedEmail(2, NOTIFICATION_KEYS.customerChargeDeclined2),
   charge_failed: {
     key: NOTIFICATION_KEYS.customerChargeFailed,
-    due: (order, nowMs) => dunningDue(order, NOTIFICATION_KEYS.customerChargeFailed, nowMs)
+    due: (order, nowMs) => !order.unpaidWithdrawal && dunningDue(order, NOTIFICATION_KEYS.customerChargeFailed, nowMs)
       && order.paymentStatus === 'charge_failed' && order.submissionCharge?.status === 'failed',
     at: (order) => timestampMillis(order.submissionCharge?.failedAt),
   },
   charge_final_notice: {
     key: NOTIFICATION_KEYS.customerChargeFinalNotice,
-    due: (order, nowMs) => dunningDue(order, NOTIFICATION_KEYS.customerChargeFinalNotice, nowMs)
+    due: (order, nowMs) => !order.unpaidWithdrawal && dunningDue(order, NOTIFICATION_KEYS.customerChargeFinalNotice, nowMs)
       && order.paymentStatus === 'charge_failed' && order.submissionCharge?.status === 'failed'
       && timestampMillis(order.submissionCharge?.dunning?.deadlineAt) - nowMs <= DUNNING_FINAL_NOTICE_MS,
     at: (order) => timestampMillis(order.submissionCharge?.dunning?.startedAt),
@@ -1804,7 +1816,7 @@ export async function handleAssistedApplicationOrderWritten(
   // Concierge children inherit payment and candidate data from the parent
   // service. They must not receive the legacy €1.99 payment/materials emails,
   // but they still need the same confirmation when their application is sent.
-  if (!conciergeChild && isPaid(after) && !isPaid(before)) {
+  if (!conciergeChild && after.unpaidWithdrawal?.status !== 'sent' && isPaid(after) && !isPaid(before)) {
     results.push(...await sendPaidOrderNotifications(db, orderId, { nowMs, automation: await automationEnabled(orderId) }));
   }
 
@@ -1862,8 +1874,8 @@ export async function handleAssistedApplicationOrderWritten(
   }
 
   // «Paga dopo»: the charge went through, was refused, or the order closed without going out.
-  if (!conciergeChild) {
-    for (const kind of payLaterEmailTransitions(before, after, nowMs)) {
+  for (const kind of payLaterEmailTransitions(before, after, nowMs)) {
+    if (!conciergeChild || kind === 'application_withdrawn_unpaid') {
       results.push(await sendPayLaterEmail({ db, orderId, kind, nowMs }));
     }
   }

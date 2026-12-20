@@ -35,6 +35,8 @@ import { isUnconfirmedSubmission, submissionRefFor } from './assistedApplication
 import { sumUpChargeCheckoutReference } from './sumupCheckoutReference.js';
 import * as sumupCore from './sumupAssistedApplicationCore.js';
 
+import { expireUnpaidWithdrawalSend, markUnpaidWithdrawalDue, recordPaymentAfterUnpaidWithdrawal } from './assistedApplicationUnpaidWithdrawal.js';
+
 export { PAY_LATER_DUNNING_DEADLINE_MS };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -170,6 +172,7 @@ export function decideSubmissionCharge({ order, flow = null, submission = null, 
       : { action: 'resolve', reason: 'lease_expired' };
   }
   if (charge.status === 'unknown') return { action: 'resolve', reason: 'outcome_unknown' };
+  if (Number(charge.dunning?.deadlineAt) <= nowMs || order.unpaidWithdrawal) return { action: 'skip', reason: 'unpaid_withdrawal' };
   const attempt = Number(charge.nextAttempt) || (Number(charge.attempt) || 0) + 1;
   if (attempt > CHARGE_MAX_ATTEMPTS) return { action: 'hold', reason: 'attempts_exhausted' };
   if (charge.status === 'retry_wait' && Number(charge.dueAt) > nowMs) return { action: 'wait', reason: 'retry_not_due' };
@@ -337,7 +340,7 @@ const OWNER_RELEASABLE_HOLD_REASONS = new Set([
 /** Whether the panel may offer «Addebita» (and the server accept it): sent, card registered, held for proof only. */
 export function chargeReleasable(order) {
   return order?.paymentOption === ON_SUBMISSION && order.paymentStatus === 'authorized'
-    && order.submissionStatus === 'submitted' && order.submissionCharge?.status === 'held'
+    && !order.unpaidWithdrawal && order.submissionStatus === 'submitted' && order.submissionCharge?.status === 'held'
     && OWNER_RELEASABLE_HOLD_REASONS.has(String(order.submissionCharge.reason || ''));
 }
 
@@ -464,7 +467,7 @@ async function armPut({ db, orderId, attempt, leaseId, checkoutId, nowMs }) {
       && order.chargePending === true && order.submissionStatus === 'submitted'
       && order.submissionCharge?.status === 'charging' && Number(order.submissionCharge?.attempt) === attempt
       && charge.leaseId === leaseId && Number(charge.attempt) === attempt && Number(charge.leaseUntil) > nowMs
-      && charge.phase === 'creating' && !unsentClosureReason(order);
+      && charge.phase === 'creating' && !unsentClosureReason(order) && !order.unpaidWithdrawal;
     if (!mine) return false;
     transaction.set(secretsRef, { charge: { checkoutId, phase: 'putting', leaseUntil: nowMs + CHARGE_LEASE_MS } }, { merge: true });
     return true;
@@ -510,6 +513,9 @@ async function recordOutcome({ db, orderId, attempt, outcome, nowMs }) {
     const clearLease = { charge: { leaseUntil: 0 } };
 
     if (outcome.kind === 'succeeded') {
+      if (order.unpaidWithdrawal?.status === 'sent' && !order.unpaidWithdrawal.paymentAfterWithdrawalAt) {
+        recordPaymentAfterUnpaidWithdrawal(transaction, orderRef, nowMs);
+      }
       // The money moved. If the order is no longer `authorized` (the 2.99 € checkout was paid meanwhile) the
       // order is left as it is and the double payment is flagged for the owner instead.
       if (order.paymentStatus !== 'authorized') {
@@ -544,7 +550,7 @@ async function recordOutcome({ db, orderId, attempt, outcome, nowMs }) {
         chargePending: false,
         cardToDeactivate: true,
         submissionCharge: { status: 'succeeded', attempt, chargedAt: nowMs, dueAt: null, nextAttempt: null, lastError: null,
-          ...(charge.dunning ? { dunning: { closedAt: nowMs, closeReason: 'automatic_payment' } } : {}) },
+          ...(charge.dunning && order.unpaidWithdrawal?.status !== 'sent' ? { dunning: { closedAt: nowMs, closeReason: 'automatic_payment' } } : {}) },
         updatedAt: ts,
       }, { merge: true });
       transaction.set(secretsRef, { charge: { phase: 'done', leaseUntil: 0 } }, { merge: true });
@@ -898,7 +904,18 @@ export async function runSubmissionChargeCycle({ db, sumup = defaultSumUpClient,
       read(collection.where('chargePending', '==', true).where('paymentStatus', 'in', ['paid', 'refunded', 'failed'])),
       read(collection.where('chargePending', '==', true).where('paymentStatus', '==', 'charge_failed')),
     ]);
-    candidates = [...new Map([...sent, ...ended, ...settledOtherwise, ...failed].map((doc) => [doc.id, doc])).values()];
+    const expired = [];
+    const deadlines = collection.where('submissionCharge.dunning.deadlineAt', '<=', nowMs);
+    let page = await read(deadlines);
+    while (page.length) {
+      expired.push(...page.filter(doc => {
+        const order = doc.data();
+        return order.unpaidWithdrawal?.status === 'sending' || (!order.unpaidWithdrawal && hasUnpaidSubmissionDecline(order));
+      }));
+      if (page.length < CYCLE_READ_LIMIT || expired.length >= CYCLE_READ_LIMIT) break;
+      page = await read(deadlines.startAfter(page.at(-1)));
+    }
+    candidates = [...new Map([...expired, ...sent, ...ended, ...settledOtherwise, ...failed].map(doc => [doc.id, doc])).values()];
   } catch (error) {
     summary.errors += 1;
     console.error('[assistedApplicationSubmissionCharge] query failed', error instanceof Error ? error.message : String(error));
@@ -916,6 +933,20 @@ export async function runSubmissionChargeCycle({ db, sumup = defaultSumUpClient,
     if (clock() - startedAt > budgetMs || summary.attempted >= maxCharges) break;
     try {
       const order = doc.data() || {};
+      if (order.unpaidWithdrawal?.status === 'sending') {
+        await expireUnpaidWithdrawalSend({ db, orderId: doc.id, nowMs });
+        continue;
+      }
+      if (!order.unpaidWithdrawal && Number(order.submissionCharge?.dunning?.deadlineAt) <= nowMs && hasUnpaidSubmissionDecline(order)) {
+        if (['charging', 'unknown'].includes(order.submissionCharge?.status)) {
+          const leased = Number((await paymentSecretsRefFor(db, doc.id).get()).data()?.charge?.leaseUntil) > nowMs;
+          if (leased) continue;
+          await resolveInFlight({ db, orderId: doc.id, sumup, nowMs });
+        }
+        await markUnpaidWithdrawalDue({ db, orderId: doc.id, nowMs });
+        continue;
+      }
+      if (order.unpaidWithdrawal && order.paymentStatus !== 'paid') continue;
       if (order.paymentStatus === 'charge_failed') {
         await followUp({ db, orderId: doc.id, sumup, nowMs, summary });
       } else if (['paid', 'refunded', 'failed'].includes(order.paymentStatus)) {

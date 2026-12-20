@@ -231,6 +231,12 @@ function serializeOrder(doc, cvUrl) {
     ...(boundedString(data.priceVariant, 80) ? { priceVariant: boundedString(data.priceVariant, 80) } : {}),
     paymentStatus: boundedString(data.paymentStatus, 40),
     paymentOption: boundedString(data.paymentOption, 40) || null,
+    unpaidWithdrawal: data.unpaidWithdrawal ? {
+      status: data.unpaidWithdrawal.status,
+      channel: data.unpaidWithdrawal.channel,
+      paymentAfterWithdrawalAt: data.unpaidWithdrawal.paymentAfterWithdrawalAt || null,
+      preview: data.unpaidWithdrawal.preview || '',
+    } : null,
     amountTotal: amountFor(data),
     currency: boundedString(data.currency || 'eur', 12).toUpperCase(),
     paymentProvider: boundedString(data.paymentProvider || 'stripe', 40) || 'stripe',
