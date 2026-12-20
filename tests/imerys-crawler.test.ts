@@ -147,8 +147,8 @@ describe('Imerys crawler — Workday source (tenant imerys, site IMERYS-Careers)
   });
 
   it('refuses the proof when the board still lists Switzerland in its country facet', async () => {
-    const withSwiss = workdayFixture('imerys-careers-swiss-facet.json').facets;
-    mockImerysWorkday({ faceted: EMPTY_SWISS_FACET, unfiltered: { ...LIVE_BOARD_WITHOUT_CH, facets: withSwiss } });
+    const withSwiss = workdayFixture('imerys-careers-swiss-facet.json');
+    mockImerysWorkday({ faceted: EMPTY_SWISS_FACET, unfiltered: withSwiss });
 
     const jobs = await fetchAllImerysJobs();
 
