@@ -1084,7 +1084,7 @@ describe('weeklyEmployersPlugin closeBundle — CH canton emission', () => {
       expect(fs.readFileSync(itPage, 'utf-8')).toContain(
         '<meta name=robots content="index, follow',
       );
-      expect(fs.readFileSync(itPage, 'utf-8')).toContain('Ruolo unico 0');
+      expect(fs.readFileSync(itPage, 'utf-8')).toContain('5 aziende attive, 5 offerte attive');
       expect(log.mock.calls.some(([message]) => String(message).includes('ZH/de:4'))).toBe(true);
       expect(warn.mock.calls.some(([message]) => String(message).includes('P2.S1 per-canton emit failed'))).toBe(false);
     } finally {
