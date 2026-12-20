@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rieter",
-  "assembledAt": "2026-12-19T21:12:27.119Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T22:13:20.293Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "rieter-b1e3b5b7acde",
@@ -34,7 +34,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/Trainer-Customer-Training--4076949",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:11:02.764Z",
+      "crawledAt": "2026-12-20T22:11:58.074Z",
       "addressLocality": "Winterthur",
       "addressRegion": "Zürich",
       "streetAddress": "Klosterstrasse 20",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-20T21:11:02.764Z",
+      "validThrough": "2027-02-19T22:11:58.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/Senior-Finance-Business-Partner-mfd---4113948",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:11:02.351Z",
+      "crawledAt": "2026-12-20T22:11:57.691Z",
       "addressLocality": "Wädenswil",
       "addressRegion": "Zürich",
       "streetAddress": "Wädenswil",
@@ -139,14 +139,14 @@
       "employerBrand": "SSM",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-finance-business-partner-m-f-d-rieter-wadenswil"
+      ],
       "previousSlugsByLocale": {
         "fr": [
           "senior-finance-business-partner-m-f-d-rieter-wadenswil"
         ]
       },
-      "previousSlugs": [
-        "senior-finance-business-partner-m-f-d-rieter-wadenswil"
-      ],
       "firstSeenAt": "2026-12-19T00:03:21.100Z",
       "experienceLevel": "senior",
       "salaryMin": 189000,
@@ -163,7 +163,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:11:02.351Z",
+      "validThrough": "2027-02-02T22:11:57.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -197,7 +197,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/SAP-Senior-Consultant-Service-and-Repair-CS-100-wmd---4114892",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-19T21:11:01.881Z",
+      "crawledAt": "2026-12-20T22:11:57.164Z",
       "addressLocality": "Winterthur",
       "addressRegion": "Zürich",
       "streetAddress": "Klosterstrasse 20",
@@ -265,7 +265,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:11:01.881Z",
+      "validThrough": "2027-01-19T22:11:57.164Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,19 +1,21 @@
 {
   "key": "hes-so-valais",
   "label": "HES-SO Valais-Wallis",
-  "generatedAt": "2026-12-19T21:16:54.560Z",
+  "generatedAt": "2026-12-20T22:17:55.617Z",
   "total": 3,
   "newCount": 0,
-  "updatedCount": 1,
-  "removedCount": 1,
-  "unchangedCount": 2,
-  "durationMs": 16786,
-  "avgDurationMs": 16786,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 3,
+  "durationMs": 13438,
+  "avgDurationMs": 13438,
   "durationHistory": [
-    16786
+    13438
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "url": "https://www.hevs.ch/fr/recruitee/responsable-de-la-filiere-ingenierie-des-sciences-du-vivant-80-100-***-leiter-oder-leiterin-des-studiengangs-life-sciences-engineering-80-100--215837",
       "applyUrl": "https://www.hevs.ch/fr/recruitee/responsable-de-la-filiere-ingenierie-des-sciences-du-vivant-80-100-***-leiter-oder-leiterin-des-studiengangs-life-sciences-engineering-80-100--215837",
@@ -44,9 +46,8 @@
         "en": "https://www.hevs.ch/en/recruitee/responsable-de-la-filiere-ingenierie-des-sciences-du-vivant-80-100-***-leiter-oder-leiterin-des-studiengangs-life-sciences-engineering-80-100--215837"
       },
       "id": "hes-so-valais-2834fe556d78",
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-19T00:07:52.825Z",
-      "crawledAt": "2026-12-19T21:16:53.447Z",
+      "crawledAt": "2026-12-20T22:17:54.632Z",
       "salaryMin": 83500,
       "salaryMax": 126500,
       "currency": "CHF",
@@ -55,62 +56,8 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:16:53.447Z",
+      "validThrough": "2027-03-19T22:17:54.632Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 90,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 23,
-        "completeness": 20
-      }
-    }
-  ],
-  "removedJobs": [
-    {
-      "url": "https://www.hevs.ch/fr/recruitee/professeurs-hes-ou-professeures-hes-***-professoren-fh-und-professorinnen-fh-215676",
-      "applyUrl": "https://www.hevs.ch/fr/recruitee/professeurs-hes-ou-professeures-hes-***-professoren-fh-und-professorinnen-fh-215676",
-      "title": "Professeurs HES ou professeures HES *** Professoren FH und",
-      "company": "HES-SO Valais-Wallis",
-      "companyKey": "hes-so-valais",
-      "location": "Sion",
-      "postalCode": "1950",
-      "canton": "VS",
-      "country": "CH",
-      "slug": "professeurs-hes-ou-professeures-hes-professoren-fh-e-hes-so-valais-wallis-sion",
-      "category": "education",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "source": "hes-so-valais-crawler",
-      "sourceLang": "fr",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "SENIOR",
-      "sector": "Istruzione / Ricerca",
-      "_targetScope": {
-        "canton": "VS",
-        "location": "Sion"
-      },
-      "urlByLocale": {
-        "fr": "https://www.hevs.ch/fr/recruitee/professeurs-hes-ou-professeures-hes-***-professoren-fh-und-professorinnen-fh-215676",
-        "de": "https://www.hevs.ch/de/recruitee/professeurs-hes-ou-professeures-hes-***-professoren-fh-und-professorinnen-fh-215676",
-        "en": "https://www.hevs.ch/en/recruitee/professeurs-hes-ou-professeures-hes-***-professoren-fh-und-professorinnen-fh-215676"
-      },
-      "id": "hes-so-valais-42e989966a8b",
-      "firstSeenAt": "2026-11-17T21:17:34.119Z",
-      "crawledAt": "2026-12-15T07:58:01.064Z",
-      "salaryMin": 51000,
-      "salaryMax": 94500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "addressLocality": "Sion",
-      "addressRegion": "VS",
-      "streetAddress": "Sion",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T07:58:01.064Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T00:07:44.151Z",
       "_qualityScore": 92,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -118,9 +65,7 @@
         "translation": 25,
         "completeness": 20
       }
-    }
-  ],
-  "unchangedJobs": [
+    },
     {
       "url": "https://www.hevs.ch/fr/recruitee/maitre-denseignement-hes-en-mathematiques-80--100-***-dozent-oder-dozentin-fh-fur-mathematik-80-100--215761",
       "applyUrl": "https://www.hevs.ch/fr/recruitee/maitre-denseignement-hes-en-mathematiques-80--100-***-dozent-oder-dozentin-fh-fur-mathematik-80-100--215761",
@@ -153,7 +98,7 @@
       },
       "id": "hes-so-valais-d7f85c7f5103",
       "firstSeenAt": "2026-12-02T14:55:40.948Z",
-      "crawledAt": "2026-12-19T21:16:53.447Z",
+      "crawledAt": "2026-12-20T22:17:54.632Z",
       "salaryMin": 51000,
       "salaryMax": 94500,
       "currency": "CHF",
@@ -162,7 +107,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:16:53.447Z",
+      "validThrough": "2027-03-02T22:17:54.632Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
       "_qualityBreakdown": {
@@ -203,7 +148,7 @@
       },
       "id": "hes-so-valais-7b4d1a0026cc",
       "firstSeenAt": "2026-11-16T21:16:07.969Z",
-      "crawledAt": "2026-12-19T21:16:53.447Z",
+      "crawledAt": "2026-12-20T22:17:54.632Z",
       "salaryMin": 83500,
       "salaryMax": 126500,
       "currency": "CHF",
@@ -212,7 +157,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:16:53.447Z",
+      "validThrough": "2027-02-14T22:17:54.632Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
       "_qualityBreakdown": {
@@ -223,5 +168,5 @@
       }
     }
   ],
-  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
+  "codeCommit": "9ced676f40f736bd31b7a8681c504299c58c7cbc"
 }
