@@ -29,6 +29,7 @@
 
 import { isOpenJobAlertJob, jobInventoryTimestampMs } from './job-alert-newness.mjs';
 import { selectLiveListingInventoryInSourceOrder } from './active-job-liveness.mjs';
+import { SWISS_CANTONS } from './crawler-location-config.mjs';
 
 /**
  * Campi grandi che nessun consumatore del sender legge: matching
@@ -49,6 +50,11 @@ const DROPPED = new Set(INVENTORY_DROPPED_FIELDS);
 
 function normalizeLocality(value) {
   return String(value ?? '').trim().toLowerCase();
+}
+
+function normalizeCantonCode(value) {
+  const code = String(value ?? '').trim().toUpperCase();
+  return Object.hasOwn(SWISS_CANTONS, code) ? code.toLowerCase() : '';
 }
 
 /**
@@ -102,7 +108,7 @@ export function buildAlertInventory(jobs, {
   const cityToCanton = new Map();
   for (const [city, canton] of Object.entries(cityCantonFloor)) {
     const locality = normalizeLocality(city);
-    const cantonCode = String(canton ?? '').trim().toLowerCase();
+    const cantonCode = normalizeCantonCode(canton);
     if (locality && cantonCode) cityToCanton.set(locality, cantonCode);
   }
   const cityCantonClaims = new Map();
@@ -145,7 +151,7 @@ export function buildAlertInventory(jobs, {
     // quarantined from matching rather than widening the pool to all history.
     if (inventoryAt > 0 && inventoryAt <= nowMs) {
       inventory.push(lean ? projectJobForAlerts(j) : j);
-      const canton = String(j.canton || '').trim().toLowerCase();
+      const canton = normalizeCantonCode(j.canton);
       if (canton) {
         for (const city of [j.location, j.addressLocality]) {
           const locality = normalizeLocality(city);

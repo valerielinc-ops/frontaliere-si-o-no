@@ -4,6 +4,8 @@ import {
   createJobFeatureCache,
   scoreJobForAlert,
   partitionByGeoPreference,
+  defaultPartitionCanton,
+  defaultPartitionPaddedLoc,
   freshnessBoost,
   GEO_PREFERENCE_MIN_LOCAL,
 } from '../services/jobAlertMatching.mjs';
@@ -592,6 +594,39 @@ describe('jobAlertMatching — profile geo preference (issue #2993)', () => {
     );
     expect(profile.preferredLocations).toEqual(expect.arrayContaining(['bellinzona', 'chiasso', 'mendrisio']));
     expect(profile.preferredCantons).toEqual(['ti']);
+  });
+
+  it('ignores malformed mapped and job canton codes before geo preference routing', () => {
+    const invalidMapProfile = buildAlertProfile(
+      { keywords: ['infermiere'] },
+      { location_interest: 'Buchs' },
+      { cityToCanton: { buchs: 'xx' } },
+    );
+    const validMapProfile = buildAlertProfile(
+      { keywords: ['infermiere'] },
+      { location_interest: 'Buchs' },
+      { cityToCanton: { buchs: ' TI ' } },
+    );
+    const malformedCantonJob = job({
+      location: 'Remote Place',
+      addressLocality: 'Remote Place',
+      addressRegion: '',
+      canton: 'xx',
+    });
+    const ticinoJob = job({
+      location: 'Lugano',
+      addressLocality: 'Lugano',
+      addressRegion: 'TI',
+      canton: 'TI',
+    });
+
+    expect(invalidMapProfile.preferredCantons).toEqual([]);
+    expect(validMapProfile.preferredCantons).toEqual(['ti']);
+    expect(defaultPartitionCanton(malformedCantonJob)).toBe('');
+    expect(defaultPartitionCanton(job({ canton: ' TI ' }))).toBe('ti');
+    expect(defaultPartitionPaddedLoc(malformedCantonJob)).not.toContain('xx');
+    expect(partitionByGeoPreference([ticinoJob, malformedCantonJob], invalidMapProfile, { minLocal: 1 }))
+      .toEqual([ticinoJob, malformedCantonJob]);
   });
 
   it('drops the bare canton code from a clicked/source job\'s geography out of preferredLocations (review nit, PR #3146)', () => {

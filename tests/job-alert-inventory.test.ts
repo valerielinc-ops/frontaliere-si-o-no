@@ -249,6 +249,33 @@ describe('inventario snello contro la vecchia loadJobs()', () => {
     }
   });
 
+  it('indexes only canonical canton codes and normalizes valid codes', () => {
+    const malformedCanton = row(1021, {
+      id: 'malformed-canton-live',
+      location: 'Unknown Canton City',
+      addressLocality: 'Unknown Canton City',
+      canton: 'xx',
+    });
+    const normalizedCanton = row(1022, {
+      id: 'normalized-canton-live',
+      location: 'Normalized Canton City',
+      addressLocality: 'Normalized Canton City',
+      canton: ' TI ',
+    });
+
+    const loaded = buildAlertInventory([malformedCanton, normalizedCanton], {
+      nowMs: NOW,
+      windowMs: MATCH_WINDOW_MS,
+      cityCantonFloor: { 'Static Unknown City': 'xx', 'Static Known City': ' TI ' },
+      lean: false,
+    });
+
+    expect(loaded.cityToCanton.has('unknown canton city')).toBe(false);
+    expect(loaded.cityToCanton.has('static unknown city')).toBe(false);
+    expect(loaded.cityToCanton.get('normalized canton city')).toBe('ti');
+    expect(loaded.cityToCanton.get('static known city')).toBe('ti');
+  });
+
   it('keeps an authoritative static locality mapping when live offers disagree', () => {
     const buchsSg = row(1013, {
       id: 'buchs-static-sg-live',
