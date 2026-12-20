@@ -1535,6 +1535,7 @@ export async function sendOrderNotification({ db, orderId, key, build, recipient
       deliveryStatus: 'unknown',
       lastError: String(failed[0].error || 'unknown').slice(0, 300),
       failedAt: new Date(nowMs),
+      ...(misdelivered && !failed[0].ambiguousDelivery ? { misdelivered: null } : {}),
     });
     return { ok: false, key, reason: `send_${status}:${failed[0].error || 'unknown'}` };
   }

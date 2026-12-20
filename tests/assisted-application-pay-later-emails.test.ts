@@ -549,3 +549,34 @@ it.each(['owner', 'customer', 'paid', 'withdrawn'] as const)('sweep corrects a d
     expect(store['order-1'].notifications[key]).toEqual(entry);
   }
 });
+
+it('retries a misdelivery correction after a definitive provider failure', async () => {
+  const key = NOTIFICATION_KEYS.customerChargeDeclined1;
+  const order = payLaterOrder({
+    submissionStatus: 'submitted',
+    submissionCharge: {
+      status: 'retry_wait', attempt: 1, nextAttempt: 2, dueAt: NOW + DAY,
+      dunning: { startedAt: NOW - HOUR, deadlineAt: NOW + 7 * DAY },
+    },
+  });
+  store['order-1'] = {
+    ...order,
+    notifications: {
+      [key]: { status: 'sent', deliveryStatus: 'delivered', sentAt: new Date(NOW - HOUR), to: ASSISTED_APPLICATION_OWNER_EMAIL },
+      customer_intro: { status: 'sent' }, owner_new_order: { status: 'sent' },
+    },
+  };
+  sendEmailCascade.mockResolvedValueOnce({
+    sent: [], accepted: [], ambiguous: [], failed: [{ error: 'provider unavailable' }], providerBreakdown: {},
+  });
+
+  await runAssistedApplicationNotificationSweep({ db, nowMs: NOW });
+
+  expect(store['order-1'].notifications[key]).toMatchObject({ status: 'failed', misdelivered: null });
+  acceptAll();
+  await runAssistedApplicationNotificationSweep({ db, nowMs: NOW + HOUR });
+
+  expect(sendEmailCascade).toHaveBeenCalledTimes(2);
+  expect(sendEmailCascade.mock.calls[1][0][0].payload.to).toEqual([order.customerEmail]);
+  expect(store['order-1'].notifications[key]).toMatchObject({ status: 'sent', to: order.customerEmail });
+});
