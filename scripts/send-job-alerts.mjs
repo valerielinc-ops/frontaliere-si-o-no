@@ -1796,7 +1796,7 @@ async function onSentComposed(item, sendResult, providerAcceptedAt) {
 // the cascade's default delayMs (1000) is spacing PER PROVIDER shared by all
 // workers, and ~99% went to maileroo, so 1/s was the ceiling whatever the
 // concurrency. Same scheme as the newsletter (NEWSLETTER_SEND_THROTTLE): 100ms
-// base spacing, adaptive backoff on explicit 429/5xx up to 1s, four workers,
+// base spacing, adaptive backoff on explicit 425/429 up to 1s, four workers,
 // per-provider floors for cloudflare/resend (BULK_PROVIDER_MIN_INTERVAL_MS).
 // Target >= 2.5 email/s. Dedup is per item: the cascade claims each item once
 // and onSentComposed writes only that recipient's documents.
@@ -2019,13 +2019,32 @@ function hasDefiniteProviderRejectionBeforeConsentStop(item) {
 }
 
 async function finalizeProviderRejectionsBeforeConsentStops(items) {
+  let unresolved = 0;
   for (const item of Array.isArray(items) ? items : []) {
     if (!hasDefiniteProviderRejectionBeforeConsentStop(item) || item?.meta?.isOperatorVerification) continue;
-    await finalizeJobAlertDeliveryAttempt(item, 'failed', {
+    const rejection = {
       provider: item.definiteProviderRejection.provider,
       error: item.skipReason,
-    });
+    };
+    try {
+      await finalizeJobAlertDeliveryAttempt(item, 'failed', rejection);
+      continue;
+    } catch (firstError) {
+      // The first finalize can fail after a transient batch/transaction error.
+      // The same claim makes a second finalization idempotent; keep a real
+      // concurrent/ambiguous ledger entry intact if ownership has changed.
+      try {
+        await finalizeJobAlertDeliveryAttempt(item, 'failed', rejection);
+      } catch (retryError) {
+        unresolved += 1;
+        console.warn(
+          '⚠️ Could not release a rejected provider before a consent stop after retry:',
+          redactEmailAddresses(retryError?.message || firstError?.message || retryError),
+        );
+      }
+    }
   }
+  if (unresolved > 0) throw new Error(`Could not finalize ${unresolved} definite provider rejection(s) after consent stops.`);
 }
 
 async function finalizeUnattemptedDiscoveryClaims(items, result, reason) {
@@ -2635,8 +2654,6 @@ async function processRetryQueue(db) {
     ...(result.failed || []).filter((item) => item.ambiguousDelivery === true),
   ].map(jobAlertDeliveryKey));
   const retryDefiniteFailureItems = (result.failed || []).filter((item) => item.ambiguousDelivery !== true);
-  const safeConsentStops = (result.skipped || [])
-    .filter(hasDefiniteProviderRejectionBeforeConsentStop);
   for (const item of retryDefiniteFailureItems) {
     if (item.meta?.discoveryClaim || item.meta?.isOperatorVerification) continue;
     await finalizeJobAlertDeliveryAttempt(item, 'failed', item);
@@ -2698,12 +2715,7 @@ async function processRetryQueue(db) {
   // Match each provider outcome to the exact alert/job set. A recipient can
   // have several alerts, and the cascade can skip a queue row when another run
   // already owns its delivery marker.
-  const retryDefiniteFailureKeys = new Set([
-    ...retryDefiniteFailureItems.map(jobAlertDeliveryKey),
-    ...safeConsentStops
-      .filter((item) => item.skipReason === 'consent-unknown')
-      .map(jobAlertDeliveryKey),
-  ]);
+  const retryDefiniteFailureKeys = new Set(retryDefiniteFailureItems.map(jobAlertDeliveryKey));
   const retrySentAt = Date.now();
   const finalizedRetryDeliveryKeys = new Set();
   const finalizedRetryFailureKeys = new Set();
@@ -5027,5 +5039,6 @@ export {
   rankLiveJobsForEmail,
   runJobAlertMatcherHealth,
   sendBatch,
+  processRetryQueue,
   enqueueFailedEmails,
 };

@@ -31,6 +31,7 @@ vi.mock('../scripts/lib/email-cascade.mjs', () => ({
 import {
   __setFirestoreAdminForTest,
   persistJobAlertProviderAttempt,
+  processRetryQueue,
   sendBatch,
 } from '../scripts/send-job-alerts.mjs';
 
@@ -39,7 +40,11 @@ class FakeTimestamp {
   isEqual(other: unknown) { return other instanceof FakeTimestamp && other.value === this.value; }
 }
 
-function createConsentStopDb({ failGetAllAt = 0 }: { failGetAllAt?: number } = {}) {
+function createConsentStopDb({
+  failGetAllAt = 0,
+  failBatchCommitAt = 0,
+  failTransactionAt = 0,
+}: { failGetAllAt?: number; failBatchCommitAt?: number; failTransactionAt?: number } = {}) {
   const email = 'seeker@example.test';
   const alertId = 'alert-1';
   const rootPath = `job_alert_subscribers/${email}`;
@@ -48,6 +53,8 @@ function createConsentStopDb({ failGetAllAt = 0 }: { failGetAllAt?: number } = {
   const docs = new Map<string, { data: Record<string, any>; updateTime: FakeTimestamp }>();
   let clock = 0;
   let getAllCalls = 0;
+  let batchCommitCalls = 0;
+  let transactionCalls = 0;
   const nextTime = () => new FakeTimestamp(++clock);
   docs.set(rootPath, { data: { status: 'active' }, updateTime: nextTime() });
   docs.set(newsletterPath, { data: { status: 'active' }, updateTime: nextTime() });
@@ -105,6 +112,8 @@ function createConsentStopDb({ failGetAllAt = 0 }: { failGetAllAt?: number } = {
           return this;
         },
         async commit() {
+          batchCommitCalls += 1;
+          if (failBatchCommitAt === batchCommitCalls) throw new Error('temporary batch commit failure');
           for (const update of updates) {
             const current = docs.get(update.ref.path);
             if (!current) throw Object.assign(new Error('NOT_FOUND'), { code: 5 });
@@ -123,6 +132,23 @@ function createConsentStopDb({ failGetAllAt = 0 }: { failGetAllAt?: number } = {
         },
       };
     },
+    runTransaction: async (callback: (tx: any) => Promise<any>) => {
+      transactionCalls += 1;
+      if (failTransactionAt === transactionCalls) throw new Error('temporary transaction failure');
+      const updates: Array<{ ref: any; fields: Record<string, any> }> = [];
+      const result = await callback({
+        get: async (ref: any) => snapshotOf(ref.path),
+        update: (ref: any, fields: Record<string, any>) => updates.push({ ref, fields }),
+      });
+      const writeTime = nextTime();
+      for (const update of updates) {
+        const current = docs.get(update.ref.path);
+        if (!current) throw new Error('document not found');
+        applyFields(current.data, update.fields);
+        current.updateTime = writeTime;
+      }
+      return result;
+    },
   };
 
   return {
@@ -139,7 +165,140 @@ function createConsentStopDb({ failGetAllAt = 0 }: { failGetAllAt?: number } = {
       alert.data.deliveryLedger = ledger;
       alert.updateTime = nextTime();
     },
+    batchCommitCalls: () => batchCommitCalls,
+    transactionCalls: () => transactionCalls,
     getAllCalls: () => getAllCalls,
+  };
+}
+
+function createRetryQueueDb({ failGetAllAt = 0 }: { failGetAllAt?: number } = {}) {
+  const email = 'seeker@example.test';
+  const alertId = 'alert-1';
+  const job = { id: 'job-1', title: 'Infermiere' };
+  const retryPath = 'job_alert_retry_queue/retry-1';
+  const alertPath = `job_alert_subscribers/${email}/alerts/${alertId}`;
+  const docs = new Map<string, { data: Record<string, any>; updateTime: FakeTimestamp }>();
+  let clock = 0;
+  let getAllCalls = 0;
+  let retryDeleted = false;
+  const nextTime = () => new FakeTimestamp(++clock);
+  docs.set(`job_alert_subscribers/${email}`, { data: { status: 'active' }, updateTime: nextTime() });
+  docs.set(`newsletter_subscribers/${email}`, { data: { status: 'active' }, updateTime: nextTime() });
+  docs.set(alertPath, {
+    data: {
+      id: alertId,
+      email,
+      active: true,
+      paused: false,
+      specificCompanyKey: 'acme',
+      deliveryLedger: {},
+      sentJobIds: {},
+    },
+    updateTime: nextTime(),
+  });
+  docs.set(retryPath, {
+    data: {
+      alertId,
+      email,
+      deliveryState: 'definite-failure',
+      sourceAttemptId: 'original-attempt',
+      subject: 'Jobs',
+      html: '<p>Jobs</p>',
+      rankingJobs: [job],
+      retryCount: 1,
+    },
+    updateTime: nextTime(),
+  });
+
+  const applyFields = (target: Record<string, any>, fields: Record<string, any>) => {
+    for (const [key, value] of Object.entries(fields)) {
+      const parts = key.split('.');
+      let node = target;
+      for (const part of parts.slice(0, -1)) {
+        if (!node[part] || typeof node[part] !== 'object') node[part] = {};
+        node = node[part];
+      }
+      node[parts[parts.length - 1]] = value;
+    }
+  };
+  const refOf = (path: string): any => ({
+    path,
+    id: path.split('/').at(-1),
+    collection: (name: string) => ({ doc: (id: string) => refOf(`${path}/${name}/${id}`) }),
+    get: async () => snapshotOf(path),
+    update: async (fields: Record<string, any>) => {
+      const current = docs.get(path);
+      if (!current) throw new Error('document not found');
+      applyFields(current.data, fields);
+      current.updateTime = nextTime();
+    },
+    set: async (fields: Record<string, any>, { merge = false } = {}) => {
+      const current = docs.get(path);
+      if (current && merge) applyFields(current.data, fields);
+      else docs.set(path, { data: { ...fields }, updateTime: nextTime() });
+    },
+    delete: async () => {
+      if (path === retryPath) retryDeleted = true;
+      docs.delete(path);
+    },
+  });
+  const snapshotOf = (path: string): any => {
+    const found = docs.get(path);
+    return {
+      exists: Boolean(found),
+      ref: refOf(path),
+      updateTime: found?.updateTime,
+      data: () => found?.data,
+    };
+  };
+  const db = {
+    collection: (name: string) => ({
+      doc: (id: string) => refOf(`${name}/${id}`),
+      where: () => ({ limit: () => ({ get: async () => ({ docs: [] }) }) }),
+      get: async () => {
+        const data = docs.get(retryPath)?.data;
+        const row = data ? { ref: refOf(retryPath), data: () => data } : null;
+        return { empty: !row, size: row ? 1 : 0, docs: row ? [row] : [] };
+      },
+    }),
+    getAll: async (...refs: any[]) => {
+      getAllCalls += 1;
+      if (failGetAllAt === getAllCalls) throw new Error('temporary consent read failure');
+      return refs.map((ref) => snapshotOf(ref.path));
+    },
+    batch: () => {
+      const updates: Array<{ ref: any; fields: Record<string, any>; precondition?: any }> = [];
+      return {
+        update(ref: any, fields: Record<string, any>, precondition?: any) {
+          updates.push({ ref, fields, precondition });
+          return this;
+        },
+        async commit() {
+          for (const update of updates) {
+            const current = docs.get(update.ref.path);
+            if (!current) throw new Error('document not found');
+            if (update.precondition?.lastUpdateTime
+                && !current.updateTime.isEqual(update.precondition.lastUpdateTime)) {
+              throw Object.assign(new Error('FAILED_PRECONDITION'), { code: 9 });
+            }
+          }
+          const writeTime = nextTime();
+          for (const update of updates) {
+            applyFields(docs.get(update.ref.path)!.data, update.fields);
+            docs.get(update.ref.path)!.updateTime = writeTime;
+          }
+          return updates.map(() => ({ writeTime }));
+        },
+      };
+    },
+  };
+
+  return {
+    db,
+    alert: () => docs.get(alertPath)!,
+    getAllCalls: () => getAllCalls,
+    retry: () => docs.get(retryPath)?.data,
+    retryDeleted: () => retryDeleted,
   };
 }
 
@@ -267,5 +426,88 @@ describe('provider rejection followed by a stopped consent gate', () => {
 
     expect(fake.alert().data.deliveryLedger[key]).toMatchObject(ambiguousEntry);
     expect(deliveryEntryBlocksRetry(fake.alert().data.deliveryLedger[key])).toBe(true);
+  });
+
+  it('retries consent-stop finalization after the first batch and transaction cleanup both fail', async () => {
+    const fake = createConsentStopDb({ failBatchCommitAt: 2, failTransactionAt: 1 });
+    __setFirestoreAdminForTest(fake.db);
+    const snapshot = fake.alert();
+    const item = {
+      to: fake.email,
+      alertId: fake.alertId,
+      subject: 'Jobs',
+      html: '<p>Jobs</p>',
+      ref: fake.alertRef(),
+      sentJobs: [fake.job],
+      deliveryAttemptId: 'attempt-with-transient-finalize-failure',
+      alertSnapshot: { data: { ...snapshot.data }, updateTime: snapshot.updateTime },
+    };
+
+    send.mockImplementationOnce(async (items, opts) => {
+      const cascadeItem = items[0];
+      expect(await opts.beforeProviderAttempt(cascadeItem, 'mailgun')).toBe(true);
+      fake.setOptOut();
+      expect(await opts.beforeProviderAttempt(cascadeItem, 'mailjet')).toEqual({
+        allowed: false,
+        reason: 'consent-denied',
+      });
+      return {
+        sent: [],
+        accepted: [],
+        ambiguous: [],
+        failed: [],
+        skipped: [{
+          ...cascadeItem,
+          skipped: true,
+          provider: 'mailjet',
+          skipReason: 'consent-denied',
+          definiteProviderRejection: { outcome: 'definite-rejection', provider: 'mailgun' },
+        }],
+        providerBreakdown: {},
+      };
+    });
+
+    await expect(sendBatch([item])).resolves.toMatchObject({ failed: 1 });
+
+    expect(fake.batchCommitCalls()).toBe(3);
+    expect(fake.transactionCalls()).toBe(1);
+    expect(fake.alert().data.deliveryLastOutcomeReason).toBe('provider-rejected');
+    expect(fake.alert().data.deliveryLedger).toEqual({});
+  });
+
+  it('leaves a near-limit retry pending when fallback consent is unknown after a definite rejection', async () => {
+    const fake = createRetryQueueDb({ failGetAllAt: 3 });
+    __setFirestoreAdminForTest(fake.db);
+    const providerAttempts: string[] = [];
+
+    send.mockImplementationOnce(async (items, opts) => {
+      const retryItem = items[0];
+      expect(await opts.beforeProviderAttempt(retryItem, 'mailgun')).toBe(true);
+      providerAttempts.push('mailgun');
+      const fallbackDecision = await opts.beforeProviderAttempt(retryItem, 'mailjet');
+      expect(fallbackDecision).toEqual({ allowed: false, reason: 'consent-unknown' });
+      return {
+        sent: [],
+        accepted: [],
+        ambiguous: [],
+        failed: [],
+        skipped: [{
+          ...retryItem,
+          skipped: true,
+          provider: 'mailjet',
+          skipReason: 'consent-unknown',
+          definiteProviderRejection: { outcome: 'definite-rejection', provider: 'mailgun' },
+        }],
+        providerBreakdown: {},
+      };
+    });
+
+    await processRetryQueue(fake.db);
+
+    expect(providerAttempts).toEqual(['mailgun']);
+    expect(fake.getAllCalls()).toBe(3);
+    expect(fake.retryDeleted()).toBe(false);
+    expect(fake.retry()).toMatchObject({ deliveryState: 'definite-failure', retryCount: 1 });
+    expect(fake.alert().data.deliveryLedger).toEqual({});
   });
 });
