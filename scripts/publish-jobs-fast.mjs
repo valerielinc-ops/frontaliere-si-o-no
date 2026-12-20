@@ -35,6 +35,7 @@ import {
   SHARD_WRITER_LOCK_DEFAULTS,
 } from "./lib/shard-writer-lease.mjs";
 import { stableJobId } from "../build-plugins/shared/stableJobId.mjs";
+import { JOB_OG_DEFERRED_FALLBACKS } from "../build-plugins/shared/jobOgRenderBudget.mjs";
 import { CDN_ASSET_ORIGIN } from "../build-plugins/shared/cdnAssetOffloadRx.mjs";
 import {
   ACTIVE_JOB_PAGE_LOCALES,
@@ -727,7 +728,7 @@ async function validateFirstPartyAssets(receipt, distDir) {
 
 // The shard push rewrites its own staged copy. Use the same offloader on a
 // separate copy here to check the URLs and bytes that will actually be served.
-function prepareOffloadedPages(rootDir, pages, sourceDist, stagingRoot) {
+export function prepareOffloadedPages(rootDir, pages, sourceDist, stagingRoot) {
   const stage = path.join(stagingRoot, "offload");
   const distDir = path.join(stage, "dist");
   if (pages.length === 0) return distDir;
@@ -746,7 +747,15 @@ function prepareOffloadedPages(rootDir, pages, sourceDist, stagingRoot) {
     [path.join(rootDir, "scripts/offload-generated-images-cdn.mjs"), "--files-from", fileList],
     {
       cwd: stage,
-      env: { ...process.env, CDN_BASE: CDN_ASSET_ORIGIN },
+      env: {
+        ...process.env,
+        CDN_BASE: CDN_ASSET_ORIGIN,
+        JOB_OG_DEFERRED_FALLBACKS_FILE: path.resolve(
+          rootDir,
+          process.env.JOB_OG_DEFERRED_FALLBACKS_FILE ||
+            path.join(".cache", "og-jobs", JOB_OG_DEFERRED_FALLBACKS),
+        ),
+      },
       encoding: "utf8",
       maxBuffer: 4 * 1024 * 1024,
     },
@@ -758,7 +767,40 @@ function prepareOffloadedPages(rootDir, pages, sourceDist, stagingRoot) {
   return distDir;
 }
 
-async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offloadedDist) {
+export function writeDryRunParityDiff(live, rendered, directory) {
+  fs.mkdirSync(directory, { recursive: true });
+  const livePath = path.join(directory, "live.html");
+  const renderedPath = path.join(directory, "rendered.html");
+  fs.writeFileSync(livePath, live);
+  fs.writeFileSync(renderedPath, rendered);
+
+  const liveBytes = Buffer.from(live);
+  const renderedBytes = Buffer.from(rendered);
+  let byteOffset = 0;
+  while (byteOffset < Math.min(liveBytes.length, renderedBytes.length) &&
+    liveBytes[byteOffset] === renderedBytes[byteOffset]) byteOffset++;
+  let charOffset = 0;
+  while (charOffset < Math.min(live.length, rendered.length) &&
+    live[charOffset] === rendered[charOffset]) charOffset++;
+  const context = (html) => html.slice(Math.max(0, charOffset - 400), charOffset + 400);
+
+  // Count contiguous changed line blocks, without dumping the full diff.
+  const diff = spawnSync("git", [
+    "diff", "--no-index", "--no-color", "--no-ext-diff", "--no-textconv",
+    "--text", "--unified=0", "--", livePath, renderedPath,
+  ], { encoding: "utf8", maxBuffer: 4 * 1024 * 1024 });
+
+  return {
+    byteOffset,
+    liveBytes: liveBytes.length,
+    renderedBytes: renderedBytes.length,
+    changedBlocks: diff.status === 1 ? (diff.stdout.match(/^@@ /gmu) || []).length : "unavailable",
+    liveContext: context(live),
+    renderedContext: context(rendered),
+  };
+}
+
+async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offloadedDist, tempDir) {
   let compared = 0;
   for (const locale of LOCALES) {
     const sample = receipt.pages.find(
@@ -771,6 +813,12 @@ async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offload
     const live = await fetchLiveText(`${BASE_URL}${sample.path}`);
     const expected = fs.readFileSync(routeToDistFile(offloadedDist, sample.path), "utf8");
     if (live !== expected) {
+      const directory = process.env.JOBS_FAST_PARITY_ARTIFACT_DIR || path.join(tempDir, "parity-diff");
+      const { byteOffset, liveBytes, renderedBytes, changedBlocks, liveContext, renderedContext } =
+        writeDryRunParityDiff(live, expected, directory);
+      console.error(`[jobs-fast] parity diff locale=${locale} path=${sample.path} first_byte_offset=${byteOffset} live_bytes=${liveBytes} rendered_bytes=${renderedBytes} changed_blocks=${changedBlocks}`);
+      console.error(`[jobs-fast] parity live context=${JSON.stringify(liveContext)}`);
+      console.error(`[jobs-fast] parity rendered context=${JSON.stringify(renderedContext)}`);
       throw new Error(
         `[jobs-fast] dry-run byte parity failed for ${locale} sample (${sample.path}); no pages were published`,
       );
@@ -1946,7 +1994,7 @@ export async function runJobsFastPublish({
 
     if (dryRun) {
       await prepareHubUpdates();
-      await verifyDryRunParity(receipt, actualBatchIds, paritySample, offloadedDist);
+      await verifyDryRunParity(receipt, actualBatchIds, paritySample, offloadedDist, tempDir);
       console.log(
         `[jobs-fast] dry_run=true delta_candidates=${discoveredCount} selected_offers=${actualBatchIds.length} parity_sample=${paritySample ? 1 : 0} pages=${outputPageCount} published=0 state_written=0 flag=${flagEnabled ? "on" : "off"}`,
       );
