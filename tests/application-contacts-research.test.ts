@@ -354,7 +354,7 @@ describe('the search request and the coverage script', () => {
       readPage,
       search: async ({ company }: { company: string }) => (company === COMPANY ? [proposal('Marta Bellavista', 'Direttrice di produzione'), proposal('Giulia Montanari', 'Direttrice')] : [proposal('Giulia Montanari', 'Direttrice')]),
     });
-    expect(report).toEqual({ employers: 2, withContact: 1, withoutContact: 1, failed: 0, people: 1, peopleBySource: { posting: 0, other: 1 }, employersBySource: { posting: 0, other: 1 }, rejected: { name_not_on_page: 1, company_not_on_page: 1 } });
+    expect(report).toEqual({ employers: 2, withContact: 1, withoutContact: 1, failed: 0, people: 1, peopleBySource: { posting: 0, official_page: 0, other: 1 }, employersBySource: { posting: 0, official_page: 0, other: 1 }, rejected: { name_not_on_page: 1, company_not_on_page: 1 } });
     expect(JSON.stringify(report)).not.toContain('Bellavista');
   });
 });
@@ -368,18 +368,20 @@ describe('contacts published in the original posting', () => {
   const run = async (html: string, finalUrl = jobUrl) => {
     const db = memoryDb();
     const search = vi.fn(async () => []);
+    const readOfficialPage = vi.fn(async () => null);
     const result = await researchContacts({
-      db, orderId: 'posting', order, nowMs, search,
+      db, orderId: 'posting', order, nowMs, search, readOfficialPage, employerDomain: 'example.ch',
       readPage: async () => publicContactEvidence({ html, finalUrl }),
     });
-    return { result, search, contacts: db.store.get('assisted_applications/posting/automation/contacts').contacts };
+    return { result, search, readOfficialPage, contacts: db.store.get('assisted_applications/posting/automation/contacts').contacts };
   };
 
   it.each(['Per informazioni', 'Persona di contatto', 'Ihre Ansprechperson', 'Kontakt', 'Fragen beantwortet Ihnen', 'Personne de contact', 'Contact person'])(
     'reads multiple named contacts under %s', async (label) => {
-      const { contacts, search } = await run(page(`<h2>${label}</h2><p>Lina Neveluce, Hotel Manager</p>
+      const { contacts, search, readOfficialPage } = await run(page(`<h2>${label}</h2><p>Lina Neveluce, Hotel Manager</p>
         <p>Elio Ventofinto — Front Office Manager</p><p>jobs@example.ch</p><p>+41 91 000 00 00</p>`));
       expect(search).not.toHaveBeenCalled();
+      expect(readOfficialPage).not.toHaveBeenCalled();
       expect(contacts).toMatchObject([
         { name: 'Lina Neveluce', role: 'Hotel Manager', sourceUrl: jobUrl, sourceType: 'posting', verifiedAt: nowMs },
         { name: 'Elio Ventofinto', role: 'Front Office Manager', sourceUrl: jobUrl, sourceType: 'posting' },
