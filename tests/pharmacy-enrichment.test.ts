@@ -351,6 +351,39 @@ describe('pharmacy enrichment', () => {
     expect(result.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
   });
 
+  it.each([
+    ['Mobile', 'Telefono'],
+    ['Telefono', 'Mobile'],
+  ])('fails closed when separate labels conflict before one phone link: %s / %s', async (...labels) => {
+    const result = await enrichPharmacyRecords([sanGiorgio], localConfig({ sources: [sanGiorgioSource] }), {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <ul><li>${labels.map((label) => `<h4>${label}</h4>`).join('')}
+            <a href="tel:+41793257262">+41 79 325 72 62</a>
+          </li></ul>
+        </body></html>`,
+    });
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
+  it('recognizes terms inside a grouped definition-list wrapper', async () => {
+    const result = await enrichPharmacyRecords([sanGiorgio], localConfig({ sources: [sanGiorgioSource] }), {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <dl><div><dt>Mobile</dt>
+            <dd><a href="tel:+41793257262">+41 79 325 72 62</a></dd>
+          </div></dl>
+        </body></html>`,
+    });
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
   it('lets a per-link table label refine a general phone column and rejects conflicting labels', async () => {
     const sourceConfig = localConfig({ sources: [sanGiorgioSource] });
     const mobileUnderPhoneHeader = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {

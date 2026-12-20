@@ -490,7 +490,14 @@ function localPhoneContactKind(link) {
     .map((node) => ({ node, kind: phoneContactKind(node.textContent) }))
     .filter((entry) => entry.kind !== 'unknown');
   const precedingLabelNodes = labelNodes.filter(({ node }) => Boolean(node.compareDocumentPosition(link) & 4));
-  if (precedingLabelNodes.length) return precedingLabelNodes.at(-1).kind;
+  const previousTelLink = [...container.querySelectorAll('a[href^="tel:"]')]
+    .filter((candidate) => candidate !== link && Boolean(candidate.compareDocumentPosition(link) & 4))
+    .at(-1);
+  const ownedLabelNodes = previousTelLink
+    ? precedingLabelNodes.filter(({ node }) => Boolean(previousTelLink.compareDocumentPosition(node) & 4))
+    : precedingLabelNodes;
+  if (ownedLabelNodes.length) return combinePhoneContactKinds(...ownedLabelNodes.map((entry) => entry.kind));
+  if (previousTelLink) return undefined;
   if (labelNodes.length === 1) return labelNodes[0].kind;
   if (labelNodes.length > 1) return 'ambiguous';
 
@@ -505,22 +512,34 @@ function localPhoneContactKind(link) {
 
 function definitionListPhoneContactKind(link) {
   const definition = link.closest('dd');
-  const list = definition?.parentElement;
-  if (!definition || list?.tagName.toLowerCase() !== 'dl') return undefined;
+  const list = definition?.closest('dl');
+  if (!definition || !list) return undefined;
 
-  const children = [...list.children];
-  const definitionIndex = children.indexOf(definition);
+  const items = [];
+  const collectItems = (parent) => {
+    for (const child of parent.children) {
+      const tagName = child.tagName.toLowerCase();
+      if (tagName === 'dl') continue;
+      if ((tagName === 'dt' || tagName === 'dd') && child.closest('dl') === list) {
+        items.push(child);
+      } else {
+        collectItems(child);
+      }
+    }
+  };
+  collectItems(list);
+  const definitionIndex = items.indexOf(definition);
   if (definitionIndex < 0) return 'ambiguous';
-  const lastTermIndex = children.slice(0, definitionIndex)
+  const lastTermIndex = items.slice(0, definitionIndex)
     .map((child, index) => (child.tagName.toLowerCase() === 'dt' ? index : -1))
     .filter((index) => index >= 0)
     .at(-1);
   if (lastTermIndex === undefined) return undefined;
-  const previousDefinitionIndex = children.slice(0, lastTermIndex)
+  const previousDefinitionIndex = items.slice(0, lastTermIndex)
     .map((child, index) => (child.tagName.toLowerCase() === 'dd' ? index : -1))
     .filter((index) => index >= 0)
     .at(-1) ?? -1;
-  const termKinds = children.slice(previousDefinitionIndex + 1, definitionIndex)
+  const termKinds = items.slice(previousDefinitionIndex + 1, definitionIndex)
     .filter((child) => child.tagName.toLowerCase() === 'dt')
     .map((term) => phoneContactKind(term.textContent));
   return combinePhoneContactKinds(...termKinds);
