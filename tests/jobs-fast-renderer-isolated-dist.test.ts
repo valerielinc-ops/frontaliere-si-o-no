@@ -366,7 +366,7 @@ describe('fast publisher isolated renderer dist', () => {
       datePosted: daysAgo(2),
       crawledAt: daysAgo(1),
     };
-    const { root } = makeRoot(fixture);
+    const { root, distDir } = makeRoot(fixture);
     fs.writeFileSync(path.join(root, 'data', 'jobs.json'), '[]');
     const expiredFor = (canton: 'AG' | 'SG') => ({
       id: `expired-buchs-${canton.toLowerCase()}`,
@@ -398,14 +398,21 @@ describe('fast publisher isolated renderer dist', () => {
 
     const { jobRenderer, signals } = await loadBuildModules();
     signals.resolveEmployerProfilesFlushed([]);
-    const renderer = jobRenderer.jobsSeoPagesPlugin(root);
+    const receiptFile = path.join(root, 'tmp', 'render-receipt.json');
+    const renderer = jobRenderer.jobsSeoPagesPlugin(root, {
+      activeJobIds: [],
+      fastLaneVisibleJobIdsByLocale: { it: [], en: [], de: [], fr: [] },
+      fastLaneDistDir: distDir,
+      fastLane: true,
+      fastLaneResultFile: receiptFile,
+    });
     await (renderer.closeBundle as () => Promise<void>).call(renderer);
     await expect(signals.jobsSeoPagesFlushed).resolves.toBeUndefined();
 
     const agPath = buildCanonicalJobDetailPath('it', 'AG', slug);
     const sgPath = buildCanonicalJobDetailPath('it', 'SG', slug);
-    const agHtml = fs.readFileSync(path.join(root, 'dist', agPath.slice(1), 'index.html'), 'utf8');
-    const sgHtml = fs.readFileSync(path.join(root, 'dist', sgPath.slice(1), 'index.html'), 'utf8');
+    const agHtml = fs.readFileSync(path.join(distDir, agPath.slice(1), 'index.html'), 'utf8');
+    const sgHtml = fs.readFileSync(path.join(distDir, sgPath.slice(1), 'index.html'), 'utf8');
     expect(agHtml).toContain(`https://frontaliereticino.ch${agPath}`);
     expect(sgHtml).toContain(`https://frontaliereticino.ch${sgPath}`);
     expect(agHtml).toContain('Role in Buchs AG');
