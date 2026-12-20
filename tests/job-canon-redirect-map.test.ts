@@ -1075,7 +1075,9 @@ describe('staged job-canon ordering handoff', () => {
 
     (localeJobsSplitPlugin(root).closeBundle as () => void)();
     const artifact = JSON.parse(fs.readFileSync(handoffPath, 'utf8')) as Array<[string, Record<string, unknown>]>;
-    expect(artifact.map(([id]) => id)).toEqual(['order-older', 'order-newer']);
+    // The handoff uses the same durable winner order as active detail route
+    // ownership, independent of source array order.
+    expect(artifact.map(([id]) => id)).toEqual(['order-newer', 'order-older']);
     expect(artifact.every(([, fields]) =>
       Object.keys(fields).every((key) => ['datePosted', 'firstSeenAt'].includes(key)))).toBe(true);
 
