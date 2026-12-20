@@ -211,8 +211,11 @@ export REMOTE_CONFIG_ACCESS_TOKEN
 unset GITHUB_ENV
 eval "$(node scripts/load-rc-env.mjs)" || true
 unset REMOTE_CONFIG_ACCESS_TOKEN
-# Relay spento per costruzione: nessuna di queste variabili deve arrivare ai crawler.
-unset JOBS_SOURCE_RELAY_URL JOBS_SOURCE_RELAY_REQUIRED JOBS_SOURCE_RELAY_ID_TOKEN ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_ID_TOKEN_REQUEST_TOKEN
+# Nessuna credenziale relay/GitHub OIDC viene ereditata dal runner. Il launcher
+# abilita il relay solo per il runtime slug `axa`; il client richiede il token GCP
+# al metadata server solo se una fetch diretta fallisce.
+unset JOBS_SOURCE_RELAY_URL JOBS_SOURCE_RELAY_REQUIRED JOBS_SOURCE_RELAY_ID_TOKEN \
+  JOBS_SOURCE_RELAY_GCP_AUTH ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_ID_TOKEN_REQUEST_TOKEN
 export CRAWLER_GENERATION_TOKEN="${WAVE_NUMERIC_ID}-1"
 export DATA_PIPELINE_LEASE_OWNER="cloud-run:crawler-wave:${WAVE_ID}:${GROUP}"
 export AI_CACHE_PATH=".cache/jobs-ai-cache.json"

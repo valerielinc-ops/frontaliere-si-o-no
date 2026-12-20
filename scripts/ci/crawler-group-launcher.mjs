@@ -9,9 +9,9 @@
  * stessi `env:`. Le uniche trasformazioni sono dichiarate e testate:
  *   1. le espressioni `${{ ... }}` sono valutate contro un contesto "cloud-run"
  *      (stessa regola di GitHub: nessuna sostituzione dei backslash);
- *   2. il relay e' spento per costruzione: via `JOBS_SOURCE_RELAY_*` dall'env
- *      dei membri e via le righe `export CRAWLER_LAUNCH_RELAY_SLOT=` (che
- *      darebbero al membro uno slot privato fuori dal semaforo di gruppo);
+ *   2. il relay resta spento per i membri per default; viene acceso solo per
+ *      lo slug runtime `axa`; il token GCP viene mintato dal client solo dopo
+ *      un errore della fetch diretta. Env relay globali e slot privati rimossi;
  *   3. nel passo di aggregazione restano solo i membri "dovuti" (fasce).
  *
  * Con tutti i membri dovuti e relay assente, i corpi dei passi sono
@@ -34,6 +34,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
 import { CLOUD_RUN_CALLER_REPOSITORY } from '../lib/crawler-generation-ledger.mjs';
+import { SOURCE_RELAY_URL } from '../../functions/src/sourceRelayConfig.js';
 import { reportGroupOutcome } from './crawler-wave-report.mjs';
 import { crawlerGateWindows } from './crawler-gate-window.mjs';
 export { CLOUD_RUN_CALLER_REPOSITORY };
@@ -323,6 +324,7 @@ export function cloudContext({ waveId, token, group, mode, tempDir, inputs = {},
 // ---------------------------------------------------------------------------
 
 const RELAY_ENV_PREFIX = 'JOBS_SOURCE_RELAY';
+const GCP_RELAY_RUNTIME_SLUG = 'axa';
 const RELAY_SLOT_LINE = /^[ \t]*export CRAWLER_LAUNCH_RELAY_SLOT=.*\n?/gmu;
 
 /** Remove the private relay slot: without the relay a member joins the group semaphore. */
@@ -554,7 +556,21 @@ export async function runGroup({
   const launchedWindow = await launchInWindow({
     members: launchOrder,
     windowSize,
-    launch: (member) => execute(member.launch, { id: `crawler-launch-${member.slug}`, run: stripRelayLines(member.launch.run) }),
+    launch: async (member) => {
+      let extraEnv = {};
+      if (member.slug === GCP_RELAY_RUNTIME_SLUG) {
+        extraEnv = {
+          JOBS_SOURCE_RELAY_URL: SOURCE_RELAY_URL,
+          JOBS_SOURCE_RELAY_REQUIRED: '1',
+          JOBS_SOURCE_RELAY_GCP_AUTH: '1',
+        };
+      }
+      return execute(member.launch, {
+        id: `crawler-launch-${member.slug}`,
+        run: stripRelayLines(member.launch.run),
+        extraEnv,
+      });
+    },
     isFinished: (member) => fs.existsSync(path.join(memberStateDir, `${member.slug}.status`)),
   });
   if (lptEnabled) log(`crawler group ${groupId}: ordine di lancio LPT (${launchedWindow.launched.slice(0, 5).join(', ')}${launchedWindow.launched.length > 5 ? ', ...' : ''}), finestra ${Number.isInteger(windowSize) ? windowSize : 'assente'}, attesa ${Math.round(launchedWindow.waitedMs / 1000)} s${launchedWindow.timedOut ? `, ${launchedWindow.timedOut} timeout` : ''}`);

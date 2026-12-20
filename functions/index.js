@@ -1,6 +1,7 @@
 import { purgeConciergeEligibility } from './src/applicationConciergeEligibility.js';
 import { HttpsError, onCall, onRequest } from 'firebase-functions/v2/https';
 import { createJobsSourceRelayHandler } from './src/jobsSourceRelay.js';
+import { SOURCE_RELAY_GCP_INVOKER_SERVICE_ACCOUNT } from './src/sourceRelayConfig.js';
 import {
  ensureAdminApp,
  handleResendWebhookRequest,
@@ -296,7 +297,10 @@ async function checkAssistedApplicationAnswers(input) {
 // A bare 'private' makes every deploy reset the Cloud Run IAM policy to empty,
 // so the runners got 403 (#20279): the invoker binding must be declared here.
 // Not exported on purpose: the deploy script accepts only trigger exports.
-const SOURCE_RELAY_INVOKER_SERVICE_ACCOUNT = 'jobs-source-relay-ci@frontaliere-ticino.iam.gserviceaccount.com';
+const SOURCE_RELAY_INVOKER_SERVICE_ACCOUNTS = [
+  'jobs-source-relay-ci@frontaliere-ticino.iam.gserviceaccount.com',
+  SOURCE_RELAY_GCP_INVOKER_SERVICE_ACCOUNT,
+];
 const jobsSourceRelayHandler = createJobsSourceRelayHandler({
   getRunGrant: async ({ collection, grantId }) => {
     const snapshot = await getAdminDb().collection(collection).doc(grantId).get();
@@ -305,7 +309,7 @@ const jobsSourceRelayHandler = createJobsSourceRelayHandler({
 });
 export const jobsSourceRelay = onRequest(
   {
-    invoker: [SOURCE_RELAY_INVOKER_SERVICE_ACCOUNT],
+    invoker: SOURCE_RELAY_INVOKER_SERVICE_ACCOUNTS,
     region: 'europe-west6',
     memory: '256MiB',
     timeoutSeconds: 15,
