@@ -57,3 +57,45 @@ describe('official employer pages', () => {
     expect(beforeNetwork).not.toHaveBeenCalled();
   });
 });
+
+it('accepts repeated cards whose roles only differ in case and spaces', async () => {
+  const reader = async () => page(
+    card('Bice Albasogno', 'Head of Reception', 'Lugano')
+    + card('Bice Albasogno', 'HEAD OF  RECEPTION', 'Lugano'));
+  expect(await run(reader)).toMatchObject({ found: 1 });
+});
+
+it('keeps old page-level publication dates disqualifying even alongside staff cards', async () => {
+  const reader = async () => page('<meta itemprop="datePublished" content="1990-01-01">'
+    + card('Bice Albasogno', 'Head of Reception', 'Lugano'));
+  expect(await run(reader)).toMatchObject({ found: 0 });
+});
+
+it('allows a robots redirect to a sibling host and rejects a different registrable domain', async () => {
+  for (const [host, expected] of [[`www.${employerDomain}`, true], ['other.example', false]] as const) {
+    const fetchPage = async (url: string, options: {
+      maxRedirects?: number, beforeRequest?: (url: URL) => boolean | Promise<boolean>,
+    }) => {
+      if (url.endsWith('/robots.txt')) {
+        const redirect = new URL(`https://${host}/robots.txt`);
+        if (options.maxRedirects === 0 || !await options.beforeRequest?.(redirect)) throw new Error('redirect denied');
+        return { html: 'User-agent: *\nAllow: /', finalUrl: redirect.href };
+      }
+      if (!await options.beforeRequest?.(new URL(url))) throw new Error('denied');
+      return { html: '<p>Team page</p>', finalUrl: url };
+    };
+    const reader = officialPageReader(employerDomain, { fetchPage, wait: async () => {} });
+    expect(Boolean(await reader(home))).toBe(expected);
+  }
+});
+
+it('requires a read page and candidate extraction before counting an absence of names', async () => {
+  const extracted = page('<p>Find our team here.</p>');
+  expect(await run(async () => extracted)).toMatchObject({
+    finalOutcome: { status: 'no_names_in_candidate_block', source: 'official_page' },
+  });
+  const { contactUnits, ...uninspected } = extracted;
+  expect(await run(async () => uninspected)).toMatchObject({
+    finalOutcome: { status: 'unknown', source: 'official_page' },
+  });
+});
