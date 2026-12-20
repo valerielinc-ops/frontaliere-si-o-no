@@ -344,7 +344,11 @@ describe('provider rejection followed by a stopped consent gate', () => {
 
     send.mockImplementationOnce(async (items, opts) => {
       const cascadeItem = items[0];
-      expect(await opts.beforeProviderAttempt(cascadeItem, 'mailgun')).toBe(true);
+      expect(await opts.beforeProviderAttempt(cascadeItem, 'mailgun')).toMatchObject({
+        allowed: true,
+        validFromMs: expect.any(Number),
+        validUntilMs: expect.any(Number),
+      });
       providerAttempts.push('mailgun'); // The provider responds with a definite rejection.
       expect(fake.alert().data.deliveryLedger[jobDedupKey(fake.job)]).toMatchObject({
         state: 'ambiguous',
@@ -426,7 +430,11 @@ describe('provider rejection followed by a stopped consent gate', () => {
 
     send.mockImplementationOnce(async (items, opts) => {
       const cascadeItem = items[0];
-      expect(await opts.beforeProviderAttempt(cascadeItem, 'mailgun')).toBe(true);
+      expect(await opts.beforeProviderAttempt(cascadeItem, 'mailgun')).toMatchObject({
+        allowed: true,
+        validFromMs: expect.any(Number),
+        validUntilMs: expect.any(Number),
+      });
       providerAttempts.push('mailgun');
       expect(await opts.beforeProviderAttempt(cascadeItem, 'mailjet')).toEqual({
         allowed: false,
@@ -515,7 +523,8 @@ describe('provider rejection followed by a stopped consent gate', () => {
   });
 
   it('retries consent-stop finalization after the first batch and transaction cleanup both fail', async () => {
-    const fake = createConsentStopDb({ failBatchCommitAt: 2, failTransactionAt: 1 });
+    // Both provider intents commit before the first cleanup batch.
+    const fake = createConsentStopDb({ failBatchCommitAt: 3, failTransactionAt: 1 });
     __setFirestoreAdminForTest(fake.db);
     const snapshot = fake.alert();
     const item = {
@@ -531,7 +540,11 @@ describe('provider rejection followed by a stopped consent gate', () => {
 
     send.mockImplementationOnce(async (items, opts) => {
       const cascadeItem = items[0];
-      expect(await opts.beforeProviderAttempt(cascadeItem, 'mailgun')).toBe(true);
+      expect(await opts.beforeProviderAttempt(cascadeItem, 'mailgun')).toMatchObject({
+        allowed: true,
+        validFromMs: expect.any(Number),
+        validUntilMs: expect.any(Number),
+      });
       fake.setOptOut();
       expect(await opts.beforeProviderAttempt(cascadeItem, 'mailjet')).toEqual({
         allowed: false,
@@ -555,7 +568,7 @@ describe('provider rejection followed by a stopped consent gate', () => {
 
     await expect(sendBatch([item])).resolves.toMatchObject({ failed: 1 });
 
-    expect(fake.batchCommitCalls()).toBe(3);
+    expect(fake.batchCommitCalls()).toBe(4);
     expect(fake.transactionCalls()).toBe(1);
     expect(fake.alert().data.deliveryLastOutcomeReason).toBe('provider-rejected');
     expect(fake.alert().data.deliveryLedger).toEqual({});
@@ -568,7 +581,11 @@ describe('provider rejection followed by a stopped consent gate', () => {
 
     send.mockImplementationOnce(async (items, opts) => {
       const retryItem = items[0];
-      expect(await opts.beforeProviderAttempt(retryItem, 'mailgun')).toBe(true);
+      expect(await opts.beforeProviderAttempt(retryItem, 'mailgun')).toMatchObject({
+        allowed: true,
+        validFromMs: expect.any(Number),
+        validUntilMs: expect.any(Number),
+      });
       providerAttempts.push('mailgun');
       const fallbackDecision = await opts.beforeProviderAttempt(retryItem, 'mailjet');
       expect(fallbackDecision).toEqual({ allowed: false, reason: 'consent-unknown' });
