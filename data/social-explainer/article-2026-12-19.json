@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "kind": "article",
+  "slotDay": "2026-12-19",
+  "builtAt": "2026-12-20T11:36:59.855Z",
+  "script": {
+    "version": 1,
+    "id": "article-2026-12-19",
+    "kind": "article",
+    "day": "2026-12-19",
+    "sourceUrl": "https://frontaliereticino.ch/articoli-frontaliere/frontaliere-tassazione-crediti-detrazioni/",
+    "sourceLabel": "frontaliereticino.ch · Detrazioni fiscali per frontalieri 2026",
+    "scenes": [
+      {
+        "type": "hook",
+        "show": {
+          "kicker": "Frontalieri e imposte",
+          "title": "10.000 euro non sono una franchigia generale"
+        },
+        "say": "10.000 euro non sono una franchigia generale."
+      },
+      {
+        "type": "number",
+        "say": "I 10000 euro non sono una franchigia generale per i nuovi frontalieri.",
+        "show": {
+          "label": "Soglia non generale",
+          "value": 10000,
+          "unit": "euro",
+          "note": "Non è una franchigia generale per i nuovi frontalieri"
+        }
+      },
+      {
+        "type": "document",
+        "say": "Il nuovo accordo è vigente dal 1° gennaio 2024. I vecchi frontalieri coperti dall’articolo 9 sono tassati solo in Svizzera.",
+        "show": {
+          "title": "Nuovo accordo frontalieri",
+          "lines": [
+            "Vigente dal 1° gennaio 2024",
+            "Vecchi frontalieri art. 9: tassati solo in Svizzera"
+          ]
+        }
+      },
+      {
+        "type": "document",
+        "say": "L’imposta alla fonte sul reddito da lavoro è trattenuta in Svizzera. In Italia, il credito d’imposta riduce il carico fiscale.",
+        "show": {
+          "title": "Imposta e credito",
+          "lines": [
+            "Imposta alla fonte trattenuta in Svizzera",
+            "Credito d’imposta in Italia"
+          ]
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Seguimi: ti spiego come dichiarare i redditi svizzeri e usare il quadro CE.",
+        "show": {
+          "text": "Redditi svizzeri e quadro CE"
+        }
+      },
+      {
+        "type": "steps",
+        "say": "Nella dichiarazione italiana, usa il modello 730 e compila il quadro CE. Indica reddito estero e imposte svizzere già pagate, per chiedere il credito.",
+        "show": {
+          "title": "Dichiarazione italiana",
+          "items": [
+            "Modello 730",
+            "Compila il quadro CE",
+            "Indica reddito e imposte svizzere"
+          ]
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve, la soglia non è generale. L’imposta è trattenuta in Svizzera. In Italia, dichiari nel quadro CE e chiedi il credito.",
+        "show": {
+          "title": "In breve",
+          "rows": [
+            {
+              "badge": "Soglia",
+              "text": "10.000 euro non sono una franchigia generale"
+            },
+            {
+              "badge": "Imposta",
+              "text": "Trattenuta alla fonte in Svizzera"
+            },
+            {
+              "badge": "Credito",
+              "text": "Richiesto tramite quadro CE"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Hai già compilato il quadro CE? Leggi l’articolo completo sul sito, link in bio.",
+        "show": {
+          "question": "Hai già compilato il quadro CE?",
+          "cta": "Articolo completo: link in bio"
+        }
+      }
+    ],
+    "summary": "La soglia di 10.000 euro non è una franchigia generale per i nuovi frontalieri; il quadro CE serve per chiedere il credito d’imposta."
+  },
+  "ledgerItems": [
+    {
+      "id": "frontaliere-tassazione-crediti-detrazioni",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/frontaliere-tassazione-crediti-detrazioni/",
+      "views": 4
+    }
+  ],
+  "lines": [],
+  "video": {
+    "bytes": 11701131,
+    "sha256": "71f8da963e252a60549f83eaed4a7f26e33d9e56a0fbcb9ad98033e2ec2cb0b4",
+    "durationMs": 50666,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+d7354c92",
+    "voiceId": "supertonic-3/M4/molto-espressiva",
+    "voiceDirection": "supertonic-direction-2/molto-espressiva",
+    "hookMotif": "money",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 16/16 superati",
+    "aiDisclosureInVideo": true
+  },
+  "story": true,
+  "aiDisclosureInVideo": true,
+  "meaning": {
+    "calls": 17,
+    "claims": [
+      {
+        "n": 1,
+        "scene": 1,
+        "channel": "voce",
+        "text": "10.000 euro non sono una franchigia generale.",
+        "verdetto": "sostenuta",
+        "citazione": "La soglia di 10.000 euro non è una franchigia generale",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 2,
+        "scene": 1,
+        "channel": "card",
+        "text": "10.000 euro non sono una franchigia generale",
+        "verdetto": "sostenuta",
+        "citazione": "La soglia di 10.000 euro non è una franchigia generale",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 3,
+        "scene": 2,
+        "channel": "voce",
+        "text": "I 10000 euro non sono una franchigia generale per i nuovi frontalieri.",
+        "verdetto": "sostenuta",
+        "citazione": "I 10.000 euro dell’art. 4 della L. 83/2023 sono soltanto il limite di reddito richiamato dall’art. 1, comma 175, della L. 147/2013 e non una franchigia generale per i nuovi frontalieri.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 4,
+        "scene": 2,
+        "channel": "card",
+        "text": "Soglia non generale: 10000 euro (Non è una franchigia generale per i nuovi frontalieri)",
+        "verdetto": "sostenuta",
+        "citazione": "I 10.000 euro dell’art. 4 della L. 83/2023 sono soltanto il limite di reddito richiamato dall’art. 1, comma 175, della L. 147/2013 e non una franchigia generale per i nuovi frontalieri.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 5,
+        "scene": 3,
+        "channel": "voce",
+        "text": "Il nuovo accordo è vigente dal 1° gennaio 2024.",
+        "verdetto": "sostenuta",
+        "citazione": "Nuovo accordo frontalieri vigente dal 1° gennaio 2024",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 6,
+        "scene": 3,
+        "channel": "voce",
+        "text": "I vecchi frontalieri coperti dall’articolo 9 sono tassati solo in Svizzera.",
+        "verdetto": "sostenuta",
+        "citazione": "Per i redditi da lavoro coperti dall’art. 9, l’imposizione resta esclusivamente alla fonte in Svizzera",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 7,
+        "scene": 3,
+        "channel": "card",
+        "text": "Nuovo accordo frontalieri: Vigente dal 1° gennaio 2024 Vecchi frontalieri art. 9: tassati solo in Svizzera",
+        "verdetto": "sostenuta",
+        "citazione": "Per i redditi da lavoro coperti dall’art. 9, l’imposizione resta esclusivamente alla fonte in Svizzera",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 8,
+        "scene": 4,
+        "channel": "voce",
+        "text": "L’imposta alla fonte sul reddito da lavoro è trattenuta in Svizzera.",
+        "verdetto": "sostenuta",
+        "citazione": "L'imposta alla fonte sul reddito da lavoro è trattenuta in Svizzera.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 9,
+        "scene": 4,
+        "channel": "voce",
+        "text": "In Italia, il credito d’imposta riduce il carico fiscale.",
+        "verdetto": "sostenuta",
+        "citazione": "ottiene un credito d'imposta che riduce il carico fiscale italiano.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 10,
+        "scene": 4,
+        "channel": "card",
+        "text": "Imposta e credito: Imposta alla fonte trattenuta in Svizzera Credito d’imposta in Italia",
+        "verdetto": "sostenuta",
+        "citazione": "L'imposta alla fonte sul reddito da lavoro è trattenuta in Svizzera.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 11,
+        "scene": 6,
+        "channel": "voce",
+        "text": "Nella dichiarazione italiana, usa il modello 730 e compila il quadro CE.",
+        "verdetto": "sostenuta",
+        "citazione": "Nel modello 730 (o nel Modello Redditi PF se preferisce), deve compilare il quadro CE per segnalare i redditi conseguiti all'estero e le imposte già pagate.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 12,
+        "scene": 6,
+        "channel": "voce",
+        "text": "Indica reddito estero e imposte svizzere già pagate, per chiedere il credito.",
+        "verdetto": "sostenuta",
+        "citazione": "Nel quadro CE riporta il reddito lordo estero (dalla documentazione svizzera) e le imposte versate all'estero, poi richiede il credito d'imposta.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 13,
+        "scene": 6,
+        "channel": "card",
+        "text": "Modello 730",
+        "verdetto": "sostenuta",
+        "citazione": "Nel modello 730 (o nel Modello Redditi PF se preferisce), deve compilare il quadro CE",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 14,
+        "scene": 6,
+        "channel": "card",
+        "text": "Compila il quadro CE",
+        "verdetto": "sostenuta",
+        "citazione": "Nel modello 730 (o nel Modello Redditi PF se preferisce), deve compilare il quadro CE",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 15,
+        "scene": 6,
+        "channel": "card",
+        "text": "Indica reddito e imposte svizzere",
+        "verdetto": "sostenuta",
+        "citazione": "Nel quadro CE riporta il reddito lordo estero (dalla documentazione svizzera) e le imposte versate all'estero",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 16,
+        "scene": 7,
+        "channel": "voce",
+        "text": "In breve, la soglia non è generale.",
+        "verdetto": "sostenuta",
+        "citazione": "La soglia di 10.000 euro non è una franchigia generale",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 17,
+        "scene": 7,
+        "channel": "voce",
+        "text": "L’imposta è trattenuta in Svizzera.",
+        "verdetto": "sostenuta",
+        "citazione": "L'imposta alla fonte sul reddito da lavoro è trattenuta in Svizzera.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 18,
+        "scene": 7,
+        "channel": "voce",
+        "text": "In Italia, dichiari nel quadro CE e chiedi il credito.",
+        "verdetto": "sostenuta",
+        "citazione": "Nel quadro CE riporta il reddito lordo estero (dalla documentazione svizzera) e le imposte versate all'estero, poi richiede il credito d'imposta.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 19,
+        "scene": 7,
+        "channel": "card",
+        "text": "Soglia: 10.000 euro non sono una franchigia generale",
+        "verdetto": "sostenuta",
+        "citazione": "La soglia di 10.000 euro non è una franchigia generale",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 20,
+        "scene": 7,
+        "channel": "card",
+        "text": "Imposta: Trattenuta alla fonte in Svizzera",
+        "verdetto": "sostenuta",
+        "citazione": "L'imposta alla fonte sul reddito da lavoro è trattenuta in Svizzera.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 21,
+        "scene": 7,
+        "channel": "card",
+        "text": "Credito: Richiesto tramite quadro CE",
+        "verdetto": "sostenuta",
+        "citazione": "Nel quadro CE riporta il reddito lordo estero (dalla documentazione svizzera) e le imposte versate all'estero, poi richiede il credito d'imposta.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      }
+    ],
+    "hooks": [
+      {
+        "g": 0,
+        "text": "10.000 euro non sono una franchigia generale.",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "La soglia di 10.000 euro non è una franchigia generale",
+        "concretezza": 3,
+        "posta": 2,
+        "sorpresa": 2,
+        "punti": 7
+      },
+      {
+        "g": 1,
+        "text": "La soglia di 10.000 euro non è una franchigia generale.",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "La soglia di 10.000 euro non è una franchigia generale",
+        "concretezza": 3,
+        "posta": 2,
+        "sorpresa": 2,
+        "punti": 7
+      },
+      {
+        "g": 2,
+        "text": "Il credito d’imposta riduce le imposte italiane.",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "ottiene un credito d'imposta che riduce il carico fiscale italiano.",
+        "concretezza": 1,
+        "posta": 2,
+        "sorpresa": 1,
+        "punti": 4
+      }
+    ],
+    "hookChoice": {
+      "writer": 0,
+      "final": 0,
+      "swapped": false
+    },
+    "freshness": {
+      "verdetto": "attuale",
+      "motivo": "È una guida a regole fiscali vigenti, non una notizia legata a una scadenza già trascorsa.",
+      "citazione": "Dall'1 gennaio 2024 è entrato in vigore il Nuovo Accordo Frontalieri"
+    },
+    "modelCalls": 17
+  },
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-19.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-19-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-19.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-19-0.jpg"
+    }
+  }
+}
