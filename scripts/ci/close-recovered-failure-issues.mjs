@@ -1148,6 +1148,7 @@ export function buildRunListArgs(workflowName, {
     args.push('--created', created || runHistoryCreatedFilter(nowMs));
   }
   if (status && !includeCrawlerShadowBranches) args.push('--status', status);
+  // L7 recovery proof is bound to the exact run SHA; crawler shadow filtering only uses headBranch.
   const jsonFields = includeCrawlerShadowBranches
     ? 'databaseId,conclusion,status,createdAt,headBranch'
     : 'databaseId,conclusion,status,createdAt,headBranch,headSha,event';
