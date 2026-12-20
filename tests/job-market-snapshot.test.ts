@@ -43,6 +43,7 @@ import {
   buildWeeklyTrendSeries,
   generateJobMarketSnapshotPages,
   generateSectorSnapshotPages,
+  jobMarketSnapshotPlugin,
 } from '../build-plugins/jobMarketSnapshotPlugin';
 import {
   clearChCantonPagesCache,
@@ -298,6 +299,47 @@ describe('active job market snapshot inventory', () => {
       expect(result.bridgesWritten).toBeGreaterThan(0);
     } finally {
       clearChCantonPagesCache();
+      fs.rmSync(rootDir, { recursive: true, force: true });
+    }
+  });
+
+  it('passes the all-canton corpus from closeBundle into the CH snapshot emitter', async () => {
+    const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'job-market-close-bundle-all-cantons-'));
+    const dataDir = path.join(rootDir, 'data');
+    const distDir = path.join(rootDir, 'dist');
+    fs.mkdirSync(dataDir, { recursive: true });
+    fs.mkdirSync(distDir, { recursive: true });
+    fs.copyFileSync(new URL('../data/canton-url-slugs.json', import.meta.url), path.join(dataDir, 'canton-url-slugs.json'));
+    fs.copyFileSync(new URL('../data/canton-municipalities.json', import.meta.url), path.join(dataDir, 'canton-municipalities.json'));
+    const jobs = Array.from({ length: 5 }, (_, index) => ({
+      id: `close-bundle-zh-${index}`,
+      slug: `close-bundle-zh-${index}`,
+      title: `Ruolo Zurigo ${index}`,
+      company: `Datore Zurigo ${index}`,
+      canton: 'ZH',
+      location: 'Zürich',
+      addressLocality: 'Zürich',
+      category: 'Sanità',
+      datePosted: daysAgo(index + 1),
+    }));
+    fs.writeFileSync(path.join(dataDir, 'jobs.json'), JSON.stringify(jobs));
+
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    clearChCantonPagesCache();
+    try {
+      const plugin = jobMarketSnapshotPlugin(rootDir);
+      if (typeof plugin.closeBundle !== 'function') throw new Error('Expected closeBundle handler.');
+      await plugin.closeBundle();
+
+      const itPath = buildCantonSnapshotPath('it', 'zurigo');
+      const itHtml = fs.readFileSync(path.join(distDir, itPath.slice(1), 'index.html'), 'utf-8');
+      expect(itHtml).toContain('5 offerte attive');
+      expect(itHtml).toMatch(/<meta[^>]*name=robots[^>]*content=(?:"|')?index,\s*follow/i);
+    } finally {
+      clearChCantonPagesCache();
+      log.mockRestore();
+      warn.mockRestore();
       fs.rmSync(rootDir, { recursive: true, force: true });
     }
   });

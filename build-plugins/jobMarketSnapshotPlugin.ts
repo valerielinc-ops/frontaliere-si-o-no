@@ -3303,8 +3303,11 @@ export function jobMarketSnapshotPlugin(rootDir: string): Plugin {
       // Switzerland, so scope it to canton Ticino here — same fix/primitive
       // as the TI sector-hub count bug in jobSectorPagesPlugin.ts (#4254,
       // reusing #3232's `resolveJobCanton`) — before any counting/aggregation
-      // below runs.
-      jobs = jobs.filter((job) => sharedResolveJobCanton(job) === 'TI');
+      // below runs. Keep the source corpus separately: the CH-wide canton
+      // snapshot emitter owns its own active-detail and locale route-owner
+      // inventory and must see every canton before the legacy TI filter.
+      const allCantonJobs = jobs;
+      jobs = allCantonJobs.filter((job) => sharedResolveJobCanton(job) === 'TI');
 
       const knownSlugs = loadKnownCompanySlugs(rootDir);
       const { pages, noindexPaths, degraded, pathAlternates } = generateJobMarketSnapshotPages({
@@ -3457,7 +3460,7 @@ ${sitemapEntries.join('\n')}
         const r = await emitChCantonSnapshotPages({
           rootDir,
           distDir,
-          jobs,
+          jobs: allCantonJobs,
         });
         console.log(
           `\x1b[36m[job-market-snapshot]\x1b[0m P2.S1 emitted ${r.cantonsEmitted.length} per-canton locale snapshot pages (+${r.bridgesWritten} below-floor bridges)`,
