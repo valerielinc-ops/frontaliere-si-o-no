@@ -57,3 +57,32 @@ describe('profession landing live inventory', () => {
     }
   });
 });
+
+it('counts canonical Swiss service titles for the waiter profession', () => {
+  const root = mkdtempSync(join(tmpdir(), 'profession-service-titles-'));
+  const now = Date.now();
+  const jobs = [
+    { title: 'Servicefachperson' },
+    { title: 'Service-Mitarbeiter:in' },
+    { title: 'Employé de service civil' },
+    { title: 'Serveurs et stockage' },
+    { title: 'Mitarbeiter im Service Desk' },
+    { title: 'IT Specialist', titleByLocale: { fr: 'Serveuse' } },
+  ].map((job, index) => ({
+    ...job,
+    id: `job-${index}`,
+    slug: `job-${index}`,
+    company: 'Example SA',
+    canton: 'TI',
+    datePosted: new Date(now).toISOString(),
+  }));
+
+  try {
+    mkdirSync(join(root, 'data'));
+    writeFileSync(join(root, 'data', 'jobs.json'), JSON.stringify(jobs));
+    expect(aggregateProfessionJobs(root, now).cameriere.liveCount).toBe(2);
+  } finally {
+    _resetProfessionJobsAggregateCache();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
