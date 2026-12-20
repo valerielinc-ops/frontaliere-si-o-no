@@ -230,9 +230,14 @@ beforeAll(async () => {
       const sent: any[] = [];
       const failed: any[] = [];
       for (const item of emails) {
-        const allowed = await opts.beforeProviderAttempt?.(item, 'maileroo');
+        const decision = await opts.beforeProviderAttempt?.(item, 'maileroo');
         // Come il cascade vero: un intent rifiutato salta l'item (ne' inviato ne' fallito).
-        if (allowed === false) continue;
+        const denied = decision === false
+          || (decision && typeof decision === 'object' && decision.allowed === false);
+        if (denied) continue;
+        const allowed = decision === undefined || decision === true
+          || (decision && typeof decision === 'object' && decision.allowed === true);
+        if (!allowed) throw new Error('beforeProviderAttempt must return an explicit allow or deny decision.');
         const result = { provider: 'maileroo', messageId: `idem-msg-${sentMessages.length + 1}`, ack: 'identified', scheduledFor: null };
         sentMessages.push({ to: item.recipient.email });
         await opts.onSent(item, result);
