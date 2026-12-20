@@ -13,6 +13,8 @@ import { isListingInventoryRecord } from './listingInventoryRules.mjs';
  * grace remains in the active dataset until the assembler retires it. Explicit
  * withdrawn sources, fixtures, and records outside the visible job-board
  * inventory cannot contribute to a published active detail or employer count.
+ * @param {unknown} job
+ * @returns {'invalid' | 'retired' | 'expired' | 'fixture' | 'not-listing' | null}
  */
 export function activeJobDetailInventoryExclusionReason(job) {
   if (!job || typeof job !== 'object' || Array.isArray(job)) return 'invalid';
@@ -23,6 +25,10 @@ export function activeJobDetailInventoryExclusionReason(job) {
   return null;
 }
 
+/**
+ * @param {unknown} job
+ * @returns {boolean}
+ */
 export function isActiveJobDetailInventoryCandidate(job) {
   return activeJobDetailInventoryExclusionReason(job) === null;
 }

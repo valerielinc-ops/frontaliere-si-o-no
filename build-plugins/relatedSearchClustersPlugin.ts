@@ -985,7 +985,7 @@ function loadJobs(rootDir: string): RawJob[] {
   }
   try {
     const raw = readJsonFile(jobsPath) as unknown;
-    return selectLiveListingInventory(Array.isArray(raw) ? raw as RawJob[] : []) as RawJob[];
+    return selectLiveListingInventory(Array.isArray(raw) ? raw as RawJob[] : []);
   } catch (err) {
     console.warn('\x1b[33m[related-search-clusters]\x1b[0m failed to parse jobs.json:', err);
     return [];
