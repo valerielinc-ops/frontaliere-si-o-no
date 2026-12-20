@@ -239,6 +239,9 @@ export async function purgeExpiredAssistedApplicationFiles(
         candidateAlias: null,
         // What we sent the employer (assistedApplicationOutboundMail.js).
         outboundMail: null,
+        ...(currentOrder.unpaidWithdrawal ? {
+          unpaidWithdrawal: { to: null, subject: null, messageId: null, sentMessageId: null, preview: null },
+        } : {}),
         emailEngagement: null,
         employerResponse: null,
         employerReplies: 0,

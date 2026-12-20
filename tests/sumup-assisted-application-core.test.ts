@@ -30,6 +30,7 @@ const {
   latestSumUpTransaction,
   refundSumUpTransaction,
   retrieveSumUpCheckout,
+  deactivateSumUpCheckout,
   SUMUP_API_REQUEST_TIMEOUT_MS,
 } = await import('../functions/src/sumupAssistedApplicationCore.js');
 
@@ -52,6 +53,13 @@ beforeEach(() => {
 describe('SumUp assisted-application payment client', () => {
   it('exposes the same nonsecret provider switch used by the checkout endpoint', () => {
     expect(PUBLIC_CONFIG_KEYS).toContain(ASSISTED_APPLICATION_PAYMENT_PROVIDER_RC_KEY);
+  });
+
+  it('deactivates a checkout through its native DELETE endpoint', async () => {
+    fetchMock.mockResolvedValue({ ok: true, json: async () => ({ id: 'checkout-test', status: 'EXPIRED' }) });
+    await expect(deactivateSumUpCheckout('checkout-test')).resolves.toMatchObject({ status: 'EXPIRED' });
+    expect(fetchMock).toHaveBeenCalledWith('https://api.sumup.com/v0.1/checkouts/checkout-test',
+      expect.objectContaining({ method: 'DELETE' }));
   });
 
   it('selects the newest transaction by timestamp, not array position', () => {

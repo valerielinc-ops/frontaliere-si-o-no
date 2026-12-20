@@ -317,6 +317,13 @@ export async function retrieveSumUpCheckout(
   return sumUpRequest(`/v0.1/checkouts/${encodeURIComponent(id)}`, { apiKey });
 }
 
+export async function deactivateSumUpCheckout(checkoutId, read = getRemoteConfigValue) {
+  const { apiKey } = await sumUpCredentials(read, SUMUP_ENVIRONMENTS.PRODUCTION);
+  const id = boundedString(checkoutId, 200);
+  if (!id) throw new Error('sumup_checkout_id_missing');
+  return sumUpRequest(`/v0.1/checkouts/${encodeURIComponent(id)}`, { apiKey, method: 'DELETE' });
+}
+
 export async function refundSumUpTransaction(
   transactionId,
   read = getRemoteConfigValue,
