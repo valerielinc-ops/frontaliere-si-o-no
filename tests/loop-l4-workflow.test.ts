@@ -378,6 +378,15 @@ describe('L4: perimetro del workflow', () => {
     expect(upload?.if).toContain("steps.l4-scope.outputs.run_audit == 'true'");
   });
 
+  it('passa il token GitHub al recorder canonico solo nello step necessario', () => {
+    const { workflow, audit, evidence } = workflowSteps();
+    expect(workflow.permissions).toEqual({ contents: 'read', issues: 'write' });
+    expect(audit?.env?.GH_TOKEN).toBe('${{ secrets.GITHUB_TOKEN }}');
+    expect(evidence?.env?.GH_TOKEN).toBe('${{ secrets.GITHUB_TOKEN }}');
+    expect(workflow.env?.GH_TOKEN).toBeUndefined();
+    expect(workflow.jobs.audit.env?.GH_TOKEN).toBeUndefined();
+  });
+
   it('mantiene schedule e dispatch sul percorso live', () => {
     const { workflow, scope } = workflowSteps();
     expect(workflow.on.schedule).toEqual([{ cron: '11 9 * * *' }]);
