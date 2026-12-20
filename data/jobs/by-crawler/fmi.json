@@ -3563,7 +3563,7 @@
       "slugByLocale": {
         "it": "farmacista-80-spitaler-fmi-ag-unterseen",
         "en": "pharmacist-80-spitaler-fmi-ag-unterseen",
-        "de": "apotheker-in-80-fmi-unterseen",
+        "de": "apotheker-in-80-spitaler-fmi-ag-unterseen",
         "fr": "pharmacien-ne-80-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
@@ -3608,8 +3608,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "apotheker-in-80-fmi-unterseen",
-        "apotheker-in-80-spitaler-fmi-ag-unterseen"
+        "apotheker-in-80-fmi-unterseen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3619,7 +3618,7 @@
           "apotheker-in-80-fmi-unterseen"
         ],
         "de": [
-          "apotheker-in-80-spitaler-fmi-ag-unterseen"
+          "apotheker-in-80-fmi-unterseen"
         ],
         "fr": [
           "apotheker-in-80-fmi-unterseen"

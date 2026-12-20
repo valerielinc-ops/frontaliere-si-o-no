@@ -6986,7 +6986,7 @@
       "slugByLocale": {
         "it": "farmacista-in-a-60-medbase-volketswil",
         "en": "pharmacist-in-a-60-medbase-volketswil",
-        "de": "apotheker-in-a-60-medbase-ch",
+        "de": "apotheker-in-a-60-medbase-volketswil",
         "fr": "pharmacienne-en-a-60-medbase-volketswil"
       },
       "company": "Medbase",
@@ -7032,7 +7032,7 @@
       "jobReqId": "JR08062",
       "previousSlugsByLocale": {
         "de": [
-          "apotheker-in-a-60-medbase-volketswil"
+          "apotheker-in-a-60-medbase-ch"
         ],
         "it": [
           "apotheker-in-a-60-medbase-ch"
@@ -7045,8 +7045,7 @@
         ]
       },
       "previousSlugs": [
-        "apotheker-in-a-60-medbase-ch",
-        "apotheker-in-a-60-medbase-volketswil"
+        "apotheker-in-a-60-medbase-ch"
       ],
       "firstSeenAt": "2026-11-18T21:22:23.127Z",
       "salaryMin": 54900,
@@ -7324,12 +7323,12 @@
     },
     {
       "id": "medbase-d5d6fa271aaa",
-      "slug": "responsabile-expansion-apotheken-a-80-100-medbase-winterthur",
+      "slug": "responsabile-dell-espansione-delle-farmacie-a-80-100-medbase-winterthur",
       "slugByLocale": {
         "de": "leiter-in-expansion-apotheken-a-80-100-medbase-ch",
-        "it": "responsabile-expansion-apotheken-a-80-100-medbase-winterthur",
-        "en": "leiter-in-expansion-apotheken-a-80-100-medbase-ch",
-        "fr": "leiter-in-expansion-apotheken-a-80-100-medbase-ch"
+        "it": "responsabile-dell-espansione-delle-farmacie-a-80-100-medbase-winterthur",
+        "en": "head-of-pharmacy-expansion-a-80-100-medbase-winterthur",
+        "fr": "responsable-de-l-expansion-des-pharmacies-a-80-100-medbase-winterthur"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -7376,11 +7375,19 @@
       "jobReqId": "JR08094",
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-expansion-apotheken-a-80-100-medbase-ch",
+          "responsabile-expansion-apotheken-a-80-100-medbase-winterthur"
+        ],
+        "en": [
+          "leiter-in-expansion-apotheken-a-80-100-medbase-ch"
+        ],
+        "fr": [
           "leiter-in-expansion-apotheken-a-80-100-medbase-ch"
         ]
       },
       "previousSlugs": [
-        "leiter-in-expansion-apotheken-a-80-100-medbase-ch"
+        "leiter-in-expansion-apotheken-a-80-100-medbase-ch",
+        "responsabile-expansion-apotheken-a-80-100-medbase-winterthur"
       ],
       "salaryMin": 101500,
       "salaryMax": 154000,
@@ -7502,12 +7509,12 @@
     },
     {
       "id": "medbase-333e767a1538",
-      "slug": "facharztin-facharzt-allgemeine-innere-medizin-a-60-100-st-gallen-einstein-medbase-ch",
+      "slug": "specialista-specialista-generale-medicina-interna-a-60-100-st-gallen-einstein-medbase-st-gallen",
       "slugByLocale": {
         "de": "facharztin-facharzt-allgemeine-innere-medizin-a-60-100-st-gallen-einstein-medbase-ch",
-        "it": "facharztin-facharzt-allgemeine-innere-medizin-a-60-100-st-gallen-einstein-medbase-ch",
-        "en": "facharztin-facharzt-allgemeine-innere-medizin-a-60-100-st-gallen-einstein-medbase-ch",
-        "fr": "facharztin-facharzt-allgemeine-innere-medizin-a-60-100-st-gallen-einstein-medbase-ch"
+        "it": "specialista-specialista-generale-medicina-interna-a-60-100-st-gallen-einstein-medbase-st-gallen",
+        "en": "specialist-specialist-general-internal-medicine-a-60-100-st-gallen-einstein-medbase-st-gallen",
+        "fr": "specialiste-specialiste-medecine-interne-generale-a-60-100-st-gallen-einstein-medbase-st-gallen"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -7570,7 +7577,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:51:46.979Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:46.979Z"
+      "firstSeenAt": "2026-12-19T22:51:46.979Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-allgemeine-innere-medizin-a-60-100-st-gallen-einstein-medbase-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-allgemeine-innere-medizin-a-60-100-st-gallen-einstein-medbase-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-allgemeine-innere-medizin-a-60-100-st-gallen-einstein-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-13b56abd72f8",
@@ -7741,12 +7759,12 @@
     },
     {
       "id": "medbase-764535eef50b",
-      "slug": "praktikant-in-marketing-a-80-100-befristet-per-1-jahr-medbase-winterthur-impuls-wellcare-ag",
+      "slug": "tirocinante-marketing-a-80-100-a-tempo-determinato-per-1-anno-medbase-winterthur-impuls-wellcare-ag",
       "slugByLocale": {
         "de": "praktikant-in-marketing-a-80-100-befristet-fur-1-jahr-medbase-ch",
-        "it": "praktikant-in-marketing-a-80-100-befristet-per-1-jahr-medbase-winterthur-impuls-wellcare-ag",
-        "en": "praktikant-in-marketing-a-80-100-befristet-fur-1-jahr-medbase-ch",
-        "fr": "praktikant-in-marketing-a-80-100-befristet-fur-1-jahr-medbase-ch"
+        "it": "tirocinante-marketing-a-80-100-a-tempo-determinato-per-1-anno-medbase-winterthur-impuls-wellcare-ag",
+        "en": "marketing-intern-a-80-100-fixed-term-for-1-year-medbase-winterthur-impuls-wellcare-ag",
+        "fr": "stagiaire-en-marketing-a-80-100-pour-une-duree-determinee-de-1-an-medbase-winterthur-impuls-wellcare-ag"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -7793,11 +7811,19 @@
       "jobReqId": "JR07846",
       "previousSlugsByLocale": {
         "it": [
+          "praktikant-in-marketing-a-80-100-befristet-fur-1-jahr-medbase-ch",
+          "praktikant-in-marketing-a-80-100-befristet-per-1-jahr-medbase-winterthur-impuls-wellcare-ag"
+        ],
+        "en": [
+          "praktikant-in-marketing-a-80-100-befristet-fur-1-jahr-medbase-ch"
+        ],
+        "fr": [
           "praktikant-in-marketing-a-80-100-befristet-fur-1-jahr-medbase-ch"
         ]
       },
       "previousSlugs": [
-        "praktikant-in-marketing-a-80-100-befristet-fur-1-jahr-medbase-ch"
+        "praktikant-in-marketing-a-80-100-befristet-fur-1-jahr-medbase-ch",
+        "praktikant-in-marketing-a-80-100-befristet-per-1-jahr-medbase-winterthur-impuls-wellcare-ag"
       ],
       "salaryMin": 52500,
       "salaryMax": 92500,
@@ -7996,12 +8022,12 @@
     },
     {
       "id": "medbase-7ff00d7e4547",
-      "slug": "facharztin-facharzt-allgemeine-innere-medizin-a-auf-abruf-medbase-ch",
+      "slug": "specialista-specialista-generale-medicina-interna-a-su-richiesta-medbase-winterthur",
       "slugByLocale": {
         "de": "facharztin-facharzt-allgemeine-innere-medizin-a-auf-abruf-medbase-ch",
-        "it": "facharztin-facharzt-allgemeine-innere-medizin-a-auf-abruf-medbase-ch",
-        "en": "facharztin-facharzt-allgemeine-innere-medizin-a-auf-abruf-medbase-ch",
-        "fr": "facharztin-facharzt-allgemeine-innere-medizin-a-auf-abruf-medbase-ch"
+        "it": "specialista-specialista-generale-medicina-interna-a-su-richiesta-medbase-winterthur",
+        "en": "specialist-specialist-general-internal-medicine-a-on-demand-medbase-winterthur",
+        "fr": "specialiste-specialiste-medecine-generale-interne-a-sur-demande-medbase-winterthur"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -8078,7 +8104,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T22:51:44.747Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:44.747Z"
+      "firstSeenAt": "2026-12-19T22:51:44.747Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-allgemeine-innere-medizin-a-auf-abruf-medbase-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-allgemeine-innere-medizin-a-auf-abruf-medbase-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-allgemeine-innere-medizin-a-auf-abruf-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-a0210e16199b",
@@ -8477,12 +8514,12 @@
     },
     {
       "id": "medbase-221a332113b0",
-      "slug": "medizinische-praxisassistenz-a-50-80-winterthur-brunngasse-medbase-ch",
+      "slug": "assistente-medico-a-50-80-winterthur-brunngasse-medbase-winterthur",
       "slugByLocale": {
         "de": "medizinische-praxisassistenz-a-50-80-winterthur-brunngasse-medbase-ch",
-        "it": "medizinische-praxisassistenz-a-50-80-winterthur-brunngasse-medbase-ch",
-        "en": "medizinische-praxisassistenz-a-50-80-winterthur-brunngasse-medbase-ch",
-        "fr": "medizinische-praxisassistenz-a-50-80-winterthur-brunngasse-medbase-ch"
+        "it": "assistente-medico-a-50-80-winterthur-brunngasse-medbase-winterthur",
+        "en": "medical-practice-assistant-a-50-80-winterthur-brunngasse-medbase-winterthur",
+        "fr": "assistant-de-medecine-a-50-80-winterthur-brunngasse-medbase-winterthur"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -8559,7 +8596,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T22:51:42.481Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:42.481Z"
+      "firstSeenAt": "2026-12-19T22:51:42.481Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-praxisassistenz-a-50-80-winterthur-brunngasse-medbase-ch"
+        ],
+        "en": [
+          "medizinische-praxisassistenz-a-50-80-winterthur-brunngasse-medbase-ch"
+        ],
+        "fr": [
+          "medizinische-praxisassistenz-a-50-80-winterthur-brunngasse-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-2f04e6d3ea5e",
@@ -8745,12 +8793,12 @@
     },
     {
       "id": "medbase-361d6b673c21",
-      "slug": "praktikum-schulisch-organisierte-grundbildung-2027-mpa-efz-medbase-ch",
+      "slug": "tirocinio-nella-formazione-di-base-organizzata-scolasticamente-2027-mpa-efz-medbase-weinfelden",
       "slugByLocale": {
         "de": "praktikum-schulisch-organisierte-grundbildung-2027-mpa-efz-medbase-ch",
-        "it": "praktikum-schulisch-organisierte-grundbildung-2027-mpa-efz-medbase-ch",
-        "en": "praktikum-schulisch-organisierte-grundbildung-2027-mpa-efz-medbase-ch",
-        "fr": "praktikum-schulisch-organisierte-grundbildung-2027-mpa-efz-medbase-ch"
+        "it": "tirocinio-nella-formazione-di-base-organizzata-scolasticamente-2027-mpa-efz-medbase-weinfelden",
+        "en": "internship-in-school-organized-basic-education-2027-mpa-efz-medbase-weinfelden",
+        "fr": "stage-dans-l-enseignement-de-base-organise-2027-mpa-efz-medbase-weinfelden"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -8813,7 +8861,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:51:41.381Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:41.381Z"
+      "firstSeenAt": "2026-12-19T22:51:41.381Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikum-schulisch-organisierte-grundbildung-2027-mpa-efz-medbase-ch"
+        ],
+        "en": [
+          "praktikum-schulisch-organisierte-grundbildung-2027-mpa-efz-medbase-ch"
+        ],
+        "fr": [
+          "praktikum-schulisch-organisierte-grundbildung-2027-mpa-efz-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-2176d58cb0b4",
@@ -8900,12 +8959,12 @@
     },
     {
       "id": "medbase-e7c28e9f370f",
-      "slug": "sachbearbeiter-in-rechnungswesen-a-80-100-medbase-ch",
+      "slug": "addetto-a-alla-contabilita-a-80-100-medbase-winterthur",
       "slugByLocale": {
         "de": "sachbearbeiter-in-rechnungswesen-a-80-100-medbase-ch",
-        "it": "sachbearbeiter-in-rechnungswesen-a-80-100-medbase-ch",
-        "en": "sachbearbeiter-in-rechnungswesen-a-80-100-medbase-ch",
-        "fr": "sachbearbeiter-in-rechnungswesen-a-80-100-medbase-ch"
+        "it": "addetto-a-alla-contabilita-a-80-100-medbase-winterthur",
+        "en": "accounting-clerk-a-80-100-medbase-winterthur",
+        "fr": "gestionnaire-en-comptabilite-a-80-100-medbase-winterthur"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -8982,16 +9041,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T22:51:40.644Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:40.644Z"
+      "firstSeenAt": "2026-12-19T22:51:40.644Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-rechnungswesen-a-80-100-medbase-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-rechnungswesen-a-80-100-medbase-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-rechnungswesen-a-80-100-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-890c835422d2",
-      "slug": "geschaftsfuhrende-r-apotheker-in-80-100-zurich-seebach-medbase-ch",
+      "slug": "farmacista-responsabile-80-100-zurigo-seebach-medbase-zurich",
       "slugByLocale": {
         "de": "geschaftsfuhrende-r-apotheker-in-80-100-zurich-seebach-medbase-ch",
-        "it": "geschaftsfuhrende-r-apotheker-in-80-100-zurich-seebach-medbase-ch",
-        "en": "geschaftsfuhrende-r-apotheker-in-80-100-zurich-seebach-medbase-ch",
-        "fr": "geschaftsfuhrende-r-apotheker-in-80-100-zurich-seebach-medbase-ch"
+        "it": "farmacista-responsabile-80-100-zurigo-seebach-medbase-zurich",
+        "en": "managing-pharmacist-80-100-zurich-seebach-medbase-zurich",
+        "fr": "pharmacien-ne-gerant-e-80-100-zurich-seebach-medbase-zurich"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -9054,7 +9124,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:51:40.248Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:40.248Z"
+      "firstSeenAt": "2026-12-19T22:51:40.248Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "geschaftsfuhrende-r-apotheker-in-80-100-zurich-seebach-medbase-ch"
+        ],
+        "en": [
+          "geschaftsfuhrende-r-apotheker-in-80-100-zurich-seebach-medbase-ch"
+        ],
+        "fr": [
+          "geschaftsfuhrende-r-apotheker-in-80-100-zurich-seebach-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-c4dcea47bf71",
@@ -9138,11 +9219,11 @@
     },
     {
       "id": "medbase-502976420854",
-      "slug": "assistant-e-medical-e-chef-fe-tous-genres-80-100-medbase-ch",
+      "slug": "assistente-medico-tutti-i-tipi-80-100-medbase-bulle",
       "slugByLocale": {
         "fr": "assistant-e-medical-e-chef-fe-tous-genres-80-100-medbase-ch",
-        "it": "assistant-e-medical-e-chef-fe-tous-genres-80-100-medbase-ch",
-        "en": "assistant-e-medical-e-chef-fe-tous-genres-80-100-medbase-ch",
+        "it": "assistente-medico-tutti-i-tipi-80-100-medbase-bulle",
+        "en": "medical-assistant-all-kinds-80-100-medbase-bulle",
         "de": "assistant-e-medical-e-chef-fe-tous-genres-80-100-medbase-ch"
       },
       "company": "Medbase",
@@ -9206,16 +9287,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T22:51:39.512Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:39.512Z"
+      "firstSeenAt": "2026-12-19T22:51:39.512Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-medical-e-chef-fe-tous-genres-80-100-medbase-ch"
+        ],
+        "en": [
+          "assistant-e-medical-e-chef-fe-tous-genres-80-100-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-1707381f5759",
-      "slug": "medizin-e-risorse-umane-controller-in-a-80-100-medbase-winterthur",
+      "slug": "controller-medico-e-hr-a-80-100-medbase-winterthur",
       "slugByLocale": {
         "de": "medizin-und-hr-controller-in-a-80-100-medbase-ch",
-        "it": "medizin-e-risorse-umane-controller-in-a-80-100-medbase-winterthur",
+        "it": "controller-medico-e-hr-a-80-100-medbase-winterthur",
         "en": "medizin-und-hr-controller-in-a-80-100-medbase-ch",
-        "fr": "medizin-und-hr-controller-in-a-80-100-medbase-ch"
+        "fr": "controleur-se-en-medecine-et-rh-a-80-100-medbase-winterthur"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -9262,11 +9351,16 @@
       "jobReqId": "JR08212",
       "previousSlugsByLocale": {
         "it": [
+          "medizin-und-hr-controller-in-a-80-100-medbase-ch",
+          "medizin-e-risorse-umane-controller-in-a-80-100-medbase-winterthur"
+        ],
+        "fr": [
           "medizin-und-hr-controller-in-a-80-100-medbase-ch"
         ]
       },
       "previousSlugs": [
-        "medizin-und-hr-controller-in-a-80-100-medbase-ch"
+        "medizin-und-hr-controller-in-a-80-100-medbase-ch",
+        "medizin-e-risorse-umane-controller-in-a-80-100-medbase-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -9304,12 +9398,12 @@
     },
     {
       "id": "medbase-3192daa5cfe6",
-      "slug": "collaboratore-trice-in-rezeption-e-medical-services-a-80-100-medbase-winterthur",
+      "slug": "addetto-a-alla-reception-e-ai-servizi-medici-a-80-100-medbase-winterthur",
       "slugByLocale": {
         "de": "mitarbeiter-in-rezeption-und-medical-services-a-80-100-medbase-ch",
-        "it": "collaboratore-trice-in-rezeption-e-medical-services-a-80-100-medbase-winterthur",
-        "en": "mitarbeiter-in-rezeption-und-medical-services-a-80-100-medbase-ch",
-        "fr": "mitarbeiter-in-rezeption-und-medical-services-a-80-100-medbase-ch"
+        "it": "addetto-a-alla-reception-e-ai-servizi-medici-a-80-100-medbase-winterthur",
+        "en": "reception-and-medical-services-employee-a-80-100-medbase-winterthur",
+        "fr": "collaborateur-rice-a-la-reception-et-aux-services-medicaux-a-80-100-medbase-winterthur"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -9356,11 +9450,19 @@
       "jobReqId": "JR08204",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-rezeption-und-medical-services-a-80-100-medbase-ch",
+          "collaboratore-trice-in-rezeption-e-medical-services-a-80-100-medbase-winterthur"
+        ],
+        "en": [
+          "mitarbeiter-in-rezeption-und-medical-services-a-80-100-medbase-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-rezeption-und-medical-services-a-80-100-medbase-ch"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-rezeption-und-medical-services-a-80-100-medbase-ch"
+        "mitarbeiter-in-rezeption-und-medical-services-a-80-100-medbase-ch",
+        "collaboratore-trice-in-rezeption-e-medical-services-a-80-100-medbase-winterthur"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -9398,12 +9500,12 @@
     },
     {
       "id": "medbase-81d4d7a8bcdd",
-      "slug": "medizinische-praxisassistentin-medizinischer-praxisassistent-a-100-medbase-ch",
+      "slug": "assistente-di-pratica-medica-assistente-medico-a-100-medbase-winterthur",
       "slugByLocale": {
         "de": "medizinische-praxisassistentin-medizinischer-praxisassistent-a-100-medbase-ch",
-        "it": "medizinische-praxisassistentin-medizinischer-praxisassistent-a-100-medbase-ch",
-        "en": "medizinische-praxisassistentin-medizinischer-praxisassistent-a-100-medbase-ch",
-        "fr": "medizinische-praxisassistentin-medizinischer-praxisassistent-a-100-medbase-ch"
+        "it": "assistente-di-pratica-medica-assistente-medico-a-100-medbase-winterthur",
+        "en": "medical-practice-assistant-medical-practice-assistant-a-100-medbase-winterthur",
+        "fr": "assistant-de-pratique-medicale-assistant-de-pratique-medicale-a-100-medbase-winterthur"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -9480,16 +9582,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T22:51:38.406Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:38.406Z"
+      "firstSeenAt": "2026-12-19T22:51:38.406Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-praxisassistentin-medizinischer-praxisassistent-a-100-medbase-ch"
+        ],
+        "en": [
+          "medizinische-praxisassistentin-medizinischer-praxisassistent-a-100-medbase-ch"
+        ],
+        "fr": [
+          "medizinische-praxisassistentin-medizinischer-praxisassistent-a-100-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-c7494f6a96ef",
-      "slug": "leiterin-leiter-tarifmanagement-medical-a-80-100-medbase-winterthur",
+      "slug": "capo-della-gestione-della-tariffa-medica-a-80-100-medbase-winterthur",
       "slugByLocale": {
         "de": "leiterin-leiter-tarifmanagement-medical-a-80-100-medbase-ch",
-        "it": "leiterin-leiter-tarifmanagement-medical-a-80-100-medbase-winterthur",
-        "en": "leiterin-leiter-tarifmanagement-medical-a-80-100-medbase-ch",
-        "fr": "leiterin-leiter-tarifmanagement-medical-a-80-100-medbase-ch"
+        "it": "capo-della-gestione-della-tariffa-medica-a-80-100-medbase-winterthur",
+        "en": "head-of-tariff-management-medical-a-80-100-medbase-winterthur",
+        "fr": "responsable-de-la-gestion-tarifaire-medical-a-80-100-medbase-winterthur"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -9536,11 +9649,19 @@
       "jobReqId": "JR08241",
       "previousSlugsByLocale": {
         "it": [
+          "leiterin-leiter-tarifmanagement-medical-a-80-100-medbase-ch",
+          "leiterin-leiter-tarifmanagement-medical-a-80-100-medbase-winterthur"
+        ],
+        "en": [
+          "leiterin-leiter-tarifmanagement-medical-a-80-100-medbase-ch"
+        ],
+        "fr": [
           "leiterin-leiter-tarifmanagement-medical-a-80-100-medbase-ch"
         ]
       },
       "previousSlugs": [
-        "leiterin-leiter-tarifmanagement-medical-a-80-100-medbase-ch"
+        "leiterin-leiter-tarifmanagement-medical-a-80-100-medbase-ch",
+        "leiterin-leiter-tarifmanagement-medical-a-80-100-medbase-winterthur"
       ],
       "salaryMin": 124000,
       "salaryMax": 173000,
@@ -9578,12 +9699,12 @@
     },
     {
       "id": "medbase-7a6fe9ce6710",
-      "slug": "apotheker-in-springer-in-a-80-100-region-ostschweiz-e-winterthur-medbase-winterthur-springerpool",
+      "slug": "farmacista-sostituto-a-a-80-100-regione-svizzera-orientale-e-winterthur-medbase-winterthur-springerpool",
       "slugByLocale": {
         "de": "apotheker-in-springer-in-a-80-100-region-ostschweiz-und-winterthur-medbase-ch",
-        "it": "apotheker-in-springer-in-a-80-100-region-ostschweiz-e-winterthur-medbase-winterthur-springerpool",
-        "en": "apotheker-in-springer-in-a-80-100-region-ostschweiz-und-winterthur-medbase-ch",
-        "fr": "apotheker-in-springer-in-a-80-100-region-ostschweiz-und-winterthur-medbase-ch"
+        "it": "farmacista-sostituto-a-a-80-100-regione-svizzera-orientale-e-winterthur-medbase-winterthur-springerpool",
+        "en": "relief-pharmacist-a-80-100-eastern-switzerland-and-winterthur-medbase-winterthur-springerpool",
+        "fr": "pharmacien-ne-remplacant-e-a-80-100-region-de-suisse-orientale-et-winterthur-medbase-winterthur-springerpool"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -9630,11 +9751,19 @@
       "jobReqId": "JR08247",
       "previousSlugsByLocale": {
         "it": [
+          "apotheker-in-springer-in-a-80-100-region-ostschweiz-und-winterthur-medbase-ch",
+          "apotheker-in-springer-in-a-80-100-region-ostschweiz-e-winterthur-medbase-winterthur-springerpool"
+        ],
+        "en": [
+          "apotheker-in-springer-in-a-80-100-region-ostschweiz-und-winterthur-medbase-ch"
+        ],
+        "fr": [
           "apotheker-in-springer-in-a-80-100-region-ostschweiz-und-winterthur-medbase-ch"
         ]
       },
       "previousSlugs": [
-        "apotheker-in-springer-in-a-80-100-region-ostschweiz-und-winterthur-medbase-ch"
+        "apotheker-in-springer-in-a-80-100-region-ostschweiz-und-winterthur-medbase-ch",
+        "apotheker-in-springer-in-a-80-100-region-ostschweiz-e-winterthur-medbase-winterthur-springerpool"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -9658,12 +9787,12 @@
     },
     {
       "id": "medbase-024ff4f29478",
-      "slug": "fachfrau-fachmann-apotheke-a-40-60-medbase-ch",
+      "slug": "farmacia-professionale-a-40-60-medbase-herisau",
       "slugByLocale": {
         "de": "fachfrau-fachmann-apotheke-a-40-60-medbase-ch",
-        "it": "fachfrau-fachmann-apotheke-a-40-60-medbase-ch",
-        "en": "fachfrau-fachmann-apotheke-a-40-60-medbase-ch",
-        "fr": "fachfrau-fachmann-apotheke-a-40-60-medbase-ch"
+        "it": "farmacia-professionale-a-40-60-medbase-herisau",
+        "en": "professional-pharmacy-a-40-60-medbase-herisau",
+        "fr": "pharmacie-professionnelle-a-40-60-medbase-herisau"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -9726,7 +9855,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:51:37.288Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:37.288Z"
+      "firstSeenAt": "2026-12-19T22:51:37.288Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-apotheke-a-40-60-medbase-ch"
+        ],
+        "en": [
+          "fachfrau-fachmann-apotheke-a-40-60-medbase-ch"
+        ],
+        "fr": [
+          "fachfrau-fachmann-apotheke-a-40-60-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-7a7086e8c4cc",
@@ -9916,11 +10056,11 @@
     },
     {
       "id": "medbase-fb2ff8729db4",
-      "slug": "assistant-e-medical-e-tous-genres-80-medbase-ch",
+      "slug": "assistente-medico-e-tutti-i-tipi-80-medbase-grand-lancy",
       "slugByLocale": {
         "fr": "assistant-e-medical-e-tous-genres-80-medbase-ch",
-        "it": "assistant-e-medical-e-tous-genres-80-medbase-ch",
-        "en": "assistant-e-medical-e-tous-genres-80-medbase-ch",
+        "it": "assistente-medico-e-tutti-i-tipi-80-medbase-grand-lancy",
+        "en": "medical-assistant-e-all-types-80-medbase-grand-lancy",
         "de": "assistant-e-medical-e-tous-genres-80-medbase-ch"
       },
       "company": "Medbase",
@@ -9984,16 +10124,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:51:36.195Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:36.195Z"
+      "firstSeenAt": "2026-12-19T22:51:36.195Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-medical-e-tous-genres-80-medbase-ch"
+        ],
+        "en": [
+          "assistant-e-medical-e-tous-genres-80-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-89ccbd448894",
-      "slug": "fachfrau-fachmann-apotheke-o-drogist-drogistin-a-60-100-medbase-horn",
+      "slug": "assistente-di-farmacia-o-droghiere-droghiera-a-60-100-medbase-horn",
       "slugByLocale": {
         "de": "fachfrau-fachmann-apotheke-oder-drogist-drogistin-a-60-100-medbase-ch",
-        "it": "fachfrau-fachmann-apotheke-o-drogist-drogistin-a-60-100-medbase-horn",
-        "en": "fachfrau-fachmann-apotheke-oder-drogist-drogistin-a-60-100-medbase-ch",
-        "fr": "fachfrau-fachmann-apotheke-oder-drogist-drogistin-a-60-100-medbase-ch"
+        "it": "assistente-di-farmacia-o-droghiere-droghiera-a-60-100-medbase-horn",
+        "en": "expert-expert-pharmacy-or-drogist-drogist-a-60-100-medbase-horn",
+        "fr": "expert-expert-pharmacie-ou-drogiste-drogiste-a-60-100-medbase-horn"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -10040,11 +10188,19 @@
       "jobReqId": "JR08195",
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-fachmann-apotheke-oder-drogist-drogistin-a-60-100-medbase-ch",
+          "fachfrau-fachmann-apotheke-o-drogist-drogistin-a-60-100-medbase-horn"
+        ],
+        "en": [
+          "fachfrau-fachmann-apotheke-oder-drogist-drogistin-a-60-100-medbase-ch"
+        ],
+        "fr": [
           "fachfrau-fachmann-apotheke-oder-drogist-drogistin-a-60-100-medbase-ch"
         ]
       },
       "previousSlugs": [
-        "fachfrau-fachmann-apotheke-oder-drogist-drogistin-a-60-100-medbase-ch"
+        "fachfrau-fachmann-apotheke-oder-drogist-drogistin-a-60-100-medbase-ch",
+        "fachfrau-fachmann-apotheke-o-drogist-drogistin-a-60-100-medbase-horn"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -10068,12 +10224,12 @@
     },
     {
       "id": "medbase-4d96fda7e64a",
-      "slug": "fachfrau-fachmann-apotheke-a-60-100-per-la-standorte-herisau-e-st-gallen-silberturm-medbase-herisau",
+      "slug": "assistente-di-farmacia-a-60-100-per-le-sedi-di-herisau-e-st-gallen-silberturm-medbase-herisau",
       "slugByLocale": {
         "de": "fachfrau-fachmann-apotheke-a-60-100-fur-die-standorte-herisau-und-st-gallen-silberturm",
-        "it": "fachfrau-fachmann-apotheke-a-60-100-per-la-standorte-herisau-e-st-gallen-silberturm-medbase-herisau",
-        "en": "fachfrau-fachmann-apotheke-a-60-100-fur-die-standorte-herisau-und-st-gallen-silberturm",
-        "fr": "fachfrau-fachmann-apotheke-a-60-100-fur-die-standorte-herisau-und-st-gallen-silberturm"
+        "it": "assistente-di-farmacia-a-60-100-per-le-sedi-di-herisau-e-st-gallen-silberturm-medbase-herisau",
+        "en": "specialist-pharmacy-a-60-100-for-the-herisau-and-st-gallen-silver-tower-sites-medbase-herisau",
+        "fr": "pharmacie-specialisee-a-60-100-pour-les-sites-de-la-tour-d-argent-herisau-et-st-gallen-medbase-herisau"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -10120,11 +10276,19 @@
       "jobReqId": "JR08251",
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-fachmann-apotheke-a-60-100-fur-die-standorte-herisau-und-st-gallen-silberturm",
+          "fachfrau-fachmann-apotheke-a-60-100-per-la-standorte-herisau-e-st-gallen-silberturm-medbase-herisau"
+        ],
+        "en": [
+          "fachfrau-fachmann-apotheke-a-60-100-fur-die-standorte-herisau-und-st-gallen-silberturm"
+        ],
+        "fr": [
           "fachfrau-fachmann-apotheke-a-60-100-fur-die-standorte-herisau-und-st-gallen-silberturm"
         ]
       },
       "previousSlugs": [
-        "fachfrau-fachmann-apotheke-a-60-100-fur-die-standorte-herisau-und-st-gallen-silberturm"
+        "fachfrau-fachmann-apotheke-a-60-100-fur-die-standorte-herisau-und-st-gallen-silberturm",
+        "fachfrau-fachmann-apotheke-a-60-100-per-la-standorte-herisau-e-st-gallen-silberturm-medbase-herisau"
       ],
       "salaryMin": 81000,
       "salaryMax": 113000,
@@ -10340,12 +10504,12 @@
     },
     {
       "id": "medbase-5aca8b17d7f7",
-      "slug": "medizinische-praxisassistenz-a-80-100-zurich-oerlikon-medbase-ch",
+      "slug": "assistente-medico-a-80-100-zurigo-oerlikon-medbase-zurich",
       "slugByLocale": {
         "de": "medizinische-praxisassistenz-a-80-100-zurich-oerlikon-medbase-ch",
-        "it": "medizinische-praxisassistenz-a-80-100-zurich-oerlikon-medbase-ch",
-        "en": "medizinische-praxisassistenz-a-80-100-zurich-oerlikon-medbase-ch",
-        "fr": "medizinische-praxisassistenz-a-80-100-zurich-oerlikon-medbase-ch"
+        "it": "assistente-medico-a-80-100-zurigo-oerlikon-medbase-zurich",
+        "en": "medical-practice-assistant-a-80-100-zurich-oerlikon-medbase-zurich",
+        "fr": "assistant-medical-a-80-100-zurich-oerlikon-medbase-zurich"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -10408,7 +10572,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:51:34.372Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:34.372Z"
+      "firstSeenAt": "2026-12-19T22:51:34.372Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-praxisassistenz-a-80-100-zurich-oerlikon-medbase-ch"
+        ],
+        "en": [
+          "medizinische-praxisassistenz-a-80-100-zurich-oerlikon-medbase-ch"
+        ],
+        "fr": [
+          "medizinische-praxisassistenz-a-80-100-zurich-oerlikon-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-558706a71dc6",
@@ -10504,7 +10679,7 @@
         "de": "medizinische-leitung-medical-center-a-80-100-medbase-ch",
         "it": "medizinische-leitung-medical-center-a-80-100-medbase-ch",
         "en": "medizinische-leitung-medical-center-a-80-100-medbase-ch",
-        "fr": "medizinische-leitung-medical-center-a-80-100-medbase-ch"
+        "fr": "directeur-medical-centre-medical-a-80-100-medbase-frauenfeld"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -10567,16 +10742,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:51:33.626Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:33.626Z"
+      "firstSeenAt": "2026-12-19T22:51:33.626Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "medizinische-leitung-medical-center-a-80-100-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-30fe4adb77b5",
-      "slug": "medizinische-praxisassistenz-mpa-a-100-baden-medbase-ch",
+      "slug": "assistente-medico-mpa-a-100-balneazione-medbase-baden",
       "slugByLocale": {
         "de": "medizinische-praxisassistenz-mpa-a-100-baden-medbase-ch",
-        "it": "medizinische-praxisassistenz-mpa-a-100-baden-medbase-ch",
-        "en": "medizinische-praxisassistenz-mpa-a-100-baden-medbase-ch",
-        "fr": "medizinische-praxisassistenz-mpa-a-100-baden-medbase-ch"
+        "it": "assistente-medico-mpa-a-100-balneazione-medbase-baden",
+        "en": "medical-practice-assistant-mpa-a-100-bathing-medbase-baden",
+        "fr": "assistant-a-la-pratique-medicale-mpa-a-100-bain-medbase-baden"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -10639,15 +10819,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:51:33.259Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:33.259Z"
+      "firstSeenAt": "2026-12-19T22:51:33.259Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-praxisassistenz-mpa-a-100-baden-medbase-ch"
+        ],
+        "en": [
+          "medizinische-praxisassistenz-mpa-a-100-baden-medbase-ch"
+        ],
+        "fr": [
+          "medizinische-praxisassistenz-mpa-a-100-baden-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-dcdfa8781d76",
-      "slug": "assistant-e-medical-e-tous-genres-80-100-medbase-ch",
+      "slug": "assistente-medico-tutti-i-tipi-80-100-medbase-lausanne",
       "slugByLocale": {
         "fr": "assistant-e-medical-e-tous-genres-80-100-medbase-ch",
-        "it": "assistant-e-medical-e-tous-genres-80-100-medbase-ch",
-        "en": "assistant-e-medical-e-tous-genres-80-100-medbase-ch",
+        "it": "assistente-medico-tutti-i-tipi-80-100-medbase-lausanne",
+        "en": "medical-assistant-all-kinds-80-100-medbase-lausanne",
         "de": "assistent-e-medical-e-tous-genres-80-100-medbase-lausanne"
       },
       "company": "Medbase",
@@ -10714,6 +10905,12 @@
       "firstSeenAt": "2026-12-19T22:51:32.898Z",
       "previousSlugsByLocale": {
         "de": [
+          "assistant-e-medical-e-tous-genres-80-100-medbase-ch"
+        ],
+        "it": [
+          "assistant-e-medical-e-tous-genres-80-100-medbase-ch"
+        ],
+        "en": [
           "assistant-e-medical-e-tous-genres-80-100-medbase-ch"
         ]
       }
@@ -10904,12 +11101,12 @@
     },
     {
       "id": "medbase-f2e42b2282ec",
-      "slug": "fachfrau-fachmann-apotheke-a-efz-80-100-medbase-ch",
+      "slug": "assistente-di-farmacia-a-afc-80-100-medbase-basel",
       "slugByLocale": {
         "de": "fachfrau-fachmann-apotheke-a-efz-80-100-medbase-ch",
-        "it": "fachfrau-fachmann-apotheke-a-efz-80-100-medbase-ch",
-        "en": "fachfrau-fachmann-apotheke-a-efz-80-100-medbase-ch",
-        "fr": "fachfrau-fachmann-apotheke-a-efz-80-100-medbase-ch"
+        "it": "assistente-di-farmacia-a-afc-80-100-medbase-basel",
+        "en": "professional-pharmacy-a-efz-80-100-medbase-basel",
+        "fr": "pharmacie-professionnelle-a-efz-80-100-medbase-basel"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -10972,16 +11169,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:51:31.798Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:31.798Z"
+      "firstSeenAt": "2026-12-19T22:51:31.798Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-apotheke-a-efz-80-100-medbase-ch"
+        ],
+        "en": [
+          "fachfrau-fachmann-apotheke-a-efz-80-100-medbase-ch"
+        ],
+        "fr": [
+          "fachfrau-fachmann-apotheke-a-efz-80-100-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-e63e25b79736",
-      "slug": "apotheker-in-a-50-medbase-ch",
+      "slug": "farmacista-a-50-medbase-basel",
       "slugByLocale": {
         "de": "apotheker-in-a-50-medbase-ch",
-        "it": "apotheker-in-a-50-medbase-ch",
-        "en": "apotheker-in-a-50-medbase-ch",
-        "fr": "apotheker-in-a-50-medbase-ch"
+        "it": "farmacista-a-50-medbase-basel",
+        "en": "pharmacist-a-50-medbase-basel",
+        "fr": "pharmacien-ne-a-50-medbase-basel"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -11044,7 +11252,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:51:31.437Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:31.437Z"
+      "firstSeenAt": "2026-12-19T22:51:31.437Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apotheker-in-a-50-medbase-ch"
+        ],
+        "en": [
+          "apotheker-in-a-50-medbase-ch"
+        ],
+        "fr": [
+          "apotheker-in-a-50-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-7f22adb4ca6d",
@@ -11231,12 +11450,12 @@
     },
     {
       "id": "medbase-cb0d4c7f8259",
-      "slug": "fachfrau-fachmann-apotheke-efz-a-80-100-medbase-ch",
+      "slug": "assistente-di-farmacia-afc-a-80-100-medbase-dubendorf",
       "slugByLocale": {
         "de": "fachfrau-fachmann-apotheke-efz-a-80-100-medbase-ch",
-        "it": "fachfrau-fachmann-apotheke-efz-a-80-100-medbase-ch",
-        "en": "fachfrau-fachmann-apotheke-efz-a-80-100-medbase-ch",
-        "fr": "fachfrau-fachmann-apotheke-efz-a-80-100-medbase-ch"
+        "it": "assistente-di-farmacia-afc-a-80-100-medbase-dubendorf",
+        "en": "expert-specialist-pharmacy-efz-a-80-100-medbase-dubendorf",
+        "fr": "expert-specialiste-pharmacie-efz-a-80-100-medbase-dubendorf"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -11298,7 +11517,18 @@
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:51:30.340Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-apotheke-efz-a-80-100-medbase-ch"
+        ],
+        "en": [
+          "fachfrau-fachmann-apotheke-efz-a-80-100-medbase-ch"
+        ],
+        "fr": [
+          "fachfrau-fachmann-apotheke-efz-a-80-100-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-83c74e7aa6c7",
@@ -11306,7 +11536,7 @@
       "slugByLocale": {
         "it": "fisioterapista-in-a-80-100-medbase-zug",
         "en": "physiotherapist-a-80-100-medbase-zug",
-        "de": "physiotherapeut-in-a-60-100-medbase-ch",
+        "de": "physiotherapeut-in-a-60-100-medbase-zug",
         "fr": "physiotherapeute-en-a-80-100-medbase-zug"
       },
       "company": "Medbase",
@@ -11353,7 +11583,7 @@
       "previousSlugsByLocale": {
         "de": [
           "physiotherapeut-in-a-80-100-medbase-ch",
-          "physiotherapeut-in-a-60-100-medbase-zug"
+          "physiotherapeut-in-a-60-100-medbase-ch"
         ],
         "it": [
           "physiotherapeut-in-a-80-100-medbase-ch",
@@ -11364,8 +11594,7 @@
       "previousSlugs": [
         "physiotherapeut-in-a-80-100-medbase-ch",
         "physiotherapeut-in-a-80-100-medbase-zug",
-        "physiotherapeut-in-a-60-100-medbase-ch",
-        "physiotherapeut-in-a-60-100-medbase-zug"
+        "physiotherapeut-in-a-60-100-medbase-ch"
       ],
       "firstSeenAt": "2026-09-07T15:10:50.530Z",
       "salaryMin": 86500,
@@ -11389,12 +11618,12 @@
     },
     {
       "id": "medbase-4ca84a8d7e92",
-      "slug": "medizinische-praxisassistenz-kardiologie-a-80-100-medbase-ch",
+      "slug": "assistente-medico-cardiologia-a-80-100-medbase-winterthur",
       "slugByLocale": {
         "de": "medizinische-praxisassistenz-kardiologie-a-80-100-medbase-ch",
-        "it": "medizinische-praxisassistenz-kardiologie-a-80-100-medbase-ch",
-        "en": "medizinische-praxisassistenz-kardiologie-a-80-100-medbase-ch",
-        "fr": "medizinische-praxisassistenz-kardiologie-a-80-100-medbase-ch"
+        "it": "assistente-medico-cardiologia-a-80-100-medbase-winterthur",
+        "en": "medical-practice-assistant-cardiology-a-80-100-medbase-winterthur",
+        "fr": "assistant-en-medecine-cardiologie-a-80-100-medbase-winterthur"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -11471,7 +11700,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:51:29.587Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:51:29.587Z"
+      "firstSeenAt": "2026-12-19T22:51:29.587Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-praxisassistenz-kardiologie-a-80-100-medbase-ch"
+        ],
+        "en": [
+          "medizinische-praxisassistenz-kardiologie-a-80-100-medbase-ch"
+        ],
+        "fr": [
+          "medizinische-praxisassistenz-kardiologie-a-80-100-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-a355712f9f21",

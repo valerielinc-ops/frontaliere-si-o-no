@@ -1,38 +1,12 @@
 #!/usr/bin/env node
 /**
- * Riri Group job parser — Fetcher and job builder.
+ * Riri Group job parser.
  *
- * Source: https://careers.oerlikon.com/search/?q=riri (RSS feed:
- * https://careers.oerlikon.com/services/rss/job/?locale=en_US&keywords=(riri))
- *
- * ── Root cause (#3797) ─────────────────────────────────────────────────
- * The old seed, https://www.rfriri.com/en/careers/, is NXDOMAIN — a typo
- * baked into the original seed (an extra "rf" prefix on the real, live
- * brand domain riri.com). Riri Group (luxury zipper manufacturer, HQ
- * Mendrisio TI) was acquired by Oerlikon and now recruits exclusively
- * through the parent group's SAP SuccessFactors Career Site Builder at
- * careers.oerlikon.com. That tenant exposes a classic jobs2web RSS 2.0
- * feed (one <item> per requisition, filterable via ?keywords=) — far more
- * reliable than scraping the JS-rendered search-results page (confirmed:
- * the page's own <link rel="alternate" type="application/rss+xml"> tag
- * advertises this exact feed URL for a "riri" keyword search).
- *
- * Confirmed live: the "riri" keyword feed returns 9 requisitions across
- * the wider Riri Group manufacturing network (Italy, France, Switzerland)
- * — only one is Swiss: "Customer Service Specialist - Riri Zippers" in
- * Mendrisio TI. Since this job board is Ticino/Switzerland-focused, we
- * filter to Swiss postings only.
- *
- * The feed carries no separate location field (unlike some other
- * jobs2web tenants in this codebase, e.g. Komax) — every title instead
- * ends in a "(City[, Region], CountryCode, Postal)" suffix, which we
- * parse to recover structured location + a Swiss/non-Swiss flag.
- *
- * Exports the 4 required functions for the crawler template:
- *   - fetchAllRiriJobs()  — Fetch and parse all jobs
- *   - isRiriJob()         — Match jobs belonging to this company
- *   - isTrustedDomain()   — Validate URLs belong to this company
- *   - slugify() / stripHtml()     — Re-exported from crawler-template.mjs
+ * The configured Oerlikon RSS path is robots-disallowed (#22285). The official
+ * search page was observed returning HTTP 200, but its response contract was
+ * not captured. The legacy RSS parser remains below for context; this crawler
+ * must not request that path or infer a source-level zero until an authorized
+ * source contract is available.
  */
 import { sourceRssPostingDateFields, mergeSourcePostingDates } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
@@ -40,6 +14,7 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, buildJobSlug, stripHtml, normalizeSpace, fetchHtml } from './crawler-template.mjs';
 import { decodeHtmlEntities } from './decode-html-entities.mjs';
 import { getCompanyDefaults } from './crawler-location-config.mjs';
+import { createCrawlerFetchReceipt, finalizeCrawlerFetchReceipt } from './crawler-fetch-receipt.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -52,6 +27,10 @@ export const RIRI_COMPANY_DOMAIN = 'riri.com';
 
 const CAREER_URL = 'https://careers.oerlikon.com/search/?q=riri';
 const FEED_URL = 'https://careers.oerlikon.com/services/rss/job/?locale=en_US&keywords=(riri)';
+// The configured RSS path is explicitly disallowed by robots per #22285.
+// A permitted replacement contract has not been recorded, so no HTTP request
+// is allowed from the active crawler path.
+const FEED_ROBOTS_DISALLOWED = true;
 const HQ = getCompanyDefaults('riri');
 
 export const MIN_DESC_LENGTH = 100;
@@ -189,6 +168,18 @@ function parseFeedItems(xml = '') {
   return items;
 }
 
+function createRobotsDisallowedError() {
+  const fetchDetail = 'The configured Riri RSS path is disallowed by robots; no request was made. An authorized source contract is required before parsing or declaring an empty snapshot.';
+  const fetchReceipt = finalizeCrawlerFetchReceipt(
+    createCrawlerFetchReceipt({ companyKey: RIRI_KEY, seedUrls: [FEED_URL] }),
+    { fetchOutcome: 'robots_disallowed', fetchDetail },
+  );
+  return Object.assign(new Error(fetchDetail), {
+    fetchOutcome: 'robots_disallowed',
+    specFetchReceipt: fetchReceipt,
+  });
+}
+
 async function fetchJobListings() {
   const xml = await fetchHtml(FEED_URL, { headers: { Accept: 'application/rss+xml,text/xml,*/*' } });
   return parseFeedItems(xml);
@@ -200,6 +191,7 @@ async function fetchJobListings() {
  * Fetch all Riri Group jobs. Returns ParsedJob[] (source locale only).
  */
 export async function fetchAllRiriJobs() {
+  if (FEED_ROBOTS_DISALLOWED) throw createRobotsDisallowedError();
   console.log(`  Fetching Riri Group jobs from ${FEED_URL}`);
 
   let listings = [];

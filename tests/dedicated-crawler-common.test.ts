@@ -1265,6 +1265,7 @@ describe('mergePreserveLocaleData grace-period retention (silent job loss guard)
       'selector_miss',
       'connection_error',
       'exhausted_retry',
+      'robots_disallowed',
       'feed_endpoint_unavailable',
     ])('keeps the streak untouched for a partial batch that reports %s', async (fetchOutcome) => {
       const { mergePreserveLocaleData } = await import('../scripts/lib/dedicated-crawler-common.mjs');

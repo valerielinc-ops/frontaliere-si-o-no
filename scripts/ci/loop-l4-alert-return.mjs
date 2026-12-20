@@ -7,12 +7,13 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
+  LOOP_ISSUE_BINDINGS,
   LOOP_OK_STREAK,
   LOOP_STATE_AWAITING_SAMPLE,
   reportLoopIssue,
   resolveLoopIssue,
 } from '../lib/loop-fleet-issue.mjs';
-import { buildValidatedLoopOutcome } from '../lib/loop-fleet-outcome.mjs';
+import { buildLoopOutcomeCandidate } from '../lib/loop-fleet-outcome.mjs';
 import {
   actionClassForPolicy,
   buildDecision,
@@ -22,8 +23,9 @@ import {
 } from '../lib/loop-fleet-contract.mjs';
 
 export const LOOP_ID = 'L4';
-const ISSUE_TITLE = 'L4 Alert to Return: consent or return outcome is not measurable';
-const ISSUE_WORKFLOW = 'Loop L4 Alert to Return';
+const LOOP_ISSUE = LOOP_ISSUE_BINDINGS.L4;
+const ISSUE_TITLE = LOOP_ISSUE.loopTitles[0];
+const ISSUE_WORKFLOW = LOOP_ISSUE.workflow;
 export const DEFAULT_CONFIG_PATH = path.join('data', 'alert-config.json');
 export const DEFAULT_SNOOZES_PATH = path.join('data', 'alert-snoozes.json');
 export const DEFAULT_OUTCOME_PATH = path.join('data', 'alert-outcomes.json');
@@ -569,7 +571,7 @@ export async function runL4({
     quality: verdict.quality,
     recordedAt: now.toISOString(),
   });
-  observation.outcome = buildValidatedLoopOutcome({
+  observation.outcome = buildLoopOutcomeCandidate({
     registry: loopRegistry,
     loopId: LOOP_ID,
     quality: verdict.quality,
@@ -590,7 +592,7 @@ export async function runL4({
     sourceSnapshot: observation.sourceSnapshot,
     observationWindow: observation.observationWindow,
     cohort: observation.cohort,
-    decision: verdict.ok ? 'observing' : 'candidate',
+    decision: observation.outcome.independent ? 'candidate' : (verdict.ok ? 'observing' : 'candidate'),
     reason: verdict.reason,
     actionClass,
     rollbackPlan: 'remove runner-local suppression/defer recommendations; leave external delivery and recipient state unchanged',

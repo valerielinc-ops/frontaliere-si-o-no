@@ -107,12 +107,12 @@
     },
     {
       "id": "brefispersonal-82665d3df7a7",
-      "slug": "sanitarmonteur-in-gelernt-zh-brefispersonal-ch",
+      "slug": "installatore-trice-di-impianti-sanitari-qualificato-a-brefis-personal-ag-zh",
       "slugByLocale": {
         "de": "sanitarmonteur-in-gelernt-zh-brefispersonal-ch",
-        "it": "sanitarmonteur-in-gelernt-zh-brefispersonal-ch",
-        "en": "sanitarmonteur-in-gelernt-zh-brefispersonal-ch",
-        "fr": "sanitarmonteur-in-gelernt-zh-brefispersonal-ch"
+        "it": "installatore-trice-di-impianti-sanitari-qualificato-a-brefis-personal-ag-zh",
+        "en": "qualified-plumber-brefis-personal-ag-zh",
+        "fr": "monteur-euse-sanitaire-qualifie-e-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
       "companyKey": "brefispersonal",
@@ -174,16 +174,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:35:09.354Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:35:09.354Z"
+      "firstSeenAt": "2026-12-19T22:35:09.354Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sanitarmonteur-in-gelernt-zh-brefispersonal-ch"
+        ],
+        "en": [
+          "sanitarmonteur-in-gelernt-zh-brefispersonal-ch"
+        ],
+        "fr": [
+          "sanitarmonteur-in-gelernt-zh-brefispersonal-ch"
+        ]
+      }
     },
     {
       "id": "brefispersonal-befdb12788c6",
-      "slug": "heizungsmonteur-in-gelernt-brefis-personal-ag-zh",
+      "slug": "installatore-trice-di-impianti-di-riscaldamento-qualificato-a-brefis-personal-ag-zh",
       "slugByLocale": {
         "de": "heizungsmonteur-in-gelernt-zh-brefispersonal-ch",
-        "it": "heizungsmonteur-in-gelernt-brefis-personal-ag-zh",
-        "en": "heizungsmonteur-in-gelernt-brefis-personal-ag-zh",
-        "fr": "heizungsmonteur-in-gelernt-brefis-personal-ag-zh"
+        "it": "installatore-trice-di-impianti-di-riscaldamento-qualificato-a-brefis-personal-ag-zh",
+        "en": "trained-heating-installer-brefis-personal-ag-zh",
+        "fr": "monteur-monteuse-en-chauffage-qualifie-e-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
       "companyKey": "brefispersonal",
@@ -231,11 +242,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "heizungsmonteur-in-gelernt-zh-brefispersonal-ch"
+          "heizungsmonteur-in-gelernt-zh-brefispersonal-ch",
+          "heizungsmonteur-in-gelernt-brefis-personal-ag-zh"
+        ],
+        "en": [
+          "heizungsmonteur-in-gelernt-brefis-personal-ag-zh"
+        ],
+        "fr": [
+          "heizungsmonteur-in-gelernt-brefis-personal-ag-zh"
         ]
       },
       "previousSlugs": [
-        "heizungsmonteur-in-gelernt-zh-brefispersonal-ch"
+        "heizungsmonteur-in-gelernt-zh-brefispersonal-ch",
+        "heizungsmonteur-in-gelernt-brefis-personal-ag-zh"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -338,12 +357,12 @@
     },
     {
       "id": "brefispersonal-c7fd7a6fc047",
-      "slug": "heizungsinstallateur-in-cfc-brefis-personal-ag-zh",
+      "slug": "installatore-trice-di-impianti-di-riscaldamento-afc-brefis-personal-ag-zh",
       "slugByLocale": {
         "de": "heizungsinstallateur-in-efz-zh-brefispersonal-ch",
-        "it": "heizungsinstallateur-in-cfc-brefis-personal-ag-zh",
-        "en": "heizungsinstallateur-in-efz-brefis-personal-ag-zh",
-        "fr": "heizungsinstallateur-in-efz-brefis-personal-ag-zh"
+        "it": "installatore-trice-di-impianti-di-riscaldamento-afc-brefis-personal-ag-zh",
+        "en": "heating-installer-efz-brefis-personal-ag-zh",
+        "fr": "installateur-trice-en-chauffage-cfc-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
       "companyKey": "brefispersonal",
@@ -391,11 +410,20 @@
       "previousSlugsByLocale": {
         "it": [
           "heizungsinstallateur-in-efz-zh-brefispersonal-ch",
+          "heizungsinstallateur-in-efz-brefis-personal-ag-zh",
+          "heizungsinstallateur-in-cfc-brefis-personal-ag-zh"
+        ],
+        "en": [
+          "heizungsinstallateur-in-efz-brefis-personal-ag-zh"
+        ],
+        "fr": [
           "heizungsinstallateur-in-efz-brefis-personal-ag-zh"
         ]
       },
       "previousSlugs": [
-        "heizungsinstallateur-in-efz-zh-brefispersonal-ch"
+        "heizungsinstallateur-in-efz-zh-brefispersonal-ch",
+        "heizungsinstallateur-in-efz-brefis-personal-ag-zh",
+        "heizungsinstallateur-in-cfc-brefis-personal-ag-zh"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -593,12 +621,12 @@
     },
     {
       "id": "brefispersonal-758f15469a54",
-      "slug": "montageelektriker-in-gelernt-brefis-personal-ag-zh",
+      "slug": "elettricista-di-montaggio-qualificato-a-brefis-personal-ag-zh",
       "slugByLocale": {
         "de": "montageelektriker-in-gelernt-zh-brefispersonal-ch",
-        "it": "montageelektriker-in-gelernt-brefis-personal-ag-zh",
-        "en": "montageelektriker-in-gelernt-brefis-personal-ag-zh",
-        "fr": "montageelektriker-in-gelernt-brefis-personal-ag-zh"
+        "it": "elettricista-di-montaggio-qualificato-a-brefis-personal-ag-zh",
+        "en": "trained-installation-electrician-brefis-personal-ag-zh",
+        "fr": "electricien-ne-de-montage-qualifie-e-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
       "companyKey": "brefispersonal",
@@ -645,11 +673,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "montageelektriker-in-gelernt-zh-brefispersonal-ch"
+          "montageelektriker-in-gelernt-zh-brefispersonal-ch",
+          "montageelektriker-in-gelernt-brefis-personal-ag-zh"
+        ],
+        "en": [
+          "montageelektriker-in-gelernt-brefis-personal-ag-zh"
+        ],
+        "fr": [
+          "montageelektriker-in-gelernt-brefis-personal-ag-zh"
         ]
       },
       "previousSlugs": [
-        "montageelektriker-in-gelernt-zh-brefispersonal-ch"
+        "montageelektriker-in-gelernt-zh-brefispersonal-ch",
+        "montageelektriker-in-gelernt-brefis-personal-ag-zh"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -758,12 +794,12 @@
     },
     {
       "id": "brefispersonal-3d5352d4682b",
-      "slug": "heizungsmonteur-in-gelernt-brefis-personal-ag-zurich",
+      "slug": "installatore-trice-di-impianti-di-riscaldamento-qualificato-a-brefis-personal-ag-zurich",
       "slugByLocale": {
         "de": "heizungsmonteur-in-gelernt-zurich-brefispersonal-ch",
-        "it": "heizungsmonteur-in-gelernt-brefis-personal-ag-zurich",
-        "en": "heizungsmonteur-in-gelernt-brefis-personal-ag-zurich",
-        "fr": "heizungsmonteur-in-gelernt-brefis-personal-ag-zurich"
+        "it": "installatore-trice-di-impianti-di-riscaldamento-qualificato-a-brefis-personal-ag-zurich",
+        "en": "trained-heating-installer-brefis-personal-ag-zurich",
+        "fr": "monteur-monteuse-en-chauffage-qualifie-e-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
       "companyKey": "brefispersonal",
@@ -810,11 +846,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "heizungsmonteur-in-gelernt-zurich-brefispersonal-ch"
+          "heizungsmonteur-in-gelernt-zurich-brefispersonal-ch",
+          "heizungsmonteur-in-gelernt-brefis-personal-ag-zurich"
+        ],
+        "en": [
+          "heizungsmonteur-in-gelernt-brefis-personal-ag-zurich"
+        ],
+        "fr": [
+          "heizungsmonteur-in-gelernt-brefis-personal-ag-zurich"
         ]
       },
       "previousSlugs": [
-        "heizungsmonteur-in-gelernt-zurich-brefispersonal-ch"
+        "heizungsmonteur-in-gelernt-zurich-brefispersonal-ch",
+        "heizungsmonteur-in-gelernt-brefis-personal-ag-zurich"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -1264,12 +1308,12 @@
     },
     {
       "id": "brefispersonal-2e4aeed1be0b",
-      "slug": "dachdecker-in-gelernt-zurich-brefispersonal-ch",
+      "slug": "copritetto-qualificato-a-brefis-personal-ag-zurich",
       "slugByLocale": {
         "de": "dachdecker-in-gelernt-zurich-brefispersonal-ch",
-        "it": "dachdecker-in-gelernt-zurich-brefispersonal-ch",
-        "en": "dachdecker-in-gelernt-zurich-brefispersonal-ch",
-        "fr": "dachdecker-in-gelernt-zurich-brefispersonal-ch"
+        "it": "copritetto-qualificato-a-brefis-personal-ag-zurich",
+        "en": "trained-roofer-brefis-personal-ag-zurich",
+        "fr": "couvreur-couvreuse-qualifie-e-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
       "companyKey": "brefispersonal",
@@ -1331,16 +1375,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:35:09.321Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:35:09.321Z"
+      "firstSeenAt": "2026-12-19T22:35:09.321Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dachdecker-in-gelernt-zurich-brefispersonal-ch"
+        ],
+        "en": [
+          "dachdecker-in-gelernt-zurich-brefispersonal-ch"
+        ],
+        "fr": [
+          "dachdecker-in-gelernt-zurich-brefispersonal-ch"
+        ]
+      }
     },
     {
       "id": "brefispersonal-61c05afd436f",
-      "slug": "elektromonteur-in-gelernt-zurich-brefispersonal-ch",
+      "slug": "installatore-trice-elettrico-a-qualificato-a-brefis-personal-ag-zurich",
       "slugByLocale": {
         "de": "elektromonteur-in-gelernt-zurich-brefispersonal-ch",
-        "it": "elektromonteur-in-gelernt-zurich-brefispersonal-ch",
-        "en": "elektromonteur-in-gelernt-zurich-brefispersonal-ch",
-        "fr": "elektromonteur-in-gelernt-zurich-brefispersonal-ch"
+        "it": "installatore-trice-elettrico-a-qualificato-a-brefis-personal-ag-zurich",
+        "en": "trained-electrical-fitter-brefis-personal-ag-zurich",
+        "fr": "monteur-electricien-monteuse-electricienne-qualifie-e-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
       "companyKey": "brefispersonal",
@@ -1402,7 +1457,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:35:09.320Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:35:09.320Z"
+      "firstSeenAt": "2026-12-19T22:35:09.320Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "elektromonteur-in-gelernt-zurich-brefispersonal-ch"
+        ],
+        "en": [
+          "elektromonteur-in-gelernt-zurich-brefispersonal-ch"
+        ],
+        "fr": [
+          "elektromonteur-in-gelernt-zurich-brefispersonal-ch"
+        ]
+      }
     },
     {
       "id": "brefispersonal-4b8e7b3ecceb",
@@ -1494,12 +1560,12 @@
     },
     {
       "id": "brefispersonal-596a2310891b",
-      "slug": "elektromonteur-in-zh-brefispersonal-ch",
+      "slug": "montatore-montatrice-elettrico-a-brefis-personal-ag-zh",
       "slugByLocale": {
         "de": "elektromonteur-in-zh-brefispersonal-ch",
-        "it": "elektromonteur-in-zh-brefispersonal-ch",
-        "en": "elektromonteur-in-zh-brefispersonal-ch",
-        "fr": "elektromonteur-in-zh-brefispersonal-ch"
+        "it": "montatore-montatrice-elettrico-a-brefis-personal-ag-zh",
+        "en": "electrical-installer-brefis-personal-ag-zh",
+        "fr": "monteur-electricien-monteuse-electricienne-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
       "companyKey": "brefispersonal",
@@ -1561,16 +1627,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:35:09.298Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:35:09.298Z"
+      "firstSeenAt": "2026-12-19T22:35:09.298Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "elektromonteur-in-zh-brefispersonal-ch"
+        ],
+        "en": [
+          "elektromonteur-in-zh-brefispersonal-ch"
+        ],
+        "fr": [
+          "elektromonteur-in-zh-brefispersonal-ch"
+        ]
+      }
     },
     {
       "id": "brefispersonal-9d052fa9944e",
-      "slug": "luftungsmonteur-in-gelernt-brefis-personal-ag-zh",
+      "slug": "installatore-installatrice-di-impianti-di-ventilazione-qualificato-a-brefis-personal-ag-zh",
       "slugByLocale": {
         "de": "luftungsmonteur-in-gelernt-zh-brefispersonal-ch",
-        "it": "luftungsmonteur-in-gelernt-brefis-personal-ag-zh",
-        "en": "luftungsmonteur-in-gelernt-brefis-personal-ag-zh",
-        "fr": "luftungsmonteur-in-gelernt-brefis-personal-ag-zh"
+        "it": "installatore-installatrice-di-impianti-di-ventilazione-qualificato-a-brefis-personal-ag-zh",
+        "en": "qualified-ventilation-installer-brefis-personal-ag-zh",
+        "fr": "monteur-en-ventilation-qualifie-monteuse-en-ventilation-qualifiee-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
       "companyKey": "brefispersonal",
@@ -1617,11 +1694,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "luftungsmonteur-in-gelernt-zh-brefispersonal-ch"
+          "luftungsmonteur-in-gelernt-zh-brefispersonal-ch",
+          "luftungsmonteur-in-gelernt-brefis-personal-ag-zh"
+        ],
+        "en": [
+          "luftungsmonteur-in-gelernt-brefis-personal-ag-zh"
+        ],
+        "fr": [
+          "luftungsmonteur-in-gelernt-brefis-personal-ag-zh"
         ]
       },
       "previousSlugs": [
-        "luftungsmonteur-in-gelernt-zh-brefispersonal-ch"
+        "luftungsmonteur-in-gelernt-zh-brefispersonal-ch",
+        "luftungsmonteur-in-gelernt-brefis-personal-ag-zh"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -1644,12 +1729,12 @@
     },
     {
       "id": "brefispersonal-37daee64b30d",
-      "slug": "storenmonteur-in-gelernt-zurich-brefispersonal-ch",
+      "slug": "montatore-montatrice-di-tapparelle-qualificato-a-brefis-personal-ag-zurich",
       "slugByLocale": {
         "de": "storenmonteur-in-gelernt-zurich-brefispersonal-ch",
-        "it": "storenmonteur-in-gelernt-zurich-brefispersonal-ch",
-        "en": "storenmonteur-in-gelernt-zurich-brefispersonal-ch",
-        "fr": "storenmonteur-in-gelernt-zurich-brefispersonal-ch"
+        "it": "montatore-montatrice-di-tapparelle-qualificato-a-brefis-personal-ag-zurich",
+        "en": "qualified-blinds-installer-brefis-personal-ag-zurich",
+        "fr": "monteur-de-stores-qualifie-monteuse-de-stores-qualifiee-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
       "companyKey": "brefispersonal",
@@ -1711,16 +1796,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:35:09.265Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:35:09.265Z"
+      "firstSeenAt": "2026-12-19T22:35:09.265Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "storenmonteur-in-gelernt-zurich-brefispersonal-ch"
+        ],
+        "en": [
+          "storenmonteur-in-gelernt-zurich-brefispersonal-ch"
+        ],
+        "fr": [
+          "storenmonteur-in-gelernt-zurich-brefispersonal-ch"
+        ]
+      }
     },
     {
       "id": "brefispersonal-6d640ce7f572",
-      "slug": "geschaftsfuhrer-in-brefis-personal-ag-zh",
+      "slug": "direttore-direttrice-brefis-personal-ag-zh",
       "slugByLocale": {
         "de": "geschaftsfuhrer-in-zh-brefispersonal-ch",
-        "it": "geschaftsfuhrer-in-brefis-personal-ag-zh",
-        "en": "geschaftsfuhrer-in-brefis-personal-ag-zh",
-        "fr": "geschaftsfuhrer-in-brefis-personal-ag-zh"
+        "it": "direttore-direttrice-brefis-personal-ag-zh",
+        "en": "managing-director-brefis-personal-ag-zh",
+        "fr": "directeur-general-directrice-generale-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
       "companyKey": "brefispersonal",
@@ -1767,11 +1863,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "geschaftsfuhrer-in-zh-brefispersonal-ch"
+          "geschaftsfuhrer-in-zh-brefispersonal-ch",
+          "geschaftsfuhrer-in-brefis-personal-ag-zh"
+        ],
+        "en": [
+          "geschaftsfuhrer-in-brefis-personal-ag-zh"
+        ],
+        "fr": [
+          "geschaftsfuhrer-in-brefis-personal-ag-zh"
         ]
       },
       "previousSlugs": [
-        "geschaftsfuhrer-in-zh-brefispersonal-ch"
+        "geschaftsfuhrer-in-zh-brefispersonal-ch",
+        "geschaftsfuhrer-in-brefis-personal-ag-zh"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -1794,12 +1898,12 @@
     },
     {
       "id": "brefispersonal-cb7f8b29c36a",
-      "slug": "flachdachbauer-in-gelernt-zh-brefispersonal-ch",
+      "slug": "costruttore-costruttrice-di-tetti-piani-qualificato-a-brefis-personal-ag-zh",
       "slugByLocale": {
         "de": "flachdachbauer-in-gelernt-zh-brefispersonal-ch",
-        "it": "flachdachbauer-in-gelernt-zh-brefispersonal-ch",
-        "en": "flachdachbauer-in-gelernt-zh-brefispersonal-ch",
-        "fr": "flachdachbauer-in-gelernt-zh-brefispersonal-ch"
+        "it": "costruttore-costruttrice-di-tetti-piani-qualificato-a-brefis-personal-ag-zh",
+        "en": "qualified-flat-roofer-brefis-personal-ag-zh",
+        "fr": "couvreur-euse-de-toits-plats-qualifie-e-brefis-personal-ag-zh"
       },
       "company": "brefis personal ag",
       "companyKey": "brefispersonal",
@@ -1861,16 +1965,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:35:09.247Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:35:09.247Z"
+      "firstSeenAt": "2026-12-19T22:35:09.247Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "flachdachbauer-in-gelernt-zh-brefispersonal-ch"
+        ],
+        "en": [
+          "flachdachbauer-in-gelernt-zh-brefispersonal-ch"
+        ],
+        "fr": [
+          "flachdachbauer-in-gelernt-zh-brefispersonal-ch"
+        ]
+      }
     },
     {
       "id": "brefispersonal-90d8c4c5fabe",
-      "slug": "flachdachbauer-in-gelernt-zurich-brefispersonal-ch",
+      "slug": "costruttore-costruttrice-di-tetti-piani-qualificato-a-brefis-personal-ag-zurich",
       "slugByLocale": {
         "de": "flachdachbauer-in-gelernt-zurich-brefispersonal-ch",
-        "it": "flachdachbauer-in-gelernt-zurich-brefispersonal-ch",
-        "en": "flachdachbauer-in-gelernt-zurich-brefispersonal-ch",
-        "fr": "flachdachbauer-in-gelernt-zurich-brefispersonal-ch"
+        "it": "costruttore-costruttrice-di-tetti-piani-qualificato-a-brefis-personal-ag-zurich",
+        "en": "qualified-flat-roofer-brefis-personal-ag-zurich",
+        "fr": "couvreur-euse-de-toits-plats-qualifie-e-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
       "companyKey": "brefispersonal",
@@ -1932,7 +2047,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:35:09.237Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T22:35:09.237Z"
+      "firstSeenAt": "2026-12-19T22:35:09.237Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "flachdachbauer-in-gelernt-zurich-brefispersonal-ch"
+        ],
+        "en": [
+          "flachdachbauer-in-gelernt-zurich-brefispersonal-ch"
+        ],
+        "fr": [
+          "flachdachbauer-in-gelernt-zurich-brefispersonal-ch"
+        ]
+      }
     }
   ]
 }

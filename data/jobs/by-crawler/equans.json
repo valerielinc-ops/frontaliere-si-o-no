@@ -3645,7 +3645,7 @@
       "slugByLocale": {
         "it": "custode-equans-switzerland-zurich",
         "en": "caretaker-equans-switzerland-zurich",
-        "de": "hauswart-in-equans-zurich",
+        "de": "hauswart-in-equans-switzerland-zurich",
         "fr": "menageuse-equans-switzerland-zurich"
       },
       "company": "Equans Switzerland",
@@ -3692,8 +3692,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "hauswart-in-equans-zurich",
-        "hauswart-in-equans-switzerland-zurich"
+        "hauswart-in-equans-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3703,7 +3702,7 @@
           "hauswart-in-equans-zurich"
         ],
         "de": [
-          "hauswart-in-equans-switzerland-zurich"
+          "hauswart-in-equans-zurich"
         ],
         "fr": [
           "hauswart-in-equans-zurich"
@@ -5718,7 +5717,7 @@
       "slugByLocale": {
         "it": "giardinieri-equans-switzerland-zuchwil",
         "en": "gardeners-equans-switzerland-zuchwil",
-        "de": "gartner-in-equans-zuchwil",
+        "de": "gartner-in-equans-switzerland-zuchwil",
         "fr": "jardiniers-equans-switzerland-zuchwil"
       },
       "company": "Equans Switzerland",
@@ -5765,15 +5764,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "gartner-in-equans-zuchwil",
-        "gartner-in-equans-switzerland-zuchwil"
+        "gartner-in-equans-zuchwil"
       ],
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-equans-zuchwil"
         ],
         "de": [
-          "gartner-in-equans-switzerland-zuchwil"
+          "gartner-in-equans-zuchwil"
         ]
       },
       "firstSeenAt": "2026-09-11T13:33:08.855Z",
@@ -6057,7 +6055,7 @@
       "slugByLocale": {
         "it": "responsabile-controlling-business-support-senior-financial-business-partner-in-equans-switzerland-basel",
         "en": "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans",
-        "de": "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans",
+        "de": "leiter-in-controlling-business-support-senior-financial-business-partner-in-equans-switzerland-basel",
         "fr": "responsable-du-controle-de-gestion-et-du-support-aux-activites-commerciales-partenaire-financier-senior-equans"
       },
       "company": "Equans Switzerland",
@@ -6104,15 +6102,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans",
-        "leiter-in-controlling-business-support-senior-financial-business-partner-in-equans-switzerland-basel"
+        "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans"
       ],
       "previousSlugsByLocale": {
         "it": [
           "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans"
         ],
         "de": [
-          "leiter-in-controlling-business-support-senior-financial-business-partner-in-equans-switzerland-basel"
+          "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans"
         ],
         "fr": [
           "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans"
@@ -6393,7 +6390,7 @@
       "slugByLocale": {
         "it": "responsabile-di-sito-equans-switzerland-basel-da3db28b75",
         "en": "propertymanager-equans-switzerland-basel",
-        "de": "objektleiter-in-equans-basel",
+        "de": "objektleiter-in-equans-switzerland-basel",
         "fr": "responsable-de-projet-equans-switzerland-basel"
       },
       "company": "Equans Switzerland",
@@ -6442,8 +6439,7 @@
       "previousSlugs": [
         "objektleiter-in-equans-basel",
         "responsabile-di-sito-equans-switzerland-basel",
-        "responsabile-di-sito-equans-switzerland-basel-565b9c75cd",
-        "objektleiter-in-equans-switzerland-basel"
+        "responsabile-di-sito-equans-switzerland-basel-565b9c75cd"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6452,7 +6448,7 @@
           "responsabile-di-sito-equans-switzerland-basel-565b9c75cd"
         ],
         "de": [
-          "objektleiter-in-equans-switzerland-basel"
+          "objektleiter-in-equans-basel"
         ]
       },
       "firstSeenAt": "2026-11-10T21:24:00.886Z",
@@ -10495,7 +10491,7 @@
       "slugByLocale": {
         "it": "custode-equans-switzerland-kriens",
         "en": "caretaker-equans-switzerland-kriens",
-        "de": "hauswart-in-equans-kriens",
+        "de": "hauswart-in-equans-switzerland-kriens",
         "fr": "concierge-equans-switzerland-kriens"
       },
       "company": "Equans Switzerland",
@@ -10549,6 +10545,9 @@
           "hauswart-in-equans-kriens"
         ],
         "fr": [
+          "hauswart-in-equans-kriens"
+        ],
+        "de": [
           "hauswart-in-equans-kriens"
         ]
       },

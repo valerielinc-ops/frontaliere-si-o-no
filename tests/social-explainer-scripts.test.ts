@@ -567,6 +567,20 @@ describe('job: a short, neutral role', () => {
 describe('job script', () => {
   const items = describeAll();
 
+  it('validates the municipal employer in the job-2026-12-19 document scene', () => {
+    const ranked = describeAll((n) => (n === 0 ? {
+      titleByLocale: { it: 'Educatore' },
+      company: 'Comune di Chiasso',
+      addressLocality: 'Chiasso',
+    } : {}));
+    const built = buildJobScript({ items: ranked, day: '2026-12-19' });
+    expect(built.script.scenes[2]).toMatchObject({
+      type: 'document',
+      say: expect.stringContaining('Comune di Chiasso cerca un educatore.'),
+    });
+    expect(validateScriptFacts(built.script, built.factsSheet, { allowedNumbers: built.allowedNumbers }).errors).toEqual([]);
+  });
+
   it('is a deterministic countdown that passes the structure and the fact validators', () => {
     const first = buildJobScript({ items, day: '2026-12-16', viewsSource: 'ga4-yesterday' });
     const again = buildJobScript({ items, day: '2026-12-16', viewsSource: 'ga4-yesterday' });

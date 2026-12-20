@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import enrichmentConfig from '../data/pharmacy-enrichment-sources.json';
 import enrichmentSnapshot from '../data/pharmacy-enrichment.json';
 import { applyPublicFacebookDiscovery, buildPharmacyEnrichmentSnapshot, enrichPharmacyRecords, extractPdfFacts, parseItalianHours, validatePharmacyEnrichmentConfig, validatePharmacyEnrichmentSnapshot } from '../scripts/lib/pharmacy-enrichment.mjs';
@@ -9,6 +10,12 @@ import { buildPharmacyTitle, pharmacyNameForSeo } from '../services/pharmacies/t
 import type { Pharmacy } from '../services/pharmacies/types';
 
 const pharmacy = pharmacyById('it-msal-3907')!;
+const sanGiorgio = pharmacyById('ti-ofct-6946-farmacia-san-giorgio-ponte-capriasca')!;
+const bregnano = pharmacyById('it-msal-21338')!;
+const sanGiorgioSource = enrichmentConfig.sources.find((source) => source.id === 'san-giorgio-pharmasuisse-vostra-farmacia')!;
+const bregnanoSource = enrichmentConfig.sources.find((source) => source.id === 'bregnano-ats-insubria-2026')!;
+const sanGiorgioHtml = readFileSync(new URL('./fixtures/pharmacy-enrichment/vostra-farmacia-san-giorgio.html', import.meta.url), 'utf8');
+const bregnanoPdfText = readFileSync(new URL('./fixtures/pharmacy-enrichment/ats-insubria-bregnano-2026.txt', import.meta.url), 'utf8');
 const checkedAt = '2026-10-05T12:00:00.000Z';
 const municipalityHtml = `
   <html>
@@ -148,6 +155,595 @@ describe('pharmacy enrichment', () => {
       fields: ['phone'],
       sourceUpdatedAt: '2025-07-01T00:00:00.000Z',
     })]);
+  });
+
+  it('publishes San Giorgio phone from the pharmaSuisse source with field provenance and ignores mobile/hours', async () => {
+    expect(sanGiorgioSource).toMatchObject({
+      pharmacyId: sanGiorgio.id,
+      kind: 'html',
+      url: 'https://vostra-farmacia.ch/it/179/pharmacy',
+      sourceType: 'association',
+      fields: ['phone'],
+      status: 'active',
+    });
+
+    const result = await enrichPharmacyRecords([sanGiorgio], localConfig({
+      sources: [sanGiorgioSource],
+    }), {
+      checkedAt,
+      fetchDocument: async () => sanGiorgioHtml,
+    });
+    const record = result.records[sanGiorgio.id];
+
+    expect(result.warnings).toEqual([]);
+    expect(record).toMatchObject({ phone: '+41 91 945 41 01' });
+    expect(record).not.toHaveProperty('openingHours');
+    expect(record.fieldSources?.phone).toMatchObject({
+      url: sanGiorgioSource.url,
+      sourceType: 'association',
+      checkedAt,
+    });
+    expect(record.externalSources).toEqual([expect.objectContaining({
+      url: sanGiorgioSource.url,
+      label: 'pharmaSuisse — Vostra Farmacia',
+      sourceType: 'association',
+      fields: ['phone'],
+      status: 'verified',
+    })]);
+    expect(mergePharmacyEnrichment(sanGiorgio, record).phone).toBe('+41 91 945 41 01');
+  });
+
+  it('selects a labelled primary phone when HTML has multiple tel links and fails closed when labels are ambiguous', async () => {
+    const mobileFirstHtml = sanGiorgioHtml.replace(
+      /(<li><h4>Telefono<\/h4>[\s\S]*?<\/li>\s*)(<li><h4>Mobile<\/h4>[\s\S]*?<\/li>)/,
+      '$2$1',
+    );
+    const sourceConfig = localConfig({ sources: [sanGiorgioSource] });
+    const reordered = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => mobileFirstHtml,
+    });
+    expect(reordered.records[sanGiorgio.id].phone).toBe('+41 91 945 41 01');
+
+    const ambiguous = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <a href="tel:+41919454101">+41 91 945 41 01</a>
+          <a href="tel:+41793257262">+41 79 325 72 62</a>
+        </body></html>`,
+    });
+    expect(ambiguous.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(ambiguous.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
+  it.each([
+    { primaryLabel: 'Telefono', secondaryLabel: 'Cellulare' },
+    { primaryLabel: 'Telefon', secondaryLabel: 'Mobil' },
+    { primaryLabel: 'Téléphone', secondaryLabel: 'Portable' },
+  ])('keeps per-link ownership in one contact item for $primaryLabel/$secondaryLabel in either order', async ({ primaryLabel, secondaryLabel }) => {
+    const sourceConfig = localConfig({ sources: [sanGiorgioSource] });
+    const contactSets = [
+      [
+        { label: primaryLabel, phone: '+41 91 945 41 01' },
+        { label: secondaryLabel, phone: '+41 79 325 72 62' },
+      ],
+      [
+        { label: secondaryLabel, phone: '+41 79 325 72 62' },
+        { label: primaryLabel, phone: '+41 91 945 41 01' },
+      ],
+    ];
+
+    for (const contacts of contactSets) {
+      const contactHtml = `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <ul><li>${contacts.map(({ label, phone }) => (
+            `<h4>${label}</h4><a href="tel:${phone.replace(/\s/g, '')}">${phone}</a>`
+          )).join('')}</li></ul>
+        </body></html>`;
+      const result = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+        checkedAt,
+        fetchDocument: async () => contactHtml,
+      });
+      expect(result.records[sanGiorgio.id].phone).toBe('+41 91 945 41 01');
+    }
+
+    const secondaryOnly = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <ul><li><h4>${secondaryLabel}</h4><a href="tel:+41793257262">+41 79 325 72 62</a></li></ul>
+        </body></html>`,
+    });
+    expect(secondaryOnly.records[sanGiorgio.id]).not.toHaveProperty('phone');
+  });
+
+  it('associates an adjacent table header with its own phone link', async () => {
+    const sourceConfig = localConfig({ sources: [sanGiorgioSource] });
+    const tableCases = [
+      `
+        <table>
+          <thead><tr><th scope="col">Telefono</th><th scope="col">Mobile</th></tr></thead>
+          <tbody><tr>
+            <td><a href="tel:+41919454101">+41 91 945 41 01</a></td>
+            <td><a href="tel:+41793257262">+41 79 325 72 62</a></td>
+          </tr></tbody>
+        </table>`,
+      `
+        <table><tbody>
+          <tr><th scope="row">Téléphone</th><td><a href="tel:+41919454101">+41 91 945 41 01</a></td></tr>
+          <tr><th scope="row">Portable</th><td><a href="tel:+41793257262">+41 79 325 72 62</a></td></tr>
+        </tbody></table>`,
+    ];
+
+    for (const table of tableCases) {
+      const result = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+        checkedAt,
+        fetchDocument: async () => `
+          <html><body><h1>Farmacia San Giorgio</h1>
+            <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>${table}
+          </body></html>`,
+      });
+      expect(result.records[sanGiorgio.id].phone).toBe('+41 91 945 41 01');
+    }
+  });
+
+  it('combines all unspanned column headers across thead rows and fails on conflicting duplicates', async () => {
+    const sourceConfig = localConfig({ sources: [sanGiorgioSource] });
+    const multipleRows = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <table><thead>
+            <tr><th scope="col">Contatti</th><th scope="col">Contatti</th></tr>
+            <tr><th scope="col">Telefono</th><th scope="col">Mobile</th></tr>
+            <tr><th scope="col">Telefon</th><th scope="col">Mobil</th></tr>
+          </thead><tbody><tr>
+            <td><a href="tel:+41919454101">+41 91 945 41 01</a></td>
+            <td><a href="tel:+41793257262">+41 79 325 72 62</a></td>
+          </tr></tbody></table>
+        </body></html>`,
+    });
+    expect(multipleRows.records[sanGiorgio.id].phone).toBe('+41 91 945 41 01');
+
+    const conflictingRows = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <table><thead>
+            <tr><th scope="col">Telefono</th><th scope="col">Mobile</th></tr>
+            <tr><th scope="col">Mobile</th><th scope="col">Telefono</th></tr>
+          </thead><tbody><tr>
+            <td><a href="tel:+41919454101">+41 91 945 41 01</a></td>
+            <td><a href="tel:+41793257262">+41 79 325 72 62</a></td>
+          </tr></tbody></table>
+        </body></html>`,
+    });
+    expect(conflictingRows.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(conflictingRows.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+
+    const duplicateTheadSections = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <table>
+            <thead><tr><th scope="col">Telefono</th></tr></thead>
+            <thead><tr><th scope="col">Mobile</th></tr></thead>
+            <tbody><tr><td><a href="tel:+41919454101">+41 91 945 41 01</a></td></tr></tbody>
+          </table>
+        </body></html>`,
+    });
+    expect(duplicateTheadSections.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(duplicateTheadSections.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+
+    const spanningHeader = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <table><thead>
+            <tr><th scope="col" colspan="2">Telefono</th></tr>
+            <tr><th scope="col">Fisso</th><th scope="col">Mobile</th></tr>
+          </thead><tbody><tr>
+            <td><a href="tel:+41919454101">+41 91 945 41 01</a></td>
+            <td><a href="tel:+41793257262">+41 79 325 72 62</a></td>
+          </tr></tbody></table>
+        </body></html>`,
+    });
+    expect(spanningHeader.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(spanningHeader.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
+  it('requires a matching thead stub before mapping row-header tables by column position', async () => {
+    const sourceConfig = localConfig({ sources: [sanGiorgioSource] });
+    const withoutStub = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <table><thead><tr>
+            <th scope="col">Telefono</th><th scope="col">Mobile</th>
+          </tr></thead><tbody><tr>
+            <th scope="row">Farmacia San Giorgio</th>
+            <td><a href="tel:+41919454101">+41 91 945 41 01</a></td>
+            <td><a href="tel:+41793257262">+41 79 325 72 62</a></td>
+          </tr></tbody></table>
+        </body></html>`,
+    });
+    expect(withoutStub.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(withoutStub.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+
+    const withStub = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <table><thead><tr>
+            <th scope="col">Farmacia</th><th scope="col">Telefono</th><th scope="col">Mobile</th>
+          </tr></thead><tbody><tr>
+            <th scope="row">Farmacia San Giorgio</th>
+            <td><a href="tel:+41919454101">+41 91 945 41 01</a></td>
+            <td><a href="tel:+41793257262">+41 79 325 72 62</a></td>
+          </tr></tbody></table>
+        </body></html>`,
+    });
+    expect(withStub.records[sanGiorgio.id].phone).toBe('+41 91 945 41 01');
+  });
+
+  it.each([
+    { primaryLabel: 'Telefono', secondaryLabel: 'Cellulare' },
+    { primaryLabel: 'Telefon', secondaryLabel: 'Mobil' },
+    { primaryLabel: 'Téléphone', secondaryLabel: 'Portable' },
+  ])('resolves unique external aria-labelledby terms for $primaryLabel/$secondaryLabel', async ({ primaryLabel, secondaryLabel }) => {
+    const result = await enrichPharmacyRecords([sanGiorgio], localConfig({ sources: [sanGiorgioSource] }), {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <span id="primary-phone-label">${primaryLabel}</span>
+          <span id="secondary-phone-label">${secondaryLabel}</span>
+          <ul>
+            <li><a aria-labelledby="secondary-phone-label" href="tel:+41793257262">+41 79 325 72 62</a></li>
+            <li><a aria-labelledby="primary-phone-label" href="tel:+41919454101">+41 91 945 41 01</a></li>
+          </ul>
+        </body></html>`,
+    });
+    expect(result.records[sanGiorgio.id].phone).toBe('+41 91 945 41 01');
+  });
+
+  it('lets a valid current-link IDREF resolve ownership after an earlier tel link without reusing its label', async () => {
+    const sourceConfig = localConfig({ sources: [sanGiorgioSource] });
+    const contactSets = [
+      [
+        { labelId: 'primary-phone-label', phone: '+41 91 945 41 01' },
+        { labelId: 'secondary-phone-label', phone: '+41 79 325 72 62' },
+      ],
+      [
+        { labelId: 'secondary-phone-label', phone: '+41 79 325 72 62' },
+        { labelId: 'primary-phone-label', phone: '+41 91 945 41 01' },
+      ],
+    ];
+
+    for (const contacts of contactSets) {
+      const result = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+        checkedAt,
+        fetchDocument: async () => `
+          <html><body><h1>Farmacia San Giorgio</h1>
+            <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+            <span id="primary-phone-label">Telefono</span>
+            <span id="secondary-phone-label">Mobile</span>
+            <ul><li>${contacts.map(({ labelId, phone }) => (
+              `<a aria-labelledby="${labelId}" href="tel:${phone.replace(/\s/g, '')}">${phone}</a>`
+            )).join('')}</li></ul>
+          </body></html>`,
+      });
+      expect(result.records[sanGiorgio.id].phone).toBe('+41 91 945 41 01');
+    }
+
+    const conflictingLabels = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <ul><li><h4>Telefono</h4>
+            <a aria-label="Mobile" href="tel:+41793257262">+41 79 325 72 62</a>
+          </li></ul>
+        </body></html>`,
+    });
+    expect(conflictingLabels.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(conflictingLabels.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
+  it('fails closed for unresolved, duplicate, or conflicting external aria-labelledby ids', async () => {
+    const sourceConfig = localConfig({ sources: [sanGiorgioSource] });
+    const labeledHtml = [
+      '<a aria-labelledby="missing-label" href="tel:+41919454101">+41 91 945 41 01</a>',
+      '<span id="duplicate-label">Telefono</span><span id="duplicate-label">Mobile</span><a aria-labelledby="duplicate-label" href="tel:+41919454101">+41 91 945 41 01</a>',
+      '<span id="primary-label">Telefono</span><span id="mobile-label">Mobile</span><a aria-labelledby="primary-label mobile-label" href="tel:+41919454101">+41 91 945 41 01</a>',
+    ];
+
+    for (const labels of labeledHtml) {
+      const result = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+        checkedAt,
+        fetchDocument: async () => `
+          <html><body><h1>Farmacia San Giorgio</h1>
+            <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>${labels}
+          </body></html>`,
+      });
+      expect(result.records[sanGiorgio.id]).not.toHaveProperty('phone');
+      expect(result.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+    }
+  });
+
+  it.each([
+    { primaryLabel: 'Telefono', secondaryLabel: 'Cellulare' },
+    { primaryLabel: 'Telefon', secondaryLabel: 'Mobil' },
+    { primaryLabel: 'Téléphone', secondaryLabel: 'Portable' },
+  ])('associates definition-list terms with their own numbers for $primaryLabel/$secondaryLabel', async ({ primaryLabel, secondaryLabel }) => {
+    const sourceConfig = localConfig({ sources: [sanGiorgioSource] });
+    const contactSets = [
+      [
+        { label: primaryLabel, phone: '+41 91 945 41 01' },
+        { label: secondaryLabel, phone: '+41 79 325 72 62' },
+      ],
+      [
+        { label: secondaryLabel, phone: '+41 79 325 72 62' },
+        { label: primaryLabel, phone: '+41 91 945 41 01' },
+      ],
+    ];
+
+    for (const contacts of contactSets) {
+      const result = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+        checkedAt,
+        fetchDocument: async () => `
+          <html><body><h1>Farmacia San Giorgio</h1>
+            <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+            <dl>${contacts.map(({ label, phone }) => (
+              `<dt>${label}</dt><dd><a href="tel:${phone.replace(/\s/g, '')}">${phone}</a></dd>`
+            )).join('')}</dl>
+          </body></html>`,
+      });
+      expect(result.records[sanGiorgio.id].phone).toBe('+41 91 945 41 01');
+    }
+
+    const secondaryOnly = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <dl><dt>${secondaryLabel}</dt><dd><a href="tel:+41793257262">+41 79 325 72 62</a></dd></dl>
+        </body></html>`,
+    });
+    expect(secondaryOnly.records[sanGiorgio.id]).not.toHaveProperty('phone');
+  });
+
+  it.each([
+    ['Mobile', 'Telefono'],
+    ['Telefono', 'Mobile'],
+  ])('fails closed when definition terms conflict: %s / %s', async (...terms) => {
+    const result = await enrichPharmacyRecords([sanGiorgio], localConfig({ sources: [sanGiorgioSource] }), {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <dl>${terms.map((term) => `<dt>${term}</dt>`).join('')}
+            <dd><a href="tel:+41793257262">+41 79 325 72 62</a></dd>
+          </dl>
+        </body></html>`,
+    });
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
+  it.each([
+    ['Mobile', 'Telefono'],
+    ['Telefono', 'Mobile'],
+  ])('fails closed when separate labels conflict before one phone link: %s / %s', async (...labels) => {
+    const result = await enrichPharmacyRecords([sanGiorgio], localConfig({ sources: [sanGiorgioSource] }), {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <ul><li>${labels.map((label) => `<h4>${label}</h4>`).join('')}
+            <a href="tel:+41793257262">+41 79 325 72 62</a>
+          </li></ul>
+        </body></html>`,
+    });
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
+  it('does not reuse a phone label after a discarded tel link in the same contact item', async () => {
+    const pharmacyWithExistingPhone = { ...sanGiorgio, phone: '+41 91 945 41 01' };
+    const result = await enrichPharmacyRecords([pharmacyWithExistingPhone], localConfig({ sources: [sanGiorgioSource] }), {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <ul><li><h4>Telefono</h4>
+            <a href="tel:123">int. 123</a>
+            <a href="tel:+41919454101">+41 91 945 41 01</a>
+          </li></ul>
+        </body></html>`,
+    });
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
+  it('does not treat a label inside a discarded tel link as owned by the next link', async () => {
+    const pharmacyWithExistingPhone = { ...sanGiorgio, phone: '+41 91 945 41 01' };
+    const result = await enrichPharmacyRecords([pharmacyWithExistingPhone], localConfig({ sources: [sanGiorgioSource] }), {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <ul><li>
+            <a href="tel:123"><span>Telefono</span>int. 123</a>
+            <a href="tel:+41919454101">+41 91 945 41 01</a>
+          </li></ul>
+        </body></html>`,
+    });
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
+  it('allows a separate sibling label after a discarded tel link to own the next link', async () => {
+    const result = await enrichPharmacyRecords([sanGiorgio], localConfig({ sources: [sanGiorgioSource] }), {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <ul><li>
+            <a href="tel:123">int. 123</a>
+            <span>Telefono</span>
+            <a href="tel:+41919454101">+41 91 945 41 01</a>
+          </li></ul>
+        </body></html>`,
+    });
+    expect(result.records[sanGiorgio.id].phone).toBe('+41 91 945 41 01');
+  });
+
+  it('keeps an unknown table context from erasing a prior-link ownership reset', async () => {
+    const pharmacyWithExistingPhone = { ...sanGiorgio, phone: '+41 91 945 41 01' };
+    const result = await enrichPharmacyRecords([pharmacyWithExistingPhone], localConfig({ sources: [sanGiorgioSource] }), {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <table><tbody><tr><td><strong>Telefono</strong>
+            <a href="tel:123">int. 123</a>
+            <a href="tel:+41919454101">+41 91 945 41 01</a>
+          </td></tr></tbody></table>
+        </body></html>`,
+    });
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
+  it('recognizes terms inside a grouped definition-list wrapper', async () => {
+    const result = await enrichPharmacyRecords([sanGiorgio], localConfig({ sources: [sanGiorgioSource] }), {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <dl><div><dt>Mobile</dt>
+            <dd><a href="tel:+41793257262">+41 79 325 72 62</a></dd>
+          </div></dl>
+        </body></html>`,
+    });
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
+  it('lets a per-link table label refine a general phone column and rejects conflicting labels', async () => {
+    const sourceConfig = localConfig({ sources: [sanGiorgioSource] });
+    const mobileUnderPhoneHeader = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <table><thead><tr><th scope="col">Telefono</th></tr></thead>
+            <tbody><tr><td><strong>Mobile</strong>
+              <a href="tel:+41793257262">+41 79 325 72 62</a>
+            </td></tr></tbody>
+          </table>
+        </body></html>`,
+    });
+    expect(mobileUnderPhoneHeader.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(mobileUnderPhoneHeader.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+
+    const conflictingLabel = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <table><thead><tr><th scope="col">Telefono</th></tr></thead>
+            <tbody><tr><td><strong>Telefono / Mobile</strong>
+              <a href="tel:+41919454101">+41 91 945 41 01</a>
+            </td></tr></tbody>
+          </table>
+        </body></html>`,
+    });
+    expect(conflictingLabel.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(conflictingLabel.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+
+    const conflictingRowHeader = await enrichPharmacyRecords([sanGiorgio], sourceConfig, {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <table><tbody><tr>
+            <th scope="row">Mobile</th>
+            <td><strong>Telefono</strong>
+              <a href="tel:+41919454101">+41 91 945 41 01</a>
+            </td>
+          </tr></tbody></table>
+        </body></html>`,
+    });
+    expect(conflictingRowHeader.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(conflictingRowHeader.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
+  it('fails closed when one contact label combines phone and mobile markers for multiple numbers', async () => {
+    const result = await enrichPharmacyRecords([sanGiorgio], localConfig({ sources: [sanGiorgioSource] }), {
+      checkedAt,
+      fetchDocument: async () => `
+        <html><body><h1>Farmacia San Giorgio</h1>
+          <p>Via alle Scuole 28, 6946 Ponte Capriasca</p>
+          <ul><li><h4>Telefono / Mobile</h4>
+            <a href="tel:+41919454101">+41 91 945 41 01</a>
+            <a href="tel:+41793257262">+41 79 325 72 62</a>
+          </li></ul>
+        </body></html>`,
+    });
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('phone');
+    expect(result.records[sanGiorgio.id]).not.toHaveProperty('fieldSources');
+  });
+
+  it('publishes only the identity-matched Bregnano phone from the ATS Insubria PDF', async () => {
+    expect(bregnanoSource).toMatchObject({
+      pharmacyId: bregnano.id,
+      kind: 'pdf',
+      url: 'https://www.ats-insubria.it/amministrazione-trasparente-cat?catid=1048&id=3760%3Aelenco-farmacie&task=download.send',
+      sourceType: 'official',
+      fields: ['phone'],
+      status: 'active',
+    });
+
+    const result = await enrichPharmacyRecords([bregnano], localConfig({
+      sources: [bregnanoSource],
+    }), {
+      checkedAt,
+      fetchPdfText: async () => bregnanoPdfText,
+    });
+    const record = result.records[bregnano.id];
+
+    expect(result.warnings).toEqual([]);
+    expect(record).toMatchObject({ phone: '0314978928' });
+    expect(record).not.toHaveProperty('openingHours');
+    expect(record.fieldSources?.phone).toMatchObject({
+      url: bregnanoSource.url,
+      sourceType: 'official',
+      checkedAt,
+    });
+    expect(record.externalSources).toEqual([expect.objectContaining({
+      url: bregnanoSource.url,
+      label: 'ATS Insubria — Elenco farmacie (04.09.2026)',
+      sourceType: 'official',
+      fields: ['phone'],
+      status: 'verified',
+    })]);
+    expect(mergePharmacyEnrichment(bregnano, record).phone).toBe('0314978928');
+    expect(extractPdfFacts(bregnanoPdfText, {
+      ...bregnano,
+      address: 'Viale Kennedy, 99/M',
+    }, bregnanoSource)).toMatchObject({ matched: false, facts: {} });
   });
 
   it('rejects an official PDF row that lacks the pharmacy identity anchors', async () => {

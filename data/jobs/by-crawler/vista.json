@@ -181,7 +181,7 @@
       "slugByLocale": {
         "it": "ortotista-20-30-vista-augenpraxen-kliniken-binningen",
         "en": "orthoptist-40-50-vista-augenpraxen-kliniken-binningen",
-        "de": "orthoptist-in-20-30-vista-binningen",
+        "de": "orthoptist-in-20-30-vista-augenpraxen-kliniken-binningen",
         "fr": "orthoptiste-40-50-vista-augenpraxen-kliniken-binningen"
       },
       "company": "Vista Augenpraxen & Kliniken",
@@ -278,7 +278,8 @@
         ],
         "de": [
           "orthoptist-in-40-50-vista-binningen",
-          "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen"
+          "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
+          "orthoptist-in-20-30-vista-binningen"
         ],
         "fr": [
           "orthoptist-in-40-50-vista-binningen"
@@ -308,7 +309,7 @@
       "slugByLocale": {
         "it": "ortottista-60-vista-augenpraxen-kliniken-basel",
         "en": "orthoptist-60-vista-augenpraxen-kliniken-basel",
-        "de": "orthoptist-in-60-vista-basel",
+        "de": "orthoptist-in-60-vista-augenpraxen-kliniken-basel",
         "fr": "orthoptiste-60-vista-augenpraxen-kliniken-basel"
       },
       "company": "Vista Augenpraxen & Kliniken",
@@ -358,8 +359,7 @@
       "pensumMin": 60,
       "pensumMax": 60,
       "previousSlugs": [
-        "orthoptist-in-60-vista-basel",
-        "orthoptist-in-60-vista-augenpraxen-kliniken-basel"
+        "orthoptist-in-60-vista-basel"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -369,7 +369,7 @@
           "orthoptist-in-60-vista-basel"
         ],
         "de": [
-          "orthoptist-in-60-vista-augenpraxen-kliniken-basel"
+          "orthoptist-in-60-vista-basel"
         ],
         "fr": [
           "orthoptist-in-60-vista-basel"

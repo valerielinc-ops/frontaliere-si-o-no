@@ -630,4 +630,32 @@ describe('employer evidence with no publishable listing rows', () => {
       abortKind: 'source-extraction-failed', fetchReceipt: expect.objectContaining(receipt),
     });
   });
+
+  it('keeps the slice untouched when a listing path is robots-disallowed', async () => {
+    const receipt = {
+      specKey: COMPANY_KEY,
+      phase: 'listing',
+      pages: 0,
+      httpStatuses: [],
+      fetchOutcome: 'robots_disallowed',
+      fetchDetail: 'configured path disallowed by robots; no request made',
+    };
+    await runPipeline({
+      fetchJobs: async () => {
+        throw Object.assign(new Error(receipt.fetchDetail), {
+          fetchOutcome: 'robots_disallowed',
+          specFetchReceipt: receipt,
+        });
+      },
+    });
+    expect(mocks.writeJobsCrawlerSliceVerified).not.toHaveBeenCalled();
+    expect(mocks.archiveRemovedJobsToSlice).not.toHaveBeenCalled();
+    expect(mocks.registerCrawlerSummaryGuard.mock.calls[0][2]).toMatchObject({
+      abortKind: 'robots-disallowed',
+      lastFetchOutcome: 'robots_disallowed',
+      discovered: 0,
+      parsed: 0,
+      fetchReceipt: expect.objectContaining(receipt),
+    });
+  });
 });

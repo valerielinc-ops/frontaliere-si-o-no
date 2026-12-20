@@ -18,6 +18,7 @@ import { canShowGamificationPopups } from '@/services/gamificationVisibility';
 import { userProfileStorageKey } from '@/services/userProfileStorage';
 import { DEFAULT_INPUTS } from '@/constants';
 import type { SimulationInputs } from '@/types';
+import CalculatorAboveFold from '@/components/tabs/CalculatorAboveFold';
 const GamificationWidget = lazyRetry(() => import('@/components/community/GamificationWidget'));
 // Newsletter/community popups are NON-CRITICAL overlays. Use React.lazy (NOT
 // lazyRetry) + SilentErrorBoundary (see SafeLazy below) so a chunk-load failure
@@ -3229,6 +3230,17 @@ const App: React.FC = () => {
  </div>
  ) : activeTab === 'calculator' ? (
  <>
+ {/* Keep the first-screen copy outside the calculator body chunk so its paint
+     does not wait for the calculator controls to load. */}
+ <CalculatorAboveFold />
+ <div className={
+  calcolatoreSubTab === 'calculator'
+   && seoLanding !== 'new-frontier-over20km'
+   && seoLanding !== 'seasonal-vs-annual-naspi'
+   ? 'mt-8'
+   : ''
+ }>
+ <Suspense fallback={staticSnapshotOwnsBody ? null : <LazyFallback />}>
  <CalcolatoreTabContent />
  {calcolatoreSubTab === 'calculator' && !seoLanding && (
  <>
@@ -3243,6 +3255,8 @@ const App: React.FC = () => {
  </SafeLazy>
  </>
  )}
+ </Suspense>
+ </div>
  </>
  ) : activeTab === 'confronti' ? (
  <ConfrontiTabContent />
