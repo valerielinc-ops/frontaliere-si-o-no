@@ -605,7 +605,7 @@ describe('closingRefFor sulle issue di un monitor', () => {
       ...issue,
       title: 'Generic fixture title',
       labels: [{ name: `${CORPUS_RUNNER_LABEL}-shadow` }],
-    })?.keyword).toBe('Addresses');
+    })?.keyword).toBe('Closes');
   });
 
   it('emette Addresses per portal-stop e lega il closer alla recovery key esatta', async () => {
