@@ -57,7 +57,8 @@ import {
   EMPLOYER_SCOPED_LOGO_SOURCE_KEYS,
 } from './lib/company-logo-key.mjs';
 import { join, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -251,6 +252,6 @@ function main() {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (isInvokedDirectly(import.meta.url)) {
   main();
 }
