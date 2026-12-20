@@ -149,8 +149,9 @@ jobs:
             exit "$run_code"
           fi
       - name: Record canonical L1 evidence
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_ENABLED: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.issue == true }}
           REPORT_DIR: ${{ runner.temp }}/loop-fleet-l1
         run: node scripts/ci/record-loop-fleet-evidence.mjs --loop L1 --report-dir "$REPORT_DIR" --registry data/loop-fleet/loop-registry.json

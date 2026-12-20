@@ -6,6 +6,7 @@ import {
   COHORT_UNREACHABLE_MARKER,
   FIXER_ROUTING_LABELS,
   KEEP_OPEN_LABEL,
+  LOOP_ISSUE_BINDINGS,
   LOOP_OK_STREAK,
   LOOP_STATE_AWAITING_SAMPLE,
   LOOP_STATE_CHANGE_MARKER,
@@ -360,6 +361,38 @@ describe('reportLoopIssue', () => {
 });
 
 describe('resolveLoopIssue', () => {
+  it('records an unmeasurable canonical outcome and resets its streak without throwing', async () => {
+    const github = fakeGithub();
+    const issue = github.add(LOOP_ISSUE_BINDINGS.L4.loopTitles[0], upsertLoopStateBlock('', {
+      loopId: 'L4',
+      ok: true,
+      okStreak: 2,
+      resolutionGateVersion: 1,
+    }));
+    github.deps.env = { GITHUB_RUN_ID: 'run-123', GITHUB_SHA: 'abc123' };
+
+    const outcome = await resolveLoopIssue({
+      loopId: 'L4',
+      loopTitles: LOOP_ISSUE_BINDINGS.L4.loopTitles,
+      eventName: 'schedule',
+      canonicalHealth: {
+        recordType: 'health',
+        loopId: 'L4',
+        ok: false,
+        execution: { runId: 'run-123', sha: 'abc123' },
+        outcome: { status: 'partial' },
+      },
+    }, github.deps);
+
+    expect(outcome).toMatchObject({
+      persisted: true,
+      reset: [issue.number],
+      skipped: 'canonical-measured-outcome-not-validated',
+    });
+    expect(parseLoopState(issue.body)).toMatchObject({ okStreak: 0, resolutionGateVersion: 1 });
+    expect(issue.state).toBe('OPEN');
+  });
+
   it('does not close below the streak and never comments', async () => {
     const github = fakeGithub();
     await report(github, 'invalid jobs 799');
@@ -407,6 +440,64 @@ describe('resolveLoopIssue', () => {
     }
     expect(issue.state).toBe('OPEN');
     expect(issue.bodyEdits).toBe(0);
+    expect(parseLoopState(issue.body)?.okStreak).toBe(0);
+  });
+
+  it('resets rather than advances the native L7 streak for an operationally healthy idle run', async () => {
+    const github = fakeGithub();
+    const l7Title = 'L7 Experiment Allocator: outcome or guardrail ledger is not trustworthy';
+    const l7Workflow = 'Loop L7 Experiment Allocator';
+    await reportLoopIssue({
+      title: l7Title,
+      description: 'L7 evidence is not measured.',
+      labels: ['monitoring', 'loop-l7'],
+      workflow: l7Workflow,
+      loopId: 'L7',
+      reason: 'outcome ledger is partial',
+      loopTitles: [l7Title],
+      eventName: 'schedule',
+    }, github.deps);
+    const [issue] = github.open();
+    const measuredHealth = {
+      recordType: 'health',
+      loopId: 'L7',
+      ok: true,
+      evidenceComplete: true,
+      policyCompliant: true,
+      outcomePolicyCompliant: true,
+      lifecycleCompliant: true,
+      outcome: { status: 'observed', independent: true, missingFields: [] },
+      outcomeProvenance: { ok: true, measuredClaim: true },
+    };
+    for (let run = 0; run < LOOP_OK_STREAK - 1; run += 1) {
+      await resolveLoopIssue({
+        loopId: 'L7', loopTitles: [l7Title], workflow: l7Workflow,
+        canonicalHealth: measuredHealth, eventName: 'schedule',
+      }, github.deps);
+    }
+    expect(parseLoopState(issue.body)?.okStreak).toBe(LOOP_OK_STREAK - 1);
+
+    const idleHealth = {
+      ...measuredHealth,
+      ok: false,
+      operationallyHealthy: true,
+      operationalState: 'idle',
+      outcome: {
+        status: 'partial',
+        independent: false,
+        numerator: null,
+        denominator: null,
+        missingFields: ['numerator', 'denominator'],
+      },
+      outcomeProvenance: { ok: true, measuredClaim: false },
+    };
+    const idle = await resolveLoopIssue({
+      loopId: 'L7', loopTitles: [l7Title], workflow: l7Workflow,
+      canonicalHealth: idleHealth, eventName: 'schedule',
+    }, github.deps);
+
+    expect(idle).toMatchObject({ skipped: 'canonical-measured-outcome-not-validated', reset: [issue.number] });
+    expect(issue.state).toBe('OPEN');
     expect(parseLoopState(issue.body)?.okStreak).toBe(0);
   });
 

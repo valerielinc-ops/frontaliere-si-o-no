@@ -856,7 +856,7 @@ export function buildCandidateAutomationEmail(kind, vars) {
   }
   if (payLaterCopy && postingGone && vars.orderId) {
     const pageUrl = buildOrderPageUrl(vars, vars.orderId, locale);
-    const cta = payLaterCopy.chargeFailed.cta;
+    const cta = fill(payLaterCopy.chargeFailed.cta, values);
     html.push(brandButton(pageUrl, cta));
     text.push(`${cta}: ${pageUrl}`);
   }
@@ -871,7 +871,7 @@ export function buildCandidateAutomationEmail(kind, vars) {
       locale,
       preheader,
       badge: copy.badge,
-      heroTitle: section.hero,
+      heroTitle: fill(section.hero, values),
       heroSubtitle: `${values.job} — ${values.company}`,
       bodyHtml: html.join(''),
       footerLines: [`Ordine / Order: ${vars.orderId}`],

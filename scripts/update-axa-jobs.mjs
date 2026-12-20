@@ -60,6 +60,9 @@ import {
   AXA_CAREERS_CRAWL_DELAY_MS,
 } from './lib/axa-job-parser.mjs';
 import { exitCrawlerOnError, fetchHtml } from './lib/crawler-template.mjs';
+import { assertSourceRelayReady } from './lib/source-relay-fetch.mjs';
+import { withResidentialStore } from './lib/residential-store-gate.mjs';
+import { fetchAxaJibeListingJson } from './lib/axa-jibe-transport.mjs';
 import { inferAnyCanton, rescueSwissCityFromText } from './lib/target-swiss-locations.mjs';
 import { jobUrlHost } from './lib/job-url-host.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
@@ -131,13 +134,14 @@ function isTrustedDomain(url = '') {
   return host === COMPANY_HOST || host === COMPANY_DOMAIN || host.endsWith(`.${COMPANY_DOMAIN}`);
 }
 
-async function fetchText(url, retries = 2) {
+async function fetchDetailText(url, retries = 2) {
   // Delegates to the shared resilient fetchHtml (retry/backoff + clean-IP proxy
   // fallback + 200-challenge rescue). The `retries` param is retained for the
   // call-site signature; backoff is now handled inside fetchHtml.
   void retries;
   return fetchHtml(url, {
     timeoutMs: TIMEOUT_MS,
+    fetchImpl: withResidentialStore(globalThis.fetch),
     headers: {
       'User-Agent':
         'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
@@ -156,7 +160,7 @@ async function fetchAllListings() {
   const rows = await fetchAxaJibeListings({
     fetchJson: async (url) => {
       console.log(`\n📋 Fetching listing: ${url}`);
-      return JSON.parse(await fetchText(url));
+      return fetchAxaJibeListingJson(url, { timeoutMs: TIMEOUT_MS });
     },
     pageSize: LISTING_PAGE_SIZE,
     maxPages: LISTING_MAX_PAGES,
@@ -182,7 +186,7 @@ async function enrichWithDetails(listings) {
     const item = toFetch[index];
     let detail = null;
     try {
-      detail = parseAxaJibeDetailPage(await fetchText(item.detailUrl));
+      detail = parseAxaJibeDetailPage(await fetchDetailText(item.detailUrl));
     } catch (err) {
       console.log(`  ⚠️ Detail fetch failed for ${item.title}: ${err.message}`);
     }
@@ -458,6 +462,7 @@ async function main() {
   console.log('═══════════════════════════════════════════════');
   console.log(`  Careers page: ${CAREERS_URL}\n`);
 
+  assertSourceRelayReady();
   const listings = await fetchAllListings();
   if (listings.length === 0) {
     console.log('⚠️ No Swiss listings found on careers.axa.com — skipping.');
@@ -521,6 +526,16 @@ async function main() {
     unchangedJobs: (diff.unchangedJobs || []).slice(0, 30),
   });
   await assembleJobsDataset();
+}
+
+/**
+ * Network-only half of the AXA crawler for the residential page-store.
+ * It repeats the same public listing and detail requests as main(), without
+ * writing job data; the VM replays these responses before attempting egress.
+ */
+export async function crawlAxaForResidentialStore() {
+  const listings = await fetchAllListings();
+  return enrichWithDetails(listings);
 }
 
 // Only run main() when invoked as a script, not when imported by tests.

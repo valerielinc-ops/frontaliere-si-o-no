@@ -3271,19 +3271,19 @@
       },
       "queries": [
         {
-          "query": "apprendistato ticino 2026",
-          "clicks": 0,
-          "impressions": 16
-        },
-        {
           "query": "apprendistato ticino posti liberi",
           "clicks": 0,
-          "impressions": 16
+          "impressions": 20
         },
         {
           "query": "apprendistato ticino",
           "clicks": 1,
-          "impressions": 15
+          "impressions": 17
+        },
+        {
+          "query": "apprendistato ticino 2026",
+          "clicks": 0,
+          "impressions": 17
         },
         {
           "query": "offerte lavoro parrucchiere turgovia",
@@ -3291,19 +3291,19 @@
           "impressions": 11
         },
         {
+          "query": "apprendistati ticino",
+          "clicks": 1,
+          "impressions": 5
+        },
+        {
           "query": "apprendistato in ticino per italiani",
           "clicks": 1,
           "impressions": 5
         },
         {
-          "query": "apprendistati ticino",
-          "clicks": 1,
-          "impressions": 4
-        },
-        {
           "query": "apprendistato ticino",
           "clicks": 0,
-          "impressions": 4
+          "impressions": 5
         },
         {
           "query": "posti di apprendistato kv",
@@ -3371,9 +3371,9 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 123,
+      "totalImpressions": 134,
       "totalClicks": 3,
-      "topQuery": "apprendistato ticino 2026",
+      "topQuery": "apprendistato ticino posti liberi",
       "title": "Apprendistato",
       "titleByLocale": {
         "it": "",
@@ -61342,10 +61342,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "pharmaceutical-assistant-pharmaceutical-assistant-m-f-d-galenica-ag-galenica-spiez",
+        "de": "galenica-galenica-ag-pharma-assistent-pharma-assistentin-w-m-d-spiez",
+        "it": "assistente-farmaceutico-assistente-farmaceutico-m-f-d-galenica-ag-galenica-spiez",
         "en": "pharmaceutical-assistant-pharmaceutical-assistant-m-f-d-galenica-ag-galenica-spiez",
-        "de": "pharmaceutical-assistant-pharmaceutical-assistant-m-f-d-galenica-ag-galenica-spiez",
-        "fr": "pharmaceutical-assistant-pharmaceutical-assistant-m-f-d-galenica-ag-galenica-spiez"
+        "fr": "assistant-pharmaceutique-assistant-pharmaceutique-h-f-d-galenica-ag-galenica-spiez"
       },
       "localePaths": {
         "it": "/cerca-lavoro-berna/pharmaceutical-assistant-pharmaceutical-assistant-m-f-d-galenica-ag-galenica-spiez",
@@ -61359,6 +61359,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -93966,10 +93967,10 @@
         "fr": "vendeur-vendeuse-m-w-d-60-lidl-svizzera-etoy"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-friburgo/vendeur-vendeuse-m-w-d-60-lidl-svizzera-etoy",
-        "en": "/en/find-jobs-fribourg/vendeur-vendeuse-m-w-d-60-lidl-svizzera-etoy",
+        "it": "/cerca-lavoro-vaud/vendeur-vendeuse-m-w-d-60-lidl-svizzera-etoy",
+        "en": "/en/find-jobs-vaud/vendeur-vendeuse-m-w-d-60-lidl-svizzera-etoy",
         "de": "/de/jobs-im-waadt/vendeur-vendeuse-m-w-d-60-lidl-svizzera-etoy",
-        "fr": "/fr/trouver-emploi-fribourg/vendeur-vendeuse-m-w-d-60-lidl-svizzera-etoy"
+        "fr": "/fr/trouver-emploi-vaud/vendeur-vendeuse-m-w-d-60-lidl-svizzera-etoy"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

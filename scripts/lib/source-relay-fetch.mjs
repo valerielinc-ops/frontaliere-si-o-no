@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 
 import { readBoundedResponseBytes } from './bounded-response-body.mjs';
+import { SOURCE_RELAY_URL } from '../../functions/src/sourceRelayConfig.js';
 
 export const SOURCE_RELAY_OIDC_AUDIENCE = 'frontaliere-jobs-source-relay';
+export const SOURCE_RELAY_GCP_AUDIENCE = SOURCE_RELAY_URL;
 export const SOURCE_RELAY_TIMEOUT_MS = 20_000;
 export const SOURCE_RELAY_MAX_ATTEMPTS = 3;
 export const SOURCE_RELAY_RETRY_DELAY_MS = 1_200;
@@ -28,6 +30,8 @@ function isGithubOidcRequestHost(hostname) {
 export const SOURCE_RELAY_REQUIRED_ENV = 'JOBS_SOURCE_RELAY_REQUIRED';
 /** Google ID token minted by google-github-actions/auth for the private Cloud Run invoker gate. */
 export const SOURCE_RELAY_ID_TOKEN_ENV = 'JOBS_SOURCE_RELAY_ID_TOKEN';
+/** GCP runner auth mode; its token is minted lazily and never put in process.env. */
+export const SOURCE_RELAY_GCP_AUTH_ENV = 'JOBS_SOURCE_RELAY_GCP_AUTH';
 
 function positiveNumber(value, fallback) {
   const parsed = Number(value);
@@ -142,49 +146,101 @@ function relayErrorCode(text) {
 }
 
 /**
- * Two independent credentials travel on every relay call. Cloud Run checks the
- * Google ID token in X-Serverless-Authorization (IAM `run.invoker`, first gate)
- * and, when that header is present, forwards the Authorization header untouched
- * to the handler, which verifies the GitHub OIDC token (second factor).
+ * GitHub Actions keeps its existing pair of credentials: Cloud Run checks the
+ * Google ID token in X-Serverless-Authorization, then the handler verifies the
+ * GitHub OIDC token in Authorization. The GCP runner uses its single
+ * audience-bound identity token for both headers; the handler applies the
+ * narrower service-account and AXA target policy.
  */
-function relayRequestHeaders(githubToken, env, { json = false } = {}) {
+function relayRequestHeaders(token, env, { json = false } = {}) {
+  const gcpAuth = envValue(env, SOURCE_RELAY_GCP_AUTH_ENV) === '1';
   const headers = {
-    Authorization: `Bearer ${githubToken}`,
     Accept: 'text/html, application/json',
     ...(json ? { 'Content-Type': 'application/json' } : {}),
   };
+  if (gcpAuth) {
+    headers.Authorization = `Bearer ${token}`;
+    headers['X-Serverless-Authorization'] = `Bearer ${token}`;
+    return headers;
+  }
+  headers.Authorization = `Bearer ${token}`;
   const googleIdToken = envValue(env, SOURCE_RELAY_ID_TOKEN_ENV);
   if (googleIdToken) headers['X-Serverless-Authorization'] = `Bearer ${googleIdToken}`;
   return headers;
 }
 
 /**
- * Fail closed before crawling when the workflow declared the relay mandatory
- * for this member but did not deliver every credential it needs: a failed
- * google-github-actions/auth step must surface as a red member, not as a crawl
- * that silently loses its only working path to the source.
+ * Fail closed before crawling when a required relay member lacks its configured
+ * GitHub Actions credentials or the exact GCP relay URL for AXA. AXA's short-
+ * lived metadata token is intentionally minted later, only on relay fallback.
  */
 export function assertSourceRelayReady(env = process.env) {
   if (envValue(env, SOURCE_RELAY_REQUIRED_ENV) !== '1') return false;
+  const gcpAuth = envValue(env, SOURCE_RELAY_GCP_AUTH_ENV) === '1';
   const missing = [];
   const relayUrl = envValue(env, 'JOBS_SOURCE_RELAY_URL');
   if (!relayUrl) missing.push('JOBS_SOURCE_RELAY_URL');
   else {
-    let protocol = '';
-    try { protocol = new URL(relayUrl).protocol; } catch { /* reported below */ }
-    if (protocol !== 'https:') missing.push('JOBS_SOURCE_RELAY_URL (https)');
+    if (gcpAuth) {
+      if (relayUrl !== SOURCE_RELAY_URL) missing.push('JOBS_SOURCE_RELAY_URL (exact Cloud Run audience)');
+    } else {
+      let protocol = '';
+      try { protocol = new URL(relayUrl).protocol; } catch { /* reported below */ }
+      if (protocol !== 'https:') missing.push('JOBS_SOURCE_RELAY_URL (https)');
+    }
   }
-  if (!envValue(env, SOURCE_RELAY_ID_TOKEN_ENV)) missing.push(SOURCE_RELAY_ID_TOKEN_ENV);
-  if (!envValue(env, 'ACTIONS_ID_TOKEN_REQUEST_URL') || !envValue(env, 'ACTIONS_ID_TOKEN_REQUEST_TOKEN')) {
-    missing.push('ACTIONS_ID_TOKEN_REQUEST_URL/ACTIONS_ID_TOKEN_REQUEST_TOKEN (permissions: id-token: write)');
+  if (!gcpAuth) {
+    if (!envValue(env, SOURCE_RELAY_ID_TOKEN_ENV)) missing.push(SOURCE_RELAY_ID_TOKEN_ENV);
+    if (!envValue(env, 'ACTIONS_ID_TOKEN_REQUEST_URL') || !envValue(env, 'ACTIONS_ID_TOKEN_REQUEST_TOKEN')) {
+      missing.push('ACTIONS_ID_TOKEN_REQUEST_URL/ACTIONS_ID_TOKEN_REQUEST_TOKEN (permissions: id-token: write)');
+    }
   }
   if (missing.length === 0) return true;
+  const source = gcpAuth
+    ? 'the GCP metadata-server identity token was unavailable for this AXA crawler'
+    : 'the google-github-actions/auth step of this crawler group did not deliver the relay credentials';
   const error = new Error(
     `source_relay_auth_unavailable: ${SOURCE_RELAY_REQUIRED_ENV}=1 but missing ${missing.join(', ')}; `
-      + 'the google-github-actions/auth step of this crawler group did not deliver the relay credentials',
+      + source,
   );
   error.code = 'source_relay_auth_unavailable';
   throw error;
+}
+
+/** Mint the relay's audience-bound identity token from the active GCP runner only. */
+export async function requestGcpMetadataIdToken({
+  fetchImpl = globalThis.fetch,
+  audience = SOURCE_RELAY_GCP_AUDIENCE,
+  timeoutMs = 5_000,
+  signal,
+} = {}) {
+  if (audience !== SOURCE_RELAY_GCP_AUDIENCE) throw new Error('gcp_metadata_audience_not_allowed');
+  const endpoint = new URL('http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity');
+  endpoint.searchParams.set('audience', audience);
+  endpoint.searchParams.set('format', 'full');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const abortFromParent = () => controller.abort();
+  if (signal?.aborted) controller.abort();
+  else signal?.addEventListener('abort', abortFromParent, { once: true });
+  try {
+    const response = await fetchImpl(endpoint, {
+      method: 'GET',
+      redirect: 'error',
+      headers: { 'Metadata-Flavor': 'Google' },
+      signal: controller.signal,
+    });
+    if (!response?.ok) throw new Error(`gcp_metadata_http_${response?.status || 'unavailable'}`);
+    const token = String(await response.text() || '').trim();
+    if (!token || token.length > 8_192) throw new Error('gcp_metadata_token_missing');
+    return token;
+  } catch (error) {
+    if (error?.message?.startsWith('gcp_metadata_')) throw error;
+    throw new Error('gcp_metadata_id_token_unavailable');
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', abortFromParent);
+  }
 }
 
 async function readRelayBody(response, deadline) {
@@ -288,15 +344,33 @@ export async function fetchSourceViaRelay(
     { JOBS_SOURCE_RELAY_URL: relayUrl ?? env?.JOBS_SOURCE_RELAY_URL },
     'JOBS_SOURCE_RELAY_URL',
   );
-  if (!configuredRelayUrl) return null;
+  const gcpAuth = envValue(env, SOURCE_RELAY_GCP_AUTH_ENV) === '1';
+  if (!configuredRelayUrl) {
+    if (gcpAuth) throw new Error('source_relay_gcp_url_missing');
+    return null;
+  }
 
   const deadline = relayDeadline(relayTimeoutMs(timeoutMs, env));
   try {
     const endpoint = new URL(configuredRelayUrl);
     if (endpoint.protocol !== 'https:') throw new Error('relay_url_must_use_https');
+    if (gcpAuth && endpoint.toString().replace(/\/$/u, '') !== SOURCE_RELAY_URL) {
+      throw new Error('source_relay_gcp_url_not_allowed');
+    }
     if (typeof sourceUrl !== 'string' || !sourceUrl) throw new Error('source_url_missing');
 
-    const token = await requestGithubOidcToken({ fetchImpl, env, audience, deadline });
+    let token;
+    if (gcpAuth) {
+      assertRelayDeadline(deadline);
+      token = await withinRelayDeadline(requestGcpMetadataIdToken({
+        fetchImpl,
+        audience: SOURCE_RELAY_GCP_AUDIENCE,
+        timeoutMs: Math.min(5_000, Math.max(1, deadline.deadlineAt - Date.now())),
+        signal: deadline.controller.signal,
+      }), deadline);
+    } else {
+      token = await requestGithubOidcToken({ fetchImpl, env, audience, deadline });
+    }
     if (!token) {
       console.warn('  ⚠️ Source relay configured but GitHub Actions OIDC is unavailable; keeping direct-fetch behavior.');
       return null;
@@ -342,6 +416,7 @@ export async function fetchSourceViaRelay(
     return relayResult(response, text);
   } catch (error) {
     console.warn(`  ⚠️ Source relay fetch failed: ${error?.message || error}`);
+    if (gcpAuth) throw error;
     return null;
   } finally {
     deadline.clear();

@@ -35,6 +35,7 @@
  *   - spital-schwyz
  *   - ksuri     (Kantonsspital Uri, served on stellen.ksuri.ch)
  */
+import { settleVacancyLocations, VacancyLocationError } from './vacancy-location-exclusion.mjs';
 import { createHash } from 'node:crypto';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
@@ -393,17 +394,8 @@ export function createRexxSystemsParser(config) {
   const sourceUrlPolicy = createSpecUrlPolicy({ seedUrls: [LISTING_URL] });
 
   /**
-   * Split the two outcomes a bare `null` used to conflate. Only the first is
-   * an assertion about ONE record, so only the first may be quarantined:
-   *
-   * - `provenExclusion: true` — the source itself places this vacancy away
-   *   from the configured workplace: an explicit foreign country or
-   *   subdivision on one of its own address candidates. A flag that only says
-   *   the evidence disagrees does not qualify — see the conflict guard below.
-   * - `provenExclusion: false` — nobody managed to place it: no address block
-   *   in the detail, a multi-canton homonym, an employer label the source
-   *   never corroborates. That is an assertion about the RUN, so the caller
-   *   stays atomic; dropping such a record would retire a live vacancy.
+   * Distinguish an explicit foreign workplace from absent or unverifiable
+   * location evidence. The caller handles conflicting evidence separately.
    *
    * @param {any} detail
    * @returns {{
@@ -415,21 +407,6 @@ export function createRexxSystemsParser(config) {
     const unresolved = { workplace: null, provenExclusion: false };
     const excluded = { workplace: null, provenExclusion: true };
     const candidates = Array.isArray(detail?.sourceAddresses) ? detail.sourceAddresses : [];
-    // `authoritativeLocationConflict` alone is NOT proof of exclusion, so it
-    // may not by itself quarantine a record (#7702, follow-up #7609). Its only
-    // producer today (`prospector/extract.mjs`) raises it when one structured
-    // representation of THIS vacancy is explicitly foreign while another reads
-    // Swiss, and that foreign candidate is always among `sourceAddresses` — so
-    // requiring it here is a no-op on the real signal. Any other route that
-    // ever set the flag on merely contradictory evidence would be an assertion
-    // about the RUN, not about this record: dropping it would retire a live
-    // Swiss vacancy, so fall through to `unresolved` and keep the batch atomic.
-    if (detail?.authoritativeLocationConflict) {
-      const provenForeign = candidates.some(
-        (candidate) => evaluateSourceBackedSwissGeography([candidate]).explicitlyForeign,
-      );
-      return provenForeign ? excluded : unresolved;
-    }
     const isEmployerLabel = (candidate) => {
       const locality = normalizeSpace(candidate?.addressLocality || candidate?.location || '');
       const localityKey = normalizeKey(locality);
@@ -520,7 +497,7 @@ export function createRexxSystemsParser(config) {
     console.log(`  ✓ ${entries.length} jobs in listing`);
     if (!entries.length) return [];
 
-    const jobs = [];
+    const settled = [];
     let detailHits = 0;
     // A record the source proves is not at the configured workplace is an
     // exclusion of THAT record, not of the batch: quarantine it and keep the
@@ -555,19 +532,24 @@ export function createRexxSystemsParser(config) {
       const description = detailDescription;
       const sourceLang = detectLang(description || title, defaultSourceLang);
       quarantine.observe();
+      if (detail.authoritativeLocationConflict) {
+        throw new Error(`${companyKey}: detail location evidence conflicts for vacancy j${entry.id}`);
+      }
       const { workplace: resolvedWorkplace, provenExclusion } = resolveRexxWorkplace(detail);
       if (!resolvedWorkplace) {
         if (!provenExclusion) {
-          console.log(`     ⚠ detail location unresolved for j${entry.id}: no source evidence places this vacancy`);
-          return [];
+          const code = detail.sourceAddresses.length ? 'unverifiable' : 'missing';
+          settled.push({ status: 'rejected', reason: new VacancyLocationError(`j${entry.id}`, code) });
+          continue;
         }
         quarantine.reject(`j${entry.id}`, 'detail location rejected: source places this vacancy outside the configured workplace');
+        settled.push({ status: 'fulfilled', value: null });
         continue;
       }
       const jobSlug = slugify(`${title} ${companyKey} ${defaultCity}`);
       const urlHash = createHash('sha1').update(entry.detailUrl).digest('hex').slice(0, 12);
 
-      jobs.push({
+      const job = {
         id: `${companyKey}-${urlHash}`,
         slug: jobSlug,
         slugByLocale: { [sourceLang]: jobSlug },
@@ -616,11 +598,16 @@ export function createRexxSystemsParser(config) {
         applyUrl: entry.detailUrl,
         requirements: [],
         requirementsByLocale: { [sourceLang]: [] },
-      });
+      };
+      settled.push({ status: 'fulfilled', value: job });
     }
 
+    const { values, locationExclusions } = settleVacancyLocations(companyKey, settled);
+    const jobs = values.filter(Boolean);
     console.log(`\n📋 Total ${companyName} jobs discovered: ${jobs.length} (${detailHits}/${entries.length} with rich detail content)`);
-    return quarantine.settle(jobs);
+    const publishable = quarantine.settle(jobs);
+    if (publishable.length && locationExclusions.count) publishable.locationExclusions = locationExclusions;
+    return publishable;
   }
 
   return { fetchAllJobs, isCompanyJob, isTrustedDomain };

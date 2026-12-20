@@ -19,7 +19,10 @@ import {
   firstLocationSegment,
   shouldPropagateWorkdayFetchError,
   workdayPostingDateFields,
+  workdayPageEnd,
+  normalizeWorkdayTotal,
 } from './ats-clients/workday-client.mjs';
+import { requireJsonListShape } from './assert-json-list-shape.mjs';
 import { recoverWorkdayPrimarySwissPlace } from './workday-swiss-job-parser-common.mjs';
 import {
   dropSameSourceReference,
@@ -140,6 +143,7 @@ async function listSwissJobs(requestContext) {
   const allPostings = [];
   let offset = 0;
   let pages = 0;
+  let total = 0;
   const limit = 20;
   const MAX_PAGES = 100;
 
@@ -158,24 +162,16 @@ async function listSwissJobs(requestContext) {
       throwOnError: true,
     });
 
-    if (!data || !Array.isArray(data.jobPostings)) {
-      if (offset === 0) console.warn('⚠️ Failed to fetch Workday listings.');
-      break;
-    }
-
-    allPostings.push(...data.jobPostings);
+    const postings = requireJsonListShape(data, { key: 'jobPostings', source: `Lonza offset ${offset}` });
+    if (!(total > 0)) total = normalizeWorkdayTotal(data.total);
+    allPostings.push(...postings);
     pages += 1;
 
-    // Stop on a short/empty page (genuine end of results). Trust `total` as a
-    // positive upper bound ONLY: a degenerate Workday response can echo total:0
-    // alongside a full page, so `length >= 0` must not break here or every
-    // posting on pages 2+ is silently dropped.
-    if (data.jobPostings.length < limit) break;
-    if ((data.total || 0) > 0 && allPostings.length >= data.total) break;
+    if (workdayPageEnd({
+      source: 'Lonza', count: postings.length, pageSize: limit, fetched: allPostings.length, total,
+    })) break;
     if (pages >= MAX_PAGES) {
-      throw new Error(
-        `Lonza Workday pagination safety cap reached at ${allPostings.length} postings without a verified end.`,
-      );
+      throw new Error(`Lonza Workday pagination safety cap reached after ${MAX_PAGES} pages without a verified end.`);
     }
     offset += limit;
 

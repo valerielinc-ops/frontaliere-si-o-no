@@ -67,8 +67,8 @@ beforeAll(async () => {
     { recursive: true },
   );
 
-  // Transitive imports from the assembler also read shared build-plugins and
-  // services modules at module load. Mirror just those files and their small
+  // Transitive imports from the assembler also load shared modules outside
+  // scripts/. Mirror just those files and their small
   // data dependencies in the sandbox, or importing the assembler fails.
   mkdirSync(path.join(tmpRoot, 'build-plugins', 'shared'), { recursive: true });
   cpSync(
@@ -79,10 +79,26 @@ beforeAll(async () => {
     path.join(REPO_ROOT, 'build-plugins', 'shared', 'companyHqAddresses.mjs'),
     path.join(tmpRoot, 'build-plugins', 'shared', 'companyHqAddresses.mjs'),
   );
+  for (const file of ['companyProfileSlug.mjs', 'brandCanonicalMap.mjs']) {
+    cpSync(
+      path.join(REPO_ROOT, 'build-plugins', 'shared', file),
+      path.join(tmpRoot, 'build-plugins', 'shared', file),
+    );
+  }
   mkdirSync(path.join(tmpRoot, 'services'), { recursive: true });
   cpSync(
     path.join(REPO_ROOT, 'services', 'employerChannelOrigin.mjs'),
     path.join(tmpRoot, 'services', 'employerChannelOrigin.mjs'),
+  );
+  const functionsLibDir = path.join(tmpRoot, 'functions', 'src', 'lib');
+  mkdirSync(functionsLibDir, { recursive: true });
+  cpSync(
+    path.join(REPO_ROOT, 'functions', 'package.json'),
+    path.join(tmpRoot, 'functions', 'package.json'),
+  );
+  cpSync(
+    path.join(REPO_ROOT, 'functions', 'src', 'lib', 'employerCap.js'),
+    path.join(functionsLibDir, 'employerCap.js'),
   );
   const articleSharedDir = path.join(tmpRoot, 'packages', 'articles', 'engine', 'shared');
   mkdirSync(articleSharedDir, { recursive: true });
@@ -137,6 +153,62 @@ function writeSlice(relPath, contents) {
   writeFileSync(abs, contents, 'utf8');
   return abs;
 }
+
+describe('daily statistics on an assembly cache hit', () => {
+  it.each([false, true])('preserves the daily output contract with withStats=%s', async (withStats) => {
+    const options = { withStats, withSummaries: false, projectionOnly: true };
+    const first = new Date();
+    first.setUTCHours(12, 0, 0, 0);
+    const second = new Date(first);
+    second.setUTCDate(second.getUTCDate() + 1);
+    const day = second.toISOString().slice(0, 10); // UTC noon is the same calendar date in Zurich.
+    const statsPaths = ['data/jobs-stats.json', 'public/data/jobs-stats.json'];
+    const jobs = '[{"id":"sample-1","title":"Sample mechanic","company":"Sample SA","location":"Lugano"}]';
+    const jobsPath = writeSlice('data/jobs.json', jobs);
+    writeSlice('data/jobs-meta.json', '{}');
+    const logs = vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      if (!withStats) {
+        for (const file of statsPaths) writeSlice(file, '{"sentinel":true}');
+      }
+      vi.setSystemTime(first);
+      await assembleJobsDataset(options);
+      expect(logs.mock.calls.flat().join('\n')).toContain('assemble-jobs cache MISS');
+      if (withStats) {
+        for (const file of statsPaths) {
+          expect(JSON.parse(readFileSync(path.join(tmpRoot, file), 'utf8')).generatedAt).toBe(first.toISOString());
+        }
+      }
+
+      rmSync(jobsPath);
+      logs.mockClear();
+      vi.setSystemTime(second);
+      await assembleJobsDataset(options);
+      expect(logs.mock.calls.flat().join('\n')).toContain('assemble-jobs cache HIT');
+      expect(readFileSync(jobsPath, 'utf8')).toBe(jobs);
+      for (const file of statsPaths) {
+        const bytes = readFileSync(path.join(tmpRoot, file), 'utf8');
+        if (withStats) {
+          const stats = JSON.parse(bytes);
+          expect(stats.totals.activeJobs).toBe(1);
+          expect(stats.generatedAt).toBe(second.toISOString());
+          expect(stats.history).toEqual(expect.arrayContaining([expect.objectContaining({ date: day })]));
+        } else {
+          expect(bytes).toBe('{"sentinel":true}');
+        }
+      }
+      expect(existsSync(path.join(tmpRoot, 'data', 'jobs-stats-history', day + '.json'))).toBe(withStats);
+    } finally {
+      vi.useRealTimers();
+      logs.mockRestore();
+      for (const file of [
+        ...statsPaths, 'data/jobs.json', 'data/jobs-meta.json', 'data/jobs-keys-snapshot.json',
+        'data/jobs-stats-history', 'public/data/jobs.json',
+      ]) rmSync(path.join(tmpRoot, file), { recursive: true, force: true });
+    }
+  });
+});
 
 describe('computeAssembleInputFingerprint', () => {
   it('returns the full deterministic SHA-256 fingerprint', () => {

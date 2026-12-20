@@ -16,7 +16,7 @@ import {
   validateLoopRegistry,
   loadLoopPolicyForRun,
 } from '../lib/loop-fleet-contract.mjs';
-import { buildLoopOutcomeCandidate } from '../lib/loop-fleet-outcome.mjs';
+import { buildValidatedLoopOutcome } from '../lib/loop-fleet-outcome.mjs';
 import { readL7ActiveExperiments } from './export-l7-experiment-outcomes.mjs';
 
 export const LOOP_ID = 'L7';
@@ -238,9 +238,17 @@ const OUTCOME_COUNT_FIELDS = Object.freeze([
  */
 function validateIdleOutcomes(outcomes, { now, maxAgeHours, sourcePath, declaredActiveExperiments }) {
   const issues = [];
+  if (outcomes.status !== 'idle') {
+    issues.push('outcomes.status must be idle for a declared idle state');
+  }
+  if (outcomes.quality !== 'zero') {
+    issues.push('outcomes.quality must be zero for a declared idle state');
+  }
   // Defense in depth: the export's own idle claim must agree with the
   // declaration it was derived from, or a blind ledger would read as idle.
-  if (integer(declaredActiveExperiments) && declaredActiveExperiments > 0) {
+  if (!integer(declaredActiveExperiments)) {
+    issues.push('the active-experiments declaration count is missing or invalid for an idle outcome');
+  } else if (declaredActiveExperiments > 0) {
     issues.push(`outcomes.activeExperiments is 0 but ${declaredActiveExperiments} experiment(s) are registered as active`);
   }
   const evidence = outcomes.evidence || outcomes.provenance;
@@ -249,11 +257,34 @@ function validateIdleOutcomes(outcomes, { now, maxAgeHours, sourcePath, declared
   }
   if (!object(evidence) || !text(evidence.source)) {
     issues.push('outcomes.evidence.source is missing for a declared idle state');
+  } else {
+    if (evidence.status !== 'idle') {
+      issues.push('outcomes.evidence.status must be idle for a declared idle state');
+    }
+    if (!Array.isArray(evidence.sourceRefs) || evidence.sourceRefs.length !== 0) {
+      issues.push('outcomes.evidence.sourceRefs must be an empty array when no telemetry source was queried');
+    }
   }
-  for (const name of OUTCOME_COUNT_FIELDS) {
-    const value = outcomes[name] ?? outcomes.metrics?.[name];
-    if (integer(value) && value > 0) {
-      issues.push(`outcomes.activeExperiments is 0 but outcomes.${name} reports ${value}`);
+  if (!object(outcomes.export)
+      || outcomes.export.readOnly !== true
+      || outcomes.export.idle !== true
+      || outcomes.export.mutationsPerformed !== false
+      || outcomes.export.trafficMutationAllowed !== false
+      || outcomes.export.priceMutationAllowed !== false
+      || outcomes.export.noAutomaticPriceChange !== true) {
+    issues.push('outcomes.export must explicitly declare a read-only idle export with no mutations');
+  }
+  const idleMetricFields = [...OUTCOME_COUNT_FIELDS, 'durationDays'];
+  if (!object(outcomes.metrics)) {
+    issues.push('idle outcomes.metrics must be an object of null participation metrics');
+  } else {
+    for (const name of idleMetricFields) {
+      if (outcomes[name] !== null || outcomes.metrics[name] !== null) {
+        const value = outcomes[name] ?? outcomes.metrics[name];
+        issues.push(integer(value) && value > 0
+          ? `outcomes.activeExperiments is 0 but outcomes.${name} reports ${value}`
+          : `idle outcomes.${name} must be null in the declared idle state`);
+      }
     }
   }
   const generatedAt = finiteDate(outcomes.generatedAt || outcomes._meta?.generatedAt);
@@ -283,6 +314,7 @@ function validateIdleOutcomes(outcomes, { now, maxAgeHours, sourcePath, declared
         ? {
           source: text(evidence.source) ? evidence.source.trim() : null,
           sourceRefs: Array.isArray(evidence.sourceRefs) ? evidence.sourceRefs.filter(text).map((sourceRef) => sourceRef.trim()) : [],
+          status: evidence.status === 'idle' ? 'idle' : null,
         }
         : null,
       preRegistration: null,
@@ -640,6 +672,10 @@ function buildExperimentOutcome({ source, verdict, policy, registry, plan, now }
     contaminatedAssignments: integer(outcomeSnapshot.contaminatedAssignments) ? outcomeSnapshot.contaminatedAssignments : null,
   };
   const explicitIndependent = source?.independent === true;
+  // A source-owned `independent` flag and ledger metadata are not enough to
+  // promote an outcome. The validated common builder verifies the direct
+  // candidate/source/decision chain when the source supplies it.
+  const outcomeEvidence = object(source?.outcomeProvenance) ? source.outcomeProvenance : null;
   const ledgerStatus = outcomeLedgerStatus(outcomeSnapshot);
   const metadataComplete = Boolean(
     outcomeSnapshot.preRegistration
@@ -658,7 +694,7 @@ function buildExperimentOutcome({ source, verdict, policy, registry, plan, now }
     : (outcomeSnapshot.quality === 'stale'
       ? 'stale'
       : (outcomeSnapshot.quality === 'unmeasurable' ? 'unmeasurable' : 'partial'));
-  const outcome = buildLoopOutcomeCandidate({
+  const outcome = buildValidatedLoopOutcome({
     registry,
     loopId: LOOP_ID,
     quality: status,
@@ -666,6 +702,7 @@ function buildExperimentOutcome({ source, verdict, policy, registry, plan, now }
     numerator: reportedValues.primaryOutcomes,
     denominator: reportedValues.eligibleCohort,
     observedAt: generatedAt?.toISOString() || null,
+    evidence: outcomeEvidence,
     reason: measured
       ? 'explicit independent experiment ledger with persistent assignment, guardrails and expiry'
       : (outcomeSnapshot.idle === true
@@ -758,10 +795,19 @@ function writeActions(reportDir, verdict, now, loopRegistry, loopPolicy) {
 function writeResult(reportDir, { verdict, issued, actionsWritten, outcome }) {
   if (!reportDir) return null;
   const file = path.join(path.resolve(reportDir), 'l7-result.json');
+  const operationalState = verdict.ok
+    && verdict.quality === 'zero'
+    && verdict.snapshot?.outcomes?.idle === true
+    ? 'idle'
+    : null;
   fs.writeFileSync(file, `${JSON.stringify({
     loopId: LOOP_ID,
     ok: verdict.ok,
     quality: verdict.quality,
+    ...(operationalState ? {
+      operationalState,
+      idleDeclaration: verdict.snapshot.outcomes,
+    } : {}),
     issueCount: verdict.issues.length,
     warningCount: verdict.warnings.length,
     candidateCount: verdict.candidates.length,

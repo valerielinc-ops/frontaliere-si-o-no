@@ -11,23 +11,30 @@ import { CHECK_PATH, CROSS_PATH, CROWN, STAMP_SEAL, SPARK, CURSOR, BELL, HEART, 
 import { esc, fitBlock, fitText, measureText, FONTS, MIN_FONT_PX, glueUnits, BREAKABLE, NBSP } from './text-fit.mjs';
 import { projectMap } from './places.mjs';
 import { normToken } from './align.mjs';
-import { motifMarkup, motifSchedule, stageFor } from './motifs.mjs';
+import { motifMarkup, motifSchedule, stageFor, waitPulse } from './motifs.mjs';
 const r3 = (n) => Math.round(n * 1000) / 1000;
 
+// La pulsazione d'attesa vive in motifs.mjs (la usa anche il motivo del gancio); qui la si riesporta.
+export { WAIT_PULSE, waitPulse } from './motifs.mjs';
+
 /**
- * Pulsazione d'attesa di un elemento che aspetta la voce: parte a `from` e finisce poco PRIMA di `until`
- * (un tween ancora attivo dopo `until` batterebbe il `set` dell'istante `until`). Le mezze corse sono tutte
- * uguali, non più lunghe di `half`, e riempiono l'intervallo per intero (prima solo cicli interi da 0,9 s:
- * nel resto restava fermo, e il solo cambio d'opacità del posto, pallido, non superava la soglia del controllo).
- * → { start, half, halves } oppure null se l'attesa è troppo breve per muoversi.
+ * Istante della copertina (scatto dal DOM del gancio): a titolo intero, opzioni entrate, motivo nel suo stato
+ * migliore, mai oltre 0,2 s prima della fine. Una sola formula per build-explainer.mjs e per il piano del gancio,
+ * che tiene ferme le pulsazioni d'attesa in quell'istante: la copertina resta quella di sempre.
  */
-export const WAIT_PULSE = Object.freeze({ half: 0.45, minSpan: 0.2, guard: 0.04 });
-export function waitPulse(from, until) {
-  const span = until - WAIT_PULSE.guard - from;
-  if (span < WAIT_PULSE.minSpan) return null;
-  const halves = Math.max(1, Math.ceil(span / WAIT_PULSE.half));
-  return { start: r3(from), half: Math.round((span / halves) * 1e6) / 1e6, halves };
+export function hookCoverTime({ end, words = [], optIn = [], motif = null }) {
+  const lastOpt = Array.isArray(optIn) && optIn.length ? Math.max(...optIn) : 0;
+  const lastWord = Array.isArray(words) && words.length ? Math.max(...words) : 0;
+  const mo = motif ?? {};
+  const motifBest = Math.max(0, ...['win', 'light', 'stamps', 'drops', 'arrive'].flatMap((k) => [mo[k]].flat()).filter((x) => Number.isFinite(x) && x < end - 0.4));
+  return Math.min(end - 0.2, Math.max(1.2, lastWord + 0.5, lastOpt + 1.0, motifBest + 0.3));
 }
+
+/** Durata dell'entrata di una parola del titolo e di un'opzione del quiz (assets/runtime.js, B.hook). */
+export const HOOK_WORD_IN = 0.34;
+export const HOOK_OPTION_IN = 0.5;
+/** Dopo lo scatto della copertina la pulsazione riparte con questo stacco: nello scatto tutto è fermo. */
+const COVER_REST = 0.05;
 
 export const CARD = Object.freeze({ x: 84, y: 352, w: 732, h: 676 });
 export const PAD = 40;
@@ -122,7 +129,22 @@ export const SCENES = {
       const reveal = n && wrong.length ? Math.min(Math.max(ctx.at(0.62), (inT[n - 1] ?? t0) + 1.2), ctx.end - 0.9) : null;
       inT.forEach((t) => { ctx.sfx(t, 'pop', 0.7); ctx.ev(t, 'option-in', true); });
       if (reveal !== null) { wrong.forEach((w, k) => ctx.sfx(reveal + k * 0.14, 'thud', 0.8)); ctx.sfx(reveal + 0.45, 'ding', 0.6); ctx.ev(reveal, 'quiz-reveal', true); }
-      return { data: { n, wrong, right: opts.map((_, i) => i).filter((i) => !wrong.includes(i)), motif: n ? null : ctx.motif }, beats: { titleIn: t0, words: wordT, motif: motifSch, optIn: inT, reveal } };
+      // Quiz (nessun motivo animato): mentre aspettano la voce le parole già entrate del titolo pulsano fino alla
+      // successiva (o alla prima opzione), e ogni opzione pulsa dalla sua entrata alla soluzione (o allo stacco).
+      // Le parole possono distare fino a 1,3 s: col solo ingresso di 0,34 s la card restava ferma 1,0 s, al limite
+      // del controllo del gancio. Nell'istante della copertina tutto è fermo (la pulsazione si spezza lì).
+      let pulse = null;
+      if (n) {
+        const cover = hookCoverTime({ end: ctx.end, words: wordT, optIn: inT });
+        const around = (from, until) => (from < cover && cover < until
+          ? [waitPulse(from, cover), waitPulse(cover + COVER_REST, until)]
+          : [waitPulse(from, until)]).filter(Boolean);
+        pulse = {
+          words: wordT.map((t, k) => around(t + HOOK_WORD_IN, k + 1 < wordT.length ? wordT[k + 1] : (inT[0] ?? ctx.end))),
+          options: inT.map((t) => around(t + HOOK_OPTION_IN, reveal ?? ctx.end)),
+        };
+      }
+      return { data: { n, wrong, right: opts.map((_, i) => i).filter((i) => !wrong.includes(i)), motif: n ? null : ctx.motif }, beats: { titleIn: t0, words: wordT, motif: motifSch, optIn: inT, reveal, ...(pulse ? { pulse } : {}) } };
     },
   },
 

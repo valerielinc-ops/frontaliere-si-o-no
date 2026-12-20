@@ -81698,10 +81698,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "social-assistant-100-cdi-evam-vevey",
+        "it": "assistente-sociale-100-cdi-evam-vevey",
         "en": "social-assistant-100-cdi-evam-vevey",
-        "de": "social-assistant-100-cdi-evam-vevey",
-        "fr": "social-assistant-100-cdi-evam-vevey"
+        "de": "assistent-e-social-e-100-cdi-evam-vevey",
+        "fr": "assistant-e-social-e-100-cdi-evam-vevey"
       },
       "localePaths": {
         "it": "/cerca-lavoro-vaud/social-assistant-100-cdi-evam-vevey",
@@ -81715,6 +81715,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -97837,10 +97838,7 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-kappel-am-albis",
-        "en": "verkaufer-in-denner-kappel-am-albis",
-        "fr": "verkaufer-in-denner-kappel-am-albis"
+        "de": "verkaufer-in-denner"
       },
       "localePaths": {
         "it": "/cerca-lavoro-zurigo/verkaufer-in-denner-kappel-am-albis",

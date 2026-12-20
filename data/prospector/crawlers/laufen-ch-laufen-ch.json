@@ -1,0 +1,24 @@
+{
+  "companyKey": "laufen-ch-laufen-ch",
+  "companyName": "LAUFEN Schweiz AG",
+  "companyHost": "laufen.ch",
+  "verifiedEmployerDomain": "laufen.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.laufen.ch/unternehmen/karriere/offene-stellen"
+  ],
+  "detailTemplate": "/careers/job-vacancies/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Polymechaniker Werkzeugbau 100%",
+    "Mitarbeiter Werkstatt VARA 100% (m/w/d)"
+  ],
+  "canton": "BL",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-20T13:02:41.885Z",
+  "candidateKey": "laufen@laufen"
+}

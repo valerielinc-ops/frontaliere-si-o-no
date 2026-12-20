@@ -80,6 +80,9 @@ const SITE_ORIGIN = 'https://frontaliereticino.ch';
 const JOB_DETAIL_PATH_RX = new RegExp(
   `^(?:/(?:en|de|fr))?/(?:${JOB_BOARD_SECTION_PREFIX_SOURCE})-[a-z][a-z-]*/([a-z0-9][a-z0-9-]*)/$`,
 );
+const PREFERRED_CANTON_PATH_RX = new RegExp(
+  `^(?:/(?:en|de|fr))?/(?:${JOB_BOARD_SECTION_PREFIX_SOURCE})-(?:ticino|tessin|grigioni|graubunden|grisons)/`,
+);
 const PAGINATION_SLUG_RX = /^(?:pagina|page|seite)-\d+$/;
 
 /**
@@ -180,10 +183,9 @@ export function urlLocale(url) {
  * sitemap builder applies `isActiveJobLocaleSitemapEligible`
  * (build-plugins/shared/activeJobSitemapEligibility.ts): a page that is
  * noindex, not self-canonical, thin, or whose body still waits for its
- * translation is never listed. It is therefore the only eligibility oracle
- * this script can read (the published slim index carries neither `sourceLang`
- * nor `needsRetranslation`). Set only when the caller says which URLs came
- * from the dataset alone (`datasetOnly`); otherwise `listed` is absent.
+ * translation is never listed. The published source language is a preference
+ * among eligible pages. Set `listed` only when the caller says which URLs
+ * came from the dataset alone (`datasetOnly`).
  * @param {Array<{loc: string, group?: string|null, sourceLang?: string|null}>} entries
  * @param {{has(url: string): boolean}|null} [datasetOnly] URLs found only in the dataset
  */
@@ -352,17 +354,17 @@ export function observeSitemap(ledger, entries, today, { datasetOnly = null } = 
  *      PRIORITY_RESUBMIT_DAYS. PRIORITY_RESERVE_SHARE of the budget is
  *      guaranteed: new jobs fill the budget minus that share, then the
  *      priority URLs, then whatever new jobs are left;
- *   3. delete — dropped from the sitemaps after the ledger saw it there, never
+ *   3. updated — sitemap lastmod newer than the last notification;
+ *   4. backlog — never notified, newest lastmod first; the URLs that are not
+ *      the representative of their job (below) come after all the others;
+ *   5. delete — dropped from the sitemaps after the ledger saw it there, never
  *      URL_DELETED-notified (the caller still verifies 404/410/noindex: an
  *      expired job that is still served as 200 is never deleted). A
  *      dataset-only entry never notified is skipped: Google was never told
- *      about it, by a sitemap or by us;
- *   4. updated — sitemap lastmod newer than the last notification;
- *   5. backlog — never notified, newest lastmod first; the URLs that are not
- *      the representative of their job (below) come after all the others.
+ *      about it, by a sitemap or by us.
  * One URL per job: `groups` (buildJobGroups) says which locale URLs are the
  * same job. A job is notified through a single URL — the one in its source
- * language, else the Italian one, else the first locale that is still a
+ * language when listed in a sitemap, else the Italian one, else the first locale still a
  * candidate; Google finds the other locales through hreflang and the
  * sitemaps. Once any URL of the job was notified the job is covered: its
  * other locales leave the new tier and wait at the end of the backlog.
@@ -371,10 +373,10 @@ export function observeSitemap(ledger, entries, today, { datasetOnly = null } = 
  * is not an active sitemap job.
  *
  * @param {object} ledger
- * @param {{today: string, max: number, priority?: string[], groups?: Map<string, {key: string, sourceLang?: string|null}>|null}} opts
- * @returns {Array<{url: string, type: 'URL_UPDATED'|'URL_DELETED', tier: string}>}
+ * @param {{today: string, max: number, priority?: string[], groups?: Map<string, {key: string, sourceLang?: string|null, listed?: boolean}>|null, hasDemand?: (url: string) => boolean, newValueCounts?: number[]|null}} opts
+ * @returns {Array<{url: string, type: 'URL_UPDATED'|'URL_DELETED', tier: string, valueGroup?: number}>}
  */
-export function planSubmissions(ledger, { today, max, priority = [], groups = null }) {
+export function planSubmissions(ledger, { today, max, priority = [], groups = null, hasDemand = () => false, newValueCounts = null }) {
   if (!(max > 0)) return [];
   const out = [];
   const taken = new Set();
@@ -392,7 +394,7 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
       chosenJobs.add(key);
     }
     taken.add(url);
-    out.push({ url, type, tier });
+    out.push({ url, type, tier, ...(tier === 'new' ? { valueGroup: valueGroups.get(url) } : {}) });
   };
   const fresh = (e) => isFreshEntry(e, today);
   const entries = Object.entries(ledger.urls);
@@ -419,8 +421,10 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
   for (const job of jobs.values()) for (const u of job.urls) jobOfUrl.set(u, job);
   const representativeOf = (job) => {
     const candidates = job.urls.filter((u) => fresh(ledger.urls[u]) && isEligible(job, u));
-    for (const lang of [job.sourceLang, ...LOCALE_ORDER]) {
-      const hit = lang && candidates.find((u) => urlLocale(u) === lang);
+    const source = job.sourceLang && candidates.find((u) => isListed(u) && urlLocale(u) === job.sourceLang);
+    if (source) return source;
+    for (const lang of LOCALE_ORDER) {
+      const hit = candidates.find((u) => urlLocale(u) === lang);
       if (hit) return hit;
     }
     return candidates[0] || null;
@@ -436,13 +440,19 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
     (e.m && daysBetween(e.m, today) <= NEW_JOB_DAYS)
     || (!e.o && e.f > ledger.createdAt && daysBetween(e.f, today) <= NEW_JOB_DAYS)
   );
-  // Jobs the source grouped rank by canton alone (their representative is the
-  // chosen locale); URLs without group metadata keep the Italian-first ranking.
-  const rank = (url) => (groups?.has(url) ? ticinoRank(url) : newRank(url));
-  const newUrls = [...jobs.values()]
-    .filter((job) => job.rep && job.urls.some((u) => isNew(ledger.urls[u])))
-    .map((job) => job.rep)
-    .sort((ua, ub) => rank(ua) - rank(ub) || (ledger.urls[ub].m || '').localeCompare(ledger.urls[ua].m || ''));
+  const valueGroups = new Map();
+  const newUrls = [];
+  for (const job of jobs.values()) {
+    if (!job.rep || !job.urls.some((url) => isNew(ledger.urls[url]))) continue;
+    const activeUrls = job.urls.filter((url) => !ledger.urls[url].gone);
+    const group = activeUrls.some((url) => isPreferredNewJobUrl(url, !ledger.urls[url].o)) ? 1
+      : activeUrls.some(hasDemand) ? 2 : 3;
+    valueGroups.set(job.rep, group);
+    if (newValueCounts) newValueCounts[group - 1] += 1;
+    newUrls.push(job.rep);
+  }
+  newUrls.sort((a, b) => valueGroups.get(a) - valueGroups.get(b)
+    || (ledger.urls[b].m || '').localeCompare(ledger.urls[a].m || ''));
 
   const priorityJobs = new Set();
   const priorityUrls = [...new Set(priority)].filter((url) => {
@@ -460,11 +470,6 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
   newUrls.slice(newHead).forEach((url) => push(url, 'URL_UPDATED', 'new'));
   priorityUrls.slice(reserved).forEach((url) => push(url, 'URL_UPDATED', 'priority'));
 
-  entries
-    .filter(([, e]) => e.gone && !e.d && !(e.o && !e.s) && !(e.g && daysBetween(e.g, today) < GONE_RECHECK_DAYS))
-    .sort(([, a], [, b]) => String(b.gone).localeCompare(String(a.gone)))
-    .forEach(([url]) => push(url, 'URL_DELETED', 'delete'));
-
   for (const [url, e] of entries) {
     if (fresh(e) && e.s && e.m && e.m > e.s) push(url, 'URL_UPDATED', 'updated');
   }
@@ -473,6 +478,11 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
     .sort(([ua, a], [ub, b]) => Number(representatives.has(ub)) - Number(representatives.has(ua))
       || (b.m || '').localeCompare(a.m || '') || backlogRank(ua) - backlogRank(ub));
   for (const [url] of backlog) push(url, 'URL_UPDATED', 'backlog');
+
+  entries
+    .filter(([, e]) => e.gone && !e.d && !(e.o && !e.s) && !(e.g && daysBetween(e.g, today) < GONE_RECHECK_DAYS))
+    .sort(([, a], [, b]) => String(b.gone).localeCompare(String(a.gone)))
+    .forEach(([url]) => push(url, 'URL_DELETED', 'delete'));
 
   return out;
 }
@@ -493,22 +503,9 @@ export function countDedupSkipped(ledger, { today = null, priority = [] } = {}) 
   return n;
 }
 
-/**
- * Order inside the "new" tier: the Italian URL of every new job before any
- * EN/DE/FR alternate (one request per job reaches Google first), Ticino first.
- * @param {string} url
- */
-export function newRank(url) {
-  const path = url.slice(SITE_ORIGIN.length);
-  const localized = /^\/(?:en|de|fr)\//.test(path) ? 2 : 0;
-  const ticino = /^(?:\/(?:en|de|fr))?\/[a-z-]*-(?:ticino|tessin)\//.test(path) ? 0 : 1;
-  return localized + ticino;
-}
-
-/** New-tier order for a job notified through one URL: Ticino first. */
-function ticinoRank(url) {
-  const path = url.slice(SITE_ORIGIN.length);
-  return /^(?:\/(?:en|de|fr))?\/[a-z-]*-(?:ticino|tessin)\//.test(path) ? 0 : 1;
+/** Preferred canton, or an Italian URL actually listed in the sitemaps. */
+export function isPreferredNewJobUrl(url, listed) {
+  return PREFERRED_CANTON_PATH_RX.test(url.slice(SITE_ORIGIN.length)) || (listed && urlLocale(url) === 'it');
 }
 
 /**

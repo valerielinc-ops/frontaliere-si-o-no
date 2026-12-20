@@ -94,7 +94,7 @@ export class ExpiredSliceOverflow<T> {
   }
 }
 
-type ArchiveRecord = ExpiredArchiveRecord & { id?: string; url?: string };
+type ArchiveRecord = ExpiredArchiveRecord & { id?: string; url?: string; sourceIdentity?: string };
 type ArchiveClaim = { rank: number; identity: string; ambiguous: boolean; verified: boolean };
 type PathScopedArchiveOwner<T> = {
   job: T;
@@ -108,7 +108,7 @@ type PathScopedArchiveOwner<T> = {
 
 function archiveIdentity(job: ArchiveRecord): string {
   // A reused board URL or slug alone is not a stable posting identity.
-  const url = identityUrlKey(job.url);
+  const url = job.sourceIdentity || identityUrlKey(job.url);
   const company = job.companyKey || job.company || '';
   const location = job.location || job.addressLocality || '';
   return job.id && company
@@ -125,6 +125,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   private pathScopedSlugs = new Set<string>();
   private pathScopedOwners = new Map<string, PathScopedArchiveOwner<T>>();
   private identities = new WeakMap<T, string>();
+  private redirectClaims = new Map<string, T | null>();
 
   constructor(
     private primary: Map<string, T>, private overflow: ExpiredSliceOverflow<T>,
@@ -293,6 +294,16 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     return false;
   }
 
+  observeRedirectClaim(job: T, slug: string): void {
+    const prior = this.redirectClaims.get(slug);
+    if (prior === undefined) this.redirectClaims.set(slug, job);
+    else if (prior && this.identityOf(prior) !== this.identityOf(job)) this.redirectClaims.set(slug, null);
+  }
+
+  redirectClaim(slug: string): T | undefined {
+    return this.redirectClaims.get(slug) ?? undefined;
+  }
+
   keys(): IterableIterator<string> { return this.claims.keys(); }
   hasClaim(slug: string): boolean { return this.claims.has(slug); }
   /** Count every requested exact key, including those with no selected owner. */
@@ -319,6 +330,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     this.claims.clear();
     this.pathScopedSlugs.clear();
     this.pathScopedOwners.clear();
+    this.redirectClaims.clear();
     this.identities = new WeakMap();
   }
 }

@@ -6,6 +6,7 @@
  * not crawl same-host navigation links: the hostname itself contains the word
  * "careers", which made the generic ATS BFS escape into Zurich's global board.
  */
+import { settleVacancyLocations, VacancyLocationError } from './vacancy-location-exclusion.mjs';
 import {
   fetchHtml,
   normalizeSpace,
@@ -15,6 +16,7 @@ import {
 import {
   detectLang,
   guessCategory,
+  isLocationExplicitlyForeign,
   normalizeContract,
 } from './dedicated-crawler-common.mjs';
 import {
@@ -49,7 +51,6 @@ const SOURCE = 'Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)';
  * the other N-1 vacancies (run 33694169583). Above this ratio — or with zero
  * publishable rows — the source itself changed and the run still fails closed.
  */
-const MAX_UNRESOLVED_LOCATION_RATIO = 0.5;
 
 /**
  * @typedef {object} ZurichInsuranceJob
@@ -89,7 +90,7 @@ const MAX_UNRESOLVED_LOCATION_RATIO = 0.5;
  * @property {boolean} needsRetranslation
  */
 
-/** @typedef {ZurichInsuranceJob[] & { discoveredCount: number, unresolvedLocationCount: number }} ZurichInsuranceJobList */
+/** @typedef {ZurichInsuranceJob[] & { discoveredCount: number, unresolvedLocationCount: number, locationExclusions: { count: number, reasons: Record<string, number> } }} ZurichInsuranceJobList */
 
 function decodeHtmlAttribute(value = '') {
   return String(value || '')
@@ -106,12 +107,6 @@ function normalizeKey(value = '') {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
-}
-
-function isSwissListingLocation(location = '') {
-  const value = String(location || '');
-  return /(?:^|,\s*)CH(?:\s|$)/i.test(value)
-    || isTargetSwissLocation(value, { includeAllCantons: true, includeBorderProximity: false });
 }
 
 function preservedSlug(value = '') {
@@ -246,7 +241,7 @@ export function parseZurichInsuranceListingPage(html = '', pageUrl = searchUrlFo
       rejected.push({ reason: 'untrusted_or_malformed_job_url', href: anchor.href });
       continue;
     }
-    if (!isSwissListingLocation(location)) {
+    if (isLocationExplicitlyForeign(location)) {
       rejected.push({ reason: 'non_swiss_listing_location', href: anchor.href, location });
       continue;
     }
@@ -325,6 +320,15 @@ async function fetchZurichInsuranceListingSnapshot({
     || verificationReqIds.some((reqId, index) => reqId !== firstPageReqIds[index])
   ) {
     throw new Error('Zurich listing first-page identity changed during pagination');
+  }
+
+  for (const row of verification.rows) {
+    const original = byReqId.get(row.reqId);
+    const originalCanton = inferAnyCanton(original?.location || '');
+    const verifiedCanton = inferAnyCanton(row.location);
+    if (originalCanton && verifiedCanton && originalCanton !== verifiedCanton) {
+      throw new Error(`Zurich listing location evidence conflicts for vacancy ${row.reqId}`);
+    }
   }
 
   return [...byReqId.values()];
@@ -448,10 +452,7 @@ export async function prepareZurichInsuranceCrawler({
 
   /** @returns {Promise<ZurichInsuranceJobList>} */
   const fetchJobs = async () => {
-    /** @type {ZurichInsuranceJobList} */
-    const jobs = Object.assign([], { discoveredCount: listings.length, unresolvedLocationCount: 0 });
-    /** @type {Array<{ url: string, title: string, location: string }>} */
-    const unresolved = [];
+    const settled = [];
     const crawlNow = now();
     const crawledAt = crawlNow.toISOString();
 
@@ -461,10 +462,10 @@ export async function prepareZurichInsuranceCrawler({
       const canton = inferAnyCanton(listing.location);
       const location = splitJobLocation(listing.location, canton).city;
       if (!canton || !location || !isTargetSwissLocation(listing.location, { includeAllCantons: true, includeBorderProximity: false })) {
-        // Per-row reject, not a run abort: the failure granularity is the run
-        // (aggregate gate below), so one undecodable office cannot zero the
-        // entire Zurich slice.
-        unresolved.push({ url: listing.url, title: listing.title, location: listing.location || '?' });
+        settled.push({
+          status: 'rejected',
+          reason: new VacancyLocationError(listing.reqId, listing.location ? 'unverifiable' : 'missing'),
+        });
         if (detailDelayMs > 0) await new Promise((resolve) => setTimeout(resolve, detailDelayMs));
         continue;
       }
@@ -487,7 +488,7 @@ export async function prepareZurichInsuranceCrawler({
       const sourceSlug = preservedSlug(existing?.slugByLocale?.[sourceLang])
         || (sourceLang === 'it' ? jobSlug : generatedSlug);
 
-      jobs.push({
+      settled.push({ status: 'fulfilled', value: {
         id: `${ZURICH_INSURANCE_KEY}-${listing.reqId}`,
         slug: jobSlug,
         slugByLocale: { [sourceLang]: sourceSlug },
@@ -523,26 +524,17 @@ export async function prepareZurichInsuranceCrawler({
         requirements: [],
         requirementsByLocale: { [sourceLang]: [] },
         needsRetranslation: true,
-      });
+      } });
 
       if (detailDelayMs > 0) await new Promise((resolve) => setTimeout(resolve, detailDelayMs));
     }
 
-    jobs.unresolvedLocationCount = unresolved.length;
-    console.log(
-      `   🧭 Zurich unresolved Swiss locations: ${unresolved.length}/${listings.length} listing row(s)`,
-    );
-    if (unresolved.length > 0) {
-      const locations = [...new Set(unresolved.map((item) => item.location))].sort();
-      const detail = `${unresolved.length}/${listings.length} row(s) across ${locations.length}`
-        + ` distinct location(s): ${locations.join(', ')}`;
-      if (jobs.length === 0 || unresolved.length / listings.length > MAX_UNRESOLVED_LOCATION_RATIO) {
-        throw new Error(`Zurich listing has unresolved Swiss locations: ${detail}.`);
-      }
-      console.warn(`   ⚠️ Zurich listing rejected unresolved Swiss locations: ${detail}.`);
-    }
-
-    return jobs;
+    const { values, locationExclusions } = settleVacancyLocations(ZURICH_INSURANCE_KEY, settled);
+    return Object.assign(values, {
+      discoveredCount: listings.length,
+      unresolvedLocationCount: locationExclusions.count,
+      locationExclusions,
+    });
   };
 
   return {

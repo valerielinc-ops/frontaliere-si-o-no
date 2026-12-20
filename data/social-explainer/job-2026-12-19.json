@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "kind": "job",
+  "slotDay": "2026-12-19",
+  "builtAt": "2026-12-20T12:48:49.270Z",
+  "script": {
+    "version": 1,
+    "id": "job-2026-12-19",
+    "kind": "job",
+    "day": "2026-12-19",
+    "sourceUrl": "https://frontaliereticino.ch/cerca-lavoro-ticino/incarico-temporaneo-rinnovabile-educatrice-educatore-ufficio-servizi-attivita-chiasso/",
+    "sourceLabel": "frontaliereticino.ch · offerte di lavoro",
+    "scenes": [
+      {
+        "type": "hook",
+        "say": "Che lavoro va per la maggiore tra i frontalieri? Ecco le 5 offerte più guardate ieri.",
+        "show": {
+          "kicker": "LAVORO IN SVIZZERA",
+          "title": "Che lavoro va per la maggiore?"
+        }
+      },
+      {
+        "type": "ranking",
+        "say": "Dal quinto al primo. Quinto: autista di betoniera, a Bellinzona. Quarto: Demi Chef de Partie Restaurant Buech, a Zürich. Terzo: infermiere, a Lugano. Secondo: Franchisee per migrolino a Lugano, a Lugano. Primo: incarico temporaneo, a Chiasso.",
+        "show": {
+          "title": "Le più viste di ieri",
+          "items": [
+            {
+              "rank": 1,
+              "title": "Incarico temporaneo",
+              "subtitle": "Comune di Chiasso · Chiasso"
+            },
+            {
+              "rank": 2,
+              "title": "Franchisee per migrolino a Lugano",
+              "subtitle": "migrolino · Lugano"
+            },
+            {
+              "rank": 3,
+              "title": "Infermiere",
+              "subtitle": "EOC – Ente Ospedaliero Cantonale"
+            },
+            {
+              "rank": 4,
+              "title": "Demi Chef de Partie Restaurant",
+              "subtitle": "The Living Circle · Zürich"
+            },
+            {
+              "rank": 5,
+              "title": "Autista di betoniera",
+              "subtitle": "PEMSA · Bellinzona"
+            }
+          ]
+        }
+      },
+      {
+        "type": "document",
+        "say": "In cima c'è questo annuncio. Comune di Chiasso cerca un incarico temporaneo. È il più visto ieri. Lo trovi sul sito.",
+        "show": {
+          "title": "Incarico temporaneo",
+          "lines": [
+            "Comune di Chiasso"
+          ],
+          "stamp": "1° posto"
+        }
+      },
+      {
+        "type": "number",
+        "say": "Il primo posto ha avuto 78 visite ieri.",
+        "show": {
+          "label": "Visite ieri al primo posto",
+          "value": 78,
+          "unit": "visite"
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Segui il profilo: ogni giorno cinque offerte di lavoro, senza cercarle una per una. Domani una nuova classifica.",
+        "show": {
+          "text": "Ogni giorno le offerte più viste"
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve, ecco il podio da ricordare.",
+        "show": {
+          "title": "Il podio",
+          "rows": [
+            {
+              "badge": "1",
+              "text": "Incarico temporaneo"
+            },
+            {
+              "badge": "2",
+              "text": "Franchisee per migrolino"
+            },
+            {
+              "badge": "3",
+              "text": "Infermiere"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Tu che lavoro cerchi? Dimmelo nei commenti. Le offerte complete sono sul sito, link in bio.",
+        "show": {
+          "question": "Che lavoro cerchi tu?",
+          "cta": "Tutte le offerte: link in bio"
+        }
+      }
+    ],
+    "summary": "Le 5 offerte di lavoro più viste ieri."
+  },
+  "ledgerItems": [
+    {
+      "id": "incarico-temporaneo-rinnovabile-educatrice-educatore-ufficio-servizi-attivita-chiasso",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/incarico-temporaneo-rinnovabile-educatrice-educatore-ufficio-servizi-attivita-chiasso/",
+      "views": 78
+    },
+    {
+      "id": "franchisee-per-migrolino-a-lugano-migrolino-lugano",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/franchisee-per-migrolino-a-lugano-migrolino-lugano/",
+      "views": 55
+    },
+    {
+      "id": "infermiere-a-50-100-eoc-ente-ospedaliero-cantonale-lugano",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/infermiere-a-50-100-eoc-ente-ospedaliero-cantonale-lugano/",
+      "views": 51
+    },
+    {
+      "id": "demi-chef-de-partie-restaurant-buech-80-100-tutti-i-generi-the-living-circle-zurich",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-zurigo/demi-chef-de-partie-restaurant-buech-80-100-tutti-i-generi-the-living-circle-zurich/",
+      "views": 32
+    },
+    {
+      "id": "autista-di-betoniera-pemsa-bellinzona",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/autista-di-betoniera-pemsa-bellinzona/",
+      "views": 31
+    }
+  ],
+  "lines": [
+    "1. Incarico temporaneo — Comune di Chiasso",
+    "2. Franchisee per migrolino a Lugano — migrolino",
+    "3. Infermiere — EOC – Ente Ospedaliero Cantonale",
+    "4. Demi Chef de Partie Restaurant — The Living Circle",
+    "5. Autista di betoniera — PEMSA"
+  ],
+  "video": {
+    "bytes": 11699919,
+    "sha256": "2c346a638425e4920daf2f3b9c080d11c289c0eb7d369161ee537f484be0e90f",
+    "durationMs": 46966,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+d7354c92",
+    "voiceId": "supertonic-3/M4/molto-espressiva",
+    "voiceDirection": "supertonic-direction-2/molto-espressiva",
+    "hookMotif": "jobs",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 16/16 superati",
+    "aiDisclosureInVideo": true
+  },
+  "story": true,
+  "aiDisclosureInVideo": true,
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-19.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-19-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2026-12-19.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2026-12-19-0.jpg"
+    }
+  }
+}

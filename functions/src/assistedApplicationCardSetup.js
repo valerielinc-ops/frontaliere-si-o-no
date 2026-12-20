@@ -1,3 +1,4 @@
+import { hasUnpaidSubmissionDecline } from './assistedApplicationConstants.js';
 /**
  * «Paga dopo»: the candidate registers a card instead of paying 2.99 € now; 5.99 € is charged once, after the
  * application was sent (assistedApplicationSubmissionCharge.js).
@@ -82,7 +83,7 @@ export async function payOnSubmissionStanding(firestore, userId, exceptOrderId) 
     if (doc.id === exceptOrderId) continue;
     const order = doc.data() || {};
     if (heldSlot(order)) open += 1;
-    if (order.paymentStatus === 'charge_failed') unpaidFailure = true;
+    if (hasUnpaidSubmissionDecline(order) || order.unpaidWithdrawal?.status === 'sent') unpaidFailure = true;
   }
   return { open, unpaidFailure };
 }

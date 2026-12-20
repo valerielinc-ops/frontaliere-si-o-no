@@ -1376,7 +1376,7 @@ function hasExactKeys(value, expected) {
 
 function canonicalEntry(value, slug, label) {
   if (!isRecord(value)) throw new Error(`${label} entry ${JSON.stringify(slug)} is not an object`);
-  const allowedKeys = new Set([...LOCALES, 'alias', 'cantonRootRedirects', 'exactVacancyRedirects']);
+  const allowedKeys = new Set([...LOCALES, 'alias', 'cantonRootRedirects', 'exactVacancyRedirects', 'activeCantonRoots']);
   for (const key of Object.keys(value)) {
     if (!allowedKeys.has(key)) throw new Error(`${label} entry ${JSON.stringify(slug)} has an unknown field`);
   }
@@ -1422,6 +1422,14 @@ function canonicalEntry(value, slug, label) {
   }
   if (exact) {
     result.exactVacancyRedirects = exact;
+    fieldCount += 1;
+  }
+  if (Object.hasOwn(value, 'activeCantonRoots')) {
+    const roots = canonicalJobCanonCantonRoots(value.activeCantonRoots);
+    if (Object.keys(roots).some((locale) => Object.hasOwn(result.cantonRootRedirects ?? {}, locale))) {
+      throw new Error(`${label} entry ${JSON.stringify(slug)} has conflicting active canton-root scope`);
+    }
+    result.activeCantonRoots = roots;
     fieldCount += 1;
   }
   if (fieldCount === 0) throw new Error(`${label} entry ${JSON.stringify(slug)} has no locale targets`);

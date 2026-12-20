@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
   readExisting: vi.fn(() => [] as object[]),
-  writeSlice: vi.fn(async () => ({ written: true, shrinkAccepted: false })),
+  writeSlice: vi.fn(async (_key: string, _jobs: object[], _options: object) => ({ written: true, shrinkAccepted: false })),
   writeSummary: vi.fn(),
   registerSummaryGuard: vi.fn(),
   assemble: vi.fn(async () => undefined),
@@ -20,6 +20,12 @@ vi.mock('../scripts/assemble-jobs-dataset.mjs', () => ({
   markCrawlerSummaryAbortKind: vi.fn(),
   assembleJobsDataset: mocks.assemble,
   readExistingCrawlerJobs: mocks.readExisting,
+}));
+
+vi.mock('../scripts/lib/dedicated-crawler-common.mjs', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../scripts/lib/dedicated-crawler-common.mjs')>(),
+  runDedicatedBaseCrawler: vi.fn(async () => undefined),
+  validateDedicatedLocaleCoverage: vi.fn(),
 }));
 
 vi.mock('../scripts/lib/expired-jobs-archive.mjs', () => ({
@@ -173,6 +179,54 @@ describe('Tertianum route locality stays bound to the detail title and official 
 });
 
 describe('Tertianum snapshot publication', () => {
+  it.each([5, 4])('applies the location exclusion limit to %i title-matched routes', async (count) => {
+    const details = Object.fromEntries(Array.from({ length: count }, (_, index) => {
+      const city = index === 0 ? 'Unknownville' : 'Horgen';
+      const url = `https://jobs.tertianum.ch/job/${city}-Engineer-${index}-ZH-8810/${1234600 + index}/`;
+      return [url, detailHtml(`Engineer ${index}`)];
+    }));
+    const sitemap = `<urlset>${Object.keys(details).map((url) => `<url><loc>${url}</loc></url>`).join('')}</urlset>`;
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, details)));
+
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'tertianum-location-exclusion-'));
+    try {
+      const result = runStandardCrawlerPipeline({
+        companyKey: 'tertianum',
+        companyLabel: 'Tertianum',
+        root,
+        fetchJobs: fetchAllTertianumJobs,
+        isCompanyJob: (job: { companyKey?: string }) => job.companyKey === 'tertianum',
+        isTrustedDomain: () => true,
+      });
+      if (count === 4) {
+        await expect(result).rejects.toThrow(/location exclusion limit.*excluded=1\/4/);
+        expect(mocks.writeSlice).not.toHaveBeenCalled();
+      } else {
+        await result;
+        expect(mocks.writeSlice).toHaveBeenCalledWith(
+          'tertianum',
+          expect.arrayContaining([expect.objectContaining({ url: Object.keys(details)[1] })]),
+          expect.anything(),
+        );
+        expect(mocks.writeSlice.mock.calls[0][1]).toHaveLength(4);
+        expect(mocks.writeSummary).toHaveBeenCalledWith(expect.objectContaining({
+          locationExclusions: { count: 1, reasons: { 'location-unverifiable': 1 } },
+        }));
+      }
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('rejects a known locality with contradictory canton evidence', async () => {
+    const url = 'https://jobs.tertianum.ch/job/Horgen-Engineer-BE-8810/1234600/';
+    const sitemap = `<urlset><url><loc>${url}</loc></url></urlset>`;
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => sourceResponse(input, sitemap, {
+      [url]: detailHtml('Engineer'),
+    })));
+    await expect(fetchAllTertianumJobs()).rejects.toThrow(/locality\/postal evidence could not be reconciled/);
+  });
+
   it('rejects a mixed snapshot at a mismatched detail title and leaves the previous slice untouched', async () => {
     const firstUrl = 'https://jobs.tertianum.ch/job/Horgen-Engineer-ZH-8810/1234567/';
     const secondUrl = 'https://jobs.tertianum.ch/job/Zurich-Manager-ZH-8001/7654321/';

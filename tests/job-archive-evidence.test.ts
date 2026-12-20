@@ -10,6 +10,7 @@ import { resolveExpiredEmitPath } from '../build-plugins/shared/expiredEmitPath'
 import { ExpiredSliceOverflow, HistoricalArchivePayloads } from '../build-plugins/shared/expiredSliceOverflow';
 import { verifiedExpiredArchiveRoute } from '../build-plugins/shared/expiredArchiveOwner';
 import { demandRouteSlug } from '../build-plugins/shared/expiredDemandRoutes';
+import { hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, safeJobDisplayTitle } from '../scripts/lib/offensive-term-guard.mjs';
 
 describe('recorded versus URL-inferred job identity', () => {
   it('uses the original German alias key for archived identity while rendering at the canonical path', () => {
@@ -20,7 +21,7 @@ describe('recorded versus URL-inferred job identity', () => {
     expect(selfHealingEnd).toBeGreaterThan(selfHealingStart);
     const selfHealing = source.slice(selfHealingStart, selfHealingEnd);
     const lookupStart = selfHealing.indexOf('const job = historicalArchivePayloads.take(');
-    const lookupEnd = selfHealing.indexOf('const hreflangLinks =', lookupStart);
+    const lookupEnd = selfHealing.indexOf('const leaf = demandRouteSlug(relPath);', lookupStart);
     expect(lookupStart).toBeGreaterThan(-1);
     expect(lookupEnd).toBeGreaterThan(lookupStart);
     const lookup = selfHealing.slice(lookupStart, lookupEnd);
@@ -100,7 +101,8 @@ describe('recorded versus URL-inferred job identity', () => {
       'historicalArchiveHeading', 'inlineScriptJson', 'cantonSectionName',
       'getCantonDisplayLabel', 'buildArchivedJobPosting', 'resolveArchivedEmployer', 'knownEmployerProfileSlugs',
       'countHtmlBodyWords', 'MIN_INDEXABLE_WORDS', 'ROBOTS_INDEX_ENHANCED',
-      'ROBOTS_NOINDEX_FOLLOW', 'buildSoftLandingHtml', rendererCode,
+      'ROBOTS_NOINDEX_FOLLOW', 'buildSoftLandingHtml', 'hasOffensiveTerm', 'introducesOffensiveTerm',
+      'jobOffensiveSourceTitle', 'safeJobDisplayTitle', rendererCode,
     )(
       { de: { notice: 'Archiviert', original: 'Originalanzeige', next: 'Weitere Angebote', cta: 'Alle Angebote', details: 'Details', headingQualifier: '', noDescription: 'Keine Beschreibung', nextBody: 'Weitere Anzeigen.' } },
       unverifiedJobCopy,
@@ -133,6 +135,7 @@ describe('recorded versus URL-inferred job identity', () => {
       'index,follow',
       'noindex,follow',
       (...parts: unknown[]) => parts.join('\n'),
+      hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, safeJobDisplayTitle,
     );
     const html = renderHistoricalArchive(slug, resolution.path, 'de', archive);
 
@@ -190,7 +193,8 @@ describe('recorded versus URL-inferred job identity', () => {
       expect.soft(normalHtml).toContain(path);
       expect.soft(normalHtml).toContain(expectedLabel);
       const historicalHtml = execute(`${safety}\nreturn buildHistoricalArchiveHtml('url-reference', '/historical-reference/', locale, archive);`, {
-        ...bindings, archive, UNVERIFIED_JOB_SOCIAL_PREVIEW: socialPreview, unverifiedJobCopy, buildArchivedJobPosting, resolveArchivedEmployer, renderJobDescriptionContent, renderJobPostingDescription, jobTitleLocaleQualifiers, knownEmployerProfileSlugs: new Set(),
+        ...bindings, archive, hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, safeJobDisplayTitle,
+        UNVERIFIED_JOB_SOCIAL_PREVIEW: socialPreview, unverifiedJobCopy, buildArchivedJobPosting, resolveArchivedEmployer, renderJobDescriptionContent, renderJobPostingDescription, jobTitleLocaleQualifiers, knownEmployerProfileSlugs: new Set(),
         finalizeJobBoardTitle: String, jobDisplayTitle: (job: { title?: string } | null | undefined) => job?.title || '',
         expiredDemandIndexable: true,
         historicalArchiveCopy: { [locale]: { notice: 'Archived', original: 'Original', next: 'Browse', cta: 'Browse', details: 'Details' } },
@@ -242,12 +246,12 @@ describe('recorded versus URL-inferred job identity', () => {
     expect(employerStart).toBeGreaterThan(-1);
     expect(employerEnd).toBeGreaterThan(employerStart);
     const code = ts.transpileModule(`${source.slice(employerStart, employerEnd)}\n${source.slice(start, end)} return expiredDataObj;`, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
-    const run = new Function('hasRealTitle', 'ejData', 'gscInfo', 'slugInfo', 'locale', 'relPath', 'slug', 'resolveArchivedEmployer', 'jobLocation', 'recordedTitleForLocale', 'jobContract', 'jobDatePosted', 'jobSalaryMin', 'jobSalaryMax', 'jobSalaryCurrency', 'jobSalarySource', code);
+    const run = new Function('hasRealTitle', 'ejData', 'gscInfo', 'slugInfo', 'locale', 'relPath', 'slug', 'resolveArchivedEmployer', 'jobLocation', 'jobTitle', 'jobOffensiveSourceTitle', 'introducesOffensiveTerm', 'jobContract', 'jobDatePosted', 'jobSalaryMin', 'jobSalaryMax', 'jobSalaryCurrency', 'jobSalarySource', code);
     const info = { title: 'Locale role', titleByLocale: { en: 'Locale role' }, descriptionByLocale: { en: 'Locale description' }, slugByLocale: { fr: 'another-reference' }, sector: 'Unverified sector' };
     const seedFor = (archive: Parameters<typeof resolveArchivedEmployer>[0]) => run(
       hasRealTitle, archive, info, { company: 'URL employer', companyKey: 'url-employer' },
       'en', '/en/find-jobs-zurich/own-route/', 'tracking-key',
-      resolveArchivedEmployer, 'URL place', (loc: string) => info.titleByLocale[loc as 'en'] || info.title,
+      resolveArchivedEmployer, 'URL place', info.title, jobOffensiveSourceTitle, introducesOffensiveTerm,
     );
     const seed = seedFor(undefined);
     expect(seed).toMatchObject({ company: 'URL employer', companyKey: 'url-employer' });
@@ -273,19 +277,26 @@ describe('recorded versus URL-inferred job identity', () => {
     const start = source.indexOf('const buildHistoricalArchiveHtml =');
     const end = source.indexOf('for (const slug in tracking)', start);
     const safety = source.slice(start, end);
-    const titleExpression = safety.match(/const titleRaw = ([^\n]+);/)?.[1];
+    const titleExpression = safety.match(/const titleRaw = ([^;]+);/)?.[1];
     expect(titleExpression).toBeTruthy();
-    const title = new Function('recordedIdentity', 'archive', 'slugInfo', 'copy', 'unknownCopy', 'stripLiteralMarkdownFromTitle', `return ${titleExpression};`)(false, { title: 'Unverified record title' }, { title: 'Nurse' }, { original: 'Original details' }, unverifiedJobCopy.en, (value: string) => value);
+    const title = new Function('recordedIdentity', 'archive', 'slugInfo', 'copy', 'unknownCopy', 'stripLiteralMarkdownFromTitle', 'safeJobDisplayTitle', 'locale', `return ${titleExpression};`)(false, { title: 'Unverified record title' }, { title: 'Nurse' }, { original: 'Original details' }, unverifiedJobCopy.en, String, safeJobDisplayTitle, 'en');
     expect(title).toBe(unverifiedJobCopy.en.title);
     for (const binding of ['composeSerpJobTitle(titleRaw,', 'historicalArchiveHeading(titleRaw,', '${esc(titleRaw)}', '${titleRaw}', 'name: titleRaw']) expect(safety).toContain(binding);
   });
   it('uses only the literal URL reference for the normal unverified heading', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
     const block = source.slice(source.indexOf('const unknownCopy = unverifiedJobCopy[locale as'));
-    const expression = block.match(/const jobTitle = ([^\n]+);/)?.[1];
-    expect(expression).toBeTruthy();
-    const title = new Function('hasRealTitle', 'ejData', 'gscInfo', 'slugInfo', 'locale', 'copy', 'stripLiteralMarkdownFromTitle', `return ${expression};`)(false, { title: 'Partial record title' }, { titleByLocale: { en: 'Wrong GSC role' } }, { title: 'URL reference' }, 'en', unverifiedJobCopy.en, (value: string) => value);
-    expect(title).toBe('URL reference');
+    const declarations = block.match(/const candidateTitle = [^;]+;\s*const jobTitle = [^;]+;/)?.[0];
+    expect(declarations).toBeTruthy();
+    const renderTitle = new Function(
+      'hasRealTitle', 'ejData', 'gscInfo', 'slugInfo', 'locale', 'copy', 'stripLiteralMarkdownFromTitle',
+      'safeJobDisplayTitle', `${declarations} return jobTitle;`,
+    );
+    const title = (reference: string) => renderTitle(
+      false, { title: 'Partial record title' }, { title: 'Unverified GSC title' }, { title: reference }, 'en', unverifiedJobCopy.en, String, safeJobDisplayTitle,
+    );
+    expect(title('URL reference')).toBe('URL reference');
+    expect(title('Pedophile')).toBe(unverifiedJobCopy.en.title);
   });
   it('accepts exact archive records without inventing an id or source URL requirement', () => {
     expect(hasRecordedJobIdentity({ title: 'Hotelfachassistentin 60-100%' })).toBe(true);

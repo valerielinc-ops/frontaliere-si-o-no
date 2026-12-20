@@ -145,7 +145,7 @@ describe('crawler groups: WIF auth for the jobs source relay', () => {
           JOBS_SOURCE_RELAY_URL: SOURCE_RELAY_URL,
           JOBS_SOURCE_RELAY_ID_TOKEN: ID_TOKEN_EXPR,
         });
-        // The original three sources have no other path: fail closed. Workday
+        // Required-relay sources have no other path: fail closed. Workday
         // members (#20279) use the relay only as a rescue after a direct 429,
         // so a failed auth step must leave their direct crawl untouched.
         if (WORKDAY_SLUGS.has(relaySlug)) {
@@ -207,7 +207,7 @@ describe('crawler groups: WIF auth for the jobs source relay', () => {
       .filter((id) => reachesWorkday(path.join(ROOT, `scripts/update-${id}-jobs.mjs`)))
       .sort();
     expect([...WORKDAY_RELAY_CRAWLER_SLUGS].sort()).toEqual(derived);
-    // A Workday member never doubles as one of the three required-relay sources.
+    // A Workday member never doubles as a required-relay source.
     expect([...WORKDAY_RELAY_CRAWLER_SLUGS].filter((slug) => SOURCE_RELAY_CRAWLER_SLUGS.includes(slug))).toEqual([]);
   });
 

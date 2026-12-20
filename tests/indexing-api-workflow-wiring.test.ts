@@ -192,6 +192,14 @@ describe('the indexing job reads the active-job dataset', () => {
     }
   });
 
+  it('loads the published slug map that carries source language alongside the slugs', () => {
+    expect(read('scripts/lib/indexing-jobs-dataset.mjs')).toContain('${CDN_ASSET_ORIGIN}/data/jobs-slug-map.json');
+    const producer = read('build-plugins/localeJobsSplitPlugin.ts');
+    const slugMap = producer.slice(producer.indexOf('const slugMap = jobs.map'), producer.indexOf('// Sharded slug map'));
+    expect(slugMap).toContain("path.resolve(dataDir, 'jobs-slug-map.json')");
+    expect(slugMap).toContain('entry.sourceLang = j.sourceLang');
+  });
+
   it('does not check out the crawler slices: the dataset comes from the CDN', () => {
     expect(excluded).toContain('data/jobs/');
     expect(read('scripts/lib/indexing-jobs-dataset.mjs')).toMatch(/CDN_ASSET_ORIGIN\}\/data\/jobs-it-index\.json/);

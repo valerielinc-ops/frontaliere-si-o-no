@@ -11,6 +11,7 @@ import {
   OUTCOME_STATES,
   buildOutcome,
   findLoopPolicy,
+  text,
 } from './loop-fleet-contract.mjs';
 
 function finite(value) {
@@ -25,10 +26,6 @@ function iso(value) {
 
 function object(value) {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value));
-}
-
-function text(value) {
-  return typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
 }
 
 function measuredStatus(value) {

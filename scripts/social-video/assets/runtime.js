@@ -406,6 +406,12 @@
     yoyo(w, { opacity: 1 }, { opacity: 0.35 }, tw + 0.4, end, 0.18);
     var cx = [124, 320, 516];
     cx.forEach(function (x, i) { burst(root, x + 8, 110, tw + 0.05 + i * 0.05, 6, ['#fbbf24', '#8f7dff', '#34d399']); });
+    // dopo le scintille i rulli respirano fino alla fine del gancio (calcolo in motifs.mjs, waitPulse):
+    // il solo lampeggio della cornice non basta a far vedere movimento. Numero PARI di mezze corse: tornano a scala 1.
+    if (S.idle) {
+      var ih = S.idle.halves + (S.idle.halves % 2), idur = S.idle.half * S.idle.halves / ih;
+      for (var q = 0; q < 3; q++) ft('#' + id + '-r' + q, { scale: 1 }, { scale: 1.05, duration: idur, yoyo: true, repeat: ih - 1, ease: 'sine.inOut' }, S.idle.start);
+    }
   };
   M.document = function (id, S, root, t0, end) {
     S.papers.forEach(function (tp, k) {
@@ -464,9 +470,18 @@
       M[d.motif](id, b.motif, root, t0, sc.end, card);
       ft(root, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, t0 + 0.05);
     }
+    // quiz: le parole già entrate e le opzioni pulsano mentre aspettano la voce (calcolo in scenes.mjs, waitPulse).
+    // Tutte le parole entrate, non solo l'ultima: una parola corta («o») da sola non si vede muovere.
+    // Numero PARI di mezze corse: ogni tratto finisce a scala 1, anche nell'istante della copertina.
+    function waitScale(el, p, peak) {
+      var h = p.halves + (p.halves % 2);
+      ft(el, { scale: 1 }, { scale: peak, duration: p.half * p.halves / h, yoyo: true, repeat: h - 1, ease: 'sine.inOut' }, p.start);
+    }
+    if (b.pulse) b.pulse.words.forEach(function (segs, k) { var inSoFar = words.slice(0, k + 1); (segs || []).forEach(function (p) { waitScale(inSoFar, p, 1.06); }); });
     for (var i = 0; i < d.n; i++) {
       var o = E(id + '-o' + i), ti = b.optIn[i];
       ft(o, { opacity: 0, x: 70, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 0.5, ease: 'back.out(1.6)' }, ti);
+      if (b.pulse) (b.pulse.options[i] || []).forEach(function (p) { waitScale(o, p, 1.03); });
       // l'opzione «si accende» mentre la voce la pronuncia
       ft(o, { borderColor: '#cfc7ff', backgroundColor: '#f5f3ff' }, { borderColor: '#533afd', backgroundColor: '#ebe7ff', duration: 0.18 }, ti + 0.7 + i * 0.05);
       ft(o, { borderColor: '#533afd', backgroundColor: '#ebe7ff' }, { borderColor: '#cfc7ff', backgroundColor: '#f5f3ff', duration: 0.3 }, ti + 1.25 + i * 0.05);

@@ -1,0 +1,27 @@
+{
+  "companyKey": "imt-ch",
+  "companyName": "IMT Information Management Technology AG",
+  "companyHost": "imt.ch",
+  "verifiedEmployerDomain": "imt.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.imt.ch/de/offene-stellen"
+  ],
+  "detailTemplate": "/de/offene-stellen-detail/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 5,
+  "sampleTitles": [
+    "Elektroniker 100 % (m/w)",
+    "Embedded Software Lifecycle Engineer (80- 100%)",
+    "Embedded Softwareingenieure/-innen (80-100%)",
+    "Regulatory Affairs Manager (80-100%)",
+    "Sachbearbeiter/In Lohnbuchhaltung & Personaladministration 40-60%"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-20T13:15:26.328Z",
+  "candidateKey": "imt-information-management-technology@buchs-sg"
+}

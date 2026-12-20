@@ -131,6 +131,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WINDOW_DAYS: ${{ inputs.window_days || '15' }}
           OPEN_ISSUES_LIMIT: '100'
+          SOURCE_REF: ${{ github.ref }}
         run: |
           set -euo pipefail
           gh issue list --state open --label crawler-data-quality \
@@ -143,6 +144,7 @@ jobs:
             --output /tmp/crawler-data-quality-candidates.json \
             --body-dir /tmp \
             --window-days "$WINDOW_DAYS" \
+            --source-ref "$SOURCE_REF" \
             --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
       - name: Execute bounded issue actions

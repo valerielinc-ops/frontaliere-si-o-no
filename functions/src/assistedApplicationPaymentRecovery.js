@@ -1,3 +1,4 @@
+import { hasUnpaidSubmissionDecline, unpaidWithdrawalBlocksPayment } from './assistedApplicationConstants.js';
 /**
  * Automated recovery of assisted-application checkouts left in `pending`.
  *
@@ -76,10 +77,11 @@ function paymentProviderFor(order) {
 
 /**
  * «Paga dopo»: the fee of a `charge_failed` order is paid with a normal 5.99 € checkout from the order page.
- * It is not an abandoned cart (no reminders: the one e-mail is sent by the charge) but it is resumable.
+ * It uses the submission charge notification schedule and remains resumable.
  */
 function isFailedChargeOrder(order) {
-  return order?.paymentOption === 'on_submission' && order.paymentStatus === 'charge_failed';
+  return (hasUnpaidSubmissionDecline(order) || (order?.unpaidWithdrawal?.status === 'kept'
+    && ['authorized', 'charge_failed'].includes(order.paymentStatus))) && (order.paymentStatus === 'charge_failed' || Boolean(order.submissionCharge?.fallbackCheckoutAt));
 }
 
 function isPendingPaymentOrder(order) {
@@ -230,11 +232,11 @@ function stripeEventObject(session, orderId, order) {
 }
 
 async function reconcileStripePaid({ db, orderId, order, session, applyStripe = handleAssistedApplicationWebhookEvent }) {
-  await applyStripe({
+  const handled = await applyStripe({
     type: 'checkout.session.completed',
     data: { object: stripeEventObject(session, orderId, order) },
-  }, { db: () => db, ts: FieldValue.serverTimestamp() });
-  return { status: 'paid' };
+  }, { db: () => db, ts: FieldValue.serverTimestamp(), fromPaymentRecovery: true });
+  return { status: handled === false ? 'withdrawal_in_progress' : 'paid' };
 }
 
 async function reserveCheckoutRenewal({ db, orderId, order, nowMs }) {
@@ -244,6 +246,7 @@ async function reserveCheckoutRenewal({ db, orderId, order, nowMs }) {
     if (!snapshot.exists) return { status: 'missing' };
     const current = snapshot.data() || {};
     if (current.paymentStatus === 'paid') return { status: 'paid' };
+    if (unpaidWithdrawalBlocksPayment(current)) return { status: 'waiting_provider', reason: 'unpaid_withdrawal' };
     if (current.paymentStatus === 'refunded') return { status: 'waiting_provider', reason: 'payment_refunded' };
     // The provider response described the captured checkout, not a newer one
     // another request may already have published while we were awaiting it.
@@ -360,6 +363,7 @@ async function renewSumUpCheckout({ db, orderId, order, nowMs, createSumUp = cre
       const snapshot = await transaction.get(ref);
       const current = snapshot.exists ? snapshot.data() || {} : {};
       if (current.paymentStatus === 'paid') return { status: 'paid' };
+      if (unpaidWithdrawalBlocksPayment(current)) return { status: 'waiting_provider', reason: 'unpaid_withdrawal' };
       if (current.paymentStatus === 'refunded') return { status: 'waiting_provider', reason: 'payment_refunded' };
       if (current.checkoutSessionStatus !== 'creating' || current.checkoutAttempt !== reservation.checkoutAttempt
         || checkoutIdFor(current) !== checkoutIdFor(order)) return { status: 'in_progress' };
@@ -396,6 +400,8 @@ export async function inspectPendingAssistedApplicationPayment({
   applySumUp = applyAssistedApplicationSumUpCheckout,
   applyStripe = handleAssistedApplicationWebhookEvent,
 } = {}) {
+  const current = (await db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId).get()).data();
+  if (unpaidWithdrawalBlocksPayment(current || order)) return { status: 'withdrawal_in_progress' };
   const provider = paymentProviderFor(order);
   if (!provider) return { status: 'error', reason: 'payment_provider_missing' };
   const checkoutId = checkoutIdFor(order);
@@ -408,7 +414,8 @@ export async function inspectPendingAssistedApplicationPayment({
     }
     const status = String(checkout?.status || '').toUpperCase();
     if (status === 'PAID') {
-      const result = await applySumUp(checkout, { db: () => db, ts: FieldValue.serverTimestamp() });
+      const result = await applySumUp(checkout, { db: () => db, ts: FieldValue.serverTimestamp(), fromPaymentRecovery: true });
+      if (result?.reason === 'withdrawal_in_progress') return { status: 'withdrawal_in_progress' };
       return result?.paymentStatus === 'paid' ? { status: 'paid' } : { status: 'error', reason: 'sumup_paid_amount_mismatch' };
     }
     if (status === 'PENDING' || status === 'OPEN') return { status: 'open' };
@@ -419,6 +426,7 @@ export async function inspectPendingAssistedApplicationPayment({
       return db.runTransaction(async (transaction) => {
         const snapshot = await transaction.get(ref);
         const current = snapshot.exists ? snapshot.data() || {} : {};
+        if (unpaidWithdrawalBlocksPayment(current)) return { status: 'withdrawal_in_progress' };
         if (current.paymentStatus === 'paid') return { status: 'paid' };
         if (current.paymentProvider !== SUMUP_PAYMENT_PROVIDER || current.sumupCheckoutId !== checkoutId
           || current.paymentStatus === 'refunded' || current.checkoutSessionStatus === 'creating') return { status: 'in_progress' };
@@ -732,6 +740,9 @@ export async function handleResumeAssistedApplicationPayment(
   if (order.paymentStatus === 'paid') {
     return { status: 200, body: { ok: true, status: 'paid', orderId, url: buildOrderPageUrl(order, orderId) } };
   }
+  if (unpaidWithdrawalBlocksPayment(order)) {
+    return { status: 409, body: { ok: false, error: 'withdrawal_in_progress' } };
+  }
   const failedCharge = isFailedChargeOrder(order) && Boolean(order.sumupCheckoutId);
   if (!failedCharge && !isPendingPaymentOrder(order) && !VALID_PAYMENT_FAILURES.has(String(order.paymentFailureReason || ''))) {
     return { status: 409, body: { ok: false, error: 'payment_not_resumable' } };
@@ -759,6 +770,7 @@ export async function handleResumeAssistedApplicationPayment(
     }
     if (result.session?.url) return { status: 200, body: { ok: true, status: 'open', paymentProvider: 'stripe', url: result.session.url, orderId } };
   }
+  if (result.status === 'withdrawal_in_progress') return { status: 409, body: { ok: false, error: 'withdrawal_in_progress' } };
   if (result.status === 'in_progress') return { status: 409, body: { ok: false, error: 'payment_session_in_progress' } };
   if (result.status === 'waiting_provider') return { status: 409, body: { ok: false, error: 'payment_processing' } };
   return { status: 502, body: { ok: false, error: result.reason || 'payment_session_unavailable' } };

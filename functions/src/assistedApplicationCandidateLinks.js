@@ -88,7 +88,7 @@ function pinnedGet(url, pinned, { requestImpl, signal, maxBytes, browser, inspec
  */
 export async function readPublicPage(startUrl, {
   resolve = lookup, requestImpl = request, signal = AbortSignal.timeout(LINK_PAGE_TIMEOUT_MS),
-  maxRedirects = LINK_PAGE_MAX_REDIRECTS, maxBytes = LINK_PAGE_MAX_BYTES, retryBlocked = false,
+  maxRedirects = LINK_PAGE_MAX_REDIRECTS, maxBytes = LINK_PAGE_MAX_BYTES, retryBlocked = false, beforeRequest = null,
 } = {}) {
   let current = String(startUrl || '');
   let browser = false;
@@ -97,6 +97,7 @@ export async function readPublicPage(startUrl, {
     if (!isFetchablePublicUrl(current)) throw fail('link_page_not_public');
     const url = new URL(current);
     if (url.port) throw fail('link_page_not_public');
+    if (beforeRequest && !await beforeRequest(url)) throw fail('link_page_not_allowed');
     const addresses = await resolve(url.hostname, { all: true });
     if (!addresses.length || addresses.some((entry) => isPrivateAddress(entry.address))) throw fail('link_page_not_public');
     const options = { requestImpl, signal, maxBytes };

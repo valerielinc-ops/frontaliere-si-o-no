@@ -572,27 +572,7 @@ describe('L7 Experiment Allocator', () => {
   describe('declared idle state (no active experiment)', () => {
     function idleExport(overrides: Record<string, unknown> = {}) {
       return {
-        schemaVersion: 1,
-        loopId: 'L7',
-        status: 'idle',
-        quality: 'zero',
-        generatedAt: NOW.toISOString(),
-        independent: true,
-        activeExperiments: 0,
-        eligibleCohort: null,
-        assignments: null,
-        exposures: null,
-        primaryOutcomes: null,
-        guardrailBreaches: null,
-        persistentAssignments: null,
-        contaminatedAssignments: null,
-        durationDays: null,
-        evidence: {
-          source: 'data/experiments/active-experiments.json declares no active experiment; no telemetry source was queried',
-          sourceRefs: ['experiment-assignment-exposure-outcome'],
-          status: 'idle',
-        },
-        reason: 'no experiment is registered as active (data/experiments/active-experiments.json)',
+        ...buildIdleL7ExperimentOutcome({ now: NOW }),
         ...overrides,
       };
     }
@@ -621,6 +601,44 @@ describe('L7 Experiment Allocator', () => {
       expect(result.allocationPlan).toMatchObject({ persistent: false, boundedCanary: { enabled: false } });
       expect(result.observation.numerator).toBeNull();
       expect(result.verdict.candidates.length).toBe(registry().candidates.length);
+      const resultArtifact = JSON.parse(fs.readFileSync(path.join(files.reportDir, 'l7-result.json'), 'utf8'));
+      expect(resultArtifact).toMatchObject({ operationalState: 'idle', ok: true, quality: 'zero' });
+      expect(resultArtifact.idleDeclaration).toMatchObject({
+        idle: true,
+        activeExperiments: 0,
+        independent: true,
+        evidence: { status: 'idle', sourceRefs: [] },
+      });
+      expect(resultArtifact.outcome).toMatchObject({ independent: false, numerator: null, denominator: null });
+      expect(resultArtifact.outcome.status).not.toBe('zero');
+    });
+
+    it.each([
+      ['source references', { evidence: { ...buildIdleL7ExperimentOutcome({ now: NOW }).evidence, sourceRefs: ['telemetry'] } }],
+      ['status', { status: 'observed' }],
+      ['quality', { quality: 'observed' }],
+      ['export mutation', { export: { ...buildIdleL7ExperimentOutcome({ now: NOW }).export, mutationsPerformed: true } }],
+      ['price mutation allowance', { export: { ...buildIdleL7ExperimentOutcome({ now: NOW }).export, priceMutationAllowed: true } }],
+      ['string metric', { assignments: '0' }],
+      ['negative metric', { exposures: -1 }],
+      ['fractional metric', { primaryOutcomes: 0.5 }],
+      ['duration metric', { durationDays: 0 }],
+    ])('rejects an idle declaration with invalid %s', (_description, overrides) => {
+      const verdict = validateExperimentAllocator({
+        registry: registry(),
+        outcomes: idleExport(overrides),
+      }, { now: NOW, loopRegistry: FLEET_LOOP_REGISTRY, declaredActiveExperiments: 0 });
+      expect(verdict.ok).toBe(false);
+      expect(verdict.quality).toBe('partial');
+    });
+
+    it('requires the separately validated active-experiments declaration count before accepting idle', () => {
+      const verdict = validateExperimentAllocator({
+        registry: registry(),
+        outcomes: idleExport(),
+      }, { now: NOW, loopRegistry: FLEET_LOOP_REGISTRY });
+      expect(verdict.ok).toBe(false);
+      expect(verdict.issues.join(' ')).toContain('active-experiments declaration count is missing or invalid');
     });
 
     it('accepts the idle export exactly as the exporter builds it', () => {

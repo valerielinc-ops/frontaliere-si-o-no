@@ -22,11 +22,10 @@
  * the section shards were in no sitemap, hence never notified. A dataset-only
  * URL is sent only after its live page proves to be the ACTIVE detail page of
  * that job (judgeDatasetLive); if the dataset cannot be read the run warns
- * and uses the sitemaps alone. What to send and in which order (new jobs
- * first, ONE URL per job — the hreflang alternates of the sitemaps and the
- * dataset tell which locale URLs are the same job)
- * is decided by scripts/lib/indexing-jobs-planner.mjs against a persistent
- * ledger (`--ledger`, pulled from / pushed to Firestore around this script by
+ * and uses the sitemaps alone. The planner groups locale URLs by job and
+ * prefers its listed source-language page. New jobs, updates and the backlog
+ * use the quota before deletions. scripts/lib/indexing-jobs-planner.mjs
+ * plans against a persistent ledger (`--ledger`, pulled from / pushed to Firestore around this script by
  * scripts/lib/indexing-ledger-store.mjs) that also carries the per-day
  * request counter.
  * Every URL is fetched live before it is notified: URL_UPDATED only for a 200
@@ -86,6 +85,8 @@ import {
   spentOn,
 } from './lib/indexing-jobs-planner.mjs';
 import { loadDatasetJobEntries, mergeJobSources, judgeDatasetLive, inspectPublishedJob } from './lib/indexing-jobs-dataset.mjs';
+
+import { loadJobDemand } from './lib/indexing-jobs-demand.mjs';
 
 const SITE_URL = 'https://frontaliereticino.ch';
 const DEFAULT_MAX = 15;
@@ -401,7 +402,10 @@ async function main() {
   const counts = { liveSkipped: 0, notLive: 0, failed: 0 };
   const byTier = {};
   const bySource = { sitemap: {}, dataset: {} };
+  const newValueCounts = [0, 0, 0];
+  const sentByValue = [0, 0, 0];
   const countSent = (item) => {
+    if (!args.dryRun && item.tier === 'new') sentByValue[item.valueGroup - 1] += 1;
     byTier[item.tier] = (byTier[item.tier] || 0) + 1;
     const src = bySource[item.source] || bySource.sitemap;
     src[item.tier] = (src[item.tier] || 0) + 1;
@@ -414,6 +418,8 @@ async function main() {
       outcome, byTier, bySource, sources, dedupSkipped, liveSkipped: counts.liveSkipped, notLive: counts.notLive, failed: counts.failed,
       spent: ledger ? spentOn(ledger, today) : 0, today,
     });
+    const buckets = (counts) => counts.map((n, i) => `g${i + 1}=${n}`).join(' ');
+    console.log(`[indexing-plan] new by value: ${buckets(newValueCounts)} sent ${buckets(sentByValue)}`);
     log('📊', r.line);
     console.log(`::${level} title=Indexing API (jobs)::${annotationText(r.line)}`);
     summary(r.table);
@@ -470,7 +476,10 @@ async function main() {
       ? `${priority.length} priority URL(s) without Jobs rich result from ${args.priorityFile}`
       : `No ${args.priorityFile} (the GSC monitor did not run in this workflow run)`);
   }
-  const plan = planSubmissions(ledger, { today, max: runBudget, priority, groups: buildJobGroups(merged.entries, merged.datasetOnly) });
+  const plan = planSubmissions(ledger, {
+    today, max: runBudget, priority, groups: buildJobGroups(merged.entries, merged.datasetOnly),
+    hasDemand: loadJobDemand(), newValueCounts,
+  });
   if (plan.length === 0) { save(); report('Nothing to notify'); return; }
 
   const token = args.dryRun ? null : await resolveOwnerToken(plan[0].url);

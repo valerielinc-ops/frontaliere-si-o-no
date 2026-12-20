@@ -25,6 +25,7 @@ import {
   refundAssistedApplicationDuplicate,
   releaseAssistedApplicationCharge,
   updateAssistedApplicationStatus,
+  runAutomationAdminAction,
   type AssistedApplicationCandidateView,
   type AssistedApplicationAdminOrder,
   type AssistedApplicationAdminStatus,
@@ -587,6 +588,29 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
     }
   };
 
+  const withdrawalQueue = orders.filter(({ unpaidWithdrawal: entry }) =>
+    entry && (['due', 'claimed', 'sending', 'unknown'].includes(entry.status) || entry.paidAfterIntentAt || entry.paymentAfterWithdrawalAt || entry.paymentBeforeWithdrawalConfirmedAt));
+  const actOnWithdrawal = async (orderId: string, action: 'automationSendUnpaidWithdrawal' | 'automationMarkUnpaidWithdrawal' | 'automationKeepUnpaidWithdrawal'
+    | 'automationConfirmUnpaidWithdrawalSent' | 'automationConfirmUnpaidWithdrawalNotSent') => {
+    if (!user || pendingAction) return;
+    setPendingAction(orderId);
+    try {
+      const result = await runAutomationAdminAction(user, orderId, action);
+      await loadOrders(true);
+      if (result.status === 'paid_before_withdrawal') {
+        setMessage({ ok: true, text: result.verifiedSent ? 'Invio verificato su una candidatura pagata. Controlla il ritiro con il datore.' : 'Quota saldata. La candidatura resta inviata.' });
+      } else if (result.status === 'deactivation_failed' || result.status === 'payment_in_progress') {
+        setMessage({ ok: false, text: 'Invio sospeso. Verifica lo stato del pagamento prima di riprovare.' });
+      } else if (['email_unavailable', 'order_purged', 'not_due'].includes(String(result.status))) {
+        setMessage({ ok: false, text: 'L’azione non è più disponibile per questa candidatura.' });
+      }
+    } catch {
+      setMessage({ ok: false, text: 'Impossibile aggiornare il ritiro. Aggiorna la coda per controllare lo stato.' });
+    } finally {
+      setPendingAction(null);
+    }
+  };
+
   // Every candidate's data, the automation panel included: never in a session replay.
   return (
     <section className={`${REPLAY_PRIVATE_CLASS} space-y-5`} {...REPLAY_PRIVATE_ATTRS} aria-labelledby="assisted-application-admin-title">
@@ -619,6 +643,46 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
         <div role="status" className={`rounded-stripe border px-4 py-3 text-sm ${message.ok ? 'border-success-border bg-success-subtle text-success' : 'border-danger-border bg-danger-subtle text-danger'}`}>
           {message.text}
         </div>
+      )}
+
+      {withdrawalQueue.length > 0 && (
+        <section aria-labelledby="unpaid-withdrawal-title" className="space-y-3">
+          <h3 id="unpaid-withdrawal-title" className="font-semibold text-heading">Ritiro per quota non pagata</h3>
+          {withdrawalQueue.map(order => {
+            const entry = order.unpaidWithdrawal!;
+            const deadline = order.submissionCharge?.deadlineAt;
+            const actions = [
+              ...(entry.status === 'unknown' ? [
+                ['automationConfirmUnpaidWithdrawalSent', 'È partito'] as const,
+                ['automationConfirmUnpaidWithdrawalNotSent', 'Non è partito'] as const,
+              ] : entry.channel === 'email' ? [['automationSendUnpaidWithdrawal', 'Invia il ritiro'] as const] : []),
+              ['automationMarkUnpaidWithdrawal', 'Segna come ritirata'] as const,
+              ['automationKeepUnpaidWithdrawal', 'Non ritirare'] as const,
+            ];
+            return (
+              <article key={order.orderId} className="min-w-0 space-y-2 rounded-stripe border border-edge bg-surface p-3 text-sm">
+                <h4 className="break-words font-semibold text-heading">{order.companyName} · {order.jobTitle}</h4>
+                <p>Invio {order.submittedAt ? new Date(order.submittedAt).toLocaleDateString('it-IT') : '—'} · Scadenza {deadline ? new Date(deadline).toLocaleDateString('it-IT') : '—'} · Tentativi {order.submissionCharge?.attempt ?? 0}</p>
+                {entry.paymentBeforeWithdrawalConfirmedAt && <p role="status">Ritiro via e-mail confermato per una candidatura pagata. Controlla l’esito con il datore.</p>}
+                {entry.paymentInVerification && <p role="status">Pagamento in verifica.</p>}
+                {entry.paidAfterIntentAt && !entry.paymentInVerification && !entry.paymentAfterWithdrawalAt && <p role="status">Pagamento ricevuto dopo la presa in carico dell’invio del ritiro.</p>}
+                {entry.paymentAfterWithdrawalAt && <p role="status">Pagamento ricevuto dopo il ritiro.</p>}
+                {['claimed', 'sending'].includes(entry.status) && <p role="status">Invio in corso.</p>}
+                {entry.status === 'unknown' && <p role="status">Controlla nella posta inviata o nel fornitore se il messaggio è partito, poi registra l’esito.</p>}
+                {['due', 'unknown'].includes(entry.status) && <>
+                  {entry.status === 'due' && <p className="whitespace-pre-wrap break-words">{entry.preview}</p>}
+                  <div className="flex flex-wrap gap-2">
+                    {actions.map(([action, label]) => (
+                      <button key={action} type="button" disabled={Boolean(pendingAction)}
+                        className="min-h-11 rounded-stripe border border-edge px-3 font-medium text-heading focus-visible:outline-accent"
+                        onClick={() => { void actOnWithdrawal(order.orderId, action); }}>{label}</button>
+                    ))}
+                  </div>
+                </>}
+              </article>
+            );
+          })}
+        </section>
       )}
 
       {!loading && (
@@ -717,6 +781,14 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
                     <CvLink order={order} />
                   </DataRow>
                   <DataRow label="Email al candidato" className="sm:col-span-2 lg:col-span-4">
+                    {order.submissionCharge?.deadlineAt && (
+                      <p className="mb-3 text-sm text-body">
+                        Scadenza del sollecito il {new Date(order.submissionCharge.deadlineAt).toLocaleDateString('it-CH', { timeZone: 'Europe/Zurich' })}
+                        {' · '}{order.submissionCharge.dunningClosedAt ? 'Sollecito chiuso'
+                          : order.submissionCharge.deadlineAt <= Date.now() ? 'Scadenza passata'
+                          : `Giorni rimasti: ${Math.ceil((order.submissionCharge.deadlineAt - Date.now()) / 86_400_000)}`}
+                      </p>
+                    )}
                     <CandidateEmails emails={order.candidateEmails || []} />
                   </DataRow>
                 </dl>

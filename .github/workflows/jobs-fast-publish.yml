@@ -190,8 +190,10 @@ jobs:
           SHARD_ZURIGO_FR_DEPLOY_KEY: ${{ secrets.SHARD_ZURIGO_FR_DEPLOY_KEY }}
           MANUAL_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == true }}
           JOBS_FAST_DIST_DIR: ${{ runner.temp }}/jobs-fast-dist
+          JOBS_FAST_PARITY_ARTIFACT_DIR: ${{ runner.temp }}/jobs-fast-parity
           JOBS_FAST_PRIORITY_FILE: ${{ runner.temp }}/jobs-fast-priority.json
-          STATIC_BUILD_ID_META: ${{ vars.STATIC_BUILD_ID_META }}
+          ASSET_CDN: 'https://cdn.frontaliereticino.ch'
+          STATIC_BUILD_ID_META: ${{ vars.STATIC_BUILD_ID_META == 'off' && 'off' || '' }}
         run: |
           set -euo pipefail
           if [ "$MANUAL_DRY_RUN" = true ]; then
@@ -199,6 +201,15 @@ jobs:
           else
             npx --no-install tsx scripts/publish-jobs-fast.mjs --publish
           fi
+
+      - name: Upload dry-run parity mismatch
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.dry_run == true && steps.fast-publish.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: jobs-fast-parity-${{ github.run_id }}
+          path: ${{ runner.temp }}/jobs-fast-parity/*.html
+          retention-days: 3
+          if-no-files-found: ignore
 
       - name: Queue full deploy for section tree layout preflight
         if: always() && steps.fast-publish.outcome == 'failure'
@@ -271,7 +282,6 @@ jobs:
             !/data/url-first-seen/
             !/data/jobs-snapshots-history/
             !/data/slug-registry.json
-            !/data/evidence-index.json
             !/data/health-premiums/
             !/data/jobs-crawler-summaries/
           sparse-checkout-cone-mode: false

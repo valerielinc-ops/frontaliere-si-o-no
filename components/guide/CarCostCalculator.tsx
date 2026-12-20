@@ -2,6 +2,7 @@ import React, { useState, useMemo, Suspense } from 'react';
 import { useTranslation } from '@/services/i18n';
 import { Car, Download, Info, AlertTriangle, CheckCircle, ArrowRight } from 'lucide-react';
 import { lazyRetry } from '@/services/lazyRetry';
+import { estimateCarImportCosts } from '@/services/carImportCosts';
 
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
 import { useNavigation } from '@/services/NavigationContext';
@@ -41,11 +42,6 @@ const CH_MAINTENANCE_BASE: Record<VehicleType, number> = {
 };
 const CH_MFK = 100; // MFK every 2–3y → annualized
 
-// Sdoganamento (customs clearance) rates
-const SDOGANAMENTO_IVA = 0.081; // 8.1% Swiss VAT
-const SDOGANAMENTO_DUTY_MIN = 0;
-const SDOGANAMENTO_DUTY_MAX = 0.15; // 0-15% depending on origin
-
 // Age multiplier for maintenance
 function maintenanceMultiplier(age: number): number {
  if (age <= 2) return 0.6;
@@ -77,7 +73,14 @@ function calculateCosts(
  vehicleAge: number,
  annualKm: number,
  fuelType: FuelType,
-): { italy: CostBreakdown; switzerland: CostBreakdown; sdoganamento: number } {
+ costsToSwissDestinationChf: number,
+ qualifiesAsMovingEffects: boolean,
+): {
+ italy: CostBreakdown;
+ switzerland: CostBreakdown;
+ estimatedVehicleValueChf: number;
+ vehicleImportCosts: ReturnType<typeof estimateCarImportCosts>;
+} {
  const mMult = maintenanceMultiplier(vehicleAge);
 
  const italy: CostBreakdown = {
@@ -101,9 +104,13 @@ function calculateCosts(
  switzerland.total = switzerland.insurance + switzerland.tax + switzerland.fuel + switzerland.maintenance + switzerland.inspection;
 
  const vehicleValue = estimateVehicleValue(vehicleType, vehicleAge);
- const sdoganamento = Math.round(vehicleValue * (SDOGANAMENTO_IVA + 0.05)); // avg 5% duty
+ const vehicleImportCosts = estimateCarImportCosts({
+  vehicleValueChf: vehicleValue,
+  costsToSwissDestinationChf,
+  qualifiesAsMovingEffects,
+ });
 
- return { italy, switzerland, sdoganamento };
+ return { italy, switzerland, estimatedVehicleValueChf: vehicleValue, vehicleImportCosts };
 }
 
 export default function CarCostCalculator() {
@@ -114,12 +121,25 @@ export default function CarCostCalculator() {
  const [annualKm, setAnnualKm] = useState(15000);
  const [fuelType, setFuelType] = useState<FuelType>('petrol');
  const [showSdoganamento, setShowSdoganamento] = useState(false);
+ const [costsToSwissDestinationInput, setCostsToSwissDestinationInput] = useState('0');
+ const [qualifiesAsMovingEffects, setQualifiesAsMovingEffects] = useState(false);
 
  const fuelForVehicle: FuelType = vehicleType === 'electric' ? 'electric' : fuelType;
+ const enteredDestinationCosts = Number(costsToSwissDestinationInput);
+ const costsToSwissDestinationChf = Number.isFinite(enteredDestinationCosts) && enteredDestinationCosts > 0
+  ? enteredDestinationCosts
+  : 0;
 
  const result = useMemo(
- () => calculateCosts(vehicleType, vehicleAge, annualKm, fuelForVehicle),
- [vehicleType, vehicleAge, annualKm, fuelForVehicle],
+ () => calculateCosts(
+  vehicleType,
+  vehicleAge,
+  annualKm,
+  fuelForVehicle,
+  costsToSwissDestinationChf,
+  qualifiesAsMovingEffects,
+ ),
+ [vehicleType, vehicleAge, annualKm, fuelForVehicle, costsToSwissDestinationChf, qualifiesAsMovingEffects],
  );
 
  const diff = result.italy.total - result.switzerland.total;
@@ -256,14 +276,62 @@ export default function CarCostCalculator() {
  <div className="bg-warning-subtle rounded-lg p-4 text-sm">
  <p className="font-semibold text-warning mb-2">{t('carCost.sdoganamento')}</p>
  <p className="text-body mb-2">{t('carCost.sdoganamentoDesc')}</p>
- <div className="flex items-center gap-2">
- <span className="text-lg font-bold text-warning">
- CHF {result.sdoganamento.toLocaleString()}
- </span>
- <span className="text-muted text-xs">
- ({t('carCost.sdoganamentoNote')})
- </span>
+ <label htmlFor="cc-destination-costs" className="mb-3 block text-xs font-medium text-body">
+ {t('carCost.destinationCosts')}
+ <input
+ id="cc-destination-costs"
+ type="number"
+ min="0"
+ step="0.01"
+ inputMode="decimal"
+ value={costsToSwissDestinationInput}
+ onChange={(event) => setCostsToSwissDestinationInput(event.currentTarget.value)}
+ className="mt-1 w-full rounded-lg border border-warning-border bg-surface px-3 py-2 text-body"
+ />
+ </label>
+ <label htmlFor="cc-moving-effects" className="mb-3 flex items-start gap-2 text-body">
+ <input
+ id="cc-moving-effects"
+ type="checkbox"
+ checked={qualifiesAsMovingEffects}
+ onChange={(event) => setQualifiesAsMovingEffects(event.target.checked)}
+ className="mt-0.5 accent-warning"
+ />
+ <span>{t('carCost.movingEffects')}</span>
+ </label>
+ <p className="mb-3 text-xs text-muted">{t('carCost.movingEffectsConditions')}</p>
+ <dl className="space-y-1.5 border-y border-warning-border py-3 text-xs text-body">
+ <div className="flex justify-between gap-3">
+ <dt>{t('carCost.estimatedVehicleValue')}</dt>
+ <dd className="shrink-0 font-mono">CHF {result.estimatedVehicleValueChf.toLocaleString()}</dd>
  </div>
+ <div className="flex justify-between gap-3">
+ <dt>{t('carCost.customsDuty')}</dt>
+ <dd className="shrink-0 font-mono">CHF {result.vehicleImportCosts.customsDutyChf.toLocaleString()}</dd>
+ </div>
+ <div className="flex justify-between gap-3">
+ <dt>{t('carCost.motorVehicleImportTax')}</dt>
+ <dd className="shrink-0 font-mono">CHF {result.vehicleImportCosts.motorVehicleTaxChf.toLocaleString()}</dd>
+ </div>
+ <div className="flex justify-between gap-3">
+ <dt>{t('carCost.importVatBase')}</dt>
+ <dd className="shrink-0 font-mono">CHF {result.vehicleImportCosts.vatBaseChf.toLocaleString()}</dd>
+ </div>
+ <div className="flex justify-between gap-3">
+ <dt>{t('carCost.importVat')}</dt>
+ <dd className="shrink-0 font-mono">CHF {result.vehicleImportCosts.importVatChf.toLocaleString()}</dd>
+ </div>
+ <div className="flex justify-between gap-3">
+ <dt>{t('carCost.assessmentProofFee')}</dt>
+ <dd className="shrink-0 font-mono">CHF {result.vehicleImportCosts.assessmentProofFeeChf.toLocaleString()}</dd>
+ </div>
+ <div className="flex justify-between gap-3 border-t border-warning-border pt-2 font-semibold">
+ <dt>{t('carCost.estimatedImportTotal')}</dt>
+ <dd className="shrink-0 font-mono">CHF {result.vehicleImportCosts.totalChf.toLocaleString()}</dd>
+ </div>
+ </dl>
+ <p className="mt-2 text-xs text-muted">{t('carCost.importVatBaseNote')}</p>
+ <p className="mt-2 text-xs text-muted">{t('carCost.sdoganamentoNote')}</p>
  <button
  onClick={() => { nav.setActiveTab('guida' as any); nav.setGuidaSubTab('car-transfer' as any); }}
  className="mt-3 flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
@@ -370,7 +438,7 @@ export default function CarCostCalculator() {
  </p>
  {showSdoganamento && diff < 0 && (
  <p className="text-sm text-muted mt-1">
- Ammortamento sdoganamento: ~{Math.ceil(result.sdoganamento / Math.abs(diff))} anni
+ Ammortamento sdoganamento: ~{Math.ceil(result.vehicleImportCosts.totalChf / Math.abs(diff))} anni
  </p>
  )}
  </div>

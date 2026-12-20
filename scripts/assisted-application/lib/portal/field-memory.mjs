@@ -338,7 +338,7 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
     },
 
     /** Only a matching reread after «Save / Next» verifies the method. */
-    async afterTransition({ snapshot, moved }) {
+    async afterTransition({ snapshot, moved, before = null, verifiedTransition = true }) {
       const entries = pending;
       pending = [];
       if (!entries.length) return;
@@ -349,6 +349,9 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
         target.rereadAfterTransition = Boolean(current && (target.kind === 'checkbox'
           ? typeof current.checked === 'boolean' : current.value != null));
         const comparison = target.rereadAfterTransition ? compareEntry(target, current) : { status: 'unknown' };
+        target.rereadAfterTransition &&= verifiedTransition;
+        const beforeField = memoryMode === 'shadow' && moved && findSameField(before?.fields || [], target);
+        const verifiedBeforeMove = beforeField && !beforeField.invalid && compareEntry(target, beforeField).status === 'same';
         if (!remembering) continue;
         const cause = current?.invalid ? 'value_rejected'
           : comparison.status === 'different'
@@ -359,7 +362,7 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
           method: target.method, rereadAfterTransition: target.rereadAfterTransition,
           ...(entry.choice && { choice: entry.choice }),
         } });
-        if (cause || comparison.status === 'same') noteMethod(entry.host, entry.field, target.method, !cause);
+        if (cause || comparison.status === 'same' || verifiedBeforeMove) noteMethod(entry.host, entry.field, target.method, !cause);
         if (cause) {
           noteFailure(entry.host, entry.field, cause);
           if (target.method) {
@@ -375,6 +378,19 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
           ...(check.choice && { noteSaved: Boolean(check.method && check.status !== 'unknown' && saved.has(host)) }),
         })));
       }
+    },
+
+    observeAgentFill({ field, action, value, epoch }) {
+      if (compareMode !== 'shadow' || field.inputType === 'password') return;
+      const key = `${field.kind}|${labelKey(field)}|${field.name || ''}`;
+      const planned = wanted.get(key);
+      if (planned?.epoch === epoch && !planned.agent) return;
+      if (String(value).length >= 3) typed = [...typed, String(value)].slice(-200);
+      wanted.set(key, {
+        ...identity(field), epoch, fieldId: field.id, inputType: field.inputType, rawLabel: field.label,
+        required: Boolean(field.required), action, value, options: field.options || [],
+        multiline: field.kind === 'textarea', agent: true,
+      });
     },
 
     /** The values wanted on the page `epoch`, for the comparison. Kept in memory only. */

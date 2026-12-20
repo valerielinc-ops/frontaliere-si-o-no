@@ -35,6 +35,15 @@
       ]
     },
     {
+      "collectionGroup": "user_cv_profiles",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "applicationImportAuthorization.version", "order": "ASCENDING" },
+        { "fieldPath": "proposalRefresh.status", "order": "ASCENDING" },
+        { "fieldPath": "proposalRefresh.retryAfter", "order": "ASCENDING" }
+      ]
+    },
+    {
       "collectionGroup": "application_concierge_services",
       "queryScope": "COLLECTION",
       "fields": [

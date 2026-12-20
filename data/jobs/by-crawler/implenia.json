@@ -97,8 +97,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:58:27.104Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-3fcc55b440db",
@@ -187,12 +186,12 @@
     },
     {
       "id": "implenia-13c7ac911508",
-      "slug": "vertragsmanager-w-m-d-80-100-implenia-opfikon",
+      "slug": "responsabile-contratti-m-f-d-80-100-implenia-opfikon",
       "slugByLocale": {
-        "it": "vertragsmanager-w-m-d-80-100-implenia-opfikon",
-        "en": "vertragsmanager-w-m-d-80-100-implenia-opfikon",
+        "it": "responsabile-contratti-m-f-d-80-100-implenia-opfikon",
+        "en": "contract-manager-m-f-d-80-100-implenia-opfikon",
         "de": "vertragsmanager-w-m-d-80-100-implenia-ch",
-        "fr": "vertragsmanager-w-m-d-80-100-implenia-opfikon"
+        "fr": "responsable-des-contrats-h-f-d-80-100-implenia-opfikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -237,11 +236,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "vertragsmanager-w-m-d-80-100-implenia-ch"
+        "vertragsmanager-w-m-d-80-100-implenia-ch",
+        "vertragsmanager-w-m-d-80-100-implenia-opfikon"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "vertragsmanager-w-m-d-80-100-implenia-ch"
+          "vertragsmanager-w-m-d-80-100-implenia-ch",
+          "vertragsmanager-w-m-d-80-100-implenia-opfikon"
+        ],
+        "en": [
+          "vertragsmanager-w-m-d-80-100-implenia-opfikon"
+        ],
+        "fr": [
+          "vertragsmanager-w-m-d-80-100-implenia-opfikon"
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:28.049Z",
@@ -752,8 +759,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T22:58:26.159Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-89adb2a73e69",
@@ -1249,8 +1255,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:58:25.364Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-bb465b15a6c8",
@@ -1490,8 +1495,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-15T22:58:24.863Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-d0ca2c2701bf",
@@ -1578,8 +1582,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T22:58:24.729Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-1b9cdac52d2a",
@@ -1656,8 +1659,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:58:24.505Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-4d41ff39ddbd",
@@ -1817,8 +1819,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:58:24.162Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-6757e4009d22",
@@ -1901,8 +1902,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:58:24.003Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-2f8b3d228c18",
@@ -1979,8 +1979,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:58:23.830Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-1c44368039fa",
@@ -2378,8 +2377,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:58:23.090Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-7c216af37dd1",
@@ -2545,8 +2543,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:58:22.607Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-e3b20b9b26dd",
@@ -2802,8 +2799,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:58:21.812Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-495ea6ccac78",
@@ -2883,8 +2879,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:58:21.755Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-050f09b29e45",
@@ -2966,8 +2961,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:58:21.685Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-e84e021a1a46",
@@ -3052,8 +3046,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:58:21.532Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-39ed5060d7fd",
@@ -3215,8 +3208,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:58:21.400Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-48d949c281b3",
@@ -3376,8 +3368,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-28T22:58:21.192Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-b95791365411",
@@ -3454,8 +3445,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:58:21.129Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-7229d3395662",
@@ -3617,8 +3607,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T22:58:20.929Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-e7040dc80a10",
@@ -3777,8 +3766,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:58:20.785Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-6b906ce1c464",
@@ -3948,8 +3936,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:58:20.567Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-6f24131d849a",
@@ -4129,8 +4116,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:58:20.296Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-c3184f4370f7",
@@ -4207,8 +4193,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:58:20.102Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-b1477be2b20d",
@@ -4367,8 +4352,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:58:19.845Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-3a76461e4480",
@@ -4452,15 +4436,14 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:58:19.721Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-a8fc6a9d2289",
       "slug": "costruzione-di-legname-m-f-d-80-100-implenia-rumlang",
       "slugByLocale": {
         "it": "costruzione-di-legname-m-f-d-80-100-implenia-rumlang",
-        "en": "foreman-timber-construction-m-f-d-80-100-implenia-rumlang",
+        "en": "foreman-timber-construction-m-f-d-80-100-implenia-rumlang-u2ewf3",
         "de": "vorarbeiter-holzbau-m-w-d-80-100-implenia-ch",
         "fr": "construction-de-bois-de-contremaitre-m-f-d-80-100-implenia-rumlang"
       },
@@ -4511,7 +4494,8 @@
         "costruzione-di-legname-da-calcolatore-senior-m-f-d-80-100-implenia-rumlang",
         "senior-kalkulator-holzbau-m-w-d-80-100-implenia-ch",
         "calcolatrice-senior-costruzioni-in-legno-lun-vended-g-80-100-implenia-rumlang",
-        "vorarbeiter-holzbau-m-w-d-80-100-implenia-ch"
+        "vorarbeiter-holzbau-m-w-d-80-100-implenia-ch",
+        "foreman-timber-construction-m-f-d-80-100-implenia-rumlang"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4522,7 +4506,7 @@
           "vorarbeiter-holzbau-m-w-d-80-100-implenia-ch"
         ],
         "en": [
-          "foreman-timber-construction-m-f-d-80-100-implenia-rumlang-u2ewf3"
+          "foreman-timber-construction-m-f-d-80-100-implenia-rumlang"
         ],
         "fr": [
           "senior-kalkulator-holzbau-m-w-d-80-100-implenia-ch"
@@ -4632,8 +4616,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T22:58:19.522Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-9c044da1068d",
@@ -5000,8 +4983,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T22:58:19.039Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-ba382bc12add",
@@ -5414,8 +5396,7 @@
       "validThrough": "2027-03-17T01:37:23.024Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:58:27.136Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T22:58:27.136Z"
     },
     {
       "id": "implenia-b173cfda0ae9",
@@ -5755,8 +5736,7 @@
       "validThrough": "2027-03-04T01:37:18.103Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:58:27.136Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T22:58:27.136Z"
     },
     {
       "id": "implenia-d32edd3dd16c",
@@ -5917,8 +5897,7 @@
       "validThrough": "2027-03-04T01:37:17.760Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:58:27.136Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T22:58:27.136Z"
     },
     {
       "id": "implenia-8e19b606e044",
@@ -6155,8 +6134,7 @@
       "validThrough": "2027-01-18T01:37:17.139Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:58:27.136Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T22:58:27.136Z"
     },
     {
       "id": "implenia-c5de849571f2",
@@ -6237,8 +6215,7 @@
       "validThrough": "2027-01-18T01:37:16.966Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:58:27.136Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T22:58:27.136Z"
     },
     {
       "id": "implenia-9e6a835a50f7",
@@ -6564,8 +6541,7 @@
       "validThrough": "2027-01-18T01:37:16.439Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:58:27.136Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T22:58:27.136Z"
     },
     {
       "id": "implenia-c0bbfbc455f7",
@@ -6651,8 +6627,7 @@
       "validThrough": "2027-01-18T01:37:16.335Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T22:58:27.136Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T22:58:27.136Z"
     }
   ]
 }

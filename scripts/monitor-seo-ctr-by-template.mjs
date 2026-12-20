@@ -70,7 +70,7 @@
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
-import { fetchGscByPage } from './lib/perf-sources/gsc.mjs';
+import { fetchGscByPage, fetchGscPageQueryRows } from './lib/perf-sources/gsc.mjs';
 import {
   SEO_CTR_FAMILIES,
   MIN_IMPRESSIONS_TO_MONITOR,
@@ -94,12 +94,17 @@ import { buildScheda } from './lib/monitor-scheda.mjs';
 import {
   CTR_MEASURE_VERSION,
   fetchSegmentedFamilyRows,
+  segmentFamilyRows,
   excludedSegmentsForState,
   renderExcludedSegmentsSection,
   describeMeasureChange,
   measurePrefilterCardinality,
   renderPrefilterCardinalityTable,
 } from './lib/seo-ctr-query-segments.mjs';
+import {
+  CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE,
+  evaluateCarTransferGrowthAcceptance,
+} from './lib/seo-ctr-page-acceptance.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -184,6 +189,76 @@ async function closeRecoveredFamilyIssue(family) {
   } catch (err) {
     console.warn(`   ⚠️ could not close the CTR issue of ${family.label}: ${err.message}`);
   }
+}
+
+async function closeRecoveredCarTransferGrowthIssue() {
+  try {
+    const { resolveGithubIssueByNumber } = await import('./lib/github-issue-creator.mjs');
+    await resolveGithubIssueByNumber(CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.issueNumber, {
+      expectedTitle: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.issueTitle,
+      workflow: 'SEO CTR page-specific acceptance',
+    });
+  } catch (err) {
+    console.warn(`   ⚠️ could not close car-transfer CTR issue: ${err.message}`);
+  }
+}
+
+async function evaluateCarTransferGrowthIssue({ state, nowIso }) {
+  const isMainRun = process.env.GITHUB_REF === 'refs/heads/main';
+  const prior = state.carTransferGrowthAcceptance ?? null;
+  if (!isMainRun) {
+    const result = evaluateCarTransferGrowthAcceptance({
+      page: null,
+      visibleQueryRows: null,
+      measureVersion: null,
+      operatorExcludedImpressions: null,
+      prior,
+      nowIso,
+      isMainRun,
+    });
+    console.log(`   CTR page-specific issue #${CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.issueNumber}: ${result.status} (${result.reason})`);
+    return;
+  }
+
+  let result;
+  try {
+    const { perPath } = await fetchGscByPage({
+      windowDays: WINDOW_DAYS,
+      pageUrlEquals: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.url,
+    });
+    const rawPage = perPath.get(CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.path);
+    const { rows: visibleQueryRows } = await fetchGscPageQueryRows({
+      windowDays: WINDOW_DAYS,
+      pageUrlEquals: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.url,
+      queryRegex: '.*',
+    });
+    const exactPageSegmentation = segmentFamilyRows(
+      rawPage ? [{ ...rawPage, path: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.path, url: CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.url }] : [],
+      visibleQueryRows,
+      { segments: ['operator'], minImpressions: MIN_PAGE_IMPRESSIONS },
+    );
+    result = evaluateCarTransferGrowthAcceptance({
+      page: exactPageSegmentation.rows[0] ?? null,
+      visibleQueryRows,
+      measureVersion: exactPageSegmentation.measureVersion,
+      operatorExcludedImpressions: exactPageSegmentation.segments.operator.impressions,
+      prior,
+      nowIso,
+      isMainRun,
+    });
+  } catch (error) {
+    console.warn(`   ⚠️ car-transfer CTR acceptance pending: exact-page GSC data unavailable (${error.message})`);
+    return;
+  }
+
+  if (result.state && isMainRun) state.carTransferGrowthAcceptance = result.state;
+  console.log(`   CTR page-specific issue #${CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.issueNumber}: ${result.status} (${result.reason})`);
+  if (!result.close) return;
+  if (dryRun) {
+    console.log(`   [dry-run] resolve exact issue #${CAR_TRANSFER_GROWTH_CTR_ACCEPTANCE.issueNumber} after comparable post-merge windows`);
+    return;
+  }
+  await closeRecoveredCarTransferGrowthIssue();
 }
 
 async function openOrCommentIssue({ family, ctr, target, position, run, belowCurvePages, segmentation, measureChange }) {
@@ -479,7 +554,10 @@ async function main() {
       lastCountedIso,
       lastError: null,
     };
+
   }
+
+  await evaluateCarTransferGrowthIssue({ state, nowIso });
 
   state.measureVersion = CTR_MEASURE_VERSION;
   if (!dryRun) {

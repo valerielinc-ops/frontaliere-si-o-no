@@ -35,7 +35,7 @@ import {
   isRetryBudgetExhausted as isRetryBudgetExhaustedError,
   isTransientFetchError,
 } from '../transient-fetch.mjs';
-import { assertJsonListShape } from '../assert-json-list-shape.mjs';
+import { assertJsonListShape, requireJsonListShape } from '../assert-json-list-shape.mjs';
 import { normalizeDescriptionBullets } from '../crawler-template.mjs';
 import { chromeUserAgent, isStealthBrowser, launchStealthOrChromium } from '../stealth-browser.mjs';
 import {
@@ -167,7 +167,7 @@ export function shouldPropagateWorkdayFetchError(error, throwOnError = false) {
 
 const DEFAULT_USER_AGENT = 'FrontaliereTicino-Bot/1.0 (+https://frontaliereticino.ch/)';
 const DEFAULT_PAGE_SIZE = 20;
-const DEFAULT_MAX_PAGES = 100000; // uncapped — loop breaks on yielded>=total / partial page
+const DEFAULT_MAX_PAGES = 100000; // safety cap for feeds without a proven ending
 const DEFAULT_MIN_DELAY_MS = 2000;
 const DEFAULT_TIMEOUT_MS = 20000;
 // `ST` is both an ISO country code and the common compact prefix in
@@ -1350,23 +1350,49 @@ export async function fetchWorkdayJsonWithRetry(apiBase, url, options = {}) {
 /**
  * @typedef {Object} WorkdayFetchStats
  * @property {number|null} firstPageTotal `total` reported by page 0, or null
- *   when page 0 did not carry a finite number.
+ *   when page 0 did not carry a nonnegative safe integer.
  * @property {number} yielded Postings yielded so far.
  * @property {'empty-page'|'total-reached'|'short-page'|'max-pages'|'page-error'|null} endReason
- *   Why pagination stopped. `page-error` is the silent partial board: a page
- *   after page 0 failed and the iterator returned what it had.
+ *   Why pagination stopped. Errors reject the iteration even after rows were yielded.
  */
+
+/**
+ * Read a declared total without coercion. Zero does not bound pagination.
+ * @param {unknown} value
+ * @returns {number | null}
+ */
+export function normalizeWorkdayTotal(value) {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : null;
+}
+
+/**
+ * Determine whether the page proves the listing has ended.
+ * @param {{ source: string, count: number, pageSize: number, fetched: number, total: unknown }} page
+ * @returns {'total-reached' | 'empty-page' | 'short-page' | null}
+ * @throws {Error} If a short page ends below the declared total.
+ */
+export function workdayPageEnd({ source, count, pageSize, fetched, total }) {
+  const declaredTotal = normalizeWorkdayTotal(total);
+  const hasDeclaredTotal = declaredTotal !== null && declaredTotal > 0;
+  if (hasDeclaredTotal && fetched >= declaredTotal) return 'total-reached';
+  if (count >= pageSize) return null;
+  if (hasDeclaredTotal) {
+    throw new Error(`${source} Workday listing ended after ${fetched} of ${declaredTotal} declared postings.`);
+  }
+  return count === 0 ? 'empty-page' : 'short-page';
+}
 
 /**
  * Iterate over Workday job postings for a given tenant, paginating politely.
  *
- * Yields one `jobPosting` at a time. Stops when:
- *   - A page returns no `jobPostings`
- *   - We've collected `total` postings
- *   - We hit `maxPages`
+ * Yields one `jobPosting` at a time. The listing ends when the declared
+ * positive total is reached or a short or empty page arrives without a
+ * declared positive total.
  *
- * Throws `WorkdayAuthError` on 401/403 (anti-bot block — caller should back off)
- * or `WorkdayApiError` on other persistent 4xx/5xx after one retry.
+ * A malformed response, a short page below the declared total, or exhausting
+ * `maxPages` without a proven end throws. Transport errors also propagate.
+ * Callers that publish a complete listing must consume the iterator to the end
+ * before using its rows.
  *
  * @param {string} apiBase Output of `buildWorkdayApiBase`.
  * @param {WorkdayFetchOptions} [options]
@@ -1415,7 +1441,7 @@ export async function* fetchWorkdayJobs(apiBase, options = {}) {
 
   let offset = 0;
   let yielded = 0;
-  let total = Infinity;
+  let total = 0;
   const stats = options.stats && typeof options.stats === 'object' ? options.stats : null;
   if (stats) {
     stats.firstPageTotal = null;
@@ -1449,31 +1475,21 @@ export async function* fetchWorkdayJobs(apiBase, options = {}) {
           ...transport,
         });
       } catch (err) {
-        // Surface auth errors verbatim; for other failures on the first page,
-        // re-throw so the caller knows nothing was fetched. On later pages, stop
-        // gracefully (we already returned partial results).
-        if (err instanceof WorkdayAuthError || err instanceof WorkdayRateLimitError) throw err;
-        if (page === 0) throw err;
         end('page-error');
-        return;
+        throw err;
       }
 
-      const postings = assertJsonListShape(data, { key: 'jobPostings', source: `workday:${apiBase}` });
-      // Some Workday tenants (e.g. logitech.wd5) return `total: 0` on every
-      // page after the first — and an unfiltered query can even report total:0
-      // on page 0 alongside a full page of postings. Trust only the first page's
-      // total, and use it as a positive upper bound: rely on
-      // `postings.length < pageSize` / empty payload to detect the genuine end of
-      // pagination so a degenerate total:0 never short-circuits after page 1.
-      if (page === 0 && typeof data?.total === 'number' && Number.isFinite(data.total)) {
-        total = data.total;
-        if (stats) stats.firstPageTotal = data.total;
+      const postings = requireJsonListShape(data, { key: 'jobPostings', source: `workday:${apiBase} offset ${offset}` });
+      // A continuation page can echo total:0 even when it contains rows.
+      // Preserve the first page's total and treat zero as unknown.
+      if (page === 0) {
+        total = normalizeWorkdayTotal(data.total);
+        if (stats) stats.firstPageTotal = total;
       }
 
-      if (postings.length === 0) {
-        end('empty-page');
-        return;
-      }
+      const reason = workdayPageEnd({
+        source: apiBase, count: postings.length, pageSize, fetched: yielded + postings.length, total,
+      });
 
       for (const posting of postings) {
         yield posting;
@@ -1481,12 +1497,8 @@ export async function* fetchWorkdayJobs(apiBase, options = {}) {
         if (stats) stats.yielded = yielded;
       }
 
-      if (total > 0 && yielded >= total) {
-        end('total-reached');
-        return;
-      }
-      if (postings.length < pageSize) {
-        end('short-page');
+      if (reason) {
+        end(reason);
         return;
       }
 
@@ -1498,6 +1510,7 @@ export async function* fetchWorkdayJobs(apiBase, options = {}) {
       }
     }
     end('max-pages');
+    throw new Error(`${apiBase} Workday pagination safety cap reached after ${maxPages} pages without a verified end.`);
   } finally {
     await browserSession?.close();
   }

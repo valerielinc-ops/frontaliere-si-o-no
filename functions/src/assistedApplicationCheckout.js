@@ -1,3 +1,4 @@
+import { coordinateUnpaidWithdrawalPayment } from './assistedApplicationUnpaidWithdrawal.js';
 import { resolveCandidateProposalCheckout } from './candidateApplicationProposals.js';
 /**
  * One-off payment checkout for the assisted-application funnel (#6405).
@@ -13,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { db, getStripe, verifyCaller } from './stripePublisherCore.js';
 import {
   ASSISTED_APPLICATIONS_COLLECTION,
+  unpaidWithdrawalBlocksPayment,
   ASSISTED_APPLICATION_PRICE_EUR_CENTS,
   assistedApplicationExpectedAmountCents,
 } from './assistedApplicationConstants.js';
@@ -512,6 +514,9 @@ export async function handleCreateAssistedApplicationCheckout(req) {
         if (checkoutIdForRecord(existingRecord) && !checkoutIdForRecord(existingOrder)) {
           return { status: 409, body: { ok: false, error: 'assisted_application_request_conflict' } };
         }
+        if (unpaidWithdrawalBlocksPayment(existingOrder)) {
+          return { status: 409, body: { ok: false, error: 'assisted_application_request_conflict' } };
+        }
         if (existingOrder.paymentStatus === 'refunded') {
           return { status: 409, body: { ok: false, error: 'assisted_application_payment_refunded' } };
         }
@@ -695,7 +700,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
         ) {
           throw new AssistedApplicationRequestConflictError();
         }
-        if (existingOrder.paymentStatus === 'refunded') throw new AssistedApplicationRequestConflictError();
+        if (existingOrder.paymentStatus === 'refunded' || unpaidWithdrawalBlocksPayment(existingOrder)) throw new AssistedApplicationRequestConflictError();
         if (existingOrder.paymentStatus !== 'paid' && existingOrder.checkoutSessionStatus === 'creating'
           && checkoutIdForRecord(existingOrder)) throw new AssistedApplicationRequestConflictError();
         const verifiedCheckout = verifiedSumUpCheckout || verifiedStripeCheckout;
@@ -904,6 +909,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
       || currentRequest.requestKeyHash !== requestKeyHash || currentRequest.orderId !== orderId) return 'conflict';
     if (current.paymentStatus === 'paid') return 'paid';
     if (current.paymentStatus === 'refunded') return 'refunded';
+    if (unpaidWithdrawalBlocksPayment(current)) return 'conflict';
     const resultId = checkoutIdForRecord(orderUpdate);
     if (!resultId) return 'conflict';
     const orderIdNow = checkoutIdForRecord(current);
@@ -1088,7 +1094,7 @@ export async function handleCheckAssistedApplicationFit(req, { preflight = prefl
  * only for this product's payment/refund events, so publisher/reader handlers
  * never see or reinterpret the event.
  */
-export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, ts }) {
+export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, ts, fromPaymentRecovery = false }) {
   const obj = event.data?.object || {};
   const isCompleted = event.type === 'checkout.session.completed';
   const isAsyncSucceeded = event.type === 'checkout.session.async_payment_succeeded';
@@ -1179,9 +1185,10 @@ export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, t
     };
   const checkoutCustomerEmail = boundedString(obj.customer_details?.email || obj.customer_email, 320);
   const orderRef = firestore.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
-  await firestore.runTransaction(async (transaction) => {
+  const recoveryBlocked = await firestore.runTransaction(async (transaction) => {
     const currentSnapshot = await transaction.get(orderRef);
     const currentOrder = currentSnapshot.exists ? currentSnapshot.data() || {} : null;
+    if (fromPaymentRecovery && unpaidWithdrawalBlocksPayment(currentOrder)) return true;
     const amountValid = obj.amount_total === assistedApplicationExpectedAmountCents(currentOrder);
     const amountMismatch = !amountValid;
     const currencyMismatch = !currencyValid;
@@ -1233,10 +1240,18 @@ export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, t
         : paymentFailureReason ? { paymentFailureReason } : {}),
       // The 5.99 € checkout of a failed charge was paid: the charge story is over (an `authorized` order keeps
       // `chargePending` so the charge cycle closes it and switches the card off).
-      ...(!notPaid && openOnSubmission && currentOrder.paymentStatus === 'charge_failed'
-        ? { submissionCharge: { status: 'paid_after_failure', paidAfterFailureAt: Date.now() } } : {}),
+      ...(!notPaid && openOnSubmission ? { submissionCharge: {
+        ...(currentOrder.paymentStatus === 'charge_failed'
+          ? { status: 'paid_after_failure', paidAfterFailureAt: Date.now() } : {}),
+        ...(currentOrder.submissionCharge?.dunning
+          ? { dunning: { closedAt: Date.now(), closeReason: 'checkout_payment' } } : {}),
+      } } : {}),
     };
+    if (!notPaid) {
+      if (currentOrder?.unpaidWithdrawal?.status === 'sent') delete update.submissionCharge;
+      if (coordinateUnpaidWithdrawalPayment(transaction, orderRef, currentOrder, Date.now(), update).held) return;
+    }
     transaction.set(orderRef, update, { merge: true });
   });
-  return true;
+  return !recoveryBlocked;
 }
