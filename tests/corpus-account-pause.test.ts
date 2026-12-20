@@ -32,12 +32,18 @@ type WorkflowContract = {
   file: string;
   corpus: { job: string; names: string[]; explicitFalseNames?: string[]; unguarded?: string[] };
   site?: Array<{ job: string; names: string[] }>;
+  pauseNotice?: string;
 };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SWITCH = join(ROOT, 'scripts/ci/lib/corpus-account-pause.mjs');
 const PAUSE_GUARD = "steps.corpus_pause.outputs.paused != 'true'";
 const EXPLICIT_PAUSE_AND = /steps\.corpus_pause\.outcome\s*==\s*'success'\s*&&\s*steps\.corpus_pause\.outputs\.paused\s*==\s*'false'/u;
+const L0_PUBLIC_EVIDENCE_ALWAYS_STEPS = new Set([
+  'audit/id:audit-manifest#0',
+  'audit/name:Record canonical L0 evidence#0',
+]);
+const DEFAULT_PAUSE_NOTICE = '::notice::Corpus repository temporarily unavailable; corpus calls are paused.';
 
 function readWorkflow(relativePath: string): { source: string; document: Workflow } {
   const source = readFileSync(join(ROOT, relativePath), 'utf8');
@@ -168,6 +174,7 @@ const workflowContracts: WorkflowContract[] = [
       ],
     },
     site: [{ job: 'audit', names: ['Audit corpus manifest', 'Record canonical L0 evidence'] }],
+    pauseNotice: '::notice::Corpus repository temporarily unavailable; publisher recovery is paused. The public CDN manifest audit and canonical L0 evidence remain enabled.',
   },
   {
     file: '.github/workflows/needs-human-sweep.yml',
@@ -403,7 +410,7 @@ describe('corpus account pause switch', () => {
 
   it.each(workflowContracts)('$file guards corpus work and leaves site work unguarded', (contract) => {
     const { source } = readWorkflow(contract.file);
-    expect(source).toContain('::notice::Corpus repository temporarily unavailable; corpus calls are paused.');
+    expect(source).toContain(contract.pauseNotice ?? DEFAULT_PAUSE_NOTICE);
     for (const name of contract.corpus.names) {
       expect(findStep(contract.file, contract.corpus.job, name).if, `${contract.file} / ${name}`)
         .toContain(PAUSE_GUARD);
@@ -574,10 +581,14 @@ describe('corpus account pause switch', () => {
               'steps.require-excluded-articolisvizzera-marker.outcome',
               'steps.require-excluded-articolisvizzera-heartbeat.outcome',
             );
+          const expectedCondition = relativePath === '.github/workflows/loop-l0-data-truth.yml'
+            && L0_PUBLIC_EVIDENCE_ALWAYS_STEPS.has(`${jobId}/${key}`)
+            ? 'always()'
+            : normalizeIfWhenPauseIsFalse(originStep.if);
           expect(
             currentCondition,
             `${relativePath} / ${jobId} / ${key}`,
-          ).toBe(normalizeIfWhenPauseIsFalse(originStep.if));
+          ).toBe(expectedCondition);
         }
       }
     }
