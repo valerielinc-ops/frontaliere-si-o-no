@@ -17,6 +17,13 @@ const bregnanoSource = enrichmentConfig.sources.find((source) => source.id === '
 const sanGiorgioHtml = readFileSync(new URL('./fixtures/pharmacy-enrichment/vostra-farmacia-san-giorgio.html', import.meta.url), 'utf8');
 const bregnanoPdfText = readFileSync(new URL('./fixtures/pharmacy-enrichment/ats-insubria-bregnano-2026.txt', import.meta.url), 'utf8');
 const checkedAt = '2026-10-05T12:00:00.000Z';
+
+function requirePharmacyForTitle(id: string): Pharmacy {
+  const record = pharmacyById(id);
+  if (record === undefined) throw new Error(`Missing pharmacy title fixture ${id}`);
+  return record;
+}
+
 const municipalityHtml = `
   <html>
     <head><meta property="article:modified_time" content="2024-05-27T11:04:52+00:00"></head>
@@ -1214,5 +1221,58 @@ describe('pharmacy enrichment', () => {
     const title = buildPharmacyTitle(pharmacy, [pharmacy]);
     expect(title).toBe('FARMACIA INTERNAZIONALE DI CASCIAGO — Casciago');
     expect(title).not.toContain('…');
+  });
+
+  it.each([
+    ['Farmacia Alfa S.A.S.', 'Farmacia Alfa'],
+    ['Farmacia Beta s.r.l.', 'Farmacia Beta'],
+    ['Farmacia Gamma S.N.C.', 'Farmacia Gamma'],
+    ['Farmacia Delta & C.SAS', 'Farmacia Delta'],
+    ['Farmacia Epsilon & C. S.a.s.', 'Farmacia Epsilon'],
+    ['Farmacia Zeta S.a.s. della HSA Farma S.r.l.', 'Farmacia Zeta'],
+    ['Farmacia Eta S.A.S. DELLA HSA FARMA S.R.L.', 'Farmacia Eta'],
+  ])('removes the terminal Italian company form from %s', (name, expected) => {
+    expect(pharmacyNameForSeo(name)).toBe(expected);
+  });
+
+  it.each([
+    'Farmacia Alfa & C. Centro',
+    'Farmacia Beta S.A.S. Centro',
+    'Farmacia Gamma S.a.s. della HSA Farma',
+    'Farmacia Delta S.a.s. della HSA Farma S.r.l. Centro',
+  ])('preserves non-terminal company-form near-match %s', (name) => {
+    expect(pharmacyNameForSeo(name)).toBe(name);
+  });
+
+  it('builds clean, complete local titles from the reported directory records', () => {
+    const zocchi = requirePharmacyForTitle('it-msal-3824');
+    const zocchiLegalTail = ' & C.SAS';
+    expect(zocchi.name.endsWith(zocchiLegalTail)).toBe(true);
+    const zocchiSeoName = zocchi.name.slice(0, -zocchiLegalTail.length);
+    expect(pharmacyNameForSeo(zocchi.name)).toBe(zocchiSeoName);
+    expect(buildPharmacyTitle(zocchi, [zocchi])).toBe(`${zocchiSeoName} — ${zocchi.city}`);
+
+    const ponteChiasso = requirePharmacyForTitle('it-msal-2176');
+    const ownershipStart = ponteChiasso.name.indexOf(' S.a.s. della ');
+    expect(ownershipStart).toBeGreaterThan(0);
+    const ponteChiassoSeoName = ponteChiasso.name.slice(0, ownershipStart);
+    expect(ponteChiassoSeoName).toBe('Farmacia di Ponte Chiasso');
+    expect(pharmacyNameForSeo(ponteChiasso.name)).toBe(ponteChiassoSeoName);
+    expect(buildPharmacyTitle(ponteChiasso, [ponteChiasso])).toBe(`${ponteChiassoSeoName} — ${ponteChiasso.city}`);
+  });
+
+  it('keeps whole name tokens and removes separators left at the title budget boundary', () => {
+    const commaBoundary = {
+      ...pharmacy,
+      id: 'title-boundary-comma',
+      name: 'Farmacia Alpha, Supercalifragilistica Gamma',
+      city: 'Lavena Ponte Tresa',
+    };
+    expect(pharmacyNameForSeo(commaBoundary.name)).toBe(commaBoundary.name);
+    expect(buildPharmacyTitle(commaBoundary, [commaBoundary])).toBe('Farmacia Alpha — Lavena Ponte Tresa');
+
+    const longNameToken = 'Farmaciainternazionalespecialisticadiclassemondiale';
+    const longTokenPharmacy = { ...pharmacy, id: 'title-long-token', name: longNameToken, city: 'Como' };
+    expect(buildPharmacyTitle(longTokenPharmacy, [longTokenPharmacy])).toBe(`${longNameToken} — Como`);
   });
 });

@@ -1,5 +1,17 @@
 import type { Pharmacy } from './types';
 
+const ITALIAN_COMPANY_FORM = String.raw`(?:S\.?\s*A\.?\s*S\.?|S\.?\s*R\.?\s*L\.?|S\.?\s*N\.?\s*C\.?)`;
+const TERMINAL_COMPANY_FORM_RE = new RegExp(String.raw`\s+${ITALIAN_COMPANY_FORM}\s*$`, 'i');
+const TERMINAL_COMPANY_PARTNERSHIP_RE = new RegExp(String.raw`\s+&\s*C\.?\s*${ITALIAN_COMPANY_FORM}\s*$`, 'i');
+const TERMINAL_COMPANY_OWNERSHIP_RE = new RegExp(
+  String.raw`\s+${ITALIAN_COMPANY_FORM}\s+della\s+.+\s+${ITALIAN_COMPANY_FORM}\s*$`,
+  'i',
+);
+
+function trimDanglingTitleSeparator(value: string): string {
+  return value.replace(/[\s,&;:–—-]+$/u, '').trimEnd();
+}
+
 /**
  * Keep the public/legal name in the body and schema, but remove only a legal
  * suffix from the SERP title. An ellipsis in the middle of a pharmacy name
@@ -10,8 +22,16 @@ export function pharmacyNameForSeo(name: string): string {
   const shortened = clean
     .replace(/\s+DEL\s+DOTT\.?\s+.*$/i, '')
     .replace(/\s+DOTT\.?\s+.*$/i, '')
-    .replace(/\s+&\s+C\.?\s+.*$/i, '')
-    .replace(/\s+(?:S\.?A\.?S\.?|S\.?R\.?L\.?|S\.?N\.?C\.?)\s*$/i, '')
+    // Some Italian records encode the operating company as
+    // "S.a.s. della <company> S.r.l.". Remove the complete terminal legal
+    // ownership clause so the company name is not mistaken for pharmacy copy
+    // and clipped by the city-bearing title budget.
+    .replace(TERMINAL_COMPANY_OWNERSHIP_RE, '')
+    // "& C.SAS" and "& C. S.A.S." are both terminal company forms. Keep the
+    // ampersand rule anchored to a recognized legal suffix so an ordinary
+    // "& C." in a pharmacy name is preserved.
+    .replace(TERMINAL_COMPANY_PARTNERSHIP_RE, '')
+    .replace(TERMINAL_COMPANY_FORM_RE, '')
     .trim();
   return shortened || clean;
 }
@@ -25,7 +45,11 @@ function fitNameWithoutEllipsis(value: string, budget: number): string {
     if (next.length > budget) break;
     candidate = next;
   }
-  return candidate || value.slice(0, budget).trim();
+  // Never split a semantic token to hit the character budget. If no whole
+  // token fits, keep the source name intact; otherwise peel a separator that
+  // became the final token at the boundary (for example "Farmacia Alfa,").
+  const fitted = candidate ? trimDanglingTitleSeparator(candidate) : value;
+  return fitted || value;
 }
 
 function pharmacyTitleBase(pharmacy: Pharmacy, discriminator: string): string {
