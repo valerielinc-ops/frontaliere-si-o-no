@@ -110,6 +110,47 @@ describe('measureRetiredArchiveCoverage()', () => {
     expect(result.archiveLostByCrawler).toEqual({ 'rittmeyer-ag': 12 });
   });
 
+  it('does not let the same slug in another canton cover a retired route', () => {
+    const result = measureRetiredArchiveCoverage({
+      baseActive: map({ a: [job('buchs-route', { canton: 'AG' })] }),
+      baseExpired: map({}),
+      headActive: map({ b: [job('buchs-route', { canton: 'SG' })] }),
+      headExpired: map({}),
+    });
+
+    expect(result.retiredUnarchived.map(({ slug }) => slug)).toEqual(['buchs-route']);
+  });
+
+  it('does not let the same slug in another canton hide a lost expired route', () => {
+    const result = measureRetiredArchiveCoverage({
+      baseActive: map({}),
+      baseExpired: map({ a: [job('buchs-route', { canton: 'AG' })] }),
+      headActive: map({}),
+      headExpired: map({ b: [job('buchs-route', { canton: 'SG' })] }),
+    });
+
+    expect(result.archiveLost.map(({ slug }) => slug)).toEqual(['buchs-route']);
+  });
+
+  it('does not fall back from an invalid per-alias canton to the row canton', () => {
+    const result = measureRetiredArchiveCoverage({
+      baseActive: map({}),
+      baseExpired: map({ a: [job('canonical', {
+        slugByLocale: { it: 'canonical' },
+        previousSlugsByLocale: { en: ['historical-en'] },
+        previousSlugCantonByLocale: { en: { 'historical-en': 'ZH' } },
+      })] }),
+      headActive: map({}),
+      headExpired: map({ b: [job('canonical', {
+        slugByLocale: { it: 'canonical' },
+        previousSlugsByLocale: { en: ['historical-en'] },
+        previousSlugCantonByLocale: { en: { 'historical-en': 'ZZ' } },
+      })] }),
+    });
+
+    expect(result.archiveLost.map(({ slug }) => slug)).toEqual(['canonical']);
+  });
+
   it('does not count an archive record whose posting is active again (ghost reconciliation)', () => {
     const result = measureRetiredArchiveCoverage({
       baseActive: map({}),
