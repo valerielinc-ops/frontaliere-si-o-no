@@ -13,7 +13,7 @@ const BUERSTEN_DETAIL_URL = 'https://www.yousty.ch/de-CH/lehrstellen/profile/124
 const BUERSTEN_DETAIL_TITLE = 'Lehrstelle bei A+B Bürsten-Technik AG in Zürich als Sachbearbeiter Administration';
 
 function buerstenProfileHtml() {
-  return `<html><body><noscript><h1>A+B Bürsten-Technik AG</h1>
+  return `<html><head><link rel="canonical" href="${BUERSTEN_PROFILE_URL}"></head><body><noscript><h1>A+B Bürsten-Technik AG</h1>
     <h2>Offene Lehrstellen bei A+B Bürsten-Technik AG</h2>
     <ul><li><a href="${BUERSTEN_DETAIL_URL}">Sachbearbeiter Administration, Zürich</a></li></ul>
   </noscript></body></html>`;
@@ -25,7 +25,7 @@ function buerstenDetailHtml() {
     title: BUERSTEN_DETAIL_TITLE,
     description: fixture.body,
     url: BUERSTEN_DETAIL_URL,
-    hiringOrganization: { '@type': 'Organization', name: 'A+B Bürsten-Technik AG' },
+    hiringOrganization: { '@type': 'Organization', name: 'A+B Bürsten-Technik AG', url: 'https://www.buersten-technik.ch/' },
     jobLocation: { '@type': 'Place', address: {
       '@type': 'PostalAddress', addressLocality: 'Zürich',
       addressRegion: 'ZH', addressCountry: 'CH', postalCode: '8000',
@@ -34,9 +34,10 @@ function buerstenDetailHtml() {
     ...(fixture.datePosted === undefined ? {} : { datePosted: fixture.datePosted }),
   };
   return `<html><head><link rel="canonical" href="${BUERSTEN_DETAIL_URL}">
+    <meta name="description" content="Lehrbeginn 2027 bei A+B Bürsten-Technik AG">
     <script type="application/ld+json">${JSON.stringify(posting)}</script>
   </head><body>
-    <script>Yousty.ApprenticeshipProfile({ apprenticeshipId: "00000000-0000-4000-8000-000000000001", companyProfileUrl: "${BUERSTEN_PROFILE_URL}" });</script>
+    <script>Yousty.ApprenticeshipProfile({ apprenticeshipId: "00000000-0000-4000-8000-000000000001", widgetId: "00000000-0000-4000-8000-000000000002", companyProfileUrl: "${BUERSTEN_PROFILE_URL}", displayYears: "[2027,2028,2029]" });</script>
     <noscript><h1>${BUERSTEN_DETAIL_TITLE}</h1><h2>Lehrstellenbeschreibung</h2><div><p>${fixture.body}</p></div>
       <h2>Dein Arbeitsort</h2><div>Bahnhofstrasse 1, 8000 Zürich</div>
     </noscript>
