@@ -13,7 +13,10 @@ const BUERSTEN_DETAIL_URL = 'https://www.yousty.ch/de-CH/lehrstellen/profile/124
 const BUERSTEN_DETAIL_TITLE = 'Lehrstelle bei A+B Bürsten-Technik AG in Zürich als Sachbearbeiter Administration';
 
 function buerstenProfileHtml() {
-  return `<html><body><noscript><h1>A+B Bürsten-Technik AG</h1><a href="${BUERSTEN_DETAIL_URL}">Sachbearbeiter Administration, Zürich</a></noscript></body></html>`;
+  return `<html><body><noscript><h1>A+B Bürsten-Technik AG</h1>
+    <h2>Offene Lehrstellen bei A+B Bürsten-Technik AG</h2>
+    <ul><li><a href="${BUERSTEN_DETAIL_URL}">Sachbearbeiter Administration, Zürich</a></li></ul>
+  </noscript></body></html>`;
 }
 
 function buerstenDetailHtml() {
@@ -204,6 +207,8 @@ describe.each(consumers)('%s source publication through the real spec pipeline',
     expect(job.id).toBeTruthy();
     expect(job.slug).toBeTruthy();
     expect(fixture.requests).toContain(_key === 'buersten-technik' ? BUERSTEN_PROFILE_URL : 'https://jobs.example.test/jobs');
-    expect(fixture.requests).toContain(publicUrl);
+    expect(fixture.requests).toContain(_key === 'buersten-technik'
+      ? BUERSTEN_DETAIL_URL
+      : 'https://jobs.example.test/jobs/role-1');
   });
 });
