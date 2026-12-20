@@ -138,7 +138,7 @@ function englishOnlyJob(i: number) {
     companyKey: 'english-only-co',
     title: `English role ${i}`,
     titleByLocale: { en: `English role ${i}` },
-    descriptionByLocale: { en: 'A detailed English description '.repeat(12).trim() },
+    descriptionByLocale: { en: 'A detailed English description '.repeat(16).trim() },
     needsRetranslation: true,
     sourceLang: 'en',
   };
