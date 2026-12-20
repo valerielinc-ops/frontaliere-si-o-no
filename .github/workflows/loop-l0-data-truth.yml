@@ -90,10 +90,10 @@ jobs:
           fi
           echo "paused=$paused" >> "$GITHUB_OUTPUT"
           if [ "$paused" = 'true' ]; then
-            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. L0 manifest fetch and issue mutations are skipped; a paused observation is recorded.'
+            echo '::notice::Corpus repository temporarily unavailable; publisher recovery is paused. The public CDN manifest audit and canonical L0 evidence remain enabled.'
           fi
       - name: Audit corpus manifest
-        if: steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false'
+        if: always()
         id: audit-manifest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -158,7 +158,7 @@ jobs:
           GATE_REASON="$reason" \
             node scripts/ci/request-article-publisher-replay.mjs
       - name: Record canonical L0 evidence
-        if: always() && steps.corpus_pause.outcome == 'success' && steps.corpus_pause.outputs.paused == 'false'
+        if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_ENABLED: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.issue == true }}
