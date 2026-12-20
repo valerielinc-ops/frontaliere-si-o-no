@@ -1654,9 +1654,9 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:14:32.847Z",
       "validThroughSource": "last-observed-window",
-      "experienceLevel": "mid",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "experienceLevel": "mid"
     },
     {
       "id": "company-q29hs0",
@@ -3975,12 +3975,12 @@
           "lernende-r-kaufmann-frau-efz-swiss-armed-forces-vtg-bern"
         ]
       },
+      "salaryMin": 57500,
+      "salaryMax": 87000,
       "previousSlugs": [
         "lernende-r-kaufmann-frau-efz-swiss-armed-forces-vtg-bern"
       ],
-      "experienceLevel": "intern",
-      "salaryMin": 57500,
-      "salaryMax": 87000
+      "experienceLevel": "intern"
     },
     {
       "id": "company-b1yojb",

@@ -2776,13 +2776,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "sfJobId": "1457336133",
+      "previousSlugs": [
+        "conseillere-ou-conseiller-private-banking-international-key-accounts-bcv-lausanne",
+        "conseillere-ou-conseiller-private-banking-international-senior-bcv-lausanne",
+        "conseillere-ou-conseiller-private-banking-international-senior-banque-cantonale-vaudoise-lausanne",
+        "conseillere-ou-conseiller-private-banking-international-bcv-lausanne",
+        "conseillere-ou-conseiller-private-banking-international-banque-cantonale-vaudoise-lausanne"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "conseillere-ou-conseiller-private-banking-international-key-accounts-bcv-lausanne",
-          "conseillere-ou-conseiller-private-banking-international-senior-banque-cantonale-vaudoise-lausanne",
-          "conseillere-ou-conseiller-private-banking-international-banque-cantonale-vaudoise-lausanne",
-          "conseillere-ou-conseiller-private-banking-international-bcv-lausanne"
-        ],
         "it": [
           "conseillere-ou-conseiller-private-banking-international-key-accounts-bcv-lausanne",
           "conseillere-ou-conseiller-private-banking-international-senior-bcv-lausanne",
@@ -2793,15 +2794,14 @@
         ],
         "de": [
           "conseillere-ou-conseiller-private-banking-international-key-accounts-bcv-lausanne"
+        ],
+        "fr": [
+          "conseillere-ou-conseiller-private-banking-international-key-accounts-bcv-lausanne",
+          "conseillere-ou-conseiller-private-banking-international-senior-banque-cantonale-vaudoise-lausanne",
+          "conseillere-ou-conseiller-private-banking-international-banque-cantonale-vaudoise-lausanne",
+          "conseillere-ou-conseiller-private-banking-international-bcv-lausanne"
         ]
       },
-      "previousSlugs": [
-        "conseillere-ou-conseiller-private-banking-international-key-accounts-bcv-lausanne",
-        "conseillere-ou-conseiller-private-banking-international-senior-bcv-lausanne",
-        "conseillere-ou-conseiller-private-banking-international-senior-banque-cantonale-vaudoise-lausanne",
-        "conseillere-ou-conseiller-private-banking-international-bcv-lausanne",
-        "conseillere-ou-conseiller-private-banking-international-banque-cantonale-vaudoise-lausanne"
-      ],
       "firstSeenAt": "2026-11-13T21:23:09.041Z",
       "salaryMin": 72000,
       "salaryMax": 111000,

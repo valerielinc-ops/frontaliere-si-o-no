@@ -1077,7 +1077,6 @@
         ]
       },
       "firstSeenAt": "2026-10-22T09:42:14.142Z",
-      "experienceLevel": "junior",
       "salaryMin": 83000,
       "salaryMax": 127500,
       "salarySource": "estimated",
@@ -1098,7 +1097,8 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T22:26:34.204Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "experienceLevel": "junior"
     },
     {
       "id": "corner-banca-ee753601a92f",

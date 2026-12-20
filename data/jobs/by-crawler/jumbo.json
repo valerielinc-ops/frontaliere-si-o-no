@@ -10620,7 +10620,7 @@
       "id": "jumbo-7cced80d-686",
       "slug": "consulente-di-vendita-deco-jumbo-chur-8caea2ffb5",
       "slugByLocale": {
-        "de": "verkaufsberater-in-deco-jumbo-chur",
+        "de": "verkaufsberater-in-deco-jumbo-chur-7y2hcb",
         "it": "consulente-di-vendita-deco-jumbo-chur-8caea2ffb5",
         "en": "sales-consultant-deco-jumbo-chur",
         "fr": "conseiller-conseillere-de-vente-deco-jumbo-chur"
@@ -10685,8 +10685,7 @@
       "_enrichedFromDetail": true,
       "previousSlugs": [
         "consulente-di-vendita-deco-jumbo-chur",
-        "verkaufsberater-in-deco-jumbo-chur",
-        "verkaufsberater-in-deco-jumbo-chur-7y2hcb"
+        "verkaufsberater-in-deco-jumbo-chur"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -10700,7 +10699,7 @@
           "verkaufsberater-in-deco-jumbo-chur"
         ],
         "de": [
-          "verkaufsberater-in-deco-jumbo-chur-7y2hcb"
+          "verkaufsberater-in-deco-jumbo-chur"
         ]
       },
       "firstSeenAt": "2026-09-23T23:42:44.350Z",
@@ -11687,8 +11686,8 @@
       "slugByLocale": {
         "de": "verkaufsberater-in-deco-jumbo-chur-cn57u7",
         "it": "verkaufsberater-in-deco-jumbo-chur-35a0b42d88",
-        "en": "verkaufsberater-in-deco-jumbo-chur",
-        "fr": "verkaufsberater-in-deco-jumbo-chur"
+        "en": "verkaufsberater-in-deco-jumbo-chur-cn57u7",
+        "fr": "verkaufsberater-in-deco-jumbo-chur-cn57u7"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -11746,12 +11745,7 @@
           "• Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg."
         ]
       },
-      "needsRetranslation": false,
       "_enrichedFromDetail": true,
-      "previousSlugs": [
-        "verkaufsberater-in-deco-jumbo-chur",
-        "verkaufsberater-in-deco-jumbo-chur-cn57u7"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "verkaufsberater-in-deco-jumbo-chur"
@@ -11760,13 +11754,15 @@
           "verkaufsberater-in-deco-jumbo-chur"
         ],
         "en": [
-          "verkaufsberater-in-deco-jumbo-chur-cn57u7"
+          "verkaufsberater-in-deco-jumbo-chur"
         ],
         "fr": [
-          "verkaufsberater-in-deco-jumbo-chur-cn57u7"
+          "verkaufsberater-in-deco-jumbo-chur"
         ]
       },
-      "firstSeenAt": "2026-09-23T23:42:44.350Z",
+      "previousSlugs": [
+        "verkaufsberater-in-deco-jumbo-chur"
+      ],
       "salaryMin": 68500,
       "salaryMax": 105000,
       "salarySource": "estimated",
@@ -11782,7 +11778,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:46:14.158Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-23T23:42:44.350Z",
+      "needsRetranslation": false
     },
     {
       "id": "jumbo-2f98bab2-622",

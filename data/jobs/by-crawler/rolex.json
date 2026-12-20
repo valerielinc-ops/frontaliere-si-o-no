@@ -3982,10 +3982,10 @@
       "id": "rolex-86afc805b2a6",
       "slug": "responsabile-di-gruppo-m-f-rolex-bienne",
       "slugByLocale": {
+        "fr": "responsable-de-groupe-h-f-rolex-ch",
         "it": "responsabile-di-gruppo-m-f-rolex-bienne",
-        "en": "group-manager-m-f-rolex-bienne",
-        "de": "gruppenleiter-m-w-rolex-bienne-39bb90",
-        "fr": "responsable-de-groupe-h-f-rolex-ch"
+        "en": "group-manager-m-f-rolex-bienne-6b2o45",
+        "de": "gruppenleiter-m-w-rolex-bienne-39bb90"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -4026,21 +4026,6 @@
       "applyUrl": "https://www.carrieres-rolex.com/Rolex/job/Bienne-Responsable-de-groupe-%28HF%29-Bien/1458300674/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "responsable-de-groupe-h-f-rolex-ch-2"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "responsable-de-groupe-h-f-rolex-ch-2"
-        ],
-        "en": [
-          "responsable-de-groupe-h-f-rolex-ch-2"
-        ],
-        "de": [
-          "responsable-de-groupe-h-f-rolex-ch-2"
-        ]
-      },
-      "firstSeenAt": "2026-09-26T13:57:59.272Z",
       "salaryMin": 105500,
       "salaryMax": 160000,
       "salarySource": "estimated",
@@ -4058,7 +4043,24 @@
       "streetAddress": "Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:49:28.230Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-26T13:57:59.272Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-groupe-h-f-rolex-ch-2"
+        ],
+        "en": [
+          "responsable-de-groupe-h-f-rolex-ch-2",
+          "group-manager-m-f-rolex-bienne"
+        ],
+        "de": [
+          "responsable-de-groupe-h-f-rolex-ch-2"
+        ]
+      },
+      "previousSlugs": [
+        "responsable-de-groupe-h-f-rolex-ch-2",
+        "group-manager-m-f-rolex-bienne"
+      ]
     },
     {
       "id": "rolex-70aee8063317",
@@ -8641,7 +8643,8 @@
           "group-manager-m-f-rolex-bienne-39bb90",
           "group-manager-m-f-rolex-bienne",
           "responsable-de-groupe-h-f-rolex-ch",
-          "responsable-de-groupe-h-f-rolex-ch-2-xgdqrs"
+          "responsable-de-groupe-h-f-rolex-ch-2-xgdqrs",
+          "responsable-de-groupe-h-f-rolex-ch-2"
         ],
         "de": [
           "gruppenmanager-m-w-rolex-bienne",

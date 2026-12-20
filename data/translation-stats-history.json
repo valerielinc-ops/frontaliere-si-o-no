@@ -1,111 +1,5 @@
 [
   {
-    "timestamp": "2026-11-22T23:47:42.349Z",
-    "label": "before",
-    "total": 34278,
-    "needsRetranslation": 2638,
-    "suppressed": 76,
-    "incomplete": 2905,
-    "complete": 31373,
-    "slotsPresent": 31373,
-    "flaggedAmongSlotsPresent": 88,
-    "verifiedTranslated": 31285,
-    "sourceCopyExcused": 0,
-    "slotsPresentByLength": 34256,
-    "languageVerified": 32436,
-    "missingByLocale": {
-      "it": 908,
-      "en": 734,
-      "de": 152,
-      "fr": 734
-    },
-    "queueAge": {
-      "count": 2638,
-      "withTimestamp": 2638,
-      "oldestAgeDays": 223.5,
-      "p50AgeDays": 38.1,
-      "p90AgeDays": 151,
-      "buckets": {
-        "0-1d": 54,
-        "1-2d": 42,
-        "2-7d": 522,
-        "0-7d": 618,
-        "7-30d": 610,
-        "30-90d": 774,
-        "90-180d": 475,
-        "180d+": 161
-      },
-      "alert": true,
-      "alertDays": 150
-    },
-    "completionAge": null,
-    "genderFormRepair": {
-      "measured": false,
-      "status": "cohort-captured",
-      "seed": 20260908,
-      "requested": 120,
-      "queuedCandidates": 830,
-      "sampled": 120,
-      "processed": 0,
-      "residual": 0,
-      "residualRate": null
-    },
-    "publicationHold": {
-      "held": 200,
-      "byCrawler": {
-        "seco-jobroom": 200
-      }
-    },
-    "predicateVersion": "5cca79057115d55a",
-    "freshCohort": {
-      "window": "24-48h",
-      "total": 510,
-      "complete": 466
-    },
-    "topPending": [
-      {
-        "company": "fachkraft.ch GmbH",
-        "pending": 369
-      },
-      {
-        "company": "Manpower SA",
-        "pending": 270
-      },
-      {
-        "company": "fenaco",
-        "pending": 149
-      },
-      {
-        "company": "Equans Switzerland",
-        "pending": 93
-      },
-      {
-        "company": "Medbase",
-        "pending": 88
-      },
-      {
-        "company": "Coop Genossenschaft",
-        "pending": 83
-      },
-      {
-        "company": "Catering Services Migros",
-        "pending": 64
-      },
-      {
-        "company": "Universitätsspital Zürich (USZ)",
-        "pending": 61
-      },
-      {
-        "company": "yellowshark AG",
-        "pending": 52
-      },
-      {
-        "company": "PwC Switzerland",
-        "pending": 50
-      }
-    ]
-  },
-  {
     "timestamp": "2026-11-23T02:22:00.608Z",
     "label": "after",
     "total": 34278,
@@ -28840,5 +28734,112 @@
         }
       }
     }
+  },
+  {
+    "timestamp": "2026-12-19T21:38:06.520Z",
+    "label": "before",
+    "total": 34865,
+    "needsRetranslation": 4855,
+    "suppressed": 96,
+    "incomplete": 4950,
+    "complete": 29915,
+    "slotsPresent": 29915,
+    "flaggedAmongSlotsPresent": 38,
+    "verifiedTranslated": 29877,
+    "sourceCopyExcused": 0,
+    "slotsPresentByLength": 34611,
+    "languageVerified": 31735,
+    "missingByLocale": {
+      "it": 3097,
+      "en": 2851,
+      "de": 970,
+      "fr": 2928
+    },
+    "queueAge": {
+      "count": 4855,
+      "withTimestamp": 4855,
+      "oldestAgeDays": 250.4,
+      "p50AgeDays": 2,
+      "p90AgeDays": 117,
+      "buckets": {
+        "0-1d": 1079,
+        "1-2d": 1405,
+        "2-7d": 333,
+        "0-7d": 2817,
+        "7-30d": 500,
+        "30-90d": 723,
+        "90-180d": 678,
+        "180d+": 137
+      },
+      "alert": true,
+      "alertDays": 150
+    },
+    "completionAge": null,
+    "genderFormRepair": {
+      "measured": false,
+      "status": "cohort-captured",
+      "seed": 20260908,
+      "requested": 120,
+      "queuedCandidates": 1771,
+      "sampled": 120,
+      "processed": 0,
+      "residual": 0,
+      "residualRate": null
+    },
+    "publicationHold": {
+      "held": 102,
+      "byCrawler": {
+        "ch": 12,
+        "seco-jobroom": 90
+      }
+    },
+    "predicateVersion": "dd33abbec69f9694",
+    "freshCohort": {
+      "window": "24-48h",
+      "total": 1479,
+      "complete": 72
+    },
+    "topPending": [
+      {
+        "company": "Volg Detailhandels AG",
+        "pending": 510
+      },
+      {
+        "company": "Stellenpartner AG",
+        "pending": 348
+      },
+      {
+        "company": "fachkraft.ch GmbH",
+        "pending": 309
+      },
+      {
+        "company": "Coop Genossenschaft",
+        "pending": 270
+      },
+      {
+        "company": "TRAVECO Transporte AG",
+        "pending": 144
+      },
+      {
+        "company": "Lonza",
+        "pending": 113
+      },
+      {
+        "company": "STA Personal AG",
+        "pending": 102
+      },
+      {
+        "company": "WePractice",
+        "pending": 97
+      },
+      {
+        "company": "Medbase",
+        "pending": 88
+      },
+      {
+        "company": "Equans Switzerland",
+        "pending": 83
+      }
+    ]
   }
 ]
