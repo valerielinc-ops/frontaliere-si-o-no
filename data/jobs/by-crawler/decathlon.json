@@ -1,7 +1,7 @@
 {
   "crawlerKey": "decathlon",
-  "assembledAt": "2026-12-19T21:59:56.465Z",
-  "runId": "179771402329961900",
+  "assembledAt": "2026-12-20T22:17:34.863Z",
+  "runId": "179780217429963369",
   "jobs": [
     {
       "id": "decathlon-00b691867916",
@@ -34,7 +34,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/3885171-store-leader-incubation-mwd-ost-und-zentralschweiz-zurich",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:41.991Z",
+      "crawledAt": "2026-12-20T22:17:24.178Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -93,7 +93,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:57:41.991Z",
+      "validThrough": "2027-01-19T22:17:24.178Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4067317-sports-leader-verkaufsberater-mwd-50-70-decathlon-spreitenbach-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:41.495Z",
+      "crawledAt": "2026-12-20T22:17:23.699Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -184,7 +184,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:57:41.495Z",
+      "validThrough": "2027-01-19T22:17:23.699Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -218,7 +218,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4278405-store-leader-incubation-mwd-nord-und-westschweiz-bern",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:40.915Z",
+      "crawledAt": "2026-12-20T22:17:23.061Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressRegion": "BE",
@@ -275,7 +275,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:57:40.915Z",
+      "validThrough": "2027-01-19T22:17:23.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -309,7 +309,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4505065-conseiller-ere-sportif-futur-team-leader-velo-routegravel-hf-cdi-80-avry-matran",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:57:40.415Z",
+      "crawledAt": "2026-12-20T22:17:22.526Z",
       "addressLocality": "Matran",
       "postalCode": "1753",
       "addressRegion": "FR",
@@ -351,7 +351,7 @@
       },
       "streetAddress": "Matran",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:57:40.415Z",
+      "validThrough": "2027-01-19T22:17:22.526Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -385,7 +385,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4522013-befristet-sport-leader-verkaufsberater-mwd-50-auf-stundenlohnbasis-3800-interlaken",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:39.885Z",
+      "crawledAt": "2026-12-20T22:17:21.718Z",
       "addressLocality": "Interlaken",
       "postalCode": "3800",
       "addressRegion": "BE",
@@ -486,7 +486,7 @@
       },
       "streetAddress": "Interlaken",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:57:39.885Z",
+      "validThrough": "2027-01-19T22:17:21.718Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -520,7 +520,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4550115-stagiaire-cycle-atelier-location-hf-stage-6-mois-martigny-1920-martigny",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:57:39.314Z",
+      "crawledAt": "2026-12-20T22:17:21.217Z",
       "addressLocality": "Martigny",
       "postalCode": "1920",
       "addressRegion": "VS",
@@ -595,7 +595,7 @@
       },
       "streetAddress": "Martigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:57:39.314Z",
+      "validThrough": "2027-01-19T22:17:21.217Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -629,7 +629,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4577437-sport-leader-verkaufsberater-mwd-befristet-50-wintersport-heimberg-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:38.767Z",
+      "crawledAt": "2026-12-20T22:17:20.715Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -673,7 +673,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:57:38.767Z",
+      "validThrough": "2027-01-19T22:17:20.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -707,7 +707,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4577465-sport-leader-verkaufsberater-mwd-befristet-40-outdoorsport-heimberg-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:38.174Z",
+      "crawledAt": "2026-12-20T22:17:20.160Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -751,7 +751,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:57:38.174Z",
+      "validThrough": "2027-01-19T22:17:20.160Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -785,7 +785,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4599639-verkaufsberaterin-ski-20-40-befristet-bern-shoppyland-3321-urtenen-schonbuhl",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:37.596Z",
+      "crawledAt": "2026-12-20T22:17:19.572Z",
       "addressLocality": "Urtenen-Schönbühl",
       "postalCode": "3322",
       "addressRegion": "BE",
@@ -840,7 +840,7 @@
       },
       "streetAddress": "Urtenen-Schönbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:57:37.596Z",
+      "validThrough": "2027-01-19T22:17:19.572Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -874,7 +874,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4603695-sport-leader-verkaufsberater-mwd-40-decathlon-rickenbach-befristet-9532-rickenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:37.080Z",
+      "crawledAt": "2026-12-20T22:17:19.039Z",
       "addressLocality": "Rickenbach",
       "postalCode": "9532",
       "addressRegion": "GE",
@@ -918,7 +918,7 @@
       },
       "streetAddress": "Rickenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:57:37.080Z",
+      "validThrough": "2027-01-19T22:17:19.039Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -952,7 +952,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4670115-befristet-sport-leader-verkaufsberater-mwd-werkstatt-velo-ski-80-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:36.518Z",
+      "crawledAt": "2026-12-20T22:17:18.526Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -1002,7 +1002,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:57:36.518Z",
+      "validThrough": "2027-01-27T22:17:18.526Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1036,7 +1036,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4674097-team-leader-abteilungsleiter-mwd-100-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:35.944Z",
+      "crawledAt": "2026-12-20T22:17:17.960Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -1084,7 +1084,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:57:35.944Z",
+      "validThrough": "2027-01-31T22:17:17.960Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1118,7 +1118,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4689623-team-leader-abteilungsleiter-mwd-100-fitness-running-6020-emmen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:35.452Z",
+      "crawledAt": "2026-12-20T22:17:17.462Z",
       "addressLocality": "Emmen",
       "postalCode": "6032",
       "addressRegion": "LU",
@@ -1166,7 +1166,7 @@
       },
       "streetAddress": "Emmen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:57:35.452Z",
+      "validThrough": "2027-02-10T22:17:17.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1200,7 +1200,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4689679-velo-und-werkstattmechanikerin-mwd-100-6340-baar",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:34.914Z",
+      "crawledAt": "2026-12-20T22:17:16.941Z",
       "addressLocality": "Baar",
       "postalCode": "6340",
       "addressRegion": "ZG",
@@ -1250,7 +1250,7 @@
       },
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:57:34.914Z",
+      "validThrough": "2027-02-10T22:17:16.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1284,7 +1284,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4690595-sport-leader-verkaufsberater-mwd-befristet-20-st-gallen-9015-st-gallen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:34.414Z",
+      "crawledAt": "2026-12-20T22:17:16.447Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "addressRegion": "SG",
@@ -1334,7 +1334,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:57:34.414Z",
+      "validThrough": "2027-02-10T22:17:16.447Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1368,7 +1368,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4692843-velo-und-werkstattmechanikerin-mwd-60-unbefristet-hinwil-8340-hinwil",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:33.909Z",
+      "crawledAt": "2026-12-20T22:17:15.946Z",
       "addressLocality": "Hinwil",
       "postalCode": "8340",
       "addressRegion": "ZH",
@@ -1418,7 +1418,7 @@
       },
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:57:33.909Z",
+      "validThrough": "2027-02-11T22:17:15.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1452,7 +1452,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4694733-sport-leader-verkaufsberater-mwd-80-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:33.326Z",
+      "crawledAt": "2026-12-20T22:17:15.384Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -1504,7 +1504,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:57:33.326Z",
+      "validThrough": "2027-02-14T22:17:15.384Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1538,7 +1538,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704157-sport-leader-sportberater-mwd-teamsport-50-stundenlohnvertrag-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:32.743Z",
+      "crawledAt": "2026-12-20T22:17:14.785Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1588,7 +1588,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:57:32.743Z",
+      "validThrough": "2027-02-21T22:17:14.785Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1622,7 +1622,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704201-sport-leader-verkaufsberater-mwd-winter-wassersport-80-100-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:32.153Z",
+      "crawledAt": "2026-12-20T22:17:14.208Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1672,7 +1672,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:57:32.153Z",
+      "validThrough": "2027-02-21T22:17:14.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1706,7 +1706,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704219-sports-leader-verkaufsberater-mwd-50-stundenlohnvertrag-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:31.555Z",
+      "crawledAt": "2026-12-20T22:17:13.624Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1754,7 +1754,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:57:31.555Z",
+      "validThrough": "2027-02-21T22:17:13.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1788,7 +1788,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704235-sports-leader-verkaufsberater-mwd-fitnessrunning-50-stundenlohnvertrag-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:30.987Z",
+      "crawledAt": "2026-12-20T22:17:13.055Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1837,7 +1837,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:57:30.987Z",
+      "validThrough": "2027-02-21T22:17:13.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1871,7 +1871,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704403-sport-leader-verkaufsberater-bike-mwd-50-decathlon-basel-am-dreispitz-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:30.400Z",
+      "crawledAt": "2026-12-20T22:17:12.482Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -1920,7 +1920,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:57:30.400Z",
+      "validThrough": "2027-02-21T22:17:12.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1954,7 +1954,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4713443-verkaufsberater-mwd-befristet-60-80-marz-bis-august-basel-dreispitz-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:29.805Z",
+      "crawledAt": "2026-12-20T22:17:11.818Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -2005,7 +2005,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:57:29.805Z",
+      "validThrough": "2027-02-28T22:17:11.818Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2039,7 +2039,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4713479-sport-leader-mwd-80-decathlon-basel-winter-wassersport-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:29.243Z",
+      "crawledAt": "2026-12-20T22:17:11.235Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -2084,7 +2084,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:57:29.243Z",
+      "validThrough": "2027-02-28T22:17:11.235Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2118,7 +2118,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4714825-verkaufsberater-in-50-fahrrad-teamsport-fitness-running-8207-schaffhausen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:28.638Z",
+      "crawledAt": "2026-12-20T22:17:10.576Z",
       "addressLocality": "Schaffhausen",
       "postalCode": "8200",
       "addressRegion": "SH",
@@ -2166,7 +2166,7 @@
       },
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:57:28.638Z",
+      "validThrough": "2027-02-28T22:17:10.576Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2200,7 +2200,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4715983-conseiller-ere-sportif-ve-20-a-60-cdd-location-ski-cycle-decathlon-yverdon-1442-montagny-pres-yverdon",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:57:28.136Z",
+      "crawledAt": "2026-12-20T22:17:10.087Z",
       "addressLocality": "Montagny-près-Yverdon",
       "postalCode": "1442",
       "addressRegion": "VD",
@@ -2248,7 +2248,7 @@
       },
       "streetAddress": "Montagny-près-Yverdon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:57:28.136Z",
+      "validThrough": "2027-03-01T22:17:10.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2282,7 +2282,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4720863-team-leader-abteilungsleiter-mwd-100-5034-suhr",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:27.652Z",
+      "crawledAt": "2026-12-20T22:17:09.519Z",
       "addressLocality": "Suhr",
       "postalCode": "5034",
       "addressRegion": "AG",
@@ -2332,7 +2332,7 @@
       },
       "streetAddress": "Suhr",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:57:27.652Z",
+      "validThrough": "2027-03-03T22:17:09.519Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2366,7 +2366,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4721101-befristet-sport-leader-verkaufsberater-mwd-kasse-40-60-8340-hinwil",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:27.139Z",
+      "crawledAt": "2026-12-20T22:17:09.009Z",
       "addressLocality": "Hinwil",
       "postalCode": "8340",
       "addressRegion": "ZH",
@@ -2416,7 +2416,7 @@
       },
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:57:27.139Z",
+      "validThrough": "2027-03-03T22:17:09.009Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2450,7 +2450,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4722711-befristet-sport-leader-verkaufsberater-mwd-fitness-80-5034-suhr",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:26.431Z",
+      "crawledAt": "2026-12-20T22:17:08.437Z",
       "addressLocality": "Suhr",
       "postalCode": "5034",
       "addressRegion": "AG",
@@ -2500,7 +2500,7 @@
       },
       "streetAddress": "Suhr",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:57:26.431Z",
+      "validThrough": "2027-03-04T22:17:08.437Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2534,7 +2534,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4736617-sport-leader-verkaufsberater-mwd-outdoor-60-3027-bern",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:25.922Z",
+      "crawledAt": "2026-12-20T22:17:07.918Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressRegion": "BE",
@@ -2582,7 +2582,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:57:25.922Z",
+      "validThrough": "2027-03-15T22:17:07.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2616,7 +2616,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4736641-sport-leader-verkaufsberater-mwd-kasse-20-3027-bern",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:25.350Z",
+      "crawledAt": "2026-12-20T22:17:07.293Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressRegion": "BE",
@@ -2664,7 +2664,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:57:25.350Z",
+      "validThrough": "2027-03-15T22:17:07.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2698,7 +2698,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4737311-verkaufsberater-kasse-kundendienst-80-januar-marz-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:24.768Z",
+      "crawledAt": "2026-12-20T22:17:06.638Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -2746,7 +2746,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:57:24.768Z",
+      "validThrough": "2027-03-15T22:17:06.638Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2780,7 +2780,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4737523-agent-decathlon-technical-support-dts-hfx-50-cdd-federal-workshop-1425-onnens",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-19T21:57:24.198Z",
+      "crawledAt": "2026-12-20T22:17:06.055Z",
       "addressLocality": "Onnens",
       "postalCode": "1425",
       "addressRegion": "GE",
@@ -2828,7 +2828,7 @@
       },
       "streetAddress": "Onnens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:57:24.198Z",
+      "validThrough": "2027-03-15T22:17:06.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2862,7 +2862,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4739185-sport-leader-verkaufsberater-fahrrad-mwd-80-100-decathlon-brig-3902-brig-glis",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:23.497Z",
+      "crawledAt": "2026-12-20T22:17:05.406Z",
       "addressLocality": "Brig-Glis",
       "postalCode": "3902",
       "addressRegion": "VS",
@@ -2910,7 +2910,7 @@
       },
       "streetAddress": "Brig-Glis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:57:23.497Z",
+      "validThrough": "2027-03-16T22:17:05.406Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2944,7 +2944,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4740741-sport-leader-verkaufsberater-mwd-winter-wasser-outdoor-100-8045-zurich",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:22.940Z",
+      "crawledAt": "2026-12-20T22:17:04.846Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -2992,7 +2992,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:57:22.940Z",
+      "validThrough": "2027-03-17T22:17:04.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3026,7 +3026,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4740777-sport-leader-verkaufsberater-mwd-running-fitness-stundenlohnvertrag-50-8045-zurich",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:22.329Z",
+      "crawledAt": "2026-12-20T22:17:04.269Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -3075,7 +3075,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:57:22.329Z",
+      "validThrough": "2027-03-17T22:17:04.269Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3109,7 +3109,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4740895-velo-und-werkstattmechanikerin-mwd-100-8045-zurich",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:21.698Z",
+      "crawledAt": "2026-12-20T22:17:03.668Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -3161,7 +3161,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:57:21.698Z",
+      "validThrough": "2027-03-17T22:17:03.668Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3195,7 +3195,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4744033-team-leader-abteilungsleiter-mwd-100-decathlon-winterthur-8404-winterthur",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T21:57:21.149Z",
+      "crawledAt": "2026-12-20T22:17:03.119Z",
       "addressLocality": "Winterthur",
       "postalCode": "8400",
       "addressRegion": "ZH",
@@ -3213,20 +3213,20 @@
       "applyUrl": "https://joinus.decathlon.ch/fr_CH/annonce/4744033-team-leader-abteilungsleiter-mwd-100-decathlon-winterthur-8404-winterthur",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "team-leader-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "team-leader-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-ch"
         ],
-        "fr": [
+        "en": [
           "team-leader-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-ch"
         ],
-        "en": [
+        "fr": [
           "team-leader-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-ch"
         ]
       },
-      "previousSlugs": [
-        "team-leader-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-ch"
-      ],
       "firstSeenAt": "2026-06-10T09:03:00.779Z",
       "salaryMin": 117000,
       "salaryMax": 180000,
@@ -3243,8 +3243,87 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:57:21.149Z",
+      "validThrough": "2027-03-18T22:17:03.119Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "decathlon-922962f6adbd",
+      "slug": "velo-e-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-basel",
+      "slugByLocale": {
+        "de": "velo-und-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-ch",
+        "it": "velo-e-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-basel",
+        "en": "velo-und-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-ch",
+        "fr": "velo-und-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-ch"
+      },
+      "company": "Decathlon",
+      "companyKey": "decathlon",
+      "companyDomain": "decathlon.ch",
+      "title": "Velo- und Werkstattmechaniker:in (m/w/d) - 70-100% - Basel",
+      "titleByLocale": {
+        "de": "Velo- und Werkstattmechaniker:in (m/w/d) - 70-100% - Basel",
+        "it": "Velo- e Werkstattmechaniker:in (m/w/d) - 70-100% - Basel",
+        "en": "Velo- und Werkstattmechaniker:in (m/w/d) - 70-100% - Basel",
+        "fr": "Velo- und Werkstattmechaniker:in (m/w/d) - 70-100% - Basel"
+      },
+      "description": "Mission Dein zukünftiges Spielfeld Du wirst Teil des Stores in Basel , der 2018 eröffnet wurde und aus einem Team von 5 Mitarbeiter:innen besteht. Dein Bereich steht im Mittelpunkt unserer lokalen Strategie. Das Team besteht aus leidenschaftlichen Sportler:innen. Das Ziel ist es, die zweitgrösste Werkstatt von Decathlon Schweiz zu werden und Synergien mit unserem kleinen Bruder, Decathlon Basel City, zu schaffen. Werde Teil eines Abenteuers, das stetig wächst Decathlon in der Schweiz ist eine Erfolgsgeschichte, die 2017 in Neuchâtel begann. Seitdem haben wir jährlich etwa zehn Filialen eröffnet und zählen heute 50 Verkaufsstellen. Und wir haben nicht vor, hier aufzuhören! Unsere Expansion geht weiter, insbesondere in der Deutschschweiz, und bietet landesweit Karrieremöglichkeiten. Und nun zu deinem Job: Suchst du einen Job, bei dem du nicht nur hinter einer Werkbank stehst und Schrauben anziehst? Hast du Lust, Entscheidungen zu treffen und in direktem Kontakt mit Sportler:innen zu stehen? Träumst du davon, deine technische Expertise mit echtem Kundenservice zu verbinden? Dann ist diese Stelle genau das Richtige für dich. Warum?\n• Deine Werkstatt ist dein eigenes Unternehmen: Bei Decathlon geben wir unseren Teamkolleg:innen gerne Verantwortung. Du führst nicht nur Reparaturen aus: Du musst Zeiten mit hoher Auslastung antizipieren, die Richtigkeit deines Ersatzteillagers verwalten und garantieren sowie deine Leistungskennzahlen (Wachstum, Reparaturquote, Kundenzufriedenheit) im Blick behalten.\n• Du bist das Bindeglied zwischen Technik und Mensch: Die Kundschaft steht im Mittelpunkt. Egal, ob es darum geht, eine präzise Diagnose zu stellen, die richtige Serviceauswahl (Second Life, Wartung) anzubieten oder einfach Sportler:innen bezüglich ihres Materials zu beruhigen – du bist vor Ort. Deine technische Expertise ist nur etwas wert, wenn sie mit einem Lächeln geteilt wird.\n• Du schenkst Vertrauen und bekommst es zurück: Du hast eine Idee, um die Effizienz der Werkstatt zu verbessern oder unsere Bearbeitungszeiten zu verkürzen? Du hast das Recht, Dinge auszuprobieren, Fehler zu machen und daraus zu lernen. Man wächst, indem man die Initiative ergreift. Zudem ist diese Stelle ein hervorragendes Sprungbrett: Wenn du ambitioniert bist, warten zahlreiche Entwicklungsmöglichkeiten auf dich (Werkstattleitung, Regionaltechniker:in...). Dieser Job ist NICHTS für dich, wenn...\n• Du NUR Fahrräder reparieren willst (bei uns ist eine Werkstatt vielseitig: Ski, Fitness, Flockdruck/Personalisierung etc. Auch wenn Fahrräder den Grossteil unserer Reparaturen ausmachen).\n• Du dich NUR für reine Technik interessierst und dich der Kundenkontakt langweilt.\n• Du \"Top-down\"-Strukturen magst und darauf wartest, dass andere Entscheidungen für dich treffen.\n• Du nicht bereit bist, samstags zu arbeiten (denn das ist die Zeit, in der die Kunden uns am meisten brauchen). Was macht ein:e Werkstatt-Techniker:in? Deine Mission ist zweigleisig: die einwandfreie Qualität deiner technischen Dienstleistungen sicherstellen und gleichzeitig ein aussergewöhnliches Kundenerlebnis garantieren. Im Alltag teilen sich deine Aufgaben in zwei Hauptbereiche auf: 1. Diagnose und Kundenbeziehung:\n• Die Kundschaft begrüssen, sich ihre Bedürfnisse anhören und eine zuverlässige sowie präzise Diagnose stellen.\n• Die Standards der Werkstattannahme anwenden und die Diagnoseverfahren befolgen.\n• Unsere Produkte und Dienstleistungen (physisch und digital) verkaufen und systematisch die richtige Auswahl an Kreislaufwirtschaftsdienstleistungen anbieten.\n• Einen Kostenvoranschlag und eine Frist vorschlagen, die an die Bedürfnisse der Sportler:innen angepasst sind.\n• Das Kassieren und die Übergabe des Materials samt Pflegetipps übernehmen.\n• Deine Erfolgsindikatoren (KPIs): % der korrekten Diagnosen, % Anteil der lokalen Auftragsannahmen (PEC), Wachstum der Anzahl der Eingriffe (PEC), bezahlter Durchschnittswarenkorb. 2. Technische und operative Dienstleistungen:\n• Reparatur-, Wartungs- und Instandsetzungsarbeiten gemäss den Decathlon-Sicherheitsstandards durchführen.\n• Die Personalisierung von Produkten (Flockdruck, Gravur...) sicherstellen.\n• Die Richtigkeit deines Ersatzteillagers garantieren und Fehlendes bestellen.\n• Auf ein sicheres, sauberes und geschütztes Arbeitsumfeld achten.\n• Deine Erfolgsindikatoren (KPIs): Reparaturquote, lokale Bearbeitungszeit, Bestandsgenauigkeit, Werkstatteffizienz, GMV-Wachstum bei Personalisierung und Auszeichnungen, NPS (Net Promoter Score) Personalisierung. Profil Was wir von dir erwarten:\n• Du verfügst über eine technische Ausbildung (wie EFZ, EBA) und nachweisbare Erfahrung in der Mechanik (idealerweise im Zweiradbereich; Ski/Fitness ist ein grosses Plus).\n• Du bist eine wahrhaft sportbegeisterte und aktive Person.\n• Du bist lösungsorientiert: Bei einem mechanischen Problem oder unzufriedenen Kund:innen findest du immer einen Weg, die Dinge zu klären.\n• Du bist organisiert, gründlich und weisst, wie man stressige Situationen mit emotionaler Intelligenz bewältigt.\n• Du beherrschst Deutsch perfekt. Gute Englisch-/Französischkenntnisse sind ein grosses Plus. Was wir dir bieten: (Kleine Anmerkung: Die unten genannten Beträge und Vorteile gelten für ein 100%-Pensum und werden bei einem niedrigeren Beschäftigungsgrad entsprechend anteilig berechnet!). Im Folgenden listen wir die wichtigsten Vorteile auf.\n• Gehalt und Bonus: Wir bieten dir ein festes monatliches Bruttogehalt zwischen 4'300 CHF und 5'600 CHF, das in 13 Monatslöhnen ausgezahlt wird. Hinzu kommt ein monatlicher Bonus (bis zu 10 % deines Bruttogehalts), der direkt an die kollektive Leistung des Stores geknüpft ist. Nicht zu vergessen die jährliche Gewinnbeteiligung: Sie ist nicht garantiert, aber wir geben das ganze Jahr über alles, um sie zu erreichen!\n• Mitarbeiteraktien: Einmal im Jahr kannst du Aktionär:in des Unternehmens werden. Das ist eine hervorragende Anlage: Der Wert der Aktie war seit der Gründung von Decathlon vor 50 Jahren nie negativ!\n• Ferien: Weil Erholung zur Leistung dazugehört, profitierst du von 5 Wochen bezahlten Ferien pro Jahr.\n• Leidenschaft für den Sport: Wir unterstützen deine sportliche Aktivität voll und ganz! Profitiere von 25 % Rabatt auf deine Decathlon-Einkäufe (und sogar von zusätzlichen 25 % Rabatt, wenn du ein Produkt der sanften Mobilität für deinen Arbeitsweg kaufst). Wir schenken dir ausserdem einen Gutschein im Wert von 225 CHF/Jahr für dein Sport- oder Fitnessabo.\n• Deine Entwicklung: Bei uns hörst du dank unserer hunderten Weiterbildungen nie auf zu lernen. Zudem hast du jeden Monat einen besonderen Austausch mit deinem/deiner Leader:in, um über deine Ziele und Wünsche zu sprechen.\n• Unterstützung bei Mobilität: (NUR FUR IN BESTIMMTEN REGIONEN MIT FACHKRAFTEMANGEL HINZUZUFÜGEN: Stans, Chur etc. ) Wir suchen die besten Talente und sind bereit, sie zu unterstützen! Wenn du für diesen Job umziehen musst, kann ein Mobilitätspaket geschnürt werden. Um dir das Leben zu erleichtern, kannst du die Hilfe einer externen Relocation-Agentur in Anspruch nehmen, um deine neue Wohnung zu finden und dich bei administrativen Schritten unterstützen zu lassen. Je nach deiner persönlichen Situation (Anzahl der Kilometer, Kinder etc.) können dir auch eine Prämie sowie die Übernahme bestimmter Kosten gewährt werden. Deine Karriere: Bei uns ist Weiterentwicklung kein Mythos Du startest bei uns in der Werkstatt? Du kannst die Werkstattleitung übernehmen, dich in Richtung Verkauf als Abteilungsleitung weiterentwickeln oder sogar Trainer:in werden. Die Möglichkeiten sind vielfältig! Mit tausenden möglichen Berufen in der Schweiz und im Ausland liegt dein Werdegang in deiner Hand. Decathlon beizutreten bedeutet, Teil eines weltweiten Netzwerks zu werden, in dem echte Entwicklungsmöglichkeiten bestehen. Der Bewerbungsprozess: Wie lernen wir uns kennen? Wir setzen auf eine objektive und menschliche Bewertung. Das sind die Schritte, um Teil unseres Teams zu werden:\n• Deine Bewerbung: Bei uns ist kein Motivationsschreiben nötig. Sende einfach deinen Lebenslauf und beantworte unseren kurzen Fragebogen.\n• Das Assessment: Sobald du dich bewirbst, erhältst du eine E-Mail von AssessFirst (denk daran, deinen Spam-Ordner zu überprüfen!). Es handelt sich um einen maximal 30-minütigen Fragebogen, der uns hilft, deine Persönlichkeit und deine Soft Skills kennenzulernen. Keine Sorge, es ist keine KI, die deinen Lebenslauf sortiert: Unsere Teams lesen jede Bewerbung persönlich und übernehmen die Vorauswahl! Der echte Pluspunkt? Du erhältst deine Ergebnisse sofort, ein super Bonus, der dir bei deinen Recherchen oder zukünftigen Vorstellungsgesprächen helfen wird.\n• Austausch zum \"Cultural Fit\" (per Video): Ein erstes Gespräch mit dem Talent Acquisition Team, um zu prüfen, ob wir die gleichen Werte teilen. Die Werte von Decathlon kannst du hier nachlesen.\n• Das fachliche Interview (im Store): Triff deine:n zukünftige:n Manager:in, um konkret zu werden: Wir sprechen über dein zukünftiges Spielfeld und deine technischen Fähigkeiten. (Manchmal wird noch ein letzter Schritt mit der Store-Leitung hinzugefügt). Praktische Infos:\n• Stellenantritt: 01/02/2026 Bereit, die Herausforderung anzunehmen? Komm zu uns!",
+      "descriptionByLocale": {
+        "de": "Mission Dein zukünftiges Spielfeld Du wirst Teil des Stores in Basel , der 2018 eröffnet wurde und aus einem Team von 5 Mitarbeiter:innen besteht. Dein Bereich steht im Mittelpunkt unserer lokalen Strategie. Das Team besteht aus leidenschaftlichen Sportler:innen. Das Ziel ist es, die zweitgrösste Werkstatt von Decathlon Schweiz zu werden und Synergien mit unserem kleinen Bruder, Decathlon Basel City, zu schaffen. Werde Teil eines Abenteuers, das stetig wächst Decathlon in der Schweiz ist eine Erfolgsgeschichte, die 2017 in Neuchâtel begann. Seitdem haben wir jährlich etwa zehn Filialen eröffnet und zählen heute 50 Verkaufsstellen. Und wir haben nicht vor, hier aufzuhören! Unsere Expansion geht weiter, insbesondere in der Deutschschweiz, und bietet landesweit Karrieremöglichkeiten. Und nun zu deinem Job: Suchst du einen Job, bei dem du nicht nur hinter einer Werkbank stehst und Schrauben anziehst? Hast du Lust, Entscheidungen zu treffen und in direktem Kontakt mit Sportler:innen zu stehen? Träumst du davon, deine technische Expertise mit echtem Kundenservice zu verbinden? Dann ist diese Stelle genau das Richtige für dich. Warum?\n• Deine Werkstatt ist dein eigenes Unternehmen: Bei Decathlon geben wir unseren Teamkolleg:innen gerne Verantwortung. Du führst nicht nur Reparaturen aus: Du musst Zeiten mit hoher Auslastung antizipieren, die Richtigkeit deines Ersatzteillagers verwalten und garantieren sowie deine Leistungskennzahlen (Wachstum, Reparaturquote, Kundenzufriedenheit) im Blick behalten.\n• Du bist das Bindeglied zwischen Technik und Mensch: Die Kundschaft steht im Mittelpunkt. Egal, ob es darum geht, eine präzise Diagnose zu stellen, die richtige Serviceauswahl (Second Life, Wartung) anzubieten oder einfach Sportler:innen bezüglich ihres Materials zu beruhigen – du bist vor Ort. Deine technische Expertise ist nur etwas wert, wenn sie mit einem Lächeln geteilt wird.\n• Du schenkst Vertrauen und bekommst es zurück: Du hast eine Idee, um die Effizienz der Werkstatt zu verbessern oder unsere Bearbeitungszeiten zu verkürzen? Du hast das Recht, Dinge auszuprobieren, Fehler zu machen und daraus zu lernen. Man wächst, indem man die Initiative ergreift. Zudem ist diese Stelle ein hervorragendes Sprungbrett: Wenn du ambitioniert bist, warten zahlreiche Entwicklungsmöglichkeiten auf dich (Werkstattleitung, Regionaltechniker:in...). Dieser Job ist NICHTS für dich, wenn...\n• Du NUR Fahrräder reparieren willst (bei uns ist eine Werkstatt vielseitig: Ski, Fitness, Flockdruck/Personalisierung etc. Auch wenn Fahrräder den Grossteil unserer Reparaturen ausmachen).\n• Du dich NUR für reine Technik interessierst und dich der Kundenkontakt langweilt.\n• Du \"Top-down\"-Strukturen magst und darauf wartest, dass andere Entscheidungen für dich treffen.\n• Du nicht bereit bist, samstags zu arbeiten (denn das ist die Zeit, in der die Kunden uns am meisten brauchen). Was macht ein:e Werkstatt-Techniker:in? Deine Mission ist zweigleisig: die einwandfreie Qualität deiner technischen Dienstleistungen sicherstellen und gleichzeitig ein aussergewöhnliches Kundenerlebnis garantieren. Im Alltag teilen sich deine Aufgaben in zwei Hauptbereiche auf: 1. Diagnose und Kundenbeziehung:\n• Die Kundschaft begrüssen, sich ihre Bedürfnisse anhören und eine zuverlässige sowie präzise Diagnose stellen.\n• Die Standards der Werkstattannahme anwenden und die Diagnoseverfahren befolgen.\n• Unsere Produkte und Dienstleistungen (physisch und digital) verkaufen und systematisch die richtige Auswahl an Kreislaufwirtschaftsdienstleistungen anbieten.\n• Einen Kostenvoranschlag und eine Frist vorschlagen, die an die Bedürfnisse der Sportler:innen angepasst sind.\n• Das Kassieren und die Übergabe des Materials samt Pflegetipps übernehmen.\n• Deine Erfolgsindikatoren (KPIs): % der korrekten Diagnosen, % Anteil der lokalen Auftragsannahmen (PEC), Wachstum der Anzahl der Eingriffe (PEC), bezahlter Durchschnittswarenkorb. 2. Technische und operative Dienstleistungen:\n• Reparatur-, Wartungs- und Instandsetzungsarbeiten gemäss den Decathlon-Sicherheitsstandards durchführen.\n• Die Personalisierung von Produkten (Flockdruck, Gravur...) sicherstellen.\n• Die Richtigkeit deines Ersatzteillagers garantieren und Fehlendes bestellen.\n• Auf ein sicheres, sauberes und geschütztes Arbeitsumfeld achten.\n• Deine Erfolgsindikatoren (KPIs): Reparaturquote, lokale Bearbeitungszeit, Bestandsgenauigkeit, Werkstatteffizienz, GMV-Wachstum bei Personalisierung und Auszeichnungen, NPS (Net Promoter Score) Personalisierung. Profil Was wir von dir erwarten:\n• Du verfügst über eine technische Ausbildung (wie EFZ, EBA) und nachweisbare Erfahrung in der Mechanik (idealerweise im Zweiradbereich; Ski/Fitness ist ein grosses Plus).\n• Du bist eine wahrhaft sportbegeisterte und aktive Person.\n• Du bist lösungsorientiert: Bei einem mechanischen Problem oder unzufriedenen Kund:innen findest du immer einen Weg, die Dinge zu klären.\n• Du bist organisiert, gründlich und weisst, wie man stressige Situationen mit emotionaler Intelligenz bewältigt.\n• Du beherrschst Deutsch perfekt. Gute Englisch-/Französischkenntnisse sind ein grosses Plus. Was wir dir bieten: (Kleine Anmerkung: Die unten genannten Beträge und Vorteile gelten für ein 100%-Pensum und werden bei einem niedrigeren Beschäftigungsgrad entsprechend anteilig berechnet!). Im Folgenden listen wir die wichtigsten Vorteile auf.\n• Gehalt und Bonus: Wir bieten dir ein festes monatliches Bruttogehalt zwischen 4'300 CHF und 5'600 CHF, das in 13 Monatslöhnen ausgezahlt wird. Hinzu kommt ein monatlicher Bonus (bis zu 10 % deines Bruttogehalts), der direkt an die kollektive Leistung des Stores geknüpft ist. Nicht zu vergessen die jährliche Gewinnbeteiligung: Sie ist nicht garantiert, aber wir geben das ganze Jahr über alles, um sie zu erreichen!\n• Mitarbeiteraktien: Einmal im Jahr kannst du Aktionär:in des Unternehmens werden. Das ist eine hervorragende Anlage: Der Wert der Aktie war seit der Gründung von Decathlon vor 50 Jahren nie negativ!\n• Ferien: Weil Erholung zur Leistung dazugehört, profitierst du von 5 Wochen bezahlten Ferien pro Jahr.\n• Leidenschaft für den Sport: Wir unterstützen deine sportliche Aktivität voll und ganz! Profitiere von 25 % Rabatt auf deine Decathlon-Einkäufe (und sogar von zusätzlichen 25 % Rabatt, wenn du ein Produkt der sanften Mobilität für deinen Arbeitsweg kaufst). Wir schenken dir ausserdem einen Gutschein im Wert von 225 CHF/Jahr für dein Sport- oder Fitnessabo.\n• Deine Entwicklung: Bei uns hörst du dank unserer hunderten Weiterbildungen nie auf zu lernen. Zudem hast du jeden Monat einen besonderen Austausch mit deinem/deiner Leader:in, um über deine Ziele und Wünsche zu sprechen.\n• Unterstützung bei Mobilität: (NUR FUR IN BESTIMMTEN REGIONEN MIT FACHKRAFTEMANGEL HINZUZUFÜGEN: Stans, Chur etc. ) Wir suchen die besten Talente und sind bereit, sie zu unterstützen! Wenn du für diesen Job umziehen musst, kann ein Mobilitätspaket geschnürt werden. Um dir das Leben zu erleichtern, kannst du die Hilfe einer externen Relocation-Agentur in Anspruch nehmen, um deine neue Wohnung zu finden und dich bei administrativen Schritten unterstützen zu lassen. Je nach deiner persönlichen Situation (Anzahl der Kilometer, Kinder etc.) können dir auch eine Prämie sowie die Übernahme bestimmter Kosten gewährt werden. Deine Karriere: Bei uns ist Weiterentwicklung kein Mythos Du startest bei uns in der Werkstatt? Du kannst die Werkstattleitung übernehmen, dich in Richtung Verkauf als Abteilungsleitung weiterentwickeln oder sogar Trainer:in werden. Die Möglichkeiten sind vielfältig! Mit tausenden möglichen Berufen in der Schweiz und im Ausland liegt dein Werdegang in deiner Hand. Decathlon beizutreten bedeutet, Teil eines weltweiten Netzwerks zu werden, in dem echte Entwicklungsmöglichkeiten bestehen. Der Bewerbungsprozess: Wie lernen wir uns kennen? Wir setzen auf eine objektive und menschliche Bewertung. Das sind die Schritte, um Teil unseres Teams zu werden:\n• Deine Bewerbung: Bei uns ist kein Motivationsschreiben nötig. Sende einfach deinen Lebenslauf und beantworte unseren kurzen Fragebogen.\n• Das Assessment: Sobald du dich bewirbst, erhältst du eine E-Mail von AssessFirst (denk daran, deinen Spam-Ordner zu überprüfen!). Es handelt sich um einen maximal 30-minütigen Fragebogen, der uns hilft, deine Persönlichkeit und deine Soft Skills kennenzulernen. Keine Sorge, es ist keine KI, die deinen Lebenslauf sortiert: Unsere Teams lesen jede Bewerbung persönlich und übernehmen die Vorauswahl! Der echte Pluspunkt? Du erhältst deine Ergebnisse sofort, ein super Bonus, der dir bei deinen Recherchen oder zukünftigen Vorstellungsgesprächen helfen wird.\n• Austausch zum \"Cultural Fit\" (per Video): Ein erstes Gespräch mit dem Talent Acquisition Team, um zu prüfen, ob wir die gleichen Werte teilen. Die Werte von Decathlon kannst du hier nachlesen.\n• Das fachliche Interview (im Store): Triff deine:n zukünftige:n Manager:in, um konkret zu werden: Wir sprechen über dein zukünftiges Spielfeld und deine technischen Fähigkeiten. (Manchmal wird noch ein letzter Schritt mit der Store-Leitung hinzugefügt). Praktische Infos:\n• Stellenantritt: 01/02/2026 Bereit, die Herausforderung anzunehmen? Komm zu uns!",
+        "it": "Mission Dein zukünftiges Spielfeld Du wirst Teil des Stores in Basel , der 2018 eröffnet wurde und aus einem Team von 5 Mitarbeiter:innen besteht. Dein Bereich steht im Mittelpunkt unserer lokalen Strategie. Das Team besteht aus leidenschaftlichen Sportler:innen. Das Ziel ist es, die zweitgrösste Werkstatt von Decathlon Schweiz zu werden und Synergien mit unserem kleinen Bruder, Decathlon Basel City, zu schaffen. Werde Teil eines Abenteuers, das stetig wächst Decathlon in der Schweiz ist eine Erfolgsgeschichte, die 2017 in Neuchâtel begann. Seitdem haben wir jährlich etwa zehn Filialen eröffnet und zählen heute 50 Verkaufsstellen. Und wir haben nicht vor, hier aufzuhören! Unsere Expansion geht weiter, insbesondere in der Deutschschweiz, und bietet landesweit Karrieremöglichkeiten. Und nun zu deinem Job: Suchst du einen Job, bei dem du nicht nur hinter einer Werkbank stehst und Schrauben anziehst? Hast du Lust, Entscheidungen zu treffen und in direktem Kontakt mit Sportler:innen zu stehen? Träumst du davon, deine technische Expertise mit echtem Kundenservice zu verbinden? Dann ist diese Stelle genau das Richtige für dich. Warum?\n• Deine Werkstatt ist dein eigenes Unternehmen: Bei Decathlon geben wir unseren Teamkolleg:innen gerne Verantwortung. Du führst nicht nur Reparaturen aus: Du musst Zeiten mit hoher Auslastung antizipieren, die Richtigkeit deines Ersatzteillagers verwalten und garantieren sowie deine Leistungskennzahlen (Wachstum, Reparaturquote, Kundenzufriedenheit) im Blick behalten.\n• Du bist das Bindeglied zwischen Technik und Mensch: Die Kundschaft steht im Mittelpunkt. Egal, ob es darum geht, eine präzise Diagnose zu stellen, die richtige Serviceauswahl (Second Life, Wartung) anzubieten oder einfach Sportler:innen bezüglich ihres Materials zu beruhigen – du bist vor Ort. Deine technische Expertise ist nur etwas wert, wenn sie mit einem Lächeln geteilt wird.\n• Du schenkst Vertrauen und bekommst es zurück: Du hast eine Idee, um die Effizienz der Werkstatt zu verbessern oder unsere Bearbeitungszeiten zu verkürzen? Du hast das Recht, Dinge auszuprobieren, Fehler zu machen und daraus zu lernen. Man wächst, indem man die Initiative ergreift. Zudem ist diese Stelle ein hervorragendes Sprungbrett: Wenn du ambitioniert bist, warten zahlreiche Entwicklungsmöglichkeiten auf dich (Werkstattleitung, Regionaltechniker:in...). Dieser Job ist NICHTS für dich, wenn...\n• Du NUR Fahrräder reparieren willst (bei uns ist eine Werkstatt vielseitig: Ski, Fitness, Flockdruck/Personalisierung etc. Auch wenn Fahrräder den Grossteil unserer Reparaturen ausmachen).\n• Du dich NUR für reine Technik interessierst und dich der Kundenkontakt langweilt.\n• Du \"Top-down\"-Strukturen magst und darauf wartest, dass andere Entscheidungen für dich treffen.\n• Du nicht bereit bist, samstags zu arbeiten (denn das ist die Zeit, in der die Kunden uns am meisten brauchen). Was macht ein:e Werkstatt-Techniker:in? Deine Mission ist zweigleisig: die einwandfreie Qualität deiner technischen Dienstleistungen sicherstellen und gleichzeitig ein aussergewöhnliches Kundenerlebnis garantieren. Im Alltag teilen sich deine Aufgaben in zwei Hauptbereiche auf: 1. Diagnose und Kundenbeziehung:\n• Die Kundschaft begrüssen, sich ihre Bedürfnisse anhören und eine zuverlässige sowie präzise Diagnose stellen.\n• Die Standards der Werkstattannahme anwenden und die Diagnoseverfahren befolgen.\n• Unsere Produkte und Dienstleistungen (physisch und digital) verkaufen und systematisch die richtige Auswahl an Kreislaufwirtschaftsdienstleistungen anbieten.\n• Einen Kostenvoranschlag und eine Frist vorschlagen, die an die Bedürfnisse der Sportler:innen angepasst sind.\n• Das Kassieren und die Übergabe des Materials samt Pflegetipps übernehmen.\n• Deine Erfolgsindikatoren (KPIs): % der korrekten Diagnosen, % Anteil der lokalen Auftragsannahmen (PEC), Wachstum der Anzahl der Eingriffe (PEC), bezahlter Durchschnittswarenkorb. 2. Technische und operative Dienstleistungen:\n• Reparatur-, Wartungs- und Instandsetzungsarbeiten gemäss den Decathlon-Sicherheitsstandards durchführen.\n• Die Personalisierung von Produkten (Flockdruck, Gravur...) sicherstellen.\n• Die Richtigkeit deines Ersatzteillagers garantieren und Fehlendes bestellen.\n• Auf ein sicheres, sauberes und geschütztes Arbeitsumfeld achten.\n• Deine Erfolgsindikatoren (KPIs): Reparaturquote, lokale Bearbeitungszeit, Bestandsgenauigkeit, Werkstatteffizienz, GMV-Wachstum bei Personalisierung und Auszeichnungen, NPS (Net Promoter Score) Personalisierung. Profil Was wir von dir erwarten:\n• Du verfügst über eine technische Ausbildung (wie EFZ, EBA) und nachweisbare Erfahrung in der Mechanik (idealerweise im Zweiradbereich; Ski/Fitness ist ein grosses Plus).\n• Du bist eine wahrhaft sportbegeisterte und aktive Person.\n• Du bist lösungsorientiert: Bei einem mechanischen Problem oder unzufriedenen Kund:innen findest du immer einen Weg, die Dinge zu klären.\n• Du bist organisiert, gründlich und weisst, wie man stressige Situationen mit emotionaler Intelligenz bewältigt.\n• Du beherrschst Deutsch perfekt. Gute Englisch-/Französischkenntnisse sind ein grosses Plus. Was wir dir bieten: (Kleine Anmerkung: Die unten genannten Beträge und Vorteile gelten für ein 100%-Pensum und werden bei einem niedrigeren Beschäftigungsgrad entsprechend anteilig berechnet!). Im Folgenden listen wir die wichtigsten Vorteile auf.\n• Gehalt und Bonus: Wir bieten dir ein festes monatliches Bruttogehalt zwischen 4'300 CHF und 5'600 CHF, das in 13 Monatslöhnen ausgezahlt wird. Hinzu kommt ein monatlicher Bonus (bis zu 10 % deines Bruttogehalts), der direkt an die kollektive Leistung des Stores geknüpft ist. Nicht zu vergessen die jährliche Gewinnbeteiligung: Sie ist nicht garantiert, aber wir geben das ganze Jahr über alles, um sie zu erreichen!\n• Mitarbeiteraktien: Einmal im Jahr kannst du Aktionär:in des Unternehmens werden. Das ist eine hervorragende Anlage: Der Wert der Aktie war seit der Gründung von Decathlon vor 50 Jahren nie negativ!\n• Ferien: Weil Erholung zur Leistung dazugehört, profitierst du von 5 Wochen bezahlten Ferien pro Jahr.\n• Leidenschaft für den Sport: Wir unterstützen deine sportliche Aktivität voll und ganz! Profitiere von 25 % Rabatt auf deine Decathlon-Einkäufe (und sogar von zusätzlichen 25 % Rabatt, wenn du ein Produkt der sanften Mobilität für deinen Arbeitsweg kaufst). Wir schenken dir ausserdem einen Gutschein im Wert von 225 CHF/Jahr für dein Sport- oder Fitnessabo.\n• Deine Entwicklung: Bei uns hörst du dank unserer hunderten Weiterbildungen nie auf zu lernen. Zudem hast du jeden Monat einen besonderen Austausch mit deinem/deiner Leader:in, um über deine Ziele und Wünsche zu sprechen.\n• Unterstützung bei Mobilität: (NUR FUR IN BESTIMMTEN REGIONEN MIT FACHKRAFTEMANGEL HINZUZUFÜGEN: Stans, Chur etc. ) Wir suchen die besten Talente und sind bereit, sie zu unterstützen! Wenn du für diesen Job umziehen musst, kann ein Mobilitätspaket geschnürt werden. Um dir das Leben zu erleichtern, kannst du die Hilfe einer externen Relocation-Agentur in Anspruch nehmen, um deine neue Wohnung zu finden und dich bei administrativen Schritten unterstützen zu lassen. Je nach deiner persönlichen Situation (Anzahl der Kilometer, Kinder etc.) können dir auch eine Prämie sowie die Übernahme bestimmter Kosten gewährt werden. Deine Karriere: Bei uns ist Weiterentwicklung kein Mythos Du startest bei uns in der Werkstatt? Du kannst die Werkstattleitung übernehmen, dich in Richtung Verkauf als Abteilungsleitung weiterentwickeln oder sogar Trainer:in werden. Die Möglichkeiten sind vielfältig! Mit tausenden möglichen Berufen in der Schweiz und im Ausland liegt dein Werdegang in deiner Hand. Decathlon beizutreten bedeutet, Teil eines weltweiten Netzwerks zu werden, in dem echte Entwicklungsmöglichkeiten bestehen. Der Bewerbungsprozess: Wie lernen wir uns kennen? Wir setzen auf eine objektive und menschliche Bewertung. Das sind die Schritte, um Teil unseres Teams zu werden:\n• Deine Bewerbung: Bei uns ist kein Motivationsschreiben nötig. Sende einfach deinen Lebenslauf und beantworte unseren kurzen Fragebogen.\n• Das Assessment: Sobald du dich bewirbst, erhältst du eine E-Mail von AssessFirst (denk daran, deinen Spam-Ordner zu überprüfen!). Es handelt sich um einen maximal 30-minütigen Fragebogen, der uns hilft, deine Persönlichkeit und deine Soft Skills kennenzulernen. Keine Sorge, es ist keine KI, die deinen Lebenslauf sortiert: Unsere Teams lesen jede Bewerbung persönlich und übernehmen die Vorauswahl! Der echte Pluspunkt? Du erhältst deine Ergebnisse sofort, ein super Bonus, der dir bei deinen Recherchen oder zukünftigen Vorstellungsgesprächen helfen wird.\n• Austausch zum \"Cultural Fit\" (per Video): Ein erstes Gespräch mit dem Talent Acquisition Team, um zu prüfen, ob wir die gleichen Werte teilen. Die Werte von Decathlon kannst du hier nachlesen.\n• Das fachliche Interview (im Store): Triff deine:n zukünftige:n Manager:in, um konkret zu werden: Wir sprechen über dein zukünftiges Spielfeld und deine technischen Fähigkeiten. (Manchmal wird noch ein letzter Schritt mit der Store-Leitung hinzugefügt). Praktische Infos:\n• Stellenantritt: 01/02/2026 Bereit, die Herausforderung anzunehmen? Komm zu uns!",
+        "en": "Mission Dein zukünftiges Spielfeld Du wirst Teil des Stores in Basel , der 2018 eröffnet wurde und aus einem Team von 5 Mitarbeiter:innen besteht. Dein Bereich steht im Mittelpunkt unserer lokalen Strategie. Das Team besteht aus leidenschaftlichen Sportler:innen. Das Ziel ist es, die zweitgrösste Werkstatt von Decathlon Schweiz zu werden und Synergien mit unserem kleinen Bruder, Decathlon Basel City, zu schaffen. Werde Teil eines Abenteuers, das stetig wächst Decathlon in der Schweiz ist eine Erfolgsgeschichte, die 2017 in Neuchâtel begann. Seitdem haben wir jährlich etwa zehn Filialen eröffnet und zählen heute 50 Verkaufsstellen. Und wir haben nicht vor, hier aufzuhören! Unsere Expansion geht weiter, insbesondere in der Deutschschweiz, und bietet landesweit Karrieremöglichkeiten. Und nun zu deinem Job: Suchst du einen Job, bei dem du nicht nur hinter einer Werkbank stehst und Schrauben anziehst? Hast du Lust, Entscheidungen zu treffen und in direktem Kontakt mit Sportler:innen zu stehen? Träumst du davon, deine technische Expertise mit echtem Kundenservice zu verbinden? Dann ist diese Stelle genau das Richtige für dich. Warum?\n• Deine Werkstatt ist dein eigenes Unternehmen: Bei Decathlon geben wir unseren Teamkolleg:innen gerne Verantwortung. Du führst nicht nur Reparaturen aus: Du musst Zeiten mit hoher Auslastung antizipieren, die Richtigkeit deines Ersatzteillagers verwalten und garantieren sowie deine Leistungskennzahlen (Wachstum, Reparaturquote, Kundenzufriedenheit) im Blick behalten.\n• Du bist das Bindeglied zwischen Technik und Mensch: Die Kundschaft steht im Mittelpunkt. Egal, ob es darum geht, eine präzise Diagnose zu stellen, die richtige Serviceauswahl (Second Life, Wartung) anzubieten oder einfach Sportler:innen bezüglich ihres Materials zu beruhigen – du bist vor Ort. Deine technische Expertise ist nur etwas wert, wenn sie mit einem Lächeln geteilt wird.\n• Du schenkst Vertrauen und bekommst es zurück: Du hast eine Idee, um die Effizienz der Werkstatt zu verbessern oder unsere Bearbeitungszeiten zu verkürzen? Du hast das Recht, Dinge auszuprobieren, Fehler zu machen und daraus zu lernen. Man wächst, indem man die Initiative ergreift. Zudem ist diese Stelle ein hervorragendes Sprungbrett: Wenn du ambitioniert bist, warten zahlreiche Entwicklungsmöglichkeiten auf dich (Werkstattleitung, Regionaltechniker:in...). Dieser Job ist NICHTS für dich, wenn...\n• Du NUR Fahrräder reparieren willst (bei uns ist eine Werkstatt vielseitig: Ski, Fitness, Flockdruck/Personalisierung etc. Auch wenn Fahrräder den Grossteil unserer Reparaturen ausmachen).\n• Du dich NUR für reine Technik interessierst und dich der Kundenkontakt langweilt.\n• Du \"Top-down\"-Strukturen magst und darauf wartest, dass andere Entscheidungen für dich treffen.\n• Du nicht bereit bist, samstags zu arbeiten (denn das ist die Zeit, in der die Kunden uns am meisten brauchen). Was macht ein:e Werkstatt-Techniker:in? Deine Mission ist zweigleisig: die einwandfreie Qualität deiner technischen Dienstleistungen sicherstellen und gleichzeitig ein aussergewöhnliches Kundenerlebnis garantieren. Im Alltag teilen sich deine Aufgaben in zwei Hauptbereiche auf: 1. Diagnose und Kundenbeziehung:\n• Die Kundschaft begrüssen, sich ihre Bedürfnisse anhören und eine zuverlässige sowie präzise Diagnose stellen.\n• Die Standards der Werkstattannahme anwenden und die Diagnoseverfahren befolgen.\n• Unsere Produkte und Dienstleistungen (physisch und digital) verkaufen und systematisch die richtige Auswahl an Kreislaufwirtschaftsdienstleistungen anbieten.\n• Einen Kostenvoranschlag und eine Frist vorschlagen, die an die Bedürfnisse der Sportler:innen angepasst sind.\n• Das Kassieren und die Übergabe des Materials samt Pflegetipps übernehmen.\n• Deine Erfolgsindikatoren (KPIs): % der korrekten Diagnosen, % Anteil der lokalen Auftragsannahmen (PEC), Wachstum der Anzahl der Eingriffe (PEC), bezahlter Durchschnittswarenkorb. 2. Technische und operative Dienstleistungen:\n• Reparatur-, Wartungs- und Instandsetzungsarbeiten gemäss den Decathlon-Sicherheitsstandards durchführen.\n• Die Personalisierung von Produkten (Flockdruck, Gravur...) sicherstellen.\n• Die Richtigkeit deines Ersatzteillagers garantieren und Fehlendes bestellen.\n• Auf ein sicheres, sauberes und geschütztes Arbeitsumfeld achten.\n• Deine Erfolgsindikatoren (KPIs): Reparaturquote, lokale Bearbeitungszeit, Bestandsgenauigkeit, Werkstatteffizienz, GMV-Wachstum bei Personalisierung und Auszeichnungen, NPS (Net Promoter Score) Personalisierung. Profil Was wir von dir erwarten:\n• Du verfügst über eine technische Ausbildung (wie EFZ, EBA) und nachweisbare Erfahrung in der Mechanik (idealerweise im Zweiradbereich; Ski/Fitness ist ein grosses Plus).\n• Du bist eine wahrhaft sportbegeisterte und aktive Person.\n• Du bist lösungsorientiert: Bei einem mechanischen Problem oder unzufriedenen Kund:innen findest du immer einen Weg, die Dinge zu klären.\n• Du bist organisiert, gründlich und weisst, wie man stressige Situationen mit emotionaler Intelligenz bewältigt.\n• Du beherrschst Deutsch perfekt. Gute Englisch-/Französischkenntnisse sind ein grosses Plus. Was wir dir bieten: (Kleine Anmerkung: Die unten genannten Beträge und Vorteile gelten für ein 100%-Pensum und werden bei einem niedrigeren Beschäftigungsgrad entsprechend anteilig berechnet!). Im Folgenden listen wir die wichtigsten Vorteile auf.\n• Gehalt und Bonus: Wir bieten dir ein festes monatliches Bruttogehalt zwischen 4'300 CHF und 5'600 CHF, das in 13 Monatslöhnen ausgezahlt wird. Hinzu kommt ein monatlicher Bonus (bis zu 10 % deines Bruttogehalts), der direkt an die kollektive Leistung des Stores geknüpft ist. Nicht zu vergessen die jährliche Gewinnbeteiligung: Sie ist nicht garantiert, aber wir geben das ganze Jahr über alles, um sie zu erreichen!\n• Mitarbeiteraktien: Einmal im Jahr kannst du Aktionär:in des Unternehmens werden. Das ist eine hervorragende Anlage: Der Wert der Aktie war seit der Gründung von Decathlon vor 50 Jahren nie negativ!\n• Ferien: Weil Erholung zur Leistung dazugehört, profitierst du von 5 Wochen bezahlten Ferien pro Jahr.\n• Leidenschaft für den Sport: Wir unterstützen deine sportliche Aktivität voll und ganz! Profitiere von 25 % Rabatt auf deine Decathlon-Einkäufe (und sogar von zusätzlichen 25 % Rabatt, wenn du ein Produkt der sanften Mobilität für deinen Arbeitsweg kaufst). Wir schenken dir ausserdem einen Gutschein im Wert von 225 CHF/Jahr für dein Sport- oder Fitnessabo.\n• Deine Entwicklung: Bei uns hörst du dank unserer hunderten Weiterbildungen nie auf zu lernen. Zudem hast du jeden Monat einen besonderen Austausch mit deinem/deiner Leader:in, um über deine Ziele und Wünsche zu sprechen.\n• Unterstützung bei Mobilität: (NUR FUR IN BESTIMMTEN REGIONEN MIT FACHKRAFTEMANGEL HINZUZUFÜGEN: Stans, Chur etc. ) Wir suchen die besten Talente und sind bereit, sie zu unterstützen! Wenn du für diesen Job umziehen musst, kann ein Mobilitätspaket geschnürt werden. Um dir das Leben zu erleichtern, kannst du die Hilfe einer externen Relocation-Agentur in Anspruch nehmen, um deine neue Wohnung zu finden und dich bei administrativen Schritten unterstützen zu lassen. Je nach deiner persönlichen Situation (Anzahl der Kilometer, Kinder etc.) können dir auch eine Prämie sowie die Übernahme bestimmter Kosten gewährt werden. Deine Karriere: Bei uns ist Weiterentwicklung kein Mythos Du startest bei uns in der Werkstatt? Du kannst die Werkstattleitung übernehmen, dich in Richtung Verkauf als Abteilungsleitung weiterentwickeln oder sogar Trainer:in werden. Die Möglichkeiten sind vielfältig! Mit tausenden möglichen Berufen in der Schweiz und im Ausland liegt dein Werdegang in deiner Hand. Decathlon beizutreten bedeutet, Teil eines weltweiten Netzwerks zu werden, in dem echte Entwicklungsmöglichkeiten bestehen. Der Bewerbungsprozess: Wie lernen wir uns kennen? Wir setzen auf eine objektive und menschliche Bewertung. Das sind die Schritte, um Teil unseres Teams zu werden:\n• Deine Bewerbung: Bei uns ist kein Motivationsschreiben nötig. Sende einfach deinen Lebenslauf und beantworte unseren kurzen Fragebogen.\n• Das Assessment: Sobald du dich bewirbst, erhältst du eine E-Mail von AssessFirst (denk daran, deinen Spam-Ordner zu überprüfen!). Es handelt sich um einen maximal 30-minütigen Fragebogen, der uns hilft, deine Persönlichkeit und deine Soft Skills kennenzulernen. Keine Sorge, es ist keine KI, die deinen Lebenslauf sortiert: Unsere Teams lesen jede Bewerbung persönlich und übernehmen die Vorauswahl! Der echte Pluspunkt? Du erhältst deine Ergebnisse sofort, ein super Bonus, der dir bei deinen Recherchen oder zukünftigen Vorstellungsgesprächen helfen wird.\n• Austausch zum \"Cultural Fit\" (per Video): Ein erstes Gespräch mit dem Talent Acquisition Team, um zu prüfen, ob wir die gleichen Werte teilen. Die Werte von Decathlon kannst du hier nachlesen.\n• Das fachliche Interview (im Store): Triff deine:n zukünftige:n Manager:in, um konkret zu werden: Wir sprechen über dein zukünftiges Spielfeld und deine technischen Fähigkeiten. (Manchmal wird noch ein letzter Schritt mit der Store-Leitung hinzugefügt). Praktische Infos:\n• Stellenantritt: 01/02/2026 Bereit, die Herausforderung anzunehmen? Komm zu uns!",
+        "fr": "Mission Dein zukünftiges Spielfeld Du wirst Teil des Stores in Basel , der 2018 eröffnet wurde und aus einem Team von 5 Mitarbeiter:innen besteht. Dein Bereich steht im Mittelpunkt unserer lokalen Strategie. Das Team besteht aus leidenschaftlichen Sportler:innen. Das Ziel ist es, die zweitgrösste Werkstatt von Decathlon Schweiz zu werden und Synergien mit unserem kleinen Bruder, Decathlon Basel City, zu schaffen. Werde Teil eines Abenteuers, das stetig wächst Decathlon in der Schweiz ist eine Erfolgsgeschichte, die 2017 in Neuchâtel begann. Seitdem haben wir jährlich etwa zehn Filialen eröffnet und zählen heute 50 Verkaufsstellen. Und wir haben nicht vor, hier aufzuhören! Unsere Expansion geht weiter, insbesondere in der Deutschschweiz, und bietet landesweit Karrieremöglichkeiten. Und nun zu deinem Job: Suchst du einen Job, bei dem du nicht nur hinter einer Werkbank stehst und Schrauben anziehst? Hast du Lust, Entscheidungen zu treffen und in direktem Kontakt mit Sportler:innen zu stehen? Träumst du davon, deine technische Expertise mit echtem Kundenservice zu verbinden? Dann ist diese Stelle genau das Richtige für dich. Warum?\n• Deine Werkstatt ist dein eigenes Unternehmen: Bei Decathlon geben wir unseren Teamkolleg:innen gerne Verantwortung. Du führst nicht nur Reparaturen aus: Du musst Zeiten mit hoher Auslastung antizipieren, die Richtigkeit deines Ersatzteillagers verwalten und garantieren sowie deine Leistungskennzahlen (Wachstum, Reparaturquote, Kundenzufriedenheit) im Blick behalten.\n• Du bist das Bindeglied zwischen Technik und Mensch: Die Kundschaft steht im Mittelpunkt. Egal, ob es darum geht, eine präzise Diagnose zu stellen, die richtige Serviceauswahl (Second Life, Wartung) anzubieten oder einfach Sportler:innen bezüglich ihres Materials zu beruhigen – du bist vor Ort. Deine technische Expertise ist nur etwas wert, wenn sie mit einem Lächeln geteilt wird.\n• Du schenkst Vertrauen und bekommst es zurück: Du hast eine Idee, um die Effizienz der Werkstatt zu verbessern oder unsere Bearbeitungszeiten zu verkürzen? Du hast das Recht, Dinge auszuprobieren, Fehler zu machen und daraus zu lernen. Man wächst, indem man die Initiative ergreift. Zudem ist diese Stelle ein hervorragendes Sprungbrett: Wenn du ambitioniert bist, warten zahlreiche Entwicklungsmöglichkeiten auf dich (Werkstattleitung, Regionaltechniker:in...). Dieser Job ist NICHTS für dich, wenn...\n• Du NUR Fahrräder reparieren willst (bei uns ist eine Werkstatt vielseitig: Ski, Fitness, Flockdruck/Personalisierung etc. Auch wenn Fahrräder den Grossteil unserer Reparaturen ausmachen).\n• Du dich NUR für reine Technik interessierst und dich der Kundenkontakt langweilt.\n• Du \"Top-down\"-Strukturen magst und darauf wartest, dass andere Entscheidungen für dich treffen.\n• Du nicht bereit bist, samstags zu arbeiten (denn das ist die Zeit, in der die Kunden uns am meisten brauchen). Was macht ein:e Werkstatt-Techniker:in? Deine Mission ist zweigleisig: die einwandfreie Qualität deiner technischen Dienstleistungen sicherstellen und gleichzeitig ein aussergewöhnliches Kundenerlebnis garantieren. Im Alltag teilen sich deine Aufgaben in zwei Hauptbereiche auf: 1. Diagnose und Kundenbeziehung:\n• Die Kundschaft begrüssen, sich ihre Bedürfnisse anhören und eine zuverlässige sowie präzise Diagnose stellen.\n• Die Standards der Werkstattannahme anwenden und die Diagnoseverfahren befolgen.\n• Unsere Produkte und Dienstleistungen (physisch und digital) verkaufen und systematisch die richtige Auswahl an Kreislaufwirtschaftsdienstleistungen anbieten.\n• Einen Kostenvoranschlag und eine Frist vorschlagen, die an die Bedürfnisse der Sportler:innen angepasst sind.\n• Das Kassieren und die Übergabe des Materials samt Pflegetipps übernehmen.\n• Deine Erfolgsindikatoren (KPIs): % der korrekten Diagnosen, % Anteil der lokalen Auftragsannahmen (PEC), Wachstum der Anzahl der Eingriffe (PEC), bezahlter Durchschnittswarenkorb. 2. Technische und operative Dienstleistungen:\n• Reparatur-, Wartungs- und Instandsetzungsarbeiten gemäss den Decathlon-Sicherheitsstandards durchführen.\n• Die Personalisierung von Produkten (Flockdruck, Gravur...) sicherstellen.\n• Die Richtigkeit deines Ersatzteillagers garantieren und Fehlendes bestellen.\n• Auf ein sicheres, sauberes und geschütztes Arbeitsumfeld achten.\n• Deine Erfolgsindikatoren (KPIs): Reparaturquote, lokale Bearbeitungszeit, Bestandsgenauigkeit, Werkstatteffizienz, GMV-Wachstum bei Personalisierung und Auszeichnungen, NPS (Net Promoter Score) Personalisierung. Profil Was wir von dir erwarten:\n• Du verfügst über eine technische Ausbildung (wie EFZ, EBA) und nachweisbare Erfahrung in der Mechanik (idealerweise im Zweiradbereich; Ski/Fitness ist ein grosses Plus).\n• Du bist eine wahrhaft sportbegeisterte und aktive Person.\n• Du bist lösungsorientiert: Bei einem mechanischen Problem oder unzufriedenen Kund:innen findest du immer einen Weg, die Dinge zu klären.\n• Du bist organisiert, gründlich und weisst, wie man stressige Situationen mit emotionaler Intelligenz bewältigt.\n• Du beherrschst Deutsch perfekt. Gute Englisch-/Französischkenntnisse sind ein grosses Plus. Was wir dir bieten: (Kleine Anmerkung: Die unten genannten Beträge und Vorteile gelten für ein 100%-Pensum und werden bei einem niedrigeren Beschäftigungsgrad entsprechend anteilig berechnet!). Im Folgenden listen wir die wichtigsten Vorteile auf.\n• Gehalt und Bonus: Wir bieten dir ein festes monatliches Bruttogehalt zwischen 4'300 CHF und 5'600 CHF, das in 13 Monatslöhnen ausgezahlt wird. Hinzu kommt ein monatlicher Bonus (bis zu 10 % deines Bruttogehalts), der direkt an die kollektive Leistung des Stores geknüpft ist. Nicht zu vergessen die jährliche Gewinnbeteiligung: Sie ist nicht garantiert, aber wir geben das ganze Jahr über alles, um sie zu erreichen!\n• Mitarbeiteraktien: Einmal im Jahr kannst du Aktionär:in des Unternehmens werden. Das ist eine hervorragende Anlage: Der Wert der Aktie war seit der Gründung von Decathlon vor 50 Jahren nie negativ!\n• Ferien: Weil Erholung zur Leistung dazugehört, profitierst du von 5 Wochen bezahlten Ferien pro Jahr.\n• Leidenschaft für den Sport: Wir unterstützen deine sportliche Aktivität voll und ganz! Profitiere von 25 % Rabatt auf deine Decathlon-Einkäufe (und sogar von zusätzlichen 25 % Rabatt, wenn du ein Produkt der sanften Mobilität für deinen Arbeitsweg kaufst). Wir schenken dir ausserdem einen Gutschein im Wert von 225 CHF/Jahr für dein Sport- oder Fitnessabo.\n• Deine Entwicklung: Bei uns hörst du dank unserer hunderten Weiterbildungen nie auf zu lernen. Zudem hast du jeden Monat einen besonderen Austausch mit deinem/deiner Leader:in, um über deine Ziele und Wünsche zu sprechen.\n• Unterstützung bei Mobilität: (NUR FUR IN BESTIMMTEN REGIONEN MIT FACHKRAFTEMANGEL HINZUZUFÜGEN: Stans, Chur etc. ) Wir suchen die besten Talente und sind bereit, sie zu unterstützen! Wenn du für diesen Job umziehen musst, kann ein Mobilitätspaket geschnürt werden. Um dir das Leben zu erleichtern, kannst du die Hilfe einer externen Relocation-Agentur in Anspruch nehmen, um deine neue Wohnung zu finden und dich bei administrativen Schritten unterstützen zu lassen. Je nach deiner persönlichen Situation (Anzahl der Kilometer, Kinder etc.) können dir auch eine Prämie sowie die Übernahme bestimmter Kosten gewährt werden. Deine Karriere: Bei uns ist Weiterentwicklung kein Mythos Du startest bei uns in der Werkstatt? Du kannst die Werkstattleitung übernehmen, dich in Richtung Verkauf als Abteilungsleitung weiterentwickeln oder sogar Trainer:in werden. Die Möglichkeiten sind vielfältig! Mit tausenden möglichen Berufen in der Schweiz und im Ausland liegt dein Werdegang in deiner Hand. Decathlon beizutreten bedeutet, Teil eines weltweiten Netzwerks zu werden, in dem echte Entwicklungsmöglichkeiten bestehen. Der Bewerbungsprozess: Wie lernen wir uns kennen? Wir setzen auf eine objektive und menschliche Bewertung. Das sind die Schritte, um Teil unseres Teams zu werden:\n• Deine Bewerbung: Bei uns ist kein Motivationsschreiben nötig. Sende einfach deinen Lebenslauf und beantworte unseren kurzen Fragebogen.\n• Das Assessment: Sobald du dich bewirbst, erhältst du eine E-Mail von AssessFirst (denk daran, deinen Spam-Ordner zu überprüfen!). Es handelt sich um einen maximal 30-minütigen Fragebogen, der uns hilft, deine Persönlichkeit und deine Soft Skills kennenzulernen. Keine Sorge, es ist keine KI, die deinen Lebenslauf sortiert: Unsere Teams lesen jede Bewerbung persönlich und übernehmen die Vorauswahl! Der echte Pluspunkt? Du erhältst deine Ergebnisse sofort, ein super Bonus, der dir bei deinen Recherchen oder zukünftigen Vorstellungsgesprächen helfen wird.\n• Austausch zum \"Cultural Fit\" (per Video): Ein erstes Gespräch mit dem Talent Acquisition Team, um zu prüfen, ob wir die gleichen Werte teilen. Die Werte von Decathlon kannst du hier nachlesen.\n• Das fachliche Interview (im Store): Triff deine:n zukünftige:n Manager:in, um konkret zu werden: Wir sprechen über dein zukünftiges Spielfeld und deine technischen Fähigkeiten. (Manchmal wird noch ein letzter Schritt mit der Store-Leitung hinzugefügt). Praktische Infos:\n• Stellenantritt: 01/02/2026 Bereit, die Herausforderung anzunehmen? Komm zu uns!"
+      },
+      "location": "Basel",
+      "canton": "BS",
+      "url": "https://joinus.decathlon.ch/fr_CH/annonce/4744967-velo-und-werkstattmechanikerin-mwd-70-100-basel-4053-basel",
+      "source": "Decathlon Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-20T22:17:02.536Z",
+      "addressLocality": "Basel",
+      "postalCode": "4001",
+      "addressRegion": "BS",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "engineering",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "retail",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-20",
+      "postedDate": "2026-12-20",
+      "postingDateSource": "reported",
+      "applyUrl": "https://joinus.decathlon.ch/fr_CH/annonce/4744967-velo-und-werkstattmechanikerin-mwd-70-100-basel-4053-basel",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "velo-und-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-ch"
+        ]
+      },
+      "previousSlugs": [
+        "velo-und-werkstattmechaniker-in-m-w-d-70-100-basel-decathlon-ch"
+      ],
+      "salaryMin": 72500,
+      "salaryMax": 110500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 72500,
+          "maxValue": 110500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Basel",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-20T22:17:02.536Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-20T22:17:02.536Z"
     }
   ]
 }
