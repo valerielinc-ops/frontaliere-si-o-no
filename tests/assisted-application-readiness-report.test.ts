@@ -107,7 +107,7 @@ describe('application readiness', () => {
       question: 'state', model_outcome: 'form', rules_outcome: 'form', confidence: 1, locale: 'it',
     });
     const receipts = new Map(Array.from({ length: 20 }, (_, index) => [`valid-${index}`, [at + 1]]));
-    const attempts = Array.from({ length: 21 }, () => ({ evidence: {
+    const attempts = Array.from({ length: 21 }, () => ({ at, evidence: {
       readinessTelemetry: { version: 1, shadowSinkSuccess: 1, shadowSinkFailure: 0 },
     } }));
     const report = analyze({
@@ -122,6 +122,28 @@ describe('application readiness', () => {
     config.parameterGroups.Runner.parameters[memory].defaultValue.value = 'on';
     report.compare.checked = 10;
     report.memory.decisions = 10;
+    const reconciled = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(reconciled.states[portal]).toBe('shadow');
+    expect(rc.publishTemplate).not.toHaveBeenCalled();
+  });
+
+  it('blocks portal readiness when post-cutoff sink counts exceed the page-group count', async () => {
+    const records = Array.from({ length: 20 }, (_, index) => rows(`sink-count-${index}`)).flat();
+    const receipts = new Map(Array.from({ length: 20 }, (_, index) => [`sink-count-${index}`, [at + 1]]));
+    const attempts = Array.from({ length: 21 }, () => ({ at, evidence: {
+      readinessTelemetry: { version: 1, shadowSinkSuccess: 1, shadowSinkFailure: 0 },
+    } }));
+    const report = analyze({
+      records, attempts, receipts, sourceStatus: healthySources,
+      uploadStats: { enumerated: 21, matching: 21, failed: 0 },
+    });
+    expect(report.portal).toMatchObject({ known: 20, agree: 20 });
+    expect(report.sources).toMatchObject({
+      pageGroups: 20, portalTelemetryPayloads: 21, portalTelemetryUnobservedPayloads: 0,
+      sinkSuccess: 21, sinkFailure: 0, sinkUnmatched: 1,
+    });
+
+    const { config, rc } = fixture();
     const reconciled = await reconcileSwitches(report, config, rc, { apply: true });
     expect(reconciled.states[portal]).toBe('shadow');
     expect(rc.publishTemplate).not.toHaveBeenCalled();

@@ -95,6 +95,7 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
       continue;
     }
     const { id, at, evidence, presubmitReviewValues } = attempt;
+    if (typeof at !== 'number' || !Number.isFinite(at)) malformedPayloads++;
     if (!evidence || typeof evidence !== 'object' || Array.isArray(evidence)) {
       malformedPayloads++;
       continue;
@@ -174,18 +175,31 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
   let sinkFailure = 0;
   let telemetryPayloads = 0;
   let telemetryMalformedPayloads = 0;
+  let portalTelemetryPayloads = 0;
+  let portalTelemetryMalformedPayloads = 0;
+  let portalTelemetryUnobservedPayloads = 0;
   for (const attempt of attempts) {
     const telemetry = attempt?.evidence?.readinessTelemetry;
+    const runAt = typeof attempt?.at === 'number' && Number.isFinite(attempt.at) ? attempt.at : null;
+    const inPortalWindow = runAt === null || runAt >= CUTOFF;
+    if (inPortalWindow && telemetry === undefined) portalTelemetryUnobservedPayloads++;
     if (telemetry === undefined) continue;
     if (!telemetry || telemetry.version !== 1
       || !Number.isSafeInteger(telemetry.shadowSinkSuccess) || telemetry.shadowSinkSuccess < 0
       || !Number.isSafeInteger(telemetry.shadowSinkFailure) || telemetry.shadowSinkFailure < 0) {
       telemetryMalformedPayloads++;
+      if (inPortalWindow) {
+        portalTelemetryMalformedPayloads++;
+        portalTelemetryUnobservedPayloads++;
+      }
       continue;
     }
     telemetryPayloads++;
-    sinkSuccess += telemetry.shadowSinkSuccess;
-    sinkFailure += telemetry.shadowSinkFailure;
+    if (inPortalWindow) {
+      portalTelemetryPayloads++;
+      sinkSuccess += telemetry.shadowSinkSuccess;
+      sinkFailure += telemetry.shadowSinkFailure;
+    }
   }
   const matching = Number.isSafeInteger(uploadStats.matching) && uploadStats.matching >= 0 ? uploadStats.matching : attempts.length;
   const failed = Number.isSafeInteger(uploadStats.failed) && uploadStats.failed >= 0 ? uploadStats.failed : 0;
@@ -223,9 +237,12 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
     memoryChecks: attempts.reduce((count, attempt) => count + (Array.isArray(attempt?.evidence?.fieldMemoryChecks) ? attempt.evidence.fieldMemoryChecks.length : 0), 0),
     telemetryPayloads,
     telemetryUnobservedPayloads: attempts.length - telemetryPayloads,
+    portalTelemetryPayloads,
+    portalTelemetryMalformedPayloads,
+    portalTelemetryUnobservedPayloads,
     sinkSuccess,
     sinkFailure,
-    sinkUnmatched: Math.max(0, pages.size - sinkSuccess - sinkFailure),
+    sinkUnmatched: Math.abs(pages.size - sinkSuccess - sinkFailure),
   };
   return { portal, compare, memory, review, recent, sources: sourceCounts };
 }
@@ -233,7 +250,7 @@ export function analyze({ records = [], attempts = [], receipts = new Map(), lab
 function switchRows({ portal: p, compare: c, memory: m, recent = {}, sources: s = {} }) {
   const portalSourceReady = s.firestore === 'available' && s.uploads === 'available' && s.remoteConfig === 'available'
     && s.labels === 'available' && s.decisionApiEnabled === true && s.incomplete === 0
-    && s.telemetryUnobservedPayloads === 0 && s.sinkFailure === 0 && s.sinkUnmatched === 0;
+    && s.portalTelemetryUnobservedPayloads === 0 && s.sinkFailure === 0 && s.sinkUnmatched === 0;
   const compareSourceReady = s.uploads === 'available' && s.remoteConfig === 'available' && s.labels === 'available';
   const memorySourceReady = s.uploads === 'available' && s.remoteConfig === 'available';
   return [
@@ -243,7 +260,7 @@ function switchRows({ portal: p, compare: c, memory: m, recent = {}, sources: s 
       ready: portalSourceReady && p.known >= 20 && !p.noQuote && !p.wrongSent && p.agree / p.known >= 0.9,
       sourceReady: portalSourceReady,
       violations: { noQuote: p.noQuote, wrongSent: p.wrongSent },
-      counts: `sorgenti Firestore ${s.firestore}, Storage ${s.uploads}, Remote Config ${s.remoteConfig}; records letti ${s.recordsRead ?? 0} (${s.portalRecordsRead ?? 0} portal), gruppi ${s.pageGroups ?? 0}, incompleti ${s.incomplete ?? 0}, confidenza bassa ${s.lowConfidence ?? 0}, errori provider ${s.providerFailures ?? 0}; API abilitata ${s.decisionApiEnabled === true ? 'sì' : s.decisionApiEnabled === false ? 'no' : 'sconosciuto'}; sink ok ${s.sinkSuccess ?? 0}, falliti ${s.sinkFailure ?? 0}, senza riscontro ${s.sinkUnmatched ?? 0}, payload senza telemetria ${s.telemetryUnobservedPayloads ?? 0}, telemetria malformata ${s.telemetryMalformedPayloads ?? 0}; esiti noti ${p.known}, accordi ${p.agree}, in attesa ${p.pending}, dubbi ${p.doubtful}, inviate senza citazione ${p.noQuote}, senza prova entro 72 ore ${p.wrongSent}`,
+      counts: `sorgenti Firestore ${s.firestore}, Storage ${s.uploads}, Remote Config ${s.remoteConfig}; records letti ${s.recordsRead ?? 0} (${s.portalRecordsRead ?? 0} portal), gruppi ${s.pageGroups ?? 0}, incompleti ${s.incomplete ?? 0}, confidenza bassa ${s.lowConfidence ?? 0}, errori provider ${s.providerFailures ?? 0}; API abilitata ${s.decisionApiEnabled === true ? 'sì' : s.decisionApiEnabled === false ? 'no' : 'sconosciuto'}; sink ok ${s.sinkSuccess ?? 0}, falliti ${s.sinkFailure ?? 0}, disallineati ${s.sinkUnmatched ?? 0}, payload portal con telemetria ${s.portalTelemetryPayloads ?? 0}, senza telemetria ${s.portalTelemetryUnobservedPayloads ?? 0}, malformati ${s.portalTelemetryMalformedPayloads ?? 0}; esiti noti ${p.known}, accordi ${p.agree}, in attesa ${p.pending}, dubbi ${p.doubtful}, inviate senza citazione ${p.noQuote}, senza prova entro 72 ore ${p.wrongSent}`,
     },
     {
       recent: recent.compare || 0,
