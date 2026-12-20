@@ -8,9 +8,9 @@
       "slug": "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofima-locarno",
       "slugByLocale": {
         "it": "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofima-locarno",
-        "en": "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofima-locarno",
-        "de": "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofima-locarno",
-        "fr": "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofima-locarno"
+        "en": "mechatronics-a-or-maintenance-machine-officine-idroelettriche-della-maggia-ofima-locarno",
+        "de": "mechatronik-a-oder-wartungsmaschine-officine-idroelettriche-della-maggia-ofima-locarno",
+        "fr": "mecatronique-ou-machine-d-entretien-officine-idroelettriche-della-maggia-ofima-locarno"
       },
       "company": "Officine idroelettriche della Maggia (Ofima)",
       "companyKey": "ofima",
@@ -64,7 +64,18 @@
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T09:14:09.542Z"
+      "firstSeenAt": "2026-12-20T09:14:09.542Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofima-locarno"
+        ],
+        "de": [
+          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofima-locarno"
+        ],
+        "fr": [
+          "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofima-locarno"
+        ]
+      }
     },
     {
       "id": "ofima-bcd118d5a5f99069",

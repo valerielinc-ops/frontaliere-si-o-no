@@ -110,8 +110,7 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:30:14.273Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lups-04f1d8b2ec45",
@@ -209,8 +208,7 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:30:09.030Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lups-6e8410dbf351",
@@ -329,7 +327,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:30:03.048Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "previousSlugCantonByLocale": {
         "it": {
           "zivildiensteinsatz-come-betreuungsassistent-100-luzerner-psychiatrie-lups-luzern": "LU",
@@ -519,8 +516,7 @@
       "streetAddress": "Wolhusen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:29:43.501Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lups-f2bc06743e8c",
@@ -800,8 +796,7 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:29:27.004Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lups-4ac9a7082b04",
@@ -1492,8 +1487,7 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:28:39.519Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lups-51f196bed99d",
@@ -1576,8 +1570,7 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:28:33.964Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lups-811b55313c45",
@@ -1676,8 +1669,7 @@
       "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:28:27.509Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lups-2580836dd03c",
@@ -1765,8 +1757,7 @@
       "streetAddress": ".",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T21:28:21.012Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lups-f4afd9601355",
@@ -1878,8 +1869,7 @@
       "crawlerMissAt": "2026-12-19T21:30:14.285Z",
       "classifierHints": {
         "crossBorder": "unfit"
-      },
-      "needsRetranslation": true
+      }
     },
     {
       "id": "lups-d39f593fe2b4",
@@ -1987,8 +1977,7 @@
       "crawlerMissAt": "2026-12-19T21:30:14.285Z",
       "classifierHints": {
         "crossBorder": "unfit"
-      },
-      "needsRetranslation": true
+      }
     },
     {
       "id": "lups-875d3f7069d5",
@@ -2403,8 +2392,7 @@
       "validThrough": "2027-01-18T01:00:06.708Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-396ac3487c42",
@@ -2735,8 +2723,7 @@
       "validThrough": "2027-01-18T01:00:05.408Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-9c2dba1717d1",
@@ -2920,8 +2907,7 @@
       "validThrough": "2027-01-18T01:00:04.456Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-bcf3514927e0",
@@ -3063,8 +3049,7 @@
       "validThrough": "2027-01-18T01:00:03.574Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-97c7d4d6524f",
@@ -3246,8 +3231,7 @@
       "validThrough": "2027-01-18T01:00:02.641Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-0deb2baf70bf",
@@ -3354,8 +3338,7 @@
       "validThrough": "2027-01-18T01:00:02.220Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-91fe31593a81",
@@ -3768,8 +3751,7 @@
       "validThrough": "2027-01-18T00:59:58.583Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-5eee0ab09ddf",
@@ -3908,8 +3890,7 @@
       "validThrough": "2027-01-18T00:59:57.733Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-fe57f5b504e8",
@@ -3988,8 +3969,7 @@
       "validThrough": "2027-01-18T00:59:56.878Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-33655047a82f",
@@ -4068,8 +4048,7 @@
       "validThrough": "2027-01-18T00:59:56.349Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-5489a8da4c12",
@@ -4344,8 +4323,7 @@
       "validThrough": "2027-01-18T00:59:54.246Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-33150f984294",
@@ -4430,8 +4408,7 @@
       "validThrough": "2027-01-19T00:59:53.857Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-e41df639369c",
@@ -4869,8 +4846,7 @@
       "validThrough": "2027-02-10T00:59:50.809Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-d88bc9162094",
@@ -4955,8 +4931,7 @@
       "validThrough": "2027-02-10T00:59:50.398Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-18ab8e907361",
@@ -5215,8 +5190,7 @@
       "validThrough": "2027-02-24T00:59:48.207Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-165f8799d5e5",
@@ -5301,8 +5275,7 @@
       "validThrough": "2027-02-28T00:59:47.843Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-40eb626a7b90",
@@ -5951,8 +5924,7 @@
       "validThrough": "2027-03-15T00:59:43.426Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-921fe90e6312",
@@ -6039,8 +6011,7 @@
       "validThrough": "2027-03-17T00:59:43.035Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-56a86c098585",
@@ -6127,8 +6098,7 @@
       "validThrough": "2027-03-17T00:59:42.659Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-19T21:30:14.285Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-19T21:30:14.285Z"
     },
     {
       "id": "lups-1c6af31b535d",

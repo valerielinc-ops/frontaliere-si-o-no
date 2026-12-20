@@ -169,8 +169,7 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:07:11.391Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-ee833b1e0672",
@@ -828,8 +827,7 @@
       "streetAddress": "Hirslanden Klinik Linde",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:07:04.856Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-ab1d73b188e5",
@@ -1391,7 +1389,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:59.736Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "previousSlugCantonByLocale": {
         "it": {
           "assistente-di-cura-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site": "BE",
@@ -2998,7 +2995,7 @@
       "slug": "capo-della-reception-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital",
       "slugByLocale": {
         "de": "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital",
-        "it": "capo-della-reception-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital",
+        "it": "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital",
         "en": "head-of-reception-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital",
         "fr": "chef-de-la-reception-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital"
       },
@@ -3044,13 +3041,11 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital",
-        "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital"
+        "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital",
-          "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital"
+          "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital"
         ],
         "en": [
           "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital"
@@ -3400,8 +3395,7 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:39.799Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-468b2ba92b23",
@@ -4392,8 +4386,7 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:29.321Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-ece98d1657c5",
@@ -4401,7 +4394,7 @@
       "slug": "capo-capo-a-op-salem-spital-80-100-hirslanden-klinik-hirslanden-salem-spital",
       "slugByLocale": {
         "de": "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-hirslanden-salem-spital",
-        "it": "capo-capo-a-op-salem-spital-80-100-hirslanden-klinik-hirslanden-salem-spital",
+        "it": "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-klinik-hirslanden-salem-spital",
         "en": "head-head-a-op-salem-spital-80-100-hirslanden-klinik-hirslanden-salem-spital",
         "fr": "chef-chef-a-op-salem-spital-80-100-hirslanden-klinik-hirslanden-salem-spital"
       },
@@ -4447,13 +4440,11 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-hirslanden-salem-spital",
-        "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-klinik-hirslanden-salem-spital"
+        "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-hirslanden-salem-spital"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-hirslanden-salem-spital",
-          "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-klinik-hirslanden-salem-spital"
+          "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-hirslanden-salem-spital"
         ],
         "en": [
           "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-hirslanden-salem-spital"
@@ -4479,8 +4470,7 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:28.375Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-c19060ad63c3",
@@ -5473,8 +5463,7 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:17.502Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-fcf0ffa9d8e5",
@@ -5566,7 +5555,7 @@
       "slug": "infermiere-a-diplomato-a-per-la-sala-risveglio-a-60-opera-bern-giorni-lavorativi-lun-ven-hirslanden-klinik-hirslanden-opera-bern-ag",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden",
-        "it": "infermiere-a-diplomato-a-per-la-sala-risveglio-a-60-opera-bern-giorni-lavorativi-lun-ven-hirslanden-klinik-hirslanden-opera-bern-ag",
+        "it": "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden-klinik-hirslanden-opera-bern-ag",
         "en": "qualified-nurse-recovery-room-a-60-opera-bern-working-days-mon-fri-hirslanden-klinik-hirslanden-opera-bern-ag",
         "fr": "infirmier-ere-diplome-e-en-salle-de-reveil-a-60-opera-bern-jours-de-travail-du-lundi-au-vendredi-hirslanden-klinik"
       },
@@ -5612,13 +5601,11 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden",
-        "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden-klinik-hirslanden-opera-bern-ag"
+        "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden",
-          "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden-klinik-hirslanden-opera-bern-ag"
+          "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden"
         ],
         "en": [
           "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden"
@@ -5896,8 +5883,7 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:13.949Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-2fad5b06c9aa",
@@ -6318,8 +6304,7 @@
       "streetAddress": "Hirslanden Klinik Permanence",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:10.562Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-6303c752c52f",
@@ -6571,8 +6556,7 @@
       "streetAddress": "Hirslanden AndreasKlinik Cham",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:07.840Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-22c20251a667",
@@ -6986,8 +6970,7 @@
       "streetAddress": "Quality of Life Stiftung",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:04.267Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-295080c367d1",
@@ -7071,8 +7054,7 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:06:02.800Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-fafffdfb71d0",
@@ -7738,8 +7720,7 @@
       "streetAddress": "Hirslanden Klinik Linde",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:55.892Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-0872c467318a",
@@ -7991,8 +7972,7 @@
       "streetAddress": "Hirslanden Klinik St. Anna",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:53.596Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-ade2ed035a9c",
@@ -8574,8 +8554,7 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:45.980Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-4682ddad7732",
@@ -8827,8 +8806,7 @@
       "streetAddress": "Hirslanden Klinik Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:43.146Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-4a40a95dd1e3",
@@ -8996,8 +8974,7 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:41.492Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-262d1f608d3a",
@@ -9999,8 +9976,7 @@
       "streetAddress": "Hirslanden Klinik Stephanshorn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:30.768Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-0652a81a85e8",
@@ -10168,8 +10144,7 @@
       "streetAddress": "Hirslanden Klinik Stephanshorn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:28.545Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-7a86fe600a65",
@@ -10337,8 +10312,7 @@
       "streetAddress": "Hirslanden Klinik Stephanshorn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:26.514Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-afcb03f751c5",
@@ -11178,8 +11152,7 @@
       "streetAddress": "Hirslanden Corporate Office",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:16.162Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-f386021a46cf",
@@ -11911,8 +11884,7 @@
       "streetAddress": "Hirslanden Klinik Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:09.604Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-2555ebbf678a",
@@ -11996,8 +11968,7 @@
       "streetAddress": "Hirslanden Klinik Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:08.964Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-2a0702d43123",
@@ -12585,8 +12556,7 @@
       "streetAddress": "Hirslanden Klinik Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:04.111Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-854e3b69b246",
@@ -12670,8 +12640,7 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:05:02.586Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-942b14d1d14a",
@@ -13418,8 +13387,7 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:56.309Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-088460c6a701",
@@ -13503,8 +13471,7 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:55.483Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-4b96cfc9f685",
@@ -13666,8 +13633,7 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:53.928Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-c225ffac20f0",
@@ -14004,8 +13970,7 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:49.568Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-ac3eaefaddc4",
@@ -15008,8 +14973,7 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:40.653Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-9a96f46459f8",
@@ -15849,8 +15813,7 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:33.438Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-af3196ce6045",
@@ -15934,8 +15897,7 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:32.833Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-7dcc46fce4e3",
@@ -16601,8 +16563,7 @@
       "streetAddress": "Hirslanden Klinik Im Park",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:27.697Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-8aa723b0f167",
@@ -17606,8 +17567,7 @@
       "streetAddress": "Hirslanden Klinik Beau-Site",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:16.644Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-ae0c737d6c4d",
@@ -18688,8 +18648,7 @@
       "streetAddress": "Hirslanden Klinik Linde",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:04.952Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-c118e27e3135",
@@ -18773,8 +18732,7 @@
       "streetAddress": "Hirslanden Klinik Linde",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:04.221Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-d2ad3273332b",
@@ -19194,8 +19152,7 @@
       "streetAddress": "Hirslanden AndreasKlinik Cham",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:00.648Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-82bed4722ac2",
@@ -19363,8 +19320,7 @@
       "streetAddress": "Hirslanden AndreasKlinik Cham",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:03:59.216Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-99648bbc26bb",
@@ -19700,8 +19656,7 @@
       "streetAddress": "Hirslanden Klinik St. Anna",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:03:55.435Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-6283b5246e66",
@@ -21123,8 +21078,7 @@
       "streetAddress": "Hirslanden Clinique Cecil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:03:39.045Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-678752275277",
@@ -21457,8 +21411,7 @@
       "streetAddress": "Hirslanden Klinik Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:03:35.325Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-d9f464bcb929",
@@ -21970,8 +21923,7 @@
       "streetAddress": "Hirslanden Klinik St. Anna",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:03:29.281Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-7e5f231fb826",
@@ -22308,8 +22260,7 @@
       "streetAddress": "Hirslanden Klinik St. Anna",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:03:23.178Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-77f0de798ca4",
@@ -22393,8 +22344,7 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:03:22.355Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-34331798caf8",
@@ -22730,8 +22680,7 @@
       "streetAddress": "Hirslanden Clinique Cecil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:03:18.144Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-53c1767df362",
@@ -23327,8 +23276,7 @@
       "streetAddress": "Hirslanden Klinik St. Anna",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:03:11.472Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-b418edd6b8f1",
@@ -23664,8 +23612,7 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:03:07.829Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-e90fba4716eb",
@@ -24001,8 +23948,7 @@
       "streetAddress": "Hirslanden Klinik Beau-Site",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:03:04.117Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-c16c35de42ed",
@@ -24330,8 +24276,7 @@
       "streetAddress": "Hirslanden Corporate Office",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:02:59.996Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-daecae147bb6",
@@ -24667,8 +24612,7 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:02:56.214Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-627cfeea7b09",
@@ -25153,8 +25097,7 @@
       "streetAddress": "Hirslanden Clinique Cecil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:02:49.805Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-806d2e2bedc8",
@@ -25235,8 +25178,7 @@
       "streetAddress": "Hirslanden Salem-Spital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:02:48.486Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-03f44919ef5f",
@@ -25803,8 +25745,7 @@
       "streetAddress": "Hirslanden Clinique des Grange",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:02:42.041Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-eff9fb651202",
@@ -25966,8 +25907,7 @@
       "streetAddress": "Hirslanden Klinik St. Anna",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:02:40.414Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-979ad6793e14",
@@ -26372,8 +26312,7 @@
       "streetAddress": "Hirslanden Clinique Bois-Cerf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:02:36.128Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-3946f317c24b",
@@ -27049,8 +26988,7 @@
       "streetAddress": "Hirslanden Klinik Beau-Site",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:02:27.256Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-18b649414d0f",
@@ -27376,8 +27314,7 @@
       "streetAddress": "Hirslanden Clinique des Grange",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T21:02:23.597Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-caca68871016",
