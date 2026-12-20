@@ -56,7 +56,7 @@ describe("active jobs fast-publish workflow", () => {
     expect(artifact.if).toContain("inputs.dry_run == true");
     expect(artifact.if).toContain("steps.fast-publish.outcome == 'failure'");
     expect(artifact.with).toMatchObject({
-      path: `${render.env.JOBS_FAST_PARITY_ARTIFACT_DIR}/*.html`,
+      path: `${render.env.JOBS_FAST_PARITY_ARTIFACT_DIR}/**/*.html`,
       "retention-days": 3,
       "if-no-files-found": "ignore",
     });
