@@ -32,7 +32,7 @@ const day = (offset: number) => new Date(NOW.getTime() + offset * 86_400_000).to
 const BODY = Array.from({ length: 70 }, (_, i) => `aufgabe${i}`).join(' ');
 
 describe('SECO verified recovery route ownership', () => {
-  it('leaves an advertisement unrecovered when its archive alias belongs to another canton path', () => {
+  it('preserves an archive alias owner when the same slug has an active route in another canton', () => {
     const url = 'https://www.job-room.ch/job-search/job/12345';
     const job = {
       id: '12345',
@@ -61,7 +61,17 @@ describe('SECO verified recovery route ownership', () => {
     expect(previousPath).toBeTruthy();
     expect(archivePath).toBeTruthy();
     expect(previousPath).not.toBe(archivePath);
-    expect(restoreSecoRecoveryRoutes(job, previous, archived)).toBeNull();
+    const restored = restoreSecoRecoveryRoutes(job, previous, archived);
+
+    expect(restored).not.toBeNull();
+    expect(jobDetailOwnershipPathsFor('it', 'buchs-shared-opening', restored, { expired: false })?.paths)
+      .toEqual([previousPath]);
+    expect(restored?.routeOwners).toContainEqual({
+      locale: 'it',
+      slug: 'buchs-shared-opening',
+      path: archivePath,
+      canton: 'SG',
+    });
   });
 
   it('leaves an advertisement unrecovered when an archive slug has no explicit canton owner', () => {
