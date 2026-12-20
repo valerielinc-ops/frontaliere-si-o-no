@@ -5563,7 +5563,17 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     const concorsiTiAddresses = concorsiTiSelection(stageContext);
     const concorsiTiSelectedPosting = concorsiTiSelectedPostingUrl(concorsiTiAddresses);
     const concorsiTiRootEntry = concorsiTiCurrent?.kind === 'root'
+      && snapshot?.url === page.url()
+      && concorsiTiSelectedPosting
       && applicationEntryControls(snapshot, stageContext || {}).length === 1;
+    if (concorsiTiRootEntry && cookies.status !== 'unresolved') {
+      resolvedPostingUrl = concorsiTiSelectedPosting;
+      stageContext = {
+        ...stageContext,
+        applyUrl: concorsiTiSelectedPosting,
+        postingUrl: concorsiTiSelectedPosting,
+      };
+    }
     if (concorsiTiCurrent?.kind === 'root' && !concorsiTiRootEntry) {
       const selectedYid = concorsiTiSelectedYid(concorsiTiAddresses);
       if (!concorsiTiCurrent.validYid || (concorsiTiCurrent.yid && concorsiTiCurrent.yid !== selectedYid)) {
