@@ -215,7 +215,7 @@ function articleCorrection(script, errors, words) {
     if (!scenes && errors.length !== 1) return { patchScenes: null, guidance };
     // Keep the hook and outro intact unless a validator already asked to edit them.
     const longest = counts.slice(1, -1).sort((a, b) => b.words - a.words);
-    const selected = new Set(scenes);
+    const selected = new Set(scenes ?? []); // no scene errors besides the total: start from an empty set
     for (const scene of longest) {
       if (selected.size >= MAX_PATCH_SCENES) break;
       selected.add(scene.number);
