@@ -389,7 +389,11 @@ jobs:
                 if jq -en --slurpfile issue "$issue_file" --slurpfile reports "$reports_file" \
                   --slurpfile health data/crawler-health.json '
                   def members:
-                    (. // "") | split("\n") | .[] | capture("^<!-- crawler-health-wave-members:(?<rows>.*) -->$").rows | fromjson
+                    "<!-- crawler-health-wave-members:" as $prefix
+                    | " -->" as $suffix
+                    | (. // "") | split("\n") | .[]
+                    | select(startswith($prefix) and endswith($suffix))
+                    | ltrimstr($prefix) | rtrimstr($suffix) | fromjson
                     | select(type == "array" and length > 0 and all(.[]; type == "string"));
                   $issue[0] as $original
                   | [$original.body | members] as $initial
