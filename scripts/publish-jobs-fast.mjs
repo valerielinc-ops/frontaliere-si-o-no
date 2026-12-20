@@ -4,6 +4,7 @@ import fs, { realpathSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { purgeCdnAssets } from "./lib/cdn-shell-assets.mjs";
 import { readJsonFile } from "./lib/read-large-json.mjs";
 import { isFixtureJob } from "./lib/fixture-data-filter.mjs";
 import { activeJobLivenessExclusionReason } from "./lib/active-job-liveness.mjs";
@@ -38,7 +39,7 @@ import {
   SHARD_WRITER_LOCK_DEFAULTS,
 } from "./lib/shard-writer-lease.mjs";
 import { stableJobId } from "../build-plugins/shared/stableJobId.mjs";
-import { deferredJobOgImageFallbackUrl, JOB_OG_DEFERRED_FALLBACKS } from "../build-plugins/shared/jobOgRenderBudget.mjs";
+import { JOB_OG_DEFERRED_FALLBACKS } from "../build-plugins/shared/jobOgRenderBudget.mjs";
 import { CDN_ASSET_ORIGIN } from "../build-plugins/shared/cdnAssetOffloadRx.mjs";
 import {
   ACTIVE_JOB_PAGE_LOCALES,
@@ -329,24 +330,18 @@ function extractRobots(html) {
 }
 
 /** Collect fetchable same-origin resources without treating SEO links as assets. */
-function extractOgImageUrls(html) {
-  const assets = [];
-  for (const { raw: tag } of scanMarkupStartTags(html, "meta")) {
-    if (readAttr(tag, "property").toLowerCase() === "og:image") {
-      const value = readAttr(tag, "content");
-      if (value) assets.push(value);
-    }
-  }
-  return assets;
-}
-
 export function extractFirstPartyAssetUrls(html) {
   const assets = new Set();
   for (const match of html.matchAll(/<(?:script|img|source)\b[^>]*>/giu)) {
     const value = extractAttr(match[0], "src");
     if (value) assets.add(value);
   }
-  for (const image of extractOgImageUrls(html)) assets.add(image);
+  for (const { raw: tag } of scanMarkupStartTags(html, "meta")) {
+    if (readAttr(tag, "property").toLowerCase() === "og:image") {
+      const value = readAttr(tag, "content");
+      if (value) assets.add(value);
+    }
+  }
   const fetchableLinkRels = new Set([
     "stylesheet",
     "modulepreload",
@@ -697,41 +692,62 @@ function assetFailure(message) {
   return Object.assign(new Error(message), { code: ASSET_FAILURE_CODE });
 }
 
-function collectPageAssets(receipt, distDir, extract) {
-  const assets = new Set();
+export async function validateFirstPartyAssets(receipt, distDir, fetchAsset = fetch) {
+  const ownersByUrl = new Map();
   for (const page of receipt.pages) {
-    const html = fs.readFileSync(routeToDistFile(distDir, page.path), "utf8");
-    for (const asset of extract(html)) assets.add(new URL(asset, BASE_URL).href);
+    const file = routeToDistFile(distDir, page.path);
+    const html = fs.readFileSync(file, "utf8");
+    for (const asset of extractFirstPartyAssetUrls(html)) {
+      const url = new URL(asset, BASE_URL).href;
+      if (!ownersByUrl.has(url)) ownersByUrl.set(url, new Set());
+      ownersByUrl.get(url).add(page.id);
+    }
   }
-  return assets;
-}
 
-async function probeAssetInventory(assets, inventory) {
-  const pending = [...assets].filter((asset) => !inventory.has(asset));
+  const urls = [...ownersByUrl.keys()];
   let next = 0;
-  await Promise.all(Array.from({ length: Math.min(12, pending.length) }, async () => {
-    while (next < pending.length) {
-      const asset = pending[next++];
-      const request = (method) => fetch(asset, {
-        method,
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-        headers: buildFastLaneRequestHeaders(),
-      });
+  const sharedFailures = [];
+  const imageFailures = [];
+  const request = (url, method) => fetchAsset(url, {
+    method,
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    headers: buildFastLaneRequestHeaders(),
+  });
+  const workers = Array.from({ length: Math.min(12, urls.length) }, async () => {
+    while (next < urls.length) {
+      const url = new URL(urls[next++]);
+      let status = null;
+      let reason;
       try {
-        let response = await request("HEAD");
+        let response = await request(url, "HEAD");
         if (response.status === 405 || response.status === 501) {
-          response = await request("GET");
+          response = await request(url, "GET");
           await response.body?.cancel();
         }
-        inventory.set(asset, { ok: response.ok, status: response.status, reason: `HTTP ${response.status}` });
+        if (response.ok) continue;
+        status = response.status;
+        reason = `HTTP ${status}`;
       } catch (error) {
-        inventory.set(asset, { ok: false, reason: error?.name || "request failed" });
+        reason = error?.name || "request failed";
+      }
+      const detail = `${url.origin}${url.pathname} ${reason}`;
+      if (url.origin === CDN_ASSET_ORIGIN && /^\/og\/jobs\/[a-z0-9][a-z0-9._-]*\.webp$/iu.test(url.pathname)) {
+        imageFailures.push({ url, status, detail, ids: ownersByUrl.get(url.href) });
+      } else {
+        sharedFailures.push(detail);
       }
     }
-  }));
+  });
+  await Promise.all(workers);
+  if (sharedFailures.length > 0)
+    throw assetFailure(
+      `[jobs-fast] first-party page assets are unavailable (${sharedFailures.slice(0, 8).join("; ")})`,
+    );
+  console.log(`[jobs-fast] first-party assets verified=${urls.length - imageFailures.length}`);
+  return imageFailures;
 }
 
-function deferredFallbackPath(rootDir) {
+function jobOgFallbackFile(rootDir) {
   return path.resolve(
     rootDir,
     process.env.JOB_OG_DEFERRED_FALLBACKS_FILE ||
@@ -739,62 +755,62 @@ function deferredFallbackPath(rootDir) {
   );
 }
 
-async function prepareVerifiedAssets(rootDir, receipt, distDir, tempDir) {
-  let fallbacksFile = deferredFallbackPath(rootDir);
-  let offloadedDist = prepareOffloadedPages(rootDir, receipt.pages, distDir, tempDir, fallbacksFile);
-  let assets = collectPageAssets(receipt, offloadedDist, extractFirstPartyAssetUrls);
-  const inventory = new Map();
-  await probeAssetInventory(assets, inventory);
+function missingJobOgCards(failures) {
+  return failures.flatMap(({ url, status, ids }) => {
+    const match = /^\/og\/jobs\/([a-z0-9][a-z0-9._-]*)\.webp$/iu.exec(url.pathname);
+    if (url.origin !== CDN_ASSET_ORIGIN || status !== 404 || !match ||
+      match[1] === "archive-landing-card") return [];
+    return [{ slug: match[1], key: url.pathname.slice(1), ids }];
+  });
+}
 
-  const missingSlugs = new Set();
-  for (const asset of collectPageAssets(receipt, offloadedDist, extractOgImageUrls)) {
-    const status = inventory.get(asset)?.status;
-    if (status !== 404 && status !== 410) continue;
-    const url = new URL(asset);
-    if (url.origin !== CDN_ASSET_ORIGIN || !url.pathname.startsWith("/og/jobs/")) continue;
-    const file = url.pathname.slice("/og/".length);
-    const slug = file.slice("jobs/".length, -".webp".length);
-    const fallback = deferredJobOgImageFallbackUrl(file, CDN_ASSET_ORIGIN, new Set([slug]));
-    if (fallback && new URL(fallback).pathname !== url.pathname) missingSlugs.add(slug);
+async function renderAndUploadJobOgCards(rootDir, cards, candidates, tempDir) {
+  const wantedIds = new Set(cards.flatMap(({ ids }) => [...ids]));
+  const jobs = candidates.filter(({ id }) => wantedIds.has(id)).map(({ job }) => job);
+  const outDir = path.join(tempDir, "job-og-dist");
+  try {
+    const { renderJobOgImages } = await import("../build-plugins/jobOgImagesPlugin.ts");
+    await renderJobOgImages(rootDir, jobs, {
+      outDir,
+      cacheRoot: path.join(tempDir, "job-og-cache"),
+      budgetMs: 45_000,
+    });
+  } catch (error) {
+    console.warn(`[jobs-fast] job OG render unavailable; trying the build fallback: ${error.message}`);
   }
+  const uploadKeys = [...new Set(cards.map(({ key }) => key))].filter(
+    (key) => fs.existsSync(path.join(outDir, key)),
+  );
+  for (let index = 0; index < uploadKeys.length; index += 4) {
+    await Promise.all(uploadKeys.slice(index, index + 4).map((key) => runChild("bash", [
+      path.join(rootDir, "scripts/lib/upload-cdn-file.sh"),
+      "--create-if-absent",
+      path.join(outDir, key),
+      key,
+      "public,max-age=86400",
+    ])));
+  }
+  if (uploadKeys.length > 0 && !purgeCdnAssets(uploadKeys)) {
+    console.warn("[jobs-fast] job OG CDN purge was not confirmed; validating served URLs");
+  }
+  return uploadKeys.length;
+}
 
-  if (missingSlugs.size > 0) {
-    let existing = [];
-    try {
-      existing = JSON.parse(fs.readFileSync(fallbacksFile, "utf8"));
-    } catch (error) {
-      if (error.code !== "ENOENT") throw error;
-    }
-    if (!Array.isArray(existing) || existing.some((slug) => typeof slug !== "string" || !slug)) {
-      throw assetFailure("[jobs-fast] invalid deferred job OG inventory");
-    }
-    fallbacksFile = path.join(tempDir, JOB_OG_DEFERRED_FALLBACKS);
-    fs.writeFileSync(fallbacksFile, JSON.stringify([...new Set([...existing, ...missingSlugs])]));
-    offloadedDist = prepareOffloadedPages(rootDir, receipt.pages, distDir, tempDir, fallbacksFile);
-    assets = collectPageAssets(receipt, offloadedDist, extractFirstPartyAssetUrls);
-    await probeAssetInventory(assets, inventory);
-  }
-
-  const failures = [];
-  for (const asset of assets) {
-    const result = inventory.get(asset);
-    if (!result.ok) {
-      const url = new URL(asset);
-      failures.push(`${url.origin}${url.pathname} ${result.reason}`);
-    }
-  }
-  if (failures.length > 0) {
-    throw assetFailure(`[jobs-fast] first-party page assets are unavailable (${failures.slice(0, 8).join("; ")})`);
-  }
-  console.log(`[jobs-fast] first-party assets verified=${assets.size} deferred_og_cards=${missingSlugs.size}`);
-  return { offloadedDist, fallbacksFile };
+export function filterAssetDeferredOffers(receipt, deferredIds) {
+  if (deferredIds.size === 0) return receipt;
+  return {
+    ...receipt,
+    pages: receipt.pages.filter(({ id }) => !deferredIds.has(id)),
+    sitemapEntries: (receipt.sitemapEntries || []).filter(({ id }) => !deferredIds.has(id)),
+    // The hub grids were rendered before asset validation and can link to any
+    // selected offer. Defer those grids while publishing the healthy details.
+    hubUpdates: [],
+  };
 }
 
 // The shard push rewrites its own staged copy. Use the same offloader on a
 // separate copy here to check the URLs and bytes that will actually be served.
-export function prepareOffloadedPages(
-  rootDir, pages, sourceDist, stagingRoot, fallbacksFile = deferredFallbackPath(rootDir),
-) {
+export function prepareOffloadedPages(rootDir, pages, sourceDist, stagingRoot, fallbackFile = jobOgFallbackFile(rootDir)) {
   const stage = path.join(stagingRoot, "offload");
   const distDir = path.join(stage, "dist");
   if (pages.length === 0) return distDir;
@@ -816,7 +832,7 @@ export function prepareOffloadedPages(
       env: {
         ...process.env,
         CDN_BASE: CDN_ASSET_ORIGIN,
-        JOB_OG_DEFERRED_FALLBACKS_FILE: fallbacksFile,
+        JOB_OG_DEFERRED_FALLBACKS_FILE: fallbackFile,
       },
       encoding: "utf8",
       maxBuffer: 4 * 1024 * 1024,
@@ -827,6 +843,36 @@ export function prepareOffloadedPages(
       `[jobs-fast] CDN rewrite failed: ${(result.stderr || result.stdout || result.error?.message || "").trim()}`,
     );
   return distDir;
+}
+
+export async function prepareFastJobAssets(rootDir, receipt, candidates, distDir, tempDir, dryRun, fetchAsset = fetch) {
+  let fallbackFile = jobOgFallbackFile(rootDir);
+  let offloadedDist = prepareOffloadedPages(rootDir, receipt.pages, distDir, tempDir, fallbackFile);
+  let failures = await validateFirstPartyAssets(receipt, offloadedDist, fetchAsset);
+  const missingCards = missingJobOgCards(failures);
+  if (!dryRun && missingCards.length > 0) {
+    const attempted = await renderAndUploadJobOgCards(rootDir, missingCards, candidates, tempDir);
+    if (attempted > 0) failures = await validateFirstPartyAssets(receipt, offloadedDist, fetchAsset);
+  }
+  const fallbackCards = missingJobOgCards(failures);
+  if (fallbackCards.length > 0) {
+    const existing = fs.existsSync(fallbackFile) ? readJsonFile(fallbackFile) : [];
+    fallbackFile = path.join(tempDir, JOB_OG_DEFERRED_FALLBACKS);
+    fs.writeFileSync(fallbackFile, JSON.stringify([
+      ...new Set([...(Array.isArray(existing) ? existing : []), ...fallbackCards.map(({ slug }) => slug)]),
+    ]));
+    console.log(`[jobs-fast] job OG fallback cards=${new Set(fallbackCards.map(({ slug }) => slug)).size}`);
+    offloadedDist = prepareOffloadedPages(rootDir, receipt.pages, distDir, tempDir, fallbackFile);
+    failures = await validateFirstPartyAssets(receipt, offloadedDist, fetchAsset);
+  }
+  const deferredIds = new Set();
+  for (const { ids, detail } of failures) {
+    for (const id of ids) {
+      deferredIds.add(id);
+      console.warn(`[jobs-fast] deferring offer id=${id}: unavailable image ${detail}`);
+    }
+  }
+  return { offloadedDist, fallbackFile, deferredIds };
 }
 
 export function writeDryRunParityDiff(live, rendered, directory) {
@@ -862,9 +908,25 @@ export function writeDryRunParityDiff(live, rendered, directory) {
   };
 }
 
+const RELATED_JOB_SECTION = /<section class=(?:"related"|related)><h2>[^<]*<\/h2><ul class=(?:"rul"|rul)>[\s\S]*?<\/ul><\/section>/u;
+
+export function pruneAssetDeferredRelatedLinks(html, deferredLocs) {
+  return html.replace(RELATED_JOB_SECTION, (section) => {
+    const card = /<li class=(?:"rj"|rj)><a(?=[\s>])[^>]*>[\s\S]*?<\/li>/gu;
+    let retained = 0;
+    const updated = section.replace(card, (item) => {
+      const anchor = scanMarkupStartTags(item, "a")[0];
+      if (anchor && readAttr(anchor.raw, "class") === "rja" &&
+        deferredLocs.has(readAttr(anchor.raw, "href"))) return "";
+      retained += 1;
+      return item;
+    });
+    return retained === 0 && updated !== section ? "" : updated;
+  });
+}
+
 export function normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs) {
   // Retain every byte outside the renderer-owned list of related vacancies.
-  const related = /<section class=(?:"related"|related)><h2>[^<]*<\/h2><ul class=(?:"rul"|rul)>[\s\S]*?<\/ul><\/section>/u;
   const liveWithoutChallenge = live.replace(/<script>([\s\S]*?)<\/script>/giu, (script, body, offset) => {
     const rest = live.slice(offset + script.length);
     return /^\s*<\/body>/iu.test(rest) &&
@@ -878,7 +940,7 @@ export function normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs) 
   const edgeRendered = head && isArticlesApiBaseInjectionActive()
     ? rendered.slice(0, head.end) + articlesApiBaseScriptTag() + rendered.slice(head.end)
     : rendered;
-  const renderedRelated = edgeRendered.match(related)?.[0] || "";
+  const renderedRelated = edgeRendered.match(RELATED_JOB_SECTION)?.[0] || "";
   const renderedRelatedHrefs = scanMarkupStartTags(renderedRelated, "a")
     .filter(({ raw }) => readAttr(raw, "class") === "rja")
     .map(({ raw }) => readAttr(raw, "href"));
@@ -887,8 +949,8 @@ export function normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs) 
   const relatedMatchesPlan = Array.isArray(expectedRelatedHrefs) &&
     JSON.stringify(renderedRelatedHrefs) === JSON.stringify(expectedRelatedHrefs);
   return {
-    live: liveWithoutChallenge.replace(related, ""),
-    rendered: relatedMatchesPlan ? edgeRendered.replace(related, "") : edgeRendered,
+    live: liveWithoutChallenge.replace(RELATED_JOB_SECTION, ""),
+    rendered: relatedMatchesPlan ? edgeRendered.replace(RELATED_JOB_SECTION, "") : edgeRendered,
     relatedMatchesPlan,
   };
 }
@@ -1317,9 +1379,6 @@ async function verifyPublishedPagesAndSitemaps(
       routeToDistFile(sourceDist, page.path),
       "utf8",
     );
-    if (JSON.stringify(extractOgImageUrls(html)) !== JSON.stringify(extractOgImageUrls(sourceHtml))) {
-      throw assetFailure(`[jobs-fast] live OG image differs from verified asset for ${page.path}`);
-    }
     const sourcePosting = extractJobPosting(sourceHtml);
     if (!posting || validateMandatoryJobPostingFields(posting).length > 0) {
       throw new Error(
@@ -1726,16 +1785,16 @@ function startLeaseHeartbeat(leaseSet) {
   };
 }
 
-async function publishSectionPayloads(sections, heartbeat, runnerTemp, fallbacksFile) {
+async function publishSectionPayloads(sections, heartbeat, runnerTemp, fallbackFile) {
   for (const { section, locale, distDir } of sections.values()) {
     heartbeat.assertHealthy();
     const env = {
       ...process.env,
-      JOB_OG_DEFERRED_FALLBACKS_FILE: fallbacksFile,
       SHARD_PUSH_MODE: "fast-overlay",
       SHARD_FAST_OVERLAY_ONLY: "1",
       SHARD_HISTORY_CAP: process.env.SHARD_HISTORY_CAP || "50",
       RUNNER_TEMP: runnerTemp,
+      JOB_OG_DEFERRED_FALLBACKS_FILE: fallbackFile,
     };
     const result = await runChild(
       "bash",
@@ -2010,7 +2069,6 @@ export async function runJobsFastPublish({
         .filter(Boolean),
     ),
   ];
-  for (const candidate of candidates) delete candidate.job;
   validJobs.length = 0;
   const distDir = path.resolve(
     process.env.JOBS_FAST_DIST_DIR || path.join(rootDir, "dist"),
@@ -2046,20 +2104,45 @@ export async function runJobsFastPublish({
       );
     }
 
-    const receipt = JSON.parse(fs.readFileSync(receiptFile, "utf8"));
+    let receipt = JSON.parse(fs.readFileSync(receiptFile, "utf8"));
     await checkJobPageContracts(receipt, expectedPagePlan, fullBuildSitemapLocs);
-    const outputPageCount =
+    const renderedPageCount =
       receipt.pages.length + (receipt.hubUpdates || []).length;
-    if (outputPageCount > MAX_PAGES_PER_RUN)
+    if (renderedPageCount > MAX_PAGES_PER_RUN)
       throw new Error(
-        `[jobs-fast] output page cap exceeded (${outputPageCount} > ${MAX_PAGES_PER_RUN})`,
+        `[jobs-fast] output page cap exceeded (${renderedPageCount} > ${MAX_PAGES_PER_RUN})`,
       );
     console.log(
-      `[jobs-fast] rendered offers=${new Set(receipt.pages.map((page) => page.id)).size} detail_pages=${receipt.pages.length} hub_pages=${(receipt.hubUpdates || []).length} total_pages=${outputPageCount} latency_ms=${Date.now() - renderStartedAt}`,
+      `[jobs-fast] rendered offers=${new Set(receipt.pages.map((page) => page.id)).size} detail_pages=${receipt.pages.length} hub_pages=${(receipt.hubUpdates || []).length} total_pages=${renderedPageCount} latency_ms=${Date.now() - renderStartedAt}`,
     );
-    const { offloadedDist, fallbacksFile } = await prepareVerifiedAssets(
-      rootDir, receipt, distDir, tempDir,
-    );
+    const { offloadedDist, fallbackFile, deferredIds } =
+      await prepareFastJobAssets(rootDir, receipt, candidates, distDir, tempDir, dryRun);
+    let sitemapLocsForPublish = fullBuildSitemapLocs;
+    if (deferredIds.size > 0) {
+      const deferredLocs = new Set(receipt.pages
+        .filter(({ id }) => deferredIds.has(id))
+        .map(({ path: route }) => `${BASE_URL}${route}`));
+      const protectedLocs = new Set([...fullBuildSitemapLocs, ...deferredLocs]);
+      for (const candidate of candidates) {
+        if (!deferredIds.has(candidate.id)) continue;
+        for (const route of candidate.previousPaths || []) protectedLocs.add(`${BASE_URL}${route}`);
+      }
+      sitemapLocsForPublish = protectedLocs;
+      receipt = filterAssetDeferredOffers(receipt, deferredIds);
+      for (const page of receipt.pages) {
+        if (!page.relatedHrefs?.some((href) => deferredLocs.has(href))) continue;
+        page.relatedHrefs = page.relatedHrefs.filter((href) => !deferredLocs.has(href));
+        for (const dir of [distDir, offloadedDist]) {
+          const file = routeToDistFile(dir, page.path);
+          const html = fs.readFileSync(file, "utf8");
+          fs.writeFileSync(file, pruneAssetDeferredRelatedLinks(html, deferredLocs));
+        }
+      }
+    }
+    candidates = candidates.filter(({ id }) => !deferredIds.has(id));
+    const outputPageCount = receipt.pages.length + (receipt.hubUpdates || []).length;
+    if (!dryRun && !sitemapOnly && candidates.length === 0)
+      return { outcome: "assets-deferred", offers: 0, pages: 0 };
 
     const slugToSection = new Map();
     const sectionSlugs = JSON.parse(
@@ -2110,11 +2193,11 @@ export async function runJobsFastPublish({
       await prepareHubUpdates();
       await verifyDryRunParity(receipt, actualBatchIds, paritySample, offloadedDist, tempDir);
       console.log(
-        `[jobs-fast] dry_run=true delta_candidates=${discoveredCount} selected_offers=${actualBatchIds.length} parity_sample=${paritySample ? 1 : 0} pages=${outputPageCount} published=0 state_written=0 flag=${flagEnabled ? "on" : "off"}`,
+        `[jobs-fast] dry_run=true delta_candidates=${discoveredCount} selected_offers=${actualBatchIds.filter((id) => !deferredIds.has(id)).length} parity_sample=${paritySample ? 1 : 0} pages=${outputPageCount} published=0 state_written=0 flag=${flagEnabled ? "on" : "off"}`,
       );
       return {
         outcome: "dry-run-clean",
-        offers: new Set(batchIds).size,
+        offers: candidates.length,
         pages: outputPageCount,
       };
     }
@@ -2191,7 +2274,7 @@ export async function runJobsFastPublish({
         candidates.flatMap((candidate) => candidate.previousPaths || []),
         slugToSection,
         sectionSlugs,
-        fullBuildSitemapLocs,
+        sitemapLocsForPublish,
         fullBuildActiveJobDetailLocs,
         liveJobsSitemap,
       );
@@ -2199,7 +2282,7 @@ export async function runJobsFastPublish({
       heartbeat.assertHealthy();
       const runnerTemp = path.join(tempDir, "runner-temp");
       fs.mkdirSync(runnerTemp, { recursive: true });
-      await publishSectionPayloads(scopePlan.sections, heartbeat, runnerTemp, fallbacksFile);
+      await publishSectionPayloads(scopePlan.sections, heartbeat, runnerTemp, fallbackFile);
       await purgePublishedShardPages(
         rootDir,
         receipt,

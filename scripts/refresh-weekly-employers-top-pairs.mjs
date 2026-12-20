@@ -44,7 +44,7 @@
  * exits non-zero.
  */
 
-import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { readJsonFile } from './lib/read-large-json.mjs';
 import { jobsArrayFromParsed } from './lib/read-large-json.mjs';
 import { baseCompanySlug } from '../build-plugins/shared/companyProfileSlug.mjs';
@@ -57,7 +57,8 @@ import {
   EMPLOYER_SCOPED_LOGO_SOURCE_KEYS,
 } from './lib/company-logo-key.mjs';
 import { join, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -251,12 +252,6 @@ function main() {
   }
 }
 
-const invokedDirectly = Boolean(process.argv[1]) && (() => {
-  try {
-    return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href;
-  } catch {
-    return false;
-  }
-})();
-
-if (invokedDirectly) main();
+if (isInvokedDirectly(import.meta.url)) {
+  main();
+}
